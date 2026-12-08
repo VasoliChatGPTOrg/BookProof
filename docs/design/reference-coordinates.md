@@ -39,6 +39,8 @@ model ([#383](citation-model.md)) and is otherwise independent of the citation l
   coordinate of the same scheme in reading order, as page breaks and TEI milestones do. With `End`, which anchors the
   unit's last characters, it is an explicit range. A coordinate without an anchor records a label known to exist whose
   place is not known yet. `Alternatives` are other readings of an uncertain label (an OCR marker that reads A51 or A57).
+  `Side` (#609) names the project text the anchors belong to: the revision (the default, and the only side before version 3) or the
+  read-only original, whose coordinates are anchored without changing a byte of it.
 
 Several schemes coexist without knowing each other: the same passage carries A19, B33 and the page of the edition being
 digitized as three coordinates with the same anchor, while a passage only in the first edition has only an A coordinate.
@@ -99,8 +101,10 @@ unplaces every coordinate: the anchors described the previous text and are not r
 The library is stored in the project archive (and therefore in the recovery copy) as `references.json`, written with a
 source-generated `System.Text.Json` context: camelCase members, enums as names, indented, null members left out, arrays in
 library order. The same library always writes the same bytes. Format version 1 is the first (#606); version 2 (#607) adds the
-optional `provenance` member of a coordinate. A version 1 entry is read as version 2 without provenance and written as version 2;
-a version 1 entry with a `provenance` member is refused as invalid. `schemaVersion` is read first,
+optional `provenance` member of a coordinate; version 3 (#609) adds the `side` of every coordinate and the `correspondences`.
+A version 1 or 2 entry is read as version 3, every coordinate on the revision (the only text an anchor could name then) and no
+correspondence, and written as version 3; a version 1 entry with a `provenance` member, and a version 1 or 2 entry with a `side` or
+`correspondences` member, is refused as invalid rather than adopted. `schemaVersion` is read first,
 so a newer format fails loading with a localized message naming both versions instead of being reported as malformed. A
 malformed entry, an unknown or duplicate member and an invalid library also fail loading with a localized error; nothing is
 dropped or repaired.
@@ -251,6 +255,63 @@ Code, read the references at the selection, copy the selected quotation with its
 caret in the status bar (beside the source page and the rendered sheet; off by default and not persisted), and export the copy with
 or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
 
+## Edition comparison (#609)
+
+Issue [#609](https://github.com/VasoliChatGPTOrg/BookProof/issues/609) compares editions and translations by canonical references
+and by correspondences a person confirmed (`Core/References/Comparison`). It coordinates with the unified Compare workspace (#413):
+its sources are the panes that workspace shows, each keeps its own role and state, and no arbitrary-N diff is involved.
+
+- **Sources (witnesses).** A comparison reads one to three `ReferenceWitness`es: the committed revision, the read-only original and
+  the loaded scan (by its SHA-256 identity). A text witness places the coordinates of its own `Side` through a `ReferenceMap` of that
+  book; a scan witness holds the labels whose provenance was read on that scan (`PdfPage`), on either side. A source's matches do not
+  depend on which other sources are compared, so adding or removing the original or the scan changes no other pane's answer.
+- **Equal canonical coordinates.** The compared locator is looked up in each witness by the labels of its own scheme, as #608 does:
+  1094a1 in a Greek original and in a translation, both carrying Bekker coordinates. The same label on two sides is two texts, not a
+  repetition: duplicates are counted per side.
+- **Correspondences** (`ReferenceCorrespondence`): a symmetric pair of locators of two different schemes of the same work (A19 and B33,
+  A19–21 and B33–36, a verse in two versifications), with verified `ReferenceProvenance` whose `Source` may name the edition consulted
+  and whose `Evidence` records the person's stated basis (a concordance entry). They refer to locators, never to places, so they hold in
+  every text that carries either scheme and survive edits; they are recorded only by `ReferenceCorrespondences.Confirm` and removed by
+  `Remove`, each one `ChangeReferences` step with Undo. A pair within one scheme, across works, with a label its scheme does not accept
+  or already recorded in either direction is refused.
+- **Matching** (`ReferenceComparisons.Compare`): the equivalents of a locator are the locator itself and, in library order, the opposite
+  locator of every correspondence whose locator in the compared scheme shares a label with it. Correspondences are never chained (A19 to
+  B33 to a Meiner page is not followed), never inferred from co-located labels and never derived from textual similarity. Each equivalent
+  is matched in each witness and reported as `Exact` (one span or one run of scan pages), `Ambiguous` (repeated or uncertain labels: every
+  place offered), `Incomplete` (a range bound not placed), `Unresolved` (only unplaced coordinates), `Missing` (a partial edition, a
+  passage only in another edition, no match) or `Conflicting` (the witness places the compared locator and the corresponding one apart:
+  the text or scan contradicts the confirmation; both places are kept for a person). A correspondence whose locator covers more or less
+  than the compared one is marked `Partial` and its opposite is shown as recorded, never narrowed. Several correspondences into one scheme
+  are `OneToMany`, as when the second edition split a passage.
+- **Exact navigation and pane state.** `ReferenceComparison.Target` is the one place to show in a witness: the locator's own exact match,
+  otherwise the only exact correspondence match (several starting at one place count once); a one-to-many or conflicting case chooses
+  nothing. Showing a match selects its span in that side's Code (and Design block) or turns the scan to its first page, with
+  synchronization held back, so no other pane follows and every pane keeps its own position, selection, zoom and mode. A source that
+  changed since the comparison, a hidden pane or a document with a pending draft is reported and left as it is.
+
+### Design decisions
+
+- **Correspondences are their own data referring to locators**, as reserved by #606, not coordinates and not a crosswalk table: a
+  correspondence states what a person checked, so it can be one-to-many, partial or contradicted by a text, and each of these is
+  reported rather than repaired.
+- **Coordinates gained a side instead of a second library for the original.** Anchors, resolution, history, validation and persistence
+  stay in one model; the original is read-only, so its anchors are never relocated by revision renames or splits, and replacing or
+  removing the original unplaces only its coordinates. The alternative, a library per book, would have duplicated the scheme definitions
+  that make two texts comparable.
+- **No co-location inference.** A19 and B33 at one anchor of the revision are observations of that text; turning them into a
+  correspondence for other texts would be an invented crosswalk. They are shown side by side by #608, and a person can confirm them here.
+- **A scan is a witness by its evidence**, not by page mapping or OCR alignment: it answers only for labels read on that exact scan.
+
+### Application
+
+The `compare-editions` command (command search; a revision with at least one scheme) opens the Compare editions dialog: choose a scheme
+or all schemes, the sources to compare (revision, original when loaded, scan when loaded), and a locator; each equivalent locator is
+listed per source with its status, place or scan page and, for a correspondence, its basis and whether it is partial, with a summary of
+exact, ambiguous, incomplete, unplaced, missing and conflicting matches and of one-to-many schemes. The reader confirms a correspondence
+for the selected row's locator with a locator of another scheme and its basis, or removes the selected correspondence (each one Undo
+step), and shows the selected match in its own pane or each source's target in its pane. A coordinate is placed on the original through
+the Core model (`ReferenceCapture.Assign` with a side, or a library edit); the dialog does not capture coordinates yet.
+
 ## Follow-ups
 
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page as
@@ -259,11 +320,20 @@ or without the page list through the same checks as Export EPUB. The browser bui
 - **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, a persisted status choice, export from the
   browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
   exported markers back into coordinates (they are read as markers only).
-- **#609** records correspondences between coordinates of two editions or schemes as their own data that refer to
-  coordinate IDs or locators, so one-to-many, missing and conflicting matches stay explicit and nothing is inferred into
-  this library.
+- **#609** (above). Not yet covered: placing coordinates on the original from the GUI (capture or the caret), confirming a
+  co-located label pair with one action, a docked comparison pane instead of the dialog, correspondences between locators of
+  different works (a commentary and its text), and comparing more than the three project sources.
 
 ## Verification
+
+`CoreSuite.ReferenceComparison` (#609) covers Bekker matching across a Greek original and a partial translation with missing, repeated,
+uncertain, unplaced and incomplete cases and exact spans; Kant A/B matching through correspondences in both directions with one-to-many,
+partial, conflicting (text and scan), unchained and no-match cases and evidence from another scan; identical per-source answers for two
+and three sources and refused source sets; confirmation and removal as Undo steps with provenance that keep drafts and the original's
+bytes, refused pairs and original anchors, and unplacing on removing the original; version 3 persistence and the migration of versions 1
+and 2 with refused later members. `GuiSuite.EditionComparison` drives the native dialog, the source choice, confirmation and removal
+with Undo, and the command showing a match in one pane and each source's match in its pane; `edition-comparison-<theme>` captures render
+the dialog.
 
 `CoreSuite.ReferenceNavigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit
 ends, missing, unplaced, duplicate, uncertain and incomplete locators in several schemes; exact quotations across paragraphs and through

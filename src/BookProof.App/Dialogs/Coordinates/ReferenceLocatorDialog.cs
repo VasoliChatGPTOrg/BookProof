@@ -6,7 +6,7 @@ namespace Vipl.BookProof.App.Dialogs.Coordinates;
 /// offers to show the references at the caret in the status bar, and starts an EPUB export that writes one scheme's markers. It closes
 /// with the place to show, the export to run, or with nothing; nothing here changes the book or the project.
 /// </summary>
-internal sealed class ReferenceLocatorDialog : StudioDialog
+internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
 {
     private readonly ReferenceLocatorWorkbench _workbench;
     private readonly ComboBox _schemes;
@@ -24,8 +24,7 @@ internal sealed class ReferenceLocatorDialog : StudioDialog
         _workbench = workbench;
         Title = UiText.ReferenceLocatorsTitle;
         Classes.Add( StudioClasses.ReferenceLocatorsDialog );
-        DialogOption<string?>[] options = [ new( null, UiText.ReferenceLocatorAllSchemes ), .. workbench.Schemes.Select( scheme => new DialogOption<string?>( scheme.Id, scheme.Name ) ) ];
-        _schemes = ChoiceField( "ReferenceLocatorScheme", options, null, UiText.ReferenceLocatorScheme );
+        _schemes = SchemeField( "ReferenceLocatorScheme", workbench.Schemes, true, UiText.ReferenceLocatorScheme );
         _locator = TextField( "ReferenceLocatorText", "", UiText.ReferenceLocatorText );
         _results = WrappedList( "ReferenceLocatorResults", UiText.ReferenceLocatorResults );
         _summary = Register( "ReferenceLocatorSummary", WrappedText( workbench.AtSelection() ) );
@@ -77,7 +76,7 @@ internal sealed class ReferenceLocatorDialog : StudioDialog
     /// <summary>The copy the Copy button started last.</summary>
     internal Task Copying { get; private set; } = Task.CompletedTask;
 
-    private string? Scheme => ( _schemes.SelectedItem as DialogOption<string?> )?.Value;
+    private string? Scheme => ChosenScheme( _schemes );
 
     private ReferenceLocatorRow? Chosen => _results.SelectedItem as ReferenceLocatorRow;
 

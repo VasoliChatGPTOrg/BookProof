@@ -77,6 +77,7 @@ public sealed partial class EditingSession
         if ( side == BookSide.Original )
         {
             Project.ResetPageMapping();
+            Project.ReplaceReferences( Project.References.Unplaced( BookSide.Original ) );
         }
         else
         {
@@ -89,7 +90,7 @@ public sealed partial class EditingSession
                 } );
             }
 
-            Project.ReplaceReferences( Project.References.Unplaced() );
+            Project.ReplaceReferences( Project.References.Unplaced( BookSide.Revision ) );
         }
     }
 

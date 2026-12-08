@@ -7,19 +7,23 @@ namespace Vipl.BookProof.Core;
 /// The project archive entry that holds the reference systems (docs/design/reference-coordinates.md). It is written only for a library
 /// that defines something, with a source-generated serializer, so the same library always writes the same bytes. Reading is strict:
 /// an unsupported version, a malformed or duplicate member and an invalid library fail loading the project with a localized error.
-/// Version 1 entries (#606) are migrated to the current version (#607) when they are read and written as the current version.
+/// Version 1 (#606) and version 2 (#607) entries are migrated to the current version (#609) when they are read and written as the
+/// current version.
 /// </summary>
 internal static partial class ReferenceSystemFile
 {
     internal const string ArchiveEntry = "references.json";
     private const string VersionMember = "schemaVersion";
+    private const string CoordinatesMember = "coordinates";
+    private const string SideMember = "side";
+    private const string CorrespondencesMember = "correspondences";
 
     internal static byte[] Write( ReferenceSystemLibrary library ) => JsonSerializer.SerializeToUtf8Bytes( library, ReferenceSystemJson.Default.ReferenceSystemLibrary );
 
     internal static ReferenceSystemLibrary Read( byte[] json )
     {
-        var version = ReadVersion( json );
-        if ( version is not ( ReferenceSystemLibrary.FirstVersion or ReferenceSystemLibrary.CurrentVersion ) )
+        var ( version, laterMembers ) = ReadVersion( json );
+        if ( version is not ( ReferenceSystemLibrary.FirstVersion or ReferenceSystemLibrary.ProvenanceVersion or ReferenceSystemLibrary.CurrentVersion ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, version, ReferenceSystemLibrary.CurrentVersion ) );
         }
@@ -34,20 +38,23 @@ internal static partial class ReferenceSystemFile
             throw new InvalidDataException( ErrorText.Format( ErrorText.MalformedReferenceSystems, error.Path ?? "$" ), error );
         }
 
-        library = Migrate( library );
+        library = Migrate( library, laterMembers );
         library.Validate();
         return library;
     }
 
     /// <summary>
-    /// A version 1 library (#606) has the members of version 2 without provenance: it is read as the current version with no provenance,
-    /// and a provenance member in it is malformed rather than adopted.
+    /// A version 1 library (#606) has the members of version 2 without provenance, and a version 2 library (#607) those of version 3
+    /// without sides and correspondences: either is read as the current version with every coordinate on the revision, which was the
+    /// only text an anchor could name, and no correspondence. A member of a later version in an earlier entry is malformed rather than
+    /// adopted.
     /// </summary>
-    private static ReferenceSystemLibrary Migrate( ReferenceSystemLibrary library )
+    private static ReferenceSystemLibrary Migrate( ReferenceSystemLibrary library, bool laterMembers )
     {
-        if ( library.SchemaVersion != ReferenceSystemLibrary.FirstVersion )
+        if ( library.SchemaVersion == ReferenceSystemLibrary.CurrentVersion )
             return library;
-        if ( !library.Coordinates.IsDefault && library.Coordinates.Any( coordinate => coordinate?.Provenance is not null ) )
+        if ( laterMembers || library.SchemaVersion == ReferenceSystemLibrary.FirstVersion && !library.Coordinates.IsDefault &&
+            library.Coordinates.Any( coordinate => coordinate?.Provenance is not null ) )
         {
             throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
         }
@@ -58,8 +65,11 @@ internal static partial class ReferenceSystemFile
         };
     }
 
-    /// <summary>The format version, read before the members so a newer format is reported as newer rather than as malformed.</summary>
-    private static int ReadVersion( byte[] json )
+    /// <summary>
+    /// The format version, read before the members so a newer format is reported as newer rather than as malformed, and whether the entry
+    /// writes a member that version 3 introduced: a coordinate's side or the correspondences.
+    /// </summary>
+    private static ( int Version, bool LaterMembers ) ReadVersion( byte[] json )
     {
         try
         {
@@ -69,7 +79,7 @@ internal static partial class ReferenceSystemFile
             } );
             if ( document.RootElement is { ValueKind: JsonValueKind.Object } root && root.TryGetProperty( VersionMember, out var member ) &&
                 member.ValueKind == JsonValueKind.Number && member.TryGetInt32( out var version ) )
-                return version;
+                return ( version, root.TryGetProperty( CorrespondencesMember, out _ ) || HasSides( root ) );
         }
         catch ( JsonException error )
         {
@@ -78,6 +88,9 @@ internal static partial class ReferenceSystemFile
 
         throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
     }
+
+    private static bool HasSides( JsonElement root ) => root.TryGetProperty( CoordinatesMember, out var coordinates ) && coordinates.ValueKind == JsonValueKind.Array &&
+        coordinates.EnumerateArray().Any( coordinate => coordinate.ValueKind == JsonValueKind.Object && coordinate.TryGetProperty( SideMember, out _ ) );
 
     [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, UseStringEnumConverter = true,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,

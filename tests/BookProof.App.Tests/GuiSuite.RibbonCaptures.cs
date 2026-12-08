@@ -31,6 +31,7 @@ internal sealed partial class GuiSuite
         CaptureZoteroWebConnection();
         CaptureSourceCoordinates();
         CaptureReferenceLocators();
+        CaptureEditionComparison();
         CapturePrintPageSetup();
         CaptureTransformRules();
         CaptureTextNormalization();
@@ -359,8 +360,9 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( dialog, UiText.Cancel, command );
     }
 
-    // Shared by the source coordinate (#607) and reference locator (#608) dialog captures: one owner for opening a prepared dialog in
-    // each application theme, settling its layout and recording it, required by the duplicate-code gate (scripts/check_clones.py).
+    // Shared by the source coordinate (#607), reference locator (#608) and edition comparison (#609) dialog captures: one owner for
+    // opening a prepared dialog in each application theme, settling its layout and recording it, required by the duplicate-code gate
+    // (scripts/check_clones.py).
     private static void CaptureDialogInEachTheme( StudioWindow studio, GuiCaptureReport report, string name, Func<Window> open )
     {
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
@@ -371,6 +373,18 @@ internal sealed partial class GuiSuite
             report.Add( dialog, name + "-" + theme, "popup-or-dialog", theme );
             dialog.Close();
         }
+    }
+
+    // Shared by the reference locator (#608) and edition comparison (#609) captures, required by the duplicate-code gate once #609
+    // repeated the #608 steps: shows the dialog, writes the searched text, presses the search button and waits for the search to finish.
+    private static TDialog ShowSearched<TDialog>( StudioWindow studio, TDialog dialog, string field, string text, string button, Func<Task> searching )
+        where TDialog : Window
+    {
+        dialog.Show( studio );
+        Find<TextBox>( dialog, field ).Text = text;
+        Find<Button>( dialog, button ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( searching );
+        return dialog;
     }
 
     private static IEnumerable<( string Name, AppearancePreference Preference )> ShowEachCaptureTheme( StudioWindow studio )

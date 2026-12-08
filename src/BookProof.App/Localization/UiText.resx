@@ -11983,4 +11983,127 @@ Suggestion: {4}</value>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Canonical references here (independent of source and print pages): {0}</value>
   </data>
+  <data name="EditionComparisonTitle" xml:space="preserve">
+    <value>Compare editions</value>
+  </data>
+  <data name="EditionComparisonHelp" xml:space="preserve">
+    <value>Compare a canonical reference such as 1094a1 or A19 across the revision, the original and the scan. Equal labels of one scheme match directly; another scheme is reached only through correspondences you confirmed, never by similar text. Missing, repeated, uncertain, one-to-many and conflicting matches are listed, not guessed. Showing a match moves only the pane of its source.</value>
+  </data>
+  <data name="EditionComparisonSources" xml:space="preserve">
+    <value>Sources to compare</value>
+  </data>
+  <data name="EditionComparisonScan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="EditionComparisonCompare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="EditionComparisonNoSources" xml:space="preserve">
+    <value>Choose at least one source to compare.</value>
+  </data>
+  <data name="EditionComparisonSummary" xml:space="preserve">
+    <value>{0} exact, {1} ambiguous, {2} incomplete, {3} not placed, {4} missing, {5} conflicting.</value>
+  </data>
+  <data name="EditionComparisonOneToMany" xml:space="preserve">
+    <value>One locator corresponds to several in: {0}; choose the place.</value>
+  </data>
+  <data name="EditionComparisonUnreadable" xml:space="preserve">
+    <value>“{0}” is not a locator of the chosen scheme.</value>
+  </data>
+  <data name="EditionComparisonConfirmedStatus" xml:space="preserve">
+    <value>Recorded: {0} corresponds to {1}. Undo removes it.</value>
+  </data>
+  <data name="EditionComparisonRemovedStatus" xml:space="preserve">
+    <value>Removed the correspondence {0} = {1}. Undo restores it.</value>
+  </data>
+  <data name="EditionComparisonLocator" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="EditionComparisonSameLabel" xml:space="preserve">
+    <value>same label</value>
+  </data>
+  <data name="EditionComparisonByCorrespondence" xml:space="preserve">
+    <value>confirmed correspondence: {0}</value>
+  </data>
+  <data name="EditionComparisonNoBasis" xml:space="preserve">
+    <value>no basis stated</value>
+  </data>
+  <data name="EditionComparisonPartial" xml:space="preserve">
+    <value>(covers more or less than the compared locator)</value>
+  </data>
+  <data name="EditionComparisonAt" xml:space="preserve">
+    <value>at “{0}” in {1}</value>
+  </data>
+  <data name="EditionComparisonPages" xml:space="preserve">
+    <value>on scan pages {0}–{1}</value>
+  </data>
+  <data name="EditionComparisonPage" xml:space="preserve">
+    <value>on scan page {0}</value>
+  </data>
+  <data name="EditionComparisonExact" xml:space="preserve">
+    <value>exact {0}</value>
+  </data>
+  <data name="EditionComparisonConflicting" xml:space="preserve">
+    <value>conflicts with the compared locator, found {0}</value>
+  </data>
+  <data name="EditionComparisonAmbiguous" xml:space="preserve">
+    <value>ambiguous: {0} places, none chosen</value>
+  </data>
+  <data name="EditionComparisonIncomplete" xml:space="preserve">
+    <value>incomplete: a range bound is not placed</value>
+  </data>
+  <data name="EditionComparisonUnresolved" xml:space="preserve">
+    <value>known, but not placed in this source</value>
+  </data>
+  <data name="EditionComparisonMissing" xml:space="preserve">
+    <value>no match in this source</value>
+  </data>
+  <data name="EditionComparisonRow" xml:space="preserve">
+    <value>{0} · {1} · {2}: {3}</value>
+  </data>
+  <data name="EditionComparisonCorrespondence" xml:space="preserve">
+    <value>Correspondence</value>
+  </data>
+  <data name="EditionComparisonConfirmHelp" xml:space="preserve">
+    <value>Confirm that the selected row's compared locator names the same passage as a locator of another scheme of the work, with the basis you checked.</value>
+  </data>
+  <data name="EditionComparisonTargetScheme" xml:space="preserve">
+    <value>Corresponding scheme</value>
+  </data>
+  <data name="EditionComparisonTarget" xml:space="preserve">
+    <value>Corresponding locator</value>
+  </data>
+  <data name="EditionComparisonBasis" xml:space="preserve">
+    <value>Basis (concordance, edition, page)</value>
+  </data>
+  <data name="EditionComparisonConfirm" xml:space="preserve">
+    <value>Confirm correspondence</value>
+  </data>
+  <data name="EditionComparisonRemove" xml:space="preserve">
+    <value>Remove correspondence</value>
+  </data>
+  <data name="EditionComparisonShow" xml:space="preserve">
+    <value>Show in its pane</value>
+  </data>
+  <data name="EditionComparisonShowAll" xml:space="preserve">
+    <value>Show in each source</value>
+  </data>
+  <data name="EditionComparisonChooseRow" xml:space="preserve">
+    <value>Choose a row of the comparison first.</value>
+  </data>
+  <data name="EditionComparisonContextChanged" xml:space="preserve">
+    <value>The project changed while the edition comparison was open. Open it again.</value>
+  </data>
+  <data name="EditionComparisonSourceChanged" xml:space="preserve">
+    <value>{0} changed since the comparison and was left as it is.</value>
+  </data>
+  <data name="EditionComparisonSourceHidden" xml:space="preserve">
+    <value>{0} is not shown; show its pane to see the match.</value>
+  </data>
+  <data name="EditionComparisonSourceDraft" xml:space="preserve">
+    <value>{0} has a pending draft there; apply or discard it first.</value>
+  </data>
+  <data name="EditionComparisonShown" xml:space="preserve">
+    <value>Showing {0} in {1}.</value>
+  </data>
 </root>

@@ -8,23 +8,27 @@ namespace Vipl.BookProof.Core;
 /// scheme in reading order; End, when given, anchors the unit's last characters and makes it an explicit range. A coordinate without an
 /// anchor records a label known to exist whose place is not known yet. Alternatives are other readings of an uncertain label, such as an
 /// OCR marker that reads A51 or A57; the coordinate is found under each of them and reported as uncertain. Provenance (#607) states
-/// whether the label was observed in a scan, inferred or verified, with its evidence; null for a label defined without capture. Two
-/// coordinates are equal when every field and the alternatives, in order, are equal.
+/// whether the label was observed in a scan, inferred or verified, with its evidence; null for a label defined without capture. Side
+/// (#609) is the project text the anchors belong to: the editable revision, or the read-only original, which an anchor names without
+/// changing a byte, so two editions or a text and its translation can carry the same canonical labels. Two coordinates are equal when
+/// every field and the alternatives, in order, are equal.
 /// </summary>
 public sealed record ReferenceCoordinate( Guid Id, string Scheme, ReferenceLabel Label, CitationAnchor? Anchor = null, CitationAnchor? End = null )
 {
     public ImmutableArray<ReferenceLabel> Alternatives { get; init; } = [];
     public ReferenceProvenance? Provenance { get; init; }
+    public BookSide Side { get; init; } = BookSide.Revision;
 
     /// <summary>The label and its alternative readings.</summary>
     public IEnumerable<ReferenceLabel> Readings() => Alternatives.IsDefault ? [ Label ] : Alternatives.Prepend( Label );
 
     public bool Equals( ReferenceCoordinate? other ) => other is not null && Id == other.Id && Scheme == other.Scheme && Label == other.Label &&
-        Anchor == other.Anchor && End == other.End && ContentEquality.Same( Alternatives, other.Alternatives ) && Provenance == other.Provenance;
+        Anchor == other.Anchor && End == other.End && ContentEquality.Same( Alternatives, other.Alternatives ) && Provenance == other.Provenance &&
+        Side == other.Side;
 
-    public override int GetHashCode() => HashCode.Combine( Id, Scheme, Label, Anchor, End, ContentEquality.Hash( Alternatives ), Provenance );
+    public override int GetHashCode() => HashCode.Combine( Id, Scheme, Label, Anchor, End, ContentEquality.Hash( Alternatives ), Provenance, Side );
 
-    internal long HistoryBytes => Unsafe.SizeOf<Guid>() + CitationLibrary.TextBytes( Scheme ) + Label.HistoryBytes + AnchorBytes( Anchor ) + AnchorBytes( End ) +
+    internal long HistoryBytes => Unsafe.SizeOf<Guid>() + sizeof( int ) + CitationLibrary.TextBytes( Scheme ) + Label.HistoryBytes + AnchorBytes( Anchor ) + AnchorBytes( End ) +
         ( Alternatives.IsDefault ? 0 : Alternatives.Sum( label => label.HistoryBytes ) ) + ( Provenance?.HistoryBytes ?? 0 );
 
     private static long AnchorBytes( CitationAnchor? anchor ) => anchor is null ? 0 : sizeof( int ) + CitationLibrary.TextBytes( anchor.Path, anchor.ElementId, anchor.Text );
@@ -59,7 +63,7 @@ public sealed record ReferenceCoordinateState( ReferenceCoordinate Coordinate, R
 
     public bool Uncertain => !Coordinate.Alternatives.IsDefaultOrEmpty;
 
-    internal static ReferenceCoordinateState Place( Book revision, ReferenceCoordinate coordinate, bool duplicate )
+    internal static ReferenceCoordinateState Place( Book text, ReferenceCoordinate coordinate, bool duplicate )
     {
         if ( coordinate.Anchor is not { } anchor )
             return new( coordinate, ReferenceCoordinateStatus.Unplaced )
@@ -67,8 +71,8 @@ public sealed record ReferenceCoordinateState( ReferenceCoordinate Coordinate, R
                 Duplicate = duplicate
             };
 
-        var start = CitationAnchors.Resolve( revision, anchor );
-        var end = coordinate.End is { } last ? CitationAnchors.Resolve( revision, last ) : null;
+        var start = CitationAnchors.Resolve( text, anchor );
+        var end = coordinate.End is { } last ? CitationAnchors.Resolve( text, last ) : null;
         var unresolved = start.Status != CitationAnchorStatus.Resolved ? start.Status : end?.Status ?? CitationAnchorStatus.Resolved;
         var status = unresolved switch
         {

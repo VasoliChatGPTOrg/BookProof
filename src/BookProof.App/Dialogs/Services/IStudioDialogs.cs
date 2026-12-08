@@ -186,6 +186,9 @@ internal interface IStudioDialogs
 
     Task<Coordinates.ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, Coordinates.ReferenceLocatorWorkbench workbench );
 
+    /// <summary>Compares editions by canonical references and correspondences (#609); the matches to show, or null.</summary>
+    Task<Coordinates.EditionComparisonChoice?> EditionComparisonAsync( Window owner, Coordinates.EditionComparisonWorkbench workbench );
+
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
 

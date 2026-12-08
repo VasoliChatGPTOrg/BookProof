@@ -2625,4 +2625,13 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="ReferenceQuotationDraftPending" xml:space="preserve">
     <value>The selected document has a pending draft. Apply or discard it before quoting, so the locator describes the text that is cited.</value>
   </data>
+  <data name="ReferenceCorrespondenceSameScheme" xml:space="preserve">
+    <value>A correspondence links locators of two different schemes. Labels of one scheme already name the same passage when they are equal.</value>
+  </data>
+  <data name="ReferenceCorrespondenceOtherWork" xml:space="preserve">
+    <value>A correspondence links editions of one work. Choose a locator of a scheme of the same work.</value>
+  </data>
+  <data name="ReferenceCorrespondenceExists" xml:space="preserve">
+    <value>This correspondence is already recorded.</value>
+  </data>
 </root>

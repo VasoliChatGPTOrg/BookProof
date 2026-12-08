@@ -314,6 +314,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench ) =>
         ReferenceLocators?.Invoke( workbench ) ?? _native.ReferenceLocatorsAsync( owner, workbench );
 
+    internal Func<EditionComparisonWorkbench, Task<EditionComparisonChoice?>>? EditionComparison { get; set; }
+
+    public Task<EditionComparisonChoice?> EditionComparisonAsync( Window owner, EditionComparisonWorkbench workbench ) =>
+        EditionComparison?.Invoke( workbench ) ?? _native.EditionComparisonAsync( owner, workbench );
+
     internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => PublicationReadiness?.Invoke( readiness ) ?? _native.PublicationReadinessAsync( owner, readiness );

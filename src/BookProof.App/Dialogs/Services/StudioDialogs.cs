@@ -226,6 +226,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<Guid?> SourceCoordinatesAsync( Window owner, Coordinates.SourceCoordinateWorkbench workbench ) => new Coordinates.SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );
 
+    public Task<Coordinates.EditionComparisonChoice?> EditionComparisonAsync( Window owner, Coordinates.EditionComparisonWorkbench workbench ) =>
+        new Coordinates.EditionComparisonDialog( workbench ).ShowDialog<Coordinates.EditionComparisonChoice?>( owner );
+
     public Task<Coordinates.ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, Coordinates.ReferenceLocatorWorkbench workbench ) =>
         new Coordinates.ReferenceLocatorDialog( workbench ).ShowDialog<Coordinates.ReferenceLocatorChoice?>( owner );
 

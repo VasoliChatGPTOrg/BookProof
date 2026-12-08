@@ -11983,4 +11983,127 @@ Predlog: {4}</value>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Kanonske reference ovde (nezavisno od izvornih i štampanih stranica): {0}</value>
   </data>
+  <data name="EditionComparisonTitle" xml:space="preserve">
+    <value>Poređenje izdanja</value>
+  </data>
+  <data name="EditionComparisonHelp" xml:space="preserve">
+    <value>Uporedite kanonsku referencu, kao što je 1094a1 ili A19, u reviziji, originalu i skenu. Jednake oznake iste šeme se poklapaju neposredno; druga šema se dostiže samo preko korespondencija koje ste potvrdili, nikada po sličnom tekstu. Nedostajuća, ponovljena, nesigurna, višestruka i protivrečna poklapanja se navode, a ne pogađaju. Prikaz poklapanja pomera samo okno njegovog izvora.</value>
+  </data>
+  <data name="EditionComparisonSources" xml:space="preserve">
+    <value>Izvori za poređenje</value>
+  </data>
+  <data name="EditionComparisonScan" xml:space="preserve">
+    <value>Sken</value>
+  </data>
+  <data name="EditionComparisonCompare" xml:space="preserve">
+    <value>Uporedi</value>
+  </data>
+  <data name="EditionComparisonNoSources" xml:space="preserve">
+    <value>Izaberite bar jedan izvor za poređenje.</value>
+  </data>
+  <data name="EditionComparisonSummary" xml:space="preserve">
+    <value>{0} tačnih, {1} dvosmislenih, {2} nepotpunih, {3} nepostavljenih, {4} nedostajućih, {5} protivrečnih.</value>
+  </data>
+  <data name="EditionComparisonOneToMany" xml:space="preserve">
+    <value>Jedan lokator odgovara većem broju u: {0}; izaberite mesto.</value>
+  </data>
+  <data name="EditionComparisonUnreadable" xml:space="preserve">
+    <value>„{0}” nije lokator izabrane šeme.</value>
+  </data>
+  <data name="EditionComparisonConfirmedStatus" xml:space="preserve">
+    <value>Zabeleženo: {0} odgovara {1}. Opoziv ga uklanja.</value>
+  </data>
+  <data name="EditionComparisonRemovedStatus" xml:space="preserve">
+    <value>Uklonjena je korespondencija {0} = {1}. Opoziv je vraća.</value>
+  </data>
+  <data name="EditionComparisonLocator" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="EditionComparisonSameLabel" xml:space="preserve">
+    <value>ista oznaka</value>
+  </data>
+  <data name="EditionComparisonByCorrespondence" xml:space="preserve">
+    <value>potvrđena korespondencija: {0}</value>
+  </data>
+  <data name="EditionComparisonNoBasis" xml:space="preserve">
+    <value>osnov nije naveden</value>
+  </data>
+  <data name="EditionComparisonPartial" xml:space="preserve">
+    <value>(obuhvata više ili manje od upoređenog lokatora)</value>
+  </data>
+  <data name="EditionComparisonAt" xml:space="preserve">
+    <value>kod „{0}” u {1}</value>
+  </data>
+  <data name="EditionComparisonPages" xml:space="preserve">
+    <value>na stranama skena {0}–{1}</value>
+  </data>
+  <data name="EditionComparisonPage" xml:space="preserve">
+    <value>na strani skena {0}</value>
+  </data>
+  <data name="EditionComparisonExact" xml:space="preserve">
+    <value>tačno {0}</value>
+  </data>
+  <data name="EditionComparisonConflicting" xml:space="preserve">
+    <value>u sukobu sa upoređenim lokatorom, nađeno {0}</value>
+  </data>
+  <data name="EditionComparisonAmbiguous" xml:space="preserve">
+    <value>dvosmisleno: {0} mesta, nijedno nije izabrano</value>
+  </data>
+  <data name="EditionComparisonIncomplete" xml:space="preserve">
+    <value>nepotpuno: granica opsega nije postavljena</value>
+  </data>
+  <data name="EditionComparisonUnresolved" xml:space="preserve">
+    <value>poznato, ali nije postavljeno u ovom izvoru</value>
+  </data>
+  <data name="EditionComparisonMissing" xml:space="preserve">
+    <value>nema poklapanja u ovom izvoru</value>
+  </data>
+  <data name="EditionComparisonRow" xml:space="preserve">
+    <value>{0} · {1} · {2}: {3}</value>
+  </data>
+  <data name="EditionComparisonCorrespondence" xml:space="preserve">
+    <value>Korespondencija</value>
+  </data>
+  <data name="EditionComparisonConfirmHelp" xml:space="preserve">
+    <value>Potvrdite da upoređeni lokator izabranog reda označava isti odlomak kao lokator druge šeme istog dela, uz osnov koji ste proverili.</value>
+  </data>
+  <data name="EditionComparisonTargetScheme" xml:space="preserve">
+    <value>Odgovarajuća šema</value>
+  </data>
+  <data name="EditionComparisonTarget" xml:space="preserve">
+    <value>Odgovarajući lokator</value>
+  </data>
+  <data name="EditionComparisonBasis" xml:space="preserve">
+    <value>Osnov (konkordancija, izdanje, strana)</value>
+  </data>
+  <data name="EditionComparisonConfirm" xml:space="preserve">
+    <value>Potvrdi korespondenciju</value>
+  </data>
+  <data name="EditionComparisonRemove" xml:space="preserve">
+    <value>Ukloni korespondenciju</value>
+  </data>
+  <data name="EditionComparisonShow" xml:space="preserve">
+    <value>Prikaži u njegovom oknu</value>
+  </data>
+  <data name="EditionComparisonShowAll" xml:space="preserve">
+    <value>Prikaži u svakom izvoru</value>
+  </data>
+  <data name="EditionComparisonChooseRow" xml:space="preserve">
+    <value>Prvo izaberite red poređenja.</value>
+  </data>
+  <data name="EditionComparisonContextChanged" xml:space="preserve">
+    <value>Projekat se promenio dok je poređenje izdanja bilo otvoreno. Otvorite ga ponovo.</value>
+  </data>
+  <data name="EditionComparisonSourceChanged" xml:space="preserve">
+    <value>{0} se promenio od poređenja i ostavljen je kakav jeste.</value>
+  </data>
+  <data name="EditionComparisonSourceHidden" xml:space="preserve">
+    <value>{0} nije prikazan; prikažite njegovo okno da biste videli poklapanje.</value>
+  </data>
+  <data name="EditionComparisonSourceDraft" xml:space="preserve">
+    <value>{0} tamo ima nacrt na čekanju; prvo ga primenite ili odbacite.</value>
+  </data>
+  <data name="EditionComparisonShown" xml:space="preserve">
+    <value>Prikazuje se {0} u: {1}.</value>
+  </data>
 </root>

@@ -262,6 +262,9 @@ internal sealed partial class CoreSuite
     // Issue #607: "persistence", with the AGENTS.md rule that a format change raises the version and reads the previous one. Protects that
     // provenance is written in version 2 and reopens unchanged byte for byte, that a version 1 entry of #606 opens as version 2 with its
     // coordinates and no provenance, that a version 1 entry cannot smuggle provenance, and that malformed provenance is refused.
+    // #609 raised the format to version 3 (sides and correspondences): the entry is now checked in the current version, the version 1
+    // fixtures are rewritten without the version 3 members (EarlierReferenceEntry), and the newer refused version is the one after the
+    // current one. What each check protects is unchanged.
     private static async Task ReferenceProvenancePersistence()
     {
         var project = new ReviewProject
@@ -272,36 +275,32 @@ internal sealed partial class CoreSuite
         var scan = ScanIdentity( CaptureScanBytes );
         var definitions = ReferenceSystems();
         var library = ReferenceCapture.Import( CaptureDefinitions(), project.After!, ScanMarkerReader.Read( KantScan, KantA ).Markers, scan, "kant-kdrv-meiner" ).Library;
-        session.ChangeReferences( project.References, library );
-        var directory = Path.Combine( Path.GetTempPath(), "bookproof-provenance-" + Guid.NewGuid().ToString( "N" ) );
-        Directory.CreateDirectory( directory );
+        var directory = Directory.CreateTempSubdirectory( "bookproof-provenance-" ).FullName;
         try
         {
-            var ( first, saved ) = await SavedAndReopened( project, directory, "first", library );
-            var second = Path.Combine( directory, "second" + ReviewProject.FileExtension );
-            await saved.SaveAsync( second );
-            var json = await ReadReferenceEntry( first );
-            Check( json == await ReadReferenceEntry( second ) && json.Contains( "\"schemaVersion\": 2", StringComparison.Ordinal ) &&
-                json.Contains( "\"certainty\": \"Observed\"", StringComparison.Ordinal ) && json.Contains( "\"evidence\": \"A 34l\"", StringComparison.Ordinal ),
-                "Provenance was not written in version 2 with deterministic bytes" );
+            var json = await DeterministicReferenceEntry( session, directory, library );
+            Check( json.Contains( "\"certainty\": \"Observed\"", StringComparison.Ordinal ) && json.Contains( "\"evidence\": \"A 34l\"", StringComparison.Ordinal ),
+                "Provenance was not written" );
 
             // A #606 project: the same entry without provenance, stating version 1.
             var legacy = Path.Combine( directory, "legacy" + ReviewProject.FileExtension );
             session.ChangeReferences( project.References, definitions );
             await project.SaveAsync( legacy );
-            var version1 = ( await ReadReferenceEntry( legacy ) ).Replace( "\"schemaVersion\": 2", "\"schemaVersion\": 1", StringComparison.Ordinal );
+            var version1 = EarlierReferenceEntry( await ReadReferenceEntry( legacy ), ReferenceSystemLibrary.FirstVersion );
             await WriteReferenceEntry( legacy, version1 );
             var migrated = await ReviewProject.LoadAsync( legacy );
             Check( migrated.References == definitions && migrated.References.SchemaVersion == ReferenceSystemLibrary.CurrentVersion &&
                 migrated.References.Coordinates.All( coordinate => coordinate.Provenance is null ), "A version 1 entry did not migrate unchanged" );
             var resaved = Path.Combine( directory, "resaved" + ReviewProject.FileExtension );
             await migrated.SaveAsync( resaved );
-            Check( ( await ReadReferenceEntry( resaved ) ).Contains( "\"schemaVersion\": 2", StringComparison.Ordinal ), "A migrated entry was not written as version 2" );
+            Check( ( await ReadReferenceEntry( resaved ) ).Contains( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", StringComparison.Ordinal ),
+                "A migrated entry was not written in the current version" );
 
             ( string Json, string Expected )[] refused =
             [
-                ( json.Replace( "\"schemaVersion\": 2", "\"schemaVersion\": 1", StringComparison.Ordinal ), ErrorText.InvalidReferenceSystems ),
-                ( json.Replace( "\"schemaVersion\": 2", "\"schemaVersion\": 3", StringComparison.Ordinal ), ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, 3, 2 ) ),
+                ( EarlierReferenceEntry( json, ReferenceSystemLibrary.FirstVersion ), ErrorText.InvalidReferenceSystems ),
+                ( json.Replace( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion + 1}", StringComparison.Ordinal ),
+                    ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, ReferenceSystemLibrary.CurrentVersion + 1, ReferenceSystemLibrary.CurrentVersion ) ),
                 ( json.Replace( "\"certainty\": \"Observed\"", "\"certainty\": \"Guessed\"", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) )
             ];
             await RefusedReferenceEntries( legacy, json, refused );

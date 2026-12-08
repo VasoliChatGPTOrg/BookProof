@@ -55,7 +55,8 @@ public static class ReferenceCapture
                 throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
             }
 
-            var recorded = coordinates.FirstOrDefault( coordinate => coordinate.Scheme == marker.Scheme && Records( coordinate.Provenance, marker, scan ) );
+            var recorded = coordinates.FirstOrDefault( coordinate => coordinate.Side == BookSide.Revision && coordinate.Scheme == marker.Scheme &&
+                Records( coordinate.Provenance, marker, scan ) );
             if ( recorded is not null )
             {
                 results.Add( new( marker, ScanMarkerOutcome.AlreadyCaptured, recorded.Anchor is null ? ScanMarkerPlacementStatus.NotFound : ScanMarkerPlacementStatus.Placed, recorded.Id ) );
@@ -64,7 +65,7 @@ public static class ReferenceCapture
 
             var placement = ScanMarkerPlacements.Place( revision, marker.Context, ct );
             var there = placement.Anchor is { } anchor
-                ? coordinates.FirstOrDefault( coordinate => coordinate.Scheme == marker.Scheme && SamePlace( coordinate.Anchor, anchor ) )
+                ? coordinates.FirstOrDefault( coordinate => coordinate.Side == BookSide.Revision && coordinate.Scheme == marker.Scheme && SamePlace( coordinate.Anchor, anchor ) )
                 : null;
             if ( there is not null )
             {
@@ -122,10 +123,11 @@ public static class ReferenceCapture
 
     /// <summary>
     /// Assigns a label by hand, as a verified coordinate without read evidence: at <paramref name="anchor"/> when given, otherwise as a
-    /// label known on scan page <paramref name="pdfPage"/> whose place in the revision is not known yet.
+    /// label known on scan page <paramref name="pdfPage"/> whose place in the revision is not known yet. <paramref name="side"/> (#609)
+    /// is the text the anchor belongs to; the read-only original takes labels without a byte changing.
     /// </summary>
     public static ( ReferenceSystemLibrary Library, Guid Coordinate ) Assign( ReferenceSystemLibrary library, string scheme, ReferenceLabel label, CitationAnchor? anchor,
-        string? scan, int? pdfPage, string? source )
+        string? scan, int? pdfPage, string? source, BookSide side = BookSide.Revision )
     {
         if ( library.FindScheme( scheme ) is not { } definition )
         {
@@ -138,6 +140,7 @@ public static class ReferenceCapture
 
         ReferenceCoordinate assigned = new( Guid.NewGuid(), scheme, label, anchor )
         {
+            Side = side,
             Provenance = new( ReferenceCertainty.Verified )
             {
                 Source = source,

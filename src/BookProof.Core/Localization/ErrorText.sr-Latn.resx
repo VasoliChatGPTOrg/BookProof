@@ -2625,4 +2625,13 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="ReferenceQuotationDraftPending" xml:space="preserve">
     <value>Izabrani dokument ima nacrt na čekanju. Primenite ga ili odbacite pre citiranja, da bi lokator opisivao citirani tekst.</value>
   </data>
+  <data name="ReferenceCorrespondenceSameScheme" xml:space="preserve">
+    <value>Korespondencija povezuje lokatore dve različite šeme. Oznake iste šeme već označavaju isti odlomak kada su jednake.</value>
+  </data>
+  <data name="ReferenceCorrespondenceOtherWork" xml:space="preserve">
+    <value>Korespondencija povezuje izdanja istog dela. Izaberite lokator šeme istog dela.</value>
+  </data>
+  <data name="ReferenceCorrespondenceExists" xml:space="preserve">
+    <value>Ova korespondencija je već zabeležena.</value>
+  </data>
 </root>

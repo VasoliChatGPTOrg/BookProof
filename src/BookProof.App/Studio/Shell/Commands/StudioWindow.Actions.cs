@@ -376,6 +376,7 @@ public sealed partial class StudioWindow
         RegisterReferenceUsageCommand();
         RegisterSourceCoordinatesCommand();
         RegisterReferenceLocatorsCommand();
+        RegisterEditionComparisonCommand();
         _commandRouter.Register( "unlink-citations", UnlinkCitationsAsync, UnlinkCitationsUnavailable );
         _commandRouter.Register( "edit-citation", EditCitationAsync, EditCitationUnavailable );
         _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, ZoteroLibraryUnavailable );

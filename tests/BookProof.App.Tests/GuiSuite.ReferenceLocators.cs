@@ -48,16 +48,23 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The workbench the command offers, captured from a dialog answer.</summary>
-    private static ReferenceLocatorWorkbench OfferedLocators( StudioWindow studio, Func<ReferenceLocatorWorkbench, ReferenceLocatorChoice?>? answer = null )
+    private static ReferenceLocatorWorkbench OfferedLocators( StudioWindow studio, Func<ReferenceLocatorWorkbench, ReferenceLocatorChoice?>? answer = null ) =>
+        OfferedWorkbench( studio, "reference-locators", ( dialogs, script ) => dialogs.ReferenceLocators = script, answer );
+
+    // Shared by the #608 locator and #609 edition comparison checks, required by the duplicate-code gate (scripts/check_clones.py) once
+    // #609 repeated the #608 steps: the workbench a dialog command offers, captured from the scripted answer, which then answers for it.
+    private static TWorkbench OfferedWorkbench<TWorkbench, TChoice>( StudioWindow studio, string command, Action<ScriptedDialogs, Func<TWorkbench, Task<TChoice?>>> install,
+        Func<TWorkbench, TChoice?>? answer ) where TWorkbench : class where TChoice : class
     {
-        ReferenceLocatorWorkbench? offered = null;
-        studio.DialogAnswers.ReferenceLocators = workbench =>
+        TWorkbench? offered = null;
+        install( studio.DialogAnswers,
+            workbench =>
         {
             offered = workbench;
             return Task.FromResult( answer?.Invoke( workbench ) );
-        };
-        Execute( studio, "reference-locators" );
-        return offered ?? throw new InvalidOperationException( "The reference locators command offered no workbench" );
+        } );
+        Execute( studio, command );
+        return offered ?? throw new InvalidOperationException( $"The {command} command offered no workbench" );
     }
 
     // Issue #608 ("Find exact/range locators (including A51/B75), display optional inline/status reference markers, copy a selected
@@ -174,11 +181,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var dialog = new ReferenceLocatorDialog( workbench );
-            dialog.Show( studio );
-            Find<TextBox>( dialog, "ReferenceLocatorText" ).Text = "A19–341";
-            Find<Button>( dialog, "ReferenceLocatorFind" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( () => dialog.Searching );
-            return dialog;
+            return ShowSearched( studio, dialog, "ReferenceLocatorText", "A19–341", "ReferenceLocatorFind", () => dialog.Searching );
         } );
 
         studio.CloseTestSession();

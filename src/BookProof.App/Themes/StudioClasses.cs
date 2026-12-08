@@ -294,6 +294,8 @@ internal static class StudioClasses
     internal const string SourceAdded = "studio-source-added";
     internal const string ReferenceLocators = "studio-reference-locators";
     internal const string ReferenceLocatorsDialog = "studio-reference-locators-dialog";
+    internal const string EditionComparison = "studio-edition-comparison";
+    internal const string EditionComparisonDialog = "studio-edition-comparison-dialog";
     internal const string SourceBadge = "studio-source-badge";
     internal const string SourceBook = "studio-source-book";
     internal const string SourceCleanupColumns = "studio-source-cleanup-columns";

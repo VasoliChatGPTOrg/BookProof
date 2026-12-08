@@ -1,0 +1,156 @@
+namespace Vipl.BookProof.App.Dialogs.Coordinates;
+
+/// <summary>
+/// Compares a canonical reference across the revision, the read-only original and the scan (#609). The reader chooses a scheme or all
+/// schemes, the sources to compare (two or three, or one to check its correspondences) and the locator; each equivalent locator is
+/// listed per source with its exact, ambiguous, incomplete, unplaced, missing or conflicting match and, for a confirmed correspondence,
+/// its basis. The reader confirms a correspondence with a locator of another scheme and its basis, or removes the selected one, each one
+/// Undo step. The dialog closes with the matches to show, each in its own pane, or with nothing.
+/// </summary>
+internal sealed class EditionComparisonDialog : ReferenceSchemeDialog
+{
+    private readonly EditionComparisonWorkbench _workbench;
+    private readonly ComboBox _schemes, _targetSchemes;
+    private readonly TextBox _locator, _target, _basis;
+    private readonly ListBox _results;
+    private readonly TextBlock _summary, _status;
+    private readonly Dictionary<ReferenceWitnessKind, CheckBox> _sources = [];
+    private readonly Button _show, _showAll, _confirm, _remove;
+
+    internal EditionComparisonDialog( EditionComparisonWorkbench workbench )
+    {
+        _workbench = workbench;
+        Title = UiText.EditionComparisonTitle;
+        Classes.Add( StudioClasses.EditionComparisonDialog );
+        _schemes = SchemeField( "EditionComparisonScheme", workbench.Schemes, true, UiText.ReferenceLocatorScheme );
+        _locator = TextField( "EditionComparisonLocator", "", UiText.ReferenceLocatorText );
+        var sources = new WrapPanel();
+        foreach ( var kind in workbench.Available )
+        {
+            var name = EditionComparisonWorkbench.SourceName( kind );
+            var source = Register( "EditionComparisonSource" + kind, new CheckBox
+            {
+                Content = name,
+                IsChecked = true
+            }, name );
+            source.IsCheckedChanged += ( _, _ ) => Recompare();
+            _sources[ kind ] = source;
+            sources.Children.Add( source );
+        }
+
+        _results = WrappedList( "EditionComparisonResults", UiText.ReferenceLocatorResults );
+        _summary = Register( "EditionComparisonSummary", WrappedText( "" ) );
+        _status = Register( "EditionComparisonStatus", WrappedText( "" ) );
+        var compare = ActionButton( "EditionComparisonCompare", UiText.EditionComparisonCompare, Start );
+        compare.IsDefault = true;
+        _targetSchemes = SchemeField( "EditionComparisonTargetScheme", workbench.Schemes, false, UiText.EditionComparisonTargetScheme );
+        _target = TextField( "EditionComparisonTarget", "", UiText.EditionComparisonTarget );
+        _basis = TextField( "EditionComparisonBasis", "", UiText.EditionComparisonBasis );
+        _confirm = ActionButton( "EditionComparisonConfirm", UiText.EditionComparisonConfirm, () => Change( row => _workbench.Confirm( row.Comparison.Query, TargetScheme, _target.Text ?? "", _basis.Text ?? "" ) ) );
+        _remove = ActionButton( "EditionComparisonRemove",
+            UiText.EditionComparisonRemove,
+            () => Change( row => row.Equivalent.Correspondence is { } correspondence ? _workbench.Remove( correspondence ) : "" ) );
+        _show = ActionButton( "EditionComparisonShow",
+            UiText.EditionComparisonShow,
+            () => Close( Chosen is { Match.Navigable: true } row
+                ? new EditionComparisonChoice( [ row.Match ], EditionComparisonWorkbench.Format( _workbench.Library, row.Equivalent.Locator ) )
+                : null ) );
+        _showAll = ActionButton( "EditionComparisonShowAll", UiText.EditionComparisonShowAll, () => Close( Compared is { } comparison ? EditionComparisonWorkbench.Targets( comparison, _workbench.Library ) : null ) );
+        var close = ActionButton( "EditionComparisonClose", UiText.CloseDialog, () => Close( null ) );
+        close.IsCancel = true;
+
+        var correspondence = FormFields( WrappedText( UiText.EditionComparisonConfirmHelp ),
+            Pair( UiText.EditionComparisonTargetScheme, _targetSchemes, UiText.EditionComparisonTarget, _target ),
+            new TextBlock
+            {
+                Text = UiText.EditionComparisonBasis
+            },
+            _basis,
+            Row( _confirm, _remove ),
+            _show );
+        var body = HeadedPanes( "EditionComparison.Columns", StudioClasses.EditionComparison, ( UiText.ReferenceLocatorResults, _results ),
+            ( UiText.EditionComparisonCorrespondence, correspondence ) );
+        Content = ChoiceForm(
+            [
+                DialogTitle( UiText.EditionComparisonTitle ),
+                WrappedText( UiText.EditionComparisonHelp ),
+                Pair( UiText.ReferenceLocatorScheme, _schemes, UiText.ReferenceLocatorText, _locator ),
+                new TextBlock
+                {
+                    Text = UiText.EditionComparisonSources
+                },
+                sources,
+                compare,
+                _summary,
+                _status
+            ],
+            body,
+            _showAll,
+            close );
+        _results.SelectionChanged += ( _, _ ) => UpdateActions();
+        UpdateActions();
+    }
+
+    /// <summary>The comparison the Compare button, a source choice or a correspondence change started last, which checks and captures wait for.</summary>
+    internal Task Comparing { get; private set; } = Task.CompletedTask;
+
+    private string? Scheme => ChosenScheme( _schemes );
+
+    private string? TargetScheme => ChosenScheme( _targetSchemes );
+
+    private EditionComparisonRow? Chosen => _results.SelectedItem as EditionComparisonRow;
+
+    /// <summary>The comparison of the chosen row, or of the first row when none is chosen.</summary>
+    private ReferenceComparison? Compared => ( Chosen ?? _results.Items.OfType<EditionComparisonRow>().FirstOrDefault() )?.Comparison;
+
+    private void Start() => Events.Start( () => Comparing = CompareAsync() );
+
+    /// <summary>Compares again after the sources changed, once a locator has been written.</summary>
+    private void Recompare()
+    {
+        if ( !string.IsNullOrWhiteSpace( _locator.Text ) )
+        {
+            Start();
+        }
+    }
+
+    private async Task CompareAsync()
+    {
+        var chosen = _sources
+            .Where( entry => entry.Value.IsChecked == true )
+            .Select( entry => entry.Key )
+            .ToArray();
+        var ( rows, summary ) = await _workbench.CompareAsync( _locator.Text ?? "", Scheme, chosen );
+        _results.ItemsSource = rows;
+        _results.SelectedItem = rows.FirstOrDefault( row => row.Match.Navigable );
+        Report( _summary, summary );
+        UpdateActions();
+    }
+
+    /// <summary>Applies a correspondence change for the chosen row and compares again, so the list shows at once what it changed.</summary>
+    private void Change( Func<EditionComparisonRow, string> change )
+    {
+        if ( Chosen is not { } row )
+        {
+            Report( _status, UiText.EditionComparisonChooseRow );
+            return;
+        }
+
+        Report( _status, change( row ) );
+        Start();
+    }
+
+    private void UpdateActions()
+    {
+        _show.IsEnabled = Chosen?.Match.Navigable == true;
+        _showAll.IsEnabled = Compared is { } comparison && comparison.Witnesses.Any( witness => comparison.Target( witness ) is not null );
+        _confirm.IsEnabled = Chosen is not null;
+        _remove.IsEnabled = Chosen?.Equivalent.Correspondence is not null;
+    }
+
+    private static void Report( TextBlock target, string text )
+    {
+        target.Text = text;
+        Describe( target, text );
+    }
+}

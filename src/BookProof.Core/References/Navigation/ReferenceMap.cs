@@ -30,18 +30,23 @@ public sealed record ReferenceExtent( ReferenceCoordinateState State, ReferenceP
 /// The placed coordinates of one scheme in reading order with their extents (#608). It is built from the committed revision and the
 /// reference systems only, so canonical locators stay the same under reflow, font and zoom changes, the reading position and any print
 /// profile; generated print page numbers and the book's own source page markers are separate systems. Coordinates that do not resolve
-/// are kept with their state and never placed by guess.
+/// are kept with their state and never placed by guess. A map of the read-only original (#609) places that side's coordinates in the
+/// original in the same way.
 /// </summary>
 public sealed class ReferenceMap
 {
-    private ReferenceMap( ReferenceScheme scheme, ImmutableArray<ReferenceExtent> extents, ImmutableArray<ReferenceCoordinateState> unresolved )
+    private ReferenceMap( ReferenceScheme scheme, BookSide side, ImmutableArray<ReferenceExtent> extents, ImmutableArray<ReferenceCoordinateState> unresolved )
     {
         Scheme = scheme;
+        Side = side;
         Extents = extents;
         Unresolved = unresolved;
     }
 
     public ReferenceScheme Scheme { get; }
+
+    /// <summary>The text whose coordinates the map places.</summary>
+    public BookSide Side { get; }
 
     /// <summary>The placed coordinates ordered by their start, ties in library order.</summary>
     public ImmutableArray<ReferenceExtent> Extents { get; }
@@ -49,19 +54,23 @@ public sealed class ReferenceMap
     /// <summary>The scheme's coordinates that are unplaced, missing, changed or ambiguous in the revision.</summary>
     public ImmutableArray<ReferenceCoordinateState> Unresolved { get; }
 
-    /// <summary>Places every coordinate of the scheme in the committed revision; reads each document's source once.</summary>
-    public static ReferenceMap Build( Book revision, ReferenceSystemLibrary library, string scheme, CancellationToken ct = default )
+    /// <summary>Places every revision coordinate of the scheme in the committed revision; reads each document's source once.</summary>
+    public static ReferenceMap Build( Book revision, ReferenceSystemLibrary library, string scheme, CancellationToken ct = default ) =>
+        Build( revision, BookSide.Revision, library, scheme, ct );
+
+    /// <summary>Places every coordinate of the scheme on <paramref name="side"/> in that side's committed book; reads each document once.</summary>
+    public static ReferenceMap Build( Book book, BookSide side, ReferenceSystemLibrary library, string scheme, CancellationToken ct = default )
     {
-        ArgumentNullException.ThrowIfNull( revision );
+        ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( library );
         var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
-        var documents = revision.Documents
+        var documents = book.Documents
             .Select( ( document, index ) => ( document.Path, index ) )
             .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );
         Dictionary<string, SourceElement[]> elements = new( StringComparer.Ordinal );
         List<( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker )> placed = [];
         List<ReferenceCoordinateState> unresolved = [];
-        foreach ( var state in library.Resolve( revision ).Where( state => state.Coordinate.Scheme == definition.Id ) )
+        foreach ( var state in library.Resolve( book, side ).Where( state => state.Coordinate.Scheme == definition.Id ) )
         {
             ct.ThrowIfCancellationRequested();
             if ( state.Status != ReferenceCoordinateStatus.Resolved || Place( state.Start!, state.Coordinate.Anchor! ) is not { } start )
@@ -83,8 +92,8 @@ public sealed class ReferenceMap
             .ThenBy( item => item.Index )
             .Select( item => item.Entry )
             .ToArray();
-        var bookEnd = revision.Documents.Count == 0 ? new ReferencePlace( 0, "", 0 )
-            : new ReferencePlace( revision.Documents.Count - 1, revision.Documents[ ^ 1 ].Path, revision.GetDocumentSource( revision.Documents[ ^ 1 ].Path ).Length );
+        var bookEnd = book.Documents.Count == 0 ? new ReferencePlace( 0, "", 0 )
+            : new ReferencePlace( book.Documents.Count - 1, book.Documents[ ^ 1 ].Path, book.GetDocumentSource( book.Documents[ ^ 1 ].Path ).Length );
         var extents = ordered.Select( entry => new ReferenceExtent( entry.State,
             entry.Start,
             entry.End ?? ordered.FirstOrDefault( next => entry.Start.Before( next.Start ) ).Start ?? bookEnd,
@@ -92,16 +101,16 @@ public sealed class ReferenceMap
         {
             MarkerOffset = entry.Marker
         } );
-        return new( definition, [ .. extents ], [ .. unresolved ] );
+        return new( definition, side, [ .. extents ], [ .. unresolved ] );
 
-        AnchorSourcePlace? Place( CitationAnchorResolution resolution, CitationAnchor anchor ) => CitationAnchors.SourcePlace( revision,
+        AnchorSourcePlace? Place( CitationAnchorResolution resolution, CitationAnchor anchor ) => CitationAnchors.SourcePlace( book,
             resolution,
             anchor,
             path =>
         {
             if ( !elements.TryGetValue( path, out var read ) )
             {
-                read = [ .. SourceXml.Read( revision.GetDocumentSource( path ), ct ) ];
+                read = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ) ];
                 elements[ path ] = read;
             }
 
@@ -136,7 +145,10 @@ public sealed class ReferenceMap
     {
         ArgumentNullException.ThrowIfNull( library );
         ArgumentNullException.ThrowIfNull( locator );
-        var matches = library.Find( locator ).Select( coordinate => coordinate.Id ).ToHashSet();
+        var matches = library.Find( locator )
+            .Where( coordinate => coordinate.Side == Side )
+            .Select( coordinate => coordinate.Id )
+            .ToHashSet();
         var places = Extents.Where( extent => matches.Contains( extent.Coordinate.Id ) ).ToImmutableArray();
         var unresolved = Unresolved.Where( state => matches.Contains( state.Coordinate.Id ) ).ToImmutableArray();
         var status = matches.Count == 0 ? ReferenceLookupStatus.Missing

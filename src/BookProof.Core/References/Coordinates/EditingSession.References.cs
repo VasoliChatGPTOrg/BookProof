@@ -4,8 +4,9 @@ public sealed partial class EditingSession
 {
     /// <summary>
     /// Commits a reference system edit (#606) against the snapshot from which the caller prepared it, as one Undo step that keeps
-    /// pending drafts. A stale snapshot is refused; a new or moved anchor must match committed revision XHTML exactly and cannot target a
-    /// document with a pending draft. An identical replacement records nothing.
+    /// pending drafts. A stale snapshot is refused; a new or moved anchor must match the committed XHTML of its side exactly (#609: the
+    /// revision, or the read-only original) and a revision anchor cannot target a document with a pending draft. An identical replacement
+    /// records nothing.
     /// </summary>
     public void ChangeReferences( ReferenceSystemLibrary expected, ReferenceSystemLibrary updated )
     {
@@ -21,11 +22,11 @@ public sealed partial class EditingSession
 
         var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var anchors = updated.ChangedAnchors( expected ).ToArray();
-        if ( anchors.Any( anchor => FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true ) )
+        if ( anchors.Any( entry => FindBuffer( entry.Side, entry.Anchor.Path )?.Modified == true ) )
         {
             throw new BookOperationRefusedException( ErrorText.ReferenceAnchorDraftPending );
         }
-        if ( !anchors.All( anchor => CitationAnchors.ResolvesAsSaved( revision, anchor ) ) )
+        if ( !anchors.All( entry => BookFor( entry.Side ) is { } text && CitationAnchors.ResolvesAsSaved( text, entry.Anchor ) ) )
         {
             throw new BookOperationRefusedException( ErrorText.ReferenceAnchorChanged );
         }
