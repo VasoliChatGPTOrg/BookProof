@@ -67,7 +67,8 @@ public sealed class WorkspaceDockingState
         ( "dictionaries", ToolDockRegion.Left ),
         ( "history", ToolDockRegion.Bottom ),
         ( "notes", ToolDockRegion.Right ),
-        ( "annotations", ToolDockRegion.Right ) ];
+        ( "annotations", ToolDockRegion.Right ),
+        ( "publication", ToolDockRegion.Right ) ];
 
     public static bool StartsHidden( string id ) => AdditionalPanes.Any( pane => pane.Id == id );
 

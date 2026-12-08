@@ -20,6 +20,7 @@ public sealed partial class StudioWindow
         "dictionaries" => "dictionary",
         "history" => "history",
         NotesPane => "footnote",
+        PublicationPane => "export-epub",
         _ => "panels"
     };
 

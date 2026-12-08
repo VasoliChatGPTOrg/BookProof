@@ -40,6 +40,11 @@ public sealed partial class StudioWindow
     {
         if ( !_actionsAttached )
             return;
+        if ( PanelVisible( PublicationPane ) )
+        {
+            ShowPublicationPanel();
+        }
+
         foreach ( var id in InlineCommandIds
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )

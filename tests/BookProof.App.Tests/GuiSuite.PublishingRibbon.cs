@@ -41,4 +41,44 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, revision ), "Placing the ribbon changed the book" );
         studio.CloseTestSession();
     } );
+
+    // Issue #600 (dashboard pane in the Publishing workspace, refreshed after commands, committed versus pending package metadata
+    // shown explicitly, cover preview; no second export engine), following #465's dashboard dialog: the Publication panel reads
+    // the same readiness of the committed revision, says how many drafts are pending, previews the committed cover, refreshes
+    // after commands and settles a check or exports through the existing commands only.
+    private void PublicationPanel() => Test( "The Publication panel shows the committed revision's readiness, cover and pending drafts, refreshes after commands and settles checks through the existing commands",
+        () =>
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "workspace-publishing", "panel-publication" );
+        Settle( studio );
+        var checks = Find<ListBox>( studio, "StudioPublicationChecks" );
+        var readiness = studio.ShownPublicationReadiness!;
+        Check( checks.IsEffectivelyVisible && checks.ItemCount == readiness.Checks.Length
+            && Find<TextBlock>( studio, "StudioPublicationTitle" ).Text == readiness.Checks.Single( check => check.Kind == PublicationCheckKind.Title ).Value,
+            "The Publication panel does not show the readiness of the committed revision" );
+        var committed = Find<TextBlock>( studio, "StudioPublicationState" ).Text;
+
+        // A pending draft is named as pending, not as published metadata, once a command has run.
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending publication draft -->" );
+        Execute( studio, "panel-publication", "panel-publication" );
+        Settle( studio );
+        Check( studio.ShownPublicationReadiness!.Checks.Single( check => check.Kind == PublicationCheckKind.Drafts ).Finding == PublicationFinding.PendingDrafts
+            && Find<TextBlock>( studio, "StudioPublicationState" ).Text != committed,
+            "The panel did not refresh to the pending draft: " + Find<TextBlock>( studio, "StudioPublicationState" ).Text );
+
+        // Settle runs the existing command that settles the chosen check: Apply for the pending draft.
+        checks.SelectedItem = checks.Items.OfType<ViewChoice<PublicationCheck>>().Single( row => row.Value.Kind == PublicationCheckKind.Drafts );
+        var settle = Find<Button>( studio, "StudioPublicationSettle" );
+        Check( settle.IsEnabled, "Settle is not offered for the pending draft" );
+        settle.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Settle( studio );
+        Check( !buffer.Modified && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "pending publication draft", StringComparison.Ordinal ),
+            "Settle did not apply the pending draft through Apply" );
+        SaveCapture( studio, "publication-panel.png" );
+        Check( !Preserved( studio.Session.Project.After!, revision ), "The applied draft did not reach the revision" );
+        studio.CloseTestSession();
+    } );
 }

@@ -78,6 +78,9 @@ public sealed partial class StudioWindow
             case NotesPane:
                 actions.Children.Add( NotesPanelContent() );
                 break;
+            case PublicationPane:
+                actions.Children.Add( PublicationPanelContent() );
+                break;
             case "history":
                 actions.Children.Add( HistoryPanelContent() );
                 break;

@@ -11143,4 +11143,10 @@ Suggestion: {4}</value>
   <data name="RibbonExportGroup" xml:space="preserve">
     <value>Export</value>
   </data>
+  <data name="PublicationPanel" xml:space="preserve">
+    <value>Publication panel</value>
+  </data>
+  <data name="PublicationPanelState" xml:space="preserve">
+    <value>{0} · {1} · {2} chapters. Shown from the committed revision; {3} drafts pending. {4}</value>
+  </data>
 </root>

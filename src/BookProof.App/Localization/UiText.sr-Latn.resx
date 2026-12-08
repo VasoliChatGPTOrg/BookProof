@@ -11143,4 +11143,10 @@ Predlog: {4}</value>
   <data name="RibbonExportGroup" xml:space="preserve">
     <value>Izvoz</value>
   </data>
+  <data name="PublicationPanel" xml:space="preserve">
+    <value>Panel publikacije</value>
+  </data>
+  <data name="PublicationPanelState" xml:space="preserve">
+    <value>{0} · {1} · poglavlja: {2}. Prikazano iz potvrđene revizije; nacrta na čekanju: {3}. {4}</value>
+  </data>
 </root>
