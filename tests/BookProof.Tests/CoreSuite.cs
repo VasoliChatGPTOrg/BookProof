@@ -147,6 +147,7 @@ internal sealed partial class CoreSuite
         await ReviewBatches();
         await ReviewDecisions();
         await SplitComparison();
+        await DocumentSplitChecks();
         await NavigationAndValidation();
         await SourceTransforms();
         await SearchAndHistory();

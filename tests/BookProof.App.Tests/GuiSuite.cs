@@ -259,6 +259,7 @@ internal sealed partial class GuiSuite : IDisposable
         ShellCommandCoverage();
         PinnedTabAcceptance();
         DocumentSplitViews();
+        SeveralDocumentSplits();
         FloatingDocumentWindow();
         PublishingRibbon();
         PublicationPanel();

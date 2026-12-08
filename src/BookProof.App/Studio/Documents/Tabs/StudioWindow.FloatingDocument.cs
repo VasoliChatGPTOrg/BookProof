@@ -30,10 +30,7 @@ public sealed partial class StudioWindow
     {
         CaptureWorkspaceReading();
         var location = new DocumentLocation( State.ActiveSide, State.ActivePath! );
-        if ( State.DocumentSplit is { } split && split.Side == location.Side && split.Path == location.Path )
-        {
-            State.DocumentSplit = null;
-        }
+        State.Unsplit( location.Side, location.Path );
 
         State.FloatingDocument = new( location.Side, location.Path );
         Session.Touch();

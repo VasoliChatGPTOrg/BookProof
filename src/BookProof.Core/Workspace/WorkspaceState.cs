@@ -307,10 +307,28 @@ public sealed partial class WorkspaceState
     public Dictionary<BookSide, List<string>> PinnedDocuments { get; init; } = [];
 
     /// <summary>
-    /// The open document shown in a second Code view beside or below its first, which shares its draft and history (#578, #583);
-    /// at most one document is split at a time.
+    /// The open documents each shown in a second Code view beside or below its first, which shares its draft and history (#578,
+    /// #583); any number of open documents may be split, each at most once (#623).
     /// </summary>
+    [ JsonConverter( typeof( SavedEntryList<DocumentSplitView> ) ) ]
+    public List<DocumentSplitView> DocumentSplits { get; init; } = [];
+
+    /// <summary>The one split a project saved before several documents could be split; it is read into <see cref="DocumentSplits"/> and not written.</summary>
+    [ JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingNull ) ]
     public DocumentSplitView? DocumentSplit { get; set; }
+
+    /// <summary>The split of an open document, or null when it is not split.</summary>
+    public DocumentSplitView? SplitOf( BookSide side, string path ) => DocumentSplits.FirstOrDefault( split => split.Side == side && split.Path == path );
+
+    /// <summary>Splits a document in the orientation, replacing its earlier split.</summary>
+    public void Split( BookSide side, string path, DocumentSplitOrientation orientation )
+    {
+        Unsplit( side, path );
+        DocumentSplits.Add( new( side, path, orientation ) );
+    }
+
+    /// <summary>Ends the split of a document, if it is split.</summary>
+    public bool Unsplit( BookSide side, string path ) => DocumentSplits.RemoveAll( split => split.Side == side && split.Path == path ) > 0;
 
     /// <summary>The open document shown in its own window instead of the document pane, with that window's bounds (#579).</summary>
     public FloatingDocumentView? FloatingDocument { get; set; }

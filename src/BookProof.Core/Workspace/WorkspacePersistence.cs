@@ -197,11 +197,16 @@ public sealed partial class WorkspaceState
         PinnedDocuments[ side ] = saved?.PinnedDocuments.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
         ResourceFor( side, book );
         var open = OpenDocumentPathsFor( side, book );
-        // A split survives only for a document that is still open, with an orientation this version knows.
-        if ( saved?.DocumentSplit is { } split && split.Side == side && split.Path is { } splitPath && open.Contains( splitPath, StringComparer.Ordinal )
-            && Enum.IsDefined( split.Orientation ) )
+        // A split survives only for a document that is still open, once, with an orientation this version knows; the one split of
+        // a project saved before several documents could be split is read the same way (#623).
+        IEnumerable<DocumentSplitView?> splits = [ .. saved?.DocumentSplits ?? [], saved?.DocumentSplit ];
+        foreach ( var split in splits.OfType<DocumentSplitView>() )
         {
-            DocumentSplit = split;
+            if ( split.Side == side && split.Path is { } splitPath && open.Contains( splitPath, StringComparer.Ordinal ) && Enum.IsDefined( split.Orientation )
+                && SplitOf( side, splitPath ) is null )
+            {
+                DocumentSplits.Add( split );
+            }
         }
 
         if ( saved?.FloatingDocument is { } floating && floating.Side == side && floating.Path is { } floatingPath && open.Contains( floatingPath, StringComparer.Ordinal ) )

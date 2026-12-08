@@ -54,9 +54,9 @@ public sealed partial class WorkspaceState
             pins[ pin ] = to;
         }
 
-        if ( DocumentSplit is { } split && split.Side == side && split.Path == from )
+        if ( SplitOf( side, from ) is { } split )
         {
-            DocumentSplit = split with
+            DocumentSplits[ DocumentSplits.IndexOf( split ) ] = split with
             {
                 Path = to
             };
@@ -106,10 +106,7 @@ public sealed partial class WorkspaceState
 
         paths.RemoveAt( index );
         PinnedDocuments.GetValueOrDefault( side )?.Remove( path );
-        if ( DocumentSplit is { } split && split.Side == side && split.Path == path )
-        {
-            DocumentSplit = null;
-        }
+        Unsplit( side, path );
 
         if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == path )
         {

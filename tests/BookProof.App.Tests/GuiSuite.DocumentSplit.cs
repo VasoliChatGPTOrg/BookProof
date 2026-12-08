@@ -41,23 +41,62 @@ internal sealed partial class GuiSuite
 
         // Down stacks the views; the split is saved with the workspace and restored with the project.
         Execute( studio, "split-document-down" );
-        Check( Split() is { RowDefinitions.Count: 3 } && studio.State.DocumentSplit is { Orientation: DocumentSplitOrientation.Down }, "Split down did not stack the views" );
+        Check( Split() is { RowDefinitions.Count: 3 } && studio.State.DocumentSplits is [ { Orientation: DocumentSplitOrientation.Down } ], "Split down did not stack the views" );
         ReopenProject( studio, "split-document.bookproof" );
-        Check( studio.State.DocumentSplit is { Path: "book.xhtml", Orientation: DocumentSplitOrientation.Down } && studio.SecondDocumentView is not null,
+        Check( studio.State.DocumentSplits is [ { Path: "book.xhtml", Orientation: DocumentSplitOrientation.Down } ] && studio.SecondDocumentView is not null,
             "The split did not survive reopening the project" );
 
         // The second view closes by its command; comparison shows the books, not the split; closing the document ends the split.
         Execute( studio, "close-document-split" );
-        Check( studio.State.DocumentSplit is null && studio.SecondDocumentView is null && Split() is null, "Closing the second view left it" );
+        Check( studio.State.DocumentSplits.Count == 0 && studio.SecondDocumentView is null && Split() is null, "Closing the second view left it" );
         Execute( studio, "split-document-right" );
         studio.Answers.CloseDocument = _ => Task.FromResult( ConfirmationChoice.Discard );
         Execute( studio, "close-document" );
-        Check( studio.State.DocumentSplit is null && studio.SecondDocumentView is null, "Closing the document kept its split" );
+        Check( studio.State.DocumentSplits.Count == 0 && studio.SecondDocumentView is null, "Closing the document kept its split" );
         Check( Preserved( studio.Session.Project.After!, revision ), "A view change altered the book" );
         studio.CloseTestSession();
         return;
 
         Grid? Split() => studio.EditorHost.GetVisualDescendants().OfType<Grid>().FirstOrDefault( grid => grid.Classes.Contains( "studio-document-split" ) );
+    } );
+
+    // Issue #623 (more than one document can be split at once; preserve split persistence and close behaviour of #578): two
+    // open documents keep their own splits, the pane shows the second view of whichever is shown, Close second view ends only
+    // the shown document's split, and both splits come back with the project.
+    private void SeveralDocumentSplits() => Test( "Two open documents keep their own splits, the pane shows the shown document's split, close ends only its split and both survive reopening",
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "current-html", "view-code" );
+        Show( "book.xhtml" );
+        Execute( studio, "split-document-right" );
+        Show( "second.xhtml" );
+        Execute( studio, "split-document-down" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.Orientation == DocumentSplitOrientation.Right
+               && studio.State.SplitOf( BookSide.Revision, "second.xhtml" )?.Orientation == DocumentSplitOrientation.Down
+               && studio.SecondDocumentView?.Text == studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft,
+            "Splitting a second document ended the first document's split or did not show its own: "
+            + string.Join( ", ", studio.State.DocumentSplits.Select( split => split.Path + " " + split.Orientation ) ) + "; active " + studio.State.ActivePath );
+
+        Show( "book.xhtml" );
+        Check( studio.SecondDocumentView?.Text == studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft, "The pane did not show the shown document's split" );
+        ReopenProject( studio, "several-splits.bookproof" );
+        Check( studio.State.DocumentSplits.Count == 2, "The splits did not survive reopening the project" );
+        Show( "book.xhtml" );
+        Execute( studio, "close-document-split" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" ) is null && studio.State.SplitOf( BookSide.Revision, "second.xhtml" ) is not null
+               && studio.SecondDocumentView is null,
+            "Closing the second view did not end only the shown document's split" );
+        studio.CloseTestSession();
+        return;
+
+        // Shows a document in the pane as the tab strip does: the active source changes and the pane is built again.
+        void Show( string path )
+        {
+            studio.ActivateBookSource( BookSide.Revision, path );
+            Pump( studio.RefreshLiveAsync() );
+            Settle( studio );
+        }
     } );
 
     // Issue #579 (float a document in its own window: float and redock, closing the window redocks instead of closing the

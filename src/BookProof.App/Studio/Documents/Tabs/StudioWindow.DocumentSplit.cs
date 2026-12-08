@@ -6,7 +6,8 @@ namespace Vipl.BookProof.App;
 /// <summary>
 /// A second view of one open document, to the right of its first view or below it (#578), on the view ownership of #583. Both
 /// views show the document's one draft and share its history, so an edit in either appears in the other and one Undo serves
-/// both; the second view keeps its own caret and scroll position. The split is saved with the workspace.
+/// both; the second view keeps its own caret and scroll position. Each open document keeps its own split (#623), shown while
+/// it is the pane's document, and the splits are saved with the workspace.
 /// </summary>
 public sealed partial class StudioWindow
 {
@@ -20,13 +21,16 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "split-document-right", "split-document-down" ],
             id => SplitActiveDocumentAsync( id == "split-document-right" ? DocumentSplitOrientation.Right : DocumentSplitOrientation.Down ),
             _ => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToSplit );
-        _commandRouter.Register( CloseSplitCommand, CloseDocumentSplitAsync, () => State.DocumentSplit is null ? UiText.NoDocumentIsSplit : null );
+        _commandRouter.Register( CloseSplitCommand, CloseDocumentSplitAsync, () => ActiveSplit is null ? UiText.NoDocumentIsSplit : null );
     }
+
+    /// <summary>The split of the active document, or null when it is not split.</summary>
+    private DocumentSplitView? ActiveSplit => State.ActivePath is { } path ? State.SplitOf( State.ActiveSide, path ) : null;
 
     private async Task SplitActiveDocumentAsync( DocumentSplitOrientation orientation )
     {
         CaptureWorkspaceReading();
-        State.DocumentSplit = new( State.ActiveSide, State.ActivePath!, orientation );
+        State.Split( State.ActiveSide, State.ActivePath!, orientation );
         Session.Touch();
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.DocumentSplitShown, Path.GetFileName( State.ActivePath! ) );
@@ -35,7 +39,7 @@ public sealed partial class StudioWindow
     private async Task CloseDocumentSplitAsync()
     {
         CaptureWorkspaceReading();
-        State.DocumentSplit = null;
+        State.Unsplit( State.ActiveSide, State.ActivePath! );
         Session.Touch();
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.DocumentSplitClosed;
@@ -44,7 +48,7 @@ public sealed partial class StudioWindow
     /// <summary>The split document's first view beside or above its second view, when the pane shows that one document.</summary>
     private Control WithDocumentSplit( Control first, SourceBuffer[] buffers )
     {
-        if ( State.Mode != WorkMode.Edit || buffers is not [ var buffer ] || State.DocumentSplit is not { } split || split.Side != buffer.Side || split.Path != buffer.Path )
+        if ( State.Mode != WorkMode.Edit || buffers is not [ var buffer ] || State.SplitOf( buffer.Side, buffer.Path ) is not { } split )
             return first;
 
         var second = SecondCodeView( buffer, Views.Register );
