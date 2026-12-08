@@ -39,6 +39,8 @@ public sealed class ReadingQueue
 
 - Enable nullable analysis and treat warnings as errors centrally in `Directory.Build.props`, including repository-owned tests and tools. Fix warnings at their cause. Use `is null` and `is not null` when the intended check is nullness, after checking overloaded equality or dynamic behavior at existing call sites.
 - Use collection expressions, property patterns, switch expressions, records, primary constructors, file-scoped namespaces, and `using` declarations where they make ownership or intent clearer. Use `field` for an ordinary property's backing storage when an accessor needs logic. Preserve framework property storage where its behavior is part of the contract.
+- Use target-typed `new()` wherever the declaration, parameter, return type or collection element states the created type; name the type only where nothing states it.
+- Put local functions after the last statement of the enclosing method, behind an explicit `return` or `continue`. Before moving one below its use, check for a variable assigned between the old and the new position.
 - Use interpolated strings for readable text with values. Keep translatable templates in resources and preserve required culture, format specifiers, and protocol representations.
 - Use `async` and `await` for real asynchronous work. Await I/O and forward `CancellationToken` to APIs that support it. Avoid `.Result`, `.Wait()`, and `async void` outside event handlers. Keep shared mutable objects on their owning thread or take a snapshot before background work.
 - Use .NET configuration and typed options for adjustable application defaults. Use `.resx` for translatable text and named constants for fixed contracts.
