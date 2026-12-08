@@ -36,6 +36,47 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #609 Compare editions by canonical references and confirmed correspondences (see `git log --grep "#609"`, local `cc615f44`)
+
+State: pushed to main and verified locally. Do **not** close #609: no CI run covers it, the captures await a person's
+approval, and four decisions need the owner.
+
+- **Comparison** (`Core/References/Comparison/`): `ReferenceComparisons.Compare` looks one locator up in up to three
+  sources — revision, read-only original and the scanned PDF identified by SHA-256 — by equal labels of the same
+  scheme and by confirmed correspondences overlapping the locator. Per source: Exact, Ambiguous, Incomplete,
+  Unresolved, Missing or Conflicting, with partial and one-to-many correspondences reported; `Target` gives one place
+  or none when ambiguous. No similarity alignment, no chaining of correspondences, no inference.
+- **Correspondences** (`ReferenceCorrespondence`): a symmetric pair of locators in two schemes of one work, with
+  provenance (edition consulted and stated basis). `Confirm` and `Remove` are one Undo step each through
+  `ChangeReferences`; same-scheme pairs, cross-work pairs, labels the scheme refuses and duplicates are refused (en,
+  sr-Latn).
+- **`ReferenceCoordinate.Side`:** coordinates may sit on the original; resolution, duplicates, draft checks,
+  `ReferenceMap` and capture work per side; revision relocation leaves original anchors alone; replacing or removing
+  one side unplaces only that side's coordinates.
+- **Persistence:** `references.json` v3 writes sides and correspondences; v1 and v2 migrate; an older entry carrying
+  newer fields is refused.
+- **GUI:** command `compare-editions` (References ribbon and command search) opens a native "Compare editions" dialog;
+  each match is shown in its source's pane with synchronization held, other panes keep position, selection, zoom and
+  mode; a changed source, hidden pane or unsaved draft is reported and left untouched; original and PDF bytes are only
+  read.
+- **Owner decisions** (`reference-coordinates.md`, "Edition comparison (#609)"): correspondences are separate data
+  pointing at locators, not coordinates or a crosswalk table; coordinates gained a `Side` instead of a separate
+  library for the original, so scheme definitions are not duplicated; labels at the same text place are not
+  automatically turned into correspondences; a scan answers only for labels read on that exact scan.
+- **Tests:** new `CoreSuite.ReferenceComparison` (5) and `GuiSuite.EditionComparison` with #609 provenance; removing
+  the sync hold fails the GUI test and disabling `Conflicting` fails the Kant Core test. Mechanics-only changes:
+  `ReferenceProvenancePersistence` (#607) uses `CurrentVersion`, builds v1 fixtures through `EarlierReferenceEntry`
+  and shares `DeterministicReferenceEntry`; #608's `OfferedLocators` and capture use `OfferedWorkbench` and
+  `ShowSearched`; `ReferenceLocatorDialog` shares scheme choice through the new `ReferenceSchemeDialog` base.
+- **Local evidence (on `59a12d27`):** Release build 0 warnings; Core 721/721; GUI reference 37, compar 38, sync 22,
+  undo 104, UI resources 1, edition comparison 1; format 0; clones exit 0; `tests/ci` 126 OK;
+  `command_matrix.py --check` OK.
+- **Captures awaiting approval:** `edition-comparison-{light,dark,graphite,warmlight}` (0 clipped, 0 unnamed); the
+  "Revision" and "Original" source checkboxes sit very close together.
+- **Open:** no GUI for placing coordinates on the original (Core only, `ReferenceCapture.Assign` with a side);
+  confirming co-located labels in one action; a dedicated comparison pane; cross-work correspondences; more than three
+  sources.
+
 ## 2026-12-08 — #608 Navigate, cite and export canonical locators (see `git log --grep "#608"`, local `9db97e3e`)
 
 State: pushed to main and verified locally. Do **not** close #608: no CI run covers it, the captures await a person's
