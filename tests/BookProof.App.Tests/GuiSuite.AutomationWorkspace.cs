@@ -207,8 +207,14 @@ internal sealed partial class GuiSuite
         Settle( studio );
         Check( studio.Session.HistoryCount == 1 && studio.Session.Project.After!.GetDocumentSource( $"large{Chapters}.xhtml" ).Contains( $"Delta of chapter {Chapters}.", StringComparison.Ordinal ),
             "The plan was not applied to every chapter as one step: " + studio.GlobalStatus.Text );
-        Execute( studio, "undo" );
-        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Undo did not restore every chapter" );
-        studio.CloseTestSession();
+        UndoRestoresBookAndCloses( studio, revision, "Undo did not restore every chapter" );
     } );
+
+    /// <summary>Undoes the one written step, checks that every byte of the Revision and the empty history came back, and closes the window.</summary>
+    private static void UndoRestoresBookAndCloses( StudioWindow studio, Dictionary<string, byte[]> revision, string failure )
+    {
+        Execute( studio, "undo" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, failure );
+        studio.CloseTestSession();
+    }
 }

@@ -35,9 +35,7 @@ internal sealed partial class GuiSuite
         Check( source.Contains( "<p>Alpha one</p>", StringComparison.Ordinal ) && source.Contains( "<p>Delta two</p>", StringComparison.Ordinal ) && studio.Session.HistoryCount == 1
                && studio.TransformRules.Rules.Select( rule => rule.Name ).SequenceEqual( [ "First", "Second" ] ),
             "Apply did not write only the selected rule's change as one step while keeping both rules" );
-        Execute( studio, "undo" );
-        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Undo did not restore the book" );
-        studio.CloseTestSession();
+        UndoRestoresBookAndCloses( studio, revision, "Undo did not restore the book" );
     } );
 
     // Issue #585 (unified V17 Text/CSS/HTML tabs; no duplicate editor): each rule editor shows the Text, CSS and HTML tabs with
