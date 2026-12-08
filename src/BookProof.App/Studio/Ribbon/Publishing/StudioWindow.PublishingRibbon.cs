@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
     private Button PrimaryExport()
     {
         var export = RibbonLarge( "export", UiText.ExportEPUB, "export-epub" );
-        export.Classes.Add( "studio-primary" );
+        export.Classes.Add( StudioClasses.Primary );
         return export;
     }
 }

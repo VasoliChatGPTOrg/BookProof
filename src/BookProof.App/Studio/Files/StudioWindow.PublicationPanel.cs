@@ -36,11 +36,12 @@ public sealed partial class StudioWindow
         _publicationState = RegisterControl( _names, "StudioPublicationState", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "muted" }
+            Classes = { StudioClasses.Muted }
         } );
         _publicationCover = RegisterControl( _names, "StudioPublicationCover", new Image
         {
-            Classes = { "studio-publication-cover" }
+            MaxHeight = StudioLayout.Number( "Publication.CoverHeight" ),
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left
         } );
         Describe( _publicationCover, UiText.PublicationCheckCover );
         _publicationChecks = RegisterControl( _names,
@@ -59,7 +60,6 @@ public sealed partial class StudioWindow
         _publicationChecks.SelectionChanged += ( _, _ ) => _publicationSettle.IsEnabled = ChosenPublicationCommand() is not null;
         var panel = new StackPanel
         {
-            Classes = { "studio-publication-panel" },
             Children =
             {
                 _publicationTitle, _publicationState, _publicationCover, _publicationChecks, Row( _publicationSettle, _publicationExport )
@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
             var button = RegisterControl( _names, name, new Button
             {
                 Content = label,
-                Classes = { "studio-command" }
+                Classes = { StudioClasses.Command }
             } );
             Describe( button, label );
             button.Click += ( _, _ ) => run();
