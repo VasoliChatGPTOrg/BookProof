@@ -25,6 +25,17 @@ internal sealed partial class GuiSuite
         return ( studio, original, originalBytes );
     }
 
+    /// <summary>
+    /// The styled bibliography book with what a References command must leave unchanged until it commits: the revision's bytes, the
+    /// citation library and the history count.
+    /// </summary>
+    private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> OriginalBytes, Dictionary<string, byte[]> Revision, CitationLibrary Library, int History )
+        OpenBibliographyBaseline()
+    {
+        var ( studio, original, originalBytes ) = OpenBibliographyBook();
+        return ( studio, original, originalBytes, Snapshot( studio.Session.Project.After! ), studio.Session.Project.Citations, studio.Session.HistoryCount );
+    }
+
     private static string? BibliographyRefusal( StudioWindow studio ) =>
         studio.SearchCommandsFor( UiText.RibbonBibliography ).Single( match => match.Id == "insert-bibliography" ).DisabledReason;
 
@@ -45,9 +56,7 @@ internal sealed partial class GuiSuite
             InvokeTextDialogButton( unstyledPreview, UiText.Cancel, closing );
             unstyled.CloseTestSession();
 
-            var ( studio, original, originalBytes ) = OpenBibliographyBook();
-            var revision = Snapshot( studio.Session.Project.After! );
-            var ( library, history ) = ( studio.Session.Project.Citations, studio.Session.HistoryCount );
+            var ( studio, original, originalBytes, revision, library, history ) = OpenBibliographyBaseline();
             PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", "<body>", 0 );
             Check( BibliographyRefusal( studio ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "The bibliography was offered in the read-only Original" );
 

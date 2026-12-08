@@ -33,6 +33,7 @@ internal static class StudioCommandCatalog
         new( "zotero-connect", UiText.ZoteroConnectionTitle, UiText.RibbonReferences, Icon: "sync" ),
         new( "citation-style", UiText.RibbonCitationStyle, UiText.RibbonReferences, Icon: "stylesheet" ),
         new( "insert-bibliography", UiText.RibbonBibliography, UiText.RibbonReferences, Icon: "report" ),
+        new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, Icon: "settings" ),
         new( "refresh-citations", UiText.RefreshCitationsTitle, UiText.RibbonReferences, Icon: "refresh" ),
         new( "reference-usage", UiText.ReferenceUsageCommandTitle, UiText.RibbonReferences, Icon: "book" ),
         new( "zotero-web-connect", UiText.ZoteroWebConnectionTitle, UiText.RibbonReferences, Icon: "globe" ),

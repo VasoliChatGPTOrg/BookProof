@@ -28,22 +28,25 @@ public sealed record CitationLibrary
     /// </summary>
     public string? CustomStyle { get; init; }
 
+    /// <summary>The bibliography heading, heading level and placement (#392); null until they are saved, which uses the defaults.</summary>
+    public BibliographySettings? Bibliography { get; init; }
+
     [ JsonRequired ] public ImmutableArray<BibliographicItem> Items { get; init; } = [];
     [ JsonRequired ] public ImmutableArray<CitationOccurrence> Occurrences { get; init; } = [];
 
     public bool Equals( CitationLibrary? other ) => other is not null && SchemaVersion == other.SchemaVersion && Style == other.Style &&
-        StyleVersion == other.StyleVersion && StyleLocale == other.StyleLocale && CustomStyle == other.CustomStyle &&
+        StyleVersion == other.StyleVersion && StyleLocale == other.StyleLocale && CustomStyle == other.CustomStyle && Bibliography == other.Bibliography &&
         ContentEquality.Same( Items, other.Items ) && ContentEquality.Same( Occurrences, other.Occurrences );
 
     public override int GetHashCode() =>
-        HashCode.Combine( SchemaVersion, Style, StyleVersion, StyleLocale, CustomStyle?.Length, ContentEquality.Hash( Items ), ContentEquality.Hash( Occurrences ) );
+        HashCode.Combine( SchemaVersion, Style, StyleVersion, StyleLocale, CustomStyle?.Length, Bibliography, ContentEquality.Hash( Items ), ContentEquality.Hash( Occurrences ) );
 
     /// <summary>Whether both libraries hold the same content; the records compare their arrays by content, so this is equality.</summary>
     public bool HasSameContent( CitationLibrary other ) => Equals( other );
 
     public void Validate()
     {
-        if ( SchemaVersion != CurrentVersion || Items.IsDefault || Occurrences.IsDefault || !HasValidStyleSettings )
+        if ( SchemaVersion != CurrentVersion || Items.IsDefault || Occurrences.IsDefault || !HasValidStyleSettings || Bibliography is { IsValid: false } )
         {
             throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }
@@ -82,7 +85,7 @@ public sealed record CitationLibrary
     }
 
     /// <summary>Logical retained payload, including offline snapshots, item identities and captured citation text.</summary>
-    internal long HistoryBytes => TextBytes( Style, StyleVersion, StyleLocale, CustomStyle ) +
+    internal long HistoryBytes => TextBytes( Style, StyleVersion, StyleLocale, CustomStyle ) + ( Bibliography?.HistoryBytes ?? 0 ) +
         Items.Sum( item => item.Key.HistoryBytes + item.Metadata.HistoryBytes + TextBytes( item.Version ) ) +
         Occurrences.Sum( citation => Unsafe.SizeOf<Guid>() + Unsafe.SizeOf<CitationOwnership>() + sizeof( int ) +
             TextBytes( citation.Anchor.Path, citation.Anchor.ElementId, citation.Anchor.Text ) +

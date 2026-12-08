@@ -38,6 +38,7 @@ internal sealed partial class GuiSuite
         CaptureProofingFindings();
         CaptureCitationStyle();
         CaptureBibliography();
+        CaptureBibliographySettings();
         CaptureCitationRefresh();
         _captureReport.Save();
         return _failed == 0 ? 0 : 1;

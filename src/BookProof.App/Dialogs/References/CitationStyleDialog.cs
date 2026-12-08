@@ -194,7 +194,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         Previewing = _previews.RunAsync( ticket => PreviewAsync( choice, ticket ) );
     }
 
-    private static string FormatName( string? format ) => format switch
+    internal static string FormatName( string? format ) => format switch
     {
         "author-date" => UiText.CitationFormatAuthorDate,
         "author" => UiText.CitationFormatAuthor,

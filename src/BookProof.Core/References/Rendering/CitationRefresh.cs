@@ -19,7 +19,10 @@ public enum CitationRefreshTarget
     MovedIntoNote,
 
     /// <summary>A generated citation in a footnote that an in-text style moves back to the place of its note reference.</summary>
-    MovedIntoText
+    MovedIntoText,
+
+    /// <summary>The heading of the generated bibliography, set to the text and level of the project's bibliography settings (#392).</summary>
+    BibliographyHeading
 }
 
 /// <summary>Why Refresh leaves a citation or the bibliography as it is written in the book.</summary>
@@ -41,7 +44,13 @@ public enum CitationRefreshKeptReason
     BibliographyEdited,
 
     /// <summary>The footnote of a generated citation holds content besides the citation, which moving it into the text would lose.</summary>
-    NoteEdited
+    NoteEdited,
+
+    /// <summary>
+    /// The generated bibliography does not begin with a heading of plain text, so writing the saved heading (#392) would lose what
+    /// the author put there.
+    /// </summary>
+    HeadingEdited
 }
 
 /// <summary>
@@ -229,7 +238,7 @@ public static partial class CitationRefresh
 
         if ( bibliography is not null )
         {
-            BibliographyGeneration.PlanRefresh( Document( bibliography ), rendering, changes, kept );
+            BibliographyGeneration.PlanRefresh( Document( bibliography ), rendering, library.Bibliography, changes, kept );
         }
 
         ImmutableArray<CitationRefreshDocument> edited = [ .. documents.Values.Where( document => document.Edits.Count > 0 ).Select( document => document.Edited() ) ];

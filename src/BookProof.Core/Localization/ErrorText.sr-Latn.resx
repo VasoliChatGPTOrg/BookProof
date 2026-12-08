@@ -1856,6 +1856,9 @@ POSLE
   <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
     <value>Bibliografija ide između blokova ili na granicu pasusa, a ne u naslov, listu, tabelu ili linijski element.</value>
   </data>
+  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
+    <value>Knjiga nema dokument u kičmi koji se može uređivati i u koji bi bibliografija mogla da se smesti.</value>
+  </data>
   <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
     <value>Ovaj dokument piše XHTML sa prefiksom imenskog prostora; bibliografija može da se umetne samo u dokument koji koristi podrazumevani XHTML imenski prostor.</value>
   </data>

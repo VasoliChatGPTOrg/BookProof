@@ -190,10 +190,10 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `StudioWindow.CitationEditing` | Implemented, #389 |
 | Citations / Link existing | `link-citation` | Editable | `StudioWindow.CitationLinks` | Implemented, #390 |
-| Bibliography / Bibliography | `insert-bibliography` | Editable | `StudioWindow.Bibliography`, `BibliographyDialog`, `BibliographyGeneration` | Implemented, #393 (cited records in the project style at the caret; Refresh #394 updates it) |
+| Bibliography / Bibliography | `insert-bibliography` | Editable at the caret; Revision for the end of the book or its own document | `StudioWindow.Bibliography`, `BibliographyDialog`, `BibliographyGeneration` | Implemented, #393 (cited records in the project style at the caret; Refresh #394 updates it; #392 heading, level and placement from Bibliography settings) |
 | Bibliography / Citation style | `citation-style` | Revision | `StudioWindow.CitationStyle`, `CitationStyleDialog` | Implemented, #392 (style and locale setting with preview; Refresh #394 applies it to generated citation text) |
 | Bibliography / Refresh | `refresh-citations` | Revision, not the Original or PDF, linked citations | `StudioWindow.CitationRefresh`, `CitationRefreshDialog`, `CitationRefresh` | Implemented, #394 (re-renders generated citations and the generated bibliography in the project style and reading order with a per-change preview; provider metadata refresh is not part of it) |
-| Bibliography / Settings | `bibliography-settings` | Book | `RibbonGaps` | Missing, #392 |
+| Bibliography / Settings | `bibliography-settings` | Revision | `StudioWindow.Bibliography`, `BibliographySettingsDialog`, `BibliographySettings` | Implemented, #392 (project heading, heading level and placement at the caret, at the end of the book or in its own document; Insert bibliography and Refresh use them; the citation format is shown as the project style defines it) |
 | Navigation / Contents | `generate-toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Navigation / TOC entry | `toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Navigation / Cross-reference | `insert-cross-reference` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #265 |

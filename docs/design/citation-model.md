@@ -264,7 +264,35 @@ counts the citations the reading order leaves out. The dialog previews the first
 the selected style and locale, or the first eight library records when nothing is cited yet, with the processor's
 findings. Searching, previewing, importing and cancelling change nothing; Use style commits only the setting through
 `EditingSession.ChangeCitations`, as one Undo step that preserves pending drafts. Citation text in the book does not
-change until Refresh applies the style (#394). Bibliography → Settings (`bibliography-settings`) remains a tracked gap.
+change until Refresh applies the style (#394).
+
+## Bibliography settings
+
+References → Bibliography → Settings (`bibliography-settings`, #392) edits `CitationLibrary.Bibliography`, a
+`BibliographySettings` record beside the style and locale: the heading text, the heading level (h1–h6) and the placement
+(`Caret`, `EndOfBook` or `OwnDocument`). Like the style it belongs to the project, travels in the `.bookproof` file and its
+recovery copy, and is the same in every workspace; the References workspace shows the References ribbon with the same command.
+A library without the field (every project written before it) uses the defaults: the localized heading *Bibliography* as h2 at
+the caret, which is what #393 inserted. `CitationLibrary.Validate` refuses a blank or over-long heading, a level outside h1–h6
+and an unknown placement. The dialog previews the heading markup and the placement and names the citation format of the project
+style; previewing and Cancel change nothing, and Use settings commits only the setting through `EditingSession.ChangeCitations`
+as one Undo step that keeps pending drafts.
+
+- **Note or in-text citations** are decided by the CSL style's class, not by a separate setting: a note style writes generated
+  citations into footnotes (see *Citations in a note style*), an in-text style into the text. The dialog says which one the project
+  style is and that another style changes it; it also says when the style defines no bibliography. The bibliography layout options
+  (hanging indent, second-field alignment, spacing) come from the style as the processor renders them; BookProof adds none.
+- **Insert bibliography** starts its heading field from the saved heading and writes the heading at the saved level. At the caret it
+  is the draft edit #393 describes. At the end of the book it goes after the last block of the last editable spine document; in its
+  own document it is a new spine document after that one (`bibliography.xhtml`, or the first free `bibliography-N.xhtml`) titled with
+  the heading. Both are one revision transaction (`EditingSession.PlaceBibliographyAsync`) with valid pending drafts as their own
+  preceding checkpoint, need no caret, and refuse a book that already holds the generated bibliography. A heading changed in the
+  insert dialog applies to that insertion only.
+- **Refresh** with saved settings writes their heading text and level into the generated section's heading and previews it as a
+  *Bibliography heading* change; without saved settings the heading stays as written. A section that does not begin with a heading
+  of plain text keeps its heading and is reported. Refresh never moves the section to another placement.
+- **Print output-only overrides** of the citation style or the bibliography are not supported: Print renders the canonical project
+  style. An override would need a derived snapshot identified as such, which does not exist.
 
 ## Generated bibliography
 
@@ -277,7 +305,7 @@ citations, a style without a bibliography and a bibliography with only empty ent
 inserting an empty section. The dialog previews the entries, the counts and the findings and asks for the heading.
 
 `BibliographyGeneration.Insert` places one `section` (`role="doc-bibliography"`, `class="bibliography"`,
-`data-bookproof-generated="bibliography"`, the rendering's `lang`/`xml:lang`) with an `h2` heading and one
+`data-bookproof-generated="bibliography"`, the rendering's `lang`/`xml:lang`) with a heading at the saved level (`h2` by default) and one
 `p.csl-entry` per entry inside `div.csl-bib-body`, at the caret between blocks or splitting the caret's paragraph as a
 thematic break does. Data text stays escaped, the section and entry IDs never repeat an ID of the document, and an
 entry ID is derived from its record key, so a record keeps its ID when the bibliography is generated again in another
@@ -308,7 +336,8 @@ citations, and the bibliography renders in the saved locale or the style's defau
 - in a note style renumbers note references and moves generated citations into footnotes, and in an in-text style moves them out
   (see *Citations in a note style*);
 - replaces the entries of the generated bibliography with the rendering's, in the style's order and with the IDs generation
-  derives from their records, and its `lang`/`xml:lang` with the rendering's language. The section, its heading and its ID stay.
+  derives from their records, and its `lang`/`xml:lang` with the rendering's language. The section and its ID stay; its heading
+  stays unless bibliography settings are saved (see *Bibliography settings*).
   A section whose generated structure changed or that holds content besides its entries is kept and reported.
 
 The dialog lists each change with its location (reading order number or bibliography position, document and element ID) and its

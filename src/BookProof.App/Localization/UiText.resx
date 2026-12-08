@@ -7233,6 +7233,60 @@ Suggestion: {4}</value>
   <data name="BibliographyContextChanged" xml:space="preserve">
     <value>The document or caret changed while the bibliography dialog was open, so nothing was inserted.</value>
   </data>
+  <data name="BibliographyIntroEndOfBook" xml:space="preserve">
+    <value>Inserts the bibliography of the records the book cites, rendered in {0}, after the last block of {1} as one undoable change. Library records that no citation cites are not listed.</value>
+  </data>
+  <data name="BibliographyIntroOwnDocument" xml:space="preserve">
+    <value>Inserts the bibliography of the records the book cites, rendered in {0}, in a new document after {1} as one undoable change. Library records that no citation cites are not listed.</value>
+  </data>
+  <data name="BibliographyPlaced" xml:space="preserve">
+    <value>Inserted the bibliography of {0} entries in {1}.</value>
+  </data>
+  <data name="BibliographyHeadingLevel" xml:space="preserve">
+    <value>Heading level</value>
+  </data>
+  <data name="BibliographyHeadingLevelOption" xml:space="preserve">
+    <value>Heading {0}</value>
+  </data>
+  <data name="BibliographyPlacement" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="BibliographyPlacementCaret" xml:space="preserve">
+    <value>At the caret</value>
+  </data>
+  <data name="BibliographyPlacementEndOfBook" xml:space="preserve">
+    <value>At the end of the book</value>
+  </data>
+  <data name="BibliographyPlacementOwnDocument" xml:space="preserve">
+    <value>In its own document</value>
+  </data>
+  <data name="BibliographySettingsIntro" xml:space="preserve">
+    <value>These settings belong to this project and are saved with it. Insert bibliography writes the heading at this level and places the bibliography as chosen; Refresh writes the heading into the generated bibliography but does not move it.</value>
+  </data>
+  <data name="BibliographySettingsCitationFormat" xml:space="preserve">
+    <value>Citation format: {0}. {1} The project style {2} decides this; choose another style under Citation style to change it.</value>
+  </data>
+  <data name="BibliographySettingsNoteStyle" xml:space="preserve">
+    <value>Citations go into footnotes.</value>
+  </data>
+  <data name="BibliographySettingsInTextStyle" xml:space="preserve">
+    <value>Citations stay in the text.</value>
+  </data>
+  <data name="BibliographySettingsNoBibliography" xml:space="preserve">
+    <value>{0} defines no bibliography, so Insert bibliography is refused while it is the project style.</value>
+  </data>
+  <data name="BibliographySettingsPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
+    <value>Placement: {0}</value>
+  </data>
+  <data name="BibliographySettingsUse" xml:space="preserve">
+    <value>Use settings</value>
+  </data>
+  <data name="BibliographySettingsChanged" xml:space="preserve">
+    <value>The bibliography settings are saved in the project. The book is unchanged until Insert bibliography or Refresh uses them.</value>
+  </data>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Citation style</value>
   </data>
@@ -7365,6 +7419,9 @@ Suggestion: {4}</value>
   <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
     <value>Bibliography language · {0}#{1}</value>
   </data>
+  <data name="RefreshCitationsHeadingLocation" xml:space="preserve">
+    <value>Bibliography heading · {0}#{1}</value>
+  </data>
   <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
     <value>Note number of citation {0} · {1}#{2}</value>
   </data>
@@ -7403,6 +7460,9 @@ Suggestion: {4}</value>
   </data>
   <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
     <value>The generated bibliography at {0}#{1} holds content besides its generated entries and stays as written.</value>
+  </data>
+  <data name="RefreshCitationsKeptHeading" xml:space="preserve">
+    <value>The generated bibliography at {0}#{1} does not begin with a heading of plain text, so its heading “{2}” stays as written instead of the saved “{3}”.</value>
   </data>
   <data name="RefreshCitationsKeptNote" xml:space="preserve">
     <value>The footnote of the generated citation at {0}#{1} holds more than the citation “{2}” and stays as written; the style renders “{3}” in the text.</value>

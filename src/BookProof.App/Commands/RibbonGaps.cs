@@ -13,8 +13,5 @@ internal sealed record RibbonGap( string Id, string Title, string Category, Ribb
 /// </summary>
 internal static class RibbonGaps
 {
-    internal static RibbonGap[] Create() =>
-    [
-        new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, RibbonEligibility.Book, 392 )
-    ];
+    internal static RibbonGap[] Create() => [];
 }

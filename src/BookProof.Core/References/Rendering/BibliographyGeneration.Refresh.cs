@@ -7,11 +7,13 @@ public static partial class BibliographyGeneration
 
     /// <summary>
     /// Plans the refresh of the generated bibliography in <paramref name="document"/> (#394): its entries become the rendering's, in
-    /// the style's order, with the IDs generation derives from their records, and its language the rendering's. The section, its
-    /// heading, its ID and every other attribute stay as written. A section whose generated structure changed or that holds content
-    /// besides its entries, and a rendering without entries, keep the bibliography as written and are reported.
+    /// the style's order, with the IDs generation derives from their records, and its language the rendering's. With saved
+    /// bibliography settings (#392) its heading takes their text and level; without them the heading stays as written. The section, its
+    /// ID and every other attribute stay as written, and the section is never moved. A section whose generated structure changed or that
+    /// holds content besides its entries, and a rendering without entries, keep the bibliography as written and are reported.
     /// </summary>
-    internal static void PlanRefresh( RefreshedDocument document, CslRendering rendering, List<CitationRefreshChange> changes, List<CitationRefreshKept> kept )
+    internal static void PlanRefresh( RefreshedDocument document, CslRendering rendering, BibliographySettings? settings, List<CitationRefreshChange> changes,
+        List<CitationRefreshKept> kept )
     {
         var section = document.Elements.FirstOrDefault( element =>
             element.Local == HtmlTags.Section && element.Attribute( MarkupAttributes.DataBookproofGenerated, "" ) == BibliographySemantics.Generated );
@@ -21,6 +23,11 @@ public static partial class BibliographyGeneration
         {
             kept.Add( new( CitationRefreshKeptReason.BibliographyEdited, document.Path, sectionId, section is null ? "" : document.Text( section ), "" ) );
             return;
+        }
+
+        if ( settings is not null )
+        {
+            PlanHeading( document, section, settings, changes, kept );
         }
 
         ImmutableArray<CslBibliographyEntry> entries = [ .. rendering.Bibliography.Where( entry => entry.Text.Length > 0 ) ];
@@ -82,6 +89,38 @@ public static partial class BibliographyGeneration
             .Where( pair => !listed.Contains( pair.entry.Id ) )
             .Select( pair => new CitationRefreshChange( CitationRefreshTarget.BibliographyEntry, path, pair.entry.Id, pair.index + 1, pair.entry.Text, "" ) ) );
         return changes;
+    }
+
+    /// <summary>
+    /// The section's first child, its heading, set to the saved heading text and level where either differs, as one change. A section
+    /// that does not begin with a heading, and a heading that is empty, written with a namespace prefix or holds markup, keep their
+    /// heading and are reported, because rewriting them would lose what the author wrote.
+    /// </summary>
+    private static void PlanHeading( RefreshedDocument document, SourceElement section, BibliographySettings settings, List<CitationRefreshChange> changes,
+        List<CitationRefreshKept> kept )
+    {
+        var heading = Children( document, section ).FirstOrDefault();
+        var wanted = settings.Heading.Trim();
+        var tag = settings.HeadingTag;
+        if ( heading is null || heading.Empty || heading.Name != heading.Local || !HtmlGrammar.Headings.Contains( heading.Local ) || Children( document, heading ).Any() )
+        {
+            kept.Add( new( CitationRefreshKeptReason.HeadingEdited, document.Path, section.Id ?? "", heading is null ? "" : document.Text( heading ), wanted ) );
+            return;
+        }
+
+        var text = document.Text( heading );
+        if ( text == wanted && heading.Local == tag )
+            return;
+        if ( heading.Local != tag )
+        {
+            document.Edits.Add( ( heading.Start + 1, heading.Local.Length, tag ) );
+            document.Edits.Add( ( heading.CloseStart + 2, heading.Local.Length, tag ) );
+        }
+        if ( text != wanted )
+        {
+            document.Edits.Add( ( heading.OpenEnd, heading.CloseStart - heading.OpenEnd, XmlSyntax.EscapeText( wanted ) ) );
+        }
+        changes.Add( new( CitationRefreshTarget.BibliographyHeading, document.Path, section.Id ?? "", 0, $"{heading.Local} · {text}", $"{tag} · {wanted}" ) );
     }
 
     /// <summary>The section's <c>lang</c> and <c>xml:lang</c> set to the rendering's language where they differ, as one change, or null.</summary>

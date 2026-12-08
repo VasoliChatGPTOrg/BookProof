@@ -151,6 +151,32 @@ public sealed partial class EditingSession
             ct ).ConfigureAwait( false );
     }
 
+    /// <summary>
+    /// Places a prepared bibliography at the end of the book or in its own document (#392) as one Undo step, with any valid pending
+    /// draft as its own preceding checkpoint; returns the path of the document that holds it. The citation library is not changed, and
+    /// a book that already holds the generated bibliography is refused.
+    /// </summary>
+    public async Task<string> PlaceBibliographyAsync( GeneratedBibliography bibliography, BibliographyPlacement placement, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( bibliography );
+        if ( placement is not ( BibliographyPlacement.EndOfBook or BibliographyPlacement.OwnDocument ) )
+        {
+            throw new ArgumentOutOfRangeException( nameof( placement ), placement, null );
+        }
+
+        var profile = Project.Profile;
+        string? path = null;
+        await RevisionTransactionAsync( async ( book, token ) =>
+            {
+                var findings = EditConformance.Findings( book, profile, token );
+                path = await BibliographyGeneration.PlaceAsync( book, bibliography, placement, token ).ConfigureAwait( false );
+                EditConformance.ThrowIfIntroduced( findings, book, profile, token );
+            },
+            ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
+            ct ).ConfigureAwait( false );
+        return path!;
+    }
+
     /// <summary>The updated library, after checking that every new or moved anchor resolves exactly where it was saved.</summary>
     private static CitationLibrary ValidateCitations( CitationLibrary expected, CitationLibrary updated, Book revision )
     {

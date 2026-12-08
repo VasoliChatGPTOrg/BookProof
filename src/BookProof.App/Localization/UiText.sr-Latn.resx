@@ -7233,6 +7233,60 @@ Predlog: {4}</value>
   <data name="BibliographyContextChanged" xml:space="preserve">
     <value>Dokument ili kursor su se promenili dok je dijalog bibliografije bio otvoren, pa ništa nije umetnuto.</value>
   </data>
+  <data name="BibliographyIntroEndOfBook" xml:space="preserve">
+    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, posle poslednjeg bloka dokumenta {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+  </data>
+  <data name="BibliographyIntroOwnDocument" xml:space="preserve">
+    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, u novi dokument posle dokumenta {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+  </data>
+  <data name="BibliographyPlaced" xml:space="preserve">
+    <value>Bibliografija je umetnuta u {1} (broj stavki: {0}).</value>
+  </data>
+  <data name="BibliographyHeadingLevel" xml:space="preserve">
+    <value>Nivo naslova</value>
+  </data>
+  <data name="BibliographyHeadingLevelOption" xml:space="preserve">
+    <value>Naslov {0}</value>
+  </data>
+  <data name="BibliographyPlacement" xml:space="preserve">
+    <value>Mesto</value>
+  </data>
+  <data name="BibliographyPlacementCaret" xml:space="preserve">
+    <value>Na mestu kursora</value>
+  </data>
+  <data name="BibliographyPlacementEndOfBook" xml:space="preserve">
+    <value>Na kraju knjige</value>
+  </data>
+  <data name="BibliographyPlacementOwnDocument" xml:space="preserve">
+    <value>U posebnom dokumentu</value>
+  </data>
+  <data name="BibliographySettingsIntro" xml:space="preserve">
+    <value>Ova podešavanja pripadaju ovom projektu i čuvaju se s njim. Umetanje bibliografije upisuje naslov na ovom nivou i smešta bibliografiju na izabrano mesto; osvežavanje upisuje naslov u generisanu bibliografiju, ali je ne premešta.</value>
+  </data>
+  <data name="BibliographySettingsCitationFormat" xml:space="preserve">
+    <value>Format citata: {0}. {1} To određuje stil projekta {2}; da biste to promenili, izaberite drugi stil u odeljku Stil citiranja.</value>
+  </data>
+  <data name="BibliographySettingsNoteStyle" xml:space="preserve">
+    <value>Citati se upisuju u fusnote.</value>
+  </data>
+  <data name="BibliographySettingsInTextStyle" xml:space="preserve">
+    <value>Citati ostaju u tekstu.</value>
+  </data>
+  <data name="BibliographySettingsNoBibliography" xml:space="preserve">
+    <value>Stil {0} ne definiše bibliografiju, pa se umetanje bibliografije odbija dok je to stil projekta.</value>
+  </data>
+  <data name="BibliographySettingsPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
+    <value>Mesto: {0}</value>
+  </data>
+  <data name="BibliographySettingsUse" xml:space="preserve">
+    <value>Primeni podešavanja</value>
+  </data>
+  <data name="BibliographySettingsChanged" xml:space="preserve">
+    <value>Podešavanja bibliografije su sačuvana u projektu. Knjiga ostaje nepromenjena dok ih umetanje bibliografije ili osvežavanje ne primene.</value>
+  </data>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Stil citiranja</value>
   </data>
@@ -7365,6 +7419,9 @@ Predlog: {4}</value>
   <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
     <value>Jezik bibliografije · {0}#{1}</value>
   </data>
+  <data name="RefreshCitationsHeadingLocation" xml:space="preserve">
+    <value>Naslov bibliografije · {0}#{1}</value>
+  </data>
   <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
     <value>Broj fusnote citata {0} · {1}#{2}</value>
   </data>
@@ -7403,6 +7460,9 @@ Predlog: {4}</value>
   </data>
   <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
     <value>Generisana bibliografija u {0}#{1} sadrži i nešto osim generisanih stavki, pa ostaje kako je napisana.</value>
+  </data>
+  <data name="RefreshCitationsKeptHeading" xml:space="preserve">
+    <value>Generisana bibliografija u {0}#{1} ne počinje naslovom od običnog teksta, pa njen naslov „{2}” ostaje kako je napisan umesto sačuvanog „{3}”.</value>
   </data>
   <data name="RefreshCitationsKeptNote" xml:space="preserve">
     <value>Fusnota generisanog citata u {0}#{1} sadrži i nešto osim citata „{2}”, pa ostaje kako je napisana; stil u tekstu daje „{3}”.</value>

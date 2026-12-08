@@ -53,6 +53,7 @@ internal sealed partial class CoreSuite
         await CslDisambiguationChecks();
         await CitationStyleChecks();
         await BibliographyChecks();
+        await BibliographySettingsChecks();
         await CitationRefreshChecks();
         await CitationNoteChecks();
         await Recovery();

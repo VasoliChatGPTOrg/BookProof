@@ -380,6 +380,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, () => OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : null );
         _commandRouter.Register( "citation-style", ChooseCitationStyleAsync, RevisionUnavailable );
         _commandRouter.Register( InsertBibliographyCommand, InsertBibliographyAsync, InsertBibliographyUnavailable );
+        _commandRouter.Register( BibliographySettingsCommand, EditBibliographySettingsAsync, RevisionUnavailable );
         _commandRouter.Register( RefreshCitationsCommand, RefreshCitationsAsync, RefreshCitationsUnavailable );
         _commandRouter.Register( "zotero-web-connect", ConnectZoteroWebAsync, ZoteroWebConnectUnavailable );
         _commandRouter.Register( "zotero-web-refresh", RefreshZoteroWebAsync, ZoteroWebRefreshUnavailable );

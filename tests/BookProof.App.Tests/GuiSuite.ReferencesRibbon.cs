@@ -1,5 +1,6 @@
 using Avalonia.LogicalTree;
 using Avalonia.Automation;
+using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -424,21 +425,10 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    /// <summary>Runs a command without an implementation and checks that its notice names the command and its issue.</summary>
-    private static void ExpectTrackedNotice( StudioWindow studio, string command, string title, int issue )
-    {
-        var running = studio.ExecuteAsync( command );
-        WaitForUi( () => running.IsCompleted || studio.OwnedWindows.OfType<RibbonNoticeDialog>().Any() );
-        var notice = studio.OwnedWindows.OfType<RibbonNoticeDialog>().Single();
-        var expected = UiText.Format( UiText.FeatureNotImplementedDetail, title, issue );
-        Check( notice.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == expected ), command + " does not name its tracked issue" );
-        notice.Close();
-        Pump( running );
-    }
-
     // Issue #354/#355 (References ribbon, commit 941f04da): the V8.2 groups and the tracked notice of each missing command. Issue #392
-    // (citation style selector) moved citation-style out of the gaps, so Bibliography settings is the command still tracked here.
-    private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and names the tracked issue of each missing command",
+    // (citation style selector, then the same settings command in the inherited References ribbon) moved citation-style and then
+    // Bibliography settings out of the gaps, so the References ribbon has no tracked notice left and Settings opens its own dialog.
+    private void ReferencesRibbon() => Test( "References groups notes, citations, bibliography, navigation, captions and Zotero and Bibliography settings opens its dialog",
         () =>
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
@@ -459,14 +449,10 @@ internal sealed partial class GuiSuite
         Check( insert.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( [ UiText.Content, UiText.Structure, UiText.RibbonLinks ] ),
             "Insert groups differ from V8.2" );
 
-        ( string Command, string Title, int Issue )[] missing =
-        [
-            ( "bibliography-settings", UiText.RibbonBibliographySettings, 392 )
-        ];
-        foreach ( var ( command, title, issue ) in missing )
-        {
-            ExpectTrackedNotice( studio, command, title, issue );
-        }
+        var ( settings, closing ) = OpenTextDialog<BibliographySettingsDialog>( studio, "bibliography-settings" );
+        Check( studio.Commands[ "bibliography-settings" ].Any( control => control.GetVisualAncestors().Contains( references ) ) && settings.Title == UiText.RibbonBibliographySettings,
+            "Bibliography settings is not a References command with its own dialog" );
+        InvokeTextDialogButton( settings, UiText.Cancel, closing );
 
         Check( Preserved( studio.Session.Project.After!, initial ) && studio.Session.ChangeVersion == version, "A placeholder changed the book" );
         studio.CloseTestSession();

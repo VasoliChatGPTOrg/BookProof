@@ -6,12 +6,13 @@ namespace Vipl.BookProof.Core;
 
 /// <summary>The bibliography of the book's cited records in the project style, ready to insert, with what the rendering left out.</summary>
 public sealed record GeneratedBibliography( string Heading, string Language, ImmutableArray<CslBibliographyEntry> Entries, int Unresolved,
-    ImmutableArray<CslFinding> Findings )
+    ImmutableArray<CslFinding> Findings, int HeadingLevel = BibliographySettings.DefaultHeadingLevel )
 {
-    public bool Equals( GeneratedBibliography? other ) => other is not null && Heading == other.Heading && Language == other.Language &&
-        Unresolved == other.Unresolved && ContentEquality.Same( Entries, other.Entries ) && ContentEquality.Same( Findings, other.Findings );
+    public bool Equals( GeneratedBibliography? other ) => other is not null && Heading == other.Heading && HeadingLevel == other.HeadingLevel &&
+        Language == other.Language && Unresolved == other.Unresolved && ContentEquality.Same( Entries, other.Entries ) &&
+        ContentEquality.Same( Findings, other.Findings );
 
-    public override int GetHashCode() => HashCode.Combine( Heading, Language, Unresolved, ContentEquality.Hash( Entries ) );
+    public override int GetHashCode() => HashCode.Combine( Heading, HeadingLevel, Language, Unresolved, ContentEquality.Hash( Entries ) );
 }
 
 /// <summary>
@@ -31,15 +32,19 @@ public static partial class BibliographyGeneration
 
     /// <summary>
     /// Renders the bibliography of the cited records. A book without linked citations, a style without a bibliography and a
-    /// bibliography whose every entry is empty are refused, so no empty section is inserted.
+    /// bibliography whose every entry is empty are refused, so no empty section is inserted. The heading is written at
+    /// <paramref name="headingLevel"/>, h2 unless the project's bibliography settings (#392) choose another level.
     /// </summary>
-    public static GeneratedBibliography Prepare( CitationScope scope, CitationStyleChoice choice, string heading, CancellationToken ct = default )
+    public static GeneratedBibliography Prepare( CitationScope scope, CitationStyleChoice choice, string heading,
+        int headingLevel = BibliographySettings.DefaultHeadingLevel, CancellationToken ct = default )
     {
         var trimmed = heading.Trim();
         if ( trimmed.Length is 0 or > MaximumHeadingLength )
         {
             throw new BookOperationRefusedException( ErrorText.Format( ErrorText.BibliographyHeadingInvalid, MaximumHeadingLength ) );
         }
+        ArgumentOutOfRangeException.ThrowIfLessThan( headingLevel, BibliographySettings.MinimumHeadingLevel );
+        ArgumentOutOfRangeException.ThrowIfGreaterThan( headingLevel, BibliographySettings.MaximumHeadingLevel );
         if ( scope.Occurrences.IsEmpty )
         {
             throw new BookOperationRefusedException( ErrorText.BibliographyHasNoCitations );
@@ -53,7 +58,7 @@ public static partial class BibliographyGeneration
         ImmutableArray<CslBibliographyEntry> entries = [ .. rendering.Bibliography.Where( entry => entry.Text.Length > 0 ) ];
         return entries.IsEmpty
             ? throw new BookOperationRefusedException( ErrorText.BibliographyIsEmpty )
-            : new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings );
+            : new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings, headingLevel );
     }
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>
@@ -87,12 +92,13 @@ public static partial class BibliographyGeneration
     private static string Markup( GeneratedBibliography bibliography, HashSet<string> ids )
     {
         var language = XmlSyntax.EscapeAttribute( bibliography.Language );
+        var heading = BibliographySettings.TagFor( bibliography.HeadingLevel );
         List<string> lines =
         [
             $"<{HtmlTags.Section} {MarkupAttributes.Id}=\"{Unique( SectionId, ids )}\" {MarkupAttributes.Class}=\"{BibliographySemantics.SectionClass}\" " +
                 $"{MarkupAttributes.Role}=\"{BibliographySemantics.Role}\" {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\" " +
                 $"{MarkupAttributes.Lang}=\"{language}\" {MarkupAttributes.XmlLang}=\"{language}\">",
-            $"<{HtmlTags.Heading2}>{XmlSyntax.EscapeText( bibliography.Heading )}</{HtmlTags.Heading2}>",
+            $"<{heading}>{XmlSyntax.EscapeText( bibliography.Heading )}</{heading}>",
             $"<{HtmlTags.Div} {MarkupAttributes.Class}=\"{BibliographySemantics.BodyClass}\">",
             .. EntryParagraphs( bibliography.Entries, ids ).Select( entry => entry.Markup ),
             $"</{HtmlTags.Div}>",

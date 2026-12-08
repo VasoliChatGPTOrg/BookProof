@@ -1856,6 +1856,9 @@ AFTER
   <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
     <value>A bibliography goes between blocks or at a paragraph boundary, not inside a heading, list, table or inline element.</value>
   </data>
+  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
+    <value>The book has no editable spine document that could hold the bibliography.</value>
+  </data>
   <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
     <value>This document writes XHTML with a namespace prefix; the bibliography can be inserted only in a document that uses the default XHTML namespace.</value>
   </data>

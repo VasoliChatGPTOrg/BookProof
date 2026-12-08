@@ -1,0 +1,89 @@
+namespace Vipl.BookProof.App.Dialogs.References;
+
+/// <summary>
+/// Edits the project's bibliography settings (#392): the heading text and level a generated bibliography is written with and where
+/// Insert bibliography places it, with a preview of the heading markup and the placement. It names the citation format the project
+/// style defines, which decides between notes and in-text citations. Nothing changes until the dialog is confirmed; confirming returns
+/// only the settings.
+/// </summary>
+internal sealed class BibliographySettingsDialog : StudioDialog
+{
+    private readonly TextBox _heading;
+    private readonly ComboBox _level;
+    private readonly ComboBox _placement;
+    private readonly TextBlock _preview = WrappedText( "" );
+    private readonly Button _use;
+
+    internal BibliographySettingsDialog( BibliographySettings saved, CitationStyleOption? style, string? styleProblem )
+    {
+        Title = UiText.RibbonBibliographySettings;
+        Classes.Add( StudioClasses.PresentationDialog );
+        _heading = TextField( "BibliographySettingsHeading", saved.Heading, UiText.BibliographyHeading );
+        DialogOption<int>[] levels =
+        [
+            .. Enumerable.Range( BibliographySettings.MinimumHeadingLevel, BibliographySettings.MaximumHeadingLevel )
+                .Select( level => new DialogOption<int>( level, UiText.Format( UiText.BibliographyHeadingLevelOption, level ) ) )
+        ];
+        _level = ChoiceField( "BibliographySettingsLevel", levels, saved.HeadingLevel, UiText.BibliographyHeadingLevel );
+        DialogOption<BibliographyPlacement>[] placements =
+        [
+            new( BibliographyPlacement.Caret, UiText.BibliographyPlacementCaret ),
+            new( BibliographyPlacement.EndOfBook, UiText.BibliographyPlacementEndOfBook ),
+            new( BibliographyPlacement.OwnDocument, UiText.BibliographyPlacementOwnDocument )
+        ];
+        _placement = ChoiceField( "BibliographySettingsPlacement", placements, saved.Placement, UiText.BibliographyPlacement );
+        Register( "BibliographySettingsPreview", _preview );
+        _use = Register( "BibliographySettingsUse", PrimaryButton( UiText.BibliographySettingsUse, Settings ) );
+
+        var headingLabel = new TextBlock
+        {
+            Text = UiText.BibliographyHeading
+        };
+        var fields = FormFields( headingLabel,
+            _heading,
+            Pair( UiText.BibliographyHeadingLevel, _level, UiText.BibliographyPlacement, _placement ),
+            Register( "BibliographySettingsFormat", WrappedText( StyleText( style, styleProblem ) ) ),
+            DialogTitle( UiText.BibliographySettingsPreview ),
+            _preview );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.BibliographySettingsIntro ) ], _use, fields );
+
+        _heading.TextChanged += ( _, _ ) => Changed();
+        _level.SelectionChanged += ( _, _ ) => Changed();
+        _placement.SelectionChanged += ( _, _ ) => Changed();
+        Changed();
+    }
+
+    private string Heading => _heading.Text?.Trim() ?? "";
+
+    private int Level => ( _level.SelectedItem as DialogOption<int> )?.Value ?? BibliographySettings.DefaultHeadingLevel;
+
+    private BibliographyPlacement Placement => ( _placement.SelectedItem as DialogOption<BibliographyPlacement> )?.Value ?? BibliographyPlacement.Caret;
+
+    private object? Settings() => Heading.Length is > 0 and <= BibliographyGeneration.MaximumHeadingLength ? new BibliographySettings( Heading, Level, Placement ) : null;
+
+    /// <summary>The citation format the project style defines, and whether it has a bibliography at all; a saved style that cannot be read names its problem.</summary>
+    private static string StyleText( CitationStyleOption? style, string? problem )
+    {
+        if ( style is null )
+            return problem ?? "";
+        var text = UiText.Format( UiText.BibliographySettingsCitationFormat, CitationStyleDialog.FormatName( style.Style.CitationFormat ),
+            style.Style.IsNoteStyle ? UiText.BibliographySettingsNoteStyle : UiText.BibliographySettingsInTextStyle, style.Title );
+        return style.Style.HasBibliography ? text : text + Environment.NewLine + UiText.Format( UiText.BibliographySettingsNoBibliography, style.Title );
+    }
+
+    /// <summary>Shows the heading markup the settings write and where Insert bibliography places it; Use needs a valid heading.</summary>
+    private void Changed()
+    {
+        var valid = Settings() is BibliographySettings;
+        _use.IsEnabled = valid;
+        if ( !valid )
+        {
+            _preview.Text = Core.Localization.ErrorText.Format( Core.Localization.ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength );
+            return;
+        }
+
+        var tag = BibliographySettings.TagFor( Level );
+        var placement = ( _placement.SelectedItem as DialogOption<BibliographyPlacement> )?.Label ?? "";
+        _preview.Text = $"<{tag}>{Heading}</{tag}>" + Environment.NewLine + UiText.Format( UiText.BibliographySettingsPreviewPlacement, placement );
+    }
+}
