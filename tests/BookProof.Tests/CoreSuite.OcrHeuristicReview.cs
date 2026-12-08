@@ -60,7 +60,7 @@ internal sealed partial class CoreSuite
         var refused = await TransformRefusal( () => session.ApplyPreparationAsync( preview, [ 2 ] ) );
         Check( refused.Contains( ".scene-break", StringComparison.Ordinal ) && drafted.Unchanged, "A scene break the validation profile refuses was written: " + refused );
 
-        var selection = PreparationSelection<OcrHeuristicOptions, HeuristicProposal>.All( preview ).Reject( 2 ).Reject( 3 );
+        var selection = PreparationSelection.All( preview ).Reject( 2 ).Reject( 3 );
         await CheckPreparationApplied( drafted, preview, selection.Accepted, ( "a.xhtml", "toward the old village" ), ( "a.xhtml", "према старом</p>\n<p>селу" ),
             ( "a.xhtml", "<p>* * *</p>" ), ( "b.xhtml", "<h1>CHAPTER 3</h1>" ), ( "b.xhtml", "began at dawn.</p>\n<p>The second" ) );
     }

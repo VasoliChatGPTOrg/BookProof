@@ -134,6 +134,12 @@ dotnet_diagnostic.CA1862.severity = warning
 dotnet_diagnostic.CA1859.severity = none
 dotnet_diagnostic.CA1863.severity = none
 
+# The single-view window stands in for Avalonia's Window on the browser, Android and iOS heads. The shared StudioWindow
+# code sets desktop-only window properties in object initializers, so they stay write-only instance members that accept
+# and ignore the value; static members could not be set there (TD-39).
+[src/BookProof.SingleView/SingleViewWindow.cs]
+dotnet_diagnostic.CA1822.severity = none
+
 # The generators target netstandard2.0, which has no GeneratedRegexAttribute (TD-57).
 [src/BookProof.Generators/**.cs]
 dotnet_diagnostic.SYSLIB1045.severity = none

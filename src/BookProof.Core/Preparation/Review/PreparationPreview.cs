@@ -152,6 +152,17 @@ public sealed class PreparationPreview<TOptions, TFinding> : ITransformPreview
     }
 }
 
+/// <summary>Creates selections over a preview; the type arguments follow from the preview.</summary>
+public static class PreparationSelection
+{
+    /// <summary>Every change of the preview accepted, as the run proposes them.</summary>
+    public static PreparationSelection<TOptions, TFinding> All<TOptions, TFinding>( PreparationPreview<TOptions, TFinding> preview )
+    {
+        ArgumentNullException.ThrowIfNull( preview );
+        return new( preview, [ .. preview.Changes.Select( change => change.Number ) ] );
+    }
+}
+
 /// <summary>
 /// The changes of one reviewed preparation a reviewer accepts. Its changes are independent, so accepting or rejecting one
 /// leaves every other as it was. Each edit returns a new selection.
@@ -162,17 +173,10 @@ public sealed class PreparationSelection<TOptions, TFinding> : ITransformSelecti
 
     public ImmutableSortedSet<int> Accepted { get; }
 
-    private PreparationSelection( PreparationPreview<TOptions, TFinding> preview, ImmutableSortedSet<int> accepted )
+    internal PreparationSelection( PreparationPreview<TOptions, TFinding> preview, ImmutableSortedSet<int> accepted )
     {
         Preview = preview;
         Accepted = accepted;
-    }
-
-    /// <summary>Every change of the preview accepted, as the run proposes them.</summary>
-    public static PreparationSelection<TOptions, TFinding> All( PreparationPreview<TOptions, TFinding> preview )
-    {
-        ArgumentNullException.ThrowIfNull( preview );
-        return new( preview, [ .. preview.Changes.Select( change => change.Number ) ] );
     }
 
     public int ChangeCount => Preview.Changes.Length;
@@ -183,7 +187,7 @@ public sealed class PreparationSelection<TOptions, TFinding> : ITransformSelecti
 
     public PreparationSelection<TOptions, TFinding> Reject( int number ) => new( Preview, Accepted.Remove( Preview.Change( number ).Number ) );
 
-    public PreparationSelection<TOptions, TFinding> WithAll( bool accepted ) => accepted ? All( Preview ) : new( Preview, [] );
+    public PreparationSelection<TOptions, TFinding> WithAll( bool accepted ) => accepted ? PreparationSelection.All( Preview ) : new( Preview, [] );
 
     /// <summary>A reviewed preparation has no rules of its own to count changes for.</summary>
     public ( int Changes, int Matches )? Found( string ruleId ) => null;
