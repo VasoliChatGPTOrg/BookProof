@@ -36,6 +36,24 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+### Handover — Opus runner stopped on the owner's request (2026-12-08)
+
+- **Delivered this session and on main** (each has its own entry below): #593, #588, #592, #590 (+ #626 fix), #596, #597, #606, #607, #608, #609, #576, #572, #627, #628, TD-75 (src/tools part), TD-78 #625, the #527 audit, #521 (sr-Cyrl slice), and TD-80. The last runner commit before this entry is 379c496b. The runner closed no issues, because its pushes start no CI. Their passing CI runs on the listed SHAs still need to be recorded and the issues closed by the account that transcribes these notes.
+- **Unverified work stopped mid-flight.** Patches are on branch `claude/wizardly-darwin-2rw82a` (3ddf6a0a) in `handoff/opus-unverified/`, with a README. None of them is on main:
+  - #573 touch tablet/phone layout (base 6c7da4e3). The agent reported 2 of 3 failures in a test group that it said also fails on main; that claim is unconfirmed.
+  - TD-75 #621 analyzer sites in the test projects (base 6c7da4e3).
+  - TD-79 and TD-84 (proposed in #527): explicit focus-command routing and the shared PDF-focus refusal (base b0ff9ccf).
+  - TD-82 (proposed in #527) had barely started and was discarded.
+- **`active` labels removed** from #573 and #621. Both still carry `runner: opus`.
+- **Next actionable items:**
+  1. Apply and verify the three patches above.
+  2. Transcribe TD-79 to TD-87 from `docs/design/ARCHITECTURE-AUDIT-527.md` as issues (TD-80 is already delivered).
+  3. TD-82, TD-81.
+  4. Fix the SIGPIPE flake in `scripts/smoke_android.sh` (owner of #575, see the entry below).
+  5. Add a culture option to `scripts/capture_gui.py` for the sr-Cyrl captures.
+- **Blocked:** #575 needs an Android SDK, which this container lacks. The remaining #521 languages need translators.
+- **Pending owner decisions and approvals:** listed in the per-issue entries below. They include captures awaiting approval, the #628 `workflows` token permission, and a native-speaker review of the sr-Cyrl text.
+
 ### Handout: intermittent tests/ci failure in `test_android_emulator_smoke` (#575 owner) — Opus runner
 
 - Symptom: `test_rejects_google_play_services_and_early_exit (scenario='google-play')` sometimes fails with `AssertionError: 'Google Play services' not found in ''`. stderr is empty and the exit code is nonzero. The runner caught it 3 times in about 10 `unittest discover -s tests/ci` runs on a loaded machine.
