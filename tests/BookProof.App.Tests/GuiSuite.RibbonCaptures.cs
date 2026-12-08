@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
         CaptureReferenceLocators();
         CaptureEditionComparison();
         CapturePrintPageSetup();
+        CapturePrintColumns();
         CaptureTransformRules();
         CaptureTextNormalization();
         CaptureOcrHeuristics();

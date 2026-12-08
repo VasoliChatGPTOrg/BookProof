@@ -1,3 +1,4 @@
+using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 
@@ -22,14 +23,11 @@ internal sealed partial class GuiSuite
         {
             var definition = PrintSettingRegistry.Find( key )!;
             Check( definition is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( definition ) is null
-                   && ToolTip.GetTip( Field( id ) ) is string tip && !tip.Contains( UiText.Format( UiText.PrintSettingStateNotApplied, 588 ), StringComparison.Ordinal ),
+                   && ToolTip.GetTip( PrintColumnField( studio, id ) ) is string tip && !tip.Contains( UiText.Format( UiText.PrintSettingStateNotApplied, 588 ), StringComparison.Ordinal ),
                 $"The {key} field still says that the print does not apply it" );
         }
 
-        Field( "print-columns" ).Value = 2m;
-        Dispatcher.UIThread.RunJobs();
-        Field( "print-column-gap" ).Value = 8m;
-        Dispatcher.UIThread.RunJobs();
+        SetPrintColumnExample( studio );
         var gap = PrintSettingRegistry.Find( "columnGap" )!;
         Check( PrintProfiles.Value( panel.Profile, "columns" ).Number == 2m && PrintProfiles.Value( panel.Profile, "columnGap" ).Number == 8m
                && studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( gap ), PrintSettingText.Value( gap, PrintSettingValue.Of( 8m ) ) ),
@@ -50,8 +48,6 @@ internal sealed partial class GuiSuite
         Check( BookUntouched( studio, revision ), "Printing in columns changed the revision" );
         studio.CloseTestSession();
         return;
-
-        NumericUpDown Field( string id ) => studio.Commands[ id ].OfType<NumericUpDown>().Single();
 
         // A full page in columns starts its lines at as many left edges as it has columns.
         static int Columns( PrintPage page ) => page.TextRuns.Select( run => Math.Round( run.Bounds.Left ) ).Distinct().Count();
@@ -85,4 +81,42 @@ internal sealed partial class GuiSuite
         Check( preview.Artifacts is { Findings.IsEmpty: true } && BookUntouched( studio, revision ), "Switching hyphenation off kept the finding, or the print changed the revision" );
         studio.CloseTestSession();
     } );
+
+    // Issues #588 and #399 (native visual evidence): capture the actual paginated preview with two columns
+    // and the chosen gap, after both the current print and the first page bitmap are ready.
+    private void CapturePrintColumns() => Test( "The print preview renders two typeset columns in each application theme and width",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Print column captures need a capture report." );
+        var studio = OpenPrintBook( 30 );
+        StatePrint( studio, ( "sheetPaper", PrintSettingValue.Of( "A3" ) ) );
+        Execute( studio, "workspace-print", "print-view-single", "print-fit-page" );
+        SelectRibbonPage( studio, StudioRibbonTab.PageLayout );
+        SetPrintColumnExample( studio );
+
+        CapturePanelAtWidths( report,
+            studio,
+            "print-columns",
+            () =>
+        {
+            SettlePrintPreview( studio );
+            var preview = studio.PrintPreview;
+            Check( !preview.Stale && preview.Artifacts is { PageCount: > 1, Findings.IsEmpty: true, SheetsPdf.IsEmpty: false }
+                && preview.ShownUnits is [ { Unit: 0, Image: not null } ]
+                && PrintProfiles.Value( studio.PrintSettings.Profile, "columns" ).Number == 2m
+                && PrintProfiles.Value( studio.PrintSettings.Profile, "columnGap" ).Number == 8m,
+                "The capture did not show the first page of the current two-column print" );
+        } );
+        studio.CloseTestSession();
+    } );
+
+    private static void SetPrintColumnExample( StudioWindow studio )
+    {
+        PrintColumnField( studio, "print-columns" ).Value = 2m;
+        Dispatcher.UIThread.RunJobs();
+        PrintColumnField( studio, "print-column-gap" ).Value = 8m;
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    private static NumericUpDown PrintColumnField( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<NumericUpDown>().Single();
 }
