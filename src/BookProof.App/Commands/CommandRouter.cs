@@ -90,8 +90,9 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     internal bool HasHandler( string id ) => Resolve( id ) is not null;
 
     /// <summary>
-    /// Fails fast when two definitions share an ID or a scoped shortcut, when a catalog entry or a placed command control
-    /// names an ID without a handler, and when a pending placement already has a handler or is no longer placed.
+    /// Fails fast when two definitions share an ID or a scoped shortcut, when a catalog entry lacks a handler registered
+    /// under its own ID or a placed command control names an ID without a handler, and when a pending placement already
+    /// has a handler or is no longer placed.
     /// </summary>
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {
@@ -104,11 +105,13 @@ internal sealed class CommandRouter( Func<string?> unavailable )
             throw new InvalidOperationException( UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, string.Join( ", ", repeated ) ) );
         }
 
+        // A catalog command needs a handler registered under its own identifier: a prefix binding would also answer for a
+        // misspelled or removed identifier (TD-79, proposed in #527). Placements may name run-time prefix identifiers.
         var pending = StudioCommandCatalog.PendingPlacements;
         var missing = StudioCommandCatalog.Definitions
             .Select( definition => definition.Id )
-            .Concat( placements.Except( pending ) )
-            .Where( id => !HasHandler( id ) )
+            .Where( id => !_handlers.ContainsKey( id ) )
+            .Concat( placements.Except( pending ).Where( id => !HasHandler( id ) ) )
             .Distinct( StringComparer.Ordinal )
             .ToArray();
         if ( missing.Length > 0 )

@@ -312,11 +312,6 @@ public sealed partial class StudioWindow
         }
         if ( CommandExecuting )
             return;
-        if ( PdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )
-        {
-            GlobalStatus.Text = UiText.SelectAnEPUBSourceToChangeItsEditorOr;
-            return;
-        }
         if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
         {
             GlobalStatus.Text = reason;

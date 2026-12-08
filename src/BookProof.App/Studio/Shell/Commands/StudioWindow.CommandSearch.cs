@@ -35,6 +35,8 @@ public sealed partial class StudioWindow
 
     internal string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
 
+    internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
+
     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
     private bool Refused( string? reason )
     {
@@ -218,36 +220,5 @@ public sealed partial class StudioWindow
         _navigation.Changes.Results.SelectedItem = current;
         return;
         TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
-    }
-
-    private async Task FocusToolAsync( string pane )
-    {
-        if ( ToolDock is null || !KnownPane( pane ) )
-            return;
-        if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
-        {
-            SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
-        }
-        SelectToolPane( pane );
-        // Focusing the book panel by its resources command shows the resources; the contents have their own command.
-        switch ( pane )
-        {
-            case BookPane:
-                ShowBookView( true );
-                break;
-            case FindPane:
-                EnsureFindPaneSpace();
-                _findPanel.FocusQuery();
-                break;
-            case PdfAlignmentPane:
-                EnsurePdfAlignmentSpace();
-                break;
-            case ValidationPane when _problems.HasAccessibilityFindings:
-                EnsureBottomToolSpace( pane, "Panel.AuditProblemsMinimumHeight" );
-                break;
-        }
-
-        GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );
     }
 }

@@ -144,9 +144,10 @@ public sealed partial class StudioWindow
 
     private void RegisterDocumentViewCommands()
     {
-        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ), () => BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst );
-        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), DesignViewUnavailable );
-        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), DesignViewUnavailable );
+        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ),
+            () => PdfPresentationUnavailable() ?? ( BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst ) );
+        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
+        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
         _commandRouter.Register( SourceWordWrapCommand, ToggleSourceWordWrap, SourceWordWrapUnavailable );
         _commandRouter.Register( "source-view-preferences", EditSourceViewAsync,
             () => SelectedSourceBook is { } book && WorkspaceState.IsTextResource( book, State.ActivePath ) ? null : UiText.SelectATextualBookResourceFirst );
@@ -158,12 +159,13 @@ public sealed partial class StudioWindow
             State.Flow = DocumentFlow.Pages;
             await RefreshLiveAsync();
         },
-            () => !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null );
+            () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource
+                : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null ) );
         _commandRouter.Register( "continuous", async () =>
         {
             State.Flow = DocumentFlow.Continuous;
             await RefreshLiveAsync();
-        }, BookViewUnavailable );
+        }, () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
         _commandRouter.Register( [ .. PageBreakCommands.Select( command => command.Id ) ], ShowPageBreaksAsync, _ => BookViewUnavailable() );
         _commandRouter.Register( "ruler",
             async () =>
@@ -171,9 +173,9 @@ public sealed partial class StudioWindow
             State.ShowRuler = !State.ShowRuler;
             await RefreshLiveAsync();
         },
-            () => !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null );
+            () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null ) );
         _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ),
-            () => State.Mode == WorkMode.Compare ? UiText.CompareReadsWholeBooks : BookViewUnavailable() );
+            () => PdfPresentationUnavailable() ?? ( State.Mode == WorkMode.Compare ? UiText.CompareReadsWholeBooks : BookViewUnavailable() ) );
         _commandRouter.Register( "show-formatting",
             async () =>
         {
@@ -193,7 +195,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "show-blocks", ToggleBlockBoundaries,
             () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.BlockBoundariesRequireDesign : null ) );
         _commandRouter.Register( [ "formatting-marks", "whitespace" ], ToggleEditingGuideAsync, _ => BookViewUnavailable() );
-        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), BookViewUnavailable );
+        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
         _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
@@ -220,6 +222,13 @@ public sealed partial class StudioWindow
     private bool HtmlSourceSelected => SelectedSourceBook?.FindDocument( State.ActivePath ) is not null;
 
     private string? BookViewUnavailable() => BookSourceSelected ? null : UiText.SelectABookSourceFirst;
+
+    /// <summary>
+    /// The one refusal of the EPUB editor and presentation commands while the read-only PDF has focus, which has its own page
+    /// controls (TD-84, proposed in #527). The commands' availability reports it, so the palette, the disabled state and
+    /// execution give the same reason.
+    /// </summary>
+    private string? PdfPresentationUnavailable() => PdfFocused ? UiText.SelectAnEPUBSourceToChangeItsEditorOr : null;
 
     private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
 

@@ -53,6 +53,13 @@ class CommandMatrixTests(unittest.TestCase):
         undescribed = [row['id'] for row in self.rows if not row['coverage']]
         self.assertLessEqual(len(undescribed), UNDESCRIBED_LIMIT, 'Commands described by no coverage document: ' + ', '.join(undescribed))
 
+    def test_every_focus_command_is_registered_by_its_own_identifier(self):
+        # TD-79 (proposed in #527), "the matrix then lists a handler for every focus-* ID": an open "focus-" prefix
+        # registration left catalog focus commands without a handler of their own, so a renamed panel or command passed
+        # startup verification and the matrix and failed only when a person clicked it.
+        unregistered = [row['id'] for row in self.rows if row['id'].startswith('focus-') and not row['registered']]
+        self.assertEqual([], unregistered, 'Focus commands without their own registration')
+
     def test_the_rendered_matrix_lists_every_command_once(self):
         text = command_matrix.render()
         for row in self.rows:

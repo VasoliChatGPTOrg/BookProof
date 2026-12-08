@@ -278,7 +278,6 @@ public sealed partial class StudioWindow
     }
 
     private const string ToolActionPrefix = "tool:";
-    private const string FocusPanelPrefix = "focus-";
 
     private static ( string Id, string Label, string Icon )[] ToolActions() => [
         ( "show", UiText.Show, Icon: "panels" ),
@@ -883,7 +882,7 @@ public sealed partial class StudioWindow
             }
         },
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
-        _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
+        RegisterPanelFocusCommands();
         RegisterPanelToggleCommands();
     }
 

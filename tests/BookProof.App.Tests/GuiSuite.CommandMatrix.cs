@@ -50,4 +50,84 @@ internal sealed partial class GuiSuite
         // Without any book: every refused command leaves the empty session as it is and says why.
         string[] Refused() => [ .. definitions.Where( definition => studio.CommandUnavailable( definition.Id ) is not null ).Select( definition => definition.Id ) ];
     } );
+
+    // TD-79 (proposed in #527), "an unknown suffix has no handler and VerifyCatalog rejects it; the matrix lists a handler
+    // for every focus-* ID": an open "focus-" prefix answered for every identifier that starts with it, so startup
+    // verification accepted a misspelled or removed focus command and an unknown panel was routed and silently ignored.
+    // Startup verification now requires each catalog command's own handler, and every catalog focus command shows and
+    // selects the panel it names.
+    private void FocusCommandRoutingChecks()
+    {
+        Test( "Command verification rejects a catalog command answered only by a prefix, such as an open focus prefix",
+            () =>
+        {
+            var router = new CommandRouter( () => null );
+            router.Register( [ .. StudioCommandCatalog.Definitions.Select( definition => definition.Id ).Where( id => id != "focus-book" ) ], _ => Task.CompletedTask );
+            router.RegisterPrefix( "focus-", _ => Task.CompletedTask );
+            Check( router.HasHandler( "focus-nonexistent" ), "The prefix binding no longer answers for its own identifiers" );
+            string? rejection = null;
+            try
+            {
+                router.VerifyCatalog( StudioCommandCatalog.PendingPlacements );
+            }
+            catch ( InvalidOperationException error )
+            {
+                rejection = error.Message;
+            }
+
+            Check( rejection is not null && rejection.Contains( "focus-book", StringComparison.Ordinal ) && !rejection.Contains( "focus-find", StringComparison.Ordinal ),
+                "Startup verification accepted a catalog focus command that only a prefix handles: " + rejection );
+        } );
+        Test( "Every catalog focus command has its own handler and shows and selects the panel it names, and an unknown focus identifier has none",
+            () =>
+        {
+            var studio = OpenRevision( NavigationBook() );
+            var dock = studio.ToolDock!;
+            var focusCommands = StudioCommandCatalog.Definitions
+                .Select( definition => definition.Id )
+                .Where( id => id.StartsWith( "focus-", StringComparison.Ordinal ) && id != "focus-source-divider" )
+                .ToArray();
+            Check( focusCommands.Length == WorkspaceDockingState.Defaults.Length - WorkspaceDockingState.AdditionalPanes.Length,
+                "The catalog no longer offers one focus command per default panel: " + string.Join( ", ", focusCommands ) );
+            Check( !studio.HandlesCommand( "focus-nonexistent" ) && !studio.HandlesCommand( "focus-styles" ), "An identifier that names no catalog focus command has a handler" );
+            foreach ( var id in focusCommands )
+            {
+                var pane = id[ "focus-".Length .. ];
+                Check( studio.HandlesCommand( id ) && WorkspaceDockingState.KnownPane( pane ), $"{id} has no handler or names no panel" );
+                Pump( studio.ChangeToolDockAsync( "hide", pane ) );
+                Check( dock.IsHidden( pane ), $"{pane} did not hide" );
+                Execute( studio, id );
+                Check( !dock.IsHidden( pane ) && dock.IsSelected( pane ), $"{id} did not show and select its panel: " + studio.GlobalStatus.Text );
+            }
+
+            studio.CloseTestSession();
+        } );
+    }
+
+    // TD-84 (proposed in #527), "with the PDF pane focused, each of the eight commands reports the same reason through
+    // CommandUnavailable and through execution": the dispatcher refused these commands with its own message while their
+    // availability gave another, so the palette and the disabled state disagreed with execution. One availability owner now
+    // gives one localized reason everywhere, and the refused command leaves the presentation as it was.
+    private void PdfPresentationRefusalChecks() => Test( "With the PDF focused the EPUB editor and presentation commands give one reason in the command search, availability and execution",
+        () =>
+    {
+        var studio = PdfFocusedDemo();
+        Check( studio.State.PdfFocused, "The PDF did not take focus" );
+        var ( editor, flow, scope, ruler ) = ( studio.State.Editor, studio.State.Flow, studio.State.Scope, studio.State.ShowRuler );
+        string[] presentationCommands = [ "view-code", "view-split", "view-design", "pages", "continuous", "current-html", "entire-epub", "ruler" ];
+        foreach ( var id in presentationCommands )
+        {
+            var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Title;
+            Check( studio.CommandUnavailable( id ) == UiText.SelectAnEPUBSourceToChangeItsEditorOr
+                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == UiText.SelectAnEPUBSourceToChangeItsEditorOr,
+                $"{id} gave another reason while the PDF had focus: " + studio.CommandUnavailable( id ) );
+            studio.GlobalStatus.Text = "";
+            Execute( studio, id );
+            Check( studio.GlobalStatus.Text == UiText.SelectAnEPUBSourceToChangeItsEditorOr && studio.State.PdfFocused
+                && studio.State.Editor == editor && studio.State.Flow == flow && studio.State.Scope == scope && studio.State.ShowRuler == ruler,
+                $"{id} ran or reported another reason while the PDF had focus: " + studio.GlobalStatus.Text );
+        }
+
+        studio.CloseTestSession();
+    } );
 }
