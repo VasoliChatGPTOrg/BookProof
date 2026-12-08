@@ -308,6 +308,31 @@ internal sealed partial class CoreSuite
                 } ] );
             } );
 
+        // Issue #585 (import/export buttons reusing the bounded rule file codecs): the rule editors export through one writer
+        // for every kind of rules file, which writes the .bprules file atomically and never over a protected input or under
+        // another extension.
+        await Test( "A rules file of any kind is written atomically as .bprules and never over a protected input or under another extension",
+            async () =>
+            {
+                var directory = Directory.CreateTempSubdirectory( "bookproof-rules-" ).FullName;
+                try
+                {
+                    var path = Path.Combine( directory, "rules" + TransformRuleFile.FileExtension );
+                    var rules = new TransformRuleSet( [ TextTransformRule.Create( "Dashes", TextMatchKind.Literal, "--", "—" ) ] );
+                    await TransformRuleFile.WriteAsync( TransformRuleFile.Serialize( rules ), path, [] );
+                    var written = await File.ReadAllTextAsync( path );
+                    Check( TransformRuleFile.Serialize( TransformRuleFile.Parse( written ) ) == written, "The written rules did not read back" );
+                    Check( await OutputRefusal( () => TransformRuleFile.WriteAsync( "{}", path, [ path ] ) ) == ErrorText.TheTransformRulesFileMustUseADifferentPath
+                           && await OutputRefusal( () => TransformRuleFile.WriteAsync( "{}", Path.Combine( directory, "rules.json" ), [] ) ) == ErrorText.ChooseTransformRulesDestination
+                           && await File.ReadAllTextAsync( path ) == written && !File.Exists( Path.Combine( directory, "rules.json" ) ),
+                        "A protected or misnamed destination was written" );
+                }
+                finally
+                {
+                    Directory.Delete( directory, true );
+                }
+            } );
+
         // Issue #454 (import/export, round-trip): a rules file holds every field of every rule in order, reads back to an equal
         // set and writes the same text again; a newer, foreign, malformed or unusable file is refused with its reason.
         await Test( "Transform rules files round-trip every rule exactly in a stable text and refuse newer, foreign, malformed and unusable files",

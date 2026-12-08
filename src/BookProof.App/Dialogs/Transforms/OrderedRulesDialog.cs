@@ -38,6 +38,13 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     private Control _editor = new Panel();
     private string? _selectedId;
     private readonly bool _forStage;
+    private readonly RuleFiles? _files;
+    private readonly Button? _import, _export;
+    private readonly TextBlock _fileStatus = new()
+    {
+        TextWrapping = TextWrapping.Wrap,
+        IsVisible = false
+    };
 
     /// <summary>Why the last field edit was refused, shown until the rule is edited again or another is selected.</summary>
     private string? _fieldError;
@@ -57,7 +64,9 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     /// The rules belong to an automation stage (#598): the primary button keeps them for the stage once a dry run of them is current,
     /// and no change is applied, accepted or rejected here.
     /// </param>
-    protected OrderedRulesDialog( ImmutableArray<TRule> rules, ImmutableArray<string> documents, Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> preview, bool forStage )
+    /// <param name="files">Imports and exports rules files of this kind (#585), or null when the editor offers neither.</param>
+    protected OrderedRulesDialog( ImmutableArray<TRule> rules, ImmutableArray<string> documents, Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> preview, bool forStage,
+        RuleFiles? files )
     {
         Rules = rules;
         _forStage = forStage;
@@ -83,7 +92,17 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         _remove = ActionButton( "TransformRuleRemove", UiText.TransformRuleRemove, RemoveSelected );
         _moveUp = ActionButton( "TransformRuleMoveUp", UiText.TransformRuleMoveUp, () => MoveSelected( - 1 ) );
         _moveDown = ActionButton( "TransformRuleMoveDown", UiText.TransformRuleMoveDown, () => MoveSelected( 1 ) );
+        _files = files;
+        Register( "TransformRuleFileStatus", _fileStatus );
+        if ( files is not null )
+        {
+            _import = ActionButton( "TransformRuleImport", UiText.TransformRulesImport, () => FileTask = ImportRulesAsync( files ) );
+            _export = ActionButton( "TransformRuleExport", UiText.TransformRulesExport, () => FileTask = ExportRulesAsync( files ) );
+        }
     }
+
+    /// <summary>The import or export in progress, if any; a test waits for it.</summary>
+    internal Task FileTask { get; private set; } = Task.CompletedTask;
 
     protected override Task<TSelection> PreviewAsync( CancellationToken ct ) => _preview( Rules, ct );
 
@@ -106,6 +125,14 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
 
     /// <summary>Why each rule that cannot run cannot, by rule id.</summary>
     protected abstract IEnumerable<TransformRuleProblem> Problems();
+
+    /// <summary>The rules as a rules file of this kind states them.</summary>
+    /// <exception cref="InvalidDataException">A rule cannot be stated in a rules file.</exception>
+    protected abstract string Serialize( ImmutableArray<TRule> rules );
+
+    /// <summary>The rules a rules file of this kind holds.</summary>
+    /// <exception cref="InvalidDataException">The text is not a usable rules file of this kind.</exception>
+    protected abstract ImmutableArray<TRule> Parse( string text );
 
     /// <summary>Loads the kind's own fields from a rule.</summary>
     protected abstract void Fill( TRule rule );
@@ -162,7 +189,9 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
             Classes = { StudioClasses.FieldLabel },
             Children =
             {
-                Text( UiText.TransformRuleList, StudioClasses.Muted ), Wrap( ActionButton( "TransformRuleAdd", UiText.TransformRuleAdd, AddRule ), _remove, _moveUp, _moveDown )
+                Text( UiText.TransformRuleList, StudioClasses.Muted ),
+                Wrap( [ ActionButton( "TransformRuleAdd", UiText.TransformRuleAdd, AddRule ), _remove, _moveUp, _moveDown, .. new[] { _import, _export }.OfType<Button>() ] ),
+                _fileStatus
             }
         } );
         Place( rules, _ruleList, 1 );
@@ -257,6 +286,51 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         FirstField.Focus();
     }
 
+    /// <summary>
+    /// Replaces the rules by those of a chosen rules file of this kind. A file that cannot be read, or that holds another kind of
+    /// rule, changes nothing and says why; the dry run of the rules shown before is no longer current either way the rules change.
+    /// </summary>
+    private async Task ImportRulesAsync( RuleFiles files )
+    {
+        try
+        {
+            if ( await files.Open() is not { } file )
+                return;
+            var rules = Parse( file.Text );
+            Rules = rules;
+            ShowFileStatus( UiText.Format( UiText.TransformRulesImported, rules.Length, file.Name ), false );
+            Select( rules.IsEmpty ? null : Head( rules[ 0 ] ).Id );
+        }
+        catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
+        {
+            ShowFileStatus( UiText.Format( UiText.TransformRulesNotImported, refused.Message ), true );
+        }
+    }
+
+    /// <summary>Writes the rules shown, in order and with their state and scope, as a rules file of this kind; nothing else changes.</summary>
+    private async Task ExportRulesAsync( RuleFiles files )
+    {
+        try
+        {
+            if ( await files.Save( Serialize( Rules ) ) is { } name )
+            {
+                ShowFileStatus( UiText.Format( UiText.TransformRulesExported, Rules.Length, name ), false );
+            }
+        }
+        catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException or IOException or UnauthorizedAccessException )
+        {
+            ShowFileStatus( UiText.Format( UiText.TransformRulesNotExported, refused.Message ), true );
+        }
+    }
+
+    private void ShowFileStatus( string text, bool refused )
+    {
+        _fileStatus.Text = text;
+        _fileStatus.IsVisible = true;
+        _fileStatus.Classes.Set( StudioClasses.FileError, refused );
+        _fileStatus.Classes.Set( StudioClasses.Muted, !refused );
+    }
+
     private void RemoveSelected()
     {
         if ( IndexOf( _selectedId ) is not ( var index and >= 0 ) )
@@ -313,6 +387,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         _remove.IsEnabled = position >= 0;
         _moveUp.IsEnabled = position > 0;
         _moveDown.IsEnabled = position >= 0 && position < Rules.Length - 1;
+        _export?.IsEnabled = !Rules.IsEmpty;
         _problem.Text = Rules.IsEmpty ? UiText.TransformRuleNone
             : _fieldError ?? ( _selectedId is not null ? problems.GetValueOrDefault( _selectedId ) : null ) ?? "";
         _problem.IsVisible = _problem.Text.Length > 0;

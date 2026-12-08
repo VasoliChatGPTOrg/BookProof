@@ -39,6 +39,10 @@ internal static class FilePatterns
 
     internal const string AutomationPlanFileName = "BookProof-automation" + AutomationPlanFile.FileExtension;
 
+    internal static string TransformRulesPattern { get; } = Pattern( TransformRuleFile.FileExtension );
+
+    internal const string TransformRulesFileName = "BookProof-rules" + TransformRuleFile.FileExtension;
+
     internal static string PrintProfileFileName( string name ) => NamedFile( name, "BookProof-print-profile", PrintProfileFile.FileExtension );
 
     /// <summary>The PDF of a book's print, named after the book.</summary>

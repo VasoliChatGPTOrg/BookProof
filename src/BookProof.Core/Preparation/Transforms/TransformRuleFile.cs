@@ -29,6 +29,9 @@ public static class TransformRuleFile
     public const string FormatName = "bookproof-transform-rules";
     public const int CurrentVersion = 1;
 
+    /// <summary>The extension of a rules file of any kind; the file names its kind, so a reader refuses a file of another kind.</summary>
+    public const string FileExtension = ".bprules";
+
     /// <summary>The largest file read; the rule set itself is unlimited, but a file this large is not one a person wrote.</summary>
     public const int MaximumCharacters = 16 * 1024 * 1024;
 
@@ -43,6 +46,13 @@ public static class TransformRuleFile
         TransformRuleFileEntry[] entries = [ .. rules.Rules.Select( Entry ) ];
         return JsonSerializer.Serialize( new TransformRuleFileContent( FormatName, CurrentVersion, entries ), TransformRuleFileJson.Default.TransformRuleFileContent );
     }
+
+    /// <summary>Writes a serialized rules file of any kind atomically to a destination that is none of the protected input paths.</summary>
+    /// <exception cref="InvalidDataException">The destination lacks the rules file extension.</exception>
+    /// <exception cref="BookOperationRefusedException">The destination is a protected input.</exception>
+    public static Task WriteAsync( string serialized, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
+        => OutputFile.WriteTextAsync( destination, FileExtension, serialized, protectedPaths,
+            ErrorText.ChooseTransformRulesDestination, ErrorText.TheTransformRulesFileMustUseADifferentPath, ct );
 
     /// <summary>Reads a rules file as a whole: a malformed, oversized, foreign or newer file, or one with an unusable rule, is refused with the reason.</summary>
     /// <exception cref="InvalidDataException">The file is not a usable transform rules file.</exception>

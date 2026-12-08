@@ -252,6 +252,7 @@ internal sealed partial class GuiSuite : IDisposable
         PublishingRibbon();
         PublicationPanel();
         AutomationWorkspace();
+        RuleFileImportExport();
         MoveElementsEditor();
         ReadingInkChecks();
         KantCorpusChecks();

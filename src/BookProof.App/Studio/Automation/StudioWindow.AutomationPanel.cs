@@ -93,6 +93,7 @@ public sealed partial class StudioWindow
         {
             Children =
             {
+                // The buttons wrap in the narrow panel rather than being cut off.
                 Heading( UiText.AutomationStages ),
                 _automationStages,
                 Wrap( _automationStageButtons ),
@@ -113,14 +114,6 @@ public sealed partial class StudioWindow
         };
         panel.AttachedToVisualTree += ( _, _ ) => ShowAutomationPanel();
         return panel;
-
-        // The buttons wrap in the narrow panel rather than being cut off.
-        static WrapPanel Wrap( params IEnumerable<Control> buttons )
-        {
-            var row = new WrapPanel();
-            row.Children.AddRange( buttons );
-            return row;
-        }
 
         static ListBox RowList() => new()
         {
@@ -272,13 +265,13 @@ public sealed partial class StudioWindow
         var name = stage?.Name ?? UiText.Format( UiText.NumberedName, AutomationKindTitle( kind ), AutomationPlan.Stages.Length + 1 );
         var edited = kind switch
         {
-            AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true ) ) is { } css
+            AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles ) ) is { } css
                 ? AutomationStage.Of( name, css.Rules )
                 : null,
-            AutomationStageKind.Html => await Dialogs.HtmlRulesAsync( this, new( stage?.HtmlRules ?? HtmlTransformRuleSet.Empty, documents, session.PreviewHtmlTransformsAsync, true ) ) is { } html
+            AutomationStageKind.Html => await Dialogs.HtmlRulesAsync( this, new( stage?.HtmlRules ?? HtmlTransformRuleSet.Empty, documents, session.PreviewHtmlTransformsAsync, true, RuleFiles ) ) is { } html
                 ? AutomationStage.Of( name, html.Rules )
                 : null,
-            _ => await Dialogs.TransformRulesAsync( this, new( stage?.TextRules ?? TransformRuleSet.Empty, stage is null, documents, session.PreviewTextTransformsAsync, true ) ) is { } text
+            _ => await Dialogs.TransformRulesAsync( this, new( stage?.TextRules ?? TransformRuleSet.Empty, stage is null, documents, session.PreviewTextTransformsAsync, true, RuleFiles ) ) is { } text
                 ? AutomationStage.Of( name, text.Rules )
                 : null
         };

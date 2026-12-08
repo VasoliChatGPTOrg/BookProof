@@ -161,8 +161,8 @@ internal sealed partial class CoreSuite
                     Check( AutomationPlanFile.Serialize( AutomationPlanFile.Parse( await File.ReadAllTextAsync( path ) ) ) == AutomationPlanFile.Serialize( plan ), "The written plan did not read back" );
                     var written = await File.ReadAllBytesAsync( path );
                     var other = plan.Moved( 0, plan.Stages.Length - 1 );
-                    Check( await WriteRefusal( () => AutomationPlanFile.WriteAsync( other, path, [ path ] ) ) == ErrorText.TheAutomationPlanFileMustUseADifferentPath
-                           && await WriteRefusal( () => AutomationPlanFile.WriteAsync( other, Path.Combine( directory, "plan.json" ), [] ) ) == ErrorText.ChooseAutomationPlanDestination
+                    Check( await OutputRefusal( () => AutomationPlanFile.WriteAsync( other, path, [ path ] ) ) == ErrorText.TheAutomationPlanFileMustUseADifferentPath
+                           && await OutputRefusal( () => AutomationPlanFile.WriteAsync( other, Path.Combine( directory, "plan.json" ), [] ) ) == ErrorText.ChooseAutomationPlanDestination
                            && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( written ) && !File.Exists( Path.Combine( directory, "plan.json" ) ),
                         "A protected or misnamed destination was written" );
                 }
@@ -175,20 +175,6 @@ internal sealed partial class CoreSuite
                 Check( comparison.Lines.Where( line => line.Kind != SourceLineKind.Same ).Select( line => ( line.Kind, line.BeforeLine, line.AfterLine, line.Text ) )
                         .SequenceEqual( [ ( SourceLineKind.Removed, 2, null, "<p>Two</p>" ), ( SourceLineKind.Added, null, 2, "<p>2</p>" ), ( SourceLineKind.Added, null, 4, "<p>Four</p>" ) ] ),
                     "The changed source did not compare by its lines" );
-                return;
-
-                static async Task<string?> WriteRefusal( Func<Task> write )
-                {
-                    try
-                    {
-                        await write();
-                        return null;
-                    }
-                    catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException )
-                    {
-                        return refused.Message;
-                    }
-                }
             } );
 
         // Issue #469 (large books; progress/cancel): a plan runs over a book of several hundred chapters, changes every
@@ -254,6 +240,20 @@ internal sealed partial class CoreSuite
         {
             Stages.Add( ( value.Stage, value.StageCount, value.Name ) );
             cancelAt?.Invoke( value.Stage )?.Cancel();
+        }
+    }
+
+    /// <summary>Why an output file writer refused its destination, or null when it wrote.</summary>
+    private static async Task<string?> OutputRefusal( Func<Task> write )
+    {
+        try
+        {
+            await write();
+            return null;
+        }
+        catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException )
+        {
+            return refused.Message;
         }
     }
 }

@@ -11536,4 +11536,22 @@ Suggestion: {4}</value>
   <data name="AutomationRemoveStage" xml:space="preserve">
     <value>Remove stage</value>
   </data>
+  <data name="TransformRulesImport" xml:space="preserve">
+    <value>Import rules</value>
+  </data>
+  <data name="TransformRulesExport" xml:space="preserve">
+    <value>Export rules</value>
+  </data>
+  <data name="TransformRulesImported" xml:space="preserve">
+    <value>Imported {0} rules from {1}; run the dry run again.</value>
+  </data>
+  <data name="TransformRulesNotImported" xml:space="preserve">
+    <value>The rules were not imported: {0}</value>
+  </data>
+  <data name="TransformRulesExported" xml:space="preserve">
+    <value>Exported {0} rules to {1}.</value>
+  </data>
+  <data name="TransformRulesNotExported" xml:space="preserve">
+    <value>The rules were not exported: {0}</value>
+  </data>
 </root>

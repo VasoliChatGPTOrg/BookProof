@@ -2,9 +2,11 @@ namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>What the HTML rule editor starts from: the rules, the content documents a scope may list and the dry run.</summary>
 /// <param name="Preview">Runs the rules over copies of the Revision and changes nothing; it is refused with the reason when the rules cannot run.</param>
+/// <param name="Files">Imports and exports rules files, or null when the editor offers neither.</param>
 /// <param name="ForStage">The editor edits the rules of an automation stage: it returns them without applying any change.</param>
 internal sealed record HtmlRulesRequest( HtmlTransformRuleSet Rules, ImmutableArray<string> Documents, Func<HtmlTransformRuleSet, CancellationToken, Task<HtmlTransformPreview>> Preview,
-    bool ForStage = false );
+    bool ForStage = false,
+    RuleFiles? Files = null );
 
 /// <summary>The HTML rules as the editor leaves them and the changes of their current dry run the reviewer accepted.</summary>
 internal sealed record HtmlRulesChoice( HtmlTransformRuleSet Rules, HtmlTransformSelection Changes );
@@ -20,7 +22,11 @@ internal sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Ht
     private readonly TextBox _selector, _operation;
 
     internal HtmlRulesDialog( HtmlRulesRequest request )
-        : base( request.Rules.Rules, request.Documents, async ( rules, ct ) => HtmlTransformSelection.All( await request.Preview( new( rules ), ct ) ), request.ForStage )
+        : base( request.Rules.Rules,
+            request.Documents,
+            async ( rules, ct ) => HtmlTransformSelection.All( await request.Preview( new( rules ), ct ) ),
+            request.ForStage,
+            request.Files )
     {
         _selector = SourceField( "HtmlRuleSelector", UiText.HtmlRuleSelector );
         _operation = SourceField( "HtmlRuleOperation", UiText.HtmlRuleOperation );
@@ -61,6 +67,10 @@ internal sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Ht
     protected override HtmlTransformRule Create( string name ) => HtmlTransformRule.Create( name, "", null );
 
     protected override void Require( ImmutableArray<HtmlTransformRule> rules ) => _ = new HtmlTransformRuleSet( rules );
+
+    protected override string Serialize( ImmutableArray<HtmlTransformRule> rules ) => HtmlTransformRuleFile.Serialize( new HtmlTransformRuleSet( rules ) );
+
+    protected override ImmutableArray<HtmlTransformRule> Parse( string text ) => HtmlTransformRuleFile.Parse( text ).Rules;
 
     protected override IEnumerable<TransformRuleProblem> Problems() => new HtmlTransformRuleSet( Rules ).Validate();
 

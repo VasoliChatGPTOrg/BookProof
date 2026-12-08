@@ -2354,4 +2354,10 @@ POSLE
   <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
     <value>Plan automatizacije mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
   </data>
+  <data name="ChooseTransformRulesDestination" xml:space="preserve">
+    <value>Izaberite .bprules datoteku za pravila.</value>
+  </data>
+  <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
+    <value>Pravila moraju da se sačuvaju u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
 </root>

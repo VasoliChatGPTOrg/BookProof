@@ -2354,4 +2354,10 @@ AFTER
   <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
     <value>The automation plan must be saved to a different file than an open book or source.</value>
   </data>
+  <data name="ChooseTransformRulesDestination" xml:space="preserve">
+    <value>Choose a .bprules file for the rules.</value>
+  </data>
+  <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
+    <value>The rules must be saved to a different file than an open book or source.</value>
+  </data>
 </root>

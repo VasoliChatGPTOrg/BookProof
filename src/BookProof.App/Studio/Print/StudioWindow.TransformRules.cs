@@ -20,6 +20,25 @@ public sealed partial class StudioWindow
     /// <summary>The HTML transform rules of this window, kept like the text rules and not persisted yet.</summary>
     internal HtmlTransformRuleSet HtmlTransformRules { get; private set; } = HtmlTransformRuleSet.Empty;
 
+    /// <summary>The rules files every rule editor imports and exports (#585), through the window's pickers and storage.</summary>
+    private RuleFiles RuleFiles => new( OpenRulesFileAsync, SaveRulesFileAsync );
+
+    private async Task<( string Name, string Text )?> OpenRulesFileAsync()
+    {
+        if ( await PickLiveAsync( UiText.TransformRulesImport, [ FilePatterns.TransformRulesPattern ] ) is not { } path || _closed )
+            return null;
+        var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
+        return ( Path.GetFileName( path ), System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+    }
+
+    private async Task<string?> SaveRulesFileAsync( string serialized )
+    {
+        if ( await SaveLivePathAsync( FilePatterns.TransformRulesFileName, FilePatterns.TransformRulesPattern ) is not { } path || _closed )
+            return null;
+        await Storage.WriteTransformRulesAsync( serialized, path, ProtectedFileInputs() );
+        return Path.GetFileName( path );
+    }
+
     private void RegisterTransformRuleCommands()
     {
         _commandRouter.Register( TextRulesCommand, () => EditTransformRulesAsync( TextRulesCommand, false ), RevisionUnavailable );
@@ -37,7 +56,7 @@ public sealed partial class StudioWindow
     private Task EditTransformRulesAsync( string command, bool addRule ) => EditRulesAsync( command,
         async ( session, documents ) =>
     {
-        var request = new TransformRulesRequest( TransformRules, addRule, documents, session.PreviewTextTransformsAsync );
+        var request = new TransformRulesRequest( TransformRules, addRule, documents, session.PreviewTextTransformsAsync, Files: RuleFiles );
         if ( await Dialogs.TransformRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => TransformRules = choice.Rules,
@@ -53,7 +72,7 @@ public sealed partial class StudioWindow
     private Task EditCssRulesAsync() => EditRulesAsync( CssRulesCommand,
         async ( session, documents ) =>
     {
-        var request = new CssRulesRequest( CssTransformRules, documents, session.PreviewCssTransformsAsync );
+        var request = new CssRulesRequest( CssTransformRules, documents, session.PreviewCssTransformsAsync, Files: RuleFiles );
         if ( await Dialogs.CssRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => CssTransformRules = choice.Rules,
@@ -70,7 +89,7 @@ public sealed partial class StudioWindow
     private Task EditHtmlRulesAsync() => EditRulesAsync( HtmlRulesCommand,
         async ( session, documents ) =>
     {
-        var request = new HtmlRulesRequest( HtmlTransformRules, documents, session.PreviewHtmlTransformsAsync );
+        var request = new HtmlRulesRequest( HtmlTransformRules, documents, session.PreviewHtmlTransformsAsync, Files: RuleFiles );
         if ( await Dialogs.HtmlRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => HtmlTransformRules = choice.Rules,

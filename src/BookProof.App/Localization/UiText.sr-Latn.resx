@@ -11536,4 +11536,22 @@ Predlog: {4}</value>
   <data name="AutomationRemoveStage" xml:space="preserve">
     <value>Ukloni fazu</value>
   </data>
+  <data name="TransformRulesImport" xml:space="preserve">
+    <value>Uvezi pravila</value>
+  </data>
+  <data name="TransformRulesExport" xml:space="preserve">
+    <value>Izvezi pravila</value>
+  </data>
+  <data name="TransformRulesImported" xml:space="preserve">
+    <value>Uvezeno pravila: {0} iz {1}; ponovo probno pokrenite.</value>
+  </data>
+  <data name="TransformRulesNotImported" xml:space="preserve">
+    <value>Pravila nisu uvezena: {0}</value>
+  </data>
+  <data name="TransformRulesExported" xml:space="preserve">
+    <value>Izvezeno pravila: {0} u {1}.</value>
+  </data>
+  <data name="TransformRulesNotExported" xml:space="preserve">
+    <value>Pravila nisu izvezena: {0}</value>
+  </data>
 </root>
