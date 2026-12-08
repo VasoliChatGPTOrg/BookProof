@@ -43,6 +43,51 @@ public sealed partial class StudioWindow
         return next;
     }
 
+    /// <summary>The kind a rule editor's tab strip chose (#585); its editor opens once the editor that chose it has closed.</summary>
+    private AutomationStageKind? _nextRuleEditor;
+
+    /// <summary>
+    /// The tab strip of the rule editor of a kind: choosing another kind keeps the rules shown as the project's rules of the
+    /// shown kind, as a confirmed editor keeps them, and opens the chosen kind's editor next. Nothing is applied.
+    /// </summary>
+    private RuleKindTabs RuleTabs( AutomationStageKind shown ) => new( shown,
+        ( chosen, rulesFile ) =>
+    {
+        switch ( shown )
+        {
+            case AutomationStageKind.Css:
+                CssTransformRules = CssTransformRuleFile.Parse( rulesFile );
+                break;
+            case AutomationStageKind.Html:
+                HtmlTransformRules = HtmlTransformRuleFile.Parse( rulesFile );
+                break;
+            default:
+                TransformRules = TransformRuleFile.Parse( rulesFile );
+                break;
+        }
+
+        _nextRuleEditor = chosen;
+    } );
+
+    /// <summary>
+    /// Runs a rule editor, then the editor each tab strip chose in turn, within the one command: nothing between them is applied,
+    /// and the command ends with the last editor closed.
+    /// </summary>
+    private async Task OpenRuleEditorAsync( Task editing )
+    {
+        await editing;
+        while ( _nextRuleEditor is { } kind && !_closed )
+        {
+            _nextRuleEditor = null;
+            await ( kind switch
+            {
+                AutomationStageKind.Css => EditCssRulesAsync(),
+                AutomationStageKind.Html => EditHtmlRulesAsync(),
+                _ => EditTransformRulesAsync( TextRulesCommand, false )
+            } );
+        }
+    }
+
     /// <summary>The rules files every rule editor imports and exports (#585), through the window's pickers and storage.</summary>
     private RuleFiles RuleFiles => new( OpenRulesFileAsync, SaveRulesFileAsync );
 
@@ -64,10 +109,10 @@ public sealed partial class StudioWindow
 
     private void RegisterTransformRuleCommands()
     {
-        _commandRouter.Register( TextRulesCommand, () => EditTransformRulesAsync( TextRulesCommand, false ), RevisionUnavailable );
-        _commandRouter.Register( AddTextRuleCommand, () => EditTransformRulesAsync( AddTextRuleCommand, true ), RevisionUnavailable );
-        _commandRouter.Register( CssRulesCommand, EditCssRulesAsync, RevisionUnavailable );
-        _commandRouter.Register( HtmlRulesCommand, EditHtmlRulesAsync, RevisionUnavailable );
+        _commandRouter.Register( TextRulesCommand, () => OpenRuleEditorAsync( EditTransformRulesAsync( TextRulesCommand, false ) ), RevisionUnavailable );
+        _commandRouter.Register( AddTextRuleCommand, () => OpenRuleEditorAsync( EditTransformRulesAsync( AddTextRuleCommand, true ) ), RevisionUnavailable );
+        _commandRouter.Register( CssRulesCommand, () => OpenRuleEditorAsync( EditCssRulesAsync() ), RevisionUnavailable );
+        _commandRouter.Register( HtmlRulesCommand, () => OpenRuleEditorAsync( EditHtmlRulesAsync() ), RevisionUnavailable );
         _commandRouter.Register( MoveElementsCommand, MoveElementsAsync, RevisionUnavailable );
     }
 
@@ -79,7 +124,7 @@ public sealed partial class StudioWindow
     private Task EditTransformRulesAsync( string command, bool addRule ) => EditRulesAsync( command,
         async ( session, documents ) =>
     {
-        var request = new TransformRulesRequest( TransformRules, addRule, documents, session.PreviewTextTransformsAsync, Files: RuleFiles );
+        var request = new TransformRulesRequest( TransformRules, addRule, documents, session.PreviewTextTransformsAsync, Files: RuleFiles, Tabs: RuleTabs( AutomationStageKind.Text ) );
         if ( await Dialogs.TransformRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => TransformRules = choice.Rules,
@@ -96,7 +141,7 @@ public sealed partial class StudioWindow
         async ( session, documents ) =>
     {
         var request = new CssRulesRequest( CssTransformRules, documents, session.PreviewCssTransformsAsync, Files: RuleFiles,
-            InlineStylesRefused: !session.Project.Profile.AllowInlineStyles );
+            InlineStylesRefused: !session.Project.Profile.AllowInlineStyles, Tabs: RuleTabs( AutomationStageKind.Css ) );
         if ( await Dialogs.CssRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => CssTransformRules = choice.Rules,
@@ -113,7 +158,7 @@ public sealed partial class StudioWindow
     private Task EditHtmlRulesAsync() => EditRulesAsync( HtmlRulesCommand,
         async ( session, documents ) =>
     {
-        var request = new HtmlRulesRequest( HtmlTransformRules, documents, session.PreviewHtmlTransformsAsync, Files: RuleFiles );
+        var request = new HtmlRulesRequest( HtmlTransformRules, documents, session.PreviewHtmlTransformsAsync, Files: RuleFiles, Tabs: RuleTabs( AutomationStageKind.Html ) );
         if ( await Dialogs.HtmlRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => HtmlTransformRules = choice.Rules,

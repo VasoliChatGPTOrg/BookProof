@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
@@ -42,6 +43,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     private string? _selectedId;
     private readonly bool _forStage;
     private readonly RuleFiles? _files;
+    private readonly RuleKindTabs? _tabs;
     private readonly Button? _import, _export;
     private readonly TextBlock _fileStatus = new()
     {
@@ -68,9 +70,11 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     /// and no change is applied, accepted or rejected here.
     /// </param>
     /// <param name="files">Imports and exports rules files of this kind (#585), or null when the editor offers neither.</param>
+    /// <param name="tabs">The Text, CSS and HTML tab strip (#585), or null when the editor edits one kind only.</param>
     protected OrderedRulesDialog( ImmutableArray<TRule> rules, ImmutableArray<string> documents, Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> preview, bool forStage,
-        RuleFiles? files )
+        RuleFiles? files, RuleKindTabs? tabs )
     {
+        _tabs = tabs;
         Rules = rules;
         _forStage = forStage;
         if ( forStage )
@@ -176,7 +180,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     {
         Title = title;
         _editor = FormFields( [ _enabled, .. fields, Labeled( UiText.TransformRuleScope, _scope ), _documents ] );
-        Content = PreviewForm( [ DialogTitle( title ), WrappedText( help ) ], ApplyButton, Body() );
+        Content = PreviewForm( [ .. KindTabs(), DialogTitle( title ), WrappedText( help ) ], ApplyButton, Body() );
         ObserveEditor();
         if ( addRule )
         {
@@ -189,6 +193,54 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         }
 
         ShowReview();
+    }
+
+    /// <summary>
+    /// The tab strip: one toggle per kind, the shown kind checked. Choosing another kind keeps the rules shown with the project,
+    /// as the owner keeps a confirmed editor's rules, closes this editor without applying anything and opens that kind's editor.
+    /// </summary>
+    private IEnumerable<Control> KindTabs()
+    {
+        if ( _tabs is null )
+        {
+            yield break;
+        }
+        ( AutomationStageKind Kind, string Name, string Label )[] kinds =
+                [
+                    ( AutomationStageKind.Text, "TransformRuleKindText", UiText.AutomationKindText ),
+                    ( AutomationStageKind.Css, "TransformRuleKindCss", UiText.AutomationKindCss ),
+                    ( AutomationStageKind.Html, "TransformRuleKindHtml", UiText.AutomationKindHtml )
+                ];
+        var strip = new WrapPanel();
+        foreach ( var ( kind, name, label ) in kinds )
+        {
+            var tab = Register( name, new ToggleButton
+            {
+                Content = label,
+                IsChecked = kind == _tabs.Current,
+                Classes = { StudioClasses.Command }
+            }, label );
+            tab.Click += ( _, _ ) => SwitchKind( kind, tab );
+            strip.Children.Add( tab );
+        }
+
+        yield return strip;
+    }
+
+    private void SwitchKind( AutomationStageKind kind, ToggleButton tab )
+    {
+        tab.IsChecked = kind == _tabs!.Current;
+        if ( kind == _tabs.Current )
+            return;
+        try
+        {
+            _tabs.Switch( kind, Serialize( Rules ) );
+            Close();
+        }
+        catch ( InvalidDataException refused )
+        {
+            ShowFileStatus( refused.Message, true );
+        }
     }
 
     protected CheckBox Toggle( string name, string label ) => Register( name, new CheckBox

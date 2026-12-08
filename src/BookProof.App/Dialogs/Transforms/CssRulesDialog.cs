@@ -2,13 +2,17 @@ namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>What the CSS rule editor starts from: the rules, the content documents a scope may list and the dry run.</summary>
 /// <param name="Preview">Runs the rules over copies of the Revision and changes nothing; it is refused with the reason when the rules cannot run.</param>
+/// <param name="Tabs">The Text, CSS and HTML tab strip, or null when the editor edits one kind only.</param>
 /// <param name="InlineStylesRefused">The active validation profile does not permit inline styles, so applying a style change is refused.</param>
 /// <param name="Files">Imports and exports rules files, or null when the editor offers neither.</param>
 /// <param name="ForStage">The editor edits the rules of an automation stage: it returns them without applying any change.</param>
-internal sealed record CssRulesRequest( CssTransformRuleSet Rules, ImmutableArray<string> Documents, Func<CssTransformRuleSet, CancellationToken, Task<CssTransformPreview>> Preview,
+internal sealed record CssRulesRequest( CssTransformRuleSet Rules,
+    ImmutableArray<string> Documents,
+    Func<CssTransformRuleSet, CancellationToken, Task<CssTransformPreview>> Preview,
     bool ForStage = false,
     RuleFiles? Files = null,
-    bool InlineStylesRefused = false );
+    bool InlineStylesRefused = false,
+    RuleKindTabs? Tabs = null );
 
 /// <summary>The CSS rules as the editor leaves them and the changes of their current dry run the reviewer accepted.</summary>
 internal sealed record CssRulesChoice( CssTransformRuleSet Rules, CssTransformSelection Changes );
@@ -33,7 +37,8 @@ internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssT
             request.Documents,
             async ( rules, ct ) => CssTransformSelection.All( await request.Preview( new( rules ), ct ) ),
             request.ForStage,
-            request.Files )
+            request.Files,
+            request.Tabs )
     {
         _inlineStylesRefused = request.InlineStylesRefused;
         _selector = SourceField( "CssRuleSelector", UiText.CssRuleSelector );

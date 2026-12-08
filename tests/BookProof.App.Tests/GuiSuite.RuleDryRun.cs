@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Transforms;
+using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -37,5 +38,39 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Undo did not restore the book" );
         studio.CloseTestSession();
+    } );
+
+    // Issue #585 (unified V17 Text/CSS/HTML tabs; no duplicate editor): each rule editor shows the Text, CSS and HTML tabs with
+    // its own kind chosen. Choosing another kind keeps the rules shown as the project's rules of the shown kind, applies nothing
+    // and opens the chosen kind's editor within the same command, whose tab leads back to the rules kept.
+    private void RuleKindTabsSwitch() => Test( "The rule editors' Text, CSS and HTML tabs keep the rules shown, apply nothing and open the chosen kind's editor",
+        () =>
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        var ( text, textClosing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+        Check( Find<ToggleButton>( text, "TransformRuleKindText" ).IsChecked == true && Find<ToggleButton>( text, "TransformRuleKindCss" ).IsChecked == false,
+            "The text editor does not show its own tab chosen" );
+        EnterTransformRule( text, "First", "Alpha", "Gamma" );
+        ClickToggle( text, "TransformRuleKindCss" );
+        WaitForUi( () => studio.OwnedWindows.OfType<CssRulesDialog>().Any(),
+            () => "status " + studio.GlobalStatus.Text + "; windows " + string.Join( ",", studio.OwnedWindows.Select( w => w.GetType().Name ) ) + "; rules " + studio.TransformRules.Rules.Length );
+        var css = studio.OwnedWindows.OfType<CssRulesDialog>().Single();
+        Check( !studio.OwnedWindows.OfType<TransformRulesDialog>().Any() && Find<ToggleButton>( css, "TransformRuleKindCss" ).IsChecked == true
+               && studio.TransformRules.Rules.Single() is { Name: "First", Pattern: "Alpha" } && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
+            "Choosing the CSS tab did not keep the text rules and open the CSS editor without applying anything" );
+
+        SaveCapture( css, "rule-kind-tabs.png" );
+        ClickToggle( css, "TransformRuleKindText" );
+        WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
+        var again = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
+        Check( RuleRows( again ).SequenceEqual( [ UiText.Format( UiText.TransformRuleRow, 1, "First" ) ] ), "The text tab did not lead back to the rules kept: " + string.Join( " | ", RuleRows( again ) ) );
+        again.Close();
+        Pump( textClosing );
+        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Switching tabs changed the book or the history" );
+        studio.CloseTestSession();
+        return;
+
+        static void ClickToggle( Window dialog, string name ) => Find<ToggleButton>( dialog, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
     } );
 }
