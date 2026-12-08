@@ -55,8 +55,8 @@ public sealed partial class StudioWindow
                 } )
             } );
         Describe( _publicationChecks, UiText.PublicationReadinessChecks );
-        _publicationSettle = Button( "StudioPublicationSettle", UiText.PublicationReadinessSettle, () => SettleChosenPublicationCheck() );
-        _publicationExport = Button( "StudioPublicationExport", UiText.ExportEPUB, () => Events.Start( () => ExecuteAsync( FileCommandRules.Export ) ) );
+        _publicationSettle = PanelButton( "StudioPublicationSettle", UiText.PublicationReadinessSettle, () => SettleChosenPublicationCheck() );
+        _publicationExport = PanelButton( "StudioPublicationExport", UiText.ExportEPUB, () => Events.Start( () => ExecuteAsync( FileCommandRules.Export ) ) );
         _publicationChecks.SelectionChanged += ( _, _ ) => _publicationSettle.IsEnabled = ChosenPublicationCommand() is not null;
         var panel = new StackPanel
         {
@@ -68,18 +68,6 @@ public sealed partial class StudioWindow
         // The panel is built with the window; it reads the readiness again whenever it is shown.
         panel.AttachedToVisualTree += ( _, _ ) => ShowPublicationPanel();
         return panel;
-
-        Button Button( string name, string label, Action run )
-        {
-            var button = RegisterControl( _names, name, new Button
-            {
-                Content = label,
-                Classes = { StudioClasses.Command }
-            } );
-            Describe( button, label );
-            button.Click += ( _, _ ) => run();
-            return button;
-        }
     }
 
     /// <summary>Shows the current readiness of the committed revision; the selected check stays selected while it is listed.</summary>

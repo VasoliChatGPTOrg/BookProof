@@ -146,6 +146,51 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #598 (plan files UI; before/after exact diff): the Automation panel writes the plan as a .bpautomation file that
+        // reads back to the same plan, never over a protected input or under another extension, and compares a changed
+        // document line by line with the numbers of each removed and added line.
+        await Test( "An automation plan file is written atomically, reads back, refuses a protected or misnamed destination, and a changed source compares by its lines",
+            async () =>
+            {
+                var plan = AutomationHeadingPlan();
+                var directory = Directory.CreateTempSubdirectory( "bookproof-automation-" ).FullName;
+                try
+                {
+                    var path = Path.Combine( directory, "plan" + AutomationPlanFile.FileExtension );
+                    await AutomationPlanFile.WriteAsync( plan, path, [] );
+                    Check( AutomationPlanFile.Serialize( AutomationPlanFile.Parse( await File.ReadAllTextAsync( path ) ) ) == AutomationPlanFile.Serialize( plan ), "The written plan did not read back" );
+                    var written = await File.ReadAllBytesAsync( path );
+                    var other = plan.Moved( 0, plan.Stages.Length - 1 );
+                    Check( await WriteRefusal( () => AutomationPlanFile.WriteAsync( other, path, [ path ] ) ) == ErrorText.TheAutomationPlanFileMustUseADifferentPath
+                           && await WriteRefusal( () => AutomationPlanFile.WriteAsync( other, Path.Combine( directory, "plan.json" ), [] ) ) == ErrorText.ChooseAutomationPlanDestination
+                           && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( written ) && !File.Exists( Path.Combine( directory, "plan.json" ) ),
+                        "A protected or misnamed destination was written" );
+                }
+                finally
+                {
+                    Directory.Delete( directory, true );
+                }
+
+                var comparison = SourceComparison.CompareSource( "a.xhtml", "<p>One</p>\n<p>Two</p>\n<p>Three</p>", "<p>One</p>\n<p>2</p>\n<p>Three</p>\n<p>Four</p>" );
+                Check( comparison.Lines.Where( line => line.Kind != SourceLineKind.Same ).Select( line => ( line.Kind, line.BeforeLine, line.AfterLine, line.Text ) )
+                        .SequenceEqual( [ ( SourceLineKind.Removed, 2, null, "<p>Two</p>" ), ( SourceLineKind.Added, null, 2, "<p>2</p>" ), ( SourceLineKind.Added, null, 4, "<p>Four</p>" ) ] ),
+                    "The changed source did not compare by its lines" );
+                return;
+
+                static async Task<string?> WriteRefusal( Func<Task> write )
+                {
+                    try
+                    {
+                        await write();
+                        return null;
+                    }
+                    catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException )
+                    {
+                        return refused.Message;
+                    }
+                }
+            } );
+
         // Issue #469 (large books; progress/cancel): a plan runs over a book of several hundred chapters, changes every
         // one of them through all its stages, and stops between stages when canceled.
         await Test( "An automation plan runs over a book of four hundred chapters and stops between stages when canceled",

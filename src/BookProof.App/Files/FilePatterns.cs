@@ -35,6 +35,10 @@ internal static class FilePatterns
 
     internal static string PrintProfilePattern { get; } = Pattern( PrintProfileFile.FileExtension );
 
+    internal static string AutomationPlanPattern { get; } = Pattern( AutomationPlanFile.FileExtension );
+
+    internal const string AutomationPlanFileName = "BookProof-automation" + AutomationPlanFile.FileExtension;
+
     internal static string PrintProfileFileName( string name ) => NamedFile( name, "BookProof-print-profile", PrintProfileFile.FileExtension );
 
     /// <summary>The PDF of a book's print, named after the book.</summary>

@@ -25,7 +25,8 @@ public sealed partial class StudioWindow
         ( "panel-source", SourceToolPane ),
         ( "panel-bookmarks", "bookmarks" ) ,
         ( "panel-annotations", AnnotationsPane ),
-        ( "panel-publication", PublicationPane ) ];
+        ( "panel-publication", PublicationPane ),
+        ( "panel-automation", AutomationPane ) ];
 
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
     private StackPanel PanelToggleControls()

@@ -11386,4 +11386,154 @@ Suggestion: {4}</value>
   <data name="MoveElementsApplied" xml:space="preserve">
     <value>{0} elements moved in {1} documents.</value>
   </data>
+  <data name="RibbonAutomation" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="RibbonAutomationPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="RibbonAutomationRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>Automation plan</value>
+  </data>
+  <data name="AutomationStages" xml:space="preserve">
+    <value>Stages of the plan</value>
+  </data>
+  <data name="AutomationAddTextStage" xml:space="preserve">
+    <value>Add text stage</value>
+  </data>
+  <data name="AutomationAddCssStage" xml:space="preserve">
+    <value>Add CSS stage</value>
+  </data>
+  <data name="AutomationAddHtmlStage" xml:space="preserve">
+    <value>Add HTML stage</value>
+  </data>
+  <data name="AutomationEditStage" xml:space="preserve">
+    <value>Edit rules</value>
+  </data>
+  <data name="AutomationToggleStage" xml:space="preserve">
+    <value>Turn on or off</value>
+  </data>
+  <data name="AutomationStageKeepRules" xml:space="preserve">
+    <value>Use in stage</value>
+  </data>
+  <data name="AutomationDryRun" xml:space="preserve">
+    <value>Dry run plan</value>
+  </data>
+  <data name="AutomationApply" xml:space="preserve">
+    <value>Apply chosen stages</value>
+  </data>
+  <data name="AutomationImport" xml:space="preserve">
+    <value>Import plan</value>
+  </data>
+  <data name="AutomationExport" xml:space="preserve">
+    <value>Export plan</value>
+  </data>
+  <data name="AutomationStageResults" xml:space="preserve">
+    <value>What each stage did; the chosen stages are applied</value>
+  </data>
+  <data name="AutomationChangedDocuments" xml:space="preserve">
+    <value>Documents the plan changes</value>
+  </data>
+  <data name="AutomationComparison" xml:space="preserve">
+    <value>Changed lines of the chosen document</value>
+  </data>
+  <data name="AutomationKindText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="AutomationKindCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="AutomationKindHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="AutomationStageRow" xml:space="preserve">
+    <value>{0}. {1} · {2} · rules: {3}</value>
+  </data>
+  <data name="AutomationStageRowOff" xml:space="preserve">
+    <value>{0}. {1} · {2} · rules: {3} · off</value>
+  </data>
+  <data name="AutomationResultRan" xml:space="preserve">
+    <value>{0}. {1}: changes {2}, documents {3}</value>
+  </data>
+  <data name="AutomationResultSkipped" xml:space="preserve">
+    <value>{0}. {1}: did not run</value>
+  </data>
+  <data name="AutomationResultRefused" xml:space="preserve">
+    <value>{0}. {1}: refused — {2}</value>
+  </data>
+  <data name="AutomationLineRemoved" xml:space="preserve">
+    <value>− {0}  {1}</value>
+  </data>
+  <data name="AutomationLineAdded" xml:space="preserve">
+    <value>+ {0}  {1}</value>
+  </data>
+  <data name="AutomationLinesNotShown" xml:space="preserve">
+    <value>{0} more changed lines are not shown.</value>
+  </data>
+  <data name="AutomationPlanEmpty" xml:space="preserve">
+    <value>The automation plan has no stages yet.</value>
+  </data>
+  <data name="AutomationDryRunRunning" xml:space="preserve">
+    <value>The dry run of the plan is running.</value>
+  </data>
+  <data name="AutomationDryRunFirst" xml:space="preserve">
+    <value>Run the plan as a dry run first.</value>
+  </data>
+  <data name="AutomationNoStageChosen" xml:space="preserve">
+    <value>Choose at least one stage that ran.</value>
+  </data>
+  <data name="AutomationDryRunRequired" xml:space="preserve">
+    <value>The plan changed; run it as a dry run before applying it.</value>
+  </data>
+  <data name="AutomationDryRunStarting" xml:space="preserve">
+    <value>Starting the dry run…</value>
+  </data>
+  <data name="AutomationDryRunStage" xml:space="preserve">
+    <value>Stage {0} of {1}: {2}</value>
+  </data>
+  <data name="AutomationDryRunSummary" xml:space="preserve">
+    <value>Dry run: {0} stages ran, {1} changes in {2} documents. Nothing is applied yet.</value>
+  </data>
+  <data name="AutomationDryRunRefused" xml:space="preserve">
+    <value>The plan cannot be applied: {0}</value>
+  </data>
+  <data name="AutomationDryRunCanceled" xml:space="preserve">
+    <value>The dry run was canceled; nothing changed.</value>
+  </data>
+  <data name="AutomationApplied" xml:space="preserve">
+    <value>Applied {0} stages of the plan to {1} documents as one step.</value>
+  </data>
+  <data name="AutomationStageKept" xml:space="preserve">
+    <value>The rules of stage {0} were kept; run the plan again.</value>
+  </data>
+  <data name="AutomationStageMoved" xml:space="preserve">
+    <value>Stage {0} now runs as stage {1}.</value>
+  </data>
+  <data name="AutomationStageOn" xml:space="preserve">
+    <value>Stage {0} runs again.</value>
+  </data>
+  <data name="AutomationStageOff" xml:space="preserve">
+    <value>Stage {0} is turned off.</value>
+  </data>
+  <data name="AutomationStageRemoved" xml:space="preserve">
+    <value>Stage {0} was removed from the plan.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Imported {0} stages from {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Exported {0} stages to {1}.</value>
+  </data>
+  <data name="AutomationResultsHeading" xml:space="preserve">
+    <value>Dry run by stage</value>
+  </data>
+  <data name="AutomationRemoveStage" xml:space="preserve">
+    <value>Remove stage</value>
+  </data>
 </root>

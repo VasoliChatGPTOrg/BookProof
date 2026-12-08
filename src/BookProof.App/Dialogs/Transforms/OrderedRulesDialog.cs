@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>What every kind of transform rule has: its identity, its name, whether it runs and the documents it reads.</summary>
@@ -35,6 +37,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     private readonly Button _remove, _moveUp, _moveDown;
     private Control _editor = new Panel();
     private string? _selectedId;
+    private readonly bool _forStage;
 
     /// <summary>Why the last field edit was refused, shown until the rule is edited again or another is selected.</summary>
     private string? _fieldError;
@@ -50,9 +53,20 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     /// <param name="rules">The rules in the order they run when the editor opens.</param>
     /// <param name="documents">The documents of the Revision the rules can be limited to.</param>
     /// <param name="preview">Runs rules over copies of the Revision; the selection it returns starts with every change accepted.</param>
-    protected OrderedRulesDialog( ImmutableArray<TRule> rules, ImmutableArray<string> documents, Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> preview )
+    /// <param name="forStage">
+    /// The rules belong to an automation stage (#598): the primary button keeps them for the stage once a dry run of them is current,
+    /// and no change is applied, accepted or rejected here.
+    /// </param>
+    protected OrderedRulesDialog( ImmutableArray<TRule> rules, ImmutableArray<string> documents, Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> preview, bool forStage )
     {
         Rules = rules;
+        _forStage = forStage;
+        if ( forStage )
+        {
+            ApplyButton.Content = UiText.AutomationStageKeepRules;
+            AutomationProperties.SetName( ApplyButton, UiText.AutomationStageKeepRules );
+        }
+
         _preview = preview;
         _documentPaths = documents;
         Classes.Add( StudioClasses.TransformRulesDialog );
@@ -72,6 +86,8 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     }
 
     protected override Task<TSelection> PreviewAsync( CancellationToken ct ) => _preview( Rules, ct );
+
+    protected override bool RequiresAcceptedChanges => !_forStage;
 
     protected override void PreviewEnded() => ShowRules( false );
 

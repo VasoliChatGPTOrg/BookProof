@@ -1,0 +1,106 @@
+using Vipl.BookProof.App.Dialogs.Transforms;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    private const string AutomationSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plan</title></head><body>\n<p>Alpha one</p>\n<p>Beta two</p>\n</body></html>";
+
+    // Issue #598 (native stage list/reorder/enable, per-stage rule editors, before/after exact diff, plan files UI; preserve
+    // the stale guard, atomic apply/Undo and source/print separation), the UI of #469: the Automation workspace opens on its
+    // Automation ribbon, which places the panel, plan import/export, the dry run and Apply and fits from 480 to 1440 DIP.
+    // Stages are added in their kind's rule editor, whose primary button keeps the rules without applying anything; the dry
+    // run chains the stages and shows what each did and the exact changed lines; Apply writes only the chosen stages as one
+    // undoable step; reordering or turning a stage off asks for a new dry run; a plan file exported and imported again
+    // restores the plan.
+    private void AutomationWorkspace() => Test( "The Automation workspace edits a staged plan in the rule editors, dry runs it with exact changed lines, applies chosen stages as one undoable step and exports and imports the plan",
+        () =>
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        CheckWorkspaceRibbon( studio, "workspace-automation", StudioRibbonTab.Automation, [ StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ "panel-automation", "automation-import", "automation-export", "automation-dry-run", "automation-apply" ] );
+        Check( studio.CommandUnavailable( "automation-dry-run" ) == UiText.AutomationPlanEmpty && studio.CommandUnavailable( "automation-export" ) == UiText.AutomationPlanEmpty
+            && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
+            "An empty plan offers a dry run, an export or Apply" );
+
+        // Each stage is edited in its kind's rule editor; keeping its rules applies nothing.
+        Execute( studio, "panel-automation" );
+        Settle( studio );
+        AddTextStage( "Alpha", "Gamma" );
+        AddTextStage( "Gamma", "Delta" );
+        string[] names = [ UiText.Format( UiText.NumberedName, UiText.AutomationKindText, 1 ), UiText.Format( UiText.NumberedName, UiText.AutomationKindText, 2 ) ];
+        Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
+            && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
+            "The stage editors did not keep two stages, or they changed the book" );
+
+        // The dry run chains the stages and shows what each did and the exact changed lines; nothing is applied.
+        Execute( studio, "automation-dry-run" );
+        Settle( studio );
+        var results = Find<ListBox>( studio, "StudioAutomationResults" );
+        Check( Rows( results ).SequenceEqual( [ UiText.Format( UiText.AutomationResultRan, 1, names[ 0 ], 1, 1 ), UiText.Format( UiText.AutomationResultRan, 2, names[ 1 ], 1, 1 ) ] )
+            && Rows( Find<ListBox>( studio, "StudioAutomationFiles" ) ).SequenceEqual( [ "book.xhtml" ] )
+            && Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Text
+            == UiText.Format( UiText.AutomationLineRemoved, 2, "<p>Alpha one</p>" ) + "\n" + UiText.Format( UiText.AutomationLineAdded, 2, "<p>Delta one</p>" )
+            && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
+            "The dry run did not report both stages and the exact changed lines, or it changed the book: " + string.Join( " | ", Rows( results ) ) );
+        SaveCapture( studio, "automation-panel.png" );
+
+        // Apply writes only the chosen stage as one undoable step.
+        results.Selection.Deselect( 1 );
+        Check( studio.CommandUnavailable( "automation-apply" ) is null, "Apply is not offered for a chosen stage" );
+        Execute( studio, "automation-apply" );
+        Settle( studio );
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<p>Gamma one</p>", StringComparison.Ordinal ) && studio.Session.HistoryCount == 1
+            && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationApplied, 1, 1 ) && studio.ShownAutomationPreview is null,
+            "Apply did not write only the chosen stage as one step: " + studio.GlobalStatus.Text );
+        Execute( studio, "undo" );
+        Check( !studio.Session.CanUndo && Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );
+
+        // Reordering or turning a stage off changes the plan, which needs a new dry run.
+        var stages = Find<ListBox>( studio, "StudioAutomationStages" );
+        stages.SelectedIndex = 1;
+        ClickNamed( studio, "StudioAutomationUp" );
+        ClickNamed( studio, "StudioAutomationToggle" );
+        Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.Enabled ) ).SequenceEqual( [ ( names[ 1 ], false ), ( names[ 0 ], true ) ] )
+            && Rows( stages )[ 0 ] == UiText.Format( UiText.AutomationStageRowOff, 1, names[ 1 ], UiText.AutomationKindText, 1 )
+            && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
+            "Moving or turning off a stage did not change the plan or left Apply offered: " + string.Join( " | ", Rows( stages ) ) );
+
+        // A plan file exported and imported again restores the plan.
+        var directory = Directory.CreateTempSubdirectory( "bookproof-automation-" ).FullName;
+        var path = Path.Combine( directory, "plan.bpautomation" );
+        var exported = AutomationPlanFile.Serialize( studio.AutomationPlan );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
+        Execute( studio, "automation-export" );
+        stages.SelectedIndex = 0;
+        ClickNamed( studio, "StudioAutomationRemove" );
+        ClickNamed( studio, "StudioAutomationRemove" );
+        Check( File.Exists( path ) && studio.AutomationPlan.Stages.IsEmpty, "The plan was not exported or its stages were not removed" );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.bpautomation" ) ? path : null );
+        Execute( studio, "automation-import" );
+        Check( AutomationPlanFile.Serialize( studio.AutomationPlan ) == exported && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationImported, 2, "plan.bpautomation" ),
+            "The imported plan is not the exported one: " + studio.GlobalStatus.Text );
+        Directory.Delete( directory, true );
+        Check( Preserved( studio.Session.Project.After!, revision ), "Editing, exporting or importing the plan changed the book" );
+        studio.CloseTestSession();
+        return;
+
+        void AddTextStage( string pattern, string replacement )
+        {
+            var count = studio.AutomationPlan.Stages.Length;
+            ClickNamed( studio, "StudioAutomationAddText" );
+            WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
+            var dialog = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
+            EnterTransformRule( dialog, pattern, pattern, replacement );
+            RunTransformDryRun( dialog );
+            var keep = Find<Button>( dialog, "TransformApply" );
+            Check( Equals( keep.Content, UiText.AutomationStageKeepRules ) && keep.IsEnabled, "The stage editor does not offer to keep its rules after a dry run" );
+            keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            WaitForUi( () => studio.AutomationPlan.Stages.Length == count + 1 );
+            Settle( studio );
+        }
+
+        static string[] Rows( ListBox list ) => [ .. list.Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
+    } );
+}

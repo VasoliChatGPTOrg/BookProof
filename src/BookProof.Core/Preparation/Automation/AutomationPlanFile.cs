@@ -11,6 +11,7 @@ namespace Vipl.BookProof.Core;
 public static class AutomationPlanFile
 {
     public const string FormatName = "bookproof-automation-plan";
+    public const string FileExtension = ".bpautomation";
     private const int CurrentVersion = 1;
 
     private const string FormatMember = "format", VersionMember = "version", StagesMember = "stages", NameMember = "name", KindMember = "kind", EnabledMember = "enabled",
@@ -63,6 +64,13 @@ public static class AutomationPlanFile
             throw new InvalidDataException( ErrorText.TheAutomationPlanFileCannotBeRead, error );
         }
     }
+
+    /// <summary>Writes the plan file atomically to a destination that is none of the protected input paths.</summary>
+    /// <exception cref="InvalidDataException">A rule of a stage cannot be stated in a rules file, or the destination lacks the extension.</exception>
+    /// <exception cref="BookOperationRefusedException">The destination is a protected input.</exception>
+    public static Task WriteAsync( AutomationPlan plan, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
+        => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( plan ), protectedPaths,
+            ErrorText.ChooseAutomationPlanDestination, ErrorText.TheAutomationPlanFileMustUseADifferentPath, ct );
 
     private static void Write( Utf8JsonWriter writer, AutomationStage stage )
     {

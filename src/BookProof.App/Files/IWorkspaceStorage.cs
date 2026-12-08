@@ -27,6 +27,8 @@ internal interface IWorkspaceStorage
 
     Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths );
 
+    Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths );
+
     Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths );
 
     Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths );

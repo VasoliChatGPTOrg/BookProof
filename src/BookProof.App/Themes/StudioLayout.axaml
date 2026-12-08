@@ -280,6 +280,7 @@
       <x:Double x:Key="Studio.Layout.Paper.CornerRadius">3</x:Double>
       <!-- The committed cover in the Publication panel (#600). -->
       <x:Double x:Key="Studio.Layout.Publication.CoverHeight">180</x:Double>
+      <x:Double x:Key="Studio.Layout.Automation.ComparisonHeight">240</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.FooterHeight">22</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.MinimumContinuousHeight">100</x:Double>
       <x:Double x:Key="Studio.Layout.Paper.MinimumFitWidth">180</x:Double>

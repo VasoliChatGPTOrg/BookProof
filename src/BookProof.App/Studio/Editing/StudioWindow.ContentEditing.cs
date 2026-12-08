@@ -45,6 +45,15 @@ public sealed partial class StudioWindow
             ShowPublicationPanel();
         }
 
+        if ( PanelVisible( AutomationPane ) )
+        {
+            ShowAutomationPanel();
+        }
+        else
+        {
+            UpdateAutomationCommands();
+        }
+
         foreach ( var id in InlineCommandIds
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )

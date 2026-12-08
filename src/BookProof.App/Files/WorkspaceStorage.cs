@@ -78,6 +78,8 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => CustomWorkspaceFile.WriteAsync( workspace, path, protectedPaths );
 
+    public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) => AutomationPlanFile.WriteAsync( plan, path, protectedPaths );
+
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => PrintProfileFile.WriteAsync( profile, path, protectedPaths );
 
     public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WritePdfAsync( pdf, path, protectedPaths );

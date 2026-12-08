@@ -28,7 +28,8 @@ public sealed partial class StudioWindow
             ViewRibbonTab(),
             ReadingRibbonTab(),
             AnnotationsRibbonTab(),
-            PublishingRibbonTab() ];
+            PublishingRibbonTab(),
+            AutomationRibbonTab() ];
         foreach ( var tab in tabs )
         {
             Ribbon.Items.Add( tab );

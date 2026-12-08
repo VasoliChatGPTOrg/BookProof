@@ -11386,4 +11386,154 @@ Predlog: {4}</value>
   <data name="MoveElementsApplied" xml:space="preserve">
     <value>Premešteno elemenata: {0}, u dokumenata: {1}.</value>
   </data>
+  <data name="RibbonAutomation" xml:space="preserve">
+    <value>Automatizacija</value>
+  </data>
+  <data name="RibbonAutomationPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="RibbonAutomationRun" xml:space="preserve">
+    <value>Pokretanje</value>
+  </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>Plan automatizacije</value>
+  </data>
+  <data name="AutomationStages" xml:space="preserve">
+    <value>Faze plana</value>
+  </data>
+  <data name="AutomationAddTextStage" xml:space="preserve">
+    <value>Dodaj tekstualnu fazu</value>
+  </data>
+  <data name="AutomationAddCssStage" xml:space="preserve">
+    <value>Dodaj CSS fazu</value>
+  </data>
+  <data name="AutomationAddHtmlStage" xml:space="preserve">
+    <value>Dodaj HTML fazu</value>
+  </data>
+  <data name="AutomationEditStage" xml:space="preserve">
+    <value>Uredi pravila</value>
+  </data>
+  <data name="AutomationToggleStage" xml:space="preserve">
+    <value>Uključi ili isključi</value>
+  </data>
+  <data name="AutomationStageKeepRules" xml:space="preserve">
+    <value>Koristi u fazi</value>
+  </data>
+  <data name="AutomationDryRun" xml:space="preserve">
+    <value>Probno pokreni plan</value>
+  </data>
+  <data name="AutomationApply" xml:space="preserve">
+    <value>Primeni izabrane faze</value>
+  </data>
+  <data name="AutomationImport" xml:space="preserve">
+    <value>Uvezi plan</value>
+  </data>
+  <data name="AutomationExport" xml:space="preserve">
+    <value>Izvezi plan</value>
+  </data>
+  <data name="AutomationStageResults" xml:space="preserve">
+    <value>Šta je svaka faza uradila; primenjuju se izabrane faze</value>
+  </data>
+  <data name="AutomationChangedDocuments" xml:space="preserve">
+    <value>Dokumenti koje plan menja</value>
+  </data>
+  <data name="AutomationComparison" xml:space="preserve">
+    <value>Promenjeni redovi izabranog dokumenta</value>
+  </data>
+  <data name="AutomationKindText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="AutomationKindCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="AutomationKindHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="AutomationStageRow" xml:space="preserve">
+    <value>{0}. {1} · {2} · pravila: {3}</value>
+  </data>
+  <data name="AutomationStageRowOff" xml:space="preserve">
+    <value>{0}. {1} · {2} · pravila: {3} · isključena</value>
+  </data>
+  <data name="AutomationResultRan" xml:space="preserve">
+    <value>{0}. {1}: promena {2}, dokumenata {3}</value>
+  </data>
+  <data name="AutomationResultSkipped" xml:space="preserve">
+    <value>{0}. {1}: nije pokrenuta</value>
+  </data>
+  <data name="AutomationResultRefused" xml:space="preserve">
+    <value>{0}. {1}: odbijena — {2}</value>
+  </data>
+  <data name="AutomationLineRemoved" xml:space="preserve">
+    <value>− {0}  {1}</value>
+  </data>
+  <data name="AutomationLineAdded" xml:space="preserve">
+    <value>+ {0}  {1}</value>
+  </data>
+  <data name="AutomationLinesNotShown" xml:space="preserve">
+    <value>Još {0} promenjenih redova nije prikazano.</value>
+  </data>
+  <data name="AutomationPlanEmpty" xml:space="preserve">
+    <value>Plan automatizacije još nema faza.</value>
+  </data>
+  <data name="AutomationDryRunRunning" xml:space="preserve">
+    <value>Probno pokretanje plana je u toku.</value>
+  </data>
+  <data name="AutomationDryRunFirst" xml:space="preserve">
+    <value>Prvo probno pokrenite plan.</value>
+  </data>
+  <data name="AutomationNoStageChosen" xml:space="preserve">
+    <value>Izaberite bar jednu fazu koja je pokrenuta.</value>
+  </data>
+  <data name="AutomationDryRunRequired" xml:space="preserve">
+    <value>Plan je promenjen; probno ga pokrenite pre primene.</value>
+  </data>
+  <data name="AutomationDryRunStarting" xml:space="preserve">
+    <value>Pokretanje probnog izvršavanja…</value>
+  </data>
+  <data name="AutomationDryRunStage" xml:space="preserve">
+    <value>Faza {0} od {1}: {2}</value>
+  </data>
+  <data name="AutomationDryRunSummary" xml:space="preserve">
+    <value>Probno pokretanje: pokrenuto faza {0}, promena {1} u dokumenata: {2}. Još ništa nije primenjeno.</value>
+  </data>
+  <data name="AutomationDryRunRefused" xml:space="preserve">
+    <value>Plan ne može da se primeni: {0}</value>
+  </data>
+  <data name="AutomationDryRunCanceled" xml:space="preserve">
+    <value>Probno pokretanje je otkazano; ništa nije promenjeno.</value>
+  </data>
+  <data name="AutomationApplied" xml:space="preserve">
+    <value>Primenjeno faza plana: {0} na dokumenata: {1} kao jedan korak.</value>
+  </data>
+  <data name="AutomationStageKept" xml:space="preserve">
+    <value>Pravila faze {0} su zadržana; ponovo pokrenite plan.</value>
+  </data>
+  <data name="AutomationStageMoved" xml:space="preserve">
+    <value>Faza {0} se sada izvršava kao faza {1}.</value>
+  </data>
+  <data name="AutomationStageOn" xml:space="preserve">
+    <value>Faza {0} se ponovo izvršava.</value>
+  </data>
+  <data name="AutomationStageOff" xml:space="preserve">
+    <value>Faza {0} je isključena.</value>
+  </data>
+  <data name="AutomationStageRemoved" xml:space="preserve">
+    <value>Faza {0} je uklonjena iz plana.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Uvezeno faza: {0} iz {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} nije uvezen: {1}</value>
+  </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Izvezeno faza: {0} u {1}.</value>
+  </data>
+  <data name="AutomationResultsHeading" xml:space="preserve">
+    <value>Probno pokretanje po fazama</value>
+  </data>
+  <data name="AutomationRemoveStage" xml:space="preserve">
+    <value>Ukloni fazu</value>
+  </data>
 </root>

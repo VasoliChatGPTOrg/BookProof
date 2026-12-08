@@ -2348,4 +2348,10 @@ AFTER
   <data name="HtmlMoveRefused" xml:space="preserve">
     <value>The move cannot be written: a document refuses it or nothing would move.</value>
   </data>
+  <data name="ChooseAutomationPlanDestination" xml:space="preserve">
+    <value>Choose a .bpautomation file for the automation plan.</value>
+  </data>
+  <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
+    <value>The automation plan must be saved to a different file than an open book or source.</value>
+  </data>
 </root>

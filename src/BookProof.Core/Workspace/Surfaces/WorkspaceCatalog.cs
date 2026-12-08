@@ -84,7 +84,11 @@ public static class WorkspaceCatalog
             [ StudioRibbonTab.Validation, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
             [],
             EditingArrangement.Validation ),
-        new( WorkspaceKind.Automation, WorkMode.Edit, StudioRibbonTab.View, [ StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] ),
+        new( WorkspaceKind.Automation,
+            WorkMode.Edit,
+            StudioRibbonTab.Automation,
+            [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Epub ] ),
         new( WorkspaceKind.Designer, WorkMode.Edit, StudioRibbonTab.View, [ StudioRibbonTab.View ], [] )
     ];
 

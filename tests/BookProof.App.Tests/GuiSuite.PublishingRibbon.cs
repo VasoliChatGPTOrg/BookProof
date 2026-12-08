@@ -11,23 +11,11 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevision( NavigationBook() );
         var revision = Snapshot( studio.Session.Project.After! );
-        Execute( studio, "workspace-publishing" );
-        ResizeStudio( studio, 1440 );
-        Check( ShownRibbonTabs( studio ).Order().SequenceEqual( [ StudioRibbonTab.Epub, StudioRibbonTab.View, StudioRibbonTab.Validation, StudioRibbonTab.Publishing ] )
-            && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Publishing ),
-            "Publishing does not open on its ribbon with EPUB, Validation and View: " + string.Join( ", ", ShownRibbonTabs( studio ) ) );
-
-        string[] placed = [ "metadata", "book-cover", "manage-languages", "validation-epubcheck", "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ];
-        var faults = new List<string>();
-        var controls = new List<Control>();
-        foreach ( var width in new[] { 1440d, 1024d, 800d, 480d } )
-        {
-            controls.AddRange( RibbonGroupFaultsAt( studio, width, tab => tab == StudioRibbonTab.Publishing, control => control is Button && control.Tag is string, false, faults ) );
-        }
-
-        Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 8 ) ) );
-        Check( placed.All( id => controls.Any( control => Equals( control.Tag, id ) ) ),
-            "The Publishing ribbon lacks " + string.Join( ", ", placed.Where( id => !controls.Any( control => Equals( control.Tag, id ) ) ) ) );
+        CheckWorkspaceRibbon( studio,
+            "workspace-publishing",
+            StudioRibbonTab.Publishing,
+            [ StudioRibbonTab.Epub, StudioRibbonTab.View, StudioRibbonTab.Validation ],
+            [ "metadata", "book-cover", "manage-languages", "validation-epubcheck", "optimize-styles", "accessibility-audit", "export", "workspace-print", "publication-readiness" ] );
 
         // Each command keeps its own availability: EPUBCheck says why it waits, Export follows the export rules and is primary.
         ResizeStudio( studio, 1440 );
@@ -81,4 +69,28 @@ internal sealed partial class GuiSuite
         Check( !Preserved( studio.Session.Project.After!, revision ), "The applied draft did not reach the revision" );
         studio.CloseTestSession();
     } );
+
+    /// <summary>
+    /// Issues #600 (Publishing) and #598 (Automation), V17 workspace ribbons placed without breaking their geometry: the workspace
+    /// command opens the workspace on its own ribbon beside exactly the other given tabs, and that ribbon places every given
+    /// command without a clipped, overlapping or unnamed control from 1440 to 480 DIP. The window is left at 1440 DIP.
+    /// </summary>
+    private static void CheckWorkspaceRibbon( StudioWindow studio, string workspace, StudioRibbonTab own, StudioRibbonTab[] beside, string[] placed )
+    {
+        Execute( studio, workspace );
+        ResizeStudio( studio, 1440 );
+        Check( ShownRibbonTabs( studio ).Order().SequenceEqual( beside.Append( own ).Order() ) && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, own ),
+            $"{workspace} does not open on the {own} ribbon with {string.Join( ", ", beside )}: " + string.Join( ", ", ShownRibbonTabs( studio ) ) );
+        var faults = new List<string>();
+        var controls = new List<Control>();
+        foreach ( var width in new[] { 1440d, 1024d, 800d, 480d } )
+        {
+            controls.AddRange( RibbonGroupFaultsAt( studio, width, tab => tab == own, control => control is Button && control.Tag is string, false, faults ) );
+        }
+
+        Check( faults.Count == 0, string.Join( "; ", faults.Distinct().Take( 8 ) ) );
+        Check( placed.All( id => controls.Any( control => Equals( control.Tag, id ) ) ),
+            $"The {own} ribbon lacks " + string.Join( ", ", placed.Where( id => !controls.Any( control => Equals( control.Tag, id ) ) ) ) );
+        ResizeStudio( studio, 1440 );
+    }
 }

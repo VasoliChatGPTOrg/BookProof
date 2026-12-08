@@ -87,6 +87,9 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     /// </summary>
     protected virtual bool ReviewsChanges => true;
 
+    /// <summary>Whether the primary button needs accepted changes, or only a current dry run.</summary>
+    protected virtual bool RequiresAcceptedChanges => ReviewsChanges;
+
     /// <summary>Whether the kept preview is the preview of what the dialog shows; an edit makes it stale.</summary>
     protected abstract bool PreviewCurrent { get; }
 
@@ -291,7 +294,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
         _accept.IsEnabled = _reject.IsEnabled = chosen;
         _acceptAll.IsEnabled = _rejectAll.IsEnabled = reviewing && count > 0;
-        ApplyButton.IsEnabled = reviewing && ( !ReviewsChanges || Selection!.Accepted.Count > 0 );
+        ApplyButton.IsEnabled = reviewing && ( !RequiresAcceptedChanges || Selection!.Accepted.Count > 0 );
     }
 
     /// <summary>Accepts or rejects the selected change; the changes it reads, or that read it, follow it, and their rows say so.</summary>

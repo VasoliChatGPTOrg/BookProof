@@ -54,6 +54,10 @@ public static class SourceComparison
         return [ .. files ];
     }
 
+    /// <summary>The line comparison of one file's source before and after a change that kept its path.</summary>
+    public static SourceFileComparison CompareSource( string path, string before, string after, CancellationToken ct = default ) =>
+        new( path, path, Diff( Lines( before, true ), Lines( after, true ), ct ) );
+
     /// <summary>The source lines of a file, without line terminators.</summary>
     private static string[] Lines( string source, bool exists ) => exists ? source.ReplaceLineEndings( "\n" ).Split( '\n' ) : [];
 

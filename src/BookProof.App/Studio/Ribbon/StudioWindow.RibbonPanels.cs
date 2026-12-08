@@ -81,6 +81,9 @@ public sealed partial class StudioWindow
             case PublicationPane:
                 actions.Children.Add( PublicationPanelContent() );
                 break;
+            case AutomationPane:
+                actions.Children.Add( AutomationPanelContent() );
+                break;
             case "history":
                 actions.Children.Add( HistoryPanelContent() );
                 break;
@@ -94,5 +97,18 @@ public sealed partial class StudioWindow
         {
             Content = actions
         };
+    }
+
+    /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>
+    private Button PanelButton( string name, string label, Action run )
+    {
+        var button = RegisterControl( _names, name, new Button
+        {
+            Content = label,
+            Classes = { StudioClasses.Command }
+        } );
+        Describe( button, label );
+        button.Click += ( _, _ ) => run();
+        return button;
     }
 }

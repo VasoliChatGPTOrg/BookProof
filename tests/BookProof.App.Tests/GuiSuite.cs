@@ -251,6 +251,7 @@ internal sealed partial class GuiSuite : IDisposable
         FloatingDocumentWindow();
         PublishingRibbon();
         PublicationPanel();
+        AutomationWorkspace();
         MoveElementsEditor();
         ReadingInkChecks();
         KantCorpusChecks();

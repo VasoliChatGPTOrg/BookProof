@@ -2348,4 +2348,10 @@ POSLE
   <data name="HtmlMoveRefused" xml:space="preserve">
     <value>Premeštanje ne može da se upiše: neki dokument ga odbija ili ništa ne bi bilo premešteno.</value>
   </data>
+  <data name="ChooseAutomationPlanDestination" xml:space="preserve">
+    <value>Izaberite .bpautomation datoteku za plan automatizacije.</value>
+  </data>
+  <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
+    <value>Plan automatizacije mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
 </root>

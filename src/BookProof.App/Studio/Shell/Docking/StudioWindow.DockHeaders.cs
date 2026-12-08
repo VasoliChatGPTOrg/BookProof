@@ -21,6 +21,7 @@ public sealed partial class StudioWindow
         "history" => "history",
         NotesPane => "footnote",
         PublicationPane => "export-epub",
+        AutomationPane => "skip",
         _ => "panels"
     };
 

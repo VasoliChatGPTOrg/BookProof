@@ -32,6 +32,7 @@ public sealed partial class StudioWindow
         "history" => UiText.History,
         NotesPane => UiText.RibbonNotes,
         PublicationPane => UiText.RibbonPublication,
+        AutomationPane => UiText.AutomationPanel,
         _ => id
     };
 
