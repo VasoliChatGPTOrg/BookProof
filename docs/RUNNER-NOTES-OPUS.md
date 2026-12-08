@@ -36,6 +36,30 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — TD-78 (#625) Every committed print profile change is reported once (local `56bfc88e`)
+
+State: pushed to main and verified locally. Do **not** close #625: no CI run covers it.
+
+- **Root cause:** `PrintSettingsPanel.Change` added the undo step and redrew the panel but did not raise `Edited`
+  (inspector edits, resets, undo and redo did). `StudioWindow.ChangePrintProfile` worked around it by calling
+  `KeepPrintProfile` itself; other callers (the #444, #587 and #592 inspector captures) left `State.PrintProfile`
+  stale, so the preview's freshness check never laid out the committed profile.
+- **Fix:** the panel is the single notification owner. `Change` records the step and then follows the undo/redo path,
+  redrawing and raising `Edited` exactly once; `KeepPrintProfile` is the only subscriber (saves with the project,
+  touches the session, queues the preview); `ChangePrintProfile` only delegates; the private `Commit` used by resets
+  is folded into `Change`. A profile equal to the shown one is no step and raises nothing. **Behavior change:** a window
+  command setting an identical profile (e.g. the preset already in use) no longer marks the project unsaved. Merge
+  keys, history, stale guards and refused paths are unchanged.
+- **Tests:** new `GuiSuite.PrintProfileNotification` (TD-78 provenance): direct `Change` (A6), window
+  `ChangePrintProfile` (A4), field reset (A5), two undos and a redo each reported once, saved and laid out (page width
+  checked against `PaperCatalog`); no-op and refused import report nothing. Before the fix it failed with "0 edits, 0
+  project changes, stale False". `CapturePrintPageMap` (#590) now sets the map through `PrintSettings.Change` (with the
+  field's undo description and merge key) instead of typing — its own comment said typing was only a workaround;
+  checks unchanged.
+- **Local evidence (on `d7422c66`):** Release build 0 warnings; Core 721/721; GUI print 32, inspector 30, undo 105;
+  format 0; clones exit 0; `tests/ci` 127 OK. Captures: 221 rendered, 17/17 baselines match; all 221 PNGs pixel-identical
+  to the unfixed code; inspector capture trees now show "Unsaved" for changes that reach the project (outside the image).
+
 ## 2026-12-08 — #617 and #626 CI evidence from builds 828 and 829 (no code change)
 
 - **#617 (macOS header overlap at 980 DIP, dark):** "Long titles and resource paths remain bounded accessible and
