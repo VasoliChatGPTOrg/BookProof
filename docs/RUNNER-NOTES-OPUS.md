@@ -36,6 +36,45 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #593 Replacement cover and PDF output metadata (see `git log --grep "#593"`, local `a93e969c`)
+
+State: pushed to main and verified locally. Do **not** close #593: no CI run covers it, and the cover preview capture
+needs a person's approval.
+
+- **Cover modes:** `coverMode` prints the book's own cover, a generated title page or no cover. In the source mode,
+  `coverFile` names a local PNG, JPEG, GIF or WebP image that replaces the book's cover page (or prints first in a
+  book without one) unless `preferSourceCover` keeps the book's cover. `coverAspect` fits or fills the text area. The
+  cover prints on a named page, so it stays one page.
+- **Ownership decision:** the replacement image is an output asset of the profile. The profile and project keep
+  only its absolute path; it is read at each print and never copied into the project or the canonical EPUB. The
+  Publishing "Book cover" command stays the way to change the book's own cover.
+- **Validation:** path, existence, size (32 MB at most) and image signature are checked before reading. An unusable
+  file is reported under its inspector field and as a print finding, and the book's cover is printed instead. A mode
+  that prints no replacement says the named image is unused.
+- **Inspector:** path box, Browse (image picker) and a preview with pixel size and type; a cancelled picker changes
+  nothing.
+- **PDF metadata:** publication date as creation and XMP dates; publisher, language, ISBN, tags and rights to Dublin
+  Core; rating to `xmp:Rating`; series, series index and sort names to the Calibre XMP schema, inherited from EPUB
+  file-as refinements and Calibre metadata. Fields that cannot be written become findings (all of them in an undated
+  plain PDF, the Calibre fields in PDF/A); an unreadable date or rating is reported in the inspector.
+- **Title page:** details are labelled in the output language where a translation exists (English, Serbian Latin)
+  and the page carries that language. The language override names the output and its title page; layout and
+  hyphenation keep the book's language.
+- **Test changes with provenance:** `CoreSuite.PrintMatter` (#457, 7281397d) now expects the labelled title page;
+  `CoreSuite.PrintPdf` (#461, cc62d49a) expects the PDF/A finding for the Calibre fields; `CoreSuite.PrintInspector`
+  (7a2514ab) no longer lists the cover fields as unapplied. Each follows from the #593 acceptance criteria.
+- **Local evidence (rebased on #594 `0de62303`):**
+  - Release build: 0 warnings.
+  - Core 668/668, including the new `CoreSuite.PrintCover`.
+  - GUI: cover 8, print 25, footnote 12, including the new `GuiSuite.PrintCover`.
+  - Format 0; clones exit 0.
+- **Open:**
+  - The running header can still print on the cover page.
+  - The inspector preview reads the image synchronously.
+  - The Calibre XMP fields are not verified in Calibre itself.
+  - No Cyrillic (sr-Cyrl) title page labels.
+  - The cover preview capture awaits a person's approval.
+
 ## 2026-12-08 — #594 Collected notes, endnotes and the footnote placement policy (see `git log --grep "#594"`, local `0de62303`)
 
 State: pushed to main and verified locally. Do **not** close #594: no CI run covers it, and the owner should confirm
