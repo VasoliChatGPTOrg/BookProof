@@ -62,6 +62,37 @@ contains the SHA before closing anything.
     +393, in exchange for typed members replacing 688 string literals.
   - Close after a passing CI test job on a SHA containing `08cfc413`, with
     the GUI capture comparison unchanged (the removed names styled nothing).
+- **#620 (TD-75, trim/AOT analyzers) — in progress, two slices pushed.**
+  Measure with `dotnet build src/BookProof.Core -c Debug -m:1
+  -p:TreatWarningsAsErrors=false -p:EnableTrimAnalyzer=true
+  -p:EnableAotAnalyzer=true -p:EnableSingleFileAnalyzer=true` (unique
+  file/line/rule triples). Core: 73 at start → 53 after `bdb3b703`
+  (ProofingDictionaryFile, StyleLibrary, BookDesignFile, BookPalette,
+  BookDesignOrigin) → 41 after `35d2d455` (BookThemeStore, DirectStylesheet,
+  BookStyles). Pattern: a private nested `JsonSerializerContext` in the owning
+  type with the old options on `[JsonSourceGenerationOptions]`; data read
+  under the SavedEntries policy gets a second "Saved…Json" context with
+  `RespectNullableAnnotations` and `RespectRequiredConstructorParameters`,
+  while writes keep default options, so output and refusals are unchanged.
+  Core 612/612 and 43 style GUI checks pass after each slice.
+  Remaining Core sites are coupled: `SavedEntries` (generic entry converters
+  and `element.Deserialize<T>( options )`), `ValidationProfile.JsonOptions`
+  (its own converters, reused by `ReviewProject.Archive` and
+  `ValidationReport`), `ReviewProject.Manifest/Recovery` (`ProjectReadOptions`),
+  `RecoverySession` and `CustomWorkspaceFile` (`JsonStringEnumConverter`).
+  Plan: one context for the project manifest graph that declares the enum
+  converter and the entry converters as `JsonConverter` attributes or
+  `Converters` on the context, then App (18 sites, incl. the string-path
+  Binding in `StudioWindow.DocumentIdentity.cs`) and tests (48 sites, two
+  `Assembly.Location`, two reflection sites), then enable the three analyzers
+  in Directory.Build.props for net11.0 projects only. Not closable until the
+  Release build with the analyzers on reports zero.
+- **CI status.** Build 811 (`d66fbab7`): test 709 GUI + 612 Core + 5
+  single-view passed, test-macos passed, CodeQL passed; InspectCode and Qodana
+  still running at 02:10 UTC. It predates the task commits, so it closes
+  nothing above. Build 812 (`7ea2b835`) contains `0fa84344`, `311a8b4a`,
+  `c56b7f78`, `d86b987c`, `4a425c90` and `8fb03a52`: use it for #616, #610,
+  #542, #539 and #617. TD-30 and TD-75 slices need the run after 812.
 - **Still waiting for CI evidence** (from earlier today): #616 (`0fa84344`),
   #610 (`311a8b4a`, also mobile and browser), #542 (`c56b7f78`), #539
   (`d86b987c`, also mobile and browser), #543 and TD-58…63 (#558–#563, need an
