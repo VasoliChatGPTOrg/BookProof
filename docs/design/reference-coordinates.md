@@ -1,0 +1,158 @@
+# Reference schemes and textual coordinates
+
+Issue [#606](https://github.com/VasoliChatGPTOrg/BookProof/issues/606) under the scholarly reference epic
+[#605](https://github.com/VasoliChatGPTOrg/BookProof/issues/605) and the vision
+[#428](https://github.com/VasoliChatGPTOrg/BookProof/issues/428). This is the shared model that capture and verification
+(#607), navigation and export (#608) and edition comparison (#609) build on. It is a Core model with persistence and
+history; it adds no command or UI.
+
+`ReviewProject.References` holds a `ReferenceSystemLibrary` (`Core/References/Coordinates`): works, sources, reference
+schemes and the coordinates that place the schemes' labels in the revision. It reuses the stable anchors of the citation
+model ([#383](citation-model.md)) and is otherwise independent of the citation library.
+
+## Model
+
+- **Work** (`ReferenceWork`): what is cited independently of any edition, such as the *Critique of Pure Reason* or the
+  *Republic*. Optional `Identifiers` are portable names of the same work elsewhere, for example a Canonical Text Services
+  URN; BookProof stores them and never resolves them.
+- **Source** (`ReferenceSource`): one edition, printing, manuscript or translation of a work: Kant's 1781 and 1787
+  editions, a modern edition, the printed book an EPUB digitizes. `Edition`, `Date` and an optional `Record` that names the
+  same source in the citation library (provider/library/item key) identify it. A record missing from the citation library
+  does not invalidate the source.
+- **Scheme** (`ReferenceScheme`): a named system of structured labels for one work, with a stable `Id` and a `Revision`
+  that counts changes of its definition. A scheme that names a `Source` is that edition's own system (Kant's A and B
+  pagination, a printed edition's page labels); a scheme without a source is canonical for every edition of the work
+  (Stephanus, Bekker, a versification). An edition with another versification is another scheme, never a reinterpretation
+  of the same labels.
+- **Levels** (`ReferenceLevel`): the ordered parts of a label, each with a name, a kind and the literal prefix written
+  before its value. `Number` is a decimal number without leading zero, ordered by value; `Enumeration` is one of the
+  level's listed values, ordered as listed; `Text` is free text such as a printed page label (xii, 47a), whose different
+  values have no order. A scheme has one to eight levels.
+- **Label** (`ReferenceLabel`): the values of a label from the outermost level, without prefixes. A label may stop after
+  any level: Stephanus 514 is a page and contains 514a. Values are NFC text; reading a label normalizes it to NFC, and a
+  library that stores another form is refused, so equal labels are equal strings.
+- **Locator** (`ReferenceLocator`): a point or a range in one scheme, independent of any document position. A range's
+  end has the depth of its start, differs from it and does not precede it when the two can be ordered.
+- **Coordinate** (`ReferenceCoordinate`): a labelled unit of one scheme in the revision text, with its own GUID.
+  `Anchor` is a #383 `CitationAnchor` (resource path, element ID, the unit's first characters and their UTF-16 offset in
+  the element's text). Without `End` the coordinate is a milestone: the unit starts at the anchor and runs to the next
+  coordinate of the same scheme in reading order, as page breaks and TEI milestones do. With `End`, which anchors the
+  unit's last characters, it is an explicit range. A coordinate without an anchor records a label known to exist whose
+  place is not known yet. `Alternatives` are other readings of an uncertain label (an OCR marker that reads A51 or A57).
+
+Several schemes coexist without knowing each other: the same passage carries A19, B33 and the page of the edition being
+digitized as three coordinates with the same anchor, while a passage only in the first edition has only an A coordinate.
+Boundaries of different schemes need not coincide, and a coordinate is not a paragraph, heading or page break of another
+scheme.
+
+### Writing and reading labels
+
+`Format` writes each level's prefix and value: `A51`, `514a`, `1094a1`, `Јн 1:14`. `Parse` reads the same form. A range is
+two labels separated by an en dash (a hyphen is also read); `Format` leaves out of the end the levels it shares with the
+start, as scholars write ranges (`A51–53`, `514a–c`, `1094a1–b3`, `Јн 1:14–18`, `Јн 1:14–2:3`), and writes the full end
+when the short form would read back differently. Reading tries the deepest abbreviation first, then the full label, and
+accepts only an end of the start's depth, which makes `1094a1–5` the line range it means. A free-text level cannot contain
+the en dash, so `xii–xv` is a range of source pages. A scheme definition is refused when its labels could not be read back
+unambiguously: duplicate level names or enumeration values, a number directly followed by a number, free text not followed
+by a prefix that ends it, or a non-NFC prefix.
+
+The motivating systems are fixtures, not built-in schemas:
+
+| System | Scheme definition |
+|---|---|
+| Kant A / B | two schemes of the 1781 and 1787 sources; one `Number` level with prefix `A` or `B` |
+| Source edition pages | scheme of that source; one `Text` level |
+| Plato, Stephanus | canonical; `Number` page, `Enumeration` section a–e |
+| Aristotle, Bekker | canonical; `Number` page, `Enumeration` column a/b, `Number` line |
+| Bible | canonical per versification; `Enumeration` book, `Number` chapter after a space, `Number` verse after a colon |
+| Aquinas (user-defined) | `Enumeration` part I, I-II, II-II, III after `ST `, question after ` q. `, article after ` a. ` |
+
+### States and lookup
+
+`ReferenceSystemLibrary.Resolve` places every coordinate in the revision through `CitationAnchors.Resolve` and reports,
+without changing the book or the library:
+
+- `Resolved`, `Unplaced` (no anchor), `Missing` (the element ID is in no spine document), `TextChanged` (the anchored text
+  was edited away) or `Ambiguous` (the ID or text occurs more than once); a range takes the state of its first anchor that
+  does not resolve;
+- `Duplicate` when another coordinate of the same scheme has the same label (a repeated page number in a source, a copied
+  marker);
+- `Uncertain` when the coordinate has alternative readings.
+
+`Find( locator )` returns every coordinate whose label or alternative lies in the locator: a label matches itself and its
+subdivisions, a range everything from its start to its end. More than one result is reported, never narrowed to one; a
+range of free-text labels matches only its bounds, since such labels have no order of their own (#608 orders them by their
+places in the text).
+
+## Editing, history and structure
+
+`EditingSession.ChangeReferences( expected, updated )` is the one entry point. It refuses a stale snapshot, an invalid
+library, and a new or moved anchor that targets a document with a pending draft or does not resolve exactly where it is
+saved. It is one Undo step that keeps pending drafts; an identical replacement records nothing. Rename and split
+transactions move the start and end anchors with the same relocation as citations (`CitationAnchors.Relocation`) and Undo
+restores them. Content moved into another document by hand is found by the anchor's unique element ID, as for citations,
+until a command records the new path. Replacing or removing the revision keeps works, sources, schemes and labels but
+unplaces every coordinate: the anchors described the previous text and are not reinterpreted.
+
+## Persistence
+
+The library is stored in the project archive (and therefore in the recovery copy) as `references.json`, written with a
+source-generated `System.Text.Json` context: camelCase members, enums as names, indented, null members left out, arrays in
+library order. The same library always writes the same bytes. Format version 1 is the first; `schemaVersion` is read first,
+so a newer format fails loading with a localized message naming both versions instead of being reported as malformed. A
+malformed entry, an unknown or duplicate member and an invalid library also fail loading with a localized error; nothing is
+dropped or repaired.
+
+Migration: a project without the entry, which includes every project written before #606, opens with an empty library,
+and a project whose library is empty writes no entry, so its archive keeps its earlier layout. An earlier BookProof keeps an
+unknown entry as an unconsumed attachment and writes it back unchanged, so opening a project there loses nothing, but it
+does not relocate anchors after a rename or split; a later reopen finds them by their unique element ID or reports them.
+A future format change raises the version and adds a reader for the previous one.
+
+## Design decisions and portability trade-offs
+
+- **A separate library, not citation library version 2.** Coordinates describe the text, citations describe sources cited
+  by the text; keeping both in one record would raise the citation schema for every project and make each change of one
+  invalidate history and stale checks of the other. Both share the anchor type, its resolution and relocation, history,
+  the draft rule and the archive. The cost is a second snapshot kind and a second archive entry.
+- **Its own archive entry, not a manifest member.** It is read and written by its own source-generated context without
+  depending on the reflection-based project manifest, its size does not affect manifest parsing, and older readers retain
+  it byte for byte. The trade-off is one more documented entry name.
+- **Reused #383 anchors instead of new markup or EPUB CFI.** Anchoring by element ID, quoted text and offset changes no
+  XHTML byte, works under any validation profile and survives edits that move or shift text; an edited quote becomes
+  `TextChanged` rather than a silently wrong place. CFI paths break under ordinary structural edits. Milestone elements in
+  the XHTML (`epub:type="pagebreak"`, TEI-like milestones) are readable by other tools but alter the book and can carry
+  only one standard page list; whether and how to write them is an export decision for #608. Quote anchors need an element
+  ID; a capture command (#607) can assign one in the same Undo step, as `LinkExistingCitationAsync` does for citations.
+- **Structured labels with declared levels instead of free strings or regular expressions.** Ordering, containment,
+  ranges and abbreviated ends follow from the definition, so a new author's scheme needs no application code. TEI
+  `refsDecl` patterns and CTS passage components map onto levels and prefixes, but neither is required; CTS URNs remain
+  optional identifiers. Systems that cannot be described as prefixed levels (for example labels whose order is not the
+  order of their parts) use a `Text` level and rely on document order.
+- **Milestones by default, explicit ranges when known.** Page and section markers in printed sources are points; deriving
+  their extent from the next marker avoids storing information the source does not give. An explicit end records a known
+  extent, such as a verse whose end is marked.
+- **Explicit uncertainty instead of repair.** Unplaced, duplicate, ambiguous and uncertain coordinates are valid data and
+  are reported; a library with a dangling identity or an unreadable label is refused as a whole.
+- **No mandatory external service.** Everything is stored in the project and works offline; no identifier is resolved.
+- **Project-only for now.** Like citation metadata, the library is not written into an exported EPUB, which reads as before.
+  #608 decides the portable representation: visible fallback labels, the standard page list for at most one source
+  pagination, and an openly documented extension for further schemes.
+
+## Follow-ups
+
+- **#607** adds capture from OCR and scans and the provenance of each coordinate (observed, inferred or verified, the
+  source page and region as evidence) on top of the coordinate's identity; `Alternatives` already hold competing readings
+  and `Unplaced` labels known from the source.
+- **#608** resolves locators to text ranges (milestone extents, free-text ranges in document order), displays markers,
+  copies quotations with a locator and writes the export representation.
+- **#609** records correspondences between coordinates of two editions or schemes as their own data that refer to
+  coordinate IDs or locators, so one-to-many, missing and conflicting matches stay explicit and nothing is inferred into
+  this library.
+
+## Verification
+
+`CoreSuite.ReferenceCoordinates` covers label reading, writing and ordering for every fixture, the user-defined scheme and
+refused definitions, coexisting A/B with A-only and B-only passages and every reported state, library validation, save and
+reopen with identical bytes, Unicode and the untouched original, revision, PDF and exported EPUB, refused future and damaged
+entries, the editing contract with drafts and Undo/Redo, and split, rename, manual move, Undo and revision replacement.

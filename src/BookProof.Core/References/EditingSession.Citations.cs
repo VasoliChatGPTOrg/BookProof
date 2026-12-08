@@ -181,9 +181,7 @@ public sealed partial class EditingSession
     private static CitationLibrary ValidateCitations( CitationLibrary expected, CitationLibrary updated, Book revision )
     {
         updated.Validate();
-        var moved = ChangedAnchors( expected, updated )
-            .Select( anchor => ( Anchor: anchor, Resolved: CitationAnchors.Resolve( revision, anchor ) ) )
-            .Any( entry => entry.Resolved.Status != CitationAnchorStatus.Resolved || entry.Resolved.Path != entry.Anchor.Path || entry.Resolved.Start != entry.Anchor.Start );
+        var moved = ChangedAnchors( expected, updated ).Any( anchor => !CitationAnchors.ResolvesAsSaved( revision, anchor ) );
         return moved ? throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged ) : updated;
     }
 

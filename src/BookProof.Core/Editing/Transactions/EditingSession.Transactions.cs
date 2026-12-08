@@ -75,6 +75,7 @@ public sealed partial class EditingSession
         var modified = buffered.Where( b => b.Modified ).ToArray();
         var profile = Project.Profile;
         var citations = Project.Citations;
+        var references = Project.References;
         var prepared = await Task.Run( async () =>
             {
                 var staged = await StageRevisionDraftsAsync( before.Book, drafts, profile, ct ).ConfigureAwait( false );
@@ -95,8 +96,11 @@ public sealed partial class EditingSession
                 var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
                 var relocated = edited.Citations is { } library ? ValidateCitations( citations, library, committed )
                     : edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
+                var relocatedReferences = edited.ResourceMove is { } moved && CitationAnchors.Relocation( committed, moved.From, moved.To ) is { } relocation
+                    ? references.Relocate( relocation )
+                    : null;
                 return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
-                    Checkpoint: checkpoint, Transformations: transformations, Citations: relocated );
+                    Checkpoint: checkpoint, Transformations: transformations, Citations: relocated, References: relocatedReferences );
             },
             ct );
         ct.ThrowIfCancellationRequested();
@@ -124,6 +128,7 @@ public sealed partial class EditingSession
             }
         },
             prepared.Transformations,
-            prepared.Citations );
+            prepared.Citations,
+            prepared.References );
     }
 }

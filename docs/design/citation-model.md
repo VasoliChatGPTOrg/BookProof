@@ -31,6 +31,9 @@ resource if its text still matches. An edited quote, removed ID or ambiguous
 range is returned as unresolved and kept for repair. Identical copies of both
 the ID and its content cannot always be distinguished after manual editing.
 
+Reference schemes and textual coordinates (Kant A/B, Stephanus, Bekker, Bible verses, source page labels; #606) reuse these
+anchors in their own project library; see [reference coordinates](reference-coordinates.md).
+
 The EPUB export retains the readable citation text already present in XHTML,
 including inline markup, and works offline. Rendering, editing and refreshing
 citation text from a CSL style are separate commands tracked by the References

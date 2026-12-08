@@ -88,6 +88,8 @@ public sealed partial class EditingSession
                     Occurrences = []
                 } );
             }
+
+            Project.ReplaceReferences( Project.References.Unplaced() );
         }
     }
 

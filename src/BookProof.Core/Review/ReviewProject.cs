@@ -26,6 +26,9 @@ public sealed partial class ReviewProject
 
     public CitationLibrary Citations { get; private set; } = new();
 
+    /// <summary>Works, sources, reference schemes and their coordinates in the revision (#606); empty until a scheme is defined.</summary>
+    public ReferenceSystemLibrary References { get; private set; } = new();
+
     public string ValidateSaveDestination( string path )
     {
         var full = Path.GetFullPath( path );
@@ -170,6 +173,16 @@ public sealed partial class ReviewProject
         }
         citations.Validate();
         Citations = citations;
+    }
+
+    internal void ReplaceReferences( ReferenceSystemLibrary references )
+    {
+        if ( references is null )
+        {
+            throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
+        }
+        references.Validate();
+        References = references;
     }
 
     internal void ReplaceWorkspace( WorkspaceState workspace ) => _workspace = workspace;

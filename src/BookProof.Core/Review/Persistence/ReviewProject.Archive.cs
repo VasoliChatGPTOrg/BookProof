@@ -41,6 +41,7 @@ public sealed partial class ReviewProject
             AdditionalSettings = _additionalSettings
         };
         var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ValidationProfile.JsonOptions );
+        var references = References.IsEmpty ? null : ReferenceSystemFile.Write( References );
         var attachments = _additionalEntries.ToArray();
 
         return OutputFile.WriteAsync( path,
@@ -54,6 +55,10 @@ public sealed partial class ReviewProject
             if ( !pdf.IsDefault )
             {
                 await writer.WriteAsync( PdfEntry, pdf.AsMemory() ).ConfigureAwait( false );
+            }
+            if ( references is not null )
+            {
+                await writer.WriteAsync( ReferenceSystemFile.ArchiveEntry, references, CompressionLevel.Optimal ).ConfigureAwait( false );
             }
 
             foreach ( var ( name, data ) in attachments )
@@ -89,6 +94,10 @@ public sealed partial class ReviewProject
             PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( await reader.ReadAsync( PdfEntry ).ConfigureAwait( false ) )
         };
         project.ReplaceCitations( manifest.Citations );
+        if ( await reader.ReadAsync( ReferenceSystemFile.ArchiveEntry ).ConfigureAwait( false ) is { } references )
+        {
+            project.ReplaceReferences( ReferenceSystemFile.Read( references ) );
+        }
         RestoreWorkspace( project, path, manifest.Workspace );
         await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
         cancellationToken.ThrowIfCancellationRequested();

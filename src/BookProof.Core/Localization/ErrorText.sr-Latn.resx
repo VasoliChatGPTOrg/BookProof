@@ -1808,6 +1808,24 @@ POSLE
   <data name="CitationAnchorChanged" xml:space="preserve">
     <value>Izabrani opseg citata više ne odgovara tekstu revizije. Izaberite ga ponovo.</value>
   </data>
+  <data name="InvalidReferenceSystems" xml:space="preserve">
+    <value>Referentni sistemi sadrže neispravna ili nepodržana dela, izvore, sheme, oznake ili koordinate.</value>
+  </data>
+  <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
+    <value>Referentni sistemi projekta koriste verziju formata {0}; ovaj BookProof čita verziju {1}. Otvorite projekat u novijem BookProof-u.</value>
+  </data>
+  <data name="MalformedReferenceSystems" xml:space="preserve">
+    <value>Referentni sistemi projekta su neispravno zapisani na mestu {0}.</value>
+  </data>
+  <data name="ReferenceSystemsChanged" xml:space="preserve">
+    <value>Referentni sistemi su izmenjeni. Otvorite ih ponovo i pokušajte opet.</value>
+  </data>
+  <data name="ReferenceAnchorDraftPending" xml:space="preserve">
+    <value>Primenite ili odbacite izmene u dokumentu referentne koordinate pre promene njene veze sa tekstom.</value>
+  </data>
+  <data name="ReferenceAnchorChanged" xml:space="preserve">
+    <value>Tekst referentne koordinate više ne odgovara tekstu revizije. Izaberite ga ponovo.</value>
+  </data>
   <data name="ReferenceImportMalformed" xml:space="preserve">
     <value>Bibliografija sadrži neispravne podatke ili nije kodirana kao UTF-8.</value>
   </data>
