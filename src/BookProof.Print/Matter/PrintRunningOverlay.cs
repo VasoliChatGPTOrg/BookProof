@@ -38,7 +38,7 @@ internal static class PrintRunningOverlay
     /// <param name="pages">What the pages of the book carry, by physical position.</param>
     /// <param name="carrying">The physical positions of the pages the layer holds, in order.</param>
     /// <param name="page">The page geometry of the book's layout.</param>
-    /// <param name="settings">The offsets of the header and the footer.</param>
+    /// <param name="settings">The offsets of the header and the footer, their alignment and the binding.</param>
     /// <param name="language">The language of the book.</param>
     internal static string Xhtml( ImmutableArray<PrintRunningPage> pages, IReadOnlyList<int> carrying, PrintPageStyle page, PrintRunningSettings settings, string? language )
     {
@@ -53,7 +53,8 @@ internal static class PrintRunningOverlay
         {
             // The engine numbers pages from one, and its odd pages are the right-hand ones.
             var margins = index % 2 == 0 ? page.OddPage : page.EvenPage;
-            var sides = string.Create( CultureInfo.InvariantCulture, $"left: {PrintPageStyle.Points( margins.Left ):0.####}pt; right: {PrintPageStyle.Points( margins.Right ):0.####}pt" );
+            var sides = string.Create( CultureInfo.InvariantCulture,
+                $"left: {PrintPageStyle.Points( margins.Left ):0.####}pt; right: {PrintPageStyle.Points( margins.Right ):0.####}pt; text-align: {Alignment( settings, index )}" );
             markup.Append( CultureInfo.InvariantCulture, $"<div class=\"{PageClass}\">" );
             Append( markup,
                 HeaderClass,
@@ -69,6 +70,21 @@ internal static class PrintRunningOverlay
         }
 
         return markup.Append( "</body></html>" ).ToString();
+    }
+
+    /// <summary>
+    /// The side the running text of a page stands on (#590): centered, or mirrored on facing pages toward the outer edge or
+    /// the binding. The first page is a right-hand page unless the book is bound on the right.
+    /// </summary>
+    internal static string Alignment( PrintRunningSettings settings, int pageIndex )
+    {
+        var rightHand = ( pageIndex % 2 == 0 ) != settings.BoundRight;
+        return settings.PageMap.Alignment switch
+        {
+            PrintRunningAlignment.Outside => rightHand ? "right" : "left",
+            PrintRunningAlignment.Inside => rightHand ? "left" : "right",
+            _ => "center"
+        };
     }
 
     private static void Append( StringBuilder markup, string className, string text, string style )

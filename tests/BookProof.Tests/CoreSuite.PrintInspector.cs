@@ -81,7 +81,7 @@ internal sealed partial class CoreSuite
                 ];
                 var applied = mappings
                     .SelectMany( keys => keys )
-                    .Except( [ .. PrintPdfSettings.UnappliedKeys, .. PrintRunningSettings.UnappliedKeys ], StringComparer.Ordinal )
+                    .Except( PrintPdfSettings.UnappliedKeys, StringComparer.Ordinal )
                     .ToHashSet( StringComparer.Ordinal );
 
                 // A toggle that hands an applied setting to the book or the device takes effect through the resolver.

@@ -4,32 +4,48 @@ using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>What one page of a print carries beside its text: its page label, its header and its footer; each is empty where the page has none.</summary>
-public readonly record struct PrintRunningPage( string Label, string Header, string Footer );
+/// <summary>
+/// What one page of a print carries beside its text: its page label, its header and its footer; each is empty where the
+/// page has none. The label is the logical one the numbering gives; <see cref="Historical"/> is the label of the page of
+/// the source edition the page holds, from the book's page-break markers (#590), and the physical position is the index
+/// of the page in the output.
+/// </summary>
+public readonly record struct PrintRunningPage( string Label, string Header, string Footer, string Historical = "" );
+
+/// <summary>
+/// What the layout says about one physical page (#590): the section it belongs to with that section's number counted from
+/// one (zero for none), whether the section starts on it, whether it is blank (holds no line of text), and the label of
+/// the source page it holds.
+/// </summary>
+public readonly record struct PrintRunningPageFacts( string Section, int SectionNumber, bool OpensSection, bool Blank, string Historical );
 
 /// <summary>
 /// The labels and running texts of the pages of a print (#459), worked out from the settings and the page count alone,
 /// so the layout model, the painted pages and the PDF page labels all state the same.
 /// <list type="bullet">
-/// <item>The physical page is its position in the output. Its label is the number the profile gives it: none or a
-/// lower-case Roman numeral on the leading pages outside the numbering, then decimal numbers from
-/// <see cref="PrintRunningSettings.NumberStart"/>.</item>
-/// <item>A template is plain text with the tokens <c>{page}</c>, <c>{pages}</c>, <c>{title}</c>, <c>{author}</c> and
-/// <c>{section}</c>; nothing in it is run or loaded. <c>{pages}</c> is the last number of the numbering. Any other name
-/// in braces stays as written and is listed by <see cref="UnknownTokens"/>.</item>
-/// <item>A page without a label carries no header and no footer. A text that is left with nothing but separators once
-/// its tokens are filled in is empty.</item>
+/// <item>The physical page is its position in the output. Its label is the number the profile gives it: the label of
+/// the range of the page map (#590) that covers it, or else none or a lower-case Roman numeral on the leading pages
+/// outside the numbering, then decimal numbers from <see cref="PrintRunningSettings.NumberStart"/>.</item>
+/// <item>A template is plain text with the tokens <c>{page}</c>, <c>{pages}</c>, <c>{title}</c>, <c>{author}</c>,
+/// <c>{section}</c>, <c>{physical}</c> and <c>{historical}</c>; nothing in it is run or loaded. <c>{pages}</c> is the
+/// label of the last page numbered in decimal numbers without a prefix, <c>{physical}</c> the position of the page counted from one and
+/// <c>{historical}</c> the label of the source page it holds. Any other name in braces stays as written and is listed by
+/// <see cref="UnknownTokens"/>.</item>
+/// <item>A page takes the template of the most specific variant of the page map that applies to it: blank, first page
+/// of a section, a numbered section, odd or even; else the template of the settings. A blank page without a blank
+/// variant, and a page without a label, carry no header and no footer. A text that is left with nothing but separators
+/// once its tokens are filled in is empty.</item>
 /// </list>
 /// </summary>
 public static partial class PrintRunningMatter
 {
     public const string PageToken = "{page}", TitleToken = "{title}", SectionToken = "{section}";
-    private const string PagesToken = "{pages}", AuthorToken = "{author}";
+    private const string PagesToken = "{pages}", AuthorToken = "{author}", PhysicalToken = "{physical}", HistoricalToken = "{historical}";
 
     /// <summary>The characters a template uses between its parts, which do not stand alone at either end of a text.</summary>
     private const string Separators = " \t·•|/–—-:,";
 
-    private static readonly ImmutableArray<string> Tokens = [ PageToken, PagesToken, TitleToken, AuthorToken, SectionToken ];
+    private static readonly ImmutableArray<string> Tokens = [ PageToken, PagesToken, TitleToken, AuthorToken, SectionToken, PhysicalToken, HistoricalToken ];
 
     private static readonly ImmutableArray<( int Value, string Numeral )> RomanNumerals =
     [
@@ -69,10 +85,13 @@ public static partial class PrintRunningMatter
     public static string Label( PrintRunningSettings settings, int pageIndex )
     {
         ArgumentNullException.ThrowIfNull( settings );
-        return pageIndex >= settings.UnnumberedPages
+        return settings.PageMap.Label( pageIndex ) ?? ( pageIndex >= settings.UnnumberedPages
             ? ( settings.NumberStart + pageIndex - settings.UnnumberedPages ).ToString( CultureInfo.InvariantCulture )
-            : settings.RomanFrontMatter ? Roman( pageIndex + 1 ) : "";
+            : settings.RomanFrontMatter ? Roman( pageIndex + 1 ) : "" );
     }
+
+    /// <summary>Whether the page at a zero-based physical position is numbered in decimal numbers without a prefix, which <c>{pages}</c> counts.</summary>
+    private static bool CountsInDecimal( PrintRunningSettings settings, int pageIndex ) => settings.PageMap.CountsInDecimal( pageIndex ) ?? pageIndex >= settings.UnnumberedPages;
 
     /// <summary>What every page carries.</summary>
     /// <param name="settings">The running matter settings of the profile.</param>
@@ -82,15 +101,40 @@ public static partial class PrintRunningMatter
     /// <param name="pageCount">The count of pages of the output.</param>
     public static ImmutableArray<PrintRunningPage> Pages( PrintRunningSettings settings, string title, string author, IReadOnlyList<string> sections, int pageCount )
     {
-        ArgumentNullException.ThrowIfNull( settings );
         ArgumentNullException.ThrowIfNull( sections );
-        var labels = Labels( settings, pageCount );
-        var last = ( settings.NumberStart + Math.Max( pageCount - settings.UnnumberedPages, 1 ) - 1 ).ToString( CultureInfo.InvariantCulture );
+        var facts = new PrintRunningPageFacts[ pageCount ];
+        for ( var index = 0; index < pageCount; index ++ )
+        {
+            var section = index < sections.Count ? sections[ index ] : "";
+            var opens = section.Length > 0 && ( index == 0 || sections[ index - 1 ] != section );
+            facts[ index ] = new( section, ( index > 0 ? facts[ index - 1 ].SectionNumber : 0 ) + ( opens ? 1 : 0 ), opens, false, "" );
+        }
+
+        return Pages( settings, title, author, facts );
+    }
+
+    /// <summary>What every page carries, from what the layout says about each page.</summary>
+    /// <param name="settings">The running matter settings of the profile.</param>
+    /// <param name="title">The title of the output.</param>
+    /// <param name="author">The author of the output.</param>
+    /// <param name="facts">What the layout says about each page, by physical position.</param>
+    public static ImmutableArray<PrintRunningPage> Pages( PrintRunningSettings settings, string title, string author, IReadOnlyList<PrintRunningPageFacts> facts )
+    {
+        ArgumentNullException.ThrowIfNull( settings );
+        ArgumentNullException.ThrowIfNull( facts );
+        var labels = Labels( settings, facts.Count );
+        var lastDecimal = Enumerable.Range( 0, facts.Count ).LastOrDefault( index => CountsInDecimal( settings, index ), - 1 );
+        var last = lastDecimal >= 0 ? labels[ lastDecimal ] : settings.NumberStart.ToString( CultureInfo.InvariantCulture );
         return [ .. labels.Select( ( label, index ) =>
         {
+            var page = facts[ index ];
             return label.Length == 0
-                ? new PrintRunningPage( "", "", "" )
-                : new( label, Filled( settings.HeaderTemplate ), Filled( settings.FooterTemplate ) );
+                ? new PrintRunningPage( "", "", "", page.Historical )
+                : new( label, Filled( Template( true ) ), Filled( Template( false ) ), page.Historical );
+
+            string Template( bool header ) => settings.PageMap.Variant( header, page.Blank, page.OpensSection, page.SectionNumber, index ) is { } variant ? variant.Template
+                : page.Blank ? ""
+                : header ? settings.HeaderTemplate : settings.FooterTemplate;
 
             string Filled( string template ) => Trimmed( TokenPattern().Replace( template,
                 token => token.Value switch
@@ -99,7 +143,9 @@ public static partial class PrintRunningMatter
                     PagesToken => last,
                     TitleToken => title,
                     AuthorToken => author,
-                    SectionToken => index < sections.Count ? sections[ index ] : "",
+                    SectionToken => page.Section,
+                    PhysicalToken => ( index + 1 ).ToString( CultureInfo.InvariantCulture ),
+                    HistoricalToken => page.Historical,
                     _ => token.Value
                 } ) );
         } ) ];
@@ -107,7 +153,8 @@ public static partial class PrintRunningMatter
 
     private static string Trimmed( string text ) => text.Trim( Separators.ToCharArray() );
 
-    private static string Roman( int number )
+    /// <summary>A positive number as a lower-case Roman numeral.</summary>
+    internal static string Roman( int number )
     {
         var numeral = new StringBuilder();
         foreach ( var ( value, text ) in RomanNumerals )

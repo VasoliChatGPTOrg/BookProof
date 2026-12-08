@@ -5,9 +5,10 @@ using PeachDrawing.PDF;
 namespace Vipl.BookProof.Print;
 
 /// <summary>
-/// The running matter of one print (#459): what every page carries, and the laid-out layer that paints the headers and
-/// footers over the pages of the book. A header or footer that has no room in its margin is left out and reported
-/// rather than printed over the text.
+/// The running matter of one print (#459, #590): what every page carries, and the laid-out layer that paints the headers
+/// and footers over the pages of the book. A header or footer that has no room in its margin is left out and reported
+/// rather than printed over the text. Each page is described to the running matter by its section from the contents of
+/// the output, whether the engine left it blank and the source page from the book's page-break markers.
 /// </summary>
 internal sealed class PrintRunningLayer : IDisposable
 {
@@ -29,28 +30,37 @@ internal sealed class PrintRunningLayer : IDisposable
     /// <summary>What every page of the book's layout carries, by physical position.</summary>
     internal ImmutableArray<PrintRunningPage> Pages { get; }
 
-    /// <summary>What the layer is made from: the settings, the page geometry, the output's title and author, where the contents landed, and what lays text out.</summary>
+    /// <summary>
+    /// What the layer is made from: the settings, the page geometry, the output's title and author, where the contents
+    /// landed, and what lays text out; the pages the engine left blank and where the book's page-break markers landed.
+    /// </summary>
     internal sealed record Source( PrintRunningSettings Settings, PrintPageStyle Page, PrintOutputMetadata Metadata, ImmutableArray<PrintContentsLine> Contents, BookRenderContext Context,
-        string FontCss, string? Language );
+        string FontCss, string? Language )
+    {
+        public IReadOnlySet<int> BlankPages { get; init; } = new HashSet<int>();
+
+        public ImmutableArray<PrintContentsLine> PageBreaks { get; init; } = [];
+    }
 
     internal static async Task<PrintRunningLayer> LayOutAsync( Source source, int pageCount, ImmutableArray<PrintFinding>.Builder findings )
     {
         var settings = source.Settings;
-        findings.AddRange( PrintRunningMatter.UnknownTokens( settings.HeaderTemplate + settings.FooterTemplate )
+        findings.AddRange( PrintRunningMatter.UnknownTokens( string.Concat( settings.Templates ) )
             .Select( token => new PrintFinding( PrintFindingKind.RunningTokenUnknown, ErrorText.Format( ErrorText.PrintRunningTokenUnknown, token ) ) ) );
-        if ( settings.PageMapNotApplied )
-        {
-            findings.Add( new( PrintFindingKind.PageMapNotApplied, ErrorText.PrintPageMapNotApplied ) );
-        }
+        findings.AddRange( settings.PageMap.Problems.Select( problem => new PrintFinding( PrintFindingKind.PageMapNotValid, problem ) ) );
 
-        var headerFits = settings.HeaderTemplate.Length == 0 || PrintRunningOverlay.Fits( source.Page, settings.HeaderOffsetPoints, true );
-        var footerFits = settings.FooterTemplate.Length == 0 || PrintRunningOverlay.Fits( source.Page, settings.FooterOffsetPoints, false );
+        var headerFits = !States( true ) || PrintRunningOverlay.Fits( source.Page, settings.HeaderOffsetPoints, true );
+        var footerFits = !States( false ) || PrintRunningOverlay.Fits( source.Page, settings.FooterOffsetPoints, false );
         settings = settings with
         {
             HeaderTemplate = headerFits ? settings.HeaderTemplate : "",
-            FooterTemplate = footerFits ? settings.FooterTemplate : ""
+            FooterTemplate = footerFits ? settings.FooterTemplate : "",
+            PageMap = settings.PageMap with
+            {
+                Variants = [ .. settings.PageMap.Variants.Where( variant => variant.Header ? headerFits : footerFits ) ]
+            }
         };
-        var pages = PrintRunningMatter.Pages( settings, source.Metadata.Title, source.Metadata.Author, Sections( source.Contents, pageCount ), pageCount );
+        var pages = PrintRunningMatter.Pages( settings, source.Metadata.Title, source.Metadata.Author, Facts( source, pageCount ) );
         // The layer holds only the pages that carry something: the engine gives a page without content no sheet of its own.
         int[] carrying = [ .. Enumerable.Range( 0, pageCount ).Where( index => pages[ index ].Header.Length > 0 || pages[ index ].Footer.Length > 0 ) ];
         var layer = carrying.Length > 0 ? await LayerAsync( pages, carrying, source with
@@ -65,7 +75,17 @@ internal sealed class PrintRunningLayer : IDisposable
 
         // A layer whose sheets are not the pages it was made for cannot be told which page each belongs to; nothing of it is painted.
         return new( pages, layer, sheetsMatch ? carrying.Index().ToDictionary( item => item.Item, item => item.Index ) : [] );
+
+        bool States( bool header ) => ( header ? settings.HeaderTemplate : settings.FooterTemplate ).Length > 0
+            || settings.PageMap.Variants.Any( variant => variant.Header == header && variant.Template.Length > 0 );
     }
+
+    /// <summary>
+    /// The pages without a line of text: those the engine leaves blank before a section that starts on a right-hand or
+    /// left-hand page (#453), and those that hold only pictures, which take no running text either. The engine does not
+    /// say which of its pages it reserved as blank, so the two are not told apart.
+    /// </summary>
+    internal static IReadOnlySet<int> BlankPages( ImmutableArray<PrintPage> pages ) => pages.Where( page => page.TextRuns.IsEmpty ).Select( page => page.Index ).ToHashSet();
 
     /// <summary>Paints the header and footer of a page over what its canvas already holds.</summary>
     internal async Task PaintAsync( int pageIndex, Canvas canvas )
@@ -78,17 +98,24 @@ internal sealed class PrintRunningLayer : IDisposable
 
     public void Dispose() => _layer?.Dispose();
 
-    /// <summary>The section of every page: the label of the last entry of the first level that starts on the page or before it.</summary>
-    private static string[] Sections( ImmutableArray<PrintContentsLine> contents, int pageCount )
+    /// <summary>
+    /// What the layout says about every page. Its section is the last entry of the first level that starts on the page or
+    /// before it, numbered by the entries before it; its source page is the last page-break marker that landed on the page
+    /// or before it, as its section is.
+    /// </summary>
+    private static PrintRunningPageFacts[] Facts( Source source, int pageCount )
     {
-        var sections = new string[ pageCount ];
-        Array.Fill( sections, "" );
-        foreach ( var entry in contents.Where( entry => entry is { Level: 1, PageIndex: not null } ).OrderBy( entry => entry.PageIndex ) )
+        PrintContentsLine[] sections = [ .. source.Contents.Where( entry => entry is { Level: 1, PageIndex: not null } ).OrderBy( entry => entry.PageIndex ) ];
+        PrintContentsLine[] breaks = [ .. source.PageBreaks.Where( marker => marker.PageIndex is not null ).OrderBy( marker => marker.PageIndex ) ];
+        return [ .. Enumerable.Range( 0, pageCount ).Select( index =>
         {
-            Array.Fill( sections, entry.Label, entry.PageIndex!.Value, pageCount - entry.PageIndex.Value );
-        }
-
-        return sections;
+            var number = sections.Count( entry => entry.PageIndex <= index );
+            return new PrintRunningPageFacts( number > 0 ? sections[ number - 1 ].Label : "",
+                number,
+                sections.Any( entry => entry.PageIndex == index ),
+                source.BlankPages.Contains( index ),
+                breaks.LastOrDefault( marker => marker.PageIndex <= index )?.Label ?? "" );
+        } ) ];
     }
 
     /// <summary>Whether a line of the layer reaches beyond the text area of its page, where it is cut off.</summary>

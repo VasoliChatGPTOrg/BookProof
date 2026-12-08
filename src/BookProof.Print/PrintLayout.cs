@@ -140,8 +140,8 @@ public enum PrintFindingKind
     /// <summary>A header or footer has no room in the margin at its offset, or is wider than the text area; it is not printed, or is cut off.</summary>
     RunningTextDoesNotFit,
 
-    /// <summary>The profile states a page-number map, which has no defined form yet; the numbering settings alone apply.</summary>
-    PageMapNotApplied
+    /// <summary>A statement of the page map cannot be read or repeats what an earlier one states (#590); it is left out and the rest applies.</summary>
+    PageMapNotValid
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

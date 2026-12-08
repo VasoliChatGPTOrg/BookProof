@@ -2372,8 +2372,26 @@ AFTER
   <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
     <value>The header or footer does not fit: the margin has no room for it at its offset, or its text is wider than the text area.</value>
   </data>
-  <data name="PrintPageMapNotApplied" xml:space="preserve">
-    <value>The page-number map is not applied: this version numbers pages by the start, skip and Roman settings only.</value>
+  <data name="PrintPageMapTooLong" xml:space="preserve">
+    <value>The page map holds more than {0} statements; the statements after them are not applied.</value>
+  </data>
+  <data name="PrintPageMapStatementNotUnderstood" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is not a page range, a header or footer variant or an alignment; it is not applied.</value>
+  </data>
+  <data name="PrintPageMapRangeNotValid" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is not a page range: physical pages count from 1 to {2}, and a range cannot end before it starts.</value>
+  </data>
+  <data name="PrintPageMapLabelNotValid" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is not the label of a first page: write none, a number up to {2} or a Roman numeral up to {3}, optionally after a prefix; a prefix before a Roman numeral ends in something other than a letter.</value>
+  </data>
+  <data name="PrintPageMapRangeOverlaps" xml:space="preserve">
+    <value>Page map, line {0}: the pages {1} are already numbered by an earlier line; this range is not applied.</value>
+  </data>
+  <data name="PrintPageMapAlignmentNotValid" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is no alignment; write center, outside or inside.</value>
+  </data>
+  <data name="PrintPageMapStatementRepeated" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" states again what an earlier line states; it is not applied.</value>
   </data>
   <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
     <value>An automation plan can hold at most {0} stages.</value>

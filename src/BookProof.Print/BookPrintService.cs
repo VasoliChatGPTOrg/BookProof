@@ -116,7 +116,12 @@ public static class BookPrintService
         var pages = Pages( document, flow.Anchors, cancellationToken );
         var pdfSettings = PrintPdfSettings.Read( profile );
         findings.AddRange( PrintMatterOutput.MetadataFindings( output, pdfSettings ) );
-        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, laidOut.Listed, context, fonts.Css, language ), pages.Length, findings );
+        var runningSource = new PrintRunningLayer.Source( running, page, output, laidOut.Listed, context, fonts.Css, language )
+        {
+            BlankPages = PrintRunningLayer.BlankPages( pages ),
+            PageBreaks = PrintContentsPages.Locate( document, flow.PageBreaks, flow.ElementOrder )
+        };
+        using var layer = await PrintRunningLayer.LayOutAsync( runningSource, pages.Length, findings );
         var runningPages = layer.Pages;
         pages = [ .. pages.Select( ( laidOutPage, index ) => laidOutPage with
         {

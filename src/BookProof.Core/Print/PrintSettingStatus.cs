@@ -121,9 +121,10 @@ public static class PrintSettingStatuses
 
     /// <summary>
     /// What the print reports about the stated value of a setting whose text it reads in parts: print-only CSS and further
-    /// property names; and, issue #593 (file/type validation), a replacement cover file it cannot read and an output date
-    /// or rating it cannot state in the PDF; issue #592 (missing font warning, license-aware embedding), a stated font
-    /// family that is not installed or whose license does not permit the PDF's subset embedding.
+    /// property names; the statements of the page map it leaves out (#590); and, issue #593 (file/type validation), a
+    /// replacement cover file it cannot read and an output date or rating it cannot state in the PDF; issue #592 (missing
+    /// font warning, license-aware embedding), a stated font family that is not installed or whose license does not permit
+    /// the PDF's subset embedding.
     /// </summary>
     private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition, PrintFontCatalog? fonts )
     {
@@ -132,6 +133,7 @@ public static class PrintSettingStatuses
         {
             PrintExtraCss.SettingKey => [ .. PrintExtraCss.Read( profile ).Problems.Select( problem => problem.Message ) ],
             PrintStylePolicy.OtherPropertiesKey => [ .. PrintStylePolicy.Read( profile ).UnusablePropertyMessages ],
+            PrintRunningSettings.PageMapKey => PrintPageMap.Parse( stated ).Problems,
             PrintFrontMatter.CoverFileKey when stated.Length > 0 && PrintReplacementCover.Inspect( stated ) is { } problem => [ PrintReplacementCover.Message( problem, stated ) ],
             PrintOutputMetadata.DateKey when stated.Length > 0 && PrintPublicationDate.Parse( stated ) is null => [ ErrorText.Format( ErrorText.PrintPublicationDateNotValid, stated ) ],
             PrintOutputMetadata.RatingKey when stated.Length > 0 && !PrintOutputMetadata.IsRating( stated ) =>

@@ -112,7 +112,7 @@
   {"key": "numberStart", "category": "RunningMatter", "kind": "Number", "default": 1, "minimum": 0, "maximum": 9999, "step": 1},
   {"key": "skipNumber", "category": "RunningMatter", "kind": "Number", "default": 0, "minimum": 0, "maximum": 99, "step": 1},
   {"key": "frontRoman", "category": "RunningMatter", "kind": "Toggle", "default": false},
-  {"key": "pageMap", "category": "RunningMatter", "kind": "Text", "default": "", "help": true, "notApplied": 590},
+  {"key": "pageMap", "category": "RunningMatter", "kind": "LongText", "default": "", "help": true},
   {"key": "footnotePlacement", "category": "RunningMatter", "kind": "Choice", "default": "bottom-of-page", "choices": ["at-source", "bottom-of-page", "end-of-chapter", "end-of-book"]},
   {"key": "footnoteNumbering", "category": "RunningMatter", "kind": "Choice", "default": "source", "choices": ["source", "per-chapter", "continuous"]},
   {"key": "footnoteTitle", "category": "RunningMatter", "kind": "Text", "default": "Notes"},

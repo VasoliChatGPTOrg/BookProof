@@ -66,6 +66,7 @@ internal sealed class PrintFlow
         Index = contents.Index;
         Footnotes = contents.Footnotes;
         ElementOrder = contents.ElementOrder;
+        PageBreaks = contents.PageBreaks;
         Xhtml = xhtml;
         BaseUri = baseUri;
         Stylesheets = stylesheets;
@@ -96,6 +97,9 @@ internal sealed class PrintFlow
     /// <summary>The position of every element ID in the flow, which orders the lines of the layout by where their elements stand.</summary>
     internal IReadOnlyDictionary<string, int> ElementOrder { get; }
 
+    /// <summary>The page-break markers of the book in the flow, each with the label of its source page, which the running matter names as historical labels (#590).</summary>
+    internal ImmutableArray<PrintContentsTarget> PageBreaks { get; }
+
     /// <summary>
     /// What a print adds to the documents of the book: front matter, where the footnotes go, the contents and the printed
     /// index, with the page label each entry of the printed contents shows where the labels are not the engine's page
@@ -122,7 +126,8 @@ internal sealed class PrintFlow
         public bool SameAs( PrintPageLabels other ) => Contents.SequenceEqual( other.Contents ) && Index.SequenceEqual( other.Index );
     }
 
-    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder, ImmutableArray<PrintPlacedFootnote> Footnotes );
+    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder, ImmutableArray<PrintPlacedFootnote> Footnotes,
+        ImmutableArray<PrintContentsTarget> PageBreaks );
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
@@ -279,7 +284,10 @@ internal sealed class PrintFlow
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order, notes.Placed ) );
+        ImmutableArray<PrintContentsTarget> pageBreaks = [ .. flow.Body.Descendants<IElement>()
+            .Where( element => Semantics.IsPage( element ) && element.Id is { Length: > 0 } id && order.ContainsKey( id ) )
+            .Select( element => new PrintContentsTarget( Semantics.PageLabel( element ), 0, element.Id ) ) ];
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order, notes.Placed, pageBreaks ) );
     }
 
     /// <summary>

@@ -39,6 +39,7 @@ internal sealed partial class GuiSuite
         CapturePrintSpacingPreview();
         CapturePrintFontFamilies();
         CapturePrintCoverPreview();
+        CapturePrintPageMap();
         CapturePrintComparison();
         CaptureProofingFindings();
         CaptureAccessibilityProblems();
@@ -183,6 +184,28 @@ internal sealed partial class GuiSuite
             studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), UiText.PrintProfileImport );
         },
         studio => studio.PrintSettings.Reveal( PrintSettingCategory.Fonts, "font", false ) );
+
+    // Issue #590 ("native UI/captures"): the running matter page map as several lines, one of which the print leaves out
+    // and lists under the field, rendered for review in every theme.
+    private void CapturePrintPageMap() => CapturePrintInspector( "The print inspector's running matter page map with a statement it leaves out renders in each application theme",
+        "print-page-map",
+        studio =>
+        {
+            // Typed into the field, as a person edits it, so the inspector's edit reaches the project profile and the preview.
+            Execute( studio, "print-page-numbering" );
+            ( ( TextBox ) studio.PrintSettings.Editor( "pageMap" )! ).Text = "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}";
+            Dispatcher.UIThread.RunJobs();
+        },
+        studio =>
+        {
+            // The field after the map is brought into view, so the problem listed under the map shows above it.
+            studio.PrintSettings.Reveal( PrintSettingCategory.RunningMatter, "footnotePlacement", false );
+            Check( studio.PrintSettings.ProblemsOf( "pageMap" ) is not null, "The page map capture must show the statement the print leaves out" );
+            Dispatcher.UIThread.RunJobs();
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.Artifacts is { } shown && PeachDrawing.PDF.PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
+                "The preview of the page map capture does not show the labels of the map" );
+        } );
 
     // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
     // the print of a synthetic Original beside the print of its longer, reworded Revision, at one page in every theme and
