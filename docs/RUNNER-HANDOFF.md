@@ -8,6 +8,68 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+### 8 December task log (for transcription into issues)
+
+The owner asked for this log so another runner can copy each entry into its
+issue. Each entry gives the commit, the local evidence and what still decides
+closure. Builds are started by the owner; record the run and test job that
+contains the SHA before closing anything.
+
+- **#617 (macOS header overlap) — reopened, fix pushed in `8fb03a52`.**
+  `test-macos` failed "Title/search overlap at theme-dark 980" again in build
+  809 (`d40f4969`, run 47955195005), after builds 795 (fail), 794/797/808
+  (pass). The check ran one dispatcher pass after a theme switch plus a
+  narrower window. It now repeats dispatcher and layout passes until the
+  header geometry stops changing (at most `HeaderSettlePasses` = 10); the
+  assertion is unchanged and its message prints window, title, save and search
+  bounds. Local Linux: check passes. Close after `test-macos` passes on a SHA
+  containing `8fb03a52`; if it fails again, the printed bounds show which edge
+  overlaps. Comment posted on #617.
+- **Build 809 desktop (win-x64) 403 — not a code defect, no issue yet.** The
+  step "Publish Windows x64 download for manual testing" got HTTP 403
+  "Resource not accessible by integration" from POST /releases; build 808 created
+  `windows-test-0.3.0.808` with the same code an hour earlier. The fallback
+  artifact upload ran as designed. If it recurs, check the repository's
+  Actions workflow permissions (Settings → Actions → Workflow permissions);
+  this environment cannot read that setting.
+- **#529 (TD-30, style classes) — implemented in `6455617e` and `08cfc413`.**
+  - Defect: `studio-error`, which no theme declares, was applied by
+    ParagraphFormattingDialog, WorkspaceDesignerDialog and three sites of
+    PrintSettingsPanel; all now use `studio-file-error`. Also unstyled and now
+    fixed: blocking table of contents problems (`studio-danger` → file error)
+    and the proofing basis line (`muted` → `studio-muted`).
+  - Owner: `src/BookProof.App/Themes/StudioClasses.cs` — 382 selector-backed
+    names, 24 markers (`StudioClasses.Markers`, read by GUI tests or by
+    DocumentFlowPanel), 3 prefixes (`StudioClasses.Prefixes`). `Text` and
+    `ChromeText` take the full class instead of a role prefixed with
+    `studio-`. `DocumentFlowPanel.BoundaryClass` and
+    `StudioWindow.ValidationStaleClass` were folded into the owner.
+  - Dead names removed: 40 `studio-*` names (32+ sites, e.g. the seven
+    `studio-style-usage-uses`, `studio-recovery-dialog`, `studio-breadcrumb`)
+    plus `reviewed` and `skipped` on change cards, and
+    `studio-floating-document-window` from the parallel #579 commit.
+  - Check: `test_style_classes_have_one_typed_owner_and_each_name_keeps_its_purpose`
+    in `tests/ci/test_architecture.py`. Verified failing with the old
+    `"studio-error"` line restored, passing after; it also caught the literals
+    that `ed84f40d` (#579) added concurrently. AGENTS.md states the rule.
+  - GUI regression: "The paragraph formatting error carries the error role in
+    the light dark and system themes" (GuiSuite.DirectFormatting.cs) checks the
+    class and the `Studio.Danger` color; it fails on the old class.
+  - Local: solution and single-view builds 0 warnings, format clean, CI policy
+    tests 121 OK, clone gate unchanged in src (2 blocks), filtered GUI checks
+    pass (error role, 14 floating-document checks, long titles). Full GUI suite
+    not run locally. Syntax tokens 947118 → 951394 (+0.45%), nonblank lines
+    +393, in exchange for typed members replacing 688 string literals.
+  - Close after a passing CI test job on a SHA containing `08cfc413`, with
+    the GUI capture comparison unchanged (the removed names styled nothing).
+- **Still waiting for CI evidence** (from earlier today): #616 (`0fa84344`),
+  #610 (`311a8b4a`, also mobile and browser), #542 (`c56b7f78`), #539
+  (`d86b987c`, also mobile and browser), #543 and TD-58…63 (#558–#563, need an
+  InspectCode run reporting zero; build 811 is the first with the cache and
+  `-m:1`), Qodana ≤ 10 after `4a425c90`.
+- **Next in #611:** #581 (TD-28, StudioWindow size and mutable state; measure
+  first), #620 (TD-75, trim/AOT JSON source generation), #527 audit.
+
 ### 7 December inspection runner handoff (TD-43, #543)
 
 Main at handoff: `4afc1062` or later. The owner asked for zero JetBrains InspectCode findings
