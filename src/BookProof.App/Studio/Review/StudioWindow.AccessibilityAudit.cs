@@ -18,18 +18,18 @@ public sealed partial class StudioWindow
         var ordered = book.Documents.Select( document => sources.FirstOrDefault( source => source.Path == document.Path ) ).Where( source => source.Path is not null ).ToArray();
         var language = book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
         // The audit is a registry run; a cancelled or outdated audit publishes nothing and the last result stays.
-        var run = _findings.Begin( FindingSource.Accessibility, new( session, book, version ) );
+        var run = Findings.Begin( FindingSource.Accessibility, new( session, book, version ) );
         FindingsSnapshot results;
         try
         {
             var findings = await Task.Run( () => AccessibilityAudit.Run( ordered, book.PackagePath, language, work.Token ), work.Token );
             results = FindingsSnapshot.ForAccessibility( run, findings );
-            if ( !Current() || !_findings.Publish( results ) )
+            if ( !Current() || !Findings.Publish( results ) )
                 return;
         }
         finally
         {
-            _findings.Cancel( run );
+            Findings.Cancel( run );
         }
 
         ShowAccessibilityProblems();

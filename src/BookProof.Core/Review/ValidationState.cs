@@ -24,6 +24,7 @@ public readonly record struct FindingCounts( int Errors, int Warnings, int Sugge
                 case FindingLevel.Warning:
                     warnings ++;
                     break;
+                case FindingLevel.Suggestion:
                 default:
                     suggestions ++;
                     break;

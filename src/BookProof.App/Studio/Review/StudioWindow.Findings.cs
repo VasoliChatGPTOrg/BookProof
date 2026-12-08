@@ -6,12 +6,10 @@ public sealed partial class StudioWindow
     /// The one owner of this window's findings: validation, proofing and the accessibility audit publish their results here,
     /// and the Problems and proofing tables, the Validation ribbon, the counters, navigation and corrections read them back.
     /// </summary>
-    private readonly FindingsRegistry _findings = new();
-
-    internal FindingsRegistry Findings => _findings;
+    internal FindingsRegistry Findings { get; } = new();
 
     /// <summary>The published result of <paramref name="source"/> for the active session, or null when it has none.</summary>
-    private FindingsSnapshot? CurrentFindings( FindingSource source ) => _findings.Current( Session, source );
+    private FindingsSnapshot? CurrentFindings( FindingSource source ) => Findings.Current( Session, source );
 
     /// <summary>Where a correction would start now: the active side, read-only while the PDF has the focus.</summary>
     private FindingTarget CorrectionTarget => new( State.ActiveSide, PdfFocused );
@@ -23,7 +21,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task<bool> PrepareAnalysisAsync( EditingSession session, bool forceValidation, CancellationToken ct )
     {
-        var run = _findings.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+        var run = Findings.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         var prepared = false;
         try
         {
@@ -33,12 +31,12 @@ public sealed partial class StudioWindow
         {
             if ( !prepared )
             {
-                _findings.Cancel( run );
+                Findings.Cancel( run );
             }
         }
         if ( prepared )
         {
-            _findings.Publish( FindingsSnapshot.ForValidation( run, _analysis.Validation ) );
+            Findings.Publish( FindingsSnapshot.ForValidation( run, _analysis.Validation ) );
         }
         return prepared;
     }

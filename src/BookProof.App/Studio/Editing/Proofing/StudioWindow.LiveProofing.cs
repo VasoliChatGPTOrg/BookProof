@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         LiveProofingTask = _liveProofing.RunAsync( async work =>
         {
             // A cancelled or outdated pass is recorded as cancelled; the registry keeps the last published result.
-            var run = _findings.Begin( FindingSource.Proofing, new( session, book, version ) );
+            var run = Findings.Begin( FindingSource.Proofing, new( session, book, version ) );
             try
             {
                 await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token );
@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
             }
             finally
             {
-                _findings.Cancel( run );
+                Findings.Cancel( run );
             }
         } );
         return;

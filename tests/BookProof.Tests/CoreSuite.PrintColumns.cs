@@ -164,10 +164,10 @@ internal sealed partial class CoreSuite
 
         static double ColumnStep( PrintPage page ) => ColumnLefts( page ) is [ var first, var second, .. ] ? second - first : 0;
 
-        static bool SameLine( PrintLayout layout, string left, string right ) => layout.Pages.Any( page => Run( page, left ) is { } first && Run( page, right ) is { } second
+        static bool SameLine( PrintLayout layout, string left, string right ) => layout.Pages.Any( page => FindTextRun( page, left ) is { } first && FindTextRun( page, right ) is { } second
             && Math.Abs( first.Baseline - second.Baseline ) < 1 && first.Bounds.Left < second.Bounds.Left );
 
-        static PrintTextRun? Run( PrintPage page, string text ) => page.TextRuns.FirstOrDefault( run => run.Text.Trim() == text );
+        static PrintTextRun? FindTextRun( PrintPage page, string text ) => page.TextRuns.FirstOrDefault( run => run.Text.Trim() == text );
     }
 
     /// <summary>The distinct left edges of the text on a page, rounded to a point: one for each column where every line starts at its column's edge.</summary>

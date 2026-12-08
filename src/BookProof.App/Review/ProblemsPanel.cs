@@ -158,13 +158,14 @@ internal sealed class ProblemsPanel : ToolPanel
 
         void Navigate()
         {
-            if ( _list.SelectedItem is InspectionRow row )
+            switch ( _list.SelectedItem )
             {
-                navigate( row );
-            }
-            else if ( _list.SelectedItem is AccessibilityAuditFinding audit )
-            {
-                navigateAccessibility?.Invoke( audit );
+                case InspectionRow row:
+                    navigate( row );
+                    break;
+                case AccessibilityAuditFinding audit:
+                    navigateAccessibility?.Invoke( audit );
+                    break;
             }
         }
     }
@@ -281,10 +282,10 @@ internal sealed class ProblemsPanel : ToolPanel
         var selected = _list.SelectedItem;
         var level = Filter;
         var family = Category;
-        IEnumerable<Finding> validation = _findings.Where( finding => family is null || finding.Row.Family == family );
+        IEnumerable<Finding> validationFindings = _findings.Where( finding => family is null || finding.Row.Family == family );
         _rows =
         [
-            .. validation
+            .. validationFindings
                 .Concat( family is null ? _accessibility?.Findings ?? [] : [] )
                 .Where( finding => level is null || finding.Severity == level )
                 .OrderBy( finding => finding.Severity )

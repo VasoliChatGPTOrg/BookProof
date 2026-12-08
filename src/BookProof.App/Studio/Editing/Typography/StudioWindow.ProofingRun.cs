@@ -26,11 +26,11 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var settings = configure( State.Proofing );
-        var run = _findings.Begin( FindingSource.Proofing, ProofingInput( request ) );
+        var run = Findings.Begin( FindingSource.Proofing, ProofingInput( request ) );
         var result = await ScanProofingAsync( request, settings, work.Token );
         if ( result is null || !work.IsCurrent || !CurrentProofingScope( request ) )
         {
-            _findings.Cancel( run );
+            Findings.Cancel( run );
             return;
         }
         SetProofingResults( run, request, settings, result.Value.Findings, providers: result.Value.Providers );

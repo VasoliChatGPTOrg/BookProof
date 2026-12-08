@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
         var replacedSources = updated.Sources.Where( source => byPath.ContainsKey( source.Path ) ).ToArray();
         var providers = new ProofingProviders( queue.Providers?.Lexicons );
         // The recount is a registry run of its own; when it is cancelled or outdated it publishes nothing.
-        var run = _findings.Begin( FindingSource.Proofing, ProofingInput( updated ) );
+        var run = Findings.Begin( FindingSource.Proofing, ProofingInput( updated ) );
         try
         {
             var recounted = await Task.Run( () => replacedSources
@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            _findings.Cancel( run );
+            Findings.Cancel( run );
         }
         await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );

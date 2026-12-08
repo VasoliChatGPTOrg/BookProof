@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
         var open = FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) );
         // An occurrence ignored once returns when its context changed; it is then listed once, as unresolved.
         var results = FindingsSnapshot.ForProofing( run, open, ( resolved ?? [] ).Where( entry => !open.Contains( entry.Diagnostic ) ) );
-        if ( !_findings.Publish( results ) )
+        if ( !Findings.Publish( results ) )
             return;
         _proofingQueue = new( request, settings, results, live, providers );
         _activeProofingIssue = null;
@@ -187,7 +187,7 @@ public sealed partial class StudioWindow
             .Where( finding => finding.Resolution == FindingResolution.Open && chosen.Contains( finding.Diagnostic ) )
             .Select( finding => finding.Id );
         var revised = queue.Results.Resolve( ids, resolution );
-        if ( !_findings.Revise( queue.Results, revised ) )
+        if ( !Findings.Revise( queue.Results, revised ) )
             return false;
         _proofingQueue = queue with
         {
@@ -202,7 +202,7 @@ public sealed partial class StudioWindow
     {
         _proofingQueue = null;
         _activeProofingIssue = null;
-        _findings.Withdraw( Session, FindingSource.Proofing );
+        Findings.Withdraw( Session, FindingSource.Proofing );
     }
 
     private async Task ShowProofingIssuesAsync()

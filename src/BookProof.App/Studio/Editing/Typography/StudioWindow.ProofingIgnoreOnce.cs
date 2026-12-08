@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             return unavailable;
         if ( CurrentProofingQueue?.Find( _activeProofingIssue! ) is not { } finding )
             return UiText.SelectProofingIssueFirst;
-        return _findings.Refusal( Session, finding, CorrectionTarget, action ) is { } refusal ? ProofingRefusalText( refusal ) : null;
+        return Findings.Refusal( Session, finding, CorrectionTarget, action ) is { } refusal ? ProofingRefusalText( refusal ) : null;
     }
 
     /// <summary>

@@ -132,11 +132,10 @@ public sealed class FindingsRegistry
     private SourceState StateOf( EditingSession context, FindingSource source )
     {
         var states = _contexts.GetValue( context, _ => [] );
-        if ( !states.TryGetValue( source, out var state ) )
-        {
-            state = new();
-            states[ source ] = state;
-        }
+        if ( states.TryGetValue( source, out var state ) )
+            return state;
+        state = new();
+        states[ source ] = state;
         return state;
     }
 }
