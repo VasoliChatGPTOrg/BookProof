@@ -36,6 +36,42 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #572 PDF scans in the WebAssembly build (local `6ec0262c`)
+
+State: pushed to main and verified locally in Chromium. Do **not** close #572: Firefox and WebKit are unverified for
+scans (the scan workflow runs in Chromium only), and no CI run covers it.
+
+- **Why it works now:** PDFtoImage 5.4.0's browser build has the same synchronous API as desktop; linking was the real
+  blocker and `Sungaila.PDFium.BlazorWebAssembly` 160.0.8193 (the desktop PDFium version) ships a `net11.0-browser`
+  archive that links with Emscripten 6.0.2 of SDK 11.0.100.
+- **One renderer for every platform (criterion 2):** `PdfRasterizer.Browser.cs`, `IsSupported`, the demo's browser
+  branch and `PdfScansUnavailableInBrowser` (en, sr-Latn) are removed; no caller had to become asynchronous.
+- **Opening:** "open-pdf" used a path only, so a browser-picked file was ignored; it now uses the browser file picker
+  (`OpenBrowserPdfAsync` in `StudioWindow.BrowserFiles.cs`) like books. `OpenPdfAsync` takes a read function and an
+  optional path; `WorkspaceFiles.ReadPdfAsync(Stream)` checks the size before reading.
+- **Memory:** `PdfTextReader` lets PDFium read the scan's pinned bytes instead of three copies (a 300 MiB scan ran out
+  of memory before). Browser scans above 256 MiB are refused with the existing size message
+  (`WorkspaceFiles.BrowserMaximumInputMiB`); a 501 MiB scan stopped the .NET runtime. Desktop and mobile keep 768 MiB.
+- **Fix in `SingleViewWindow`:** replacing a scan with unsaved changes failed with "Cannot set Name: styled element
+  already styled" for dialogs that name themselves; the window now styles itself when shown (`BeginInit`/`EndInit`).
+- **Measurements (headless Chromium, synthetic 300 dpi, peak WebAssembly memory, ceiling 2 GiB):** demo three-way 412
+  MiB; 48 MiB/120 pages 594 MiB in 6.2 s; 100 MiB/250 pages 690 MiB (971 before the reader change) 7.6 s; 200 MiB/500
+  pages 996 MiB (1,472) 11.0 s; 300 MiB/750 pages 1,361 MiB (1,979 and OOM before), now refused; paging ten pages
+  8.5–10.4 s. Site 41.2 → 44.4 MB, ZIP 15.5 → 17.2 MB, `dotnet.native.wasm` 10.1 → 13.1 MB. Documented in
+  `docs/PLATFORMS.md`.
+- **Tests:** `tests/browser/scan-workflow.mjs` + `scan-fixture.mjs` (from `smoke.mjs`, `scanRun`): demo three-way with a
+  rendered page, next/previous page, a markerless original following the scan through its text layer (#224), the
+  replace confirmation and a 120-page scan, no runtime errors and no upload or cross-origin requests. Two new
+  SingleView tests (demo scan text layer read; a self-naming dialog returns its choice — fails without the window fix).
+  Only `smoke.mjs` changed among existing tests (adds the scan run).
+- **Local evidence (rebased on `8e3e66aa`, then onto `50dd3820` with a docs-only conflict resolved by keeping both
+  sections):** Release build 0 warnings; trimmed publish 0 warnings; Chromium smoke 4 layouts + document + scan
+  workflow 0 failures; Core 721/721; GUI scan 11, pdf 51, compar 38, open 78, replac 34; SingleView 8/8; format 0;
+  clones exit 0; `tests/ci` 127 OK. Dependencies, notices and Dependabot updated.
+- **Open:** Firefox and WebKit scans unverified; page rendering blocks the single-threaded tab about 1 s; the 256 MiB
+  limit is a fixed constant; Avalonia's off-screen input scrolls the page 8 px and some status-bar segments overlap
+  (seen, not fixed).
+
 ## 2026-12-08 — #627 Browser workflow waits for the dark System theme frame (local `043eba28`)
 
 State: pushed to main; `src` unchanged. Do **not** close #627: WebKit and Firefox are verified only by the next CI
