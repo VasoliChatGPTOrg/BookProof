@@ -573,7 +573,7 @@ public static partial class BookStyles
             List<NamedStyle> styles;
             try
             {
-                styles = JsonSerializer.Deserialize<List<NamedStyle>>( css[ header.Length .. end ] ) ?? throw new JsonException();
+                styles = JsonSerializer.Deserialize( css[ header.Length .. end ], StyleJson.Default.ListNamedStyle ) ?? throw new JsonException();
             }
             catch ( JsonException ex )
             {
@@ -596,7 +596,8 @@ public static partial class BookStyles
         var metadata = JsonSerializer.Serialize( styles.Select( s => s with
         {
             Properties = s.Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).ToDictionary()
-        } ) ).Replace( "/", "\\u002F" );
+        } ).ToList(),
+            StyleJson.Default.ListNamedStyle ).Replace( "/", "\\u002F" );
         return ( legacy ? LegacyHeader : Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ) : s.Css ) ) + "\n";
     }
 
@@ -683,4 +684,7 @@ public static partial class BookStyles
         SubtitleId => ErrorText.Lookup( nameof( ErrorText.SubtitleStyle ), culture ),
         _ => string.Format( culture, ErrorText.Lookup( nameof( ErrorText.HeadingStyle ), culture ), id[ HeadingIdPrefix.Length .. ] )
     };
+
+    [ JsonSerializable( typeof( List<NamedStyle> ) ) ]
+    private sealed partial class StyleJson : JsonSerializerContext;
 }
