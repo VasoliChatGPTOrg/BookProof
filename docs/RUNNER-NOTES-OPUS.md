@@ -36,6 +36,44 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #589 Printed contents from the NCX, fallback links and final page labels (see `git log --grep "#589"`, local `c041c455`)
+
+State: pushed to main and verified locally. Do **not** close #589: no CI run covers it, and there are no captures.
+
+- **NCX source:** the printed contents read the NCX through the spine `toc` attribute or the NCX media type, but
+  only when the navigation document gives no entries (`PrintContentsSources`).
+  - It keeps the NCX's nesting and ignores its DOCTYPE.
+  - An unreadable NCX gives no entries.
+- **Fallback links** (`tocThreshold`, `tocMaxLinks`): only for generated contents, never for the book's nav or NCX.
+  They are added in reading order up to the limit. Note references, back links, web links, links outside the reading
+  order and places already listed are skipped.
+- **`tocDuplicate`:** a link with a label already listed is added only when the setting is on and it leads to a
+  different place.
+- **Settings:** all three now apply, so their `notApplied: 589` marks are removed.
+- **Leader dots:** each line is a #461 link with the label, followed by an unlinked `span.bookproof-contents-page`
+  whose `::before` holds `leader(dotted)` and the page.
+- **Final logical page labels:** for numbering that is not the default (for example roman front matter),
+  `BookPrintService.LabelContentsPagesAsync` lays out again until the labels settle, at most 3 extra rounds.
+  - Labels that never settle give the finding `ContentsPageLabelsUnsettled`, in English and sr.
+  - With the default numbering, the engine's `target-counter` is kept.
+- **The canonical nav and the book bytes** are unchanged.
+- **PeachPDF fork patch waiting for the owner:**
+  `docs/design/peachpdf-patches/0001-read-a-leader-as-the-space-between-words.patch` (local fork commit `dd3cd830`).
+  The engine joins the words on either side of a `leader()` into one text run, so the link text and the page number
+  read as "Uvod2". The runner could not push to the fork, because attaching that repository was denied. The main
+  commit works without the patch through the span form. See that folder's README for `git am` and the submodule
+  bump.
+- **Local evidence:**
+  - Release build and single-view build: 0 warnings.
+  - Core 657/657. The 3 new checks cover the NCX, the fallback links, and roman labels `i,1,2,3` with PDF links to
+    the entry pages and 40 entries that converge.
+  - GUI: print 22, contents 9, toc 5.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - No captures.
+  - No test triggers the unsettled-labels finding.
+  - Fallback links are added at level 1 after the generated entries.
+
 ## 2026-12-08 — #591 Print preview comparison, sharp zoom and pane widths (see `git log --grep "#591"`, local `cd8d9b68`)
 
 State: pushed to main and verified locally; partly implemented. Do **not** close #591: no CI run covers it, the
