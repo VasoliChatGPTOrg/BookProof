@@ -12,7 +12,11 @@ dotnet:
 # first, one project at a time as in every CI job: building only the source generators (build 808) removed the
 # missing generated members, but the print sources still could not resolve the PeachPDF engine (36 compiler errors in
 # the sanity check) and a protected override in BookRenderContext was reported as a new protected member (build 809).
-bootstrap: curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --jsonfile /data/project/global.json -i /usr/share/dotnet && /usr/share/dotnet/dotnet build /data/project/BookProof.slnx -c Release -m:1
+# Keep Release on references outside the solution. Otherwise MSBuild builds PeachPDF in Debug, while the linter
+# resolves its Release outputs (the errors remained after the successful bootstrap build in run 819).
+bootstrap: >-
+  curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --jsonfile /data/project/global.json -i /usr/share/dotnet &&
+  /usr/share/dotnet/dotnet build /data/project/BookProof.slnx -c Release -m:1 -p:ShouldUnsetParentConfigurationAndPlatform=false
 
 profile:
   name: qodana.recommended

@@ -86,6 +86,24 @@ class WorkflowGateTests(unittest.TestCase):
         self.assertIn('timeout-minutes: 150', job)
         self.assertIn('timeout-minutes: 180', job)
 
+    # #543, run 819: a successful build was followed by hundreds of unresolved StudioClasses references.
+    # Project and shared symbol changes must invalidate the cache without disabling the zero-finding gate.
+    def test_inspection_cache_follows_shared_symbols_and_project_inputs(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        job = workflow[workflow.index('  inspectcode:'):workflow.index('  codeql:')]
+        inputs = next(line for line in job.splitlines() if 'INPUT_HASH: ' in line)
+        for path in ('BookProof.slnx', 'Directory.Build.props', 'src/**/*.csproj', 'src/**/GlobalUsings.cs',
+                     'src/BookProof.App/Themes/StudioClasses.cs'):
+            self.assertIn(f"'{path}'", inputs)
+        self.assertIn('restore-keys: ${{ steps.inspect-cache.outputs.prefix }}', job)
+
+    # #543, run 819: the Qodana bootstrap must build the external PeachPDF references in the configuration
+    # the linter reads, including their base types used by BookProof.Print overrides.
+    def test_qodana_builds_external_references_in_its_release_configuration(self):
+        qodana = (ROOT / 'qodana.yaml').read_text(encoding='utf-8')
+        self.assertIn('configuration: Release', qodana)
+        self.assertIn('build /data/project/BookProof.slnx -c Release -m:1 -p:ShouldUnsetParentConfigurationAndPlatform=false', qodana)
+
     def test_required_checks_and_publication_dependencies(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         self.assertIn('needs: [prepare, test, test-macos, browser, qodana, inspectcode, codeql]', workflow)
