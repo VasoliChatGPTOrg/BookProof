@@ -36,6 +36,50 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #607 Capture and verify source coordinates against scanned editions (see `git log --grep "#607"`, local `5d2cdbfe`)
+
+State: pushed to main and verified locally. Do **not** close #607: no CI run covers it, the captures await a person's
+approval, and five decisions need the owner.
+
+- **Provenance** (`Core/References/Coordinates/ReferenceProvenance.cs`): certainty Observed / Inferred / Verified, the
+  edition read, the scan's SHA-256 and physical PDF page, the printed label as read (separate from the PDF page,
+  empty when none), and the exact text read (e.g. `A 34l`, kept after a correction); misread and "from another scan"
+  are reported.
+- **Reading markers** (`Core/References/Capture/ScanMarkerReader.cs`, reusing the PDFium text layer that sync reads):
+  prefixed schemes (Kant A/B) inline with a space after the prefix and common OCR digit confusions (a value needs a
+  real digit, so "A lot" is not a marker); unprefixed single-level schemes from header, footer or running head
+  (disagreeing header and footer both kept; footnote lines ignored); ambiguous readings kept as alternatives ranked by
+  certain neighbours; an unnumbered page is inferred only when both neighbours advance exactly with the physical
+  pages (plates and other gaps stay unlabelled); unprefixed multi-level schemes (Stephanus) are not guessed.
+- **Placement** (`ScanMarkerPlacement.cs`): anchored by the following words, skipping an adjacent marker; the match
+  must be unique and inside an element with an ID, otherwise unplaced with a reason.
+- **Operations** (`ReferenceCapture.cs`): Import never overwrites (Added / AlreadyCaptured / Confirmed / Conflict);
+  Verify, Correct (keeps evidence), Assign (manual verified label on a scan page), DefineScanScheme; each, including a
+  many-marker import, is one atomic Undo step through `EditingSession.ChangeReferences`. Scan bytes are never written.
+- **Persistence:** `references.json` format 2; version 1 is read, migrated and saved as 2; a version 1 entry with
+  provenance or any invalid provenance is refused; still the source-generated context.
+- **GUI:** command `source-coordinates` (command search only, like `reference-usage`; needs a revision and a loaded
+  scan) opens `Dialogs/Coordinates/SourceCoordinatesDialog` (scheme definition, import off the UI thread, list with
+  certainty, alternatives, PDF and printed page, misread evidence and place; verify, correct, add a label on the shown
+  scan page, show on the scan page with the text selected in Code). en and sr-Latn text, `StudioLayout.axaml`
+  geometry, `StudioClasses`. Docs: #607 section in `reference-coordinates.md`, `PROJECT-FORMAT.md`, command coverage
+  and the regenerated command matrix.
+- **Test changes with provenance:** `CoreSuite.ReferenceCoordinates` (#606) version assertions now use
+  `CurrentVersion` (and `CurrentVersion + 1` for a newer version), following #607's required version bump; helpers
+  moved unchanged into shared members for the clone gate.
+- **New tests:** 5 Core #607 tests (OCR misreads, nonconsecutive pages, parallel A/B, conflicting labels, source
+  replacement, migration and persistence); GUI test generating a real PDF with a text layer read through PDFium,
+  driving the dialog and command with Undo, refusal of an unreadable label and navigation.
+- **Local evidence (on `edd7f801`):** Release build 0 warnings; SingleView 0 warnings (before rebase); Core 712/712;
+  GUI reference 36, scan 11, undo 103; format 0; clones exit 0; `command_matrix.py --check` OK; `tests/ci` 124 OK.
+- **Owner decisions:** capture never adds element IDs; inference only for exactly consecutive decimal pages;
+  verifying dismisses alternative readings while keeping evidence; evidence from a replaced scan is kept and shown as
+  "from another scan"; no ribbon placement yet. Captures `source-coordinates-{light,dark,graphite,warmlight}` (0
+  clipped, 0 unnamed; headless only) await approval.
+- **Open:** rectangle evidence on the scan page; placing a coordinate at the editor caret; capture from existing
+  page-break markers; OCR for scans without a text layer; docked panel or ribbon placement; placement scans the whole
+  book per marker (slow on very large books).
+
 ## 2026-12-08 — TD-75 (#621) Core and App JSON metadata generated, trim/single-file/AOT analyzers enabled (see `git log --grep "TD-75"`, local `777f6ae3`)
 
 State: pushed to main and verified locally. Do **not** close #621: test-project sites and the browser/mobile heads
