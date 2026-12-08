@@ -1,0 +1,537 @@
+From 4424d0b91d14ebce91f402136d2693c5114c97f3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 17:51:42 +0000
+Subject: [PATCH] Route focus commands explicitly and share the PDF focus
+ refusal (TD-79, TD-84, #527)
+
+TD-79 (proposed in #527, P1): RegisterPrefix( "focus-", ... ) answered for
+every identifier starting with "focus-", so CommandRouter.HasHandler,
+VerifyCatalog and CustomWorkspaces.KnownCommand accepted misspelled or
+removed focus commands, FocusToolAsync silently ignored an unknown pane,
+and the #471 command matrix listed no handler of their own for seven
+catalog focus commands.
+
+- Register focus-changes, focus-book, focus-inspector, focus-correction,
+  focus-validation, focus-find and focus-pdf-alignment by their literal
+  identifiers in one Register call in the new docking partial
+  Shell/Docking/StudioWindow.PanelFocus.cs (the suffix is the stable pane
+  identity that saved workspaces store); FocusToolAsync moves there from
+  the palette partial. The open prefix is removed, so an identifier such
+  as focus-nonexistent has no handler.
+- FocusToolAsync throws ArgumentOutOfRangeException for a pane the
+  docking registry does not know instead of returning silently (every
+  caller passes a registry constant; toggle-panel: checks KnownPane first).
+- VerifyCatalog now requires every catalog command to have a handler
+  registered under its own identifier; prefix bindings still satisfy
+  run-time placements (tool:, toggle-panel:, font-family:, ...). No other
+  catalog identifier relied on a prefix.
+- Regenerated docs/design/workspaces-v17/command-matrix.md: the seven
+  focus commands now list StudioWindow.PanelFocus.cs as their handler
+  (registered by literal 287 -> 294, from a table 56 -> 52, named by no
+  window file 9 -> 6) and the new tests appear in the Tests column.
+- StudioWindow.HandlesCommand exposes the router's HasHandler to tests.
+
+TD-84 (proposed in #527, P2): ExecuteCommandAsync refused view-code,
+view-split, view-design, pages, continuous, current-html, entire-epub and
+ruler while the PDF had focus with SelectAnEPUBSourceToChangeItsEditorOr,
+while their availability predicates reported other reasons (for example
+"Select a book source first."), and no test named the string.
+
+- PdfPresentationUnavailable() in StudioWindow.ViewPreferences.cs owns the
+  one localized refusal (existing en and sr-Latn resource, unchanged) and
+  is composed first into the eight commands' availability; the dispatcher
+  branch is deleted. The save/export and validation-cancel branches stay.
+
+Tests (all new; no existing test changed):
+- GuiSuite.CommandMatrix.cs "Command verification rejects a catalog
+  command answered only by a prefix, such as an open focus prefix"
+  (TD-79 criterion: an unknown suffix has no handler and VerifyCatalog
+  rejects it).
+- "Every catalog focus command has its own handler and shows and selects
+  the panel it names, and an unknown focus identifier has none" (TD-79:
+  focus-nonexistent and focus-styles have no handler; each catalog focus
+  command shows and selects a real pane).
+- "With the PDF focused the EPUB editor and presentation commands give one
+  reason in the command search, availability and execution" (TD-84
+  criterion: same reason through CommandUnavailable and execution, state
+  unchanged).
+- tests/ci/test_command_matrix.py
+  test_every_focus_command_is_registered_by_its_own_identifier (TD-79:
+  the matrix lists a handler for every focus-* ID).
+All four fail against the previous sources (the GUI tests with only
+HandlesCommand added): VerifyCatalog accepted the prefix, focus-nonexistent
+had a handler, view-code reported "Select a book source first.", and the
+matrix listed seven focus commands without their own registration.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ZYaeiFji7TyFkAwuAoMnB
+---
+ docs/design/workspaces-v17/command-matrix.md  | 38 ++++-----
+ src/BookProof.App/Commands/CommandRouter.cs   | 11 ++-
+ .../Documents/StudioWindow.ViewPreferences.cs | 25 ++++--
+ .../Shell/Commands/StudioWindow.Actions.cs    |  5 --
+ .../Commands/StudioWindow.CommandSearch.cs    | 33 +-------
+ .../Shell/Docking/StudioWindow.PanelFocus.cs  | 54 +++++++++++++
+ .../Shell/StudioWindow.WorkspaceLayout.cs     |  3 +-
+ .../GuiSuite.CommandMatrix.cs                 | 80 +++++++++++++++++++
+ tests/BookProof.App.Tests/GuiSuite.cs         |  2 +
+ tests/ci/test_command_matrix.py               |  7 ++
+ 10 files changed, 189 insertions(+), 69 deletions(-)
+ create mode 100644 src/BookProof.App/Studio/Shell/Docking/StudioWindow.PanelFocus.cs
+
+diff --git a/docs/design/workspaces-v17/command-matrix.md b/docs/design/workspaces-v17/command-matrix.md
+index ef2e7438..477b92b1 100644
+--- a/docs/design/workspaces-v17/command-matrix.md
++++ b/docs/design/workspaces-v17/command-matrix.md
+@@ -12,15 +12,15 @@ look, not proof of behaviour.
+ ## Summary
+ 
+ - Commands in the catalog: 352
+-- Registered by literal or constant: 287; registered from a table (the Handler column lists the files that name them): 56
+-- Named by no window file (their identifiers are composed at run time from a prefix): 9
++- Registered by literal or constant: 294; registered from a table (the Handler column lists the files that name them): 52
++- Named by no window file (their identifiers are composed at run time from a prefix): 6
+ - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 83
+ - Named by no test: 0
+ - Described by no coverage document: 0
+ 
+ ### Commands named by no window file
+ 
+-`annotation-margin-none`, `annotation-margin-left`, `annotation-margin-right`, `annotation-margin-both`, `focus-changes`, `focus-inspector`, `focus-pdf-alignment`, `theme-graphite`, `theme-warm-light`
++`annotation-margin-none`, `annotation-margin-left`, `annotation-margin-right`, `annotation-margin-both`, `theme-graphite`, `theme-warm-light`
+ 
+ ### Commands named by no test
+ 
+@@ -203,7 +203,7 @@ None.
+ | `reading-justify` | RibbonReading | `StudioWindow.ReadingRibbons.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingRibbons.cs` | workspaces-v17 |
+ | `hide-inspector` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
+ | `balance-source-columns` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.PdfNavigation.cs` | ribbon-v8.2 |
+-| `focus-source-divider` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PrintComparison.cs` | ribbon-v8.2 |
++| `focus-source-divider` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PrintComparison.cs` | ribbon-v8.2 |
+ | `split-scroll-link` | Synchronization | `StudioWindow.ViewPreferences.cs` | — | `GuiSuite.DividerSync.cs`<br>`GuiSuite.Synchronization.cs` | workspaces-v17 |
+ | `sync-locked` | Synchronization | `StudioWindow.Sync.cs` | — | `GuiSuite.BookFixtures.cs`<br>`GuiSuite.DividerSync.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.PdfContinuous.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PdfTextSync.cs`<br>`GuiSuite.SmoothSync.cs`<br>`GuiSuite.Synchronization.cs` | ribbon-v7.1 |
+ | `sync-manual` | Synchronization | `StudioWindow.Sync.cs` | — | `GuiSuite.DividerSync.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.DropDownChoices.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1 |
+@@ -256,17 +256,17 @@ None.
+ | `three-way` | Compare | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.DropDownChoices.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.LayoutReport.cs`<br>`GuiSuite.PdfContinuous.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PdfTextSync.cs`<br>`GuiSuite.ReferenceSources.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, workspaces-v17 |
+ | `uniform-typography` | Compare | `StudioWindow.UniformComparison.cs` | — | `GuiSuite.UniformComparison.cs` | ribbon-v7.1 |
+ | `uniform-typography-settings` | Compare | `StudioWindow.UniformComparison.cs` | — | `GuiSuite.DividerSync.cs`<br>`GuiSuite.UniformComparison.cs` | ribbon-v7.1 |
+-| `view-code` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Attributes.cs`<br>`GuiSuite.BookFixtures.cs`<br>`GuiSuite.ChangeOverview.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ConfigurationAndStatus.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.CssCascade.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.DraftCommits.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.EditionComparison.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.GeneratedLists.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ImageEditing.cs`<br>`GuiSuite.InertPreview.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.Keyboard.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.LanguageProofing.cs`<br>`GuiSuite.LinkEditing.cs`<br>`GuiSuite.ListEditing.cs`<br>`GuiSuite.MixedSourceSyntax.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`GuiSuite.ParagraphFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PendingChanges.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.ReadingInk.cs`<br>`GuiSuite.ReferenceUsage.cs`<br>`GuiSuite.ResourceEditing.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RightToLeft.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.StyleOptimization.cs`<br>`GuiSuite.StylePromotion.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.TableEditing.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.TransactionalHistory.cs`<br>`GuiSuite.TypingCompletion.cs`<br>`GuiSuite.Typography.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.ValidationProfile.cs`<br>`GuiSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
+-| `view-split` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookFixtures.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ConfigurationAndStatus.cs`<br>`GuiSuite.CssCascade.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignSvg.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.DomStructure.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.InertPreview.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.MixedSourceSyntax.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`GuiSuite.ParagraphFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.Typography.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, ribbon-v8.2 |
+-| `view-design` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Autocorrect.cs`<br>`GuiSuite.Bibliography.cs`<br>`GuiSuite.Breaks.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.Fonts.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.FormatCommands.cs`<br>`GuiSuite.HomeTypography.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ImageEditing.cs`<br>`GuiSuite.InertPreview.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.LanguageProofing.cs`<br>`GuiSuite.LargeWork.cs`<br>`GuiSuite.LinkEditing.cs`<br>`GuiSuite.ListEditing.cs`<br>`GuiSuite.OcrDifferences.cs`<br>`GuiSuite.PageBreaks.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`GuiSuite.ParagraphFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PendingChanges.cs`<br>`GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.ReadingColumns.cs`<br>`GuiSuite.ReadingInk.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`GuiSuite.ReferenceUsage.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ResourceEditing.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.RightToLeft.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.StyleInventory.cs`<br>`GuiSuite.StylesPanel.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.TableEditing.cs`<br>`GuiSuite.Typography.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, ribbon-v8.2 |
+-| `pages` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.RibbonControls.cs` | `GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.PageBreaks.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`CoreSuite.PrintPdfDiagnostics.cs` | ribbon-v7.1 |
+-| `continuous` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.RibbonControls.cs` | `GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DesignSvg.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.PageBreaks.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`CoreSuite.PrintNotes.cs` | ribbon-v7.1, workspaces-v17 |
++| `view-code` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Attributes.cs`<br>`GuiSuite.BookFixtures.cs`<br>`GuiSuite.ChangeOverview.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ConfigurationAndStatus.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.CssCascade.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.DraftCommits.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.EditionComparison.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.GeneratedLists.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ImageEditing.cs`<br>`GuiSuite.InertPreview.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.Keyboard.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.LanguageProofing.cs`<br>`GuiSuite.LinkEditing.cs`<br>`GuiSuite.ListEditing.cs`<br>`GuiSuite.MixedSourceSyntax.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`GuiSuite.ParagraphFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PendingChanges.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.ReadingInk.cs`<br>`GuiSuite.ReferenceUsage.cs`<br>`GuiSuite.ResourceEditing.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RightToLeft.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.StyleOptimization.cs`<br>`GuiSuite.StylePromotion.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.TableEditing.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.TransactionalHistory.cs`<br>`GuiSuite.TypingCompletion.cs`<br>`GuiSuite.Typography.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.ValidationProfile.cs`<br>`GuiSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
++| `view-split` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookFixtures.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ConfigurationAndStatus.cs`<br>`GuiSuite.CssCascade.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignSvg.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.DomStructure.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.InertPreview.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.MixedSourceSyntax.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`GuiSuite.ParagraphFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.Typography.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, ribbon-v8.2 |
++| `view-design` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Autocorrect.cs`<br>`GuiSuite.Bibliography.cs`<br>`GuiSuite.Breaks.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.Fonts.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.FormatCommands.cs`<br>`GuiSuite.HomeTypography.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ImageEditing.cs`<br>`GuiSuite.InertPreview.cs`<br>`GuiSuite.InlineFormatting.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.LanguageProofing.cs`<br>`GuiSuite.LargeWork.cs`<br>`GuiSuite.LinkEditing.cs`<br>`GuiSuite.ListEditing.cs`<br>`GuiSuite.OcrDifferences.cs`<br>`GuiSuite.PageBreaks.cs`<br>`GuiSuite.PageMarkerEditing.cs`<br>`GuiSuite.ParagraphFormatting.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PendingChanges.cs`<br>`GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.ReadingColumns.cs`<br>`GuiSuite.ReadingInk.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`GuiSuite.ReferenceUsage.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ResourceEditing.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.RightToLeft.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.StyleInventory.cs`<br>`GuiSuite.StylesPanel.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.TableEditing.cs`<br>`GuiSuite.Typography.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1, ribbon-v8.2 |
++| `pages` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.RibbonControls.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.PageBreaks.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`CoreSuite.PrintPdfDiagnostics.cs` | ribbon-v7.1 |
++| `continuous` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.RibbonControls.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DesignSvg.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.PageBreaks.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.UniformComparison.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`CoreSuite.PrintNotes.cs` | ribbon-v7.1, workspaces-v17 |
+ | `page-breaks-zigzag` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.PageBreaks.cs` | workspaces-v17 |
+ | `page-breaks-line` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.PageBreaks.cs` | workspaces-v17 |
+ | `page-breaks-hidden` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.PageBreaks.cs` | workspaces-v17 |
+-| `current-html` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.BookFixtures.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DesignSvg.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs` | workspaces-v17 |
+-| `entire-epub` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SmoothSync.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+-| `ruler` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.RibbonControls.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReviewAndPresentation.cs` | workspaces-v17 |
++| `current-html` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.BookFixtures.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DesignInput.cs`<br>`GuiSuite.DesignStructure.cs`<br>`GuiSuite.DesignSvg.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentViews.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs` | workspaces-v17 |
++| `entire-epub` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignVirtualization.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SmoothSync.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
++| `ruler` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.RibbonControls.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReviewAndPresentation.cs` | workspaces-v17 |
+ | `formatting-marks` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1 |
+ | `whitespace` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1 |
+ | `ignore-whitespace` | Compare | `StudioWindow.CompareOptions.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.IdentityAndLayouts.cs` | ribbon-v7.1 |
+@@ -346,8 +346,8 @@ None.
+ | `book-themes` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs` | ribbon-v7.1, ribbon-v8.2 |
+ | `optimize-styles` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.StyleOptimization.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
+ | `stylesheet` | EPUB | `StudioWindow.SourceEditing.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `GuiSuite.LanguageAndSource.cs` | ribbon-v7.1 |
+-| `focus-changes` | Panels | — | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
+-| `focus-book` | Panels | `StudioWindow.DocumentTabs.cs`<br>`StudioWindow.Live.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
++| `focus-changes` | Panels | `StudioWindow.PanelFocus.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
++| `focus-book` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
+ | `book-contents` | Panels | `StudioWindow.BookContents.cs` | — | `GuiSuite.BookContents.cs` | workspaces-v17 |
+ | `show-notes` | RibbonReferences | `StudioWindow.NotesPanel.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookContents.cs` | ribbon-v8.2 |
+ | `pin-document-tab` | Workspace | `StudioWindow.DocumentTabs.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.PinnedTabAcceptance.cs` | ribbon-v8.2 |
+@@ -357,11 +357,11 @@ None.
+ | `workspace-import` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
+ | `workspace-export` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
+ | `refresh-outline` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |
+-| `focus-inspector` | Panels | — | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
+-| `focus-correction` | Panels | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
+-| `focus-validation` | Panels | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+-| `focus-find` | Panels | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1, workspaces-v17 |
+-| `focus-pdf-alignment` | Panels | — | — | `GuiSuite.DropDownChoices.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
++| `focus-inspector` | Panels | `StudioWindow.PanelFocus.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
++| `focus-correction` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
++| `focus-validation` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
++| `focus-find` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1, workspaces-v17 |
++| `focus-pdf-alignment` | Panels | `StudioWindow.PanelFocus.cs` | — | `GuiSuite.DropDownChoices.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
+ | `auto-panels` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ReviewAndPresentation.cs` | ribbon-v8.2 |
+ | `theme-light` | Appearance | `StudioWindow.CommandMenus.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
+ | `theme-dark` | Appearance | `StudioWindow.CommandMenus.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.Contrast.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
+diff --git a/src/BookProof.App/Commands/CommandRouter.cs b/src/BookProof.App/Commands/CommandRouter.cs
+index 40c83a17..c859cf1c 100644
+--- a/src/BookProof.App/Commands/CommandRouter.cs
++++ b/src/BookProof.App/Commands/CommandRouter.cs
+@@ -90,8 +90,9 @@ internal sealed class CommandRouter( Func<string?> unavailable )
+     internal bool HasHandler( string id ) => Resolve( id ) is not null;
+ 
+     /// <summary>
+-    /// Fails fast when two definitions share an ID or a scoped shortcut, when a catalog entry or a placed command control
+-    /// names an ID without a handler, and when a pending placement already has a handler or is no longer placed.
++    /// Fails fast when two definitions share an ID or a scoped shortcut, when a catalog entry lacks a handler registered
++    /// under its own ID or a placed command control names an ID without a handler, and when a pending placement already
++    /// has a handler or is no longer placed.
+     /// </summary>
+     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
+     {
+@@ -104,11 +105,13 @@ internal sealed class CommandRouter( Func<string?> unavailable )
+             throw new InvalidOperationException( UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, string.Join( ", ", repeated ) ) );
+         }
+ 
++        // A catalog command needs a handler registered under its own identifier: a prefix binding would also answer for a
++        // misspelled or removed identifier (TD-79, proposed in #527). Placements may name run-time prefix identifiers.
+         var pending = StudioCommandCatalog.PendingPlacements;
+         var missing = StudioCommandCatalog.Definitions
+             .Select( definition => definition.Id )
+-            .Concat( placements.Except( pending ) )
+-            .Where( id => !HasHandler( id ) )
++            .Where( id => !_handlers.ContainsKey( id ) )
++            .Concat( placements.Except( pending ).Where( id => !HasHandler( id ) ) )
+             .Distinct( StringComparer.Ordinal )
+             .ToArray();
+         if ( missing.Length > 0 )
+diff --git a/src/BookProof.App/Studio/Documents/StudioWindow.ViewPreferences.cs b/src/BookProof.App/Studio/Documents/StudioWindow.ViewPreferences.cs
+index 67cc374b..32f91080 100644
+--- a/src/BookProof.App/Studio/Documents/StudioWindow.ViewPreferences.cs
++++ b/src/BookProof.App/Studio/Documents/StudioWindow.ViewPreferences.cs
+@@ -144,9 +144,10 @@ public sealed partial class StudioWindow
+ 
+     private void RegisterDocumentViewCommands()
+     {
+-        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ), () => BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst );
+-        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), DesignViewUnavailable );
+-        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), DesignViewUnavailable );
++        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ),
++            () => PdfPresentationUnavailable() ?? ( BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst ) );
++        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
++        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
+         _commandRouter.Register( SourceWordWrapCommand, ToggleSourceWordWrap, SourceWordWrapUnavailable );
+         _commandRouter.Register( "source-view-preferences", EditSourceViewAsync,
+             () => SelectedSourceBook is { } book && WorkspaceState.IsTextResource( book, State.ActivePath ) ? null : UiText.SelectATextualBookResourceFirst );
+@@ -158,12 +159,13 @@ public sealed partial class StudioWindow
+             State.Flow = DocumentFlow.Pages;
+             await RefreshLiveAsync();
+         },
+-            () => !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null );
++            () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource
++                : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null ) );
+         _commandRouter.Register( "continuous", async () =>
+         {
+             State.Flow = DocumentFlow.Continuous;
+             await RefreshLiveAsync();
+-        }, BookViewUnavailable );
++        }, () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
+         _commandRouter.Register( [ .. PageBreakCommands.Select( command => command.Id ) ], ShowPageBreaksAsync, _ => BookViewUnavailable() );
+         _commandRouter.Register( "ruler",
+             async () =>
+@@ -171,9 +173,9 @@ public sealed partial class StudioWindow
+             State.ShowRuler = !State.ShowRuler;
+             await RefreshLiveAsync();
+         },
+-            () => !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null );
++            () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null ) );
+         _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ),
+-            () => State.Mode == WorkMode.Compare ? UiText.CompareReadsWholeBooks : BookViewUnavailable() );
++            () => PdfPresentationUnavailable() ?? ( State.Mode == WorkMode.Compare ? UiText.CompareReadsWholeBooks : BookViewUnavailable() ) );
+         _commandRouter.Register( "show-formatting",
+             async () =>
+         {
+@@ -193,7 +195,7 @@ public sealed partial class StudioWindow
+         _commandRouter.Register( "show-blocks", ToggleBlockBoundaries,
+             () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.BlockBoundariesRequireDesign : null ) );
+         _commandRouter.Register( [ "formatting-marks", "whitespace" ], ToggleEditingGuideAsync, _ => BookViewUnavailable() );
+-        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), BookViewUnavailable );
++        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
+         _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
+         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
+         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
+@@ -221,6 +223,13 @@ public sealed partial class StudioWindow
+ 
+     private string? BookViewUnavailable() => BookSourceSelected ? null : UiText.SelectABookSourceFirst;
+ 
++    /// <summary>
++    /// The one refusal of the EPUB editor and presentation commands while the read-only PDF has focus, which has its own page
++    /// controls (TD-84, proposed in #527). The commands' availability reports it, so the palette, the disabled state and
++    /// execution give the same reason.
++    /// </summary>
++    private string? PdfPresentationUnavailable() => PdfFocused ? UiText.SelectAnEPUBSourceToChangeItsEditorOr : null;
++
+     private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
+ 
+     private string? PresentationUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookSourceFirst;
+diff --git a/src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs b/src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs
+index 375a42ef..7092be4f 100644
+--- a/src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs
++++ b/src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs
+@@ -312,11 +312,6 @@ public sealed partial class StudioWindow
+         }
+         if ( CommandExecuting )
+             return;
+-        if ( PdfFocused && id is "view-code" or "view-split" or "view-design" or "pages" or "continuous" or "current-html" or "entire-epub" or "ruler" )
+-        {
+-            GlobalStatus.Text = UiText.SelectAnEPUBSourceToChangeItsEditorOr;
+-            return;
+-        }
+         if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
+         {
+             GlobalStatus.Text = reason;
+diff --git a/src/BookProof.App/Studio/Shell/Commands/StudioWindow.CommandSearch.cs b/src/BookProof.App/Studio/Shell/Commands/StudioWindow.CommandSearch.cs
+index 3cea0bd9..6deab0f3 100644
+--- a/src/BookProof.App/Studio/Shell/Commands/StudioWindow.CommandSearch.cs
++++ b/src/BookProof.App/Studio/Shell/Commands/StudioWindow.CommandSearch.cs
+@@ -35,6 +35,8 @@ public sealed partial class StudioWindow
+ 
+     internal string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
+ 
++    internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
++
+     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
+     private bool Refused( string? reason )
+     {
+@@ -219,35 +221,4 @@ public sealed partial class StudioWindow
+         return;
+         TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
+     }
+-
+-    private async Task FocusToolAsync( string pane )
+-    {
+-        if ( ToolDock is null || !KnownPane( pane ) )
+-            return;
+-        if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
+-        {
+-            SetWorkMode( WorkMode.Compare );
+-            await RefreshLiveAsync();
+-        }
+-        SelectToolPane( pane );
+-        // Focusing the book panel by its resources command shows the resources; the contents have their own command.
+-        switch ( pane )
+-        {
+-            case BookPane:
+-                ShowBookView( true );
+-                break;
+-            case FindPane:
+-                EnsureFindPaneSpace();
+-                _findPanel.FocusQuery();
+-                break;
+-            case PdfAlignmentPane:
+-                EnsurePdfAlignmentSpace();
+-                break;
+-            case ValidationPane when _problems.HasAccessibilityFindings:
+-                EnsureBottomToolSpace( pane, "Panel.AuditProblemsMinimumHeight" );
+-                break;
+-        }
+-
+-        GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );
+-    }
+ }
+diff --git a/src/BookProof.App/Studio/Shell/Docking/StudioWindow.PanelFocus.cs b/src/BookProof.App/Studio/Shell/Docking/StudioWindow.PanelFocus.cs
+new file mode 100644
+index 00000000..a0869537
+--- /dev/null
++++ b/src/BookProof.App/Studio/Shell/Docking/StudioWindow.PanelFocus.cs
+@@ -0,0 +1,54 @@
++using static Vipl.BookProof.Core.WorkspaceDockingState;
++
++namespace Vipl.BookProof.App;
++
++public sealed partial class StudioWindow
++{
++    private const string FocusPanelPrefix = "focus-";
++
++    /// <summary>
++    /// Registers each catalog focus command by its own identifier, so the router, its startup verification and the command
++    /// matrix see one handler per command and an identifier that names no catalog focus command has no handler (TD-79,
++    /// proposed in #527). Each identifier is the prefix and the stable panel identity that saved workspaces store.
++    /// </summary>
++    private void RegisterPanelFocusCommands() => _commandRouter.Register(
++        [ "focus-changes", "focus-book", "focus-inspector", "focus-correction", "focus-validation", "focus-find", "focus-pdf-alignment" ],
++        id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
++
++    /// <summary>Selects and shows a panel. A panel the docking registry does not know is a programming error, not a no-op.</summary>
++    private async Task FocusToolAsync( string pane )
++    {
++        if ( !KnownPane( pane ) )
++        {
++            throw new ArgumentOutOfRangeException( nameof( pane ), pane, null );
++        }
++
++        if ( ToolDock is null )
++            return;
++        if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
++        {
++            SetWorkMode( WorkMode.Compare );
++            await RefreshLiveAsync();
++        }
++        SelectToolPane( pane );
++        // Focusing the book panel by its resources command shows the resources; the contents have their own command.
++        switch ( pane )
++        {
++            case BookPane:
++                ShowBookView( true );
++                break;
++            case FindPane:
++                EnsureFindPaneSpace();
++                _findPanel.FocusQuery();
++                break;
++            case PdfAlignmentPane:
++                EnsurePdfAlignmentSpace();
++                break;
++            case ValidationPane when _problems.HasAccessibilityFindings:
++                EnsureBottomToolSpace( pane, "Panel.AuditProblemsMinimumHeight" );
++                break;
++        }
++
++        GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );
++    }
++}
+diff --git a/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs b/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs
+index 05918ce1..d5981887 100644
+--- a/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs
++++ b/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs
+@@ -278,7 +278,6 @@ public sealed partial class StudioWindow
+     }
+ 
+     private const string ToolActionPrefix = "tool:";
+-    private const string FocusPanelPrefix = "focus-";
+ 
+     private static ( string Id, string Label, string Icon )[] ToolActions() => [
+         ( "show", UiText.Show, Icon: "panels" ),
+@@ -883,7 +882,7 @@ public sealed partial class StudioWindow
+             }
+         },
+             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
+-        _commandRouter.RegisterPrefix( FocusPanelPrefix, id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
++        RegisterPanelFocusCommands();
+         RegisterPanelToggleCommands();
+     }
+ 
+diff --git a/tests/BookProof.App.Tests/GuiSuite.CommandMatrix.cs b/tests/BookProof.App.Tests/GuiSuite.CommandMatrix.cs
+index 3fbe37b9..04c6105d 100644
+--- a/tests/BookProof.App.Tests/GuiSuite.CommandMatrix.cs
++++ b/tests/BookProof.App.Tests/GuiSuite.CommandMatrix.cs
+@@ -50,4 +50,84 @@ internal sealed partial class GuiSuite
+         // Without any book: every refused command leaves the empty session as it is and says why.
+         string[] Refused() => [ .. definitions.Where( definition => studio.CommandUnavailable( definition.Id ) is not null ).Select( definition => definition.Id ) ];
+     } );
++
++    // TD-79 (proposed in #527), "an unknown suffix has no handler and VerifyCatalog rejects it; the matrix lists a handler
++    // for every focus-* ID": an open "focus-" prefix answered for every identifier that starts with it, so startup
++    // verification accepted a misspelled or removed focus command and an unknown panel was routed and silently ignored.
++    // Startup verification now requires each catalog command's own handler, and every catalog focus command shows and
++    // selects the panel it names.
++    private void FocusCommandRoutingChecks()
++    {
++        Test( "Command verification rejects a catalog command answered only by a prefix, such as an open focus prefix",
++            () =>
++        {
++            var router = new CommandRouter( () => null );
++            router.Register( [ .. StudioCommandCatalog.Definitions.Select( definition => definition.Id ).Where( id => id != "focus-book" ) ], _ => Task.CompletedTask );
++            router.RegisterPrefix( "focus-", _ => Task.CompletedTask );
++            Check( router.HasHandler( "focus-nonexistent" ), "The prefix binding no longer answers for its own identifiers" );
++            string? rejection = null;
++            try
++            {
++                router.VerifyCatalog( StudioCommandCatalog.PendingPlacements );
++            }
++            catch ( InvalidOperationException error )
++            {
++                rejection = error.Message;
++            }
++
++            Check( rejection is not null && rejection.Contains( "focus-book", StringComparison.Ordinal ) && !rejection.Contains( "focus-find", StringComparison.Ordinal ),
++                "Startup verification accepted a catalog focus command that only a prefix handles: " + rejection );
++        } );
++        Test( "Every catalog focus command has its own handler and shows and selects the panel it names, and an unknown focus identifier has none",
++            () =>
++        {
++            var studio = OpenRevision( NavigationBook() );
++            var dock = studio.ToolDock!;
++            var focusCommands = StudioCommandCatalog.Definitions
++                .Select( definition => definition.Id )
++                .Where( id => id.StartsWith( "focus-", StringComparison.Ordinal ) && id != "focus-source-divider" )
++                .ToArray();
++            Check( focusCommands.Length == WorkspaceDockingState.Defaults.Length - WorkspaceDockingState.AdditionalPanes.Length,
++                "The catalog no longer offers one focus command per default panel: " + string.Join( ", ", focusCommands ) );
++            Check( !studio.HandlesCommand( "focus-nonexistent" ) && !studio.HandlesCommand( "focus-styles" ), "An identifier that names no catalog focus command has a handler" );
++            foreach ( var id in focusCommands )
++            {
++                var pane = id[ "focus-".Length .. ];
++                Check( studio.HandlesCommand( id ) && WorkspaceDockingState.KnownPane( pane ), $"{id} has no handler or names no panel" );
++                Pump( studio.ChangeToolDockAsync( "hide", pane ) );
++                Check( dock.IsHidden( pane ), $"{pane} did not hide" );
++                Execute( studio, id );
++                Check( !dock.IsHidden( pane ) && dock.IsSelected( pane ), $"{id} did not show and select its panel: " + studio.GlobalStatus.Text );
++            }
++
++            studio.CloseTestSession();
++        } );
++    }
++
++    // TD-84 (proposed in #527), "with the PDF pane focused, each of the eight commands reports the same reason through
++    // CommandUnavailable and through execution": the dispatcher refused these commands with its own message while their
++    // availability gave another, so the palette and the disabled state disagreed with execution. One availability owner now
++    // gives one localized reason everywhere, and the refused command leaves the presentation as it was.
++    private void PdfPresentationRefusalChecks() => Test( "With the PDF focused the EPUB editor and presentation commands give one reason in the command search, availability and execution",
++        () =>
++    {
++        var studio = PdfFocusedDemo();
++        Check( studio.State.PdfFocused, "The PDF did not take focus" );
++        var ( editor, flow, scope, ruler ) = ( studio.State.Editor, studio.State.Flow, studio.State.Scope, studio.State.ShowRuler );
++        string[] presentationCommands = [ "view-code", "view-split", "view-design", "pages", "continuous", "current-html", "entire-epub", "ruler" ];
++        foreach ( var id in presentationCommands )
++        {
++            var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Title;
++            Check( studio.CommandUnavailable( id ) == UiText.SelectAnEPUBSourceToChangeItsEditorOr
++                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == UiText.SelectAnEPUBSourceToChangeItsEditorOr,
++                $"{id} gave another reason while the PDF had focus: " + studio.CommandUnavailable( id ) );
++            studio.GlobalStatus.Text = "";
++            Execute( studio, id );
++            Check( studio.GlobalStatus.Text == UiText.SelectAnEPUBSourceToChangeItsEditorOr && studio.State.PdfFocused
++                && studio.State is { } state && state.Editor == editor && state.Flow == flow && state.Scope == scope && state.ShowRuler == ruler,
++                $"{id} ran or reported another reason while the PDF had focus: " + studio.GlobalStatus.Text );
++        }
++
++        studio.CloseTestSession();
++    } );
+ }
+diff --git a/tests/BookProof.App.Tests/GuiSuite.cs b/tests/BookProof.App.Tests/GuiSuite.cs
+index b8848c6d..6ecb8e7b 100644
+--- a/tests/BookProof.App.Tests/GuiSuite.cs
++++ b/tests/BookProof.App.Tests/GuiSuite.cs
+@@ -232,6 +232,8 @@ internal sealed partial class GuiSuite : IDisposable
+         StructureOverviewChecks();
+         DictionaryLookupChecks();
+         CommandMatrixChecks();
++        FocusCommandRoutingChecks();
++        PdfPresentationRefusalChecks();
+         BreakChecks();
+         SkippedChangeChecks();
+         SourceRemovalChecks();
+diff --git a/tests/ci/test_command_matrix.py b/tests/ci/test_command_matrix.py
+index a6794de1..6a7d71b3 100644
+--- a/tests/ci/test_command_matrix.py
++++ b/tests/ci/test_command_matrix.py
+@@ -53,6 +53,13 @@ class CommandMatrixTests(unittest.TestCase):
+         undescribed = [row['id'] for row in self.rows if not row['coverage']]
+         self.assertLessEqual(len(undescribed), UNDESCRIBED_LIMIT, 'Commands described by no coverage document: ' + ', '.join(undescribed))
+ 
++    def test_every_focus_command_is_registered_by_its_own_identifier(self):
++        # TD-79 (proposed in #527), "the matrix then lists a handler for every focus-* ID": an open "focus-" prefix
++        # registration left catalog focus commands without a handler of their own, so a renamed panel or command passed
++        # startup verification and the matrix and failed only when a person clicked it.
++        unregistered = [row['id'] for row in self.rows if row['id'].startswith('focus-') and not row['registered']]
++        self.assertEqual([], unregistered, 'Focus commands without their own registration')
++
+     def test_the_rendered_matrix_lists_every_command_once(self):
+         text = command_matrix.render()
+         for row in self.rows:
+-- 
+2.43.0
+

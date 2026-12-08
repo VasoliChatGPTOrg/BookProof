@@ -1,0 +1,1594 @@
+From b84f32683368da9c0b264d0f2d0549e7368ee411 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 17:30:45 +0000
+Subject: [PATCH] Lay the shared workspace out for touch tablets and phones
+ (#573)
+
+The single-view host classifies its view as desktop, tablet or phone
+(WorkspaceFormFactor: phone below 600 DIP wide, or touch with a shorter
+side below 600; tablet with touch input; Android and iOS start as touch,
+the browser switches at the first touch pointer). The same StudioWindow
+then merges the keyed StudioLayout.axaml dictionaries
+Studio.Layout.TouchMetrics and, on phones, Studio.Layout.PhoneMetrics
+into its own resources; no UI is duplicated and desktop keeps its values.
+
+- Touch metrics: 40 DIP targets for commands, icon commands, fields,
+  choices, tabs, document tabs and their close button, the layout picker
+  and More tabs; taller ribbon rows and large commands (ribbon small and
+  large command sizes are now named resources instead of literals);
+  taller document, source pane and status rows. StudioLayout.Rows/Columns
+  resolve against a host so these overrides reach code-built grids.
+- Ribbon: after full, compact and collapsed groups, a strip that still
+  does not fit moves its lowest-priority groups into a "More groups"
+  menu (localized en and sr-Latn, with the generated sr-Cyrl entry);
+  each listed group opens its own commands.
+- Phone: one tool panel at a time (the last chosen keeps its place; the
+  bottom tools fold without losing their open state or height), Redo,
+  Save and the document title leave the header (reachable from the
+  application menu and title bar), the status bar stacks messages,
+  document, work and zoom into rows, and a phone in landscape scales a
+  560 DIP high workspace instead of leaving no document area.
+- A runtime form-factor change rebuilds the live view and re-measures
+  the ribbon strips so galleries refilled by the rebuild are not clipped.
+- Touch input: pinching Design or Code zooms the active document through
+  the status zoom; Code asks the on-screen keyboard for multiline input
+  without capitalization or suggestions; both surfaces keep the scroll
+  presenter's touch scrolling.
+- LayoutPicker moves from StudioClasses.Markers to a styled class because
+  the touch styles now select it.
+
+Tests (all new tests carry #573 provenance comments):
+- SingleViewSuite: the form-factor table gains a Touch flag and a phone
+  landscape (844x390) entry; every entry additionally runs
+  CheckTouchLayout (form factor and touch class, no clipped or unnamed
+  controls in the layout report, desktop metrics unchanged, only a phone
+  in landscape scales, every on-screen target at least Target.Minimum).
+  Existing assertions are unchanged; the additions implement #573
+  criterion 4.
+- SingleViewSuite.Touch: More groups on a phone ribbon, one tool panel at
+  a time, a status bar without overlapping text, the first touch
+  switching a desktop-sized view to the tablet layout, pinch zoom and
+  touch scrolling in Design and Code, Code keyboard options.
+- GuiCaptureReport: control and clip-ancestor bounds now use
+  TransformToVisual/TransformToAABB. The report used unscaled sizes and
+  falsely reported clipping on the scaled phone-landscape workspace;
+  desktop reports are unchanged (221 captures, 0 clipped, 0 unnamed).
+  Its new Faults helper replaces the identical clipped/unnamed query in
+  GuiSuite.LayoutReport, whose assertion and message content are
+  preserved (the message also names the clipping ancestor).
+
+Open items, not verified here (no device, emulator, Android SDK or
+macOS): the on-screen keyboard itself, Design text-box selection handles
+(Avalonia built-in) and Code selection handles (AvaloniaEdit has none),
+real pinch/scroll gesture arbitration on hardware, browser coarse-pointer
+detection before the first touch, and the desktop status bar overlap near
+800 DIP, which stacking only fixes under touch metrics. The single-view
+captures need a person's design approval.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ZYaeiFji7TyFkAwuAoMnB
+---
+ docs/PLATFORMS.md                             |  16 +-
+ src/BookProof.App/Localization/UiText.resx    |   3 +
+ .../Localization/UiText.sr-Cyrl.resx          |   3 +
+ .../Localization/UiText.sr-Latn.resx          |   3 +
+ .../Shell/Panels/DocumentSurface.cs           |   4 +-
+ src/BookProof.App/Shell/Panels/StatusPanel.cs |  37 ++-
+ src/BookProof.App/Shell/Ribbon/RibbonStrip.cs | 156 +++++++++++-
+ src/BookProof.App/Shell/StudioLayout.cs       |   7 +-
+ .../Shell/WorkspaceFormFactor.cs              |  63 +++++
+ .../Studio/Documents/StudioWindow.Design.cs   |   1 +
+ .../StudioWindow.DocumentIdentity.cs          |   2 +-
+ .../Studio/Documents/StudioWindow.Live.cs     |   3 +
+ .../Ribbon/StudioWindow.ApplicationMenu.cs    |   9 +-
+ .../Ribbon/StudioWindow.RibbonHeader.cs       |   2 +-
+ .../Ribbon/StudioWindow.WorkspaceRibbon.cs    |   2 +-
+ .../Studio/Shell/StudioWindow.FormFactor.cs   |  52 ++++
+ .../Studio/Shell/StudioWindow.Ribbon.cs       |   5 +-
+ .../Studio/Shell/StudioWindow.TouchInput.cs   |  39 +++
+ .../Shell/StudioWindow.WorkspaceLayout.cs     |  47 ++++
+ .../Studio/Shell/StudioWindow.cs              |   6 +-
+ src/BookProof.App/Themes/StudioClasses.cs     |   8 +-
+ src/BookProof.App/Themes/StudioLayout.axaml   |  87 ++++++-
+ src/BookProof.SingleView/App.SingleView.cs    |   2 +
+ src/BookProof.SingleView/SingleViewHost.cs    |  59 ++++-
+ tests/BookProof.App.Tests/GuiCaptureReport.cs |  19 +-
+ .../GuiSuite.LayoutReport.cs                  |   5 +-
+ .../SingleViewSuite.Touch.cs                  | 232 ++++++++++++++++++
+ .../SingleViewSuite.cs                        |  20 +-
+ 28 files changed, 842 insertions(+), 50 deletions(-)
+ create mode 100644 src/BookProof.App/Shell/WorkspaceFormFactor.cs
+ create mode 100644 src/BookProof.App/Studio/Shell/StudioWindow.FormFactor.cs
+ create mode 100644 src/BookProof.App/Studio/Shell/StudioWindow.TouchInput.cs
+ create mode 100644 tests/BookProof.SingleView.Tests/SingleViewSuite.Touch.cs
+
+diff --git a/docs/PLATFORMS.md b/docs/PLATFORMS.md
+index 1f056f3e..a517498c 100644
+--- a/docs/PLATFORMS.md
++++ b/docs/PLATFORMS.md
+@@ -144,8 +144,20 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
+   With warnings as errors, any trim warning fails the publish. Android trims only the platform's
+   assemblies (`TrimMode=partial`) and the iOS simulator build is not linked; both wait for a
+   fully trimmed build that has actually been run on the device or simulator.
+-- **Phones.** The workspace is scaled to fit a narrow screen. That keeps every command reachable
+-  but is not yet a touch-first layout.
++- **Touch layouts (#573).** The view chooses a form factor from its size and input
++  (`Shell/WorkspaceFormFactor.cs`): a touch screen is a tablet, a view narrower than 600 DIP (or a touch
++  screen whose shorter side is) is a phone, and the desktop browser without touch keeps the desktop layout.
++  Android and iOS count as touch from the start, the browser from its first touch. Tablets and phones
++  replace the shared layout metrics of `Themes/StudioLayout.axaml` (`Studio.Layout.TouchMetrics`, and
++  `Studio.Layout.PhoneMetrics` on a phone) and mark their windows `studio-touch`, so the same
++  StudioWindow, ribbon and dialogs get 40 DIP targets. A phone in portrait is laid out at 100 %: the
++  ribbon moves groups that do not fit into **More groups**, one tool panel is shown at a time, the
++  status bar stacks its segments, and the title row keeps Undo while Redo (History panel) and Save
++  (application menu) stay reachable elsewhere. A phone in landscape keeps the phone metrics but is
++  scaled to the 560 DIP phone minimum height. Pinching Design or Code zooms the active document, both
++  scroll by touch, and Code asks the on-screen keyboard for no capitals or suggestions. The touch
++  layouts are verified by headless rendering (`tests/BookProof.SingleView.Tests`); selection handles,
++  the on-screen keyboard and real gestures still need a device or emulator run.
+ - **Credentials.** No single-view head keeps a secret across sessions (see
+   [Credential storage](#credential-storage)); the Zotero web API commands are desktop-only as well.
+ - **Source and licence.** The published site carries `LICENSE.txt`, `THIRD-PARTY-NOTICES.md` and
+diff --git a/src/BookProof.App/Localization/UiText.resx b/src/BookProof.App/Localization/UiText.resx
+index 4e3b12f3..c2b1b3d5 100644
+--- a/src/BookProof.App/Localization/UiText.resx
++++ b/src/BookProof.App/Localization/UiText.resx
+@@ -5142,6 +5142,9 @@ Revision: {1}</value>
+   <data name="NoSavedProject" xml:space="preserve">
+     <value>Save or open a project first.</value>
+   </data>
++  <data name="MoreRibbonGroups" xml:space="preserve">
++    <value>More groups</value>
++  </data>
+   <data name="MoreTabs" xml:space="preserve">
+     <value>More tabs</value>
+   </data>
+diff --git a/src/BookProof.App/Localization/UiText.sr-Cyrl.resx b/src/BookProof.App/Localization/UiText.sr-Cyrl.resx
+index bddbbb89..d9b875eb 100644
+--- a/src/BookProof.App/Localization/UiText.sr-Cyrl.resx
++++ b/src/BookProof.App/Localization/UiText.sr-Cyrl.resx
+@@ -5143,6 +5143,9 @@ ID: {1}
+   <data name="NoSavedProject" xml:space="preserve">
+     <value>Прво сачувајте или отворите пројекат.</value>
+   </data>
++  <data name="MoreRibbonGroups" xml:space="preserve">
++    <value>Још група</value>
++  </data>
+   <data name="MoreTabs" xml:space="preserve">
+     <value>Још картица</value>
+   </data>
+diff --git a/src/BookProof.App/Localization/UiText.sr-Latn.resx b/src/BookProof.App/Localization/UiText.sr-Latn.resx
+index eb41f2a0..37f1375a 100644
+--- a/src/BookProof.App/Localization/UiText.sr-Latn.resx
++++ b/src/BookProof.App/Localization/UiText.sr-Latn.resx
+@@ -5142,6 +5142,9 @@ Revizija: {1}</value>
+   <data name="NoSavedProject" xml:space="preserve">
+     <value>Prvo sačuvajte ili otvorite projekat.</value>
+   </data>
++  <data name="MoreRibbonGroups" xml:space="preserve">
++    <value>Još grupa</value>
++  </data>
+   <data name="MoreTabs" xml:space="preserve">
+     <value>Još kartica</value>
+   </data>
+diff --git a/src/BookProof.App/Shell/Panels/DocumentSurface.cs b/src/BookProof.App/Shell/Panels/DocumentSurface.cs
+index 59dfaf80..bfe2b216 100644
+--- a/src/BookProof.App/Shell/Panels/DocumentSurface.cs
++++ b/src/BookProof.App/Shell/Panels/DocumentSurface.cs
+@@ -9,7 +9,7 @@ internal sealed class DocumentSurface
+     internal ContentControl Editor { get; }
+     internal ContentControl Bottom { get; }
+ 
+-    internal DocumentSurface( INameScope names )
++    internal DocumentSurface( INameScope names, StyledElement layoutHost )
+     {
+         Documents = RegisterControl( names, "StudioDocumentTabs", new TabControl
+         {
+@@ -24,7 +24,7 @@ internal sealed class DocumentSurface
+         Bottom = RegisterControl( names, "StudioBottom", new ContentControl() );
+         Root = new Grid
+         {
+-            RowDefinitions = StudioLayout.Rows( "Document.Rows" )
++            RowDefinitions = StudioLayout.Rows( "Document.Rows", layoutHost )
+         };
+         Root.Children.Add( Documents );
+         Place( Root, Editor, 1 );
+diff --git a/src/BookProof.App/Shell/Panels/StatusPanel.cs b/src/BookProof.App/Shell/Panels/StatusPanel.cs
+index 982fa008..264997e8 100644
+--- a/src/BookProof.App/Shell/Panels/StatusPanel.cs
++++ b/src/BookProof.App/Shell/Panels/StatusPanel.cs
+@@ -8,6 +8,8 @@ internal sealed class StatusPanel
+     internal Grid Root { get; }
+     private Grid Messages { get; }
+     private Grid Document { get; }
++    private StackPanel Work { get; }
++    private StackPanel Zoom { get; }
+     internal Button ValidationStatus { get; }
+     internal TextBlock SaveState { get; }
+     internal Button Drafts { get; }
+@@ -32,7 +34,7 @@ internal sealed class StatusPanel
+         Root = new Grid
+         {
+             ColumnDefinitions = new( "3*,2*,Auto" ),
+-            RowDefinitions = new( "Auto,Auto" ),
++            RowDefinitions = new( "Auto,Auto,Auto,Auto" ),
+             Classes = { StudioClasses.Status }
+         };
+         GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? UiText.StaticPreviewStatus : UiText.LocalProcessing, StudioClasses.Muted ) );
+@@ -108,17 +110,14 @@ internal sealed class StatusPanel
+         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
+         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
+         Place( Root,
+-            Row( work,
++            Work = Row( work,
+                 localProcessing,
+                 Separator(),
+                 Language,
+                 _languageSeparator,
+                 PositionStatus,
+                 Separator(),
+-                ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ),
+-                ZoomSlider,
+-                ZoomStep( "zoom-in", UiText.ZoomIn, 1 ),
+-                ZoomLabel ),
++                Zoom = Row( ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", UiText.ZoomIn, 1 ), ZoomLabel ) ),
+             0,
+             2 );
+     }
+@@ -165,14 +164,34 @@ internal sealed class StatusPanel
+         return button;
+     }
+ 
+-    /// <summary>Gives document context its own row when the full status no longer fits on one row.</summary>
++    /// <summary>
++    /// Gives document context its own row when the full status no longer fits on one row. Below the stacked width the
++    /// messages, the document context, the work state and the zoom each take a full row, so that no segment overlaps
++    /// another (#573).
++    /// </summary>
+     internal void Arrange( double width )
+     {
+-        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth" );
++        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth", Root );
++        var stacked = width < StudioLayout.Number( "Status.StackedBelow", Root );
+         Grid.SetRow( Document, oneRow ? 0 : 1 );
+         Grid.SetColumn( Document, oneRow ? 1 : 0 );
+         Grid.SetColumnSpan( Document, oneRow ? 1 : 3 );
+-        Grid.SetColumnSpan( Messages, oneRow ? 1 : 2 );
++        Grid.SetColumnSpan( Messages, stacked ? 3 : oneRow ? 1 : 2 );
++        Grid.SetRow( Work, stacked ? 2 : 0 );
++        Grid.SetColumn( Work, stacked ? 0 : 2 );
++        Grid.SetColumnSpan( Work, stacked ? 3 : 1 );
++        if ( stacked == ( Zoom.Parent is Grid ) )
++            return;
++        ( ( Panel ) Zoom.Parent! ).Children.Remove( Zoom );
++        if ( stacked )
++        {
++            Place( Root, Zoom, 3, 0 );
++            Grid.SetColumnSpan( Zoom, 3 );
++        }
++        else
++        {
++            Work.Children.Add( Zoom );
++        }
+     }
+ 
+     private Grid BuildDocument( Control views )
+diff --git a/src/BookProof.App/Shell/Ribbon/RibbonStrip.cs b/src/BookProof.App/Shell/Ribbon/RibbonStrip.cs
+index 25c0f43a..fbb70934 100644
+--- a/src/BookProof.App/Shell/Ribbon/RibbonStrip.cs
++++ b/src/BookProof.App/Shell/Ribbon/RibbonStrip.cs
+@@ -9,9 +9,20 @@ internal enum RibbonGroupSize
+     Full, Compact, Collapsed
+ }
+ 
+-/// <summary>Measures the real groups and reduces the least important ones first. Each popup hosts the original controls.</summary>
++/// <summary>
++/// Measures the real groups and reduces the least important ones first: full, compact, collapsed and finally overflow,
++/// where groups that still do not fit open from one More groups button. Each popup hosts the original controls.
++/// </summary>
+ internal sealed class RibbonStrip : Panel
+ {
++    private Button? _overflow;
++
++    /// <summary>The groups that the current width moves into More groups, in their ribbon order.</summary>
++    internal IReadOnlyList<RibbonGroup> OverflowGroups { get; private set; } = [];
++
++    /// <summary>The More groups button once a width has needed it; hidden while every group fits.</summary>
++    internal Button? OverflowButton => _overflow;
++
+     protected override Size MeasureOverride( Size availableSize )
+     {
+         var groups = Children.OfType<RibbonGroup>().ToArray();
+@@ -34,6 +45,7 @@ internal sealed class RibbonStrip : Panel
+             }
+         }
+ 
++        total = MoveIntoOverflow( groups, sizes, order, total, gap, availableSize );
+         for ( var i = 0; i < groups.Length; i ++ )
+         {
+             groups[ i ].Show( sizes[ i ] );
+@@ -42,16 +54,102 @@ internal sealed class RibbonStrip : Panel
+         return new( Math.Min( availableSize.Width, total ), StudioLayout.Number( "Ribbon.CommandHeight", this ) );
+     }
+ 
++    /// <summary>
++    /// Issue #573: a phone is narrower than the collapsed groups of a tab, so the least important groups leave the strip
++    /// for one More groups button instead of running past the view's edge.
++    /// </summary>
++    private double MoveIntoOverflow( RibbonGroup[] groups, RibbonGroupSize[] sizes, int[] order, double total, double gap, Size availableSize )
++    {
++        var hidden = new bool[ groups.Length ];
++        if ( total > availableSize.Width )
++        {
++            var overflow = Overflow();
++            overflow.Measure( Size.Infinity );
++            total += overflow.DesiredSize.Width + gap;
++            foreach ( var index in order )
++            {
++                if ( total <= availableSize.Width || hidden.Count( moved => !moved ) == 1 )
++                    break;
++                hidden[ index ] = true;
++                total -= groups[ index ].WidthFor( sizes[ index ] ) + gap;
++                sizes[ index ] = RibbonGroupSize.Collapsed;
++            }
++        }
++
++        for ( var i = 0; i < groups.Length; i ++ )
++        {
++            groups[ i ].IsVisible = !hidden[ i ];
++        }
++        OverflowGroups = [ .. groups.Where( ( _, index ) => hidden[ index ] ) ];
++        if ( _overflow is not null )
++        {
++            _overflow.IsVisible = OverflowGroups.Count > 0;
++            _overflow.Measure( new( _overflow.IsVisible ? double.PositiveInfinity : 0, availableSize.Height ) );
++        }
++        return total;
++    }
++
++    private Button Overflow()
++    {
++        if ( _overflow is not null )
++            return _overflow;
++        var menu = new MenuFlyout
++        {
++            Placement = PlacementMode.BottomEdgeAlignedRight
++        };
++        var button = _overflow = new Button
++        {
++            Content = new StackPanel
++            {
++                Children = { Glyph( "chevron-down" ), Text( UiText.MoreRibbonGroups ) }
++            },
++            Classes = { StudioClasses.RibbonGroupTrigger },
++            Flyout = menu
++        };
++        AutomationProperties.SetName( button, UiText.MoreRibbonGroups );
++        ToolTip.SetTip( button, UiText.MoreRibbonGroups );
++        menu.Opening += ( _, _ ) =>
++        {
++            menu.Items.Clear();
++            foreach ( var group in OverflowGroups )
++            {
++                var item = new MenuItem
++                {
++                    Header = group.Label
++                };
++                item.Click += ( _, _ ) => group.OpenAt( button );
++                menu.Items.Add( item );
++            }
++        };
++        Children.Add( button );
++        return button;
++    }
++
++    /// <summary>Measures every group anew with the view's current layout metrics (#573).</summary>
++    internal void RefreshMetrics()
++    {
++        foreach ( var group in Children.OfType<RibbonGroup>() )
++        {
++            group.RefreshMetrics();
++        }
++        InvalidateMeasure();
++    }
++
+     protected override Size ArrangeOverride( Size finalSize )
+     {
+         var x = 0d;
+         var gap = StudioLayout.Number( "Ribbon.GroupGap", this );
+-        foreach ( var group in Children.OfType<RibbonGroup>() )
++        foreach ( var group in Children.OfType<RibbonGroup>().Where( group => group.IsVisible ) )
+         {
+             var width = group.WidthFor( group.Size );
+             group.Arrange( new( x, 0, width, finalSize.Height ) );
+             x += width + gap;
+         }
++
++        if ( _overflow is { IsVisible: true } overflow )
++        {
++            overflow.Arrange( new( x, 0, overflow.DesiredSize.Width, finalSize.Height ) );
++        }
+         return finalSize;
+     }
+ }
+@@ -71,16 +169,19 @@ internal sealed class RibbonGroup : Border
+ 
+     internal int Priority { get; }
+     internal RibbonGroupSize Size { get; private set; }
++    internal string Label { get; }
+ 
+     internal RibbonGroup( string label, int priority, Control commands )
+     {
+         Priority = priority;
++        Label = label;
+         AutomationProperties.SetName( this, label );
+         Classes.Add( StudioClasses.Group );
++        _rows = StudioLayout.Metric<string>( "Ribbon.GroupRows" );
+         _full = new Grid
+         {
+             Classes = { StudioClasses.RibbonContent },
+-            RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
++            RowDefinitions = new( _rows )
+         };
+         _full.Children.Add( commands );
+         var caption = Text( label, StudioClasses.RibbonGroupLabel );
+@@ -121,6 +222,42 @@ internal sealed class RibbonGroup : Border
+         };
+     }
+ 
++    private string _rows;
++
++    /// <summary>
++    /// Issue #573: the touch layouts give the view its own group rows, which a group can read only once it is in the
++    /// view.
++    /// </summary>
++    protected override void OnAttachedToLogicalTree( Avalonia.LogicalTree.LogicalTreeAttachmentEventArgs e )
++    {
++        base.OnAttachedToLogicalTree( e );
++        var rows = StudioLayout.Metric<string>( "Ribbon.GroupRows", this );
++        if ( rows != _rows )
++        {
++            RefreshMetrics();
++        }
++    }
++
++    /// <summary>Reads the group rows again and measures the commands anew, after the view replaced its layout metrics.</summary>
++    internal void RefreshMetrics()
++    {
++        _rows = StudioLayout.Metric<string>( "Ribbon.GroupRows", this );
++        _full.RowDefinitions = new( _rows );
++        _metricsChanged = true;
++        _compactWidth = 0;
++        _collapsedCaptionWidth = 0;
++        ( Parent as Layoutable )?.InvalidateMeasure();
++    }
++
++    /// <summary>Whether the cached widths were measured with metrics that the view has since replaced.</summary>
++    private bool _metricsChanged;
++
++    /// <summary>Opens the group's commands below another control, as More groups does for a group it holds.</summary>
++    internal void OpenAt( Control target ) => _flyout.ShowAt( target );
++
++    /// <summary>Whether the group's commands are open in their popup.</summary>
++    internal bool CommandsOpen => _flyout.IsOpen;
++
+     private const int CollapsedCaptionLines = 2;
+ 
+     /// <summary>The trigger's own padding and border around the caption, so that no word has to break inside itself.</summary>
+@@ -153,13 +290,22 @@ internal sealed class RibbonGroup : Border
+         return Math.Ceiling( _full.DesiredSize.Width + Padding.Left + Padding.Right + BorderThickness.Right );
+     }
+ 
++    private double MeasureFullCommands()
++    {
++        _metricsChanged = false;
++        _full.Classes.Remove( StudioClasses.RibbonCompact );
++        var width = MeasureCommands();
++        _full.Classes.Set( StudioClasses.RibbonCompact, Size == RibbonGroupSize.Compact );
++        return width;
++    }
++
+     internal double FullWidth
+     {
+         get
+         {
+-            if ( Size != RibbonGroupSize.Full && field > 0 )
++            if ( Size != RibbonGroupSize.Full && field > 0 && !_metricsChanged )
+                 return field;
+-            var width = MeasureCommands();
++            var width = _metricsChanged ? MeasureFullCommands() : MeasureCommands();
+             if ( LayoutValue.Unchanged( field, width ) )
+                 return field;
+             field = width;
+diff --git a/src/BookProof.App/Shell/StudioLayout.cs b/src/BookProof.App/Shell/StudioLayout.cs
+index 11aacb8d..d99b3866 100644
+--- a/src/BookProof.App/Shell/StudioLayout.cs
++++ b/src/BookProof.App/Shell/StudioLayout.cs
+@@ -13,13 +13,14 @@ internal static class StudioLayout
+     internal static T Metric<T>( string name, StyledElement? host = null )
+     {
+         var key = Prefix + name;
+-        var resource = host?.FindResource( key ) ?? Application.Current?.FindResource( key );
++        // A host outside the application's tree finds nothing of its own; the application's value applies then.
++        var resource = host?.FindResource( key ) is { } found && found != AvaloniaProperty.UnsetValue ? found : Application.Current?.FindResource( key );
+         return resource is T value ? value : throw InvalidMetric( name );
+     }
+ 
+-    internal static RowDefinitions Rows( string name ) => new( Metric<string>( name ) );
++    internal static RowDefinitions Rows( string name, StyledElement? host = null ) => new( Metric<string>( name, host ) );
+ 
+-    internal static ColumnDefinitions Columns( string name ) => new( Metric<string>( name ) );
++    internal static ColumnDefinitions Columns( string name, StyledElement? host = null ) => new( Metric<string>( name, host ) );
+ 
+     private static InvalidDataException InvalidMetric( string name ) => new( UiText.Format( UiText.InvalidLayoutMetric, Prefix + name ) );
+ 
+diff --git a/src/BookProof.App/Shell/WorkspaceFormFactor.cs b/src/BookProof.App/Shell/WorkspaceFormFactor.cs
+new file mode 100644
+index 00000000..b414e198
+--- /dev/null
++++ b/src/BookProof.App/Shell/WorkspaceFormFactor.cs
+@@ -0,0 +1,63 @@
++namespace Vipl.BookProof.App.Shell;
++
++/// <summary>The kind of screen the shared workspace is laid out for. The desktop application is always <see cref="Desktop"/>.</summary>
++internal enum WorkspaceFormFactor
++{
++    Desktop, Tablet, Phone
++}
++
++/// <summary>
++/// Issue #573: chooses the touch layout of a single view and applies it as replacement layout metrics, so that tablets and
++/// phones use the same StudioWindow, ribbon and dialogs with touch-sized targets instead of a separate interface.
++/// </summary>
++internal static class WorkspaceFormFactors
++{
++    /// <summary>The smallest view width of a tablet layout, Android's phone and tablet breakpoint (sw600dp).</summary>
++    internal const double TabletMinimumWidth = 600;
++
++    /// <summary>
++    /// A view narrower than a tablet is a phone, and so is a touch screen whose shorter side is that narrow, such as a
++    /// phone held in landscape; any other touch screen is a tablet. A view without touch input keeps the desktop layout.
++    /// </summary>
++    internal static WorkspaceFormFactor Classify( Size view, bool touch )
++    {
++        if ( view.Width < TabletMinimumWidth || touch && Math.Min( view.Width, view.Height ) < TabletMinimumWidth )
++            return WorkspaceFormFactor.Phone;
++        return touch ? WorkspaceFormFactor.Tablet : WorkspaceFormFactor.Desktop;
++    }
++
++    /// <summary>
++    /// Replaces the layout metrics in a host's resources with those of a form factor; the phone adds its own to the touch
++    /// metrics. Each host receives copies, because a resource dictionary belongs to one owner.
++    /// </summary>
++    internal static void Apply( IResourceDictionary resources, WorkspaceFormFactor formFactor )
++    {
++        foreach ( var applied in resources.MergedDictionaries.OfType<FormFactorMetrics>().ToArray() )
++        {
++            resources.MergedDictionaries.Remove( applied );
++        }
++
++        if ( formFactor == WorkspaceFormFactor.Desktop )
++            return;
++        resources.MergedDictionaries.Add( Copy( "TouchMetrics" ) );
++        if ( formFactor == WorkspaceFormFactor.Phone )
++        {
++            resources.MergedDictionaries.Add( Copy( "PhoneMetrics" ) );
++        }
++
++        return;
++
++        static FormFactorMetrics Copy( string name )
++        {
++            var copy = new FormFactorMetrics();
++            foreach ( var ( key, value ) in StudioLayout.Metric<ResourceDictionary>( name ) )
++            {
++                copy[ key ] = value;
++            }
++            return copy;
++        }
++    }
++
++    /// <summary>Marks the dictionaries that <see cref="Apply"/> merged, so that a later form factor replaces only them.</summary>
++    private sealed class FormFactorMetrics : ResourceDictionary;
++}
+diff --git a/src/BookProof.App/Studio/Documents/StudioWindow.Design.cs b/src/BookProof.App/Studio/Documents/StudioWindow.Design.cs
+index b6ea5eb3..a5c64871 100644
+--- a/src/BookProof.App/Studio/Documents/StudioWindow.Design.cs
++++ b/src/BookProof.App/Studio/Documents/StudioWindow.Design.cs
+@@ -90,6 +90,7 @@ public sealed partial class StudioWindow
+         };
+         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
+         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
++        AttachTouchZoom( scroll );
+         pane.DesignScroll = scroll;
+         AttachDesignRange( scroll, side );
+         if ( flow.DeferredBlocks.Count > 0 )
+diff --git a/src/BookProof.App/Studio/Documents/StudioWindow.DocumentIdentity.cs b/src/BookProof.App/Studio/Documents/StudioWindow.DocumentIdentity.cs
+index b9bda909..174c1e96 100644
+--- a/src/BookProof.App/Studio/Documents/StudioWindow.DocumentIdentity.cs
++++ b/src/BookProof.App/Studio/Documents/StudioWindow.DocumentIdentity.cs
+@@ -160,7 +160,7 @@ public sealed partial class StudioWindow
+         }
+         var grid = new Grid
+         {
+-            RowDefinitions = StudioLayout.Rows( "SourcePane.Rows" ),
++            RowDefinitions = StudioLayout.Rows( "SourcePane.Rows", this ),
+             Children = { heading }
+         };
+         Place( grid, content, 1 );
+diff --git a/src/BookProof.App/Studio/Documents/StudioWindow.Live.cs b/src/BookProof.App/Studio/Documents/StudioWindow.Live.cs
+index ae798560..acc8bc68 100644
+--- a/src/BookProof.App/Studio/Documents/StudioWindow.Live.cs
++++ b/src/BookProof.App/Studio/Documents/StudioWindow.Live.cs
+@@ -366,6 +366,8 @@ public sealed partial class StudioWindow
+         AttachDraftHistory( source, buffer, EditorView.Code );
+         source.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+         source.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
++        AttachTouchZoom( source );
++        DescribeCodeInput( source );
+         AttachSourceContextMenu( source, buffer, syntax );
+         AttachSourceCompletion( source, buffer );
+         AttachSourceNavigation( source, buffer );
+@@ -506,6 +508,7 @@ public sealed partial class StudioWindow
+         Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
+         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
++        AttachTouchZoom( scroll );
+         scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
+         return scroll;
+ 
+diff --git a/src/BookProof.App/Studio/Ribbon/StudioWindow.ApplicationMenu.cs b/src/BookProof.App/Studio/Ribbon/StudioWindow.ApplicationMenu.cs
+index 0709c1c8..630b45f8 100644
+--- a/src/BookProof.App/Studio/Ribbon/StudioWindow.ApplicationMenu.cs
++++ b/src/BookProof.App/Studio/Ribbon/StudioWindow.ApplicationMenu.cs
+@@ -20,6 +20,12 @@ public sealed partial class StudioWindow
+         ( UiText.Workspace, [ ( "mode-compare", UiText.RibbonStartComparison ) ] )
+     ];
+ 
++    /// <summary>
++    /// Quick access commands that a phone leaves to their other places (#573): Redo in the History panel and command
++    /// search, Save in the application menu; both keep their shortcuts.
++    /// </summary>
++    private Control[] _secondaryQuickAccess = [];
++
+     private StackPanel HeaderQuickAccess()
+     {
+         var trigger = Named( "StudioApplicationMenu", Cmd( "application-menu", UiText.ApplicationMenu ) );
+@@ -91,7 +97,8 @@ public sealed partial class StudioWindow
+             }
+         } ),
+             Avalonia.Interactivity.RoutingStrategies.Tunnel );
+-        return Row( trigger, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) );
++        _secondaryQuickAccess = [ IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) ];
++        return Row( [ trigger, IconCommand( "undo", UiText.Undo, "undo" ), .. _secondaryQuickAccess ] );
+     }
+ 
+     /// <summary>A menu row: the command's icon and name, and its shortcut at the right edge when it has one.</summary>
+diff --git a/src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonHeader.cs b/src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonHeader.cs
+index 1a470e01..c783f5bf 100644
+--- a/src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonHeader.cs
++++ b/src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonHeader.cs
+@@ -117,7 +117,7 @@ public sealed partial class StudioWindow
+             var actionWidth = _compactingActions.FirstOrDefault()?.Parent is Control actions ? actions.Bounds.Width : 0;
+             var leftWidth = _ribbon.Mark.GetVisualAncestors().OfType<Button>().FirstOrDefault()?.Parent is Control quickAccess ? quickAccess.Bounds.Width : 0;
+             var reserved = Math.Max( leftWidth, 120 ) + Math.Max( actionWidth, OperatingSystem.IsMacOS() ? 82 : 180 )
+-                + StudioLayout.Number( "Ribbon.HeaderMinimumTitle" );
++                + ( _ribbon.DocumentTitle.IsVisible ? StudioLayout.Number( "Ribbon.HeaderMinimumTitle" ) : 0 );
+             var budget = Math.Max( 0, available - reserved );
+             foreach ( var hidden in Ribbon.Items.OfType<TabItem>().Where( tab => !RibbonTabAvailable( tab ) ) )
+             {
+diff --git a/src/BookProof.App/Studio/Ribbon/StudioWindow.WorkspaceRibbon.cs b/src/BookProof.App/Studio/Ribbon/StudioWindow.WorkspaceRibbon.cs
+index 4b686720..0b5f2f4f 100644
+--- a/src/BookProof.App/Studio/Ribbon/StudioWindow.WorkspaceRibbon.cs
++++ b/src/BookProof.App/Studio/Ribbon/StudioWindow.WorkspaceRibbon.cs
+@@ -236,7 +236,7 @@ public sealed partial class StudioWindow
+         {
+             Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
+             Flyout = panel,
+-            Classes = { StudioClasses.Outline, StudioClasses.Markers.LayoutPicker }
++            Classes = { StudioClasses.Outline, StudioClasses.LayoutPicker }
+         };
+         Describe( picker, UiText.RibbonLayoutPreset );
+         ShowActiveLayoutName();
+diff --git a/src/BookProof.App/Studio/Shell/StudioWindow.FormFactor.cs b/src/BookProof.App/Studio/Shell/StudioWindow.FormFactor.cs
+new file mode 100644
+index 00000000..51cbf756
+--- /dev/null
++++ b/src/BookProof.App/Studio/Shell/StudioWindow.FormFactor.cs
+@@ -0,0 +1,52 @@
++using Vipl.BookProof.App.Shell.Ribbon;
++
++namespace Vipl.BookProof.App;
++
++public sealed partial class StudioWindow
++{
++    private WorkspaceFormFactor? _formFactor;
++
++    /// <summary>The rebuild of the open documents after the form factor changed while they were shown.</summary>
++    internal Task FormFactorRefreshTask { get; private set; } = Task.CompletedTask;
++
++    /// <summary>
++    /// Issue #573: lays the workspace out for the form factor whose metrics its view now provides. A phone lowers the
++    /// window's minimum to the phone's own width, so the workspace is shown at 100 % instead of being scaled down; the
++    /// geometry that the workspace read when it was built is read again, and open documents are rebuilt when the form
++    /// factor changes after they were shown.
++    /// </summary>
++    internal void ApplyFormFactor( WorkspaceFormFactor formFactor )
++    {
++        var changed = _formFactor is { } previous && previous != formFactor;
++        _formFactor = formFactor;
++        var phone = formFactor == WorkspaceFormFactor.Phone;
++        MinWidth = phone ? Math.Min( Options.Window.MinimumWidth, StudioLayout.Number( "Workspace.PhoneMinimumWidth", this ) ) : Options.Window.MinimumWidth;
++        MinHeight = phone ? Math.Min( Options.Window.MinimumHeight, StudioLayout.Number( "Workspace.PhoneMinimumHeight", this ) ) : Options.Window.MinimumHeight;
++        ApplyRibbonHeight();
++        _document.Root.RowDefinitions[ 0 ].Height = StudioLayout.Rows( "Document.Rows", this )[ 0 ].Height;
++        RefreshRibbonMetrics();
++        ApplyResponsiveWorkspace();
++        if ( changed && StartupTask.IsCompleted && !Mockup )
++        {
++            Events.Start( () => FormFactorRefreshTask = RebuildForFormFactorAsync() );
++        }
++    }
++
++    /// <summary>
++    /// Rebuilds the open documents with the new metrics; the ribbon measures its groups again afterwards, because the
++    /// rebuild also refills the controls of its galleries and choices.
++    /// </summary>
++    private async Task RebuildForFormFactorAsync()
++    {
++        await RefreshLiveAsync();
++        RefreshRibbonMetrics();
++    }
++
++    private void RefreshRibbonMetrics()
++    {
++        foreach ( var strip in Ribbon.Items.Concat( _contextTabs ).OfType<TabItem>().Select( tab => tab.Content ).OfType<RibbonStrip>() )
++        {
++            strip.RefreshMetrics();
++        }
++    }
++}
+diff --git a/src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs b/src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs
+index 2595beda..b6f29bbf 100644
+--- a/src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs
++++ b/src/BookProof.App/Studio/Shell/StudioWindow.Ribbon.cs
+@@ -191,11 +191,14 @@ public sealed partial class StudioWindow
+         Grid.SetRowSpan( Ribbon, open && State.RibbonCollapsed ? 2 : 1 );
+     }
+ 
++    private void ApplyRibbonHeight() =>
++        Shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight", this ) + ( State.RibbonCollapsed ? 0 : StudioLayout.Number( "Ribbon.Height", this ) ) );
++
+     private void SetRibbonCollapsed( bool collapsed )
+     {
+         State.RibbonCollapsed = collapsed;
+         PeekRibbon( false );
+-        Shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight" ) + ( collapsed ? 0 : StudioLayout.Number( "Ribbon.Height" ) ) );
++        ApplyRibbonHeight();
+         Ribbon.Classes.Set( StudioClasses.Collapsed, collapsed );
+         var label = collapsed ? UiText.ExpandRibbon : UiText.CollapseRibbon;
+         foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() )
+diff --git a/src/BookProof.App/Studio/Shell/StudioWindow.TouchInput.cs b/src/BookProof.App/Studio/Shell/StudioWindow.TouchInput.cs
+new file mode 100644
+index 00000000..8bfb0272
+--- /dev/null
++++ b/src/BookProof.App/Studio/Shell/StudioWindow.TouchInput.cs
+@@ -0,0 +1,39 @@
++using Avalonia.Input;
++using Avalonia.Input.GestureRecognizers;
++using Avalonia.Input.TextInput;
++
++namespace Vipl.BookProof.App;
++
++public sealed partial class StudioWindow
++{
++    /// <summary>
++    /// Issue #573: pinching a Design or Code surface zooms the active document through the status zoom, as the slider
++    /// and the zoom commands do; the zoom at the start of the pinch is scaled by the pinch.
++    /// </summary>
++    private void AttachTouchZoom( Control surface )
++    {
++        surface.GestureRecognizers.Add( new PinchGestureRecognizer() );
++        double? pinchStart = null;
++        surface.AddHandler( PinchEvent,
++            ( _, e ) =>
++        {
++            if ( !ZoomSlider.IsEnabled )
++                return;
++            pinchStart ??= ZoomSlider.Value;
++            ZoomSlider.Value = Math.Clamp( pinchStart.Value * e.Scale, ZoomSlider.Minimum, ZoomSlider.Maximum );
++            e.Handled = true;
++        } );
++        surface.AddHandler( PinchEndedEvent, ( _, _ ) => pinchStart = null );
++    }
++
++    /// <summary>
++    /// Issue #573: the on-screen keyboard of a touch screen writes markup in Code, so it neither capitalizes nor replaces
++    /// words with suggestions.
++    /// </summary>
++    private static void DescribeCodeInput( AvaloniaEdit.TextEditor editor )
++    {
++        TextInputOptions.SetMultiline( editor.TextArea, true );
++        TextInputOptions.SetAutoCapitalization( editor.TextArea, false );
++        TextInputOptions.SetShowSuggestions( editor.TextArea, false );
++    }
++}
+diff --git a/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs b/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs
+index 05918ce1..e32de97d 100644
+--- a/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs
++++ b/src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs
+@@ -678,17 +678,64 @@ public sealed partial class StudioWindow
+             action.Classes.Set( StudioClasses.Compact, compactChrome );
+         }
+ 
++        var phoneChrome = width < StudioLayout.Number( "Title.SecondaryQuickAccessBelow", this );
++        foreach ( var action in _secondaryQuickAccess )
++        {
++            action.IsVisible = !phoneChrome;
++        }
++
++        // The book and save state stay in the document tab, the source header and the status bar.
++        _ribbon.DocumentTitle.IsVisible = !phoneChrome;
++
+         FitRibbonHeader();
+         ArrangeGlobalStatus( width );
+         var triple = State is { Mode: WorkMode.Compare, ThreeWay: true };
+         var hideNavigator = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
+         var hideInspector = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
++        var hideBottom = false;
++        if ( StudioLayout.Metric<bool>( "Shell.SingleToolPanel", this ) )
++        {
++            ( hideNavigator, hideInspector, hideBottom ) = OneToolPanel( hideNavigator, hideInspector );
++        }
++
++        SuppressBottomTools( hideBottom );
+         ConstrainPanelWidths( width, hideNavigator, hideInspector );
+         ApplyPanel( LeftHost, 0, 1, hideNavigator, ref _navigatorPanelWidth );
+         ApplyPanel( InspectorHost, 4, 3, hideInspector, ref _inspectorPanelWidth );
+         UpdatePanelToggles();
+     }
+ 
++    /// <summary>
++    /// Issue #573: a phone shows one tool panel at a time. The region of the most recently selected panel keeps its place;
++    /// without one, the navigator comes before the inspector and both before the bottom tools.
++    /// </summary>
++    private ( bool HideNavigator, bool HideInspector, bool HideBottom ) OneToolPanel( bool hideNavigator, bool hideInspector )
++    {
++        var bottomShown = BottomHost.IsVisible && ToolDock?.Count( DockRegion.Bottom ) != 0;
++        var preferred = ToolDock?.LastSelectedId is { } selected && !ToolDock.IsFloating( selected ) ? ToolDock.RegionFor( selected ) : ( DockRegion? ) null;
++        var shown = preferred switch
++        {
++            DockRegion.Left when !hideNavigator => DockRegion.Left,
++            DockRegion.Right when !hideInspector => DockRegion.Right,
++            DockRegion.Bottom when bottomShown => DockRegion.Bottom,
++            _ => !hideNavigator ? DockRegion.Left : !hideInspector ? DockRegion.Right : DockRegion.Bottom
++        };
++        return ( shown != DockRegion.Left, shown != DockRegion.Right, shown != DockRegion.Bottom );
++    }
++
++    /// <summary>
++    /// Folds the bottom tools away without changing whether they are open or how tall they are, so that the saved tool
++    /// layout and the other form factors keep them as the reader left them.
++    /// </summary>
++    private void SuppressBottomTools( bool suppress )
++    {
++        if ( DocumentHost.Content is not Grid editor )
++            return;
++        var limit = suppress ? 0 : double.PositiveInfinity;
++        editor.RowDefinitions[ DocumentToolRow ].MaxHeight = limit;
++        editor.RowDefinitions[ DocumentToolDividerRow ].MaxHeight = limit;
++    }
++
+     private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )
+     {
+         var left = hideNavigator ? 0 : Body.ColumnDefinitions[ 0 ].Width.Value > 0 ? Body.ColumnDefinitions[ 0 ].Width.Value : _navigatorPanelWidth.Value;
+diff --git a/src/BookProof.App/Studio/Shell/StudioWindow.cs b/src/BookProof.App/Studio/Shell/StudioWindow.cs
+index d175fb36..6dc71b77 100644
+--- a/src/BookProof.App/Studio/Shell/StudioWindow.cs
++++ b/src/BookProof.App/Studio/Shell/StudioWindow.cs
+@@ -122,7 +122,7 @@ public sealed partial class StudioWindow : Window
+         Classes.Add( StudioClasses.Studio );
+         ConfigureRibbonTitleBar();
+         _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
+-        _document = new( _names );
++        _document = new( _names, this );
+         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, StyleGallery( BookStyles.Defaults ) );
+         _validation = new( _names );
+         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
+@@ -130,13 +130,13 @@ public sealed partial class StudioWindow : Window
+             finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
+         Shell = new Grid
+         {
+-            RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
++            RowDefinitions = StudioLayout.Rows( "Shell.Rows", this )
+         };
+         Shell.Children.Add( BuildRibbon() );
+         _ribbonToolPanes = BuildRibbonToolPanes();
+         Body = new Grid
+         {
+-            ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),
++            ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns", this ),
+             Classes = { StudioClasses.WorkspaceBody }
+         };
+         _navigatorPanelWidth = Body.ColumnDefinitions[ 0 ].Width;
+diff --git a/src/BookProof.App/Themes/StudioClasses.cs b/src/BookProof.App/Themes/StudioClasses.cs
+index fbbcad6f..190a19cd 100644
+--- a/src/BookProof.App/Themes/StudioClasses.cs
++++ b/src/BookProof.App/Themes/StudioClasses.cs
+@@ -167,6 +167,10 @@ internal static class StudioClasses
+     internal const string LanguageDialog = "studio-language-dialog";
+     internal const string LayoutChoice = "studio-layout-choice";
+     internal const string LayoutPanel = "studio-layout-panel";
++
++    /// <summary>The header's workspace layout picker; a touch layout gives it a full touch target (#573).</summary>
++    internal const string LayoutPicker = "studio-layout-picker";
++
+     internal const string LayoutSchematic = "studio-layout-schematic";
+     internal const string LicenseText = "studio-license-text";
+     internal const string LicensesDialog = "studio-licenses-dialog";
+@@ -372,6 +376,9 @@ internal static class StudioClasses
+     internal const string ThemeTile = "studio-theme-tile";
+     internal const string TitleBar = "studio-title-bar";
+     internal const string ToolTabs = "studio-tool-tabs";
++
++    /// <summary>A window of a single view on a tablet or phone; its inputs, tabs and buttons get touch-sized targets (#573).</summary>
++    internal const string Touch = "studio-touch";
+     internal const string TransformAdded = "studio-transform-added";
+     internal const string TransformChanges = "studio-transform-changes";
+     internal const string TransformCompare = "studio-transform-compare";
+@@ -419,7 +426,6 @@ internal static class StudioClasses
+         internal const string DividerSyncOptions = "studio-divider-sync-options";
+         internal const string DocumentSplit = "studio-document-split";
+         internal const string FindingsColumns = "studio-findings-columns";
+-        internal const string LayoutPicker = "studio-layout-picker";
+         internal const string LinkedSplit = "studio-linked-split";
+         internal const string NoteProblem = "studio-note-problem";
+         internal const string PaneCommand = "studio-pane-command";
+diff --git a/src/BookProof.App/Themes/StudioLayout.axaml b/src/BookProof.App/Themes/StudioLayout.axaml
+index 21d0f980..209d58ac 100644
+--- a/src/BookProof.App/Themes/StudioLayout.axaml
++++ b/src/BookProof.App/Themes/StudioLayout.axaml
+@@ -341,6 +341,9 @@
+       <x:Double x:Key="Studio.Layout.Ribbon.GalleryWidth">430</x:Double>
+       <x:Double x:Key="Studio.Layout.Ribbon.Height">74</x:Double>
+       <x:Double x:Key="Studio.Layout.Ribbon.CommandHeight">66</x:Double>
++      <!-- A secondary ribbon command is a fixed square; two of them and the stack gap fill a primary command's height. -->
++      <x:Double x:Key="Studio.Layout.Ribbon.SmallCommandSize">24</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.LargeCommandHeight">52</x:Double>
+       <x:Double x:Key="Studio.Layout.Ribbon.CompactChoiceWidth">94</x:Double>
+       <!-- The print ribbons' compact fields share the height of a small command, so that two rows fit a group. -->
+       <x:Double x:Key="Studio.Layout.Ribbon.PrintFieldHeight">24</x:Double>
+@@ -374,6 +377,8 @@
+       <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">502</x:Double>
+       <x:Double x:Key="Studio.Layout.Shell.NavigatorHideBelow">1080</x:Double>
+       <x:Double x:Key="Studio.Layout.Shell.NavigatorMinimum">160</x:Double>
++      <!-- Whether only one tool panel (navigator, inspector or bottom tools) is shown at a time; the phone layout sets it (#573). -->
++      <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">False</x:Boolean>
+       <x:String x:Key="Studio.Layout.Shell.Rows">Auto,*,Auto</x:String>
+       <x:Double x:Key="Studio.Layout.Status.MinHeight">26</x:Double>
+       <Thickness x:Key="Studio.Layout.Shell.SidePanelMargin">0</Thickness>
+@@ -395,6 +400,9 @@
+       <x:Double x:Key="Studio.Layout.Status.SegmentGap">7</x:Double>
+       <x:Double x:Key="Studio.Layout.Status.SeparatorHeight">14</x:Double>
+       <x:Double x:Key="Studio.Layout.Status.SingleRowWidth">1100</x:Double>
++      <!-- Below this width the status messages, the document context and the work row each take a row of their own;
++           the touch layouts raise it (#573). -->
++      <x:Double x:Key="Studio.Layout.Status.StackedBelow">0</x:Double>
+       <x:Double x:Key="Studio.Layout.Status.ValidationHeight">24</x:Double>
+       <x:Double x:Key="Studio.Layout.Status.ValidationMaxWidth">220</x:Double>
+       <Thickness x:Key="Studio.Layout.Status.ValidationPadding">4,0</Thickness>
+@@ -414,6 +422,11 @@
+       <Thickness x:Key="Studio.Layout.Title.Margin">12,4</Thickness>
+       <x:Double x:Key="Studio.Layout.Title.SearchWidth">200</x:Double>
+       <x:Double x:Key="Studio.Layout.Title.CompactBelow">1180</x:Double>
++      <!-- The tool and document tabs of a touch window: a full target plus the document tab's border (#573). -->
++      <x:Double x:Key="Studio.Layout.Touch.TabHeight">44</x:Double>
++      <!-- Below this width the title row keeps only Undo of the quick access commands and leaves the book title to the
++           document tab, source header and status bar; the phone layout raises it (#573). -->
++      <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">0</x:Double>
+       <Thickness x:Key="Studio.Layout.Dialog.ContentInset">24</Thickness>
+       <x:Double x:Key="Studio.Layout.Dialog.FormGap">12</x:Double>
+       <Thickness x:Key="Studio.Layout.Dialog.DetailGap">0,8,0,0</Thickness>
+@@ -598,6 +611,44 @@
+     <x:Double x:Key="Studio.Layout.BookThemesDialog.MinWidth">480</x:Double>
+     <x:Double x:Key="Studio.Layout.BookThemesDialog.MinHeight">420</x:Double>
+     <x:Double x:Key="Studio.Layout.Ribbon.ClipboardGap">2</x:Double>
++    <!-- Issue #573: the touch layouts of the single-view build (tablet and phone) replace these shared metrics in the
++         view that hosts the workspace, so the same StudioWindow, ribbon and dialogs get touch-sized targets. The
++         keys are the desktop keys above; a value missing here keeps its desktop size. -->
++    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
++      <x:Double x:Key="Studio.Layout.Target.Minimum">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Command.MinHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.IconCommand.Width">40</x:Double>
++      <x:Double x:Key="Studio.Layout.IconCommand.MinHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Field.MinHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Choice.MinHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.EditorMode.MinHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Contents.RowHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.TabHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.SmallCommandSize">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.LargeCommandHeight">84</x:Double>
++      <x:String x:Key="Studio.Layout.Ribbon.GroupRows">84,14</x:String>
++      <x:Double x:Key="Studio.Layout.Ribbon.CommandHeight">98</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.Height">106</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.CollapsedGroupWidth">48</x:Double>
++      <x:Double x:Key="Studio.Layout.Ribbon.PrintFieldHeight">40</x:Double>
++      <x:String x:Key="Studio.Layout.Document.Rows">44,*,5,150</x:String>
++      <x:String x:Key="Studio.Layout.SourcePane.Rows">48,*</x:String>
++      <x:Double x:Key="Studio.Layout.StyleGallery.More.Size">40</x:Double>
++      <x:Double x:Key="Studio.Layout.StyleGallery.Page.Height">22</x:Double>
++      <Thickness x:Key="Studio.Layout.SourcePane.HeaderPadding">10,4</Thickness>
++      <x:Double x:Key="Studio.Layout.Status.MinHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Status.ValidationHeight">40</x:Double>
++      <x:Double x:Key="Studio.Layout.Status.StackedBelow">1100</x:Double>
++    </ResourceDictionary>
++    <!-- Issue #573: the phone layout adds these to the touch metrics. The workspace is laid out at the phone's own width
++         (100 % scale), shows one tool panel at a time and lets the document keep the rest of the width. -->
++    <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
++      <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumWidth">320</x:Double>
++      <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumHeight">560</x:Double>
++      <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">True</x:Boolean>
++      <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">600</x:Double>
++      <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">0</x:Double>
++    </ResourceDictionary>
+   </Styles.Resources>
+   <Style Selector="Window.studio-language-dialog">
+     <Setter Property="Width" Value="{DynamicResource Studio.Layout.LanguageDialog.Width}" />
+@@ -957,6 +1008,12 @@
+   <Style Selector="Window.studio Button.studio-command-search">
+     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Title.SearchWidth}" />
+   </Style>
++  <!-- The layout picker and More tabs keep their desktop size, which exceeds the desktop minimum target; the touch
++       layouts raise the minimum (#573). -->
++  <Style Selector="Window.studio Button.studio-layout-picker, Window.studio TabControl.studio-ribbon /template/ ContentPresenter#PART_RibbonOverflow &gt; Button">
++    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++  </Style>
+   <Style Selector="Window.studio Button.studio-command-search.studio-compact">
+     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+   </Style>
+@@ -2058,11 +2115,11 @@
+   </Style>
+   <Style Selector="Window.studio Button.studio-ribbon-small, Window.studio Button.studio-icon-command, Window.studio ToggleButton.studio-ribbon-small, Window.studio ToggleButton.studio-icon-command">
+     <Setter Property="Padding" Value="2,0" />
+-    <Setter Property="MinHeight" Value="24" />
+-    <Setter Property="Height" Value="24" />
++    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
++    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+   </Style>
+   <Style Selector="Window.studio Button.studio-ribbon-large, Window.studio SplitButton.studio-ribbon-large">
+-    <Setter Property="Height" Value="52" />
++    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.LargeCommandHeight}" />
+     <Setter Property="Padding" Value="3,1" />
+   </Style>
+   <Style Selector="Window.studio Button.studio-ribbon-large Viewbox.studio-glyph, Window.studio SplitButton.studio-ribbon-large Viewbox.studio-glyph">
+@@ -2073,7 +2130,7 @@
+     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.CommandGap}" />
+   </Style>
+   <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command, Grid.studio-ribbon-content ToggleButton.studio-icon-command">
+-    <Setter Property="Width" Value="24" />
++    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+   </Style>
+   <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content ToggleButton, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
+     <Setter Property="FontSize" Value="12" />
+@@ -2141,4 +2198,26 @@
+     <Setter Property="MinHeight" Value="20" />
+     <Setter Property="Padding" Value="5,1" />
+   </Style>
++  <!-- Issue #573: a touch window of the single view raises every input, tab and button of the shared workspace and its
++       dialogs to the touch target. The paging arrows of a style gallery stay small: the expand button beside them and
++       swiping the gallery reach the same styles. -->
++  <Style Selector="Window.studio.studio-touch TextBox, Window.studio.studio-touch ComboBox, Window.studio.studio-touch Button:not(.studio-gallery-arrow), Window.studio.studio-touch ToggleButton">
++    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++  </Style>
++  <Style Selector="Window.studio.studio-touch Button:not(.studio-gallery-arrow), Window.studio.studio-touch ToggleButton">
++    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++  </Style>
++  <Style Selector="Window.studio.studio-touch TabItem">
++    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Touch.TabHeight}" />
++    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Touch.TabHeight}" />
++  </Style>
++  <Style Selector="Window.studio.studio-touch TabControl.studio-ribbon TabItem">
++    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
++    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
++  </Style>
++  <Style Selector="Window.studio.studio-touch TabItem /template/ Button#CloseDocumentButton">
++    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
++  </Style>
+ </Styles>
+diff --git a/src/BookProof.SingleView/App.SingleView.cs b/src/BookProof.SingleView/App.SingleView.cs
+index ebf3f984..7a768aed 100644
+--- a/src/BookProof.SingleView/App.SingleView.cs
++++ b/src/BookProof.SingleView/App.SingleView.cs
+@@ -34,6 +34,8 @@ public partial class App
+         void Start( object? sender, VisualTreeAttachmentEventArgs args )
+         {
+             host.AttachedToVisualTree -= Start;
++            // The layout metrics of the form factor are in place before the workspace reads them while it is built.
++            host.UpdateFormFactor();
+             CreateMainWindow( StartupArguments ).Show();
+         }
+ 
+diff --git a/src/BookProof.SingleView/SingleViewHost.cs b/src/BookProof.SingleView/SingleViewHost.cs
+index 5b9abc8e..41484a28 100644
+--- a/src/BookProof.SingleView/SingleViewHost.cs
++++ b/src/BookProof.SingleView/SingleViewHost.cs
+@@ -1,3 +1,5 @@
++using Avalonia.Input;
++using Avalonia.Interactivity;
+ using Avalonia.Layout;
+ 
+ 
+@@ -21,8 +23,10 @@ public sealed class SingleViewHost : Panel
+     public SingleViewHost()
+     {
+         _current = this;
++        AddHandler( PointerPressedEvent, NoticeTouch, RoutingStrategies.Tunnel, true );
+         SizeChanged += ( _, _ ) =>
+         {
++            UpdateFormFactor();
+             foreach ( var ( window, layer ) in _layers.Where( entry => entry.Value.IsVisible ).ToArray() )
+             {
+                 Fit( window, layer );
+@@ -32,8 +36,26 @@ public sealed class SingleViewHost : Panel
+ 
+     internal static SingleViewHost Current => _current ?? throw new InvalidOperationException( "The single-view host has not been created." );
+ 
+-    /// <summary>The view's size, or a tablet-sized assumption until the platform has measured it.</summary>
+-    internal Size ViewSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size : UnmeasuredViewSize;
++    /// <summary>The view's size, its top level's before the view is laid out, or a tablet-sized assumption until either is measured.</summary>
++    internal Size ViewSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size
++        : TopLevel.GetTopLevel( this )?.ClientSize is { Width: > 0, Height: > 0 } client ? client : UnmeasuredViewSize;
++
++    /// <summary>
++    /// Whether the view takes touch input: Android and iOS from the start, the browser from the first touch. Issue #573:
++    /// touch screens get the touch layout of the shared workspace.
++    /// </summary>
++    internal bool TouchInput
++    {
++        get;
++        set
++        {
++            field = value;
++            UpdateFormFactor();
++        }
++    } = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS();
++
++    /// <summary>The layout the view's size and input currently call for.</summary>
++    internal WorkspaceFormFactor FormFactor { get; private set; }
+ 
+     /// <summary>The workspace window that currently fills the view.</summary>
+     public Window? Workspace { get; private set; }
+@@ -58,6 +80,7 @@ public sealed class SingleViewHost : Panel
+         };
+         _layers[ window ] = layer;
+         Children.Add( layer );
++        window.Classes.Set( StudioClasses.Touch, FormFactor != WorkspaceFormFactor.Desktop );
+     }
+ 
+     internal void Add( Window window )
+@@ -66,6 +89,7 @@ public sealed class SingleViewHost : Panel
+         if ( window.Owner is null )
+         {
+             ShowWorkspace( window, layer );
++            ( window as StudioWindow )?.ApplyFormFactor( FormFactor );
+         }
+         else
+         {
+@@ -99,6 +123,37 @@ public sealed class SingleViewHost : Panel
+         }
+     }
+ 
++    /// <summary>
++    /// Chooses the form factor for the view's current size and input and, when it changes, gives the view that form
++    /// factor's layout metrics and lays the workspace out for it. Dialogs share the view's metrics.
++    /// </summary>
++    internal void UpdateFormFactor()
++    {
++        var formFactor = WorkspaceFormFactors.Classify( ViewSize, TouchInput );
++        if ( formFactor == FormFactor )
++            return;
++        FormFactor = formFactor;
++        WorkspaceFormFactors.Apply( Resources, formFactor );
++        foreach ( var window in _layers.Keys )
++        {
++            window.Classes.Set( StudioClasses.Touch, formFactor != WorkspaceFormFactor.Desktop );
++        }
++
++        if ( Workspace is StudioWindow studio )
++        {
++            studio.ApplyFormFactor( formFactor );
++            Fit( studio, _layers[ studio ] );
++        }
++    }
++
++    private void NoticeTouch( object? sender, PointerPressedEventArgs e )
++    {
++        if ( e.Pointer.Type == PointerType.Touch && !TouchInput )
++        {
++            TouchInput = true;
++        }
++    }
++
+     private void ShowWorkspace( Window window, Panel layer )
+     {
+         if ( Workspace is { } previous && _layers.TryGetValue( previous, out var replaced ) )
+diff --git a/tests/BookProof.App.Tests/GuiCaptureReport.cs b/tests/BookProof.App.Tests/GuiCaptureReport.cs
+index fbc996ce..8f901902 100644
+--- a/tests/BookProof.App.Tests/GuiCaptureReport.cs
++++ b/tests/BookProof.App.Tests/GuiCaptureReport.cs
+@@ -81,6 +81,13 @@ internal sealed class GuiCaptureReport
+ 
+     private static int Count( JsonArray controls, string flag ) => controls.Count( control => control![ flag ]?.GetValue<bool>() == true );
+ 
++    /// <summary>The clipped or unnamed controls of a surface, each named with its type, identity, bounds and clipping ancestor.</summary>
++    internal static string[] Faults( TopLevel surface ) => Describe( surface )
++        .Where( control => control![ "clipped" ]!.GetValue<bool>() || control[ "unnamed" ]!.GetValue<bool>() )
++        .Select( control => control![ "type" ] + " " + ( control[ "name" ] ?? control[ "automationName" ] ?? control[ "text" ] ) + " " + control[ "bounds" ]!.ToJsonString()
++            + ( control[ "clipped" ]!.GetValue<bool>() ? " clipped by " + control[ "clippedBy" ] : " unnamed" ) )
++        .ToArray();
++
+     /// <summary>The named and interactive controls of a surface with their bounds, states and layout findings.</summary>
+     internal static JsonArray Describe( TopLevel surface )
+     {
+@@ -92,9 +99,8 @@ internal sealed class GuiCaptureReport
+ 
+         foreach ( var control in reported )
+         {
+-            if ( control.TranslatePoint( default, surface ) is not { } origin )
++            if ( ScreenBounds( control, surface ) is not { } bounds )
+                 continue;
+-            var bounds = new Rect( origin, control.Bounds.Size );
+             var visible = VisibleBounds( control, surface, bounds, out var clippedBy, out var scrollable );
+             var clipped = bounds.Width - visible.Width > ClipTolerance || bounds.Height - visible.Height > ClipTolerance;
+             var node = new JsonObject
+@@ -184,9 +190,9 @@ internal sealed class GuiCaptureReport
+         scrollable = false;
+         foreach ( var ancestor in control.GetVisualAncestors().OfType<Control>().Where( ancestor => ancestor.ClipToBounds ) )
+         {
+-            if ( ancestor.TranslatePoint( default, surface ) is not { } origin )
++            if ( ScreenBounds( ancestor, surface ) is not { } clipBounds )
+                 continue;
+-            var clip = visible.Intersect( new Rect( origin, ancestor.Bounds.Size ) );
++            var clip = visible.Intersect( clipBounds );
+             if ( clip == visible )
+                 continue;
+             visible = clip;
+@@ -202,6 +208,11 @@ internal sealed class GuiCaptureReport
+         return inside;
+     }
+ 
++    // Issue #573: a single view lays a phone's workspace out at its minimum size and scales it down, so a control's place on
++    // the surface includes the transforms of its ancestors; without one this is its translated layout rectangle.
++    private static Rect? ScreenBounds( Visual control, TopLevel surface ) =>
++        control.TransformToVisual( surface ) is { } transform ? new Rect( control.Bounds.Size ).TransformToAABB( transform ) : null;
++
+     private static JsonArray Numbers( Rect bounds ) =>
+         [ Math.Round( bounds.X, 1 ),
+             Math.Round( bounds.Y, 1 ),
+diff --git a/tests/BookProof.App.Tests/GuiSuite.LayoutReport.cs b/tests/BookProof.App.Tests/GuiSuite.LayoutReport.cs
+index f5a2ca32..159a7675 100644
+--- a/tests/BookProof.App.Tests/GuiSuite.LayoutReport.cs
++++ b/tests/BookProof.App.Tests/GuiSuite.LayoutReport.cs
+@@ -158,10 +158,7 @@ internal sealed partial class GuiSuite
+             {
+                 Dispatcher.UIThread.RunJobs();
+                 surface.UpdateLayout();
+-                var findings = GuiCaptureReport.Describe( surface )
+-                    .Where( control => control![ "clipped" ]!.GetValue<bool>() || control[ "unnamed" ]!.GetValue<bool>() )
+-                    .Select( control => control![ "type" ] + " " + ( control[ "name" ] ?? control[ "automationName" ] ?? control[ "text" ] ) + " " + control[ "bounds" ]!.ToJsonString() )
+-                    .ToArray();
++                var findings = GuiCaptureReport.Faults( surface );
+                 Check( findings.Length == 0, name + " has clipped or unnamed controls: " + string.Join( "; ", findings ) );
+             }
+         } );
+diff --git a/tests/BookProof.SingleView.Tests/SingleViewSuite.Touch.cs b/tests/BookProof.SingleView.Tests/SingleViewSuite.Touch.cs
+new file mode 100644
+index 00000000..a939329c
+--- /dev/null
++++ b/tests/BookProof.SingleView.Tests/SingleViewSuite.Touch.cs
+@@ -0,0 +1,232 @@
++using Avalonia.Controls.Presenters;
++using Avalonia.Controls.Primitives;
++using Avalonia.Input;
++using Avalonia.Input.GestureRecognizers;
++using Avalonia.Input.TextInput;
++using Avalonia.Threading;
++using Vipl.BookProof.App;
++using Vipl.BookProof.App.Shell;
++using Vipl.BookProof.App.Shell.Ribbon;
++using Vipl.BookProof.App.Tests;
++using Vipl.BookProof.App.Themes;
++using Vipl.BookProof.App.Workspace;
++using Vipl.BookProof.Core;
++
++namespace Vipl.BookProof.SingleView.Tests;
++
++internal sealed partial class SingleViewSuite
++{
++    /// <summary>Borders and the selection line let a tab or button lose a pixel of its target at the edge of the view.</summary>
++    private const double TargetTolerance = 1;
++
++    /// <summary>
++    /// Issue #573, criteria 1, 2 and 4: tablets and phones lay the shared workspace out with touch-sized targets from the
++    /// shared layout resources, the layout report of each size has no clipped or unnamed controls, a phone in portrait
++    /// shows it at 100 % and the desktop browser keeps the desktop metrics.
++    /// </summary>
++    private static void CheckTouchLayout( Avalonia.Controls.Window view, SingleViewHost host, StudioWindow studio, int width, int height, bool touch )
++    {
++        var expected = WorkspaceFormFactors.Classify( new( width, height ), touch );
++        Check( host.FormFactor == expected, "The view chose the " + host.FormFactor + " layout instead of " + expected );
++        Check( studio.Classes.Contains( StudioClasses.Touch ) == ( expected != WorkspaceFormFactor.Desktop ), "The workspace's touch class does not follow its form factor" );
++        var faults = GuiCaptureReport.Faults( view );
++        Check( faults.Length == 0, "The layout report of a " + width + "x" + height + " view lists " + string.Join( "; ", faults ) );
++        var smallCommand = StudioLayout.Number( "Ribbon.SmallCommandSize", studio );
++        if ( expected == WorkspaceFormFactor.Desktop )
++        {
++            Check( smallCommand == StudioLayout.Number( "Ribbon.SmallCommandSize" ), "The desktop browser lost the desktop ribbon metrics" );
++            return;
++        }
++
++        var target = StudioLayout.Number( "Target.Minimum", studio );
++        Check( smallCommand >= target && target > StudioLayout.Number( "Target.Minimum" ), "The touch layout did not replace the shared target metrics" );
++        var scaled = studio.MinHeight > height;
++        Check( scaled == ( width > height && expected == WorkspaceFormFactor.Phone ), "Only a phone in landscape may scale the workspace down" );
++        if ( scaled )
++            return;
++        Check( Math.Abs( studio.Bounds.Width - width ) < 1, "The touch workspace is laid out at " + studio.Bounds.Width + " DIP instead of the view's " + width );
++        var small = TouchTargets( studio )
++            .Where( control => control.Bounds.Width < target - TargetTolerance || control.Bounds.Height < target - TargetTolerance )
++            .Select( control => control.GetType().Name + " " + ( Avalonia.Automation.AutomationProperties.GetName( control ) is { Length: > 0 } named ? named : control.Name ) + " " + control.Bounds.Size )
++            .ToArray();
++        Check( small.Length == 0, "Touch targets below " + target + " DIP: " + string.Join( "; ", small ) );
++    }
++
++    /// <summary>
++    /// The workspace's own commands, inputs and tabs that are on screen. A style gallery's paging arrows stay small on
++    /// purpose: its expand button and swiping the gallery reach the same styles (StudioLayout.axaml, #573).
++    /// </summary>
++    private static IEnumerable<Control> TouchTargets( StudioWindow studio ) => studio.GetVisualDescendants()
++        .OfType<Control>()
++        .Where( control => control is Button or ComboBox or TabItem or TextBox or SplitButton && control.TemplatedParent is not ComboBox )
++        .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } && !control.Classes.Contains( StudioClasses.GalleryPage ) )
++        .Where( control => control.TemplatedParent is not ( SplitButton or NumericUpDown ) && control.FindAncestorOfType<ScrollBar>() is null && control.FindAncestorOfType<Slider>() is null )
++        .Where( control => control.FindAncestorOfType<ScrollViewer>() is not { } scroll || scroll.Bounds.Intersects( new Rect( control.TranslatePoint( default, scroll ) ?? default, control.Bounds.Size ) ) );
++
++    private void RunTouchChecks()
++    {
++        // Issue #573, criterion 2: the phone's ribbon moves the groups that do not fit into More groups, each of which still
++        // opens its own commands, instead of running past the edge of the view.
++        TouchTest( "A phone ribbon moves the groups that do not fit into More groups",
++            390,
++            844,
++            true,
++            ( view, _, studio ) =>
++        {
++            var strip = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
++            var groups = strip.Children.OfType<RibbonGroup>().ToArray();
++            Check( strip.OverflowGroups.Count > 0 && strip.OverflowButton is { IsEffectivelyVisible: true }, "The phone ribbon shows no More groups" );
++            Check( groups.All( group => group.IsVisible != strip.OverflowGroups.Contains( group ) ), "A group is both on the strip and in More groups" );
++            var overflow = strip.OverflowButton!;
++            var right = overflow.TranslatePoint( new( overflow.Bounds.Width, 0 ), view )?.X ?? double.PositiveInfinity;
++            Check( right <= 390 + TargetTolerance, "More groups ends at " + right + " DIP, past the view" );
++            var menu = ( MenuFlyout ) overflow.Flyout!;
++            menu.ShowAt( overflow );
++            Settle( view );
++            var items = menu.Items.OfType<MenuItem>().ToArray();
++            Check( items.Select( item => item.Header as string ).SequenceEqual( strip.OverflowGroups.Select( group => group.Label ) ), "More groups does not list the groups it holds" );
++            menu.Hide();
++            var held = strip.OverflowGroups[ 0 ];
++            held.OpenAt( overflow );
++            Settle( view );
++            Check( held.CommandsOpen, "A group held by More groups did not open its commands" );
++        } );
++
++        // Issue #573, criterion 2: a phone shows one tool panel at a time; the panel chosen last keeps the place and the
++        // bottom tools fold away without forgetting that they are open or how tall they are.
++        TouchTest( "A phone shows one tool panel at a time",
++            390,
++            844,
++            true,
++            ( view, _, studio ) =>
++        {
++            Check( ShownPanels( studio ) <= 1, "The phone opened with " + ShownPanels( studio ) + " tool panels" );
++            foreach ( var pane in new[]
++            {
++                WorkspaceDockingState.BookPane, WorkspaceDockingState.InspectorPane, WorkspaceDockingState.ValidationPane
++            } )
++            {
++                Wait( () => studio.ExecuteAsync( "focus-" + pane ) );
++                Settle( view );
++                Check( ShownPanels( studio ) == 1, "Focusing " + pane + " left " + ShownPanels( studio ) + " tool panels on the phone" );
++                Check( studio.ToolDock!.RegionFor( pane ) switch
++                {
++                    DockRegion.Left => studio.LeftHost.IsVisible,
++                    DockRegion.Right => studio.InspectorHost.IsVisible,
++                    _ => studio.BottomHost.Bounds.Height > 0
++                },
++                    "The focused " + pane + " panel is not the one shown" );
++            }
++            Check( studio.BottomHost.IsVisible && studio.State.ToolLayout?.BottomVisible != false, "Folding the bottom tools closed them" );
++        } );
++
++        // Issue #573, criterion 2: no text of the phone's status bar overlaps another, and every segment stays in the view.
++        TouchTest( "The phone status bar shows its segments without overlapping text",
++            390,
++            844,
++            true,
++            ( view, _, studio ) =>
++        {
++            var status = studio.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( StudioClasses.Status ) );
++            var texts = status.GetVisualDescendants()
++                .OfType<TextBlock>()
++                .Where( text => text is { IsEffectivelyVisible: true, Text.Length: > 0, Bounds: { Width: > 0, Height: > 0 } } )
++                .Select( text => ( text.Text, Bounds: new Rect( text.TranslatePoint( default, view )!.Value, text.Bounds.Size ) ) )
++                .ToArray();
++            var overlaps = texts.SelectMany( ( first, index ) => texts
++                .Skip( index + 1 )
++                .Where( second => first.Bounds.Intersect( second.Bounds ) is { Width: > TargetTolerance, Height: > TargetTolerance } )
++                .Select( second => first.Text + " / " + second.Text ) )
++                .ToArray();
++            Check( overlaps.Length == 0, "Status texts overlap: " + string.Join( "; ", overlaps ) );
++            Check( texts.All( text => text.Bounds.Right <= 390 + TargetTolerance ), "A status text runs past the phone's edge" );
++        } );
++
++        // Issue #573, criterion 1: a browser tablet starts with the desktop layout and changes to the touch layout at the
++        // first touch, through the same metrics and without rebuilding the workspace.
++        TouchTest( "The first touch gives a desktop-sized view the tablet layout",
++            1280,
++            800,
++            false,
++            ( view, host, studio ) =>
++        {
++            Check( host.FormFactor == WorkspaceFormFactor.Desktop && !studio.Classes.Contains( StudioClasses.Touch ), "A view without touch input left the desktop layout" );
++            var finger = new Pointer( Pointer.GetNextFreeId(), PointerType.Touch, true );
++            var point = new PointerPointProperties( RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed );
++            host.RaiseEvent( new PointerPressedEventArgs( host, finger, view, new( 10, 10 ), 0, point, KeyModifiers.None ) );
++            Wait( () => studio.FormFactorRefreshTask );
++            Settle( view );
++            Check( host.FormFactor == WorkspaceFormFactor.Tablet && studio.Classes.Contains( StudioClasses.Touch ), "A touch did not choose the tablet layout" );
++            Check( StudioLayout.Number( "Ribbon.SmallCommandSize", studio ) > StudioLayout.Number( "Ribbon.SmallCommandSize" ), "The tablet layout kept the desktop ribbon metrics" );
++            CheckTouchLayout( view, host, studio, 1280, 800, true );
++        } );
++
++        // Issue #573, criterion 3: pinching Design or Code zooms the active document through the status zoom, both
++        // surfaces scroll by touch, and the on-screen keyboard of Code neither capitalizes nor suggests words.
++        TouchTest( "Pinching Design and Code zooms the document; both scroll by touch",
++            800,
++            1280,
++            true,
++            ( view, _, studio ) =>
++        {
++            var design = studio.Views[ BookSide.Revision ].DesignScroll ?? throw new InvalidOperationException( "The demo did not open in Design" );
++            CheckPinch( view, studio, design );
++            CheckTouchScrolling( design );
++            Wait( () => studio.ExecuteAsync( "view-code" ) );
++            Settle( view );
++            var code = studio.Views[ BookSide.Revision ].Editors.Values.Single();
++            Check( TextInputOptions.GetShowSuggestions( code.TextArea ) == false && !TextInputOptions.GetAutoCapitalization( code.TextArea ),
++                "The Code editor asks the on-screen keyboard for suggestions or capitals" );
++            CheckPinch( view, studio, code );
++            CheckTouchScrolling( code );
++        } );
++    }
++
++    /// <summary>Runs a check on a workspace opened at the given view size and closes the view afterwards.</summary>
++    private void TouchTest( string name, int width, int height, bool touch, Action<Avalonia.Controls.Window, SingleViewHost, StudioWindow> body ) => Test( name,
++        () =>
++    {
++        var ( view, host, studio ) = Open( width, height, touch );
++        body( view, host, studio );
++        view.Close();
++    } );
++
++    private static int ShownPanels( StudioWindow studio ) =>
++        ( studio.LeftHost.IsVisible ? 1 : 0 ) + ( studio.InspectorHost.IsVisible ? 1 : 0 ) + ( studio.BottomHost is { IsVisible: true, Bounds.Height: > 0 } ? 1 : 0 );
++
++    private static void CheckPinch( Avalonia.Controls.Window view, StudioWindow studio, Control surface )
++    {
++        var before = studio.ZoomSlider.Value;
++        surface.RaiseEvent( new PinchEventArgs( 1.5, default ) );
++        WaitForActiveZoom( view, studio );
++        Check( Math.Abs( studio.ZoomSlider.Value - Math.Min( before * 1.5, studio.ZoomSlider.Maximum ) ) < 1,
++            "Pinching " + surface.GetType().Name + " zoomed to " + studio.ZoomSlider.Value + "% from " + before + "%" );
++        surface.RaiseEvent( new PinchEndedEventArgs() );
++        surface.RaiseEvent( new PinchEventArgs( 0.5, default ) );
++        WaitForActiveZoom( view, studio );
++        Check( studio.ZoomSlider.Value < before, "A second pinch did not start from the zoom the first one left" );
++        Wait( () => studio.ExecuteAsync( "zoom-reset" ) );
++        Settle( view );
++    }
++
++    /// <summary>Waits until the active document has taken the zoom of the status slider, which applies it in the background.</summary>
++    private static void WaitForActiveZoom( Avalonia.Controls.Window view, StudioWindow studio )
++    {
++        var deadline = DateTime.UtcNow.AddSeconds( 30 );
++        while ( Math.Abs( studio.State.ViewFor( studio.State.ActiveSide, studio.State.ActivePath! ).Zoom * DocumentViewState.PercentScale - studio.ZoomSlider.Value ) >= 1 )
++        {
++            Check( DateTime.UtcNow < deadline, "The active document did not take the zoom " + studio.ZoomSlider.Value + "%" );
++            Dispatcher.UIThread.RunJobs();
++            Thread.Sleep( 1 );
++        }
++        Settle( view );
++    }
++
++    private static void CheckTouchScrolling( Control surface )
++    {
++        var presenter = surface.GetVisualDescendants().OfType<ScrollContentPresenter>().FirstOrDefault()
++            ?? throw new InvalidOperationException( surface.GetType().Name + " has no scroll presenter" );
++        Check( presenter.GestureRecognizers.OfType<ScrollGestureRecognizer>().Any( recognizer => recognizer.CanVerticallyScroll ),
++            surface.GetType().Name + " does not scroll by touch" );
++    }
++}
+diff --git a/tests/BookProof.SingleView.Tests/SingleViewSuite.cs b/tests/BookProof.SingleView.Tests/SingleViewSuite.cs
+index 33051fd0..cdbd73c9 100644
+--- a/tests/BookProof.SingleView.Tests/SingleViewSuite.cs
++++ b/tests/BookProof.SingleView.Tests/SingleViewSuite.cs
+@@ -10,11 +10,16 @@ namespace Vipl.BookProof.SingleView.Tests;
+ 
+ // Issue #399: the single-view build that the browser, Android and iOS heads run fills each form factor with the
+ // workspace, opens the demo book and shows its dialogs inside the view; these checks keep that host working.
+-internal sealed class SingleViewSuite( string? output )
++internal sealed partial class SingleViewSuite( string? output )
+ {
+-    private static readonly ( string Name, int Width, int Height )[] FormFactors =
++    // Issue #573: tablets and phones are touch screens; the desktop browser has a mouse and keeps the desktop layout.
++    private static readonly ( string Name, int Width, int Height, bool Touch )[] FormFactors =
+     [
+-        ( "tablet-landscape", 1280, 800 ), ( "tablet-portrait", 800, 1280 ), ( "phone-portrait", 390, 844 ), ( "browser-desktop", 1440, 900 )
++        ( "tablet-landscape", 1280, 800, true ),
++        ( "tablet-portrait", 800, 1280, true ),
++        ( "phone-portrait", 390, 844, true ),
++        ( "phone-landscape", 844, 390, true ),
++        ( "browser-desktop", 1440, 900, false )
+     ];
+ 
+     private int _passed, _failed;
+@@ -22,12 +27,12 @@ internal sealed class SingleViewSuite( string? output )
+     internal int Run()
+     {
+         var report = output is null ? null : new GuiCaptureReport( output );
+-        foreach ( var ( name, width, height ) in FormFactors )
++        foreach ( var ( name, width, height, touch ) in FormFactors )
+         {
+             Test( "The workspace fills a " + name + " view and opens the demo book",
+                 () =>
+             {
+-                var ( view, host, studio ) = Open( width, height );
++                var ( view, host, studio ) = Open( width, height, touch );
+                 Check( ReferenceEquals( host.Workspace, studio ), "The workspace window is not the view's workspace" );
+                 var shown = studio.GetTransformedBounds()!.Value;
+                 var onScreen = shown.Bounds.TransformToAABB( shown.Transform );
+@@ -35,6 +40,7 @@ internal sealed class SingleViewSuite( string? output )
+                     "The workspace covers " + onScreen + " of a " + width + "x" + height + " view" );
+                 Check( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
+                 Check( studio.Session.Project.After is not null, "The demo book did not open" );
++                CheckTouchLayout( view, host, studio, width, height, touch );
+                 report?.Add( view, "single-view-" + name, "single-view", "light" );
+                 view.Close();
+             } );
+@@ -124,16 +130,18 @@ internal sealed class SingleViewSuite( string? output )
+             view.Close();
+         } );
+ 
++        RunTouchChecks();
+         report?.Save();
+         Console.WriteLine( _passed + " single-view checks passed; " + _failed + " failed." );
+         return _failed == 0 ? 0 : 1;
+     }
+ 
+-    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height )
++    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false )
+     {
+         // The same entry point the browser, Android and iOS heads use.
+         BookProofApp.StartupArguments = [ "--demo" ];
+         var host = BookProofApp.CreateSingleView();
++        host.TouchInput = touch;
+         var view = new Avalonia.Controls.Window
+         {
+             Width = width,
+-- 
+2.43.0
+
