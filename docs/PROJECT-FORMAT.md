@@ -19,8 +19,9 @@ PDF replacement also validates before its scoped prompt and preserves unrelated
 book drafts when replacing without Save. Tab Discard affects only that tab.
 
 The optional `references.json` entry holds the reference schemes and textual coordinates
-in its own format version 1 ([reference coordinates](design/reference-coordinates.md));
-it is written only when the project defines one, and a newer or invalid entry fails loading.
+in its own format version 2 ([reference coordinates](design/reference-coordinates.md)), which adds
+the provenance of captured coordinates (#607); a version 1 entry of #606 is read and migrated. It is
+written only when the project defines one, and a newer or invalid entry fails loading.
 
 Missing legacy views use defaults. Invalid/future workspace or docking settings
 recover readable books/review data with warnings and require a compatibility copy.

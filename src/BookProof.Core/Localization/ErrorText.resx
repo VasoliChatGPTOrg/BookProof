@@ -2607,4 +2607,13 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
   </data>
+  <data name="ReferenceSchemeNotFound" xml:space="preserve">
+    <value>The reference scheme is no longer defined. Reopen the source coordinates and try again.</value>
+  </data>
+  <data name="ReferenceLabelNotInScheme" xml:space="preserve">
+    <value>The label cannot be written in this reference scheme.</value>
+  </data>
+  <data name="ReferenceSchemeNotDefinable" xml:space="preserve">
+    <value>The scheme cannot be defined: its name must be plain text and its prefix must keep its labels readable.</value>
+  </data>
 </root>

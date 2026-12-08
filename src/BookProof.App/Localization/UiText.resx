@@ -11743,4 +11743,127 @@ Suggestion: {4}</value>
   <data name="PrintDiagnosticsNotExported" xml:space="preserve">
     <value>The print diagnostics were not saved: {0}</value>
   </data>
+  <data name="SourceCoordinatesTitle" xml:space="preserve">
+    <value>Source coordinates</value>
+  </data>
+  <data name="SourceCoordinatesHelp" xml:space="preserve">
+    <value>Capture reference markers from the scan's text layer, compare each with its scan page, then verify or correct it. Observed and inferred labels stay unconfirmed until you verify them; the scan itself is only read.</value>
+  </data>
+  <data name="SourceCoordinatesScheme" xml:space="preserve">
+    <value>Reference scheme</value>
+  </data>
+  <data name="SourceCoordinatesNoScheme" xml:space="preserve">
+    <value>Define a scheme for the scan first: a name and the prefix printed before its numbers (A, B), or no prefix for the edition's printed page numbers.</value>
+  </data>
+  <data name="SourceCoordinatesSchemeName" xml:space="preserve">
+    <value>Scheme name</value>
+  </data>
+  <data name="SourceCoordinatesSchemePrefix" xml:space="preserve">
+    <value>Marker prefix</value>
+  </data>
+  <data name="SourceCoordinatesDefine" xml:space="preserve">
+    <value>Define scheme</value>
+  </data>
+  <data name="SourceCoordinatesImport" xml:space="preserve">
+    <value>Import from scan</value>
+  </data>
+  <data name="SourceCoordinatesVerify" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+  <data name="SourceCoordinatesCorrect" xml:space="preserve">
+    <value>Correct label</value>
+  </data>
+  <data name="SourceCoordinatesAssign" xml:space="preserve">
+    <value>Add on this scan page</value>
+  </data>
+  <data name="SourceCoordinatesLabel" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="SourceCoordinatesShow" xml:space="preserve">
+    <value>Show in scan and text</value>
+  </data>
+  <data name="SourceCoordinatesList" xml:space="preserve">
+    <value>Coordinates</value>
+  </data>
+  <data name="SourceCoordinatesSelected" xml:space="preserve">
+    <value>Selected coordinate</value>
+  </data>
+  <data name="SourceCoordinatesSummary" xml:space="preserve">
+    <value>{0} coordinates: {1} observed, {2} inferred, {3} verified, {4} without provenance · {5} uncertain · {6} not placed</value>
+  </data>
+  <data name="SourceCoordinatesObserved" xml:space="preserve">
+    <value>observed</value>
+  </data>
+  <data name="SourceCoordinatesInferred" xml:space="preserve">
+    <value>inferred</value>
+  </data>
+  <data name="SourceCoordinatesVerifiedState" xml:space="preserve">
+    <value>verified</value>
+  </data>
+  <data name="SourceCoordinatesUnrecorded" xml:space="preserve">
+    <value>without provenance</value>
+  </data>
+  <data name="SourceCoordinatesPdfPage" xml:space="preserve">
+    <value>PDF page {0}</value>
+  </data>
+  <data name="SourceCoordinatesPrinted" xml:space="preserve">
+    <value>printed {0}</value>
+  </data>
+  <data name="SourceCoordinatesNoPrinted" xml:space="preserve">
+    <value>no printed page read</value>
+  </data>
+  <data name="SourceCoordinatesNoScanPage" xml:space="preserve">
+    <value>no scan page</value>
+  </data>
+  <data name="SourceCoordinatesOtherScan" xml:space="preserve">
+    <value>from another scan</value>
+  </data>
+  <data name="SourceCoordinatesReadAs" xml:space="preserve">
+    <value>read as “{0}”</value>
+  </data>
+  <data name="SourceCoordinatesAlso" xml:space="preserve">
+    <value>also read as {0}</value>
+  </data>
+  <data name="SourceCoordinatesDuplicate" xml:space="preserve">
+    <value>label repeated</value>
+  </data>
+  <data name="SourceCoordinatesPlaced" xml:space="preserve">
+    <value>{0}: “{1}”</value>
+  </data>
+  <data name="SourceCoordinatesUnplaced" xml:space="preserve">
+    <value>not placed in the text</value>
+  </data>
+  <data name="SourceCoordinatesLost" xml:space="preserve">
+    <value>place lost in the text</value>
+  </data>
+  <data name="SourceCoordinatesImported" xml:space="preserve">
+    <value>Imported from {0}: {1} added, {2} already captured, {3} agree with existing places, {4} conflict with them, {5} not placed.</value>
+  </data>
+  <data name="SourceCoordinatesUnsupported" xml:space="preserve">
+    <value>Labels of this scheme cannot be told apart from ordinary numbers in the scan; add them on their scan page.</value>
+  </data>
+  <data name="SourceCoordinatesNoText" xml:space="preserve">
+    <value>The scan has no text layer to read markers from; add labels on their scan page.</value>
+  </data>
+  <data name="SourceCoordinatesVerifiedStatus" xml:space="preserve">
+    <value>{0} is verified against the scan.</value>
+  </data>
+  <data name="SourceCoordinatesCorrected" xml:space="preserve">
+    <value>{0} is corrected and verified.</value>
+  </data>
+  <data name="SourceCoordinatesAssigned" xml:space="preserve">
+    <value>{0} is added on PDF page {1}.</value>
+  </data>
+  <data name="SourceCoordinatesDefined" xml:space="preserve">
+    <value>The scheme {0} is defined.</value>
+  </data>
+  <data name="SourceCoordinatesLabelUnreadable" xml:space="preserve">
+    <value>“{0}” is not a label of this scheme.</value>
+  </data>
+  <data name="SourceCoordinatesShown" xml:space="preserve">
+    <value>{0} is shown on PDF page {1}.</value>
+  </data>
+  <data name="SourceCoordinatesContextChanged" xml:space="preserve">
+    <value>The book, the scan or the reference systems changed; nothing was shown.</value>
+  </data>
 </root>

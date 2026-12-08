@@ -516,10 +516,7 @@ internal sealed partial class CoreSuite
             Check( ( await ReviewProject.LoadAsync( empty ) ).References.IsEmpty );
 
             session.ChangeReferences( project.References, library );
-            var first = Path.Combine( directory, "first" + ReviewProject.FileExtension );
-            await project.SaveAsync( first );
-            var saved = await ReviewProject.LoadAsync( first );
-            Check( saved.References == library, "The reopened reference systems differ from the saved ones" );
+            var ( first, saved ) = await SavedAndReopened( project, directory, "first", library );
             Check( saved.References.Works[ 1 ].Title == "Πολιτεία" && saved.References.Schemes.Single( scheme => scheme.Id == Bible.Id ).Levels[ 0 ].Values[ 2 ] == "1 Јн" );
             Check( saved.References.Resolve( saved.After! ).Select( state => state.Status ).SequenceEqual( library.Resolve( revision ).Select( state => state.Status ) ) );
 
@@ -528,7 +525,8 @@ internal sealed partial class CoreSuite
             var bytes = await EntryBytes( first );
             var again = await EntryBytes( second );
             Check( bytes.AsSpan().SequenceEqual( again ), "Saving the reopened reference systems wrote different bytes" );
-            Check( Encoding.UTF8.GetString( bytes ).Contains( "\"schemaVersion\": 1", StringComparison.Ordinal ), "The entry does not state its format version" );
+            // #607 raised the format to version 2; the entry still states the version it was written in.
+            Check( Encoding.UTF8.GetString( bytes ).Contains( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", StringComparison.Ordinal ), "The entry does not state its format version" );
             Check( saved.Before!.OriginalContent.SequenceEqual( original.OriginalContent ) && saved.PdfContent.SequenceEqual( project.PdfContent ) );
             Check( revision.Resources.All( entry => entry.Value.SequenceEqual( saved.After!.Resources[ entry.Key ] ) ), "Recording coordinates changed the revision" );
 
@@ -566,34 +564,17 @@ internal sealed partial class CoreSuite
         await project.SaveAsync( path );
         try
         {
-            var saved = await ReadEntry();
+            var saved = await ReadReferenceEntry( path );
             ( string Json, string Expected )[] damaged =
             [
-                ( saved.Replace( "\"schemaVersion\": 1", "\"schemaVersion\": 2", StringComparison.Ordinal ), ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, 2, 1 ) ),
+                ( saved.Replace( Version( ReferenceSystemLibrary.CurrentVersion ), Version( ReferenceSystemLibrary.CurrentVersion + 1 ), StringComparison.Ordinal ),
+                    ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, ReferenceSystemLibrary.CurrentVersion + 1, ReferenceSystemLibrary.CurrentVersion ) ),
                 ( saved.Replace( "\"works\":", "\"future\": 1, \"works\":", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) ),
                 ( saved.Replace( "\"works\":", "\"schemaVersion\": 1, \"works\":", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) ),
                 ( saved.Replace( "\"revision\": 1", "\"revision\": 0", StringComparison.Ordinal ), ErrorText.InvalidReferenceSystems ),
                 ( "[]", ErrorText.InvalidReferenceSystems )
             ];
-            foreach ( var ( json, expected ) in damaged )
-            {
-                Check( json != saved, "The damaged fixture equals the saved entry" );
-                await using ( var archive = await ZipFile.OpenAsync( path, ZipArchiveMode.Update ) )
-                {
-                    archive.GetEntry( "references.json" )!.Delete();
-                    await using var stream = await archive.CreateEntry( "references.json" ).OpenAsync();
-                    await stream.WriteAsync( Encoding.UTF8.GetBytes( json ) );
-                }
-                try
-                {
-                    await ReviewProject.LoadAsync( path );
-                    Check( false, "A damaged reference system entry was loaded" );
-                }
-                catch ( InvalidDataException error )
-                {
-                    Check( error.Message.StartsWith( expected.Split( '{', '$' )[ 0 ], StringComparison.Ordinal ), $"Expected '{expected}', got '{error.Message}'" );
-                }
-            }
+            await RefusedReferenceEntries( path, saved, damaged );
         }
         finally
         {
@@ -601,30 +582,20 @@ internal sealed partial class CoreSuite
         }
         return;
 
-        async Task<string> ReadEntry()
-        {
-            await using var archive = await ZipFile.OpenReadAsync( path );
-            using var reader = new StreamReader( await archive.GetEntry( "references.json" )!.OpenAsync() );
-            return await reader.ReadToEndAsync();
-        }
+        // #607 raised the format to version 2; a version newer than the current one is still refused.
+        static string Version( int version ) => $"\"schemaVersion\": {version}";
     }
 
     // Issue #606: "Undo" with the #383 transaction contract: a metadata edit is one history step that keeps pending drafts, an identical
     // edit records nothing, and a stale snapshot, a drafted document or an anchor that does not match committed XHTML is refused.
     private static async Task ReferenceSystemEditing()
     {
-        var session = new EditingSession( new()
-        {
-            After = await ReferenceBook()
-        } );
+        var ( session, bible, draft ) = await DraftedReferenceSession( default );
         var library = ReferenceSystems();
         var definitions = library with
         {
             Coordinates = []
         };
-        var bible = session.Open( BookSide.Revision, BibleChapter );
-        var draft = bible.Draft.Replace( "📖", "📖 ✎", StringComparison.Ordinal );
-        session.UpdateDraft( bible, draft );
         var empty = session.Project.References;
         session.ChangeReferences( empty, definitions );
         Check( session is { Dirty: true, HistoryCount: 1 } && bible is { Draft: var kept, Modified: true } && kept == draft, "Defining schemes lost the draft" );
@@ -663,20 +634,6 @@ internal sealed partial class CoreSuite
         await session.RedoAsync();
         await session.RedoAsync();
         Check( session.Project.References == kant && bible.Draft == draft, "Redo did not restore the coordinates" );
-        return;
-
-        static void Refused( Action edit, string message )
-        {
-            try
-            {
-                edit();
-                Check( false, "The reference system edit was accepted" );
-            }
-            catch ( BookOperationRefusedException error )
-            {
-                Check( error.Message == message, $"Expected '{message}', got '{error.Message}'" );
-            }
-        }
     }
 
     // Issue #606: "split/merge/rename/Undo" through the shared #383 relocation. Protects that start and end anchors follow a split and a
@@ -748,5 +705,76 @@ internal sealed partial class CoreSuite
             Check( states.Single( state => state.Coordinate.Scheme == Bekker.Id ).Start?.Path == aristotle, $"Expected Bekker 1094a1 in {aristotle}" );
             Check( states.Single( state => state.Coordinate.Scheme == Bible.Id ).Start?.Path == verse );
         }
+    }
+
+    // Shared by the #606 and #607 reference system tests (moved here from their local functions without changing what they check).
+    private static async Task<( EditingSession Session, SourceBuffer Bible, string Draft )> DraftedReferenceSession( ImmutableArray<byte> pdf )
+    {
+        var session = new EditingSession( new()
+        {
+            After = await ReferenceBook(),
+            PdfContent = pdf
+        } );
+        var bible = session.Open( BookSide.Revision, BibleChapter );
+        var draft = bible.Draft.Replace( "📖", "📖 ✎", StringComparison.Ordinal );
+        session.UpdateDraft( bible, draft );
+        return ( session, bible, draft );
+    }
+
+    private static void Refused( Action edit, string message )
+    {
+        try
+        {
+            edit();
+            Check( false, "The reference system edit was accepted" );
+        }
+        catch ( BookOperationRefusedException error )
+        {
+            Check( error.Message == message, $"Expected '{message}', got '{error.Message}'" );
+        }
+    }
+
+    /// <summary>Saves the project as <paramref name="name"/> in the directory and reopens it, which must give back the library.</summary>
+    private static async Task<( string Path, ReviewProject Saved )> SavedAndReopened( ReviewProject project, string directory, string name, ReferenceSystemLibrary library )
+    {
+        var path = Path.Combine( directory, name + ReviewProject.FileExtension );
+        await project.SaveAsync( path );
+        var saved = await ReviewProject.LoadAsync( path );
+        Check( saved.References == library, "The reopened reference systems differ from the saved ones" );
+        return ( path, saved );
+    }
+
+    /// <summary>Writes each damaged entry over the saved one and checks that loading fails with the expected localized message.</summary>
+    private static async Task RefusedReferenceEntries( string path, string saved, IEnumerable<( string Json, string Expected )> damaged )
+    {
+        foreach ( var ( json, expected ) in damaged )
+        {
+            Check( json != saved, "The damaged fixture equals the saved entry" );
+            await WriteReferenceEntry( path, json );
+            try
+            {
+                await ReviewProject.LoadAsync( path );
+                Check( false, "A damaged reference system entry was loaded" );
+            }
+            catch ( InvalidDataException error )
+            {
+                Check( error.Message.StartsWith( expected.Split( '{', '$' )[ 0 ], StringComparison.Ordinal ), $"Expected '{expected}', got '{error.Message}'" );
+            }
+        }
+    }
+
+    private static async Task<string> ReadReferenceEntry( string path )
+    {
+        await using var archive = await ZipFile.OpenReadAsync( path );
+        using var reader = new StreamReader( await archive.GetEntry( "references.json" )!.OpenAsync() );
+        return await reader.ReadToEndAsync();
+    }
+
+    private static async Task WriteReferenceEntry( string path, string json )
+    {
+        await using var archive = await ZipFile.OpenAsync( path, ZipArchiveMode.Update );
+        archive.GetEntry( "references.json" )!.Delete();
+        await using var stream = await archive.CreateEntry( "references.json" ).OpenAsync();
+        await stream.WriteAsync( Encoding.UTF8.GetBytes( json ) );
     }
 }

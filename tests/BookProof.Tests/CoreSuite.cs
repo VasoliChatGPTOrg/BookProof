@@ -39,6 +39,7 @@ internal sealed partial class CoreSuite
         await Persistence();
         await CitationChecks();
         await ReferenceCoordinateChecks();
+        await ReferenceCaptureChecks();
         await CitationLinkChecks();
         await ReferenceUsageChecks();
         await CitationInsertionChecks();

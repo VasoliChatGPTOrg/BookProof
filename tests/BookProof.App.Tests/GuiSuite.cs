@@ -245,6 +245,7 @@ internal sealed partial class GuiSuite : IDisposable
         BookmarkPanelChecks();
         CitationLinkChecks();
         ReferenceUsageChecks();
+        SourceCoordinatesChecks();
         CitationInsertionChecks();
         CitationStyleChecks();
         BibliographyChecks();

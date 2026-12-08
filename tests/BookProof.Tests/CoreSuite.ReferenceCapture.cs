@@ -1,0 +1,360 @@
+using System.Security.Cryptography;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
+
+/// <summary>
+/// Issue #607 (parent #605, on the #606 model): capture and verification of source coordinates against a scanned edition. The scan is
+/// a text layer as PDFium reads it (one string per physical page) with Kant A/B margin markers, OCR misreads, a running head, printed
+/// page numbers that skip a plate and a page whose header and footer disagree; the revision is the #606 reference book.
+/// </summary>
+internal sealed partial class CoreSuite
+{
+    private static readonly byte[] CaptureScanBytes = [ 37, 80, 68, 70, 1 ];
+    private static readonly byte[] ReplacementScanBytes = [ 37, 80, 68, 70, 2 ];
+
+    private static string ScanIdentity( byte[] bytes ) => Convert.ToHexString( SHA256.HashData( bytes ) );
+
+    /// <summary>
+    /// A Meiner scan: page 1 prints 12 and carries A19 and B33 together, page 2 the misread A 34l, page 3 B274, page 4 the ambiguous
+    /// B 27S between B274 and B277 on page 5, whose context is not in the revision. Ordinary words after A and B are not markers.
+    /// </summary>
+    private static readonly PdfTextLayer KantScan = new(
+        [
+            $"12\nA 19 B 33 {KantBoth} ist die Wissenschaft.\nA lot of words, B is a letter.",
+            $"13\nA 34l {KantFirstOnly} der ersten Auflage.",
+            $"14\nB 274 {KantSecondOnly}, nur in der zweiten.",
+            "15\nB 27S Eine Seite, die die Revision nicht enthält.",
+            "16\nB 277 Noch eine Seite ohne Gegenstück."
+    ] );
+
+    private static ReferenceSystemLibrary CaptureDefinitions() => ReferenceSystems() with
+    {
+        Coordinates = []
+    };
+
+    private async Task ReferenceCaptureChecks()
+    {
+        await Test( "Scan markers are read with their exact evidence, OCR misreads and ambiguous readings, and ordinary words are not markers", ScanMarkerReading );
+        await Test( "Printed page labels keep the physical page apart, infer only consecutive gaps, keep nonconsecutive gaps and conflicting labels", PrintedPageCapture );
+        await Test( "Imported markers are placed by unique context with provenance; repeats, agreements, conflicts and a replaced scan change nothing", ReferenceMarkerImport );
+        await Test( "Import, verification, correction and manual assignment are single Undo steps that keep the scan bytes and drafts", ReferenceCaptureEditing );
+        await Test( "Provenance survives save and reopen, version 1 entries migrate, and invalid provenance is refused", ReferenceProvenancePersistence );
+    }
+
+    // Issue #607: "Import ... source markers", "Test OCR misread markers ... parallel A/B pagination", "distinguish observed ... and preserve
+    // missing/ambiguous values". Protects that a marker keeps the exact text read, that a misread digit is read as its digit, that a reading
+    // with several digits stays uncertain and is ranked by the certain markers around it, and that prose after A or B is not a marker.
+    private static Task ScanMarkerReading()
+    {
+        var a = ScanMarkerReader.Read( KantScan, KantA );
+        var b = ScanMarkerReader.Read( KantScan, KantB );
+        Check( a.Mode == ScanMarkerMode.Inline && b.Mode == ScanMarkerMode.Inline );
+        Check( a.Markers.Select( marker => ( marker.PdfPage, marker.Evidence, KantA.Format( marker.Label ) ) ).SequenceEqual( [ ( 1, "A 19", "A19" ), ( 2, "A 34l", "A341" ) ] ),
+            "The A markers were not read with their evidence: " + string.Join( ", ", a.Markers.Select( marker => marker.Evidence ) ) );
+        Check( b.Markers.Select( marker => ( marker.PdfPage, KantB.Format( marker.Label ) ) ).SequenceEqual( [ ( 1, "B33" ), ( 3, "B274" ), ( 4, "B275" ), ( 5, "B277" ) ] ),
+            "The B markers were not read, or the ambiguous one was not ranked between its neighbours" );
+
+        var first = a.Markers[ 0 ];
+        Check( first is { Certainty: ReferenceCertainty.Observed, PrintedPage: "12", Offset: 3 } && first.Alternatives.IsEmpty && first.Context.StartsWith( "Die transzendentale Ästhetik", StringComparison.Ordinal ),
+            "A marker lost its printed page, offset or context, or the B marker beside it was taken for context: " + first.Context );
+        Check( new ReferenceProvenance( ReferenceCertainty.Observed )
+        {
+            Evidence = a.Markers[ 1 ].Evidence
+        }.Misread( KantA, a.Markers[ 1 ].Label ) && !new ReferenceProvenance( ReferenceCertainty.Observed )
+        {
+            Evidence = first.Evidence
+        }.Misread( KantA, first.Label ),
+            "A misread marker is not told apart from a marker read as written" );
+        var uncertain = b.Markers[ 2 ];
+        Check( uncertain.Evidence == "B 27S" && uncertain.Alternatives.SequenceEqual( [ Label( "278" ) ] ), "The other reading of an ambiguous marker was not kept" );
+
+        // Without certain neighbours the readings keep the order of the OCR confusion and stay alternatives.
+        var alone = ScanMarkerReader.Read( new( [ "B 2S Text ohne Nachbarn." ] ), KantB ).Markers.Single();
+        Check( alone.Label == Label( "25" ) && alone.Alternatives.SequenceEqual( [ Label( "28" ) ] ), "A lone ambiguous marker was decided" );
+        Check( ScanMarkerReader.Read( KantScan, Stephanus ) is { Mode: ScanMarkerMode.Unsupported, Markers.IsEmpty: true }, "Unprefixed multi-level labels were guessed from numbers" );
+        return Task.CompletedTask;
+    }
+
+    // Issue #607: "PDF page vs printed label", "nonconsecutive pages", "conflicting labels", "distinguish observed from inferred". Protects that
+    // the printed number is read from the first or last line or a running head and kept apart from the physical page, that a page without
+    // a number is inferred only when the numbers around it advance exactly with the pages, that a plate gap stays without a label, and that
+    // a header and footer that disagree keep both readings.
+    private static Task PrintedPageCapture()
+    {
+        PdfTextLayer scan = new(
+            [
+                "ii\nVorrede der Herausgeber.",
+                "Einleitung in die Kritik.\n1",
+                "2 Einleitung\nDie reine Vernunft fragt.",
+                "Eine Seite ohne gedruckte Zahl.",
+                "4\nDie Ästhetik beginnt.",
+                "",
+                "Nach der Tafel.\n7",
+                "8\nDie Logik.\n9",
+                "l0\nDie Analytik.",
+                "Fußnoten folgen.\n1 Eine Anmerkung, keine Seitenzahl."
+        ] );
+        var reading = ScanMarkerReader.Read( scan, MeinerPages );
+        Check( reading.Mode == ScanMarkerMode.PrintedPage );
+        Check( reading.Markers.Select( marker => ( marker.PdfPage, marker.Label.Values[ 0 ], marker.Certainty ) ).SequenceEqual(
+            [
+                ( 1, "ii", ReferenceCertainty.Observed ),
+                ( 2, "1", ReferenceCertainty.Observed ),
+                ( 3, "2", ReferenceCertainty.Observed ),
+                ( 4, "3", ReferenceCertainty.Inferred ),
+                ( 5, "4", ReferenceCertainty.Observed ),
+                ( 7, "7", ReferenceCertainty.Observed ),
+                ( 8, "8", ReferenceCertainty.Observed ),
+                ( 9, "10", ReferenceCertainty.Observed )
+            ] ),
+            "The printed pages are not the observed, inferred and missing ones: " + string.Join( ", ", reading.Markers.Select( marker => $"{marker.PdfPage}:{marker.Label.Values[ 0 ]}:{marker.Certainty}" ) ) );
+        var inferred = reading.Markers[ 3 ];
+        Check( inferred is { Evidence: null, PrintedPage: null } && inferred.Context == "Eine Seite ohne gedruckte Zahl", "An inferred label claims evidence that was not read" );
+        var conflicting = reading.Markers[ 6 ];
+        Check( conflicting.Evidence == "8 | 9" && conflicting.PrintedPage == "8 | 9" && conflicting.Alternatives.SequenceEqual( [ Label( "9" ) ] ),
+            "A header and footer that print different numbers did not keep both" );
+        Check( reading.Markers[ 7 ] is { Evidence: "l0", PrintedPage: "l0" } && reading.Markers[ 2 ].Context == "Die reine Vernunft fragt", "A misread page number or a running head was not read" );
+        return Task.CompletedTask;
+    }
+
+    // Issue #607: "Import ... source markers, retain provenance (edition/source, PDF page vs printed label, exact anchor and evidence)",
+    // "parallel A/B pagination", "conflicting labels", "source replacement". Protects that a marker is placed only where its context occurs
+    // once in a named element, that A and B of one passage share its anchor, that each coordinate states its scan, page, printed page,
+    // evidence and edition, that importing again or from a replacement scan adds nothing for a known place, that a different label at an
+    // occupied place is reported instead of overwriting it, and that unplaced labels stay unplaced.
+    private static async Task ReferenceMarkerImport()
+    {
+        var revision = await ReferenceBook();
+        var scan = ScanIdentity( CaptureScanBytes );
+        var markers = ScanMarkerReader.Read( KantScan, KantA ).Markers.AddRange( ScanMarkerReader.Read( KantScan, KantB ).Markers );
+        var imported = ReferenceCapture.Import( CaptureDefinitions(), revision, markers, scan, "kant-kdrv-meiner" );
+        imported.Library.Validate();
+        Check( imported.Markers.Select( result => ( result.Outcome, result.Placement ) ).SequenceEqual(
+            [
+                ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
+                ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
+                ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
+                ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
+                ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.NotFound ),
+                ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.NotFound )
+            ] ),
+            "The markers were not added and placed as their contexts allow: " + string.Join( ", ", imported.Markers.Select( result => $"{result.Outcome}/{result.Placement}" ) ) );
+
+        var coordinates = imported.Library.Coordinates;
+        var ( a19, a341, b33 ) = ( coordinates[ 0 ], coordinates[ 1 ], coordinates[ 2 ] );
+        Check( a19.Anchor == new CitationAnchor( KantChapter, "k1", KantBoth + " ist die Wissenschaft", 0 ) && b33.Anchor == a19.Anchor && b33.Scheme == KantB.Id,
+            "Parallel A and B markers of one passage do not share its anchor: " + a19.Anchor );
+        Check( a19.Provenance == new ReferenceProvenance( ReferenceCertainty.Observed )
+        {
+            Source = "kant-kdrv-meiner",
+            Scan = scan,
+            PdfPage = 1,
+            PrintedPage = "12",
+            Evidence = "A 19"
+        } && a341 is { Label.Values: [ "341" ], Provenance: { Evidence: "A 34l", PdfPage: 2, PrintedPage: "13" }, Anchor.ElementId: "k2" },
+            "A coordinate does not state its edition, scan, physical and printed page and evidence" );
+        var states = imported.Library.Resolve( revision );
+        Check( states.Count( state => state.Status == ReferenceCoordinateStatus.Resolved ) == 4 && states[ 4 ] is { Status: ReferenceCoordinateStatus.Unplaced, Uncertain: true },
+            "The imported coordinates do not resolve, or the ambiguous unplaced marker is not reported as unplaced and uncertain" );
+        Check( imported.Library.Find( new( KantB.Id, Label( "278" ) ) ).Single().Id == coordinates[ 4 ].Id, "The other reading of an uncertain marker is not found" );
+
+        // The navigation targets of a coordinate are its quoted text in the revision and its physical scan page.
+        Check( CitationAnchors.SourceRange( revision, a341.Anchor! ) is { Path: KantChapter } range &&
+            revision.GetDocumentSource( KantChapter ).Substring( range.Offset, range.Length ) == a341.Anchor!.Text && a341.Provenance!.PdfPage == 2,
+            "A captured coordinate cannot be navigated to in the revision and the scan" );
+
+        var again = ReferenceCapture.Import( imported.Library, revision, markers, scan, "kant-kdrv-meiner" );
+        Check( again.Library == imported.Library && again.Count( ScanMarkerOutcome.AlreadyCaptured ) == markers.Length, "Importing the same scan again changed the library" );
+
+        // A replacement scan of the same edition: known places agree, its unplaced markers are new readings, the old evidence stays.
+        var replacement = ScanIdentity( ReplacementScanBytes );
+        var replaced = ReferenceCapture.Import( imported.Library, revision, markers, replacement, "kant-kdrv-meiner" );
+        Check( replaced.Count( ScanMarkerOutcome.Confirmed ) == 4 && replaced.Count( ScanMarkerOutcome.Added ) == 2 &&
+            replaced.Library.Coordinates.Take( 6 ).SequenceEqual( coordinates ), "A replacement scan overwrote or duplicated placed coordinates" );
+        Check( a19.Provenance!.ScanOf( replacement ) == ReferenceEvidenceScan.OtherScan && a19.Provenance.ScanOf( scan.ToLowerInvariant() ) == ReferenceEvidenceScan.Current &&
+            replaced.Library.Resolve( revision ).Count( state => state.Duplicate ) == 4,
+            "Evidence of a replaced scan is not told apart, or repeated unplaced labels are not reported" );
+
+        // A different label at an occupied place is a conflict for a person to decide; the existing coordinate stays.
+        var verified = CaptureDefinitions() with
+        {
+            Coordinates = [ Coordinate( KantA, Label( "20" ), KantChapter, "k1", KantBoth + " ist die Wissenschaft" ) with
+            {
+                Provenance = new( ReferenceCertainty.Verified )
+            } ]
+        };
+        var conflict = ReferenceCapture.Import( verified, revision, [ markers[ 0 ] ], scan, null );
+        Check( conflict.Library == verified && conflict.Markers.Single() is { Outcome: ScanMarkerOutcome.Conflict } result && result.Coordinate == verified.Coordinates[ 0 ].Id,
+            "A conflicting reading overwrote or joined the verified coordinate" );
+
+        // Context that is repeated, outside every named element or too short is reported and not guessed.
+        var places = await ChapterBook( ( "p.xhtml", "<p id='x'>Alpha beta gamma delta.</p><p>Epsilon zeta eta theta.</p><p id='y'>Iota kappa lambda.</p><p id='z'>Iota kappa lambda.</p>" ) );
+        Check( ScanMarkerPlacements.Place( places, "alpha, beta  gamma" ) is { Status: ScanMarkerPlacementStatus.Placed, Anchor: { ElementId: "x", Text: "Alpha beta gamma", Start: 0 } }
+            && ScanMarkerPlacements.Place( places, "Iota kappa lambda" ).Status == ScanMarkerPlacementStatus.Ambiguous
+            && ScanMarkerPlacements.Place( places, "Epsilon zeta eta" ).Status == ScanMarkerPlacementStatus.NoElementId
+            && ScanMarkerPlacements.Place( places, "Omega psi chi" ).Status == ScanMarkerPlacementStatus.NotFound
+            && ScanMarkerPlacements.Place( places, "Alpha beta" ).Status == ScanMarkerPlacementStatus.TooFewWords,
+            "A repeated, unnamed, missing or short context was placed" );
+        Refused( () => ReferenceCapture.Import( new(), revision, markers, scan, null ), ErrorText.ReferenceSchemeNotFound );
+    }
+
+    // Issue #607: "explicit verification and correction workflow", "Keep source scan read-only; canonical edit transactions atomic/undoable",
+    // "manually assign source markers". Protects that an import of many markers is one Undo step, that verifying keeps the evidence and
+    // dismisses alternatives only on request, that a correction keeps the misread evidence, that an unwritable label is refused, that a
+    // manual label is verified without evidence, and that the scan bytes and a pending draft are untouched.
+    private static async Task ReferenceCaptureEditing()
+    {
+        var ( session, bible, draft ) = await DraftedReferenceSession( [ .. CaptureScanBytes ] );
+        var project = session.Project;
+        session.ChangeReferences( project.References, CaptureDefinitions() );
+        var definitions = project.References;
+        var scan = ScanIdentity( CaptureScanBytes );
+        var markers = ScanMarkerReader.Read( KantScan, KantB ).Markers;
+
+        session.ChangeReferences( definitions, ReferenceCapture.Import( definitions, project.After!, markers, scan, "kant-kdrv-meiner" ).Library );
+        Check( session.HistoryCount == 2 && project.References.Coordinates.Length == 4, "An import of several markers was not one step" );
+        var imported = project.References;
+        var uncertain = imported.Coordinates[ 2 ];
+
+        session.ChangeReferences( imported, ReferenceCapture.Verify( imported, uncertain.Id ) );
+        var afterVerification = project.References;
+        var verified = afterVerification.Coordinates[ 2 ];
+        Check( verified is { Label.Values: [ "275" ], Alternatives.IsEmpty: true, Provenance: { Certainty: ReferenceCertainty.Verified, Evidence: "B 27S", PdfPage: 4 } },
+            "Verification did not confirm the label while keeping its evidence" );
+        Check( verified.Provenance!.Misread( KantB, verified.Label ), "A verified misread no longer states that it was misread" );
+
+        var before = project.References;
+        Refused( () => ReferenceCapture.Correct( before, verified.Id, Label( "x" ) ), ErrorText.ReferenceLabelNotInScheme );
+        session.ChangeReferences( before, ReferenceCapture.Correct( before, verified.Id, Label( "278" ) ) );
+        Check( project.References.Coordinates[ 2 ] is { Label.Values: [ "278" ], Provenance: { Certainty: ReferenceCertainty.Verified, Evidence: "B 27S" } },
+            "A correction lost the evidence that was read" );
+
+        var ( assigned, id ) = ReferenceCapture.Assign( project.References, KantB.Id, Label( "276" ), null, scan, 5, "kant-kdrv-meiner" );
+        session.ChangeReferences( project.References, assigned );
+        Check( project.References.Coordinates.Single( coordinate => coordinate.Id == id ).Provenance == new ReferenceProvenance( ReferenceCertainty.Verified )
+        {
+            Source = "kant-kdrv-meiner",
+            Scan = scan,
+            PdfPage = 5
+        },
+            "A manual label is not a verified label of its scan page without evidence" );
+        Refused( () => ReferenceCapture.Assign( project.References, "unknown", Label( "1" ), null, null, null, null ), ErrorText.ReferenceSchemeNotFound );
+
+        Check( session.HistoryCount == 5 && project.PdfContent.SequenceEqual( CaptureScanBytes ) && bible is { Modified: true } && bible.Draft == draft,
+            "Capture changed the scan bytes or the draft, or did not record one step per operation" );
+        await session.UndoAsync();
+        await session.UndoAsync();
+        Check( project.References == afterVerification, "Undo did not restore the verified library" );
+        await session.UndoAsync();
+        await session.UndoAsync();
+        Check( project.References == definitions && bible.Draft == draft, "Undo did not remove the whole import" );
+        await session.RedoAsync();
+        Check( project.References == imported, "Redo did not restore the import" );
+
+        var ( scheme, schemeId ) = ReferenceCapture.DefineScanScheme( CaptureDefinitions(), "Meiner Seiten", "", "Kritik", "meiner.pdf" );
+        Check( scheme.FindScheme( schemeId ) is { Source: { } source, Levels: [ { Kind: ReferenceLevelKind.Text } ] } && scheme.Sources.Single( entry => entry.Id == source ).Title == "meiner.pdf"
+            && ReferenceCapture.DefineScanScheme( scheme, "Kant A", "A", "", "meiner.pdf" ) is { Library: var both } && both.Sources.Length == scheme.Sources.Length,
+            "Defining a scan scheme did not reuse the work and the scan's source" );
+        Refused( () => ReferenceCapture.DefineScanScheme( scheme, " ", "A", "", "meiner.pdf" ), ErrorText.ReferenceSchemeNotDefinable );
+    }
+
+    // Issue #607: "persistence", with the AGENTS.md rule that a format change raises the version and reads the previous one. Protects that
+    // provenance is written in version 2 and reopens unchanged byte for byte, that a version 1 entry of #606 opens as version 2 with its
+    // coordinates and no provenance, that a version 1 entry cannot smuggle provenance, and that malformed provenance is refused.
+    private static async Task ReferenceProvenancePersistence()
+    {
+        var project = new ReviewProject
+        {
+            After = await ReferenceBook()
+        };
+        var session = new EditingSession( project );
+        var scan = ScanIdentity( CaptureScanBytes );
+        var definitions = ReferenceSystems();
+        var library = ReferenceCapture.Import( CaptureDefinitions(), project.After!, ScanMarkerReader.Read( KantScan, KantA ).Markers, scan, "kant-kdrv-meiner" ).Library;
+        session.ChangeReferences( project.References, library );
+        var directory = Path.Combine( Path.GetTempPath(), "bookproof-provenance-" + Guid.NewGuid().ToString( "N" ) );
+        Directory.CreateDirectory( directory );
+        try
+        {
+            var ( first, saved ) = await SavedAndReopened( project, directory, "first", library );
+            var second = Path.Combine( directory, "second" + ReviewProject.FileExtension );
+            await saved.SaveAsync( second );
+            var json = await ReadReferenceEntry( first );
+            Check( json == await ReadReferenceEntry( second ) && json.Contains( "\"schemaVersion\": 2", StringComparison.Ordinal ) &&
+                json.Contains( "\"certainty\": \"Observed\"", StringComparison.Ordinal ) && json.Contains( "\"evidence\": \"A 34l\"", StringComparison.Ordinal ),
+                "Provenance was not written in version 2 with deterministic bytes" );
+
+            // A #606 project: the same entry without provenance, stating version 1.
+            var legacy = Path.Combine( directory, "legacy" + ReviewProject.FileExtension );
+            session.ChangeReferences( project.References, definitions );
+            await project.SaveAsync( legacy );
+            var version1 = ( await ReadReferenceEntry( legacy ) ).Replace( "\"schemaVersion\": 2", "\"schemaVersion\": 1", StringComparison.Ordinal );
+            await WriteReferenceEntry( legacy, version1 );
+            var migrated = await ReviewProject.LoadAsync( legacy );
+            Check( migrated.References == definitions && migrated.References.SchemaVersion == ReferenceSystemLibrary.CurrentVersion &&
+                migrated.References.Coordinates.All( coordinate => coordinate.Provenance is null ), "A version 1 entry did not migrate unchanged" );
+            var resaved = Path.Combine( directory, "resaved" + ReviewProject.FileExtension );
+            await migrated.SaveAsync( resaved );
+            Check( ( await ReadReferenceEntry( resaved ) ).Contains( "\"schemaVersion\": 2", StringComparison.Ordinal ), "A migrated entry was not written as version 2" );
+
+            ( string Json, string Expected )[] refused =
+            [
+                ( json.Replace( "\"schemaVersion\": 2", "\"schemaVersion\": 1", StringComparison.Ordinal ), ErrorText.InvalidReferenceSystems ),
+                ( json.Replace( "\"schemaVersion\": 2", "\"schemaVersion\": 3", StringComparison.Ordinal ), ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, 3, 2 ) ),
+                ( json.Replace( "\"certainty\": \"Observed\"", "\"certainty\": \"Guessed\"", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) )
+            ];
+            await RefusedReferenceEntries( legacy, json, refused );
+        }
+        finally
+        {
+            Directory.Delete( directory, true );
+        }
+
+        var observed = library.Coordinates[ 0 ];
+        ReferenceProvenance[] invalid =
+        [
+            observed.Provenance! with
+            {
+                Source = "unknown"
+            },
+            observed.Provenance! with
+            {
+                Scan = null
+            },
+            observed.Provenance! with
+            {
+                Scan = "not a hash"
+            },
+            observed.Provenance! with
+            {
+                PdfPage = 0
+            },
+            observed.Provenance! with
+            {
+                Certainty = ReferenceCertainty.Inferred
+            },
+            observed.Provenance! with
+            {
+                Evidence = " "
+            }
+        ];
+        foreach ( var provenance in invalid )
+        {
+            try
+            {
+                ( library with
+                {
+                    Coordinates = library.Coordinates.SetItem( 0, observed with
+                    {
+                        Provenance = provenance
+                    } )
+                } ).Validate();
+                Check( false, "Invalid provenance was accepted: " + provenance );
+            }
+            catch ( InvalidDataException )
+            {
+            }
+        }
+    }
+}

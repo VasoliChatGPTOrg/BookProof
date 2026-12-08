@@ -98,7 +98,9 @@ unplaces every coordinate: the anchors described the previous text and are not r
 
 The library is stored in the project archive (and therefore in the recovery copy) as `references.json`, written with a
 source-generated `System.Text.Json` context: camelCase members, enums as names, indented, null members left out, arrays in
-library order. The same library always writes the same bytes. Format version 1 is the first; `schemaVersion` is read first,
+library order. The same library always writes the same bytes. Format version 1 is the first (#606); version 2 (#607) adds the
+optional `provenance` member of a coordinate. A version 1 entry is read as version 2 without provenance and written as version 2;
+a version 1 entry with a `provenance` member is refused as invalid. `schemaVersion` is read first,
 so a newer format fails loading with a localized message naming both versions instead of being reported as malformed. A
 malformed entry, an unknown or duplicate member and an invalid library also fail loading with a localized error; nothing is
 dropped or repaired.
@@ -139,11 +141,52 @@ A future format change raises the version and adds a reader for the previous one
   #608 decides the portable representation: visible fallback labels, the standard page list for at most one source
   pagination, and an openly documented extension for further schemes.
 
+## Capture and verification against a scan (#607)
+
+Issue [#607](https://github.com/VasoliChatGPTOrg/BookProof/issues/607) captures coordinates from a scanned edition and records
+where each label comes from. It reuses the scan's PDFium text layer (`PdfTextLayer`, read for #224 synchronization), the scan
+identity of the PDF rectangles and verifications (#189: the SHA-256 of the exact bytes) and the #383 anchors; the scan bytes are only
+read.
+
+- **Provenance** (`ReferenceProvenance`, optional on a coordinate): `Certainty` is `Observed` (read from the text layer or OCR, not
+  confirmed), `Inferred` (derived from neighbouring observed labels, never read) or `Verified` (confirmed, corrected or assigned by a
+  person). `Source` names the edition the evidence was read in, which may differ from the scheme's own source (A markers in the
+  margin of a modern edition). `Scan` and `PdfPage` give the exact scan and its physical page; `PrintedPage` the page number printed
+  on that page as read, kept apart from the physical page and absent when none was read; `Evidence` the exact text read (`A 34l`),
+  retained after a correction. `Misread` compares the evidence with the label; `ScanOf` tells evidence of the loaded scan from that
+  of a replaced or removed scan, which is kept and reported, not reinterpreted. A coordinate without provenance (defined before
+  #607 or by another tool) is reported as such.
+- **Reading** (`ScanMarkerReader`): a scheme whose first level has a prefix (Kant A/B) is read inline wherever the prefix starts a
+  word, allowing one space after the prefix and the common OCR confusions in numbers (`l`, `I`, `|` for 1; `O` for 0; `S` for 5 or 8;
+  `B` for 8 or 3; and others); a value needs one real digit, so prose after A or B is not a marker. A single unprefixed level is the
+  page number printed as the first or last line or as the outer number of a running head; a header and footer that print different
+  numbers keep both readings, a footnote line is not a page number. Readings with several digits stay `Alternatives`; the one that
+  alone lies between the nearest certain markers before and after it is put first. A page that prints no number gets an `Inferred`
+  label only between two certain decimal numbers that advance exactly as the physical pages do; a plate, a missing page or any
+  other nonconsecutive gap stays without a label. Unprefixed multi-level schemes (Stephanus 514a) cannot be told apart from
+  ordinary numbers and are assigned by hand.
+- **Placement** (`ScanMarkerPlacements`): a marker is anchored by the first six words after it (at least three; markers directly
+  following it, such as B33 after A19, are skipped), matched in order ignoring case, punctuation and line breaks in the innermost
+  elements with an ID. Text that is not found, occurs more than once or lies in no named element leaves the coordinate unplaced
+  and the reason is reported; capture does not add IDs.
+- **Import** (`ReferenceCapture.Import`): each marker becomes a coordinate with its provenance unless a coordinate already records
+  the same scan page and evidence (`AlreadyCaptured`), or a coordinate of the scheme already stands at the same place: with the same
+  reading it is `Confirmed` (as after a replacement scan of the same edition), with another it is a `Conflict` left for a person;
+  nothing is overwritten. An import of many markers is one `ChangeReferences` step.
+- **Verification and correction**: `Verify` makes a coordinate verified and dismisses its alternatives; `Correct` replaces its label
+  with one the scheme accepts and makes it verified; `Assign` adds a verified label by hand on a scan page, unplaced or at an anchor.
+  Each is one Undo step through `ChangeReferences`; the evidence that was read always stays.
+- **GUI**: the `source-coordinates` command (command search, a revision with a loaded scan) opens the Source coordinates dialog. It
+  defines a scheme for the scan's edition (a prefix such as A or B, or no prefix for printed page numbers), imports the chosen
+  scheme's markers off the UI thread, lists each coordinate with its certainty, other readings, PDF and printed page, misread
+  evidence and place, verifies, corrects and adds labels, and opens a coordinate on its scan page with its anchored text selected in
+  Code.
+
 ## Follow-ups
 
-- **#607** adds capture from OCR and scans and the provenance of each coordinate (observed, inferred or verified, the
-  source page and region as evidence) on top of the coordinate's identity; `Alternatives` already hold competing readings
-  and `Unplaced` labels known from the source.
+- **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page as
+  evidence, placing a coordinate at the editor caret, capture from page-break markers already in the book, OCR of a scan without
+  a text layer, and a docked panel instead of the dialog.
 - **#608** resolves locators to text ranges (milestone extents, free-text ranges in document order), displays markers,
   copies quotations with a locator and writes the export representation.
 - **#609** records correspondences between coordinates of two editions or schemes as their own data that refer to
@@ -151,6 +194,13 @@ A future format change raises the version and adds a reader for the previous one
   this library.
 
 ## Verification
+
+`CoreSuite.ReferenceCapture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
+inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a
+replacement scan, navigation targets, verification, correction and manual assignment as Undo steps that keep the scan bytes and
+drafts, version 2 persistence, version 1 migration and refused provenance. `GuiSuite.SourceCoordinates` reads a real PDF text layer
+through PDFium and drives the native dialog and the command; `source-coordinates-<theme>` captures render the dialog.
+
 
 `CoreSuite.ReferenceCoordinates` covers label reading, writing and ordering for every fixture, the user-defined scheme and
 refused definitions, coexisting A/B with A-only and B-only passages and every reported state, library validation, save and

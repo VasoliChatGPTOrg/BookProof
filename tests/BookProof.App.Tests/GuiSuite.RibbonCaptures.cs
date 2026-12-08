@@ -29,6 +29,7 @@ internal sealed partial class GuiSuite
         CaptureReferenceImport();
         CaptureCitationInsertion();
         CaptureZoteroWebConnection();
+        CaptureSourceCoordinates();
         CapturePrintPageSetup();
         CaptureTransformRules();
         CaptureTextNormalization();

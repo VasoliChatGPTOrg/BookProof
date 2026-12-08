@@ -143,6 +143,12 @@
       <x:Double x:Key="Studio.Layout.ReferenceUsage.MinHeight">400</x:Double>
       <x:Double x:Key="Studio.Layout.ReferenceUsage.Gap">8</x:Double>
       <x:String x:Key="Studio.Layout.ReferenceUsage.Columns">*,*</x:String>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.Width">1080</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.Height">720</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.MinWidth">640</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.MinHeight">480</x:Double>
+      <x:Double x:Key="Studio.Layout.SourceCoordinates.Gap">8</x:Double>
+      <x:String x:Key="Studio.Layout.SourceCoordinates.Columns">2*,*</x:String>
       <x:Double x:Key="Studio.Layout.PublicationReadiness.Width">720</x:Double>
       <x:Double x:Key="Studio.Layout.PublicationReadiness.Height">580</x:Double>
       <x:Double x:Key="Studio.Layout.PublicationReadiness.MinWidth">480</x:Double>
@@ -1931,6 +1937,16 @@
   <Style Selector="Grid.studio-reference-usage">
     <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.ReferenceUsage.Gap}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.ReferenceUsage.Gap}" />
+  </Style>
+  <Style Selector="Window.studio-source-coordinates-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceCoordinates.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.SourceCoordinates.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceCoordinates.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceCoordinates.MinHeight}" />
+  </Style>
+  <Style Selector="Grid.studio-source-coordinates">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.SourceCoordinates.Gap}" />
+    <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.SourceCoordinates.Gap}" />
   </Style>
   <Style Selector="Window.studio-publication-readiness-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.PublicationReadiness.Width}" />

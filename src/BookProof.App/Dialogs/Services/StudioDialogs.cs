@@ -224,6 +224,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new References.ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
 
+    public Task<Guid?> SourceCoordinatesAsync( Window owner, Coordinates.SourceCoordinateWorkbench workbench ) => new Coordinates.SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );
+
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 
     public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>

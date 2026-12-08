@@ -9,7 +9,11 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public sealed record ReferenceSystemLibrary
 {
-    public const int CurrentVersion = 1;
+    /// <summary>Version 2 (#607) adds the provenance of coordinates; version 1 (#606) is read and migrated.</summary>
+    public const int CurrentVersion = 2;
+
+    /// <summary>The first format (#606), without provenance.</summary>
+    public const int FirstVersion = 1;
 
     [ JsonRequired ] public int SchemaVersion { get; init; } = CurrentVersion;
     [ JsonRequired ] public ImmutableArray<ReferenceWork> Works { get; init; } = [];
@@ -31,7 +35,8 @@ public sealed record ReferenceSystemLibrary
 
     /// <summary>
     /// Refuses an unsupported version, a duplicate or dangling identity, a scheme whose labels cannot be read back, a source of another
-    /// work, a label or alternative its scheme does not accept, a repeated reading and an end anchor without a start anchor.
+    /// work, a label or alternative its scheme does not accept, a repeated reading, an end anchor without a start anchor and provenance
+    /// that names an unknown source or is not well formed.
     /// </summary>
     public void Validate()
     {
@@ -49,7 +54,8 @@ public sealed record ReferenceSystemLibrary
             Schemes.Any( scheme => scheme is not { IsValid: true } || !works.Contains( scheme.Work ) ||
                 scheme.Source is { } edition && sources.GetValueOrDefault( edition ) != scheme.Work || !schemes.TryAdd( scheme.Id, scheme ) ) ||
             Coordinates.Any( coordinate => coordinate is null || coordinate.Id == Guid.Empty || !identities.Add( coordinate.Id ) ||
-                !schemes.TryGetValue( coordinate.Scheme, out var scheme ) || !IsPlaced( coordinate ) || !HasReadings( coordinate, scheme ) );
+                !schemes.TryGetValue( coordinate.Scheme, out var scheme ) || !IsPlaced( coordinate ) || !HasReadings( coordinate, scheme ) ||
+                coordinate.Provenance is { } provenance && !provenance.IsValid( sources.ContainsKey ) );
         if ( invalid )
         {
             throw new InvalidDataException( ErrorText.InvalidReferenceSystems );

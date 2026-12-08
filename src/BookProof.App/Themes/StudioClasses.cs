@@ -299,6 +299,8 @@ internal static class StudioClasses
     internal const string SourceCleanupEditList = "studio-source-cleanup-edit-list";
     internal const string SourceCleanupPreview = "studio-source-cleanup-preview";
     internal const string SourceComparisonDialog = "studio-source-comparison-dialog";
+    internal const string SourceCoordinates = "studio-source-coordinates";
+    internal const string SourceCoordinatesDialog = "studio-source-coordinates-dialog";
     internal const string SourceDiagnostic = "studio-source-diagnostic";
     internal const string SourceDiagnostics = "studio-source-diagnostics";
     internal const string SourceDiagnosticsHeading = "studio-source-diagnostics-heading";

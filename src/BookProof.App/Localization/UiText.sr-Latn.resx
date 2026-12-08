@@ -11743,4 +11743,127 @@ Predlog: {4}</value>
   <data name="PrintDiagnosticsNotExported" xml:space="preserve">
     <value>Dijagnostika štampe nije sačuvana: {0}</value>
   </data>
+  <data name="SourceCoordinatesTitle" xml:space="preserve">
+    <value>Koordinate izvora</value>
+  </data>
+  <data name="SourceCoordinatesHelp" xml:space="preserve">
+    <value>Preuzmite referentne oznake iz tekstualnog sloja skena, uporedite svaku sa njenom stranom skena, pa je potvrdite ili ispravite. Uočene i izvedene oznake ostaju nepotvrđene dok ih ne potvrdite; sam sken se samo čita.</value>
+  </data>
+  <data name="SourceCoordinatesScheme" xml:space="preserve">
+    <value>Referentna šema</value>
+  </data>
+  <data name="SourceCoordinatesNoScheme" xml:space="preserve">
+    <value>Najpre definišite šemu za sken: naziv i prefiks odštampan ispred brojeva (A, B), ili bez prefiksa za odštampane brojeve strana izdanja.</value>
+  </data>
+  <data name="SourceCoordinatesSchemeName" xml:space="preserve">
+    <value>Naziv šeme</value>
+  </data>
+  <data name="SourceCoordinatesSchemePrefix" xml:space="preserve">
+    <value>Prefiks oznake</value>
+  </data>
+  <data name="SourceCoordinatesDefine" xml:space="preserve">
+    <value>Definiši šemu</value>
+  </data>
+  <data name="SourceCoordinatesImport" xml:space="preserve">
+    <value>Preuzmi iz skena</value>
+  </data>
+  <data name="SourceCoordinatesVerify" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="SourceCoordinatesCorrect" xml:space="preserve">
+    <value>Ispravi oznaku</value>
+  </data>
+  <data name="SourceCoordinatesAssign" xml:space="preserve">
+    <value>Dodaj na ovoj strani skena</value>
+  </data>
+  <data name="SourceCoordinatesLabel" xml:space="preserve">
+    <value>Oznaka</value>
+  </data>
+  <data name="SourceCoordinatesShow" xml:space="preserve">
+    <value>Prikaži u skenu i tekstu</value>
+  </data>
+  <data name="SourceCoordinatesList" xml:space="preserve">
+    <value>Koordinate</value>
+  </data>
+  <data name="SourceCoordinatesSelected" xml:space="preserve">
+    <value>Izabrana koordinata</value>
+  </data>
+  <data name="SourceCoordinatesSummary" xml:space="preserve">
+    <value>Koordinata: {0} — uočenih {1}, izvedenih {2}, potvrđenih {3}, bez porekla {4} · nesigurnih {5} · nepostavljenih {6}</value>
+  </data>
+  <data name="SourceCoordinatesObserved" xml:space="preserve">
+    <value>uočena</value>
+  </data>
+  <data name="SourceCoordinatesInferred" xml:space="preserve">
+    <value>izvedena</value>
+  </data>
+  <data name="SourceCoordinatesVerifiedState" xml:space="preserve">
+    <value>potvrđena</value>
+  </data>
+  <data name="SourceCoordinatesUnrecorded" xml:space="preserve">
+    <value>bez porekla</value>
+  </data>
+  <data name="SourceCoordinatesPdfPage" xml:space="preserve">
+    <value>PDF strana {0}</value>
+  </data>
+  <data name="SourceCoordinatesPrinted" xml:space="preserve">
+    <value>odštampano {0}</value>
+  </data>
+  <data name="SourceCoordinatesNoPrinted" xml:space="preserve">
+    <value>odštampana strana nije pročitana</value>
+  </data>
+  <data name="SourceCoordinatesNoScanPage" xml:space="preserve">
+    <value>bez strane skena</value>
+  </data>
+  <data name="SourceCoordinatesOtherScan" xml:space="preserve">
+    <value>iz drugog skena</value>
+  </data>
+  <data name="SourceCoordinatesReadAs" xml:space="preserve">
+    <value>pročitano kao „{0}“</value>
+  </data>
+  <data name="SourceCoordinatesAlso" xml:space="preserve">
+    <value>pročitano i kao {0}</value>
+  </data>
+  <data name="SourceCoordinatesDuplicate" xml:space="preserve">
+    <value>oznaka se ponavlja</value>
+  </data>
+  <data name="SourceCoordinatesPlaced" xml:space="preserve">
+    <value>{0}: „{1}“</value>
+  </data>
+  <data name="SourceCoordinatesUnplaced" xml:space="preserve">
+    <value>nije postavljena u tekstu</value>
+  </data>
+  <data name="SourceCoordinatesLost" xml:space="preserve">
+    <value>mesto u tekstu je izgubljeno</value>
+  </data>
+  <data name="SourceCoordinatesImported" xml:space="preserve">
+    <value>Preuzeto iz {0}: dodato {1}, već preuzeto {2}, slaže se sa postojećim mestima {3}, u sukobu sa njima {4}, nepostavljeno {5}.</value>
+  </data>
+  <data name="SourceCoordinatesUnsupported" xml:space="preserve">
+    <value>Oznake ove šeme ne mogu da se razlikuju od običnih brojeva u skenu; dodajte ih na njihovoj strani skena.</value>
+  </data>
+  <data name="SourceCoordinatesNoText" xml:space="preserve">
+    <value>Sken nema tekstualni sloj iz kog bi se čitale oznake; dodajte oznake na njihovoj strani skena.</value>
+  </data>
+  <data name="SourceCoordinatesVerifiedStatus" xml:space="preserve">
+    <value>{0} je potvrđena prema skenu.</value>
+  </data>
+  <data name="SourceCoordinatesCorrected" xml:space="preserve">
+    <value>{0} je ispravljena i potvrđena.</value>
+  </data>
+  <data name="SourceCoordinatesAssigned" xml:space="preserve">
+    <value>{0} je dodata na PDF strani {1}.</value>
+  </data>
+  <data name="SourceCoordinatesDefined" xml:space="preserve">
+    <value>Šema {0} je definisana.</value>
+  </data>
+  <data name="SourceCoordinatesLabelUnreadable" xml:space="preserve">
+    <value>„{0}“ nije oznaka ove šeme.</value>
+  </data>
+  <data name="SourceCoordinatesShown" xml:space="preserve">
+    <value>{0} je prikazana na PDF strani {1}.</value>
+  </data>
+  <data name="SourceCoordinatesContextChanged" xml:space="preserve">
+    <value>Knjiga, sken ili referentni sistemi su se promenili; ništa nije prikazano.</value>
+  </data>
 </root>

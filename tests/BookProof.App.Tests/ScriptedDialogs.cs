@@ -1,3 +1,4 @@
+using Vipl.BookProof.App.Dialogs.Coordinates;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Print;
 
@@ -303,6 +304,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<ReferenceUsage, Task<ReferenceLocation?>>? ReferenceUsage { get; set; }
 
     public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => ReferenceUsage?.Invoke( usage ) ?? _native.ReferenceUsageAsync( owner, usage );
+
+    internal Func<SourceCoordinateWorkbench, Task<Guid?>>? SourceCoordinates { get; set; }
+
+    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => SourceCoordinates?.Invoke( workbench ) ?? _native.SourceCoordinatesAsync( owner, workbench );
 
     internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
 

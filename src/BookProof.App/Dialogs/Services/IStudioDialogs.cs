@@ -181,6 +181,9 @@ internal interface IStudioDialogs
     /// <summary>Shows the library's records with the places that cite them; the place to open, or null.</summary>
     Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage );
 
+    /// <summary>Captures and verifies source coordinates through the workbench (#607); the coordinate to show, or null.</summary>
+    Task<Guid?> SourceCoordinatesAsync( Window owner, Coordinates.SourceCoordinateWorkbench workbench );
+
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
 

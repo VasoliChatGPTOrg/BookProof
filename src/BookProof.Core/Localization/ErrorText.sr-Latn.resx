@@ -2607,4 +2607,13 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>Štampa primenjuje PDF i dijagnostička podešavanja koja profil navodi: {0}.</value>
   </data>
+  <data name="ReferenceSchemeNotFound" xml:space="preserve">
+    <value>Referentna šema više nije definisana. Ponovo otvorite koordinate izvora i pokušajte ponovo.</value>
+  </data>
+  <data name="ReferenceLabelNotInScheme" xml:space="preserve">
+    <value>Oznaka ne može da se zapiše u ovoj referentnoj šemi.</value>
+  </data>
+  <data name="ReferenceSchemeNotDefinable" xml:space="preserve">
+    <value>Šema ne može da se definiše: naziv mora biti običan tekst, a prefiks mora da ostavi oznake čitljivim.</value>
+  </data>
 </root>
