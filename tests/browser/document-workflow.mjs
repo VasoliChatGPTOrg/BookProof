@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 
-const { zipSync, unzipSync, strToU8, strFromU8 } = createRequire(import.meta.url)('fflate');
+const { zipSync, unzipSync, unzlibSync, strToU8, strFromU8 } = createRequire(import.meta.url)('fflate');
 const TITLE = 'Browser proof fixture';
 const TEXT = 'Proof text stays on this device.';
 const DRAFT = 'x';
@@ -126,16 +126,89 @@ async function editChapter(page, engine, shots) {
     assert.ok(!committed.equals(undone), 'The typed browser edit did not reach the Code editor');
 }
 
+// Issue #627, for #574 ("switches the application theme") and #65 THEME-01 (System follows OS changes without
+// restarting): builds 828 and 829 failed in WebKit only, with the header captured a fixed 500 ms after the color
+// change. The change reaches Avalonia through the page's prefers-color-scheme listener and restyles the whole
+// workspace before the next frame; locally Chromium painted that frame 760 to 1,070 ms after the change. The check
+// therefore waits for the header to darken, up to the command timeout, and reports how long it took. A
+// header that never darkens still fails: an unrelated repaint, such as a closing menu, does not count as the theme.
 async function checkSystemTheme(page, engine, shots) {
     const light = await page.screenshot({ clip: HEADER });
     await page.screenshot({ path: join(shots, `${engine}-document-light.png`) });
 
     // A fresh workspace uses System appearance and follows the browser's platform color change.
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.waitForTimeout(CONTROL_PAINT_MS);
-    const dark = await page.screenshot({ clip: HEADER });
+    const changed = Date.now();
+    await waitForDarkerHeader(page, meanLuma(light), 'The workspace did not repaint after the system theme changed');
+    const themeRepaintMs = Date.now() - changed;
     await page.screenshot({ path: join(shots, `${engine}-document-dark.png`) });
-    assert.ok(!light.equals(dark), 'The workspace did not repaint after the system theme changed');
+    return themeRepaintMs;
+}
+
+async function waitForDarkerHeader(page, lightLuma, message) {
+    const deadline = Date.now() + COMMAND_TIMEOUT_MS;
+    let luma;
+    do {
+        // Each screenshot waits for a rendered frame, so the loop polls at the engine's own frame pace.
+        luma = meanLuma(await page.screenshot({ clip: HEADER }));
+        if (luma < lightLuma) return;
+    } while (Date.now() < deadline);
+    assert.fail(`${message} (header luma ${lightLuma} -> ${luma})`);
+}
+
+// The mean Rec. 709 luma (0 to 255) of a Playwright screenshot: an 8-bit, non-interlaced RGB or RGBA PNG.
+function meanLuma(png) {
+    const compressed = [];
+    let width = 0;
+    let height = 0;
+    let channels = 0;
+    for (let offset = 8; offset < png.length;) {
+        const length = png.readUInt32BE(offset);
+        const type = png.toString('ascii', offset + 4, offset + 8);
+        const body = png.subarray(offset + 8, offset + 8 + length);
+        if (type === 'IHDR') {
+            width = body.readUInt32BE(0);
+            height = body.readUInt32BE(4);
+            channels = { 2: 3, 6: 4 }[body[9]];
+            assert.ok(body[8] === 8 && channels && body[12] === 0, 'Unexpected screenshot PNG format');
+        } else if (type === 'IDAT') {
+            compressed.push(body);
+        }
+        offset += length + 12;
+    }
+    const pixels = unzlibSync(Buffer.concat(compressed));
+    const stride = width * channels;
+    let previous = new Uint8Array(stride);
+    let luma = 0;
+    for (let y = 0; y < height; y++) {
+        const start = y * (stride + 1);
+        const filter = pixels[start];
+        const row = pixels.subarray(start + 1, start + 1 + stride);
+        for (let x = 0; x < stride; x++) {
+            const left = x >= channels ? row[x - channels] : 0;
+            const up = previous[x];
+            const upLeft = x >= channels ? previous[x - channels] : 0;
+            row[x] = (row[x] + unfilter(filter, left, up, upLeft)) & 0xff;
+        }
+        for (let x = 0; x < stride; x += channels) luma += 0.2126 * row[x] + 0.7152 * row[x + 1] + 0.0722 * row[x + 2];
+        previous = row;
+    }
+    return Math.round(luma / (width * height));
+}
+
+function unfilter(filter, left, up, upLeft) {
+    switch (filter) {
+        case 0: return 0;
+        case 1: return left;
+        case 2: return up;
+        case 3: return (left + up) >> 1;
+        case 4: {
+            const estimate = left + up - upLeft;
+            const [toLeft, toUp, toUpLeft] = [Math.abs(estimate - left), Math.abs(estimate - up), Math.abs(estimate - upLeft)];
+            return toLeft <= toUp && toLeft <= toUpLeft ? left : toUp <= toUpLeft ? up : upLeft;
+        }
+        default: throw new Error(`Unknown PNG filter ${filter}`);
+    }
 }
 
 export async function exerciseDocuments(browser, engine, url, shots) {
@@ -149,7 +222,11 @@ export async function exerciseDocuments(browser, engine, url, shots) {
     const errors = [];
     const uploads = [];
     const baseOrigin = new URL(url).origin;
+    // Issue #627: console errors do not fail the workflow, but a failure reports the latest ones, so CI tells an
+    // engine-specific runtime fault apart from slow rendering without a local reproduction.
+    const consoleErrors = [];
     page.on('pageerror', error => errors.push(String(error)));
+    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
     page.on('request', request => {
         const target = new URL(request.url());
         if (target.protocol === 'blob:' && target.origin === baseOrigin) return;
@@ -172,16 +249,19 @@ export async function exerciseDocuments(browser, engine, url, shots) {
         await page.waitForTimeout(1_500);
         const reopened = await exportEpub(page);
         assert.equal(reopened.chapter, first.chapter, 'The reopened EPUB changed the chapter');
-        await checkSystemTheme(page, engine, shots);
+        const themeRepaintMs = await checkSystemTheme(page, engine, shots);
 
         const large = await exerciseLargeBook(context, page, engine, url, shots);
         assert.deepEqual(errors, [], 'Browser document workflow reported runtime errors');
         assert.deepEqual(uploads, [], 'Browser document workflow made a cross-origin or upload request');
-        return { engine, exportedBytes: first.bytes.length, ...large };
+        return { engine, exportedBytes: first.bytes.length, themeRepaintMs, ...large };
     } catch (error) {
         await page.screenshot({ path: join(shots, `${engine}-document-failure.png`) });
         if (errors.length) {
             throw new Error(`Browser runtime reported: ${errors.join(' | ')}`, { cause: error });
+        }
+        if (consoleErrors.length) {
+            throw new Error(`${error.message}; console errors: ${consoleErrors.slice(-5).join(' | ')}`, { cause: error });
         }
         throw error;
     } finally {

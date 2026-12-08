@@ -169,6 +169,11 @@ reported as skipped. Chromium records V8 heap and backing-storage use before ope
 and after its title appears in the workspace. The `smoke.json` artifact records those counters
 and both the compressed and uncompressed fixture sizes.
 
+The System appearance check switches the emulated `prefers-color-scheme` to dark and waits, up to
+the command timeout, for the header to darken. Each result records `themeRepaintMs`. Builds 828 and
+829 failed only in WebKit, which captured the header a fixed 500 ms after the change (#627). Locally,
+Chromium needed 760 to 1,070 ms to paint the dark frame after the reopened EPUB was exported.
+
 [Build 728](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47077808634/job/144181099963)
 passed the document workflow in Chromium, Firefox and WebKit, plus four viewport checks.
 In Chromium the 41-chapter fixture measured 56,420 bytes compressed and 10,571,367 bytes
