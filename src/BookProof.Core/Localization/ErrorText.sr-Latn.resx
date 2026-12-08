@@ -2054,6 +2054,18 @@ POSLE
   <data name="CompletionVocabularyValueHelp" xml:space="preserve">
     <value>Vrednost koju ovaj format definiše za atribut</value>
   </data>
+  <data name="CredentialIdentityInvalid" xml:space="preserve">
+    <value>Naziv akreditiva sadrži od 1 do 64 ASCII slova, cifara, crtica, donjih crta ili tačaka.</value>
+  </data>
+  <data name="CredentialStoreUnavailable" xml:space="preserve">
+    <value>Ovaj sistem nema bezbedno skladište akreditiva, pa tajna nije sačuvana.</value>
+  </data>
+  <data name="CredentialStoreRefused" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo zahtev ili nije uspelo da ga izvrši.</value>
+  </data>
+  <data name="CredentialStoreTimedOut" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva nije odgovorilo na vreme.</value>
+  </data>
   <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
     <value>Biblioteka referenci je odgovorila u obliku koji BookProof ne čita.</value>
   </data>

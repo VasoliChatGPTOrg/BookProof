@@ -5,8 +5,8 @@ namespace Vipl.BookProof.App.Tests;
 
 /// <summary>
 /// Stands in for the Zotero web API so no test reaches the network. It answers as the test's current <see cref="State"/>
-/// says the real API would, accepts only <see cref="ValidKey"/>, and records every address and key it was sent. The
-/// key may read its owner's library and group 88, not group 99.
+/// says the real API would, accepts only <see cref="ValidKey"/> and <see cref="ReplacementKey"/>, and records every
+/// address and key it was sent. Either key may read its owner's library and group 88, not group 99.
 /// </summary>
 internal sealed class ScriptedZoteroWeb : HttpMessageHandler
 {
@@ -17,6 +17,9 @@ internal sealed class ScriptedZoteroWeb : HttpMessageHandler
 
     internal const string ValidKey = "GuiReaderKey000000000001";
 
+    /// <summary>A second fake key of the same account, which a reader may enter to replace the first.</summary>
+    internal const string ReplacementKey = "GuiReaderKey000000000002";
+
     /// <summary>How long a throttled answer asks to wait; longer than the provider's policy waits.</summary>
     internal const int ThrottledSeconds = 600;
 
@@ -25,7 +28,7 @@ internal sealed class ScriptedZoteroWeb : HttpMessageHandler
     internal static List<( HttpMethod Method, Uri Address, string? Key )> Requests { get; } = [];
 
     /// <summary>The credential store of the workspace composed last, which the scripted services gave a scripted transport.</summary>
-    internal static SessionCredentialStore Credentials { get; set; } = new();
+    internal static ScriptedCredentialStore Credentials { get; set; } = new();
 
     protected override Task<HttpResponseMessage> SendAsync( HttpRequestMessage request, CancellationToken cancellationToken )
     {
@@ -46,11 +49,11 @@ internal sealed class ScriptedZoteroWeb : HttpMessageHandler
                 break;
         }
 
-        if ( State == Answer.Refused || key != ValidKey )
+        if ( State == Answer.Refused || key is not ( ValidKey or ReplacementKey ) )
             return Task.FromResult( Json( "Invalid key", HttpStatusCode.Forbidden ) );
         return Task.FromResult( request.RequestUri!.AbsolutePath switch
         {
-            "/keys/current" => Json( $$"""{ "key": "{{ValidKey}}", "userID": 7001, "username": "reader", "access": { "user": { "library": true, "write": true }, "groups": { "88": { "library": true } } } }""" ),
+            "/keys/current" => Json( $$"""{ "key": "{{key}}", "userID": 7001, "username": "reader", "access": { "user": { "library": true, "write": true }, "groups": { "88": { "library": true } } } }""" ),
             "/users/7001/groups" => Json( """[ { "id": 88, "data": { "id": 88, "name": "Seminar" } }, { "id": 99, "data": { "id": 99, "name": "Hidden" } } ]""", 2 ),
             "/users/7001/items" => Json( "[" + Record( "WEBREC01", "user", "Na Drini ćuprija", "1945", "", "Andrić" ) + "," + Record( "KANT1781", "user", "Kritik der reinen Vernunft", "1781", "1", "Kant" ) + "]", 2 ),
             "/groups/88/items" => Json( "[" + Record( "SEMI0001", "group", "Seminar reader", "2020", "", "Seminar" ) + "]", 1 ),

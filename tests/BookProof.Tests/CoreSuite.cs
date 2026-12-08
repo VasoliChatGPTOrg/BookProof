@@ -47,6 +47,7 @@ internal sealed partial class CoreSuite
         await VocabularyCompletionChecks();
         await ReferenceProviderChecks();
         await ZoteroWebProviderChecks();
+        await CredentialStoreChecks();
         await ReferenceImportChecks();
         await CslProcessorChecks();
         await CslDisambiguationChecks();

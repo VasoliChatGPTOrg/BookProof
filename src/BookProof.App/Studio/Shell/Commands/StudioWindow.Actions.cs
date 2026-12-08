@@ -383,7 +383,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( RefreshCitationsCommand, RefreshCitationsAsync, RefreshCitationsUnavailable );
         _commandRouter.Register( "zotero-web-connect", ConnectZoteroWebAsync, ZoteroWebConnectUnavailable );
         _commandRouter.Register( "zotero-web-refresh", RefreshZoteroWebAsync, ZoteroWebRefreshUnavailable );
-        _commandRouter.Register( "zotero-web-disconnect", DisconnectZoteroWeb, ZoteroWebDisconnectUnavailable );
+        _commandRouter.Register( "zotero-web-disconnect", DisconnectZoteroWebAsync, ZoteroWebDisconnectUnavailable );
         _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );

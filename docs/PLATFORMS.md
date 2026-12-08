@@ -71,6 +71,44 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
   it is not the launcher's file-integrity gate. Native dialogs, Cmd shortcuts and floating
   windows retain their separate manual platform checks in #63.
 
+## Credential storage
+
+Secrets the reader enters, such as a Zotero web API key (#603), are kept only through `ICredentialStore`
+(`src/BookProof.Core/Infrastructure/CredentialStore.cs`). `StudioRuntime` registers the store that
+`PlatformCredentialStores.Create()` chooses (`src/BookProof.App/Startup/Credentials`); creating it asks the platform
+nothing. Every secret is named `BookProof/<service>/<account>`, so a store reads, replaces and removes only BookProof's
+own entries and no provider or account reads another's. A secret is never written to a project, an EPUB, a workspace
+export, a preference file, a log, a crash report or a message, and no store falls back to weaker storage: where none is
+available the key lasts until BookProof closes and the dialog says so.
+
+| Platform | Store | Mechanism | Runtime evidence |
+|---|---|---|---|
+| Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet |
+| macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | Compiles; not run on macOS yet. macOS may ask to allow access; a refusal is reported |
+| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is on an absolute `PATH` entry and a Secret Service answers on the session bus |
+| Browser, Android, iOS | none | `UnavailableCredentialStore` (`src/BookProof.SingleView/Startup`) | Session-only by construction; the Zotero web API is desktop-only |
+
+No new package or native library is needed: the Windows and macOS stores call system libraries, and the Linux store
+runs the system's `secret-tool` rather than speaking D-Bus through Tmds.DBus.Protocol, which stays a transitive
+package owned by Avalonia.FreeDesktop. On Linux the store asks the Secret Service once per session whether it
+answers, with a lookup of an item nobody stores, which reads no secret and shows no prompt; a request that waits for an
+unlock prompt is stopped after two minutes or when cancelled.
+
+**Startup policy.** BookProof contacts neither the store nor the network at startup. The preference file
+`zotero-web.json` records only whether the reader chose to remember the key. When they did, the ribbon says a key is
+remembered, and the key is read from the store and sent to Zotero first when the reader chooses Refresh. A store that
+refuses to give it is reported and nothing is sent.
+
+**Evidence from the development container (Ubuntu 24.04, 8 December 2026).** No Secret Service is available there:
+`secret-tool` is not installed, `DBUS_SESSION_BUS_ADDRESS` is unset and no keyring daemon is installed. On a private
+session bus started with `dbus-daemon --session`, `NameHasOwner org.freedesktop.secrets` returned false, no activatable
+name provides it, and a call answered `ServiceUnknown: The name org.freedesktop.secrets was not provided by any .service
+files`. The built application's `PlatformCredentialStores.Create()` chose `SecretServiceCredentialStore` and reported
+`SecretServiceMissing`, so the connect dialog explains that the key will not be remembered. The Secret Service store's
+process handling is specified against a fake `secret-tool` (`GuiSuite.CredentialStores`), and the connection's storage
+behavior against an in-memory fake store (`GuiSuite.ZoteroWebCredentials`). Real Secret Service, Credential Manager and
+Keychain round trips remain to be checked on those systems.
+
 ## Browser, Android and iOS
 
 The same workspace runs where there are no native windows. `src/BookProof.SingleView` compiles the
@@ -102,6 +140,8 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
   uncompressed and 21 MB as a ZIP.
 - **Phones.** The workspace is scaled to fit a narrow screen. That keeps every command reachable
   but is not yet a touch-first layout.
+- **Credentials.** No single-view head keeps a secret across sessions (see
+  [Credential storage](#credential-storage)); the Zotero web API commands are desktop-only as well.
 - **Source and licence.** The published site carries `LICENSE.txt`, `THIRD-PARTY-NOTICES.md` and
   `SOURCE.txt` with the exact source commit, as AGPL-3.0 requires for network use.
 

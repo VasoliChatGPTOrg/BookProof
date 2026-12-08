@@ -8562,14 +8562,35 @@ Suggestion: {4}</value>
   <data name="ZoteroWebNotConnected" xml:space="preserve">
     <value>The Zotero web API is not connected.</value>
   </data>
+  <data name="ZoteroWebRememberKey" xml:space="preserve">
+    <value>Remember the key on this device</value>
+  </data>
   <data name="ZoteroWebSessionOnlyNote" xml:space="preserve">
-    <value>This build has no secure credential storage on this system, so the key is kept only until BookProof closes and is never written to disk.</value>
+    <value>This device offers BookProof no secure credential storage, so the key will not be remembered: it is kept only until BookProof closes and is never written to disk.</value>
   </data>
   <data name="ZoteroWebStoredNote" xml:space="preserve">
-    <value>The key is kept in this system’s secure credential storage until you disconnect.</value>
+    <value>A remembered key is kept in this system’s secure credential storage (Credential Manager, Keychain or Secret Service) until you disconnect, and is sent to Zotero only when you refresh. Otherwise the key is kept only until BookProof closes.</value>
+  </data>
+  <data name="ZoteroWebNoSecretServiceNote" xml:space="preserve">
+    <value>No Secret Service (such as GNOME Keyring or KWallet) answers through secret-tool in this session, so the key will not be remembered: it is kept only until BookProof closes and is never written to disk.</value>
   </data>
   <data name="ZoteroWebPrivacyNote" xml:space="preserve">
     <value>BookProof only reads your Zotero libraries. It never sends book text and never changes your library. Disconnecting removes the key and keeps every record and citation already in a project.</value>
+  </data>
+  <data name="ZoteroWebKeyRemembered" xml:space="preserve">
+    <value>A Zotero web API key is remembered on this device. Refresh to connect with it.</value>
+  </data>
+  <data name="ZoteroWebKeyKeptOnDevice" xml:space="preserve">
+    <value>The key is remembered on this device until you disconnect.</value>
+  </data>
+  <data name="ZoteroWebKeyStoreRefused" xml:space="preserve">
+    <value>The system credential storage refused to keep the key, so it will not be remembered and lasts only until BookProof closes.</value>
+  </data>
+  <data name="ZoteroWebKeyUnreadable" xml:space="preserve">
+    <value>The system credential storage refused to give the remembered key, so nothing was sent to Zotero. Allow access and refresh again, or connect with a key.</value>
+  </data>
+  <data name="ZoteroWebKeyNotRemoved" xml:space="preserve">
+    <value>The Zotero web API is disconnected, but the system credential storage refused to remove the key. BookProof will not use it again; remove the entry “{0}” there.</value>
   </data>
   <data name="ZoteroWebDisconnected" xml:space="preserve">
     <value>The Zotero web API is disconnected and its key removed; saved citations are unchanged.</value>

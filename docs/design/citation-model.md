@@ -76,16 +76,21 @@ connection is reported as not answering; cancellation stays cancellation. The ke
 source-generated `System.Text.Json` context that does not read the key the answer repeats.
 
 References → Web API (`zotero-web-connect`) asks for the key in a dialog and connects only when the reader confirms and
-the API accepts it; nothing connects at startup or on a workspace switch. The key is kept through `ICredentialStore`.
-This build has no protected credential storage for any platform, so the dialog says the key is kept only until
-BookProof closes, and `SessionCredentialStore` never writes it anywhere; a key the API refuses is removed at once.
-Refresh (`zotero-web-refresh`) asks the API again and reports its true state: connected as the account's user name,
+the API accepts it; nothing connects at startup or on a workspace switch. An accepted key lasts for the session unless
+the reader ticks "Remember the key on this device", which the dialog offers only where the platform's credential store
+(`ICredentialStore`, #603) is available; elsewhere it says why the key will not be remembered. A remembered key is kept
+in the store under `BookProof/zotero-web-api/api-key`, and `zotero-web.json` records only the choice; after a restart
+the ribbon says a key is remembered, and the store and the API are asked first when the reader refreshes. A replacement
+key the API accepts replaces the stored one (or removes it when not remembered), a key the API refuses is removed at
+once, and a store that refuses to keep, give or remove the key is reported; the key is never kept anywhere else.
+[Platform behavior](../PLATFORMS.md#credential-storage) lists the stores per platform. Refresh (`zotero-web-refresh`) asks the API again and reports its true state: connected as the account's user name,
 refused, throttled, not answering or answering otherwise. Disconnect (`zotero-web-disconnect`) removes the key, the
-provider and what it read; records and citations in a project stay. The connect command's tooltip and help text name
+provider and what it read, then the stored key; records and citations in a project stay. The connect command's tooltip and help text name
 the current state. The commands are unavailable in the browser build. `ReferenceProviders` holds both Zotero sources;
 the library dialog names each library's source when both are connected and keeps a reader per source, so offline
 results come only from records that source returned earlier. Verification uses a simulated API in
-`CoreSuite.ZoteroWebProvider` and `GuiSuite.ZoteroWebConnection`; no test reaches the network.
+`CoreSuite.ZoteroWebProvider`, `GuiSuite.ZoteroWebConnection` and `GuiSuite.ZoteroWebCredentials` with fake keys in an
+in-memory fake store; no test reaches the network or a real credential store.
 
 References → Zotero library (`citation-library`) is available once Zotero Desktop or the web API is connected and a revision is open. Its
 dialog reads through `ReferenceLibraryReader`: a library and collection scope, a search of title, creators and year

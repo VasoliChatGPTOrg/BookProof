@@ -8562,14 +8562,35 @@ Predlog: {4}</value>
   <data name="ZoteroWebNotConnected" xml:space="preserve">
     <value>Zotero veb API nije povezan.</value>
   </data>
+  <data name="ZoteroWebRememberKey" xml:space="preserve">
+    <value>Zapamti ključ na ovom uređaju</value>
+  </data>
   <data name="ZoteroWebSessionOnlyNote" xml:space="preserve">
-    <value>Ovo izdanje nema bezbedno skladište akreditiva na ovom sistemu, pa se ključ čuva samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
+    <value>Ovaj uređaj ne nudi BookProof-u bezbedno skladište akreditiva, pa ključ neće biti zapamćen: čuva se samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
   </data>
   <data name="ZoteroWebStoredNote" xml:space="preserve">
-    <value>Ključ se čuva u bezbednom skladištu akreditiva ovog sistema dok ne prekinete vezu.</value>
+    <value>Zapamćeni ključ se čuva u bezbednom skladištu akreditiva ovog sistema (Credential Manager, Keychain ili Secret Service) dok ne prekinete vezu, a Zoteru se šalje tek kada osvežite vezu. U suprotnom se ključ čuva samo dok se BookProof ne zatvori.</value>
+  </data>
+  <data name="ZoteroWebNoSecretServiceNote" xml:space="preserve">
+    <value>Nijedan Secret Service (na primer GNOME Keyring ili KWallet) ne odgovara preko alata secret-tool u ovoj sesiji, pa ključ neće biti zapamćen: čuva se samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
   </data>
   <data name="ZoteroWebPrivacyNote" xml:space="preserve">
     <value>BookProof samo čita vaše Zotero biblioteke. Nikada ne šalje tekst knjige i nikada ne menja vašu biblioteku. Prekid veze uklanja ključ i čuva sve zapise i citate koji su već u projektu.</value>
+  </data>
+  <data name="ZoteroWebKeyRemembered" xml:space="preserve">
+    <value>Zotero veb API ključ je zapamćen na ovom uređaju. Osvežite vezu da biste se povezali njime.</value>
+  </data>
+  <data name="ZoteroWebKeyKeptOnDevice" xml:space="preserve">
+    <value>Ključ je zapamćen na ovom uređaju dok ne prekinete vezu.</value>
+  </data>
+  <data name="ZoteroWebKeyStoreRefused" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo da sačuva ključ, pa on neće biti zapamćen i važi samo dok se BookProof ne zatvori.</value>
+  </data>
+  <data name="ZoteroWebKeyUnreadable" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo da da zapamćeni ključ, pa Zoteru ništa nije poslato. Dozvolite pristup i ponovo osvežite vezu ili se povežite ključem.</value>
+  </data>
+  <data name="ZoteroWebKeyNotRemoved" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem je prekinuta, ali je sistemsko skladište akreditiva odbilo da ukloni ključ. BookProof ga više neće koristiti; uklonite tamo stavku „{0}”.</value>
   </data>
   <data name="ZoteroWebDisconnected" xml:space="preserve">
     <value>Veza sa Zotero veb API-jem je prekinuta i ključ je uklonjen; sačuvani citati su nepromenjeni.</value>

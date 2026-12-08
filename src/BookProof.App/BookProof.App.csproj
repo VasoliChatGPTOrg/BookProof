@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <!-- Generated P/Invoke marshalling (LibraryImport, Pdf/PdfTextReader.cs) emits unsafe code. -->
+    <!-- Generated P/Invoke marshalling (LibraryImport, Pdf/PdfTextReader.cs, Startup/Credentials) emits unsafe code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <OutputType>WinExe</OutputType>
     <AssemblyName>BookProof</AssemblyName>

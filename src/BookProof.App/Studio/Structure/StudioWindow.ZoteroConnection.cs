@@ -43,7 +43,8 @@ public sealed partial class StudioWindow
     /// </summary>
     private void ShowZoteroWebState()
     {
-        var state = ZoteroWeb.Status is { } status ? ZoteroWebConnectionDialog.Describe( status, ZoteroWeb.AccountName ) : UiText.ZoteroWebNotConnected;
+        var state = ZoteroWeb.Status is { } status ? ZoteroWebConnectionDialog.Describe( status, ZoteroWeb.AccountName )
+            : ZoteroWeb.KeyRemembered ? UiText.ZoteroWebKeyRemembered : UiText.ZoteroWebNotConnected;
         foreach ( var control in Commands.GetValueOrDefault( "zotero-web-connect" ) ?? [] )
         {
             Avalonia.Automation.AutomationProperties.SetHelpText( control, state );
@@ -53,37 +54,70 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// Asks for a web API key and connects once the API accepted it. Nothing in the project changes, and the key appears
-    /// in no message: the status line names only the account.
+    /// Asks for a web API key and connects once the API accepted it, keeping the key on this device only when the reader
+    /// asked and the device can. Nothing in the project changes, and the key appears in no message: the status line names
+    /// the account and, unless the key lasts for the session as chosen, where it is kept.
     /// </summary>
     private async Task ConnectZoteroWebAsync()
     {
         var web = ZoteroWeb;
-        using var dialog = new ZoteroWebConnectionDialog( web.KeepsKeyAcrossSessions, web.ConnectAsync );
+        var storage = await web.StorageAsync( CancellationToken.None );
+        if ( _closed )
+            return;
+        using var dialog = new ZoteroWebConnectionDialog( storage, web.KeyRemembered, web.ConnectAsync );
         if ( await dialog.ShowDialog<bool?>( this ) is not true || _closed )
             return;
         UpdateContentCommands();
-        GlobalStatus.Text = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, web.AccountName );
+        var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, web.AccountName );
+        GlobalStatus.Text = web.KeyKept switch
+        {
+            ZoteroWebKeyKept.OnDevice => UiText.Format( UiText.TwoPartDetail, connected, UiText.ZoteroWebKeyKeptOnDevice ),
+            ZoteroWebKeyKept.StoreRefused => UiText.Format( UiText.TwoPartDetail, connected, UiText.ZoteroWebKeyStoreRefused ),
+            _ => connected
+        };
     }
 
-    /// <summary>Asks the API again what the key may read and reports its true state; records read earlier stay available.</summary>
+    /// <summary>
+    /// Asks the API again what the key may read and reports its true state; records read earlier stay available. A key
+    /// remembered on this device is read from the credential store here, and a refusal of the store is reported.
+    /// </summary>
     private Task RefreshZoteroWebAsync() => _zoteroWebWork.RunAsync( async work =>
     {
         var web = ZoteroWeb;
-        var status = await web.RefreshAsync( work.Token );
+        ReferenceProviderStatus? status;
+        try
+        {
+            status = await web.RefreshAsync( work.Token );
+        }
+        catch ( CredentialStoreException )
+        {
+            if ( work.IsCurrent && !_closed )
+            {
+                GlobalStatus.Text = UiText.ZoteroWebKeyUnreadable;
+            }
+
+            return;
+        }
+
         if ( !work.IsCurrent || _closed )
             return;
         UpdateContentCommands();
         GlobalStatus.Text = status is { } answer ? ZoteroWebConnectionDialog.Describe( answer, web.AccountName ) : UiText.ZoteroWebNoStoredKey;
     } );
 
-    /// <summary>Removes the key and the connection state; records and citations already in the project stay.</summary>
-    private void DisconnectZoteroWeb()
+    /// <summary>
+    /// Removes the connection state at once and the stored key after it; records and citations already in the project
+    /// stay. A key the credential store refused to remove is named, so the reader can remove it there.
+    /// </summary>
+    private async Task DisconnectZoteroWebAsync()
     {
         _zoteroWebWork.Cancel();
-        ZoteroWeb.Disconnect();
+        var removal = ZoteroWeb.DisconnectAsync();
         UpdateContentCommands();
         GlobalStatus.Text = UiText.ZoteroWebDisconnected;
+        if ( await removal || _closed )
+            return;
+        GlobalStatus.Text = UiText.Format( UiText.ZoteroWebKeyNotRemoved, ZoteroWebConnection.KeyIdentity.QualifiedName );
     }
 
     /// <summary>

@@ -120,9 +120,10 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
         services.AddSingleton( provider => new ZoteroConnection( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, ZoteroConnection.SettingsFileName ),
             ZoteroConnection.LoopbackTransport ) );
-        // This build has no protected credential storage for any platform, so a web API key lasts for the session only.
-        services.AddSingleton<ICredentialStore, SessionCredentialStore>();
-        services.AddSingleton( provider => new ZoteroWebConnection( provider.GetRequiredService<ICredentialStore>(), ZoteroWebConnection.WebTransport ) );
+        // The platform's protected credential storage, or a store that keeps nothing where there is none; creating it asks nothing.
+        services.AddSingleton( _ => PlatformCredentialStores.Create() );
+        services.AddSingleton( provider => new ZoteroWebConnection( provider.GetRequiredService<ICredentialStore>(),
+            Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, ZoteroWebConnection.SettingsFileName ), ZoteroWebConnection.WebTransport ) );
         services.AddSingleton<ReferenceProviders>();
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();

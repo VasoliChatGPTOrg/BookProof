@@ -2054,6 +2054,18 @@ AFTER
   <data name="CompletionVocabularyValueHelp" xml:space="preserve">
     <value>Value this format defines for the attribute</value>
   </data>
+  <data name="CredentialIdentityInvalid" xml:space="preserve">
+    <value>A credential name consists of 1 to 64 ASCII letters, digits, hyphens, underscores or periods.</value>
+  </data>
+  <data name="CredentialStoreUnavailable" xml:space="preserve">
+    <value>This system offers no secure credential storage, so the secret was not kept.</value>
+  </data>
+  <data name="CredentialStoreRefused" xml:space="preserve">
+    <value>The system credential storage refused or failed the request.</value>
+  </data>
+  <data name="CredentialStoreTimedOut" xml:space="preserve">
+    <value>The system credential storage did not answer in time.</value>
+  </data>
   <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
     <value>The reference library answered in a form BookProof does not read.</value>
   </data>
