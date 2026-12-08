@@ -36,6 +36,44 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #596 PDF read-back preflight, image resolution, tagging and stage diagnostics (see `git log --grep "#596"`, local `99ffc418`)
+
+State: pushed to main and verified locally. Do **not** close #596: no CI run covers it, no independent PDF/A or
+PDF/UA validator was run, two captures await a person's approval, and the default PDF bytes changed.
+
+- **Validator unavailable:** veraPDF could not be obtained (Maven Central 429; software.verapdf.org blocked by the
+  proxy, 403). The preflight states on every conformance claim that it is not independently validated.
+- **Read-back preflight** (`Core/Print/Pdf/`): the written PDF is read back for Media/Trim/Bleed boxes, embedded and
+  subset fonts, image placements with effective ppi, the structure tree (figures without alt, tables without headers,
+  skipped heading levels, language, DisplayDocTitle) and the XMP/OutputIntent claims. `PrintPdfPreflight` compares
+  them with the profile (page size and bleed, unembedded fonts, low-resolution images, missing requested tagging,
+  claims that differ or contradict); contradictions block. The report lists the changed settings actually applied;
+  only `debugLinks` is still not applied.
+- **Images:** `pdfImageDpi` drives the engine's resampling; new `pdfImageQuality` (default 85) sets JPEG quality; 0
+  ppi keeps images as they are. The registry has 141 settings.
+- **Tagging:** `pdfTagged` writes a structure tree through `Print/Pdf/PrintStructureTags.cs` over PeachPDF's public tag
+  recorder (no engine patch); running headers and footers are artifacts. The PDF/UA-1 claim is written only with a
+  title and a language; otherwise the new finding `PdfAccessibilityNotClaimed`.
+- **Diagnostics ZIP:** `debugStages`, `pdfPretty` and `verbose` keep the prepared XHTML, the print stylesheet and the
+  line layout; the preflight dialog saves a byte-identical ZIP. By default it redacts book text, free-text setting
+  values, finding messages, document paths, attribute values, CSS strings and URLs; an "include book text" checkbox
+  (off by default) disables redaction. Redaction and determinism are tested.
+- **Test changes with provenance:** `CoreSuite.PrintPdf` tests 1 and 3 asserted the #461 "registered as not applied"
+  behavior (cc62d49a) and are superseded by #596; `CoreSuite.PrintProfiles` registry count 140 → 141 for
+  `pdfImageQuality`; `GuiSuite.PrintOutput` changed only the scripted dialog answer type, assertions unchanged.
+- **New tests:** `CoreSuite.PrintPdfDiagnostics` (5: boxes and fonts; a hand-written PDF contradicting PDF/A-2B and
+  UA-1 claims; tagged and UA-1 output; resampling at 300/150/0 ppi and quality 20; redaction and determinism); GUI
+  `PrintDiagnosticsChecks`.
+- **Rebase:** a `UiText.resx` (en, sr-Latn) conflict with #585 `41dcfa47` was resolved by keeping both sides' strings.
+- **Local evidence (on `41dcfa47`):** Release build 0 warnings; Core 693/693; GUI print 30, pdf 51, diagnostic 2,
+  rule 26 (page 45 and running 7 on the #590 base); format 0; clones exit 0; `tests/ci` OK.
+- **Owner decisions:** default images now resample to 300 ppi at JPEG quality 85 (before effectively 96 ppi at 70),
+  so default PDF bytes change; `pdfImageQuality` is not in the V17 mockup; the UA-1 claim needs a language; undated
+  UA files get the fixed "undated" creation date; the "include book text" checkbox sits in the dialog heading;
+  captures `print-preflight-dialog.png` and `print-preflight-diagnostics.png` await approval.
+- **Open:** no veraPDF in local checks or CI; `debugLinks` not applied; the pages PDF writes no TrimBox/BleedBox;
+  imposed sheets are neither PDF/A nor tagged; range and copies stay with #418; the read-back runs on the UI thread.
+
 ## 2026-12-08 — #590 Declarative page map, running-text variants and mirrored running matter (see `git log --grep "#590"`, local `23a9b0ef`)
 
 State: pushed to main and verified locally. Do **not** close #590: no CI run covers it, the capture awaits a
