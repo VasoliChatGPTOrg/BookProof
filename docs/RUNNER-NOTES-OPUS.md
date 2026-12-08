@@ -36,6 +36,51 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #608 Navigate, cite and export canonical locators (see `git log --grep "#608"`, local `9db97e3e`)
+
+State: pushed to main and verified locally. Do **not** close #608: no CI run covers it, the captures await a person's
+approval, and the export decisions need the owner.
+
+- **Locator search** (`Core/References/Navigation/`: `ReferenceMap`, `ReferenceNavigation`, `ReferenceExport`): one
+  scheme or all, exact labels (A341) and ranges (B33–274); results Found, Ambiguous, Incomplete, Unresolved or
+  Missing. A place is a character offset in the saved revision's XHTML (`ReferencePlace`), independent of view, zoom,
+  fonts, reading position and print profile. A marker's passage runs to the next marker of its scheme; an explicit end
+  leaves a gap with no invented locator.
+- **Quotation:** `ReferenceNavigation.Quote` copies the exact selection (whitespace collapsed, entities and markup
+  handled) with locators in one or all schemes; it refuses a selection inside a tag, an empty one, unsaved draft text
+  and files outside the reading order.
+- **Export:** `ReferenceExport.ExportAsync` works on a copy (revision and Undo unchanged) and writes readable markers
+  `[A19]` (uncertain readings joined by " / "); on request standard page-break semantics and a page-list nav, unless
+  the book already numbers its pages, has no navigation document or the scheme is not a page numbering. No private
+  notes are written; `ReferenceExport.Read` reads markers back; writing goes through `EpubExport.WriteBytesAsync`.
+- **GUI:** command `reference-locators` (References ribbon; disabled with an explanation without a scheme) opens a
+  native dialog: search, results, show a locator selected in Code, references at the selection with copy-quotation,
+  an optional status bar display of canonical references beside the printed page (maps built off the UI thread and
+  cached per book version), and Export EPUB with references (a message in the browser build). 40 UiText and 3
+  ErrorText strings in en and sr-Latn.
+- **Behavior-preserving refactors:** `CitationAnchors.SourcePlace`, `PageList.WithEntries`/`Exists`,
+  `BookSnapshot.WithDocuments`, `EpubExport.WriteBytesAsync`, `SourcePageMarkers.PageBreakSemantics` (same attributes,
+  same order).
+- **Owner decisions** (`reference-coordinates.md`, "Navigation and export (#608)" and "Export decision"): the library
+  stays project-only and the marked copy is always an explicit separate export; standard page-break semantics and
+  page-list for at most one source page numbering, an existing book numbering is kept and a canonical scheme never
+  becomes a page list; `pageBreakSource` and `dc:source`/`source-of` are not written (no ISBN-like source identifier;
+  the Page Source Identification spec is a W3C community group report with a disputed form); non-page schemes have no
+  EPUB standard, so the visible label is the portable part and `data-reference-scheme`/`data-reference-label` are
+  BookProof's own.
+- **Tests:** new `CoreSuite.ReferenceNavigation` (4 checks) and `GuiSuite.ReferenceLocators` (check + capture), with
+  #608 provenance; a deliberate bug (page-break semantics on ambiguous markers) made the export check fail.
+  Mechanics-only changes: `CaptureSourceCoordinates` (#607) uses the shared `CaptureDialogInEachTheme`;
+  `ScriptedClipboard` and `ScriptedDialogs` gained members.
+- **Local evidence (on `1c186ed2`):** Release build 0 warnings (rebuilt after the agent's formatting amend); Core
+  716/716; GUI reference 37 (re-run after the amend), export 33, UI resources 1, undo 103; SingleView build 0 warnings
+  (before rebase); format 0; clones exit 0; `tests/ci` 124 OK; `command_matrix.py --check` OK.
+- **Captures awaiting approval:** `reference-locators-{light,dark,graphite,warmlight}` (headless; 0 clipped, 0 unnamed).
+- **Open:** no inline marker drawing in Code or Design; the status bar choice is not saved with the project; no export
+  from the browser build; `pageBreakSource` needs source identifiers; explicit ranges get no end markers; exported
+  markers are not read back into coordinates; the quotation preview builds maps on the UI thread for very large
+  books.
+
 ## 2026-12-08 — #576 Browser build published fully trimmed (see `git log --grep "#576"`, local `20742d9e`)
 
 State: pushed to main and verified locally for the browser head. Do **not** close #576: Android and iOS are not
