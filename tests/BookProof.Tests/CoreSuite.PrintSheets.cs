@@ -17,6 +17,33 @@ internal sealed partial class CoreSuite
     private static PrintImpositionPlan PrintPlan( int pages, params ( string Key, object Value )[] settings ) =>
         PrintImpositionPlan.Create( pages, PrintA5Width, PrintA5Height, PrintImpositionSettings.Read( PrintProfileStating( settings ) ) );
 
+    /// <summary>The settings that give every page of the imposition book a footer naming it, "Strana" and its number, so that each page can be found on a sheet.</summary>
+    private static readonly ( string Key, object Value )[] PrintNamedFooters = [ ( "footer", "custom" ), ( "footerText", "Strana {page}" ), ( "header", "none" ) ];
+
+    /// <summary>
+    /// The four A6 pages the imposed PDF checks of #462 and #597 place on sheets: thirty numbered lines and a last chapter,
+    /// every page with its named footer.
+    /// </summary>
+    private static async Task<PrintOutput> PrintFourNamedPages()
+    {
+        var lines = Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" );
+        var print = await PrintOnA6( await PrintContentsBook( null, [ "<h1>Glava</h1>" + string.Concat( lines ), "<h1>Kraj</h1><p>Poslednji red.</p>" ] ), PrintProfileStating( PrintNamedFooters ) );
+        Check( print.Layout.PageCount == 4, $"The book for imposition does not have four pages: {print.Layout.PageCount}" );
+        return print;
+    }
+
+    /// <summary>Where a text stands on a page of a PDF, in points: its left and top edges and its width.</summary>
+    private static ( double Left, double Top, double Width ) PrintTextBounds( PdfPageSource pdf, int page, string text )
+    {
+        var content = pdf.GetText( page );
+        var bounds = content.GetBounds( content.Text.IndexOf( text, StringComparison.Ordinal ), text.Length );
+        return ( bounds.Min( rectangle => rectangle.X ), bounds.Min( rectangle => rectangle.Y ), bounds.Max( rectangle => rectangle.X + rectangle.Width ) - bounds.Min( rectangle => rectangle.X ) );
+    }
+
+    /// <summary>Whether a plan places every page of a book of that many pages on exactly one side, and how many places of its sides it leaves blank.</summary>
+    private static ( bool PlacedOnce, int Blanks ) PrintPlacement( PrintImpositionPlan plan, int pages ) =>
+        ( plan.Sides.SelectMany( side => side.Pages ).OfType<int>().Order().SequenceEqual( Enumerable.Range( 0, pages ) ), plan.Sides.Sum( side => side.Pages.Length ) - pages );
+
     private async Task PrintSheetChecks()
     {
         // Issue #462 ("Sheet & binding: sheet size/orientation, imposition, duplex, signature, crop marks, bleed/hard
@@ -71,9 +98,8 @@ internal sealed partial class CoreSuite
                     for ( var pages = 0; pages <= 70; pages ++ )
                     {
                         var plan = PrintPlan( pages, ( "imposition", imposition ) );
-                        var placed = plan.Sides.SelectMany( side => side.Pages ).OfType<int>().Order().ToArray();
-                        var slots = plan.Sides.Sum( side => side.Pages.Length );
-                        Check( placed.SequenceEqual( Enumerable.Range( 0, pages ) ) && plan.Sides.Length == plan.SheetCount * 2 && slots - pages < ( imposition == "sequential" ? 2 : 4 ),
+                        var ( placedOnce, blanks ) = PrintPlacement( plan, pages );
+                        Check( placedOnce && plan.Sides.Length == plan.SheetCount * 2 && blanks < ( imposition == "sequential" ? 2 : 4 ),
                             $"{imposition} with {pages} pages omits or repeats a page, or pads more than a sheet needs: {PrintSides( plan )}" );
                     }
                 }
@@ -117,26 +143,23 @@ internal sealed partial class CoreSuite
         // for each side of each sheet at the size of the sheet, every page of the book drawn once, at its own size, on
         // the half the plan gives it, the back turned where the plan turns it; a plan with a problem gives no PDF; the
         // print it was made from is not changed.
-        var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
-        var book = await PrintContentsBook( null, "<h1>Glava</h1>" + filler, "<h1>Kraj</h1><p>Poslednji red.</p>" );
         await Test( "An imposed PDF holds one sheet side per page with every book page drawn once at its own size on the half its plan gives it, and a plan with a problem gives no PDF",
             async () =>
             {
-                ( string Key, object Value )[] running = [ ( "footer", "custom" ), ( "footerText", "Strana {page}" ), ( "header", "none" ) ];
-                var print = await PrintOnA6( book, PrintProfileStating( running ) );
+                var running = PrintNamedFooters;
+                var print = await PrintFourNamedPages();
                 var printed = print.Pdf.ToArray();
-                Check( print.Layout.PageCount == 4, $"The book for imposition does not have four pages: {print.Layout.PageCount}" );
 
                 var booklet = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ) ] ) );
                 var sheets = PdfPageSource.Open( [ .. booklet.Pdf ] );
                 const double a4Long = 297 * 72 / 25.4, a4Short = 210 * 72 / 25.4, half = a4Long / 2;
                 Check( PrintSides( booklet.Plan ) == "1F[4,1] 1B[2,3]R" && Math.Abs( sheets.GetPageSize( 0 ).Width - a4Long ) < PrintMeasureTolerance && Math.Abs( sheets.GetPageSize( 1 ).Height - a4Short ) < PrintMeasureTolerance,
                     "The booklet is not one landscape A4 sheet with two sides: " + PrintSides( booklet.Plan ) + " on " + sheets.GetPageSize( 0 ) );
-                Check( Found( sheets, 0, "Strana 4" ).Left < half && Found( sheets, 0, "Strana 1" ).Left > half && Found( sheets, 1, "Strana 2" ).Left > half && Found( sheets, 1, "Strana 3" ).Left < half,
+                Check( PrintTextBounds( sheets, 0, "Strana 4" ).Left < half && PrintTextBounds( sheets, 0, "Strana 1" ).Left > half && PrintTextBounds( sheets, 1, "Strana 2" ).Left > half && PrintTextBounds( sheets, 1, "Strana 3" ).Left < half,
                     "The pages are not on the halves the plan gives them, the back turned" );
 
                 var original = PdfPageSource.Open( printed );
-                Check( Math.Abs( Found( sheets, 0, "Strana 1" ).Width - Found( original, 0, "Strana 1" ).Width ) < 0.01 && Math.Abs( Found( sheets, 1, "Red 20." ).Width - Found( original, 1, "Red 20." ).Width ) < 0.01,
+                Check( Math.Abs( PrintTextBounds( sheets, 0, "Strana 1" ).Width - PrintTextBounds( original, 0, "Strana 1" ).Width ) < 0.01 && Math.Abs( PrintTextBounds( sheets, 1, "Red 20." ).Width - PrintTextBounds( original, 1, "Red 20." ).Width ) < 0.01,
                     "A page was scaled on its sheet" );
                 var all = sheets.GetText( 0 ).Text + "\n" + sheets.GetText( 1 ).Text + "\n";
                 Check( Enumerable.Range( 1, 30 ).All( number => all.Split( $"Red {number}.\n" ).Length == 2 ) && all.Split( "Poslednji red." ).Length == 2 && all.Split( "Strana " ).Length == 5,
@@ -145,7 +168,7 @@ internal sealed partial class CoreSuite
                 var flat = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "2-up" ), ( "duplex", "off" ), ( "cropMarks", true ) ] ) );
                 var unmarked = await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "2-up" ), ( "duplex", "off" ) ] ) );
                 var flatSheets = PdfPageSource.Open( [ .. flat.Pdf ] );
-                Check( PrintSides( flat.Plan ) == "1F[1,2] 2F[3,4]" && Found( flatSheets, 0, "Strana 1" ).Left < half && Found( flatSheets, 0, "Strana 2" ).Left > half && Found( flatSheets, 1, "Strana 4" ).Left > half
+                Check( PrintSides( flat.Plan ) == "1F[1,2] 2F[3,4]" && PrintTextBounds( flatSheets, 0, "Strana 1" ).Left < half && PrintTextBounds( flatSheets, 0, "Strana 2" ).Left > half && PrintTextBounds( flatSheets, 1, "Strana 4" ).Left > half
                        && !flat.Pdf.SequenceEqual( unmarked.Pdf ) && flatSheets.GetText( 0 ).Text == PdfPageSource.Open( [ .. unmarked.Pdf ] ).GetText( 0 ).Text,
                     "Two-up sheets do not hold the pages in reading order, or crop marks changed more than the marks" );
 
@@ -153,14 +176,6 @@ internal sealed partial class CoreSuite
                 Check( small.Pdf.IsEmpty && small.Plan.Problems.SequenceEqual( [ PrintImpositionProblem.PagesDoNotFitSheet ] ), "A sheet too small for the pages still gave a PDF" );
                 Check( booklet.Pdf.SequenceEqual( ( await PrintImposer.ImposeAsync( print, PrintProfileStating( [ .. running, ( "imposition", "booklet" ) ] ) ) ).Pdf ) && print.Pdf.SequenceEqual( printed ),
                     "The same print did not give the same sheets, or imposing changed the print" );
-                return;
-
-                static ( double Left, double Width ) Found( PdfPageSource pdf, int page, string text )
-                {
-                    var content = pdf.GetText( page );
-                    var bounds = content.GetBounds( content.Text.IndexOf( text, StringComparison.Ordinal ), text.Length );
-                    return ( bounds.Min( rectangle => rectangle.X ), bounds.Max( rectangle => rectangle.X + rectangle.Width ) - bounds.Min( rectangle => rectangle.X ) );
-                }
             } );
     }
 }

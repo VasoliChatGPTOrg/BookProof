@@ -30,11 +30,22 @@ internal static class PrintProblemText
 
     private static string Of( PrintImpositionProblem problem, PrintArtifacts print, string doesNotFit )
     {
-        if ( problem == PrintImpositionProblem.FoldedSheetsNeedBothSides )
-            return UiText.PrintPreviewFoldedNeedBothSides;
+        var settings = print.Sheets.Settings;
+        var fit = PrintSheetFit.Of( settings, print.PageWidthMicrometers, print.PageHeightMicrometers );
+        var ( offsetX, offsetY ) = settings.Offsets.Largest;
+        return problem switch
+        {
+            PrintImpositionProblem.FoldedSheetsNeedBothSides => UiText.PrintPreviewFoldedNeedBothSides,
 
-        var fit = PrintSheetFit.Of( print.Sheets.Settings, print.PageWidthMicrometers, print.PageHeightMicrometers );
-        return UiText.Format( doesNotFit, Millimetres( fit.NeededWidth ), Millimetres( fit.NeededHeight ), Millimetres( fit.PrintableWidth ), Millimetres( fit.PrintableHeight ) );
+            // Issue #597 (warnings/hardware limits): a signature whole sheets cannot make, and offsets that reach the printer margin, with their numbers.
+            PrintImpositionProblem.SignatureIsNotWholeSheets => UiText.Format( UiText.PrintPreviewSignatureNotWholeSheets, settings.SignaturePages ),
+            PrintImpositionProblem.OffsetsLeavePrintableArea => UiText.Format( UiText.PrintPreviewOffsetsLeavePrintableArea,
+                Millimetres( fit.NeededWidth + 2 * offsetX ),
+                Millimetres( fit.NeededHeight + 2 * offsetY ),
+                Millimetres( fit.PrintableWidth ),
+                Millimetres( fit.PrintableHeight ) ),
+            _ => UiText.Format( doesNotFit, Millimetres( fit.NeededWidth ), Millimetres( fit.NeededHeight ), Millimetres( fit.PrintableWidth ), Millimetres( fit.PrintableHeight ) )
+        };
     }
 
     /// <summary>A length in whole millimetres; half a millimetre is too little to decide a choice of sheet.</summary>

@@ -9057,6 +9057,9 @@ Suggestion: {4}</value>
   <data name="PrintCommandBleed" xml:space="preserve">
     <value>Bleed and printer margins</value>
   </data>
+  <data name="PrintCommandPrinterOffsets" xml:space="preserve">
+    <value>Printer calibration</value>
+  </data>
   <data name="PrintCommandViewLogical" xml:space="preserve">
     <value>Logical pages</value>
   </data>
@@ -10095,6 +10098,42 @@ Suggestion: {4}</value>
   <data name="PrintSettingCropMarks" xml:space="preserve">
     <value>Crop &amp; fold marks</value>
   </data>
+  <data name="PrintSettingGridColumns" xml:space="preserve">
+    <value>Pages across</value>
+  </data>
+  <data name="PrintSettingGridColumnsHelp" xml:space="preserve">
+    <value>Used by the N-up imposition: how many pages stand beside each other on each side of a sheet.</value>
+  </data>
+  <data name="PrintSettingGridRows" xml:space="preserve">
+    <value>Pages down</value>
+  </data>
+  <data name="PrintSettingGridRowsHelp" xml:space="preserve">
+    <value>Used by the N-up imposition: how many rows of pages stand on each side of a sheet.</value>
+  </data>
+  <data name="PrintSettingSignaturePages" xml:space="preserve">
+    <value>Pages per signature</value>
+  </data>
+  <data name="PrintSettingSignaturePagesHelp" xml:space="preserve">
+    <value>Used by the custom signature: a multiple of four, since every folded sheet carries four pages.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetX" xml:space="preserve">
+    <value>Front offset across</value>
+  </data>
+  <data name="PrintSettingFrontOffsetXHelp" xml:space="preserve">
+    <value>Printer calibration: moves the front of every sheet as it is printed, to make up for where the printer puts it. Positive values move right and down.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetY" xml:space="preserve">
+    <value>Front offset down</value>
+  </data>
+  <data name="PrintSettingBackOffsetX" xml:space="preserve">
+    <value>Back offset across</value>
+  </data>
+  <data name="PrintSettingBackOffsetXHelp" xml:space="preserve">
+    <value>Printer calibration of the back: print a test sheet, measure how far the back stands from the front and enter the opposite distance. Positive values move right and down as the back is printed.</value>
+  </data>
+  <data name="PrintSettingBackOffsetY" xml:space="preserve">
+    <value>Back offset down</value>
+  </data>
   <data name="PrintSettingCopies" xml:space="preserve">
     <value>Copies</value>
   </data>
@@ -10280,6 +10319,12 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintChoiceSignature32" xml:space="preserve">
     <value>Signature 32</value>
+  </data>
+  <data name="PrintChoiceNUp" xml:space="preserve">
+    <value>N-up grid</value>
+  </data>
+  <data name="PrintChoiceSignatureCustom" xml:space="preserve">
+    <value>Custom signature</value>
   </data>
   <data name="PrintChoiceSmartPunctuation" xml:space="preserve">
     <value>Smart punctuation</value>
@@ -10838,6 +10883,12 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
     <value>Folded sheets need both sides, but the profile prints one side only.</value>
+  </data>
+  <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
+    <value>A signature of {0} pages cannot be made of whole folded sheets of four pages each. Choose a multiple of four.</value>
+  </data>
+  <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
+    <value>The printer offsets move the pages and their bleed into the printer margin of the sheet: with the offsets the pages need {0} × {1} mm, but the printable area is {2} × {3} mm. Reduce the offsets or the printer margins; nothing is scaled.</value>
   </data>
   <data name="PrintPreviewBookMargins" xml:space="preserve">
     <value>The book’s own page margins decide, so the text may stand outside the margin guides.</value>

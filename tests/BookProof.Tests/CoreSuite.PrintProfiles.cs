@@ -11,12 +11,14 @@ internal sealed partial class CoreSuite
         // Issue #444 (typed setting registry of the V17 fields), extended for Issue #594 ("per-chapter numbering",
         // "collected-note headings"; the V17 footnote options' Numbering field): the 138 settings of the V17 reference are
         // joined by footnoteNumbering and footnoteTitle, which the collected notes read. Issue #596 ("image DPI/quality"):
-        // pdfImageQuality, the JPEG quality of a resampled image, joins them; V17 has the resolution field only.
+        // pdfImageQuality, the JPEG quality of a resampled image, joins them; V17 has the resolution field only. Issue #597
+        // ("user-defined signatures, N-up beyond two", "offsets/calibration") adds gridColumns, gridRows, signaturePages and
+        // the four printer offsets frontOffsetX, frontOffsetY, backOffsetX and backOffsetY, which imposition reads.
         await Test( "The print setting registry lists every V17 setting once with a default it accepts itself",
             () =>
             {
                 var all = PrintSettingRegistry.All;
-                Check( all.Length == 141 && all.Select( definition => definition.Key ).Distinct( StringComparer.Ordinal ).Count() == all.Length, "The registry does not hold the 141 distinct settings" );
+                Check( all.Length == 148 && all.Select( definition => definition.Key ).Distinct( StringComparer.Ordinal ).Count() == all.Length, "The registry does not hold the 148 distinct settings" );
                 Check( all.All( definition => definition.Accepts( definition.Default ) ),
                     "A default is refused by its own setting: " + string.Join( ", ", all.Where( definition => !definition.Accepts( definition.Default ) ).Select( definition => definition.Key ) ) );
                 Check( Enum.GetValues<PrintSettingCategory>().Where( category => category != PrintSettingCategory.TransformRules ).All( category => PrintSettingRegistry.In( category ).Any() )

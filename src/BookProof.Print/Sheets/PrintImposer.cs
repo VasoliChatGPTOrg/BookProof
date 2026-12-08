@@ -12,17 +12,17 @@ public sealed record ImposedPrint( PrintImpositionPlan Plan, ImmutableArray<byte
 /// page for each side of each sheet, with every page of the book drawn at its own size where the plan puts it; the print
 /// itself, its layout and the profile stay as they are. A plan with a problem gives no PDF: nothing is scaled, cut or
 /// left out to make the pages fit.
+/// Issue #597: a page is drawn as far as its bleed reaches beyond its trim (only the fold of a folded sheet keeps its
+/// trim), each side is moved by its printer offset as it is printed, and the crop marks include the cuts between the pages
+/// of a grid and the fold of a folded sheet, whose marks are dashed.
 /// </summary>
 public static class PrintImposer
 {
     private const string Creator = "BookProof";
     private const double MicrometersPerPoint = PaperUnits.MicrometersPerInch / 72.0;
 
-    /// <summary>The length of a crop mark and its distance from the corner it marks, in points: 5 mm and 2 mm.</summary>
-    private const double CropMarkLengthPoints = 5 * 72 / 25.4, CropMarkGapPoints = 2 * 72 / 25.4;
-
-    /// <summary>The width of a crop mark line, in points.</summary>
-    private const double CropMarkWidthPoints = 0.25;
+    /// <summary>The width of a crop or fold mark line, in points.</summary>
+    private const double MarkWidthPoints = 0.25;
 
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
     public static Task<ImposedPrint> ImposeAsync( PrintOutput output, PrintProfile profile, CancellationToken cancellationToken = default )
@@ -49,12 +49,16 @@ public static class PrintImposer
             Deterministic = true
         } );
         var ( sheetWidth, sheetHeight ) = ( Points( settings.SheetWidthMicrometers ), Points( settings.SheetHeightMicrometers ) );
-        var ( pageWidth, pageHeight ) = ( Points( page.Width ), Points( page.Height ) );
+        var marks = settings.CropMarks ? PrintSheetMarks.Of( plan, page.Width, page.Height ) : [];
         foreach ( var side in plan.Sides )
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( sheetWidth, sheetHeight );
             var canvas = target.Canvas;
+
+            // The printer offset moves the side as it is printed, after it is turned.
+            var ( offsetX, offsetY ) = settings.Offsets.Of( side.Back );
+            canvas.PushTransform( Matrix3x2.CreateTranslation( ( float ) Points( offsetX ), ( float ) Points( offsetY ) ) );
             if ( side.Rotated )
             {
                 canvas.PushTransform( Matrix3x2.CreateRotation( MathF.PI, new( ( float ) ( sheetWidth / 2 ), ( float ) ( sheetHeight / 2 ) ) ) );
@@ -65,25 +69,22 @@ public static class PrintImposer
                 if ( side.Pages[ position ] is not { } index )
                     continue;
 
-                var place = plan.Place( side, position, page.Width, page.Height );
-                canvas.PushTransform( Matrix3x2.CreateTranslation( ( float ) Points( place.LeftMicrometers ), ( float ) Points( place.TopMicrometers ) ) );
-                canvas.PushClip( new Rect( 0, 0, pageWidth, pageHeight ) );
+                var trim = plan.Trim( side, position, page.Width, page.Height );
+                var drawn = plan.Bleed( side, position, page.Width, page.Height );
+                canvas.PushTransform( Matrix3x2.CreateTranslation( ( float ) Points( trim.Left ), ( float ) Points( trim.Top ) ) );
+                canvas.PushClip( new Rect( Points( drawn.Left - trim.Left ), Points( drawn.Top - trim.Top ), Points( drawn.Width ), Points( drawn.Height ) ) );
                 source.Paint( index, canvas );
                 canvas.PopClip();
                 canvas.PopTransform();
             }
 
-            if ( settings.CropMarks )
-            {
-                var left = ( sheetWidth - side.Pages.Length * pageWidth ) / 2;
-                DrawCropMarks( canvas, context, new( left, ( sheetHeight - pageHeight ) / 2, side.Pages.Length * pageWidth, pageHeight ) );
-            }
-
+            DrawMarks( canvas, context, marks );
             if ( side.Rotated )
             {
                 canvas.PopTransform();
             }
 
+            canvas.PopTransform();
             target.Finish();
         }
 
@@ -92,20 +93,18 @@ public static class PrintImposer
         return new( plan, [ .. written.ToArray() ] );
     }
 
-    /// <summary>Two short lines at each corner of the block of pages, clear of the corner, which show where the sheet is cut.</summary>
-    private static void DrawCropMarks( Canvas canvas, PdfRenderContext context, Rect block )
+    /// <summary>The crop marks as solid lines and the fold marks as dashed ones.</summary>
+    private static void DrawMarks( Canvas canvas, PdfRenderContext context, ImmutableArray<PrintSheetMark> marks )
     {
         var pen = context.GetPen( PaintColor.Black );
-        pen.Width = CropMarkWidthPoints;
-        // Each corner's marks point away from the block: left and top edges outward by -1, right and bottom by +1.
-        foreach ( var ( x, outwardX ) in ( ReadOnlySpan<( double, int )> ) [ ( block.X, - 1 ), ( block.X + block.Width, 1 ) ] )
+        pen.Width = MarkWidthPoints;
+        foreach ( var mark in marks )
         {
-            foreach ( var ( y, outwardY ) in ( ReadOnlySpan<( double, int )> ) [ ( block.Y, - 1 ), ( block.Y + block.Height, 1 ) ] )
-            {
-                canvas.DrawLine( pen, x + outwardX * CropMarkGapPoints, y, x + outwardX * ( CropMarkGapPoints + CropMarkLengthPoints ), y );
-                canvas.DrawLine( pen, x, y + outwardY * CropMarkGapPoints, x, y + outwardY * ( CropMarkGapPoints + CropMarkLengthPoints ) );
-            }
+            pen.DashStyle = mark.Fold ? DashStyle.Dash : DashStyle.Solid;
+            canvas.DrawLine( pen, Points( mark.X1 ), Points( mark.Y1 ), Points( mark.X2 ), Points( mark.Y2 ) );
         }
+
+        pen.DashStyle = DashStyle.Solid;
     }
 
     private static long Micrometers( double points ) => ( long ) Math.Round( points * MicrometersPerPoint );
