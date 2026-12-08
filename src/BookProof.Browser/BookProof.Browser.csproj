@@ -5,9 +5,12 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>BookProof.Browser</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <!-- Preferences and some bindings use reflection, so nothing is trimmed away. The download is larger than a trimmed
-         build would be. -->
-    <PublishTrimmed>false</PublishTrimmed>
+    <!-- Every assembly is trimmed, the application's own included (#576): JSON goes through generated contexts, options
+         through the configuration binding generator and AXAML bindings are compiled. Warnings name their exact site
+         instead of one summary per assembly, and with warnings as errors any trim warning fails the publish. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
     <Version Condition="'$(BuildVersion)' == ''">0.3.0</Version>
   </PropertyGroup>
   <ItemGroup>

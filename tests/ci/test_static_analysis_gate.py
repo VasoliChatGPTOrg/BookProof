@@ -7,6 +7,7 @@ reached zero suggestions and hints on 2026-12-07, so the workflow now runs the g
 InspectCode finding fails the build; the committed baseline file is gone.
 """
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -152,6 +153,33 @@ class AnalyzerPolicyTests(unittest.TestCase):
         self.assertNotIn('NoWarn', targets)
         editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
         self.assertNotRegex(editorconfig, r'dotnet_diagnostic\.IL\d+\.severity')
+
+    # Issue #576 (restored #406), acceptance "the browser build publishes with full trimming and zero trim warnings":
+    # the browser head trims every assembly, the application's own included, and roots none of them by hand. With
+    # warnings as errors a single trim warning fails the publish, and the browser build of the shared sources runs the
+    # same analyzers at compile time, although the solution does not build it, so reflection cannot return unnoticed.
+    def test_the_browser_head_publishes_fully_trimmed_without_hand_rooted_assemblies(self):
+        project = (ROOT / 'src/BookProof.Browser/BookProof.Browser.csproj').read_text(encoding='utf-8')
+        self.assertIn('<PublishTrimmed>true</PublishTrimmed>', project)
+        self.assertIn('<TrimMode>full</TrimMode>', project)
+        self.assertNotIn('TrimmerRootAssembly', project)
+        self.assertNotIn('TreatWarningsAsErrors', project)
+        targets = (ROOT / 'Directory.Build.targets').read_text(encoding='utf-8')
+        self.assertIn("'$(TargetFramework)' == 'net11.0-browser'", targets)
+
+    # Issue #576, acceptance "the remaining reflection bindings are compiled bindings": a {Binding} in AXAML compiles to
+    # Avalonia's ReflectionBindingExtension, which the trimmer reports (IL2026) and may break once members are trimmed.
+    # The trimmed browser publish of 8 December 2026 found exactly one, in Themes/StudioLayout.axaml.
+    def test_axaml_bindings_are_compiled(self):
+        reflection_binding = re.compile(r'\{(?:Binding|ReflectionBinding)[\s}]')
+        offenders = [
+            f'{path.relative_to(ROOT)}:{number}'
+            for path in sorted((ROOT / 'src').rglob('*.axaml'))
+            if 'bin' not in path.parts and 'obj' not in path.parts
+            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1)
+            if reflection_binding.search(line)
+        ]
+        self.assertEqual([], offenders)
 
     def test_core_reports_blocking_calls_in_asynchronous_code(self):
         editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')

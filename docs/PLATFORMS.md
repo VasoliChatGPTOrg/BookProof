@@ -135,9 +135,12 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
   scan. Compare against a scan needs the desktop or a mobile application until that is implemented.
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
-- **Size.** The browser and Android builds do not trim the application's own assemblies because
-  preferences and some bindings use reflection. The site is about 55 MB
-  uncompressed and 21 MB as a ZIP.
+- **Size.** The browser build is fully trimmed (`TrimMode=full`, #576), the application's own
+  assemblies included and none rooted by hand: JSON goes through generated serializer contexts,
+  `StudioOptions` through the configuration binding generator and AXAML bindings are compiled.
+  With warnings as errors, any trim warning fails the publish. Android trims only the platform's
+  assemblies (`TrimMode=partial`) and the iOS simulator build is not linked; both wait for a
+  fully trimmed build that has actually been run on the device or simulator.
 - **Phones.** The workspace is scaled to fit a narrow screen. That keeps every command reachable
   but is not yet a touch-first layout.
 - **Credentials.** No single-view head keeps a secret across sessions (see
@@ -194,6 +197,27 @@ lookup used to rebuild the navigation map during the export's own refresh. For t
 that rebuild reparsed every document, took 11 to 14 seconds and grew the managed heap from about 200
 to 800 MiB, and the download waited behind it. Position lookups now wait until a file write ends.
 In local Chromium the same download takes about 3 seconds.
+
+### Trimmed browser size (#576)
+
+Measured on 8 December 2026 with `python3 scripts/publish_browser.py` (SDK 11.0.100, Linux) on the same
+source, `edd7f801`, before and after full trimming; MB are decimal and entries include directories, as the
+script prints them. Rebased onto `f332ba69` (#607), the trimmed site measured 41.2 MB (41,157,115 bytes)
+and 15.5 MB as a ZIP (15,531,729 bytes), again with no trim warning.
+
+| Browser build | Site | ZIP | Entries | Trim warnings |
+|---|---|---|---|---|
+| Untrimmed (`PublishTrimmed=false`) | 65.5 MB (65,482,435 bytes) | 24.1 MB (24,094,599 bytes) | 253 | not analyzed |
+| `TrimMode=full`, before the fix | | | | 1: IL2026, the one reflection `{Binding}` in `Themes/StudioLayout.axaml` |
+| `TrimMode=full` | 41.1 MB (41,072,123 bytes) | 15.5 MB (15,504,141 bytes) | 110 | 0 |
+
+The site shrank by 37 % and the ZIP by 36 %. The largest single file, `dotnet.native.wasm`, went from
+11.8 to 10.1 MB; `BookProof.wasm` from 6.3 to 6.0 MB and `BookProof.Core.wasm` from 5.1 to 4.5 MB,
+since embedded samples and fonts stay. The trimmed site passed `tests/browser/smoke.mjs` in local
+Chromium (four layouts and the document workflow, 86,754-byte large export). Its start screen,
+application menu, settings menu and interface language switch rendered pixel-identically to the
+untrimmed site. The earlier 55 MB and 21 MB figures predate later features. Android (`TrimMode=partial`,
+an APK of about 99 MB) and iOS were not measured: this workspace has no Android SDK or macOS.
 
 
 `dotnet publish src/BookProof.Android -c Release` needs

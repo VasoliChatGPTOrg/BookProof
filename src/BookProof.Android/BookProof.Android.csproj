@@ -11,7 +11,8 @@
     <ApplicationVersion>1</ApplicationVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
-    <!-- Preferences and some bindings use reflection, so only the platform's own assemblies are trimmed. -->
+    <!-- Only the platform's own assemblies are trimmed. The shared code publishes fully trimmed in the browser (#576), but
+         this head stays partial until a fully trimmed APK has been built and run with the Android SDK. -->
     <TrimMode>partial</TrimMode>
   </PropertyGroup>
   <ItemGroup>

@@ -2,9 +2,10 @@
   <!-- Trim, single-file and AOT analyzer policy (TD-75, #621; first recorded as #620). The target framework is known only
        after the project body, so this lives here rather than in Directory.Build.props. Every first-party net11.0 project
        under src/ and tools/ reports reflection-based serialization and lookups as errors: JSON goes through generated
-       JsonSerializerContexts. Libraries are also marked trimmable. Platform heads (browser, Android, iOS) and test
-       projects are not covered yet; external/PeachPDF keeps its own policy. -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0' and ( $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('src/')) or $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('tools/')) )">
+       JsonSerializerContexts. Libraries are also marked trimmable. The browser build (net11.0-browser) is covered too and
+       publishes fully trimmed (#576). The Android and iOS heads and the test projects are not covered yet;
+       external/PeachPDF keeps its own policy. -->
+  <PropertyGroup Condition="( '$(TargetFramework)' == 'net11.0' or '$(TargetFramework)' == 'net11.0-browser' ) and ( $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('src/')) or $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('tools/')) )">
     <IsTrimmable Condition="'$(OutputType)' == 'Library'">true</IsTrimmable>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
