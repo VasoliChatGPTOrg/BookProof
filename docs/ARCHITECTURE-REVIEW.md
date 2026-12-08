@@ -157,5 +157,6 @@ delegate overloads.
 Owner-thread DOM serialization and the uninterruptible native PDF render
 are deliberate boundaries. The remaining risks include live DOM and
 workspace compatibility APIs and coordination across the desktop shell.
+The [command independence audit](design/ARCHITECTURE-AUDIT-527.md) (#527) measures that coordination and proposes TD-79 to TD-87.
 [Technical debt](https://github.com/VasoliChatGPTOrg/BookProof/issues/611) ·
 [Verification](design/LOOP-STATUS.md)
