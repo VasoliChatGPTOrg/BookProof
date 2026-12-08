@@ -33,6 +33,7 @@ internal sealed partial class CoreSuite
         await CharacterFormatting();
         await TextTransforms();
         await TextNormalizationChecks();
+        await SerbianCatalogChecks();
         await TypographyEditing();
         await TransactionalHistory();
         await PendingChangeStates();

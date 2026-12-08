@@ -11,8 +11,8 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 351
-- Registered by literal or constant: 286; registered from a table (the Handler column lists the files that name them): 56
+- Commands in the catalog: 352
+- Registered by literal or constant: 287; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 83
 - Named by no test: 0
@@ -240,7 +240,7 @@ None.
 | `workspace-edit` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellCommandCoverage.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-compare` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-reading` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.ReadingColumns.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
-| `workspace-print` | Workspace | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `GuiSuite.DialogGridPlacement.cs`<br>`GuiSuite.PrintColumns.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintCover.cs`<br>`GuiSuite.PrintImposition.cs`<br>`GuiSuite.PrintOutput.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintProfileFindings.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettingPreview.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TransformRuleEditor.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `workspace-print` | Workspace | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `GuiSuite.DialogGridPlacement.cs`<br>`GuiSuite.PrintColumns.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintCover.cs`<br>`GuiSuite.PrintImposition.cs`<br>`GuiSuite.PrintOutput.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintProfileFindings.cs`<br>`GuiSuite.PrintProfileNotification.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettingPreview.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TransformRuleEditor.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `workspace-structure` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-review` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-publishing` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
@@ -372,6 +372,7 @@ None.
 | `interface-language-system` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs` | ribbon-v7.1 |
 | `interface-language-english` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantWorkflows.cs` | ribbon-v7.1 |
 | `interface-language-serbian` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantWorkflows.cs` | ribbon-v7.1 |
+| `interface-language-serbian-cyrillic` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs` | ribbon-v7.1 |
 | `collapse-ribbon` | View | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.Ribbon.cs` | `GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1 |
 | `pdf-previous` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.Editing.cs`<br>`GuiSuite.PdfContinuous.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PdfTextSync.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs` | workspaces-v17 |
 | `pdf-next` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.Editing.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.LargeWork.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.WindowDisposal.cs` | workspaces-v17 |

@@ -1,0 +1,71 @@
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
+
+internal sealed partial class CoreSuite
+{
+    private static readonly string SourceDirectory = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../src" ) );
+
+    private async Task SerbianCatalogChecks()
+    {
+        // Issue #521 (Serbian must have two separately selectable script variants, with correct digraphs, capitalization and
+        // preservation of identifiers; future features maintain resource parity in CI): the Cyrillic catalogs are generated from
+        // the Latin ones, so a Latin entry added, changed or removed without regenerating them fails here instead of shipping an
+        // English fallback or a stale Cyrillic text.
+        await Test( "Checked-in Serbian Cyrillic catalogs are exactly the transliteration of the current Serbian Latin catalogs", CheckGeneratedCyrillicCatalogs );
+        // Issue #521 (keep technical identifiers, markup vocabulary, shortcuts and placeholders unchanged; correct digraphs and
+        // capitalization): format items, acronyms, units, file and address tokens stay Latin, Serbian case endings convert, the
+        // SerbianScript digraph exceptions decide lj, nj and dž, and the Latin autonym stays as written.
+        await Test( "Serbian Cyrillic catalog transliteration keeps format items and technical tokens and converts Serbian words", CheckCatalogTransliterationRules );
+        // Issue #521 (flag uncertain translations for review; never a silent guess): an unlisted word in capitals may be an
+        // acronym or a Serbian word, so generation refuses it until it is classified.
+        await Test( "Serbian Cyrillic catalog generation refuses words in capitals that are not classified", CheckUnclassifiedCapitals );
+    }
+
+    private static Task CheckGeneratedCyrillicCatalogs()
+    {
+        var catalogs = SerbianCyrillicCatalog.Generate( SourceDirectory );
+        Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( [ "ErrorText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx" ] ),
+            "The generator did not find exactly the interface and error catalogs" );
+        foreach ( var catalog in catalogs )
+        {
+            var checkedIn = File.Exists( catalog.CyrillicPath ) ? File.ReadAllText( catalog.CyrillicPath ).ReplaceLineEndings( "\n" ) : null;
+            Check( checkedIn == catalog.Text, $"{catalog.CyrillicPath} is not the transliteration of {Path.GetFileName( catalog.LatinPath )}; {SerbianCyrillicCatalog.RegenerateHint}" );
+        }
+        return Task.CompletedTask;
+    }
+
+    private static Task CheckCatalogTransliterationRules()
+    {
+        ( string Key, string Latin, string Cyrillic )[] cases =
+        [
+            ( "Key", "Ljubav: {0} od {1:N0} · {{page}} · {2,-4:0.0} njiva", "Љубав: {0} од {1:N0} · {{page}} · {2,-4:0.0} њива" ),
+            ( "Key", "Nadživeti, injekcija, konjunkcija i podžanr; džak i konj", "Надживети, инјекција, конјункција и поджанр; џак и коњ" ),
+            ( "Key", "Izvoz PDF-a, CSS-om i ID-jevi u BookProof-u (macOS, XPath) na 12 mm, 300 ppi", "Извоз PDF-а, CSS-ом и ID-јеви у BookProof-у (macOS, XPath) на 12 mm, 300 ppi" ),
+            ( "Key", "Otvorite chapter.xhtml#uvod, https://example.com, .zip, @page i h2 elemente", "Отворите chapter.xhtml#uvod, https://example.com, .zip, @page и h2 елементе" ),
+            ( "Key", "Upišite „set NAZIV=VREDNOST“, a Enter potvrđuje", "Упишите „set НАЗИВ=ВРЕДНОСТ“, а Enter потврђује" ),
+            ( "Key", "Kôd: Српски (ћирилица)", "Ко\u0302д: Српски (ћирилица)" ),
+            ( "SerbianLanguageName", "Srpski (latinica)", "Srpski (latinica)" )
+        ];
+        foreach ( var ( key, latin, cyrillic ) in cases )
+        {
+            var converted = SerbianCyrillicCatalog.Transliterate( key, latin );
+            Check( converted == cyrillic, $"{latin} became {converted}" );
+        }
+        return Task.CompletedTask;
+    }
+
+    private static Task CheckUnclassifiedCapitals()
+    {
+        try
+        {
+            _ = SerbianCyrillicCatalog.Transliterate( "Key", "Uvezi RTF datoteku" );
+            Check( false, "An unclassified word in capitals was transliterated" );
+        }
+        catch ( InvalidDataException refusal )
+        {
+            Check( refusal.Message.Contains( "RTF", StringComparison.Ordinal ), refusal.Message );
+        }
+        return Task.CompletedTask;
+    }
+}

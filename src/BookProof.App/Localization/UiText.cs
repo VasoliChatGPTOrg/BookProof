@@ -72,6 +72,7 @@ internal static partial class UiText
     {
         InterfaceLanguage.English => EnglishLanguageName,
         InterfaceLanguage.Serbian => SerbianLanguageName,
+        InterfaceLanguage.SerbianCyrillic => SerbianCyrillicLanguageName,
         _ => System
     };
 

@@ -1,4 +1,8 @@
+using System.Collections;
 using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -21,6 +25,25 @@ internal sealed partial class GuiSuite
         }
     }
 
+    /// <summary>A workspace with the Revision open and an unsaved draft of book.xhtml, whose language handoff the checks follow.</summary>
+    private ( StudioWindow Studio, SourceBuffer Buffer ) StudioWithRevisionDraft()
+    {
+        var studio = OpenStudio();
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Numbers matter", "Numbers still matter", StringComparison.Ordinal ) );
+        return ( studio, buffer );
+    }
+
+    /// <summary>Runs a language command and returns the window that took over the workspace once it has adopted it.</summary>
+    private StudioWindow HandOver( StudioWindow studio, string command )
+    {
+        Execute( studio, command );
+        Check( studio.Successor is not null, "Choosing a language did not hand the workspace to a window in that language" );
+        Pump( studio.Successor!.AdoptionTask );
+        return studio.Successor;
+    }
+
     private void InterfaceLanguageChecks()
     {
         Test( "Choosing the interface language shows the open workspace in it at once, keeping its session, drafts and state, and saves the choice for the next start",
@@ -29,16 +52,10 @@ internal sealed partial class GuiSuite
             var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
             WithInterfaceLanguageRestored( () =>
             {
-                var studio = OpenStudio();
+                var ( studio, buffer ) = StudioWithRevisionDraft();
                 var setting = studio.UiLanguage;
-                Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
-                var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-                studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Numbers matter", "Numbers still matter", StringComparison.Ordinal ) );
                 var ( session, state, draft ) = ( studio.Session, studio.State, buffer.Draft );
-                Execute( studio, "interface-language-serbian" );
-                var translated = studio.Successor;
-                Check( translated is not null, "Choosing a language did not hand the workspace to a window in that language" );
-                Pump( translated!.AdoptionTask );
+                var translated = HandOver( studio, "interface-language-serbian" );
                 Check( setting.Saved == InterfaceLanguage.Serbian && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianLatinTag
                     && Home( translated ) == UiText.Resources.GetString( nameof( UiText.Home ), serbian ),
                     "The open workspace did not switch to Serbian: " + Home( translated ) );
@@ -73,13 +90,70 @@ internal sealed partial class GuiSuite
             string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( UiText.BookPaletteOcean ) ).Caption;
         } );
 
+        // Issue #521 (Serbian Cyrillic is a separately selectable locale; persist the selected language and switch all open UI
+        // surfaces immediately, without restarting or changing book language, drafts or workspace state, as #212 requires): the
+        // Cyrillic choice hands the open workspace to a Cyrillic window with its session and draft, and is saved for the next start.
+        Test( "Choosing Serbian Cyrillic shows the open workspace in Cyrillic at once, keeping its session and draft, and saves the choice",
+            () =>
+        {
+            var cyrillic = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianCyrillicTag );
+            WithInterfaceLanguageRestored( () =>
+            {
+                var ( studio, buffer ) = StudioWithRevisionDraft();
+                var setting = studio.UiLanguage;
+                var ( session, draft ) = ( studio.Session, buffer.Draft );
+                var translated = HandOver( studio, "interface-language-serbian-cyrillic" );
+                var home = ( string ) translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+                Check( setting.Saved == InterfaceLanguage.SerbianCyrillic && CultureInfo.DefaultThreadCurrentUICulture?.Name == InterfaceLanguageSetting.SerbianCyrillicTag
+                    && home == UiText.Resources.GetString( nameof( UiText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
+                    "The open workspace did not switch to Serbian Cyrillic: " + home );
+                Check( ReferenceEquals( translated.Session, session ) && buffer.Draft == draft && buffer.Modified, "The workspace or its draft did not survive the change to Cyrillic" );
+                Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianCyrillicLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
+                Check( new InterfaceLanguageSetting( setting.SettingsPath ).Saved == InterfaceLanguage.SerbianCyrillic, "The Cyrillic choice was not saved for the next start" );
+                translated.CloseTestSession();
+            } );
+        } );
+
+        // Issue #521 (exact key parity across locales; preserve placeholders and format specifiers; no silent English fallback for
+        // supported UI text), as the "UI resources translate Serbian" check does for Latin: every English entry of the interface and
+        // error catalogs has its own Serbian Cyrillic text, which is a valid composite format with the English placeholders.
+        Test( "Serbian Cyrillic catalogs translate every interface and error entry into a valid format with the English placeholders",
+            () =>
+        {
+            // The catalog culture itself without parents, so a missing satellite assembly cannot pass by falling back to English.
+            var cyrillic = CultureInfo.GetCultureInfo( "sr-Cyrl" );
+            foreach ( var resources in new[] { UiText.Resources, CoreErrorText.Resources } )
+            {
+                var english = resources.GetResourceSet( CultureInfo.InvariantCulture, true, false )!;
+                var translated = resources.GetResourceSet( cyrillic, true, false );
+                Check( translated is not null, $"{resources.BaseName}: the Serbian Cyrillic catalog is missing" );
+                var entries = 0;
+                foreach ( DictionaryEntry entry in english )
+                {
+                    var key = ( string ) entry.Key;
+                    var text = translated!.GetString( key );
+                    Check( text is not null, $"{resources.BaseName}: {key} has no Serbian Cyrillic text" );
+                    _ = CompositeFormat.Parse( text! );
+                    Check( FormatItems( text! ).SequenceEqual( FormatItems( ( string ) entry.Value! ) ), $"{resources.BaseName}: {key} changed its placeholders: {text}" );
+                    entries ++;
+                }
+                Check( entries > 0, $"{resources.BaseName}: the English catalog is empty" );
+            }
+            return;
+            IEnumerable<string> FormatItems( string text ) => Regex.Matches( text, @"(?<!\{)\{(\d+)(?:[,:][^{}]*)?\}" ).Select( item => item.Groups[ 1 ].Value ).Order( StringComparer.Ordinal );
+        } );
+
         Test( "The interface language is saved per user and applies English or Serbian text at the next start without changing the book language or bytes",
             () =>
         {
             var english = CultureInfo.GetCultureInfo( "en-US" );
             Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.Serbian, english ).Name == InterfaceLanguageSetting.SerbianLatinTag );
             Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.English, CultureInfo.GetCultureInfo( "sr-Latn-RS" ) ).Name == InterfaceLanguageSetting.EnglishTag );
-            Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.System, CultureInfo.GetCultureInfo( "sr-Cyrl-RS" ) ).Name == InterfaceLanguageSetting.SerbianLatinTag );
+            // Issue #521 (Serbian has two separately selectable script variants) supersedes the Latin-only mapping of #60: a system
+            // in Serbian Cyrillic now selects the Cyrillic catalog instead of the Latin one, and Serbian Latin stays Latin.
+            Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.System, CultureInfo.GetCultureInfo( "sr-Cyrl-RS" ) ).Name == InterfaceLanguageSetting.SerbianCyrillicTag );
+            Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.System, CultureInfo.GetCultureInfo( "sr-Latn-RS" ) ).Name == InterfaceLanguageSetting.SerbianLatinTag );
+            Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.SerbianCyrillic, english ).Name == InterfaceLanguageSetting.SerbianCyrillicTag );
             Check( InterfaceLanguageSetting.Culture( InterfaceLanguage.System, CultureInfo.GetCultureInfo( "de-DE" ) ).Name == "de-DE" );
 
             var interfaceCulture = CultureInfo.CurrentUICulture;

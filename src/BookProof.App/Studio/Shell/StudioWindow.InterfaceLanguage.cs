@@ -14,11 +14,13 @@ public sealed partial class StudioWindow
     /// <summary>The successor's adoption of this window's workspace; tests wait for it.</summary>
     internal Task AdoptionTask { get; private set; } = Task.CompletedTask;
 
-    private void RegisterInterfaceLanguageCommands() => _commandRouter.Register( [ "interface-language-system", "interface-language-english", "interface-language-serbian" ],
+    private void RegisterInterfaceLanguageCommands() => _commandRouter.Register(
+        [ "interface-language-system", "interface-language-english", "interface-language-serbian", "interface-language-serbian-cyrillic" ],
         id => ChooseInterfaceLanguage( id switch
         {
             "interface-language-english" => InterfaceLanguage.English,
             "interface-language-serbian" => InterfaceLanguage.Serbian,
+            "interface-language-serbian-cyrillic" => InterfaceLanguage.SerbianCyrillic,
             _ => InterfaceLanguage.System
         } ) );
 

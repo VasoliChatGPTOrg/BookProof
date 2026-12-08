@@ -351,6 +351,7 @@ internal static class StudioCommandCatalog
         new( "interface-language-system", UiText.SystemInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "interface-language-english", UiText.EnglishInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "interface-language-serbian", UiText.SerbianInterfaceLanguage, UiText.InterfaceLanguageTitle ),
+        new( "interface-language-serbian-cyrillic", UiText.SerbianCyrillicInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "collapse-ribbon", UiText.CollapseOrExpandRibbon, UiText.View, new( Key.F1, ShortcutKeys.Command ), Icon: "chevron-down" ),
         new( "pdf-previous", UiText.PreviousPDFPage, UiText.PDF, Icon: "previous" ),
         new( "pdf-next", UiText.NextPDFPage, UiText.PDF, Icon: "next" ),

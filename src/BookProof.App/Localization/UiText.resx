@@ -2566,10 +2566,16 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
     <value>Serbian (Cyrillic)</value>
   </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
-    <value>Interface language: Srpski</value>
+    <value>Interface language: Srpski (latinica)</value>
   </data>
   <data name="SerbianLanguageName" xml:space="preserve">
     <value>Srpski (latinica)</value>
+  </data>
+  <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
+    <value>Interface language: Српски (ћирилица)</value>
+  </data>
+  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
+    <value>Српски (ћирилица)</value>
   </data>
   <data name="SerbianLatin" xml:space="preserve">
     <value>Serbian (Latin)</value>

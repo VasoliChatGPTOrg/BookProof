@@ -120,11 +120,19 @@ internal static class SerbianScript
     /// The whole <paramref name="word"/> in the other script: Latin for a word of Serbian Cyrillic letters, Cyrillic for
     /// one of Serbian Latin letters, or null when it is neither. A hyphenated word is spelled part by part.
     /// </summary>
-    internal static string? OtherScript( string word )
+    internal static string? OtherScript( string word ) =>
+        ( CyrillicToLatin( word, 0, word.Length ) ?? LatinToCyrillic( word, 0, word.Length, out _ ) ) is { } letters ? Spelled( word, letters ) : null;
+
+    /// <summary>
+    /// The whole Latin <paramref name="word"/> in Cyrillic, or null when it has a character outside the Serbian Latin alphabet;
+    /// <paramref name="ambiguous"/> tells whether a digraph after a prefix was read as one letter without an exception.
+    /// </summary>
+    internal static string? LatinWordToCyrillic( string word, out bool ambiguous ) =>
+        LatinToCyrillic( word, 0, word.Length, out ambiguous ) is { } letters ? Spelled( word, letters ) : null;
+
+    /// <summary>The word with each of its graphemes replaced by the spelling of <paramref name="letters"/>.</summary>
+    private static string Spelled( string word, List<TypographyReplacement> letters )
     {
-        var letters = CyrillicToLatin( word, 0, word.Length ) ?? LatinToCyrillic( word, 0, word.Length, out _ );
-        if ( letters is null )
-            return null;
         var spelled = new StringBuilder( word );
         foreach ( var letter in letters.OrderByDescending( letter => letter.Start ) )
         {

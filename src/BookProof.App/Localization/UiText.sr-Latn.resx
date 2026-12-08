@@ -2566,10 +2566,16 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
     <value>Srpski (ćirilica)</value>
   </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
-    <value>Jezik interfejsa: Srpski</value>
+    <value>Jezik interfejsa: Srpski (latinica)</value>
   </data>
   <data name="SerbianLanguageName" xml:space="preserve">
     <value>Srpski (latinica)</value>
+  </data>
+  <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
+    <value>Jezik interfejsa: Srpski (ćirilica)</value>
+  </data>
+  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
+    <value>Српски (ћирилица)</value>
   </data>
   <data name="SerbianLatin" xml:space="preserve">
     <value>Srpski (latinica)</value>
