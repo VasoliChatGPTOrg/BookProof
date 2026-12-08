@@ -8,6 +8,10 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     private readonly WorkspaceStorage _native = new();
 
     internal Func<string, string[], Task<string?>>? Pick { get; set; }
+
+    // TD-80 (proposed in #527): lets a test hold a command workflow in its worker phase while it reads the chosen file.
+    internal Func<string, CancellationToken, Task<ImmutableArray<byte>>>? ReadResource { get; set; }
+
     internal Func<string, string, Task<string?>>? SavePath { get; set; }
     internal Func<ReviewProject, string, Task>? SaveProject { get; set; }
     internal Func<Book, string, IEnumerable<string?>, Task>? WriteRevision { get; set; }
@@ -20,7 +24,7 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => _native.ReadImageAsync( path, ct );
 
-    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => _native.ReadResourceAsync( path, ct );
+    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => ReadResource?.Invoke( path, ct ) ?? _native.ReadResourceAsync( path, ct );
 
     public Task<string?> SavePathAsync( IStorageProvider storage, string name, string pattern )
         => SavePath?.Invoke( name, pattern ) ?? _native.SavePathAsync( storage, name, pattern );

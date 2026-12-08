@@ -161,7 +161,11 @@ public sealed partial class StudioWindow
         public void Complete( TextArea textArea, ISegment completionSegment, EventArgs args ) => insert( completionSegment, entry );
     }
 
-    private readonly LatestOperation _sourceEdits = new();
+    /// <summary>The source-changing command workflows: one at a time, newest wins (see <see cref="SourceCommandWorkflows"/>).</summary>
+    private readonly SourceCommandWorkflows _sourceEdits = new();
+
+    /// <summary>Completion by command or while typing; it supersedes only an earlier completion, never a command workflow (TD-80).</summary>
+    private readonly LatestOperation _sourceCompletion = new();
 
     private const string AutomaticCompletionCommand = "source-auto-complete";
 
@@ -171,7 +175,7 @@ public sealed partial class StudioWindow
     /// <summary>The completion that typing last asked for; it ends when the popup is shown, nothing is offered or newer work replaced it.</summary>
     internal Task TypingCompletionTask { get; private set; } = Task.CompletedTask;
 
-    private Task CompleteSourceAsync() => _sourceEdits.RunAsync( work => CompleteSourceAsync( work, false ) );
+    private Task CompleteSourceAsync() => _sourceCompletion.RunAsync( work => CompleteSourceAsync( work, false ) );
 
     /// <summary>Whether the active resource is a writable Revision stylesheet or XML resource open in a source editor.</summary>
     private bool WritableVocabularyResourceSelected => !PdfFocused && State is { ActiveSide: BookSide.Revision, ActivePath: { } path }
@@ -200,7 +204,7 @@ public sealed partial class StudioWindow
         var stylesheet = Session.BookFor( buffer.Side ) is { } book && SourceCompletionCatalog.IsStylesheet( book, buffer.Path );
         if ( !SourceCompletion.TypingOffersCompletion( editor.Document.GetText( start, caret - start ), stylesheet ) || CommandUnavailable( "source-complete" ) is not null )
             return;
-        TypingCompletionTask = _sourceEdits.RunAsync( async work =>
+        TypingCompletionTask = _sourceCompletion.RunAsync( async work =>
         {
             await Task.Delay( TypingCompletionDelay, work.Token );
             if ( work.IsCurrent && editor.CaretOffset == caret && ActiveSourceCompletion is null && CommandUnavailable( "source-complete" ) is null )

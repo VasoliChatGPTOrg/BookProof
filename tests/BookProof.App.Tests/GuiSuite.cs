@@ -121,6 +121,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintCoverInspector();
         PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
+        TypingCompletionDuringCommandWorkflow();
         StylesheetCompletion();
         PackageCompletion();
         ZoteroConnectionWorkflow();
