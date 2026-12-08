@@ -1,20 +1,19 @@
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
-/// Edits the project's bibliography settings (#392): the heading text and level a generated bibliography is written with and where
-/// Insert bibliography places it, with a preview of the heading markup and the placement. It names the citation format the project
-/// style defines, which decides between notes and in-text citations. Nothing changes until the dialog is confirmed; confirming returns
-/// only the settings.
+/// Edits project bibliography settings (#392, #393), including the heading, placement, and records to include even when uncited.
+/// It previews the heading and placement and returns the settings only after confirmation.
 /// </summary>
 internal sealed class BibliographySettingsDialog : StudioDialog
 {
     private readonly TextBox _heading;
     private readonly ComboBox _level;
     private readonly ComboBox _placement;
+    private readonly ListBox _additionalItems;
     private readonly TextBlock _preview = WrappedText( "" );
     private readonly Button _use;
 
-    internal BibliographySettingsDialog( BibliographySettings saved, CitationStyleOption? style, string? styleProblem )
+    internal BibliographySettingsDialog( BibliographySettings saved, CitationStyleOption? style, string? styleProblem, ImmutableArray<BibliographicItem> records )
     {
         Title = UiText.RibbonBibliographySettings;
         Classes.Add( StudioClasses.PresentationDialog );
@@ -32,6 +31,19 @@ internal sealed class BibliographySettingsDialog : StudioDialog
             new( BibliographyPlacement.OwnDocument, UiText.BibliographyPlacementOwnDocument )
         ];
         _placement = ChoiceField( "BibliographySettingsPlacement", placements, saved.Placement, UiText.BibliographyPlacement );
+        var rows = records.Select( item => new ViewChoice<BibliographicKey>( item.Key, CitationRecordText.Describe( item ) ) ).ToArray();
+        _additionalItems = Register( "BibliographySettingsAdditionalItems", new ListBox
+        {
+            SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle,
+            ItemsSource = rows,
+            MaxHeight = StudioLayout.Number( "CitationStyleDialog.ListHeight" ),
+            IsVisible = rows.Length > 0
+        }, UiText.BibliographyAdditionalItems );
+        var included = saved.AdditionalItems.ToHashSet();
+        foreach ( var row in rows.Where( row => included.Contains( row.Value ) ) )
+        {
+            _additionalItems.SelectedItems?.Add( row );
+        }
         Register( "BibliographySettingsPreview", _preview );
         _use = Register( "BibliographySettingsUse", PrimaryButton( UiText.BibliographySettingsUse, Settings ) );
 
@@ -44,7 +56,13 @@ internal sealed class BibliographySettingsDialog : StudioDialog
             Pair( UiText.BibliographyHeadingLevel, _level, UiText.BibliographyPlacement, _placement ),
             Register( "BibliographySettingsFormat", WrappedText( StyleText( style, styleProblem ) ) ),
             DialogTitle( UiText.BibliographySettingsPreview ),
-            _preview );
+            _preview,
+            new TextBlock
+            {
+                Text = UiText.BibliographyAdditionalItems,
+                IsVisible = _additionalItems.IsVisible
+            },
+            _additionalItems );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.BibliographySettingsIntro ) ], _use, fields );
 
         _heading.TextChanged += ( _, _ ) => Changed();
@@ -59,7 +77,16 @@ internal sealed class BibliographySettingsDialog : StudioDialog
 
     private BibliographyPlacement Placement => ( _placement.SelectedItem as DialogOption<BibliographyPlacement> )?.Value ?? BibliographyPlacement.Caret;
 
-    private object? Settings() => Heading.Length is > 0 and <= BibliographyGeneration.MaximumHeadingLength ? new BibliographySettings( Heading, Level, Placement ) : null;
+    private object? Settings()
+    {
+        if ( Heading.Length is 0 or > BibliographyGeneration.MaximumHeadingLength )
+            return null;
+        var selected = _additionalItems.SelectedItems?.OfType<ViewChoice<BibliographicKey>>().ToHashSet() ?? [];
+        return new BibliographySettings( Heading, Level, Placement )
+        {
+            AdditionalItems = [ .. _additionalItems.Items.OfType<ViewChoice<BibliographicKey>>().Where( selected.Contains ).Select( item => item.Value ) ]
+        };
+    }
 
     /// <summary>The citation format the project style defines, and whether it has a bibliography at all; a saved style that cannot be read names its problem.</summary>
     private static string StyleText( CitationStyleOption? style, string? problem )
@@ -74,7 +101,7 @@ internal sealed class BibliographySettingsDialog : StudioDialog
     /// <summary>Shows the heading markup the settings write and where Insert bibliography places it; Use needs a valid heading.</summary>
     private void Changed()
     {
-        var valid = Settings() is BibliographySettings;
+        var valid = Heading.Length is > 0 and <= BibliographyGeneration.MaximumHeadingLength;
         _use.IsEnabled = valid;
         if ( !valid )
         {

@@ -1,19 +1,20 @@
 namespace Vipl.BookProof.Core;
 
 /// <summary>
-/// The citations of the revision in <see cref="CitationReadingOrder"/>, with the records they cite, as the CSL processor renders
-/// them. A citation the reading order leaves out is counted in <see cref="Unresolved"/>. In a note style each citation counts as its
-/// own note, numbered in reading order.
+/// The citations of the revision in <see cref="CitationReadingOrder"/>, with their records and any records explicitly included
+/// in the bibliography. Unresolved citations are counted separately. In a note style each citation is numbered in reading order.
 /// </summary>
 public sealed record CitationScope( ImmutableArray<CslItemData> Items, ImmutableArray<CitationOccurrence> Occurrences, int Unresolved )
 {
+    internal ImmutableArray<string> UncitedItemIds { get; init; } = [];
+
     /// <summary>The most citations a style preview renders.</summary>
     private const int PreviewCitations = 8;
 
     /// <summary>The most library records a preview lists when the book cites none.</summary>
     private const int PreviewRecords = 8;
 
-    /// <summary>The citations in <see cref="CitationReadingOrder"/> and the records they cite, each once, in the order first cited.</summary>
+    /// <summary>The citations in reading order, plus the records selected for the bibliography in the project settings.</summary>
     public static CitationScope Collect( CitationLibrary library, Book revision, CancellationToken ct = default ) =>
         From( library, CitationReadingOrder.Of( library, revision, ct ) );
 
@@ -27,23 +28,29 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
     internal static CitationScope Of( CitationLibrary library, ImmutableArray<CitationOccurrence> ordered, int unresolved )
     {
         var records = library.Items.ToDictionary( item => item.Key );
-        var cited = ordered
+        var additional = library.Bibliography?.AdditionalItems ?? [];
+        var included = ordered
             .SelectMany( occurrence => occurrence.Items )
             .Select( item => item.Key )
+            .Concat( additional )
             .Distinct()
             .Select( key => CslItemData.FromBibliographic( records[ key ] ) )
             .ToImmutableArray();
-        return new( cited, ordered, unresolved );
+        return new( included, ordered, unresolved )
+        {
+            UncitedItemIds = [ .. additional.Select( CslItemData.IdOf ) ]
+        };
     }
 
-    /// <summary>The citations and the bibliography of the cited records in the chosen style.</summary>
+    /// <summary>The citations and bibliography in the chosen style, including explicitly selected records.</summary>
     public CslRendering Render( CitationStyleChoice choice, CancellationToken ct = default ) => Render( choice, choice.Locale, ct );
 
     /// <summary>The citations and the bibliography in the chosen style and the given language, which null leaves to the style.</summary>
     internal CslRendering Render( CitationStyleChoice choice, string? language, CancellationToken ct ) =>
         CslProcessor.Render( Request( choice, Clusters( choice.Option.Style, Occurrences ), Items ) with
         {
-            Language = language
+            Language = language,
+            UncitedItemIds = UncitedItemIds
         },
             ct );
 

@@ -7207,10 +7207,10 @@ Predlog: {4}</value>
     <value>Naslov</value>
   </data>
   <data name="BibliographyIntro" xml:space="preserve">
-    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, na mesto kursora u {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+    <value>Umeće citirane i izričito uključene zapise, prikazane u stilu {0}, na mesto kursora u {1} kao jednu izmenu koja može da se opozove.</value>
   </data>
   <data name="BibliographySummary" xml:space="preserve">
-    <value>Broj stavki: {0}; broj povezanih citata: {1}.</value>
+    <value>Broj stavki: {0} · broj povezanih citata: {1}</value>
   </data>
   <data name="CitationsLeftOut" xml:space="preserve">
     <value>Izostavljeni su povezani citati čiji tekst više nije u redosledu čitanja knjige (spine) (broj: {0}).</value>
@@ -7231,10 +7231,10 @@ Predlog: {4}</value>
     <value>Dokument ili kursor su se promenili dok je dijalog bibliografije bio otvoren, pa ništa nije umetnuto.</value>
   </data>
   <data name="BibliographyIntroEndOfBook" xml:space="preserve">
-    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, posle poslednjeg bloka dokumenta {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+    <value>Umeće citirane i izričito uključene zapise, prikazane u stilu {0}, posle poslednjeg bloka dokumenta {1} kao jednu izmenu koja može da se opozove.</value>
   </data>
   <data name="BibliographyIntroOwnDocument" xml:space="preserve">
-    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, u novi dokument posle dokumenta {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+    <value>Umeće citirane i izričito uključene zapise, prikazane u stilu {0}, u novi dokument posle dokumenta {1} kao jednu izmenu koja može da se opozove.</value>
   </data>
   <data name="BibliographyPlaced" xml:space="preserve">
     <value>Bibliografija je umetnuta u {1} (broj stavki: {0}).</value>
@@ -7258,7 +7258,13 @@ Predlog: {4}</value>
     <value>U posebnom dokumentu</value>
   </data>
   <data name="BibliographySettingsIntro" xml:space="preserve">
-    <value>Ova podešavanja pripadaju ovom projektu i čuvaju se s njim. Umetanje bibliografije upisuje naslov na ovom nivou i smešta bibliografiju na izabrano mesto; osvežavanje upisuje naslov u generisanu bibliografiju, ali je ne premešta.</value>
+    <value>Podešavanja se čuvaju u projektu. Koristite Osveži citate da u istom koraku primenite izmene na generisanu bibliografiju i ažurirate njene citate.</value>
+  </data>
+  <data name="BibliographyAdditionalItems" xml:space="preserve">
+    <value>Uključi ove zapise i kad nisu citirani</value>
+  </data>
+  <data name="BibliographyNeedsRecords" xml:space="preserve">
+    <value>Prvo povežite citat ili izaberite zapise u podešavanjima bibliografije.</value>
   </data>
   <data name="BibliographySettingsCitationFormat" xml:space="preserve">
     <value>Format citata: {0}. {1} To određuje stil projekta {2}; da biste to promenili, izaberite drugi stil u odeljku Stil citiranja.</value>

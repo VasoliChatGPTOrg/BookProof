@@ -1851,7 +1851,7 @@ AFTER
     <value>The project's imported citation style “{0}” cannot be read: {1} Choose another style; citation text in the book is unchanged.</value>
   </data>
   <data name="BibliographyHasNoCitations" xml:space="preserve">
-    <value>The book has no linked citations whose text is still in the book, so there is nothing to list. Link citations first.</value>
+    <value>The book has no resolved citations or explicitly included records. Link a citation or select records in Bibliography settings.</value>
   </data>
   <data name="BibliographyStyleHasNone" xml:space="preserve">
     <value>The citation style “{0}” defines no bibliography. Choose a style with a bibliography.</value>

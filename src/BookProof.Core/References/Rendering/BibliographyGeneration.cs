@@ -16,10 +16,8 @@ public sealed record GeneratedBibliography( string Heading, string Language, Imm
 }
 
 /// <summary>
-/// Generates the bibliography of the records the book actually cites, in the order the project style sorts them, as one XHTML
-/// section placed at the caret of an editable revision document. Library records that no linked citation cites are not listed,
-/// an entry the style leaves empty is left out and reported by the processor's findings, and data text stays escaped. A book
-/// holds one generated bibliography, marked as generated, so a manually written bibliography is never mistaken for it.
+/// Generates the cited and explicitly included records in the project style's order, as a marked XHTML section.
+/// The processor reports empty entries and escapes data text. A manually written bibliography is kept separately.
 /// </summary>
 public static partial class BibliographyGeneration
 {
@@ -31,7 +29,7 @@ public static partial class BibliographyGeneration
     private const int EntryIdBytes = 8;
 
     /// <summary>
-    /// Renders the bibliography of the cited records. A book without linked citations, a style without a bibliography and a
+    /// Renders the bibliography of the selected scope. No cited or included records, a style without a bibliography, or a
     /// bibliography whose every entry is empty are refused, so no empty section is inserted. The heading is written at
     /// <paramref name="headingLevel"/>, h2 unless the project's bibliography settings (#392) choose another level.
     /// </summary>
@@ -45,7 +43,7 @@ public static partial class BibliographyGeneration
         }
         ArgumentOutOfRangeException.ThrowIfLessThan( headingLevel, BibliographySettings.MinimumHeadingLevel );
         ArgumentOutOfRangeException.ThrowIfGreaterThan( headingLevel, BibliographySettings.MaximumHeadingLevel );
-        if ( scope.Occurrences.IsEmpty )
+        if ( scope.Occurrences.IsEmpty && scope.UncitedItemIds.IsEmpty )
         {
             throw new BookOperationRefusedException( ErrorText.BibliographyHasNoCitations );
         }

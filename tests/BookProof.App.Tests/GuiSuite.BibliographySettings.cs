@@ -44,6 +44,40 @@ internal sealed partial class GuiSuite
 
     private void BibliographySettingsChecks()
     {
+        // Issue #393 (optional uncited explicitly included records, cancel and actual References ribbon integration):
+        // the native dialog saves the selection only on confirmation, and the insertion preview reads that selection.
+        Test( "Bibliography settings explicitly include an uncited project record in the insertion preview",
+            () =>
+        {
+            var ( studio, _, _, revision, library, history ) = OpenBibliographyBaseline();
+            BibliographicItem extra = new( new( "bibtex", "source.bib", "extra" ), new()
+            {
+                Type = "book",
+                Title = "Necitirani rukopis"
+            } );
+            studio.Session.ChangeCitations( library, library with
+            {
+                Items = library.Items.Add( extra )
+            } );
+            Execute( studio, "workspace-references" );
+            var ( dialog, saving ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+            var choices = Find<ListBox>( dialog, "BibliographySettingsAdditionalItems" );
+            Check( choices.SelectedItems?.Count == 0, "Uncited records were selected by default" );
+            choices.SelectedItems!.Add( choices.Items.OfType<ViewChoice<BibliographicKey>>().Single( row => row.Value == extra.Key ) );
+            InvokeTextDialogButton( dialog, UiText.BibliographySettingsUse, saving );
+            Check( studio.Session.Project.Citations.Bibliography?.AdditionalItems.SequenceEqual( [ extra.Key ] ) == true &&
+                studio.Session.HistoryCount == history + 2 && Preserved( studio.Session.Project.After!, revision ),
+                "Saving the selection did not keep only the chosen record and leave the book intact" );
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
+            var ( preview, closing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            Check( DialogText( preview, "BibliographyEntries" ).Contains( "Necitirani rukopis", StringComparison.Ordinal ) &&
+                DialogText( preview, "BibliographySummary" ) == UiText.Format( UiText.BibliographySummary, 3, 2 ),
+                "Insert did not preview the extra record with the two cited records" );
+            InvokeTextDialogButton( preview, UiText.Cancel, closing );
+            Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history + 2, "Cancelling changed the book or history" );
+            studio.CloseTestSession();
+        } );
+
         // Issue #392 (Bibliography → Settings with heading and placement; stable command ID in the inherited References ribbon and the
         // References/Research workspace; project settings persist across workspaces and reopening; preview/cancel leave dirty/history
         // unchanged; one undoable operation; native StudioWindow event tests): the command must preview the heading and placement, change

@@ -54,6 +54,52 @@ internal sealed partial class CoreSuite
 
     private async Task BibliographyChecks()
     {
+        // Issue #393 (optional uncited explicitly included records, portable settings, stable IDs): a selected record belongs
+        // in Insert and Refresh, including for a book without linked citations. Choosing a cited record again adds no duplicate.
+        await Test( "Bibliography includes only cited and explicitly selected records and keeps the choice after reopening",
+            async () =>
+            {
+                var ( session, library, _ ) = await BibliographySession();
+                var cited = library.Items[ 0 ].Key;
+                var uncited = library.Items[ ^ 1 ].Key;
+                BibliographySettings settings = new( "Literatura", Placement: BibliographyPlacement.EndOfBook )
+                {
+                    AdditionalItems = [ cited, uncited ]
+                };
+                SaveBibliographySettings( session, settings );
+                var reopened = await SavedAndReopened( session.Project );
+                Check( reopened.Citations.Bibliography == settings, "Reopening lost the included bibliography records" );
+                var older = await SavedAndReopened( session.Project, path => RewriteProjectManifest( path,
+                    manifest => manifest[ "Citations" ]![ "Bibliography" ]!.AsObject().Remove( "AdditionalItems" ) ) );
+                Check( older.Citations.Bibliography is { AdditionalItems.IsEmpty: true, Placement: BibliographyPlacement.EndOfBook },
+                    "A bibliography from an older project did not default to zero extra records" );
+                var bibliography = SettingsBibliography( session, settings );
+                Check( bibliography.Entries.Select( entry => entry.ItemId ).ToHashSet( StringComparer.Ordinal )
+                    .SetEquals( library.Items.Select( item => CslItemData.IdOf( item.Key ) ) ) && bibliography.Entries.Length == 3,
+                    "The cited record was duplicated or the selected uncited record was omitted" );
+                var path = await session.PlaceBibliographyAsync( bibliography, settings.Placement );
+                var revision = session.Project.After!;
+                Check( CitationRefresh.Prepare( session.Project.Citations, revision ).Changes.IsEmpty,
+                    "Refresh did not preserve the generated bibliography with the same settings" );
+
+                var available = session.Project.Citations;
+                session.ChangeCitations( available, available with
+                {
+                    Occurrences = [],
+                    Bibliography = settings with
+                    {
+                        AdditionalItems = [ uncited ]
+                    }
+                } );
+                var noCitations = SettingsBibliography( session, settings );
+                Check( noCitations.Entries.Single().ItemId == CslItemData.IdOf( uncited ), "The selected record could not render by itself" );
+                var refresh = CitationRefresh.Prepare( session.Project.Citations, revision );
+                await session.RefreshCitationsAsync( refresh );
+                var refreshed = session.Project.After!.GetDocumentSource( path );
+                Check( refreshed.Contains( "Necitirani rukopis", StringComparison.Ordinal ) && !refreshed.Contains( "Tipografija &amp;", StringComparison.Ordinal ),
+                    "Refresh did not remove entries outside the current scope" );
+            } );
+
         // Issue #393 (CSL output over actual document citation scope, not all library items; correct order/deduplication; stable
         // entry IDs; valid XHTML; multi-file and non-Latin citations): the generated section must list each cited record once in
         // the style's order, leave uncited records and lost anchors out, escape data text and keep its entry IDs on regeneration.

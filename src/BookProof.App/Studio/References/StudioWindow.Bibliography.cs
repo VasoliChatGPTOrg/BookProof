@@ -12,16 +12,14 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Why Insert bibliography is unavailable. At the caret it needs an editable revision document; placed at the end of the book or in
-    /// its own document it needs only a revision. Both need linked citations.
+    /// its own document it needs only a revision. Both need linked citations or explicitly included records.
     /// </summary>
     private string? InsertBibliographyUnavailable() =>
         ( ProjectBibliographySettings.Placement == BibliographyPlacement.Caret ? ContentEditingUnavailable() : RevisionUnavailable() ) ??
-        ( Session.Project.Citations.Occurrences.IsEmpty ? UiText.NoLinkedCitations : null );
+        ( Session.Project.Citations.Occurrences.IsEmpty && ProjectBibliographySettings.AdditionalItems.IsEmpty ? UiText.BibliographyNeedsRecords : null );
 
     /// <summary>
-    /// Inserts the bibliography of the records the book cites, in the project style and order, with the heading and placement of the
-    /// project's bibliography settings (#392). The book holds one generated bibliography; the original book, the citation library and
-    /// citation text are not changed.
+    /// Inserts the cited and explicitly included records in the project style, using the saved heading and placement (#392, #393).
     /// </summary>
     private Task InsertBibliographyAsync() => ProjectBibliographySettings.Placement == BibliographyPlacement.Caret
         ? InsertBibliographyAtCaretAsync()
@@ -113,15 +111,13 @@ public sealed partial class StudioWindow
         if ( !current() )
             return null;
         var dialog = new BibliographyDialog( preview, intro( choice.Option.Title ), scope.Occurrences.Length );
-        if ( await dialog.ShowDialog<string?>( this ) is not { } heading )
-            return null;
-        return BibliographyGeneration.Prepare( scope, choice, heading, settings.HeadingLevel, work.Token );
+        return await dialog.ShowDialog<string?>( this ) is { } heading
+            ? BibliographyGeneration.Prepare( scope, choice, heading, settings.HeadingLevel, work.Token )
+            : null;
     }
 
     /// <summary>
-    /// Edits the project's bibliography heading, heading level and placement (#392). Previewing and cancelling change nothing; Use
-    /// settings commits only the library setting, as one Undo step that keeps pending drafts. The book changes when Insert bibliography
-    /// or Refresh uses the settings.
+    /// Saves the bibliography options (#392, #393) as one library Undo step that preserves pending drafts.
     /// </summary>
     private Task EditBibliographySettingsAsync() => _sourceEdits.RunAsync( async work =>
     {
@@ -132,7 +128,7 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
 
-        var dialog = new BibliographySettingsDialog( saved, style.Option, style.Problem );
+        var dialog = new BibliographySettingsDialog( saved, style.Option, style.Problem, library.Items );
         if ( await dialog.ShowDialog<BibliographySettings?>( this ) is not { } chosen || !Current() )
             return;
 

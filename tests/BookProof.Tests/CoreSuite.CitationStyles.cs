@@ -297,7 +297,17 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>Rewrites a saved project as an older BookProof wrote it: the citation library has a style ID and nothing else of the style.</summary>
-    private static void RemoveStyleSettings( string path )
+    private static void RemoveStyleSettings( string path ) => RewriteProjectManifest( path,
+        manifest =>
+    {
+        var citations = manifest[ "Citations" ]!.AsObject();
+        foreach ( var name in new[] { "StyleVersion", "StyleLocale", "CustomStyle" } )
+        {
+            citations.Remove( name );
+        }
+    } );
+
+    private static void RewriteProjectManifest( string path, Action<JsonObject> rewrite )
     {
         using var archive = ZipFile.Open( path, ZipArchiveMode.Update );
         var entry = archive.GetEntry( "project.json" )!;
@@ -306,11 +316,7 @@ internal sealed partial class CoreSuite
         {
             manifest = JsonNode.Parse( reader )!.AsObject();
         }
-        var citations = manifest[ "Citations" ]!.AsObject();
-        foreach ( var name in new[] { "StyleVersion", "StyleLocale", "CustomStyle" } )
-        {
-            citations.Remove( name );
-        }
+        rewrite( manifest );
         entry.Delete();
         using var writer = archive.CreateEntry( "project.json" ).Open();
         writer.Write( Encoding.UTF8.GetBytes( manifest.ToJsonString() ) );

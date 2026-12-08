@@ -28,7 +28,7 @@ public sealed record CitationLibrary
     /// </summary>
     public string? CustomStyle { get; init; }
 
-    /// <summary>The bibliography heading, heading level and placement (#392); null until they are saved, which uses the defaults.</summary>
+    /// <summary>Saved bibliography heading, placement and explicitly included records (#392, #393); null uses the defaults.</summary>
     public BibliographySettings? Bibliography { get; init; }
 
     [ JsonRequired ] public ImmutableArray<BibliographicItem> Items { get; init; } = [];
@@ -53,6 +53,11 @@ public sealed record CitationLibrary
 
         var records = new HashSet<BibliographicKey>();
         if ( Items.Any( item => item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) ) )
+        {
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+        }
+
+        if ( Bibliography?.AdditionalItems.Any( key => !records.Contains( key ) ) == true )
         {
             throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }

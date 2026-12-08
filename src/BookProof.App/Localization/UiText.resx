@@ -7207,10 +7207,10 @@ Suggestion: {4}</value>
     <value>Heading</value>
   </data>
   <data name="BibliographyIntro" xml:space="preserve">
-    <value>Inserts the bibliography of the records the book cites, rendered in {0}, at the caret in {1} as one undoable edit. Library records that no citation cites are not listed.</value>
+    <value>Inserts the cited and explicitly included records, rendered in {0}, at the caret in {1} as one undoable edit.</value>
   </data>
   <data name="BibliographySummary" xml:space="preserve">
-    <value>{0} entries for {1} linked citations.</value>
+    <value>{0} entries · {1} linked citations</value>
   </data>
   <data name="CitationsLeftOut" xml:space="preserve">
     <value>{0} linked citations are left out because their text is no longer in the book’s reading order (spine).</value>
@@ -7231,10 +7231,10 @@ Suggestion: {4}</value>
     <value>The document or caret changed while the bibliography dialog was open, so nothing was inserted.</value>
   </data>
   <data name="BibliographyIntroEndOfBook" xml:space="preserve">
-    <value>Inserts the bibliography of the records the book cites, rendered in {0}, after the last block of {1} as one undoable change. Library records that no citation cites are not listed.</value>
+    <value>Inserts the cited and explicitly included records, rendered in {0}, after the last block of {1} as one undoable change.</value>
   </data>
   <data name="BibliographyIntroOwnDocument" xml:space="preserve">
-    <value>Inserts the bibliography of the records the book cites, rendered in {0}, in a new document after {1} as one undoable change. Library records that no citation cites are not listed.</value>
+    <value>Inserts the cited and explicitly included records, rendered in {0}, in a new document after {1} as one undoable change.</value>
   </data>
   <data name="BibliographyPlaced" xml:space="preserve">
     <value>Inserted the bibliography of {0} entries in {1}.</value>
@@ -7258,7 +7258,13 @@ Suggestion: {4}</value>
     <value>In its own document</value>
   </data>
   <data name="BibliographySettingsIntro" xml:space="preserve">
-    <value>These settings belong to this project and are saved with it. Insert bibliography writes the heading at this level and places the bibliography as chosen; Refresh writes the heading into the generated bibliography but does not move it.</value>
+    <value>These settings are saved with the project. Use Refresh citations to apply changes to the existing generated bibliography and update its citations in the same step.</value>
+  </data>
+  <data name="BibliographyAdditionalItems" xml:space="preserve">
+    <value>Also include these records when uncited</value>
+  </data>
+  <data name="BibliographyNeedsRecords" xml:space="preserve">
+    <value>Link a citation or select records in Bibliography settings first.</value>
   </data>
   <data name="BibliographySettingsCitationFormat" xml:space="preserve">
     <value>Citation format: {0}. {1} The project style {2} decides this; choose another style under Citation style to change it.</value>

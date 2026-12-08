@@ -7,17 +7,11 @@ public sealed partial class StudioWindow
     private const string RefreshCitationsCommand = "refresh-citations";
 
     /// <summary>
-    /// Why Refresh is unavailable: no revision, the read-only Original or PDF in focus, or a book without linked citations. Refresh
-    /// covers the whole book, so it does not need a caret.
+    /// Refresh covers the whole editable revision and can update a bibliography without linked citations. The preparation
+    /// checks whether there are citations or a generated bibliography, away from the UI thread.
     /// </summary>
-    private string? RefreshCitationsUnavailable()
-    {
-        if ( Session.Project.After is null )
-            return UiText.OpenARevisionEPUBFirst;
-        if ( PdfFocused || ActiveBuffer is { ReadOnly: true } )
-            return UiText.RefreshCitationsRevisionOnly;
-        return Session.Project.Citations.Occurrences.IsEmpty ? UiText.NoLinkedCitations : null;
-    }
+    private string? RefreshCitationsUnavailable() => RevisionUnavailable() ??
+        ( PdfFocused || ActiveBuffer is { ReadOnly: true } ? UiText.RefreshCitationsRevisionOnly : null );
 
     /// <summary>
     /// Re-renders the book's generated citations and generated bibliography in the project style and reading order (#394). The plan is
