@@ -43,7 +43,7 @@ internal static class PrintMatterOutput
             yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( ErrorText.PrintRatingNotValid, metadata.Rating, PrintOutputMetadata.MaximumRating ) );
         }
 
-        var pdf = PrintPdfMetadata.Map( metadata, IsPdfA( settings ) );
+        var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
         if ( !pdf.NotWrittenUndated.IsEmpty )
         {
             yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNeedsPublicationDate, string.Join( ", ", pdf.NotWrittenUndated ) ) );
@@ -58,13 +58,13 @@ internal static class PrintMatterOutput
     /// <summary>States the creation date and the XMP metadata of the output in the options of its PDF; the same output always gives the same values.</summary>
     internal static void Describe( PdfComposerOptions options, PrintOutputMetadata metadata, PrintPdfSettings settings )
     {
-        var pdf = PrintPdfMetadata.Map( metadata, IsPdfA( settings ) );
-        options.CreationDate = pdf.CreationDate;
+        var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
+
+        // PDF/UA must state a creation date too (#596); an undated output takes the same fixed date as PDF/A.
+        options.CreationDate = pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUA1 ? PrintPdfMetadata.UndatedCreation : null );
         if ( pdf.Xmp is { } xmp )
         {
             options.CustomXmpProperties.Add( xmp );
         }
     }
-
-    private static bool IsPdfA( PrintPdfSettings settings ) => settings.Format != PrintPdfFormat.Pdf;
 }

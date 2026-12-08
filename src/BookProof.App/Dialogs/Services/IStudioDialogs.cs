@@ -170,7 +170,7 @@ internal interface IStudioDialogs
     Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report );
 
     /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
-    Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report );
+    Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report );
 
     /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
     Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request );

@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using Vipl.BookProof.App.Dialogs.Output;
 using Vipl.BookProof.App.Print;
 
@@ -74,7 +75,7 @@ internal sealed partial class GuiSuite
         studio.DialogAnswers.PrintPreflight = report =>
         {
             shown = report;
-            return Task.FromResult( false );
+            return Task.FromResult( new PrintPreflightChoice( PrintPreflightAction.Close ) );
         };
         Execute( studio, "print-preflight" );
         Check( shown is { CanWrite: false, Surface: PrintPreviewSurface.Sheets } && shown.Print == unfolded && shown.Items.Any( item => item.Severity == PrintPreflightSeverity.Blocking ),
@@ -104,5 +105,80 @@ internal sealed partial class GuiSuite
 
         Check( Preserved( studio.Session.Project.After!, revision ) && buffer.Modified && !studio.Session.CanUndo, "Print output changed the book, the draft or the history" );
         studio.CloseTestSession();
+    } );
+
+    // Issue #596 ("prepared tree/CSS/layout snapshots and downloadable diagnostics with no source-data leakage"; "Preflight
+    // actual trim/media/bleed, resources/fonts and applied/unsupported settings"; "Test ... native controls/screenshots";
+    // "tagged PDF ... actual tag recorder"): the preflight states what the written PDF holds, read back from it, including
+    // the structure tree of a tagged print; the preflight dialog saves the diagnostics as a ZIP file that holds the stages
+    // debugStages kept and none of the book's text unless the user ticks it; a foreign extension is refused; nothing changes the book.
+    private void PrintDiagnosticsChecks() => Test( "Print diagnostics from the preflight dialog keep the retained stages, leave the book's text out unless it is included, and the preflight reads the tagged PDF back",
+        () =>
+    {
+        var studio = OpenPrintBook( 6 );
+        var revision = Snapshot( studio.Session.Project.After! );
+        StatePrint( studio, ( "debugStages", PrintSettingValue.Of( true ) ), ( "pdfTagged", PrintSettingValue.Of( true ) ), ( "verbose", PrintSettingValue.Of( "detailed" ) ) );
+        Execute( studio, "workspace-print" );
+        Pump( () => studio.PrintPreviewTask );
+        var print = studio.PrintPreview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + studio.PrintPreview.Message );
+        Check( print.Stages is { Layout.Length: > 0 } stages && stages.Layout.Length == print.PageCount && !print.FindingRecords.IsDefault, "The print did not keep the stages debugStages asks for" );
+
+        // The save dialog answers only when it is asked for a ZIP file named for the diagnostics.
+        var zip = Path.Combine( TempDirectory, "print-diagnostics.zip" );
+        File.Delete( zip );
+        studio.Files.SavePath = ( name, pattern ) => Task.FromResult( name == FilePatterns.PrintDiagnosticsFileName && pattern == "*.zip" ? zip : null );
+        PrintPreflightReport? shown = null;
+        var includesBookText = false;
+        studio.DialogAnswers.PrintPreflight = report =>
+        {
+            shown = report;
+            return Task.FromResult( new PrintPreflightChoice( PrintPreflightAction.SaveDiagnostics, includesBookText ) );
+        };
+        Execute( studio, "print-preflight" );
+        var redacted = Entries( zip );
+        Check( File.Exists( zip ) && shown is { Inspection.Structure.HasStructureTree: true, CanWrite: true } && shown.Print == print
+               && File.ReadAllBytes( zip ).SequenceEqual( shown.Diagnostics( false ) ) && redacted.ContainsKey( "stages/prepared.xhtml" ) && redacted.ContainsKey( "inspection.txt" )
+               && !redacted.Values.Any( text => text.Contains( "quick brown fox", StringComparison.Ordinal ) || text.Contains( "First 1", StringComparison.Ordinal ) )
+               && shown.Checks.Any( check => check.Message.StartsWith( Core.Localization.ErrorText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
+               && shown.Items.Any( item => item.Severity == PrintPreflightSeverity.Note
+                                           && item.Message == Core.Localization.ErrorText.Format( Core.Localization.ErrorText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
+               && shown.Lines.Count() == shown.Items.Length && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsExported, "print-diagnostics.zip" ),
+            "The diagnostics were not saved without the book's text from the preflight of the tagged print: " + studio.GlobalStatus.Text );
+
+        includesBookText = true;
+        Execute( studio, "print-preflight" );
+        Check( Entries( zip ).Values.Any( text => text.Contains( "quick brown fox", StringComparison.Ordinal ) ), "The diagnostics did not include the book's text the user asked for" );
+
+        var foreign = Path.Combine( TempDirectory, "print-diagnostics.txt" );
+        File.Delete( foreign );
+        Pump( studio.ExportPrintDiagnosticsToAsync( foreign, false ) );
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsNotExported, Core.Localization.ErrorText.ChoosePrintDiagnosticsDestination ),
+            "Diagnostics were written under a foreign extension or not explained: " + studio.GlobalStatus.Text );
+
+        // The native dialog leaves the book's text out until the user ticks it, and closes with that choice.
+        var dialog = new PrintPreflightDialog( shown! );
+        var closing = dialog.ShowDialog<PrintPreflightChoice?>( studio );
+        Dispatcher.UIThread.RunJobs();
+        var bookText = Find<CheckBox>( dialog, "PrintPreflightIncludeBookText" );
+        Check( bookText.IsChecked == false && Equals( bookText.Content, UiText.PrintPreflightIncludeBookText ), "The dialog includes the book's text before the user asks" );
+        bookText.IsChecked = true;
+        SaveCapture( dialog, "print-preflight-diagnostics.png" );
+        Find<Button>( dialog, "PrintPreflightSaveDiagnostics" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        WaitForUi( () => closing.IsCompleted );
+        Check( closing.Result == new PrintPreflightChoice( PrintPreflightAction.SaveDiagnostics, true ), "The dialog did not close with the diagnostics and the user's choice: " + closing.Result );
+
+        Check( Preserved( studio.Session.Project.After!, revision ), "Print diagnostics changed the book" );
+        studio.CloseTestSession();
+        return;
+
+        static Dictionary<string, string> Entries( string path )
+        {
+            using var archive = ZipFile.OpenRead( path );
+            return archive.Entries.ToDictionary( entry => entry.FullName, entry =>
+            {
+                using var reader = new StreamReader( entry.Open() );
+                return reader.ReadToEnd();
+            } );
+        }
     } );
 }

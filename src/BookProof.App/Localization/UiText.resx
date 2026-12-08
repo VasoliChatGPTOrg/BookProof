@@ -11676,5 +11676,20 @@ Suggestion: {4}</value>
   </data>
   <data name="CssRulesInlineStylesRefused" xml:space="preserve">
     <value>The active validation profile does not permit inline styles, so Apply will be refused; allow them in the validation profile first.</value>
+    </data>
+  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
+    <value>JPEG quality of resampled images</value>
+  </data>
+  <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
+    <value>Save diagnostics…</value>
+  </data>
+  <data name="PrintPreflightIncludeBookText" xml:space="preserve">
+    <value>Include the book's text in the diagnostics</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Saved the print diagnostics to {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>The print diagnostics were not saved: {0}</value>
   </data>
 </root>

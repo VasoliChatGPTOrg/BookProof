@@ -2483,4 +2483,110 @@ AFTER
   <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
     <value>The rules must be saved to a different file than an open book or source.</value>
   </data>
+  <data name="ThePrintPdfCannotBeReadBack" xml:space="preserve">
+    <value>The written PDF cannot be read back to check what it holds.</value>
+  </data>
+  <data name="PrintPdfPageBoxes" xml:space="preserve">
+    <value>{0} page(s) in the file: media box {1}, trim box {2}, bleed box {3}.</value>
+  </data>
+  <data name="PrintPdfBoxSize" xml:space="preserve">
+    <value>{0} × {1} mm</value>
+  </data>
+  <data name="PrintPdfNoBox" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="PrintPdfPageSizeDiffers" xml:space="preserve">
+    <value>Page {0} of the file is {1}; the profile states {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPdfNoBleedBox" xml:space="preserve">
+    <value>The profile states a bleed of {0} mm, but the file has no bleed box: its pages end at the trim.</value>
+  </data>
+  <data name="PrintPdfFonts" xml:space="preserve">
+    <value>Fonts in the file: {0}, embedded {1}, as subsets {2}: {3}.</value>
+  </data>
+  <data name="PrintPdfFontNotEmbedded" xml:space="preserve">
+    <value>The font {0} is not embedded in the file; a viewer or printer replaces it with a font of its own.</value>
+  </data>
+  <data name="PrintPdfImages" xml:space="preserve">
+    <value>Image placements in the file: {0}; the lowest resolution is {1} ppi; images drawn smaller than their pixels are resampled to {2}.</value>
+  </data>
+  <data name="PrintPdfImagesKeptAsTheyAre" xml:space="preserve">
+    <value>nothing: they are kept as the book has them</value>
+  </data>
+  <data name="PrintPdfImageBelowResolution" xml:space="preserve">
+    <value>An image on page {0} prints at {1} ppi ({2} × {3} px over {4} × {5} mm), below the {6} ppi the profile states: the book's image has too few pixels.</value>
+  </data>
+  <data name="PrintPdfNotTagged" xml:space="preserve">
+    <value>The profile asks for a tagged PDF, but the file has no structure tree.</value>
+  </data>
+  <data name="PrintPdfTagged" xml:space="preserve">
+    <value>The file is tagged: {0} structure elements ({1}).</value>
+  </data>
+  <data name="PrintPdfFiguresWithoutAlternativeText" xml:space="preserve">
+    <value>{0} figure(s) of the tagged file have no alternative text; the book's images need an alt text that describes them.</value>
+  </data>
+  <data name="PrintPdfTablesWithoutHeaders" xml:space="preserve">
+    <value>{0} table(s) of the tagged file have no header cell.</value>
+  </data>
+  <data name="PrintPdfHeadingsSkipLevels" xml:space="preserve">
+    <value>{0} heading(s) of the tagged file skip a level.</value>
+  </data>
+  <data name="PrintPdfClaimDiffers" xml:space="preserve">
+    <value>The profile states {0}, but the file claims {1}.</value>
+  </data>
+  <data name="PrintPdfNoClaim" xml:space="preserve">
+    <value>no conformance</value>
+  </data>
+  <data name="PrintPdfClaimContradicted" xml:space="preserve">
+    <value>The file claims {0} but contradicts it: {1}</value>
+  </data>
+  <data name="PrintPdfMissingXmp" xml:space="preserve">
+    <value>it has no XMP metadata.</value>
+  </data>
+  <data name="PrintPdfMissingOutputIntent" xml:space="preserve">
+    <value>it states no output intent.</value>
+  </data>
+  <data name="PrintPdfMissingEmbeddedFonts" xml:space="preserve">
+    <value>not every font is embedded.</value>
+  </data>
+  <data name="PrintPdfMissingStructureTree" xml:space="preserve">
+    <value>it has no structure tree.</value>
+  </data>
+  <data name="PrintPdfMissingMarked" xml:space="preserve">
+    <value>it does not say that its content is marked.</value>
+  </data>
+  <data name="PrintPdfMissingLanguage" xml:space="preserve">
+    <value>it states no language.</value>
+  </data>
+  <data name="PrintPdfMissingDisplayedTitle" xml:space="preserve">
+    <value>it does not ask viewers to show its title.</value>
+  </data>
+  <data name="PrintPdfAccessibleNotClaimed" xml:space="preserve">
+    <value>The profile states PDF/UA-1, but the file does not claim it.</value>
+  </data>
+  <data name="PrintPdfClaimNotValidated" xml:space="preserve">
+    <value>The file claims {0}. The claim is the print engine's, checked here only for the requirements listed above; no independent validator such as veraPDF has checked this file.</value>
+  </data>
+  <data name="PrintDiagnosticsWithoutBookText" xml:space="preserve">
+    <value>BookProof print diagnostics without the book's text.
+These files hold the print settings, the checks of the written PDF, its fonts, page boxes and images, and the kinds of the findings. Free-text settings, the explanations of findings, document paths and the text and attribute values of the retained stages are left out or replaced by their length in brackets.
+</value>
+  </data>
+  <data name="PrintDiagnosticsWithBookText" xml:space="preserve">
+    <value>BookProof print diagnostics with the book's text.
+The person who saved these files chose to include the book's text: the findings, the report and the retained stages hold what the book states. Share them only where the book may be shared.
+</value>
+  </data>
+  <data name="ChoosePrintDiagnosticsDestination" xml:space="preserve">
+    <value>Choose a .zip file for the print diagnostics.</value>
+  </data>
+  <data name="ThePrintDiagnosticsMustUseADifferentPath" xml:space="preserve">
+    <value>The print diagnostics must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="PrintAccessibilityNeedsLanguage" xml:space="preserve">
+    <value>The profile states PDF/UA-1, which needs the language of the text, and neither the book nor the profile states one; the file is tagged but does not claim PDF/UA-1.</value>
+  </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
+  </data>
 </root>

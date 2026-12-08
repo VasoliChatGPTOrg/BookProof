@@ -308,9 +308,9 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => PublicationReadiness?.Invoke( readiness ) ?? _native.PublicationReadinessAsync( owner, readiness );
 
-    internal Func<PrintPreflightReport, Task<bool>>? PrintPreflight { get; set; }
+    internal Func<PrintPreflightReport, Task<PrintPreflightChoice>>? PrintPreflight { get; set; }
 
-    public Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => PrintPreflight?.Invoke( report ) ?? _native.PrintPreflightAsync( owner, report );
+    public Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => PrintPreflight?.Invoke( report ) ?? _native.PrintPreflightAsync( owner, report );
 
     public Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => ReviewBatch?.Invoke( request ) ?? _native.ReviewBatchAsync( owner, request );
 

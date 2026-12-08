@@ -47,6 +47,15 @@ internal enum PrintPreflightSeverity
     Note, Warning, Blocking
 }
 
+/// <summary>What the preflight dialog was closed with (#596): nothing to save, the report, or the diagnostics.</summary>
+internal enum PrintPreflightAction
+{
+    Close, SaveReport, SaveDiagnostics
+}
+
+/// <summary>The answer of the preflight dialog: what to save and whether the diagnostics include the book's text, which they leave out unless the user asks.</summary>
+internal sealed record PrintPreflightChoice( PrintPreflightAction Action, bool IncludesBookText = false );
+
 internal sealed record PrintPreflightItem( PrintPreflightSeverity Severity, string Message )
 {
     internal string Line => UiText.Format( Severity switch
@@ -59,11 +68,20 @@ internal sealed record PrintPreflightItem( PrintPreflightSeverity Severity, stri
 }
 
 /// <summary>
-/// The preflight of one print (#461, #418): what the output of a surface holds and everything that could not be printed
-/// as the book and the profile state it. The report reads the print; it changes neither the print nor the book.
+/// The preflight of one print (#461, #418, #596): what the output of a surface holds and everything that could not be
+/// printed as the book and the profile state it. Beside the findings of the layout it states what the written PDF
+/// actually holds, read back from its bytes (<see cref="PrintPdfInspection"/>): its page boxes against the size and bleed
+/// of the profile, its fonts, the resolution of its images, its tagged structure and the conformance it claims, a claim
+/// the file contradicts blocking the output. The report reads the print; it changes neither the print nor the book.
 /// </summary>
-internal sealed record PrintPreflightReport( PrintArtifacts Print, string Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
+internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
 {
+    /// <summary>What the written PDF of the surface holds; null where there is none or it cannot be read back.</summary>
+    internal PrintPdfInspection? Inspection { get; init; }
+
+    /// <summary>The statements about the written PDF, which the items include.</summary>
+    internal ImmutableArray<PrintPdfCheck> Checks { get; init; } = [];
+
     /// <summary>The PDF the output of this surface writes: the pages of the book, or the sides of its sheets.</summary>
     internal ImmutableArray<byte> Pdf => Print.Pdf( Surface );
 
@@ -77,7 +95,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, string Profil
 
     internal int Warnings => Items.Count( item => item.Severity == PrintPreflightSeverity.Warning );
 
-    internal string Summary => UiText.Format( UiText.PrintPreflightSummary, Profile, Print.PageCount, Print.Sheets.SheetCount, Print.Sheets.Sides.Length );
+    internal string Summary => UiText.Format( UiText.PrintPreflightSummary, Profile.Name, Print.PageCount, Print.Sheets.SheetCount, Print.Sheets.Sides.Length );
 
     internal string Output => Surface == PrintPreviewSurface.Sheets ? UiText.PrintPreflightOutputSheets : UiText.PrintPreflightOutputPages;
 
@@ -85,6 +103,21 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, string Profil
     internal IEnumerable<string> Lines => Items.IsEmpty ? [ UiText.PrintPreflightClean ] : Items.Select( item => item.Line );
 
     internal string ToText() => string.Join( Environment.NewLine, [ UiText.PrintPreflightTitle, Summary, Output, "", .. Lines, "" ] );
+
+    /// <summary>
+    /// The diagnostics of this print as a ZIP file (#596): without the book's text unless the user includes it, with the
+    /// stages <c>debugStages</c> kept and as much detail as <c>verbose</c> asks.
+    /// </summary>
+    internal byte[] Diagnostics( bool includesBookText ) => PrintDiagnostics.Write( new( Profile,
+        Surface.ToString(),
+        Print.PageCount,
+        Print.Sheets.SheetCount,
+        Inspection,
+        Checks,
+        Print.FindingRecords,
+        Print.Stages,
+        ToText() ),
+        includesBookText );
 
     internal static PrintPreflightReport Create( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
     {
@@ -104,6 +137,49 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, string Profil
         }
 
         items.AddRange( print.Findings.Select( finding => new PrintPreflightItem( PrintPreflightSeverity.Warning, finding ) ) );
-        return new( print, profile.Name, surface, [ .. items ] );
+
+        // The settings that are not applied are findings above; the stated ones that are, are named once (#596).
+        if ( PrintPdfSettings.StatedAndApplied( profile ) is { IsEmpty: false } applied )
+        {
+            items.Add( new( PrintPreflightSeverity.Note, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.PrintPdfSettingsApplied, string.Join( ", ", applied ) ) ) );
+        }
+
+        var ( inspection, checks ) = Inspect( print, profile, surface );
+        items.AddRange( checks.Select( check => new PrintPreflightItem( check.Severity switch
+        {
+            PrintPdfCheckSeverity.Contradiction => PrintPreflightSeverity.Blocking,
+            PrintPdfCheckSeverity.Warning => PrintPreflightSeverity.Warning,
+            _ => PrintPreflightSeverity.Note
+        }, check.Message ) ) );
+        return new( print, profile, surface, [ .. items ] )
+        {
+            Inspection = inspection,
+            Checks = checks
+        };
+    }
+
+    /// <summary>
+    /// What the written PDF of the surface holds, against the page size of the profile and its bleed, or the size of its
+    /// sheets; a PDF that cannot be read back is said instead.
+    /// </summary>
+    private static ( PrintPdfInspection? Inspection, ImmutableArray<PrintPdfCheck> Checks ) Inspect( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
+    {
+        var pdf = print.Pdf( surface );
+        if ( pdf.IsDefaultOrEmpty )
+            return ( null, [] );
+
+        var trim = PrintPageSizes.Trim( profile );
+        var expected = surface == PrintPreviewSurface.Sheets
+            ? new PrintPdfExpectation( print.Sheets.Settings.SheetWidthMicrometers, print.Sheets.Settings.SheetHeightMicrometers, 0 )
+            : new PrintPdfExpectation( trim.WidthMicrometers, trim.HeightMicrometers, PrintImpositionSettings.Read( profile ).BleedMicrometers );
+        try
+        {
+            var inspection = PrintPdfInspection.Read( pdf.AsSpan() );
+            return ( inspection, PrintPdfPreflight.Read( inspection, PrintPdfSettings.Read( profile ), expected ) );
+        }
+        catch ( InvalidDataException )
+        {
+            return ( null, [ new( PrintPdfCheckSeverity.Warning, Core.Localization.ErrorText.ThePrintPdfCannotBeReadBack ) ] );
+        }
     }
 }

@@ -25,6 +25,10 @@ internal static class PrintEngine
             pages.IsEmpty ? 0 : pages[ 0 ].HeightPoints,
             imposed.Plan,
             [ .. output.Layout.Findings.Select( finding => finding.Message ) ],
-            [ .. pages.Select( page => string.Join( '\n', page.TextRuns.Select( run => run.Text ) ) ) ] );
+            [ .. pages.Select( page => string.Join( '\n', page.TextRuns.Select( run => run.Text ) ) ) ] )
+        {
+            FindingRecords = [ .. output.Layout.Findings.Select( finding => new PrintDiagnosticFinding( finding.Kind.ToString(), finding.Message, finding.DocumentPath, finding.PageIndex ) ) ],
+            Stages = output.Stages
+        };
     }
 }

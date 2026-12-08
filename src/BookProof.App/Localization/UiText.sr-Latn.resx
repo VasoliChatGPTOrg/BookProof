@@ -11676,5 +11676,20 @@ Predlog: {4}</value>
   </data>
   <data name="CssRulesInlineStylesRefused" xml:space="preserve">
     <value>Aktivni validacioni profil ne dozvoljava inline stilove, pa će Apply biti odbijen; prvo ih dozvolite u validacionom profilu.</value>
+    </data>
+  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
+    <value>JPEG kvalitet preuzorkovanih slika</value>
+  </data>
+  <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
+    <value>Sačuvaj dijagnostiku…</value>
+  </data>
+  <data name="PrintPreflightIncludeBookText" xml:space="preserve">
+    <value>Uključi tekst knjige u dijagnostiku</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Dijagnostika štampe sačuvana je u {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>Dijagnostika štampe nije sačuvana: {0}</value>
   </data>
 </root>
