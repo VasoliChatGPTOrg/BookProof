@@ -36,6 +36,33 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #576 Browser build published fully trimmed (see `git log --grep "#576"`, local `20742d9e`)
+
+State: pushed to main and verified locally for the browser head. Do **not** close #576: Android and iOS are not
+measured, and no CI run covers it.
+
+- **Sizes** (`scripts/publish_browser.py`, decimal MB, same source `edd7f801`): untrimmed site 65.5 MB, ZIP 24.1 MB,
+  253 entries; `TrimMode=full` before the fix 1 warning (IL2026); after 41.1 MB / 15.5 MB / 110 entries / 0 warnings
+  (41.2 MB / 15.5 MB rebased on `f332ba69`) — 37 % smaller site, 36 % smaller ZIP. The issue's 55 / 21 MB figures were
+  out of date; `docs/PLATFORMS.md` has a "Trimmed browser size (#576)" section.
+- **Changes:** `BookProof.Browser.csproj` sets `PublishTrimmed`, `TrimMode=full`, `TrimmerSingleWarn=false` with no
+  `TrimmerRootAssembly` or suppressions (warnings are errors, so a trim warning fails the publish);
+  `Directory.Build.targets` also runs the TD-75 analyzers on `net11.0-browser`; the only remaining reflection binding
+  in AXAML (`StudioLayout.axaml` `DesignEditorGuides` Presenter) is a `CompiledBinding`. JSON already used generated
+  contexts (TD-75) and `StudioOptions` the configuration binding generator (#499). Android and iOS project comments
+  only.
+- **New CI tests** (`test_static_analysis_gate.py`, #576 provenance): the browser project stays fully trimmed with
+  analyzers on; no AXAML under `src/` uses a reflection binding (shown to fail on the old file). No existing test
+  changed; "Native Design guides paint over the presenter …" covers the converted binding.
+- **Local evidence (on `f332ba69`):** Release build 0 warnings; trimmed publish 0 warnings; `tests/browser/smoke.mjs`
+  in Chromium (4 layouts plus document workflow, 86,754-byte export) passes on both bases; a one-off Playwright
+  comparison was pixel-identical to the untrimmed site with no console errors; Core 712/712; GUI guide 6, preference
+  15, workspace 39, binding 1, formatting 13; SingleView 6/6; format 0; clones exit 0; `tests/ci` 126 OK.
+- **Open:** Android not measured (workload present, no SDK; dl.google.com 403), still `TrimMode=partial`; iOS not
+  measured (no macOS); Firefox/WebKit smoke left to CI; local smoke used global Playwright 1.63.0 via `NODE_PATH`
+  because the pinned 1.65.2 Chromium is not installed; `mobile.yml` path filter lacks `Directory.Build.targets`
+  (pre-existing).
+
 ## 2026-12-08 — #607 Capture and verify source coordinates against scanned editions (see `git log --grep "#607"`, local `5d2cdbfe`)
 
 State: pushed to main and verified locally. Do **not** close #607: no CI run covers it, the captures await a person's
