@@ -11866,4 +11866,121 @@ Predlog: {4}</value>
   <data name="SourceCoordinatesContextChanged" xml:space="preserve">
     <value>Knjiga, sken ili referentni sistemi su se promenili; ništa nije prikazano.</value>
   </data>
+  <data name="ReferenceLocatorsTitle" xml:space="preserve">
+    <value>Referentni lokatori</value>
+  </data>
+  <data name="ReferenceLocatorsHelp" xml:space="preserve">
+    <value>Pronađite kanonsku referencu kao što su A51, B75, 514a ili A51–53 u referentnim šemama ovog projekta. Lokatori proizlaze samo iz teksta: prelom, fontovi, uvećanje, prikaz za čitanje i profil štampe ih ne menjaju, i nisu ni oznake izvornih stranica knjige ni generisani brojevi štampanih stranica. Kopirajte izabrani citat sa lokatorom ili izvezite EPUB kopiju koja prikazuje reference jedne šeme.</value>
+  </data>
+  <data name="ReferenceLocatorScheme" xml:space="preserve">
+    <value>Šema</value>
+  </data>
+  <data name="ReferenceLocatorAllSchemes" xml:space="preserve">
+    <value>Sve šeme</value>
+  </data>
+  <data name="ReferenceLocatorText" xml:space="preserve">
+    <value>Lokator</value>
+  </data>
+  <data name="ReferenceLocatorFind" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="ReferenceLocatorResults" xml:space="preserve">
+    <value>Rezultati</value>
+  </data>
+  <data name="ReferenceLocatorShow" xml:space="preserve">
+    <value>Prikaži u tekstu</value>
+  </data>
+  <data name="ReferenceLocatorQuotation" xml:space="preserve">
+    <value>Citat</value>
+  </data>
+  <data name="ReferenceLocatorCopy" xml:space="preserve">
+    <value>Kopiraj citat</value>
+  </data>
+  <data name="ReferenceLocatorStatusOption" xml:space="preserve">
+    <value>Prikaži reference na mestu kursora u statusnoj traci</value>
+  </data>
+  <data name="ReferenceLocatorPageList" xml:space="preserve">
+    <value>Upiši šemu i kao EPUB spisak stranica (samo paginacija jednog izdanja izvora)</value>
+  </data>
+  <data name="ReferenceLocatorExport" xml:space="preserve">
+    <value>Izvezi EPUB sa referencama…</value>
+  </data>
+  <data name="ReferenceLocatorNoScheme" xml:space="preserve">
+    <value>Nijedna izabrana referentna šema ne čita „{0}“ kao oznaku ili opseg.</value>
+  </data>
+  <data name="ReferenceLocatorSummary" xml:space="preserve">
+    <value>Pronađeno: {0}, dvosmisleno: {1}, nepotpuno: {2}, nesmešteno: {3}, nedostaje: {4}.</value>
+  </data>
+  <data name="ReferenceLocatorFound" xml:space="preserve">
+    <value>{0} · {1} · pronađeno kod „{2}“ u {3}</value>
+  </data>
+  <data name="ReferenceLocatorAmbiguousPlace" xml:space="preserve">
+    <value>{0} · {1} · dvosmisleno: {2} kod „{3}“ u {4}</value>
+  </data>
+  <data name="ReferenceLocatorIncompletePlace" xml:space="preserve">
+    <value>{0} · {1} · nepotpun opseg: {2} kod „{3}“ u {4}</value>
+  </data>
+  <data name="ReferenceLocatorUnresolved" xml:space="preserve">
+    <value>{0} · {1} · poznato, ali nije smešteno u tekst ({2})</value>
+  </data>
+  <data name="ReferenceLocatorMissing" xml:space="preserve">
+    <value>{0} · {1} · nijedna koordinata nema ovu oznaku</value>
+  </data>
+  <data name="ReferenceLocatorAtSelection" xml:space="preserve">
+    <value>Kod izbora: {0}</value>
+  </data>
+  <data name="ReferenceLocatorAtNothing" xml:space="preserve">
+    <value>Nijedna referentna koordinata ne obuhvata izbor.</value>
+  </data>
+  <data name="ReferenceLocatorsNoSchemes" xml:space="preserve">
+    <value>Najpre definišite referentnu šemu u koordinatama izvora.</value>
+  </data>
+  <data name="ReferenceLocatorsContextChanged" xml:space="preserve">
+    <value>Knjiga ili njeni referentni sistemi su se promenili dok su referentni lokatori bili otvoreni. Otvorite ih ponovo.</value>
+  </data>
+  <data name="ReferenceLocatorShown" xml:space="preserve">
+    <value>Prikazuje se {0} u {1}.</value>
+  </data>
+  <data name="ReferenceQuotationFormat" xml:space="preserve">
+    <value>„{0}“ ({1})</value>
+  </data>
+  <data name="ReferenceQuotationNoSelection" xml:space="preserve">
+    <value>Izaberite tekst u reviziji pre otvaranja referentnih lokatora da biste ga citirali sa lokatorom.</value>
+  </data>
+  <data name="ReferenceQuotationAmbiguous" xml:space="preserve">
+    <value>{0} se ponavlja ili je nesigurno u svojoj šemi; proverite pre citiranja.</value>
+  </data>
+  <data name="ReferenceQuotationUncovered" xml:space="preserve">
+    <value>Nijedna koordinata šeme {0} ne obuhvata izbor.</value>
+  </data>
+  <data name="ReferenceQuotationNoLocator" xml:space="preserve">
+    <value>Nijedna izabrana šema nema koordinatu koja obuhvata izbor, pa nema lokatora za kopiranje.</value>
+  </data>
+  <data name="ReferenceQuotationCopied" xml:space="preserve">
+    <value>Kopirano: {0}</value>
+  </data>
+  <data name="ReferenceExportDone" xml:space="preserve">
+    <value>Izvezena je EPUB kopija sa {0} oznaka reference šeme {1}, od toga {2} u spisku stranica. Projekat i njegova revizija nisu promenjeni.</value>
+  </data>
+  <data name="ReferenceExportLeftOut" xml:space="preserve">
+    <value>Izostavljeno je {0} koordinata bez mesta u tekstu; {1} ponovljenih ili nesigurnih oznaka nema semantiku stranice; {2} oznaka stoji na početku svog elementa.</value>
+  </data>
+  <data name="ReferenceExportExistingPagination" xml:space="preserve">
+    <value>Knjiga već ima spisak stranica ili oznake stranica, koji su zadržani; reference su samo čitljive oznake.</value>
+  </data>
+  <data name="ReferenceExportCanonical" xml:space="preserve">
+    <value>{0} je kanonska za delo, a ne paginacija jednog izdanja, pa spisak stranica nije upisan.</value>
+  </data>
+  <data name="ReferenceExportNoNavigation" xml:space="preserve">
+    <value>Knjiga nema navigacioni dokument, pa spisak stranica nije upisan.</value>
+  </data>
+  <data name="ReferenceExportBrowser" xml:space="preserve">
+    <value>Izvoz sa referencama je dostupan u desktop aplikaciji.</value>
+  </data>
+  <data name="CanonicalReferencePosition" xml:space="preserve">
+    <value>Ref. {0}</value>
+  </data>
+  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
+    <value>Kanonske reference ovde (nezavisno od izvornih i štampanih stranica): {0}</value>
+  </data>
 </root>

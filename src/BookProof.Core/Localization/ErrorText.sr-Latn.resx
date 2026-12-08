@@ -2616,4 +2616,13 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="ReferenceSchemeNotDefinable" xml:space="preserve">
     <value>Šema ne može da se definiše: naziv mora biti običan tekst, a prefiks mora da ostavi oznake čitljivim.</value>
   </data>
+  <data name="ReferenceSchemeUnavailable" xml:space="preserve">
+    <value>Referentna šema više nije definisana u ovom projektu.</value>
+  </data>
+  <data name="SelectQuotationText" xml:space="preserve">
+    <value>Izaberite tekst za citiranje u dokumentu revizije iz redosleda čitanja, bez deljenja oznake.</value>
+  </data>
+  <data name="ReferenceQuotationDraftPending" xml:space="preserve">
+    <value>Izabrani dokument ima nacrt na čekanju. Primenite ga ili odbacite pre citiranja, da bi lokator opisivao citirani tekst.</value>
+  </data>
 </root>

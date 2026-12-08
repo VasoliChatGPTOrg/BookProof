@@ -11,10 +11,10 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 349
-- Registered by literal or constant: 284; registered from a table (the Handler column lists the files that name them): 56
+- Commands in the catalog: 350
+- Registered by literal or constant: 285; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
-- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 81
+- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 82
 - Named by no test: 0
 - Described by no coverage document: 0
 
@@ -60,6 +60,7 @@ None.
 | `refresh-citations` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs`<br>`GuiSuite.CitationRefresh.cs` | ribbon-v8.2 |
 | `reference-usage` | RibbonReferences | `StudioWindow.ReferenceUsage.cs` | — | `GuiSuite.ReferenceUsage.cs` | workspaces-v17 |
 | `source-coordinates` | RibbonReferences | `StudioWindow.SourceCoordinates.cs` | — | `GuiSuite.SourceCoordinates.cs` | workspaces-v17 |
+| `reference-locators` | RibbonReferences | `StudioWindow.ReferenceLocators.cs` | — | `GuiSuite.ReferenceLocators.cs` | workspaces-v17 |
 | `zotero-web-connect` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
 | `zotero-web-refresh` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
 | `zotero-web-disconnect` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |

@@ -229,16 +229,16 @@ internal sealed partial class GuiSuite
         var workbench = OfferedWorkbench( studio );
         workbench.Define( "Kant B", "B" );
         Pump( workbench.ImportAsync( workbench.Schemes[ 0 ].Id ) );
-        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        CaptureDialogInEachTheme( studio,
+            report,
+            "source-coordinates",
+            () =>
         {
             var dialog = new SourceCoordinatesDialog( workbench );
             dialog.Show( studio );
             Find<ListBox>( dialog, "SourceCoordinatesList" ).SelectedIndex = 2;
-            Dispatcher.UIThread.RunJobs();
-            dialog.UpdateLayout();
-            report.Add( dialog, "source-coordinates-" + theme, "popup-or-dialog", theme );
-            dialog.Close();
-        }
+            return dialog;
+        } );
 
         studio.CloseTestSession();
     } );

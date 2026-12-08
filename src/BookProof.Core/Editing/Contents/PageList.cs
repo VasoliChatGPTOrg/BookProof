@@ -72,13 +72,24 @@ public static partial class PageList
             throw new InvalidDataException( ErrorText.Format( ErrorText.PageListEntryCannotBeApplied, blocked.Entry.Label, blocked.Problem ) );
         }
 
-        var source = form.Source;
+        if ( WithEntries( form.Source, entries ) is not { } updated )
+            return;
+
+        await book.ReplaceDocumentSourceAsync( form.NavigationPath, updated, ct ).ConfigureAwait( false );
+    }
+
+    /// <summary>
+    /// The navigation document with the entries as its page-list nav: created after the toc nav, refilled, or removed when no entry
+    /// remains; null when there is no nav and no entry. The entries are not checked against a book here.
+    /// </summary>
+    internal static string? WithEntries( string source, IReadOnlyList<PageListEntry> entries )
+    {
         var ( nav, list, _ ) = Parse( source );
         string updated;
         if ( nav is null )
         {
             if ( entries.Count == 0 )
-                return;
+                return null;
             var toc = NavigationLists.Find( source, TocNavigationType ).Nav ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
             var markup = $"\n<nav epub:type=\"{PageListType}\" {MarkupAttributes.Hidden}=\"{MarkupAttributes.Hidden}\"><ol>{Items( entries, "\n" + IndentUnit )}\n</ol></nav>";
             updated = source[ .. toc.End ] + markup + source[ toc.End .. ];
@@ -94,8 +105,11 @@ public static partial class PageList
         }
 
         SourceBuffer.ValidateXhtml( updated );
-        await book.ReplaceDocumentSourceAsync( form.NavigationPath, updated, ct ).ConfigureAwait( false );
+        return updated;
     }
+
+    /// <summary>Whether the navigation document already has a page-list nav.</summary>
+    internal static bool Exists( string source ) => Parse( source ).Nav is not null;
 
     private static string Items( IReadOnlyList<PageListEntry> entries, string indent )
     {

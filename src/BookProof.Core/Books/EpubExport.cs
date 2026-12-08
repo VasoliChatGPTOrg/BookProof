@@ -21,11 +21,15 @@ public static class EpubExport
         return full;
     }
 
-    public static async Task WriteCopyAsync( Book revision, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
+    public static Task WriteCopyAsync( Book revision, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default ) =>
+        WriteBytesAsync( revision, destination, protectedPaths, () => revision.ExportBytesAsync( ct ), ct );
+
+    /// <summary>Writes the EPUB bytes that <paramref name="export"/> produces from the revision, such as a copy with reference markers (#608).</summary>
+    public static async Task WriteBytesAsync( Book revision, string destination, IEnumerable<string?> protectedPaths, Func<Task<byte[]>> export, CancellationToken ct = default )
     {
         var inputs = protectedPaths.ToArray();
         var path = ValidateDestination( revision, destination, inputs );
-        var bytes = await revision.ExportBytesAsync( ct );
+        var bytes = await export();
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),
             () => ValidateDestination( revision, path, inputs ), ct );
     }

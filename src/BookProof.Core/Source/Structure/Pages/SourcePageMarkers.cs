@@ -53,9 +53,7 @@ public static class SourcePageMarkers
             SourceStructure.PhrasingParent( elements, anchor, active, ErrorText.PageMarkerCaretRequired );
             // Explicit closing tags keep HTML parsers from treating following letters as marker content.
             var span = new XElement( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ),
-                new XAttribute( XNamespace.Xmlns + "epub", XmlNamespaces.Epub ),
-                new XAttribute( XName.Get( MarkupAttributes.Type, XmlNamespaces.Epub ), PageSemantics.Type ),
-                new XAttribute( MarkupAttributes.Role, PageSemantics.Role ),
+                PageBreakSemantics(),
                 new XAttribute( MarkupAttributes.Id, edit.Id ),
                 new XAttribute( MarkupAttributes.AriaLabel, edit.Label ),
                 new XText( "" ) );
@@ -63,6 +61,17 @@ public static class SourcePageMarkers
         }
         return Select( updated, edit.Id, anchor > active, ct );
     }
+
+    /// <summary>
+    /// The EPUB and DPUB-ARIA page-break semantics of a new marker, declaring the EPUB namespace on the marker itself; shared with the
+    /// page-break markers of a reference export (#608).
+    /// </summary>
+    internal static XAttribute[] PageBreakSemantics() =>
+    [
+        new( XNamespace.Xmlns + "epub", XmlNamespaces.Epub ),
+        new( XName.Get( MarkupAttributes.Type, XmlNamespaces.Epub ), PageSemantics.Type ),
+        new( MarkupAttributes.Role, PageSemantics.Role )
+    ];
 
     internal static SourceStructureResult Select( string source, string id, bool backward, CancellationToken ct )
     {

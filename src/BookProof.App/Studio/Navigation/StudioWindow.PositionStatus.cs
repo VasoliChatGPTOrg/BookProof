@@ -109,6 +109,7 @@ public sealed partial class StudioWindow
                 return;
             }
             var map = await GetNavigationMapAsync( ct );
+            var references = pdfFocused || location is null || path is null ? [] : await CanonicalReferencesAsync( side, path, location, ct );
             ct.ThrowIfCancellationRequested();
             if ( pdfFocused != PdfFocused || side != State.ActiveSide || physical != Session.Project.PdfPage )
                 return;
@@ -118,7 +119,7 @@ public sealed partial class StudioWindow
             }
             else
             {
-                ShowBookPosition( map, location!, reading, path!, physical, buffer?.Error is not null );
+                ShowBookPosition( map, location!, reading, path!, physical, buffer?.Error is not null, references );
             }
         }
         catch ( OperationCanceledException )
@@ -163,7 +164,8 @@ public sealed partial class StudioWindow
         SetPositionText( text, detail );
     }
 
-    private void ShowBookPosition( NavigationMap map, DocumentLocation location, bool reading, string path, int physical, bool invalidDraft )
+    /// <param name="references">The canonical references at the place (#608), shown apart from the source and print pages; empty unless chosen.</param>
+    private void ShowBookPosition( NavigationMap map, DocumentLocation location, bool reading, string path, int physical, bool invalidDraft, ImmutableArray<string> references )
     {
         var side = location.Side;
         var normalized = map.Map( location, side )?.Location ?? location;
@@ -171,6 +173,12 @@ public sealed partial class StudioWindow
         var paragraph = normalized.BlockIndex is { } block ? UiText.Format( UiText.ParagraphNumber, block + 1 ) : UiText.ParagraphPositionUnknown;
         var text = JoinPosition( reading ? UiText.Format( UiText.ReadingPosition, paragraph ) : paragraph,
             UiText.Format( UiText.PdfPositionLabel, marker?.Label ?? UiText.PrintedLabelUnknown ) );
+
+        var canonical = references.IsEmpty ? null : string.Join( " · ", references );
+        if ( canonical is not null )
+        {
+            text = JoinPosition( text, UiText.Format( UiText.CanonicalReferencePosition, canonical ) );
+        }
 
         var hasPdf = !Session.Project.PdfContent.IsDefault;
         if ( State is { Mode: WorkMode.Compare, ThreeWay: true } && hasPdf )
@@ -193,7 +201,9 @@ public sealed partial class StudioWindow
             string.Join( "\n",
                 new[]
         {
-            detail, sheetDetail,
+            detail,
+            canonical is null ? null : UiText.Format( UiText.CanonicalReferencePositionDetail, canonical ),
+            sheetDetail,
             invalidDraft ? UiText.InvalidCodeDesignPositionDetail : null,
             hasPdf ? UiText.Format( UiText.ManualPhysicalPageDetail, physical, _scan.PageCount ) : null
         }.OfType<string>() ) );

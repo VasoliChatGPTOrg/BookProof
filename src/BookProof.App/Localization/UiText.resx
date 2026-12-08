@@ -11866,4 +11866,121 @@ Suggestion: {4}</value>
   <data name="SourceCoordinatesContextChanged" xml:space="preserve">
     <value>The book, the scan or the reference systems changed; nothing was shown.</value>
   </data>
+  <data name="ReferenceLocatorsTitle" xml:space="preserve">
+    <value>Reference locators</value>
+  </data>
+  <data name="ReferenceLocatorsHelp" xml:space="preserve">
+    <value>Find a canonical reference such as A51, B75, 514a or A51–53 in the reference schemes of this project. Locators come from the text alone: reflow, fonts, zoom, the reading view and the print profile do not change them, and they are neither the book's source page markers nor generated print page numbers. Copy the selected quotation with its locator, or export an EPUB copy that shows one scheme's references.</value>
+  </data>
+  <data name="ReferenceLocatorScheme" xml:space="preserve">
+    <value>Scheme</value>
+  </data>
+  <data name="ReferenceLocatorAllSchemes" xml:space="preserve">
+    <value>All schemes</value>
+  </data>
+  <data name="ReferenceLocatorText" xml:space="preserve">
+    <value>Locator</value>
+  </data>
+  <data name="ReferenceLocatorFind" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="ReferenceLocatorResults" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="ReferenceLocatorShow" xml:space="preserve">
+    <value>Show in text</value>
+  </data>
+  <data name="ReferenceLocatorQuotation" xml:space="preserve">
+    <value>Quotation</value>
+  </data>
+  <data name="ReferenceLocatorCopy" xml:space="preserve">
+    <value>Copy quotation</value>
+  </data>
+  <data name="ReferenceLocatorStatusOption" xml:space="preserve">
+    <value>Show the references at the caret in the status bar</value>
+  </data>
+  <data name="ReferenceLocatorPageList" xml:space="preserve">
+    <value>Also write the scheme as the EPUB page list (pagination of one source edition only)</value>
+  </data>
+  <data name="ReferenceLocatorExport" xml:space="preserve">
+    <value>Export EPUB with references…</value>
+  </data>
+  <data name="ReferenceLocatorNoScheme" xml:space="preserve">
+    <value>No chosen reference scheme reads “{0}” as a label or range.</value>
+  </data>
+  <data name="ReferenceLocatorSummary" xml:space="preserve">
+    <value>{0} found, {1} ambiguous, {2} incomplete, {3} not placed, {4} missing.</value>
+  </data>
+  <data name="ReferenceLocatorFound" xml:space="preserve">
+    <value>{0} · {1} · found at “{2}” in {3}</value>
+  </data>
+  <data name="ReferenceLocatorAmbiguousPlace" xml:space="preserve">
+    <value>{0} · {1} · ambiguous: {2} at “{3}” in {4}</value>
+  </data>
+  <data name="ReferenceLocatorIncompletePlace" xml:space="preserve">
+    <value>{0} · {1} · incomplete range: {2} at “{3}” in {4}</value>
+  </data>
+  <data name="ReferenceLocatorUnresolved" xml:space="preserve">
+    <value>{0} · {1} · known, but not placed in the text ({2})</value>
+  </data>
+  <data name="ReferenceLocatorMissing" xml:space="preserve">
+    <value>{0} · {1} · no coordinate has this label</value>
+  </data>
+  <data name="ReferenceLocatorAtSelection" xml:space="preserve">
+    <value>At the selection: {0}</value>
+  </data>
+  <data name="ReferenceLocatorAtNothing" xml:space="preserve">
+    <value>No reference coordinate holds the selection.</value>
+  </data>
+  <data name="ReferenceLocatorsNoSchemes" xml:space="preserve">
+    <value>Define a reference scheme in Source coordinates first.</value>
+  </data>
+  <data name="ReferenceLocatorsContextChanged" xml:space="preserve">
+    <value>The book or its reference systems changed while the reference locators were open. Open them again.</value>
+  </data>
+  <data name="ReferenceLocatorShown" xml:space="preserve">
+    <value>Showing {0} in {1}.</value>
+  </data>
+  <data name="ReferenceQuotationFormat" xml:space="preserve">
+    <value>“{0}” ({1})</value>
+  </data>
+  <data name="ReferenceQuotationNoSelection" xml:space="preserve">
+    <value>Select text in the revision before opening the reference locators to quote it with its locator.</value>
+  </data>
+  <data name="ReferenceQuotationAmbiguous" xml:space="preserve">
+    <value>{0} is repeated or uncertain in its scheme; check it before citing.</value>
+  </data>
+  <data name="ReferenceQuotationUncovered" xml:space="preserve">
+    <value>No coordinate of {0} holds the selection.</value>
+  </data>
+  <data name="ReferenceQuotationNoLocator" xml:space="preserve">
+    <value>No chosen scheme has a coordinate that holds the selection, so there is no locator to copy.</value>
+  </data>
+  <data name="ReferenceQuotationCopied" xml:space="preserve">
+    <value>Copied {0}</value>
+  </data>
+  <data name="ReferenceExportDone" xml:space="preserve">
+    <value>Exported an EPUB copy with {0} reference markers of {1}, {2} of them in the page list. The project and its revision are unchanged.</value>
+  </data>
+  <data name="ReferenceExportLeftOut" xml:space="preserve">
+    <value>{0} coordinates without a place in the text were left out; {1} repeated or uncertain labels have no page semantics; {2} markers stand at the start of their element.</value>
+  </data>
+  <data name="ReferenceExportExistingPagination" xml:space="preserve">
+    <value>The book already has a page list or page markers, which were kept; the references are readable markers only.</value>
+  </data>
+  <data name="ReferenceExportCanonical" xml:space="preserve">
+    <value>{0} is canonical for the work rather than the pagination of one edition, so no page list was written.</value>
+  </data>
+  <data name="ReferenceExportNoNavigation" xml:space="preserve">
+    <value>The book has no navigation document, so no page list was written.</value>
+  </data>
+  <data name="ReferenceExportBrowser" xml:space="preserve">
+    <value>Export with references is available in the desktop application.</value>
+  </data>
+  <data name="CanonicalReferencePosition" xml:space="preserve">
+    <value>Ref. {0}</value>
+  </data>
+  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
+    <value>Canonical references here (independent of source and print pages): {0}</value>
+  </data>
 </root>

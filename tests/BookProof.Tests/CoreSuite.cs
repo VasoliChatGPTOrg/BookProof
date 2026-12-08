@@ -40,6 +40,7 @@ internal sealed partial class CoreSuite
         await CitationChecks();
         await ReferenceCoordinateChecks();
         await ReferenceCaptureChecks();
+        await ReferenceNavigationChecks();
         await CitationLinkChecks();
         await ReferenceUsageChecks();
         await CitationInsertionChecks();

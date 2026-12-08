@@ -3,7 +3,7 @@ using Avalonia.Input;
 
 namespace Vipl.BookProof.App.Editing.Clipboard;
 
-/// <summary>Copies text and platform HTML from one short-lived native clipboard transfer.</summary>
+/// <summary>Reads text and platform HTML from one short-lived native clipboard transfer, and writes plain text.</summary>
 internal sealed class WorkspaceClipboard : IWorkspaceClipboard
 {
     public async Task<ClipboardContent> ReadAsync( Window owner, CancellationToken ct )
@@ -36,5 +36,15 @@ internal sealed class WorkspaceClipboard : IWorkspaceClipboard
         }
         ct.ThrowIfCancellationRequested();
         return new( text, html );
+    }
+
+    public async Task WriteTextAsync( Window owner, string text )
+    {
+        var clipboard = TopLevel.GetTopLevel( owner )?.Clipboard ?? throw new InvalidOperationException( UiText.ClipboardUnavailable );
+        var item = new DataTransferItem();
+        item.SetText( text );
+        var data = new DataTransfer();
+        data.Add( item );
+        await clipboard.SetDataAsync( data );
     }
 }

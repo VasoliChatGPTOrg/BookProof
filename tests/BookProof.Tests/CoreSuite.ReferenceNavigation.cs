@@ -1,0 +1,330 @@
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Tests;
+
+/// <summary>
+/// Issue #608 (parent #605): navigate and export canonical locators independently of print pagination. The fixture is two Kant
+/// chapters with parallel A/B coordinates, an A-only paragraph after a B range with an explicit end, an uncertain B label, a duplicate
+/// A label, an unplaced B label and a printed page of a modern edition, plus a Stephanus range in a Greek chapter, all over the
+/// #606 model fixtures (KantA, KantB, MeinerPages, Stephanus).
+/// </summary>
+internal sealed partial class CoreSuite
+{
+    private const string LocatorChapterOne = "kant-1.xhtml";
+    private const string LocatorChapterTwo = "kant-2.xhtml";
+    private const string LocatorGreek = "stephanus.xhtml";
+    private const string LocatorNavigation = "nav.xhtml";
+    private const string PrivateNote = "Private reader note: compare with the Academy edition";
+    private const string PrivateEvidence = "A 5l";
+    private const string PrivateScan = "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0";
+
+    private static string LocatorChapter( string body ) => "<?xml version='1.0' encoding='utf-8'?>\n<html xmlns='http://www.w3.org/1999/xhtml' " +
+        $"xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Kapitel</title></head><body>\n{body}\n</body></html>";
+
+    /// <summary>The locator fixture; <paramref name="pageMarker"/> adds a page-break marker of the printed edition to the second chapter.</summary>
+    private static Task<Book> LocatorBook( string pageMarker = "" ) => SpineBook( "locators.epub",
+        [
+            ( LocatorChapterOne, LocatorChapter( "<h1 id='h'>Transzendentale Ästhetik</h1>\n<p id='a'>Erster Absatz über Raum.</p>\n" +
+                "<p id='b'>Zweiter Absatz über Zeit.</p>\n<p id='c'>Dritter Absatz nur in A.</p>" ) ),
+            ( LocatorChapterTwo, LocatorChapter( $"<p id='d'>{pageMarker}Vierter Absatz der zweiten Auflage.</p>\n" +
+                "<p id='e'>Fünfter Absatz mit &amp; Zeichen und <em>Betonung</em>.</p>" ) ),
+            ( LocatorGreek, LocatorChapter( $"<p id='s514'>{PlatoStart}{PlatoMiddle}{PlatoEnd}</p>" ) )
+        ],
+        ( LocatorNavigation, LocatorChapter( $"<nav epub:type='toc'><ol><li><a href='{LocatorChapterOne}'>Kant</a></li></ol></nav>" ), "nav" ) );
+
+    private static ReferenceSystemLibrary LocatorSystems() => new()
+    {
+        Works = [ new( "kant-kdrv", "Kritik der reinen Vernunft" ), new( "plato-republic", "Πολιτεία" ) ],
+        Sources = [ new( "kant-kdrv-1781", "kant-kdrv", "Erste Auflage" ), new( "kant-kdrv-1787", "kant-kdrv", "Zweite Auflage" ), new( "kant-kdrv-meiner", "kant-kdrv", "Meiner" )
+        {
+            Record = new( "zotero", "user:1", "MEINER98" )
+        } ],
+        Schemes = [ KantA, KantB, MeinerPages, Stephanus ],
+        Coordinates =
+        [
+            Coordinate( KantA, Label( "19" ), LocatorChapterOne, "a", "Erster Absatz" ) with
+            {
+                Provenance = new( ReferenceCertainty.Observed )
+                {
+                    Source = "kant-kdrv-1781",
+                    Scan = PrivateScan,
+                    PdfPage = 3,
+                    Evidence = PrivateEvidence
+                }
+            },
+            Coordinate( KantB, Label( "33" ), LocatorChapterOne, "a", "Erster Absatz" ),
+            Coordinate( MeinerPages, Label( "93" ), LocatorChapterOne, "a", "Erster Absatz" ),
+            Coordinate( KantA, Label( "20" ), LocatorChapterOne, "b", "Zweiter Absatz" ),
+            Coordinate( KantB, Label( "34" ), LocatorChapterOne, "b", "Zweiter Absatz" ) with
+            {
+                End = new( LocatorChapterOne, "b", "über Zeit.", 15 )
+            },
+            Coordinate( KantA, Label( "21" ), LocatorChapterOne, "c", "Dritter Absatz" ),
+            Coordinate( KantA, Label( "51" ), LocatorChapterTwo, "d", "Vierter Absatz" ),
+            Coordinate( KantB, Label( "75" ), LocatorChapterTwo, "d", "Vierter Absatz" ),
+            Coordinate( KantA, Label( "52" ), LocatorChapterTwo, "e", "Fünfter Absatz" ),
+            Coordinate( KantB, Label( "76" ), LocatorChapterTwo, "e", "Fünfter Absatz" ) with
+            {
+                Alternatives = [ Label( "78" ) ]
+            },
+            Coordinate( KantA, Label( "53" ), LocatorChapterTwo, "e", "Zeichen", 21 ),
+            new( Guid.NewGuid(), KantA.Id, Label( "53" ) ),
+            new( Guid.NewGuid(), KantB.Id, Label( "275" ) ),
+            Coordinate( Stephanus, Label( "514", "a" ), LocatorGreek, "s514", PlatoStart ) with
+            {
+                End = new( LocatorGreek, "s514", PlatoEnd, PlatoEndOffset )
+            }
+        ]
+    };
+
+    private async Task ReferenceNavigationChecks()
+    {
+        await Test( "Canonical locators are found as labels and ranges in several schemes, and missing, unresolved, ambiguous and incomplete ones are reported",
+            ReferenceLocatorLookup );
+        await Test( "A selected quotation is copied as it reads with its locator in each chosen scheme, and uncovered or unusable selections are reported",
+            ReferenceQuotations );
+        await Test( "Canonical locators do not change with the reading view, zoom, fonts or print profile and stay apart from source and print pages",
+            ReferenceLocatorIndependence );
+        await Test( "A reference export writes readable markers and one source pagination as the EPUB page list, reopens offline and leaks no private data",
+            ReferenceExportRoundTrip );
+    }
+
+    // Issue #608: "Find exact/range locators (including A51/B75)" and "Tests: multiple schemes, missing/ambiguous reference". Protects
+    // that a label or range is looked up in every scheme that reads it, that a milestone runs to the next coordinate of its scheme (across
+    // documents), an explicit range to its end anchor, and that a missing, unplaced, duplicate, uncertain or half-placed locator is reported
+    // instead of being narrowed to one guessed place.
+    private static async Task ReferenceLocatorLookup()
+    {
+        var book = await LocatorBook();
+        var library = LocatorSystems();
+        var one = book.GetDocumentSource( LocatorChapterOne );
+        var two = book.GetDocumentSource( LocatorChapterTwo );
+
+        var b75 = ReferenceNavigation.Search( book, library, " B75 " );
+        Check( b75.Select( lookup => ( lookup.Scheme.Id, lookup.Status ) ).SequenceEqual( [ ( KantB.Id, ReferenceLookupStatus.Found ), ( MeinerPages.Id, ReferenceLookupStatus.Missing ) ] ),
+            "B75 was not found in the B pagination and reported missing in the free-text page scheme: " + Describe( b75 ) );
+        Check( b75[ 0 ].Span == ( new ReferencePlace( 1, LocatorChapterTwo, OffsetOf( two, "Vierter" ) ), new ReferencePlace( 1, LocatorChapterTwo, OffsetOf( two, "Fünfter" ) ) ),
+            "B75 does not run from its anchor to the next B coordinate" );
+
+        var a51 = ReferenceNavigation.Search( book, library, "A51", KantA.Id );
+        Check( a51 is [ { Status: ReferenceLookupStatus.Found, Places: [ { Coordinate.Label.Values: [ "51" ] } ] } ], "A51 was not found alone in the A pagination: " + Describe( a51 ) );
+        Check( ReferenceNavigation.Search( book, library, "xyz", KantA.Id ).IsEmpty && ReferenceNavigation.Search( book, library, " " ).IsEmpty,
+            "Text that no chosen scheme reads produced a lookup" );
+
+        var range = Only( "A19–20" );
+        Check( range.Status == ReferenceLookupStatus.Found && range.Places.Length == 2 &&
+            range.Span == ( new ReferencePlace( 0, LocatorChapterOne, OffsetOf( one, "Erster" ) ), new ReferencePlace( 0, LocatorChapterOne, OffsetOf( one, "Dritter" ) ) ),
+            "The abbreviated range A19–20 does not run from A19 to the start of A21" );
+        Check( Only( "A19-A21" ).Span?.End == new ReferencePlace( 1, LocatorChapterTwo, OffsetOf( two, "Vierter" ) ), "A milestone did not run into the next document" );
+        var stephanus = Only( "514a" );
+        var greek = book.GetDocumentSource( LocatorGreek );
+        Check( stephanus.Span?.End == new ReferencePlace( 2, LocatorGreek, OffsetOf( greek, PlatoEnd ) + PlatoEnd.Length ), "Stephanus 514a does not end at its explicit end anchor" );
+
+        Check( Only( "A99" ) is { Status: ReferenceLookupStatus.Missing, Places.IsEmpty: true, Span: null }, "A label without a coordinate was not reported missing" );
+        Check( Only( "B275" ) is { Status: ReferenceLookupStatus.Unresolved, Places.IsEmpty: true, Unresolved: [ { Status: ReferenceCoordinateStatus.Unplaced } ] },
+            "An unplaced label was not reported unresolved" );
+        Check( Only( "B78" ) is { Status: ReferenceLookupStatus.Ambiguous, Places: [ { Coordinate.Label.Values: [ "76" ] } ], Span: null },
+            "An alternative reading was not reported as ambiguous" );
+        Check( Only( "A53" ) is { Status: ReferenceLookupStatus.Ambiguous, Places.Length: 1, Unresolved.Length: 1 }, "A duplicate label was narrowed to one place" );
+        Check( Only( "A21–60" ) is { Status: ReferenceLookupStatus.Incomplete, Places.Length: 4, Span: null }, "A range with an unplaced end was given an extent" );
+        Check( Only( "A20–53" ).Status == ReferenceLookupStatus.Ambiguous && Only( "A19–51" ).Status == ReferenceLookupStatus.Found,
+            "Only an ambiguous bound may make a range ambiguous" );
+
+        var maps = new[] { KantA, KantB, MeinerPages }.Select( scheme => ReferenceMap.Build( book, library, scheme.Id ) ).ToArray();
+        string[] At( string source, string text ) => [ .. maps.SelectMany( map => map.At( new( 0, LocatorChapterOne, OffsetOf( source, text ) ) ).Select( extent => map.Scheme.Format( extent.Coordinate.Label ) ) ) ];
+        Check( At( one, "Zeit" ).SequenceEqual( [ "A20", "B34", "93" ] ) && At( one, "nur in A" ).SequenceEqual( [ "A21", "93" ] ) && At( one, "Transzendentale" ).Length == 0,
+            "The coordinates at a place do not follow milestones, explicit ends and the text before the first marker" );
+        return;
+
+        ReferenceLookup Only( string text ) => ReferenceNavigation.Search( book, library, text ).First( lookup => lookup.Scheme.Id != MeinerPages.Id );
+
+        static string Describe( IEnumerable<ReferenceLookup> lookups ) => string.Join( "; ", lookups.Select( lookup => $"{lookup.Scheme.Id} {lookup.Status} {lookup.Places.Length}" ) );
+    }
+
+    // Issue #608: "copy a selected quotation with the chosen edition/scheme locator" and "Tests: exact text selection, missing/ambiguous
+    // reference". Protects that the quotation is the selected text as it reads (markup removed, entities decoded, white space collapsed),
+    // that each chosen scheme cites the coordinates holding its first and last character, that a gap or the text before the first marker
+    // is reported instead of cited, and that a selection inside a tag, outside the reading order or in a pending draft is refused.
+    private static async Task ReferenceQuotations()
+    {
+        var book = await LocatorBook();
+        var library = LocatorSystems();
+        var one = book.GetDocumentSource( LocatorChapterOne );
+        var two = book.GetDocumentSource( LocatorChapterTwo );
+        string[] all = [ KantA.Id, KantB.Id, MeinerPages.Id, Stephanus.Id ];
+
+        var across = Quote( LocatorChapterOne, one, OffsetOf( one, "über Raum." ), OffsetOf( one, "Zweiter" ) + "Zweiter".Length, all );
+        Check( across.Text == "über Raum. Zweiter" && Cited( across ).SequenceEqual( [ "A19–20", "B33–34", "93" ] ) && across.Uncovered.Single() == Stephanus,
+            $"A quotation across two paragraphs was not cited in each scheme: {across.Text} {string.Join( ", ", Cited( across ) )}" );
+
+        var marked = Quote( LocatorChapterTwo, two, OffsetOf( two, "mit &amp;" ), OffsetOf( two, "Betonung</em>" ) + "Betonung</em>".Length, [ KantA.Id, KantB.Id ] );
+        Check( marked.Text == "mit & Zeichen und Betonung" && Cited( marked ).SequenceEqual( [ "A52–53", "B76" ] ) && marked.Citations.All( citation => citation.Ambiguous ),
+            $"Markup, an entity or an ambiguous label was not handled: {marked.Text} {string.Join( ", ", Cited( marked ) )}" );
+        Check( Quote( LocatorChapterTwo, two, OffsetOf( two, "Fünfter" ), OffsetOf( two, "Fünfter" ) + 7, [ KantA.Id ] ).Citations is [ { Ambiguous: false, Text: "A52" } ],
+            "A selection inside one certain coordinate is not that label" );
+
+        var gap = Quote( LocatorChapterOne, one, OffsetOf( one, "nur in A" ), OffsetOf( one, "nur in A" ) + 8, [ KantA.Id, KantB.Id ] );
+        Check( Cited( gap ).SequenceEqual( [ "A21" ] ) && gap.Uncovered.Single() == KantB, "An A-only passage after an explicit B range was given a B locator" );
+        var heading = Quote( LocatorChapterOne, one, OffsetOf( one, "Ästhetik" ), OffsetOf( one, "Ästhetik" ) + 8, [ KantA.Id ] );
+        Check( heading.Citations.IsEmpty && heading.Uncovered.Single() == KantA, "Text before the first coordinate was cited" );
+
+        Refused<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "id='a'" ), OffsetOf( one, "Erster" ), all ), ErrorText.SelectQuotationText );
+        Refused<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "</p>" ), OffsetOf( one, "</p>" ), all ), ErrorText.SelectQuotationText );
+        Refused<InvalidDataException>( () => Quote( LocatorNavigation, book.GetDocumentSource( LocatorNavigation ), 0, 10, all ), ErrorText.SelectQuotationText );
+        var draft = one.Replace( "Erster", "Erstes", StringComparison.Ordinal );
+        Refused<BookOperationRefusedException>( () => Quote( LocatorChapterOne, draft, OffsetOf( draft, "Erstes" ), OffsetOf( draft, "Raum" ), all ), ErrorText.ReferenceQuotationDraftPending );
+        Refused<BookOperationRefusedException>( () => ReferenceMap.Build( book, library, "unknown" ), ErrorText.ReferenceSchemeUnavailable );
+        return;
+
+        ReferenceQuotation Quote( string path, string source, int start, int end, string[] schemes ) =>
+            ReferenceNavigation.Quote( book, library, schemes, path, source, end, start );
+
+        static string[] Cited( ReferenceQuotation quotation ) => [ .. quotation.Citations.Select( citation => citation.Text ) ];
+
+        static void Refused<TException>( Action action, string message ) where TException : Exception
+        {
+            try
+            {
+                action();
+            }
+            catch ( TException error ) when ( error.Message == message )
+            {
+                return;
+            }
+
+            throw new CheckFailedException( "Expected the refusal: " + message );
+        }
+    }
+
+    // Issue #608: "Distinguish source pages, canonical references and generated print page numbers. Reflow, font/zoom and print profile
+    // must not alter canonical locators" and "Tests: independent reading/print states". Protects that lookups and citations depend on
+    // the committed text and reference systems only, that the book's own page-break markers (source pages, #435) are not reference
+    // coordinates, and that print page labels (#590) are a third, separate numbering.
+    private static async Task ReferenceLocatorIndependence()
+    {
+        var session = new EditingSession( new()
+        {
+            After = await LocatorBook( "<span epub:type='pagebreak' role='doc-pagebreak' id='p93' aria-label='93'></span>" )
+        } );
+        session.ChangeReferences( session.Project.References, LocatorSystems() );
+        var book = session.Project.After!;
+        var two = book.GetDocumentSource( LocatorChapterTwo );
+        var before = Snapshot();
+
+        var view = session.Workspace.ViewFor( BookSide.Revision, LocatorChapterTwo );
+        view.Zoom = 3;
+        view.SourceZoom = 2;
+        view.SourceFontSize = 40;
+        view.Reading = new( new( BookSide.Revision, LocatorChapterTwo, "e", 5 ), .75 );
+        session.Workspace.PrintProfile = "a5-large-print";
+        Check( Snapshot() == before, "A view, zoom, font, reading position or print profile changed a canonical locator" );
+
+        var pages = SourcePages.Read( book );
+        Check( pages.Pages.Single().Label == "93" && ReferenceMap.Build( book, session.Project.References, KantA.Id ).Extents.Length == 6,
+            "The book's source page markers and the reference coordinates are not separate systems" );
+        var meiner = ReferenceNavigation.Search( book, session.Project.References, "93", MeinerPages.Id ).Single();
+        Check( meiner.Span?.Start.Path == LocatorChapterOne && pages.Pages[ 0 ].Path == LocatorChapterTwo,
+            "The printed page 93 of the edition's coordinates was confused with the book's own page marker 93" );
+        var print = new PrintPageNumbering( 1, null, "", PrintLabelStyle.LowerRoman, 1 );
+        Check( print.Label( 2 ) == "ii" && ReferenceNavigation.Search( book, session.Project.References, print.Label( 2 ), KantA.Id ).IsEmpty,
+            "A generated print page label was read as a canonical locator" );
+        Check( book.GetDocumentSource( LocatorChapterTwo ) == two, "Looking up locators changed the revision" );
+        return;
+
+        string Snapshot()
+        {
+            var library = session.Project.References;
+            var found = string.Join( "|",
+                new[]
+{
+    "A51", "B75", "A19–21", "514a", "B78"
+}.SelectMany( text => ReferenceNavigation.Search( book, library, text ) )
+                .Select( lookup => $"{lookup.Scheme.Format( lookup.Locator )} {lookup.Status} {lookup.Span}" ) );
+            var quoted = ReferenceNavigation.Quote( book, library, [ KantA.Id, KantB.Id ], LocatorChapterTwo, book.GetDocumentSource( LocatorChapterTwo ),
+                OffsetOf( two, "Vierter" ), OffsetOf( two, "Zeichen" ) );
+            return found + "|" + quoted.Text + " " + string.Join( ",", quoted.Citations.Select( citation => citation.Text ) );
+        }
+    }
+
+    // Issue #608: "preserve readable markers and appropriate portable EPUB XHTML/nav metadata on export" and "Tests: offline export/reopen,
+    // no leakage of private notes". Protects that an explicit export writes visible bracketed markers, standard page-break semantics and a
+    // page-list nav for one source pagination only (never over an existing pagination, never for a canonical scheme, never for an
+    // uncertain or repeated label), that the reopened EPUB reads the markers and page list back, and that the revision, the project and
+    // private data (annotations, provenance evidence, scan hashes, coordinate IDs, citation records) stay out of the copy.
+    private static async Task ReferenceExportRoundTrip()
+    {
+        var session = new EditingSession( new()
+        {
+            After = await LocatorBook()
+        } );
+        var library = LocatorSystems();
+        session.ChangeReferences( session.Project.References, library );
+        session.ChangeAnnotations( session.Workspace.Annotations,
+            [ new( "note-1", AnnotationKind.Note, "#ffcc00", BookSide.Revision, LocatorChapterOne, 40, 6, "Erster", PrivateNote ) ] );
+        var revision = session.Project.After!;
+        var resources = revision.Resources.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
+        var history = session.HistoryCount;
+
+        var pages = await ReferenceExport.ExportAsync( revision, library, KantA.Id, pageList: true );
+        Check( pages.Report == new ReferenceExportReport( KantA.Id, 6, 5, 1, 1, 0, ReferencePageListOutcome.Written ), "The A pagination export report is wrong: " + pages.Report );
+        var reopened = await Book.LoadBytesAsync( "exported.epub", pages.Bytes );
+        var markers = ReferenceExport.Read( reopened );
+        Check( markers.Select( marker => ( marker.Scheme, marker.Label, marker.PageBreak ) ).SequenceEqual( [ ( KantA.Id, "A19", true ),
+            ( KantA.Id, "A20", true ),
+            ( KantA.Id, "A21", true ),
+            ( KantA.Id, "A51", true ),
+            ( KantA.Id, "A52", true ),
+            ( KantA.Id, "A53", false ) ] ),
+            "The reopened EPUB does not read the markers back in reading order" );
+        var listed = SourcePages.Read( reopened );
+        Check( listed.Origin == SourcePageOrigin.PageList && listed.Unresolved == 0 &&
+            listed.Pages.Select( page => page.Label ).SequenceEqual( [ "A19", "A20", "A21", "A51", "A52" ] ),
+            "The page list does not lead to the page-break markers" );
+        Check( PageList.Rows( reopened, LocatorNavigation, PageList.Read( reopened ).Entries ).All( row => row.Problem is null ), "The exported page list is not a valid page list" );
+        var one = reopened.GetDocumentSource( LocatorChapterOne );
+        Check( one.Contains( "id=\"bookproof-reference-1\"", StringComparison.Ordinal ) && one.Contains( "aria-label=\"A19\"", StringComparison.Ordinal ) &&
+            one.Contains( "doc-pagebreak", StringComparison.Ordinal ) && reopened.Documents[ 0 ].Dom.Body!.TextContent.Contains( "[A19]Erster Absatz über Raum.", StringComparison.Ordinal ),
+            "A page-break marker is not readable and accessible before its text" );
+        CheckXhtmlDocument( one );
+
+        var parallel = await ReferenceExport.ExportAsync( revision, library, KantB.Id, pageList: false );
+        var text = string.Concat( ( await Book.LoadBytesAsync( "b.epub", parallel.Bytes ) ).Documents.Select( document => document.Dom.Body!.TextContent ) );
+        Check( parallel.Report is { Markers: 4, PageListEntries: 0, Ambiguous: 1, PageList: ReferencePageListOutcome.NotRequested } &&
+            text.Contains( "[B33]Erster", StringComparison.Ordinal ) && text.Contains( "[B76 / B78]Fünfter", StringComparison.Ordinal ),
+            "Readable markers without a page list did not keep both readings of an uncertain label: " + text );
+        var canonical = await ReferenceExport.ExportAsync( revision, library, Stephanus.Id, pageList: true );
+        Check( canonical.Report is { Markers: 1, PageListEntries: 0, PageList: ReferencePageListOutcome.NotAPagination } &&
+            ReferenceExport.Read( await Book.LoadBytesAsync( "s.epub", canonical.Bytes ) ) is [ { Label: "514a", PageBreak: false } ],
+            "A canonical scheme was written as a page list" );
+        var existing = await ReferenceExport.ExportAsync( await LocatorBook( "<span epub:type='pagebreak' role='doc-pagebreak' id='p93' aria-label='93'></span>" ),
+            library, KantA.Id, pageList: true );
+        Check( existing.Report is { Markers: 6, PageListEntries: 0, PageList: ReferencePageListOutcome.ExistingPagination }, "An existing pagination was overlaid by another source" );
+
+        var exported = new StringBuilder();
+        foreach ( var bytes in new[]
+        {
+            pages.Bytes, parallel.Bytes, canonical.Bytes, existing.Bytes
+        } )
+        {
+            exported.Append( Encoding.UTF8.GetString( bytes ) ).AppendJoin( "", ( await Book.LoadBytesAsync( "copy.epub", bytes ) ).Resources.Values.Select( Book.Decode ) );
+        }
+
+        string[] secrets = [ PrivateNote, PrivateEvidence, PrivateScan, "MEINER98", "kant-kdrv-1781", .. library.Coordinates.Select( coordinate => coordinate.Id.ToString() ) ];
+        Check( secrets.All( secret => !exported.ToString().Contains( secret, StringComparison.Ordinal ) ), "The export carried private notes, provenance or project-only identities" );
+        Check( revision.Resources.All( entry => entry.Value.SequenceEqual( resources[ entry.Key ] ) ) && session.HistoryCount == history &&
+            ReferenceEquals( session.Project.References, library ),
+            "Exporting changed the revision, the history or the reference systems" );
+        Check( ReferenceExport.Read( revision ).IsEmpty && SourcePages.Read( revision ).Origin == SourcePageOrigin.None, "The revision received the exported markers" );
+
+        var plain = await ChapterBook( ( "only.xhtml", "<p id='x'>Erster Absatz.</p>" ) );
+        var bare = new ReferenceSystemLibrary
+        {
+            Works = library.Works,
+            Sources = library.Sources,
+            Schemes = [ KantA ],
+            Coordinates = [ Coordinate( KantA, Label( "1" ), "only.xhtml", "x", "Erster" ) ]
+        };
+        Check( ( await ReferenceExport.ExportAsync( plain, bare, KantA.Id, pageList: true ) ).Report.PageList == ReferencePageListOutcome.NoNavigation,
+            "A book without a navigation document was given a page list" );
+    }
+}

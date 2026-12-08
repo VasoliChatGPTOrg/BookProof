@@ -30,6 +30,7 @@ internal sealed partial class GuiSuite
         CaptureCitationInsertion();
         CaptureZoteroWebConnection();
         CaptureSourceCoordinates();
+        CaptureReferenceLocators();
         CapturePrintPageSetup();
         CaptureTransformRules();
         CaptureTextNormalization();
@@ -356,6 +357,20 @@ internal sealed partial class GuiSuite
         dialog.UpdateLayout();
         report.Add( dialog, name, "popup-or-dialog", theme );
         InvokeTextDialogButton( dialog, UiText.Cancel, command );
+    }
+
+    // Shared by the source coordinate (#607) and reference locator (#608) dialog captures: one owner for opening a prepared dialog in
+    // each application theme, settling its layout and recording it, required by the duplicate-code gate (scripts/check_clones.py).
+    private static void CaptureDialogInEachTheme( StudioWindow studio, GuiCaptureReport report, string name, Func<Window> open )
+    {
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            var dialog = open();
+            Dispatcher.UIThread.RunJobs();
+            dialog.UpdateLayout();
+            report.Add( dialog, name + "-" + theme, "popup-or-dialog", theme );
+            dialog.Close();
+        }
     }
 
     private static IEnumerable<( string Name, AppearancePreference Preference )> ShowEachCaptureTheme( StudioWindow studio )

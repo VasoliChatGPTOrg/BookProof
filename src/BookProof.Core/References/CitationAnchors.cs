@@ -10,6 +10,12 @@ public enum CitationAnchorStatus
 public sealed record CitationAnchorResolution( CitationAnchorStatus Status, string? Path = null,
     string? ElementId = null, int? Start = null, int? Length = null );
 
+/// <summary>
+/// Where an anchor is in its document's source: its text when <paramref name="Exact"/>, otherwise its whole element, whose content
+/// starts at <paramref name="ContentStart"/>.
+/// </summary>
+internal sealed record AnchorSourcePlace( string Path, int Offset, int Length, bool Exact, int ContentStart );
+
 public static class CitationAnchors
 {
     /// <summary>
@@ -38,11 +44,26 @@ public static class CitationAnchors
     /// </summary>
     public static ( string Path, int Offset, int Length )? SourceRange( Book revision, CitationAnchor anchor, CancellationToken ct = default )
     {
-        if ( Resolve( revision, anchor ) is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } )
+        if ( Resolve( revision, anchor ) is not { Status: CitationAnchorStatus.Resolved } resolved )
+            return null;
+
+        return SourcePlace( revision, resolved, anchor, path => [ .. SourceXml.Read( revision.GetDocumentSource( path ), ct ) ] ) is { } place
+            ? ( place.Path, place.Offset, place.Length )
+            : null;
+    }
+
+    /// <summary>
+    /// Where a resolved anchor is in its document's source, reading the elements of a source through <paramref name="elements"/> so
+    /// that a caller placing many anchors (#608) reads each document once. <see cref="AnchorSourcePlace.Exact"/> is false when the
+    /// place is the whole anchor element because the text is not written there as it reads.
+    /// </summary>
+    internal static AnchorSourcePlace? SourcePlace( Book revision, CitationAnchorResolution resolved, CitationAnchor anchor, Func<string, SourceElement[]> elements )
+    {
+        if ( resolved is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } )
             return null;
 
         var source = revision.GetDocumentSource( path );
-        if ( SourceXml.Read( source, ct ).FirstOrDefault( candidate => candidate.Id == id ) is not { } element )
+        if ( elements( path ).FirstOrDefault( candidate => candidate.Id == id ) is not { } element )
             return null;
 
         // Markup or an entity inside the cited text makes the source differ from what is read; the element is then the place.
@@ -51,8 +72,8 @@ public static class CitationAnchors
         var read = Occurrences( text, anchor.Text );
         var ordinal = read.IndexOf( start );
         return ordinal >= 0 && written.Count == read.Count
-            ? ( path, element.Start + written[ ordinal ], anchor.Text.Length )
-            : ( path, element.Start, element.End - element.Start );
+            ? new( path, element.Start + written[ ordinal ], anchor.Text.Length, true, element.OpenEnd )
+            : new( path, element.Start, element.End - element.Start, false, element.OpenEnd );
     }
 
     private static List<int> Occurrences( ReadOnlySpan<char> text, string quote )

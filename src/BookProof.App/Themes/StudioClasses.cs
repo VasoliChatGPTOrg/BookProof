@@ -292,6 +292,8 @@ internal static class StudioClasses
     internal const string SidePanel = "studio-side-panel";
     internal const string Source = "studio-source";
     internal const string SourceAdded = "studio-source-added";
+    internal const string ReferenceLocators = "studio-reference-locators";
+    internal const string ReferenceLocatorsDialog = "studio-reference-locators-dialog";
     internal const string SourceBadge = "studio-source-badge";
     internal const string SourceBook = "studio-source-book";
     internal const string SourceCleanupColumns = "studio-source-cleanup-columns";

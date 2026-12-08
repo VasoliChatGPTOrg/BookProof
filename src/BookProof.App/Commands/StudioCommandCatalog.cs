@@ -37,6 +37,7 @@ internal static class StudioCommandCatalog
         new( "refresh-citations", UiText.RefreshCitationsTitle, UiText.RibbonReferences, Icon: "refresh" ),
         new( "reference-usage", UiText.ReferenceUsageCommandTitle, UiText.RibbonReferences, Icon: "book" ),
         new( "source-coordinates", UiText.SourceCoordinatesTitle, UiText.RibbonReferences, Icon: "page-anchor" ),
+        new( "reference-locators", UiText.ReferenceLocatorsTitle, UiText.RibbonReferences, Icon: "search" ),
         new( "zotero-web-connect", UiText.ZoteroWebConnectionTitle, UiText.RibbonReferences, Icon: "globe" ),
         new( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, UiText.RibbonReferences, Icon: "refresh" ),
         new( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, UiText.RibbonReferences, Icon: "close" ),

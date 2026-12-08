@@ -137,9 +137,9 @@ A future format change raises the version and adds a reader for the previous one
 - **Explicit uncertainty instead of repair.** Unplaced, duplicate, ambiguous and uncertain coordinates are valid data and
   are reported; a library with a dangling identity or an unreadable label is refused as a whole.
 - **No mandatory external service.** Everything is stored in the project and works offline; no identifier is resolved.
-- **Project-only for now.** Like citation metadata, the library is not written into an exported EPUB, which reads as before.
-  #608 decides the portable representation: visible fallback labels, the standard page list for at most one source
-  pagination, and an openly documented extension for further schemes.
+- **Project-only.** Like citation metadata, the library is not written into an exported EPUB, which reads as before. #608 added a
+  separate, explicit export with visible labels, the standard page list for at most one source pagination and two documented data
+  attributes (see *Export decision*).
 
 ## Capture and verification against a scan (#607)
 
@@ -182,18 +182,96 @@ read.
   evidence and place, verifies, corrects and adds labels, and opens a coordinate on its scan page with its anchored text selected in
   Code.
 
+## Navigation and export (#608)
+
+Issue [#608](https://github.com/VasoliChatGPTOrg/BookProof/issues/608) finds locators in the revision, cites selections by them and
+writes them into an exported EPUB (`Core/References/Navigation`). Nothing here changes the revision or the library.
+
+- **Three numberings, kept apart.** *Source pages* are the page-break markers and page list a book already carries (#435,
+  `SourcePages`): the pagination of the printed book an EPUB reproduces. *Canonical references* are the coordinates of this library.
+  *Generated print page numbers* are the labels a print profile gives the pages BookProof lays out (#590, `PrintPageNumbering`). A
+  locator never reads either of the others: `ReferenceMap` is built from the committed revision source and the library alone, so
+  reflow, fonts, zoom, the reading view, the reading position and the print profile cannot change it, and the status bar shows the
+  three side by side.
+- **Places and extents** (`ReferenceMap`): a placed coordinate's start is a `ReferencePlace` (spine index, path, offset in the
+  committed XHTML source), found through the #383 anchor (`CitationAnchors.SourcePlace`, which reads each document once); when the
+  anchored text is not written in the source as it reads (an entity or markup inside it), the whole element is the place and the
+  extent is marked inexact. A milestone runs to the next coordinate of its scheme in reading order, across documents, and the last
+  one to the end of the book; an explicit end anchor ends a range, which leaves a gap before the next coordinate (an A-only passage
+  after a B range has no B locator). Free-text labels are thereby ordered by their places, as #606 deferred.
+- **Lookup** (`ReferenceNavigation.Search`, `ReferenceMap.Locate`): the text is read by every scheme that accepts it (A51 by the A
+  pagination, a free-text page label by every page scheme) or by the chosen one, and each answers `Found` (with the span from the first
+  match to the end of the last), `Ambiguous` (a matched label, or a range bound, is a duplicate or has other readings: every place is
+  offered and none chosen), `Incomplete` (a range bound has no placed coordinate), `Unresolved` (only unplaced or lost coordinates
+  have the label) or `Missing`.
+- **Quotation** (`ReferenceNavigation.Quote`): the selected text as it reads (markup left out, character references decoded, white
+  space collapsed), with, per chosen scheme, the label of the coordinate holding its first character and that of the one holding its
+  last, as a range at their shared depth (A19–20, 514a–b). A repeated or uncertain label is cited but flagged; a scheme with no
+  coordinate before the selection, or a gap, is reported, never invented. A selection inside a tag, outside the reading order or in a
+  pending draft (whose offsets are not those of the committed text) is refused. The application writes it as `“text” (A19; B33)`
+  through a localized template.
+
+### Export decision
+
+The library stays project-only: Export EPUB writes the book as before. A separate, explicit export (`ReferenceExport.ExportAsync`,
+"Export EPUB with references") writes a copy for one chosen scheme; the revision, the project, Undo history and drafts are untouched.
+Standards assessed:
+
+| Representation | Standard | Used for |
+|---|---|---|
+| `epub:type="pagebreak"` with `role="doc-pagebreak"` and the label as `aria-label` | EPUB 3 Structural Semantics, DPUB-ARIA 1.0 | the markers of a scheme that is one source edition's pagination, when the page list is written |
+| `<nav epub:type="page-list">` linking to those markers | EPUB 3 navigation document | the same scheme; written through the existing `PageList` writer |
+| `pageBreakSource` (or the older `dc:source` refined by `source-of pagination`) | EPUB Accessibility 1.1 / Page Source Identification (W3C CG report) | **not written** |
+| visible bracketed text before the passage (`[A51]`) | none needed: plain readable XHTML | every exported marker |
+| `data-reference-scheme`, `data-reference-label` | HTML custom data attributes, ignored by other readers | reading the markers back into BookProof; not interoperable metadata |
+
+- EPUB has one page list, and its page breaks mean the pagination of one source. Only a scheme that names a source edition (Kant A,
+  Kant B, a printed edition's page labels) can be written as the page list, and only when the book has neither a page list nor
+  page-break markers of its own (`ExistingPagination`: the book's pagination is kept and the scheme's markers stay readable only).
+  A canonical scheme (Stephanus, Bekker, a versification) is never a page list (`NotAPagination`); a book without a navigation
+  document gets markers only (`NoNavigation`). Repeated or uncertain labels are written as readable markers without page semantics,
+  an uncertain one showing every reading (`[B76 / B78]`), and coordinates that do not resolve are left out and counted.
+- `pageBreakSource` would identify the source by a unique identifier such as an ISBN; `ReferenceSource` holds no such identifier,
+  the Page Source Identification report is a Community Group report rather than a Recommendation, and its prefixed and unprefixed
+  forms are still disputed. Writing a guessed or free-text value would make an accessibility claim BookProof cannot back. A later
+  issue can add a source identifier and then write the property (and `pageNavigation`/`pageBreakMarkers` accessibility features).
+- Other schemes have no standard EPUB representation; TEI `milestone`/`refsDecl` and CTS URNs are not EPUB vocabulary. The visible
+  bracketed label is the portable part; the two data attributes are BookProof's own, documented here, and only used to read the
+  markers back. A marker's `title` names its scheme for readers that show titles.
+- Nothing private is written: no coordinate ID, provenance, evidence, scan hash, source or work ID, citation record or reading
+  annotation; only the scheme ID, the labels and the scheme name. Marker IDs are new `bookproof-reference-N` IDs unused in the book.
+- `ReferenceExport.Read` reads the markers of an exported (or any) EPUB back in reading order with their page-break state; the page
+  list reads back through `SourcePages` like any other.
+
+### Application
+
+The `reference-locators` command (command search; a revision with at least one scheme) opens the Reference locators dialog: choose a
+scheme or all, find a label or range, see found, ambiguous, incomplete, unplaced and missing results, show a found locator selected in
+Code, read the references at the selection, copy the selected quotation with its locators, turn on the canonical references at the
+caret in the status bar (beside the source page and the rendered sheet; off by default and not persisted), and export the copy with
+or without the page list through the same checks as Export EPUB. The browser build does not offer the export yet.
+
 ## Follow-ups
 
 - **#607** (above) captures from the text layer and records provenance. Not yet covered: a rectangle of the scan page as
   evidence, placing a coordinate at the editor caret, capture from page-break markers already in the book, OCR of a scan without
   a text layer, and a docked panel instead of the dialog.
-- **#608** resolves locators to text ranges (milestone extents, free-text ranges in document order), displays markers,
-  copies quotations with a locator and writes the export representation.
+- **#608** (above). Not yet covered: inline markers drawn in the Code or Design view, a persisted status choice, export from the
+  browser build, `pageBreakSource` once sources carry an identifier, an end marker for explicit ranges in the export, and reading
+  exported markers back into coordinates (they are read as markers only).
 - **#609** records correspondences between coordinates of two editions or schemes as their own data that refer to
   coordinate IDs or locators, so one-to-many, missing and conflicting matches stay explicit and nothing is inferred into
   this library.
 
 ## Verification
+
+`CoreSuite.ReferenceNavigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit
+ends, missing, unplaced, duplicate, uncertain and incomplete locators in several schemes; exact quotations across paragraphs and through
+markup and entities with ambiguous, gap and before-first cases and refused selections; independence from views, zoom, fonts, reading
+position and print profile, apart from the book's page markers and print page labels; and the export with page list, readable-only,
+canonical, existing-pagination and navigation-less outcomes, reopened offline, without private data and without touching the
+revision. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
+`reference-locators-<theme>` captures render the dialog.
 
 `CoreSuite.ReferenceCapture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a

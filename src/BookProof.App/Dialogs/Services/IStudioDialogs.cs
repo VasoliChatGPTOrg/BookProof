@@ -184,6 +184,8 @@ internal interface IStudioDialogs
     /// <summary>Captures and verifies source coordinates through the workbench (#607); the coordinate to show, or null.</summary>
     Task<Guid?> SourceCoordinatesAsync( Window owner, Coordinates.SourceCoordinateWorkbench workbench );
 
+    Task<Coordinates.ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, Coordinates.ReferenceLocatorWorkbench workbench );
+
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
 

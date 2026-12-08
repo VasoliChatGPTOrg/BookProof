@@ -309,6 +309,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => SourceCoordinates?.Invoke( workbench ) ?? _native.SourceCoordinatesAsync( owner, workbench );
 
+    internal Func<ReferenceLocatorWorkbench, Task<ReferenceLocatorChoice?>>? ReferenceLocators { get; set; }
+
+    public Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench ) =>
+        ReferenceLocators?.Invoke( workbench ) ?? _native.ReferenceLocatorsAsync( owner, workbench );
+
     internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => PublicationReadiness?.Invoke( readiness ) ?? _native.PublicationReadinessAsync( owner, readiness );
