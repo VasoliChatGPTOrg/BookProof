@@ -134,6 +134,9 @@ public enum PrintFindingKind
     /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
     PdfSettingNotApplied,
 
+    /// <summary>The profile states PDF/UA-1, but the output has no language to claim it with (#596); the file is tagged without the claim.</summary>
+    PdfAccessibilityNotClaimed,
+
     /// <summary>A header or footer template names a token this version does not know; it is printed as written.</summary>
     RunningTokenUnknown,
 
@@ -192,4 +195,8 @@ public sealed record PrintLayout( ImmutableArray<PrintPage> Pages, ImmutableArra
 public sealed record PrintFontUse( string Family, string Face, FontEmbeddingRights? Rights );
 
 /// <summary>A print layout and the PDF drawn from it.</summary>
-public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf );
+public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf )
+{
+    /// <summary>The stages of the conversion where <c>debugStages</c> keeps them for the diagnostics (#596); null otherwise.</summary>
+    public PrintStages? Stages { get; init; }
+}

@@ -2483,4 +2483,110 @@ POSLE
   <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
     <value>Pravila moraju da se sačuvaju u datoteku različitu od otvorene knjige ili izvora.</value>
   </data>
+  <data name="ThePrintPdfCannotBeReadBack" xml:space="preserve">
+    <value>Upisani PDF ne može da se pročita da bi se proverilo šta sadrži.</value>
+  </data>
+  <data name="PrintPdfPageBoxes" xml:space="preserve">
+    <value>Stranica u datoteci: {0}; okvir medija {1}, okvir formata {2}, okvir za preklop {3}.</value>
+  </data>
+  <data name="PrintPdfBoxSize" xml:space="preserve">
+    <value>{0} × {1} mm</value>
+  </data>
+  <data name="PrintPdfNoBox" xml:space="preserve">
+    <value>nema</value>
+  </data>
+  <data name="PrintPdfPageSizeDiffers" xml:space="preserve">
+    <value>Stranica {0} datoteke je {1}; profil navodi {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPdfNoBleedBox" xml:space="preserve">
+    <value>Profil navodi preklop od {0} mm, ali datoteka nema okvir za preklop: njene stranice se završavaju na formatu.</value>
+  </data>
+  <data name="PrintPdfFonts" xml:space="preserve">
+    <value>Fontova u datoteci: {0}, ugrađenih {1}, kao podskup {2}: {3}.</value>
+  </data>
+  <data name="PrintPdfFontNotEmbedded" xml:space="preserve">
+    <value>Font {0} nije ugrađen u datoteku; preglednik ili štampač ga zamenjuje svojim fontom.</value>
+  </data>
+  <data name="PrintPdfImages" xml:space="preserve">
+    <value>Postavljenih slika u datoteci: {0}; najniža rezolucija je {1} ppi; slike nacrtane manje od svojih piksela preuzorkuju se na {2}.</value>
+  </data>
+  <data name="PrintPdfImagesKeptAsTheyAre" xml:space="preserve">
+    <value>ništa: ostaju onakve kakve su u knjizi</value>
+  </data>
+  <data name="PrintPdfImageBelowResolution" xml:space="preserve">
+    <value>Slika na stranici {0} štampa se sa {1} ppi ({2} × {3} px na {4} × {5} mm), ispod {6} ppi koliko profil navodi: slika u knjizi ima premalo piksela.</value>
+  </data>
+  <data name="PrintPdfNotTagged" xml:space="preserve">
+    <value>Profil traži označeni PDF, ali datoteka nema stablo strukture.</value>
+  </data>
+  <data name="PrintPdfTagged" xml:space="preserve">
+    <value>Datoteka je označena: {0} elemenata strukture ({1}).</value>
+  </data>
+  <data name="PrintPdfFiguresWithoutAlternativeText" xml:space="preserve">
+    <value>Slika u označenoj datoteci bez alternativnog teksta: {0}; slikama u knjizi treba alt tekst koji ih opisuje.</value>
+  </data>
+  <data name="PrintPdfTablesWithoutHeaders" xml:space="preserve">
+    <value>Tabela u označenoj datoteci bez ćelije zaglavlja: {0}.</value>
+  </data>
+  <data name="PrintPdfHeadingsSkipLevels" xml:space="preserve">
+    <value>Naslova u označenoj datoteci koji preskaču nivo: {0}.</value>
+  </data>
+  <data name="PrintPdfClaimDiffers" xml:space="preserve">
+    <value>Profil navodi {0}, ali datoteka tvrdi {1}.</value>
+  </data>
+  <data name="PrintPdfNoClaim" xml:space="preserve">
+    <value>nikakvu usklađenost</value>
+  </data>
+  <data name="PrintPdfClaimContradicted" xml:space="preserve">
+    <value>Datoteka tvrdi {0}, ali joj protivreči: {1}</value>
+  </data>
+  <data name="PrintPdfMissingXmp" xml:space="preserve">
+    <value>nema XMP metapodatke.</value>
+  </data>
+  <data name="PrintPdfMissingOutputIntent" xml:space="preserve">
+    <value>ne navodi izlaznu nameru (output intent).</value>
+  </data>
+  <data name="PrintPdfMissingEmbeddedFonts" xml:space="preserve">
+    <value>nisu svi fontovi ugrađeni.</value>
+  </data>
+  <data name="PrintPdfMissingStructureTree" xml:space="preserve">
+    <value>nema stablo strukture.</value>
+  </data>
+  <data name="PrintPdfMissingMarked" xml:space="preserve">
+    <value>ne navodi da je njen sadržaj označen.</value>
+  </data>
+  <data name="PrintPdfMissingLanguage" xml:space="preserve">
+    <value>ne navodi jezik.</value>
+  </data>
+  <data name="PrintPdfMissingDisplayedTitle" xml:space="preserve">
+    <value>ne traži od preglednika da prikažu njen naslov.</value>
+  </data>
+  <data name="PrintPdfAccessibleNotClaimed" xml:space="preserve">
+    <value>Profil navodi PDF/UA-1, ali datoteka to ne tvrdi.</value>
+  </data>
+  <data name="PrintPdfClaimNotValidated" xml:space="preserve">
+    <value>Datoteka tvrdi {0}. Tvrdnja je mašine za štampu, ovde proverena samo za gore navedene zahteve; nijedan nezavisni validator, poput veraPDF-a, nije proverio ovu datoteku.</value>
+  </data>
+  <data name="PrintDiagnosticsWithoutBookText" xml:space="preserve">
+    <value>BookProof dijagnostika štampe bez teksta knjige.
+Ove datoteke sadrže podešavanja štampe, provere upisanog PDF-a, njegove fontove, okvire stranica i slike, i vrste nalaza. Podešavanja sa slobodnim tekstom, objašnjenja nalaza, putanje dokumenata i tekst i vrednosti atributa sačuvanih faza izostavljeni su ili zamenjeni svojom dužinom u zagradama.
+</value>
+  </data>
+  <data name="PrintDiagnosticsWithBookText" xml:space="preserve">
+    <value>BookProof dijagnostika štampe sa tekstom knjige.
+Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalazi, izveštaj i sačuvane faze sadrže ono što knjiga navodi. Delite ih samo tamo gde sme da se deli i knjiga.
+</value>
+  </data>
+  <data name="ChoosePrintDiagnosticsDestination" xml:space="preserve">
+    <value>Izaberite .zip datoteku za dijagnostiku štampe.</value>
+  </data>
+  <data name="ThePrintDiagnosticsMustUseADifferentPath" xml:space="preserve">
+    <value>Dijagnostika štampe mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="PrintAccessibilityNeedsLanguage" xml:space="preserve">
+    <value>Profil navodi PDF/UA-1, za koji je potreban jezik teksta, a ni knjiga ni profil ga ne navode; datoteka je označena, ali ne tvrdi PDF/UA-1.</value>
+  </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>Štampa primenjuje PDF i dijagnostička podešavanja koja profil navodi: {0}.</value>
+  </data>
 </root>

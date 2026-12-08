@@ -112,6 +112,7 @@ internal sealed partial class CoreSuite
         await PrintContentsChecks();
         await PrintIndexChecks();
         await PrintPdfChecks();
+        await PrintPdfDiagnosticsChecks();
         await PrintRunningChecks();
         await PrintPageMapChecks();
         await PrintSheetChecks();

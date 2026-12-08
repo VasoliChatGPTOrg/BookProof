@@ -53,6 +53,10 @@ internal static class FilePatterns
 
     internal const string PrintReportFileName = "BookProof-print-report" + PrintOutputFiles.ReportExtension;
 
+    internal static string PrintDiagnosticsPattern { get; } = Pattern( PrintDiagnostics.Extension );
+
+    internal const string PrintDiagnosticsFileName = "BookProof-print-diagnostics" + PrintDiagnostics.Extension;
+
     internal static string WorkspaceFileName( string name ) => NamedFile( name, "BookProof-workspace", CustomWorkspaceFile.FileExtension );
 
     internal static string BookDesignFileName( string name ) => NamedFile( name, "BookProof-design", BookDesignFile.FileExtension );

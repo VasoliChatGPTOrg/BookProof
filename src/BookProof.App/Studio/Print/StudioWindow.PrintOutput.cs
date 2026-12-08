@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.App;
 
-// The output of the Print workspace (#418, #461): the PDF of the print the preview shows, its preflight and the report
-// of that preflight. Each reads the revision with its drafts and the project's profile; none changes them.
+// The output of the Print workspace (#418, #461, #596): the PDF of the print the preview shows, its preflight, the report
+// of that preflight and its diagnostics. Each reads the revision with its drafts and the project's profile; none changes them.
 public sealed partial class StudioWindow
 {
     private readonly LatestOperation _printOutput = new();
@@ -64,9 +64,18 @@ public sealed partial class StudioWindow
 
                 break;
             case PrintOutputCommand.Preflight:
-                if ( await PreflightPrintAsync() is { } report && !_closed && await Dialogs.PrintPreflightAsync( this, report ) )
+                if ( await PreflightPrintAsync() is not { } report || _closed )
+                    break;
+
+                var choice = await Dialogs.PrintPreflightAsync( this, report );
+                if ( choice.Action == PrintPreflightAction.SaveReport )
                 {
                     await SavePrintReportAsync( report );
+                }
+                else if ( choice.Action == PrintPreflightAction.SaveDiagnostics && await SaveLivePathAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern ) is { } path
+                                                                             && !_closed )
+                {
+                    await ExportPrintDiagnosticsToAsync( path, choice.IncludesBookText, report );
                 }
 
                 break;
@@ -115,6 +124,21 @@ public sealed partial class StudioWindow
         if ( await WritePrintOutputAsync( () => Storage.WritePrintReportAsync( report.ToText(), path, ProtectedFileInputs() ), UiText.PrintReportNotExported ) )
         {
             GlobalStatus.Text = UiText.Format( UiText.PrintReportExported, Path.GetFileName( path ) );
+        }
+    }
+
+    /// <summary>
+    /// Writes the diagnostics of the current print (#596): without the book's text unless the user included it, with the
+    /// stages <c>debugStages</c> kept and the detail <c>verbose</c> asks for.
+    /// </summary>
+    internal async Task ExportPrintDiagnosticsToAsync( string path, bool includesBookText, PrintPreflightReport? report = null )
+    {
+        report ??= await PreflightPrintAsync();
+        if ( report is null || _closed )
+            return;
+        if ( await WritePrintOutputAsync( () => Storage.WritePrintDiagnosticsAsync( report.Diagnostics( includesBookText ), path, ProtectedFileInputs() ), UiText.PrintDiagnosticsNotExported ) )
+        {
+            GlobalStatus.Text = UiText.Format( UiText.PrintDiagnosticsExported, Path.GetFileName( path ) );
         }
     }
 

@@ -37,5 +37,7 @@ internal interface IWorkspaceStorage
 
     Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths );
 
+    Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths );
+
     Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths );
 }

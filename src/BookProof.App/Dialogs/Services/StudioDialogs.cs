@@ -226,7 +226,8 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 
-    public Task<bool> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => new PrintPreflightDialog( report ).ShowDialog<bool>( owner );
+    public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>
+        await new PrintPreflightDialog( report ).ShowDialog<PrintPreflightChoice?>( owner ) ?? new( PrintPreflightAction.Close );
 
     public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await new ReviewBatchDialog( request ).ShowDialog<bool?>( owner ) == true;
 

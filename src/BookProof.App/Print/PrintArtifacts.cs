@@ -17,6 +17,12 @@ internal sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
 {
     internal const double MicrometersPerPoint = 25_400.0 / 72;
 
+    /// <summary>The findings with their kinds and places, which the diagnostics keep without their explanations unless the book's text is included (#596).</summary>
+    internal ImmutableArray<PrintDiagnosticFinding> FindingRecords { get; init; } = [];
+
+    /// <summary>The stages of the conversion where <c>debugStages</c> kept them (#596); null otherwise.</summary>
+    internal PrintStages? Stages { get; init; }
+
     internal long PageWidthMicrometers => ( long ) Math.Round( PageWidthPoints * MicrometersPerPoint );
 
     internal long PageHeightMicrometers => ( long ) Math.Round( PageHeightPoints * MicrometersPerPoint );

@@ -16,6 +16,9 @@ public static class BookPrintService
     /// <summary>The application named as the PDF's creator.</summary>
     private const string Creator = "BookProof";
 
+    /// <summary>The engine resamples an image to the size it is drawn at in CSS pixels, 96 to the inch, times its multiplier (#596).</summary>
+    private const double EngineImagePixelsPerInch = 96;
+
     /// <summary>
     /// Renders the snapshot with the profile. Cancellation is honored between the documents of the flow, between the
     /// layout steps and between pages; the engine's own layout of the flow runs to its end once it has started.
@@ -139,6 +142,11 @@ public static class BookPrintService
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( PrintFootnotes.NotPrinted( flow.Footnotes, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
+        if ( pdfSettings.Format == PrintPdfFormat.PdfUA1 && !ClaimsAccessibility( output, pdfSettings ) )
+        {
+            findings.Add( new( PrintFindingKind.PdfAccessibilityNotClaimed, ErrorText.PrintAccessibilityNeedsLanguage ) );
+        }
+
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
@@ -149,8 +157,31 @@ public static class BookPrintService
             Contents = listed,
             Index = indexLines,
             Fonts = used
-        }, pdf );
+        }, pdf )
+        {
+            Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null
+        };
     }
+
+    /// <summary>
+    /// The stages of the conversion that <c>debugStages</c> keeps (#596): the prepared markup, indented where <c>pdfPretty</c>
+    /// asks, the print stylesheet of the profile and the laid-out lines of every page.
+    /// </summary>
+    private static PrintStages Stages( string markup, string stylesheet, ImmutableArray<PrintPage> pages, bool indented ) => new( indented ? PrintDiagnostics.Indented( markup ) : markup,
+        stylesheet,
+        [
+            .. pages.Select( page => new PrintStagePage( page.Index,
+                page.WidthPoints,
+                page.HeightPoints,
+                [ .. page.TextRuns.Select( run => new PrintStageLine( run.Text, run.Bounds.Left, run.Bounds.Top, run.Bounds.Width, run.Bounds.Height ) ) ] ) )
+        ] );
+
+    /// <summary>
+    /// Whether the PDF claims PDF/UA-1 (#596): the profile states it, and the output has the title and language the claim
+    /// requires. Without them the file is still tagged, and the print reports why it does not claim more.
+    /// </summary>
+    private static bool ClaimsAccessibility( PrintOutputMetadata metadata, PrintPdfSettings settings ) =>
+        settings.Format == PrintPdfFormat.PdfUA1 && metadata.Title.Length > 0 && metadata.Language.Length > 0;
 
     /// <summary>
     /// What the licenses of the fonts say against the PDF's subset embedding (#592): a font file of the book that was left out
@@ -330,11 +361,20 @@ public static class BookPrintService
             Creator = Creator,
             // The same book and profile give the same PDF bytes: no random document ID or font subset tag, no clock time.
             Deterministic = true,
-            CompressContentStreams = settings.Compresses
+            CompressContentStreams = settings.Compresses,
+            // An image drawn smaller than its pixels is resampled to the resolution the profile states (#596); zero keeps it as the book has it.
+            DownscaleImages = settings.ImageResolution > 0,
+            MaximumDownscaleMultiplier = settings.ImageResolution > 0 ? settings.ImageResolution / EngineImagePixelsPerInch : 1,
+            DownscaleQuality = settings.ImageQuality
         };
-        if ( settings.Format != PrintPdfFormat.Pdf )
+        if ( settings.IsPdfA )
         {
             options.Conformance = settings.Format == PrintPdfFormat.PdfA2U ? PdfAConformance.PdfA2U : PdfAConformance.PdfA2B;
+        }
+
+        if ( ClaimsAccessibility( metadata, settings ) )
+        {
+            options.UAConformance = PdfUAConformance.UA1;
         }
 
         // The publication date dates the PDF, and the fields the document information has no place for go to its XMP metadata (#593).
@@ -346,14 +386,26 @@ public static class BookPrintService
         }
 
         using var composer = new PdfComposer( context, options );
+
+        // A tagged file records the structure of the book as its pages are painted (#596); the running matter is decoration, an artifact outside it.
+        var tags = settings.Tagged ? composer.CreateTagRecorder( requireAlternateText: options.UAConformance != PdfUAConformance.None ) : null;
+        document.StructureTagSink = tags is null ? null : new PrintStructureTags( tags );
         foreach ( var page in document.Pages )
         {
             cancellationToken.ThrowIfCancellationRequested();
             var target = composer.AddPage( page.WidthPoints, page.HeightPoints );
+            tags?.BeginPage( target );
             await document.PaintPageAsync( page.Index, target.Canvas );
-            await running.PaintAsync( page.Index, target.Canvas );
+            using ( tags?.OpenArtifact( target.Canvas ) )
+            {
+                await running.PaintAsync( page.Index, target.Canvas );
+            }
+
             target.Finish();
         }
+
+        // The structure tree is complete before the links, which the recorder ties to the elements they cover.
+        tags?.Finish();
 
         // Every page is painted by now, which is when the engine knows where each link and its destination are.
         foreach ( var page in settings.WritesLinks ? document.Pages : [] )

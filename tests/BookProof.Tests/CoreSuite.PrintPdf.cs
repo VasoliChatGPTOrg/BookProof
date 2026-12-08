@@ -17,24 +17,38 @@ internal sealed partial class CoreSuite
         // "report warnings and applied/unsupported settings"; mockup fields pdfFormat, pdfLinks, pdfTagged, pdfCompress,
         // pdfImageDpi, pdfPretty, debugLinks, debugStages, debugUncompressed, verbose): the settings are read as what
         // this version applies, and each one it cannot apply as stated is named instead of being claimed.
-        await Test( "The PDF settings of a print profile are read as the format, links and compression this version applies, and each setting it cannot apply is named",
+        // Issue #596 (follow-up of #461: "tagged PDF/PDF-UA-1 and actual tag recorder, image DPI/quality,
+        // pdfPretty/debugLinks/debugStages/verbose"), changing this check of cc62d49a, which named pdfFormat pdf-ua-1,
+        // pdfTagged, pdfImageDpi, pdfPretty, debugStages and verbose as not applied: those are applied now and read as what
+        // the print does (pdf-ua-1 tags the file, pdfPretty waits for debugStages); debugLinks alone is still named.
+        await Test( "The PDF settings of a print profile are read as the format, links, compression, tagging, images and stages this version applies, and each setting it cannot apply is named",
             () =>
             {
-                Check( PrintPdfSettings.Read( PrintProfileStating() ) is { Format: PrintPdfFormat.Pdf, WritesLinks: true, Compresses: true, NotApplied.IsEmpty: true } && PrintSettingsAreKnown( PrintPdfSettings.SettingKeys ),
+                Check( PrintPdfSettings.Read( PrintProfileStating() ) is
+                {
+                    Format: PrintPdfFormat.Pdf, WritesLinks: true, Compresses: true, NotApplied.IsEmpty: true, Tagged: false, ImageResolution: 300, ImageQuality: 85, RetainsStages: false,
+                    Detail: PrintDiagnosticsDetail.Normal
+                }
+                       && PrintSettingsAreKnown( PrintPdfSettings.SettingKeys ),
                     "An unstated profile does not read the registry's PDF defaults" );
                 Check( PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-a-2u" ), ( "pdfLinks", false ), ( "debugUncompressed", true ) ) )
                         is { Format: PrintPdfFormat.PdfA2U, WritesLinks: false, Compresses: false, NotApplied.IsEmpty: true },
                     "The stated format, links and compression were not read" );
+                Check( PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfPretty", true ) ) ) is
+                { Format: PrintPdfFormat.PdfUA1, Tagged: true, IsPdfA: false, IndentsStages: false, NotApplied.IsEmpty: true },
+                    "pdf-ua-1 does not tag the file, or pdfPretty took effect without debugStages" );
 
-                var unsupported = PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ),
-                    ( "pdfTagged", true ),
+                var stated = PrintPdfSettings.Read( PrintProfileStating( ( "pdfTagged", true ),
                     ( "pdfImageDpi", 150m ),
+                    ( "pdfImageQuality", 60m ),
                     ( "pdfPretty", true ),
                     ( "debugLinks", true ),
                     ( "debugStages", true ),
                     ( "verbose", "trace" ) ) );
-                Check( unsupported.Format == PrintPdfFormat.Pdf && unsupported.NotApplied.SequenceEqual( [ "pdfFormat", "pdfTagged", "pdfImageDpi", "pdfPretty", "debugLinks", "debugStages", "verbose" ] ),
-                    "The settings this version cannot apply were not named: " + string.Join( ", ", unsupported.NotApplied ) );
+                Check( stated is { Format: PrintPdfFormat.Pdf, Tagged: true, ImageResolution: 150, ImageQuality: 60, RetainsStages: true, IndentsStages: true, Detail: PrintDiagnosticsDetail.Trace }
+                       && stated.NotApplied.SequenceEqual( [ "debugLinks" ] )
+                       && PrintPdfSettings.StatedAndApplied( PrintProfileStating( ( "debugLinks", true ), ( "pdfImageDpi", 150m ), ( "verbose", "trace" ) ) ).SequenceEqual( [ "pdfImageDpi", "verbose" ] ),
+                    "The settings this version applies were not read, or the one it cannot apply was not named: " + string.Join( ", ", stated.NotApplied ) );
                 return Task.CompletedTask;
             } );
 
@@ -64,8 +78,7 @@ internal sealed partial class CoreSuite
 
         // Issue #461 ("PDF variants", "compression"; "validate PDF/A conformance rather than label"; "report matches actual
         // engine"): page contents are written uncompressed when compression is off, by either setting; the PDF/A formats
-        // are read back from the written file as the level it claims; a format that needs tagging is written without a
-        // claim and reported; the same profile gives the same bytes. The claim is the engine's: no independent validator
+        // are read back from the written file as the level it claims; the same profile gives the same bytes. The claim is the engine's: no independent validator
         // runs here, see docs/RUNNER-NOTES-FABLE.md.
         // Issue #593 ("sort/rating fields where applicable or explicit unsupported diagnostics"), changing this #461 check of cc62d49a:
         // the book's series has no place in the schemas PDF/A declares, so a PDF/A print reports exactly that finding.
@@ -90,12 +103,14 @@ internal sealed partial class CoreSuite
                         $"The format {stated} was not written as {level}, or not the same twice: {Opened( output ).GetConformance().PdfA}" );
                 }
 
+                // Issue #596 ("tagged PDF/PDF-UA-1 and actual tag recorder"; "Do not claim ... PDF/UA without tags"), changing
+                // this check of cc62d49a, which wrote pdf-ua-1 untagged, unclaimed and byte for byte the plain file: it is now
+                // tagged and claims PDF/UA-1, and still no PDF/A level; the claim and its tags are checked in
+                // CoreSuite.PrintPdfDiagnostics.cs. Nothing is reported as not applied, and the text is the same.
                 var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfTagged", true ) ) );
-                Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && accessible.Pdf.SequenceEqual( compressed.Pdf )
-                    && accessible.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
-                        ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfFormat" ) ),
-                        ( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "pdfTagged" ) ) ] ),
-                    "A format that needs tagging was claimed, or not reported: " + string.Join( "; ", accessible.Layout.Findings.Select( finding => finding.Message ) ) );
+                Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && PrintPdfInspection.Read( accessible.Pdf.AsSpan() ) is { Claims.PdfUA: 1, Structure.HasStructureTree: true }
+                       && accessible.Layout.Findings.IsEmpty && Opened( accessible ).GetText( 0 ).Text == Opened( compressed ).GetText( 0 ).Text && Links( accessible ) == Links( compressed ),
+                    "pdf-ua-1 was not written tagged and claimed, or changed the text: " + string.Join( "; ", accessible.Layout.Findings.Select( finding => finding.Message ) ) );
                 return;
 
                 // An uncompressed content stream shows its text operators; a compressed one does not.
