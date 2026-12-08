@@ -245,8 +245,15 @@ internal sealed partial class GuiSuite
 
     /// <summary>Whether both books, the drafts, the dirty state, the change version and the history are as they were before a review opened.</summary>
     private static bool ReviewLeftUnchanged( StudioWindow studio, ReviewBaseline baseline ) =>
+        BooksAndHistoryKept( studio, baseline ) && studio.Session.Dirty == baseline.Dirty && studio.Session.ChangeVersion == baseline.Version;
+
+    /// <summary>
+    /// Whether both books, the drafts and the history are as they were before a review opened, as after a review that stores
+    /// only project settings, which marks the project changed.
+    /// </summary>
+    private static bool BooksAndHistoryKept( StudioWindow studio, ReviewBaseline baseline ) =>
         Preserved( studio.Session.Project.Before!, baseline.Original ) && Preserved( studio.Session.Project.After!, baseline.Revision ) && !studio.Session.HasDrafts
-        && studio.Session.Dirty == baseline.Dirty && studio.Session.ChangeVersion == baseline.Version && studio.Session.HistoryCount == baseline.History;
+        && studio.Session.HistoryCount == baseline.History;
 
     /// <summary>
     /// Applies a review's accepted changes and checks that it wrote exactly the given replacements into the two chapters as one
@@ -282,6 +289,19 @@ internal sealed partial class GuiSuite
     /// <summary>Whether the review states that its preview was refused with the given reason and offers no Apply.</summary>
     private static bool PreviewRefusedWith( Window dialog, string reason ) =>
         Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.TransformDryRunRefused, reason ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled;
+
+    /// <summary>
+    /// Checks that the last preview was refused with <paramref name="reason"/>, then corrects one field and checks that the
+    /// corrected options preview the given number of changes.
+    /// </summary>
+    private static void CheckRefusalCorrected<TSelection>( TransformReviewDialog<TSelection> dialog, string reason, TextBox field, string corrected, int changes )
+        where TSelection : class, ITransformSelection<TSelection>
+    {
+        Check( PreviewRefusedWith( dialog, reason ), "Options that cannot run did not refuse the preview: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
+        field.Text = corrected;
+        RunTransformDryRun( dialog );
+        Check( Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == changes, "The corrected options did not preview: " + string.Join( " | ", ChangeRows( dialog ) ) );
+    }
 
     /// <summary>Whether a preparation review marks its kept preview stale after an option changed and offers neither its changes nor Apply.</summary>
     private static bool PreparationPreviewStale( Window dialog ) => Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewStale

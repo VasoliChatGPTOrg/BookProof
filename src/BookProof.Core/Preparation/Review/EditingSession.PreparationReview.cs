@@ -29,6 +29,19 @@ public sealed partial class EditingSession
     }
 
     /// <summary>
+    /// Previews the structure settings of the print output (#453) over copies of the Revision's spine documents as they stand
+    /// with their valid drafts. Only the print reads the result: the Revision, its drafts, its table of contents and the
+    /// history are left as they were, and there is nothing to apply to the book.
+    /// </summary>
+    /// <exception cref="BookOperationRefusedException">No Revision is open, or a draft is invalid or conflicts.</exception>
+    /// <exception cref="InvalidDataException">An expression is refused or reaches a limit; the message names it.</exception>
+    public async Task<StructureReviewPreview> PreviewStructureAsync( StructureReviewOptions options, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( options );
+        return await PreviewRevisionTransformsAsync( staged => StructureReview.Preview( StructureDetection.Capture( staged ), options, ct ), ct );
+    }
+
+    /// <summary>
     /// Writes the accepted changes of a reviewed preparation as one undoable step. The preview must come from this session,
     /// and every document it changes must still read as it did, or nothing is written.
     /// </summary>

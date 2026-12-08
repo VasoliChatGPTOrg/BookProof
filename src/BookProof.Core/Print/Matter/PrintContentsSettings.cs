@@ -33,7 +33,8 @@ public sealed record PrintContentsSettings( PrintContentsSource Source, Immutabl
     private const string ModeKey = "tocMode", FilterKey = "tocFilter", ChaptersKey = "tocAutoChapters", ChapterXPathKey = "chapterXpath", PlacementKey = "tocPlacement", TitleKey = "tocTitle",
         OutlineKey = "pdfOutline";
 
-    private static readonly ImmutableArray<string> LevelKeys = [ "tocLevel1", "tocLevel2", "tocLevel3" ];
+    /// <summary>The settings of the level expressions, from level 1.</summary>
+    internal static ImmutableArray<string> LevelKeys { get; } = [ "tocLevel1", "tocLevel2", "tocLevel3" ];
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ ModeKey, .. LevelKeys, FilterKey, ChaptersKey, ChapterXPathKey, PlacementKey, TitleKey, OutlineKey ];

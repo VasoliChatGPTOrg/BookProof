@@ -26,9 +26,10 @@ public sealed record StructureAnchor( string Path, string? ElementId, string Ele
 
 /// <summary>
 /// An element an expression selected: its anchor, its name as written in the source, the start of its text with runs of
-/// whitespace read as one space, and the line and character offset of its start tag in the source that was read.
+/// whitespace read as one space, and the line, column and character offset of its start tag in the source that was read.
+/// The column counts from 1 and names the opening angle bracket of the start tag.
 /// </summary>
-public sealed record StructureMatch( StructureAnchor Anchor, string Element, string Excerpt, int Line, int SourceOffset )
+public sealed record StructureMatch( StructureAnchor Anchor, string Element, string Excerpt, int Line, int Column, int SourceOffset )
 {
     /// <summary>The most characters of an element's text an excerpt shows; a longer text ends with an ellipsis.</summary>
     public const int ExcerptCharacters = 80;
@@ -85,7 +86,7 @@ internal sealed class StructureDocument
         // The column names the first character of the element name, one after its opening angle bracket.
         _lineStarts ??= SourceText.LineStarts( _source );
         var offset = _lineStarts[ line - 1 ] + column - 2;
-        return new( new( Path, UniqueId( element ), ElementPath( element ) ), element.Name, Excerpt( element ), line, offset );
+        return new( new( Path, UniqueId( element ), ElementPath( element ) ), element.Name, Excerpt( element ), line, column - 1, offset );
     }
 
     private static ( int Line, int Column ) StartTag( XPathNavigator element )

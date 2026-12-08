@@ -87,12 +87,11 @@ internal sealed partial class GuiSuite
             Find<CheckBox>( dialog, "HeuristicSceneBreaks" ).IsChecked = true;
             Find<TextBox>( dialog, "HeuristicSceneReplacement" ).Text = new string( '*', OcrHeuristicOptions.MaximumSceneReplacementLength + 1 );
             RunTransformDryRun( dialog );
-            Check( PreviewRefusedWith( dialog, CoreErrorText.Format( CoreErrorText.HeuristicSceneReplacementInvalid, OcrHeuristicOptions.MaximumSceneReplacementLength ) ),
-                "A scene break replacement that cannot run did not refuse the preview: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
-
-            Find<TextBox>( dialog, "HeuristicSceneReplacement" ).Text = "";
-            RunTransformDryRun( dialog );
-            Check( Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == 3, "The corrected options did not preview: " + string.Join( " | ", ChangeRows( dialog ) ) );
+            CheckRefusalCorrected( dialog,
+                CoreErrorText.Format( CoreErrorText.HeuristicSceneReplacementInvalid, OcrHeuristicOptions.MaximumSceneReplacementLength ),
+                Find<TextBox>( dialog, "HeuristicSceneReplacement" ),
+                "",
+                3 );
             unwrap.IsChecked = true;
             Check( PreparationPreviewStale( dialog ) && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == "",
                 "Another rule left the earlier preview to apply" );

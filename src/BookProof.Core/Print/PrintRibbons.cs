@@ -192,8 +192,8 @@ public static class PrintRibbons
         Toggle( "print-unwrap-lines", HeuristicsIssue, "unwrap" ),
         Toggle( "print-dehyphenate", HeuristicsIssue, "dehyphenate" ),
         Toggle( "print-detect-headings", HeuristicsIssue, "detectHeadings" ),
-        Reveal( "print-detect-chapters", StructureIssue, "chapterXpath" ),
-        Reveal( "print-page-break-rules", StructureIssue, "breakXpath" ),
+        ReviewsFrom( "print-detect-chapters", StructureIssue, "chapterXpath" ),
+        ReviewsFrom( "print-page-break-rules", StructureIssue, "breakXpath" ),
         Toggle( "print-first-image", StructureIssue, "removeFirstImage" ),
         Toggle( "print-fake-margins", StructureIssue, "fakeMargins" ),
         new( "print-text-rules", TextRulesIssue, PrintRibbonAction.Rules ),
@@ -321,6 +321,9 @@ public static class PrintRibbons
     private static PrintRibbonBinding Open( string id, int issue, PrintSettingCategory category ) => new( id, issue, PrintRibbonAction.Open, Category: category );
 
     private static PrintRibbonBinding Reviews( string id, int issue, PrintSettingCategory category ) => new( id, issue, PrintRibbonAction.Review, Category: category );
+
+    /// <summary>A review that starts from its setting, whose category it works on and whose status its tooltip states.</summary>
+    private static PrintRibbonBinding ReviewsFrom( string id, int issue, string key ) => new( id, issue, PrintRibbonAction.Review, key );
 
     private static PrintRibbonBinding Shows( string id, PrintPreviewCommand preview ) => new( id, PreviewIssue, PrintRibbonAction.Preview, Preview: preview );
 

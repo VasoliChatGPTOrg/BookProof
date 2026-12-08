@@ -9120,6 +9120,9 @@ Predlog: {4}</value>
   <data name="TransformCompareAfter" xml:space="preserve">
     <value>Izvor sa prihvaćenim izmenama</value>
   </data>
+  <data name="TransformCompareSource" xml:space="preserve">
+    <value>Izvor kako je napisan</value>
+  </data>
   <data name="TransformCompareNone" xml:space="preserve">
     <value>Izaberite izmenu da biste uporedili njen izvor pre i posle.</value>
   </data>
@@ -9251,6 +9254,75 @@ Predlog: {4}</value>
   </data>
   <data name="HeuristicsApplied" xml:space="preserve">
     <value>Prihvaćeni heuristički predlozi ({0}) primenjeni su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Prepoznavanje strukture</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Pregleda gde izlaz za štampu nalazi početke poglavlja, prelome strane, početak čitanja, prvu sliku i stavke sadržaja u svakom dokumentu redosleda čitanja revizije. Pregled čita kopije revizije i njenih ispravnih nacrta i navodi svako poklapanje sa dokumentom, redom, kolonom i elementom. Ništa se u knjizi ne menja: „Sačuvaj podešavanja“ upisuje ova podešavanja u profil štampe kao jedan korak koji „Opozovi“ u inspektoru poništava. Original se nikad ne menja.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Nepročitani dokumenti</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Sačuvaj podešavanja</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Pregledajte podešavanja da biste videli šta pronalaze. Pregled ništa ne menja.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>Podešavanja su se promenila posle pregleda. Pregledajte ponovo da biste videli šta ova podešavanja pronalaze.</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Počeci poglavlja: {0}. Prelomi strane: {1}. Stavke sadržaja po nivoima: {2}. Nepročitani dokumenti: {3}.</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Poklapanje {0}: {1} u {2}, red {3}, kolona {4}, element &lt;{5}&gt;, sidro #{6}. Izvor je prikazan kako je napisan; knjiga se ne menja.</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Početak poglavlja ({0})</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Pravilo preloma ({0})</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Ovde počinje čitanje</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>Prva slika, izostavljena iz štampe: {0}</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Nivo sadržaja {0}</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>prelom strane ispred</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>počinje na desnoj strani</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>počinje na levoj strani</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>bez preloma</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>linija iznad, {0}</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Podešavanja strukture sačuvana su u profilu štampe; „Opozovi“ u inspektoru to poništava. Knjiga nije izmenjena.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>Profil štampe već sadrži ova podešavanja strukture, pa ništa nije sačuvano.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>Projekat se promenio dok je pregled strukture bio otvoren, pa njegova podešavanja nisu sačuvana.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profil</value>

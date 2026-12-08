@@ -9120,6 +9120,9 @@ Suggestion: {4}</value>
   <data name="TransformCompareAfter" xml:space="preserve">
     <value>Source with the accepted changes</value>
   </data>
+  <data name="TransformCompareSource" xml:space="preserve">
+    <value>Source as written</value>
+  </data>
   <data name="TransformCompareNone" xml:space="preserve">
     <value>Select a change to compare its source before and after.</value>
   </data>
@@ -9251,6 +9254,75 @@ Suggestion: {4}</value>
   </data>
   <data name="HeuristicsApplied" xml:space="preserve">
     <value>Applied the accepted heuristic proposals ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Structure detection</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Previews where the print output finds chapter starts, page breaks, the reading start, the first image and the contents entries in every spine document of the Revision. A preview reads copies of the Revision and its valid drafts and lists each match with its document, line, column and element. Nothing in the book changes: Store settings keeps these settings in the print profile as one step that the inspector’s Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Documents not read</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Store settings</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Preview the settings to see what they match. A preview changes nothing.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>The settings changed after the preview. Preview again to see what these settings match.</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Chapter starts: {0}. Page breaks: {1}. Contents entries by level: {2}. Documents not read: {3}.</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Match {0}: {1} in {2}, line {3}, column {4}, element &lt;{5}&gt;, anchor #{6}. The source is shown as written; the book is not changed.</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Chapter start ({0})</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Break rule ({0})</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Reading starts here</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>First image, left out of the print: {0}</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Contents level {0}</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>page break before</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>starts on a right-hand page</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>starts on a left-hand page</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>no break</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>rule above, {0}</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Stored the structure settings in the print profile; the inspector’s Undo reverses it. The book was not changed.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>The print profile already states these structure settings, so nothing was stored.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>The project changed while the structure review was open, so its settings were not stored.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profile</value>
