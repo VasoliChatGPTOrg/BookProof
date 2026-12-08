@@ -1,4 +1,4 @@
-"""Keep every interface catalog translated into Serbian Latin with the same entries and placeholders."""
+"""Keep every interface catalog translated into Serbian Latin and Serbian Cyrillic with the same entries and placeholders."""
 from pathlib import Path
 import re
 import unittest
@@ -7,6 +7,11 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProof.Core/Localization/ErrorText')
 SERBIAN_LATIN = 'sr-Latn'
+SERBIAN_CYRILLIC = 'sr-Cyrl'
+# Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes
+# the Serbian Cyrillic autonym in Cyrillic letters.
+AUTONYMS = {'SerbianCyrillicLanguageName'}
+GENERATED_HEADER = '<!-- Generated from '
 PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:[,:][^{}]*)?\}')
 CYRILLIC = re.compile('[Ѐ-ӿ]')
 SHORTCUT_TEXT = re.compile(r'\b(?:Ctrl|Cmd|Alt)\+\w|Ctrl/Cmd')
@@ -88,7 +93,22 @@ class SerbianCatalogTests(unittest.TestCase):
                 translated = serbian[key]
                 self.assertEqual(bool(value.strip()), bool(translated.strip()), key)
                 self.assertEqual(sorted(PLACEHOLDER.findall(value)), sorted(PLACEHOLDER.findall(translated)), key)
-                self.assertIsNone(CYRILLIC.search(translated), key)
+                if key not in AUTONYMS:
+                    self.assertIsNone(CYRILLIC.search(translated), key)
+
+    def test_every_entry_has_a_generated_cyrillic_text_with_the_same_placeholders(self):
+        # Issue #521 (exact key parity across all full locales; preserve placeholders): the generated Serbian Cyrillic catalogs
+        # are checked in next to the Latin ones and keep every key and placeholder of English. The Core suite checks that each
+        # is exactly the transliteration of the current Latin catalog.
+        for catalog in CATALOGS:
+            english = entries(catalog.with_suffix('.resx'))
+            path = catalog.with_name(f'{catalog.name}.{SERBIAN_CYRILLIC}.resx')
+            self.assertIn(GENERATED_HEADER, path.read_text(encoding='utf-8')[:300], path.name)
+            cyrillic = entries(path)
+            self.assertEqual(sorted(english), sorted(cyrillic), catalog.name)
+            for key, value in english.items():
+                self.assertEqual(bool(value.strip()), bool(cyrillic[key].strip()), key)
+                self.assertEqual(sorted(PLACEHOLDER.findall(value)), sorted(PLACEHOLDER.findall(cyrillic[key])), key)
 
     def test_serbian_catalogs_are_translated_rather_than_copied(self):
         for catalog in CATALOGS:
@@ -99,7 +119,7 @@ class SerbianCatalogTests(unittest.TestCase):
 
     def test_catalog_text_names_shortcuts_through_the_platform_convention(self):
         for catalog in CATALOGS:
-            for path in (catalog.with_suffix('.resx'), catalog.with_name(f'{catalog.name}.{SERBIAN_LATIN}.resx')):
+            for path in (catalog.with_suffix('.resx'), *(catalog.with_name(f'{catalog.name}.{culture}.resx') for culture in (SERBIAN_LATIN, SERBIAN_CYRILLIC))):
                 for key, value in entries(path).items():
                     self.assertIsNone(SHORTCUT_TEXT.search(value), f'{path.name}: {key}')
 

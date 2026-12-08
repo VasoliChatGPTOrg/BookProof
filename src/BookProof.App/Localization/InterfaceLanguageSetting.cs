@@ -2,10 +2,13 @@ using System.Globalization;
 
 namespace Vipl.BookProof.App.Localization;
 
-/// <summary>The language of BookProof's own interface. A book's language always comes from its documents.</summary>
+/// <summary>
+/// The language of BookProof's own interface. A book's language always comes from its documents. Serbian is the Latin script,
+/// as it was before Serbian Cyrillic was added (#521); members keep their saved numbers, so new ones go last.
+/// </summary>
 public enum InterfaceLanguage
 {
-    System, English, Serbian
+    System, English, Serbian, SerbianCyrillic
 }
 
 /// <summary>
@@ -20,7 +23,10 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
 
     internal const string EnglishTag = "en";
     internal const string SerbianLatinTag = "sr-Latn-RS";
+    internal const string SerbianCyrillicTag = "sr-Cyrl-RS";
     private const string SerbianLanguageCode = "sr";
+    private const string CyrillicScriptSubtag = "Cyrl";
+    private const string LatinScriptSubtag = "Latn";
 
     internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "interface-language.json" );
 
@@ -40,8 +46,8 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
     }
 
     /// <summary>
-    /// The interface culture of a language. System keeps the operating system's interface language and shows
-    /// Serbian in either script with the Latin catalog; languages without a catalog fall back to English.
+    /// The interface culture of a language. System keeps the operating system's interface language, shows Serbian in the script
+    /// it is written in there (<see cref="SystemSerbianTag"/>) and falls back to English for languages without a catalog.
     /// </summary>
     internal static CultureInfo Culture( InterfaceLanguage language, CultureInfo system )
     {
@@ -50,8 +56,23 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
         {
             InterfaceLanguage.English => CultureInfo.GetCultureInfo( EnglishTag ),
             InterfaceLanguage.Serbian => CultureInfo.GetCultureInfo( SerbianLatinTag ),
-            _ => system.TwoLetterISOLanguageName == SerbianLanguageCode ? CultureInfo.GetCultureInfo( SerbianLatinTag ) : system
+            InterfaceLanguage.SerbianCyrillic => CultureInfo.GetCultureInfo( SerbianCyrillicTag ),
+            _ => system.TwoLetterISOLanguageName == SerbianLanguageCode ? CultureInfo.GetCultureInfo( SystemSerbianTag( system ) ) : system
         };
+    }
+
+    /// <summary>
+    /// The Serbian catalog of a Serbian system culture: the script its name states (sr-Cyrl-RS, sr-Latn-ME), otherwise the script
+    /// of its name in its own language, since sr and sr-RS mean Cyrillic with ICU and Latin on Windows. Latin when neither tells.
+    /// </summary>
+    private static string SystemSerbianTag( CultureInfo system )
+    {
+        var subtags = system.Name.Split( '-' );
+        if ( subtags.Contains( CyrillicScriptSubtag, StringComparer.OrdinalIgnoreCase ) )
+            return SerbianCyrillicTag;
+        if ( subtags.Contains( LatinScriptSubtag, StringComparer.OrdinalIgnoreCase ) )
+            return SerbianLatinTag;
+        return system.NativeName.FirstOrDefault( char.IsLetter ) is >= '\u0400' and <= '\u04FF' ? SerbianCyrillicTag : SerbianLatinTag;
     }
 
     /// <summary>The interface culture the saved language selects on this system.</summary>

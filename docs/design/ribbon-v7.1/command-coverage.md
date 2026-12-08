@@ -60,6 +60,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Settings / Follow system language | `interface-language-system` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / English | `interface-language-english` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / Serbian Latin | `interface-language-serbian` | Window open | `StudioWindow.CommandMenus` | Implemented |
+| Settings / Serbian Cyrillic | `interface-language-serbian-cyrillic` | Window open | `StudioWindow.CommandMenus` | Implemented (#521) |
 | Settings / Document presentation defaults | `document-view-preferences` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / Source editor and Split settings | `source-view-preferences` | Window open | `StudioWindow.CommandMenus` | Implemented |
 

@@ -36,6 +36,17 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+### #521 — Serbian Cyrillic interface locale (sr-Cyrl) — Opus runner
+
+- Commit: b6ace09d on main. Only the sr-Cyrl slice of #521; the other languages in the issue are not done. Issue stays open.
+- Design: `UiText.sr-Cyrl.resx` and `ErrorText.sr-Cyrl.resx` are generated from sr-Latn by `SerbianCyrillicCatalog` (Core) through `tools/BookProof.Catalogs` (`dotnet run --project tools/BookProof.Catalogs -c Release [-- --check]`), and they are checked in. The Core suite fails when they are stale, so **anyone who adds or changes an sr-Latn string must regenerate**. Rules are in `docs/design/localization.md`. A runtime transliterating ResourceManager was rejected (no review, cost on every lookup).
+- Registration: `InterfaceLanguage.SerbianCyrillic` (added last), culture sr-Cyrl-RS, command `interface-language-serbian-cyrillic`, caption "Српски (ћирилица)". A system culture sr-Cyrl-* now maps to Cyrillic. The existing test `Culture(System, sr-Cyrl-RS)` changed from Latin to Cyrillic: #60 shipped only a Latin catalog, and #521 adds the Cyrillic one (traced in the commit).
+- Verification (agent, then runner after the rebase onto 9916bbeb): build 0 warnings; Core 725/725; GUI "language" 24/24, "Serbian Cyrillic" 2/2, "UI resources" 1/1, "locali" 5/5, "command" 60/60; format 0; clones OK; tests/ci 134 OK; command matrix and catalog `--check` pass.
+- Not verified: there are no sr-Cyrl captures, because `scripts/capture_gui.py` has no culture option. Clipped Cyrillic text has not been checked visually.
+- Handout / owner decisions:
+  - A native speaker should review the Cyrillic text. Doubtful items left as generated: `BookProofu`; quoted English command names (Save, Export, Code, Design) stay Latin as they are in sr-Latn; loanwords draft→драфт and tag→таг; `markup`, `inline`, `endnote` and `Unicode` stay Latin; `kôd`→`ко̂д` (combining circumflex).
+  - Follow-up candidates: a culture option for capture_gui.py; the macOS launcher messages (`package.py`, `macos-launcher.sh`), which only know en and sr-Latn; a test for how plain `sr`/`sr-RS` maps under System.
+
 ## 2026-12-08 — #527 Architecture audit: command independence and agent context locality (local `f19cc2de`)
 
 State: report pushed (`docs/design/ARCHITECTURE-AUDIT-527.md`, linked from `docs/ARCHITECTURE-REVIEW.md`); no source

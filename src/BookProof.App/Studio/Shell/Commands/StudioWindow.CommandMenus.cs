@@ -39,6 +39,7 @@ public sealed partial class StudioWindow
         ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.System ), "interface-language-system" ),
         ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.EnglishLanguageName ), "interface-language-english" ),
         ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.SerbianLanguageName ), "interface-language-serbian" ),
+        ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.SerbianCyrillicLanguageName ), "interface-language-serbian-cyrillic" ),
         ( UiText.DocumentViewPreferences, "document-view-preferences" ),
         ( UiText.CodeAndSplitPreferences, "source-view-preferences" )
     ];

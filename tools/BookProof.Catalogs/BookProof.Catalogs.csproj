@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Writes the generated Serbian Cyrillic catalogs from the Serbian Latin ones (#521, docs/design/localization.md);
+       the Core suite fails when a checked-in catalog differs from what this writes. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/BookProof.Core/BookProof.Core.csproj" />
+  </ItemGroup>
+</Project>

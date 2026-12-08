@@ -11,8 +11,8 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 351
-- Registered by literal or constant: 286; registered from a table (the Handler column lists the files that name them): 56
+- Commands in the catalog: 352
+- Registered by literal or constant: 287; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 83
 - Named by no test: 0
@@ -372,6 +372,7 @@ None.
 | `interface-language-system` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs` | ribbon-v7.1 |
 | `interface-language-english` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantWorkflows.cs` | ribbon-v7.1 |
 | `interface-language-serbian` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantWorkflows.cs` | ribbon-v7.1 |
+| `interface-language-serbian-cyrillic` | InterfaceLanguageTitle | `StudioWindow.InterfaceLanguage.cs` | `StudioWindow.CommandMenus.cs` | `GuiSuite.InterfaceLanguage.cs` | ribbon-v7.1 |
 | `collapse-ribbon` | View | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.Ribbon.cs` | `GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1 |
 | `pdf-previous` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.Editing.cs`<br>`GuiSuite.PdfContinuous.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PdfTextSync.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs` | workspaces-v17 |
 | `pdf-next` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.Editing.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.LargeWork.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.WindowDisposal.cs` | workspaces-v17 |
