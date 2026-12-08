@@ -1,5 +1,4 @@
 using Avalonia.Media;
-using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -20,7 +19,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "view-design", "workspace-reading" );
         ResizeStudio( studio, 1440 );
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 0;
-        Settle();
+        SettleColumns();
         Check( studio.State.Flow == DocumentFlow.Continuous, "Choosing columns did not show the continuous flow" );
         Check( Columns().Length >= 2, $"Automatic columns did not use the {Flow().Bounds.Width} DIP pane: {Columns().Length}" );
         CheckColumnLayout();
@@ -30,21 +29,21 @@ internal sealed partial class GuiSuite
         var mark = Flow().PrintedMarks.Single();
         var span = Flow().BreakPosition( mark )!.Value;
         var item = Placed( mark.Item );
-        Check( span.Left is { } spanLeft && span.Right is { } spanRight && Math.Abs( spanLeft - item.Left ) < .5 && Math.Abs( spanRight - item.Right ) < .5,
+        Check( span is { Left: { } spanLeft, Right: { } spanRight } && Math.Abs( spanLeft - item.Left ) < .5 && Math.Abs( spanRight - item.Right ) < .5,
             $"The page break does not span its own column: {span.Left}-{span.Right} for {item}" );
 
         // A fixed count yields to a narrow pane, and a resize keeps the block that was read at the top of the viewport.
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 3;
-        Settle();
+        SettleColumns();
         var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
         // The anchor opens a column band, so it is the first block in reading order at the top of the viewport.
         var left = Columns().Min();
         var anchor = Blocks().Skip( 20 ).First( block => Math.Round( Placed( block ).Left ) == left );
         scroll.Offset = scroll.Offset.WithY( Placed( anchor ).Top );
-        Settle();
+        SettleColumns();
         Check( Math.Abs( scroll.Offset.Y - Placed( anchor ).Top ) < 1, "The test could not place the anchor block at the top" );
         ResizeStudio( studio, 640 );
-        Settle();
+        SettleColumns();
         Check( Columns().Length < 3 && Math.Abs( scroll.Offset.Y - Placed( anchor ).Top ) < 1,
             $"A narrow pane kept three columns or lost the reader's place: {Columns().Length} columns, offset {scroll.Offset.Y}, anchor at {Placed( anchor ).Top}" );
         CheckColumnLayout();
@@ -52,7 +51,7 @@ internal sealed partial class GuiSuite
 
         // A larger zoom reflows the columns and keeps the same block at the top of the viewport.
         Find<NumericUpDown>( studio, "ReadingScaleField" ).Value = 140;
-        Settle();
+        SettleColumns();
         scroll = studio.Views[ BookSide.Revision ].DesignScroll!;
         var kept = Blocks().Single( block => ( ( DocumentLocation ) block.Tag! ).BlockIndex == ( ( DocumentLocation ) anchor.Tag! ).BlockIndex );
         Check( Math.Abs( scroll.Offset.Y - Placed( kept ).Top ) < Placed( kept ).Height,
@@ -61,12 +60,12 @@ internal sealed partial class GuiSuite
 
         // One column restores the ordinary flow; the book never changed.
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 1;
-        Settle();
+        SettleColumns();
         Check( Columns().Length == 1 && Preserved( studio.Session.Project.After!, revision ), "One column did not restore the flow, or the book changed" );
         CloseFollowingBook( studio );
         return;
 
-        void Settle()
+        void SettleColumns()
         {
             for ( var pass = 0; pass < 3; pass ++ )
             {
@@ -116,8 +115,8 @@ internal sealed partial class GuiSuite
 
         Execute( studio, "reading-clean" );
         studio.UpdateLayout();
-        Check( studio.CleanReading && !studio.Ribbon.IsVisible && !studio.LeftHost.IsVisible && !studio.InspectorHost.IsVisible && studio.EditorMaximized
-            && !studio.DocumentTabs.IsVisible && studio.EditorHost.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-source" ) ).All( header => !header.IsEffectivelyVisible ),
+        Check( studio is { CleanReading: true, Ribbon.IsVisible: false, LeftHost.IsVisible: false, InspectorHost.IsVisible: false, EditorMaximized: true, DocumentTabs.IsVisible: false }
+            && studio.EditorHost.GetVisualDescendants().OfType<Border>().Where( border => border.Classes.Contains( "studio-source" ) ).All( header => !header.IsEffectivelyVisible ),
             "Clean screen kept the ribbon, a panel, the document tabs or a pane header" );
         var book = studio.Views[ BookSide.Revision ].DesignScroll!;
         Check( book.TranslatePoint( default, studio )?.Y < 4, "The book does not start at the top of the clean screen: " + book.TranslatePoint( default, studio ) );
@@ -142,7 +141,7 @@ internal sealed partial class GuiSuite
         studio.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
         Dispatcher.UIThread.RunJobs();
         studio.UpdateLayout();
-        Check( !studio.CleanReading && studio.Ribbon.IsVisible && studio.DocumentTabs.IsVisible && !studio.EditorMaximized && studio.LeftHost.IsVisible == navigator,
+        Check( studio is { CleanReading: false, Ribbon.IsVisible: true, DocumentTabs.IsVisible: true, EditorMaximized: false } && studio.LeftHost.IsVisible == navigator,
             "Escape did not restore the ribbon and panels" );
         Check( studio.State.ReadingResources.GetValueOrDefault( BookSide.Revision ) == reading && Preserved( studio.Session.Project.After!, revision ),
             "Clean screen moved the reading or changed the book" );

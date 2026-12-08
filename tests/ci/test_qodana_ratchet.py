@@ -17,7 +17,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from qodana_ratchet import judge, parse_baseline, problem_count  # noqa: E402
+from qodana_ratchet import describe_problems, judge, parse_baseline, problem_count  # noqa: E402
 
 
 class RatchetTests(unittest.TestCase):
@@ -72,6 +72,17 @@ class RatchetTests(unittest.TestCase):
     def test_every_result_of_the_report_counts(self):
         self.assertEqual(3, problem_count({'runs': [{'results': [{}, {}]}, {'results': [{}]}, {}]}))
         self.assertEqual(0, problem_count({'runs': [{'results': []}]}))
+
+    # #543: Qodana annotates only problems new against its previous report and the SARIF artifact is not always
+    # readable, so build 808's 15 unchanged problems had no file or line anywhere a runner could read. The log
+    # names each counted problem, bounded, and a result without a location or rule still gets a line.
+    def test_each_counted_problem_is_named_with_its_rule_and_location(self):
+        sarif = {'runs': [{'results': [
+            {'ruleId': 'XPathInjection', 'message': {'text': 'Tainted\n XPath'},
+             'locations': [{'physicalLocation': {'artifactLocation': {'uri': 'src/A.cs'}, 'region': {'startLine': 7}}}]},
+            {}]}]}
+        self.assertEqual(['XPathInjection src/A.cs:7 Tainted XPath', '(no rule) (no location)'], describe_problems(sarif))
+        self.assertEqual(1, len(describe_problems(sarif, limit=1)))
 
 
 class RatchetCommandTests(unittest.TestCase):

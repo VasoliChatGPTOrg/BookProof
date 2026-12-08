@@ -20,11 +20,29 @@ REQUIRED_STEP = 100
 # Problems that do not fail the build yet must still be fixed: each run reports them as owed work.
 TOLERATED = 10
 OBSERVING_EVENTS = ('pull_request',)
+# The SARIF artifact and the Qodana Cloud report are out of reach of some readers of the job log, and Qodana annotates
+# only problems that are new against its own previous report, so the log names each counted problem up to this many.
+LISTED_PROBLEMS = 200
 
 
 def problem_count(sarif):
     """Every result of every run in the report counts, whatever its severity."""
     return sum(len(run.get('results') or []) for run in sarif.get('runs') or [])
+
+
+def describe_problems(sarif, limit=LISTED_PROBLEMS):
+    """One line per counted result: its rule, its first location and its message, in report order."""
+    lines = []
+    for run in sarif.get('runs') or []:
+        for result in run.get('results') or []:
+            if len(lines) == limit:
+                return lines
+            location = ((result.get('locations') or [{}])[0]).get('physicalLocation') or {}
+            path = (location.get('artifactLocation') or {}).get('uri') or '(no location)'
+            line = (location.get('region') or {}).get('startLine')
+            message = ' '.join(((result.get('message') or {}).get('text') or '').split())
+            lines.append(f"{result.get('ruleId') or '(no rule)'} {path}{f':{line}' if line else ''} {message}".rstrip())
+    return lines
 
 
 def parse_baseline(text):
@@ -59,6 +77,7 @@ def owes_fixes(count, tolerated=TOLERATED):
     """Tolerated problems pass the build but remain required work."""
     return 0 < count <= tolerated
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--sarif', type=Path, required=True, help='The qodana.sarif.json report of this run')
@@ -66,7 +85,10 @@ def main():
     parser.add_argument('--event', default='push', help='The GitHub event name of this run')
     args = parser.parse_args()
 
-    count = problem_count(json.loads(args.sarif.read_text(encoding='utf-8')))
+    sarif = json.loads(args.sarif.read_text(encoding='utf-8'))
+    count = problem_count(sarif)
+    for line in describe_problems(sarif):
+        print('Qodana problem: ' + line)
     passed, recorded, explanation = judge(count, parse_baseline(args.baseline), args.event)
     print(('Qodana baseline: ' if passed else '::error::Qodana baseline: ') + explanation)
     if passed and owes_fixes(count):

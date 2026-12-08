@@ -11,24 +11,24 @@ internal sealed partial class GuiSuite
         () =>
     {
         var studio = OpenRevision( NavigationBook() );
-        Run( "view-code", "next-document-tab" );
+        RunAndSettle( "view-code", "next-document-tab" );
         var revision = Snapshot( studio.Session.Project.After! );
         Check( Tabs().SequenceEqual( [ "book.xhtml", "second.xhtml" ] ) && studio.State.ActivePath == "second.xhtml",
             $"Next tab did not open the second of two tabs: {string.Join( ", ", Tabs() )}, active {studio.State.ActivePath}" );
 
-        Run( "previous-document-tab" );
+        RunAndSettle( "previous-document-tab" );
         Check( studio.State.ActivePath == "book.xhtml", "Previous tab did not select the first document: " + studio.State.ActivePath );
-        Run( "previous-document-tab" );
+        RunAndSettle( "previous-document-tab" );
         Check( studio.State.ActivePath == "second.xhtml", "Previous tab did not wrap around to the last document" );
-        Run( "next-document-tab" );
+        RunAndSettle( "next-document-tab" );
         Check( studio.State.ActivePath == "book.xhtml", "Next tab did not wrap around to the first document" );
 
-        Run( "next-document-tab", "move-tab-left" );
+        RunAndSettle( "next-document-tab", "move-tab-left" );
         Check( Tabs().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && studio.State.ActivePath == "second.xhtml", "Move left did not move the active tab: " + string.Join( ", ", Tabs() ) );
-        Run( "move-tab-right" );
+        RunAndSettle( "move-tab-right" );
         Check( Tabs().SequenceEqual( [ "book.xhtml", "second.xhtml" ] ), "Move right did not move the tab back: " + string.Join( ", ", Tabs() ) );
 
-        Run( "close-document" );
+        RunAndSettle( "close-document" );
         Check( Tabs().SequenceEqual( [ "book.xhtml" ] ) && studio.State.ActivePath == "book.xhtml", "Close did not close the active tab: " + string.Join( ", ", Tabs() ) );
         Check( studio.CommandUnavailable( "next-document-tab" ) == UiText.OpenAnotherDocumentToSwitchTabs, "One tab does not say why it cannot switch" );
         Check( BookUntouched( studio, revision ), "A tab command changed the book or left a draft" );
@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite
 
         string[] Tabs() => [ .. studio.DocumentTabs.Items.OfType<TabItem>().Select( tab => ( ( DocumentLocation ) tab.Tag! ).Path ) ];
 
-        void Run( params string[] commands )
+        void RunAndSettle( params string[] commands )
         {
             Execute( studio, commands );
             Settle( studio );

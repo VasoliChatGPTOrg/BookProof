@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Documents;
+namespace Vipl.BookProof.App.Documents.Flow;
 
 /// <summary>
 /// The text columns of the continuous reading flow. Blocks fill a column down to the band height, which is the reading viewport's,
@@ -7,23 +7,23 @@ namespace Vipl.BookProof.App.Documents;
 /// </summary>
 internal sealed class ReadingColumns
 {
-    private readonly double _left, _width, _gap, _bandHeight, _blockGap;
-    private double _bandTop, _bandBottom, _cursor;
+    private readonly double _left, _gap, _bandHeight, _blockGap;
+    private double _bandTop, _cursor;
     private int _column;
 
     private ReadingColumns( int count, double left, double width, double gap, double top, double bandHeight, double blockGap )
     {
-        ( Count, _left, _width, _gap, _bandHeight, _blockGap ) = ( count, left, width, gap, bandHeight, blockGap );
-        _bandTop = _bandBottom = _cursor = top;
+        ( Count, _left, ColumnWidth, _gap, _bandHeight, _blockGap ) = ( count, left, width, gap, bandHeight, blockGap );
+        _bandTop = Bottom = _cursor = top;
     }
 
     /// <summary>Columns set side by side; one column is the ordinary flow.</summary>
     internal int Count { get; }
 
-    internal double ColumnWidth => _width;
+    internal double ColumnWidth { get; }
 
     /// <summary>The bottom of the last block placed, where the paper's bottom inset begins.</summary>
-    internal double Bottom => _bandBottom;
+    internal double Bottom { get; private set; }
 
     /// <summary>
     /// How many columns of at least <paramref name="minimumWidth"/> fit a text width: a fixed count yields to a narrow pane, and
@@ -49,13 +49,13 @@ internal sealed class ReadingColumns
             if ( _column == Count )
             {
                 _column = 0;
-                _bandTop = _cursor = _bandBottom + _blockGap;
+                _bandTop = _cursor = Bottom + _blockGap;
             }
         }
 
-        var placed = new Rect( _left + _column * ( _width + _gap ), _cursor, _width, height );
+        var placed = new Rect( _left + _column * ( ColumnWidth + _gap ), _cursor, ColumnWidth, height );
         _cursor += height + _blockGap;
-        _bandBottom = Math.Max( _bandBottom, placed.Bottom );
+        Bottom = Math.Max( Bottom, placed.Bottom );
         return placed;
     }
 }

@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
         var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
         if ( tabs.Length < 2 )
             return;
-        var index = Array.FindIndex( tabs, tab => tab.Tag is DocumentLocation location && location.Side == State.ActiveSide && location.Path == State.ActivePath );
+        var index = Array.FindIndex( tabs, tab => tab.Tag is DocumentLocation tabLocation && tabLocation.Side == State.ActiveSide && tabLocation.Path == State.ActivePath );
         if ( index < 0 )
         {
             index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
