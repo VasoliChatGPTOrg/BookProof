@@ -36,6 +36,29 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #627 Browser workflow waits for the dark System theme frame (local `043eba28`)
+
+State: pushed to main; `src` unchanged. Do **not** close #627: WebKit and Firefox are verified only by the next CI
+browser job (the Playwright CDN is blocked here).
+
+- **Root cause (test timing, not product):** builds 820 and 828 used the same runner image and engines (Chromium
+  159.0.8154.6, Firefox 159.0, WebKit 27.2); nothing between 820 and 828 touched the browser head, theme code or
+  `tests/browser`; the CI stack shows a bare assertion (no `pageerror`). Avalonia.Browser 12.2.1 follows
+  `prefers-color-scheme` via `matchMedia` and restyles before the next frame. The old check screenshotted a fixed 500 ms
+  (`CONTROL_PAINT_MS`) after `emulateMedia`; locally Chromium needed 760–1,070 ms to paint the dark frame, hidden
+  because the screenshot itself waits for a frame. In WebKit a 500 ms capture can still show the last light frame.
+  Likely trigger (unmeasured): the larger workspace (Problems table, rule editor tabs) restyles more slowly.
+- **Fix:** `checkSystemTheme` screenshots the header repeatedly, up to the existing 15 s `COMMAND_TIMEOUT_MS`, until it
+  is darker than the light capture (PNG decoded with fflate's `unzlibSync`, checked on solid and gradient pages); no
+  fixed sleep. The assertion keeps its message and is stricter (the header must get darker). Each engine reports
+  `themeRepaintMs`; a failure includes the latest console errors. Provenance: #627, #574 ("It switches the
+  application theme"), #65 THEME-01 ("System follows OS changes without restarting", epic #191). `docs/PLATFORMS.md`
+  notes the timing.
+- **Local evidence:** Release build 0 warnings; trimmed publish 0 warnings; Chromium smoke + document workflow 4 runs,
+  0 failures, `themeRepaintMs` 1068 / 845 / 781 / 780; format 0; `tests/ci` 126 OK.
+- **If WebKit still fails in CI after the 15 s wait,** it is a product defect and the console errors in the message
+  will help.
+
 ## 2026-12-08 — TD-78 (#625) Every committed print profile change is reported once (local `56bfc88e`)
 
 State: pushed to main and verified locally. Do **not** close #625: no CI run covers it.
