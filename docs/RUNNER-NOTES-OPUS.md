@@ -36,6 +36,47 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #453 Structure detection review (`8ca1f4ae`)
+
+State: pushed to main and verified locally; partly implemented. Do **not** close #453: no CI run covers it, the design
+is not approved, and the print engine does not apply the result yet.
+
+- **Ribbon:** *Detect chapters* and *Page break rules* (`print-detect-chapters`, `print-page-break-rules`) open a review
+  through `PrintRibbonAction.Review` (`ReviewsFrom`). They keep their setting keys, so the "not applied (#453)"
+  tooltip stays.
+- **Core** (`Preparation/Structure/StructureReview.cs`):
+  - `StructureReviewOptions` reads and writes chapterXpath, chapterMark, breakXpath, startXpath, removeFirstImage and
+    tocLevel1–3. It writes only the values that differ.
+  - `StructureReview.Preview` lists numbered entries in reading order, each anchored at document, line:column, element
+    and fragment: chapter starts with their exact mark, page breaks, the reading start, the removed image and the
+    contents entries per level.
+  - Invalid XPath and over-limit levels are refused with localized reasons.
+  - `EditingSession.PreviewStructureAsync` reads the staged Revision with its valid drafts.
+- **App** (`Dialogs/Preparation/StructureDetectionDialog.cs`) is built on the shared `TransformReviewDialog`, which
+  gains a settings-only mode (`ReviewsChanges = false`).
+  - *Store settings* writes the profile as one inspector Undo step and never changes the book.
+  - An invalid draft is kept and refuses the preview, and the Original is never changed.
+  - The 24 new texts are in English and sr-Latn.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 615/615, including 3 new checks in `CoreSuite.StructureReview.cs`.
+  - Single-view: 6/6.
+  - GUI subsets: structure 8/8, page break 1/1, heuristics 3/3, normalization 7/7, rule editor 5/5, dry run 4/4, print
+    ribbon 2/2, print setting 6/6.
+  - Format 0; clones exit 0.
+  - `tests/ci`: only the main failure from the #600 publication files.
+- **Captures:**
+  - The four `structure-detection-*` captures render alone with 0 clipped and 0 unnamed controls.
+  - In the full run, 16 of 17 approved baselines differ by 0.16–0.23 %. The difference is the validation warning
+    count in the status bar of the ribbon and compare captures, a part this change does not touch. It was not
+    re-measured on the base commit, so this is likely, not proven, to come from main.
+- **Open:**
+  - The print engine does not apply `OutputStructure` yet (#417).
+  - "Page break after" has no profile setting.
+  - fakeMargins and altFromMetadata have no Core.
+  - EXSLT `re:test`, SVG cover images, a per-document time limit and EPUB 2 named entities are not supported.
+  - The GUI does not cover a document that cannot be read; only Core does.
+
 ## 2026-12-08 — #391 CSL disambiguation, year collapsing and page ranges (`4d029ace`)
 
 State: pushed to main and verified locally. Do **not** close #391 yet: no CI run covers it, and the options listed under "Still unsupported" remain.
