@@ -36,6 +36,46 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #594 Collected notes, endnotes and the footnote placement policy (see `git log --grep "#594"`, local `0de62303`)
+
+State: pushed to main and verified locally. Do **not** close #594: no CI run covers it, and the owner should confirm
+the policy decision.
+
+- **Policy decision** (in `command-coverage.md`, "Footnote placement policy"):
+  - The default is now **bottom-of-page**, as #522 required and tested and as the V17 footnote dialog lists first.
+  - `at-source` applies only when a profile states it; the `Unstated` enum value is removed.
+  - Endnotes, notes nothing calls, and notes called from another document never move.
+  - End-of-chapter and end-of-book notes become an endnote collection (`epub:type="endnotes"`, `doc-endnotes`).
+  - **The owner should confirm this default.**
+- **Headings and backlinks:**
+  - A new `footnoteTitle` setting gives the heading (default "Notes"; empty prints no heading).
+  - End-of-book notes are grouped under each chapter title.
+  - Each moved note gets a numbered doc-backlink to its call.
+- **Numbering:** a new `footnoteNumbering` setting offers as in the book, per chapter or continuous. Only the first
+  run of digits changes; a note called twice keeps one number, and symbol calls keep their symbol. The registry now
+  has 140 settings.
+- **Repeated IDs:** `PrintRepeatedIds` gives a separate print ID to an ID repeated across or within documents and
+  updates the links to it. This also fixes a duplicate-key crash in `ElementOrder`. Source anchors keep the author's
+  IDs.
+- **New findings:**
+  - `NoteReferenceUnresolved`;
+  - `NoteTargetDuplicated`;
+  - `FootnoteNotPrinted`, for a bottom-of-page note taller than the page, which the engine drops. The print now
+    reports it instead of losing it silently.
+- **Engine fix on the BookProof side:** every bottom-of-page footnote used to land on page 1. A zero-size call box
+  (`content: counter(footnote); font-size: 0`) fixes it, and the tests check the note's PDF page against its call's.
+- **Local evidence:**
+  - Release build and single-view build: 0 warnings.
+  - Core 663/663; `CoreSuite.PrintNotes` was rewritten into 6 checks that read the PDF.
+  - GUI: footnote 12, print 24, note 23, including the new `PrintFootnoteSettings`.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - A bottom-of-page note taller than the page needs a PeachPDF patch.
+  - Endnotes are not renumbered.
+  - Footnote text is missing from the layout text runs; only the PDF text is checked.
+  - The "Notes" heading default is not localized.
+  - No captures.
+
 ## 2026-12-08 — #595 Printed index with the final page labels (see `git log --grep "#595"`, local `3333c9ac`)
 
 State: pushed to main and verified locally. Do **not** close #595: no CI run covers it, the look needs approval, and
