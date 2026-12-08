@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
                 foreach ( var invalid in new[]
                          {
                              StyleLibrary.Serialize( [ lead ] ).Replace( "\"version\": 1", "\"version\": 2" ),
-                             StyleLibrary.Serialize( [ lead ] ).Replace( lead.ClassName, heading.ClassName ).Replace( "\"styles\": [", "\"styles\": [ " + System.Text.Json.JsonSerializer.Serialize( heading, new System.Text.Json.JsonSerializerOptions( System.Text.Json.JsonSerializerDefaults.Web ) ) + "," ),
+                             StyleLibrary.Serialize( [ lead ] ).Replace( lead.ClassName, heading.ClassName ).Replace( "\"styles\": [", "\"styles\": [ " + System.Text.Json.JsonSerializer.Serialize( heading, WebFixtureJson.Default.NamedStyle ) + "," ),
                              "{ not json"
                          } )
                 {

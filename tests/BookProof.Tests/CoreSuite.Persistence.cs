@@ -186,8 +186,8 @@ internal sealed partial class CoreSuite
                     .ToArray();
                 Check( entryTypes.Length >= 7 && entryTypes.All( type => ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ),
                     "The project context lacks the metadata of a saved entry type: " + string.Join( ", ", entryTypes.Where( type => !ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ) ) );
-                Check( profile.ToJson() == System.Text.Json.JsonSerializer.Serialize( profile, reflection ), "The generated profile JSON differs from the reflection output" );
-                Check( System.Text.Json.JsonSerializer.Serialize( state, ValidationProfile.JsonOptions ) == System.Text.Json.JsonSerializer.Serialize( state, reflection ),
+                Check( profile.ToJson() == ReflectionReference.Serialize( profile, reflection ), "The generated profile JSON differs from the reflection output" );
+                Check( System.Text.Json.JsonSerializer.Serialize( state, WorkspaceJson ) == ReflectionReference.Serialize( state, reflection ),
                     "The generated workspace JSON differs from the reflection output" );
                 Check( ValidationProfile.FromJson( profile.ToJson() ).AllowedClasses.SequenceEqual( profile.AllowedClasses ), "The profile name set lost its listed order" );
 
@@ -206,8 +206,8 @@ internal sealed partial class CoreSuite
                     var saved = await ProjectJsonBytes( path );
                     var manifest = System.Text.Json.Nodes.JsonNode.Parse( saved )!;
                     Check( System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Workspace" ],
-                        System.Text.Json.JsonSerializer.SerializeToNode( WorkspaceState.Restore( project.Workspace, project.Before, project.After, false ), reflection ) )
-                           && System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Profile" ], System.Text.Json.JsonSerializer.SerializeToNode( profile, reflection ) ),
+                        ReflectionReference.SerializeToNode( WorkspaceState.Restore( project.Workspace, project.Before, project.After, false ), reflection ) )
+                           && System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Profile" ], ReflectionReference.SerializeToNode( profile, reflection ) ),
                         "The saved manifest does not embed the reflection workspace and profile" );
 
                     var loaded = await ReviewProject.LoadAsync( path );
@@ -222,8 +222,8 @@ internal sealed partial class CoreSuite
                     session.UpdateDraft( book, book.Draft.Replace( "</body>", "<p>Čitanje</p></body>", StringComparison.Ordinal ) );
                     var version = await recording.SaveAsync( session, path );
                     var drafts = await RecoverySession.LoadDraftsAsync( version );
-                    Check( ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "drafts.json" ) ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( drafts.ToArray() ) )
-                           && ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "version.json" ) ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( version with
+                    Check( ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "drafts.json" ) ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( drafts.ToArray() ) )
+                           && ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "version.json" ) ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( version with
                            {
                                Directory = ""
                            } ) ),

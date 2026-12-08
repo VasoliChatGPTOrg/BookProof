@@ -75,7 +75,7 @@ internal sealed partial class CoreSuite
                     {
                         InspectorPinned = true
                     }
-                } );
+                }, FixtureJson.Default.NamedWorkspaceLayout );
                 var migrated = CustomWorkspaceFile.Parse( legacy, Known );
                 Check( migrated is { Migrated: true, Unresolved.Length: 0, Workspace: { Name: "Wide compare", Base: WorkspaceKind.Compare, Layout: WorkspaceLayoutKind.Compare, Preset.InspectorPinned: true } }
                        && migrated.Workspace.Tabs.SequenceEqual( WorkspaceCatalog.For( WorkspaceKind.Compare ).Tabs ) && migrated.Workspace.InitialTab == nameof( StudioRibbonTab.Compare ),

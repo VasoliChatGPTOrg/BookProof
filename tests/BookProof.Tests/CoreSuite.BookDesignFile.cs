@@ -27,7 +27,7 @@ internal sealed partial class CoreSuite
                 var path = Path.Combine( folder, "custom.bpdesign" );
                 await BookDesignFile.WriteAsync( custom, palette, path, [] );
                 var ( design, readPalette ) = BookDesignFile.Parse( await File.ReadAllTextAsync( path ) );
-                Check( design.Name == "Custom" && design.Id != custom.Id && JsonSerializer.Serialize( design.Styles ) == JsonSerializer.Serialize( BookThemes.Validate( custom ).Styles )
+                Check( design.Name == "Custom" && design.Id != custom.Id && JsonSerializer.Serialize( design.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ) == JsonSerializer.Serialize( BookThemes.Validate( custom ).Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot )
                        && readPalette is { Name: "Warm" } && readPalette.Colors.SequenceEqual( palette.Colors ),
                     "The design did not round-trip" );
                 Check( design.Styles.Any( style => style.Properties.GetValueOrDefault( "font-size" ) == "1.2em" && style.Properties.GetValueOrDefault( "color" ) == "#7a2e1f" ),

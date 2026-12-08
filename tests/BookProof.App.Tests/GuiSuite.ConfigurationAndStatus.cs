@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -128,7 +129,7 @@ internal sealed partial class GuiSuite
                 var options = typeof( StudioOptions ).GetProperty( groupName )!.GetValue( runtime.Options )!;
                 foreach ( var ( name, value ) in group!.AsObject() )
                 {
-                    var bound = options.GetType().GetProperty( name )?.GetValue( options );
+                    var bound = BoundOption( options, name );
                     Check( bound is not null && Convert.ToDecimal( bound, CultureInfo.InvariantCulture ) == value!.GetValue<decimal>(), $"{groupName}:{name} did not reach its option" );
                 }
             }
@@ -289,4 +290,12 @@ internal sealed partial class GuiSuite
             return continuation;
         }
     }
+
+    /// <summary>
+    /// Reads the option that a setting named <paramref name="name"/> binds to by reflection, independently of the binding
+    /// generator under test (TD-52, #499), so a new setting of any option group is checked without being listed.
+    /// </summary>
+    [ UnconditionalSuppressMessage( "Trimming", "IL2075:DynamicallyAccessedMembers", Justification = "TD-75 (#621): the check discovers the " +
+        "properties of every option group by reflection on purpose; the test executable is never trimmed." ) ]
+    private static object? BoundOption( object options, string name ) => options.GetType().GetProperty( name )?.GetValue( options );
 }

@@ -154,6 +154,29 @@ class AnalyzerPolicyTests(unittest.TestCase):
         editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
         self.assertNotRegex(editorconfig, r'dotnet_diagnostic\.IL\d+\.severity')
 
+    # TD-75 (#621), same acceptance; the remaining measured sites were in the test projects (Core 68, GUI 8, SingleView 4
+    # diagnostics on 8 December 2026). The test projects run the analyzers too, and a check that uses reflection on purpose
+    # suppresses an IL warning only on a named helper with a written justification, never in a whole file or project.
+    def test_test_projects_run_the_analyzers_and_suppress_only_on_justified_helpers(self):
+        targets = (ROOT / 'Directory.Build.targets').read_text(encoding='utf-8')
+        self.assertIn("StartsWith('tests/')", targets)
+        suppression = re.compile(r'UnconditionalSuppressMessage\(\s*"[^"]+",\s*"IL\d+:[A-Za-z]+",\s*Justification\s*=')
+        for path in sorted((ROOT / 'tests').rglob('*.cs')):
+            if 'bin' in path.parts or 'obj' in path.parts:
+                continue
+            text = path.read_text(encoding='utf-8')
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertNotRegex(text, r'#pragma warning disable\s+IL\d+')
+                self.assertNotIn('assembly: UnconditionalSuppressMessage', text)
+                self.assertNotIn('assembly: System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage', text)
+                self.assertEqual(text.count('UnconditionalSuppressMessage('), len(suppression.findall(text)))
+        for name in ('BookProof.Tests', 'BookProof.App.Tests', 'BookProof.SingleView.Tests'):
+            project = (ROOT / 'tests' / name / f'{name}.csproj').read_text(encoding='utf-8')
+            with self.subTest(project=name):
+                self.assertNotIn('NoWarn', project)
+                self.assertNotIn('EnableTrimAnalyzer', project)
+                self.assertNotIn('EnableAotAnalyzer', project)
+
     # Issue #576 (restored #406), acceptance "the browser build publishes with full trimming and zero trim warnings":
     # the browser head trims every assembly, the application's own included, and roots none of them by hand. With
     # warnings as errors a single trim warning fails the publish, and the browser build of the shared sources runs the

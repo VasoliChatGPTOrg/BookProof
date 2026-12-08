@@ -88,10 +88,10 @@ internal sealed partial class CoreSuite
                 {
                     foreach ( var report in reports )
                     {
-                        Check( ValidationReportExport.ToJson( report ) == System.Text.Json.JsonSerializer.Serialize( report, reflection ), "The generated report JSON differs from the reflection output" );
+                        Check( ValidationReportExport.ToJson( report ) == ReflectionReference.Serialize( report, reflection ), "The generated report JSON differs from the reflection output" );
                         var path = Path.Combine( directory, "report.json" );
                         await ValidationReportExport.WriteAsync( report, path, [] );
-                        Check( ( await File.ReadAllBytesAsync( path ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( report, reflection ) ),
+                        Check( ( await File.ReadAllBytesAsync( path ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( report, reflection ) ),
                             "The saved report bytes differ from the reflection output" );
                     }
                 }
@@ -193,7 +193,7 @@ internal sealed partial class CoreSuite
                     File.Delete( path );
                 }
                 Check( !WorkspaceState.Restore( project.Workspace, null, book, false ).PdfView.NightColors );
-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}" );
+                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}", WorkspaceJson );
                 Check( !WorkspaceState.Restore( legacy, null, book, true ).PdfView.NightColors );
             } );
     }

@@ -65,7 +65,9 @@ internal static class CrashReportChecks
         var arguments = new List<string>();
         if ( Path.GetFileNameWithoutExtension( executable ).Equals( "dotnet", StringComparison.OrdinalIgnoreCase ) )
         {
-            arguments.Add( Assembly.GetExecutingAssembly().Location );
+            // TD-75 (#621): the entry assembly is found beside the host instead of through Assembly.Location, which a
+            // single-file host leaves empty.
+            arguments.Add( Path.Combine( AppContext.BaseDirectory, Assembly.GetExecutingAssembly().GetName().Name + ".dll" ) );
         }
 
         arguments.AddRange( [ "--crash-probe", scenario, primary, fallback ] );

@@ -386,7 +386,7 @@ internal sealed partial class CoreSuite
                     Check( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ) == 1 );
                     Check( !xml.Descendants().Any( e => e.Attribute( "style" ) is not null ) );
                     Check( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text == text,
-                        style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text ) );
+                        style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text, FixtureJson.Default.String ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text, FixtureJson.Default.String ) );
                 }
                 var cssPath = session.Project.After!.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
                 var sheet = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ].AsSpan() ) );

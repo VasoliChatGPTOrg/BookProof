@@ -79,6 +79,14 @@ internal sealed partial class CoreSuite
             } );
     }
 
+    /// <summary>
+    /// The core library the sample compilations reference, found in the host's list of trusted platform assemblies (TD-75,
+    /// #621) instead of through <see cref="System.Reflection.Assembly.Location"/>, which a single-file host leaves empty.
+    /// </summary>
+    private static readonly string CoreLibraryPath = ( ( string ) AppContext.GetData( "TRUSTED_PLATFORM_ASSEMBLIES" )! )
+        .Split( Path.PathSeparator )
+        .Single( path => Path.GetFileName( path ) == typeof( object ).Assembly.GetName().Name + ".dll" );
+
     /// <summary>Runs the styled-property generator over declarations in namespace Sample and returns every generated source.</summary>
     private static string GenerateStyledProperties( string declarations )
     {
@@ -97,7 +105,7 @@ internal sealed partial class CoreSuite
         var parsing = new CSharpParseOptions( LanguageVersion.Latest );
         var compilation = CSharpCompilation.Create( "Styles",
             [ CSharpSyntaxTree.ParseText( source, parsing ) ],
-            [ MetadataReference.CreateFromFile( typeof( object ).Assembly.Location ) ],
+            [ MetadataReference.CreateFromFile( CoreLibraryPath ) ],
             new( OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable ) );
         var driver = CSharpGeneratorDriver.Create( [ new StyledPropertyGenerator().AsSourceGenerator() ], parseOptions: parsing );
         return string.Concat( driver.RunGenerators( compilation ).GetRunResult().GeneratedTrees.Select( tree => tree.ToString() ) );

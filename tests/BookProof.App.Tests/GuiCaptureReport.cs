@@ -48,7 +48,8 @@ internal sealed class GuiCaptureReport
         };
         File.WriteAllText( Path.Combine( _directory, name + ".tree.json" ), report.ToJsonString( Indented ) );
 
-        _captures.Add( new JsonObject
+        // TD-75 (#621): the node overload adds the node; the generic Add<T> is the reflection-based one for arbitrary values.
+        _captures.Add( ( JsonNode ) new JsonObject
         {
             [ "name" ] = name,
             [ "kind" ] = kind,
@@ -118,7 +119,7 @@ internal sealed class GuiCaptureReport
             {
                 node[ "checked" ] = isChecked;
             }
-            controls.Add( node );
+            controls.Add( ( JsonNode ) node );
         }
         return controls;
     }

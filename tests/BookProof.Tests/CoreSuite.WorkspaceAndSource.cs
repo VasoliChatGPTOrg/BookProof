@@ -36,12 +36,12 @@ internal sealed partial class CoreSuite
                         InspectorTab = InspectorTab.Css,
                         ToolTab = BottomTool.Find
                     }
-                }, ValidationProfile.JsonOptions );
+                }, WorkspaceJson );
                 Check( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal ) && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal ) && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal ) && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
                     "Typed tabs changed the persisted numeric workspace format: " + json );
-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", ValidationProfile.JsonOptions )!;
+                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
                 Check( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
-                var oldReview = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 4}", ValidationProfile.JsonOptions )!;
+                var oldReview = System.Text.Json.JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
                 Check( WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab == StudioRibbonTab.Compare );
                 Check( WorkspaceLayouts.Normalize( new()
                 {
@@ -870,7 +870,7 @@ internal sealed partial class CoreSuite
                 var inherited = SourceLanguage.Preview( preview.After, changed, new( LanguageMode.Inherit ), new() );
                 var inheritedTarget = SourceLanguage.Describe( inherited.After, inherited.MapOffset( preview.MapOffset( offset ) ), inherited.MapOffset( preview.MapOffset( offset ) ) );
                 Check( inheritedTarget.Language is null && inheritedTarget.XmlLanguage is null && inheritedTarget.InheritedLanguage == "de" && inherited.After.Contains( "id='s'" ) && inherited.After.Contains( "<!-- <fake lang='pl'/> -->" ) );
-                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target ) );
+                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target, FixtureJson.Default.SourceLanguageTarget ) );
                 Check( !json.RootElement.TryGetProperty( "Source", out _ ) );
                 return Task.CompletedTask;
             } );
@@ -987,7 +987,7 @@ internal sealed partial class CoreSuite
                 var restored = WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
                 Check( restored is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
                 Check( view.SourceIndentationSize == 999 );
-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}" )!;
+                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
                 var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
                 Check( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
@@ -1313,7 +1313,7 @@ internal sealed partial class CoreSuite
 
                     System.Text.Json.Nodes.JsonObject Entry( Action<System.Text.Json.Nodes.JsonObject> change )
                     {
-                        var entry = System.Text.Json.JsonSerializer.SerializeToNode( mark )!.AsObject();
+                        var entry = System.Text.Json.JsonSerializer.SerializeToNode( mark, ValidationProfile.JsonOptions.GetTypeInfo<BookBookmark>() )!.AsObject();
                         change( entry );
                         return entry;
                     }

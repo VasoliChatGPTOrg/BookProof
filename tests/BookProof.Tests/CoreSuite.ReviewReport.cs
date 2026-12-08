@@ -73,7 +73,7 @@ internal sealed partial class CoreSuite
                 {
                     WriteIndented = true,
                     PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                    Converters = { new JsonStringEnumConverter( JsonNamingPolicy.CamelCase ) }
+                    Converters = { ReflectionReference.EnumNames( JsonNamingPolicy.CamelCase ) }
                 };
                 var recorded = DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00", CultureInfo.InvariantCulture );
                 ImmutableArray<ComparisonReviewRow> rows =
@@ -89,7 +89,7 @@ internal sealed partial class CoreSuite
                     {
                         var report = new ComparisonReviewReport( ComparisonReviewReports.FormatName, ComparisonReviewReports.CurrentVersion, "original.html", null, "scan.pdf",
                             scope, granularity, 1, 1, 1, 1, rows );
-                        Check( ComparisonReviewReports.Serialize( report ) == JsonSerializer.Serialize( report, reflection ),
+                        Check( ComparisonReviewReports.Serialize( report ) == ReflectionReference.Serialize( report, reflection ),
                             $"The generated report JSON differs from the reflection output for {scope} and {granularity}" );
                     }
                 }

@@ -8,6 +8,12 @@ internal sealed partial class CoreSuite
     private const string OptimizationNamespace = "bp-d-1234abcd-";
     private const string OptimizationHeader = "/* BookProof direct formatting v1\n";
 
+    // TD-75 (#621): the direct formatting metadata the fixture writes into its stylesheet, with generated metadata instead
+    // of reflection over anonymous types; the members keep the order and names of the anonymous types they replace.
+    private sealed record OptimizationRule( string ClassName, Dictionary<string, string> Properties );
+
+    private sealed record OptimizationMetadata( string Namespace, int NextClassId, OptimizationRule[] Styles );
+
     private static string OptimizationClass( int index ) => OptimizationNamespace + index;
 
     private static string OptimizationClasses( int index ) => OptimizationNamespace.TrimEnd( '-' ) + " " + OptimizationClass( index );
@@ -36,17 +42,9 @@ internal sealed partial class CoreSuite
         await seed.ApplyCharacterStyleAsync( DirectTarget( seed ), CssProperties.FontFamily, CssFontFamilies.Monospace );
         var book = seed.Project.After!;
         var sheet = DirectSheet( book );
-        var rules = ( properties ?? [ OptimizationProperties() ] ).Select( ( values, index ) => new
-        {
-            ClassName = OptimizationClass( index + 1 ),
-            Properties = values.OrderBy( pair => pair.Key, StringComparer.Ordinal ).ToDictionary()
-        } ).ToArray();
-        var metadata = JsonSerializer.Serialize( new
-        {
-            Namespace = OptimizationNamespace,
-            NextClassId = rules.Length + 1,
-            Styles = rules
-        } ).Replace( "/", "\\u002F", StringComparison.Ordinal );
+        var rules = ( properties ?? [ OptimizationProperties() ] ).Select( ( values, index ) => new OptimizationRule( OptimizationClass( index + 1 ),
+            values.OrderBy( pair => pair.Key, StringComparer.Ordinal ).ToDictionary() ) ).ToArray();
+        var metadata = JsonSerializer.Serialize( new OptimizationMetadata( OptimizationNamespace, rules.Length + 1, rules ), FixtureJson.Default.OptimizationMetadata ).Replace( "/", "\\u002F", StringComparison.Ordinal );
         var css = OptimizationHeader + metadata + "\n*/\n\n" + string.Join( "\n\n",
             rules.Select( rule =>
             "." + OptimizationNamespace.TrimEnd( '-' ) + "." + rule.ClassName + " {\n" +

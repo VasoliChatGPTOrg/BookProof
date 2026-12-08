@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using Avalonia.VisualTree;
 
@@ -16,12 +17,7 @@ internal sealed partial class GuiSuite
         Test( "Dialogs place grid children with the shared row-then-column helper and declare no Place of their own",
             () =>
         {
-            var shadowing = typeof( StudioDialog ).Assembly.GetTypes()
-                .Where( type => typeof( StudioDialog ).IsAssignableFrom( type ) )
-                .Where( type => type.GetMethods( BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance )
-                    .Any( method => method.Name == "Place" ) )
-                .Select( type => type.Name )
-                .ToArray();
+            var shadowing = DialogsDeclaringPlace();
             Check( shadowing.Length == 0, "A dialog hides the shared Place helper: " + string.Join( ", ", shadowing ) );
         } );
 
@@ -54,6 +50,22 @@ internal sealed partial class GuiSuite
             palette.Close();
         } );
     }
+
+    /// <summary>
+    /// The names of the dialog types in the application assembly that declare a method named Place. The check finds every
+    /// dialog by reflection, so a dialog added later is covered without being listed.
+    /// </summary>
+    [ UnconditionalSuppressMessage( "Trimming", "IL2026:RequiresUnreferencedCode", Justification = DialogDiscovery ) ]
+    [ UnconditionalSuppressMessage( "Trimming", "IL2070:DynamicallyAccessedMembers", Justification = DialogDiscovery ) ]
+    private static string[] DialogsDeclaringPlace() => typeof( StudioDialog ).Assembly.GetTypes()
+        .Where( type => typeof( StudioDialog ).IsAssignableFrom( type ) )
+        .Where( type => type.GetMethods( BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance )
+            .Any( method => method.Name == "Place" ) )
+        .Select( type => type.Name )
+        .ToArray();
+
+    private const string DialogDiscovery = "TD-75 (#621): the check enumerates every dialog type and its declared methods by reflection on purpose " +
+                                           "(#616); the test executable is never trimmed.";
 
     private static Point Origin( Control control, Visual relativeTo ) => control.TranslatePoint( default, relativeTo )!.Value;
 

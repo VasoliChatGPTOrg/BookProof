@@ -88,7 +88,7 @@ internal sealed partial class CoreSuite
                 var revisedContext = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Changed text</p>" );
                 var context = Inspector.CompareSemantics( before, revisedContext ).Single( row => row.Name == "Page context changed" );
                 Check( context.DisplayDetail == context.Detail && context.Detail.Contains( "BEFORE" ) && context.Detail.Contains( "AFTER" ) );
-                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( context ) );
+                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( context, FixtureJson.Default.InspectionRow ) );
                 Check( json.RootElement.GetProperty( nameof( InspectionRow.Detail ) ).GetString() == context.Detail &&
                        !json.RootElement.TryGetProperty( nameof( InspectionRow.DisplayDetail ), out _ ) );
                 var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" );
@@ -114,13 +114,13 @@ internal sealed partial class CoreSuite
                     var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded.Workspace.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).ShowSourceOverview && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview );
                     Check( bytes.All( item => loaded.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) && !loaded.Workspace.ViewFor( BookSide.Revision, "nav.xhtml" ).ShowSourceOverview );
-                    var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, ValidationProfile.JsonOptions ) )!;
+                    var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, WorkspaceJson ) )!;
                     foreach ( var entry in json[ "Documents" ]!.AsObject() )
                     {
                         entry.Value!.AsObject().Remove( "ShowSourceOverview" );
                     }
 
-                    var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( json.ToJsonString(), ValidationProfile.JsonOptions );
+                    var legacy = System.Text.Json.JsonSerializer.Deserialize( json.ToJsonString(), WorkspaceJson );
                     var restored = WorkspaceState.Restore( legacy, before, after, false );
                     Check( restored.Documents.Values.All( view => !view.ShowSourceOverview ) );
                 }
@@ -648,8 +648,8 @@ internal sealed partial class CoreSuite
                     }
                 ];
                 // The store reads entry by entry: a null or unreadable entry is dropped and the others are kept.
-                var entries = System.Text.Json.JsonSerializer.Deserialize<NamedWorkspaceLayout[]>( """[ null, { "Name": null }, { "Name": "Kept", "Kind": 0, "Extra": 1 }, { "Name": "Other" } ]""",
-                    SavedEntries.ForEntries<NamedWorkspaceLayout>( System.Text.Json.JsonSerializerOptions.Default ) );
+                var entries = System.Text.Json.JsonSerializer.Deserialize( """[ null, { "Name": null }, { "Name": "Kept", "Kind": 0, "Extra": 1 }, { "Name": "Other" } ]""",
+                    SavedEntries.ForEntries<NamedWorkspaceLayout>( FixtureJson.Default.Options ).GetTypeInfo<NamedWorkspaceLayout[]>() );
                 Check( entries is [ { Name: "Kept" }, { Name: "Other" } ], "The stored layouts did not keep exactly the readable entries" );
                 var read = NamedLayouts.Normalize( stored, reserved );
                 Check( read.Select( layout => layout.Name ).SequenceEqual( [ "Kept", "Odd sizes" ] ), "Damaged, reserved, duplicate or unknown entries were kept: " + string.Join( ", ", read.Select( layout => layout.Name ) ) );
