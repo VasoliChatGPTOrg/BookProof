@@ -36,6 +36,15 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+### Handout: intermittent tests/ci failure in `test_android_emulator_smoke` (#575 owner) — Opus runner
+
+- Symptom: `test_rejects_google_play_services_and_early_exit (scenario='google-play')` sometimes fails with `AssertionError: 'Google Play services' not found in ''`. stderr is empty and the exit code is nonzero. The runner caught it 3 times in about 10 `unittest discover -s tests/ci` runs on a loaded machine.
+- Cause: `scripts/smoke_android.sh` runs under `set -euo pipefail` and contains `printf 'no\n' | avdmanager create avd …`. The test's mock avdmanager exits without reading stdin, so printf sometimes gets SIGPIPE (exit 141). pipefail then makes the pipeline fail, and `set -e` exits silently before the GMS check. The same race in isolation (`printf 'no\n' | bash -c 'exit 0'` under pipefail) failed 52 of 300 times.
+- Fix, verified locally (8 of 8 test runs OK): replace the pipe with a here-string:
+  `avdmanager create avd --name "$avd" --package "$image" <<<'no' >"$output/avd.log" 2>&1`
+  Add a comment explaining why. The real avdmanager reads the answer the same way.
+- Not pushed: #575 is assigned to VasoliChatGPT and labeled `active`. The owner, or whoever transcribes these notes, should apply it.
+
 ### TD-80 (proposed in #527) — one owner for source-changing command workflows — Opus runner
 
 - Commit: b0ff9ccf on main. There is no GitHub issue for TD-80 yet; the other account should transcribe TD-79…TD-87 from `docs/design/ARCHITECTURE-AUDIT-527.md`.
