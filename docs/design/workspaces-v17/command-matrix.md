@@ -239,7 +239,7 @@ None.
 | `workspace-reading` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.ReadingColumns.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-print` | Workspace | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.Workspaces.cs` | `GuiSuite.DialogGridPlacement.cs`<br>`GuiSuite.PrintColumns.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintCover.cs`<br>`GuiSuite.PrintOutput.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintProfileFindings.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettingPreview.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TransformRuleEditor.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `workspace-structure` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
-| `workspace-review` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
+| `workspace-review` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-publishing` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `workspace-styles` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-references` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
@@ -316,10 +316,10 @@ None.
 | `validation-profile` | EPUB | `StudioWindow.Review.cs` | `StudioWindow.RibbonCommands.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationProfile.cs` | ribbon-v7.1, workspaces-v17 |
 | `problem-previous` | EPUB | `StudioWindow.Problems.cs` | `StudioWindow.WorkspaceRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
 | `problem-next` | EPUB | `StudioWindow.Problems.cs` | `StudioWindow.WorkspaceRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
-| `problem-filter-all` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `problem-filter-all` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `problem-filter-errors` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `problem-filter-warnings` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `problem-filter-suggestions` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `problem-filter-suggestions` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `validation-epubcheck` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `validation-cancel` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
 | `replace-resource` | EPUB | `StudioWindow.ResourceInspection.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.ResourceReplacement.cs` | workspaces-v17 |
@@ -356,7 +356,7 @@ None.
 | `refresh-outline` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |
 | `focus-inspector` | Panels | — | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
 | `focus-correction` | Panels | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `focus-validation` | Panels | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `focus-validation` | Panels | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `focus-find` | Panels | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1, workspaces-v17 |
 | `focus-pdf-alignment` | Panels | — | — | `GuiSuite.DropDownChoices.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
 | `auto-panels` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ReviewAndPresentation.cs` | ribbon-v8.2 |
