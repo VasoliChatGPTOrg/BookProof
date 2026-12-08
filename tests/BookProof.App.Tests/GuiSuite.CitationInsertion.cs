@@ -33,6 +33,14 @@ internal sealed partial class GuiSuite
         return () => offered;
     }
 
+    // Issue #388 (undo restores exact prior markup and citation state): one Undo must remove the citation text and its record together.
+    private void UndoCitationAndClose( StudioWindow studio, string original, string message )
+    {
+        Execute( studio, "undo" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == original && studio.Session.Project.Citations.Occurrences.IsEmpty, message );
+        studio.CloseTestSession();
+    }
+
     private void CitationInsertionChecks()
     {
         // Issue #388 (native citation dialog uses real selected items with locator; live rendered preview; commit at exact caret;
@@ -78,9 +86,7 @@ internal sealed partial class GuiSuite
             Check( occurrence is { Ownership: CitationOwnership.Generated, Anchor.Text: "(Kant, 1793, p. 12)", Anchor.ElementId: "bookproof-citation-1" }
                 && occurrence.Items.Single() == new CitationItem( CitationLinkRecords[ 1 ].Key, "page", "12" ) && studio.Session.HistoryCount == history + 1,
                 "The inserted citation was not recorded with its edition and locator in one step" );
-            Execute( studio, "undo" );
-            Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == original && studio.Session.Project.Citations.Occurrences.IsEmpty, "One Undo did not remove the citation text and record together" );
-            studio.CloseTestSession();
+            UndoCitationAndClose( studio, original, "One Undo did not remove the citation text and record together" );
         } );
 
         // Issue #388 (preserve selected text unless explicit replacement; actual selection in Code and Design views; same command and
@@ -156,6 +162,72 @@ internal sealed partial class GuiSuite
             var demo = PdfFocusedDemo();
             Check( demo.State.PdfFocused && AddCitationRefusal( demo ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "Add citation was offered in the read-only PDF" );
             demo.CloseTestSession();
+        } );
+
+        // Issue #388 (V17: Add Citation works against the actual editable document and exact selection in Edit and References with the
+        // same command and transaction; preserve caret, draft, undo and scope across workspace transitions): the References workspace
+        // must insert at the caret the Edit workspace left, and returning to Edit must show the same citation and undo it in one step.
+        Test( "Add citation in the References workspace inserts at the caret kept from Edit, and Edit shows and undoes the same citation",
+            () =>
+        {
+            var ( studio, code, original ) = OpenCitationInsertion();
+            var ( caret, history ) = ( code.CaretOffset, studio.Session.HistoryCount );
+            const string span = "<span id=\"bookproof-citation-1\">(Kant, 1790)</span>";
+            Execute( studio, "workspace-references" );
+            // The References workspace shows the Revision in Design; the caret the Code editor left is its insertion point there.
+            var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.References && view is { Editor: EditorView.Design } && view.SelectionStart == caret &&
+                   view.SelectionEnd == caret && AddCitationRefusal( studio ) == "",
+                $"The References workspace did not keep the caret or offer Add citation: {view.Editor} {view.SelectionStart} / {AddCitationRefusal( studio )}" );
+
+            var offered = AnswerCitation( studio, CitationPlacement.AtCaret );
+            Execute( studio, "add-citation" );
+            Check( offered() is { SelectedText: "" } && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original.Insert( caret, span ) &&
+                   studio.Session.HistoryCount == history + 1,
+                "Add citation in References did not insert at the kept caret in one step: " + studio.GlobalStatus.Text );
+
+            Execute( studio, "workspace-edit" );
+            var edit = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( edit.Text == original.Insert( caret, span ) && edit.CaretOffset == caret + span.Length, "Edit did not show the citation added in References with the caret after it" );
+            UndoCitationAndClose( studio, original, "Undo in Edit did not remove the citation added in References" );
+        } );
+
+        // Issue #388 (render Add citation with the saved project citation style and locale from #392; live rendered preview; the
+        // inserted text is what Refresh #394 renders; native StudioWindow event tests): after Citation style saves the Serbian Cyrillic
+        // locale, the native Add citation dialog must preview and insert in that locale, and the Refresh citations dialog opened right
+        // after must report the book up to date.
+        Test( "Add citation previews and inserts in the project locale saved by Citation style, and Refresh citations then finds nothing to change",
+            () =>
+        {
+            var ( studio, code, original ) = OpenCitationInsertion();
+            var caret = code.CaretOffset;
+            var ( style, choosing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+            SelectCitationLocale( style, UiText.CitationLocaleSerbianCyrillic );
+            InvokeTextDialogButton( style, UiText.CitationStyleUse, choosing );
+            Check( studio.Session.Project.Citations is { Style: CitationStyleCatalog.DefaultId, StyleLocale: "sr-Cyrl-RS" }, "Citation style did not save the Serbian Cyrillic locale" );
+
+            var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
+            Find<ComboBox>( dialog, "CitationInsertRecords" ).SelectedIndex = 1;
+            ClickNamed( dialog, "CitationInsertAdd" );
+            Find<ComboBox>( dialog, "CitationInsertLocatorType" ).SelectedIndex = 1;
+            Find<TextBox>( dialog, "CitationInsertLocatorValue" ).Text = "12";
+            Dispatcher.UIThread.RunJobs();
+            var rendered = Find<TextBlock>( dialog, "CitationInsertPreview" ).Text;
+            Check( rendered == "(Kant, 1793, стр. 12)", "The preview did not render in the saved project locale: " + rendered );
+            InvokeTextDialogButton( dialog, UiText.InsertCitation, inserting );
+            var shown = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( shown.Text == original.Insert( caret, $"<span id=\"bookproof-citation-1\">{rendered}</span>" ) &&
+                   studio.Session.Project.Citations.Occurrences.Single().Anchor.Text == rendered,
+                "The inserted citation is not the previewed text: " + shown.Text );
+
+            var history = studio.Session.HistoryCount;
+            var ( refresh, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            Check( DialogText( refresh, "CitationRefreshSummary" ) == UiText.RefreshCitationsUpToDate && !Find<Button>( refresh, "CitationRefreshApply" ).IsEnabled &&
+                   RefreshChangeTexts( refresh ).Length == 0,
+                "Refresh citations offered to rewrite the citation just added: " + string.Join( " | ", RefreshChangeTexts( refresh ) ) );
+            InvokeTextDialogButton( refresh, UiText.Cancel, closing );
+            Check( studio.Session.HistoryCount == history && shown.Text == studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ), "Closing the refresh preview changed the book" );
+            studio.CloseTestSession();
         } );
     }
 

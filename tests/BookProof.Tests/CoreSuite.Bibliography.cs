@@ -102,7 +102,7 @@ internal sealed partial class CoreSuite
                 var keys = RecordKeys( session );
                 const string marker = "Claim";
                 var caret = buffer.Draft.IndexOf( marker, StringComparison.Ordinal ) + marker.Length;
-                await InsertCitation( session, buffer, caret, caret, [ new CitationItem( keys[ 0 ] ) ], style: ProjectStyle( session ) );
+                await InsertCitation( session, buffer, caret, caret, [ new CitationItem( keys[ 0 ] ) ] );
                 Check( session.Project.Profile.AllowedClasses.SetEquals( new ValidationProfile().AllowedClasses ) && !session.Project.Profile.AllowInlineStyles, "The session does not use the default profile" );
 
                 await InsertRefreshBibliography( session, buffer );

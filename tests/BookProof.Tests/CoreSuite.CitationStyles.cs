@@ -250,12 +250,12 @@ internal sealed partial class CoreSuite
                 } );
                 Check( updated is { Problem: null, VersionChanged: true, Option.Id: IeeeStyleId }, "A changed bundled version was not reported" );
                 Check( CitationStyleCatalog.Resolve( new CitationLibrary() ) is { Problem: null } resolved && resolved.Option == CitationStyleCatalog.Default &&
-                       ReferenceEquals( CitationStyles.For( new CitationLibrary() ), CitationStyles.Bundled ),
+                       ReferenceEquals( CitationStyles.Choice( new CitationLibrary() ).Option.Style, CitationStyles.Bundled ),
                     "A project without a style did not resolve to the default style" );
-                Check( ReferenceEquals( CitationStyles.For( library with
+                Check( ReferenceEquals( CitationStyles.Choice( library with
                 {
                     Style = IeeeStyleId
-                } ), BundledStyle( IeeeStyleId ).Option.Style ), "The style seam did not resolve the project's chosen style" );
+                } ).Option.Style, BundledStyle( IeeeStyleId ).Option.Style ), "The style seam did not resolve the project's chosen style" );
             } );
 
         // Issue #392 (switching style previews affected generated citations) and #393 (CSL output over actual document citation scope):

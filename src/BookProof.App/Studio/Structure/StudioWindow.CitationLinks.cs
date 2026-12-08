@@ -24,9 +24,8 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var range = ContentTextRange( input );
         var library = Session.Project.Citations;
-        var style = CitationStyles.For( library );
         var ( revision, path, source ) = ( input.Source.Book, input.Source.Buffer.Path, input.Source.Text );
-        var target = await Task.Run( () => CitationInsertion.Describe( library, revision, style, path, source, range.Anchor, range.Active, work.Token ), work.Token );
+        var target = await Task.Run( () => CitationInsertion.Describe( library, revision, path, source, range.Anchor, range.Active, work.Token ), work.Token );
         if ( !Current() || await Dialogs.CitationInsertAsync( this, target ) is not { } choice )
             return;
         if ( !Current() )
@@ -35,7 +34,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var result = await Session.InsertCitationAsync( input.Source.Buffer, range.Anchor, range.Active, choice.Placement, choice.Items, library, style, work.Token );
+        var result = await Session.InsertCitationAsync( input.Source.Buffer, range.Anchor, range.Active, choice.Placement, choice.Items, library, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.Format( UiText.CitationInserted, Session.Project.Citations.Occurrences[ ^ 1 ].Anchor.Text, path ) );
         return;
 

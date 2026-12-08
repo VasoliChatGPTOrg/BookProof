@@ -32,14 +32,15 @@ internal sealed record EnclosingCitation( int Index, CitationOccurrence Occurren
 /// <summary>
 /// A new citation at the caret or selection of one revision XHTML resource, prepared off the UI thread from the source and library it
 /// was read from. It renders the cluster with the citations before and after it in reading order, so positions, year suffixes and
-/// citation numbers match the book; previewing changes nothing.
+/// citation numbers match the book, in the project style and locale (#392), exactly as Refresh (#394) renders it afterwards;
+/// previewing changes nothing.
 /// </summary>
 public sealed class CitationInsertionContext
 {
     private readonly CitationLibrary _library;
-    private readonly CslStyle _style;
-    private readonly ImmutableArray<CslCluster> _before;
-    private readonly ImmutableArray<CslCluster> _after;
+    private readonly CitationStyleChoice _choice;
+    private readonly ImmutableArray<CitationOccurrence> _before;
+    private readonly ImmutableArray<CitationOccurrence> _after;
     private readonly ImmutableArray<EnclosingCitation> _enclosing;
     private readonly string _source;
     private readonly int _anchor;
@@ -47,7 +48,7 @@ public sealed class CitationInsertionContext
     private readonly string _newId;
 
     internal CitationInsertionContext( CitationLibrary library,
-        CslStyle style,
+        CitationStyleChoice choice,
         string path,
         string source,
         int anchor,
@@ -60,7 +61,7 @@ public sealed class CitationInsertionContext
         int leftOut )
     {
         _library = library;
-        _style = style;
+        _choice = choice;
         _source = source;
         _anchor = anchor;
         _caret = caret;
@@ -77,7 +78,10 @@ public sealed class CitationInsertionContext
 
     public string Path { get; }
 
-    /// <summary>The language the citation renders in: inherited at the caret, else the book's, the style's default or en-US.</summary>
+    /// <summary>
+    /// The language the citation renders in (#388): the saved project locale, else the language inherited at the caret, the book's,
+    /// the style's default or en-US.
+    /// </summary>
     public string Language { get; }
 
     /// <summary>The selected text, empty at a caret.</summary>
@@ -148,21 +152,12 @@ public sealed class CitationInsertionContext
             throw new InvalidDataException( ErrorText.ChooseABibliographicRecord );
         }
 
-        var cluster = new CslCluster( id.ToString( "D" ), [ .. items.Select( CslCite.FromCitationItem ) ] );
-        var clusters = CitationReadingOrder.Numbered( _style, [ .. _before, cluster, .. _after ] );
-        var cited = clusters
-            .SelectMany( entry => entry.Cites )
-            .Select( cite => cite.ItemId )
-            .ToHashSet( StringComparer.Ordinal );
-        var data = records.Values
-            .Where( record => cited.Contains( CslItemData.IdOf( record.Key ) ) )
-            .Select( CslItemData.FromBibliographic )
-            .ToImmutableArray();
-        var rendering = CslProcessor.Render( new( _style, data, clusters )
-        {
-            Language = Language
-        }, ct );
-        var citation = rendering.Citations.Single( entry => entry.ClusterId == cluster.Id );
+        // Issue #388 (saved project style and locale; refresh finds nothing to change): the new cluster renders in the scope a refresh
+        // reads after the insertion, the book's citations in reading order with it in its place, so numbers, disambiguation and terms match.
+        var occurrence = new CitationOccurrence( id, CitationOwnership.Generated, new( Path, _newId, "" ), items );
+        var rendering = CitationScope.Of( _library, [ .. _before, occurrence, .. _after ], 0 ).Render( _choice, Language, ct );
+        var clusterId = id.ToString( "D" );
+        var citation = rendering.Citations.Single( entry => entry.ClusterId == clusterId );
         return string.IsNullOrWhiteSpace( citation.Text )
             ? throw new InvalidDataException( ErrorText.CitationRendersNoText )
             : new( citation.Xhtml, citation.Text, rendering.Findings );
@@ -175,14 +170,15 @@ public static class CitationInsertion
     /// <summary>
     /// Reads the insertion point: the caret must lie between tags inside a phrasing parent of the body, outside links and outside the
     /// text of another citation, in a document of the reading order. The citations already in the book are placed before or after it
-    /// in their <see cref="CitationReadingOrder"/>.
+    /// in their <see cref="CitationReadingOrder"/>. The citation renders in the library's project style and locale; a saved style this
+    /// BookProof cannot resolve is refused.
     /// </summary>
-    public static CitationInsertionContext Describe( CitationLibrary library, Book revision, CslStyle style, string path, string source, int anchor, int active,
+    public static CitationInsertionContext Describe( CitationLibrary library, Book revision, string path, string source, int anchor, int active,
         CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( library );
         ArgumentNullException.ThrowIfNull( revision );
-        ArgumentNullException.ThrowIfNull( style );
+        var choice = CitationStyles.Choice( library, ct );
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         SourceTextRuns.CheckBoundary( source, active );
         var parent = ContentParent( elements, active, active );
@@ -211,10 +207,10 @@ public static class CitationInsertion
             throw new InvalidDataException( ErrorText.CitationInsideCitation );
         }
 
-        var language = parent.Effective ?? revision.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value ?? style.DefaultLocale ?? CslLocale.FallbackLanguage;
+        var language = choice.LanguageIn( parent, revision );
         var refusal = start == end ? null : ReplaceRefusal( source, elements, start, end, enclosing );
         var newId = CitationLinks.NewElementId( revision, elements );
-        return new( library, style, path, source, anchor, active, language, refusal, placed, enclosing, newId, order.LeftOut );
+        return new( library, choice, path, source, anchor, active, language, refusal, placed, enclosing, newId, order.LeftOut );
 
         int TextOffset( AnchoredCitation entry, int offset ) =>
             CitationLinks.Visible( source, entry.ContentStart, Math.Clamp( offset, entry.ContentStart, entry.ContentEnd ) ).Length;

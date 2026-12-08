@@ -156,10 +156,16 @@ public static class CitationRefresh
             throw new BookOperationRefusedException( ErrorText.CitationRefreshHasNothing );
         }
 
-        var rendering = CitationScope.From( library, order ).Render( choice, ct );
+        var scope = CitationScope.From( library, order );
+        var rendering = scope.Render( choice, ct );
         var documents = new Dictionary<string, RefreshedDocument>( StringComparer.Ordinal );
+        var citations = CitationRenderings( order, scope, choice, rendering, revision, Document, ct );
+        rendering = rendering with
+        {
+            Findings = [ .. citations.Renderings.SelectMany( entry => entry.Findings ).Distinct() ]
+        };
         List<CitationRefreshKept> kept = [];
-        var spans = GeneratedSpans( order, rendering, Document, kept, ct );
+        var spans = GeneratedSpans( order, citations.Citations, Document, kept, ct );
         var anchors = library.Occurrences.Select( occurrence => occurrence.Anchor ).ToArray();
         List<CitationRefreshChange> changes = [];
         foreach ( var span in spans )
@@ -207,21 +213,49 @@ public static class CitationRefresh
     }
 
     /// <summary>
+    /// The rendering of each citation in reading order, in the language at its anchor (<see cref="CitationStyleChoice.LanguageAt"/>),
+    /// and the renderings made: the book renders once per language, each time with all its citations, as Add citation (#388) renders
+    /// a new one, so a refresh right after an add finds the added text current. <paramref name="rendering"/> is the rendering without
+    /// a language, which serves the style's default language.
+    /// </summary>
+    private static ( CslRenderedCitation[] Citations, IEnumerable<CslRendering> Renderings ) CitationRenderings( CitationReadingOrder order, CitationScope scope,
+        CitationStyleChoice choice, CslRendering rendering, Book revision, Func<string, RefreshedDocument> document, CancellationToken ct )
+    {
+        var renderings = new Dictionary<string, CslRendering>( StringComparer.Ordinal )
+        {
+            [ choice.LanguageAt( null ) ] = rendering
+        };
+        var citations = new CslRenderedCitation[ order.Citations.Length ];
+        for ( var position = 0; position < citations.Length; position ++ )
+        {
+            var occurrence = order.Citations[ position ].Occurrence;
+            var language = choice.LanguageIn( document( occurrence.Anchor.Path ).Element( occurrence.Anchor.ElementId ), revision );
+            if ( !renderings.TryGetValue( language, out var rendered ) )
+            {
+                rendered = scope.Render( choice, language, ct );
+                renderings[ language ] = rendered;
+            }
+            var clusterId = occurrence.Id.ToString( "D" );
+            citations[ position ] = rendered.Citations.Single( citation => citation.ClusterId == clusterId );
+        }
+        return ( citations, renderings.Values );
+    }
+
+    /// <summary>
     /// The generated citations whose rendering changed, in reading order. Linked text whose rendering differs, a generated citation
     /// whose text was edited after it was generated, one the style renders empty and one inside the text of a linked citation are
     /// kept as written and reported instead.
     /// </summary>
-    private static List<GeneratedSpan> GeneratedSpans( CitationReadingOrder order, CslRendering rendering, Func<string, RefreshedDocument> document,
+    private static List<GeneratedSpan> GeneratedSpans( CitationReadingOrder order, CslRenderedCitation[] rendered, Func<string, RefreshedDocument> document,
         List<CitationRefreshKept> kept, CancellationToken ct )
     {
-        var rendered = rendering.Citations.ToDictionary( citation => citation.ClusterId, StringComparer.Ordinal );
         List<GeneratedSpan> spans = [];
         for ( var position = 1; position <= order.Citations.Length; position ++ )
         {
             ct.ThrowIfCancellationRequested();
             var citation = order.Citations[ position - 1 ];
             var anchor = citation.Occurrence.Anchor;
-            var output = rendered[ citation.Occurrence.Id.ToString( "D" ) ];
+            var output = rendered[ position - 1 ];
             if ( citation.Occurrence.Ownership == CitationOwnership.LinkedExisting )
             {
                 if ( output.Text != anchor.Text )

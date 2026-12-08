@@ -10,8 +10,6 @@ internal sealed partial class CoreSuite
     private static void UseProjectStyle( EditingSession session, CitationStyleChoice choice ) =>
         session.ChangeCitations( session.Project.Citations, CitationStyleCatalog.Choose( session.Project.Citations, choice ) );
 
-    private static CslStyle ProjectStyle( EditingSession session ) => CitationStyles.For( session.Project.Citations );
-
     /// <summary>
     /// The insertion session of the first chapter with <paramref name="first"/> and the later one with <paramref name="later"/>, with the
     /// project style set to <paramref name="choice"/>, and the records' keys.
@@ -29,10 +27,14 @@ internal sealed partial class CoreSuite
         RefreshSession( BundledStyle( IeeeStyleId ), first, "<p>Later claim.</p>" );
 
     /// <summary>Adds a generated citation of the records at the first place the marker text ends, in the project style.</summary>
-    private static async Task<CitationPreview> CiteAfter( EditingSession session, SourceBuffer buffer, string marker, params BibliographicKey[] keys )
+    private static Task<CitationPreview> CiteAfter( EditingSession session, SourceBuffer buffer, string marker, params BibliographicKey[] keys ) =>
+        CiteClusterAfter( session, buffer, marker, [ .. keys.Select( key => new CitationItem( key ) ) ] );
+
+    /// <summary>Adds a generated citation of the cluster's items, with their locators, at the first place the marker text ends.</summary>
+    private static async Task<CitationPreview> CiteClusterAfter( EditingSession session, SourceBuffer buffer, string marker, ImmutableArray<CitationItem> items )
     {
         var caret = buffer.Draft.IndexOf( marker, StringComparison.Ordinal ) + marker.Length;
-        var ( _, preview ) = await InsertCitation( session, buffer, caret, caret, [ .. keys.Select( key => new CitationItem( key ) ) ], style: ProjectStyle( session ) );
+        var ( _, preview ) = await InsertCitation( session, buffer, caret, caret, items );
         return preview;
     }
 
@@ -144,13 +146,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var ( session, buffer, _ ) = await CitationInsertionSession( ( InsertionChapter, "<p id='a'>First claim. Then (Kant, 1790) said.</p>" ) );
-                var second = new BibliographicItem( new( "bibtex", "works.bib", "kant-b" ), new()
-                {
-                    Type = "book",
-                    Title = "Zweite Schrift",
-                    Date = "1790",
-                    Creators = [ new( "author", "Kant", "A." ) ]
-                } );
+                var second = InsertionRecord( "kant-b", "Kant", "1790", "Zweite Schrift" );
                 session.ChangeCitations( session.Project.Citations, session.Project.Citations with
                 {
                     Items = session.Project.Citations.Items.Add( second )

@@ -19,7 +19,19 @@ public sealed record CitationStyleOption( CslStyle Style, CitationStyleOrigin Or
 }
 
 /// <summary>The style and locale that a project renders its citations and bibliography with; a null locale uses the style's default.</summary>
-public sealed record CitationStyleChoice( CitationStyleOption Option, string? Locale );
+public sealed record CitationStyleChoice( CitationStyleOption Option, string? Locale )
+{
+    /// <summary>
+    /// The language a citation renders in (#388): the saved project locale; without one, the language inherited where the citation
+    /// stands, else the style's default locale or en-US, which is what the processor chooses for a request without a language. Add
+    /// citation and Refresh (#394) both render with it, so a refresh right after an add finds the added text current.
+    /// </summary>
+    public string LanguageAt( string? inherited ) => Locale ?? inherited ?? Option.Style.DefaultLocale ?? CslLocale.FallbackLanguage;
+
+    /// <summary>The language of a citation at <paramref name="element"/>: its effective language, else the book's.</summary>
+    internal string LanguageIn( SourceElement? element, Book revision ) =>
+        LanguageAt( element?.Effective ?? revision.Metadata.FirstOrDefault( entry => entry.Name == EpubElements.Language )?.Value );
+}
 
 /// <summary>
 /// The project's saved style resolved against the bundled styles or its saved source. <see cref="Problem"/> says why a saved style
@@ -36,9 +48,6 @@ public static class CitationStyles
 {
     /// <summary>The bundled author-date style, the style of a project that has not chosen one.</summary>
     public static CslStyle Bundled => CitationStyleCatalog.Default.Style;
-
-    /// <summary>The style the project setting names, refusing one this BookProof cannot resolve.</summary>
-    public static CslStyle For( CitationLibrary library ) => Choice( library ).Option.Style;
 
     /// <summary>The style and locale of the project setting, refusing a saved style this BookProof cannot resolve.</summary>
     public static CitationStyleChoice Choice( CitationLibrary library, CancellationToken ct = default )

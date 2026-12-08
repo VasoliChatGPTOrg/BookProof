@@ -59,11 +59,12 @@ public sealed partial class EditingSession
 
     /// <summary>
     /// Inserts a citation rendered from library records at the caret, or in place of the selection when the reader chose to replace it, and
-    /// records it as a generated citation with its own identity and element ID, in one Undo step. A valid draft of any resource is kept
+    /// records it as a generated citation with its own identity and element ID, in one Undo step. It renders in the project style and
+    /// locale of <paramref name="expected"/>, as Refresh (#394) does. A valid draft of any resource is kept
     /// as its own preceding checkpoint; a changed draft, library or revision refuses the insertion instead of placing it elsewhere.
     /// </summary>
     public async Task<SourceStructureResult> InsertCitationAsync( SourceBuffer buffer, int anchor, int active, CitationPlacement placement,
-        ImmutableArray<CitationItem> items, CitationLibrary expected, CslStyle style, CancellationToken ct = default )
+        ImmutableArray<CitationItem> items, CitationLibrary expected, CancellationToken ct = default )
     {
         RequireRevisionContent( buffer );
         if ( !ReferenceEquals( expected, Project.Citations ) )
@@ -80,7 +81,7 @@ public sealed partial class EditingSession
                 throw new BookOperationRefusedException( ErrorText.TheSourceSelectionIsOutOfDate );
             }
 
-            var plan = CitationInsertion.Describe( expected, book, style, path, source, anchor, active, token ).Apply( placement, items, profile, token );
+            var plan = CitationInsertion.Describe( expected, book, path, source, anchor, active, token ).Apply( placement, items, profile, token );
             var findings = EditConformance.Findings( book, profile, token );
             await book.ReplaceDocumentSourceAsync( path, plan.Source, token ).ConfigureAwait( false );
             EditConformance.ThrowIfIntroduced( findings, book, profile, token );

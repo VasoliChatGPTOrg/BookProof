@@ -18,9 +18,14 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
         From( library, CitationReadingOrder.Of( library, revision, ct ) );
 
     /// <summary>The scope of citations already read in reading order.</summary>
-    internal static CitationScope From( CitationLibrary library, CitationReadingOrder order )
+    internal static CitationScope From( CitationLibrary library, CitationReadingOrder order ) => Of( library, order.Occurrences, order.LeftOut );
+
+    /// <summary>
+    /// The scope of the given citations in reading order. Add citation (#388) renders its new cluster in the scope of the book's
+    /// citations around it, so the records and clusters it renders are those a refresh (#394) renders after it.
+    /// </summary>
+    internal static CitationScope Of( CitationLibrary library, ImmutableArray<CitationOccurrence> ordered, int unresolved )
     {
-        var ordered = order.Occurrences;
         var records = library.Items.ToDictionary( item => item.Key );
         var cited = ordered
             .SelectMany( occurrence => occurrence.Items )
@@ -28,12 +33,19 @@ public sealed record CitationScope( ImmutableArray<CslItemData> Items, Immutable
             .Distinct()
             .Select( key => CslItemData.FromBibliographic( records[ key ] ) )
             .ToImmutableArray();
-        return new( cited, ordered, order.LeftOut );
+        return new( cited, ordered, unresolved );
     }
 
     /// <summary>The citations and the bibliography of the cited records in the chosen style.</summary>
-    public CslRendering Render( CitationStyleChoice choice, CancellationToken ct = default ) =>
-        CslProcessor.Render( Request( choice, Clusters( choice.Option.Style, Occurrences ), Items ), ct );
+    public CslRendering Render( CitationStyleChoice choice, CancellationToken ct = default ) => Render( choice, choice.Locale, ct );
+
+    /// <summary>The citations and the bibliography in the chosen style and the given language, which null leaves to the style.</summary>
+    internal CslRendering Render( CitationStyleChoice choice, string? language, CancellationToken ct ) =>
+        CslProcessor.Render( Request( choice, Clusters( choice.Option.Style, Occurrences ), Items ) with
+        {
+            Language = language
+        },
+            ct );
 
     /// <summary>
     /// The first <see cref="PreviewCitations"/> citations and the bibliography of their records; when the book cites nothing, the

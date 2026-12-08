@@ -117,7 +117,10 @@ Design or Split once the project library holds a record; the Original, the PDF a
 `CitationInsertion.Describe` reads the insertion point off the UI thread: the caret must lie between tags in a phrasing parent of
 the body of a spine document, outside a link and outside the text of another citation. It places the book's citations around it in
 their reading order, so the dialog's live preview renders the new cluster with the positions, year suffixes and
-citation numbers it has at that place, in the language inherited at the caret (else the book's language).
+citation numbers it has at that place. It renders in the project style and locale (#392); without a saved locale, in the language
+inherited at the caret, else the book's language, the style's default locale or en-US (`CitationStyleChoice.LanguageAt`). The new
+cluster is rendered in the same `CitationScope` that Refresh reads once it is inserted, so the inserted text is what a refresh
+right after the add renders and the refresh finds nothing to change for it.
 
 The dialog composes the cluster from project records in order, each with a locator, prefix, suffix and suppress-author flag, and
 asks whether a selection is kept (the citation goes to the caret end and the selection stays on its text) or replaced. Replacement
@@ -128,7 +131,7 @@ revision are still the ones previewed and that no profile finding is introduced.
 checkpoint; a linked citation later in the same element has its anchor shifted in the same step. Citations already in the book are
 not re-rendered when a new one changes their numbering or position; that is Refresh (#394).
 
-`CitationStyles.For` resolves the project style setting (#392): the bundled BookProof author-date style
+`CitationStyles.Choice` resolves the project style setting (#392): the bundled BookProof author-date style
 (`References/Csl/Styles/bookproof-author-date.csl`) for a library without a style, the chosen bundled or imported style
 otherwise, and a refusal for a saved style this BookProof cannot resolve instead of rendering with the wrong one. Note styles render their citation at the caret like an in-text style; placing it
 in a generated footnote is not implemented.
@@ -245,7 +248,9 @@ links citations, from any Revision document or none, and refused while the Origi
 Print or Publishing never refreshes.
 
 `CitationRefresh.Prepare` reads the book off the UI thread and changes nothing. It renders every citation of the reading order,
-linked or generated, so numbering counts them all, then:
+linked or generated, so numbering counts them all. Each citation renders in the language Add citation gives it: the saved
+locale, or without one the language inherited at its element; the book renders once per such language, always with all its
+citations, and the bibliography renders in the saved locale or the style's default. Then it:
 
 - rewrites the content of a generated citation's element when its rendering changed, records the new text in its anchor and
   shifts the anchor of a citation whose element encloses it and whose text follows it;

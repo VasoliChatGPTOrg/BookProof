@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Core;
 internal sealed record AnchoredCitation( int Index, CitationOccurrence Occurrence, int ContentStart, int ContentEnd );
 
 /// <summary>The citations before and after an insertion point in reading order, and those whose anchor element encloses it.</summary>
-internal sealed record CitationPlacementOrder( ImmutableArray<CslCluster> Before, ImmutableArray<CslCluster> After, ImmutableArray<AnchoredCitation> Enclosing );
+internal sealed record CitationPlacementOrder( ImmutableArray<CitationOccurrence> Before, ImmutableArray<CitationOccurrence> After, ImmutableArray<AnchoredCitation> Enclosing );
 
 /// <summary>
 /// One citation in the book's reading order: its index in the library, the occurrence with its anchor resolved to the spine
@@ -105,17 +105,16 @@ public sealed class CitationReadingOrder
     internal CitationPlacementOrder Place( Book revision, string path, string source, SourceElement[] elements, int caret, CancellationToken ct )
     {
         var current = SpinePositions( revision )[ path ];
-        List<CslCluster> before = [];
-        List<CslCluster> after = [];
+        List<CitationOccurrence> before = [];
+        List<CitationOccurrence> after = [];
         List<AnchoredCitation> enclosing = [];
         foreach ( var citation in Citations )
         {
             ct.ThrowIfCancellationRequested();
             var anchor = citation.Occurrence.Anchor;
-            var cluster = CslCluster.FromOccurrence( citation.Occurrence );
             if ( citation.Document != current )
             {
-                ( citation.Document < current ? before : after ).Add( cluster );
+                ( citation.Document < current ? before : after ).Add( citation.Occurrence );
                 continue;
             }
             if ( elements.FirstOrDefault( candidate => candidate.Id == anchor.ElementId ) is not { } element )
@@ -131,7 +130,7 @@ public sealed class CitationReadingOrder
             {
                 precedes = element.OpenEnd <= caret;
             }
-            ( precedes ? before : after ).Add( cluster );
+            ( precedes ? before : after ).Add( citation.Occurrence );
         }
         return new( [ .. before ], [ .. after ], [ .. enclosing ] );
     }
