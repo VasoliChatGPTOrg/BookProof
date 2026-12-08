@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Core;
 public sealed partial class ReviewProject
 {
     public const int CurrentVersion = 2;
-    private static readonly JsonSerializerOptions ProjectReadOptions = new( ValidationProfile.JsonOptions )
+    private static readonly JsonSerializerOptions ProjectReadOptions = new( ProjectJson.Default.Options )
     {
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         AllowDuplicateProperties = false,
@@ -55,7 +55,7 @@ public sealed partial class ReviewProject
                 throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1, number ) );
             }
 
-            manifest = JsonSerializer.Deserialize<ProjectManifest>( json, ProjectReadOptions ) ?? throw new InvalidDataException( ErrorText.InvalidProjectManifest );
+            manifest = JsonSerializer.Deserialize( json, ProjectReadOptions.GetTypeInfo<ProjectManifest>() ) ?? throw new InvalidDataException( ErrorText.InvalidProjectManifest );
         }
         catch ( JsonException ex )
         {
@@ -87,7 +87,7 @@ public sealed partial class ReviewProject
         return manifest;
     }
 
-    private sealed record ProjectManifest( int Version,
+    internal sealed record ProjectManifest( int Version,
         string? BeforeName,
         string? AfterName,
         string? PdfName,
@@ -106,3 +106,22 @@ public sealed partial class ReviewProject
         public Dictionary<string, JsonElement>? AdditionalSettings { get; init; }
     }
 }
+
+/// <summary>
+/// Generated metadata for <see cref="ValidationProfile.JsonOptions"/>: the profile, the workspace settings and the project
+/// manifest that holds both. The name set converter reads and writes <see cref="string"/> arrays, and the saved entry lists
+/// of the workspace settings read and write their entry types, so the context declares those too.
+/// </summary>
+[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNameCaseInsensitive = true, Converters = [ typeof( ProfileNameSetConverter ) ] ) ]
+[ JsonSerializable( typeof( ValidationProfile ) ) ]
+[ JsonSerializable( typeof( WorkspaceState ) ) ]
+[ JsonSerializable( typeof( ReviewProject.ProjectManifest ) ) ]
+[ JsonSerializable( typeof( string[] ) ) ]
+[ JsonSerializable( typeof( ProofingIgnoreRule ) ) ]
+[ JsonSerializable( typeof( ProofingExclusion ) ) ]
+[ JsonSerializable( typeof( ProofingRuleSetting ) ) ]
+[ JsonSerializable( typeof( BookBookmark ) ) ]
+[ JsonSerializable( typeof( ReadingAnnotation ) ) ]
+[ JsonSerializable( typeof( InkStroke ) ) ]
+[ JsonSerializable( typeof( DocumentSplitView ) ) ]
+internal sealed partial class ProjectJson : JsonSerializerContext;

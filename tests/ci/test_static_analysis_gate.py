@@ -137,6 +137,22 @@ class AnalyzerPolicyTests(unittest.TestCase):
         self.assertRegex(props, r"<AnalysisModePerformance Condition=\"[^\"]*/tests/[^\"]*\">None</AnalysisModePerformance>")
         self.assertIn('#620', props)
 
+    # TD-75 (#621), acceptance "enable trim, single-file and AOT analyzers ... with narrowly justified exceptions only;
+    # no blanket suppressions": every first-party net11.0 project under src/ and tools/ runs the three analyzers, so a
+    # reflection-based JSON call or lookup fails the build. Directory.Build.targets owns the switch because the target
+    # framework is not yet known in Directory.Build.props; no IL rule is lowered in .editorconfig.
+    def test_first_party_net11_projects_run_the_trim_single_file_and_aot_analyzers(self):
+        targets = (ROOT / 'Directory.Build.targets').read_text(encoding='utf-8')
+        for name in ('EnableTrimAnalyzer', 'EnableSingleFileAnalyzer', 'EnableAotAnalyzer'):
+            self.assertIn(f'<{name}>true</{name}>', targets)
+        self.assertIn("'$(TargetFramework)' == 'net11.0'", targets)
+        self.assertIn("StartsWith('src/')", targets)
+        self.assertIn("StartsWith('tools/')", targets)
+        self.assertIn('#621', targets)
+        self.assertNotIn('NoWarn', targets)
+        editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
+        self.assertNotRegex(editorconfig, r'dotnet_diagnostic\.IL\d+\.severity')
+
     def test_core_reports_blocking_calls_in_asynchronous_code(self):
         editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
         core = editorconfig.split('[src/BookProof.Core/**.cs]')[1:]

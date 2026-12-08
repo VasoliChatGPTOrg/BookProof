@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Vipl.BookProof.App.Infrastructure;
 
@@ -14,13 +16,13 @@ internal static class PreferenceFile
         return new FileStream( path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None );
     }
 
-    internal static void WriteJson<T>( string path, T value )
+    internal static void WriteJson<T>( string path, T value, JsonTypeInfo<T> typeInfo )
     {
         Directory.CreateDirectory( Path.GetDirectoryName( path )! );
         var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";
         try
         {
-            File.WriteAllText( temporary, JsonSerializer.Serialize( value ) );
+            File.WriteAllText( temporary, JsonSerializer.Serialize( value, typeInfo ) );
             File.Move( temporary, path, true );
         }
         finally
@@ -40,3 +42,21 @@ internal static class PreferenceFile
         }
     }
 }
+
+/// <summary>
+/// Generated metadata for the preference files, with the default options they have always been written with. A store
+/// reads with these options under the <see cref="SavedEntries"/> policy.
+/// </summary>
+[ JsonSerializable( typeof( InterfaceLanguage ) ) ]
+[ JsonSerializable( typeof( AppearancePreference ) ) ]
+[ JsonSerializable( typeof( ZoteroLink ) ) ]
+[ JsonSerializable( typeof( ZoteroWebKeyStorage ) ) ]
+[ JsonSerializable( typeof( ReadingPreferences ) ) ]
+[ JsonSerializable( typeof( string[] ) ) ]
+[ JsonSerializable( typeof( LexicalDictionarySource[] ) ) ]
+[ JsonSerializable( typeof( RecentWorkspaceFile[] ) ) ]
+[ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
+[ JsonSerializable( typeof( CustomWorkspace[] ) ) ]
+[ JsonSerializable( typeof( ImmutableArray<ProofingTerm> ) ) ]
+[ JsonSerializable( typeof( CitationLibrary ) ) ]
+internal sealed partial class PreferenceJson : JsonSerializerContext;

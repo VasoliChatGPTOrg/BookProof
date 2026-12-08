@@ -33,14 +33,14 @@ public sealed partial class ReviewProject
             Profile,
             PageMapping,
             [ .. Reviewed.Order( StringComparer.Ordinal ) ],
-            JsonSerializer.SerializeToElement( workspace, ValidationProfile.JsonOptions ),
+            JsonSerializer.SerializeToElement( workspace, ProjectJson.Default.WorkspaceState ),
             [ .. PdfRegions ],
             [ .. PdfVerifications ] )
         {
             Citations = Citations,
             AdditionalSettings = _additionalSettings
         };
-        var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ValidationProfile.JsonOptions );
+        var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ProjectJson.Default.ProjectManifest );
         var references = References.IsEmpty ? null : ReferenceSystemFile.Write( References );
         var attachments = _additionalEntries.ToArray();
 

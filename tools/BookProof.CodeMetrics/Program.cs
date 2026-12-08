@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Xml;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -24,16 +25,7 @@ var before = Measure( options[ "--baseline" ] );
 
 var after = Measure( null );
 
-Console.WriteLine( JsonSerializer.Serialize( new
-{
-    Before = before,
-    After = after
-},
-    new JsonSerializerOptions
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
-        WriteIndented = true
-    } ) );
+Console.WriteLine( JsonSerializer.Serialize( new Measurement( before, after ), MeasurementJson.Default.Measurement ) );
 
 return 0;
 
@@ -237,3 +229,9 @@ sealed record FileMetrics( string Extension, int[] Lines );
 
 sealed record Summary( int SyntaxFiles, int SyntaxTokens, int CsharpTokens, int MarkupTokens, int ResourceTokens, int ConfigurationTokens, int CodeLines,
     int P95TokensPerLine, int MaxTokensPerLine, int LinesAboveLimit, int LineLimit );
+
+sealed record Measurement( Dictionary<string, Summary> Before, Dictionary<string, Summary> After );
+
+[ JsonSourceGenerationOptions( PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true ) ]
+[ JsonSerializable( typeof( Measurement ) ) ]
+sealed partial class MeasurementJson : JsonSerializerContext;

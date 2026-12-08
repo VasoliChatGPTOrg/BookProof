@@ -56,7 +56,7 @@ public sealed class ValidationReportSnapshot
         _version = version;
         _failure = failure;
         _validatedAt = validatedAt.ToUniversalTime();
-        _profile = JsonSerializer.SerializeToElement( profile, ValidationProfile.JsonOptions );
+        _profile = JsonSerializer.SerializeToElement( profile, ProjectJson.Default.ValidationProfile );
         ValidationReportFinding[] reported =
         [
             .. findings

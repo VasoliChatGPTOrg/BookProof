@@ -15,7 +15,7 @@ internal sealed class LexicalDictionaryLibrary( string path )
 {
     internal const string SettingsFileName = "lexical-dictionaries.json";
 
-    private readonly PreferenceStore<LexicalDictionarySource[]> _store = new( path, [], normalize: Distinct );
+    private readonly PreferenceStore<LexicalDictionarySource[]> _store = new( path, [], PreferenceJson.Default.LexicalDictionarySourceArray, normalize: Distinct );
     private readonly Dictionary<LexicalDictionarySource, ILexicalDictionary> _loaded = [];
 
     internal string SettingsPath => _store.FilePath;

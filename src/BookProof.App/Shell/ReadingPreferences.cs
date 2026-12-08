@@ -48,7 +48,7 @@ internal sealed record ReadingPreferences( ReadingScheme Scheme = ReadingScheme.
 
 internal sealed class ReadingPreferenceStore( string path )
 {
-    private readonly PreferenceStore<ReadingPreferences> _store = new( path, new(), preferences => preferences.Valid );
+    private readonly PreferenceStore<ReadingPreferences> _store = new( path, new(), PreferenceJson.Default.ReadingPreferences, preferences => preferences.Valid );
 
     internal ReadingPreferences Current => _store.Current;
 

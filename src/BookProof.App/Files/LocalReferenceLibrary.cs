@@ -17,7 +17,7 @@ internal sealed class LocalReferenceLibrary( string path )
         }
 
         ct.ThrowIfCancellationRequested();
-        PreferenceFile.WriteJson( path, updated );
+        PreferenceFile.WriteJson( path, updated, PreferenceJson.Default.CitationLibrary );
     },
         ct );
 
@@ -26,7 +26,7 @@ internal sealed class LocalReferenceLibrary( string path )
         try
         {
             using var source = File.OpenRead( path );
-            var library = JsonSerializer.Deserialize<CitationLibrary>( source );
+            var library = JsonSerializer.Deserialize( source, PreferenceJson.Default.CitationLibrary );
             if ( library is null || !library.Occurrences.IsDefaultOrEmpty || library.Style is not null )
             {
                 throw new InvalidDataException( UiText.LocalReferenceLibraryInvalid );

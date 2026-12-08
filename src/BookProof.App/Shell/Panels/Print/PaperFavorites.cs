@@ -8,7 +8,7 @@ internal sealed class PaperFavorites( string path )
 {
     internal const string SettingsFileName = "paper-favorites.json";
 
-    private readonly PreferenceStore<string[]> _store = new( path, [], normalize: Known );
+    private readonly PreferenceStore<string[]> _store = new( path, [], PreferenceJson.Default.StringArray, normalize: Known );
 
     internal bool Contains( string id ) => _store.Current.Contains( id, StringComparer.Ordinal );
 

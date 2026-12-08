@@ -36,7 +36,7 @@ internal sealed class StudioAppearance( string settingsPath )
         }
     }
 
-    private readonly PreferenceStore<AppearancePreference> _store = PreferenceStore.Choice( settingsPath, AppearancePreference.System );
+    private readonly PreferenceStore<AppearancePreference> _store = PreferenceStore.Choice( settingsPath, AppearancePreference.System, PreferenceJson.Default.AppearancePreference );
 
     internal string SettingsPath => _store.FilePath;
 

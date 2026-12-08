@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Vipl.BookProof.Core;
 
@@ -19,7 +21,7 @@ public sealed record RecoveredWorkspace( ReviewProject Project, IReadOnlyList<Re
 /// lock is free was left by a process that ended without closing its workspace, and its versions are offered at the
 /// next start. Closing the workspace normally removes its folder.
 /// </summary>
-public sealed class RecoverySession : IDisposable
+public sealed partial class RecoverySession : IDisposable
 {
     /// <summary>How many complete versions a workspace keeps; older ones are removed after each new version.</summary>
     public const int RetainedVersions = 5;
@@ -71,11 +73,11 @@ public sealed class RecoverySession : IDisposable
         System.IO.Directory.CreateDirectory( version.Directory );
         var project = session.Project.SaveAsync( Path.Combine( version.Directory, ProjectFile ), cancellationToken );
         await project.ConfigureAwait( false );
-        await WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, cancellationToken ).ConfigureAwait( false );
+        await WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false );
         await WriteJsonAsync( Path.Combine( version.Directory, VersionFile ), version with
         {
             Directory = ""
-        }, cancellationToken ).ConfigureAwait( false );
+        }, RecoveryJson.Default.RecoveryVersion, cancellationToken ).ConfigureAwait( false );
         RemoveOlderVersions( version.Directory );
         return version;
     }
@@ -108,7 +110,7 @@ public sealed class RecoverySession : IDisposable
         try
         {
             await using var drafts = File.OpenRead( Path.Combine( version.Directory, DraftsFile ) );
-            return await JsonSerializer.DeserializeAsync<RecoveredDraft[]>( drafts, cancellationToken: cancellationToken ).ConfigureAwait( false )
+            return await JsonSerializer.DeserializeAsync( drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false )
                    ?? throw new InvalidDataException( ErrorText.TheRecoveryVersionIsDamaged );
         }
         catch ( JsonException error )
@@ -194,7 +196,7 @@ public sealed class RecoverySession : IDisposable
             RecoveryVersion? version;
             try
             {
-                version = JsonSerializer.Deserialize<RecoveryVersion>( File.ReadAllText( path ) );
+                version = JsonSerializer.Deserialize( File.ReadAllText( path ), RecoveryJson.Default.RecoveryVersion );
             }
             catch ( JsonException )
             {
@@ -211,8 +213,13 @@ public sealed class RecoverySession : IDisposable
         }
     }
 
-    private static Task WriteJsonAsync<T>( string path, T value, CancellationToken cancellationToken ) =>
-        OutputFile.WriteAsync( path, output => JsonSerializer.SerializeAsync( output, value, cancellationToken: cancellationToken ), () =>
+    private static Task WriteJsonAsync<T>( string path, T value, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken ) =>
+        OutputFile.WriteAsync( path, output => JsonSerializer.SerializeAsync( output, value, typeInfo, cancellationToken ), () =>
         {
         }, cancellationToken );
+
+    /// <summary>The drafts and version files, written with default options.</summary>
+    [ JsonSerializable( typeof( RecoveredDraft[] ) ) ]
+    [ JsonSerializable( typeof( RecoveryVersion ) ) ]
+    private sealed partial class RecoveryJson : JsonSerializerContext;
 }

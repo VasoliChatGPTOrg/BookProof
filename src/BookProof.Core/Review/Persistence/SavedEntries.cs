@@ -14,14 +14,20 @@ public static class SavedEntries
 {
     private static readonly ConditionalWeakTable<JsonSerializerOptions, JsonSerializerOptions> AnnotatedCopies = new();
 
-    /// <summary>The default options with annotations respected, for saved data without options of its own.</summary>
-    public static JsonSerializerOptions Default => Annotated( JsonSerializerOptions.Default );
-
-    /// <summary>Annotated default options that read every array or list of <typeparamref name="T"/> entry by entry.</summary>
-    public static JsonSerializerOptions ForEntries<T>() where T : class => EntryOptions<T>.Value;
+    /// <summary>
+    /// A copy of <paramref name="options"/> with annotations respected that reads every array or list of
+    /// <typeparamref name="T"/> entry by entry. The options' type resolver must describe <typeparamref name="T"/>.
+    /// </summary>
+    public static JsonSerializerOptions ForEntries<T>( JsonSerializerOptions options ) where T : class => new( Annotated( options ) )
+    {
+        Converters =
+        {
+            new SavedEntryArray<T>(), new SavedEntryImmutableArray<T>(), new SavedEntryList<T>()
+        }
+    };
 
     /// <summary>A copy of the options that refuses a null or missing value its annotation does not allow.</summary>
-    private static JsonSerializerOptions Annotated( JsonSerializerOptions options ) => options is { RespectNullableAnnotations: true, RespectRequiredConstructorParameters: true }
+    public static JsonSerializerOptions Annotated( JsonSerializerOptions options ) => options is { RespectNullableAnnotations: true, RespectRequiredConstructorParameters: true }
         ? options
         : AnnotatedCopies.GetValue( options, static source => new( source )
         {
@@ -53,13 +59,26 @@ public static class SavedEntries
         return entries;
     }
 
+    /// <summary>Writes the entries as a JSON array, each with the metadata of <typeparamref name="T"/>.</summary>
+    internal static void Write<T>( Utf8JsonWriter writer, IEnumerable<T> entries, JsonSerializerOptions options ) where T : class
+    {
+        var entryInfo = options.GetTypeInfo<T>();
+        writer.WriteStartArray();
+        foreach ( var entry in entries )
+        {
+            JsonSerializer.Serialize( writer, entry, entryInfo );
+        }
+
+        writer.WriteEndArray();
+    }
+
     private static T? Entry<T>( JsonElement element, JsonSerializerOptions options ) where T : class
     {
         if ( element.ValueKind == JsonValueKind.Null )
             return null;
         try
         {
-            return element.Deserialize<T>( options );
+            return element.Deserialize( options.GetTypeInfo<T>() );
         }
         catch ( JsonException )
         {
@@ -68,23 +87,12 @@ public static class SavedEntries
     }
 }
 
-file static class EntryOptions<T> where T : class
-{
-    internal static readonly JsonSerializerOptions Value = new( SavedEntries.Default )
-    {
-        Converters =
-        {
-            new SavedEntryArray<T>(), new SavedEntryImmutableArray<T>(), new SavedEntryList<T>()
-        }
-    };
-}
-
 /// <summary>A saved array of independent entries; see <see cref="SavedEntries"/>.</summary>
 public sealed class SavedEntryArray<T> : JsonConverter<T[]> where T : class
 {
     public override T[] Read( ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options ) => [ .. SavedEntries.Read<T>( ref reader, options ) ];
 
-    public override void Write( Utf8JsonWriter writer, T[] value, JsonSerializerOptions options ) => JsonSerializer.Serialize<IEnumerable<T>>( writer, value, options );
+    public override void Write( Utf8JsonWriter writer, T[] value, JsonSerializerOptions options ) => SavedEntries.Write( writer, value, options );
 }
 
 /// <summary>A saved list of independent entries; see <see cref="SavedEntries"/>.</summary>
@@ -92,7 +100,7 @@ public sealed class SavedEntryList<T> : JsonConverter<List<T>> where T : class
 {
     public override List<T> Read( ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options ) => SavedEntries.Read<T>( ref reader, options );
 
-    public override void Write( Utf8JsonWriter writer, List<T> value, JsonSerializerOptions options ) => JsonSerializer.Serialize<IEnumerable<T>>( writer, value, options );
+    public override void Write( Utf8JsonWriter writer, List<T> value, JsonSerializerOptions options ) => SavedEntries.Write( writer, value, options );
 }
 
 /// <summary>A saved immutable array of independent entries; see <see cref="SavedEntries"/>.</summary>
@@ -100,5 +108,5 @@ public sealed class SavedEntryImmutableArray<T> : JsonConverter<ImmutableArray<T
 {
     public override ImmutableArray<T> Read( ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options ) => [ .. SavedEntries.Read<T>( ref reader, options ) ];
 
-    public override void Write( Utf8JsonWriter writer, ImmutableArray<T> value, JsonSerializerOptions options ) => JsonSerializer.Serialize<IEnumerable<T>>( writer, value.IsDefault ? [] : value, options );
+    public override void Write( Utf8JsonWriter writer, ImmutableArray<T> value, JsonSerializerOptions options ) => SavedEntries.Write( writer, value.IsDefault ? [] : value, options );
 }

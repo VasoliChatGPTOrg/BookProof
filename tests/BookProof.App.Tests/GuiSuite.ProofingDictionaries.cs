@@ -45,8 +45,8 @@ internal sealed partial class GuiSuite
         Find<ListBox>( stale, "DictionaryEntries" ).SelectedIndex = 0;
         Find<Button>( stale, "DictionaryRemove" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         var settings = Path.Combine( Path.GetDirectoryName( second.Appearance.SettingsPath )!, "proofing-dictionary.json" );
-        ProofingTerm[] external = [ new( "fr", "café" ), new( "fr", "livre" ) ];
-        PreferenceFile.WriteJson( settings, external );
+        ImmutableArray<ProofingTerm> external = [ new( "fr", "café" ), new( "fr", "livre" ) ];
+        PreferenceFile.WriteJson( settings, external, PreferenceJson.Default.ImmutableArrayProofingTerm );
         InvokeTextDialogButton( stale, UiText.Apply, editing );
         Check( second.GlobalStatus.Text?.Contains( UiText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
         Check( File.ReadAllText( settings ).Contains( "livre", StringComparison.Ordinal ) && second.State.ProjectDictionary.Count == 0 );

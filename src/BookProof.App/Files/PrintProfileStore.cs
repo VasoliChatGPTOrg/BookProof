@@ -20,7 +20,7 @@ internal sealed class PrintProfileStore( string settingsPath )
             try
             {
                 return File.Exists( settingsPath )
-                    ? [ .. ( JsonSerializer.Deserialize<string[]>( File.ReadAllText( settingsPath ) ) ?? [] ).Select( Readable ).OfType<PrintProfile>().Take( PrintProfileLibrary.MaximumCount ) ]
+                    ? [ .. ( JsonSerializer.Deserialize( File.ReadAllText( settingsPath ), PreferenceJson.Default.StringArray ) ?? [] ).Select( Readable ).OfType<PrintProfile>().Take( PrintProfileLibrary.MaximumCount ) ]
                     : [];
             }
             catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException or NotSupportedException )
@@ -37,7 +37,7 @@ internal sealed class PrintProfileStore( string settingsPath )
         {
             try
             {
-                PreferenceFile.WriteJson( settingsPath, profiles.Select( PrintProfileFile.Serialize ).ToArray() );
+                PreferenceFile.WriteJson( settingsPath, profiles.Select( PrintProfileFile.Serialize ).ToArray(), PreferenceJson.Default.StringArray );
                 return true;
             }
             catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )

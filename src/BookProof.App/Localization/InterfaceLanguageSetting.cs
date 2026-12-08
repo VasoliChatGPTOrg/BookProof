@@ -24,7 +24,7 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
 
     internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "interface-language.json" );
 
-    private readonly PreferenceStore<InterfaceLanguage> _store = PreferenceStore.Choice( settingsPath, InterfaceLanguage.System );
+    private readonly PreferenceStore<InterfaceLanguage> _store = PreferenceStore.Choice( settingsPath, InterfaceLanguage.System, PreferenceJson.Default.InterfaceLanguage );
 
     internal string SettingsPath => _store.FilePath;
 

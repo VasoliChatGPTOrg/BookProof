@@ -2,23 +2,19 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Vipl.BookProof.Core.Localization;
 using SkiaSharp;
 
 namespace Vipl.BookProof.App.Startup;
 
 /// <summary>Exercise the actual shipped binary without requiring a desktop or adjacent files.</summary>
-internal static class DistributionVerification
+internal static partial class DistributionVerification
 {
     internal const string Flag = "--verify-distribution";
     private const int ProbeDpi = 40;
     private const int LosslessPngQuality = 100;
     private const int MinimumLicenseCharacters = 20;
-
-    private static readonly JsonSerializerOptions ReportOptions = new()
-    {
-        WriteIndented = true
-    };
 
     internal static async Task RunAsync( string? reportPath )
     {
@@ -49,11 +45,7 @@ internal static class DistributionVerification
             throw new InvalidDataException( UiText.NativePDFImageFontVerificationFailed );
         }
 
-        var licenses = BundledAssets.LicenseNames.Select( name => new
-        {
-            Name = name,
-            Characters = BundledAssets.License( name ).Length
-        } ).ToArray();
+        var licenses = BundledAssets.LicenseNames.Select( name => new BundledLicense( name, BundledAssets.License( name ).Length ) ).ToArray();
         if ( licenses.Any( license => license.Characters < MinimumLicenseCharacters ) )
         {
             throw new InvalidDataException( UiText.ABundledLicenseIsMissing );
@@ -69,23 +61,20 @@ internal static class DistributionVerification
         var assembly = typeof( App ).Assembly;
         var process = Environment.ProcessPath!;
         var file = FileVersionInfo.GetVersionInfo( process );
-        var report = JsonSerializer.Serialize( new
-        {
-            Version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
+        var report = JsonSerializer.Serialize( new DistributionReport( assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
             file.FileVersion,
-            Executable = process,
+            process,
             CrashReporting.ApplicationDirectory,
-            ApplicationName = applicationName,
-            ConfiguredPdfDpi = runtime.Options.Pdf.PreviewDpi,
-            Changes = comparison.Changes.Count,
-            PdfPages = pages,
-            ImageWidth = image.Width,
-            ImageHeight = image.Height,
-            Font = typeface.FamilyName,
-            InterfaceLanguages = new[] { InterfaceLanguageSetting.EnglishTag, serbian.Name },
-            Licenses = licenses
-        },
-            ReportOptions );
+            applicationName,
+            runtime.Options.Pdf.PreviewDpi,
+            comparison.Changes.Count,
+            pages,
+            image.Width,
+            image.Height,
+            typeface.FamilyName,
+            [ InterfaceLanguageSetting.EnglishTag, serbian.Name ],
+            licenses ),
+            ReportJson.Default.DistributionReport );
         if ( reportPath is not null )
         {
             await File.WriteAllTextAsync( reportPath, report );
@@ -93,4 +82,25 @@ internal static class DistributionVerification
 
         Console.WriteLine( report );
     }
+
+    private sealed record BundledLicense( string Name, int Characters );
+
+    /// <summary>The verification report; its members keep the names and order the release checks read.</summary>
+    private sealed record DistributionReport( string? Version,
+        string? FileVersion,
+        string Executable,
+        string ApplicationDirectory,
+        string ApplicationName,
+        int ConfiguredPdfDpi,
+        int Changes,
+        int PdfPages,
+        int ImageWidth,
+        int ImageHeight,
+        string Font,
+        string[] InterfaceLanguages,
+        BundledLicense[] Licenses );
+
+    [ JsonSourceGenerationOptions( WriteIndented = true ) ]
+    [ JsonSerializable( typeof( DistributionReport ) ) ]
+    private sealed partial class ReportJson : JsonSerializerContext;
 }

@@ -15,12 +15,12 @@ internal sealed partial class GuiSuite
         {
             var path = Path.Combine( TempDirectory, "first-load.json" );
             int? loadingThread = null;
-            var store = new PreferenceStore<string[]>( path, [], normalize: value =>
+            var store = new PreferenceStore<string[]>( path, [], PreferenceJson.Default.StringArray, normalize: value =>
             {
                 loadingThread = Environment.CurrentManagedThreadId;
                 return value;
             } );
-            PreferenceFile.WriteJson( path, new[] { "written after construction" } );
+            PreferenceFile.WriteJson( path, new[] { "written after construction" }, PreferenceJson.Default.StringArray );
             Check( store.Current.SequenceEqual( [ "written after construction" ] ), "The store read its file while it was constructed." );
             Check( loadingThread is { } thread && thread != Environment.CurrentManagedThreadId, "The first load ran on the thread that asked for the value." );
         } );
@@ -30,8 +30,8 @@ internal sealed partial class GuiSuite
         {
             using var entered = new ManualResetEventSlim();
             using var release = new ManualResetEventSlim();
-            var held = new PreferenceStore<string[]>( Path.Combine( TempDirectory, "held.json" ), [] );
-            var other = new PreferenceStore<string[]>( Path.Combine( TempDirectory, "other.json" ), [] );
+            var held = new PreferenceStore<string[]>( Path.Combine( TempDirectory, "held.json" ), [], PreferenceJson.Default.StringArray );
+            var other = new PreferenceStore<string[]>( Path.Combine( TempDirectory, "other.json" ), [], PreferenceJson.Default.StringArray );
             var holding = held.UpdateAsync( value =>
             {
                 entered.Set();

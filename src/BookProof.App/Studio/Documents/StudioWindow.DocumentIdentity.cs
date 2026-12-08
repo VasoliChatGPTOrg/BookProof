@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
-using Avalonia.Data.Converters;
 using Avalonia.Data;
 
 namespace Vipl.BookProof.App;
@@ -261,12 +260,7 @@ public sealed partial class StudioWindow
     private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new( ( value, _ ) =>
     {
         var label = ChromeText( value ?? "" );
-        label.Bind( MaxWidthProperty,
-            new Binding( "Bounds.Width" )
-            {
-                Source = tree,
-                Converter = new FuncValueConverter<double, double>( width => Math.Max( 24, width - 32 - depth * 18 ) )
-            } );
+        label.Bind( MaxWidthProperty, tree.GetObservable( BoundsProperty, bounds => Math.Max( 24, bounds.Width - 32 - depth * 18 ) ) );
         return label;
     } );
 

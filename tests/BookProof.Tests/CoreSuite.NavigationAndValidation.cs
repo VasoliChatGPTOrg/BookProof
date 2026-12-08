@@ -649,7 +649,7 @@ internal sealed partial class CoreSuite
                 ];
                 // The store reads entry by entry: a null or unreadable entry is dropped and the others are kept.
                 var entries = System.Text.Json.JsonSerializer.Deserialize<NamedWorkspaceLayout[]>( """[ null, { "Name": null }, { "Name": "Kept", "Kind": 0, "Extra": 1 }, { "Name": "Other" } ]""",
-                    SavedEntries.ForEntries<NamedWorkspaceLayout>() );
+                    SavedEntries.ForEntries<NamedWorkspaceLayout>( System.Text.Json.JsonSerializerOptions.Default ) );
                 Check( entries is [ { Name: "Kept" }, { Name: "Other" } ], "The stored layouts did not keep exactly the readable entries" );
                 var read = NamedLayouts.Normalize( stored, reserved );
                 Check( read.Select( layout => layout.Name ).SequenceEqual( [ "Kept", "Odd sizes" ] ), "Damaged, reserved, duplicate or unknown entries were kept: " + string.Join( ", ", read.Select( layout => layout.Name ) ) );

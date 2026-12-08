@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Vipl.BookProof.App.Infrastructure;
 
@@ -6,8 +7,8 @@ namespace Vipl.BookProof.App.Infrastructure;
 internal static class PreferenceStore
 {
     /// <summary>A store for one enum choice, which holds only defined members.</summary>
-    internal static PreferenceStore<TChoice> Choice<TChoice>( string path, TChoice fallback ) where TChoice : struct, Enum =>
-        new( path, fallback, Enum.IsDefined );
+    internal static PreferenceStore<TChoice> Choice<TChoice>( string path, TChoice fallback, JsonTypeInfo<TChoice> typeInfo ) where TChoice : struct, Enum =>
+        new( path, fallback, typeInfo, Enum.IsDefined );
 
     /// <summary>
     /// The failures that make a preference file read as its fallback or leave a write undone: an unreadable or locked file,
@@ -30,6 +31,7 @@ internal sealed class PreferenceStore<T> where T : notnull
     private readonly T _fallback;
     private readonly Func<T, bool> _accepts;
     private readonly Func<T, T> _normalize;
+    private readonly JsonTypeInfo<T> _typeInfo;
     private readonly JsonSerializerOptions _readOptions;
     private readonly Lock _gate = new();
     private Task<T>? _firstLoad;
@@ -37,19 +39,21 @@ internal sealed class PreferenceStore<T> where T : notnull
 
     /// <param name="path">The preference file.</param>
     /// <param name="fallback">The value held while the file is missing, unreadable or refused.</param>
+    /// <param name="typeInfo">The generated metadata the file is written with (<see cref="PreferenceJson"/>).</param>
     /// <param name="accepts">Whether a stored value may be held; a refused value reads as the fallback.</param>
     /// <param name="normalize">Removes unusable parts of an accepted stored value.</param>
     /// <param name="readOptions">
-    /// How the file is read; by default a stored value that breaks the nullable annotations of its type is damaged and reads
-    /// as the fallback (<see cref="SavedEntries"/>).
+    /// How the file is read, resolving the same types as <paramref name="typeInfo"/>; by default a stored value that breaks
+    /// the nullable annotations of its type is damaged and reads as the fallback (<see cref="SavedEntries"/>).
     /// </param>
-    internal PreferenceStore( string path, T fallback, Func<T, bool>? accepts = null, Func<T, T>? normalize = null, JsonSerializerOptions? readOptions = null )
+    internal PreferenceStore( string path, T fallback, JsonTypeInfo<T> typeInfo, Func<T, bool>? accepts = null, Func<T, T>? normalize = null, JsonSerializerOptions? readOptions = null )
     {
         FilePath = path;
         _fallback = fallback;
         _accepts = accepts ?? ( _ => true );
         _normalize = normalize ?? ( value => value );
-        _readOptions = readOptions ?? SavedEntries.Default;
+        _typeInfo = typeInfo;
+        _readOptions = readOptions ?? SavedEntries.Annotated( typeInfo.Options );
     }
 
     internal string FilePath { get; }
@@ -128,7 +132,7 @@ internal sealed class PreferenceStore<T> where T : notnull
     {
         try
         {
-            return File.Exists( FilePath ) && JsonSerializer.Deserialize<T>( File.ReadAllText( FilePath ), _readOptions ) is { } stored && _accepts( stored )
+            return File.Exists( FilePath ) && JsonSerializer.Deserialize( File.ReadAllText( FilePath ), _readOptions.GetTypeInfo<T>() ) is { } stored && _accepts( stored )
                 ? _normalize( stored ) : _fallback;
         }
         catch ( Exception error ) when ( PreferenceStore.IsUnavailable( error ) )
@@ -139,7 +143,7 @@ internal sealed class PreferenceStore<T> where T : notnull
 
     private T WriteFile( T value )
     {
-        PreferenceFile.WriteJson( FilePath, value );
+        PreferenceFile.WriteJson( FilePath, value, _typeInfo );
         return Hold( value );
     }
 

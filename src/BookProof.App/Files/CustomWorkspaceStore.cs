@@ -9,6 +9,7 @@ namespace Vipl.BookProof.App.Files;
 internal sealed class CustomWorkspaceStore( string settingsPath )
 {
     private static readonly Lock Gate = new();
+    private static readonly JsonSerializerOptions ReadOptions = SavedEntries.ForEntries<CustomWorkspace>( PreferenceJson.Default.Options );
 
     internal ImmutableArray<CustomWorkspace> Read()
     {
@@ -16,7 +17,7 @@ internal sealed class CustomWorkspaceStore( string settingsPath )
         {
             try
             {
-                return File.Exists( settingsPath ) ? CustomWorkspaces.Normalize( JsonSerializer.Deserialize<CustomWorkspace[]>( File.ReadAllText( settingsPath ), SavedEntries.ForEntries<CustomWorkspace>() ) ) : [];
+                return File.Exists( settingsPath ) ? CustomWorkspaces.Normalize( JsonSerializer.Deserialize( File.ReadAllText( settingsPath ), ReadOptions.GetTypeInfo<CustomWorkspace[]>() ) ) : [];
             }
             catch ( Exception ex ) when ( ex is IOException or JsonException or UnauthorizedAccessException or NotSupportedException )
             {
@@ -32,7 +33,7 @@ internal sealed class CustomWorkspaceStore( string settingsPath )
         {
             try
             {
-                PreferenceFile.WriteJson( settingsPath, workspaces.ToArray() );
+                PreferenceFile.WriteJson( settingsPath, workspaces.ToArray(), PreferenceJson.Default.CustomWorkspaceArray );
                 return true;
             }
             catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )

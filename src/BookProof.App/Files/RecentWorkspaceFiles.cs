@@ -11,7 +11,8 @@ internal sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path );
 internal sealed class RecentWorkspaceFiles( string settingsPath )
 {
     private const int MaximumPerList = 8;
-    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], normalize: Reopenable, readOptions: SavedEntries.ForEntries<RecentWorkspaceFile>() );
+    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], PreferenceJson.Default.RecentWorkspaceFileArray, normalize: Reopenable,
+        readOptions: SavedEntries.ForEntries<RecentWorkspaceFile>( PreferenceJson.Default.Options ) );
 
     internal RecentWorkspaceFile[] Read() => _store.Read();
 

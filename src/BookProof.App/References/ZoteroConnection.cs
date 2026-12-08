@@ -14,7 +14,7 @@ internal enum ZoteroLink
 internal sealed class ZoteroConnection( string settingsPath, Func<HttpMessageInvoker> openTransport ) : IDisposable
 {
     internal const string SettingsFileName = "zotero.json";
-    private readonly PreferenceStore<ZoteroLink> _store = PreferenceStore.Choice( settingsPath, ZoteroLink.Disconnected );
+    private readonly PreferenceStore<ZoteroLink> _store = PreferenceStore.Choice( settingsPath, ZoteroLink.Disconnected, PreferenceJson.Default.ZoteroLink );
     private HttpMessageInvoker? _transport;
     private ZoteroLocalProvider? _provider;
 

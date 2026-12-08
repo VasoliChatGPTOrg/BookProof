@@ -220,26 +220,25 @@ public sealed record ValidationProfile
     /// <summary>An ordinal name set that keeps its listed order for stable JSON and cannot be changed through the profile.</summary>
     public static IReadOnlySet<string> Set( IEnumerable<string> names ) => new ReadOnlySet<string>( new HashSet<string>( names, StringComparer.Ordinal ) );
 
-    public string ToJson() => JsonSerializer.Serialize( this, JsonOptions );
+    public string ToJson() => JsonSerializer.Serialize( this, ProjectJson.Default.ValidationProfile );
 
-    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize<ValidationProfile>( json, JsonOptions ) ?? throw new InvalidDataException( ErrorText.InvalidProfile );
+    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize( json, ProjectJson.Default.ValidationProfile ) ?? throw new InvalidDataException( ErrorText.InvalidProfile );
 
-    public static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNameCaseInsensitive = true,
-        Converters = { new ProfileNameSetConverter() }
-    };
+    /// <summary>
+    /// The options of the profile, the workspace settings and the project manifest: indented, case-insensitive names and
+    /// ordered name sets. Generated metadata resolves the types that <see cref="ProjectJson"/> declares.
+    /// </summary>
+    public static readonly JsonSerializerOptions JsonOptions = ProjectJson.Default.Options;
 }
 
 /// <summary>Reads profile name sets as read-only ordinal sets and writes them in their listed order.</summary>
 internal sealed class ProfileNameSetConverter : JsonConverter<IReadOnlySet<string>>
 {
     public override IReadOnlySet<string>? Read( ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options )
-        => JsonSerializer.Deserialize<string[]>( ref reader, options ) is { } names ? ValidationProfile.Set( names ) : null;
+        => JsonSerializer.Deserialize( ref reader, options.GetTypeInfo<string[]>() ) is { } names ? ValidationProfile.Set( names ) : null;
 
     public override void Write( Utf8JsonWriter writer, IReadOnlySet<string> value, JsonSerializerOptions options )
-        => JsonSerializer.Serialize( writer, value.ToArray(), options );
+        => JsonSerializer.Serialize( writer, value.ToArray(), options.GetTypeInfo<string[]>() );
 }
 
 public enum FindingLevel

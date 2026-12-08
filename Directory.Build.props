@@ -33,8 +33,8 @@
     <!-- Analyzer policy (TD-39, #539). The SDK's Recommended rule set runs in every first-party project and, with
          warnings as errors, must stay clean; external/PeachPDF keeps its own Directory.Build.props. Exceptions are
          listed with their reasons in .editorconfig. Tests run once, so their Performance rules would only move
-         expected values away from the assertion that reads them (TD-47). The trim, single-file and AOT analyzers stay
-         off until the reflection-based JSON and type lookups they name are replaced (TD-75, #620). -->
+         expected values away from the assertion that reads them (TD-47). Directory.Build.targets enables the trim,
+         single-file and AOT analyzers for net11.0 projects under src/ and tools/ (TD-75, #621; first recorded as #620). -->
     <AnalysisMode>Recommended</AnalysisMode>
     <AnalysisModePerformance Condition="$([System.String]::Copy('$(MSBuildProjectDirectory)').Replace('\', '/').Contains('/tests/'))">None</AnalysisModePerformance>
     <!-- The display version of every mobile head: the four-part build version, or the base release in a local build. -->

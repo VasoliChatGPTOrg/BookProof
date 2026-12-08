@@ -6,8 +6,12 @@ namespace Vipl.BookProof.App.Configuration;
 /// </summary>
 internal sealed class PersonalProofingDictionary( string path )
 {
-    private readonly PreferenceStore<ImmutableArray<ProofingTerm>> _store = new( path, [], terms => !terms.IsDefault, terms => [ .. ProofingTerm.Restore( terms ) ],
-        SavedEntries.ForEntries<ProofingTerm>() );
+    private readonly PreferenceStore<ImmutableArray<ProofingTerm>> _store = new( path,
+        [],
+        PreferenceJson.Default.ImmutableArrayProofingTerm,
+        terms => !terms.IsDefault,
+        terms => [ .. ProofingTerm.Restore( terms ) ],
+        SavedEntries.ForEntries<ProofingTerm>( PreferenceJson.Default.Options ) );
 
     internal string SettingsPath => _store.FilePath;
 

@@ -2,6 +2,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Platform;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -77,6 +78,9 @@ public sealed partial class StudioWindow : Window
 
     private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
 
+    [ JsonSerializable( typeof( PreviewBook ) ) ]
+    private sealed partial class PreviewJson : JsonSerializerContext;
+
     private static readonly Lazy<PreviewBook> PreviewAsset = new( ReadPreviewBook );
 
     private static PreviewBook Preview => PreviewAsset.Value;
@@ -84,7 +88,7 @@ public sealed partial class StudioWindow : Window
     private static PreviewBook ReadPreviewBook()
     {
         using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Preview/book.json" ) );
-        return JsonSerializer.Deserialize<PreviewBook>( stream ) ?? throw new InvalidDataException( UiText.PreviewBookDataIsMissing );
+        return JsonSerializer.Deserialize( stream, PreviewJson.Default.PreviewBook ) ?? throw new InvalidDataException( UiText.PreviewBookDataIsMissing );
     }
 
     public StudioWindow( string screen = "compare", bool mockup = true, ReviewAnalysis? analysis = null )

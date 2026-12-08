@@ -14,7 +14,7 @@ public sealed partial class ReviewProject
                 {
                     // A workspace that gives null for a member its annotation excludes is invalid as a whole; a single
                     // unreadable bookmark, annotation or proofing entry is dropped by its entry list.
-                    saved = settings.Deserialize<WorkspaceState>( ProjectReadOptions );
+                    saved = settings.Deserialize( ProjectReadOptions.GetTypeInfo<WorkspaceState>() );
                     if ( saved?.Version != WorkspaceState.CurrentVersion )
                     {
                         project.LoadWarnings.Add( ErrorText.UnsupportedWorkspaceSettings );

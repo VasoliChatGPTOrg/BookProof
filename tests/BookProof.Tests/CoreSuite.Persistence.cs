@@ -140,6 +140,111 @@ internal sealed partial class CoreSuite
                     File.Delete( path );
                 }
             } );
+        // TD-75 (#621): the project manifest, its workspace settings, the validation profile and the recovery files are
+        // serialized with generated metadata so trimmed and AOT builds keep them; the issue requires existing formats to stay
+        // byte for byte and readable. Reflection with the previous options is the reference for each public type, the saved
+        // manifest embeds exactly that profile and workspace, every saved entry type has generated metadata, and the saved
+        // entry lists read back.
+        await Test( "Generated project workspace profile and recovery JSON matches the reflection serializer",
+            async () =>
+            {
+                var reflection = new System.Text.Json.JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    PropertyNameCaseInsensitive = true
+                };
+                var profile = new ValidationProfile
+                {
+                    AllowedClasses = ValidationProfile.Set( [ "zeta", "alpha", "čitanje \"quoted\"" ] ),
+                    AllowInlineStyles = true
+                };
+                var state = new WorkspaceState
+                {
+                    ActiveSide = BookSide.Revision,
+                    ActivePath = "book.xhtml",
+                    Bookmarks =
+                    {
+                        new( "b1", BookSide.Revision, "book.xhtml", 3, 4, "Mark", "text" )
+                    },
+                    ProofingIgnoreRules = { new( OcrArtifact.LineWrap, "teh", "en", ProofingScopeKind.Book ) },
+                    ProofingExclusions =
+                    {
+                        new( "book.xhtml", 1, 2, new( 'f', 64 ) )
+                    },
+                    DisabledProofingRules = { new( ProofingRuleKind.OcrLookalike, null ) },
+                    Annotations = [ new( "a1", AnnotationKind.Note, "yellow", BookSide.Revision, "book.xhtml", 3, 4, "text", "čitanje" ) ],
+                    Ink = [ new( "i1", InkTool.Pen, "#000000", 2, BookSide.Revision, "book.xhtml", 3, 4, "text", [ new( 0.25, 0.5 ), new( 0.75, 0.5, 0.4 ) ] ) ]
+                };
+                state.Split( BookSide.Revision, "book.xhtml", DocumentSplitOrientation.Down );
+                // Each saved entry list reads and writes its entries with metadata the generated context must declare.
+                var entryTypes = typeof( WorkspaceState ).GetProperties()
+                    .Select( property => property.GetCustomAttributes( typeof( System.Text.Json.Serialization.JsonConverterAttribute ), false ) )
+                    .SelectMany( attributes => attributes.Cast<System.Text.Json.Serialization.JsonConverterAttribute>() )
+                    .Select( attribute => attribute.ConverterType )
+                    .Where( converter => converter is { IsGenericType: true } && converter.Name.StartsWith( "SavedEntry", StringComparison.Ordinal ) )
+                    .Select( converter => converter!.GetGenericArguments()[ 0 ] )
+                    .ToArray();
+                Check( entryTypes.Length >= 7 && entryTypes.All( type => ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ),
+                    "The project context lacks the metadata of a saved entry type: " + string.Join( ", ", entryTypes.Where( type => !ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ) ) );
+                Check( profile.ToJson() == System.Text.Json.JsonSerializer.Serialize( profile, reflection ), "The generated profile JSON differs from the reflection output" );
+                Check( System.Text.Json.JsonSerializer.Serialize( state, ValidationProfile.JsonOptions ) == System.Text.Json.JsonSerializer.Serialize( state, reflection ),
+                    "The generated workspace JSON differs from the reflection output" );
+                Check( ValidationProfile.FromJson( profile.ToJson() ).AllowedClasses.SequenceEqual( profile.AllowedClasses ), "The profile name set lost its listed order" );
+
+                var project = new ReviewProject
+                {
+                    Before = await Sample( "original.html" ),
+                    After = await Sample( "revision.epub" ),
+                    Profile = profile
+                };
+                var session = new EditingSession( project, state );
+                var root = Directory.CreateTempSubdirectory( "bookproof-generated-json" ).FullName;
+                try
+                {
+                    var path = Path.Combine( root, "project.bookproof" );
+                    await project.SaveAsync( path );
+                    var saved = await ProjectJsonBytes( path );
+                    var manifest = System.Text.Json.Nodes.JsonNode.Parse( saved )!;
+                    Check( System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Workspace" ],
+                        System.Text.Json.JsonSerializer.SerializeToNode( WorkspaceState.Restore( project.Workspace, project.Before, project.After, false ), reflection ) )
+                           && System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Profile" ], System.Text.Json.JsonSerializer.SerializeToNode( profile, reflection ) ),
+                        "The saved manifest does not embed the reflection workspace and profile" );
+
+                    var loaded = await ReviewProject.LoadAsync( path );
+                    Check( loaded.LoadWarnings.Count == 0 && loaded.Profile.AllowedClasses.SequenceEqual( profile.AllowedClasses ) && loaded.Profile.AllowInlineStyles,
+                        "The saved profile did not read back: " + string.Join( "; ", loaded.LoadWarnings ) );
+                    Check( loaded.Workspace is { Bookmarks: [ { Id: "b1" } ], ProofingIgnoreRules: [ { Text: "teh" } ], ProofingExclusions: [ { Start: 1, Length: 2 } ], DisabledProofingRules: [ { Rule: ProofingRuleKind.OcrLookalike } ] }
+                           && loaded.Workspace.SplitOf( BookSide.Revision, "book.xhtml" ) is { Orientation: DocumentSplitOrientation.Down } && loaded.Workspace.Annotations is [ { Note: "čitanje" } ] && loaded.Workspace.Ink is [ { Points: [ _, { Pressure: 0.4 } ] } ],
+                        "The saved entry lists did not read back" );
+
+                    using var recording = RecoverySession.Start( Path.Combine( root, "recovery" ) );
+                    var book = session.Open( BookSide.Revision, "book.xhtml" );
+                    session.UpdateDraft( book, book.Draft.Replace( "</body>", "<p>Čitanje</p></body>", StringComparison.Ordinal ) );
+                    var version = await recording.SaveAsync( session, path );
+                    var drafts = await RecoverySession.LoadDraftsAsync( version );
+                    Check( ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "drafts.json" ) ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( drafts.ToArray() ) )
+                           && ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "version.json" ) ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( version with
+                           {
+                               Directory = ""
+                           } ) ),
+                        "The generated recovery files differ from the reflection output" );
+                }
+                finally
+                {
+                    Directory.Delete( root, true );
+                }
+
+                return;
+
+                static async Task<byte[]> ProjectJsonBytes( string archive )
+                {
+                    await using var zip = await ZipFile.OpenReadAsync( archive );
+                    await using var entry = await zip.GetEntry( "project.json" )!.OpenAsync();
+                    using var bytes = new MemoryStream();
+                    await entry.CopyToAsync( bytes );
+                    return bytes.ToArray();
+                }
+            } );
         // Issue #96 (MODE-10): modes persist with versioning and a safe fallback for older projects; legacy, future and
         // malformed workspace settings keep the books and restore safe views. Issue #512 (TD-65): the manifest is rewritten
         // through the asynchronous RewriteProjectJson fixture.

@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.App;
 
@@ -59,16 +60,8 @@ public sealed partial class StudioWindow
         var mapping = marker is null ? null : Session.Project.PageMapping.Describe( marker, _liveBaselinePages );
         if ( mapping?.PdfPage is { } resolved && resolved != page )
             return null;
-        var signature = JsonSerializer.Serialize( new
-        {
-            marker?.Key,
-            marker?.Label,
-            marker?.Order,
-            mapping?.Basis,
-            mapping?.Anchor,
-            Session.Project.PageMapping.Offset
-        },
-            ValidationProfile.JsonOptions );
+        var signature = JsonSerializer.Serialize( new VerificationSignature( marker?.Key, marker?.Label, marker?.Order, mapping?.Basis, mapping?.Anchor, Session.Project.PageMapping.Offset ),
+            SignatureJson.Default.VerificationSignature );
         var region = Session.Project.PdfRegions.LastOrDefault( r => r.IsValid( _scan.PageCount ) && r.SourceHash == _scan.Identity && r.Page == page );
         return new( change.Fingerprint,
             _scan.Identity,
@@ -226,4 +219,14 @@ public sealed partial class StudioWindow
         }
         UpdatePdfReferenceRegion();
     }
+
+    /// <summary>
+    /// The page mapping a PDF verification was made under, written as indented JSON with these members in this order; a
+    /// saved verification is current only while the signature is the same text.
+    /// </summary>
+    private sealed record VerificationSignature( string? Key, string? Label, int? Order, PageMappingBasis? Basis, PageCalibration? Anchor, int Offset );
+
+    [ JsonSourceGenerationOptions( WriteIndented = true ) ]
+    [ JsonSerializable( typeof( VerificationSignature ) ) ]
+    private sealed partial class SignatureJson : JsonSerializerContext;
 }

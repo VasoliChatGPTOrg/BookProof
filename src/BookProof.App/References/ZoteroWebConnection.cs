@@ -35,7 +35,7 @@ internal sealed class ZoteroWebConnection( ICredentialStore credentials, string 
     /// <summary>The identity of the key in the credential store; no other provider or account shares it.</summary>
     internal static readonly CredentialIdentity KeyIdentity = new( "zotero-web-api", "api-key" );
 
-    private readonly PreferenceStore<ZoteroWebKeyStorage> _storage = PreferenceStore.Choice( settingsPath, ZoteroWebKeyStorage.Session );
+    private readonly PreferenceStore<ZoteroWebKeyStorage> _storage = PreferenceStore.Choice( settingsPath, ZoteroWebKeyStorage.Session, PreferenceJson.Default.ZoteroWebKeyStorage );
     private HttpMessageInvoker? _transport;
     private ZoteroWebProvider? _provider;
 
