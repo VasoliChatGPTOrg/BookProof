@@ -42,6 +42,8 @@
 - Place braces on new lines. Control-flow bodies require braces except a single
   simple return, break or continue; keep else-if chains flat. Automatic properties
   stay on one line. Simple expression bodies and using declarations remain appropriate.
+- Use target-typed `new()` wherever the declaration, signature or return type states the created type.
+  Local functions follow the method's last statement, after an explicit `return` or `continue`.
 - Short array/collection initializers may share one line. Prefer collection
   expressions such as `List<int> positions = [ 0 ];` when the target type is clear.
 - Common UI framework imports live in BookProof.App/GlobalUsings.cs. Keep native
