@@ -63,9 +63,26 @@ at HINT level; what is not wanted is configured off with a reason, not left to h
   locale files with reasons, which should cover most markup findings. The
   SARIF artifact cannot be downloaded here; the Qodana Cloud report link is in
   the job log.
-- **Next.** Start a CI run on main; if InspectCode reports findings, fix them from
-  the log and lower the baseline to the measured count. Then continue the open
-  TD issues in #611. All work is on main; the area branches were local only.
+- **8 December (build 808, `9e9a1aad`).** InspectCode was cancelled at the
+  90 minute limit still in solution-wide analysis (runs 807 and 793 completed in
+  61 and 75 minutes). A `--project` run still analyzes the whole solution, and
+  turning off Roslyn analyzers changed nothing locally, so the job now restores
+  and always saves ReSharper's `--caches-home` with `actions/cache`, gives the
+  step 150 and the job 180 minutes, and `check_sarif.py` annotates each finding
+  with file and line (run 807 printed only "12 findings"). Whether the cache
+  shortens the analysis is unmeasured: compare the next two runs' step times.
+  Qodana counted 27 (12 new, 15 unchanged) against the tolerance of 10; the 12
+  new ones, named by the check-run annotations, were fixed in `80578c5c`.
+  Qodana annotates only new problems, so `qodana_ratchet.py` now prints every
+  counted problem; read the 15 unchanged ones (XML highlighting 4, protected
+  member in a sealed class 1, CommandInjection 6, XPathInjection 4) from the
+  next run's "Qodana problem:" lines. The taint rule IDs could not be looked
+  up (jetbrains.com does not resolve here); exclude the by-design XPath and
+  crash-probe findings in `qodana.yaml` only with their exact IDs and reasons.
+  Qodana's sanity check still reports 36 compiler errors in the print sources
+  (PeachPDF references), not counted in the gate.
+- **Next.** Start a CI run on main; fix anything InspectCode or Qodana names,
+  then continue the open TD issues in #611. All work is on main.
 
 ### 6 December final runner reconciliation
 

@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_sarif import findings, ratchet
+from check_sarif import annotations, findings, ratchet
 
 
 def sarif(results):
@@ -27,6 +27,15 @@ class SarifGateTests(unittest.TestCase):
         report = sarif([{'level': 'warning'}, {'level': 'error'}])
         report['runs'].extend(sarif([{'ruleId': 'security'}])['runs'])
         self.assertEqual(3, findings(report))
+
+    # #543: run 807's InspectCode gate printed only "12 findings" and the SARIF artifact could not be read, so a
+    # failed gate names every finding (bounded) as an annotation with its rule, file and line.
+    def test_each_finding_is_annotated_with_its_location(self):
+        report = sarif([{'ruleId': 'UnusedMember.Local', 'message': {'text': 'Unused\n  method'},
+                         'locations': [{'physicalLocation': {'artifactLocation': {'uri': 'src/A.cs'}, 'region': {'startLine': 4}}}]},
+                        {'ruleId': 'Other'}])
+        self.assertEqual(['::error file=src/A.cs,line=4::UnusedMember.Local: Unused method', '::error::Other:'], annotations(report))
+        self.assertEqual(1, len(annotations(report, limit=1)))
 
     def test_missing_or_failed_analysis_is_not_clean(self):
         for report in ({}, {'version': '2.1.0', 'runs': []}, {'version': '2.1.0', 'runs': [{}]}):
@@ -60,6 +69,20 @@ class InspectionRatchetTests(unittest.TestCase):
 
 
 class WorkflowGateTests(unittest.TestCase):
+    # #543, owner request of 2026-12-08 ("inspekt traje predugo"): run 808 hit the 90 minute job limit while still in
+    # solution-wide analysis, which cannot be split by project. The inspection keeps solution-wide analysis, reuses
+    # ReSharper's caches from the previous run, saves them even after a failure, and has well over the longest
+    # completed run (75 minutes) instead of a limit at the threshold.
+    def test_inspection_keeps_solution_wide_analysis_with_caches_and_room_to_finish(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        job = workflow[workflow.index('  inspectcode:'):workflow.index('  codeql:')]
+        self.assertIn('--swea', job)
+        self.assertIn('--caches-home="$RUNNER_TEMP/inspectcode-caches"', job)
+        self.assertIn('uses: actions/cache/restore@', job)
+        self.assertIn("if: ${{ always() && steps.inspect.outcome != 'skipped' }}", job)
+        self.assertIn('timeout-minutes: 150', job)
+        self.assertIn('timeout-minutes: 180', job)
+
     def test_required_checks_and_publication_dependencies(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         self.assertIn('needs: [prepare, test, test-macos, browser, qodana, inspectcode, codeql]', workflow)

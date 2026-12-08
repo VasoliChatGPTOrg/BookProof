@@ -12,6 +12,9 @@ from pathlib import Path
 
 RATCHETED_LEVEL = 'note'
 BASELINE_KEY = 'permitted_suggestions_and_hints'
+# A failed gate names each finding as an annotation with its file and line, so the job log suffices without the
+# SARIF artifact (run 807 printed only "12 findings"); this many are listed per report.
+LISTED_FINDINGS = 200
 
 
 def findings(report):
@@ -39,6 +42,19 @@ def findings(report):
 def results(report):
     findings(report)
     return [result for run in report['runs'] for result in run['results']]
+
+
+def annotations(report, limit=LISTED_FINDINGS):
+    """GitHub error annotations for the first findings of a report: rule, file, line and message."""
+    lines = []
+    for result in results(report)[:limit]:
+        location = ((result.get('locations') or [{}])[0]).get('physicalLocation') or {}
+        path = (location.get('artifactLocation') or {}).get('uri')
+        line = (location.get('region') or {}).get('startLine')
+        message = ' '.join(((result.get('message') or {}).get('text') or '').split())
+        place = ''.join([f' file={path}' if path else '', f',line={line}' if path and line else ''])
+        lines.append(f"::error{place}::{result.get('ruleId') or 'finding'}: {message}".rstrip())
+    return lines
 
 
 def ratchet(found, permitted):
@@ -75,8 +91,11 @@ def main():
 
     total = 0
     for path in args.reports:
-        count = findings(json.loads(path.read_text(encoding='utf-8-sig')))
+        report = json.loads(path.read_text(encoding='utf-8-sig'))
+        count = findings(report)
         print(f'{path}: {count} findings')
+        for line in annotations(report):
+            print(line)
         total += count
     if total:
         print(f'::error::{total} static analysis findings; required count is zero.')

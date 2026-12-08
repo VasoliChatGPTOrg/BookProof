@@ -237,7 +237,11 @@ jobs:
   inspectcode:
     name: JetBrains InspectCode (zero warnings)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Solution-wide analysis (needed for the unused and accessibility inspections) cannot be split by project: a
+    # --project run still analyzes the whole solution. Completed runs took 61 (807) and 75 (793) minutes and run 808
+    # reached the former 90 minute limit while still analyzing, so the inspection step has twice the usual time and
+    # the job leaves room after it to save the cache and report.
+    timeout-minutes: 180
     permissions:
       contents: read
       security-events: write
@@ -262,10 +266,26 @@ jobs:
       # Debug configuration the tool reads, and the inspection reuses that output.
       - name: Build the solution for the inspection
         run: dotnet build BookProof.slnx -c Debug
+      # ReSharper's caches (symbols, references and analysis data) carry over from the latest run, as Qodana's do.
+      # They are saved even when the inspection fails or times out, so a slow run still speeds up the next one.
+      - name: Restore the inspection caches
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/inspectcode-caches
+          key: inspectcode-2026.3.0.2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: inspectcode-2026.3.0.2-
       - name: Inspect entire solution at hint severity or higher
+        id: inspect
+        timeout-minutes: 150
         run: |
-          mkdir -p artifacts/inspectcode
-          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
+          mkdir -p artifacts/inspectcode "$RUNNER_TEMP/inspectcode-caches"
+          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --caches-home="$RUNNER_TEMP/inspectcode-caches" --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
+      - name: Save the inspection caches
+        if: ${{ always() && steps.inspect.outcome != 'skipped' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/inspectcode-caches
+          key: inspectcode-2026.3.0.2-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Retain InspectCode report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
