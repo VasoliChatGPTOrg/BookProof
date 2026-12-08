@@ -59,4 +59,51 @@ internal sealed partial class GuiSuite
 
         Grid? Split() => studio.EditorHost.GetVisualDescendants().OfType<Grid>().FirstOrDefault( grid => grid.Classes.Contains( "studio-document-split" ) );
     } );
+
+    // Issue #579 (float a document in its own window: float and redock, closing the window redocks instead of closing the
+    // document, position and size saved and restored within the monitors' work areas) on the view ownership of #583: the window
+    // edits the document's one draft, the pane says where the document is, and the book never changes.
+    private void FloatingDocumentWindow() => Test( "A document floats into its own window that edits the same draft, keeps its bounds across reopening and redocks when the window closes",
+        () =>
+    {
+        var studio = OpenRevisionSource( AnnotatedSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "view-code", "float-document" );
+        Check( studio.FloatingDocumentWindow is { IsVisible: true } && studio.FloatingDocumentView is not null && studio.State.FloatingDocument is { Path: "book.xhtml" }
+            && !studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
+            "Float did not move the document into its own window" );
+
+        // The window's view is the document's draft.
+        var view = studio.FloatingDocumentView!;
+        view.Document.Insert( view.Text.IndexOf( "sublime", StringComparison.Ordinal ), "true " );
+        Dispatcher.UIThread.RunJobs();
+        Check( buffer.Draft == view.Text && buffer.Draft.Contains( "true sublime", StringComparison.Ordinal ), "An edit in the floating window did not reach the draft" );
+        Execute( studio, "undo" );
+        Check( view.Text == buffer.Draft && !buffer.Draft.Contains( "true ", StringComparison.Ordinal ), "Undo did not restore the floating view" );
+
+        // The window's bounds are saved with the workspace and the window opens there again.
+        var window = studio.FloatingDocumentWindow!;
+        window.Width = 520;
+        window.Height = 360;
+        window.Position = new( 40, 60 );
+        Dispatcher.UIThread.RunJobs();
+        ReopenProject( studio, "floating-document.bookproof" );
+        Check( studio.FloatingDocumentWindow is { IsVisible: true } floating && studio.State.FloatingDocument is { Path: "book.xhtml", Bounds.HasPosition: true }
+            && Math.Abs( floating.Width - studio.State.FloatingDocument.Bounds.Width ) < 1,
+            "The floating document did not reopen in its window with its bounds" );
+
+        // Closing the window redocks the document instead of closing it.
+        studio.FloatingDocumentWindow!.Close();
+        Settle( studio );
+        Check( studio.FloatingDocumentWindow is null && studio.State.FloatingDocument is null && studio.State.ActivePath == "book.xhtml"
+            && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
+            "Closing the floating window did not redock the document" );
+
+        // Float and Redock by command; the book bytes stay unchanged.
+        Execute( studio, "float-document", "redock-document" );
+        Check( studio.FloatingDocumentWindow is null && studio.State.FloatingDocument is null && Preserved( studio.Session.Project.After!, revision ),
+            "Redock did not return the document, or the book changed" );
+        studio.CloseTestSession();
+    } );
 }

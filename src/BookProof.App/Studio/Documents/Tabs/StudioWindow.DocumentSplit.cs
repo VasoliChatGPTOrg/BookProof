@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
         if ( State.Mode != WorkMode.Edit || buffers is not [ var buffer ] || State.DocumentSplit is not { } split || split.Side != buffer.Side || split.Path != buffer.Path )
             return first;
 
-        var second = SecondCodeView( buffer );
+        var second = SecondCodeView( buffer, Views.Register );
         SecondDocumentView = second;
         Views.Register( () =>
         {
@@ -106,10 +106,11 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// A Code view of the document's draft that is not its first view: it writes every edit to the shared draft and follows the
+    /// A Code view of the document's draft that is not its first view, released with the owner <paramref name="releaseWith"/>
+    /// registers it with: it writes every edit to the shared draft and follows the
     /// draft when the other view or a command changes it, keeping its own caret where the text allows.
     /// </summary>
-    private NativeCodeEditor SecondCodeView( SourceBuffer buffer )
+    private NativeCodeEditor SecondCodeView( SourceBuffer buffer, Action<Action> releaseWith )
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
         var syntax = SourceSyntax.GrammarFor( Session.BookFor( buffer.Side )!.GetResource( buffer.Path ) );
@@ -138,7 +139,7 @@ public sealed partial class StudioWindow
             Session.UpdateDraft( buffer, view.Text );
         };
         buffer.Changed += FollowDraft;
-        Views.Register( () => buffer.Changed -= FollowDraft );
+        releaseWith( () => buffer.Changed -= FollowDraft );
         return view;
 
         void FollowDraft( object? sender, EventArgs args )

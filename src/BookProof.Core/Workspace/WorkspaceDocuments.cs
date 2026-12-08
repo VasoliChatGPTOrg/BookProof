@@ -62,6 +62,14 @@ public sealed partial class WorkspaceState
             };
         }
 
+        if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == from )
+        {
+            FloatingDocument = floating with
+            {
+                Path = to
+            };
+        }
+
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == from )
@@ -101,6 +109,11 @@ public sealed partial class WorkspaceState
         if ( DocumentSplit is { } split && split.Side == side && split.Path == path )
         {
             DocumentSplit = null;
+        }
+
+        if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == path )
+        {
+            FloatingDocument = null;
         }
 
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )

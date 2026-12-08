@@ -239,6 +239,7 @@ internal sealed partial class GuiSuite : IDisposable
         ShellCommandCoverage();
         PinnedTabAcceptance();
         DocumentSplitViews();
+        FloatingDocumentWindow();
         ReadingInkChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );

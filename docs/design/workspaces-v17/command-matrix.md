@@ -11,10 +11,10 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 341
-- Registered by literal or constant: 276; registered from a table (the Handler column lists the files that name them): 56
+- Commands in the catalog: 343
+- Registered by literal or constant: 278; registered from a table (the Handler column lists the files that name them): 56
 - Named by no window file (their identifiers are composed at run time from a prefix): 9
-- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 76
+- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 78
 - Named by no test: 0
 - Described by no coverage document: 0
 
@@ -226,6 +226,8 @@ None.
 | `split-document-right` | Workspace | `StudioWindow.DocumentSplit.cs` | — | `GuiSuite.DocumentSplit.cs` | ribbon-v8.2 |
 | `split-document-down` | Workspace | `StudioWindow.DocumentSplit.cs` | — | `GuiSuite.DocumentSplit.cs` | ribbon-v8.2 |
 | `close-document-split` | Workspace | `StudioWindow.DocumentSplit.cs` | — | `GuiSuite.DocumentSplit.cs` | ribbon-v8.2 |
+| `float-document` | Workspace | `StudioWindow.FloatingDocument.cs` | — | `GuiSuite.DocumentSplit.cs` | ribbon-v8.2 |
+| `redock-document` | Workspace | `StudioWindow.FloatingDocument.cs` | — | `GuiSuite.DocumentSplit.cs` | ribbon-v8.2 |
 | `mode-compare` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.ApplicationMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.KantCorpus.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.ScaleAndContrast.cs`<br>`GuiSuite.SearchEverywhere.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.SkinMetrics.cs`<br>`GuiSuite.SourceComparison.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.WholeBookComparison.cs`<br>`GuiSuite.Workspaces.cs`<br>`WorkspaceCapture.cs` | ribbon-v8.2, workspaces-v17 |
 | `workspace-edit` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellCommandCoverage.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | workspaces-v17 |
 | `workspace-compare` | Workspace | `StudioWindow.Workspaces.cs` | `StudioWindow.Workspaces.cs` | `GuiSuite.Workspaces.cs` | workspaces-v17 |
