@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
 
         bool Shows( int first, int second ) => studio.State.Ink.Length == 2 && Blocks() is [ var one, var two ] && one.Strokes.Count == first && two.Strokes.Count == second;
 
-        DesignTextBlock[] Blocks() => [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
+        DesignTextBlock[] Blocks() => RevisionDesignBlocks( studio );
 
         Point At( DesignTextBlock block, double x, double y ) => block.TranslatePoint( new Point( x * block.Bounds.Width, y * block.Bounds.Height ), studio )!.Value;
 

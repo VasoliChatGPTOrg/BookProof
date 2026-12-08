@@ -31,6 +31,7 @@ public sealed partial class StudioWindow
             ShowBlockBoundaries = State.ShowBlockBoundaries,
             PageBreaks = State.PageBreaks,
             Presentation = presentation,
+            PagesProgressRightToLeft = TextDirection.PagesProgressRightToLeft( Session.BookFor( side ) ),
             ComparisonAlignment = uniform is null ? null : new( QueueUniformComparisonWidth ),
             Paper = renderer.Paper,
             Edge = renderer.Edge,
@@ -264,6 +265,7 @@ public sealed partial class StudioWindow
     {
         var element = document.Model.Blocks[ index ];
         var display = renderer.CreateBlock( formatting, element.LocalName, zoom );
+        renderer.ApplyDirection( display, TextDirection.IsRightToLeft( element ), formatting );
         renderer.Fill( display, element, positions );
         ApplyAnnotationMarks( document, index, display );
         AttachInk( document, index, display, zoom );

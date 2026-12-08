@@ -49,6 +49,9 @@ public sealed partial class DocumentFlowPanel : Panel
     public DocumentFlow Flow { get; init; }
     public PageBreakDisplay PageBreaks { get; init; }
     public DocumentPresentation Presentation { get; init; } = new();
+
+    /// <summary>Whether the book's pages progress from the right, so reading columns are ordered from the right (#618).</summary>
+    public bool PagesProgressRightToLeft { get; init; }
     internal DesignAlignment? ComparisonAlignment { get; init; }
 
     internal int FlowItemCount => Children.Count - DecoratorCount;
@@ -210,7 +213,7 @@ public sealed partial class DocumentFlowPanel : Panel
             return null;
         var viewport = _readingViewport?.Viewport.Height ?? 0;
         var band = viewport > insets ? viewport - insets : sheetHeight;
-        return ReadingColumns.Start( count, _columnLeft, textWidth, gap, top, band, _paragraphGap );
+        return ReadingColumns.Start( count, _columnLeft, textWidth, gap, top, band, _paragraphGap, PagesProgressRightToLeft );
     }
 
     private ScrollViewer? _readingViewport;

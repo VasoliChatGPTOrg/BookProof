@@ -2,18 +2,20 @@ namespace Vipl.BookProof.App.Documents.Flow;
 
 /// <summary>
 /// The text columns of the continuous reading flow. Blocks fill a column down to the band height, which is the reading viewport's,
-/// then the next column to its right; when every column of a band is full the next band starts below it. A block taller than the
+/// then the next column in page progression, to its right or, for a book whose pages progress from the right (#618), to its
+/// left; when every column of a band is full the next band starts below it. A block taller than the
 /// band keeps its column and makes that band taller, so no text is clipped and the reading order stays column by column.
 /// </summary>
 internal sealed class ReadingColumns
 {
     private readonly double _left, _gap, _bandHeight, _blockGap;
+    private readonly bool _rightToLeft;
     private double _bandTop, _cursor;
     private int _column;
 
-    private ReadingColumns( int count, double left, double width, double gap, double top, double bandHeight, double blockGap )
+    private ReadingColumns( int count, double left, double width, double gap, double top, double bandHeight, double blockGap, bool rightToLeft )
     {
-        ( Count, _left, ColumnWidth, _gap, _bandHeight, _blockGap ) = ( count, left, width, gap, bandHeight, blockGap );
+        ( Count, _left, ColumnWidth, _gap, _bandHeight, _blockGap, _rightToLeft ) = ( count, left, width, gap, bandHeight, blockGap, rightToLeft );
         _bandTop = Bottom = _cursor = top;
     }
 
@@ -36,8 +38,8 @@ internal sealed class ReadingColumns
         return Math.Clamp( Math.Min( wanted, fit ), 1, DocumentPresentation.MaximumColumns );
     }
 
-    internal static ReadingColumns Start( int count, double left, double textWidth, double gap, double top, double bandHeight, double blockGap ) =>
-        new( count, left, count == 1 ? textWidth : ( textWidth - ( count - 1 ) * gap ) / count, gap, top, Math.Max( 1, bandHeight ), blockGap );
+    internal static ReadingColumns Start( int count, double left, double textWidth, double gap, double top, double bandHeight, double blockGap, bool rightToLeft ) =>
+        new( count, left, count == 1 ? textWidth : ( textWidth - ( count - 1 ) * gap ) / count, gap, top, Math.Max( 1, bandHeight ), blockGap, rightToLeft );
 
     /// <summary>Places the next block of <paramref name="height"/> in reading order.</summary>
     internal Rect Place( double height )
@@ -53,7 +55,8 @@ internal sealed class ReadingColumns
             }
         }
 
-        var placed = new Rect( _left + _column * ( ColumnWidth + _gap ), _cursor, ColumnWidth, height );
+        var position = _rightToLeft ? Count - 1 - _column : _column;
+        var placed = new Rect( _left + position * ( ColumnWidth + _gap ), _cursor, ColumnWidth, height );
         _cursor += height + _blockGap;
         Bottom = Math.Max( Bottom, placed.Bottom );
         return placed;

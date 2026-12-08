@@ -83,6 +83,19 @@ internal sealed class DesignTextRenderer( Control theme,
         string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
     }
 
+    /// <summary>
+    /// Lays a block out in its base direction (#618); a right-to-left block without a stated alignment starts at its right edge,
+    /// as its text does. A reading alignment or the book's own <c>text-align</c> stays as stated.
+    /// </summary>
+    internal void ApplyDirection( TextBlock block, bool rightToLeft, IReadOnlyDictionary<string, string> css )
+    {
+        block.FlowDirection = rightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        if ( rightToLeft && reading?.Alignment is null && ( presentation.Typography == DocumentTypography.Proofing || !css.ContainsKey( CssProperties.TextAlign ) ) )
+        {
+            block.TextAlignment = TextAlignment.Start;
+        }
+    }
+
     internal void ApplyUniformTypography( TextBlock block )
     {
         if ( uniform is null )

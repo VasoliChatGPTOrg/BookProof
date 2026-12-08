@@ -153,6 +153,7 @@ internal sealed partial class CoreSuite
         await ReviewDecisions();
         await SplitComparison();
         await DocumentSplitChecks();
+        await TextDirectionChecks();
         await NavigationAndValidation();
         await SourceTransforms();
         await SearchAndHistory();

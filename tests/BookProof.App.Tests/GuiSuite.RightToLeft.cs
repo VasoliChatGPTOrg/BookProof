@@ -1,0 +1,49 @@
+using Avalonia.Media;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    private const string RightToLeftSource = "<html xmlns='http://www.w3.org/1999/xhtml' lang='ar' dir='rtl'><head><title>RTL</title></head><body>"
+        + "<p>مرحبا بالعالم</p><p dir='ltr'>Latin inside an Arabic book</p><p lang='he' dir='auto'>שלום עולם</p><p style='text-align: left'>نص إلى اليسار</p></body></html>";
+
+    // Issue #618 (Design blocks take their base direction from dir on the element, its ancestors, html/body, and the book's
+    // language; Code view keeps working and no source bytes change; tests with an Arabic or Hebrew sample): the Design view lays
+    // an Arabic book's blocks right to left from html's dir, a dir="ltr" paragraph left to right, a dir="auto" Hebrew paragraph
+    // right to left, starts right-to-left text at its leading edge unless the book states an alignment, and changes no byte.
+    private void RightToLeftDesignBlocks() => Test( "Design lays out blocks in the base direction their dir or language states, aligns right-to-left text to its start and changes no source byte",
+        () =>
+    {
+        var studio = OpenRevisionSource( RightToLeftSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "view-design" );
+        Settle( studio );
+        var blocks = RevisionDesignBlocks( studio );
+        Check( blocks.Select( block => block.FlowDirection ).SequenceEqual( [ FlowDirection.RightToLeft, FlowDirection.LeftToRight, FlowDirection.RightToLeft, FlowDirection.RightToLeft ] ),
+            "The blocks did not take the direction their dir or language states: " + string.Join( ", ", blocks.Select( block => block.FlowDirection ) ) );
+        Check( blocks[ 0 ].TextAlignment == TextAlignment.Start && blocks[ 3 ].TextAlignment == TextAlignment.Left,
+            "Right-to-left text without an alignment does not start at its leading edge, or a stated alignment was overridden" );
+        SaveCapture( studio, "right-to-left-design.png" );
+        Execute( studio, "view-code" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts, "Showing right-to-left text changed the book" );
+        studio.CloseTestSession();
+    } );
+
+    // Issue #618 (page-progression-direction="rtl" orders reading columns from the right; reading order unchanged): the first
+    // column of a band is the rightmost one, the next block that overflows it goes to the column on its left, and a book whose
+    // pages progress from the left keeps the first column on the left.
+    private void RightToLeftReadingColumns() => Test( "Reading columns of a book whose pages progress from the right start at the right and continue leftwards",
+        () =>
+    {
+        var right = Documents.Flow.ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, true );
+        var left = Documents.Flow.ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, false );
+        Rect[] rtl = [ right.Place( 60 ), right.Place( 60 ) ];
+        Rect[] ltr = [ left.Place( 60 ), left.Place( 60 ) ];
+        Check( rtl[ 0 ].X == 120 && rtl[ 1 ] is { X: 0, Y: 0 } && ltr[ 0 ].X == 0 && ltr[ 1 ] is { X: 120, Y: 0 },
+            "The columns were not ordered by page progression: " + string.Join( ", ", rtl.Concat( ltr ) ) );
+    } );
+
+    /// <summary>The Revision's Design text blocks in reading order, as the Design view shows them.</summary>
+    private static DesignTextBlock[] RevisionDesignBlocks( StudioWindow studio ) =>
+        [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
+}
