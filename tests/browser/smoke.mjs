@@ -6,7 +6,9 @@ import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { exerciseDocuments } from './document-workflow.mjs';
+import { exerciseScan } from './scan-workflow.mjs';
 
 // CommonJS resolution also finds a globally installed Playwright.
 const { chromium, firefox, webkit, devices } = createRequire(import.meta.url)('playwright');
@@ -106,8 +108,25 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         await browser?.close();
     }
 }
+// Issue #572: the scan workflow (three-way comparison, text layer, large-scan memory) is verified in Chromium, whose
+// DevTools protocol reports the heap counters; other engines are recorded as not covered rather than as passed.
+let scanRun = { engine: 'chromium', status: 'skipped', reason: 'Chromium unavailable or not selected' };
+if (requestedEngines.has('chromium')) {
+    let browser;
+    try {
+        browser = await chromium.launch();
+        const samples = fileURLToPath(new URL('../../samples/', import.meta.url));
+        scanRun = { status: 'passed', ...await exerciseScan(browser, 'chromium', `${origin}${BASE}`, shots, samples) };
+        console.log(`PASS chromium scan: ${JSON.stringify(scanRun)}`);
+    } catch (error) {
+        failures.push(`chromium scan: ${error.stack ?? error}`);
+        scanRun = { engine: 'chromium', status: 'failed' };
+    } finally {
+        await browser?.close();
+    }
+}
 server.close();
-await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, failures }, null, 2));
+await writeFile(join(shots, 'smoke.json'), JSON.stringify({ base: BASE, results, documentRuns, scanRun, failures }, null, 2));
 for (const failure of failures) console.error('FAIL ' + failure);
 console.log(`${results.length} browser layouts visited; ${failures.length} failures.`);
 process.exit(failures.length ? 1 : 0);

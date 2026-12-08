@@ -14,17 +14,19 @@ internal static partial class PdfTextReader
 
     internal static PdfTextLayer Read( ImmutableArray<byte> pdf, CancellationToken ct )
     {
+        // PDFium reads the scan's own bytes in place. A browser tab has 2 GiB for everything, and the three copies this
+        // reader used to make of a large scan exhausted it (#572); PDFium never writes to the buffer.
+        var bytes = ImmutableCollectionsMarshal.AsArray( pdf ) ?? [];
         // Any PDFtoImage call loads and initializes PDFium once per process.
-        using ( var probe = new MemoryStream( [ .. pdf ], false ) )
+        using ( var probe = new MemoryStream( bytes, false ) )
         {
             PdfRasterizer.PageCount( probe );
         }
 
-        var data = Marshal.AllocHGlobal( pdf.Length );
+        var pinned = GCHandle.Alloc( bytes, GCHandleType.Pinned );
         try
         {
-            Marshal.Copy( [ .. pdf ], 0, data, pdf.Length );
-            var document = Locked( () => NativeMethods.FPDF_LoadMemDocument( data, pdf.Length, 0 ) );
+            var document = Locked( () => NativeMethods.FPDF_LoadMemDocument( pinned.AddrOfPinnedObject(), bytes.Length, 0 ) );
             if ( document == 0 )
                 return new( [] );
             try
@@ -48,7 +50,7 @@ internal static partial class PdfTextReader
         }
         finally
         {
-            Marshal.FreeHGlobal( data );
+            pinned.Free();
         }
     }
 

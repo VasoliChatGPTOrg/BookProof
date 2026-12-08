@@ -116,12 +116,13 @@ application's own sources a second time with its own `Window` type (`SingleViewW
 workspace fills the platform's one view, and dialogs and floating tool windows open as in-app
 layers of `SingleViewHost`, a modal one above a scrim. A surface whose minimum size exceeds the
 view is laid out at that minimum and scaled down. The desktop application keeps the native window
-and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), `Pdf/PdfRasterizer.cs`
-(native PDF calls) and the platform attributes in `AssemblyInfo.cs`.
+and differs in two seams only: `App.Desktop.cs` (lifetime and window chrome) and the platform attributes
+in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF scans through the same
+`Pdf/PdfRasterizer.cs` (#572).
 
 | Target | Head project | State on 2 December 2026 |
 |---|---|---|
-| Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book) |
+| Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book and its scan) |
 | Android 12+ (arm64, x64) | `src/BookProof.Android` | A debug-signed APK builds in the mobile workflow; not yet run on an emulator or device |
 | iOS and iPadOS 17.0+ | `src/BookProof.iOS` | The simulator build passes on GitHub. PDFium 160.0.8193 requires iOS 17. Simulator launch and signed device execution remain in #518. |
 | HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
@@ -130,9 +131,11 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 
 - **Documents stay local.** The browser site is static files; it makes no request outside its own
   origin and has no server component. The smoke test fails on any cross-origin request.
-- **PDF scans.** Android and iOS use the native renderer. The browser has no synchronous PDF
-  renderer yet: loading a scan is refused with a localized message and the demo opens without its
-  scan. Compare against a scan needs the desktop or a mobile application until that is implemented.
+- **PDF scans.** Every head renders scans with PDFium through PDFtoImage. The browser links PDFium's
+  WebAssembly archive (`Sungaila.PDFium.BlazorWebAssembly`, built for the .NET 11 Emscripten toolchain)
+  into `dotnet.native.wasm`, so a scan is read, rendered and its text layer read inside the tab and the
+  demo opens with its scan. The browser runs .NET on one thread, so rendering a page holds the page for
+  about a second; see [PDF scans in the browser](#pdf-scans-in-the-browser-572) for the memory limits.
 - **Windows and docking.** There is one view, so floating tool windows are in-app panels and the
   workspace draws no minimize, maximize or close buttons.
 - **Size.** The browser build is fully trimmed (`TrimMode=full`, #576), the application's own
@@ -174,6 +177,15 @@ the command timeout, for the header to darken. Each result records `themeRepaint
 829 failed only in WebKit, which captured the header a fixed 500 ms after the change (#627). Locally,
 Chromium needed 760 to 1,070 ms to paint the dark frame after the reopened EPUB was exported.
 
+The scan workflow (`tests/browser/scan-workflow.mjs`, Chromium) opens `?demo`, runs *Three-way PDF
+comparison* from the command palette and waits for a rendered page of the demo scan, then renders the
+next and previous page. It opens the sample original without its printed page markers and locks the
+PDF + Original sync group: the original can then follow the next scan page only by the scan's text
+layer (#224), so the original moving shows that the tab read that layer. Replacing the scan with those
+unsaved changes asks for confirmation, and a 120-page synthetic scan at 200 dpi (`scan-fixture.mjs`,
+about 22 MiB) opens in its place. `smoke.json` records the demo's and the large scan's memory and timing
+under `scanRun`.
+
 [Build 728](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47077808634/job/144181099963)
 passed the document workflow in Chromium, Firefox and WebKit, plus four viewport checks.
 In Chromium the 41-chapter fixture measured 56,420 bytes compressed and 10,571,367 bytes
@@ -202,6 +214,38 @@ lookup used to rebuild the navigation map during the export's own refresh. For t
 that rebuild reparsed every document, took 11 to 14 seconds and grew the managed heap from about 200
 to 800 MiB, and the download waited behind it. Position lookups now wait until a file write ends.
 In local Chromium the same download takes about 3 seconds.
+
+### PDF scans in the browser (#572)
+
+PDFtoImage 5.4.0 offers the same synchronous API in its browser build as on the desktop, so
+`PdfRasterizer` keeps one member set and no caller changed. What failed on .NET 10 was linking PDFium:
+`Sungaila.PDFium.BlazorWebAssembly` 160.0.8193 carries an archive for `net11.0-browser` that links with
+Emscripten 6.0.2 (SDK 11.0.100) without warnings. The trimmed site grew from 41.2 to 44.3 MB and its ZIP
+from 15.5 to 17.2 MB; `dotnet.native.wasm` from 10.1 to 13.1 MB.
+
+Memory was measured on 8 December 2026 in local headless Chromium (Playwright 1.63, 1440 x 900) with
+`scan-fixture.mjs` scans at 300 dpi (about 400 KiB a page, each page its own image, with a text layer).
+"WebAssembly memory" is the runtime's linear memory, which only grows, so it is the high-water mark;
+the demo with its scan in three-way Compare had 412 MiB. Each scan replaced the demo scan, after which
+ten pages were paged through.
+
+| Scan | Pages | Opened and first page shown | Ten more pages | WebAssembly memory after |
+|---|---|---|---|---|
+| 48.1 MiB | 120 | 6.2 s | 8.5 s | 594 MiB |
+| 100.2 MiB | 250 | 7.6 s | 8.7 s | 690 MiB |
+| 200.4 MiB | 500 | 11.0 s | 8.7 s | 996 MiB |
+| 300.6 MiB (before the 256 MiB limit below) | 750 | 15.0 s | 10.4 s | 1,361 MiB |
+| 501.0 MiB (before the limit) | 1,250 | not opened: the .NET runtime exited | | |
+
+The tab's WebAssembly memory ends at 2 GiB (`EmccMaximumHeapSize`). A scan costs about three times its size
+there. Before this change the text layer reader copied
+the whole scan three more times; 100, 200 and 300 MiB scans then reached 971, 1,472 and 1,979 MiB, and the
+300 MiB scan's text layer failed with `OutOfMemoryException`. The reader now lets PDFium read the scan's own
+pinned bytes. Since a runtime exit loses the session, the browser refuses scans above 256 MiB with the
+localized size message before reading them (`WorkspaceFiles.BrowserMaximumInputMiB`); the 300 MiB scan is now
+refused and the workspace keeps its demo scan. Desktop and mobile keep the configured 768 MiB limit. Chromium's
+V8 heap briefly holds the chosen file while it is passed to .NET (339 MiB for the 48 MiB scan, back to under
+10 MiB once read); that memory is outside the WebAssembly limit.
 
 ### Trimmed browser size (#576)
 

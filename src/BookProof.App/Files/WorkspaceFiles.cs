@@ -19,8 +19,28 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 
     internal async Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )> ReadPdfAsync( string path, CancellationToken cancellationToken )
     {
-        ValidatePdfSize( new FileInfo( path ).Length );
-        var content = ImmutableCollectionsMarshal.AsImmutableArray( await File.ReadAllBytesAsync( path, cancellationToken ) );
+        await using var file = File.OpenRead( path );
+        return await ReadPdfAsync( file, cancellationToken );
+    }
+
+    /// <summary>Reads a scan from a file or a browser blob, refusing one over the size limit before reading it when its length is known.</summary>
+    internal async Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )> ReadPdfAsync( Stream source, CancellationToken cancellationToken )
+    {
+        byte[] bytes;
+        if ( source.CanSeek )
+        {
+            ValidatePdfSize( source.Length );
+            bytes = new byte[ source.Length ];
+            await source.ReadExactlyAsync( bytes, cancellationToken );
+        }
+        else
+        {
+            using MemoryStream copy = new();
+            await source.CopyToAsync( copy, cancellationToken );
+            bytes = copy.ToArray();
+        }
+
+        var content = ImmutableCollectionsMarshal.AsImmutableArray( bytes );
         return ( content, await PreparePdfAsync( content, cancellationToken ) );
     }
 
@@ -43,12 +63,21 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
             cancellationToken );
     }
 
+    /// <summary>
+    /// The largest scan a browser tab opens. Its WebAssembly memory ends at 2 GiB and a scan costs about three times its
+    /// size there: 300 MiB peaked at 1.33 GiB, while 500 MiB stopped the .NET runtime and lost the session (#572,
+    /// docs/PLATFORMS.md). Refusing the file keeps the workspace and its drafts.
+    /// </summary>
+    private const int BrowserMaximumInputMiB = 256;
+
+    private int MaximumInputMiB => OperatingSystem.IsBrowser() ? Math.Min( pdf.MaximumInputMiB, BrowserMaximumInputMiB ) : pdf.MaximumInputMiB;
+
     private void ValidatePdfSize( long length )
     {
         const long bytesPerMiB = 1024 * 1024;
-        if ( length > pdf.MaximumInputMiB * bytesPerMiB )
+        if ( length > MaximumInputMiB * bytesPerMiB )
         {
-            throw new InvalidDataException( UiText.Format( UiText.PDFExceedsTheMiBLimit, pdf.MaximumInputMiB ) );
+            throw new InvalidDataException( UiText.Format( UiText.PDFExceedsTheMiBLimit, MaximumInputMiB ) );
         }
     }
 }

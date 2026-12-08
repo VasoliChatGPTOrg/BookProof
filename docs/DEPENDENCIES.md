@@ -36,6 +36,7 @@ Last checked: 3 December 2026.
 | Svg.Skia | 5.2.5 | 5.2.5 | MIT | NuGet `Svg.Skia` |
 | PDFtoImage | 5.4.0 | 5.4.0 | MIT | NuGet `PDFtoImage` |
 | PDFium (Linux, Windows, macOS) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `bblanchon.PDFium.*` |
+| PDFium (browser WebAssembly archive) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `Sungaila.PDFium.BlazorWebAssembly` |
 | actions/checkout, setup-dotnet, setup-python, upload-artifact | v7, v6, v7, v7 | v7.0.1, v6.1.0, v7.1.0, v7.0.2 | MIT | github.com/actions |
 | actions/setup-java, setup-node | v6, v7 | v6.3.0, v7.2.0 | MIT | github.com/actions |
 | JetBrains/qodana-action and the `jetbrains/qodana-dotnet` linter image (CI inspection only, not distributed) | v2026.3, 2026.3 | v2026.3.2 | Apache-2.0 action; the linter is a licensed JetBrains product that needs the `QODANA_TOKEN` secret | github.com/JetBrains/qodana-action |
@@ -71,6 +72,9 @@ packages' own license files ship under `licenses/` in every desktop package.
   whose device and simulator binaries declare iOS 17. The older 152.0.7961 binaries declare iOS 26.
   [Mobile build 59](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47449034924) published the inspected
   artifacts. Mobile runtime verification remains in #518.
+- **Browser PDFium.** PDFtoImage 5.4.0 lists `Sungaila.PDFium.BlazorWebAssembly` 158.0.8125 for the browser, whose
+  archive was built for the .NET 10 Emscripten toolchain. The browser build pins 160.0.8193, which carries an archive
+  for `net11.0-browser` and matches the desktop and mobile PDFium; it links with Emscripten 6.0.2 of SDK 11.0.100 (#572).
 - **Java 21.** The Android job stays on JDK 21, the version the .NET for Android workload is documented with; JDK 25
   is not validated for it here.
 - **Microsoft.CodeAnalysis.CSharp** moves only with the SDK in `global.json`, because the generators load into that

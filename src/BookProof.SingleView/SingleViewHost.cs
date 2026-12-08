@@ -39,8 +39,9 @@ public sealed class SingleViewHost : Panel
     public Window? Workspace { get; private set; }
 
     /// <summary>
-    /// Places a new window in the view before it is shown, so that it resolves application resources and styles while its
-    /// constructor builds the content. A window that is never shown leaves when it is closed.
+    /// Places a new window in the view before it is shown, so that it resolves application resources and its content is
+    /// styled while its constructor builds it; the window's own styling follows when it is shown. A window that is never
+    /// shown leaves when it is closed.
     /// </summary>
     internal void Adopt( Window window )
     {

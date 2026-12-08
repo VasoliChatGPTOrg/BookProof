@@ -10,7 +10,7 @@ BookProof uses the following open-source components. Their licenses remain appli
 | AngleSharp.Css | MIT | https://github.com/AngleSharp/AngleSharp.Css |
 | DiffPlex | Apache-2.0 | https://github.com/mmanela/diffplex |
 | PDFtoImage | MIT | https://github.com/sungaila/PDFtoImage |
-| PDFium binaries | BSD-style; bundled third-party notices | https://github.com/bblanchon/pdfium-binaries |
+| PDFium binaries | BSD-style; bundled third-party notices | https://github.com/bblanchon/pdfium-binaries; browser WebAssembly build: https://github.com/sungaila/pdfium-binaries |
 | Svg.Skia and its SVG model components | MIT | https://github.com/wieslawsoltes/Svg.Skia |
 | ExCSS | MIT | https://github.com/TylerBrinks/ExCSS |
 | SkiaSharp | MIT; native Skia: BSD-style and bundled notices | https://github.com/mono/SkiaSharp |

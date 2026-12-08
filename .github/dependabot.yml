@@ -30,7 +30,7 @@ updates:
       avalonia:
         patterns: [Avalonia*]
       native-graphics:
-        patterns: [SkiaSharp*, HarfBuzzSharp*, Svg.Skia, PDFtoImage, bblanchon.PDFium.*]
+        patterns: [SkiaSharp*, HarfBuzzSharp*, Svg.Skia, PDFtoImage, bblanchon.PDFium.*, Sungaila.PDFium.*]
       microsoft-extensions:
         patterns: [Microsoft.Extensions.*]
       libraries:

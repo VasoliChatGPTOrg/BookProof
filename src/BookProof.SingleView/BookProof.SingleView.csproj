@@ -18,8 +18,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(AppSources)**/*.cs" Exclude="$(AppSources)bin/**;$(AppSources)obj/**;$(AppSources)Program.cs;$(AppSources)App.Desktop.cs;$(AppSources)Startup/DistributionVerification.cs" Link="App/%(RecursiveDir)%(Filename)%(Extension)" />
-    <Compile Remove="$(AppSources)Pdf/PdfRasterizer.cs" Condition="'$(TargetFramework)' == 'net11.0-browser'" />
-    <Compile Remove="Pdf/PdfRasterizer.Browser.cs" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
     <!-- No single-view head keeps secrets across sessions; Startup/PlatformCredentialStores.SingleView.cs says so. -->
     <Compile Remove="$(AppSources)Startup/Credentials/**" />
     <!-- No single-view head carries the print engine; Print/PrintEngine.SingleView.cs says so. -->
@@ -42,9 +40,7 @@
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
-    <!-- The browser build refuses PDF scans (Pdf/PdfRasterizer.Browser.cs); its PDFium archive did not link with the
-         .NET 10 Emscripten toolchain and is not yet verified with the .NET 11 one. -->
-    <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
+    <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" />
     <PackageReference Include="Svg.Skia" Version="$(SvgSkiaVersion)" />
     <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
     <PackageReference Include="HarfBuzzSharp" Version="$(HarfBuzzSharpVersion)" />
@@ -69,6 +65,11 @@
     <PackageReference Include="bblanchon.PDFium.Linux" Version="$(PdfiumVersion)" />
     <PackageReference Include="bblanchon.PDFium.Win32" Version="$(PdfiumVersion)" />
     <PackageReference Include="bblanchon.PDFium.macOS" Version="$(PdfiumVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-browser'">
+    <!-- PDFtoImage lists an older PDFium archive built for the .NET 10 Emscripten toolchain; this release carries the
+         archive built for the .NET 11 one and matches the desktop PDFium (#572). -->
+    <PackageReference Include="Sungaila.PDFium.BlazorWebAssembly" Version="$(PdfiumVersion)" />
   </ItemGroup>
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

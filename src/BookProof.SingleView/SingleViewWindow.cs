@@ -41,9 +41,15 @@ public class Window : ContentControl
     private TaskCompletionSource<object?>? _dialog;
     private object? _result;
     private readonly SuppressionScope _closing = new();
+    private bool _stylingDeferred;
 
     public Window()
     {
+        // The window joins the view before its derived constructor runs. Its own styling waits until it is shown, because
+        // Avalonia refuses a new Name once an element is styled and dialogs name themselves in their constructors (#572:
+        // replacing a scan with unsaved changes asks through such a dialog). Its content is styled as it is added.
+        BeginInit();
+        _stylingDeferred = true;
         Theme = Surface;
         this[ !BackgroundProperty ] = this.GetResourceObservable( "SystemControlBackgroundAltHighBrush" ).ToBinding();
         this[ !ForegroundProperty ] = this.GetResourceObservable( "SystemControlForegroundBaseHighBrush" ).ToBinding();
@@ -182,6 +188,12 @@ public class Window : ContentControl
             Activate();
             return;
         }
+        if ( _stylingDeferred )
+        {
+            _stylingDeferred = false;
+            EndInit();
+        }
+
         Owner = owner;
         IsModal = modal;
         IsOpen = true;

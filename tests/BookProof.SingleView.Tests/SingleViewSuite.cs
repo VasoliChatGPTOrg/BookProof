@@ -1,6 +1,8 @@
 using Avalonia.Threading;
 using Vipl.BookProof.App;
+using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
+using Vipl.BookProof.App.Pdf;
 using Vipl.BookProof.App.Tests;
 using BookProofApp = Vipl.BookProof.App.App;
 
@@ -87,6 +89,38 @@ internal sealed class SingleViewSuite( string? output )
             var launched = view.Launcher.LaunchUriAsync( address );
             Wait( () => launched );
             Check( opened.Result == launched.Result, "The link did not take the host launcher's answer: " + opened.Result );
+            view.Close();
+        } );
+
+        // Issue #572, criteria 1 and 3: the demo opens with its scan on every single-view head, and the scan's text layer
+        // is read there. The browser smoke test (tests/browser/scan-workflow.mjs) checks the same inside a browser tab.
+        Test( "The demo opens with its scan, whose text layer the single view reads",
+            () =>
+        {
+            var ( view, _, studio ) = Open( 1440, 900 );
+            var scan = studio.Session.Project.PdfContent;
+            Check( !scan.IsDefault && studio.Session.Project.PdfName == "source.pdf", "The demo opened without its scan" );
+            Wait( () => studio.PdfTextTask );
+            var text = PdfTextReader.Read( scan, CancellationToken.None );
+            Check( text.Pages is [ _, _, var last ] && last.Contains( "Numbers matter", StringComparison.Ordinal ),
+                "The demo scan's text layer was not read: " + string.Join( " | ", text.Pages ) );
+            view.Close();
+        } );
+
+        // Issue #572, criterion 1: replacing a scan while the project has unsaved changes asks through a confirmation
+        // dialog that names itself in its constructor. The single-view window joined the view, and was styled, before that
+        // constructor ran, so Avalonia refused the name and the browser reported an unexpected error instead of asking.
+        Test( "A dialog that names itself in its constructor opens in the view and returns its choice",
+            () =>
+        {
+            var ( view, host, studio ) = Open( 1440, 900 );
+            var answer = studio.Choices.ReplacePdfAsync( studio );
+            Settle( view );
+            var dialog = host.GetVisualDescendants().OfType<ConfirmationDialog>().SingleOrDefault();
+            Check( dialog is { Name: "StudioReplacePdfDialog", IsOpen: true, IsModal: true }, "The replace-scan confirmation did not open in the view" );
+            dialog!.Close( ConfirmationChoice.Replace );
+            Settle( view );
+            Check( answer.IsCompleted && answer.Result == ConfirmationChoice.Replace, "The confirmation lost its choice" );
             view.Close();
         } );
 

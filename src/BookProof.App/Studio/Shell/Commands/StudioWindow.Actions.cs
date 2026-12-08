@@ -452,10 +452,7 @@ public sealed partial class StudioWindow
     {
         await LoadBookAsync( BookSide.Original, await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) ) );
         await LoadBookAsync( BookSide.Revision, await Book.LoadBytesAsync( "revision.epub", BundledAssets.Sample( "revision.epub" ) ) );
-        if ( PdfRasterizer.IsSupported )
-        {
-            await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
-        }
+        await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
         SetWorkMode( WorkMode.Edit );
         Session.MarkSaved();
         await RefreshLiveAsync();

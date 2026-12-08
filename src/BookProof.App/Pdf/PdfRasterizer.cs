@@ -2,12 +2,12 @@ using SkiaSharp;
 
 namespace Vipl.BookProof.App.Pdf;
 
-/// <summary>The native PDF renderer of desktop and mobile platforms; the browser build supplies its own member set.</summary>
+/// <summary>
+/// The PDF renderer of every platform: PDFium through PDFtoImage, linked natively on the desktop and mobile platforms and
+/// into the WebAssembly module in the browser, so scans are read and rendered inside the browser tab (#572).
+/// </summary>
 internal static class PdfRasterizer
 {
-    /// <summary>Whether this platform can read and render PDF scans.</summary>
-    internal static bool IsSupported => true;
-
     internal static int PageCount( Stream pdf ) => PDFtoImage.Conversion.GetPageCount( pdf );
 
     /// <summary>Each page's size in PDF points.</summary>

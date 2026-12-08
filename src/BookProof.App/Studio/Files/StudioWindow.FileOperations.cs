@@ -493,14 +493,15 @@ public sealed partial class StudioWindow
     }
 
     internal Task OpenPdfFromPathAsync( string path )
-        => ReplaceInputAsync( request => OpenPdfAsync( path, request ) );
+        => ReplaceInputAsync( request => OpenPdfAsync( token => _files.ReadPdfAsync( path, token ), Path.GetFileName( path ), path, request ) );
 
-    private async Task OpenPdfAsync( string path, LatestOperation.Ticket request )
+    private async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )>> read, string name, string? path,
+        LatestOperation.Ticket request )
     {
         if ( FileWriteInProgress )
             return;
         var session = Session;
-        var ( bytes, prepared ) = await _files.ReadPdfAsync( path, request.Token );
+        var ( bytes, prepared ) = await read( request.Token );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;
         if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
@@ -523,8 +524,11 @@ public sealed partial class StudioWindow
         }
         if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
         {
-            await LoadLivePdfContentAsync( bytes, Path.GetFileName( path ), sourcePath: path, prepared: prepared );
-            _runtime.RecentFiles.Remember( RecentFileKind.Pdf, path );
+            await LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
+            if ( path is not null )
+            {
+                _runtime.RecentFiles.Remember( RecentFileKind.Pdf, path );
+            }
         }
     }
 
@@ -702,7 +706,9 @@ public sealed partial class StudioWindow
             id => RemoveBookAsync( RemovedSide( id ) ), id => BookRemovalUnavailable( RemovedSide( id ) ) );
         _commandRouter.Register( [ "open-original", "open-revision" ],
             id => ChooseBookSourceAsync( id == "open-original" ? BookSide.Original : BookSide.Revision ) );
-        _commandRouter.Register( "open-pdf", () => PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
+        _commandRouter.Register( "open-pdf", () => OperatingSystem.IsBrowser()
+            ? OpenBrowserPdfAsync()
+            : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
         _commandRouter.Register( "save", SaveLiveAsync, () => FileCommandUnavailable( "save" ) );
         _commandRouter.Register( "export", ExportLiveAsync, () => FileCommandUnavailable( "export" ) );
         _commandRouter.Register( PublicationReadinessCommand, ShowPublicationReadinessAsync );

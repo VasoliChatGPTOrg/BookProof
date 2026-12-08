@@ -4,22 +4,14 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>The media type a browser file input accepts for a scan.</summary>
+    private const string PdfMimeType = "application/pdf";
+
     private Task OpenBrowserBookAsync( BookSide side, string title, string[] patterns )
         => ReplaceInputAsync( async request =>
         {
-            var mimeTypes = side == BookSide.Original
-                ? new[] { EpubFormat.MimeType, EpubFormat.Html, EpubFormat.Xhtml }
-                : [ EpubFormat.MimeType ];
-            var files = await StorageProvider.OpenFilePickerAsync( new FilePickerOpenOptions
-            {
-                Title = title,
-                AllowMultiple = false,
-                FileTypeFilter = [ new( title )
-                {
-                    Patterns = patterns, MimeTypes = mimeTypes
-                } ]
-            } );
-            using var file = files is [ var chosen, .. ] ? chosen : null;
+            string[] mimeTypes = side == BookSide.Original ? [ EpubFormat.MimeType, EpubFormat.Html, EpubFormat.Xhtml ] : [ EpubFormat.MimeType ];
+            using var file = await PickBrowserFileAsync( title, patterns, mimeTypes );
             if ( file is null || !request.IsCurrent )
                 return;
             await OpenBookAsync( side, async token =>
@@ -28,6 +20,34 @@ public sealed partial class StudioWindow
                 return await Book.LoadStreamAsync( file.Name, stream, token );
             }, null, request );
         } );
+
+    /// <summary>Opens a scan the browser's file input chose; its bytes are read and rendered inside the tab (#572).</summary>
+    private Task OpenBrowserPdfAsync()
+        => ReplaceInputAsync( async request =>
+        {
+            using var file = await PickBrowserFileAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], [ PdfMimeType ] );
+            if ( file is null || !request.IsCurrent )
+                return;
+            await OpenPdfAsync( async token =>
+            {
+                await using var stream = await file.OpenReadAsync();
+                return await _files.ReadPdfAsync( stream, token );
+            }, file.Name, null, request );
+        } );
+
+    private async Task<IStorageFile?> PickBrowserFileAsync( string title, string[] patterns, string[] mimeTypes )
+    {
+        var files = await StorageProvider.OpenFilePickerAsync( new FilePickerOpenOptions
+        {
+            Title = title,
+            AllowMultiple = false,
+            FileTypeFilter = [ new( title )
+            {
+                Patterns = patterns, MimeTypes = mimeTypes
+            } ]
+        } );
+        return files is [ var chosen, .. ] ? chosen : null;
+    }
 
     private async Task ExportBrowserBookAsync( string name )
     {
