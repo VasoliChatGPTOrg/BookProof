@@ -36,6 +36,45 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #392 Bibliography settings (see `git log --grep "#392"`, local `c94a2e70`)
+
+State: pushed to main and verified locally. Do **not** close #392: no CI run covers it, and the dialog's design needs
+approval.
+
+- **Model:** `BibliographySettings` (heading, level h1–h6, placement Caret, EndOfBook or OwnDocument) is stored as
+  `CitationLibrary.Bibliography`, beside the style and locale. When it is missing, the old defaults apply: the
+  localized "Bibliography", h2, at the caret.
+- **Placement:**
+  - At the caret: the existing #393 insertion.
+  - End of book: after the last block of the last editable spine document.
+  - Own document: a new spine document `bibliography.xhtml` (or the first free `-N`).
+  - The last two go through `EditingSession.PlaceBibliographyAsync` as one transaction, and refuse a second generated
+    bibliography.
+- **Dialog:** *References → Bibliography → Settings* (`bibliography-settings`, no longer a ribbon gap).
+  - It previews the heading markup and the placement, and names whether the project style puts citations in notes or
+    in the text.
+  - Use is one Undo step; Cancel changes nothing.
+  - The command is in the References ribbon and therefore in the References workspace.
+- ***Insert bibliography*** starts from the saved heading and level.
+- ***Refresh*** applies the saved heading text and level as a `BibliographyHeading` change. A heading with markup is
+  kept as `HeadingEdited`. The section is never moved.
+- **Decisions:**
+  - Note or in-text behaviour comes from the style's class.
+  - Layout options come from the style.
+  - A heading typed in the Insert dialog applies to that insertion only.
+  - Print output-only overrides are documented as not supported.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 640/640 (5 new); single-view 6/6.
+  - GUI: citation 15, bibliography 6, refresh 18, references 22.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+  - The isolated captures `bibliography-settings-*` show 0 clipped and 0 unnamed controls.
+  - `command-matrix.md` was regenerated, which also refreshed rows that were already stale on main.
+- **Open:**
+  - The owner's decision on the bibliography locale without a saved locale (#388).
+  - Moving an existing bibliography when its placement changes.
+  - The rest of #467 (another runner).
+
 ## 2026-12-08 — #394 Note-style citations in linked footnotes (`62dfec8e`)
 
 State: pushed to main and verified locally; partly implemented. Do **not** close #394: no CI run covers it, and the
