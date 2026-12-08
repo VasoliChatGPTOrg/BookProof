@@ -12127,4 +12127,7 @@ Suggestion: {4}</value>
   <data name="AutomationKindMove" xml:space="preserve">
     <value>Move</value>
   </data>
+  <data name="MoveLocations" xml:space="preserve">
+    <value>Lines the move takes from and inserts at</value>
+  </data>
 </root>

@@ -18,9 +18,6 @@ public sealed partial class StudioWindow
     private const string AutomationImportCommand = "automation-import";
     private const string AutomationExportCommand = "automation-export";
 
-    /// <summary>The most comparison lines the panel shows for one document; the rest are counted.</summary>
-    private const int AutomationComparisonLineLimit = 400;
-
     private ListBox? _automationStages;
     private ListBox? _automationResults;
     private ListBox? _automationFiles;
@@ -241,13 +238,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var file = preview.Files[ row.Value ];
-        var changed = SourceComparison.CompareSource( file.Path, file.Before, file.After ).Lines.Where( line => line.Kind != SourceLineKind.Same ).ToArray();
-        var shown = changed.Take( AutomationComparisonLineLimit ).Select( line => line.Kind == SourceLineKind.Removed
-            ? UiText.Format( UiText.AutomationLineRemoved, line.BeforeLine, line.Text )
-            : UiText.Format( UiText.AutomationLineAdded, line.AfterLine, line.Text ) );
-        _automationComparison.Text = string.Join( "\n",
-            changed.Length > AutomationComparisonLineLimit ? shown.Append( UiText.Format( UiText.AutomationLinesNotShown, changed.Length - AutomationComparisonLineLimit ) ) : shown );
+        _automationComparison.Text = ChangedLines.Of( preview.Files[ row.Value ] );
     }
 
     /// <summary>The one-based numbers of the chosen stages that ran.</summary>

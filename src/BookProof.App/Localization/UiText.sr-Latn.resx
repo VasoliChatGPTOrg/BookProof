@@ -12127,4 +12127,7 @@ Predlog: {4}</value>
   <data name="AutomationKindMove" xml:space="preserve">
     <value>Premeštanje</value>
   </data>
+  <data name="MoveLocations" xml:space="preserve">
+    <value>Redovi iz kojih premeštanje uzima i u koje umeće</value>
+  </data>
 </root>

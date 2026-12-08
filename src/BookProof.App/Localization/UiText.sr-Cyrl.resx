@@ -12128,4 +12128,7 @@ ID: {1}
   <data name="AutomationKindMove" xml:space="preserve">
     <value>Премештање</value>
   </data>
+  <data name="MoveLocations" xml:space="preserve">
+    <value>Редови из којих премештање узима и у које умеће</value>
+  </data>
 </root>
