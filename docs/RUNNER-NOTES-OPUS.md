@@ -36,6 +36,48 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #587 Paragraph and CSS inspector feedback (see `git log --grep "#587"`, local `bcd5abab`)
+
+State: pushed to main and verified locally. Do **not** close #587: no CI run covers it, the design is not approved,
+and the open points below remain.
+
+- **Already on main from `7a2514ab`:** the excludes/appliesWhen marks, the spacing-mode exclusion, and problems at the
+  extraCss/otherCss fields.
+- **Computed preview:** each line-height and spacing field states what the print does, from the same
+  `PrintParagraphStyle` the engine uses. The line height says which of the book, the leading, the minimum or the
+  exact height decides it; spacing gives the space, or names the spacing mode that replaces it. Assistive technology
+  reads the same line.
+- **Minimum line height for elements and classes** (`PrintLineHeightFloor`): applied to the print's copies of the
+  stylesheets and style attributes.
+  - A value below the minimum is raised in its own unit and keeps `!important`.
+  - `inherit`, `unset` and higher values are left alone.
+  - Absolute lengths, `normal`, `var()`/`calc()` and the `font` shorthand are counted, not guessed.
+  - The book is never changed.
+- **Engine checks** (`CoreSuite.PrintLineHeights`):
+  - an important class line height beats the style attribute and is raised to 15pt;
+  - important print-only CSS wins at 18pt; a reset gives 10pt;
+  - minLeading -1 and 301 are refused;
+  - equal settings give equal PDF bytes, and the preview shows that PDF.
+- **Escaped property names** are read the way a CSS parser reads them (`m\61rgin` is `margin`).
+- **Colour shorthands** (`background`, `text-decoration`, a `border` that is not expanded) are counted and shown at
+  the colour filter field.
+- **The sourceCss default stays off, as V17 says, but is no longer silent.** The inspector counts what the profile
+  does to the book's own styles, and the book is never edited.
+- **The paragraph controls** are inspector fields, as the V17 reference requires; no ribbon commands were added.
+- **Local evidence:**
+  - Release build and single-view build: 0 warnings.
+  - Core 648/648, including 4 new checks.
+  - GUI: print 19, inspector 28, typograph 10, including `GuiSuite.PrintSettingPreview`.
+  - Format 0; clones exit 0; `tests/ci` OK.
+  - The isolated captures `print-paragraph-preview-*` and `print-spacing-preview-*` show 0 clipped and 0 unnamed
+    controls.
+- **Open:**
+  - Uncompared line heights and colour shorthands are reported only in the inspector, not as print layout findings.
+    That needs `PrintLayout`/`PrintStyles.Findings`, which was left alone during #602.
+  - The counts are per book, not per rule.
+  - Exact line height still applies only to `body, p`.
+  - The label "Exact line height (0 = automatic)" is cut off at the default inspector width, as before this change.
+
 ## 2026-12-08 — Capture findings fixed: floating title class (TD-30, #529) and the print preview capture race
 
 State: pushed to main. The full capture comparison now matches **17/17** approved baselines, and no baseline needs
