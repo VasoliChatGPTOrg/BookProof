@@ -89,10 +89,27 @@ internal sealed partial class CoreSuite
                        && two.Pdf.SequenceEqual( ( await Print( book, ( "columns", 2 ), ( "columnGap", 2 ) ) ).Pdf ),
                     "The PDF does not hold the letters of each laid-out page in columns, or the same settings gave other bytes" );
 
-                // A paragraph kept together that is taller than a column still breaks, so that the layout ends.
+                // #588 requires all text in order even when keep-together changes the packing between columns.
                 var kept = ( await Print( book, ( "columns", 3 ), ( "columnGap", 2 ), ( "keepTogether", true ) ) ).Layout;
-                Check( PrintLetters( kept ) == source && kept.PageCount <= single.PageCount, "Paragraphs kept together in columns lost text or did not end: " + kept.PageCount );
+                var keptText = PrintLetters( kept );
+                Check( keptText == source, $"Paragraphs kept together in columns changed the text: {keptText.Length} of {source.Length} characters across {kept.PageCount} pages" );
                 Check( PrintLeftBook( book, before ), "Laying the book out in columns changed the book" );
+            } );
+
+        // #588 (no truncation or loop): forced lines make a paragraph taller than an A6 column with any font.
+        // Wrapped paragraphs can fit whole in a column on one OS and require a break on another (macOS build 820).
+        await Test( "A paragraph taller than a print column still breaks and finishes with keep-together on",
+            async () =>
+            {
+                const int tallLineCount = 76;
+                var lines = Enumerable.Range( 1, tallLineCount ).Select( index => $"Line{index}" ).ToArray();
+                var tall = await PrintBodyBook( PrintBreakBase, "", $"<p>{string.Join( "<br/>", lines )}</p><p>End.</p>" );
+                var tallSingle = ( await Print( tall ) ).Layout;
+                var tallKept = ( await Print( tall, ( "columns", 3 ), ( "columnGap", 2 ), ( "keepTogether", true ) ) ).Layout;
+                Check( PrintLetters( tallKept ) == string.Concat( lines ) + "End", "The oversized paragraph or its successor lost or reordered text" );
+                Check( tallSingle.PageCount > 1 && ColumnLefts( tallKept.Pages[ 0 ] ).Length == 3 && tallKept.PageCount <= tallSingle.PageCount
+                       && tallKept.Pages.All( page => !page.TextRuns.IsEmpty ),
+                    $"An oversized paragraph kept together did not progress through the columns: {tallSingle.PageCount} single-column pages, {tallKept.PageCount} three-column pages" );
             } );
 
         // Issue #588 ("columns/columnGap engine mapping"; "coordinate page setup #417/#427", whose registry lets the document

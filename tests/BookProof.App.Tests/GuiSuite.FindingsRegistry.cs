@@ -109,6 +109,52 @@ internal sealed partial class GuiSuite
 
             IEnumerable<ProofingDiagnostic> ProofingRows() => findings.Items.OfType<ViewChoice<ProofingFindingRow>>().Select( row => row.Value.Finding );
         } );
+
+        // Issues #602, #464 and #470: the native Problems table must retain accessibility findings alongside validation,
+        // open the exact range, and refuse the same row after the input changes without applying the invalid draft.
+        Test( "Problems lists accessibility and validation together and refuses stale audit navigation",
+            () =>
+        {
+            var studio = OpenAccessibilityProblems();
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            var result = studio.Findings.Current( studio.Session, FindingSource.Accessibility )!;
+            var finding = result.Findings.OfType<AccessibilityAuditFinding>().Single();
+            var listedAudit = list.Items.OfType<AccessibilityAuditFinding>().SingleOrDefault();
+            Check( ReferenceEquals( listedAudit, finding ), "Problems did not list the published audit finding" );
+            Check( list.Items.OfType<InspectionRow>().Any(), "Problems did not also list the duplicate ID from validation" );
+            Execute( studio, "problem-filter-suggestions" );
+            Check( !list.Items.OfType<AccessibilityAuditFinding>().Any(), "The severity filter did not hide the accessibility finding" );
+            Execute( studio, "problem-filter-all" );
+
+            list.SelectedItem = finding;
+            var open = Find<Button>( studio, "StudioProblemOpenSource" );
+            open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.ProblemNavigationTask );
+            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( code.SelectedText == "<img src='a.png'/>", "The shared table did not select the exact audited element" );
+
+            var book = studio.Session.Project.After!;
+            var bytes = Snapshot( book );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            studio.Session.UpdateDraft( buffer, "<html" );
+            var caret = code.CaretOffset;
+            list.SelectedItem = finding;
+            open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.ProblemNavigationTask );
+            Check( studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale && code.CaretOffset == caret,
+                "The shared table navigated to a stale accessibility finding" );
+            Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Audit navigation applied or lost the invalid draft" );
+            studio.CloseTestSession();
+        } );
+    }
+
+    private StudioWindow OpenAccessibilityProblems()
+    {
+        var source = AuditedSource.Replace( "<h1>Title</h1><p>", "<h1 id='duplicate'>Title</h1><p id='duplicate'>", StringComparison.Ordinal );
+        var studio = OpenRevisionSource( source );
+        studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityFinding?>( null );
+        Execute( studio, "workspace-review", "validation", "accessibility-audit", "focus-validation" );
+        return studio;
     }
 
     /// <summary>

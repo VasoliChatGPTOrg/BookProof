@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
         ApplyValidationLabel( _validationCounter, status.Global, status.Stale );
         ShowValidationFamilyCounts( state, status.Stale );
         _problems.MarkStale( status.Stale );
+        ShowAccessibilityProblems();
         Describe( ValidationStatus, UiText.Format( UiText.ValidationStatusName, status.Global ), status.Help );
     }
 

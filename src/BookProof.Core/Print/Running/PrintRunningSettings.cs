@@ -11,14 +11,19 @@ namespace Vipl.BookProof.Core;
 /// page after them.</item>
 /// <item><c>headerOffset</c> and <c>footerOffset</c> are the distances between the text area and the header above it or
 /// the footer below it.</item>
-/// <item><c>pageMap</c> has no defined form yet; <see cref="PageMapNotApplied"/> reports a profile that states one.</item>
+/// <item><c>pageMap</c> is the advanced running matter of <see cref="PrintPageMap"/> (#590): numbering ranges that take the
+/// place of the settings above on the pages they cover, header and footer variants and their alignment.</item>
 /// </list>
+/// <see cref="BoundRight"/> comes from the binding of the page setup and says which edge of a page is its outer one.
 /// </summary>
 public sealed record PrintRunningSettings( string HeaderTemplate, string FooterTemplate, int NumberStart, int UnnumberedPages, bool RomanFrontMatter, double HeaderOffsetPoints,
-    double FooterOffsetPoints, bool PageMapNotApplied )
+    double FooterOffsetPoints, PrintPageMap PageMap, bool BoundRight )
 {
+    /// <summary>The key of the advanced running matter, whose problems the inspector lists under its field.</summary>
+    public const string PageMapKey = "pageMap";
+
     private const string HeaderKey = "header", FooterKey = "footer", HeaderTextKey = "headerText", FooterTextKey = "footerText", NumberStartKey = "numberStart", SkipKey = "skipNumber",
-        RomanKey = "frontRoman", PageMapKey = "pageMap", HeaderOffsetKey = "headerOffset", FooterOffsetKey = "footerOffset";
+        RomanKey = "frontRoman", HeaderOffsetKey = "headerOffset", FooterOffsetKey = "footerOffset";
 
     private const string None = "none", Custom = "custom", ChapterTitle = "chapter-title", BookTitle = "book-title";
     private const double PointsPerMillimeter = 72 / 25.4;
@@ -26,17 +31,21 @@ public sealed record PrintRunningSettings( string HeaderTemplate, string FooterT
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ HeaderKey, FooterKey, HeaderTextKey, FooterTextKey, NumberStartKey, SkipKey, RomanKey, PageMapKey, HeaderOffsetKey, FooterOffsetKey ];
 
-    /// <summary>The settings among <see cref="SettingKeys"/> that are read only to report that the print does not apply them.</summary>
-    public static ImmutableArray<string> UnappliedKeys { get; } = [ PageMapKey ];
-
     /// <summary>Whether any page can carry a header or a footer.</summary>
-    public bool HasRunningText => HeaderTemplate.Length > 0 || FooterTemplate.Length > 0;
+    public bool HasRunningText => Templates.Any( template => template.Length > 0 );
 
-    /// <summary>Whether a template names the section of a page, which only the contents of the output give.</summary>
-    public bool UsesSections => ( HeaderTemplate + FooterTemplate ).Contains( PrintRunningMatter.SectionToken, StringComparison.Ordinal );
+    /// <summary>
+    /// Whether the running matter needs the sections of the output, which only its contents give: a template names the
+    /// section of a page, or a variant is for the first page or every page of a section.
+    /// </summary>
+    public bool UsesSections => Templates.Any( template => template.Contains( PrintRunningMatter.SectionToken, StringComparison.Ordinal ) )
+        || PageMap.Variants.Any( variant => variant.Selector is PrintRunningSelector.First or PrintRunningSelector.Section );
 
     /// <summary>Whether the pages are numbered otherwise than from one on the first page.</summary>
-    public bool NumbersDifferFromPages => NumberStart != 1 || UnnumberedPages > 0;
+    public bool NumbersDifferFromPages => NumberStart != 1 || UnnumberedPages > 0 || PageMap.Numbers;
+
+    /// <summary>Every header and footer template the pages can take: those of the settings and those of the variants.</summary>
+    public IEnumerable<string> Templates => [ HeaderTemplate, FooterTemplate, .. PageMap.Variants.Select( variant => variant.Template ) ];
 
     public static PrintRunningSettings Read( PrintProfile profile )
     {
@@ -63,7 +72,8 @@ public sealed record PrintRunningSettings( string HeaderTemplate, string FooterT
             PrintProfiles.Value( profile, RomanKey ).Flag,
             Points( HeaderOffsetKey ),
             Points( FooterOffsetKey ),
-            Text( PageMapKey ).Length > 0 );
+            PrintPageMap.Parse( PrintProfiles.Value( profile, PageMapKey ).Text ),
+            PrintMargins.BoundRight( profile ) );
 
         string Text( string key ) => PrintProfiles.Value( profile, key ).Text.Trim();
 

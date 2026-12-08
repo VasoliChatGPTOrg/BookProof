@@ -36,6 +36,46 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #590 Declarative page map, running-text variants and mirrored running matter (see `git log --grep "#590"`, local `23a9b0ef`)
+
+State: pushed to main and verified locally. Do **not** close #590: no CI run covers it, the capture awaits a
+person's approval, and the blank-page decision needs the owner.
+
+- **Page map format** (`Print/Running/PrintPageMap.cs`): the `pageMap` setting is applied. One statement per line or
+  `;`, `#` comments, at most 200 statements; declarative only (it runs, loads and looks up nothing).
+  - Numbering ranges count physical pages (`1-4 = i`, `5 = none`, `6- = 1`, `200- = A-1`): decimal, lower or upper
+    Roman, optional Unicode prefix; a prefix before a Roman numeral must end in a non-letter ("Appendix" is refused,
+    not read as 509). Ranges may not overlap; pages outside every range keep numberStart / skipNumber / frontRoman.
+  - `{pages}` is the label of the last plain-decimal page; unchanged without a map.
+  - Variants `blank`, `first` (a page where a first-level contents entry starts), `section N`, `odd`, `even`, for
+    `header` or `footer`, in that precedence, then the ordinary settings; an empty template suppresses the text.
+  - Mirroring: `align = outside | inside | center` follows the binding side.
+- **Labels:** logical `Label`; new `Historical` (last `pagebreak`/`doc-pagebreak` on or before the page); physical
+  index. New tokens `{physical}` and `{historical}`. PDF page labels are written per page when the map numbers
+  pages; contents (#589) and index (#595) follow the map through `PrintRunningMatter.Label`.
+- **Blank pages:** a page with no line of text keeps its label and place but carries no running text unless a
+  `blank` variant says otherwise.
+- **Problems:** unreadable statements, overlaps, repeated variants or alignments and an over-limit map are left out,
+  each a `PageMapNotValid` finding and an inspector problem (English, sr-Latn). `PageMapNotApplied` and
+  "not applied: 590" are removed. The overlay layer is kept; margin boxes are not used.
+- **Test changes with provenance:** `CoreSuite.PrintRunning` — the #459 assertion "any page map is reported as not
+  applied" is superseded by #590 ("Define safe pageMap format") and now expects `PageMapNotValid` for an unreadable
+  statement; token and overflow assertions unchanged; helpers became shared members. `CoreSuite.PrintInspector` no
+  longer references `PrintRunningSettings.UnappliedKeys`.
+- **New tests:** `CoreSuite.PrintPageMap` (5 checks: parsing and problems, variant precedence and blank pages, real
+  layout with a right-hand blank page and exact PDF labels with a Cyrillic prefix, historical labels, repeat-identical
+  PDF, untouched book, mirroring and overflow, contents labels); `GuiSuite.PrintPageMap` (problems while typing, read
+  with the field status, cleared on correction); capture `print-page-map-{dark,light,graphite,warmlight}`.
+- **Local evidence (on `a4c25bb6`):** Release build 0 warnings; Core 687/687; GUI running 7, print 29, page 45
+  (full subsets on the #592 base, page-map check re-run after the #602 rebase); format 0; clones exit 0; `tests/ci`
+  121 OK.
+- **Owner decisions:** "blank" means "no line of text" because the engine's `IsReservedBlankSlot` is internal, so a
+  picture-only page also gets no running text; running text on blank pages is off by default; `first` is a section
+  start, not the document's first page; `section N` counts first-level entries (no selection by name).
+- **Open:** an engine flag for blank pages; #453 `chapterMark` recto/verso is still not applied by the print;
+  `PrintSettings.Change(...)` does not raise `Edited`, so inspector captures using it do not refresh the preview
+  (separate defect, worth a TD issue).
+
 ## 2026-12-08 — #592 Installed-font selection and license-aware embedding (see `git log --grep "#592"`, local `c29f906c`)
 
 State: pushed to main and verified locally. Do **not** close #592: no CI run covers it, the capture awaits a

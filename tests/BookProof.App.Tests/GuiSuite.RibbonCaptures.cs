@@ -39,14 +39,40 @@ internal sealed partial class GuiSuite
         CapturePrintSpacingPreview();
         CapturePrintFontFamilies();
         CapturePrintCoverPreview();
+        CapturePrintPageMap();
         CapturePrintComparison();
         CaptureProofingFindings();
+        CaptureAccessibilityProblems();
         CaptureCitationStyle();
         CaptureBibliography();
         CaptureBibliographySettings();
         CaptureCitationRefresh();
         _captureReport.Save();
         return _failed == 0 ? 0 : 1;
+    }
+
+    // Issue #602: show native audit and validation rows together across the supported dock widths and themes.
+    private void CaptureAccessibilityProblems() => Test( "The shared Problems table renders accessibility and validation rows across themes and widths",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Problems captures need a capture report." );
+        var studio = OpenAccessibilityProblems();
+        CapturePanelAtWidths( report, studio, "accessibility-problems", studio.UpdateLayout );
+        studio.CloseTestSession();
+    } );
+
+    private static void CapturePanelAtWidths( GuiCaptureReport report, StudioWindow studio, string name, Action prepare )
+    {
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                Dispatcher.UIThread.RunJobs();
+                prepare();
+                report.Add( studio, name + "-" + theme + "-" + size, "panel", theme );
+            }
+        }
     }
 
     private void CaptureReferenceImport() => Test( "The reference import preview renders at the documented workspace widths and themes",
@@ -159,6 +185,28 @@ internal sealed partial class GuiSuite
         },
         studio => studio.PrintSettings.Reveal( PrintSettingCategory.Fonts, "font", false ) );
 
+    // Issue #590 ("native UI/captures"): the running matter page map as several lines, one of which the print leaves out
+    // and lists under the field, rendered for review in every theme.
+    private void CapturePrintPageMap() => CapturePrintInspector( "The print inspector's running matter page map with a statement it leaves out renders in each application theme",
+        "print-page-map",
+        studio =>
+        {
+            // Typed into the field, as a person edits it, so the inspector's edit reaches the project profile and the preview.
+            Execute( studio, "print-page-numbering" );
+            ( ( TextBox ) studio.PrintSettings.Editor( "pageMap" )! ).Text = "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}";
+            Dispatcher.UIThread.RunJobs();
+        },
+        studio =>
+        {
+            // The field after the map is brought into view, so the problem listed under the map shows above it.
+            studio.PrintSettings.Reveal( PrintSettingCategory.RunningMatter, "footnotePlacement", false );
+            Check( studio.PrintSettings.ProblemsOf( "pageMap" ) is not null, "The page map capture must show the statement the print leaves out" );
+            Dispatcher.UIThread.RunJobs();
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.Artifacts is { } shown && PeachDrawing.PDF.PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
+                "The preview of the page map capture does not show the labels of the map" );
+        } );
+
     // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
     // the print of a synthetic Original beside the print of its longer, reworded Revision, at one page in every theme and
     // every capture width, and as facing spreads of the first changed page, so a person can review the comparison.
@@ -170,17 +218,11 @@ internal sealed partial class GuiSuite
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-print", "print-compare" );
         SelectRibbonPage( studio, StudioRibbonTab.Typesetting );
-        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        CapturePanelAtWidths( report, studio, "print-compare", () =>
         {
-            foreach ( var ( size, width ) in CaptureWidths )
-            {
-                ResizeStudio( studio, width );
-                Dispatcher.UIThread.RunJobs();
-                SettlePrintPreview( studio );
-                Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
-                report.Add( studio, "print-compare-" + theme + "-" + size, "panel", theme );
-            }
-        }
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
+        } );
 
         ResizeStudio( studio, 1440 );
         Execute( studio, "theme-light", "print-view-facing" );

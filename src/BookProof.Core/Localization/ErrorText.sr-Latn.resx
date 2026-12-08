@@ -2372,8 +2372,26 @@ POSLE
   <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
     <value>Zaglavlje ili podnožje ne staje: margina nema mesta za njega na zadatom odstojanju ili je tekst širi od površine teksta.</value>
   </data>
-  <data name="PrintPageMapNotApplied" xml:space="preserve">
-    <value>Mapa brojeva strana se ne primenjuje: ova verzija numeriše strane samo podešavanjima početka, preskakanja i rimskih brojeva.</value>
+  <data name="PrintPageMapTooLong" xml:space="preserve">
+    <value>Mapa strana ima više od {0} naredbi; naredbe posle njih se ne primenjuju.</value>
+  </data>
+  <data name="PrintPageMapStatementNotUnderstood" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije opseg strana, varijanta zaglavlja ili podnožja ni poravnanje; ne primenjuje se.</value>
+  </data>
+  <data name="PrintPageMapRangeNotValid" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije opseg strana: fizičke strane se broje od 1 do {2}, a opseg ne može da se završi pre nego što počne.</value>
+  </data>
+  <data name="PrintPageMapLabelNotValid" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije oznaka prve strane: napišite none, broj do {2} ili rimski broj do {3}, po potrebi iza prefiksa; prefiks ispred rimskog broja ne završava se slovom.</value>
+  </data>
+  <data name="PrintPageMapRangeOverlaps" xml:space="preserve">
+    <value>Mapa strana, red {0}: strane {1} već numeriše raniji red; ovaj opseg se ne primenjuje.</value>
+  </data>
+  <data name="PrintPageMapAlignmentNotValid" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije poravnanje; napišite center, outside ili inside.</value>
+  </data>
+  <data name="PrintPageMapStatementRepeated" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ ponovo navodi ono što navodi raniji red; ne primenjuje se.</value>
   </data>
   <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
     <value>Plan automatizacije može imati najviše {0} faza.</value>

@@ -113,6 +113,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintSettingDependencies();
         PrintSettingDiagnostics();
         PrintInstalledFontSelector();
+        PrintPageMapInspector();
         PrintSettingComputedPreview();
         PrintCoverInspector();
         PrintProfileFindingsAndParagraphCss();
