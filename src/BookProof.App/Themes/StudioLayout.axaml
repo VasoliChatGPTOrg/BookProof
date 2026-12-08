@@ -341,6 +341,9 @@
       <x:Double x:Key="Studio.Layout.Ribbon.GalleryWidth">430</x:Double>
       <x:Double x:Key="Studio.Layout.Ribbon.Height">74</x:Double>
       <x:Double x:Key="Studio.Layout.Ribbon.CommandHeight">66</x:Double>
+      <!-- A secondary ribbon command is a fixed square; two of them and the stack gap fill a primary command's height. -->
+      <x:Double x:Key="Studio.Layout.Ribbon.SmallCommandSize">24</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.LargeCommandHeight">52</x:Double>
       <x:Double x:Key="Studio.Layout.Ribbon.CompactChoiceWidth">94</x:Double>
       <!-- The print ribbons' compact fields share the height of a small command, so that two rows fit a group. -->
       <x:Double x:Key="Studio.Layout.Ribbon.PrintFieldHeight">24</x:Double>
@@ -375,6 +378,8 @@
       <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">502</x:Double>
       <x:Double x:Key="Studio.Layout.Shell.NavigatorHideBelow">1080</x:Double>
       <x:Double x:Key="Studio.Layout.Shell.NavigatorMinimum">160</x:Double>
+      <!-- Whether only one tool panel (navigator, inspector or bottom tools) is shown at a time; the phone layout sets it (#573). -->
+      <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">False</x:Boolean>
       <x:String x:Key="Studio.Layout.Shell.Rows">Auto,*,Auto</x:String>
       <x:Double x:Key="Studio.Layout.Status.MinHeight">26</x:Double>
       <Thickness x:Key="Studio.Layout.Shell.SidePanelMargin">0</Thickness>
@@ -396,6 +401,9 @@
       <x:Double x:Key="Studio.Layout.Status.SegmentGap">7</x:Double>
       <x:Double x:Key="Studio.Layout.Status.SeparatorHeight">14</x:Double>
       <x:Double x:Key="Studio.Layout.Status.SingleRowWidth">1100</x:Double>
+      <!-- Below this width the status messages, the document context and the work row each take a row of their own;
+           the touch layouts raise it (#573). -->
+      <x:Double x:Key="Studio.Layout.Status.StackedBelow">0</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationHeight">24</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationMaxWidth">220</x:Double>
       <Thickness x:Key="Studio.Layout.Status.ValidationPadding">4,0</Thickness>
@@ -415,6 +423,11 @@
       <Thickness x:Key="Studio.Layout.Title.Margin">12,4</Thickness>
       <x:Double x:Key="Studio.Layout.Title.SearchWidth">200</x:Double>
       <x:Double x:Key="Studio.Layout.Title.CompactBelow">1180</x:Double>
+      <!-- The tool and document tabs of a touch window: a full target plus the document tab's border (#573). -->
+      <x:Double x:Key="Studio.Layout.Touch.TabHeight">44</x:Double>
+      <!-- Below this width the title row keeps only Undo of the quick access commands and leaves the book title to the
+           document tab, source header and status bar; the phone layout raises it (#573). -->
+      <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">0</x:Double>
       <Thickness x:Key="Studio.Layout.Dialog.ContentInset">24</Thickness>
       <x:Double x:Key="Studio.Layout.Dialog.FormGap">12</x:Double>
       <Thickness x:Key="Studio.Layout.Dialog.DetailGap">0,8,0,0</Thickness>
@@ -599,6 +612,44 @@
     <x:Double x:Key="Studio.Layout.BookThemesDialog.MinWidth">480</x:Double>
     <x:Double x:Key="Studio.Layout.BookThemesDialog.MinHeight">420</x:Double>
     <x:Double x:Key="Studio.Layout.Ribbon.ClipboardGap">2</x:Double>
+    <!-- Issue #573: the touch layouts of the single-view build (tablet and phone) replace these shared metrics in the
+         view that hosts the workspace, so the same StudioWindow, ribbon and dialogs get touch-sized targets. The
+         keys are the desktop keys above; a value missing here keeps its desktop size. -->
+    <ResourceDictionary x:Key="Studio.Layout.TouchMetrics">
+      <x:Double x:Key="Studio.Layout.Target.Minimum">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Command.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.IconCommand.Width">40</x:Double>
+      <x:Double x:Key="Studio.Layout.IconCommand.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Field.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Choice.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.EditorMode.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Contents.RowHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.TabHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.SmallCommandSize">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.LargeCommandHeight">84</x:Double>
+      <x:String x:Key="Studio.Layout.Ribbon.GroupRows">84,14</x:String>
+      <x:Double x:Key="Studio.Layout.Ribbon.CommandHeight">98</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.Height">106</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.CollapsedGroupWidth">48</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.PrintFieldHeight">40</x:Double>
+      <x:String x:Key="Studio.Layout.Document.Rows">44,*,5,150</x:String>
+      <x:String x:Key="Studio.Layout.SourcePane.Rows">48,*</x:String>
+      <x:Double x:Key="Studio.Layout.StyleGallery.More.Size">40</x:Double>
+      <x:Double x:Key="Studio.Layout.StyleGallery.Page.Height">22</x:Double>
+      <Thickness x:Key="Studio.Layout.SourcePane.HeaderPadding">10,4</Thickness>
+      <x:Double x:Key="Studio.Layout.Status.MinHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Status.ValidationHeight">40</x:Double>
+      <x:Double x:Key="Studio.Layout.Status.StackedBelow">1100</x:Double>
+    </ResourceDictionary>
+    <!-- Issue #573: the phone layout adds these to the touch metrics. The workspace is laid out at the phone's own width
+         (100 % scale), shows one tool panel at a time and lets the document keep the rest of the width. -->
+    <ResourceDictionary x:Key="Studio.Layout.PhoneMetrics">
+      <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumWidth">320</x:Double>
+      <x:Double x:Key="Studio.Layout.Workspace.PhoneMinimumHeight">560</x:Double>
+      <x:Boolean x:Key="Studio.Layout.Shell.SingleToolPanel">True</x:Boolean>
+      <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">600</x:Double>
+      <x:Double x:Key="Studio.Layout.Shell.MinimumDocumentWidth">0</x:Double>
+    </ResourceDictionary>
   </Styles.Resources>
   <Style Selector="Window.studio-language-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.LanguageDialog.Width}" />
@@ -957,6 +1008,12 @@
   </Style>
   <Style Selector="Window.studio Button.studio-command-search">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Title.SearchWidth}" />
+  </Style>
+  <!-- The layout picker and More tabs keep their desktop size, which exceeds the desktop minimum target; the touch
+       layouts raise the minimum (#573). -->
+  <Style Selector="Window.studio Button.studio-layout-picker, Window.studio TabControl.studio-ribbon /template/ ContentPresenter#PART_RibbonOverflow &gt; Button">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
   <Style Selector="Window.studio Button.studio-command-search.studio-compact">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
@@ -2059,11 +2116,11 @@
   </Style>
   <Style Selector="Window.studio Button.studio-ribbon-small, Window.studio Button.studio-icon-command, Window.studio ToggleButton.studio-ribbon-small, Window.studio ToggleButton.studio-icon-command">
     <Setter Property="Padding" Value="2,0" />
-    <Setter Property="MinHeight" Value="24" />
-    <Setter Property="Height" Value="24" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
   </Style>
   <Style Selector="Window.studio Button.studio-ribbon-large, Window.studio SplitButton.studio-ribbon-large">
-    <Setter Property="Height" Value="52" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.LargeCommandHeight}" />
     <Setter Property="Padding" Value="3,1" />
   </Style>
   <Style Selector="Window.studio Button.studio-ribbon-large Viewbox.studio-glyph, Window.studio SplitButton.studio-ribbon-large Viewbox.studio-glyph">
@@ -2074,7 +2131,7 @@
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.Ribbon.CommandGap}" />
   </Style>
   <Style Selector="Grid.studio-ribbon-content Button.studio-icon-command, Grid.studio-ribbon-content ToggleButton.studio-icon-command">
-    <Setter Property="Width" Value="24" />
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Ribbon.SmallCommandSize}" />
   </Style>
   <Style Selector="Grid.studio-ribbon-content Button, Grid.studio-ribbon-content ToggleButton, Grid.studio-ribbon-content SplitButton, Grid.studio-ribbon-content ComboBox">
     <Setter Property="FontSize" Value="12" />
@@ -2141,5 +2198,27 @@
     <Setter Property="MinWidth" Value="38" />
     <Setter Property="MinHeight" Value="20" />
     <Setter Property="Padding" Value="5,1" />
+  </Style>
+  <!-- Issue #573: a touch window of the single view raises every input, tab and button of the shared workspace and its
+       dialogs to the touch target. The paging arrows of a style gallery stay small: the expand button beside them and
+       swiping the gallery reach the same styles. -->
+  <Style Selector="Window.studio.studio-touch TextBox, Window.studio.studio-touch ComboBox, Window.studio.studio-touch Button:not(.studio-gallery-arrow), Window.studio.studio-touch ToggleButton">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
+  <Style Selector="Window.studio.studio-touch Button:not(.studio-gallery-arrow), Window.studio.studio-touch ToggleButton">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+  </Style>
+  <Style Selector="Window.studio.studio-touch TabItem">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Touch.TabHeight}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Touch.TabHeight}" />
+  </Style>
+  <Style Selector="Window.studio.studio-touch TabControl.studio-ribbon TabItem">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Ribbon.TabHeight}" />
+  </Style>
+  <Style Selector="Window.studio.studio-touch TabItem /template/ Button#CloseDocumentButton">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Target.Minimum}" />
   </Style>
 </Styles>

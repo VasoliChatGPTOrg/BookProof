@@ -93,6 +93,7 @@ public sealed partial class StudioWindow
         };
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
+        AttachTouchZoom( scroll );
         pane.DesignScroll = scroll;
         AttachDesignRange( scroll, side );
         if ( flow.DeferredBlocks.Count > 0 )

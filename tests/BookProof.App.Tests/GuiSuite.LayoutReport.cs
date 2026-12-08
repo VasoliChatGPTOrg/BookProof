@@ -158,10 +158,7 @@ internal sealed partial class GuiSuite
             {
                 Dispatcher.UIThread.RunJobs();
                 surface.UpdateLayout();
-                var findings = GuiCaptureReport.Describe( surface )
-                    .Where( control => control![ "clipped" ]!.GetValue<bool>() || control[ "unnamed" ]!.GetValue<bool>() )
-                    .Select( control => control![ "type" ] + " " + ( control[ "name" ] ?? control[ "automationName" ] ?? control[ "text" ] ) + " " + control[ "bounds" ]!.ToJsonString() )
-                    .ToArray();
+                var findings = GuiCaptureReport.Faults( surface );
                 Check( findings.Length == 0, name + " has clipped or unnamed controls: " + string.Join( "; ", findings ) );
             }
         } );

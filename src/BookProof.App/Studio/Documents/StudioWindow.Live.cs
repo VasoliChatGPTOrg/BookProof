@@ -366,6 +366,8 @@ public sealed partial class StudioWindow
         AttachDraftHistory( source, buffer, EditorView.Code );
         source.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         source.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        AttachTouchZoom( source );
+        DescribeCodeInput( source );
         AttachSourceContextMenu( source, buffer, syntax );
         AttachSourceCompletion( source, buffer );
         AttachSourceNavigation( source, buffer );
@@ -506,6 +508,7 @@ public sealed partial class StudioWindow
         Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        AttachTouchZoom( scroll );
         scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
         return scroll;
 

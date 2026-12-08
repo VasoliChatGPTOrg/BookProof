@@ -5142,6 +5142,9 @@ Revision: {1}</value>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Save or open a project first.</value>
   </data>
+  <data name="MoreRibbonGroups" xml:space="preserve">
+    <value>More groups</value>
+  </data>
   <data name="MoreTabs" xml:space="preserve">
     <value>More tabs</value>
   </data>

@@ -9,7 +9,7 @@ internal sealed class DocumentSurface
     internal ContentControl Editor { get; }
     internal ContentControl Bottom { get; }
 
-    internal DocumentSurface( INameScope names )
+    internal DocumentSurface( INameScope names, StyledElement layoutHost )
     {
         Documents = RegisterControl( names, "StudioDocumentTabs", new TabControl
         {
@@ -24,7 +24,7 @@ internal sealed class DocumentSurface
         Bottom = RegisterControl( names, "StudioBottom", new ContentControl() );
         Root = new Grid
         {
-            RowDefinitions = StudioLayout.Rows( "Document.Rows" )
+            RowDefinitions = StudioLayout.Rows( "Document.Rows", layoutHost )
         };
         Root.Children.Add( Documents );
         Place( Root, Editor, 1 );

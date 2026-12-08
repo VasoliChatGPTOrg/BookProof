@@ -82,6 +82,13 @@ internal sealed class GuiCaptureReport
 
     private static int Count( JsonArray controls, string flag ) => controls.Count( control => control![ flag ]?.GetValue<bool>() == true );
 
+    /// <summary>The clipped or unnamed controls of a surface, each named with its type, identity, bounds and clipping ancestor.</summary>
+    internal static string[] Faults( TopLevel surface ) => Describe( surface )
+        .Where( control => control![ "clipped" ]!.GetValue<bool>() || control[ "unnamed" ]!.GetValue<bool>() )
+        .Select( control => control![ "type" ] + " " + ( control[ "name" ] ?? control[ "automationName" ] ?? control[ "text" ] ) + " " + control[ "bounds" ]!.ToJsonString()
+            + ( control[ "clipped" ]!.GetValue<bool>() ? " clipped by " + control[ "clippedBy" ] : " unnamed" ) )
+        .ToArray();
+
     /// <summary>The named and interactive controls of a surface with their bounds, states and layout findings.</summary>
     internal static JsonArray Describe( TopLevel surface )
     {
@@ -93,9 +100,8 @@ internal sealed class GuiCaptureReport
 
         foreach ( var control in reported )
         {
-            if ( control.TranslatePoint( default, surface ) is not { } origin )
+            if ( ScreenBounds( control, surface ) is not { } bounds )
                 continue;
-            var bounds = new Rect( origin, control.Bounds.Size );
             var visible = VisibleBounds( control, surface, bounds, out var clippedBy, out var scrollable );
             var clipped = bounds.Width - visible.Width > ClipTolerance || bounds.Height - visible.Height > ClipTolerance;
             var node = new JsonObject
@@ -185,9 +191,9 @@ internal sealed class GuiCaptureReport
         scrollable = false;
         foreach ( var ancestor in control.GetVisualAncestors().OfType<Control>().Where( ancestor => ancestor.ClipToBounds ) )
         {
-            if ( ancestor.TranslatePoint( default, surface ) is not { } origin )
+            if ( ScreenBounds( ancestor, surface ) is not { } clipBounds )
                 continue;
-            var clip = visible.Intersect( new Rect( origin, ancestor.Bounds.Size ) );
+            var clip = visible.Intersect( clipBounds );
             if ( clip == visible )
                 continue;
             visible = clip;
@@ -202,6 +208,11 @@ internal sealed class GuiCaptureReport
         }
         return inside;
     }
+
+    // Issue #573: a single view lays a phone's workspace out at its minimum size and scales it down, so a control's place on
+    // the surface includes the transforms of its ancestors; without one this is its translated layout rectangle.
+    private static Rect? ScreenBounds( Visual control, TopLevel surface ) =>
+        control.TransformToVisual( surface ) is { } transform ? new Rect( control.Bounds.Size ).TransformToAABB( transform ) : null;
 
     private static JsonArray Numbers( Rect bounds ) =>
         [ Math.Round( bounds.X, 1 ),

@@ -122,7 +122,7 @@ public sealed partial class StudioWindow : Window
         Classes.Add( StudioClasses.Studio );
         ConfigureRibbonTitleBar();
         _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
-        _document = new( _names );
+        _document = new( _names, this );
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, StyleGallery( BookStyles.Defaults ) );
         _validation = new( _names );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
@@ -131,13 +131,13 @@ public sealed partial class StudioWindow : Window
         _problems.SetContext( State, null );
         Shell = new Grid
         {
-            RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
+            RowDefinitions = StudioLayout.Rows( "Shell.Rows", this )
         };
         Shell.Children.Add( BuildRibbon() );
         _ribbonToolPanes = BuildRibbonToolPanes();
         Body = new Grid
         {
-            ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),
+            ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns", this ),
             Classes = { StudioClasses.WorkspaceBody }
         };
         _navigatorPanelWidth = Body.ColumnDefinitions[ 0 ].Width;

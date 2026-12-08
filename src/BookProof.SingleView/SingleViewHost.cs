@@ -1,3 +1,5 @@
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 
 
@@ -21,8 +23,10 @@ public sealed class SingleViewHost : Panel
     public SingleViewHost()
     {
         _current = this;
+        AddHandler( PointerPressedEvent, NoticeTouch, RoutingStrategies.Tunnel, true );
         SizeChanged += ( _, _ ) =>
         {
+            UpdateFormFactor();
             foreach ( var ( window, layer ) in _layers.Where( entry => entry.Value.IsVisible ).ToArray() )
             {
                 Fit( window, layer );
@@ -32,8 +36,26 @@ public sealed class SingleViewHost : Panel
 
     internal static SingleViewHost Current => _current ?? throw new InvalidOperationException( "The single-view host has not been created." );
 
-    /// <summary>The view's size, or a tablet-sized assumption until the platform has measured it.</summary>
-    internal Size ViewSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size : UnmeasuredViewSize;
+    /// <summary>The view's size, its top level's before the view is laid out, or a tablet-sized assumption until either is measured.</summary>
+    internal Size ViewSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size
+        : TopLevel.GetTopLevel( this )?.ClientSize is { Width: > 0, Height: > 0 } client ? client : UnmeasuredViewSize;
+
+    /// <summary>
+    /// Whether the view takes touch input: Android and iOS from the start, the browser from the first touch. Issue #573:
+    /// touch screens get the touch layout of the shared workspace.
+    /// </summary>
+    internal bool TouchInput
+    {
+        get;
+        set
+        {
+            field = value;
+            UpdateFormFactor();
+        }
+    } = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS();
+
+    /// <summary>The layout the view's size and input currently call for.</summary>
+    internal WorkspaceFormFactor FormFactor { get; private set; }
 
     /// <summary>The workspace window that currently fills the view.</summary>
     public Window? Workspace { get; private set; }
@@ -58,6 +80,7 @@ public sealed class SingleViewHost : Panel
         };
         _layers[ window ] = layer;
         Children.Add( layer );
+        window.Classes.Set( StudioClasses.Touch, FormFactor != WorkspaceFormFactor.Desktop );
     }
 
     internal void Add( Window window )
@@ -66,6 +89,7 @@ public sealed class SingleViewHost : Panel
         if ( window.Owner is null )
         {
             ShowWorkspace( window, layer );
+            ( window as StudioWindow )?.ApplyFormFactor( FormFactor );
         }
         else
         {
@@ -96,6 +120,37 @@ public sealed class SingleViewHost : Panel
         {
             Children.Remove( layer );
             Children.Add( layer );
+        }
+    }
+
+    /// <summary>
+    /// Chooses the form factor for the view's current size and input and, when it changes, gives the view that form
+    /// factor's layout metrics and lays the workspace out for it. Dialogs share the view's metrics.
+    /// </summary>
+    internal void UpdateFormFactor()
+    {
+        var formFactor = WorkspaceFormFactors.Classify( ViewSize, TouchInput );
+        if ( formFactor == FormFactor )
+            return;
+        FormFactor = formFactor;
+        WorkspaceFormFactors.Apply( Resources, formFactor );
+        foreach ( var window in _layers.Keys )
+        {
+            window.Classes.Set( StudioClasses.Touch, formFactor != WorkspaceFormFactor.Desktop );
+        }
+
+        if ( Workspace is StudioWindow studio )
+        {
+            studio.ApplyFormFactor( formFactor );
+            Fit( studio, _layers[ studio ] );
+        }
+    }
+
+    private void NoticeTouch( object? sender, PointerPressedEventArgs e )
+    {
+        if ( e.Pointer.Type == PointerType.Touch && !TouchInput )
+        {
+            TouchInput = true;
         }
     }
 

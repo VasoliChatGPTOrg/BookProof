@@ -5142,6 +5142,9 @@ Revizija: {1}</value>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Prvo sačuvajte ili otvorite projekat.</value>
   </data>
+  <data name="MoreRibbonGroups" xml:space="preserve">
+    <value>Još grupa</value>
+  </data>
   <data name="MoreTabs" xml:space="preserve">
     <value>Još kartica</value>
   </data>

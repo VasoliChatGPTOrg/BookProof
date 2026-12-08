@@ -118,13 +118,15 @@ public sealed partial class StudioWindow
     {
         var identity = _ribbonIdentity?.DesiredSize.Width ?? 0;
         var actions = _ribbonActions?.DesiredSize.Width ?? 0;
+        // A phone header hides the document title (#573), so it reserves no title width.
+        var title = _ribbon.DocumentTitle.IsVisible;
         var fallback = Math.Max( identity, 120 ) + Math.Max( actions, OperatingSystem.IsMacOS() ? 82 : 180 )
-            + StudioLayout.Number( "Ribbon.HeaderMinimumTitle" );
+            + ( title ? StudioLayout.Number( "Ribbon.HeaderMinimumTitle" ) : 0 );
         var titleMargin = StudioLayout.Metric<Thickness>( "Title.Margin" );
         var headerMargin = StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin" );
         var measured = identity + actions + _ribbon.Save.DesiredSize.Width +
             titleMargin.Left + titleMargin.Right + headerMargin.Left + headerMargin.Right + StudioLayout.Number( "Title.ColumnGap" )
-            + StudioLayout.Number( "Ribbon.HeaderMinimumTitleText" );
+            + ( title ? StudioLayout.Number( "Ribbon.HeaderMinimumTitleText" ) : 0 );
         return Math.Max( fallback, measured );
     }
 

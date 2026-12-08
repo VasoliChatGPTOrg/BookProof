@@ -167,6 +167,10 @@ internal static class StudioClasses
     internal const string LanguageDialog = "studio-language-dialog";
     internal const string LayoutChoice = "studio-layout-choice";
     internal const string LayoutPanel = "studio-layout-panel";
+
+    /// <summary>The header's workspace layout picker; a touch layout gives it a full touch target (#573).</summary>
+    internal const string LayoutPicker = "studio-layout-picker";
+
     internal const string LayoutSchematic = "studio-layout-schematic";
     internal const string LicenseText = "studio-license-text";
     internal const string LicensesDialog = "studio-licenses-dialog";
@@ -372,6 +376,9 @@ internal static class StudioClasses
     internal const string ThemeTile = "studio-theme-tile";
     internal const string TitleBar = "studio-title-bar";
     internal const string ToolTabs = "studio-tool-tabs";
+
+    /// <summary>A window of a single view on a tablet or phone; its inputs, tabs and buttons get touch-sized targets (#573).</summary>
+    internal const string Touch = "studio-touch";
     internal const string TransformAdded = "studio-transform-added";
     internal const string TransformChanges = "studio-transform-changes";
     internal const string TransformCompare = "studio-transform-compare";
@@ -419,7 +426,6 @@ internal static class StudioClasses
         internal const string DividerSyncOptions = "studio-divider-sync-options";
         internal const string DocumentSplit = "studio-document-split";
         internal const string FindingsColumns = "studio-findings-columns";
-        internal const string LayoutPicker = "studio-layout-picker";
         internal const string LinkedSplit = "studio-linked-split";
         internal const string NoteProblem = "studio-note-problem";
         internal const string PaneCommand = "studio-pane-command";

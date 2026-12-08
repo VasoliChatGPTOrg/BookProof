@@ -10,11 +10,16 @@ namespace Vipl.BookProof.SingleView.Tests;
 
 // Issue #399: the single-view build that the browser, Android and iOS heads run fills each form factor with the
 // workspace, opens the demo book and shows its dialogs inside the view; these checks keep that host working.
-internal sealed class SingleViewSuite( string? output )
+internal sealed partial class SingleViewSuite( string? output )
 {
-    private static readonly ( string Name, int Width, int Height )[] FormFactors =
+    // Issue #573: tablets and phones are touch screens; the desktop browser has a mouse and keeps the desktop layout.
+    private static readonly ( string Name, int Width, int Height, bool Touch )[] FormFactors =
     [
-        ( "tablet-landscape", 1280, 800 ), ( "tablet-portrait", 800, 1280 ), ( "phone-portrait", 390, 844 ), ( "browser-desktop", 1440, 900 )
+        ( "tablet-landscape", 1280, 800, true ),
+        ( "tablet-portrait", 800, 1280, true ),
+        ( "phone-portrait", 390, 844, true ),
+        ( "phone-landscape", 844, 390, true ),
+        ( "browser-desktop", 1440, 900, false )
     ];
 
     private int _passed, _failed;
@@ -22,12 +27,12 @@ internal sealed class SingleViewSuite( string? output )
     internal int Run()
     {
         var report = output is null ? null : new GuiCaptureReport( output );
-        foreach ( var ( name, width, height ) in FormFactors )
+        foreach ( var ( name, width, height, touch ) in FormFactors )
         {
             Test( "The workspace fills a " + name + " view and opens the demo book",
                 () =>
             {
-                var ( view, host, studio ) = Open( width, height );
+                var ( view, host, studio ) = Open( width, height, touch );
                 Check( ReferenceEquals( host.Workspace, studio ), "The workspace window is not the view's workspace" );
                 var shown = studio.GetTransformedBounds()!.Value;
                 var onScreen = shown.Bounds.TransformToAABB( shown.Transform );
@@ -35,6 +40,7 @@ internal sealed class SingleViewSuite( string? output )
                     "The workspace covers " + onScreen + " of a " + width + "x" + height + " view" );
                 Check( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
                 Check( studio.Session.Project.After is not null, "The demo book did not open" );
+                CheckTouchLayout( view, host, studio, width, height, touch );
                 report?.Add( view, "single-view-" + name, "single-view", "light" );
                 view.Close();
             } );
@@ -124,16 +130,18 @@ internal sealed class SingleViewSuite( string? output )
             view.Close();
         } );
 
+        RunTouchChecks();
         report?.Save();
         Console.WriteLine( _passed + " single-view checks passed; " + _failed + " failed." );
         return _failed == 0 ? 0 : 1;
     }
 
-    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height )
+    private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false )
     {
         // The same entry point the browser, Android and iOS heads use.
         BookProofApp.StartupArguments = [ "--demo" ];
         var host = BookProofApp.CreateSingleView();
+        host.TouchInput = touch;
         var view = new Avalonia.Controls.Window
         {
             Width = width,

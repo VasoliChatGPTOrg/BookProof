@@ -34,6 +34,8 @@ public partial class App
         void Start( object? sender, VisualTreeAttachmentEventArgs args )
         {
             host.AttachedToVisualTree -= Start;
+            // The layout metrics of the form factor are in place before the workspace reads them while it is built.
+            host.UpdateFormFactor();
             CreateMainWindow( StartupArguments ).Show();
         }
 

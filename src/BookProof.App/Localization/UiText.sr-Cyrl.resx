@@ -5143,6 +5143,9 @@ ID: {1}
   <data name="NoSavedProject" xml:space="preserve">
     <value>Прво сачувајте или отворите пројекат.</value>
   </data>
+  <data name="MoreRibbonGroups" xml:space="preserve">
+    <value>Још група</value>
+  </data>
   <data name="MoreTabs" xml:space="preserve">
     <value>Још картица</value>
   </data>

@@ -160,7 +160,7 @@ public sealed partial class StudioWindow
         }
         var grid = new Grid
         {
-            RowDefinitions = StudioLayout.Rows( "SourcePane.Rows" ),
+            RowDefinitions = StudioLayout.Rows( "SourcePane.Rows", this ),
             Children = { heading }
         };
         Place( grid, content, 1 );

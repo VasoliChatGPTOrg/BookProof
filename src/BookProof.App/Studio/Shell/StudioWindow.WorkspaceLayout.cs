@@ -677,15 +677,62 @@ public sealed partial class StudioWindow
             action.Classes.Set( StudioClasses.Compact, compactChrome );
         }
 
+        var phoneChrome = width < StudioLayout.Number( "Title.SecondaryQuickAccessBelow", this );
+        foreach ( var action in _secondaryQuickAccess )
+        {
+            action.IsVisible = !phoneChrome;
+        }
+
+        // The book and save state stay in the document tab, the source header and the status bar.
+        _ribbon.DocumentTitle.IsVisible = !phoneChrome;
+
         FitRibbonHeader();
         ArrangeGlobalStatus( width );
         var triple = State is { Mode: WorkMode.Compare, ThreeWay: true };
         var hideNavigator = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
         var hideInspector = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
+        var hideBottom = false;
+        if ( StudioLayout.Metric<bool>( "Shell.SingleToolPanel", this ) )
+        {
+            ( hideNavigator, hideInspector, hideBottom ) = OneToolPanel( hideNavigator, hideInspector );
+        }
+
+        SuppressBottomTools( hideBottom );
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
         ApplyPanel( LeftHost, 0, 1, hideNavigator, ref _navigatorPanelWidth );
         ApplyPanel( InspectorHost, 4, 3, hideInspector, ref _inspectorPanelWidth );
         UpdatePanelToggles();
+    }
+
+    /// <summary>
+    /// Issue #573: a phone shows one tool panel at a time. The region of the most recently selected panel keeps its place;
+    /// without one, the navigator comes before the inspector and both before the bottom tools.
+    /// </summary>
+    private ( bool HideNavigator, bool HideInspector, bool HideBottom ) OneToolPanel( bool hideNavigator, bool hideInspector )
+    {
+        var bottomShown = BottomHost.IsVisible && ToolDock?.Count( DockRegion.Bottom ) != 0;
+        var preferred = ToolDock?.LastSelectedId is { } selected && !ToolDock.IsFloating( selected ) ? ToolDock.RegionFor( selected ) : ( DockRegion? ) null;
+        var shown = preferred switch
+        {
+            DockRegion.Left when !hideNavigator => DockRegion.Left,
+            DockRegion.Right when !hideInspector => DockRegion.Right,
+            DockRegion.Bottom when bottomShown => DockRegion.Bottom,
+            _ => !hideNavigator ? DockRegion.Left : !hideInspector ? DockRegion.Right : DockRegion.Bottom
+        };
+        return ( shown != DockRegion.Left, shown != DockRegion.Right, shown != DockRegion.Bottom );
+    }
+
+    /// <summary>
+    /// Folds the bottom tools away without changing whether they are open or how tall they are, so that the saved tool
+    /// layout and the other form factors keep them as the reader left them.
+    /// </summary>
+    private void SuppressBottomTools( bool suppress )
+    {
+        if ( DocumentHost.Content is not Grid editor )
+            return;
+        var limit = suppress ? 0 : double.PositiveInfinity;
+        editor.RowDefinitions[ DocumentToolRow ].MaxHeight = limit;
+        editor.RowDefinitions[ DocumentToolDividerRow ].MaxHeight = limit;
     }
 
     private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )

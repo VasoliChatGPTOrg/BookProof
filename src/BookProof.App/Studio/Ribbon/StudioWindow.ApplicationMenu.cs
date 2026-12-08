@@ -20,6 +20,12 @@ public sealed partial class StudioWindow
         ( UiText.Workspace, [ ( "mode-compare", UiText.RibbonStartComparison ) ] )
     ];
 
+    /// <summary>
+    /// Quick access commands that a phone leaves to their other places (#573): Redo in the History panel and command
+    /// search, Save in the application menu; both keep their shortcuts.
+    /// </summary>
+    private Control[] _secondaryQuickAccess = [];
+
     private StackPanel HeaderQuickAccess()
     {
         var trigger = Named( "StudioApplicationMenu", Cmd( "application-menu", UiText.ApplicationMenu ) );
@@ -91,7 +97,8 @@ public sealed partial class StudioWindow
             }
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel );
-        return Row( trigger, IconCommand( "undo", UiText.Undo, "undo" ), IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) );
+        _secondaryQuickAccess = [ IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) ];
+        return Row( [ trigger, IconCommand( "undo", UiText.Undo, "undo" ), .. _secondaryQuickAccess ] );
     }
 
     /// <summary>A menu row: the command's icon and name, and its shortcut at the right edge when it has one.</summary>

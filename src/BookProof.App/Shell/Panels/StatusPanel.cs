@@ -8,6 +8,8 @@ internal sealed class StatusPanel
     internal Grid Root { get; }
     private Grid Messages { get; }
     private Grid Document { get; }
+    private StackPanel Work { get; }
+    private StackPanel Zoom { get; }
     internal Button ValidationStatus { get; }
     internal TextBlock SaveState { get; }
     internal Button Drafts { get; }
@@ -32,7 +34,7 @@ internal sealed class StatusPanel
         Root = new Grid
         {
             ColumnDefinitions = new( "3*,2*,Auto" ),
-            RowDefinitions = new( "Auto,Auto" ),
+            RowDefinitions = new( "Auto,Auto,Auto,Auto" ),
             Classes = { StudioClasses.Status }
         };
         GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? UiText.StaticPreviewStatus : UiText.LocalProcessing, StudioClasses.Muted ) );
@@ -108,17 +110,14 @@ internal sealed class StatusPanel
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( Root,
-            Row( work,
+            Work = Row( work,
                 localProcessing,
                 Separator(),
                 Language,
                 _languageSeparator,
                 PositionStatus,
                 Separator(),
-                ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ),
-                ZoomSlider,
-                ZoomStep( "zoom-in", UiText.ZoomIn, 1 ),
-                ZoomLabel ),
+                Zoom = Row( ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", UiText.ZoomIn, 1 ), ZoomLabel ) ),
             0,
             2 );
     }
@@ -165,14 +164,34 @@ internal sealed class StatusPanel
         return button;
     }
 
-    /// <summary>Gives document context its own row when the full status no longer fits on one row.</summary>
+    /// <summary>
+    /// Gives document context its own row when the full status no longer fits on one row. Below the stacked width the
+    /// messages, the document context, the work state and the zoom each take a full row, so that no segment overlaps
+    /// another (#573).
+    /// </summary>
     internal void Arrange( double width )
     {
-        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth" );
+        var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth", Root );
+        var stacked = width < StudioLayout.Number( "Status.StackedBelow", Root );
         Grid.SetRow( Document, oneRow ? 0 : 1 );
         Grid.SetColumn( Document, oneRow ? 1 : 0 );
         Grid.SetColumnSpan( Document, oneRow ? 1 : 3 );
-        Grid.SetColumnSpan( Messages, oneRow ? 1 : 2 );
+        Grid.SetColumnSpan( Messages, stacked ? 3 : oneRow ? 1 : 2 );
+        Grid.SetRow( Work, stacked ? 2 : 0 );
+        Grid.SetColumn( Work, stacked ? 0 : 2 );
+        Grid.SetColumnSpan( Work, stacked ? 3 : 1 );
+        if ( stacked == ( Zoom.Parent is Grid ) )
+            return;
+        ( ( Panel ) Zoom.Parent! ).Children.Remove( Zoom );
+        if ( stacked )
+        {
+            Place( Root, Zoom, 3, 0 );
+            Grid.SetColumnSpan( Zoom, 3 );
+        }
+        else
+        {
+            Work.Children.Add( Zoom );
+        }
     }
 
     private Grid BuildDocument( Control views )

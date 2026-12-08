@@ -236,7 +236,7 @@ public sealed partial class StudioWindow
         {
             Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
             Flyout = panel,
-            Classes = { StudioClasses.Outline, StudioClasses.Markers.LayoutPicker }
+            Classes = { StudioClasses.Outline, StudioClasses.LayoutPicker }
         };
         Describe( picker, UiText.RibbonLayoutPreset );
         ShowActiveLayoutName();

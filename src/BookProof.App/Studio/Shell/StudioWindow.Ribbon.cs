@@ -200,11 +200,14 @@ public sealed partial class StudioWindow
         Grid.SetRowSpan( Ribbon, open && State.RibbonCollapsed ? 2 : 1 );
     }
 
+    private void ApplyRibbonHeight() =>
+        Shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight", this ) + ( State.RibbonCollapsed ? 0 : StudioLayout.Number( "Ribbon.Height", this ) ) );
+
     private void SetRibbonCollapsed( bool collapsed )
     {
         State.RibbonCollapsed = collapsed;
         PeekRibbon( false );
-        Shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight" ) + ( collapsed ? 0 : StudioLayout.Number( "Ribbon.Height" ) ) );
+        ApplyRibbonHeight();
         Ribbon.Classes.Set( StudioClasses.Collapsed, collapsed );
         var label = collapsed ? UiText.ExpandRibbon : UiText.CollapseRibbon;
         foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() )
