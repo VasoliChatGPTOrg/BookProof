@@ -22,18 +22,17 @@ public static class CssLengthSteps
         var text = string.IsNullOrWhiteSpace( current ) ? start : current.Trim();
         foreach ( var unit in Units )
         {
-            if ( text.EndsWith( unit, StringComparison.OrdinalIgnoreCase ) &&
-                double.TryParse( text[ .. ^ unit.Length ], NumberStyles.Float, CultureInfo.InvariantCulture, out var number ) && double.IsFinite( number ) )
+            if ( !text.EndsWith( unit, StringComparison.OrdinalIgnoreCase ) ||
+                !double.TryParse( text[ .. ^ unit.Length ], NumberStyles.Float, CultureInfo.InvariantCulture, out var number ) || !double.IsFinite( number ) )
+                continue;
+            var step = unit.ToLowerInvariant() switch
             {
-                var step = unit.ToLowerInvariant() switch
-                {
-                    "pt" or "px" => AbsoluteStep,
-                    "%" => PercentStep,
-                    _ => RelativeStep
-                };
-                var next = Math.Max( minimum, Math.Round( number + ( larger ? step : - step ), 2 ) );
-                return next.ToString( "0.##", CultureInfo.InvariantCulture ) + ( next == 0 && unit.Length == 0 ? "" : unit );
-            }
+                "pt" or "px" => AbsoluteStep,
+                "%" => PercentStep,
+                _ => RelativeStep
+            };
+            var next = Math.Max( minimum, Math.Round( number + ( larger ? step : - step ), 2 ) );
+            return next.ToString( "0.##", CultureInfo.InvariantCulture ) + ( next == 0 && unit.Length == 0 ? "" : unit );
         }
 
         return text;

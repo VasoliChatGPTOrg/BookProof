@@ -41,14 +41,30 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
     }
 
-    /// <summary>Selects the previous or next open document tab, wrapping around; the selection opens that document.</summary>
-    private void SelectAdjacentDocumentTab( int direction )
+    /// <summary>
+    /// Opens the document of the tab before or after the active document's, wrapping around. It counts from the active
+    /// document, not from the selected tab, which can still name an earlier document after Design opens another one (#619).
+    /// </summary>
+    private async Task SelectAdjacentDocumentTabAsync( int direction )
     {
         var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
         if ( tabs.Length < 2 )
             return;
-        var index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
-        DocumentTabs.SelectedItem = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
+        var index = Array.FindIndex( tabs, tab => tab.Tag is DocumentLocation tabLocation && tabLocation.Side == State.ActiveSide && tabLocation.Path == State.ActivePath );
+        if ( index < 0 )
+        {
+            index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
+        }
+
+        var target = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
+        if ( target.Tag is not DocumentLocation location )
+        {
+            DocumentTabs.SelectedItem = target;
+            return;
+        }
+
+        ActivateBookSource( location.Side, location.Path );
+        await RefreshLiveAsync();
     }
 
     private void AttachDocumentTabActions()
@@ -95,11 +111,6 @@ public sealed partial class StudioWindow
         tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed;
         AttachDocumentTabOrdering( tab, location );
         Button? closeButton = null;
-        void CloseButtonClicked( object? sender, RoutedEventArgs args )
-        {
-            args.Handled = true;
-            Events.Start( () => DocumentTabActionTask = CloseDocumentTabAsync( location ) );
-        }
         tab.TemplateApplied += ( _, e ) =>
         {
             if ( closeButton is not null )
@@ -114,6 +125,13 @@ public sealed partial class StudioWindow
             ToolTip.SetTip( button, UiText.Format( UiText.Close, location.Path ) );
             button.Click += CloseButtonClicked;
         };
+        return;
+
+        void CloseButtonClicked( object? sender, RoutedEventArgs args )
+        {
+            args.Handled = true;
+            Events.Start( () => DocumentTabActionTask = CloseDocumentTabAsync( location ) );
+        }
     }
 
     internal async Task CloseDocumentTabAsync( DocumentLocation location )
@@ -144,23 +162,25 @@ public sealed partial class StudioWindow
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
                     return;
                 }
-                if ( choice == ConfirmationChoice.Save )
+                switch ( choice )
                 {
-                    await SaveLiveAsync();
-                    if ( _closed || !ReferenceEquals( session, Session ) || session.Dirty || session.HasDrafts )
-                    {
-                        GlobalStatus.Text = UiText.TheProjectWasNotFullySavedTheDocumentRemains;
+                    case ConfirmationChoice.Save:
+                        await SaveLiveAsync();
+                        if ( _closed || !ReferenceEquals( session, Session ) || session.Dirty || session.HasDrafts )
+                        {
+                            GlobalStatus.Text = UiText.TheProjectWasNotFullySavedTheDocumentRemains;
+                            return;
+                        }
+                        break;
+                    case ConfirmationChoice.Discard:
+                        buffer.Discard();
+                        break;
+                    case ConfirmationChoice.Cancel:
+                    case ConfirmationChoice.Replace:
+                        GlobalStatus.Text = UiText.CloseDocumentCanceled;
                         return;
-                    }
-                }
-                else if ( choice == ConfirmationChoice.Discard )
-                {
-                    buffer.Discard();
-                }
-                else
-                {
-                    GlobalStatus.Text = UiText.CloseDocumentCanceled;
-                    return;
+                    default:
+                        throw new System.Diagnostics.UnreachableException();
                 }
             }
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )
@@ -244,6 +264,7 @@ public sealed partial class StudioWindow
         };
 
         AttachDocumentTabActions( tab, location );
+        return;
 
         MenuItem MoveItem( string header, Key key, int direction )
         {
@@ -289,6 +310,7 @@ public sealed partial class StudioWindow
             closeOthers.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed && open > 1;
             pin.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed;
         };
+        return;
 
         MenuItem Item( string header, Func<Task> action )
         {
@@ -332,7 +354,7 @@ public sealed partial class StudioWindow
         var pinned = State.TogglePinned( book, location );
         Session.Touch();
         await RefreshLiveAsync( false );
-        GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, System.IO.Path.GetFileName( location.Path ) );
+        GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, Path.GetFileName( location.Path ) );
     }
 
     private const string PinMenuItem = "pin";
@@ -361,7 +383,7 @@ public sealed partial class StudioWindow
                 return;
             var point = e.GetPosition( DocumentTabs );
             dragging |= ExceedsDragThreshold( origin, point );
-            tab.Classes.Set( "studio-tab-dragging", dragging );
+            tab.Classes.Set( StudioClasses.TabDragging, dragging );
         };
         handle.PointerReleased += ( _, e ) => Events.Start( async () =>
         {
@@ -384,12 +406,13 @@ public sealed partial class StudioWindow
             await DocumentTabActionTask;
         } );
         handle.PointerCaptureLost += ( _, _ ) => EndDrag();
+        return;
 
         void EndDrag()
         {
             start = null;
             dragging = false;
-            tab.Classes.Remove( "studio-tab-dragging" );
+            tab.Classes.Remove( StudioClasses.TabDragging );
         }
     }
 

@@ -5,34 +5,33 @@ internal sealed class RepeatedTextDialog : StudioDialog
     internal RepeatedTextDialog( IReadOnlyList<RepeatedTextFinding> findings, string scope )
     {
         Title = UiText.RibbonRepeatedText;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var remaining = findings.ToList();
         var list = new ListBox
         {
-            Classes = { "studio-style-usage-uses" }
         };
-        StudioControls.Describe( list, UiText.StyleUsageLocations );
-        var summary = StudioControls.Text( "" );
+        Describe( list, UiText.StyleUsageLocations );
+        var summary = Text( "" );
         var first = ActionButton( "RepeatedFirst", UiText.RepeatedTextGoToFirst, () => Close( Selected()?.First ) );
         var dismiss = ActionButton( "RepeatedDismiss", UiText.RepeatedTextDismiss, () =>
         {
-            if ( Selected() is { } finding )
-            {
-                remaining.Remove( finding );
-                Refresh();
-            }
+            if ( Selected() is not { } finding )
+                return;
+            remaining.Remove( finding );
+            Refresh();
         } );
         var go = PrimaryButton( UiText.RepeatedTextGoToRepeat, () => Selected()?.Repeated );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( scope ) ],
             go,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
-                Children = { summary, list, StudioControls.Row( first, dismiss ) }
+                Classes = { StudioClasses.DialogForm },
+                Children = { summary, list, Row( first, dismiss ) }
             } );
         list.SelectionChanged += ( _, _ ) => UpdateActions();
         Refresh();
         UpdateActions();
+        return;
 
         RepeatedTextFinding? Selected() => ( list.SelectedItem as ViewChoice<RepeatedTextFinding> )?.Value;
 

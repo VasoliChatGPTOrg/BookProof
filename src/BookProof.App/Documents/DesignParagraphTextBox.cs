@@ -31,7 +31,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
     internal DesignParagraphTextBox( IElement element, SelectableTextBlock display, bool uniformTypography )
     {
         _uniformTypography = uniformTypography;
-        Classes.Add( "studio-design-paragraph" );
+        Classes.Add( StudioClasses.DesignParagraph );
         IsUndoEnabled = false;
         ClearSelectionOnLostFocus = false;
         Text = DesignDocument.EditingText( element );
@@ -59,11 +59,10 @@ internal sealed partial class DesignParagraphTextBox : TextBox
         foreach ( var ( node, start ) in DesignDocument.EditingTextNodes( element ) )
         {
             var end = start + node.Data.Length;
-            if ( start < end )
-            {
-                var ( weight, slant, decorations, baseline ) = DesignTextRenderer.InlineTypography( node, element, _uniformTypography );
-                spans.Add( new( start, end, weight, slant, decorations, baseline ) );
-            }
+            if ( start >= end )
+                continue;
+            var ( weight, slant, decorations, baseline ) = DesignTextRenderer.InlineTypography( node, element, _uniformTypography );
+            spans.Add( new( start, end, weight, slant, decorations, baseline ) );
         }
 
         InlineStyles = spans;
@@ -147,16 +146,14 @@ internal sealed partial class DesignParagraphPresenter : TextPresenter
 
         void AppendStyles( int start, int end, IBrush? brush, int shift = 0 )
         {
-            foreach ( var span in InlineStyles )
-            {
-                var first = Math.Max( start, span.Start );
-                var last = Math.Min( end, span.End );
-                if ( first >= last )
-                    continue;
-                var decorations = StylePresentation.MergeDecorations( TextDecorations, span.Decorations );
-                var properties = new GenericTextRunProperties( span.ApplyTo( typeface ), FontSize, decorations, brush, baselineAlignment: span.Baseline, fontFeatures: FontFeatures );
-                styles.Add( new( first + shift, last - first, properties ) );
-            }
+            styles.AddRange(
+                from span in InlineStyles
+                let first = Math.Max( start, span.Start )
+                let last = Math.Min( end, span.End )
+                where first < last
+                let decorations = StylePresentation.MergeDecorations( TextDecorations, span.Decorations )
+                let properties = new GenericTextRunProperties( span.ApplyTo( typeface ), FontSize, decorations, brush, baselineAlignment: span.Baseline, fontFeatures: FontFeatures )
+                select new ValueSpan<TextRunProperties>( first + shift, last - first, properties ) );
         }
     }
 

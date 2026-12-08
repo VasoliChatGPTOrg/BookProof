@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite : IDisposable
         {
             if ( _fixtureWindow is not null )
                 return _fixtureWindow;
-            var studio = Track( ( StudioWindow ) Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) );
+            var studio = Track( ( StudioWindow ) App.CreateMainWindow( [], Scripted ) );
             studio.Show();
             Pump( studio.LoadBookAsync( BookSide.Original, FixtureProject.Before! ) );
             Pump( studio.LoadBookAsync( BookSide.Revision, FixtureProject.After! ) );
@@ -87,13 +87,49 @@ internal sealed partial class GuiSuite : IDisposable
         CustomWorkspaceWorkflow();
         WorkspaceDesignerWorkflow();
         PrintRibbons();
+        ReadingRibbons();
+        ReadingColumnsFlow();
+        CleanReadingScreen();
+        PrintRibbonFields();
+        PrintPreviewChecks();
+        PrintImpositionChecks();
+        PrintComparisonChecks();
+        PrintOutputChecks();
+        PrintDiagnosticsChecks();
+        TransformRuleEditorChecks();
+        DialogGridPlacementChecks();
+        TextNormalizationChecks();
+        OcrHeuristicReviewChecks();
+        StructureReviewChecks();
+        CssRuleEditorChecks();
+        HtmlRuleEditorChecks();
         PrintSettingsInspector();
         PaperAndDevicePickers();
+        PrintSettingStatusAndHistory();
+        PrintSettingEffects();
+        PrintContentsFallbackSettings();
+        PrintIndexSetting();
+        PrintFootnoteSettings();
+        PrintColumnSettings();
+        PrintHyphenationPatternFinding();
+        PrintSettingDependencies();
+        PrintSettingDiagnostics();
+        PrintInstalledFontSelector();
+        PrintPageMapInspector();
+        PrintSettingComputedPreview();
+        PrintCoverInspector();
+        PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
         StylesheetCompletion();
         PackageCompletion();
         ZoteroConnectionWorkflow();
         ZoteroLibraryWorkflow();
+        ZoteroWebConnectionWorkflow();
+        ZoteroWebRememberedKeyLifecycle();
+        ZoteroWebUnavailableCredentialStore();
+        ZoteroWebRememberOption();
+        ZoteroWebRestartWithRememberedKey();
+        SecretServiceCredentialStoreChecks();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();
@@ -188,6 +224,12 @@ internal sealed partial class GuiSuite : IDisposable
         MovedFootnoteChecks();
         OcrDifferenceChecks();
         StylesPanelChecks();
+        StyleInventoryChecks();
+        StyleInventoryStylesheetDraftChecks();
+        PublicationReadinessChecks();
+        StructureOverviewChecks();
+        DictionaryLookupChecks();
+        CommandMatrixChecks();
         BreakChecks();
         SkippedChangeChecks();
         SourceRemovalChecks();
@@ -202,9 +244,32 @@ internal sealed partial class GuiSuite : IDisposable
         LanguageProofingChecks();
         BookmarkPanelChecks();
         CitationLinkChecks();
+        ReferenceUsageChecks();
+        CitationInsertionChecks();
+        CitationStyleChecks();
+        BibliographyChecks();
+        BibliographySettingsChecks();
+        CitationRefreshChecks();
+        CitationNoteChecks();
         AccessibilityAuditChecks();
+        FindingsRegistryChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();
+        AnnotationCommandChecks();
+        DocumentTabCommands();
+        ShellCommandCoverage();
+        PinnedTabAcceptance();
+        DocumentSplitViews();
+        SeveralDocumentSplits();
+        FloatingDocumentWindow();
+        PublishingRibbon();
+        PublicationPanel();
+        AutomationWorkspace();
+        RuleFileImportExport();
+        RuleDryRunSelected();
+        RuleKindTabsSwitch();
+        MoveElementsEditor();
+        ReadingInkChecks();
         KantCorpusChecks();
         Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );
         return _failed == 0 ? 0 : 1;
@@ -273,12 +338,56 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static IReadOnlySet<string> With( IReadOnlySet<string> names, string name ) => ValidationProfile.Set( names.Append( name ) );
 
+    // Shared by the link, image and language editing tests, which each change the profile while their dialog is open: one
+    // owner for allowing one more attribute, required by the duplicate-code gate (scripts/check_clones.py).
+    private static void AllowAttribute( StudioWindow studio, string attribute ) => ChangeProfile( studio, profile => profile with
+    {
+        AllowedAttributes = With( profile.AllowedAttributes, attribute )
+    } );
+
     private static void Execute( StudioWindow studio, params string[] commands )
     {
         foreach ( var command in commands )
         {
             Pump( studio.ExecuteAsync( command ) );
         }
+    }
+
+    /// <summary>Drafts a paragraph at the end of the Revision's book.xhtml in the source editor; returns the buffer, its draft and the committed book's bytes.</summary>
+    private static ( SourceBuffer Buffer, string Draft, Dictionary<string, byte[]> Baseline ) DraftParagraph( StudioWindow studio, string text )
+    {
+        Execute( studio, "view-code" );
+        var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
+        var draft = buffer.Draft.Replace( "</body>", $"<p>{text}</p></body>", StringComparison.Ordinal );
+        studio.Session.UpdateDraft( buffer, draft );
+        return ( buffer, draft, Snapshot( studio.Session.Project.After! ) );
+    }
+
+    /// <summary>Replaces a text in the draft of a Revision resource, as typing in its source would; returns the buffer.</summary>
+    private static SourceBuffer RewriteDraft( StudioWindow studio, string path, string from, string to )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( from, to, StringComparison.Ordinal ) );
+        return buffer;
+    }
+
+    // Shared by the link, table, list and paragraph formatting workflows: one owner for opening the Revision draft an
+    // edit produced and checking that it is modified and valid, with the caller's further condition in the same check,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static SourceBuffer ModifiedValidDraft( StudioWindow studio, string path, Func<bool>? alsoHolds = null )
+    {
+        var buffer = studio.Session.Open( BookSide.Revision, path );
+        Check( buffer is { Modified: true, Error: null } && ( alsoHolds is null || alsoHolds() ) );
+        return buffer;
+    }
+
+    /// <summary>Closes a read-only dialog and its session after checking that the draft and the committed book are what they were.</summary>
+    private static void CloseKeepingDraft( StudioWindow studio, Window dialog, SourceBuffer buffer, string draft, Dictionary<string, byte[]> baseline, string message )
+    {
+        dialog.Close();
+        Check( buffer.Draft == draft && buffer.Modified && Preserved( studio.Session.Project.After!, baseline ), message );
+        studio.CloseTestSession();
     }
 
     private static T Find<T>( Control owner, string name ) where T : Control => owner.FindControl<T>( name ) ?? throw new CheckFailedException( "Missing control " + name );
@@ -331,16 +440,16 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioWindow StartupDemo()
     {
-        var studio = ( StudioWindow ) Track( Vipl.BookProof.App.App.CreateMainWindow( [ "--demo" ], Scripted ) );
+        var studio = ( StudioWindow ) Track( App.CreateMainWindow( [ "--demo" ], Scripted ) );
         studio.Show();
         Dispatcher.UIThread.RunJobs();
         Pump( studio.StartupTask );
         return studio;
     }
 
-    T Find<T>( string name ) where T : Control => Find<T>( FixtureWindow, name );
+    private T Find<T>( string name ) where T : Control => Find<T>( FixtureWindow, name );
 
-    void Check( bool condition, string message = "Assertion failed" )
+    private static void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
         {
@@ -348,7 +457,7 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
+    private static IEnumerable<TreeViewItem> TreeNodes( ItemsControl parent )
     {
         foreach ( var node in parent.Items.OfType<TreeViewItem>() )
         {
@@ -426,16 +535,22 @@ internal sealed partial class GuiSuite : IDisposable
         AppendPackageElement( book, "spine", "itemref", ( "idref", id ) );
     }
 
-    Book NavigationBook() => Task.Run( async () =>
+    /// <summary>Replaces the navigation document of the sample and reloads the book from its exported bytes.</summary>
+    private static async Task<Book> WithNavigationAsync( Book book, string navigation )
+    {
+        book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( navigation ) ];
+        return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
+    }
+
+    private Book NavigationBook() => Task.Run( async () =>
     {
         var book = await Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) );
         var paragraphs = string.Join( "\n", Enumerable.Range( 0, 45 ).Select( i => $"<p>Paragraph {i}: Enough text to place the target beyond the initial viewport.</p>" ) );
         AddSpineDocument( book, "second", "second.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Navigation</title></head><body>\n<h1 id='start'>Shared title</h1>\n" + paragraphs + "\n<h2 id='target-heading'>Shared title</h2>\n<p id='target-paragraph'>Target <span id='inline-anchor'>inline anchor</span>.</p></body></html>" );
-        book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" ) ];
-        return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
+        return await WithNavigationAsync( book, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><h1 id='toc-heading'>Contents</h1><nav id='contents'><ol><li><a href='second.xhtml#target-heading'>Second chapter</a></li></ol></nav></body></html>" );
     } ).GetAwaiter().GetResult();
 
-    void PumpPosition( StudioWindow studio )
+    private static void PumpPosition( StudioWindow studio )
     {
         for ( var i = 0; i < 20; i ++ )
         {
@@ -465,13 +580,13 @@ internal sealed partial class GuiSuite : IDisposable
         return scroll.Offset.Y - origin + ( outer ? editor.VerticalOffset : 0 );
     }
 
-    void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
+    private static void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
     {
         var ( scroll, origin, _ ) = SourceViewport( editor );
         scroll.Offset = new( scroll.Offset.X, origin + y );
     }
 
-    byte[] PdfPng( int width )
+    private static byte[] PdfPng( int width )
     {
         using var bitmap = new SkiaSharp.SKBitmap( width, 40 );
         using var canvas = new SkiaSharp.SKCanvas( bitmap );
@@ -480,7 +595,7 @@ internal sealed partial class GuiSuite : IDisposable
         return encoded.ToArray();
     }
 
-    byte[] PdfColorPng()
+    private static byte[] PdfColorPng()
     {
         using var bitmap = new SkiaSharp.SKBitmap( 4, 1 );
         bitmap.SetPixel( 0, 0, SkiaSharp.SKColors.Black );
@@ -491,7 +606,7 @@ internal sealed partial class GuiSuite : IDisposable
         return data.ToArray();
     }
 
-    SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
+    private static SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
     {
         using var stream = new MemoryStream();
         bitmap.Save( stream, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
@@ -499,7 +614,7 @@ internal sealed partial class GuiSuite : IDisposable
         return decoded.GetPixel( x, 0 );
     }
 
-    void RunFind( StudioWindow studio, string query, int scope )
+    private static void RunFind( StudioWindow studio, string query, int scope )
     {
         Execute( studio, "find" );
         Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = scope;
@@ -508,7 +623,7 @@ internal sealed partial class GuiSuite : IDisposable
         Execute( studio, "find-run" );
     }
 
-    void Test( string name, Action body )
+    private void Test( string name, Action body )
     {
         var filter = Environment.GetEnvironmentVariable( "BOOKPROOF_TEST_FILTER" );
         if ( !string.IsNullOrWhiteSpace( filter ) && !name.Contains( filter, StringComparison.OrdinalIgnoreCase ) )
@@ -536,12 +651,15 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
-    static void Pump( Task task ) => Pump( () => task );
+    /// <summary>How long a test waits for a UI task or state before it fails instead of hanging.</summary>
+    private static readonly TimeSpan UiWaitTimeout = TimeSpan.FromSeconds( 20 );
 
-    static void Pump( Func<Task> currentTask )
+    private static void Pump( Task task ) => Pump( () => task );
+
+    private static void Pump( Func<Task> currentTask )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while ( watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
+        while ( watch.Elapsed < UiWaitTimeout )
         {
             Dispatcher.UIThread.RunJobs();
             var task = currentTask();
@@ -557,7 +675,7 @@ internal sealed partial class GuiSuite : IDisposable
         throw new TimeoutException( "UI task did not complete" );
     }
 
-    void Settle( StudioWindow studio )
+    private static void Settle( StudioWindow studio )
     {
         Dispatcher.UIThread.RunJobs();
         Pump( studio.CommandTask );
@@ -567,10 +685,10 @@ internal sealed partial class GuiSuite : IDisposable
         Dispatcher.UIThread.RunJobs();
     }
 
-    void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
+    private static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while ( !ready() && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
+        while ( !ready() && watch.Elapsed < UiWaitTimeout )
         {
             Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );

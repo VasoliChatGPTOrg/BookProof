@@ -79,7 +79,10 @@ class WorkflowToolTests(unittest.TestCase):
             with self.subTest(tool=name, workflows=sorted(workflows)):
                 self.assertNotIn('x', version, 'A toolchain floats over every release instead of naming one')
                 if '/' in name:
-                    self.assertRegex(version, r'^v\d+$')
+                    # Issue #519 asks for a named release line rather than a floating reference. Most actions call
+                    # theirs `vN`; JetBrains/qodana-action publishes no `vN` and names its line by calendar release
+                    # (`v2026.3`, added with the owner's Qodana workflow request of 2026-12-06), which is the same pin.
+                    self.assertRegex(version, r'^v(\d+|20\d\d\.\d+)$')
 
 
 class BrowserCheckTests(unittest.TestCase):

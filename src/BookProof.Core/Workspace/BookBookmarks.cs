@@ -38,7 +38,7 @@ public static partial class BookBookmarks
     public const int CaretExcerptLength = 32;
 
     /// <summary>Visible characters of a label derived from the bookmark's text.</summary>
-    public const int LabelLength = 48;
+    private const int LabelLength = 48;
 
     public static BookBookmark Create( BookSide side, string path, string source, int start, int end, string? label = null, string? book = null )
     {
@@ -129,7 +129,7 @@ public static partial class BookBookmarks
     internal static List<BookBookmark> Restore( IEnumerable<BookBookmark>? bookmarks ) =>
         bookmarks?
             .Where( bookmark => !string.IsNullOrWhiteSpace( bookmark.Id ) && Enum.IsDefined( bookmark.Side ) &&
-                !string.IsNullOrWhiteSpace( bookmark.Path ) && bookmark.Offset >= 0 && bookmark.Length >= 0 )
+                                !string.IsNullOrWhiteSpace( bookmark.Path ) && bookmark is { Offset: >= 0, Length: >= 0 } )
                 .Select( bookmark => bookmark with
                 {
                     Label = Label( bookmark.Label, bookmark.Excerpt, bookmark.Path )
@@ -143,7 +143,7 @@ public static partial class BookBookmarks
             return label.Trim();
         var text = string.Join( ' ', MarkupTags().Replace( excerpt, " " )
             .Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
-        return text.Length == 0 ? System.IO.Path.GetFileName( path ) : text.Length <= LabelLength ? text : text[ .. LabelLength ] + "…";
+        return text.Length == 0 ? Path.GetFileName( path ) : text.Length <= LabelLength ? text : text[ .. LabelLength ] + "…";
     }
 
     [ GeneratedRegex( "<[^>]*>?" ) ]

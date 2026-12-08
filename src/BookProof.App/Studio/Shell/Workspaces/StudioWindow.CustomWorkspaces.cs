@@ -176,14 +176,14 @@ public sealed partial class StudioWindow
             Optional = workspace.Optional,
             First = Enum.TryParse<StudioRibbonTab>( workspace.InitialTab, out var first ) ? first : workspace.Tabs.FirstOrDefault( descriptor.First )
         };
-        foreach ( var ribbon in workspace.Ribbons )
+        var tabs = workspace.Ribbons.Select( ribbon => new TabItem
         {
-            var tab = new TabItem
-            {
-                Header = ribbon.Name,
-                Tag = ribbon.Id,
-                Content = CustomRibbonStrip( ribbon )
-            };
+            Header = ribbon.Name,
+            Tag = ribbon.Id,
+            Content = CustomRibbonStrip( ribbon )
+        } );
+        foreach ( var tab in tabs )
+        {
             _customTabs.Add( tab );
             Ribbon.Items.Add( tab );
         }
@@ -234,7 +234,7 @@ public sealed partial class StudioWindow
                 IsEnabled = false,
                 Classes =
                 {
-                    "studio-command-surface", "studio-command", "studio-ribbon-small", "studio-unresolved-command"
+                    StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.RibbonSmall, StudioClasses.Markers.UnresolvedCommand
                 }
             };
             Describe( missing, UiText.Format( UiText.UnresolvedWorkspaceCommand, id ) );

@@ -4,7 +4,7 @@ internal sealed class PageMarkerDialog : StudioDialog
 {
     internal PageMarkerDialog( SourcePageMarkerTarget target, bool canSet )
     {
-        Classes.Add( "studio-page-marker-dialog" );
+        Classes.Add( StudioClasses.PageMarkerDialog );
         Title = UiText.InsertOrEditPageMarker;
         SizeToContent = SizeToContent.Height;
         var label = TextField( "PageMarkerLabel", target.Label, UiText.PrintedPageLabel );
@@ -12,13 +12,13 @@ internal sealed class PageMarkerDialog : StudioDialog
         var apply = new Button
         {
             Content = UiText.ApplyPageMarker,
-            Classes = { "studio-primary" },
+            Classes = { StudioClasses.Primary },
             IsDefault = true,
             IsEnabled = canSet
         };
         apply.Click += ( _, _ ) => Close( new PageMarkerEdit( label.Text ?? "", id.Text ?? "" ) );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( canSet ? UiText.PageMarkerEditingHelp : UiText.ProfileDisallowsPageMarkerHelp ) ],
             apply,
-            FormFields( StudioControls.Text( UiText.PrintedPageLabel ), label, StudioControls.Text( UiText.PageMarkerElementId ), id ) );
+            FormFields( Text( UiText.PrintedPageLabel ), label, Text( UiText.PageMarkerElementId ), id ) );
     }
 }

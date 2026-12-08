@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
-    private LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
+    private static LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
     {
         Find<Button>( dialog, "LanguageApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Pump( result );
@@ -21,11 +21,7 @@ internal sealed partial class GuiSuite
             };
             var executed = new List<string>();
             var activations = 0;
-            void History( ContextMenu history ) => history.Items.Add( new MenuItem
-            {
-                Header = "Undo"
-            } );
-            void RecordExecution( string id ) => executed.Add( id );
+
             var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution );
             var items = menu.Items.OfType<MenuItem>().ToArray();
             Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == UiText.CopySelectedSource && items[ 2 ].Header as string == UiText.SelectResourceSource );
@@ -34,7 +30,18 @@ internal sealed partial class GuiSuite
             Check( executed.SequenceEqual( [ "source-match-bracket" ] ) && activations == 1 );
             var folding = items.Single( item => item.Header as string == UiText.Folding );
             Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == UiText.SourceRenameMenu ) && items.All( item => item.Header as string != UiText.GoToMatchingXMLTag ) );
+            return;
+
+            void History( ContextMenu history ) => history.Items.Add( new MenuItem
+            {
+                Header = "Undo"
+            } );
+
+            void RecordExecution( string id ) => executed.Add( id );
         } );
+        // Issue #176 (EDIT-14): document and element language take BCP 47 tags without changing the whole book; this
+        // protects a Code element target, a reverse Unicode selection, unrelated invalid drafts and the shared Undo
+        // step.
         Test( "Language editing targets a Code element preserves reverse Unicode selection and unrelated invalid drafts with shared Undo",
             () =>
         {
@@ -47,7 +54,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p'><span id='s'>word 😀 text</span><a href='#s'>back</a></p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en' xml:lang='en'><head/><body><p id='p'><span id='s'>word 😀 text</span><a href='#s'>back</a></p></body></html>";
             editor.Text = source;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -60,7 +67,7 @@ internal sealed partial class GuiSuite
             var culture = System.Globalization.CultureInfo.CurrentUICulture;
             studio.DialogAnswers.Language = target =>
                     {
-                        Check( target.Name == "span" && target.Id == "s" && target.InheritedLanguage == "en" && !target.Document );
+                        Check( target is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "SR-latn" ) );
                     };
             Execute( studio, "element-language" );
@@ -71,7 +78,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && other.Draft == pending );
             Execute( studio, "redo" );
             Check( buffer.Draft == changed && other.Draft == pending );
-            studio.CloseTestSession();
         } );
         Test( "Language editing separates current HTML scope from Design element overrides and leaves package language and other files intact",
             () =>
@@ -88,12 +94,12 @@ internal sealed partial class GuiSuite
             var otherSource = other.Draft;
             studio.DialogAnswers.Language = target =>
                     {
-                        Check( target.Document && target.LocalName == "html" );
+                        Check( target is { Document: true, LocalName: "html" } );
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-CYRL-rs" ) );
                     };
             Execute( studio, "document-language" );
             var xml = System.Xml.Linq.XDocument.Parse( buffer.Draft );
-            Check( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( System.Xml.Linq.XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State.Scope == BookViewScope.EntireEpub && studio.State.Editor == EditorView.Design );
+            Check( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( System.Xml.Linq.XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
             studio.SelectParagraph( buffer, 0 );
             SourceLanguageTarget? selectedTarget = null;
             studio.DialogAnswers.Language = target =>
@@ -122,8 +128,9 @@ internal sealed partial class GuiSuite
             }
 
             Check( other.Draft == otherSource && book.Resources[ book.PackagePath! ].SequenceEqual( package ) && book.GetDocumentSource( "book.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
+        // Issue #176 (EDIT-14): a language change applies only to the scope it names; this protects cancellation, the
+        // refusal of a stale caret, profile or resource, read-only sources and a removed profile.
         Test( "Language editing cancels rejects stale Code source caret profile or resource and respects read-only and profile removal",
             () =>
         {
@@ -134,7 +141,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, NavigationBook() ) );
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p lang='de' xml:lang='de'>text</p></body></html>";
             foreach ( var change in new[] { "caret", "profile", "source", "resource" } )
             {
                 studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -152,25 +159,21 @@ internal sealed partial class GuiSuite
                 var editing = studio.ExecuteAsync( "element-language" );
                 Pump( entered.Task );
                 var expected = source;
-                if ( change == "caret" )
+                switch ( change )
                 {
-                    editor.CaretOffset ++;
-                }
-                else if ( change == "profile" )
-                {
-                    ChangeProfile( studio, profile => profile with
-                    {
-                        AllowedAttributes = With( profile.AllowedAttributes, "data-language-test" )
-                    } );
-                }
-                else if ( change == "source" )
-                {
-                    expected = source + "<!-- newer typing -->";
-                    editor.Text = expected;
-                }
-                else
-                {
-                    studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                    case "caret":
+                        editor.CaretOffset ++;
+                        break;
+                    case "profile":
+                        AllowAttribute( studio, "data-language-test" );
+                        break;
+                    case "source":
+                        expected = source + "<!-- newer typing -->";
+                        editor.Text = expected;
+                        break;
+                    default:
+                        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                        break;
                 }
 
                 pending.SetResult( new( LanguageMode.Tag, "sr-Latn" ) );
@@ -194,7 +197,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && studio.GlobalStatus.Text!.Contains( "profile" ) );
             studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
             Execute( studio, "element-language" );
-            Check( !System.Xml.Linq.XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().Any( attribute => attribute.Name.LocalName == "lang" ) );
+            Check( System.Xml.Linq.XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().All( attribute => attribute.Name.LocalName != "lang" ) );
             var invoked = false;
             studio.DialogAnswers.Language = _ =>
                     {
@@ -204,12 +207,13 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             Execute( studio, "view-code", "document-language" );
             Check( !invoked && studio.SearchCommandsFor( "document-language" ).Single().DisabledReason is not null && Preserved( original, bytes ) );
-            studio.CloseTestSession();
         } );
+        // Issue #176 (EDIT-14): the language dialog validates BCP 47 tags, states its scope and offers inheritance
+        // without attributes the active profile forbids.
         Test( "Language dialog validates BCP 47 makes scope explicit and offers inheritance without forbidden profile attributes",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
             var offset = source.IndexOf( "text", StringComparison.Ordinal );
             var target = SourceLanguage.Describe( source, offset, offset );
             var owner = OpenStudio( "edit" );
@@ -237,10 +241,13 @@ internal sealed partial class GuiSuite
             owner.CloseTestSession();
         } );
 
+        // Introduced by commit c95d3684 ("Localize Find status and keep search presentation out of Core"); no issue is
+        // recorded for it. It protects typed language modes, presentation fields and Find status whose captions come
+        // from the UI catalog.
         Test( "Language modes presentation fields and Find status are typed values with catalog captions",
             () =>
         {
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
             var offset = source.IndexOf( "text", StringComparison.Ordinal );
             var owner = OpenStudio( "edit" );
             var dialog = new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true );
@@ -327,7 +334,7 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             studio.UpdateLayout();
             using var frame = studio.CaptureRenderedFrame();
-            Check( frame is not null && studio.SearchCommandsFor( "source reference" ).Any() && ( ( Viewbox ) StudioControls.Glyph( "document" ) ).Child is Avalonia.Controls.Shapes.Path );
+            Check( frame is not null && studio.SearchCommandsFor( "source reference" ).Any() && StudioControls.Glyph( "document" ).Child is Avalonia.Controls.Shapes.Path );
             RunFind( studio, "judgement", 0 );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount > 0 );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -351,7 +358,6 @@ internal sealed partial class GuiSuite
             Settle( studio );
             Check( probe.Connections == 0, "Local workflows attempted resource connections: " + probe.Connections );
             Check( original.Documents.Single().Dom.Body!.GetAttribute( "data-bookproof-executed" ) is null && Preserved( original, baseline ) && studio.Session.Project.Before!.Documents.Single().Dom.Body!.GetAttribute( "data-bookproof-executed" ) is null );
-            studio.CloseTestSession();
         } );
 
         Test( "Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts",
@@ -401,6 +407,11 @@ internal sealed partial class GuiSuite
             Pump( features.UpdateNow() );
             Execute( studio, "source-collapse-folds" );
             Check( features.Manager.AllFoldings.All( fold => fold.IsFolded ) );
+            // Issue #604 (commands no test named): expanding opens every fold, and collapsing again restores this step's state.
+            Execute( studio, "source-expand-folds" );
+            Check( features.Manager.AllFoldings.Any() && features.Manager.AllFoldings.All( fold => !fold.IsFolded ), "Expand all did not open every fold" );
+            Execute( studio, "source-collapse-folds" );
+            Check( features.Manager.AllFoldings.All( fold => fold.IsFolded ), "Collapse all did not fold every region again" );
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 5, 1 ) );
             Execute( studio, "source-go-line" );
             Check( editor.TextArea.Caret.Line == 5 && features.Manager.GetFoldingsContaining( editor.CaretOffset ).All( fold => !fold.IsFolded ) );
@@ -423,7 +434,7 @@ internal sealed partial class GuiSuite
                 editor.CaretOffset = text.IndexOf( "section", StringComparison.Ordinal ) + 1;
                 studio.UpdateLayout();
                 using var frame = studio.CaptureRenderedFrame();
-                Check( frame is not null && features.GuideSegmentsDrawn > 0 && features.BracketRectanglesDrawn >= 2, "Missing actual indentation/matching decorations" );
+                Check( frame is not null && features is { GuideSegmentsDrawn: > 0, BracketRectanglesDrawn: >= 2 }, "Missing actual indentation/matching decorations" );
                 if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
@@ -444,6 +455,9 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-light" );
             studio.CloseTestSession();
         } );
+        // Issue #173 (CODE-02): the source editor folds, matches brackets and keeps its layout preferences per
+        // resource. Commit 09a52ef5 updated it for editable CSS resources (issue #13, CODE-09), whose preferences must
+        // survive editing.
         Test( "Source layout CSS folds and keyboard bracket navigation retain editable resource preferences",
             () =>
         {
@@ -460,7 +474,7 @@ internal sealed partial class GuiSuite
             } ) );
             var book = seed.Project.After!;
             var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
-            var css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
+            const string css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
             book.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
             var studio = OpenRevision( book );
             Execute( studio, "stylesheet" );
@@ -496,7 +510,6 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Options.ConvertTabsToSpaces && !studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFolding );
-            studio.CloseTestSession();
         } );
         Test( "The Source Word Wrap command changes visual rows without changing the draft, caret, history, flow or scope",
             () =>
@@ -520,14 +533,14 @@ internal sealed partial class GuiSuite
             editor.CaretOffset = editor.Text.IndexOf( "www", StringComparison.Ordinal ) + 3;
             var caret = editor.CaretOffset;
             var wrap = studio.Commands[ "source-word-wrap" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single();
-            Check( wrap.IsEnabled && wrap.IsChecked == false && !editor.WordWrap );
+            Check( wrap is { IsEnabled: true, IsChecked: false } && !editor.WordWrap );
             wrap.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
             studio.UpdateLayout();
             editor.TextArea.TextView.EnsureVisualLines();
             Check( wrap.IsChecked == true && editor.WordWrap && editor.TextArea.TextView.VisualLines.Any( line => line.TextLines.Count > 1 ) );
             Check( buffer.Draft == draft && editor.CaretOffset == caret && buffer.CanUndo == canUndo && studio.Session.Dirty == dirty );
-            Check( studio.State.Flow == DocumentFlow.Continuous && studio.State.Scope == BookViewScope.EntireEpub );
+            Check( studio.State is { Flow: DocumentFlow.Continuous, Scope: BookViewScope.EntireEpub } );
             Execute( studio, "view-split", "source-word-wrap" );
             Check( !state.SourceWordWrap && !studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].WordWrap );
             Execute( studio, "source-word-wrap" );
@@ -544,7 +557,6 @@ internal sealed partial class GuiSuite
             var apply = Find<Button>( dialog, "SourceViewApply" );
             Check( apply.IsEffectivelyVisible && apply.TranslatePoint( new Point( 0, apply.Bounds.Height ), dialog )!.Value.Y <= dialog.Bounds.Height, "Apply must remain reachable without scrolling" );
             dialog.Close();
-            studio.CloseTestSession();
         } );
 
         Test( "Source layout guides clip to the physical viewport inside an unbounded whole EPUB source stack",
@@ -564,9 +576,8 @@ internal sealed partial class GuiSuite
             using var frame = studio.CaptureRenderedFrame();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             var features = studio.SourceFeatures[ editor ];
-            Check( features.GuideSegmentsDrawn > 0 && features.GuideSegmentsDrawn < 100, "Guide draw work must follow the physical viewport, not all 500 document lines: " + features.GuideSegmentsDrawn );
+            Check( features.GuideSegmentsDrawn is > 0 and < 100, "Guide draw work must follow the physical viewport, not all 500 document lines: " + features.GuideSegmentsDrawn );
             Check( !studio.Session.HasDrafts && book.GetDocumentSource( "second.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
 
         Test( "Portable Edit-only projects retain applied text source selection and optional PDF after moving away from deleted inputs",
@@ -611,9 +622,9 @@ internal sealed partial class GuiSuite
                 var restored = OpenStudio();
                 restored.PdfRenderer = new PdfPageCache( restored.Options.Pdf, ( _, _ ) => PdfPng( 60 ) );
                 Pump( restored.LoadProjectLiveAsync( moved ) );
-                Check( restored.State.Mode == WorkMode.Edit && restored.Session.Project.Before is null && restored.State.ActiveSide == BookSide.Revision && restored.State.ActivePath == "second.xhtml" && restored.State.Editor == EditorView.Code && !restored.Session.HasDrafts && !restored.Session.Dirty );
+                Check( restored.State.Mode == WorkMode.Edit && restored.Session.Project.Before is null && restored is { State: { ActiveSide: BookSide.Revision, ActivePath: "second.xhtml", Editor: EditorView.Code }, Session: { HasDrafts: false, Dirty: false } } );
                 var reopened = restored.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-                Check( reopened.Text == text && reopened.SelectionStart == 30 && reopened.SelectionLength == 7 && resources.All( r => restored.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
+                Check( reopened.Text == text && reopened is { SelectionStart: 30, SelectionLength: 7 } && resources.All( r => restored.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
                 Check( withPdf ? restored.Session.Project.PdfContent.SequenceEqual( pdf! ) && restored.Session.Project.PdfName == "scan.pdf" : restored.Session.Project.PdfContent.IsDefault );
                 restored.CloseTestSession();
             }
@@ -643,54 +654,39 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( TempDirectory, "incompatible-candidate.bookproof" );
             Pump( candidate.SaveAsync( path ) );
             RewriteProjectJson( path, node => node[ "Version" ] = 999 );
-            var unchanged = File.ReadAllBytes( path );
-            var rejected = false;
-            try
-            {
-                Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
-            }
-            catch ( InvalidDataException ex )
-            {
-                rejected = ex.Message.Contains( "versions 1 and 2" );
-            }
-            Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
+            CheckCandidateRejected( "versions 1 and 2" );
             foreach ( var field in new[] { "AllowedCssProperties", "null-anchor", "unknown-scope" } )
             {
                 Pump( candidate.SaveAsync( path ) );
                 RewriteProjectJson( path,
                     node =>
                 {
-                    if ( field == "null-anchor" )
+                    switch ( field )
                     {
-                        node[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
-                    }
-                    else if ( field == "unknown-scope" )
-                    {
-                        node[ "Options" ]![ "Scope" ] = 999;
-                    }
-                    else
-                    {
-                        node[ "Profile" ]![ field ] = null;
+                        case "null-anchor":
+                            node[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
+                            break;
+                        case "unknown-scope":
+                            node[ "Options" ]![ "Scope" ] = 999;
+                            break;
+                        default:
+                            node[ "Profile" ]![ field ] = null;
+                            break;
                     }
                 } );
-                unchanged = File.ReadAllBytes( path );
-                rejected = false;
-                try
+                CheckCandidateRejected( field switch
                 {
-                    Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
-                }
-                catch ( InvalidDataException ex )
-                {
-                    rejected = ex.Message.Contains( field == "null-anchor" ? "calibration anchor" : field == "unknown-scope" ? "comparison scope" : field );
-                }
-                Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor.SelectionStart == 8 && editor.SelectionLength == 3 && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
+                    "null-anchor" => "calibration anchor",
+                    "unknown-scope" => "comparison scope",
+                    _ => field
+                } );
             }
             Pump( new ReviewProject
             {
                 After = candidate.After,
                 PdfContent = [ 1, 2, 3 ]
             }.SaveAsync( path ) );
-            rejected = false;
+            var rejected = false;
             try
             {
                 Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
@@ -711,7 +707,26 @@ internal sealed partial class GuiSuite
             studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
             Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
             Check( !ReferenceEquals( studio.Session, session ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
+            return;
+
+            // Shared by the version and field candidates of this test: one owner for loading the rewritten candidate and
+            // checking that it was refused for the expected reason before any prompt, with the session, editor, draft,
+            // selection and file untouched, required by the duplicate-code gate (scripts/check_clones.py);
+            // owner request 2026-12-06 to refactor instead of extending the test clone list.
+            void CheckCandidateRejected( string expectedMessagePart )
+            {
+                var unchanged = File.ReadAllBytes( path );
+                rejected = false;
+                try
+                {
+                    Pump( studio.LoadProjectLiveAsync( path, confirmReplacement: true ) );
+                }
+                catch ( InvalidDataException ex )
+                {
+                    rejected = ex.Message.Contains( expectedMessagePart );
+                }
+                Check( rejected && prompts == 0 && ReferenceEquals( studio.Session, session ) && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ], editor ) && buffer.Draft == draft && buffer.Modified && editor is { SelectionStart: 8, SelectionLength: 3 } && unchanged.SequenceEqual( File.ReadAllBytes( path ) ) );
+            }
         } );
         Test( "Project compatibility workspace recovery explains copy-only Save and blocks overwrite before applying drafts",
             () =>
@@ -744,12 +759,11 @@ internal sealed partial class GuiSuite
             }
             Check( rejected && buffer.Modified && buffer.Draft == draft && studio.Session.Project.After.GetDocumentSource( "book.xhtml" ) == baseline && original.SequenceEqual( File.ReadAllBytes( path ) ) );
             Pump( studio.SaveProjectToAsync( copy ) );
-            Check( !studio.Session.HasDrafts && !studio.Session.Dirty && original.SequenceEqual( File.ReadAllBytes( path ) ) );
+            Check( studio.Session is { HasDrafts: false, Dirty: false } && original.SequenceEqual( File.ReadAllBytes( path ) ) );
             var loading = ReviewProject.LoadAsync( copy );
             Pump( loading );
             var loaded = loading.GetAwaiter().GetResult();
             Check( !loaded.RequiresCompatibilityCopy && loaded.Reviewed.SetEquals( studio.Session.Project.Reviewed ) && loaded.After!.GetDocumentSource( "book.xhtml" ).Contains( "retained edit" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Project compatibility retains recovered input protection for EPUB and JSON outputs after saving a copy",
@@ -828,7 +842,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-match-tag" );
             Check( editor.Text == "<html><broken>" && buffer.Error is not null && studio.GlobalStatus.Text!.StartsWith( "Source navigation unavailable", StringComparison.Ordinal ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
-            studio.CloseTestSession();
         } );
         Test( "Source navigation local references open current target drafts across tabs and protect originals and external resources",
             () =>
@@ -851,7 +864,7 @@ internal sealed partial class GuiSuite
             studio.KeyPress( Key.F12, RawInputModifiers.None, PhysicalKey.F12, null );
             studio.KeyRelease( Key.F12, RawInputModifiers.None, PhysicalKey.F12, null );
             Pump( studio.SourceNavigationTask );
-            Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "second.xhtml" && studio.State.Editor == EditorView.Code );
+            Check( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "second.xhtml", Editor: EditorView.Code } );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( editor.SelectedText.Contains( "target-heading" ) && editor.SelectionStart == draft.IndexOf( "<h2", StringComparison.Ordinal ) && target.Draft == draft );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
@@ -876,8 +889,7 @@ internal sealed partial class GuiSuite
             nav.CaretOffset = nav.Text.IndexOf( "second.xhtml", StringComparison.Ordinal );
             Check( studio.SearchCommandsFor( "source-replace" ).Single().DisabledReason is not null );
             Execute( studio, "source-open-reference" );
-            Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ].IsReadOnly && Preserved( original, bytes ) && target.Modified );
-            studio.CloseTestSession();
+            Check( studio.State is { ActiveSide: BookSide.Original, ActivePath: "second.xhtml" } && studio.Views[ BookSide.Original ].Editors[ "second.xhtml" ].IsReadOnly && Preserved( original, bytes ) && target.Modified );
         } );
         Test( "Source navigation line dialog uses bounded source coordinates and cancellation leaves the editor unchanged",
             () =>
@@ -889,17 +901,16 @@ internal sealed partial class GuiSuite
             var before = editor.Text;
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
-            Check( editor.SelectionStart == 3 && editor.SelectionLength == 2 && editor.Text == before );
-            var dialog = new SourceLineDialog( "book.xhtml", new[] { 10, 3 }, new( 1, 8 ) );
+            Check( editor is { SelectionStart: 3, SelectionLength: 2 } && editor.Text == before );
+            var dialog = new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) );
             dialog.Show( studio );
             var line = Find<NumericUpDown>( dialog, "SourceGoLine" );
             var column = Find<NumericUpDown>( dialog, "SourceGoColumn" );
             line.Value = 2;
-            Check( column.Maximum == 4 && column.Value <= 4 );
+            Check( column is { Maximum: 4, Value: <= 4 } );
             dialog.Close();
             Execute( studio, "view-design" );
             Check( studio.SearchCommandsFor( "source-go-line" ).Single().DisabledReason is not null );
-            studio.CloseTestSession();
         } );
     }
 }

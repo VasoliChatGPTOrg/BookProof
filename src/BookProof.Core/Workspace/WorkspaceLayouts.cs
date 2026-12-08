@@ -25,9 +25,9 @@ public sealed class WorkspaceToolLayout
     public double NavigatorWidth { get; set; } = DefaultNavigatorWidth;
     public double InspectorWidth { get; set; } = DefaultInspectorWidth;
     public double BottomHeight { get; set; } = DefaultBottomHeight;
-    public bool BottomVisible { get; set; } = true;
-    public NavigatorTool NavigatorTab { get; set; }
-    public InspectorTab InspectorTab { get; set; }
+    public bool BottomVisible { get; init; } = true;
+    public NavigatorTool NavigatorTab { get; init; }
+    public InspectorTab InspectorTab { get; init; }
     public BottomTool ToolTab { get; set; }
 
     public static WorkspaceToolLayout Normalize( WorkspaceToolLayout? value ) => new()
@@ -48,25 +48,25 @@ public sealed class WorkspaceToolLayout
 public sealed class WorkspaceSourceLayout
 {
     public EditorView Editor { get; set; } = EditorView.Design;
-    public bool Stacked { get; set; }
-    public double SplitRatio { get; set; } = .5;
+    public bool Stacked { get; init; }
+    public double SplitRatio { get; init; } = .5;
 }
 
 public sealed class WorkspaceLayoutPreset
 {
     public const int CurrentVersion = 1;
 
-    public int Version { get; set; } = CurrentVersion;
+    public int Version { get; init; } = CurrentVersion;
     public bool NavigatorPinned { get; set; }
-    public bool InspectorPinned { get; set; }
+    public bool InspectorPinned { get; init; }
     public bool InspectorHidden { get; set; }
-    public bool RibbonCollapsed { get; set; }
-    public StudioRibbonTab RibbonTab { get; set; } = StudioRibbonTab.Compare;
+    public bool RibbonCollapsed { get; init; }
+    public StudioRibbonTab RibbonTab { get; init; } = StudioRibbonTab.Compare;
     public List<double> TwoWayWeights { get; set; } = [ .5, .5 ];
-    public List<double> ThreeWayWeights { get; set; } = [ 1d / 3, 1d / 3, 1d / 3 ];
-    public WorkspaceDockingState? Docking { get; set; }
-    public WorkspaceToolLayout Tools { get; set; } = new();
-    public Dictionary<BookSide, WorkspaceSourceLayout> Sources { get; set; } = [];
+    public List<double> ThreeWayWeights { get; init; } = [ 1d / 3, 1d / 3, 1d / 3 ];
+    public WorkspaceDockingState? Docking { get; init; }
+    public WorkspaceToolLayout Tools { get; init; } = new();
+    public Dictionary<BookSide, WorkspaceSourceLayout> Sources { get; init; } = [];
 }
 
 public static class WorkspaceLayouts
@@ -85,7 +85,7 @@ public static class WorkspaceLayouts
             ToolTab = WorkspaceTabs.DefaultBottom( Mode( kind ) ),
             BottomVisible = kind != WorkspaceLayoutKind.Edit
         },
-        Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, side => new WorkspaceSourceLayout() )
+        Sources = Enum.GetValues<BookSide>().ToDictionary( side => side, _ => new WorkspaceSourceLayout() )
     };
 
     public static WorkspaceLayoutPreset Normalize( WorkspaceLayoutPreset? value, WorkspaceLayoutKind kind )
@@ -106,8 +106,8 @@ public static class WorkspaceLayouts
             RibbonCollapsed = value.RibbonCollapsed,
             RibbonTab = WorkspaceTabs.NormalizeRibbon( value.RibbonTab ),
             Tools = WorkspaceToolLayout.Normalize( value.Tools ),
-            TwoWayWeights = weights.SourcePaneWeights( 2 ).ToList(),
-            ThreeWayWeights = weights.SourcePaneWeights( 3 ).ToList()
+            TwoWayWeights = [ .. weights.SourcePaneWeights( 2 ) ],
+            ThreeWayWeights = [ .. weights.SourcePaneWeights( 3 ) ]
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {

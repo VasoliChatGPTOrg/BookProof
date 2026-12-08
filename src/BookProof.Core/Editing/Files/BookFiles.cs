@@ -20,10 +20,10 @@ public static partial class BookFiles
     [ GeneratedRegex( @"^[\p{L}\p{N}_-][\p{L}\p{N}._-]*$" ) ]
     private static partial Regex FileName();
 
-    [ GeneratedRegex( @"url\(\s*(?<quote>['""]?)(?<value>[^'""\)]+)\k<quote>\s*\)" ) ]
+    [ GeneratedRegex( """url\(\s*(?<quote>['"]?)(?<value>[^'"\)]+)\k<quote>\s*\)""" ) ]
     private static partial Regex CssUrl();
 
-    [ GeneratedRegex( @"@import\s+(?<quote>['""])(?<value>[^'""]+)\k<quote>" ) ]
+    [ GeneratedRegex( """@import\s+(?<quote>['"])(?<value>[^'"]+)\k<quote>""" ) ]
     private static partial Regex CssImport();
 
 
@@ -33,8 +33,11 @@ public static partial class BookFiles
     /// <summary>The folder a resource lives in, including its trailing separator.</summary>
     public static string Folder( string path ) => path.Contains( '/' ) ? path[ .. ( path.LastIndexOf( '/' ) + 1 ) ] : "";
 
-    /// <summary>Adds an XHTML document with a title heading after <paramref name="after"/> in the spine, linked to the same stylesheets.</summary>
-    internal static string AddDocument( Book book, string name, string title, string? after )
+    /// <summary>
+    /// Adds an XHTML document after <paramref name="after"/> in the spine, linked to the same stylesheets, whose body is a title heading
+    /// or, when given, the block markup <paramref name="body"/>.
+    /// </summary>
+    internal static string AddDocument( Book book, string name, string title, string? after, string? body = null )
     {
         var package = Package( book );
         if ( !name.EndsWith( DocumentExtension, StringComparison.OrdinalIgnoreCase ) )
@@ -44,12 +47,12 @@ public static partial class BookFiles
 
         var path = NewPath( book, Folder( after ?? book.PackagePath! ), name );
         title = title.Trim().Length > 0 ? title.Trim() : throw new InvalidDataException( ErrorText.EnterADocumentTitle );
-        IEnumerable<string> stylesheets = after is null ? [] : References( book, after ).Where( reference => !reference.Css && IsStylesheet( book, reference.Target ) ).Select( reference => reference.Target ).Distinct();
+        var stylesheets = after is null ? [] : References( book, after ).Where( reference => !reference.Css && IsStylesheet( book, reference.Target ) ).Select( reference => reference.Target ).Distinct();
         var links = string.Concat( stylesheets.Select( stylesheet => $"<link rel=\"{StylesheetRelation}\" type=\"{EpubFormat.Css}\" href=\"{SecurityElement.Escape( Link( path, stylesheet ) )}\"/>" ) );
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } tag ? $" xml:lang=\"{SecurityElement.Escape( tag )}\" lang=\"{SecurityElement.Escape( tag )}\"" : "";
         var heading = SecurityElement.Escape( title );
         book.Resources.Add( path,
-            [ .. Encoding.UTF8.GetBytes( $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"{XmlNamespaces.Xhtml}\" xmlns:epub=\"{XmlNamespaces.Epub}\"{language}>\n<head>\n<title>{heading}</title>{links}\n</head>\n<body>\n<h1>{heading}</h1>\n</body>\n</html>\n" ) ] );
+            [ .. Encoding.UTF8.GetBytes( $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"{XmlNamespaces.Xhtml}\" xmlns:epub=\"{XmlNamespaces.Epub}\"{language}>\n<head>\n<title>{heading}</title>{links}\n</head>\n<body>\n{body ?? $"<h1>{heading}</h1>"}\n</body>\n</html>\n" ) ] );
 
         AddToSpine( book, package, path, after );
         return path;
@@ -106,7 +109,7 @@ public static partial class BookFiles
         }
 
         var split = SectionBoundary( source, offset );
-        var body = SourceXml.Read( source ).First( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml );
+        var body = SourceXml.Read( source ).First( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } );
         var first = source[ .. split ] + source[ body.CloseStart .. ];
         var second = source[ .. body.OpenEnd ] + source[ split .. ];
         SourceBuffer.ValidateXhtml( first );
@@ -121,12 +124,10 @@ public static partial class BookFiles
         book.Resources.Add( target, [ .. Encoding.UTF8.GetBytes( RepointHalf( paths, second, target, path, target, moved, kept ) ) ] );
         foreach ( var group in others.Where( reference => FragmentId( reference.Suffix ) is { } id && moved.Contains( id ) ).GroupBy( reference => reference.From ) )
         {
-            var text = book.GetResourceSource( group.Key );
-            foreach ( var reference in group.OrderByDescending( reference => reference.Start ) )
-            {
-                text = text[ .. reference.Start ] + SecurityElement.Escape( Link( reference.From, target ) + reference.Suffix ) + text[ ( reference.Start + reference.Length ) .. ];
-            }
-
+            var text = group
+                .OrderByDescending( reference => reference.Start )
+                .Aggregate( book.GetResourceSource( group.Key ),
+                    ( current, reference ) => current[ .. reference.Start ] + SecurityElement.Escape( Link( reference.From, target ) + reference.Suffix ) + current[ ( reference.Start + reference.Length ) .. ] );
             book.Resources[ group.Key ] = [ .. Encoding.UTF8.GetBytes( text ) ];
         }
 
@@ -156,19 +157,16 @@ public static partial class BookFiles
             }
         }
 
-        foreach ( var edit in edits.OrderByDescending( edit => edit.Start ) )
-        {
-            source = source[ .. edit.Start ] + SecurityElement.Escape( edit.Value ) + source[ ( edit.Start + edit.Length ) .. ];
-        }
-
-        return source;
+        return edits
+            .OrderByDescending( edit => edit.Start )
+            .Aggregate( source, ( text, edit ) => text[ .. edit.Start ] + SecurityElement.Escape( edit.Value ) + text[ ( edit.Start + edit.Length ) .. ] );
     }
 
     /// <summary>The split offset for a caret between top-level body blocks, or at the start or end of one; refuses anything else.</summary>
     private static int SectionBoundary( string source, int offset )
     {
         var elements = SourceXml.Read( source ).ToArray();
-        var body = elements.FirstOrDefault( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml )
+        var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
             ?? throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks );
         var blocks = elements.Where( element => element.Depth == body.Depth + 1 && element.Start >= body.OpenEnd && element.End <= body.CloseStart ).ToArray();
         var holder = blocks.FirstOrDefault( block => block.Start < offset && offset < block.End );
@@ -292,7 +290,7 @@ public static partial class BookFiles
         PackageDocument.Write( book, package );
     }
 
-    private static XDocument Package( Book book ) => book.IsEpub && book.PackagePath is not null ? PackageDocument.Read( book ) : throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToChangeItsFiles );
+    private static XDocument Package( Book book ) => book is { IsEpub: true, PackagePath: not null } ? PackageDocument.Read( book ) : throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToChangeItsFiles );
 
     private static XElement Section( XDocument package, string name ) => package.Root?.Elements().FirstOrDefault( element => element.Name.LocalName == name )
         ?? throw new InvalidDataException( ErrorText.Format( ErrorText.ThePackageHasNoSection, name ) );

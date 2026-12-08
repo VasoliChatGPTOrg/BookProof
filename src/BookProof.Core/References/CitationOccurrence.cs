@@ -3,6 +3,11 @@ namespace Vipl.BookProof.Core;
 public enum CitationOwnership
 {
     LinkedExisting = 1,
+
+    /// <summary>
+    /// Citation text written by a citation command: Add citation (#388) inserts it in its own element, which the anchor names
+    /// (docs/design/citation-model.md).
+    /// </summary>
     Generated = 2
 }
 

@@ -13,8 +13,50 @@ internal sealed class StudioOptions
     public OperationTimingOptions Timing { get; set; } = new();
     public PdfCacheOptions Pdf { get; set; } = new();
     public DesignViewOptions Design { get; set; } = new();
+    public PrintPreviewOptions Print { get; set; } = new();
 
-    internal bool IsValid => Window.IsValid && Timing.IsValid && Pdf.IsValid && Design.IsValid;
+    internal bool IsValid => Window.IsValid && Timing.IsValid && Pdf.IsValid && Design.IsValid && Print.IsValid;
+}
+
+/// <summary>
+/// The print preview (#446): how long edits must pause before the print is laid out again, the bounded cache of page
+/// images, the highest resolution a zoomed page is rendered at again (#591), and the display calibration of actual size.
+/// </summary>
+internal sealed class PrintPreviewOptions
+{
+    private const int MaximumRefreshMilliseconds = 60_000;
+    private const double MinimumCalibrationPercent = 25, MaximumCalibrationPercent = 400, FullPercent = 100;
+
+    public int RefreshMilliseconds { get; set; } = 400;
+    public int CachedPages { get; set; } = 48;
+    public long CacheBytes { get; set; } = 96L * 1024 * 1024;
+    public int PreviewDpi { get; set; } = 110;
+
+    /// <summary>The highest resolution a page zoomed beyond <see cref="PreviewDpi"/> is rendered at again, so that it stays sharp.</summary>
+    public int MaximumZoomDpi { get; set; } = 440;
+    public int ConcurrentRenders { get; set; } = 2;
+
+    /// <summary>What the display really shows of a length it reports, in percent; 100 where a ruler agrees with actual size.</summary>
+    public double DisplayCalibrationPercent { get; set; } = FullPercent;
+
+    /// <summary>Device-independent pixels the display really shows for one it reports.</summary>
+    internal double DisplayCalibration => DisplayCalibrationPercent / FullPercent;
+
+    /// <summary>The page image cache of one print PDF, under the same limits as the scan's cache.</summary>
+    internal PdfCacheOptions Cache => CacheAt( PreviewDpi );
+
+    internal bool IsValid => RefreshMilliseconds is >= 0 and <= MaximumRefreshMilliseconds && Cache.IsValid && MaximumZoomDpi >= PreviewDpi && CacheAt( MaximumZoomDpi ).IsValid
+        && DisplayCalibrationPercent is >= MinimumCalibrationPercent and <= MaximumCalibrationPercent;
+
+    /// <summary>The page image cache of one print PDF at a resolution, under the same limits.</summary>
+    internal PdfCacheOptions CacheAt( int dpi ) => new()
+    {
+        CachedPages = CachedPages,
+        CacheBytes = CacheBytes,
+        PreviewDpi = dpi,
+        ConcurrentRenders = ConcurrentRenders,
+        MaximumInputMiB = 1
+    };
 }
 
 internal sealed class DesignViewOptions

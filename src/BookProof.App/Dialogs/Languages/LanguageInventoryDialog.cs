@@ -5,34 +5,33 @@ internal sealed class LanguageInventoryDialog : StudioDialog
     internal LanguageInventoryDialog( IReadOnlyList<ContentLanguageUse> uses, IReadOnlyList<string> metadata, int excluded )
     {
         Title = UiText.RibbonBookLanguages;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var languages = uses
             .GroupBy( use => string.IsNullOrWhiteSpace( use.Language ) ? UiText.NotSpecified : use.Language!, StringComparer.OrdinalIgnoreCase )
             .OrderBy( group => group.Key, StringComparer.CurrentCultureIgnoreCase )
-            .Select( group => new ViewChoice<ContentLanguageUse[]>( group.ToArray(), UiText.Format( UiText.LanguageInventoryCount, group.Key, group.Count() ) ) )
+            .Select( group => new ViewChoice<ContentLanguageUse[]>( [ .. group ], UiText.Format( UiText.LanguageInventoryCount, group.Key, group.Count() ) ) )
             .ToArray();
         var choose = new ComboBox
         {
             ItemsSource = languages
         };
-        StudioControls.Describe( choose, UiText.Language );
+        Describe( choose, UiText.Language );
         var locations = new ListBox
         {
-            Classes = { "studio-style-usage-uses" }
         };
-        StudioControls.Describe( locations, UiText.StyleUsageLocations );
+        Describe( locations, UiText.StyleUsageLocations );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
         var meta = UiText.Format( UiText.LanguageInventoryPackage, metadata.Count == 0 ? UiText.NotSpecified : string.Join( ", ", metadata ) );
         var summary = uses.Select( use => use.Language ).Where( language => !string.IsNullOrWhiteSpace( language ) ).Distinct( StringComparer.OrdinalIgnoreCase ).Count() > 1
             ? UiText.LanguageInventoryMixed : UiText.LanguageInventoryContent;
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
-            Children = { StudioControls.WrappedText( meta ), StudioControls.WrappedText( summary ) }
+            Classes = { StudioClasses.DialogForm },
+            Children = { WrappedText( meta ), WrappedText( summary ) }
         };
         if ( excluded > 0 )
         {
-            fields.Children.Add( StudioControls.WrappedText( UiText.Format( UiText.LanguageInventoryExcluded, excluded ) ) );
+            fields.Children.Add( WrappedText( UiText.Format( UiText.LanguageInventoryExcluded, excluded ) ) );
         }
         fields.Children.Add( choose );
         fields.Children.Add( locations );

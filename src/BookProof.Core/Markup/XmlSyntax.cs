@@ -17,7 +17,7 @@ internal static partial class XmlSyntax
 
     internal static string NormalizeEncoding( string source ) => XmlEncodingValue().Replace( source, "${1}utf-8" );
 
-    [ GeneratedRegex( @"(<\?xml\b[^>]*\bencoding\s*=\s*['""])[^'""]+", RegexOptions.IgnoreCase ) ]
+    [ GeneratedRegex( """(<\?xml\b[^>]*\bencoding\s*=\s*['"])[^'"]+""", RegexOptions.IgnoreCase ) ]
     private static partial Regex XmlEncodingValue();
 
     internal static string EscapeText( string value ) => value
@@ -28,4 +28,10 @@ internal static partial class XmlSyntax
     internal static string EscapeAttribute( string value ) => EscapeText( value )
         .Replace( "\"", "&quot;", StringComparison.Ordinal )
         .Replace( "'", "&apos;", StringComparison.Ordinal );
+
+    /// <summary>A value as it stands between quotes of the given kind: only what would end the value or start markup is escaped.</summary>
+    internal static string EscapeQuoted( string value, char quote ) => value
+        .Replace( "&", "&amp;", StringComparison.Ordinal )
+        .Replace( "<", "&lt;", StringComparison.Ordinal )
+        .Replace( quote.ToString(), quote == '"' ? "&quot;" : "&apos;", StringComparison.Ordinal );
 }

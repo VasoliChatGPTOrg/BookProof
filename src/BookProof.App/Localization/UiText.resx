@@ -54,6 +54,9 @@
   <data name="AllSeverities" xml:space="preserve">
     <value>All severities</value>
   </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>More than one original EPUB marker resolves to this physical page; no unique source location is claimed.</value>
   </data>
@@ -851,6 +854,9 @@
   </data>
   <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
     <value>Filter validation problems by severity</value>
+  </data>
+  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
+    <value>Filter validation problems by category</value>
   </data>
   <data name="Find" xml:space="preserve">
     <value>Find</value>
@@ -3347,6 +3353,21 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationBookWideLocation" xml:space="preserve">
     <value>{0} · book-wide finding</value>
   </data>
+  <data name="FindingsColumnSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="FindingsColumnCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="FindingsColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="FindingStatusCurrent" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="FindingStatusStale" xml:space="preserve">
+    <value>Stale</value>
+  </data>
   <data name="ValidationCommittedDetail" xml:space="preserve">
     <value>{0} · project version {1} · {2} errors · {3} warnings</value>
   </data>
@@ -3397,9 +3418,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ValidationProblemCounts" xml:space="preserve">
     <value>{0} errors · {1} warnings · {2} suggestions</value>
-  </data>
-  <data name="ValidationProblemDescription" xml:space="preserve">
-    <value>{0} · {1} · Rule: {2} · {3}</value>
   </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Validation problem is stale; run Validation and select the current finding.</value>
@@ -5533,7 +5551,88 @@ Revision: {1}</value>
     <value>Open the next listed validation problem</value>
   </data>
   <data name="NoValidationProblemsListed" xml:space="preserve">
-    <value>No validation problems are listed. Run Validation or choose another severity.</value>
+    <value>No validation problems are listed. Run Validation or choose another severity or category.</value>
+  </data>
+  <data name="RibbonFindings" xml:space="preserve">
+    <value>Findings</value>
+  </data>
+  <data name="RibbonProblems" xml:space="preserve">
+    <value>Problems</value>
+  </data>
+  <data name="RibbonProblemSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="RibbonProblemCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
+    <value>Links and IDs</value>
+  </data>
+  <data name="ValidationFamilyCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="ValidationFamilyNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="ValidationFamilyPages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="ValidationFamilyPackage" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="ValidationFamilyMarkup" xml:space="preserve">
+    <value>Markup</value>
+  </data>
+  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
+    <value>Original audit</value>
+  </data>
+  <data name="ValidationFamilyOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="ValidationFamilyCount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ValidationFamilyCountsName" xml:space="preserve">
+    <value>Validation findings by category: {0}</value>
+  </data>
+  <data name="RibbonValidationProfiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="ListProblemsOfEverySeverity" xml:space="preserve">
+    <value>List validation problems of every severity</value>
+  </data>
+  <data name="ListOnlyValidationErrors" xml:space="preserve">
+    <value>List only validation errors</value>
+  </data>
+  <data name="ListOnlyValidationWarnings" xml:space="preserve">
+    <value>List only validation warnings</value>
+  </data>
+  <data name="ListOnlyValidationSuggestions" xml:space="preserve">
+    <value>List only validation suggestions</value>
+  </data>
+  <data name="ListProblemsOfEveryCategory" xml:space="preserve">
+    <value>List validation problems of every category</value>
+  </data>
+  <data name="ListOnlyValidationCategory" xml:space="preserve">
+    <value>List only validation problems in {0}</value>
+  </data>
+  <data name="RibbonEpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RunEpubCheck" xml:space="preserve">
+    <value>Run EPUBCheck</value>
+  </data>
+  <data name="EpubCheckUnavailable" xml:space="preserve">
+    <value>EPUBCheck is not included in this build. BookProof internal checks are not EPUBCheck and never report its result; run EPUBCheck separately before publishing.</value>
+  </data>
+  <data name="CancelRunningValidation" xml:space="preserve">
+    <value>Cancel the running validation</value>
+  </data>
+  <data name="NoValidationRunning" xml:space="preserve">
+    <value>No validation is running.</value>
+  </data>
+  <data name="ValidationCanceled" xml:space="preserve">
+    <value>Validation canceled · the last completed result is kept</value>
   </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>All issues</value>
@@ -6807,6 +6906,33 @@ Revision: {1}</value>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Select a proofing finding first.</value>
   </data>
+  <data name="ProofingFindingResolved" xml:space="preserve">
+    <value>This finding is already accepted or ignored.</value>
+  </data>
+  <data name="ProofingFindingRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingFindingLocation" xml:space="preserve">
+    <value>{0} · character {1}</value>
+  </data>
+  <data name="ProofingStatusAccepted" xml:space="preserve">
+    <value>Accepted</value>
+  </data>
+  <data name="ProofingStatusIgnored" xml:space="preserve">
+    <value>Ignored</value>
+  </data>
+  <data name="ProofingSuggestionChoices" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
+  <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
+    <value>Choose the replacement to apply to the selected finding and to the findings that match it.</value>
+  </data>
+  <data name="ProofingNoReferenceBasis" xml:space="preserve">
+    <value>{0} · single-book proofing against dictionaries and rules; no reference book is needed.</value>
+  </data>
+  <data name="ProofingReadOnlyPane" xml:space="preserve">
+    <value>The original and the PDF are read-only. Go to the finding in the revision to correct or ignore it.</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>This occurrence was ignored for this session.</value>
   </data>
@@ -7077,11 +7203,278 @@ Suggestion: {4}</value>
   <data name="RibbonBibliography" xml:space="preserve">
     <value>Bibliography</value>
   </data>
+  <data name="BibliographyDefaultHeading" xml:space="preserve">
+    <value>Bibliography</value>
+  </data>
+  <data name="BibliographyHeading" xml:space="preserve">
+    <value>Heading</value>
+  </data>
+  <data name="BibliographyIntro" xml:space="preserve">
+    <value>Inserts the bibliography of the records the book cites, rendered in {0}, at the caret in {1} as one undoable edit. Library records that no citation cites are not listed.</value>
+  </data>
+  <data name="BibliographySummary" xml:space="preserve">
+    <value>{0} entries for {1} linked citations.</value>
+  </data>
+  <data name="CitationsLeftOut" xml:space="preserve">
+    <value>{0} linked citations are left out because their text is no longer in the book’s reading order (spine).</value>
+  </data>
+  <data name="BibliographyEntries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="BibliographyMoreEntries" xml:space="preserve">
+    <value>… and {0} more entries.</value>
+  </data>
+  <data name="BibliographyInsert" xml:space="preserve">
+    <value>Insert bibliography</value>
+  </data>
+  <data name="BibliographyInserted" xml:space="preserve">
+    <value>Inserted the bibliography of {0} entries in the draft.</value>
+  </data>
+  <data name="BibliographyContextChanged" xml:space="preserve">
+    <value>The document or caret changed while the bibliography dialog was open, so nothing was inserted.</value>
+  </data>
+  <data name="BibliographyIntroEndOfBook" xml:space="preserve">
+    <value>Inserts the bibliography of the records the book cites, rendered in {0}, after the last block of {1} as one undoable change. Library records that no citation cites are not listed.</value>
+  </data>
+  <data name="BibliographyIntroOwnDocument" xml:space="preserve">
+    <value>Inserts the bibliography of the records the book cites, rendered in {0}, in a new document after {1} as one undoable change. Library records that no citation cites are not listed.</value>
+  </data>
+  <data name="BibliographyPlaced" xml:space="preserve">
+    <value>Inserted the bibliography of {0} entries in {1}.</value>
+  </data>
+  <data name="BibliographyHeadingLevel" xml:space="preserve">
+    <value>Heading level</value>
+  </data>
+  <data name="BibliographyHeadingLevelOption" xml:space="preserve">
+    <value>Heading {0}</value>
+  </data>
+  <data name="BibliographyPlacement" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="BibliographyPlacementCaret" xml:space="preserve">
+    <value>At the caret</value>
+  </data>
+  <data name="BibliographyPlacementEndOfBook" xml:space="preserve">
+    <value>At the end of the book</value>
+  </data>
+  <data name="BibliographyPlacementOwnDocument" xml:space="preserve">
+    <value>In its own document</value>
+  </data>
+  <data name="BibliographySettingsIntro" xml:space="preserve">
+    <value>These settings belong to this project and are saved with it. Insert bibliography writes the heading at this level and places the bibliography as chosen; Refresh writes the heading into the generated bibliography but does not move it.</value>
+  </data>
+  <data name="BibliographySettingsCitationFormat" xml:space="preserve">
+    <value>Citation format: {0}. {1} The project style {2} decides this; choose another style under Citation style to change it.</value>
+  </data>
+  <data name="BibliographySettingsNoteStyle" xml:space="preserve">
+    <value>Citations go into footnotes.</value>
+  </data>
+  <data name="BibliographySettingsInTextStyle" xml:space="preserve">
+    <value>Citations stay in the text.</value>
+  </data>
+  <data name="BibliographySettingsNoBibliography" xml:space="preserve">
+    <value>{0} defines no bibliography, so Insert bibliography is refused while it is the project style.</value>
+  </data>
+  <data name="BibliographySettingsPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
+    <value>Placement: {0}</value>
+  </data>
+  <data name="BibliographySettingsUse" xml:space="preserve">
+    <value>Use settings</value>
+  </data>
+  <data name="BibliographySettingsChanged" xml:space="preserve">
+    <value>The bibliography settings are saved in the project. The book is unchanged until Insert bibliography or Refresh uses them.</value>
+  </data>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Citation style</value>
   </data>
+  <data name="CitationStyleSearch" xml:space="preserve">
+    <value>Search styles</value>
+  </data>
+  <data name="CitationStyleList" xml:space="preserve">
+    <value>Citation styles</value>
+  </data>
+  <data name="CitationStyleNoMatch" xml:space="preserve">
+    <value>No style matches the search.</value>
+  </data>
+  <data name="CitationStyleImport" xml:space="preserve">
+    <value>Import CSL file…</value>
+  </data>
+  <data name="CitationStyleImportFailed" xml:space="preserve">
+    <value>The style file cannot be used: {0}</value>
+  </data>
+  <data name="CitationStyleImported" xml:space="preserve">
+    <value>{0} (imported)</value>
+  </data>
+  <data name="CitationStyleProjectMarker" xml:space="preserve">
+    <value>{0} · project style</value>
+  </data>
+  <data name="CitationStyleLocale" xml:space="preserve">
+    <value>Citation language</value>
+  </data>
+  <data name="CitationStyleLocaleDefault" xml:space="preserve">
+    <value>Style default</value>
+  </data>
+  <data name="CitationLocaleEnglishUnitedStates" xml:space="preserve">
+    <value>English (United States)</value>
+  </data>
+  <data name="CitationLocaleSerbianLatin" xml:space="preserve">
+    <value>Serbian (Latin)</value>
+  </data>
+  <data name="CitationLocaleSerbianCyrillic" xml:space="preserve">
+    <value>Serbian (Cyrillic)</value>
+  </data>
+  <data name="CitationStyleDetails" xml:space="preserve">
+    <value>{0} · {1} · updated {2}</value>
+  </data>
+  <data name="CitationStyleOriginBundled" xml:space="preserve">
+    <value>Bundled style</value>
+  </data>
+  <data name="CitationStyleOriginImported" xml:space="preserve">
+    <value>Imported from a local file and kept in the project</value>
+  </data>
+  <data name="CitationFormatAuthorDate" xml:space="preserve">
+    <value>author-date</value>
+  </data>
+  <data name="CitationFormatAuthor" xml:space="preserve">
+    <value>author</value>
+  </data>
+  <data name="CitationFormatNumeric" xml:space="preserve">
+    <value>numeric</value>
+  </data>
+  <data name="CitationFormatLabel" xml:space="preserve">
+    <value>label</value>
+  </data>
+  <data name="CitationFormatNote" xml:space="preserve">
+    <value>notes</value>
+  </data>
+  <data name="CitationFormatUnknown" xml:space="preserve">
+    <value>citation format not stated</value>
+  </data>
+  <data name="CitationStyleVersionChanged" xml:space="preserve">
+    <value>The bundled style has changed since the project chose it (saved version {0}). Using it again saves the current version.</value>
+  </data>
+  <data name="CitationStyleAllRendered" xml:space="preserve">
+    <value>The preview renders every part of the style it uses.</value>
+  </data>
+  <data name="CitationStyleFindings" xml:space="preserve">
+    <value>The preview reports {0} things it does not render:</value>
+  </data>
+  <data name="CitationStylePreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="CitationStylePreviewChoose" xml:space="preserve">
+    <value>Choose a style to preview the citations and bibliography.</value>
+  </data>
+  <data name="CitationStylePreviewCitations" xml:space="preserve">
+    <value>Citations in the book (first {0} of {1})</value>
+  </data>
+  <data name="CitationStylePreviewLibrary" xml:space="preserve">
+    <value>The book has no linked citations yet; the bibliography shows the first library records.</value>
+  </data>
+  <data name="CitationStylePreviewEmpty" xml:space="preserve">
+    <value>The project has no references to preview.</value>
+  </data>
+  <data name="CitationStylePreviewBibliography" xml:space="preserve">
+    <value>Bibliography</value>
+  </data>
+  <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
+    <value>This style defines no bibliography.</value>
+  </data>
+  <data name="CitationStylePreviewFailed" xml:space="preserve">
+    <value>The preview could not be rendered: {0}</value>
+  </data>
+  <data name="CitationStyleUse" xml:space="preserve">
+    <value>Use style</value>
+  </data>
+  <data name="CitationStyleChanged" xml:space="preserve">
+    <value>The project citation style is now {0}. Citation text in the book is unchanged.</value>
+  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Refresh</value>
+  </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Refresh citations and bibliography</value>
+  </data>
+  <data name="RefreshCitationsIntro" xml:space="preserve">
+    <value>Renders the citations BookProof generated and the generated bibliography again in {0} ({1}), in the book’s current reading order, so their numbers, positions and year suffixes follow the book. Linked citation text and generated citations you edited stay as written. Nothing changes until you apply the refresh, which is one undoable edit.</value>
+  </data>
+  <data name="RefreshCitationsSummary" xml:space="preserve">
+    <value>Changes: {0}; documents: {1}.</value>
+  </data>
+  <data name="RefreshCitationsUpToDate" xml:space="preserve">
+    <value>The generated citations and bibliography already match the project style and the book’s reading order.</value>
+  </data>
+  <data name="RefreshCitationsChanges" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="RefreshCitationsCitationLocation" xml:space="preserve">
+    <value>Citation {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsEntryLocation" xml:space="preserve">
+    <value>Bibliography entry {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
+    <value>Bibliography language · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsHeadingLocation" xml:space="preserve">
+    <value>Bibliography heading · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
+    <value>Note number of citation {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoNoteLocation" xml:space="preserve">
+    <value>Citation {0} moves into a footnote · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoTextLocation" xml:space="preserve">
+    <value>Citation {0} moves from its footnote into the text · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsBefore" xml:space="preserve">
+    <value>Before: {0}</value>
+  </data>
+  <data name="RefreshCitationsAfter" xml:space="preserve">
+    <value>After: {0}</value>
+  </data>
+  <data name="RefreshCitationsNone" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="RefreshCitationsKept" xml:space="preserve">
+    <value>Kept as written</value>
+  </data>
+  <data name="RefreshCitationsNothingKept" xml:space="preserve">
+    <value>Every generated citation and the bibliography can be refreshed.</value>
+  </data>
+  <data name="RefreshCitationsKeptLinked" xml:space="preserve">
+    <value>Linked text at {0}#{1} stays “{2}”; the style renders “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEdited" xml:space="preserve">
+    <value>The generated citation at {0}#{1} was edited to “{2}” and stays; the style renders “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptInsideLinked" xml:space="preserve">
+    <value>The generated citation at {0}#{1} lies inside linked citation text and stays “{2}”; the style renders “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEmpty" xml:space="preserve">
+    <value>The style renders no text for {0}#{1}, which stays as written.</value>
+  </data>
+  <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
+    <value>The generated bibliography at {0}#{1} holds content besides its generated entries and stays as written.</value>
+  </data>
+  <data name="RefreshCitationsKeptHeading" xml:space="preserve">
+    <value>The generated bibliography at {0}#{1} does not begin with a heading of plain text, so its heading “{2}” stays as written instead of the saved “{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptNote" xml:space="preserve">
+    <value>The footnote of the generated citation at {0}#{1} holds more than the citation “{2}” and stays as written; the style renders “{3}” in the text.</value>
+  </data>
+  <data name="RefreshCitationsApply" xml:space="preserve">
+    <value>Apply refresh</value>
+  </data>
+  <data name="RefreshCitationsApplied" xml:space="preserve">
+    <value>Refreshed citations and bibliography entries: {0}; documents: {1}.</value>
+  </data>
+  <data name="RefreshCitationsRevisionOnly" xml:space="preserve">
+    <value>Refresh changes the Revision. Select a Revision document; the Original and the PDF are read-only.</value>
   </data>
   <data name="RibbonBibliographySettings" xml:space="preserve">
     <value>Bibliography settings</value>
@@ -7103,6 +7496,15 @@ Suggestion: {4}</value>
   </data>
   <data name="RibbonConnectZotero" xml:space="preserve">
     <value>Connect</value>
+  </data>
+  <data name="RibbonConnectZoteroWeb" xml:space="preserve">
+    <value>Web API</value>
+  </data>
+  <data name="RibbonRefreshZoteroWeb" xml:space="preserve">
+    <value>Refresh Zotero web API</value>
+  </data>
+  <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
+    <value>Disconnect Zotero web API</value>
   </data>
   <data name="RibbonUnlinkCitations" xml:space="preserve">
     <value>Unlink citations</value>
@@ -7995,6 +8397,36 @@ Suggestion: {4}</value>
   <data name="CitationEdited" xml:space="preserve">
     <value>Updated “{0}” to cite {1} record(s); the text is unchanged.</value>
   </data>
+  <data name="CitationInsertionPoint" xml:space="preserve">
+    <value>At the caret in {0}. The citation is rendered in the language “{1}” of its text.</value>
+  </data>
+  <data name="CitationSelectedText" xml:space="preserve">
+    <value>Selected text: “{0}”</value>
+  </data>
+  <data name="CitationPlacement" xml:space="preserve">
+    <value>Selected text</value>
+  </data>
+  <data name="CitationKeepSelection" xml:space="preserve">
+    <value>Keep it and add the citation at the caret</value>
+  </data>
+  <data name="CitationReplaceSelection" xml:space="preserve">
+    <value>Replace it with the citation</value>
+  </data>
+  <data name="CitationPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="CitationPreviewEmpty" xml:space="preserve">
+    <value>Add a record to see the citation.</value>
+  </data>
+  <data name="InsertCitation" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="CitationInsertionContextChanged" xml:space="preserve">
+    <value>The caret, draft or library changed while the citation was being composed. Nothing was inserted; add it again.</value>
+  </data>
+  <data name="CitationInserted" xml:space="preserve">
+    <value>Inserted the citation “{0}” in {1}.</value>
+  </data>
   <data name="RibbonAccessibilityAudit" xml:space="preserve">
     <value>Accessibility audit</value>
   </data>
@@ -8150,6 +8582,99 @@ Suggestion: {4}</value>
   </data>
   <data name="ZoteroRecordsAdded" xml:space="preserve">
     <value>{0} records added to the project; {1} already there, {2} changed in Zotero and left for Refresh.</value>
+  </data>
+  <data name="ZoteroDesktopSource" xml:space="preserve">
+    <value>Zotero Desktop</value>
+  </data>
+  <data name="ZoteroWebSource" xml:space="preserve">
+    <value>Zotero web</value>
+  </data>
+  <data name="ZoteroLibrarySourceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ZoteroLibraryRefused" xml:space="preserve">
+    <value>Zotero refused the key. Showing {0} of {1} records read earlier.</value>
+  </data>
+  <data name="ZoteroLibraryThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait. Showing {0} of {1} records read earlier.</value>
+  </data>
+  <data name="ZoteroLibraryNoRememberedMatch" xml:space="preserve">
+    <value>Zotero cannot be read now, and no record read earlier matches.</value>
+  </data>
+  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
+    <value>Zotero web API connection</value>
+  </data>
+  <data name="ZoteroWebInstructions" xml:space="preserve">
+    <value>Create a key at zotero.org/settings/keys that may read your library and the groups you cite from, then paste it here. Write access is not needed.</value>
+  </data>
+  <data name="ZoteroWebKeyLabel" xml:space="preserve">
+    <value>Zotero API key</value>
+  </data>
+  <data name="ZoteroWebKeyMalformedHint" xml:space="preserve">
+    <value>A Zotero API key consists of letters and digits only.</value>
+  </data>
+  <data name="ZoteroWebChecking" xml:space="preserve">
+    <value>Asking Zotero what this key may read…</value>
+  </data>
+  <data name="ZoteroWebStatusConnected" xml:space="preserve">
+    <value>The Zotero web API is connected as {0}.</value>
+  </data>
+  <data name="ZoteroWebStatusRefused" xml:space="preserve">
+    <value>Zotero refused this key: it is wrong, revoked or may not read any library. It is not sent again; connect with a valid key.</value>
+  </data>
+  <data name="ZoteroWebStatusThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait before asking again. Records read earlier stay available; refresh in a few minutes.</value>
+  </data>
+  <data name="ZoteroWebStatusUnreachable" xml:space="preserve">
+    <value>The Zotero web API cannot be reached. Records read earlier stay available; refresh when the connection is back.</value>
+  </data>
+  <data name="ZoteroWebStatusInvalid" xml:space="preserve">
+    <value>The Zotero web API answered in a way BookProof does not read.</value>
+  </data>
+  <data name="ZoteroWebNotConnected" xml:space="preserve">
+    <value>The Zotero web API is not connected.</value>
+  </data>
+  <data name="ZoteroWebRememberKey" xml:space="preserve">
+    <value>Remember the key on this device</value>
+  </data>
+  <data name="ZoteroWebSessionOnlyNote" xml:space="preserve">
+    <value>This device offers BookProof no secure credential storage, so the key will not be remembered: it is kept only until BookProof closes and is never written to disk.</value>
+  </data>
+  <data name="ZoteroWebStoredNote" xml:space="preserve">
+    <value>A remembered key is kept in this system’s secure credential storage (Credential Manager, Keychain or Secret Service) until you disconnect, and is sent to Zotero only when you refresh. Otherwise the key is kept only until BookProof closes.</value>
+  </data>
+  <data name="ZoteroWebNoSecretServiceNote" xml:space="preserve">
+    <value>No Secret Service (such as GNOME Keyring or KWallet) answers through secret-tool in this session, so the key will not be remembered: it is kept only until BookProof closes and is never written to disk.</value>
+  </data>
+  <data name="ZoteroWebPrivacyNote" xml:space="preserve">
+    <value>BookProof only reads your Zotero libraries. It never sends book text and never changes your library. Disconnecting removes the key and keeps every record and citation already in a project.</value>
+  </data>
+  <data name="ZoteroWebKeyRemembered" xml:space="preserve">
+    <value>A Zotero web API key is remembered on this device. Refresh to connect with it.</value>
+  </data>
+  <data name="ZoteroWebKeyKeptOnDevice" xml:space="preserve">
+    <value>The key is remembered on this device until you disconnect.</value>
+  </data>
+  <data name="ZoteroWebKeyStoreRefused" xml:space="preserve">
+    <value>The system credential storage refused to keep the key, so it will not be remembered and lasts only until BookProof closes.</value>
+  </data>
+  <data name="ZoteroWebKeyUnreadable" xml:space="preserve">
+    <value>The system credential storage refused to give the remembered key, so nothing was sent to Zotero. Allow access and refresh again, or connect with a key.</value>
+  </data>
+  <data name="ZoteroWebKeyNotRemoved" xml:space="preserve">
+    <value>The Zotero web API is disconnected, but the system credential storage refused to remove the key. BookProof will not use it again; remove the entry “{0}” there.</value>
+  </data>
+  <data name="ZoteroWebDisconnected" xml:space="preserve">
+    <value>The Zotero web API is disconnected and its key removed; saved citations are unchanged.</value>
+  </data>
+  <data name="ZoteroWebNoStoredKey" xml:space="preserve">
+    <value>No Zotero web API key is stored. Connect with a key.</value>
+  </data>
+  <data name="ZoteroWebConnectFirst" xml:space="preserve">
+    <value>Connect the Zotero web API first.</value>
+  </data>
+  <data name="ZoteroWebDesktopOnly" xml:space="preserve">
+    <value>The Zotero web API can be connected only in the desktop application.</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Annotations</value>
@@ -8397,6 +8922,9 @@ Suggestion: {4}</value>
   <data name="PrintCommandInputEncoding" xml:space="preserve">
     <value>Input encoding</value>
   </data>
+  <data name="PrintCommandNormalizeText" xml:space="preserve">
+    <value>Normalize book text</value>
+  </data>
   <data name="PrintCommandHeuristics" xml:space="preserve">
     <value>Heuristic processing</value>
   </data>
@@ -8529,6 +9057,9 @@ Suggestion: {4}</value>
   <data name="PrintCommandBleed" xml:space="preserve">
     <value>Bleed and printer margins</value>
   </data>
+  <data name="PrintCommandPrinterOffsets" xml:space="preserve">
+    <value>Printer calibration</value>
+  </data>
   <data name="PrintCommandViewLogical" xml:space="preserve">
     <value>Logical pages</value>
   </data>
@@ -8546,6 +9077,345 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintCommandAdvancedPdf" xml:space="preserve">
     <value>Advanced PDF settings</value>
+  </data>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
+  </data>
+  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
+    <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
+  </data>
+  <data name="TransformRulesHelp" xml:space="preserve">
+    <value>Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="TransformRuleList" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="TransformRuleAdd" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="TransformRuleRemove" xml:space="preserve">
+    <value>Remove rule</value>
+  </data>
+  <data name="TransformRuleMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="TransformRuleMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="TransformRuleEnabled" xml:space="preserve">
+    <value>Rule is on</value>
+  </data>
+  <data name="TransformRuleName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="TransformRuleKind" xml:space="preserve">
+    <value>Match</value>
+  </data>
+  <data name="TransformRuleLiteral" xml:space="preserve">
+    <value>Literal text</value>
+  </data>
+  <data name="TransformRuleRegex" xml:space="preserve">
+    <value>Regular expression</value>
+  </data>
+  <data name="TransformRulePattern" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="TransformRuleReplacement" xml:space="preserve">
+    <value>Replace with</value>
+  </data>
+  <data name="TransformRuleMatchCase" xml:space="preserve">
+    <value>Match case</value>
+  </data>
+  <data name="TransformRuleWholeWord" xml:space="preserve">
+    <value>Whole words only</value>
+  </data>
+  <data name="TransformRuleScope" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="TransformRuleScopeAll" xml:space="preserve">
+    <value>Every content document</value>
+  </data>
+  <data name="TransformRuleScopeListed" xml:space="preserve">
+    <value>Chosen documents</value>
+  </data>
+  <data name="TransformRuleDocuments" xml:space="preserve">
+    <value>Documents the rule reads</value>
+  </data>
+  <data name="TransformRuleDefaultName" xml:space="preserve">
+    <value>Rule {0}</value>
+  </data>
+  <data name="TransformRuleNone" xml:space="preserve">
+    <value>There are no rules yet. Add a rule to start.</value>
+  </data>
+  <data name="TransformRuleRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="TransformRuleRowOff" xml:space="preserve">
+    <value>{0} (off)</value>
+  </data>
+  <data name="TransformRuleRowProblem" xml:space="preserve">
+    <value>{0} (cannot run)</value>
+  </data>
+  <data name="TransformRuleRowFound" xml:space="preserve">
+    <value>{0} · changes: {1}, matches: {2}</value>
+  </data>
+  <data name="TransformDryRun" xml:space="preserve">
+    <value>Dry run</value>
+  </data>
+  <data name="TransformDryRunRequired" xml:space="preserve">
+    <value>Run a dry run to list the changes the rules would make. Nothing changes until you apply them.</value>
+  </data>
+  <data name="TransformDryRunRunning" xml:space="preserve">
+    <value>Running the rules over copies of the Revision…</value>
+  </data>
+  <data name="TransformDryRunStale" xml:space="preserve">
+    <value>The rules changed after the dry run. Run it again to list the changes of these rules.</value>
+  </data>
+  <data name="TransformDryRunSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Matches: {1}. Documents changed: {2}. Empty matches skipped: {3}.</value>
+  </data>
+  <data name="TransformDryRunRefused" xml:space="preserve">
+    <value>The dry run was refused: {0}</value>
+  </data>
+  <data name="TransformChanges" xml:space="preserve">
+    <value>Proposed changes</value>
+  </data>
+  <data name="TransformChangeAccepted" xml:space="preserve">
+    <value>Accepted · {0}. {1} · {2}: “{3}” → “{4}”</value>
+  </data>
+  <data name="TransformChangeRejected" xml:space="preserve">
+    <value>Rejected · {0}. {1} · {2}: “{3}” → “{4}”</value>
+  </data>
+  <data name="TransformChangeStateAccepted" xml:space="preserve">
+    <value>accepted</value>
+  </data>
+  <data name="TransformChangeStateRejected" xml:space="preserve">
+    <value>rejected</value>
+  </data>
+  <data name="TransformAccept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="TransformReject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="TransformAcceptAll" xml:space="preserve">
+    <value>Accept all</value>
+  </data>
+  <data name="TransformRejectAll" xml:space="preserve">
+    <value>Reject all</value>
+  </data>
+  <data name="TransformAcceptedCount" xml:space="preserve">
+    <value>Accepted: {0} of {1}.</value>
+  </data>
+  <data name="TransformCompareBefore" xml:space="preserve">
+    <value>Source before</value>
+  </data>
+  <data name="TransformCompareAfter" xml:space="preserve">
+    <value>Source with the accepted changes</value>
+  </data>
+  <data name="TransformCompareSource" xml:space="preserve">
+    <value>Source as written</value>
+  </data>
+  <data name="TransformCompareNone" xml:space="preserve">
+    <value>Select a change to compare its source before and after.</value>
+  </data>
+  <data name="TransformCompareChange" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}.</value>
+  </data>
+  <data name="TransformCompareDerived" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}. It reads text that changes {4} write, so it is accepted only with them and shown where their original text lies.</value>
+  </data>
+  <data name="TransformLineBreakMarker" xml:space="preserve">
+    <value>↵</value>
+  </data>
+  <data name="TransformTabMarker" xml:space="preserve">
+    <value>⇥</value>
+  </data>
+  <data name="TransformApply" xml:space="preserve">
+    <value>Apply accepted changes</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Applied the accepted transform changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="TransformRulesNothingWritten" xml:space="preserve">
+    <value>The accepted changes leave every document as it was, so nothing was written.</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Preview the changes to list them. Nothing changes until you apply the accepted ones.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Reading copies of the Revision…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>The options changed after the preview. Preview again to list the changes of these options.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Documents changed: {1}. Places left as written: {2}.</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Left as written</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: “{1}” · {2}</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Change {0} ({1}) in {2} is {3}. {4}</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Normalizes the author text of every content document of the Revision, never its markup, attributes, comments, code or addresses. A preview reads copies of the Revision and its valid drafts; review each change and apply the accepted ones as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Normalization</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Serbian Latin to Cyrillic</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Serbian Cyrillic to Latin</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Smart punctuation</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>ASCII spelling (lossy)</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Converts whole words of text whose language is Serbian. Text in another language, foreign words, Roman numerals, code and addresses stay as written; an ambiguous lj, nj or dž or a possible Roman numeral is converted with a warning.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Writes quotation marks, apostrophes, dashes and ellipses as the language of each text writes them: „…“ in Serbian, “…” in English. Text without a language follows the book's language; a mark without a partner is left as written.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Writes every quotation mark, ellipsis and dash in ASCII, for systems that accept nothing else.</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Spells letters with marks in ASCII, such as đ as dj and ß as ss. Every change loses information and carries a warning; a word without an ASCII spelling, such as a Cyrillic word, is left as written.</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Also convert text that declares no language</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>It follows the documented rules without a doubt.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Applied the accepted normalization changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Proposes repairs of OCR text in every content document of the Revision. Each rule is off until you switch it on, and it proposes a change only where the evidence supports one. Notes, links and meaningful empty markers are kept. A preview reads copies of the Revision and its valid drafts. Review each proposal with its evidence, then apply the accepted ones as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Evidence: {1}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>high confidence</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>medium confidence</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>low confidence</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Applied the accepted heuristic proposals ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Structure detection</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Previews where the print output finds chapter starts, page breaks, the reading start, the first image and the contents entries in every spine document of the Revision. A preview reads copies of the Revision and its valid drafts and lists each match with its document, line, column and element. Nothing in the book changes: Store settings keeps these settings in the print profile as one step that the inspector’s Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Documents not read</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Store settings</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Preview the settings to see what they match. A preview changes nothing.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>The settings changed after the preview. Preview again to see what these settings match.</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Chapter starts: {0}. Page breaks: {1}. Contents entries by level: {2}. Documents not read: {3}.</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Match {0}: {1} in {2}, line {3}, column {4}, element &lt;{5}&gt;, anchor #{6}. The source is shown as written; the book is not changed.</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Chapter start ({0})</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Break rule ({0})</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Reading starts here</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>First image, left out of the print: {0}</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Contents level {0}</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>page break before</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>starts on a right-hand page</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>starts on a left-hand page</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>no break</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>rule above, {0}</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Stored the structure settings in the print profile; the inspector’s Undo reverses it. The book was not changed.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>The print profile already states these structure settings, so nothing was stored.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>The project changed while the structure review was open, so its settings were not stored.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profile</value>
@@ -9000,11 +9870,35 @@ Suggestion: {4}</value>
   <data name="PrintSettingCoverAspect" xml:space="preserve">
     <value>Preserve cover aspect ratio</value>
   </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Fits the replacement image into the text area with its proportions; off, the image fills the area. The book’s own cover page prints as the book styles it.</value>
+  </data>
   <data name="PrintSettingPreferSourceCover" xml:space="preserve">
     <value>Prefer source cover image</value>
   </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>On, the replacement image is printed only for a book without a cover page of its own; off, it takes the place of the book’s cover page.</value>
+  </data>
   <data name="PrintSettingCoverFile" xml:space="preserve">
     <value>Replacement cover image</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>A PNG, JPEG, GIF or WebP file on this computer, used only in the print: the profile keeps its path, and the image is copied neither into the project nor into the EPUB. Book cover in the Publishing workspace changes the book’s own cover.</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Choose a file for {0}</value>
+  </data>
+  <data name="PrintCoverFilePick" xml:space="preserve">
+    <value>Choose a replacement cover image</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Replacement cover preview</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
   </data>
   <data name="PrintSettingMetaPage" xml:space="preserve">
     <value>Insert metadata page</value>
@@ -9043,7 +9937,7 @@ Suggestion: {4}</value>
     <value>Language override</value>
   </data>
   <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s metadata. Names the language of the PDF and of the generated title page; the book’s text is laid out and hyphenated in its own language.</value>
   </data>
   <data name="PrintSettingMetaISBN" xml:space="preserve">
     <value>ISBN override</value>
@@ -9073,7 +9967,7 @@ Suggestion: {4}</value>
     <value>Publication date override</value>
   </data>
   <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s metadata. A date such as 2026-05-01, 2026-05 or 2026, which the PDF states as its creation date.</value>
   </data>
   <data name="PrintSettingMetaProducer" xml:space="preserve">
     <value>Producer override</value>
@@ -9091,7 +9985,7 @@ Suggestion: {4}</value>
     <value>Rating override</value>
   </data>
   <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s Calibre rating. Stars from 0 to 5, such as 4.5.</value>
   </data>
   <data name="PrintSettingTocMode" xml:space="preserve">
     <value>TOC source</value>
@@ -9157,10 +10051,16 @@ Suggestion: {4}</value>
     <value>Advanced page number map</value>
   </data>
   <data name="PrintSettingPageMapHelp" xml:space="preserve">
-    <value>Declarative ranges of page numbers.</value>
+    <value>One statement on each line or between semicolons; # starts a comment. Numbering by physical page: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variants: first header =, odd header = {section}, even header = {title}, section 2 footer = {page}, blank footer = {page}. Mirroring: align = outside, inside or center. Templates may also name {physical} and {historical}. Nothing in the map is run.</value>
   </data>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Footnotes</value>
+  </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Footnote numbering</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Notes heading</value>
   </data>
   <data name="PrintSettingHeaderOffset" xml:space="preserve">
     <value>Header distance</value>
@@ -9197,6 +10097,42 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingCropMarks" xml:space="preserve">
     <value>Crop &amp; fold marks</value>
+  </data>
+  <data name="PrintSettingGridColumns" xml:space="preserve">
+    <value>Pages across</value>
+  </data>
+  <data name="PrintSettingGridColumnsHelp" xml:space="preserve">
+    <value>Used by the N-up imposition: how many pages stand beside each other on each side of a sheet.</value>
+  </data>
+  <data name="PrintSettingGridRows" xml:space="preserve">
+    <value>Pages down</value>
+  </data>
+  <data name="PrintSettingGridRowsHelp" xml:space="preserve">
+    <value>Used by the N-up imposition: how many rows of pages stand on each side of a sheet.</value>
+  </data>
+  <data name="PrintSettingSignaturePages" xml:space="preserve">
+    <value>Pages per signature</value>
+  </data>
+  <data name="PrintSettingSignaturePagesHelp" xml:space="preserve">
+    <value>Used by the custom signature: a multiple of four, since every folded sheet carries four pages.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetX" xml:space="preserve">
+    <value>Front offset across</value>
+  </data>
+  <data name="PrintSettingFrontOffsetXHelp" xml:space="preserve">
+    <value>Printer calibration: moves the front of every sheet as it is printed, to make up for where the printer puts it. Positive values move right and down.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetY" xml:space="preserve">
+    <value>Front offset down</value>
+  </data>
+  <data name="PrintSettingBackOffsetX" xml:space="preserve">
+    <value>Back offset across</value>
+  </data>
+  <data name="PrintSettingBackOffsetXHelp" xml:space="preserve">
+    <value>Printer calibration of the back: print a test sheet, measure how far the back stands from the front and enter the opposite distance. Positive values move right and down as the back is printed.</value>
+  </data>
+  <data name="PrintSettingBackOffsetY" xml:space="preserve">
+    <value>Back offset down</value>
   </data>
   <data name="PrintSettingCopies" xml:space="preserve">
     <value>Copies</value>
@@ -9281,6 +10217,15 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>End of chapter</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Restart each chapter</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>As in the book</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Force XPath rules</value>
@@ -9374,6 +10319,12 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintChoiceSignature32" xml:space="preserve">
     <value>Signature 32</value>
+  </data>
+  <data name="PrintChoiceNUp" xml:space="preserve">
+    <value>N-up grid</value>
+  </data>
+  <data name="PrintChoiceSignatureCustom" xml:space="preserve">
+    <value>Custom signature</value>
   </data>
   <data name="PrintChoiceSmartPunctuation" xml:space="preserve">
     <value>Smart punctuation</value>
@@ -9489,14 +10440,20 @@ Suggestion: {4}</value>
   <data name="PrintSettingsCategoryLabel" xml:space="preserve">
     <value>Print settings category</value>
   </data>
-  <data name="PrintSettingsStoredNotApplied" xml:space="preserve">
-    <value>Stored in the print profile "{0}". No print engine applies these settings yet (issue #417).</value>
+  <data name="PrintSettingsStored" xml:space="preserve">
+    <value>Stored in the print profile "{0}". The print of the revision is laid out with these settings, except those whose field says the print does not apply them yet.</value>
+  </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>The profile states {0} settings that the print does not apply yet: {1}.</value>
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>No print setting matches.</value>
   </data>
   <data name="PrintSettingsResetCategory" xml:space="preserve">
     <value>Reset category</value>
+  </data>
+  <data name="PrintSettingsResetGroup" xml:space="preserve">
+    <value>Reset group</value>
   </data>
   <data name="PrintSettingsResetField" xml:space="preserve">
     <value>Reset {0}</value>
@@ -9509,6 +10466,93 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Changed from {0}</value>
+  </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Not applied by the print yet (issue #{0})</value>
+  </data>
+  <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
+    <value>Changes only how the interface shows values; the print does not use it</value>
+  </data>
+  <data name="PrintSettingStateConflict" xml:space="preserve">
+    <value>Excludes {0}, which is also on: the print applies neither</value>
+  </data>
+  <data name="PrintSettingStateWaitsFor" xml:space="preserve">
+    <value>Takes effect only while {0} is on</value>
+  </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>In the print: lines exactly {0} pt apart</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size, raised to the minimum</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>In the print: the book's own line height, {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Line heights of the book's own rules and styles raised to the minimum: {0}; the book keeps them</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Line heights of the book not compared with the minimum, because they are not relative to the font size: {0}</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Not used in the print while {0} is on</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>In the print: no space between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>In the print: a blank line of {0} em between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>In the print: the space before and after each paragraph</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Shorthand declarations of the book that keep their colour, because the print does not split them: {0}</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Style attributes of the book that the print leaves out: {0}; the book keeps them</value>
+  </data>
+  <data name="PrintSettingStateFromBookCss" xml:space="preserve">
+    <value>From the book's CSS ({1}): {0}</value>
+  </data>
+  <data name="PrintSettingStateRefused" xml:space="preserve">
+    <value>The profile's value {0} is not accepted and has no effect. {1}</value>
+  </data>
+  <data name="PrintSettingSourceStyleRule" xml:space="preserve">
+    <value>rule for html or body</value>
+  </data>
+  <data name="PrintSettingSourcePageRule" xml:space="preserve">
+    <value>@page rule</value>
+  </data>
+  <data name="PrintSettingSourceParagraphRule" xml:space="preserve">
+    <value>rule for p</value>
+  </data>
+  <data name="PrintSettingStateFromDevice" xml:space="preserve">
+    <value>From the output device: {0}</value>
+  </data>
+  <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
+    <value>From the book's CSS: {0}, because “{1}” is on. The profile's {2} does not apply.</value>
+  </data>
+  <data name="PrintSettingStateYieldsToDevice" xml:space="preserve">
+    <value>From the output device: {0}, because “{1}” is on. The profile's {2} does not apply.</value>
+  </data>
+  <data name="PrintSettingStateExplicitEmpty" xml:space="preserve">
+    <value>Explicitly empty or zero in the profile; replaces {0}</value>
+  </data>
+  <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
+    <value>Set in the profile; replaces {0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingInheritedDefault" xml:space="preserve">
+    <value>default {0}</value>
+  </data>
+  <data name="PrintSettingInheritedBookCss" xml:space="preserve">
+    <value>{0} from the book's CSS</value>
+  </data>
+  <data name="PrintSettingInheritedDevice" xml:space="preserve">
+    <value>{0} from the output device</value>
   </data>
   <data name="PaperPickerSearch" xml:space="preserve">
     <value>Find paper by name, standard or size</value>
@@ -9559,7 +10603,10 @@ Suggestion: {4}</value>
     <value>{0} is in the print settings inspector.</value>
   </data>
   <data name="PrintSettingStored" xml:space="preserve">
-    <value>{0}: {1}. Stored in the print profile; not applied to any output yet.</value>
+    <value>{0}: {1}. Stored in the print profile; the print of the revision uses it.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Stored in the print profile; the print does not apply it yet (issue #{2}).</value>
   </data>
   <data name="PrintSettingOn" xml:space="preserve">
     <value>on</value>
@@ -9615,6 +10662,54 @@ Suggestion: {4}</value>
   <data name="PrintSettingsKeepCategory" xml:space="preserve">
     <value>Keep this category when another print ribbon opens</value>
   </data>
+  <data name="PrintSettingsGroupLabel" xml:space="preserve">
+    <value>Print settings group</value>
+  </data>
+  <data name="PrintSettingsUndo" xml:space="preserve">
+    <value>Undo print setting change</value>
+  </data>
+  <data name="PrintSettingsUndoNamed" xml:space="preserve">
+    <value>Undo print setting change: {0}</value>
+  </data>
+  <data name="PrintSettingsRedo" xml:space="preserve">
+    <value>Redo print setting change</value>
+  </data>
+  <data name="PrintSettingsRedoNamed" xml:space="preserve">
+    <value>Redo print setting change: {0}</value>
+  </data>
+  <data name="PrintSettingsChangeField" xml:space="preserve">
+    <value>Change {0}</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Use profile “{0}”</value>
+  </data>
+  <data name="PrintSettingsBookCssNone" xml:space="preserve">
+    <value>The book's CSS states none of these print settings.</value>
+  </data>
+  <data name="PrintSettingsBookCssStates" xml:space="preserve">
+    <value>The book's CSS states {0}. A setting the profile does not set inherits it.</value>
+  </data>
+  <data name="PrintSettingsBookCssTooLarge" xml:space="preserve">
+    <value>Stylesheets longer than {1} characters take no part: {0}.</value>
+  </data>
+  <data name="PrintSettingsNoBook" xml:space="preserve">
+    <value>No book is open, so settings inherit only from the device and the defaults.</value>
+  </data>
+  <data name="PrintSettingsFindingsHeading" xml:space="preserve">
+    <value>Profile findings ({0})</value>
+  </data>
+  <data name="PrintSettingsFindingsExplained" xml:space="preserve">
+    <value>These fields have no effect here and are written back unchanged on export. Select a refused value to show its field; Enter moves to it.</value>
+  </data>
+  <data name="PrintSettingsFindingRefusedValue" xml:space="preserve">
+    <value>{0} ({1}): the value {2} is not accepted, so the field inherits</value>
+  </data>
+  <data name="PrintSettingsFindingUnsupportedSetting" xml:space="preserve">
+    <value>{0}: setting not supported, kept unchanged</value>
+  </data>
+  <data name="PrintSettingsUnsupportedField" xml:space="preserve">
+    <value>{0}: not supported, kept unchanged</value>
+  </data>
   <data name="FilterProofingIssues" xml:space="preserve">
     <value>Filter findings</value>
   </data>
@@ -9629,5 +10724,1023 @@ Suggestion: {4}</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Accept all listed suggestions</value>
+  </data>
+  <data name="CssRuleSelector" xml:space="preserve">
+    <value>Selector</value>
+  </data>
+  <data name="CssRuleOperations" xml:space="preserve">
+    <value>Style operations</value>
+  </data>
+  <data name="CssRuleOperationsExample" xml:space="preserve">
+    <value>font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green</value>
+  </data>
+  <data name="CssRulesHelp" xml:space="preserve">
+    <value>Rules run in the order listed. Each rule changes the style attribute of the elements its selector chooses in the Revision’s content documents; no stylesheet is edited and nothing is loaded or run. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="CssRulesDryRunSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes a stylesheet overrides: {3}.</value>
+  </data>
+  <data name="CssChangeAccepted" xml:space="preserve">
+    <value>Accepted · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssChangeRejected" xml:space="preserve">
+    <value>Rejected · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssValueNone" xml:space="preserve">
+    <value>not declared</value>
+  </data>
+  <data name="CssCompareChange" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}.</value>
+  </data>
+  <data name="CssCompareOverridden" xml:space="preserve">
+    <value>Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}. A stylesheet declaration marked important overrides the new declaration.</value>
+  </data>
+  <data name="CssEffectiveValue" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CssSourceStyleAttribute" xml:space="preserve">
+    <value>style attribute</value>
+  </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Applied the accepted CSS changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="HtmlRuleSelector" xml:space="preserve">
+    <value>Selector or XPath</value>
+  </data>
+  <data name="HtmlRuleOperation" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="HtmlRuleOperationExample" xml:space="preserve">
+    <value>h2 · wrap in div · unwrap · remove · set class=note · unset class</value>
+  </data>
+  <data name="HtmlRulesHelp" xml:space="preserve">
+    <value>Rules run in the order listed. Each rule selects elements in the body of the Revision’s content documents, by a CSS selector or by an XPath expression that starts with a slash (element names take the prefix h:), and renames, wraps, unwraps or removes them or changes one attribute. Selectors read the documents as they are before any rule runs. Scripts, event handlers, embedded content and remote references are refused, and a change that would break a link cannot be accepted. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="HtmlRulesDryRunSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes that would break a link: {3}.</value>
+  </data>
+  <data name="HtmlChangeAccepted" xml:space="preserve">
+    <value>Accepted · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeRejected" xml:space="preserve">
+    <value>Rejected · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeBlocked" xml:space="preserve">
+    <value>Cannot be accepted · {0}. {1} · {2} · {3}: a link in {5} points to “{4}”</value>
+  </data>
+  <data name="HtmlTagsRemoved" xml:space="preserve">
+    <value>(removed)</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Applied the accepted HTML changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="PrintPreviewCaption" xml:space="preserve">
+    <value>Print preview</value>
+  </data>
+  <data name="PrintPreviewThumbnails" xml:space="preserve">
+    <value>Pages of the print</value>
+  </data>
+  <data name="PrintPreviewPreparing" xml:space="preserve">
+    <value>Preparing the print preview…</value>
+  </data>
+  <data name="PrintPreviewUpdating" xml:space="preserve">
+    <value>updating…</value>
+  </data>
+  <data name="PrintPreviewNoPages" xml:space="preserve">
+    <value>The print has no pages.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>The print preview could not be made: {0}</value>
+  </data>
+  <data name="PrintCompareAfter" xml:space="preserve">
+    <value>After: Revision</value>
+  </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Before: Original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Before: profile before “{0}”</value>
+  </data>
+  <data name="PrintCompareBeforeUnit" xml:space="preserve">
+    <value>Before: {0}</value>
+  </data>
+  <data name="PrintCompareNoUnit" xml:space="preserve">
+    <value>Not in this print</value>
+  </data>
+  <data name="PrintCompareSame" xml:space="preserve">
+    <value>no page differs</value>
+  </data>
+  <data name="PrintCompareDiffers" xml:space="preserve">
+    <value>{0} of {1} pages differ</value>
+  </data>
+  <data name="PrintCompareShownDiffer" xml:space="preserve">
+    <value>the pages shown differ</value>
+  </data>
+  <data name="PrintCompareShownSame" xml:space="preserve">
+    <value>the pages shown are the same</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>{0} needs the Original, or a print setting changed in this project, to compare the print with.</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>The print to compare with could not be made: {0}</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>There is nothing to compare the print with: the project has no Original and no earlier profile.</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>Printing needs the desktop application; this build has no print engine.</value>
+  </data>
+  <data name="PrintPreviewPageOf" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="PrintPreviewSideOf" xml:space="preserve">
+    <value>Sheet {0} of {1}, {2}</value>
+  </data>
+  <data name="PrintPreviewFront" xml:space="preserve">
+    <value>front</value>
+  </data>
+  <data name="PrintPreviewBack" xml:space="preserve">
+    <value>back</value>
+  </data>
+  <data name="PrintPreviewScale" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="PrintPreviewNoTextArea" xml:space="preserve">
+    <value>The margins leave no area for the text.</value>
+  </data>
+  <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
+    <value>The printer margins leave no printable area on the sheet.</value>
+  </data>
+  <data name="PrintPreviewPageOutsidePrintable" xml:space="preserve">
+    <value>A page with its bleed reaches outside the printable area of the sheet.</value>
+  </data>
+  <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
+    <value>The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewSheetsDoNotFit" xml:space="preserve">
+    <value>Sheet sides cannot be shown: the pages of one side need {0} × {1} mm with their bleed, but the sheet prints {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
+    <value>Folded sheets need both sides, but the profile prints one side only.</value>
+  </data>
+  <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
+    <value>A signature of {0} pages cannot be made of whole folded sheets of four pages each. Choose a multiple of four.</value>
+  </data>
+  <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
+    <value>The printer offsets move the pages and their bleed into the printer margin of the sheet: with the offsets the pages need {0} × {1} mm, but the printable area is {2} × {3} mm. Reduce the offsets or the printer margins; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewBookMargins" xml:space="preserve">
+    <value>The book’s own page margins decide, so the text may stand outside the margin guides.</value>
+  </data>
+  <data name="PrintPreviewActualSizeNote" xml:space="preserve">
+    <value>Actual size assumes the display reports its density truthfully.</value>
+  </data>
+  <data name="PrintPreviewFindings" xml:space="preserve">
+    <value>The layout has findings: {0}.</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Laying out the print…</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>Exported the PDF of {0} pages to {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>Exported the PDF of {0} sheet sides to {1}.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Preflight lists {0} warnings.</value>
+  </data>
+  <data name="PrintPdfNotExported" xml:space="preserve">
+    <value>The PDF was not written: {0}</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Saved the print report to {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>The print report was not saved: {0}</value>
+  </data>
+  <data name="PrintPreflightTitle" xml:space="preserve">
+    <value>Print preflight</value>
+  </data>
+  <data name="PrintPreflightHelp" xml:space="preserve">
+    <value>What the print of this revision with the current profile holds, and what could not be printed as the book and the profile state it. Nothing is changed.</value>
+  </data>
+  <data name="PrintPreflightSummary" xml:space="preserve">
+    <value>Profile {0}: {1} pages on {2} sheets ({3} sheet sides).</value>
+  </data>
+  <data name="PrintPreflightOutputPages" xml:space="preserve">
+    <value>Export PDF writes the pages of the book.</value>
+  </data>
+  <data name="PrintPreflightOutputSheets" xml:space="preserve">
+    <value>Export PDF writes the imposed sheet sides.</value>
+  </data>
+  <data name="PrintPreflightClean" xml:space="preserve">
+    <value>Nothing stands in the way of this print.</value>
+  </data>
+  <data name="PrintPreflightBlocking" xml:space="preserve">
+    <value>Blocks the output: {0}</value>
+  </data>
+  <data name="PrintPreflightWarning" xml:space="preserve">
+    <value>Warning: {0}</value>
+  </data>
+  <data name="PrintPreflightNote" xml:space="preserve">
+    <value>Note: {0}</value>
+  </data>
+  <data name="PrintPreflightFindings" xml:space="preserve">
+    <value>Preflight findings</value>
+  </data>
+  <data name="PrintPreflightSaveReport" xml:space="preserve">
+    <value>Save report…</value>
+  </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="StyleInventoryCommandTitle" xml:space="preserve">
+    <value>Class inventory</value>
+  </data>
+  <data name="StyleInventoryTitle" xml:space="preserve">
+    <value>Classes of the book</value>
+  </data>
+  <data name="StyleInventoryHelp" xml:space="preserve">
+    <value>Every class of the book: the rules that define it and where they stand, how often it is used, and what it does at its first use. Nothing is changed here.</value>
+  </data>
+  <data name="StyleInventoryClasses" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="StyleInventoryRules" xml:space="preserve">
+    <value>Rules that name the class</value>
+  </data>
+  <data name="StyleInventoryEffect" xml:space="preserve">
+    <value>Effect at the first use</value>
+  </data>
+  <data name="StyleInventoryRow" xml:space="preserve">
+    <value>{0} · .{1} · uses: {2} · documents: {3}</value>
+  </data>
+  <data name="StyleOriginNamed" xml:space="preserve">
+    <value>Named style</value>
+  </data>
+  <data name="StyleOriginGenerated" xml:space="preserve">
+    <value>Direct formatting</value>
+  </data>
+  <data name="StyleOriginAuthor" xml:space="preserve">
+    <value>Book CSS</value>
+  </data>
+  <data name="StyleOriginUndefined" xml:space="preserve">
+    <value>Not defined</value>
+  </data>
+  <data name="StyleInventoryRule" xml:space="preserve">
+    <value>{0} · {1}:{2}</value>
+  </data>
+  <data name="StyleInventoryRuleConditional" xml:space="preserve">
+    <value>{0} · {1}:{2} · inside {3}</value>
+  </data>
+  <data name="StyleInventoryProperty" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4}</value>
+  </data>
+  <data name="StyleInventoryEffectAt" xml:space="preserve">
+    <value>Effect at the first use: {0}</value>
+  </data>
+  <data name="StyleInventoryNoRules" xml:space="preserve">
+    <value>No stylesheet of the book defines this class.</value>
+  </data>
+  <data name="StyleInventoryNoUse" xml:space="preserve">
+    <value>No element carries this class, so it has no effect to show.</value>
+  </data>
+  <data name="StyleInventoryEmpty" xml:space="preserve">
+    <value>The book has no classes.</value>
+  </data>
+  <data name="StyleInventoryOpenRule" xml:space="preserve">
+    <value>Open rule</value>
+  </data>
+  <data name="StyleInventoryGoToUse" xml:space="preserve">
+    <value>Go to first use</value>
+  </data>
+  <data name="StyleInventoryOpened" xml:space="preserve">
+    <value>Opened {0} from the class inventory.</value>
+  </data>
+  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
+    <value>Publication readiness</value>
+  </data>
+  <data name="PublicationReadinessHelp" xml:space="preserve">
+    <value>What the revision has and what its export still needs. Blocking items stop the EPUB export; the others deserve a look before publishing. Nothing is changed here.</value>
+  </data>
+  <data name="PublicationReadinessChecks" xml:space="preserve">
+    <value>Publication checks</value>
+  </data>
+  <data name="PublicationReadinessRow" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="PublicationReadinessReady" xml:space="preserve">
+    <value>The publication is ready to export.</value>
+  </data>
+  <data name="PublicationReadinessAttention" xml:space="preserve">
+    <value>The export is possible. Items that need attention: {0}.</value>
+  </data>
+  <data name="PublicationReadinessBlocked" xml:space="preserve">
+    <value>The export is blocked. Blocking items: {0}.</value>
+  </data>
+  <data name="PublicationReadinessSettle" xml:space="preserve">
+    <value>Settle selected</value>
+  </data>
+  <data name="PublicationReadinessShown" xml:space="preserve">
+    <value>Publication readiness: {0}</value>
+  </data>
+  <data name="PublicationLevelReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="PublicationLevelAttention" xml:space="preserve">
+    <value>Attention</value>
+  </data>
+  <data name="PublicationLevelBlocking" xml:space="preserve">
+    <value>Blocks export</value>
+  </data>
+  <data name="PublicationCheckRevision" xml:space="preserve">
+    <value>Revision</value>
+  </data>
+  <data name="PublicationCheckDrafts" xml:space="preserve">
+    <value>Drafts</value>
+  </data>
+  <data name="PublicationCheckTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="PublicationCheckIdentifier" xml:space="preserve">
+    <value>Identifier</value>
+  </data>
+  <data name="PublicationCheckCreator" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="PublicationCheckCover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="PublicationCheckContents" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="PublicationFindingListed" xml:space="preserve">
+    <value>listed in the navigation document</value>
+  </data>
+  <data name="PublicationFindingMissing" xml:space="preserve">
+    <value>missing</value>
+  </data>
+  <data name="PublicationFindingNoDrafts" xml:space="preserve">
+    <value>every change is applied</value>
+  </data>
+  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
+    <value>modified drafts: {0}; the export applies them</value>
+  </data>
+  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
+    <value>invalid drafts: {0}; fix or discard them</value>
+  </data>
+  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
+    <value>current, without errors or warnings</value>
+  </data>
+  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
+    <value>current, warnings: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationErrors" xml:space="preserve">
+    <value>errors: {0}; the profile lets the export through</value>
+  </data>
+  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
+    <value>errors that block the export: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationFailed" xml:space="preserve">
+    <value>failed: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
+    <value>not run yet</value>
+  </data>
+  <data name="PublicationFindingValidationStale" xml:space="preserve">
+    <value>out of date; run it again</value>
+  </data>
+  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
+    <value>the results describe the committed revision, not the modified drafts: {0}</value>
+  </data>
+  <data name="StructureOverviewCommandTitle" xml:space="preserve">
+    <value>Structure overview</value>
+  </data>
+  <data name="StructureOverviewHelp" xml:space="preserve">
+    <value>The table of contents, the reading order and the manifest of the revision. Choosing a node selects the nodes in the other lists that lead to the same file; a broken reference is stated on its node. Nothing is changed here.</value>
+  </data>
+  <data name="StructureOverviewSummary" xml:space="preserve">
+    <value>Contents entries: {0}; spine items: {1}; manifest items: {2}; broken references: {3}.</value>
+  </data>
+  <data name="StructureOverviewContents" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="StructureOverviewSpine" xml:space="preserve">
+    <value>Reading order (spine)</value>
+  </data>
+  <data name="StructureOverviewManifest" xml:space="preserve">
+    <value>Manifest</value>
+  </data>
+  <data name="StructureOverviewContentsRow" xml:space="preserve">
+    <value>{0}{1} → {2}</value>
+  </data>
+  <data name="StructureOverviewSpineRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="StructureOverviewManifestRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="StructureOverviewProblemRow" xml:space="preserve">
+    <value>{0} — problem: {1}</value>
+  </data>
+  <data name="StructureOverviewLinked" xml:space="preserve">
+    <value>{0} — linked nodes: contents {1}, spine {2}, manifest {3}.</value>
+  </data>
+  <data name="StructureOverviewEmpty" xml:space="preserve">
+    <value>The revision has no structure nodes.</value>
+  </data>
+  <data name="StructureOverviewGoTo" xml:space="preserve">
+    <value>Go to</value>
+  </data>
+  <data name="StructureOverviewEditManifest" xml:space="preserve">
+    <value>Edit manifest</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Opened {0} from the structure overview.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>The book changed while the structure overview was open; nothing was opened.</value>
+  </data>
+  <data name="DictionaryLookupCommandTitle" xml:space="preserve">
+    <value>Look up word in dictionary</value>
+  </data>
+  <data name="DictionaryLookupHelp" xml:space="preserve">
+    <value>Looks the word up in the dictionaries imported for its language. Only those files are read; the word is sent to wiktionary.org only when you press Open in Wiktionary. A word a dictionary lacks is not a mistake. A dictionary you add is assigned the language in the Language field.</value>
+  </data>
+  <data name="DictionaryLookupWord" xml:space="preserve">
+    <value>Word</value>
+  </data>
+  <data name="DictionaryLookupFind" xml:space="preserve">
+    <value>Look up</value>
+  </data>
+  <data name="DictionaryLookupResults" xml:space="preserve">
+    <value>Articles</value>
+  </data>
+  <data name="DictionaryLookupDictionaries" xml:space="preserve">
+    <value>Imported dictionaries</value>
+  </data>
+  <data name="DictionaryLookupAdd" xml:space="preserve">
+    <value>Add dictionary…</value>
+  </data>
+  <data name="DictionaryLookupRemove" xml:space="preserve">
+    <value>Remove dictionary</value>
+  </data>
+  <data name="DictionaryLookupFound" xml:space="preserve">
+    <value>Articles found for “{1}”: {0}.</value>
+  </data>
+  <data name="DictionaryLookupNotFound" xml:space="preserve">
+    <value>No imported dictionary of this language has “{0}”. That does not make the word a mistake.</value>
+  </data>
+  <data name="DictionaryLookupNoDictionary" xml:space="preserve">
+    <value>No dictionary is imported for this language ({0}). Add a StarDict dictionary to look words up.</value>
+  </data>
+  <data name="DictionaryLookupNoLanguage" xml:space="preserve">
+    <value>language not set</value>
+  </data>
+  <data name="DictionaryLookupNoWord" xml:space="preserve">
+    <value>Type a word, or place the caret in a word before opening the look-up.</value>
+  </data>
+  <data name="DictionaryLookupMatchRow" xml:space="preserve">
+    <value>{0} — {1} ({2})
+{3}</value>
+  </data>
+  <data name="DictionaryLookupMatchExact" xml:space="preserve">
+    <value>exact</value>
+  </data>
+  <data name="DictionaryLookupMatchCase" xml:space="preserve">
+    <value>different case</value>
+  </data>
+  <data name="DictionaryLookupMatchForm" xml:space="preserve">
+    <value>word form</value>
+  </data>
+  <data name="DictionaryLookupMatchScript" xml:space="preserve">
+    <value>other script</value>
+  </data>
+  <data name="DictionaryLookupDictionaryRow" xml:space="preserve">
+    <value>{0} · {1} · headwords: {2}</value>
+  </data>
+  <data name="DictionaryLookupUnavailableRow" xml:space="preserve">
+    <value>{0} — cannot be read: {1}</value>
+  </data>
+  <data name="DictionaryLookupAdded" xml:space="preserve">
+    <value>Added the dictionary “{0}” (headwords: {1}).</value>
+  </data>
+  <data name="DictionaryLookupRemoved" xml:space="preserve">
+    <value>Removed {0} from the dictionary list; its files are untouched.</value>
+  </data>
+  <data name="DictionaryLookupNotSaved" xml:space="preserve">
+    <value>The dictionary list could not be saved.</value>
+  </data>
+  <data name="DictionaryLookupImportTitle" xml:space="preserve">
+    <value>Import a StarDict dictionary (.ifo)</value>
+  </data>
+  <data name="DictionaryLookupRefused" xml:space="preserve">
+    <value>The dictionary was not added: {0}</value>
+  </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Used sources</value>
+  </data>
+  <data name="ReferenceUsageHelp" xml:space="preserve">
+    <value>Lists the records of this project's own library and every place of the revision that cites them. Nothing is read from an online library and nothing is changed.</value>
+  </data>
+  <data name="ReferenceUsageSummary" xml:space="preserve">
+    <value>Records: {0} · cited: {1} · not cited: {2} · citations: {3} · places not found: {4}</value>
+  </data>
+  <data name="ReferenceUsageSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="ReferenceUsageLocations" xml:space="preserve">
+    <value>Places that cite the source</value>
+  </data>
+  <data name="ReferenceUsageSourceRow" xml:space="preserve">
+    <value>{0} · citations: {1}</value>
+  </data>
+  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
+    <value>{0} · not cited</value>
+  </data>
+  <data name="ReferenceUsageLocationRow" xml:space="preserve">
+    <value>{0}. {1} — “{2}”</value>
+  </data>
+  <data name="ReferenceUsageLocatorRow" xml:space="preserve">
+    <value>{0} · {1} {2}</value>
+  </data>
+  <data name="ReferenceUsageLostRow" xml:space="preserve">
+    <value>{0} — “{1}” — {2}</value>
+  </data>
+  <data name="ReferenceUsageMissing" xml:space="preserve">
+    <value>the cited text is no longer in the book</value>
+  </data>
+  <data name="ReferenceUsageAmbiguous" xml:space="preserve">
+    <value>the cited text can no longer be told apart from the same text nearby</value>
+  </data>
+  <data name="ReferenceUsageTextChanged" xml:space="preserve">
+    <value>the cited text was changed</value>
+  </data>
+  <data name="ReferenceUsageGoTo" xml:space="preserve">
+    <value>Go to citation</value>
+  </data>
+  <data name="ReferenceUsageOpened" xml:space="preserve">
+    <value>Opened the citation in {0}.</value>
+  </data>
+  <data name="ReferenceUsageContextChanged" xml:space="preserve">
+    <value>The book or its library changed while the sources were open; nothing was opened.</value>
+  </data>
+  <data name="ReferenceUsageNoPlaces" xml:space="preserve">
+    <value>This source is not cited in the revision.</value>
+  </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Draw with pen</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Draw with pencil</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Draw with marker</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Erase ink strokes</value>
+  </data>
+  <data name="InkDrawingOn" xml:space="preserve">
+    <value>Drawing is on: drag over the text in Design to draw. Choose the tool again to select text as usual.</value>
+  </data>
+  <data name="InkEraserOn" xml:space="preserve">
+    <value>The eraser is on: click a stroke in Design to erase it whole. Choose the eraser again to stop.</value>
+  </data>
+  <data name="InkModeOff" xml:space="preserve">
+    <value>Drawing is off; the pointer selects text.</value>
+  </data>
+  <data name="InkStrokeDrawn" xml:space="preserve">
+    <value>Added one ink stroke; the book is unchanged.</value>
+  </data>
+  <data name="InkStrokeErased" xml:space="preserve">
+    <value>Erased one ink stroke.</value>
+  </data>
+  <data name="InkNothingToErase" xml:space="preserve">
+    <value>There is no ink stroke here to erase.</value>
+  </data>
+  <data name="ReferenceUsageFilter" xml:space="preserve">
+    <value>Search the sources</value>
+  </data>
+  <data name="ReferenceUsageOrigin" xml:space="preserve">
+    <value>From {0}, library {1}</value>
+  </data>
+  <data name="DictionaryLookupOnline" xml:space="preserve">
+    <value>Open in Wiktionary</value>
+  </data>
+  <data name="DictionaryLookupOnlineHelp" xml:space="preserve">
+    <value>Opens the word's page on wiktionary.org in your browser. The word is sent only when you press this button.</value>
+  </data>
+  <data name="DictionaryLookupOnlineOpened" xml:space="preserve">
+    <value>The word's page on {0} was opened in the browser.</value>
+  </data>
+  <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
+    <value>The browser could not be opened for {0}; nothing was sent.</value>
+  </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Note margins</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Note margin width</value>
+  </data>
+  <data name="ReadAtFirstChapter" xml:space="preserve">
+    <value>This is the first chapter of the book.</value>
+  </data>
+  <data name="ReadAtLastChapter" xml:space="preserve">
+    <value>This is the last chapter of the book.</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Beginning of book</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>End of book</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Next chapter</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Previous chapter</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Next screen</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Previous screen</value>
+  </data>
+  <data name="ReadOpenDesignFirst" xml:space="preserve">
+    <value>Open the reading view of a document first.</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Clean screen</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Draw</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Margins</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Source pages</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Text marks</value>
+  </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Automatic columns</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>{0} columns</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>One column</value>
+  </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Clean screen: move the pointer to the top edge for the ribbon; Escape restores the workspace.</value>
+  </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>The workspace is shown again.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
+    <value>Select an open book document to split.</value>
+  </data>
+  <data name="NoDocumentIsSplit" xml:space="preserve">
+    <value>No document is split.</value>
+  </data>
+  <data name="DocumentSplitShown" xml:space="preserve">
+    <value>{0} is shown in a second view of the same draft.</value>
+  </data>
+  <data name="DocumentSplitClosed" xml:space="preserve">
+    <value>The second view is closed.</value>
+  </data>
+  <data name="CloseSecondView" xml:space="preserve">
+    <value>Close second view</value>
+  </data>
+  <data name="SecondView" xml:space="preserve">
+    <value>Second view</value>
+  </data>
+  <data name="SecondViewIdentity" xml:space="preserve">
+    <value>Second view: {0} {1}, same draft</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
+    <value>Select an open book document to float.</value>
+  </data>
+  <data name="NoDocumentIsFloating" xml:space="preserve">
+    <value>No document is in its own window.</value>
+  </data>
+  <data name="DocumentFloated" xml:space="preserve">
+    <value>{0} is shown in its own window.</value>
+  </data>
+  <data name="DocumentRedocked" xml:space="preserve">
+    <value>{0} is back in the document pane.</value>
+  </data>
+  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
+    <value>{0} is shown in its own window. Redock returns it here.</value>
+  </data>
+  <data name="RedockDocument" xml:space="preserve">
+    <value>Redock</value>
+  </data>
+  <data name="RibbonPublishing" xml:space="preserve">
+    <value>Publishing</value>
+  </data>
+  <data name="RibbonPublication" xml:space="preserve">
+    <value>Publication</value>
+  </data>
+  <data name="RibbonPreflight" xml:space="preserve">
+    <value>Preflight</value>
+  </data>
+  <data name="EpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RibbonPrintAndPdf" xml:space="preserve">
+    <value>Print / PDF</value>
+  </data>
+  <data name="RibbonExportGroup" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="PublicationPanel" xml:space="preserve">
+    <value>Publication panel</value>
+  </data>
+  <data name="PublicationPanelState" xml:space="preserve">
+    <value>{0} · {1} · {2} chapters. Shown from the committed revision; {3} drafts pending. {4}</value>
+  </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Move elements</value>
+  </data>
+  <data name="MoveElementsLabel" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="MoveElementsHelp" xml:space="preserve">
+    <value>Move the elements the source selector chooses before, after or into the one element the destination selector chooses in the same document. A CSS selector or an XPath expression starting with / or ( is accepted. The dry run changes nothing; ids move with their elements, so links keep resolving.</value>
+  </data>
+  <data name="MoveSourceSelector" xml:space="preserve">
+    <value>Elements to move</value>
+  </data>
+  <data name="MoveDestinationSelector" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="MovePosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="MovePositionBefore" xml:space="preserve">
+    <value>Before the destination</value>
+  </data>
+  <data name="MovePositionAfter" xml:space="preserve">
+    <value>After the destination</value>
+  </data>
+  <data name="MovePositionFirstChild" xml:space="preserve">
+    <value>At the start of the destination</value>
+  </data>
+  <data name="MovePositionLastChild" xml:space="preserve">
+    <value>At the end of the destination</value>
+  </data>
+  <data name="MovePreview" xml:space="preserve">
+    <value>Planned moves</value>
+  </data>
+  <data name="MovePreviewRun" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="MoveNotPreviewed" xml:space="preserve">
+    <value>Run Preview to see what would move.</value>
+  </data>
+  <data name="MoveNothingChosen" xml:space="preserve">
+    <value>The elements to move choose nothing in the book.</value>
+  </data>
+  <data name="MoveReady" xml:space="preserve">
+    <value>{0} elements move in {1} documents.</value>
+  </data>
+  <data name="MoveRefused" xml:space="preserve">
+    <value>A document refuses the move; nothing can be written.</value>
+  </data>
+  <data name="MoveFindingRow" xml:space="preserve">
+    <value>{0}: {1} → {2}; ids that move: {3}</value>
+  </data>
+  <data name="MoveFindingRefused" xml:space="preserve">
+    <value>{0}: {1} cannot move: {2}</value>
+  </data>
+  <data name="MoveNoIds" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="MoveRefusalNoDestination" xml:space="preserve">
+    <value>the destination is not in this document</value>
+  </data>
+  <data name="MoveRefusalAmbiguous" xml:space="preserve">
+    <value>the destination chooses more than one element</value>
+  </data>
+  <data name="MoveRefusalCycle" xml:space="preserve">
+    <value>the destination lies inside a moved element</value>
+  </data>
+  <data name="MoveRefusalStructure" xml:space="preserve">
+    <value>the destination does not admit these elements there</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>{0} elements moved in {1} documents.</value>
+  </data>
+  <data name="RibbonAutomation" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="RibbonAutomationPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="RibbonAutomationRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>Automation plan</value>
+  </data>
+  <data name="AutomationStages" xml:space="preserve">
+    <value>Stages of the plan</value>
+  </data>
+  <data name="AutomationAddTextStage" xml:space="preserve">
+    <value>Add text stage</value>
+  </data>
+  <data name="AutomationAddCssStage" xml:space="preserve">
+    <value>Add CSS stage</value>
+  </data>
+  <data name="AutomationAddHtmlStage" xml:space="preserve">
+    <value>Add HTML stage</value>
+  </data>
+  <data name="AutomationEditStage" xml:space="preserve">
+    <value>Edit rules</value>
+  </data>
+  <data name="AutomationToggleStage" xml:space="preserve">
+    <value>Turn on or off</value>
+  </data>
+  <data name="AutomationStageKeepRules" xml:space="preserve">
+    <value>Use in stage</value>
+  </data>
+  <data name="AutomationDryRun" xml:space="preserve">
+    <value>Dry run plan</value>
+  </data>
+  <data name="AutomationApply" xml:space="preserve">
+    <value>Apply chosen stages</value>
+  </data>
+  <data name="AutomationImport" xml:space="preserve">
+    <value>Import plan</value>
+  </data>
+  <data name="AutomationExport" xml:space="preserve">
+    <value>Export plan</value>
+  </data>
+  <data name="AutomationStageResults" xml:space="preserve">
+    <value>What each stage did; the chosen stages are applied</value>
+  </data>
+  <data name="AutomationChangedDocuments" xml:space="preserve">
+    <value>Documents the plan changes</value>
+  </data>
+  <data name="AutomationComparison" xml:space="preserve">
+    <value>Changed lines of the chosen document</value>
+  </data>
+  <data name="AutomationKindText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="AutomationKindCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="AutomationKindHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="AutomationStageRow" xml:space="preserve">
+    <value>{0}. {1} · {2} · rules: {3}</value>
+  </data>
+  <data name="AutomationStageRowOff" xml:space="preserve">
+    <value>{0}. {1} · {2} · rules: {3} · off</value>
+  </data>
+  <data name="AutomationResultRan" xml:space="preserve">
+    <value>{0}. {1}: changes {2}, documents {3}</value>
+  </data>
+  <data name="AutomationResultSkipped" xml:space="preserve">
+    <value>{0}. {1}: did not run</value>
+  </data>
+  <data name="AutomationResultRefused" xml:space="preserve">
+    <value>{0}. {1}: refused — {2}</value>
+  </data>
+  <data name="AutomationLineRemoved" xml:space="preserve">
+    <value>− {0}  {1}</value>
+  </data>
+  <data name="AutomationLineAdded" xml:space="preserve">
+    <value>+ {0}  {1}</value>
+  </data>
+  <data name="AutomationLinesNotShown" xml:space="preserve">
+    <value>{0} more changed lines are not shown.</value>
+  </data>
+  <data name="AutomationPlanEmpty" xml:space="preserve">
+    <value>The automation plan has no stages yet.</value>
+  </data>
+  <data name="AutomationDryRunRunning" xml:space="preserve">
+    <value>The dry run of the plan is running.</value>
+  </data>
+  <data name="AutomationDryRunFirst" xml:space="preserve">
+    <value>Run the plan as a dry run first.</value>
+  </data>
+  <data name="AutomationNoStageChosen" xml:space="preserve">
+    <value>Choose at least one stage that ran.</value>
+  </data>
+  <data name="AutomationDryRunRequired" xml:space="preserve">
+    <value>The plan changed; run it as a dry run before applying it.</value>
+  </data>
+  <data name="AutomationDryRunStarting" xml:space="preserve">
+    <value>Starting the dry run…</value>
+  </data>
+  <data name="AutomationDryRunStage" xml:space="preserve">
+    <value>Stage {0} of {1}: {2}</value>
+  </data>
+  <data name="AutomationDryRunSummary" xml:space="preserve">
+    <value>Dry run: {0} stages ran, {1} changes in {2} documents. Nothing is applied yet.</value>
+  </data>
+  <data name="AutomationDryRunRefused" xml:space="preserve">
+    <value>The plan cannot be applied: {0}</value>
+  </data>
+  <data name="AutomationDryRunCanceled" xml:space="preserve">
+    <value>The dry run was canceled; nothing changed.</value>
+  </data>
+  <data name="AutomationApplied" xml:space="preserve">
+    <value>Applied {0} stages of the plan to {1} documents as one step.</value>
+  </data>
+  <data name="AutomationStageKept" xml:space="preserve">
+    <value>The rules of stage {0} were kept; run the plan again.</value>
+  </data>
+  <data name="AutomationStageMoved" xml:space="preserve">
+    <value>Stage {0} now runs as stage {1}.</value>
+  </data>
+  <data name="AutomationStageOn" xml:space="preserve">
+    <value>Stage {0} runs again.</value>
+  </data>
+  <data name="AutomationStageOff" xml:space="preserve">
+    <value>Stage {0} is turned off.</value>
+  </data>
+  <data name="AutomationStageRemoved" xml:space="preserve">
+    <value>Stage {0} was removed from the plan.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Imported {0} stages from {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Exported {0} stages to {1}.</value>
+  </data>
+  <data name="AutomationResultsHeading" xml:space="preserve">
+    <value>Dry run by stage</value>
+  </data>
+  <data name="AutomationRemoveStage" xml:space="preserve">
+    <value>Remove stage</value>
+  </data>
+  <data name="TransformRulesImport" xml:space="preserve">
+    <value>Import rules</value>
+  </data>
+  <data name="TransformRulesExport" xml:space="preserve">
+    <value>Export rules</value>
+  </data>
+  <data name="TransformRulesImported" xml:space="preserve">
+    <value>Imported {0} rules from {1}; run the dry run again.</value>
+  </data>
+  <data name="TransformRulesNotImported" xml:space="preserve">
+    <value>The rules were not imported: {0}</value>
+  </data>
+  <data name="TransformRulesExported" xml:space="preserve">
+    <value>Exported {0} rules to {1}.</value>
+  </data>
+  <data name="TransformRulesNotExported" xml:space="preserve">
+    <value>The rules were not exported: {0}</value>
+  </data>
+  <data name="TransformDryRunSelectedRule" xml:space="preserve">
+    <value>Dry run selected rule</value>
+  </data>
+  <data name="TransformDryRunSelectedOnly" xml:space="preserve">
+    <value>Only “{0}” ran; Apply writes its accepted changes alone.</value>
+  </data>
+  <data name="TransformDryRunNote" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="CssRulesInlineStylesRefused" xml:space="preserve">
+    <value>The active validation profile does not permit inline styles, so Apply will be refused; allow them in the validation profile first.</value>
+    </data>
+  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
+    <value>JPEG quality of resampled images</value>
+  </data>
+  <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
+    <value>Save diagnostics…</value>
+  </data>
+  <data name="PrintPreflightIncludeBookText" xml:space="preserve">
+    <value>Include the book's text in the diagnostics</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Saved the print diagnostics to {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>The print diagnostics were not saved: {0}</value>
   </data>
 </root>

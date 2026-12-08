@@ -9,9 +9,9 @@ internal sealed class RepeatedError( Exception first, string origin, string path
     internal string Origin { get; } = origin;
     internal string Path { get; } = path;
     internal DateTimeOffset FirstOccurrence { get; } = firstOccurrence;
-    internal DateTimeOffset LastOccurrence { get; private set; } = firstOccurrence;
+    private DateTimeOffset LastOccurrence { get; set; } = firstOccurrence;
     internal int Count { get; private set; } = 1;
-    internal int WrittenCount { get; private set; } = 1;
+    private int WrittenCount { get; set; } = 1;
 
     internal ReportOccurrences Occurrences => new( Count, FirstOccurrence, LastOccurrence );
 

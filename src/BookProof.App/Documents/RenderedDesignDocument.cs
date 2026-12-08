@@ -64,6 +64,7 @@ internal sealed class EditableDesignParagraph : Grid
         display.AddHandler( PointerPressedEvent, RememberPress, RoutingStrategies.Tunnel, true );
         display.AddHandler( PointerReleasedEvent, EditAtPointer, RoutingStrategies.Bubble, true );
         display.AddHandler( KeyDownEvent, EditSelection, RoutingStrategies.Tunnel, true );
+        return;
 
         void RememberPress( object? sender, PointerPressedEventArgs args )
         {

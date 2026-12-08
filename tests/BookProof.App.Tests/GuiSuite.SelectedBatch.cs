@@ -4,6 +4,9 @@ internal sealed partial class GuiSuite
 {
     private void SelectedBatchChecks()
     {
+        // Issue #323 (selected-changes batch): the preview holds exactly the selected visible identities, a changed selection
+        // cancels the batch and one Undo removes it. Issue #622 (TD-76): the changed selection starts debounced change
+        // navigation, which reports its own status; the dialog answer waits for it as a real modal dialog stays open past it.
         Test( "Review selected changes previews exactly the selected visible identities across files, cancels when the selection changes and undoes as one decision",
             () =>
         {
@@ -24,14 +27,15 @@ internal sealed partial class GuiSuite
             }
 
             Dispatcher.UIThread.RunJobs();
-            studio.DialogAnswers.ReviewBatch = request =>
+            studio.DialogAnswers.ReviewBatch = async request =>
             {
                 Check( request.Preview.Scope == ReviewBatchScope.SelectedChanges
                     && request.Preview.Targets.Select( target => target.Change.Fingerprint ).SequenceEqual( chosen.Select( change => change.Fingerprint ) )
                     && request.Preview.Files.Length == 2 && request.Preview.ExcludedChanges == 1,
                     "The preview did not hold exactly the selected identities" );
                 list.SelectedItems.Remove( chosen[ 1 ] );
-                return Task.FromResult( true );
+                await studio.SelectedChangeTask;
+                return true;
             };
             Execute( studio, "batch-selected" );
             Check( studio.Session.Project.Reviewed.Count == 0 && !studio.Session.CanUndo && studio.GlobalStatus.Text == UiText.ReviewBatchChanged, "A changed selection still recorded the batch" );
@@ -60,7 +64,6 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "batch-selected" );
             Check( studio.Session.Project.Reviewed.Count == 0, "Cancelling recorded decisions" );
-            studio.CloseTestSession();
         } );
     }
 }

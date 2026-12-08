@@ -24,15 +24,14 @@ internal sealed class PdfContinuousView : IDisposable
     private readonly Image[] _images;
     private readonly Border[] _slots;
     private readonly Dictionary<int, CancellationTokenSource> _pending = [];
-    private double _zoom = 1;
+    /// <summary>The zoom the pages are sized for; zero until the constructor first sizes them.</summary>
+    private double _zoom;
     private readonly SuppressionScope _moving = new();
     private bool _disposed;
 
     internal ScrollViewer Viewport { get; }
 
     internal int CurrentPage { get; private set; } = 1;
-
-    internal int RenderedPages => _images.Count( image => image.Source is not null );
 
     /// <summary>Raised when the reader's scrolling brings another page under the reading line.</summary>
     internal event Action<int>? PageChanged;
@@ -53,12 +52,12 @@ internal sealed class PdfContinuousView : IDisposable
         {
             Spacing = gap,
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-            Classes = { "studio-pdf-continuous" }
+            Classes = { StudioClasses.Markers.PdfContinuous }
         };
         _slots = [ .. _images.Select( image => new Border
         {
             Child = image,
-            Classes = { "studio-pdf-continuous-page" }
+            Classes = { StudioClasses.PdfContinuousPage }
         } ) ];
         column.Children.AddRange( _slots );
 
@@ -69,7 +68,6 @@ internal sealed class PdfContinuousView : IDisposable
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
         };
         Viewport.ScrollChanged += ( _, _ ) => Update( !_moving.Suppressed );
-        _zoom = 0;
         SetZoom( 1 );
     }
 
@@ -241,11 +239,10 @@ internal sealed class PdfContinuousView : IDisposable
         _pending.GetValueOrDefault( page )?.Cancel();
         _pending.Remove( page );
 
-        if ( _images[ page - 1 ].Source is IDisposable raster )
-        {
-            _images[ page - 1 ].Source = null;
-            raster.Dispose();
-        }
+        if ( _images[ page - 1 ].Source is not IDisposable raster )
+            return;
+        _images[ page - 1 ].Source = null;
+        raster.Dispose();
     }
 
     public void Dispose()

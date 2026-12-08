@@ -14,69 +14,69 @@ internal sealed partial class CoreSuite
     {
         await Test( "Catalog accessors are generated in key order only for catalogs with namespace and access metadata",
             () =>
-        {
-            var output = GenerateCatalog( Catalog( "<data name='Zeta'><value>z</value></data><data name='Alpha'><value>a</value></data>" ) );
-            Check( output.Contains( "namespace Sample.Localization;" ) && output.Contains( "internal static partial class Strings" ) );
-            Check( output.IndexOf( "internal static string Alpha => Get();", StringComparison.Ordinal ) < output.IndexOf( "internal static string Zeta => Get();", StringComparison.Ordinal ) );
-            Check( !output.Contains( "#error" ) && GenerateCatalog( Catalog( "<data name='Alpha'><value>a</value></data>" ), access: null ).Length == 0 );
-            return Task.CompletedTask;
-        } );
+            {
+                var output = GenerateCatalog( Catalog( "<data name='Zeta'><value>z</value></data><data name='Alpha'><value>a</value></data>" ) );
+                Check( output.Contains( "namespace Sample.Localization;" ) && output.Contains( "internal static partial class Strings" ) );
+                Check( output.IndexOf( "internal static string Alpha => Get();", StringComparison.Ordinal ) < output.IndexOf( "internal static string Zeta => Get();", StringComparison.Ordinal ) );
+                Check( !output.Contains( "#error" ) && GenerateCatalog( Catalog( "<data name='Alpha'><value>a</value></data>" ), access: null ).Length == 0 );
+                return Task.CompletedTask;
+            } );
         await Test( "Catalog generation turns invalid, duplicate, reserved, non-string and malformed entries into compile errors",
             () =>
-        {
-            var output = GenerateCatalog( Catalog( "<data name='bad key'><value>x</value></data><data name='Get'><value>x</value></data><data name='Same'><value>1</value></data>"
-                + "<data name='Same'><value>2</value></data><data name='Logo' type='System.Byte[], mscorlib'><value>AA==</value></data>" ) );
-            Check( output.Contains( "#error Resource name 'bad key'" ) && output.Contains( "#error Resource name 'Get'" ) && output.Contains( "#error Resource name 'Same'" ) );
-            Check( output.Contains( "#error Resource 'Logo' is not a string" ) && !output.Contains( "bad key =>" ) && !output.Contains( "string Get =>" ) );
-            Check( GenerateCatalog( "<root><data name='Open'>" ).Contains( "#error Strings.resx is not valid XML" ) );
-            return Task.CompletedTask;
-        } );
+            {
+                var output = GenerateCatalog( Catalog( "<data name='bad key'><value>x</value></data><data name='Get'><value>x</value></data><data name='Same'><value>1</value></data>"
+                                                       + "<data name='Same'><value>2</value></data><data name='Logo' type='System.Byte[], mscorlib'><value>AA==</value></data>" ) );
+                Check( output.Contains( "#error Resource name 'bad key'" ) && output.Contains( "#error Resource name 'Get'" ) && output.Contains( "#error Resource name 'Same'" ) );
+                Check( output.Contains( "#error Resource 'Logo' is not a string" ) && !output.Contains( "bad key =>" ) && !output.Contains( "string Get =>" ) );
+                Check( GenerateCatalog( "<root><data name='Open'>" ).Contains( "#error Strings.resx is not valid XML" ) );
+                return Task.CompletedTask;
+            } );
         await Test( "Styled properties are registered or shared with their declared modifiers, accessors, nullability and default",
             () =>
-        {
-            var output = GenerateStyledProperties( """
-                public partial class Owner
-                {
-                    [ StyledProperty( DefaultMember = nameof( Empty ) ) ] public partial IReadOnlyList<int> Items { get; set; }
-                    [ StyledProperty ] internal partial string? Label { get; private set; }
-                    private static IReadOnlyList<int> Empty => [];
-                }
+            {
+                var output = GenerateStyledProperties( """
+                                                       public partial class Owner
+                                                       {
+                                                           [ StyledProperty( DefaultMember = nameof( Empty ) ) ] public partial IReadOnlyList<int> Items { get; set; }
+                                                           [ StyledProperty ] internal partial string? Label { get; private set; }
+                                                           private static IReadOnlyList<int> Empty => [];
+                                                       }
 
-                public partial class Sharer
-                {
-                    [ StyledProperty( typeof( Owner ) ) ] public partial IReadOnlyList<int> Items { get; init; }
-                }
-                """ );
-            const string list = "global::System.Collections.Generic.IReadOnlyList<int>";
-            Check( output.Contains( "namespace Sample;" ) && !output.Contains( "#error" ) );
-            Check( output.Contains( $"public static readonly global::Avalonia.StyledProperty<{list}> ItemsProperty =" )
-                && output.Contains( $"global::Avalonia.AvaloniaProperty.Register<global::Sample.Owner, {list}>( nameof( Items ), Empty );" ) );
-            Check( output.Contains( "internal partial string? Label" ) && output.Contains( "get => GetValue( LabelProperty );" ) && output.Contains( "private set => SetValue( LabelProperty, value );" ) );
-            Check( output.Contains( "global::Sample.Owner.ItemsProperty.AddOwner<global::Sample.Sharer>();" ) && output.Contains( "init => SetValue( ItemsProperty, value );" ) );
-            return Task.CompletedTask;
-        } );
+                                                       public partial class Sharer
+                                                       {
+                                                           [ StyledProperty( typeof( Owner ) ) ] public partial IReadOnlyList<int> Items { get; init; }
+                                                       }
+                                                       """ );
+                const string list = "global::System.Collections.Generic.IReadOnlyList<int>";
+                Check( output.Contains( "namespace Sample;" ) && !output.Contains( "#error" ) );
+                Check( output.Contains( $"public static readonly global::Avalonia.StyledProperty<{list}> ItemsProperty =" )
+                       && output.Contains( $"global::Avalonia.AvaloniaProperty.Register<global::Sample.Owner, {list}>( nameof( Items ), Empty );" ) );
+                Check( output.Contains( "internal partial string? Label" ) && output.Contains( "get => GetValue( LabelProperty );" ) && output.Contains( "private set => SetValue( LabelProperty, value );" ) );
+                Check( output.Contains( "global::Sample.Owner.ItemsProperty.AddOwner<global::Sample.Sharer>();" ) && output.Contains( "init => SetValue( ItemsProperty, value );" ) );
+                return Task.CompletedTask;
+            } );
         await Test( "Styled properties that are implemented, static, nested or defaulted from a field become compile errors",
             () =>
-        {
-            var output = GenerateStyledProperties( """
-                public partial class Control
-                {
-                    [ StyledProperty ] public string? Implemented { get => null; set { } }
-                    [ StyledProperty ] public static partial string? Shared { get; set; }
-                    [ StyledProperty( DefaultMember = nameof( Fallback ) ) ] public partial string Text { get; set; }
-                    private static readonly string Fallback = "";
+            {
+                var output = GenerateStyledProperties( """
+                                                       public partial class Control
+                                                       {
+                                                           [ StyledProperty ] public string? Implemented { get => null; set { } }
+                                                           [ StyledProperty ] public static partial string? Shared { get; set; }
+                                                           [ StyledProperty( DefaultMember = nameof( Fallback ) ) ] public partial string Text { get; set; }
+                                                           private static readonly string Fallback = "";
 
-                    public partial class Part
-                    {
-                        [ StyledProperty ] public partial string? Nested { get; set; }
-                    }
-                }
-                """ );
-            Check( output.Contains( "#error Styled property 'Implemented' must be a partial instance property" ) && output.Contains( "#error Styled property 'Shared' must be a partial instance property" ) );
-            Check( output.Contains( "#error Default 'Fallback' of styled property 'Text' must be a static property or a constant." ) );
-            Check( output.Contains( "#error Styled property 'Nested' must be declared in a non-nested, non-generic class." ) && !output.Contains( "StyledProperty<" ) );
-            return Task.CompletedTask;
-        } );
+                                                           public partial class Part
+                                                           {
+                                                               [ StyledProperty ] public partial string? Nested { get; set; }
+                                                           }
+                                                       }
+                                                       """ );
+                Check( output.Contains( "#error Styled property 'Implemented' must be a partial instance property" ) && output.Contains( "#error Styled property 'Shared' must be a partial instance property" ) );
+                Check( output.Contains( "#error Default 'Fallback' of styled property 'Text' must be a static property or a constant." ) );
+                Check( output.Contains( "#error Styled property 'Nested' must be declared in a non-nested, non-generic class." ) && !output.Contains( "StyledProperty<" ) );
+                return Task.CompletedTask;
+            } );
     }
 
     /// <summary>Runs the styled-property generator over declarations in namespace Sample and returns every generated source.</summary>

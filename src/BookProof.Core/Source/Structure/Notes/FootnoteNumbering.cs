@@ -52,10 +52,7 @@ public static class FootnoteNumbering
                 continue;
             var label = Format( number );
             edits.Add( ( item.Reference.Path, item.Digits, label ) );
-            foreach ( var link in BacklinksOf( sources, item ) )
-            {
-                edits.Add( ( link.Path, link.Digits, label ) );
-            }
+            edits.AddRange( BacklinksOf( sources, item ).Select( link => ( link.Path, link.Digits, label ) ) );
         }
 
         var changedFiles = edits
@@ -64,14 +61,10 @@ public static class FootnoteNumbering
             .GroupBy( edit => edit.Path, StringComparer.Ordinal )
             .ToArray();
         // Every file is rewritten here, while the sources are open.
-        var rewritten = new List<TextResourceEdit>( changedFiles.Length );
-        foreach ( var file in changedFiles )
-        {
-            var spans = file.OrderBy( edit => edit.Digits.Start ).Select( edit => ( edit.Digits.Start, edit.Digits.Length, edit.Text ) );
-            rewritten.Add( new( file.Key, SourceText.ApplyEdits( sources.Source( file.Key ), spans, ct ) ) );
-        }
-
-        return rewritten;
+        return changedFiles
+            .Select( file => ( file.Key, Spans: file.OrderBy( edit => edit.Digits.Start ).Select( edit => ( edit.Digits.Start, edit.Digits.Length, edit.Text ) ) ) )
+            .Select( file => new TextResourceEdit( file.Key, SourceText.ApplyEdits( sources.Source( file.Key ), file.Spans, ct ) ) )
+            .ToList();
     }
 
     private static FootnoteSources Open( FootnoteCatalog catalog, CancellationToken ct )

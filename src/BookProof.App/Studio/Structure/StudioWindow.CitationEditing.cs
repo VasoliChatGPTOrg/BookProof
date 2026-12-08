@@ -27,6 +27,7 @@ public sealed partial class StudioWindow
         Session.ChangeCitations( library, CitationEditing.Replace( library, Session.Project.After!, occurrence.Id, [ .. items ] ) );
         UpdateContentCommands();
         GlobalStatus.Text = UiText.Format( UiText.CitationEdited, occurrence.Anchor.Text, items.Length );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context ) && ReferenceEquals( Session.Project.Citations, library );
     } );

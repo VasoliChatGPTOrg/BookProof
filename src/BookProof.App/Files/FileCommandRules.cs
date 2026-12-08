@@ -17,13 +17,16 @@ internal static class FileCommandRules
         if ( WriteInProgress( active ) is { } writing )
             return writing;
         var project = session.Project;
-        if ( command == Apply && !session.HasDrafts )
-            return UiText.ThereAreNoModifiedDrafts;
-        if ( command is Apply or Export && project.After is not { IsEpub: true } )
-            return UiText.OpenARevisionEPUBFirst;
-        if ( command == Save && project.Before is null && project.After is null && project.PdfContent.IsDefault )
-            return UiText.OpenABookOrSourcePDFBeforeSavingA;
-        if ( session.Buffers.FirstOrDefault( b => b.Modified && b.Error is not null ) is { } invalid )
+        switch ( command )
+        {
+            case Apply when !session.HasDrafts:
+                return UiText.ThereAreNoModifiedDrafts;
+            case Apply or Export when project.After is not { IsEpub: true }:
+                return UiText.OpenARevisionEPUBFirst;
+            case Save when project.Before is null && project.After is null && project.PdfContent.IsDefault:
+                return UiText.OpenABookOrSourcePDFBeforeSavingA;
+        }
+        if ( session.Buffers.FirstOrDefault( b => b is { Modified: true, Error: not null } ) is { } invalid )
         {
             return UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, invalid.Path, command switch
             {
@@ -33,17 +36,18 @@ internal static class FileCommandRules
             } );
         }
 
-        if ( command == Export && !session.HasDrafts && validation.Failure is not null )
-            return UiText.Format( UiText.ValidationExportRetryRequired, validation.Failure );
-        if ( command == Export && !session.HasDrafts && validation.BlocksExport( project.Profile ) )
-            return UiText.ValidationExportBlocked;
-        return null;
+        return command switch
+        {
+            Export when !session.HasDrafts && validation.Failure is not null => UiText.Format( UiText.ValidationExportRetryRequired, validation.Failure ),
+            Export when !session.HasDrafts && validation.BlocksExport( project.Profile ) => UiText.ValidationExportBlocked,
+            _ => null
+        };
     }
 
     /// <summary>The Save or Export block that error navigation can show: a source diagnostic first, then committed validation errors.</summary>
     internal static string? BlockingIssue( FileWrite? active, EditingSession session, ValidationCheck validation )
     {
-        if ( session.Buffers.Any( buffer => buffer.Modified && buffer.Diagnostic is not null ) )
+        if ( session.Buffers.Any( buffer => buffer is { Modified: true, Diagnostic: not null } ) )
             return Unavailable( Save, active, session, validation );
         return session.Project.After is not null && !session.HasDrafts && validation.BlocksExport( session.Project.Profile ) ? Unavailable( Export, active, session, validation ) : null;
     }

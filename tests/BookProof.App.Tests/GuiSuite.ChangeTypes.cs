@@ -1,6 +1,5 @@
 using CultureInfo = System.Globalization.CultureInfo;
 using Avalonia.Automation;
-using Vipl.BookProof.App.Review.Classification;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -19,9 +18,11 @@ internal sealed partial class GuiSuite
         return captured;
     }
 
-    private static Border[] ChangeCards( StudioWindow studio ) => Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
-        .Where( border => border.Classes.Contains( "studio-change-card" ) )
-        .ToArray();
+    private static Border[] ChangeCards( StudioWindow studio ) =>
+    [
+        .. Find<ListBox>( studio, "StudioChanges" ).GetVisualDescendants().OfType<Border>()
+            .Where( border => border.Classes.Contains( "studio-change-card" ) )
+    ];
 
     private void ChangeTypeChecks()
     {
@@ -49,8 +50,6 @@ internal sealed partial class GuiSuite
                 Check( AutomationProperties.GetName( card )!.Contains( label.Text! ), "The accessible card name hid its type" );
                 Check( !string.IsNullOrWhiteSpace( AutomationProperties.GetHelpText( label ) ), "A type label did not explain its evidence" );
             }
-
-            studio.CloseTestSession();
         } );
 
         Test( "A stale change type dialog cannot navigate over a newer draft",
@@ -68,15 +67,13 @@ internal sealed partial class GuiSuite
             Execute( studio, "change-types" );
             Check( buffer.Draft.EndsWith( "<broken>", StringComparison.Ordinal ) && buffer.Error is not null, "A returned observation replaced the newer invalid draft" );
             Check( studio.State.ActiveSide == active && ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ], code ), "Stale evidence changed the active editor" );
-            studio.CloseTestSession();
         } );
 
         Test( "Evidence navigation refuses a pending source draft and opens a matching Original source read-only",
             () =>
         {
             var studio = ComparisonWorkspace();
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             studio.DialogAnswers.ComparisonDetails = report => Task.FromResult( report.Observations.Select( row => row.Revision ).OfType<InspectionSource>().FirstOrDefault( source => source.Path == buffer.Path ) );
             Execute( studio, "change-types" );
@@ -128,7 +125,7 @@ internal sealed partial class GuiSuite
                     filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == UiText.ChangeAspectMissingWords );
                     Dispatcher.UIThread.RunJobs();
                     dialog.UpdateLayout();
-                    Check( rows.ItemCount == 1 && rows.SelectedItem is ComparisonObservation { Suggested: true }, "The native filter hid uncertainty or included another type" );
+                    Check( rows is { ItemCount: 1, SelectedItem: ComparisonObservation { Suggested: true } }, "The native filter hid uncertainty or included another type" );
                     Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( UiText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
                     foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                     {
@@ -168,7 +165,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "change-types" );
             Check( !called && studio.GlobalStatus.Text == UiText.ChangeTypesUnavailable, "An unavailable comparison opened an evidence dialog" );
             Check( CommandMenuItems( studio, "change-types" ).All( item => !item.IsEnabled ), "The comparison menu offered unavailable analysis" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -90,11 +90,13 @@ internal static class GeneratedStyleNormalization
         {
             stages.Add( stage );
             summary = summary.Add( counts );
-            generated = generated
-                .Where( start => !stage.Changes.Any( change => change.After.Length == 0
-                && change.Start <= start && start < change.Start + change.Length ) )
-                .Select( stage.MapOffset )
-                .ToHashSet();
+            generated =
+            [
+                .. generated
+                    .Where( start => !stage.Changes.Any( change => change.After.Length == 0
+                    && change.Start <= start && start < change.Start + change.Length ) )
+                    .Select( stage.MapOffset )
+            ];
         }
     }
 
@@ -176,7 +178,7 @@ internal static class GeneratedStyleNormalization
 
     internal static Dictionary<int, SourceElement> Targets( string source, StyleSourceRange? range, CancellationToken ct )
     {
-        var elements = SourceXml.Read( source, ct ).Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml ).ToArray();
+        var elements = SourceXml.Read( source, ct ).Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml } ).ToArray();
         if ( range is null )
             return elements.ToDictionary( element => element.Start );
         var bounds = new Dictionary<int, ( int Start, int End )>();

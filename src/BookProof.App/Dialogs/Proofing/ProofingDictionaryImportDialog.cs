@@ -10,21 +10,22 @@ internal sealed class ProofingDictionaryImportDialog : StudioDialog
     internal ProofingDictionaryImportDialog( ProofingDictionaryImport import, IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
         Title = UiText.RibbonImport;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var destination = ChoiceField( "DictionaryImportDestination", [ new( ProofingDictionaryScope.Project, UiText.RibbonProjectDictionary ),
             new( ProofingDictionaryScope.Personal, UiText.RibbonPersonalDictionary ) ], ProofingDictionaryScope.Project, UiText.ProofingDictionaryScope );
-        var duplicate = StudioControls.WrappedText( "" );
+        var duplicate = WrappedText( "" );
         var apply = PrimaryButton( UiText.RibbonImport, () => Scope() );
         destination.SelectionChanged += ( _, _ ) => Update();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.ProofingDictionaryImportSummary,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.ProofingDictionaryImportSummary,
             import.Language, import.Encoding, import.InputCount ) ) ],
             apply,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { destination, duplicate }
             } );
         Update();
+        return;
 
         ProofingDictionaryScope Scope() => ( ( DialogOption<ProofingDictionaryScope> ) destination.SelectedItem! ).Value;
 

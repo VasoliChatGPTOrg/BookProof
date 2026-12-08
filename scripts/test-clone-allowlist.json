@@ -1,10 +1,5 @@
 [
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Attributes.cs",
-    "tokens": 56,
-    "code": "( ) { Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ;"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.BookFixtures.cs",
     "tokens": 56,
     "code": ", L ) ; code . TextArea . Focus ( ) ; } else { var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ("
@@ -16,13 +11,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeOverview.cs",
-    "tokens": 50,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var map = Find < ChangeOverview > ( studio , L ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 44,
+    "code": "} ) ; Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var map = Find < ChangeOverview > ( studio , L ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeOverview.cs",
-    "tokens": 50,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var map = Find < ChangeOverview > ( studio , L ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 44,
+    "code": "} ) ; Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var map = Find < ChangeOverview > ( studio , L ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeOverview.cs",
@@ -38,16 +33,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeTypes.cs",
     "tokens": 56,
     "code": "Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var original = studio . Session . Project . Before ! ; var revision = studio . Session . Project . After ! ; var originalBytes = Snapshot ( original ) ; var revisionBytes = Snapshot ( revision ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ChangeTypes.cs",
-    "tokens": 40,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ChangeTypes.cs",
-    "tokens": 66,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = ComparisonWorkspace ( ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio . DialogAnswers ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ChangeTypes.cs",
@@ -76,8 +61,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Contrast.cs",
-    "tokens": 50,
-    "code": "L ) ; studio . PdfRenderer = new PdfPageCache ( studio . Options . Pdf , ( _ , page ) => PdfPng ( L + page ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ; Execute ( studio , L"
+    "tokens": 49,
+    "code": ") ; studio . PdfRenderer = new PdfPageCache ( studio . Options . Pdf , ( _ , page ) => PdfPng ( L + page ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ; Execute ( studio , L"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.CssCascade.cs",
@@ -106,28 +91,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 103,
-    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var seed = new EditingSession ( new ReviewProject { After = NavigationBook ( ) } ) ; Pump ( seed . ModifyStyleAsync ( BookStyles . Defaults [ L ] with { Properties = new ( ) { [ L ] = L } } ) ) ; var book = seed . Project . After ! ; var css = book . Resources . Keys . Single ( path => path . EndsWith ( L , StringComparison . OrdinalIgnoreCase ) ) ; var"
+    "tokens": 102,
+    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var seed = new EditingSession ( new ReviewProject { After = NavigationBook ( ) } ) ; Pump ( seed . ModifyStyleAsync ( BookStyles . Defaults [ L ] with { Properties = new ( ) { [ L ] = L } } ) ) ; var book = seed . Project . After ! ; var css = book . Resources . Keys . Single ( path => path . EndsWith ( L , StringComparison . OrdinalIgnoreCase ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 69,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var before = editor . Text ;"
+    "tokens": 63,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var before = editor . Text ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 44,
-    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 45,
-    "code": ". Text ; var tabs = Find < TabControl > ( studio , L ) ; var order = tabs . Items . OfType < TabItem > ( ) . Select ( tab => tab . Tag as string ) . ToArray ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 44,
-    "code": ") ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var"
+    "tokens": 42,
+    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
@@ -136,18 +111,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 43,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 41,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 46,
-    "code": "( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var"
+    "tokens": 45,
+    "code": ". Text ; var tabs = Find < TabControl > ( studio , L ) ; var order = tabs . Items . OfType < TabItem > ( ) . Select ( tab => tab . Tag as string ) . ToArray ( ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
@@ -156,8 +121,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 57,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
+    "tokens": 51,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
@@ -171,33 +136,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 43,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 40,
-    "code": ") ; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ; Check ( studio . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
     "tokens": 40,
     "code": ". Draft == draft && studio . Views [ BookSide . Revision ] . Editors [ L ] . SelectionStart == L && studio . Views [ BookSide . Revision ] . Editors [ L ] . SelectionLength == L"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 60,
-    "code": "&& Preserved ( original , bytes ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L"
+    "tokens": 56,
+    "code": ", bytes ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
     "tokens": 47,
     "code": ". After ! . GetDocumentSource ( L ) . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.DomStructure.cs",
-    "tokens": 57,
-    "code": "( ) { Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.DropDownChoices.cs",
@@ -206,28 +156,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.DropDownChoices.cs",
-    "tokens": 61,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . SelectParagraph ( buffer , L ) ; Dispatcher . UIThread . RunJobs ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 62,
-    "code": ") ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; dialog . UpdateLayout ( ) ; dialog . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 54,
-    "code": "; studio . DialogAnswers . Presentation = ( paper , zoom ) => Task . FromResult < PresentationChoice ? > ( new ( new ( ) { Width = L , Height = L , Top = L , Bottom = L , Left = L , Right = L , FitToPane = false"
+    "tokens": 55,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . SelectParagraph ( buffer , L ) ; Dispatcher . UIThread . RunJobs ( ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
     "tokens": 45,
     "code": "= studio . EditorHost . GetVisualDescendants ( ) . OfType < DocumentFlowPanel > ( ) . Single ( f => f . Children . Any ( c => c . Tag is DocumentLocation { Side : BookSide . Revision } ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 42,
-    "code": "== L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ; Check ( studio . State ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -241,13 +176,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 41,
-    "code": "L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ; Check ( studio . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 70,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var bytes = Snapshot ( original ) ; var studio = OpenBooks ( original , revision ) ; Execute ( studio , L , L ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 64,
+    "code": ") ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var bytes = Snapshot ( original ) ; var studio = OpenBooks ( original , revision ) ; Execute ( studio , L , L ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -261,43 +191,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 42,
-    "code": "== L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ; Check ( studio . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 70,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var bytes = Snapshot ( original ) ; var studio = OpenBooks ( original , revision ) ; Execute ( studio , L , L ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 64,
+    "code": ") ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var bytes = Snapshot ( original ) ; var studio = OpenBooks ( original , revision ) ; Execute ( studio , L , L ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
     "tokens": 46,
-    "code": "; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 46,
-    "code": ") ; buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 40,
-    "code": ". Before ! . Resources [ r . Key ] . SequenceEqual ( r . Value ) ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 67,
-    "code": ") ; Check ( image . Region is null && studio . Session . Project . PdfRegions . Count == L ) ; studio . DialogAnswers . PdfRegion = current => Task . FromResult < PdfReferenceRegion ? > ( current with { X = L , Y = L , Width = L , Height = L } ) ; Execute ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 71,
-    "code": ") ; studio . UpdateLayout ( ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } Execute ( studio , L ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 40,
-    "code": ") ; Check ( image . Region is null && studio . Session . Project . PdfRegions . Count == L ) ; studio . DialogAnswers . PdfRegion = current => Task . FromResult < PdfReferenceRegion ? > ( current"
+    "code": ") ; studio . DialogAnswers . PdfRegion = current => Task . FromResult < PdfReferenceRegion ? > ( current with { X = L , Y = L , Width = L , Height = L } ) ; Execute ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -311,13 +211,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 73,
-    "code": ") ; buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio . CurrentPdfVerification ( ) is null && Find < TextBlock > ( studio , L ) . Text ! . Contains ( L ) ) ;"
+    "tokens": 71,
+    "code": "buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio . CurrentPdfVerification ( ) is null && Find < TextBlock > ( studio , L ) . Text ! . Contains ( L ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 75,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var source ="
+    "tokens": 67,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -341,18 +241,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 54,
-    "code": ") ; Execute ( studio , L ) ; Check ( studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 83,
-    "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { using var manifest = System . Text . Json . JsonDocument . Parse ( File . ReadAllText ( Path . Combine ( root , L ) ) ) ; var ids = manifest . RootElement . GetProperty ( L ) . EnumerateArray ( ) . Select ( icon => icon . GetProperty ( L ) . GetString ( ) ! ) ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 68,
-    "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { using var manifest = System . Text . Json . JsonDocument . Parse ( File . ReadAllText ( Path . Combine ( root , L ) ) ) ; var ids = manifest . RootElement . GetProperty ( L ) . EnumerateArray ( ) . Select ("
+    "tokens": 49,
+    "code": ", L ) ; Check ( studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -366,8 +256,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 71,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ;"
+    "tokens": 65,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -386,18 +276,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 56,
-    "code": "&& Preserved ( original , bytes ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 54,
-    "code": "; studio . DialogAnswers . Presentation = ( paper , zoom ) => Task . FromResult < PresentationChoice ? > ( new ( new ( ) { Width = L , Height = L , Top = L , Bottom = L , Left = L , Right = L , FitToPane = false"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 40,
-    "code": ") ; var projectPath = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( projectPath ) ) ; Pump ( studio . LoadProjectLiveAsync ( projectPath ) ) ; Check ( studio . State ."
+    "tokens": 41,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.EditingGuides.cs",
@@ -406,18 +286,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.EditingGuides.cs",
-    "tokens": 50,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = GuideBook ( ) ; var original = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide ."
+    "tokens": 44,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = GuideBook ( ) ; var original = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.EditingGuides.cs",
-    "tokens": 50,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = GuideBook ( ) ; var original = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 153,
-    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var entered = new TaskCompletionSource ( TaskCreationOptions . RunContinuationsAsynchronously ) ; var release = new TaskCompletionSource ( TaskCreationOptions . RunContinuationsAsynchronously ) ; studio . Files . SaveProject = async ( project , path ) => { entered . SetResult ( ) ; await release . Task ; await project . SaveAsync ( path ) ; } ; var path = Path . Combine ( temp , L ) ; var saving = studio . SaveProjectToAsync ( path ) ; Pump ( entered . Task ) ;"
+    "tokens": 44,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = GuideBook ( ) ; var original = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -426,18 +301,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 40,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 90,
-    "code": "L ) ) ; var entered = new TaskCompletionSource ( TaskCreationOptions . RunContinuationsAsynchronously ) ; var release = new TaskCompletionSource ( TaskCreationOptions . RunContinuationsAsynchronously ) ; studio . Files . SaveProject = async ( project , path ) => { entered . SetResult ( ) ; await release . Task ; await project . SaveAsync ( path ) ; } ; var path = Path . Combine ( temp , L ) ; var saving = studio . SaveProjectToAsync ( path ) ; Pump ( entered . Task ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 64,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ;"
+    "tokens": 58,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -461,18 +326,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 49,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 41,
-    "code": ") ; var first = studio . Session . Open ( BookSide . Revision , L ) ; var second = studio . Session . Open ( BookSide . Revision , L ) ; var valid = first . Draft ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 125,
-    "code": ") ; Execute ( studio , L ) ; Check ( studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var entered = new TaskCompletionSource ( TaskCreationOptions . RunContinuationsAsynchronously ) ; var release = new TaskCompletionSource ( TaskCreationOptions . RunContinuationsAsynchronously ) ; studio . Files ."
+    "tokens": 43,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -481,28 +336,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 65,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . UpdateLayout ( ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio ."
+    "tokens": 49,
+    "code": ") ; } ) ; Test ( L , ( ) => { var book = Sample ( L ) ; book . Resources [ L ] = [ L , L , L ] ; book . Resources [ L ] = [ L , L ] ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 55,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var book = Sample ( L ) ; book . Resources [ L ] = [ L , L , L ] ; book . Resources [ L ] = [ L , L ] ;"
+    "tokens": 49,
+    "code": ") ; } ) ; Test ( L , ( ) => { var book = Sample ( L ) ; book . Resources [ L ] = [ L , L , L ] ; book . Resources [ L ] = [ L , L ] ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 55,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var book = Sample ( L ) ; book . Resources [ L ] = [ L , L , L ] ; book . Resources [ L ] = [ L , L ] ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 80,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . UpdateLayout ( ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => {"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 74,
-    "code": ") ; var tree = Find < TreeView > ( studio , L ) ; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Side : BookSide . Revision , Path : L , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ; studio . UpdateLayout ( ) ; Check ( studio . State ."
+    "tokens": 73,
+    "code": ") ; var tree = Find < TreeView > ( studio , L ) ; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Side : BookSide . Revision , Path : L , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ; studio . UpdateLayout ( ) ; Check ( studio . State"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -511,18 +356,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 45,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var draft = buffer . Draft ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
     "tokens": 42,
     "code": "; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Path : L , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 55,
-    "code": ") ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -531,8 +366,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 61,
-    "code": ") ; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Side : BookSide . Revision , Path : L , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ; studio . UpdateLayout ( ) ; Check ( studio . State ."
+    "tokens": 60,
+    "code": ") ; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Side : BookSide . Revision , Path : L , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ; studio . UpdateLayout ( ) ; Check ( studio . State"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -551,8 +386,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 110,
-    "code": "studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var first = studio . Session . Open ( BookSide . Revision , L ) ; var second = studio . Session . Open ( BookSide . Revision , L ) ; var valid = first . Draft ;"
+    "tokens": 104,
+    "code": "studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( book ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var first = studio . Session . Open ( BookSide . Revision , L ) ; var second = studio . Session . Open ( BookSide . Revision , L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -561,13 +396,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 46,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 41,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var revision = NavigationBook ( ) ; var"
+    "tokens": 40,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -611,23 +441,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 46,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 44,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Pump ( studio . RefreshLiveAsync ( ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 60,
-    "code": "var project = Path . Combine ( temp , L ) ; var epub = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( project ) ) ; Pump ( studio . ExportRevisionToAsync ( epub ) ) ; var opening = ReviewProject . LoadAsync ( project ) ; Pump ( opening ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
     "tokens": 40,
-    "code": ". Before ! . Resources [ r . Key ] . SequenceEqual ( r . Value ) ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -636,28 +451,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 41,
-    "code": ") ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Execute ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 84,
-    "code": "= studio . Session . Project . After ! ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var other = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( other , L ) ; var draft = buffer . Draft ; var prompts = L ; studio . Answers ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 50,
-    "code": "= studio . Session . Project . After ! ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 40,
-    "code": ") ; Pump ( studio . OpenBookFromPathAsync ( BookSide . Revision , Path . Combine ( root , L ) ) ) ; Check ( ReferenceEquals ( before , studio . Session . Project . After ) && buffer ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 40,
-    "code": ") ; Pump ( studio . OpenBookFromPathAsync ( BookSide . Revision , Path . Combine ( root , L ) ) ) ; Check ( ReferenceEquals ( before , studio . Session . Project . After ) && buffer ."
+    "tokens": 46,
+    "code": "L ) ; var other = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( other , L ) ; var draft = buffer . Draft ; var prompts = L ; studio . Answers ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -678,11 +473,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.FootnoteEditing.cs",
     "tokens": 52,
     "code": "? > ( new ( L , L ) ) ; } ; Execute ( studio , L ) ; Check ( buffer . Draft == before ) ; studio . Session . ChangeValidationProfile ( profile ) ; var entered = new TaskCompletionSource ( ) ; var choice = new TaskCompletionSource <"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FootnoteEditing.cs",
-    "tokens": 43,
-    "code": ") ; Check ( Preserved ( original , baseline ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var dialog = Track ( new"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FootnoteEditing.cs",
@@ -711,18 +501,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 49,
-    "code": "; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; studio . CloseTestSession ( ) ; var reopened = OpenStudio ( L ) ; Pump ( reopened . LoadProjectLiveAsync ( path ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
     "tokens": 57,
     "code": ") ; studio . PdfRenderer = new PdfPageCache ( studio . Options . Pdf , ( _ , page ) => PdfPng ( L + page ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ; Execute ( studio , L ) ; studio . ActivatePdfSource ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 41,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var revision = NavigationBook ( ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
@@ -731,13 +511,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 58,
-    "code": "L ) ; studio . PdfRenderer = new PdfPageCache ( studio . Options . Pdf , ( _ , page ) => PdfPng ( L + page ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ; Execute ( studio , L ) ; studio . ActivatePdfSource ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 67,
-    "code": ") ; studio . UpdateLayout ( ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L + theme + L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } }"
+    "tokens": 57,
+    "code": ") ; studio . PdfRenderer = new PdfPageCache ( studio . Options . Pdf , ( _ , page ) => PdfPng ( L + page ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ; Execute ( studio , L ) ; studio . ActivatePdfSource ( ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
@@ -746,53 +521,23 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 60,
-    "code": "var project = Path . Combine ( temp , L ) ; var epub = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( project ) ) ; Pump ( studio . ExportRevisionToAsync ( epub ) ) ; var opening = ReviewProject . LoadAsync ( project ) ; Pump ( opening ) ; var"
+    "tokens": 67,
+    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var other = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( other , L ) ; var draft = buffer . Draft ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 41,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var before = NavigationBook ( ) ; var after = NavigationBook ( ) ; var"
+    "tokens": 95,
+    "code": ") ; } ) ; Test ( L , ( ) => { var seed = new EditingSession ( new ReviewProject { After = NavigationBook ( ) } ) ; Pump ( seed . ModifyStyleAsync ( BookStyles . Defaults [ L ] with { Properties = new ( ) { [ L ] = L } } ) ) ; var book = seed . Project . After ! ; var path = book . Resources . Keys . Single ( path => path . EndsWith ( L , StringComparison . OrdinalIgnoreCase ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 101,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var other = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( other , L ) ; var draft = buffer . Draft ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; editor . TextArea . Focus ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 41,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var before = NavigationBook ( ) ; var after = NavigationBook ( ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 49,
-    "code": "; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; studio . CloseTestSession ( ) ; var reopened = OpenStudio ( L ) ; Pump ( reopened . LoadProjectLiveAsync ( path ) ) ; Check ("
+    "tokens": 87,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio . State . ViewFor ( BookSide . Original , L ) . Editor = EditorView . Code ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
     "tokens": 43,
-    "code": "L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 65,
-    "code": "L ) ; } if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L + theme + L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } } Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 102,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var seed = new EditingSession ( new ReviewProject { After = NavigationBook ( ) } ) ; Pump ( seed . ModifyStyleAsync ( BookStyles . Defaults [ L ] with { Properties = new ( ) { [ L ] = L } } ) ) ; var book = seed . Project . After ! ; var path = book . Resources . Keys . Single ( path => path . EndsWith ( L , StringComparison . OrdinalIgnoreCase ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 93,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio . State . ViewFor ( BookSide . Original , L ) . Editor = EditorView . Code ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 89,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var bytes ="
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
@@ -801,13 +546,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
-    "tokens": 59,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var source = buffer . Draft ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
-    "tokens": 84,
-    "code": "; if ( change == L ) { code . CaretOffset ++ ; } else if ( change == L ) { expected += L ; code . Text = expected ; } else if ( change == L ) { ChangeProfile ( studio , profile => profile with { AllowedAttributes = With ( profile . AllowedAttributes , L ) } ) ; } else { studio . ActivateBookSource ( BookSide . Revision , L ) ; } choice . SetResult ( new ("
+    "tokens": 53,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var source = buffer . Draft ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ImageEditing.cs",
@@ -825,19 +565,14 @@
     "code": "= buffer . Draft ; studio . ActivateBookSource ( BookSide . Original , L ) ; Execute ( studio , L ) ; var original = studio . Views [ BookSide . Original ] . Editors [ L ] ; original ."
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.InterfaceLanguage.cs",
-    "tokens": 42,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L , StringComparison . Ordinal ) ) ;"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
     "tokens": 42,
     "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 43,
-    "code": ") ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var source ="
+    "tokens": 40,
+    "code": ") ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
@@ -851,18 +586,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 78,
-    "code": ". GetDocumentSource ( L ) == source ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ;"
+    "tokens": 65,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , NavigationBook ( ) ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 42,
-    "code": "> L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 95,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio . State . ViewFor ( BookSide . Original , L ) . Editor = EditorView . Code ;"
+    "tokens": 89,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio . State . ViewFor ( BookSide . Original , L ) . Editor = EditorView . Code ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
@@ -871,13 +601,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 103,
-    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var seed = new EditingSession ( new ReviewProject { After = NavigationBook ( ) } ) ; Pump ( seed . ModifyStyleAsync ( BookStyles . Defaults [ L ] with { Properties = new ( ) { [ L ] = L } } ) ) ; var book = seed . Project . After ! ; var path = book . Resources . Keys . Single ( path => path . EndsWith ( L , StringComparison . OrdinalIgnoreCase ) ) ; var"
+    "tokens": 101,
+    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var seed = new EditingSession ( new ReviewProject { After = NavigationBook ( ) } ) ; Pump ( seed . ModifyStyleAsync ( BookStyles . Defaults [ L ] with { Properties = new ( ) { [ L ] = L } } ) ) ; var book = seed . Project . After ! ; var path = book . Resources . Keys . Single ( path => path . EndsWith ( L , StringComparison . OrdinalIgnoreCase ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 49,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
+    "tokens": 43,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
@@ -886,53 +616,28 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
+    "tokens": 58,
+    "code": "} ; Pump ( project . SaveAsync ( path ) ) ; RewriteProjectJson ( path , node => node [ L ] ! [ L ] = L ) ; var original = File . ReadAllBytes ( path ) ; var studio = OpenStudio ( L ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ;"
+  },
+  {
+    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
+    "tokens": 58,
+    "code": "} ; Pump ( project . SaveAsync ( path ) ) ; RewriteProjectJson ( path , node => node [ L ] ! [ L ] = L ) ; var original = File . ReadAllBytes ( path ) ; var studio = OpenStudio ( L ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ;"
+  },
+  {
+    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
     "tokens": 45,
-    "code": ". UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ;"
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 74,
-    "code": ") ; } Check ( rejected && prompts == L && ReferenceEquals ( studio . Session , session ) && ReferenceEquals ( studio . Views [ BookSide . Revision ] . Editors [ L ] , editor ) && buffer . Draft == draft && buffer . Modified && editor . SelectionStart == L && editor . SelectionLength == L && unchanged . SequenceEqual ( File . ReadAllBytes ( path ) ) ) ;"
+    "tokens": 72,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 43,
-    "code": "[ L ] ! [ L ] = new System . Text . Json . Nodes . JsonArray ( ( System . Text . Json . Nodes . JsonNode ? ) null ) ; } else if ( field == L ) {"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 74,
-    "code": ") ; } Check ( rejected && prompts == L && ReferenceEquals ( studio . Session , session ) && ReferenceEquals ( studio . Views [ BookSide . Revision ] . Editors [ L ] , editor ) && buffer . Draft == draft && buffer . Modified && editor . SelectionStart == L && editor . SelectionLength == L && unchanged . SequenceEqual ( File . ReadAllBytes ( path ) ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 58,
-    "code": "} ; Pump ( project . SaveAsync ( path ) ) ; RewriteProjectJson ( path , node => node [ L ] ! [ L ] = L ) ; var original = File . ReadAllBytes ( path ) ; var studio = OpenStudio ( L ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 58,
-    "code": "} ; Pump ( project . SaveAsync ( path ) ) ; RewriteProjectJson ( path , node => node [ L ] ! [ L ] = L ) ; var original = File . ReadAllBytes ( path ) ; var studio = OpenStudio ( L ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 61,
-    "code": "} ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 85,
-    "code": ". GetDocumentSource ( L ) == source ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 69,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var before = editor . Text ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LargeWork.cs",
-    "tokens": 42,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L , StringComparison . Ordinal ) ) ;"
+    "tokens": 63,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var before = editor . Text ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
@@ -941,28 +646,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
-    "tokens": 52,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
-    "tokens": 41,
-    "code": "; if ( change == L ) { code . CaretOffset ++ ; } else if ( change == L ) { expected += L ; code . Text = expected ; } else if ( change == L ) {"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
-    "tokens": 53,
-    "code": "; } else if ( change == L ) { ChangeProfile ( studio , profile => profile with { AllowedAttributes = With ( profile . AllowedAttributes , L ) } ) ; } else { studio . ActivateBookSource ( BookSide . Revision , L ) ; } choice . SetResult ( new ("
+    "tokens": 46,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
     "tokens": 52,
     "code": ") ; } else { var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ( L , L ) ; }"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
-    "tokens": 49,
-    "code": "L ) ) ; } ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; Check ( buffer . Modified && buffer . Error is null && Preserved ( book , baseline ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",
@@ -976,18 +666,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ListEditing.cs",
-    "tokens": 78,
-    "code": "( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; Check ( buffer . Modified && buffer . Error is null ) ; var xml = XDocument . Parse ( buffer . Draft , LoadOptions . PreserveWhitespace ) ; Check ( GuiListElement ( xml , L ) . Ancestors ( ) . Any ( element => element . Name . LocalName == L ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ListEditing.cs",
     "tokens": 50,
     "code": "code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . Select ( code . Text . IndexOf ( L , StringComparison . Ordinal ) + L , L ) ; code . TextArea . Focus ( ) ; } else { var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ListEditing.cs",
-    "tokens": 42,
-    "code": "xml = XDocument . Parse ( buffer . Draft , LoadOptions . PreserveWhitespace ) ; Check ( GuiListElement ( xml , L ) . Ancestors ( ) . Any ( element => element . Name . LocalName == L ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.MergeDirections.cs",
@@ -1031,11 +711,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
-    "tokens": 40,
-    "code": ", L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; Check ( buffer . Modified && buffer . Error is null && Preserved ( book , baseline ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ParagraphFormatting.cs",
     "tokens": 41,
     "code": ") ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var"
   },
@@ -1056,18 +731,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PasteEditing.cs",
-    "tokens": 92,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . Select ( code . Text . IndexOf ( L , StringComparison . Ordinal ) + L , L ) ; code . TextArea . Focus ( ) ; var entered = new TaskCompletionSource ( ) ; var"
+    "tokens": 86,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . Select ( code . Text . IndexOf ( L , StringComparison . Ordinal ) + L , L ) ; code . TextArea . Focus ( ) ; var entered = new TaskCompletionSource ( ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PasteEditing.cs",
-    "tokens": 82,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ( L , L ) ;"
+    "tokens": 76,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ( L , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PasteEditing.cs",
-    "tokens": 82,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ( L , L ) ;"
+    "tokens": 76,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var paragraph = ( EditableDesignParagraph ) studio . Views [ BookSide . Revision ] . DesignBlocks . Single ( item => item . Value . Tag is DocumentLocation { ElementId : L } ) . Value ; paragraph . OpenEditor ( L , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PasteEditing.cs",
@@ -1081,8 +756,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 70,
-    "code": "= File . ReadAllText ( Path . Combine ( root , L ) ) . Replace ( L , L ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
+    "tokens": 49,
+    "code": "; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
@@ -1091,13 +766,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 83,
-    "code": "&& ! studio . Session . HasDrafts ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 96,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . TextArea . Focus ( ) ; code . CaretOffset = code . Text . IndexOf ( L , StringComparison . Ordinal ) ;"
+    "tokens": 90,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . TextArea . Focus ( ) ; code . CaretOffset = code . Text . IndexOf ( L , StringComparison . Ordinal ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
@@ -1116,13 +786,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 61,
-    "code": ". Text ! . Contains ( L ) ) ; Find < NumericUpDown > ( studio , L ) . Value = L ; Dispatcher . UIThread . RunJobs ( ) ; Execute ( studio , L ) ; Check ( studio . Session . Project . PageMapping . Anchors . Count == L && studio . Session . Project ."
+    "tokens": 50,
+    "code": ". Text ! . Contains ( L ) ) ; Find < NumericUpDown > ( studio , L ) . Value = L ; Dispatcher . UIThread . RunJobs ( ) ; Execute ( studio , L ) ; Check ( studio . Session . Project . PageMapping . Anchors"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 130,
-    "code": ") ; studio . UpdateLayout ( ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = StartupDemo ( ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Original , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Original ] . Editors [ L ] ; code . TextArea . Focus ( ) ; code . CaretOffset = code . Text . IndexOf ( L , StringComparison . Ordinal ) + L ;"
+    "tokens": 64,
+    "code": ") ; studio . ActivateBookSource ( BookSide . Original , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Original ] . Editors [ L ] ; code . TextArea . Focus ( ) ; code . CaretOffset = code . Text . IndexOf ( L , StringComparison . Ordinal ) + L ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
@@ -1131,23 +801,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 42,
-    "code": "studio . UpdateLayout ( ) ; viewport = studio . EditorHost . GetVisualDescendants ( ) . OfType < ScrollViewer > ( ) . Single ( s => s . Content is Image ) ; Check ( studio . Session . Project ."
+    "tokens": 41,
+    "code": "studio . UpdateLayout ( ) ; viewport = studio . EditorHost . GetVisualDescendants ( ) . OfType < ScrollViewer > ( ) . Single ( s => s . Content is Image ) ; Check ( studio . Session . Project"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 42,
-    "code": "studio . UpdateLayout ( ) ; viewport = studio . EditorHost . GetVisualDescendants ( ) . OfType < ScrollViewer > ( ) . Single ( s => s . Content is Image ) ; Check ( studio . Session . Project ."
+    "tokens": 41,
+    "code": "studio . UpdateLayout ( ) ; viewport = studio . EditorHost . GetVisualDescendants ( ) . OfType < ScrollViewer > ( ) . Single ( s => s . Content is Image ) ; Check ( studio . Session . Project"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
     "tokens": 77,
     "code": ". Bounds . Height / L ) , studio ) ! . Value ; studio . MouseDown ( point , MouseButton . Left ) ; studio . MouseMove ( point + new Vector ( - L , L ) ) ; studio . MouseUp ( point + new Vector ( - L , L ) , MouseButton . Left ) ; Dispatcher . UIThread . RunJobs ( ) ; studio . UpdateLayout ( ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 88,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = StartupDemo ( ) ; Execute ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
@@ -1168,21 +833,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
     "tokens": 63,
     "code": "Execute ( studio , L , L ) ; var tree = Find < TreeView > ( studio , L ) ; tree . SelectedItem = TreeNodes ( tree ) . Single ( n => n . Tag is ExplorerHeading { Location : { Path : L , ElementId : L } } ) ; Dispatcher . UIThread . RunJobs ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 42,
-    "code": "L ) ; Execute ( studio , L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 41,
-    "code": "&& ! studio . Session . HasDrafts ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.PendingChanges.cs",
-    "tokens": 40,
-    "code": "&& studio . Session . Project . After ! . GetDocumentSource ( buffer . Path ) == draft ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PendingChanges.cs",
@@ -1206,23 +856,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",
-    "tokens": 53,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 47,
+    "code": ") ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",
-    "tokens": 56,
-    "code": ") , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewActions.cs",
-    "tokens": 41,
-    "code": "L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ;"
+    "tokens": 47,
+    "code": ") ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 55,
-    "code": "&& ! studio . Session . HasDrafts ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( Sample ( L ) , Sample ( L ) ) ; var list = Find < ListBox > ( studio , L ) ;"
+    "tokens": 40,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenBooks ( Sample ( L ) , Sample ( L ) ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
@@ -1236,18 +881,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 42,
-    "code": "&& ! studio . Session . HasDrafts ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( Sample ( L ) , Sample ( L ) ) ;"
+    "tokens": 40,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenBooks ( Sample ( L ) , Sample ( L ) ) ; var list = Find < ListBox > ( studio , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 46,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( Sample ( L ) , Sample ( L ) ) ; var list = Find < ListBox > ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 111,
-    "code": "studio . Session . Project . After ! . GetDocumentSource ( L ) . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; Execute ( studio , L ) ; studio . UpdateLayout ( ) ; var split = studio . EditorHost . GetVisualDescendants ( ) . OfType < Grid > ( ) . Single ( g => g . Classes . Contains ( L ) ) ; var divider = split . Children . OfType < GridSplitter > ( ) . Single ( ) ;"
+    "tokens": 64,
+    "code": "; Execute ( studio , L ) ; studio . UpdateLayout ( ) ; var split = studio . EditorHost . GetVisualDescendants ( ) . OfType < Grid > ( ) . Single ( g => g . Classes . Contains ( L ) ) ; var divider = split . Children . OfType < GridSplitter > ( ) . Single ( ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
@@ -1266,48 +906,18 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 57,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 83,
-    "code": "&& ! studio . Session . HasDrafts ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
     "tokens": 42,
     "code": ", L ) ; Check ( studio . Commands [ L ] . All ( c => ! c . IsEnabled ) && studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 57,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 52,
-    "code": "; Find < NumericUpDown > ( studio , L ) . Value = L ; Dispatcher . UIThread . RunJobs ( ) ; Execute ( studio , L ) ; Check ( studio . Session . Project . PageMapping . Anchors . Count == L && studio . Session . Project ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 55,
-    "code": "= File . ReadAllText ( Path . Combine ( root , L ) ) . Replace ( L , L ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ("
+    "tokens": 42,
+    "code": "; Find < NumericUpDown > ( studio , L ) . Value = L ; Dispatcher . UIThread . RunJobs ( ) ; Execute ( studio , L ) ; Check ( studio . Session . Project . PageMapping . Anchors ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
     "tokens": 47,
     "code": ". Text ! . Contains ( L ) ) ; Find < NumericUpDown > ( studio , L ) . Value = L ; Dispatcher . UIThread . RunJobs ( ) ; Execute ( studio , L ) ; Check ( studio . Session . Project ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 58,
-    "code": "&& Find < TextBlock > ( studio , L ) . Text ! . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = StartupDemo ( ) ; Execute ( studio , L ) ; studio . UpdateLayout ( ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 62,
-    "code": ") ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; dialog . UpdateLayout ( ) ; dialog . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
@@ -1320,59 +930,9 @@
     "code": "var point = paragraph . TranslatePoint ( new Point ( L , L ) , studio ) ! . Value ; studio . MouseDown ( point , MouseButton . Left ) ; studio . MouseUp ( point , MouseButton . Left ) ; Dispatcher . UIThread . RunJobs ( ) ; Check ("
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 64,
-    "code": ", L ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . UpdateLayout ( ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 41,
-    "code": ") ; Check ( ( ( Avalonia . Media . ISolidColorBrush ) studio . EditorHost . GetVisualDescendants ( ) . OfType < DocumentFlowPanel > ( ) . Single ( ) . Paper ! ) . Color == Avalonia . Media ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 62,
-    "code": ") ; Check ( ( ( Avalonia . Media . ISolidColorBrush ) studio . EditorHost . GetVisualDescendants ( ) . OfType < SelectableTextBlock > ( ) . ElementAt ( L ) . Foreground ! ) . Color == Avalonia . Media . Color . Parse ( L ) ) ; Capture ( L ) ; Execute ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 41,
-    "code": ") ; Check ( ( ( Avalonia . Media . ISolidColorBrush ) studio . EditorHost . GetVisualDescendants ( ) . OfType < DocumentFlowPanel > ( ) . Single ( ) . Paper ! ) . Color == Avalonia . Media ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 62,
-    "code": ") ; Check ( ( ( Avalonia . Media . ISolidColorBrush ) studio . EditorHost . GetVisualDescendants ( ) . OfType < SelectableTextBlock > ( ) . ElementAt ( L ) . Foreground ! ) . Color == Avalonia . Media . Color . Parse ( L ) ) ; Capture ( L ) ; Execute ( studio , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 57,
-    "code": "; Execute ( studio , L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . Session . Project . SaveAsync ( path ) ) ; var restored = OpenStudio ( ) ; Pump ( restored . LoadProjectLiveAsync ( path ) ) ; Check ( restored . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 51,
-    "code": ") ; var path = Path . Combine ( temp , L ) ; Pump ( studio . Session . Project . SaveAsync ( path ) ) ; var restored = OpenStudio ( ) ; Pump ( restored . LoadProjectLiveAsync ( path ) ) ; Check ( restored . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 65,
-    "code": ") ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } Execute ( studio , L ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 51,
-    "code": ") ; var path = Path . Combine ( temp , L ) ; Pump ( studio . Session . Project . SaveAsync ( path ) ) ; var restored = OpenStudio ( ) ; Pump ( restored . LoadProjectLiveAsync ( path ) ) ; Check ( restored . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 47,
-    "code": "> L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var draft = buffer . Draft ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewAndPresentation.cs",
-    "tokens": 55,
-    "code": "; Execute ( studio , L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . Session . Project . SaveAsync ( path ) ) ; var restored = OpenStudio ( ) ; Pump ( restored . LoadProjectLiveAsync ( path ) ) ; Check ( restored ."
+    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
+    "tokens": 52,
+    "code": "Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; Find < TextBox > ( studio , L ) . Text = L ; Dispatcher . UIThread . RunJobs ( ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
@@ -1381,18 +941,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
-    "tokens": 64,
-    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; Find < TextBox > ( studio , L ) . Text = L ; Dispatcher . UIThread . RunJobs ( ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
-    "tokens": 70,
-    "code": ") , L ) ; Check ( Preserved ( original , originalBytes ) && Preserved ( revision , revisionBytes ) , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; studio . DialogAnswers . ReviewBatch = _ =>"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
-    "tokens": 84,
-    "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; studio . DialogAnswers ."
+    "tokens": 69,
+    "code": ", L ) ; Check ( Preserved ( original , originalBytes ) && Preserved ( revision , revisionBytes ) , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; studio . DialogAnswers . ReviewBatch = _ =>"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ReviewBatches.cs",
@@ -1415,26 +965,6 @@
     "code": ", L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; studio . DialogAnswers . ReviewBatch = _ => Task . FromResult ( true ) ; Execute ( studio , L ) ; var"
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewDecisions.cs",
-    "tokens": 44,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Pump ( studio . RefreshLiveAsync ( ) ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ReviewDecisions.cs",
-    "tokens": 44,
-    "code": ") , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var ( original , revision ) = ReviewBooks ( ) ; var studio = OpenComparison ( original , revision ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ScaleAndContrast.cs",
-    "tokens": 81,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { using var manifest = System . Text . Json . JsonDocument . Parse ( File . ReadAllText ( Path . Combine ( root , L ) ) ) ; var ids = manifest . RootElement . GetProperty ( L ) . EnumerateArray ( ) . Select ( icon => icon . GetProperty ( L ) . GetString ( ) ! ) ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ShellAndSources.cs",
-    "tokens": 57,
-    "code": "Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L + theme + L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } }"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.ShellAndSources.cs",
     "tokens": 47,
     "code": "Sample ( L ) ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L"
@@ -1445,44 +975,14 @@
     "code": "var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio ."
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ShellAndSources.cs",
-    "tokens": 47,
-    "code": ") ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ShellAndSources.cs",
-    "tokens": 45,
-    "code": ". Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = StartupDemo ( ) ; Execute ( studio , L ) ; studio . UpdateLayout ( ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ShellAndSources.cs",
-    "tokens": 54,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.SkinMetrics.cs",
-    "tokens": 43,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; Execute ( studio , L ) ; studio . UpdateLayout ( ) ;"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 42,
     "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 45,
-    "code": "( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 43,
     "code": ") ; var list = Find < ListBox > ( studio , L ) ; list . SelectedIndex = - L ; list . SelectedIndex = L ; Dispatcher . UIThread . RunJobs ( ) ; Pump ( studio . SelectedChangeTask ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 79,
-    "code": "} if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = StartupDemo ( ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
@@ -1506,18 +1006,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 56,
-    "code": ") ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; }"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 100,
-    "code": "&& Find < TextBlock > ( studio , L ) . Text ! . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; code ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 41,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L ) ; var"
+    "tokens": 90,
+    "code": ". Text ! . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; code ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
@@ -1526,8 +1016,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 96,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . TextArea . Focus ( ) ; code . CaretOffset = code . Text . IndexOf ( L , StringComparison . Ordinal ) ;"
+    "tokens": 90,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code . TextArea . Focus ( ) ; code . CaretOffset = code . Text . IndexOf ( L , StringComparison . Ordinal ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
@@ -1536,8 +1026,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 50,
-    "code": "studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L"
+    "tokens": 44,
+    "code": "} ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
@@ -1553,11 +1043,6 @@
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
     "tokens": 56,
     "code": ") ; var block = studio . EditorHost . GetVisualDescendants ( ) . OfType < Grid > ( ) . Single ( c => c . Tag is DocumentLocation { ElementId : L } ) ; var scroll = block . GetVisualAncestors ( ) . OfType < ScrollViewer > ( ) . First ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
-    "tokens": 43,
-    "code": "L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenBooks ( NavigationBook ( ) , NavigationBook ( ) ) ; Execute ( studio , L , L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Synchronization.cs",
@@ -1581,18 +1066,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TableEditing.cs",
-    "tokens": 43,
-    "code": ") ; Check ( Preserved ( original , baseline ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var dialog = Track ( new"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.TableEditing.cs",
     "tokens": 71,
     "code": "( string mode ) { var studio = OpenStudio ( L ) ; var original = LinkBook ( ) ; var baseline = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , LinkBook ( ) ) ) ; PlaceLinkBookCaret ( studio , mode , L ) ; studio . DialogAnswers ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.TableEditing.cs",
-    "tokens": 52,
-    "code": "L ) ) ; } ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; Check ( buffer . Modified && buffer . Error is null ) ; var xml = XDocument . Parse ( buffer . Draft"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TableEditing.cs",
@@ -1615,31 +1090,6 @@
     "code": ". Bounds . Height / L ) , studio ) ! . Value ; studio . MouseDown ( point , MouseButton . Left ) ; studio . MouseUp ( point , MouseButton . Left ) ; Dispatcher . UIThread . RunJobs ( ) ; Check ("
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",
-    "tokens": 40,
-    "code": ") ; var projectPath = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( projectPath ) ) ; Pump ( studio . LoadProjectLiveAsync ( projectPath ) ) ; Check ( studio . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",
-    "tokens": 41,
-    "code": "&& ! studio . Session . HasDrafts ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",
-    "tokens": 43,
-    "code": ") ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var bytes ="
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",
-    "tokens": 48,
-    "code": "L ) ; Execute ( studio , L ) ; var path = Path . Combine ( temp , L ) ; Pump ( studio . SaveProjectToAsync ( path ) ) ; Pump ( studio . LoadProjectLiveAsync ( path ) ) ; Check ( studio . State ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ThemeAndPdf.cs",
-    "tokens": 65,
-    "code": "L ) ; } if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L + theme + L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } } Check ("
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
     "tokens": 42,
     "code": "Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var"
@@ -1656,8 +1106,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
-    "tokens": 90,
-    "code": "&& studio . Session . Project . After ! . GetDocumentSource ( buffer . Path ) == draft ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var source = buffer . Draft ; studio . Session . UpdateDraft ( buffer , source + L ) ;"
+    "tokens": 66,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; var source = buffer . Draft ; studio . Session . UpdateDraft ( buffer , source + L ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
@@ -1666,13 +1116,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
-    "tokens": 55,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
-    "tokens": 41,
-    "code": ") ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; Execute ( studio , L ) ;"
+    "tokens": 49,
+    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( LinkBook ( ) ) ; Execute ( studio , L ) ; var code = studio . Views [ BookSide . Revision ] . Editors [ L ] ; code ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.TransactionalHistory.cs",
@@ -1691,18 +1136,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 65,
-    "code": "L ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . UpdateLayout ( ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 41,
-    "code": "scope . Text ! . Contains ( L ) && Find < ListBox > ( studio , L ) . Items . OfType < InspectionRow > ( ) . Any ( r => r . Name == L && r ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 41,
-    "code": "scope . Text ! . Contains ( L ) && Find < ListBox > ( studio , L ) . Items . OfType < InspectionRow > ( ) . Any ( r => r . Name == L && r ."
+    "tokens": 40,
+    "code": ", L ) ; Check ( results . ItemCount == L && results . Items . OfType < FindPanelResult > ( ) . All ( r => r . Target is SourceSearchMatch { Document : { Side : BookSide ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
@@ -1711,33 +1146,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 46,
-    "code": "L ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; var draft = buffer . Draft ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 40,
-    "code": ", L ) ; Check ( results . ItemCount == L && results . Items . OfType < FindPanelResult > ( ) . All ( r => r . Target is SourceSearchMatch { Document : { Side : BookSide ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 88,
-    "code": ", L ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . UpdateLayout ( ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = StartupDemo ( ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 52,
-    "code": "studio . Session . Project . After ! . GetDocumentSource ( L ) . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 84,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( Sample ( L ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . TextArea . Focus ( ) ; var start = editor . Text . IndexOf ( L , StringComparison . Ordinal ) ; var end = start + L"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 146,
-    "code": ") ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . TextArea . Focus ( ) ; var start = editor . Text . IndexOf ( L , StringComparison . Ordinal ) ; var end = start + L"
+    "tokens": 47,
+    "code": ". After ! . GetDocumentSource ( L ) . Contains ( L ) ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
@@ -1765,16 +1175,6 @@
     "code": ") ; studio . UpdateLayout ( ) ; pdf = studio . EditorHost . GetVisualDescendants ( ) . OfType < Control > ( ) . Single ( c => Equals ( c . Tag , L ) ) ; viewport = pdf . GetVisualDescendants ( ) . OfType < ScrollViewer > ( ) . Single ( s => s . Content is Image ) ; Check ( studio . State . PdfView . Zoom == L &&"
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationAndFind.cs",
-    "tokens": 77,
-    "code": ") ) ; if ( Environment . GetEnvironmentVariable ( L ) is { Length : > L } captures ) { Directory . CreateDirectory ( captures ) ; studio . CaptureRenderedFrame ( ) ?. Save ( Path . Combine ( captures , L ) , Avalonia . Media . Imaging . PngBitmapEncoderOptions . Default ) ; } studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio ="
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ValidationProfile.cs",
-    "tokens": 44,
-    "code": ") ; studio . ActivateBookSource ( BookSide . Revision , L ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; var buffer = studio . Session ."
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.ValidationProfile.cs",
     "tokens": 43,
     "code": ") ; Execute ( studio , L ) ; Check ( buffer . Draft == draft && studio . GlobalStatus . Text == UiText . Format ( UiText . TheActiveProfileDoesNotPermitElements , L ) , L + studio . GlobalStatus . Text ) ;"
@@ -1790,24 +1190,9 @@
     "code": "( ) ; var original = Sample ( L ) ; var originalBytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , Sample ( L ) ) ) ;"
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.WholeBookComparison.cs",
-    "tokens": 42,
-    "code": ") , L ) ; Check ( Preserved ( original , originalBytes ) && Preserved ( revision , revisionBytes ) , L ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.WholeBookComparison.cs",
-    "tokens": 75,
-    "code": ") ) ; var buffer = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft + L ) ; var draft = buffer . Draft ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; editor . TextArea . Focus ( ) ;"
-  },
-  {
     "path": "tests/BookProof.App.Tests/WorkspaceCapture.cs",
     "tokens": 43,
     "code": "var point = paragraph . TranslatePoint ( new Point ( L , L ) , studio ) ! . Value ; studio . MouseDown ( point , MouseButton . Left ) ; studio . MouseUp ( point , MouseButton . Left ) ;"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Attributes.cs",
-    "tokens": 69,
-    "code": ") ; Check ( files . Select ( file => ( file . BeforePath , file . AfterPath ) ) . SequenceEqual ( new ( string ? , string ? ) [ ] { ( L , L ) , ( null , L ) } ) , L + string . Join ( L , files . Select ( file => file . Path ) ) ) ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.CharacterFormatting.cs",
@@ -1883,11 +1268,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.Editing.cs",
     "tokens": 50,
     "code": ") ; } ) ; await Test ( L , async ( ) => { var book = await Sample ( L ) ; await book . ReplaceDocumentSourceAsync ( L , L ) ; var session = new EditingSession ( new ReviewProject { After = book } ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Files.cs",
-    "tokens": 40,
-    "code": ") ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Fonts.cs",
@@ -2105,24 +1485,9 @@
     "code": "} ; var path = Path . Combine ( Path . GetTempPath ( ) , Guid . NewGuid ( ) + L ) ; try { await project . SaveAsync ( path ) ; var loaded = await ReviewProject . LoadAsync ( path ) ; var restored = loaded . Workspace . ViewFor ( BookSide . Revision ,"
   },
   {
-    "path": "tests/BookProof.Tests/CoreSuite.NavigationAndValidation.cs",
-    "tokens": 40,
-    "code": "= string . Concat ( chapters . Select ( ( chapter , index ) => L ) ) ; var spine = string . Concat ( chapters . Select ( ( _ , index ) => L ) ) ;"
-  },
-  {
     "path": "tests/BookProof.Tests/CoreSuite.PageMarkerEditing.cs",
     "tokens": 52,
     "code": "; var baseline = book . Resources . ToDictionary ( entry => entry . Key , entry => entry . Value ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var other = session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ParagraphFormatting.cs",
-    "tokens": 54,
-    "code": "; } ) ; await Test ( L , ( ) => { var source = ParagraphFormattingSource ; using var model = new DesignDocument ( source ) ; var first = model . LocationAtSource ( BookSide . Revision , L , source . IndexOf ( L , StringComparison . Ordinal ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ParagraphFormatting.cs",
-    "tokens": 54,
-    "code": "; } ) ; await Test ( L , ( ) => { var source = ParagraphFormattingSource ; using var model = new DesignDocument ( source ) ; var first = model . LocationAtSource ( BookSide . Revision , L , source . IndexOf ( L , StringComparison . Ordinal ) ) ; var"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.Paragraphs.cs",
@@ -2158,11 +1523,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.Persistence.cs",
     "tokens": 45,
     "code": "} ) ; await Test ( L , async ( ) => { Encoding . RegisterProvider ( CodePagesEncodingProvider . Instance ) ; foreach ( var encoding in new [ ] { Encoding . GetEncoding ( L ) , Encoding . Unicode } ) { var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.Persistence.cs",
-    "tokens": 40,
-    "code": ") ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ; book . Resources [ L ] = [ .. Encoding . UTF8 . GetBytes ( L ) ] ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.ProfileChanges.cs",
@@ -2220,24 +1580,14 @@
     "code": ") ) ; } ) ; await Test ( L , async ( ) => { var a = await Html ( L ) ; var b = await Html ( L ) ; var c = Compare ( a , b ) ; var change = c . Changes . Single ( ) ; TextEditor . Replace ( c . After , change . AfterStart , change . AfterLength , change . BeforeText ) ; Check ( Compare ( a , b ) . Changes . Count == L"
   },
   {
-    "path": "tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs",
-    "tokens": 40,
-    "code": "} } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
-    "tokens": 72,
-    "code": ") ; var original = book . Resources . ToDictionary ( item => item . Key , item => item . Value ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var css = session . Open ( BookSide . Revision , L ) ; var package = session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
-    "tokens": 42,
-    "code": ". Descendants ( ) . Single ( element => element . Name . LocalName == L ) . Value = L ; var editedCss = L ; session . UpdateDraft ( css , editedCss ) ; session . UpdateDraft ( package ,"
-  },
-  {
     "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
     "tokens": 71,
-    "code": ") ; } ) ; await Test ( L , async ( ) => { var book = await ResourceBook ( ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var css = session . Open ( BookSide . Revision , L ) ; var package = session . Open ( BookSide . Revision , L ) ; var"
+    "code": ") ; var original = book . Resources . ToDictionary ( item => item . Key , item => item . Value ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var css = session . Open ( BookSide . Revision , L ) ; var package = session . Open ( BookSide . Revision , L ) ;"
+  },
+  {
+    "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
+    "tokens": 70,
+    "code": ") ; } ) ; await Test ( L , async ( ) => { var book = await ResourceBook ( ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var css = session . Open ( BookSide . Revision , L ) ; var package = session . Open ( BookSide . Revision , L ) ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
@@ -2258,11 +1608,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
     "tokens": 57,
     "code": ") ; } ) ; await Test ( L , async ( ) => { var book = await ResourceBook ( ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var css = session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
-    "tokens": 42,
-    "code": ". Descendants ( ) . Single ( element => element . Name . LocalName == L ) . Value = L ; var editedCss = L ; session . UpdateDraft ( css , editedCss ) ; session . UpdateDraft ( package ,"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.ResourceEditing.cs",
@@ -2310,36 +1655,6 @@
     "code": ") , L ) ; await session . UndoAsync ( ) ; Check ( session . Project . Reviewed . Count == comparison . Changes . Count , L ) ; } ) ; await Test ( L , async ( ) => { var ( session , comparison ) = await BatchFixture ( ) ; foreach ( var change in comparison . Changes ) { session . MarkReviewed ( change , true ) ; } var"
   },
   {
-    "path": "tests/BookProof.Tests/CoreSuite.SearchAndHistory.cs",
-    "tokens": 59,
-    "code": "; } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SearchAndHistory.cs",
-    "tokens": 76,
-    "code": "== L ) ; } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SearchAndHistory.cs",
-    "tokens": 75,
-    "code": "L ) ; } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SearchAndHistory.cs",
-    "tokens": 43,
-    "code": "== L ) ; } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SearchAndHistory.cs",
-    "tokens": 79,
-    "code": "} } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var baseline = buffer . Draft ;"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SearchAndHistory.cs",
-    "tokens": 80,
-    "code": ") ; } ) ; await Test ( L , async ( ) => { var book = await Book . LoadAsync ( Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ; var buffer = session . Open ( BookSide . Revision , L ) ; var baseline = buffer . Draft ;"
-  },
-  {
     "path": "tests/BookProof.Tests/CoreSuite.SourceTransforms.cs",
     "tokens": 49,
     "code": "} ; var path = Path . Combine ( Path . GetTempPath ( ) , Guid . NewGuid ( ) + L ) ; try { await project . SaveAsync ( path ) ; var loaded = await ReviewProject . LoadAsync ( path ) ; Check ( loaded ."
@@ -2353,16 +1668,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.SourceTransforms.cs",
     "tokens": 45,
     "code": ") ; Check ( At ( L ) ! . Entries . Any ( e => e . Text == L ) ) ; Check ( At ( L ) ! . Entries . Single ( ) . Text == L ) ; Check ("
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SplitComparison.cs",
-    "tokens": 40,
-    "code": "= string . Concat ( chapters . Select ( ( chapter , index ) => L ) ) ; var spine = string . Concat ( chapters . Select ( ( _ , index ) => L ) ) ;"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.SplitComparison.cs",
-    "tokens": 69,
-    "code": ") ; Check ( files . Select ( file => ( file . BeforePath , file . AfterPath ) ) . SequenceEqual ( new ( string ? , string ? ) [ ] { ( L , L ) , ( null , L ) } ) , L + string . Join ( L , files . Select ( file => file . Path ) ) ) ;"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.TableEditing.cs",
@@ -2431,18 +1736,8 @@
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
-    "tokens": 43,
-    "code": "[ L ] ! [ L ] = new System . Text . Json . Nodes . JsonArray ( ( System . Text . Json . Nodes . JsonNode ? ) null ) ; } else if ( field == L ) {"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
     "tokens": 44,
     "code": ") ; var rejected = false ; try { await loaded . SaveAsync ( path ) ; } catch ( InvalidOperationException ) { rejected = true ; } Check ( rejected && ( await File . ReadAllBytesAsync ( path ) ) . SequenceEqual ("
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
-    "tokens": 41,
-    "code": "new CancellationToken ( true ) ) ; } catch ( OperationCanceledException ) { canceled = true ; } Check ( canceled ) ; return Task . CompletedTask ; } ) ; await Test ( L , ( ) => { var"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
@@ -2458,11 +1753,6 @@
     "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
     "tokens": 71,
     "code": ") ; } } ) ; await Test ( L , async ( ) => { var directory = Path . Combine ( Path . GetTempPath ( ) , Guid . NewGuid ( ) . ToString ( ) ) ; Directory . CreateDirectory ( directory ) ; var path = Path . Combine ( directory , L ) ; var copy = Path . Combine ( directory , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",
-    "tokens": 41,
-    "code": "new CancellationToken ( true ) ) ; } catch ( OperationCanceledException ) { canceled = true ; } Check ( canceled ) ; return Task . CompletedTask ; } ) ; await Test ( L , ( ) => { var"
   },
   {
     "path": "tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs",

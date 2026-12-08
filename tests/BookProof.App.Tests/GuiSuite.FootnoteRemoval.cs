@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>The given number of Undo steps restore the revision's book.xhtml to the source as opened; the session closes afterwards.</summary>
-    private void UndoRestoresSource( StudioWindow studio, string original, int steps = 1 )
+    private static void UndoRestoresSource( StudioWindow studio, string original, int steps = 1 )
     {
         for ( var step = 0; step < steps; step ++ )
         {

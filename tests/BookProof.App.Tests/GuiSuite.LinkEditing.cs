@@ -45,7 +45,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "insert-link" );
             var xml = XDocument.Parse( buffer.Draft );
             Check( GuiListElement( xml, "old" ).Name.LocalName == "span" && GuiListElement( xml, "old" ).Value == "existing", studio.GlobalStatus.Text ?? "Link removal did not update the active draft" );
-            studio.CloseTestSession();
         } );
         Test( "A link dialog rejects changed selection source target drafts profile and active resource",
             () =>
@@ -73,36 +72,30 @@ internal sealed partial class GuiSuite
                 var editing = studio.ExecuteAsync( "insert-link" );
                 Pump( entered.Task );
                 var expected = buffer.Draft;
-                if ( change == "selection" )
+                switch ( change )
                 {
-                    code.CaretOffset ++;
-                }
-                else if ( change == "source" )
-                {
-                    expected += "<!-- newer edit -->";
-                    code.Text = expected;
-                }
-                else if ( change == "target" )
-                {
-                    var target = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-                    studio.Session.UpdateDraft( target, target.Draft + "<!-- target changed -->" );
-                }
-                else if ( change == "profile" )
-                {
-                    ChangeProfile( studio, profile => profile with
-                    {
-                        AllowedAttributes = With( profile.AllowedAttributes, "data-link-test" )
-                    } );
-                }
-                else
-                {
-                    studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                    case "selection":
+                        code.CaretOffset ++;
+                        break;
+                    case "source":
+                        expected += "<!-- newer edit -->";
+                        code.Text = expected;
+                        break;
+                    case "target":
+                        var target = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+                        studio.Session.UpdateDraft( target, target.Draft + "<!-- target changed -->" );
+                        break;
+                    case "profile":
+                        AllowAttribute( studio, "data-link-test" );
+                        break;
+                    default:
+                        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                        break;
                 }
                 choice.SetResult( new( "#target" ) );
                 Pump( editing );
                 Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.LinkContextChanged, change );
             }
-            studio.CloseTestSession();
         } );
         Test( "The link editor exposes accessible reference and ID choices with themed geometry and profile-aware actions",
             () =>
@@ -146,15 +139,14 @@ internal sealed partial class GuiSuite
             return Task.FromResult<LinkEdit?>( new( "#target" ) );
         };
         Execute( studio, "insert-link" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer.Modified && buffer.Error is null && Preserved( book, baseline ) );
+        var buffer = ModifiedValidDraft( studio, "book.xhtml", () => Preserved( book, baseline ) );
         var inserted = buffer.Draft;
         var xml = XDocument.Parse( inserted );
         var anchor = GuiListElement( xml, "a" ).Descendants().Single( element => element.Name.LocalName == "a" );
         Check( anchor.Attribute( "href" )?.Value == "#target" && anchor.Value == "Alpha" );
         studio.DialogAnswers.Link = request =>
         {
-            Check( request.Target.Existing && request.Target.Href == "#target" );
+            Check( request.Target is { Existing: true, Href: "#target" } );
             return Task.FromResult<LinkEdit?>( new( "https://example.com/" ) );
         };
         Execute( studio, "insert-link" );
@@ -168,7 +160,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "insert-link" );
         var removed = buffer.Draft;
         xml = XDocument.Parse( removed );
-        Check( !GuiListElement( xml, "a" ).Descendants().Any( element => element.Name.LocalName == "a" ) );
+        Check( GuiListElement( xml, "a" ).Descendants().All( element => element.Name.LocalName != "a" ) );
         Check( GuiListElement( xml, "mark" ).Name.LocalName == "strong" );
         Execute( studio, "undo" );
         Check( buffer.Draft == edited );

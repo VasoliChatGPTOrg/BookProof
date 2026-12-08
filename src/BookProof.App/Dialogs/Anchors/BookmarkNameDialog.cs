@@ -6,14 +6,14 @@ internal sealed class BookmarkNameDialog : StudioDialog
     internal BookmarkNameDialog( BookBookmark bookmark )
     {
         Title = UiText.RenameBookmark;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var name = TextField( "BookmarkName", bookmark.Label, UiText.BookmarkName );
         var rename = PrimaryButton( UiText.RibbonRename, () => name.Text?.Trim() ?? "" );
         Register( "BookmarkRename", rename );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.RenameBookmarkHelp, bookmark.Path ) ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.RenameBookmarkHelp, bookmark.Path ) ) ],
             rename,
-            FormFields( StudioControls.Text( UiText.BookmarkName ), name ) );
+            FormFields( Text( UiText.BookmarkName ), name ) );
         Opened += ( _, _ ) =>
         {
             name.Focus();

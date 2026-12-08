@@ -24,8 +24,6 @@ internal sealed partial class GuiSuite
                 ( "inspector", studio.InspectorHost ),
                 ( "status", status )
             ];
-            int Region( Visual visual ) => Array.FindIndex( regions, region => ReferenceEquals( visual, region.Root ) || visual.GetVisualAncestors().Contains( region.Root ) );
-            IInputElement? Focused() => studio.FocusManager.GetFocusedElement();
 
             Find<Button>( studio, "StudioApplicationMenu" ).Focus( NavigationMethod.Tab );
             var first = Focused();
@@ -50,10 +48,6 @@ internal sealed partial class GuiSuite
 
             var order = visited.Select( entry => entry.Region ).Where( region => region >= 0 ).ToArray();
             var reached = order.Distinct().Select( index => regions[ index ].Name ).ToArray();
-            string StopName( ( int Region, Control Control ) entry ) => $"{( entry.Region >= 0 ? regions[ entry.Region ].Name : "outside" )}:{entry.Control.Name ?? entry.Control.GetType().Name}";
-            string TreePath( Control control ) => string.Join( "/",
-                control.GetSelfAndVisualAncestors().OfType<Control>().TakeWhile( visual => !ReferenceEquals( visual, studio.Ribbon ) ).Reverse()
-                .Select( visual => visual.GetType().Name + ( visual.Name is { Length: > 0 } name ? "#" + name : "" ) + ( visual.Classes.Count > 0 ? "." + string.Join( ".", visual.Classes ) : "" ) ) );
             var ribbonStops = visited
                 .Where( entry => entry.Region == 0 )
                 .Select( entry => entry.Control )
@@ -78,7 +72,17 @@ internal sealed partial class GuiSuite
             Check( Focused() is Visual after && !after.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Ctrl+Tab did not leave the Code editor without editing it" );
             KeyStroke( studio, Key.Tab, RawInputModifiers.Shift, PhysicalKey.Tab, null );
             Check( Focused() is Visual back && back.GetSelfAndVisualAncestors().OfType<SourceTextArea>().Any() && editor.Text == draft, "Shift+Tab did not return to the Code editor" );
-            studio.CloseTestSession();
+            return;
+
+            int Region( Visual visual ) => Array.FindIndex( regions, region => ReferenceEquals( visual, region.Root ) || visual.GetVisualAncestors().Contains( region.Root ) );
+
+            IInputElement? Focused() => studio.FocusManager.GetFocusedElement();
+
+            string StopName( ( int Region, Control Control ) entry ) => $"{( entry.Region >= 0 ? regions[ entry.Region ].Name : "outside" )}:{entry.Control.Name ?? entry.Control.GetType().Name}";
+
+            string TreePath( Control control ) => string.Join( "/",
+                control.GetSelfAndVisualAncestors().OfType<Control>().TakeWhile( visual => !ReferenceEquals( visual, studio.Ribbon ) ).Reverse()
+                    .Select( visual => visual.GetType().Name + ( visual.Name is { Length: > 0 } name ? "#" + name : "" ) + ( visual.Classes.Count > 0 ? "." + string.Join( ".", visual.Classes ) : "" ) ) );
         } );
 
         Test( "Document tabs switch with the command key and Page Up or Page Down, ribbon tabs with arrow keys, and ribbon menus open and close from the keyboard",
@@ -87,7 +91,6 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             studio.UpdateLayout();
-            IInputElement? Focused() => studio.FocusManager.GetFocusedElement();
             var command = CommandKey;
 
             var first = studio.State.ActivePath;
@@ -110,7 +113,7 @@ internal sealed partial class GuiSuite
 
             SelectRibbonPage( studio, StudioRibbonTab.View );
             // Ribbon menus are buttons with a menu flyout.
-            var menu = studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => button.Flyout is MenuFlyout && button.IsEffectivelyVisible && button.IsEffectivelyEnabled );
+            var menu = studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => button is { Flyout: MenuFlyout, IsEffectivelyVisible: true, IsEffectivelyEnabled: true } );
             var choices = ( MenuFlyout ) menu.Flyout!;
             menu.Focus( NavigationMethod.Tab );
             KeyStroke( studio, Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null );
@@ -119,7 +122,8 @@ internal sealed partial class GuiSuite
             KeyStroke( TopLevel.GetTopLevel( choices.Items.OfType<MenuItem>().First() ) ?? studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
             Dispatcher.UIThread.RunJobs();
             Check( !choices.IsOpen && ReferenceEquals( Focused(), menu ), "Escape did not close the ribbon menu back to its button" );
-            studio.CloseTestSession();
+            return;
+            IInputElement? Focused() => studio.FocusManager.GetFocusedElement();
         } );
 
         Test( "Shortcuts use the platform's command key and notation: Ctrl+ text elsewhere and ⌥⇧⌘ symbols with Cmd on macOS",
@@ -134,12 +138,6 @@ internal sealed partial class GuiSuite
             Check( windows.CommandSearchShortcuts == "Ctrl+K or Ctrl+Q or Ctrl+Shift+P" && mac.CommandSearchShortcuts == "⌘K or ⇧⌘P", windows.CommandSearchShortcuts + " / " + mac.CommandSearchShortcuts );
             Check( windows.IsCommand( KeyModifiers.Control ) && !windows.IsCommand( KeyModifiers.Meta ) && mac.IsCommand( KeyModifiers.Meta ) && !mac.IsCommand( KeyModifiers.Control ) );
 
-            KeyEventArgs Press( Key key, KeyModifiers modifiers ) => new()
-            {
-                RoutedEvent = InputElement.KeyDownEvent,
-                Key = key,
-                KeyModifiers = modifiers
-            };
             var native = ShortcutConvention.Current;
             Check( CommandRouter.Shortcut( Press( Key.S, native.CommandKey ) ) == "save", "The platform command key with S does not save" );
             Check( CommandRouter.Shortcut( Press( Key.S, native.MacOS ? KeyModifiers.Control : KeyModifiers.Meta ) ) is null, "The non-command modifier with S still runs a command" );
@@ -149,7 +147,14 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio();
             var search = studio.GetVisualDescendants().OfType<Control>().Single( control => control.Classes.Contains( "studio-command-search" ) );
             Check( ToolTip.GetTip( search ) is string tip && tip.Contains( native.CommandSearchShortcuts, StringComparison.Ordinal ), $"The command search tooltip does not show {native.CommandSearchShortcuts}" );
-            studio.CloseTestSession();
+            return;
+
+            KeyEventArgs Press( Key key, KeyModifiers modifiers ) => new()
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = key,
+                KeyModifiers = modifiers
+            };
         } );
     }
 

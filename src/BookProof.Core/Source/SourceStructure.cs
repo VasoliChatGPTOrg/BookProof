@@ -9,7 +9,7 @@ public static class SourceStructure
     {
         var source = book.GetDocumentSource( path );
         var elements = ReadRange( source, anchor, active, ct );
-        var target = SourceXml.At( elements.Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && element.Local == tag ), anchor, active )
+        var target = SourceXml.At( elements.Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml } && element.Local == tag ), anchor, active )
             ?? throw new InvalidDataException( selectTarget );
         foreach ( var member in elements.Where( element => element.Start >= target.Start && element.End <= target.End ) )
         {
@@ -139,12 +139,9 @@ public static class SourceStructure
             throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
         }
 
-        foreach ( var offset in new[] { anchor, active } )
+        if ( new[] { anchor, active }.Any( offset => SourceText.SplitsSurrogate( source, offset ) ) )
         {
-            if ( SourceText.SplitsSurrogate( source, offset ) )
-            {
-                throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
-            }
+            throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
         }
     }
 
@@ -162,14 +159,14 @@ public static class SourceStructure
     internal static SourceElement[] ReadRange( string source, int anchor, int active, CancellationToken ct )
     {
         CheckRange( source, anchor, active, ct );
-        return SourceXml.Read( source, ct ).ToArray();
+        return [ .. SourceXml.Read( source, ct ) ];
     }
 
     internal static SourceElement? FindBodyElement( string source, int anchor, int active, Func<SourceElement, bool> matches, CancellationToken ct ) =>
-        SourceXml.At( ReadRange( source, anchor, active, ct ).Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && matches( element ) ), anchor, active );
+        SourceXml.At( ReadRange( source, anchor, active, ct ).Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml } && matches( element ) ), anchor, active );
 
     private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
         ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
 
-    private static List<SourceElement> Elements( string source ) => SourceXml.Read( source ).ToList();
+    private static List<SourceElement> Elements( string source ) => [ .. SourceXml.Read( source ) ];
 }

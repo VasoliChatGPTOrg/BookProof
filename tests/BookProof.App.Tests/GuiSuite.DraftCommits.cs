@@ -12,24 +12,6 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( StylesheetNavigationBook() );
             Execute( studio, "view-code" );
             var round = 0;
-            void DraftEverywhere()
-            {
-                round ++;
-                foreach ( var ( path, from, to ) in new[]
-                {
-                    ( "book.xhtml", "</body>", $"<p>Active draft {round}</p></body>" ),
-                    ( "second.xhtml", "</body>", $"<p>Inactive draft {round}</p></body>" ),
-                    ( DraftStylesheet, "}", $"}} /* round {round} */" )
-                } )
-                {
-                    var buffer = studio.Session.Open( BookSide.Revision, path );
-                    studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( from, to, StringComparison.Ordinal ) );
-                }
-            }
-
-            bool Committed( Book book ) => book.GetResourceSource( "book.xhtml" ).Contains( $"Active draft {round}", StringComparison.Ordinal )
-                && book.GetResourceSource( "second.xhtml" ).Contains( $"Inactive draft {round}", StringComparison.Ordinal )
-                && book.GetResourceSource( DraftStylesheet ).Contains( $"/* round {round} */", StringComparison.Ordinal );
 
             DraftEverywhere();
             Check( studio.State.ActivePath == "book.xhtml" && studio.Session.Buffers.Count( buffer => buffer.Modified ) == 3 );
@@ -66,7 +48,25 @@ internal sealed partial class GuiSuite
             var exportPath = Path.Combine( TempDirectory, "drafts.epub" );
             Pump( studio.ExportRevisionToAsync( exportPath ) );
             Check( !studio.Session.HasDrafts && Committed( Completed( Book.LoadAsync( exportPath ) ) ), "Export did not commit every draft" );
-            studio.CloseTestSession();
+            return;
+
+            void DraftEverywhere()
+            {
+                round ++;
+                foreach ( var ( path, from, to ) in new[]
+                         {
+                             ( "book.xhtml", "</body>", $"<p>Active draft {round}</p></body>" ),
+                             ( "second.xhtml", "</body>", $"<p>Inactive draft {round}</p></body>" ),
+                             ( DraftStylesheet, "}", $"}} /* round {round} */" )
+                         } )
+                {
+                    RewriteDraft( studio, path, from, to );
+                }
+            }
+
+            bool Committed( Book book ) => book.GetResourceSource( "book.xhtml" ).Contains( $"Active draft {round}", StringComparison.Ordinal )
+                                           && book.GetResourceSource( "second.xhtml" ).Contains( $"Inactive draft {round}", StringComparison.Ordinal )
+                                           && book.GetResourceSource( DraftStylesheet ).Contains( $"/* round {round} */", StringComparison.Ordinal );
         } );
     }
 

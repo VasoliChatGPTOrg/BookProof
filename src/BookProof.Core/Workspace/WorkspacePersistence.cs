@@ -42,7 +42,7 @@ public sealed partial class WorkspaceState
             view.Editor = active!.FindDocument( selected ) is not null ? view.Editor ?? state.Editor : EditorView.Code;
             state.Editor = view.Editor.Value;
         }
-        state.PdfFocused = saved?.PdfFocused == true && hasPdf && state.ThreeWay && state.Mode == WorkMode.Compare;
+        state.PdfFocused = saved?.PdfFocused == true && hasPdf && state is { ThreeWay: true, Mode: WorkMode.Compare };
         return state;
     }
 
@@ -69,7 +69,7 @@ public sealed partial class WorkspaceState
         ShowBlockBoundaries = saved?.ShowBlockBoundaries ?? false,
         ShowDirectFormatting = saved?.ShowDirectFormatting ?? false,
         ShowOcrDifferences = saved?.ShowOcrDifferences ?? true,
-        UniformComparison = Vipl.BookProof.Core.UniformComparison.Normalize( saved?.UniformComparison ),
+        UniformComparison = UniformComparison.Normalize( saved?.UniformComparison ),
         SkippedChanges = Fingerprints( saved?.SkippedChanges ),
         RestoredChanges = Fingerprints( saved?.RestoredChanges ),
         ShowFormattingMarks = saved?.ShowFormattingMarks ?? false,
@@ -83,8 +83,13 @@ public sealed partial class WorkspaceState
         DisabledProofingRules = ProofingRuleSetting.Restore( saved?.DisabledProofingRules ),
         ProjectDictionary = ProofingTerm.Restore( saved?.ProjectDictionary ),
         PrintProfile = PrintProfileFile.Restore( saved?.PrintProfile ) is { } printProfile ? PrintProfileFile.Serialize( printProfile ) : null,
+        TextTransformRules = Readable( saved?.TextTransformRules, text => TransformRuleFile.Serialize( TransformRuleFile.Parse( text ) ) ),
+        CssTransformRules = Readable( saved?.CssTransformRules, text => CssTransformRuleFile.Serialize( CssTransformRuleFile.Parse( text ) ) ),
+        HtmlTransformRules = Readable( saved?.HtmlTransformRules, text => HtmlTransformRuleFile.Serialize( HtmlTransformRuleFile.Parse( text ) ) ),
+        AutomationPlan = Readable( saved?.AutomationPlan, text => AutomationPlanFile.Serialize( AutomationPlanFile.Parse( text ) ) ),
         Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
         Annotations = ReadingAnnotations.Restore( saved?.Annotations is { IsDefault: false } annotations ? annotations : null ),
+        Ink = ReadingInk.Restore( saved?.Ink is { IsDefault: false } ink ? ink : null ),
         AnnotationDisplay = AnnotationDisplay.Restore( saved?.AnnotationDisplay ),
         DisabledProofingLanguages = ProofingLanguages.Restore( saved?.DisabledProofingLanguages ),
         AutocorrectRules = AutocorrectRule.Restore( saved?.AutocorrectRules ),
@@ -95,6 +100,7 @@ public sealed partial class WorkspaceState
         EditingArrangement = saved is not null && Enum.IsDefined( saved.EditingArrangement ) ? saved.EditingArrangement : EditingArrangement.Editing,
         TwoWayPaneWeights = NormalizePaneWeights( saved?.TwoWayPaneWeights, 2 ),
         ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
+        PrintPreviewPaneWeights = NormalizePaneWeights( saved?.PrintPreviewPaneWeights, 2 ),
         Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
         ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
         LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),
@@ -187,10 +193,29 @@ public sealed partial class WorkspaceState
             DesignReadingResources[ side ] = designPath;
         }
 
-        OpenDocuments[ side ] = saved?.OpenDocuments.GetValueOrDefault( side )?.ToList() ?? book.Documents.Select( document => document.Path ).ToList();
+        OpenDocuments[ side ] = saved?.OpenDocuments.GetValueOrDefault( side )?.ToList() ?? [ .. book.Documents.Select( document => document.Path ) ];
         PinnedDocuments[ side ] = saved?.PinnedDocuments.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
         ResourceFor( side, book );
-        OpenDocumentPathsFor( side, book );
+        var open = OpenDocumentPathsFor( side, book );
+        // A split survives only for a document that is still open, once, with an orientation this version knows; the one split of
+        // a project saved before several documents could be split is read the same way (#623).
+        IEnumerable<DocumentSplitView?> splits = [ .. saved?.DocumentSplits ?? [], saved?.DocumentSplit ];
+        foreach ( var split in splits.OfType<DocumentSplitView>() )
+        {
+            if ( split.Side == side && split.Path is { } splitPath && open.Contains( splitPath, StringComparer.Ordinal ) && Enum.IsDefined( split.Orientation )
+                && SplitOf( side, splitPath ) is null )
+            {
+                DocumentSplits.Add( split );
+            }
+        }
+
+        if ( saved?.FloatingDocument is { } floating && floating.Side == side && floating.Path is { } floatingPath && open.Contains( floatingPath, StringComparer.Ordinal ) )
+        {
+            FloatingDocument = floating with
+            {
+                Bounds = floating.Bounds is null ? null : WorkspaceDockingState.NormalizeBounds( floating.Bounds )
+            };
+        }
     }
 
     private static DocumentViewState RestoreDocumentView( DocumentViewState view, BookSide side, Book book, string path )
@@ -237,9 +262,24 @@ public sealed partial class WorkspaceState
         if ( count < 1 )
             return [];
         if ( values?.Count != count || values.Any( v => !double.IsFinite( v ) || v <= 0 || v > 1e6 ) )
-            return Enumerable.Repeat( 1d / count, count ).ToList();
+            return [ .. Enumerable.Repeat( 1d / count, count ) ];
         var total = values.Sum();
-        return values.Select( v => v / total ).ToList();
+        return [ .. values.Select( v => v / total ) ];
+    }
+
+    /// <summary>A saved file kept with the project as the stable text it reads back to, or null when it is missing or unusable.</summary>
+    private static string? Readable( string? saved, Func<string, string> reread )
+    {
+        if ( saved is null )
+            return null;
+        try
+        {
+            return reread( saved );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
     }
 
     private static List<string> Fingerprints( IEnumerable<string>? saved ) => [ .. ( saved ?? [] ).Where( fingerprint => !string.IsNullOrEmpty( fingerprint ) ).Distinct( StringComparer.Ordinal ) ];

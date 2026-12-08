@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
@@ -15,25 +16,17 @@ public sealed record BookDesignDocument( string Format, int Version, string Name
 /// Writes and reads portable book design files. The file keeps the definition's CSS declarations as they are and names its format and
 /// version, so a reader refuses a file it does not understand instead of guessing.
 /// </summary>
-public static class BookDesignFile
+public static partial class BookDesignFile
 {
-    public const string FormatName = "bookproof-book-design";
-    public const int CurrentVersion = 1;
+    private const string FormatName = "bookproof-book-design";
+    private const int CurrentVersion = 1;
     public const string FileExtension = ".bpdesign";
-    public const int PaletteColors = 5;
+    private const int PaletteColors = 5;
 
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        RespectNullableAnnotations = true,
-        RespectRequiredConstructorParameters = true
-    };
-
-    public static string Serialize( BookTheme design, BookDesignPalette? palette )
+    private static string Serialize( BookTheme design, BookDesignPalette? palette )
     {
         var valid = BookThemes.Validate( design );
-        return JsonSerializer.Serialize( new BookDesignDocument( FormatName, CurrentVersion, BookThemes.DisplayName( valid ), valid.Styles, Validated( palette ) ), JsonOptions );
+        return JsonSerializer.Serialize( new BookDesignDocument( FormatName, CurrentVersion, BookThemes.DisplayName( valid ), valid.Styles, Validated( palette ) ), DesignJson.Default.BookDesignDocument );
     }
 
     /// <summary>Reads a design file into a new saved definition with a fresh identity, refusing another format, version or invalid styles.</summary>
@@ -42,7 +35,7 @@ public static class BookDesignFile
         BookDesignDocument? document;
         try
         {
-            document = JsonSerializer.Deserialize<BookDesignDocument>( json, JsonOptions );
+            document = JsonSerializer.Deserialize( json, DesignJson.Default.BookDesignDocument );
         }
         catch ( JsonException error )
         {
@@ -105,4 +98,9 @@ public static class BookDesignFile
             Name = palette.Name.Trim()
         };
     }
+
+    [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+        RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true ) ]
+    [ JsonSerializable( typeof( BookDesignDocument ) ) ]
+    private sealed partial class DesignJson : JsonSerializerContext;
 }

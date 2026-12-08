@@ -14,21 +14,21 @@ internal sealed class FileNameDialog : StudioDialog
 
     internal FileNameDialog( FileNameRequest request )
     {
-        Classes.Add( "studio-file-name-dialog" );
+        Classes.Add( StudioClasses.FileNameDialog );
         Title = request.Heading;
         _name = TextField( "FileName", request.Name, UiText.FileName );
         _title = request.DocumentTitle is { } title ? TextField( "FileDocumentTitle", title, UiText.DocumentTitle ) : null;
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-panel" },
-            Children = { StudioControls.Labeled( UiText.FileName, _name ) }
+            Classes = { StudioClasses.DialogPanel },
+            Children = { Labeled( UiText.FileName, _name ) }
         };
         if ( _title is not null )
         {
-            fields.Children.Add( StudioControls.Labeled( UiText.DocumentTitle, _title ) );
+            fields.Children.Add( Labeled( UiText.DocumentTitle, _title ) );
         }
 
-        Content = ScrollingForm( [ DialogTitle( request.Heading ), WrappedText( UiText.FileNameExplanation ) ], PrimaryButton( UiText.ApplyFileName, () => Candidate() ), fields );
+        Content = ScrollingForm( [ DialogTitle( request.Heading ), WrappedText( UiText.FileNameExplanation ) ], PrimaryButton( UiText.ApplyFileName, Candidate ), fields );
     }
 
     internal FileNameChoice Candidate() => new( _name.Text ?? "", _title?.Text );

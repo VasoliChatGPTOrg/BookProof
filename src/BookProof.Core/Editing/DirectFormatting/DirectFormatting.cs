@@ -53,12 +53,12 @@ public static class DirectFormatting
         var change = SourceClassEditing.Replace( source, target, classes, ErrorText.InlineFormattingChange );
         var preview = SourceCleanupPreview.Apply( source, change is null ? [] : [ change ], ct );
         var link = SourceStylesheetLink.Preview( path, preview.After, layer.Path, ct );
-        int Map( int offset ) => link.MapOffset( preview.MapOffset( offset ) );
         await book.ReplaceDocumentSourceAsync( path, link.After, ct ).ConfigureAwait( false );
         layer.Save( book );
         DirectFormattingCascade.Image( book, path, link.After, Map( target.Start ), layer, style, ct );
         EditConformance.ThrowIfIntroduced( existing, book, profile, ct );
         return new( link.After, Map( anchor ), Map( active ) );
+        int Map( int offset ) => link.MapOffset( preview.MapOffset( offset ) );
     }
 
     internal static async Task<SourceStructureResult> TextAsync( Book book, CharacterTarget target,

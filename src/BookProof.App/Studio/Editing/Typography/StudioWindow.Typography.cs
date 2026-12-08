@@ -26,14 +26,15 @@ public sealed partial class StudioWindow
         }
         var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
             UiText.Format( UiText.TypographyApplied, preview.Changes.Length ), Current );
-        if ( applied && OwnsSource( input.Source ) )
+        if ( !applied || !OwnsSource( input.Source ) )
+            return;
+        State.TypographyCorrections = preview.Options;
+        if ( resumeEditing )
         {
-            State.TypographyCorrections = preview.Options;
-            if ( resumeEditing )
-            {
-                ResumeContentParagraph( input.Source.Buffer );
-            }
+            ResumeContentParagraph( input.Source.Buffer );
         }
+
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -47,10 +48,10 @@ public sealed partial class StudioWindow
         var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var applied = await TransformContentAsync( input,
             ( source, _, _, ct ) =>
-        {
-            var range = ContentTextRange( input );
-            return SourceCharacters.Insert( source, range.Anchor, range.Active, character, ct );
-        },
+            {
+                var range = ContentTextRange( input );
+                return SourceCharacters.Insert( source, range.Anchor, range.Active, character, ct );
+            },
             command == "insert-nbsp" ? UiText.NonbreakingSpaceInserted : UiText.SoftHyphenInserted );
         if ( applied && resumeEditing && OwnsSource( input.Source ) )
         {
@@ -93,7 +94,6 @@ public sealed partial class StudioWindow
     {
         if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), UiText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
             return;
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
         if ( !Current() )
         {
             GlobalStatus.Text = UiText.TypographyContextChanged;
@@ -106,6 +106,8 @@ public sealed partial class StudioWindow
             ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
             UiText.QuotationMarksInserted,
             Current );
+        return;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
@@ -113,7 +115,6 @@ public sealed partial class StudioWindow
     {
         if ( await createDialog().ShowDialog<string?>( this ) is not { } character )
             return;
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
         if ( !Current() )
         {
             GlobalStatus.Text = UiText.TypographyContextChanged;
@@ -125,9 +126,9 @@ public sealed partial class StudioWindow
             ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
             UiText.CharacterInserted,
             Current );
+        return;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
-
-    private Control TypographyControls() => ContentCommandControls( TypographyCommandIds );
 
     private static ( string Id, TextTransform Mode, string Label )[] CaseCommands =>
         [ ( "case-sentence", TextTransform.SentenceCase, UiText.RibbonSentenceCase ),
@@ -136,24 +137,25 @@ public sealed partial class StudioWindow
 
     private Task PreviewCaseAsync( string command ) => PreviewTextTransformAsync( command,
         UiText.RibbonChangeCase,
-        ( input, ct ) => CaseCommands
-            .Where( option => command == "change-case" || option.Id == command )
-            .Select( option => new ViewChoice<SourceCleanupPreview>(
-                SourceTextTransform.Preview( input.Source.Text,
-                    input.Range.Anchor,
-                    input.Range.Active,
-                    option.Mode,
-                    input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
-                    ct ),
-                option.Label ) )
-            .ToArray() );
+        ( input, ct ) =>
+        [
+            .. CaseCommands
+                .Where( option => command == "change-case" || option.Id == command )
+                .Select( option => new ViewChoice<SourceCleanupPreview>(
+                    SourceTextTransform.Preview( input.Source.Text,
+                        input.Range.Anchor,
+                        input.Range.Active,
+                        option.Mode,
+                        input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value,
+                        ct ),
+                    option.Label ) )
+        ] );
 
     private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan, bool selectOccurrences = false ) =>
         RunContentDialogAsync( command,
             async ( context, work ) =>
         {
             var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token );
-            bool Current() => work.IsCurrent && CurrentContentDialog( context );
             if ( !Current() )
                 return;
             var result = await new TextTransformDialog( title, choices, selectOccurrences ).ShowDialog<SourceCleanupPreview?>( this );
@@ -168,6 +170,8 @@ public sealed partial class StudioWindow
                 ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
                 UiText.Format( UiText.TypographyApplied, result.Changes.Count ),
                 Current );
+            return;
+            bool Current() => work.IsCurrent && CurrentContentDialog( context );
         } );
 
     private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
@@ -180,13 +184,16 @@ public sealed partial class StudioWindow
         ( input, ct ) =>
         {
             var ( start, end, scope ) = ReviewTextScope( input );
-            return new[]
-            {
-                ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
-            }
-                .Select( option => new ViewChoice<SourceCleanupPreview>(
-                    SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
-                    UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) ).ToArray();
+            return
+            [
+                .. new[]
+                {
+                    ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
+                }
+                    .Select( option => new ViewChoice<SourceCleanupPreview>(
+                        SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
+                        UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) )
+            ];
         } );
 
     private Task PreviewLigaturesAsync() => PreviewTextTransformAsync( "expand-ligatures",
@@ -218,7 +225,6 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var ( start, end, scope ) = ReviewTextScope( input );
         var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token );
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
         if ( !Current() )
             return;
         if ( await createDialog( findings, scope ).ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
@@ -228,6 +234,10 @@ public sealed partial class StudioWindow
                 SourceOffset = target.Offset
             } );
         }
+
+        return;
+
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private Task PreviewConfusablesAsync() => PreviewTextTransformAsync( "cleanup-confusables",
@@ -246,15 +256,17 @@ public sealed partial class StudioWindow
             var ( start, end, scope ) = ReviewTextScope( input );
             var includeUnspecified = input.Range.Anchor != input.Range.Active ||
                 input.Source.Book.Metadata.Any( item => item.Name == "language" && ( item.Value == "sr" || item.Value.StartsWith( "sr-", StringComparison.OrdinalIgnoreCase ) ) );
-            return new[]
-            {
-                ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: UiText.RibbonLatinCyrillic ),
-                ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: UiText.RibbonCyrillicLatin )
-            }
-                .Where( option => command == "transliterate" || option.Id == command )
-                .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
-                    UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
-                .ToArray();
+            return
+            [
+                .. new[]
+                {
+                    ( Id: "transliterate-to-cyrillic", ToCyrillic: true, Caption: UiText.RibbonLatinCyrillic ),
+                    ( Id: "transliterate-to-latin", ToCyrillic: false, Caption: UiText.RibbonCyrillicLatin )
+                }
+                    .Where( option => command == "transliterate" || option.Id == command )
+                    .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
+                        UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
+            ];
         },
         selectOccurrences: true );
 

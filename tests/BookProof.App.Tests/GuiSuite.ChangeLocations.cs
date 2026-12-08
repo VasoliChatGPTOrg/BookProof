@@ -17,7 +17,6 @@ internal sealed partial class GuiSuite
                 && details.Any( detail => detail.StartsWith( "book.xhtml", StringComparison.Ordinal ) && detail.Contains( UiText.Format( UiText.ChangeLineSuffix, 4 ), StringComparison.Ordinal )
                     && detail.Contains( UiText.Format( UiText.ChangePageSuffix, "2" ), StringComparison.Ordinal ) ),
                 "The change entries did not show their paragraph, line and page: " + string.Join( " | ", details ) );
-            studio.CloseTestSession();
         } );
     }
 }

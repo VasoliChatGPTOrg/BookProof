@@ -12,7 +12,6 @@ internal static partial class CssCompletion
     [ GeneratedRegex( @"(?<![\w-])--[\p{L}_][\p{L}\p{N}_-]*(?=\s*:)", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: SourceCompletion.MatchTimeoutMilliseconds ) ]
     private static partial Regex CustomProperty();
 
-    private const string CustomPropertyPrefix = "--";
     private const string VariableFunction = "var(";
     private const string CommentStart = "/*";
     private const string CommentEnd = "*/";

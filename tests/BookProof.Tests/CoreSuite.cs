@@ -14,6 +14,7 @@ internal sealed partial class CoreSuite
     {
         await WorkspaceAndSource();
         await ValidationStateChecks();
+        await FindingsRegistryChecks();
         await MarkupAndErrors();
         await Generators();
         await Projections();
@@ -31,18 +32,32 @@ internal sealed partial class CoreSuite
         await PasteEditing();
         await CharacterFormatting();
         await TextTransforms();
+        await TextNormalizationChecks();
         await TypographyEditing();
         await TransactionalHistory();
         await PendingChangeStates();
         await Persistence();
         await CitationChecks();
+        await ReferenceCoordinateChecks();
         await CitationLinkChecks();
+        await ReferenceUsageChecks();
+        await CitationInsertionChecks();
         await AccessibilityAuditChecks();
         await SourceLintChecks();
         await ReadingAnnotationChecks();
+        await ReadingInkChecks();
         await VocabularyCompletionChecks();
         await ReferenceProviderChecks();
+        await ZoteroWebProviderChecks();
+        await CredentialStoreChecks();
         await ReferenceImportChecks();
+        await CslProcessorChecks();
+        await CslDisambiguationChecks();
+        await CitationStyleChecks();
+        await BibliographyChecks();
+        await BibliographySettingsChecks();
+        await CitationRefreshChecks();
+        await CitationNoteChecks();
         await Recovery();
         await ProfileChanges();
         await ResourceReplacements();
@@ -83,7 +98,39 @@ internal sealed partial class CoreSuite
         await CustomWorkspaceChecks();
         await PrintProfileChecks();
         await PrintPrecedenceChecks();
+        await PrintInspectorChecks();
+        await PrintLayoutChecks();
+        await PrintStyleChecks();
+        await PrintParagraphChecks();
+        await PrintLineHeightChecks();
+        await PrintBreakChecks();
+        await PrintColumnChecks();
+        await PrintFontChecks();
+        await PrintFontRightsChecks();
+        await PrintMatterChecks();
+        await PrintCoverChecks();
+        await PrintNoteChecks();
+        await PrintContentsChecks();
+        await PrintIndexChecks();
+        await PrintPdfChecks();
+        await PrintPdfDiagnosticsChecks();
+        await PrintRunningChecks();
+        await PrintPageMapChecks();
+        await PrintSheetChecks();
+        await PrintImpositionChecks();
+        await AutomationChecks();
+        await PrintPreviewChecks();
+        await PrintComparisonChecks();
+        await PrintRibbonChecks();
         await PaperCatalogChecks();
+        await TransformRuleChecks();
+        await CssTransformChecks();
+        await StyleInventoryChecks();
+        await PublicationReadinessChecks();
+        await BookStructureChecks();
+        await LexicalDictionaryChecks();
+        await HtmlTransformChecks();
+        await HtmlMoveChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();
         await CrossReferenceChecks();
@@ -91,6 +138,9 @@ internal sealed partial class CoreSuite
         await BookPaletteChecks();
         await DesignOriginChecks();
         await TypographyFindingChecks();
+        await OcrHeuristicChecks();
+        await OcrHeuristicReviewChecks();
+        await StructureReviewChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await FootnoteComparison();
@@ -99,6 +149,7 @@ internal sealed partial class CoreSuite
         await ReviewBatches();
         await ReviewDecisions();
         await SplitComparison();
+        await DocumentSplitChecks();
         await NavigationAndValidation();
         await SourceTransforms();
         await SearchAndHistory();
@@ -107,26 +158,26 @@ internal sealed partial class CoreSuite
         {
             await Test( "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",
                 async () =>
-            {
-                var watch = System.Diagnostics.Stopwatch.StartNew();
-                var book = await Book.LoadAsync( args[ 0 ] );
-                var inspection = Inspector.Inspect( book, new ValidationProfile() );
-                Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
-                Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
-                Check( !inspection.Any( x => x.Name == "Broken footnote reference" ) );
-                Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ) ).Changes.Count == 0 );
-                var bytes = await book.ExportBytesAsync();
-                var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
-                Check( book.Resources.All( x => reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
-                Console.WriteLine( $"  Real book: {book.Documents.Count} spine documents; {watch.ElapsedMilliseconds:N0} ms." );
-            } );
+                {
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    var book = await Book.LoadAsync( args[ 0 ] );
+                    var inspection = Inspector.Inspect( book, new ValidationProfile() );
+                    Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
+                    Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
+                    Check( inspection.All( x => x.Name != "Broken footnote reference" ) );
+                    Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ) ).Changes.Count == 0 );
+                    var bytes = await book.ExportBytesAsync();
+                    var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
+                    Check( book.Resources.All( x => reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
+                    Console.WriteLine( $"  Real book: {book.Documents.Count} spine documents; {watch.ElapsedMilliseconds:N0} ms." );
+                } );
         }
 
         Console.WriteLine( $"\n{_passed} passed; {_failed} failed." );
         return _failed == 0 ? 0 : 1;
     }
 
-    async Task Test( string name, Func<Task> body )
+    private async Task Test( string name, Func<Task> body )
     {
         try
         {
@@ -141,7 +192,7 @@ internal sealed partial class CoreSuite
         }
     }
 
-    void Check( bool condition, string message = "Assertion failed" )
+    private static void Check( bool condition, string message = "Assertion failed" )
     {
         if ( !condition )
         {
@@ -153,23 +204,43 @@ internal sealed partial class CoreSuite
     /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
     /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.
     /// </summary>
-    void CheckXhtmlDocument( string source, string message ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, message );
+    private static void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
 
-    Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
+    private static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
 
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
 
-    private async Task<EditingSession> SourceSession()
+    // Shared by the font class and structural source command tests: one owner for the ordinal offset of a text in a
+    // source, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static int OffsetOf( string source, string text ) => source.IndexOf( text, StringComparison.Ordinal );
+
+    // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
+    // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
+    // request as above.
+    private static void CheckComparedFiles( IReadOnlyList<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
+        Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( expected ),
+            message + string.Join( ", ", files.Select( file => file.Path ) ) );
+
+    private static async Task<EditingSession> SourceSession()
     {
         var book = await Sample( "revision.epub" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
         book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
+        return RevisionSession( book );
+    }
+
+    // Shared by SourceSession and the draft and replacement preview tests: one owner for an editing session whose only
+    // book is the given revision, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static EditingSession RevisionSession( Book book )
+    {
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
         return session;
     }
 
-    private void SourceRejected( Action edit )
+    private static void SourceRejected( Action edit )
     {
         try
         {
@@ -182,5 +253,18 @@ internal sealed partial class CoreSuite
         Check( false, "The invalid source operation should have been rejected" );
     }
 
-    Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
+    private static void Canceled( Action operation )
+    {
+        try
+        {
+            operation();
+        }
+        catch ( OperationCanceledException )
+        {
+            return;
+        }
+        Check( false, "The operation should have stopped for its canceled token" );
+    }
+
+    private static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 }

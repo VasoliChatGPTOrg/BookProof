@@ -31,6 +31,9 @@ resource if its text still matches. An edited quote, removed ID or ambiguous
 range is returned as unresolved and kept for repair. Identical copies of both
 the ID and its content cannot always be distinguished after manual editing.
 
+Reference schemes and textual coordinates (Kant A/B, Stephanus, Bekker, Bible verses, source page labels; #606) reuse these
+anchors in their own project library; see [reference coordinates](reference-coordinates.md).
+
 The EPUB export retains the readable citation text already present in XHTML,
 including inline markup, and works offline. Rendering, editing and refreshing
 citation text from a CSL style are separate commands tracked by the References
@@ -60,15 +63,129 @@ reaches the network. To check against a real client: start Zotero 7, turn on Set
 applications on this computer to communicate with Zotero", run References → Connect and confirm the state changes
 when the setting is turned off or Zotero is closed.
 
-References → Zotero library (`citation-library`) is available once Zotero is connected and a revision is open. Its
+`ZoteroWebProvider` reads the Zotero web API (version 3) with an API key the reader enters. It sends only `GET`
+requests to `https://api.zotero.org/`, the key only in the `Zotero-API-Key` header and never in an address, a message
+or an exception, and follows no redirect. `keys/current` says what the key may read: the owner's library is offered
+when the key may read it, and group libraries only when the key may read all groups or that group. Group and
+collection listings follow `Link: rel="next"` only on the API's own address and stop at `Total-Results`, 500 groups or
+5000 collections; record pages hold at most 100 records and a page may not start beyond the 100 000th record. Records
+carry the identity the desktop provider reports (`zotero` / `user:<ID>` or `group:<ID>` / item key), so the same item
+read from Zotero Desktop or the web API is one record in a project, while a record of another library or an imported
+file is never merged with it; a different version of the same item is left for Refresh. A `401` or `403` marks the key
+refused: it is never sent again by that provider. `Backoff` and `Retry-After` are waited out within
+`ZoteroWebBackoff` (at most 30 seconds at a time and two more attempts after a `429` or `503`, starting at two seconds
+when the API names no wait); a longer wait is reported as throttled and nothing is sent until it has passed. A failed
+connection is reported as not answering; cancellation stays cancellation. The key description is read with a
+source-generated `System.Text.Json` context that does not read the key the answer repeats.
+
+References → Web API (`zotero-web-connect`) asks for the key in a dialog and connects only when the reader confirms and
+the API accepts it; nothing connects at startup or on a workspace switch. An accepted key lasts for the session unless
+the reader ticks "Remember the key on this device", which the dialog offers only where the platform's credential store
+(`ICredentialStore`, #603) is available; elsewhere it says why the key will not be remembered. A remembered key is kept
+in the store under `BookProof/zotero-web-api/api-key`, and `zotero-web.json` records only the choice; after a restart
+the ribbon says a key is remembered, and the store and the API are asked first when the reader refreshes. A replacement
+key the API accepts replaces the stored one (or removes it when not remembered), a key the API refuses is removed at
+once, and a store that refuses to keep, give or remove the key is reported; the key is never kept anywhere else.
+[Platform behavior](../PLATFORMS.md#credential-storage) lists the stores per platform. Refresh (`zotero-web-refresh`) asks the API again and reports its true state: connected as the account's user name,
+refused, throttled, not answering or answering otherwise. Disconnect (`zotero-web-disconnect`) removes the key, the
+provider and what it read, then the stored key; records and citations in a project stay. The connect command's tooltip and help text name
+the current state. The commands are unavailable in the browser build. `ReferenceProviders` holds both Zotero sources;
+the library dialog names each library's source when both are connected and keeps a reader per source, so offline
+results come only from records that source returned earlier. Verification uses a simulated API in
+`CoreSuite.ZoteroWebProvider`, `GuiSuite.ZoteroWebConnection` and `GuiSuite.ZoteroWebCredentials` with fake keys in an
+in-memory fake store; no test reaches the network or a real credential store.
+
+References → Zotero library (`citation-library`) is available once Zotero Desktop or the web API is connected and a revision is open. Its
 dialog reads through `ReferenceLibraryReader`: a library and collection scope, a search of title, creators and year
 that starts 250 ms after typing stops, pages of 100 records with *Load more*, and a newer request cancelling an older
 one so a stale answer is never shown. Each row names creators, date, title, edition and type so editions of one work
 stay apart; records already in the project are marked. Chosen records are kept across searches and added to
 `ReviewProject.Citations` as one Undo step only when the dialog is confirmed. A record whose metadata differs from
-the project's snapshot is not overwritten; it is counted and left for Refresh (#394). When Zotero stops answering,
+the project's snapshot is not overwritten; it is counted and left for a provider metadata refresh,
+which Refresh (#394) does not perform yet. When Zotero stops answering,
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
+
+## Reading order
+
+`CitationReadingOrder` (TD-68, #525) is the one owner of the order in which the book's citations are read; Add citation
+numbering, the citation style preview, the generated bibliography and Refresh all use it. Reading order is the spine: a
+citation counts when its anchor resolves in a spine document (`CitationAnchors.Resolve` looks only there), ordered by the
+document's spine position, then by where its anchored text starts in that document's text, so a citation inside the element
+of another reads before that citation's text when it comes first. A citation whose
+anchor does not resolve in the spine (its text removed or edited, its ID ambiguous, or its document outside the spine) is left
+out of every command alike and counted, and each dialog says how many were left out. Add citation refuses a caret in a document
+outside the spine, since its citation would be neither numbered nor listed. A citation in a note is read where the text refers to
+that note (#394): an element inside a note with an ID that exactly one note reference of the same document links to is placed at
+that reference, both in `CitationReadingOrder` and in Add citation's placement (`CitationNotes.ReadAt`). In a note style each citation counts as its own
+note, numbered from 1 in reading order, in the Add citation preview as in every other rendering.
+
+## Adding a citation
+
+References → Add citation (`add-citation`) is available at the caret or selection of an editable Revision XHTML resource in Code,
+Design or Split once the project library holds a record; the Original, the PDF and an invalid draft refuse it with their reason.
+`CitationInsertion.Describe` reads the insertion point off the UI thread: the caret must lie between tags in a phrasing parent of
+the body of a spine document, outside a link and outside the text of another citation. It places the book's citations around it in
+their reading order, so the dialog's live preview renders the new cluster with the positions, year suffixes and
+citation numbers it has at that place. It renders in the project style and locale (#392); without a saved locale, in the language
+inherited at the caret, else the book's language, the style's default locale or en-US (`CitationStyleChoice.LanguageAt`). The new
+cluster is rendered in the same `CitationScope` that Refresh reads once it is inserted, so the inserted text is what a refresh
+right after the add renders and the refresh finds nothing to change for it.
+
+The dialog composes the cluster from project records in order, each with a locator, prefix, suffix and suppress-author flag, and
+asks whether a selection is kept (the citation goes to the caret end and the selection stays on its text) or replaced. Replacement
+is offered only for a selection inside one phrasing parent that holds whole inline elements without IDs and no citation text.
+`EditingSession.InsertCitationAsync` commits `<span id="bookproof-citation-N">` around the rendered XHTML and a `Generated`
+occurrence anchored on that span as one Undo step, after checking the profile allows `span` and `id`, that the draft, library and
+revision are still the ones previewed and that no profile finding is introduced. A valid pending draft becomes its own preceding
+checkpoint; a linked citation later in the same element has its anchor shifted in the same step. Citations already in the book are
+not re-rendered when a new one changes their numbering or position; that is Refresh (#394).
+
+`CitationStyles.Choice` resolves the project style setting (#392): the bundled BookProof author-date style
+(`References/Csl/Styles/bookproof-author-date.csl`) for a library without a style, the chosen bundled or imported style
+otherwise, and a refusal for a saved style this BookProof cannot resolve instead of rendering with the wrong one. In a note style
+the citation goes into a footnote (see *Citations in a note style*).
+
+## Citations in a note style
+
+When the project style is a note style (Chicago notes and bibliography, or an imported `class="note"` style), a generated citation
+lives in a footnote that the text links to (#394). `CitationNotes` is the one owner of that markup, which follows the notes Insert
+footnote writes (`SourceFootnotes`), so the book holds only ordinary EPUB 3 note markup:
+
+- at the citation's place, a note reference `<a id="bookproof-ref-N" href="#bookproof-note-N" epub:type="noteref"
+  role="doc-noteref">` whose label is the citation's note number;
+- in the same document, an `<aside id="bookproof-note-N" epub:type="footnote" role="doc-footnote">` holding one paragraph with
+  the citation's `<span id="bookproof-citation-N">` and a backlink (`epub:type="backlink"`, `role="doc-backlink"`, `↩`).
+
+Decisions:
+
+- **Marking.** The note carries no `data-bookproof-generated` marker. It is generated because the library records the span it
+  holds as a `Generated` occurrence, exactly as for a citation in the text; the structure (the span's parent paragraph, its parent
+  footnote with an ID and exactly one reference outside it in the same document) identifies the note. This keeps the published book
+  free of BookProof vocabulary and needs no validation exception, unlike the generated bibliography's section marker.
+- **Numbering.** The label is the citation's position in reading order, which is the CSL note number the processor renders positions
+  such as ibid with; every citation of a note style counts as its own note, as the reading order already specified, so a linked
+  citation in the text also takes a number. Footnotes written by hand are not counted.
+- **Placement.** A new note goes before the footnote of the first generated note citation that follows it in its document, so the
+  notes stay in reading order, otherwise at the end of the body. Refresh renumbers labels but does not reorder footnotes that an author
+  moved.
+- **In a note.** A caret already inside a footnote or endnote receives the citation in the text of that note, without a new note;
+  Refresh leaves such a citation in place.
+- **Language.** The citation renders in the language of its note reference's place, which is the caret's, in Add citation and in
+  Refresh alike.
+
+Add citation (#388) writes the reference and the footnote in the same Undo step as the occurrence, after checking that the profile
+allows `a`, `aside`, `p` and `span` with `id`, `href`, `epub:type`, `role` and `xmlns:epub` (otherwise it is refused with
+`ActiveProfileDisallowsCitationNote`) and that no validation finding is introduced. The anchor of a linked citation whose element
+encloses the caret moves by the label's length. A refresh right after an add plans nothing for the added note.
+
+Refresh (#394) in a note style rewrites a generated footnote's span when its rendering changed, renumbers each generated note's
+reference whose label is not its position (also for a note whose citation was edited by hand, which keeps its text and is reported,
+but not for a reference inside linked citation text), and moves a generated citation in the text into a new footnote. In an in-text
+style it moves a generated note's citation back to the place of its reference and removes the footnote, restoring the markup Add
+citation writes in that style; a footnote holding anything besides the citation and its backlinks is kept and reported. The preview
+lists these changes as *Note number*, *moves into a footnote* and *moves from its footnote into the text*. A plan that moves citations into
+footnotes is refused, with the same reason as Add citation, under a profile that does not allow their markup.
 
 ## Export contract
 
@@ -78,3 +195,161 @@ provider, library or item identity, no record version, no cluster ID and no reco
 The round trip back into a project is the `.bookproof` file, which keeps the library beside the book. A safe
 in-EPUB representation of citation metadata is deliberately not written, so a published book never discloses a
 reader's library. `CoreSuite.Citations` checks both the readable text and the absence of that data in the archive.
+
+## CSL processor
+
+`CslProcessor` (Core/References/Csl, #391) renders citation clusters and bibliography entries from a CSL 1.0 style,
+CSL JSON items and a locale. No maintained .NET CSL 1.0.2 processor was available when it was written: the CSL
+project lists only CiteProc-.NET (CSL 1.0.1, Unlicense, last changed in 2016, not on NuGet, about half of the CSL test
+suite passing), and the .NET citation packages on NuGet format fixed APA/MLA output in code rather than from CSL.
+BookProof therefore implements the subset of CSL 1.0.2 that `CslVocabulary` lists.
+
+Rendering is a pure function of `CslRenderRequest`: no file, network or project access, and the same output under
+every culture. Sorting uses `CslCollation`, which is stated in code and does not consult the operating system: the
+Serbian alphabet of the rendering's script (abeceda for sr-Latn, azbuka for sr-Cyrl, with dž, lj and nj as letters and
+the other script as its transliteration), and Latin base letters followed by other letters by code point for other
+languages. Output is a safe XHTML phrasing fragment and plain text; data text is escaped, and only the CSL JSON
+formatting tags (`<i>`, `<b>`, `<sup>`, `<sub>`, small caps and nocase spans) become formatting.
+
+Supported: in-text and note styles; macros, choose (type, variable, is-numeric, is-uncertain-date, locator, position
+and disambiguate conditions), groups with suppression, text, number (numeric, ordinal, long-ordinal, roman), label,
+names (et al., et-al-use-last, and/delimiter rules, name order, particles and their demotion, initials, name-part
+formatting, substitute, count), localized and style dates with ranges and seasons, affixes, formatting, quotes, text
+case, strip-periods and display; citation and bibliography sorting, citation numbers in bibliography order, positions
+in reading order (first, subsequent, ibid, ibid with locator, near note, first reference note number), cite grouping,
+citation-number and year collapsing, the page range formats (expanded, minimal, minimal-two, chicago-15/chicago and
+chicago-16) and the bibliography layout options.
+
+Disambiguation (`Processing/CslDisambiguation`) follows the order of CSL 1.0.2: hidden names are added one at a time
+(`disambiguate-add-names`), given names are expanded by the `givenname-disambiguation-rule` (by-cite only in ambiguous
+cites; all-names, primary-name and their initials variants everywhere, before the other methods), elements under
+`disambiguate="true"` render for the cites that remain ambiguous, and year suffixes go to the rest in bibliography
+order. As in the reference implementation, a cite's ambiguity is decided on its subsequent form without locator or
+affixes, a cite that no added name tells apart keeps the names of the last step that split its group, and the
+disambiguate condition and year suffix also apply to the bibliography entry. `CslLimits.MaximumDisambiguationRenders`
+bounds the renderings. The bundled APA 7, Chicago 18 and IEEE styles use nothing the processor reports.
+
+Not supported, and reported as findings when a style uses them: year-suffix and year-suffix-ranged collapsing,
+subsequent-author-substitute, the et-al-subsequent options and any element or attribute outside CSL 1.0.2. The
+processor does not generate the citation-label variable, renders the disambiguate condition all at once rather than one
+element at a time, and keeps page numbers with letter prefixes and roman ranges in the format they are written in. The cases of
+the official CSL test suite that the Core tests transcribe are named in `CoreSuite.CslDisambiguation.cs`. A dependent
+style is refused with its parent's ID, so the style settings (#392) can resolve it.
+
+Inputs are bounded by `CslLimits`: style and locale size, element count and depth, macro chain depth, rendering steps
+per citation or entry, item and cite counts, and CSL JSON size and depth. Styles and locales are read without a DTD,
+entities or a resolver. The bundled locales are the unmodified CSL files for en-US, sr-Latn-RS and sr-Cyrl-RS
+(CC BY-SA 3.0, see THIRD-PARTY-NOTICES.md); another language falls back to en-US with a finding unless the caller
+supplies its locale file. `CslItemData.FromBibliographic` and `CslCluster.FromOccurrence` render the project's own
+records; their offline snapshot holds no page, volume or publisher, so styles render those parts empty until the
+snapshot carries them. Add citation (#388) orders clusters in the reading order and stores the generated text; Refresh (#394)
+renders it again. A group's delimiter also separates the outputs of the children of the branch a child
+`cs:choose` selects, as CSL 1.0.2 specifies; the Chicago styles depend on it.
+
+## Citation style settings
+
+References → Citation style (`citation-style`, #392) chooses the project's CSL style and locale. The setting lives in
+`CitationLibrary`: `Style` (the CSL ID), `StyleVersion` (the style's `info/updated` when it was chosen), `StyleLocale`
+(null for the style's default) and, for a style imported from a local `.csl` file, `CustomStyle` with the file's
+source, so that the project renders it offline after reopening on another computer. Projects written before these
+fields existed load with only `Style`. `CitationStyleCatalog` offers the bundled unmodified CSL styles APA 7th edition,
+Chicago 18th edition (notes and bibliography, author-date) and IEEE (`Core/References/Csl/Styles`, CC BY-SA 3.0)
+beside the BookProof author-date style, and
+reads an imported file with the processor's safe parsing and limits; a dependent style is refused with its parent's ID,
+and nothing is fetched from the network. A project without a style setting renders with the bundled BookProof
+author-date style (`urn:bookproof:style:author-date`), which the dialog marks as the project style.
+`CitationStyles.For` and `CitationStyles.Choice` are the one place commands resolve the project style;
+`CitationStyleCatalog.Resolve` reports a saved style this BookProof does not bundle, an imported source it cannot read
+and a bundled style whose version changed, and leaves the setting as it is until the reader chooses another style.
+
+`CitationScope.Collect` takes the book's linked citations in their reading order, renders only the records they cite and
+counts the citations the reading order leaves out. The dialog previews the first eight citations and their bibliography in
+the selected style and locale, or the first eight library records when nothing is cited yet, with the processor's
+findings. Searching, previewing, importing and cancelling change nothing; Use style commits only the setting through
+`EditingSession.ChangeCitations`, as one Undo step that preserves pending drafts. Citation text in the book does not
+change until Refresh applies the style (#394).
+
+## Bibliography settings
+
+References → Bibliography → Settings (`bibliography-settings`, #392) edits `CitationLibrary.Bibliography`, a
+`BibliographySettings` record beside the style and locale: the heading text, the heading level (h1–h6) and the placement
+(`Caret`, `EndOfBook` or `OwnDocument`). Like the style it belongs to the project, travels in the `.bookproof` file and its
+recovery copy, and is the same in every workspace; the References workspace shows the References ribbon with the same command.
+A library without the field (every project written before it) uses the defaults: the localized heading *Bibliography* as h2 at
+the caret, which is what #393 inserted. `CitationLibrary.Validate` refuses a blank or over-long heading, a level outside h1–h6
+and an unknown placement. The dialog previews the heading markup and the placement and names the citation format of the project
+style; previewing and Cancel change nothing, and Use settings commits only the setting through `EditingSession.ChangeCitations`
+as one Undo step that keeps pending drafts.
+
+- **Note or in-text citations** are decided by the CSL style's class, not by a separate setting: a note style writes generated
+  citations into footnotes (see *Citations in a note style*), an in-text style into the text. The dialog says which one the project
+  style is and that another style changes it; it also says when the style defines no bibliography. The bibliography layout options
+  (hanging indent, second-field alignment, spacing) come from the style as the processor renders them; BookProof adds none.
+- **Insert bibliography** starts its heading field from the saved heading and writes the heading at the saved level. At the caret it
+  is the draft edit #393 describes. At the end of the book it goes after the last block of the last editable spine document; in its
+  own document it is a new spine document after that one (`bibliography.xhtml`, or the first free `bibliography-N.xhtml`) titled with
+  the heading. Both are one revision transaction (`EditingSession.PlaceBibliographyAsync`) with valid pending drafts as their own
+  preceding checkpoint, need no caret, and refuse a book that already holds the generated bibliography. A heading changed in the
+  insert dialog applies to that insertion only.
+- **Refresh** with saved settings writes their heading text and level into the generated section's heading and previews it as a
+  *Bibliography heading* change; without saved settings the heading stays as written. A section that does not begin with a heading
+  of plain text keeps its heading and is reported. Refresh never moves the section to another placement.
+- **Print output-only overrides** of the citation style or the bibliography are not supported: Print renders the canonical project
+  style. An override would need a derived snapshot identified as such, which does not exist.
+
+## Generated bibliography
+
+References → Bibliography (`insert-bibliography`, #393) inserts the bibliography of the records the book actually
+cites at the caret of an editable Revision XHTML document. `BibliographyGeneration.Prepare` renders the
+`CitationScope` in the project style and locale, so library records that no linked citation cites are not listed, a
+citation whose anchor no longer resolves is left out and counted, entries follow the style's bibliography order and
+an entry the style renders empty is left out and reported among the processor's findings. A book without linked
+citations, a style without a bibliography and a bibliography with only empty entries are refused instead of
+inserting an empty section. The dialog previews the entries, the counts and the findings and asks for the heading.
+
+`BibliographyGeneration.Insert` places one `section` (`role="doc-bibliography"`, `class="bibliography"`,
+`data-bookproof-generated="bibliography"`, the rendering's `lang`/`xml:lang`) with a heading at the saved level (`h2` by default) and one
+`p.csl-entry` per entry inside `div.csl-bib-body`, at the caret between blocks or splitting the caret's paragraph as a
+thematic break does. Data text stays escaped, the section and entry IDs never repeat an ID of the document, and an
+entry ID is derived from its record key, so a record keeps its ID when the bibliography is generated again in another
+order. A selection, a caret inside a heading, list, table or inline element, and a document that writes XHTML with a
+namespace prefix are refused. The edit is one draft Undo step through the shared content transform, with the
+stale-caret guard; the Original, the PDF and the citation library are not changed. A book holds one generated
+bibliography: the command refuses a second one in the same document or the book, and a manually written bibliography
+without the marker is never treated as generated. Refresh (#394) updates the generated section.
+
+## Refreshing citations and the bibliography
+
+References → Refresh (`refresh-citations`, #394) renders the book's generated citations and its generated bibliography again
+with the project style and locale and the current reading order, so numbers, positions such as ibid and year suffixes follow
+the book after citations were added, moved or unlinked or the style changed. It is available with a revision whose library
+links citations, from any Revision document or none, and refused while the Original or the PDF has focus. Opening Reading,
+Print or Publishing never refreshes.
+
+`CitationRefresh.Prepare` reads the book off the UI thread and changes nothing. It renders every citation of the reading order,
+linked or generated, so numbering counts them all. Each citation renders in the language Add citation gives it: the saved
+locale, or without one the language inherited at its element; the book renders once per such language, always with all its
+citations, and the bibliography renders in the saved locale or the style's default. Then it:
+
+- rewrites the content of a generated citation's element when its rendering changed, records the new text in its anchor and
+  shifts the anchor of a citation whose element encloses it and whose text follows it;
+- keeps linked printed or OCR text as written and reports it when the style renders it differently;
+- keeps a generated citation whose text no longer equals the text it was generated with (the author edited it), one inside the
+  text of a linked citation and one the style renders empty, and reports each with the text the style renders;
+- in a note style renumbers note references and moves generated citations into footnotes, and in an in-text style moves them out
+  (see *Citations in a note style*);
+- replaces the entries of the generated bibliography with the rendering's, in the style's order and with the IDs generation
+  derives from their records, and its `lang`/`xml:lang` with the rendering's language. The section and its ID stay; its heading
+  stays unless bibliography settings are saved (see *Bibliography settings*).
+  A section whose generated structure changed or that holds content besides its entries is kept and reported.
+
+The dialog lists each change with its location (reading order number or bibliography position, document and element ID) and its
+text before and after, what is kept and why, the citations the reading order leaves out and the processor's findings; Apply is
+offered only when something changes. `EditingSession.RefreshCitationsAsync` commits every rewritten document and the library's
+anchors as one Undo step. It refuses a plan whose library or revision changed since the preview, an invalid draft anywhere and a
+pending draft of a document it rewrites; it prepares the refresh again on the book as it will be committed and refuses unless that
+commits exactly what was previewed, so a valid draft of another document becomes its own preceding checkpoint. Cancelling and a
+cancelled refresh change nothing, and a second refresh of a refreshed book finds no changes.
+
+Re-reading provider metadata, comparing record snapshots and handling provider failures are not part of this command; records
+keep the snapshot they were added with.

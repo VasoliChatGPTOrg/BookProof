@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Layout;
 
 namespace Vipl.BookProof.App;
 
@@ -90,7 +89,7 @@ public sealed partial class StudioWindow
     private void UpdateComparisonFreshness()
     {
         _navigation.Changes.ShowCurrency( LiveComparison?.Changes.Count ?? 0,
-            Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Modified ),
+            Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } ),
             LiveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
             CurrentDraftReview );
         UpdateReviewCommandAvailability();
@@ -202,14 +201,15 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
         {
-            if ( control is MenuItem item )
+            switch ( control )
             {
-                item.ToggleType = MenuItemToggleType.CheckBox;
-                item.IsChecked = isChecked == true;
-            }
-            else if ( control is Avalonia.Controls.Primitives.ToggleButton toggle )
-            {
-                toggle.IsChecked = isChecked;
+                case MenuItem item:
+                    item.ToggleType = MenuItemToggleType.CheckBox;
+                    item.IsChecked = isChecked == true;
+                    break;
+                case Avalonia.Controls.Primitives.ToggleButton toggle:
+                    toggle.IsChecked = isChecked;
+                    break;
             }
             if ( tip is not null )
             {
@@ -262,7 +262,7 @@ public sealed partial class StudioWindow
             {
                 control.IsEnabled = enabled;
                 control.IsVisible = !PdfFocused;
-                control.Classes.Set( "studio-editor-active", active );
+                control.Classes.Set( StudioClasses.EditorActive, active );
                 AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, active ? UiText.ActiveViewSuffix : "" ) );
                 var description = EditorViewHelp( view );
                 if ( view == EditorView.Design )
@@ -282,7 +282,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.NoChangesMatchTheCurrentFilters;
             return;
         }
-        var next = list.SelectedIndex < 0 ? ( delta < 0 ? list.ItemCount - 1 : 0 ) : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
+        var next = list.SelectedIndex < 0 ? delta < 0 ? list.ItemCount - 1 : 0 : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
         if ( next == list.SelectedIndex )
         {
             GlobalStatus.Text = delta < 0 ? UiText.FirstVisibleChange : UiText.LastVisibleChange;
@@ -332,7 +332,7 @@ public sealed partial class StudioWindow
             await _reviewRefresh.RunAsync( async work =>
             {
                 using var report = Work.Begin( WorkKind.Validating, UiText.WorkValidating, _reviewRefresh.Cancel );
-                if ( !await _analysis.PrepareAsync( Session.Project, Session.ChangeVersion, true, work.Token ) || !work.IsCurrent )
+                if ( !await PrepareAnalysisAsync( Session, true, work.Token ) || !work.IsCurrent )
                     return;
                 RenderValidationState();
                 UpdateFileCommands();

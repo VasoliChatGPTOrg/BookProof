@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using Vipl.BookProof.App.Dialogs;
 
 namespace Vipl.BookProof.App;
 
@@ -15,7 +14,7 @@ public sealed partial class StudioWindow
     private IReadOnlyList<( ReadingBlock Original, ReadingBlock Revision )>? _uniformPairs;
 
     private UniformComparison? ActiveUniformComparison =>
-        State.Mode == WorkMode.Compare && State.UniformComparison.Enabled && ComparisonContentUnavailable() is null
+        State is { Mode: WorkMode.Compare, UniformComparison.Enabled: true } && ComparisonContentUnavailable() is null
             ? State.UniformComparison : null;
 
     private double? UniformZoomFor( BookSide side, string path ) =>
@@ -48,11 +47,7 @@ public sealed partial class StudioWindow
                 return;
             var width = Math.Floor( panes.Min( pane => pane.Scroll!.Viewport.Width ) );
             var flows = panes.Select( pane => ( DocumentFlowPanel ) pane.Scroll!.Content! ).ToArray();
-            var changed = ApplyUniformAlignment( flows );
-            foreach ( var flow in flows )
-            {
-                changed |= flow.SetSharedViewportWidth( width );
-            }
+            var changed = flows.Aggregate( ApplyUniformAlignment( flows ), ( any, flow ) => any | flow.SetSharedViewportWidth( width ) );
             if ( !changed || _restoringLocations.Suppressed || _rendering.Suppressed )
                 return;
             var anchors = panes.Where( pane => pane.Scroll!.Offset.Y > 0 )
@@ -77,13 +72,14 @@ public sealed partial class StudioWindow
     {
         if ( flows.Length != 2 || LiveComparison is not { } comparison )
             return flows[ 0 ].ComparisonAlignment!.Clear( flows[ 0 ] );
-        if ( !ReferenceEquals( comparison, _uniformMatchSource ) )
-        {
-            _uniformMatchSource = comparison;
-            _uniformPairs = null;
-            _ = LoadUniformMatchesAsync( comparison );
-        }
-        return _uniformPairs is { } pairs && DesignAlignment.Align( flows[ 0 ], flows[ 1 ], pairs );
+        if ( ReferenceEquals( comparison, _uniformMatchSource ) )
+            return AlignMatchedPairs();
+        _uniformMatchSource = comparison;
+        _uniformPairs = null;
+        _ = LoadUniformMatchesAsync( comparison );
+        return AlignMatchedPairs();
+
+        bool AlignMatchedPairs() => _uniformPairs is { } pairs && DesignAlignment.Align( flows[ 0 ], flows[ 1 ], pairs );
     }
 
     private Task LoadUniformMatchesAsync( Comparison comparison ) => _uniformMatchWork.RunAsync( async work =>

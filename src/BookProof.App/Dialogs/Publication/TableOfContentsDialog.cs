@@ -28,11 +28,10 @@ internal sealed class TableOfContentsDialog : StudioDialog
     {
         _request = request;
         _entries = [ .. request.Current.Entries ];
-        Classes.Add( "studio-contents-dialog" );
+        Classes.Add( StudioClasses.ContentsDialog );
         Title = UiText.TableOfContents;
         _list = Register( "ContentsEntries", new ListBox
         {
-            Classes = { "studio-contents-entries" }
         }, UiText.TableOfContents );
         _label = TextField( "ContentsLabel", "", UiText.ContentsEntryLabel );
         _target = Register( "ContentsTarget", new AutoCompleteBox
@@ -44,26 +43,23 @@ internal sealed class TableOfContentsDialog : StudioDialog
         _problem = Register( "ContentsProblem", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         } );
         _apply = new Button
         {
             Content = UiText.ApplyTableOfContents,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         _apply.Click += ( _, _ ) => Close( Candidate() );
         _list.SelectionChanged += ( _, _ ) => ShowSelected();
-        _label.PropertyChanged += ( _, change ) =>
+        _label.WhenTextChanges( () =>
         {
-            if ( change.Property == TextBox.TextProperty )
+            EditSelected( entry => entry with
             {
-                EditSelected( entry => entry with
-                {
-                    Label = _label.Text ?? ""
-                } );
-            }
-        };
+                Label = _label.Text ?? ""
+            } );
+        } );
         _target.PropertyChanged += ( _, change ) =>
         {
             if ( change.Property == AutoCompleteBox.TextProperty )
@@ -78,7 +74,7 @@ internal sealed class TableOfContentsDialog : StudioDialog
             [
                 DialogTitle( Title ),
                 WrappedText( UiText.TableOfContentsExplanation ),
-                StudioControls.Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
+                Row( ActionButton( "ContentsAdd", UiText.AddContentsEntry, Add ),
                     ActionButton( "ContentsRemove", UiText.RemoveContentsEntry, Remove ),
                     ActionButton( "ContentsUp", UiText.MoveContentsEntryUp, () => Move( - 1 ) ),
                     ActionButton( "ContentsDown", UiText.MoveContentsEntryDown, () => Move( 1 ) ),
@@ -88,11 +84,11 @@ internal sealed class TableOfContentsDialog : StudioDialog
             _apply,
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
+                Classes = { StudioClasses.DialogDetailList },
                 Children =
                 {
-                    Docked( _problem, Avalonia.Controls.Dock.Bottom ),
-                    Docked( Pair( UiText.ContentsEntryLabel, _label, UiText.ContentsEntryTarget, _target ), Avalonia.Controls.Dock.Bottom ),
+                    Docked( _problem, Dock.Bottom ),
+                    Docked( Pair( UiText.ContentsEntryLabel, _label, UiText.ContentsEntryTarget, _target ), Dock.Bottom ),
                     _list
                 }
             } );
@@ -120,20 +116,19 @@ internal sealed class TableOfContentsDialog : StudioDialog
     private void Remove()
     {
         var index = Selected;
-        if ( index >= 0 )
+        if ( index < 0 )
+            return;
+        var depth = _entries[ index ].Depth;
+        _entries.RemoveAt( index );
+        for ( var child = index; child < _entries.Count && _entries[ child ].Depth > depth; child ++ )
         {
-            var depth = _entries[ index ].Depth;
-            _entries.RemoveAt( index );
-            for ( var child = index; child < _entries.Count && _entries[ child ].Depth > depth; child ++ )
+            _entries[ child ] = _entries[ child ] with
             {
-                _entries[ child ] = _entries[ child ] with
-                {
-                    Depth = _entries[ child ].Depth - 1
-                };
-            }
-
-            Refresh( Math.Min( index, _entries.Count - 1 ) );
+                Depth = _entries[ child ].Depth - 1
+            };
         }
+
+        Refresh( Math.Min( index, _entries.Count - 1 ) );
     }
 
     private void Move( int offset )
@@ -148,14 +143,13 @@ internal sealed class TableOfContentsDialog : StudioDialog
     private void Shift( int levels )
     {
         var index = Selected;
-        if ( index >= 0 )
+        if ( index < 0 )
+            return;
+        _entries[ index ] = _entries[ index ] with
         {
-            _entries[ index ] = _entries[ index ] with
-            {
-                Depth = Math.Max( 0, _entries[ index ].Depth + levels )
-            };
-            Refresh( index );
-        }
+            Depth = Math.Max( 0, _entries[ index ].Depth + levels )
+        };
+        Refresh( index );
     }
 
     private void EditSelected( Func<TocEntry, TocEntry> change )
@@ -202,13 +196,13 @@ internal sealed class TableOfContentsDialog : StudioDialog
             Margin = new( row.Entry.Depth * StudioLayout.Number( "ContentsDialog.LevelIndent", this ), 0, 0, 0 ),
             Children =
             {
-                StudioControls.Text( row.Entry.Label.Length > 0 ? row.Entry.Label : UiText.ContentsEntryWithoutLabel ),
-                StudioControls.Text( row.BeforePreviousInSpine ? UiText.Format( UiText.ContentsRowBeforePrevious, details ) : details, "muted" )
+                Text( row.Entry.Label.Length > 0 ? row.Entry.Label : UiText.ContentsEntryWithoutLabel ),
+                Text( row.BeforePreviousInSpine ? UiText.Format( UiText.ContentsRowBeforePrevious, details ) : details, StudioClasses.Muted )
             }
         };
         if ( row.Problem is { } problem )
         {
-            view.Children.Add( StudioControls.Text( problem, row.Blocking ? "danger" : "muted" ) );
+            view.Children.Add( Text( problem, row.Blocking ? StudioClasses.FileError : StudioClasses.Muted ) );
         }
 
         AutomationProperties.SetName( view, UiText.Format( UiText.ContentsRowAccessibleName, row.Entry.Label, row.Entry.Depth + 1, details, row.Problem ?? "" ) );

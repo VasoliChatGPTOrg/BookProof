@@ -24,39 +24,39 @@ internal sealed partial class CoreSuite
     {
         await Test( "Remove footnote deletes a shared note's reference and its backlink, keeps the body until its last reference and undoes linked edits together",
             async () =>
-        {
-            var ( session, chapter, notes, chapterSource, notesSource ) = await NotesSession( RemovalReferences, RemovalNote );
-            var first = chapterSource.IndexOf( "id='r1'", StringComparison.Ordinal );
-            var preview = SourceFootnotes.DescribeRemoval( FootnoteCatalog.Capture( session ), "chapter.xhtml", first, first );
-            Check( preview is { RemovesBody: false, RemainingReferences: 1, NotePath: "notes.xhtml", Label: "1" }, "The preview did not keep a shared body" );
-
-            await session.RemoveFootnoteAsync( chapter, first, first );
-            Check( !chapter.Draft.Contains( "r1" ) && chapter.Draft.Contains( "r2" ) && notes.Draft.Contains( "Shared note" )
-                && !notes.Draft.Contains( "#r1" ) && notes.Draft.Contains( "#r2" ),
-                "Removing a shared reference changed the wrong links: " + notes.Draft );
-
-            var second = chapter.Draft.IndexOf( "id='r2'", StringComparison.Ordinal );
-            Check( SourceFootnotes.DescribeRemoval( FootnoteCatalog.Capture( session ), "chapter.xhtml", second, second ) is { RemovesBody: true, Text: "Shared note" }, "The last reference did not preview the body" );
-            await session.RemoveFootnoteAsync( chapter, second, second );
-            Check( !chapter.Draft.Contains( "noteref" ) && !notes.Draft.Contains( "Shared note" ) && notes.Draft.Contains( "<p>After.</p>" ), "The last removal kept the body or lost other text" );
-
-            await session.UndoAsync();
-            Check( chapter.Draft.Contains( "r2" ) && notes.Draft.Contains( "Shared note" ), "Undo did not restore reference and body together" );
-            await session.UndoAsync();
-            Check( chapter.Draft == chapterSource && notes.Draft == notesSource, "Undo did not restore the original sources" );
-
-            var plain = chapterSource.IndexOf( "end.", StringComparison.Ordinal );
-            var refused = false;
-            try
             {
-                await session.RemoveFootnoteAsync( chapter, plain, plain );
-            }
-            catch ( InvalidDataException )
-            {
-                refused = true;
-            }
+                var ( session, chapter, notes, chapterSource, notesSource ) = await NotesSession( RemovalReferences, RemovalNote );
+                var first = chapterSource.IndexOf( "id='r1'", StringComparison.Ordinal );
+                var preview = SourceFootnotes.DescribeRemoval( FootnoteCatalog.Capture( session ), "chapter.xhtml", first, first );
+                Check( preview is { RemovesBody: false, RemainingReferences: 1, NotePath: "notes.xhtml", Label: "1" }, "The preview did not keep a shared body" );
 
-            Check( refused && chapter.Draft == chapterSource, "A caret outside any note removed something" );
-        } );
+                await session.RemoveFootnoteAsync( chapter, first, first );
+                Check( !chapter.Draft.Contains( "r1" ) && chapter.Draft.Contains( "r2" ) && notes.Draft.Contains( "Shared note" )
+                       && !notes.Draft.Contains( "#r1" ) && notes.Draft.Contains( "#r2" ),
+                    "Removing a shared reference changed the wrong links: " + notes.Draft );
+
+                var second = chapter.Draft.IndexOf( "id='r2'", StringComparison.Ordinal );
+                Check( SourceFootnotes.DescribeRemoval( FootnoteCatalog.Capture( session ), "chapter.xhtml", second, second ) is { RemovesBody: true, Text: "Shared note" }, "The last reference did not preview the body" );
+                await session.RemoveFootnoteAsync( chapter, second, second );
+                Check( !chapter.Draft.Contains( "noteref" ) && !notes.Draft.Contains( "Shared note" ) && notes.Draft.Contains( "<p>After.</p>" ), "The last removal kept the body or lost other text" );
+
+                await session.UndoAsync();
+                Check( chapter.Draft.Contains( "r2" ) && notes.Draft.Contains( "Shared note" ), "Undo did not restore reference and body together" );
+                await session.UndoAsync();
+                Check( chapter.Draft == chapterSource && notes.Draft == notesSource, "Undo did not restore the original sources" );
+
+                var plain = chapterSource.IndexOf( "end.", StringComparison.Ordinal );
+                var refused = false;
+                try
+                {
+                    await session.RemoveFootnoteAsync( chapter, plain, plain );
+                }
+                catch ( InvalidDataException )
+                {
+                    refused = true;
+                }
+
+                Check( refused && chapter.Draft == chapterSource, "A caret outside any note removed something" );
+            } );
     }
 }

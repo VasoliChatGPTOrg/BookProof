@@ -7,33 +7,26 @@ internal sealed class ProofingTermDialog : StudioDialog
     internal ProofingTermDialog( string scope, string currentTerm, string currentLanguage )
     {
         Title = scope;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var term = TextField( "ProofingNewTerm", currentTerm, UiText.ProofingDictionaryTerm );
         var language = TextField( "ProofingTermLanguage", currentLanguage, UiText.Language );
-        var validation = StudioControls.WrappedText( "" );
+        var validation = WrappedText( "" );
         var apply = PrimaryButton( UiText.Apply, () => _term );
         Content = ScrollingForm( [ DialogTitle( Title ) ],
             apply,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    StudioControls.Text( UiText.ProofingDictionaryTerm ), term, StudioControls.Text( UiText.Language ), language, validation
+                    Text( UiText.ProofingDictionaryTerm ), term, Text( UiText.Language ), language, validation
                 }
             } );
-        term.PropertyChanged += ValidateText;
-        language.PropertyChanged += ValidateText;
+        term.WhenTextChanges( Validate );
+        language.WhenTextChanges( Validate );
         Validate();
-
-        void ValidateText( object? sender, Avalonia.AvaloniaPropertyChangedEventArgs change )
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                Validate();
-            }
-        }
+        return;
 
         void Validate()
         {

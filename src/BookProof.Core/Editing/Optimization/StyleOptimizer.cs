@@ -51,7 +51,7 @@ internal static class StyleOptimizer
             throw new BookOperationRefusedException( ErrorText.DirectFormattingRequiresRevision );
         }
         var paths = Paths( book, request );
-        var range = request.Scope == StyleOptimizationScope.Selection && request.Selection is { } selection
+        var range = request is { Scope: StyleOptimizationScope.Selection, Selection: { } selection }
             ? new StyleSourceRange( Math.Min( selection.Anchor, selection.Active ), Math.Max( selection.Anchor, selection.Active ) ) : null;
         if ( DirectStylesheet.Existing( book, ct ) is not { } layer )
             return new( [], [], new(), [], BookSnapshot.Capture( book, ct ) );

@@ -38,14 +38,12 @@ internal sealed partial class GuiSuite
             Execute( studio, "accept-visible" );
             var changes = Find<ListBox>( studio, "StudioChanges" ).Items.OfType<TextChange>().ToArray();
             var retained = changes.Single( change => change.AfterText.Contains( "twenty", StringComparison.Ordinal ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Session.Project.Reviewed.Count == 2 && buffer.Error is not null, "An invalid preview changed committed decisions" );
             studio.Session.UpdateDraft( buffer, buffer.Baseline.Replace( "OCR mistake", "OCR corrected", StringComparison.Ordinal ) );
             Execute( studio, "apply-drafts" );
             Check( !buffer.Modified && studio.Session.Project.Reviewed.SetEquals( [ retained.Fingerprint ] ), "Apply did not preserve the untouched file's decision" );
-            studio.CloseTestSession();
         } );
 
         Test( "Refreshing changed committed content prunes only obsolete review cards without writing Original",
@@ -60,7 +58,6 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Session.Project.Reviewed.Count == 1 && studio.Session.Dirty, "Refresh retained stale decisions or cleared the other file" );
             Check( Preserved( original, originalBytes ), "Review reconciliation changed Original bytes" );
-            studio.CloseTestSession();
         } );
     }
 }

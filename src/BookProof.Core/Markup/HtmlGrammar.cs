@@ -39,15 +39,8 @@ public static class HtmlGrammar
         HtmlTags.Isolate,
         HtmlTags.Override ] );
 
-    /// <summary>Phrasing elements whose text is code, keyboard input, program output or a variable name rather than prose.</summary>
+    /// <summary>Elements whose text is code, keyboard input, program output or a variable name rather than prose; text corrections skip them.</summary>
     public static FrozenSet<string> ComputerText { get; } = Set( [ HtmlTags.Code, HtmlTags.Keyboard, HtmlTags.Sample, HtmlTags.Variable ] );
-
-    /// <summary>
-    /// Phrasing elements whose tags continue the words and quotations around them: inline formatting, links, isolation and word
-    /// breaks. Images, line breaks, ruby annotations and computer text interrupt the text instead.
-    /// </summary>
-    public static FrozenSet<string> TextContinuingPhrasing { get; } = Set( Phrasing.Except( [ HtmlTags.Image, HtmlTags.LineBreak, HtmlTags.Ruby,
-        HtmlTags.RubyText, HtmlTags.RubyParenthesis, .. ComputerText ] ) );
 
     /// <summary>Sectioning, list, description and figure elements that hold flow content.</summary>
     public static ImmutableArray<string> FlowContainers { get; } = [
@@ -74,7 +67,7 @@ public static class HtmlGrammar
 
     public static FrozenSet<string> PhrasingParents { get; } = Set( [ .. Phrasing, .. Paragraphs, .. FlowContainers, HtmlTags.Body, HtmlTags.Main, HtmlTags.TableCell, HtmlTags.TableHeader ] );
     public static FrozenSet<string> ProjectionBlocks { get; } = Set( [ .. Paragraphs, .. FlowContainers, HtmlTags.Preformatted, HtmlTags.TableRow ] );
-    public static FrozenSet<string> RestrictedCompletions { get; } = Set( [
+    private static FrozenSet<string> RestrictedCompletions { get; } = Set( [
         HtmlTags.Html,
         HtmlTags.Head,
         HtmlTags.Body,

@@ -9,7 +9,7 @@ internal sealed class CitationLinkDialog : CitationDialog
     internal CitationLinkDialog( CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
     {
         Title = UiText.RibbonLinkExistingCitation;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var rows = records.Select( record => new ViewChoice<BibliographicItem>( record, CitationRecordText.Describe( record ) ) ).ToArray();
         var filter = TextField( "CitationLinkFilter", "", UiText.CitationLinkFilter );
         var list = Register( "CitationLinkRecords", new ListBox
@@ -20,7 +20,7 @@ internal sealed class CitationLinkDialog : CitationDialog
         }, UiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( "CitationLink" );
         var link = Register( "CitationLinkApply", PrimaryButton( UiText.LinkCitation, Result ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
             link,
             FormFields( filter, list, locatorType, locatorValue ) );
 
@@ -38,6 +38,7 @@ internal sealed class CitationLinkDialog : CitationDialog
         locatorType.SelectionChanged += ( _, _ ) => Update();
         locatorValue.TextChanged += ( _, _ ) => Update();
         Update();
+        return;
 
         string? Locator() => LocatorOf( locatorType );
 

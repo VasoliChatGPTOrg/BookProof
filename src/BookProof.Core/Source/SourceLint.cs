@@ -25,10 +25,7 @@ public sealed class SourceLintRequest
 }
 
 /// <summary>The findings of one exact draft, in source order, and whether the bound cut further findings off.</summary>
-public sealed record SourceFindings( string Draft, ImmutableArray<SourceDiagnostic> Items, bool Truncated )
-{
-    public static SourceFindings None( string draft ) => new( draft, [], false );
-}
+public sealed record SourceFindings( string Draft, ImmutableArray<SourceDiagnostic> Items, bool Truncated );
 
 /// <summary>
 /// Diagnoses a text resource's exact draft for display. The buffer's fail-fast syntax diagnostic stays the authoritative gate for
@@ -59,7 +56,7 @@ public static class SourceLint
         {
             findings.Add( syntax );
         }
-        else if ( request.RequiresXhtml && request.Syntax is null )
+        else if ( request is { RequiresXhtml: true, Syntax: null } )
         {
             Xhtml( findings, request.Path, draft, book, ct );
         }
@@ -78,7 +75,7 @@ public static class SourceLint
         foreach ( var element in elements )
         {
             ct.ThrowIfCancellationRequested();
-            if ( element.Attributes.FirstOrDefault( attribute => attribute.Local == MarkupAttributes.Id && attribute.Namespace == "" ) is { } id && !ids.Add( id.Value ) )
+            if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Id, Namespace: "" } ) is { } id && !ids.Add( id.Value ) )
             {
                 findings.Add( At( draft, id.ValueStart, id.ValueLength, ErrorText.DuplicateIdRule, ErrorText.Format( ErrorText.DuplicateIdMessage, id.Value ), SourceDiagnosticSeverity.Error ) );
             }
@@ -86,14 +83,14 @@ public static class SourceLint
 
         foreach ( var element in elements )
         {
-            if ( element.Attributes.FirstOrDefault( attribute => attribute.Local == MarkupAttributes.Href && attribute.Namespace == "" ) is { } href &&
+            if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Href, Namespace: "" } ) is { } href &&
                 MissingTarget( path, href.Value, ids, book ) )
             {
                 findings.Add( At( draft, href.ValueStart, href.ValueLength, ErrorText.BrokenLinkRule, ErrorText.Format( ErrorText.BrokenLinkMessage, href.Value ),
                     SourceDiagnosticSeverity.Warning ) );
             }
 
-            if ( element.Local == HtmlTags.Style && !element.Empty )
+            if ( element is { Local: HtmlTags.Style, Empty: false } )
             {
                 Css( findings, draft, draft[ element.OpenEnd .. element.CloseStart ], element.OpenEnd, ct );
             }
@@ -150,13 +147,12 @@ public static class SourceLint
         };
         var declared = Names( parser.ParseStyleSheet( css ) );
         var known = Names( Parser( includeUnknown: false ).ParseStyleSheet( css ) );
-        foreach ( var name in declared.Except( known ).Where( name => !name.StartsWith( '-' ) ) )
-        {
-            foreach ( Match use in Regex.Matches( css, $@"(?<![\w-]){Regex.Escape( name )}\s*:", RegexOptions.IgnoreCase ) )
-            {
-                findings.Add( At( draft, start + use.Index, name.Length, ErrorText.CssLintRule, ErrorText.Format( ErrorText.UnknownCssProperty, name ), SourceDiagnosticSeverity.Warning ) );
-            }
-        }
+        var unknown = declared
+            .Except( known )
+            .Where( name => !name.StartsWith( '-' ) )
+            .SelectMany( name => Regex.Matches( css, $@"(?<![\w-]){Regex.Escape( name )}\s*:", RegexOptions.IgnoreCase ),
+                ( name, use ) => At( draft, start + use.Index, name.Length, ErrorText.CssLintRule, ErrorText.Format( ErrorText.UnknownCssProperty, name ), SourceDiagnosticSeverity.Warning ) );
+        findings.AddRange( unknown );
     }
 
     private static CssParser Parser( bool includeUnknown ) => new( new CssParserOptions
@@ -170,23 +166,25 @@ public static class SourceLint
     private static HashSet<string> Names( AngleSharp.Css.Dom.ICssStyleSheet sheet )
     {
         HashSet<string> names = new( StringComparer.OrdinalIgnoreCase );
+
+        Visit( sheet.Rules );
+        return names;
+
         void Visit( AngleSharp.Css.Dom.ICssRuleList rules )
         {
             foreach ( var rule in rules )
             {
-                if ( rule is AngleSharp.Css.Dom.ICssStyleRule style )
+                switch ( rule )
                 {
-                    names.UnionWith( style.Style.Select( property => property.Name ) );
-                }
-                else if ( rule is AngleSharp.Css.Dom.ICssGroupingRule group )
-                {
-                    Visit( group.Rules );
+                    case AngleSharp.Css.Dom.ICssStyleRule style:
+                        names.UnionWith( style.Style.Select( property => property.Name ) );
+                        break;
+                    case AngleSharp.Css.Dom.ICssGroupingRule group:
+                        Visit( group.Rules );
+                        break;
                 }
             }
         }
-
-        Visit( sheet.Rules );
-        return names;
     }
 
     private static SourceDiagnostic At( string draft, int offset, int length, string rule, string message, SourceDiagnosticSeverity severity )

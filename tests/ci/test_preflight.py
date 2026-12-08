@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import stat
 import subprocess
 import sys
@@ -15,8 +16,10 @@ SCOPES = {'baseline', 'gui', 'browser', 'android', 'ios'}
 PINNED_SDK = json.loads((ROOT / 'global.json').read_text(encoding='utf-8'))['sdk']['version']
 
 
-@unittest.skipUnless(os.name == 'posix', 'The fake toolchains are shell scripts.')
-class PreflightTests(unittest.TestCase):
+class FakeToolchain(unittest.TestCase):
+    """A scratch PATH of fake tools and one preflight run against it; the script under test is replaceable."""
+    script = PREFLIGHT
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -38,13 +41,16 @@ class PreflightTests(unittest.TestCase):
 
     def preflight(self, *arguments):
         environment = {'PATH': str(self.tools), 'HOME': str(self.directory)}
-        result = subprocess.run([sys.executable, str(PREFLIGHT), '--offline', '--report', str(self.report), *arguments],
+        result = subprocess.run([sys.executable, str(self.script), '--offline', '--report', str(self.report), *arguments],
                                 capture_output=True, text=True, env=environment)
         return result, json.loads(self.report.read_text(encoding='utf-8'))
 
     def statuses(self, report):
         return {item['id']: item['status'] for item in report['capabilities']}
 
+
+@unittest.skipUnless(os.name == 'posix', 'The fake toolchains are shell scripts.')
+class PreflightTests(FakeToolchain):
     def test_a_fresh_workspace_without_tools_requests_each_required_one_from_the_user(self):
         result, report = self.preflight('--task', 'gui')
         self.assertEqual(1, result.returncode)
@@ -99,6 +105,66 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(1, result.returncode)
         self.assertEqual(['android-workload', 'android-sdk'], report['userActions'])
         self.assertNotIn('ios-toolchain', self.statuses(report))
+
+
+@unittest.skipUnless(os.name == 'posix', 'The fake toolchains are shell scripts.')
+class SubmodulePreflightTests(FakeToolchain):
+    """#582 (TD, epic #200): preflight detects a declared submodule that was never initialized, reports the
+    initialization command before any build, and downloads nothing itself. The checks run a copy of the script
+    in a scratch workspace, so they hold whatever the state of this checkout's own submodules."""
+
+    def setUp(self):
+        super().setUp()
+        self.workspace = self.directory / 'workspace'
+        (self.workspace / 'scripts').mkdir(parents=True)
+        (self.workspace / '.agents').mkdir()
+        shutil.copy(PREFLIGHT, self.workspace / 'scripts/preflight.py')
+        shutil.copy(ROOT / '.agents/capabilities.json', self.workspace / '.agents/capabilities.json')
+        shutil.copy(ROOT / 'global.json', self.workspace / 'global.json')
+        (self.workspace / '.gitmodules').write_text('[submodule "external/Library"]\n\tpath = external/Library\n'
+                                                    '\turl = https://example.invalid/library.git\n', encoding='utf-8')
+        self.script = self.workspace / 'scripts/preflight.py'
+        # Any attempt to fetch the sources would go through git and leave this marker.
+        self.tool('git', f'[ "$1" = --version ] || echo "$@" >> "{self.directory}/git-calls"; echo "git version 2.43.0"')
+        self.dotnet()
+
+    def details(self, report):
+        return {item['id']: item['detail'] for item in report['capabilities']}
+
+    def assert_initialization_is_requested(self):
+        result, report = self.preflight()
+        self.assertEqual(1, result.returncode, result.stdout)
+        self.assertEqual(['submodules', 'build'], report['userActions'])
+        self.assertEqual('misconfigured', self.statuses(report)['submodules'])
+        self.assertIn('external/Library', self.details(report)['submodules'])
+        self.assertIn('git submodule update --init --recursive', self.details(report)['submodules'])
+        self.assertIn('Request: Run `git submodule update --init --recursive`', result.stdout)
+        # The build is reported as blocked by the sources rather than attempted.
+        self.assertEqual('unavailable', self.statuses(report)['build'])
+        self.assertIn('external/Library', self.details(report)['build'])
+        self.assertFalse((self.directory / 'git-calls').exists(), 'The preflight must not fetch the submodule itself.')
+
+    def test_a_submodule_directory_that_was_never_created_is_reported_with_the_command(self):
+        self.assert_initialization_is_requested()
+
+    def test_an_empty_submodule_directory_is_reported_with_the_command(self):
+        (self.workspace / 'external/Library').mkdir(parents=True)
+        self.assert_initialization_is_requested()
+
+    def test_an_initialized_submodule_needs_no_action(self):
+        (self.workspace / 'external/Library').mkdir(parents=True)
+        (self.workspace / 'external/Library/Library.csproj').write_text('<Project />\n', encoding='utf-8')
+        result, report = self.preflight()
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual([], report['userActions'])
+        self.assertEqual('working', self.statuses(report)['submodules'])
+        self.assertEqual('unverified', self.statuses(report)['build'])
+
+    def test_a_repository_without_submodules_needs_no_action(self):
+        (self.workspace / '.gitmodules').unlink()
+        result, report = self.preflight()
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual('working', self.statuses(report)['submodules'])
 
 
 class CapabilityManifestTests(unittest.TestCase):

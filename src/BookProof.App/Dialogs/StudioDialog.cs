@@ -14,7 +14,7 @@ internal class StudioDialog : Window
     internal StudioDialog()
     {
         NameScope.SetNameScope( this, _names );
-        Classes.Add( "studio" );
+        Classes.Add( StudioClasses.Studio );
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         // A dialog that owns background work implements IDisposable; closing is where it is released.
         Closed += ( _, _ ) => ( this as IDisposable )?.Dispose();
@@ -51,7 +51,7 @@ internal class StudioDialog : Window
     protected static TextBlock DialogTitle( string text, bool large = false ) => new()
     {
         Text = text,
-        Classes = { large ? "studio-dialog-title-large" : "studio-dialog-title" }
+        Classes = { large ? StudioClasses.DialogTitleLarge : StudioClasses.DialogTitle }
     };
 
     protected Button CancelButton()
@@ -86,7 +86,7 @@ internal class StudioDialog : Window
         {
             Content = label,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         button.Click += ( _, _ ) => Close( result() );
         return button;
@@ -99,7 +99,7 @@ internal class StudioDialog : Window
     protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields, params Button[] secondary ) =>
         DialogShell( heading, new ScrollViewer
         {
-            Classes = { "studio-dialog-scroll" },
+            Classes = { StudioClasses.DialogScroll },
             Content = fields
         }, [ .. secondary, CancelButton(), primary ] );
 
@@ -115,12 +115,12 @@ internal class StudioDialog : Window
     /// progress report or a three-way decision: the same heading and insets, with exactly <paramref name="actions"/> at
     /// the bottom right in the order given. <paramref name="preview"/> takes the remaining space when there is one.
     /// </summary>
-    protected DockPanel ChoiceForm( IEnumerable<Control> heading, Control? preview, params Button[] actions ) =>
+    protected static DockPanel ChoiceForm( IEnumerable<Control> heading, Control? preview, params Button[] actions ) =>
         DialogShell( heading, preview is null ? null : PreviewBody( preview ), actions );
 
     private static Border PreviewBody( Control preview ) => new()
     {
-        Classes = { "studio-dialog-preview" },
+        Classes = { StudioClasses.DialogPreview },
         Child = preview
     };
 
@@ -128,21 +128,21 @@ internal class StudioDialog : Window
     {
         var top = new StackPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
         top.Children.AddRange( heading );
-        var actions = StudioControls.Row( buttons );
-        actions.Classes.Add( "studio-dialog-actions" );
-        actions.Classes.Add( "studio-dialog-shell-actions" );
+        var actions = Row( buttons );
+        actions.Classes.Add( StudioClasses.DialogActions );
+        actions.Classes.Add( StudioClasses.DialogShellActions );
         var shell = new DockPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
-        shell.Children.Add( Docked( actions, Avalonia.Controls.Dock.Bottom ) );
+        shell.Children.Add( Docked( actions, Dock.Bottom ) );
         // A dialog whose fields name themselves has no heading section and no gap for one.
         if ( top.Children.Count > 0 && body is not null )
         {
-            shell.Children.Add( Docked( top, Avalonia.Controls.Dock.Top ) );
+            shell.Children.Add( Docked( top, Dock.Top ) );
         }
 
         // Without a body the heading is the content and fills the space above the actions.
@@ -155,10 +155,40 @@ internal class StudioDialog : Window
     {
         var form = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         form.Children.AddRange( fields );
         return form;
+    }
+
+    /// <summary>A named list whose rows wrap inside its width, so a long row is never cut off or scrolled sideways.</summary>
+    protected ListBox WrappedList( string name, string label ) => Register( name,
+        new ListBox
+        {
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<object?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) ),
+            [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+        },
+        label );
+
+    /// <summary>
+    /// Panes side by side, each under its heading; <paramref name="columns"/> names the layout metric of the column widths
+    /// and <paramref name="style"/> the class that spaces them.
+    /// </summary>
+    protected static Grid HeadedPanes( string columns, string style, params ( string Heading, Control Pane )[] panes )
+    {
+        var grid = new Grid
+        {
+            ColumnDefinitions = StudioLayout.Columns( columns ),
+            RowDefinitions = new( "Auto,*" ),
+            Classes = { style }
+        };
+        for ( var column = 0; column < panes.Length; column ++ )
+        {
+            Place( grid, Text( panes[ column ].Heading, StudioClasses.Strong ), 0, column );
+            Place( grid, panes[ column ].Pane, 1, column );
+        }
+
+        return grid;
     }
 
     /// <summary>A named button that runs <paramref name="action"/> inside the dialog.</summary>
@@ -173,7 +203,7 @@ internal class StudioDialog : Window
     }
 
     /// <summary>Places a control at one edge of a dialog's dock panel.</summary>
-    protected static Control Docked( Control control, Avalonia.Controls.Dock dock )
+    protected static Control Docked( Control control, Dock dock )
     {
         DockPanel.SetDock( control, dock );
         return control;
@@ -184,14 +214,19 @@ internal class StudioDialog : Window
         var row = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-dialog-pair" }
+            Classes = { StudioClasses.DialogPair }
         };
+
+        row.Children.Add( Label( left, leftControl ) );
+        Place( row, Label( right, rightControl ), 0, 1 );
+        return row;
+
         Control Label( string text, Control field )
         {
-            StudioControls.NameField( field, text );
+            NameField( field, text );
             return new StackPanel
             {
-                Classes = { "studio-dialog-pair-field" },
+                Classes = { StudioClasses.DialogPairField },
                 Children =
                 {
                     new TextBlock
@@ -202,9 +237,5 @@ internal class StudioDialog : Window
                 }
             };
         }
-
-        row.Children.Add( Label( left, leftControl ) );
-        StudioControls.Place( row, Label( right, rightControl ), 0, 1 );
-        return row;
     }
 }

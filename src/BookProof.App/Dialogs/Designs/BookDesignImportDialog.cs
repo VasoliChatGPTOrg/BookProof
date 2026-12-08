@@ -6,18 +6,18 @@ internal sealed class BookDesignImportDialog : StudioDialog
     internal BookDesignImportDialog( BookDesignImport import )
     {
         Title = UiText.RibbonImportBookDesign;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var confirm = Register( "BookDesignImportConfirm", PrimaryButton( UiText.ImportBookDesignAction, () => true ) );
         List<Control> lines =
         [
             DialogTitle( Title ),
-            StudioControls.WrappedText( UiText.Format( UiText.BookDesignImportSummary, import.Design.Name, import.Design.Styles.Length ) ),
-            StudioControls.WrappedText( import.Palette is { } palette ? UiText.Format( UiText.BookDesignImportPalette, palette.Name ) : UiText.BookDesignImportNoPalette )
+            WrappedText( UiText.Format( UiText.BookDesignImportSummary, import.Design.Name, import.Design.Styles.Length ) ),
+            WrappedText( import.Palette is { } palette ? UiText.Format( UiText.BookDesignImportPalette, palette.Name ) : UiText.BookDesignImportNoPalette )
         ];
         if ( import.CollidedName is { } collided )
         {
-            lines.Add( Register( "BookDesignImportCollision", StudioControls.WrappedText( UiText.Format( UiText.BookDesignImportCollision, collided, import.Design.Name ) ) ) );
+            lines.Add( Register( "BookDesignImportCollision", WrappedText( UiText.Format( UiText.BookDesignImportCollision, collided, import.Design.Name ) ) ) );
         }
 
         Content = ScrollingForm( lines, confirm, new StackPanel() );

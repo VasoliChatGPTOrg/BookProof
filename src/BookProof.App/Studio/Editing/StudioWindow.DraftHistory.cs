@@ -1,4 +1,3 @@
-using Avalonia.Input;
 
 namespace Vipl.BookProof.App;
 
@@ -11,7 +10,7 @@ public sealed partial class StudioWindow
         control.AddHandler( KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
         {
-            if ( !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.Key is not ( Key.Z or Key.Y ) )
+            if ( !ShortcutConvention.Current.IsHistoryKey( e.KeyModifiers, e.Key, out var redo ) )
                 return;
             e.Handled = true;
             if ( buffer.ReadOnly )
@@ -20,7 +19,7 @@ public sealed partial class StudioWindow
                 return;
             }
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-            await ExecuteAsync( e.Key == Key.Y || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "redo" : "undo" );
+            await ExecuteAsync( redo ? "redo" : "undo" );
         } ),
             Avalonia.Interactivity.RoutingStrategies.Tunnel,
             true );
@@ -34,7 +33,6 @@ public sealed partial class StudioWindow
             {
                 Header = id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit
             };
-            bool Available() => !buffer.ReadOnly && Session.Buffers.Contains( buffer ) && Session.DescribeHistory( buffer, id == "redo" ).CanStep;
             menu.Opening += ( _, _ ) =>
             {
                 item.IsEnabled = Available();
@@ -51,6 +49,8 @@ public sealed partial class StudioWindow
                 await ExecuteAsync( id );
             } );
             menu.Items.Add( item );
+            continue;
+            bool Available() => !buffer.ReadOnly && Session.Buffers.Contains( buffer ) && Session.DescribeHistory( buffer, id == "redo" ).CanStep;
         }
         menu.Items.Add( new Separator() );
     }
@@ -85,6 +85,14 @@ public sealed partial class StudioWindow
         }
 
         var showCommands = AddDesignContextCommands( menu, () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design ) );
+
+        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
+        menu.Tag = ( Action ) ShowState;
+        menu.Opening += ( _, _ ) => ShowState();
+
+        edit.ContextMenu = menu;
+        return;
+
         void ShowState()
         {
             cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
@@ -92,12 +100,6 @@ public sealed partial class StudioWindow
             paste.IsEnabled = !edit.IsReadOnly;
             showCommands();
         }
-
-        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
-        menu.Tag = ( Action ) ShowState;
-        menu.Opening += ( _, _ ) => ShowState();
-
-        edit.ContextMenu = menu;
     }
 
     private async Task UndoOrRedoAsync( bool redo )

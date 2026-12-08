@@ -51,8 +51,14 @@ public sealed class DocumentPresentation
     private const double DefaultHeight = DefaultWidth * 1.4142;
     private const int DefaultMargin = 25;
 
+    /// <summary>A column count that lets the reading view choose as many columns as the pane's width holds.</summary>
+    public const int AutomaticColumns = 0;
+
+    /// <summary>The most text columns the continuous reading flow sets side by side.</summary>
+    public const int MaximumColumns = 4;
+
     public double Width { get; set; } = DefaultWidth;
-    public double Height { get; set; } = DefaultHeight;
+    public double Height { get; init; } = DefaultHeight;
     public double Top { get; set; } = DefaultMargin;
     public double Bottom { get; set; } = DefaultMargin;
     public double Left { get; set; } = DefaultMargin;
@@ -61,9 +67,11 @@ public sealed class DocumentPresentation
     public DocumentTypography Typography { get; set; }
     public ReadingFont Font { get; set; }
 
+    /// <summary>Text columns of the continuous reading flow: one, a fixed count, or <see cref="AutomaticColumns"/>.</summary>
+    public int Columns { get; set; } = 1;
+
     public static DocumentPresentation Normalize( DocumentPresentation? value )
     {
-        static double Number( double? value, double min, double max, double fallback ) => value is { } n && double.IsFinite( n ) ? Math.Clamp( n, min, max ) : fallback;
         var width = Number( value?.Width, MinimumDimension, MaximumWidth, DefaultWidth );
         var height = Number( value?.Height, MinimumDimension, MaximumHeight, DefaultHeight );
         return new()
@@ -73,10 +81,12 @@ public sealed class DocumentPresentation
             FitToPane = value?.FitToPane ?? true,
             Typography = value is not null && Enum.IsDefined( value.Typography ) ? value.Typography : DocumentTypography.Book,
             Font = value is not null && Enum.IsDefined( value.Font ) ? value.Font : ReadingFont.Book,
+            Columns = Math.Clamp( value?.Columns ?? 1, AutomaticColumns, MaximumColumns ),
             Top = Number( value?.Top, 0, height * MaximumMarginFraction, DefaultMargin ),
             Bottom = Number( value?.Bottom, 0, height * MaximumMarginFraction, DefaultMargin ),
             Left = Number( value?.Left, 0, width * MaximumMarginFraction, DefaultMargin ),
             Right = Number( value?.Right, 0, width * MaximumMarginFraction, DefaultMargin )
         };
+        static double Number( double? value, double min, double max, double fallback ) => value is { } n && double.IsFinite( n ) ? Math.Clamp( n, min, max ) : fallback;
     }
 }

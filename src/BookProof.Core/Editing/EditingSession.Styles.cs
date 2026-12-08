@@ -71,18 +71,15 @@ public sealed partial class EditingSession
             sourceId,
             targetId,
             path,
-            Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => buffer.Path ),
+            Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).Select( buffer => buffer.Path ),
             ChangeVersion );
 
     /// <summary>Replaces the previewed references as one undoable transaction after checking that the book did not change since.</summary>
     public Task ReplaceStyleAsync( StyleReplacementPreview preview, CancellationToken ct = default )
     {
-        if ( preview.Version != ChangeVersion )
-        {
-            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
-        }
-
-        return StyleTransactionAsync( book => StyleReplacement.Apply( book, preview ), ct );
+        return preview.Version == ChangeVersion
+            ? StyleTransactionAsync( book => StyleReplacement.Apply( book, preview ), ct )
+            : throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
     }
 
     /// <summary>Groups of styles that define the same tag with the same properties.</summary>
@@ -94,18 +91,15 @@ public sealed partial class EditingSession
         => StyleMerge.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ),
             survivorId,
             mergedIds,
-            Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).Select( buffer => buffer.Path ),
+            Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).Select( buffer => buffer.Path ),
             ChangeVersion );
 
     /// <summary>Merges the previewed styles as one undoable transaction after checking that the book did not change since.</summary>
     public Task MergeStylesAsync( StyleMergePreview preview, CancellationToken ct = default )
     {
-        if ( preview.Version != ChangeVersion )
-        {
-            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
-        }
-
-        return StyleTransactionAsync( book => StyleMerge.Apply( book, preview ), ct );
+        return preview.Version == ChangeVersion
+            ? StyleTransactionAsync( book => StyleMerge.Apply( book, preview ), ct )
+            : throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
     }
 
     /// <summary>Compares a style library with the book's catalog without changing anything.</summary>

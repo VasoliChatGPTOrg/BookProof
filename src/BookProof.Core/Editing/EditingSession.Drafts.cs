@@ -21,7 +21,7 @@ public sealed partial class EditingSession
     {
         var modified = Buffers
             .Where( b => b.Modified && ( selected is null || b.Side == BookSide.Revision && selected.Contains( b.Path ) ) )
-            .Select( b => ( Buffer: b, Revision: b.Revision, Draft: b.Draft, Baseline: b.Baseline ) )
+            .Select( b => ( Buffer: b, b.Revision, b.Draft, b.Baseline ) )
             .ToArray();
         if ( selected is not null && modified.Length != selected.Count )
         {
@@ -29,7 +29,7 @@ public sealed partial class EditingSession
         }
         if ( modified.Length == 0 )
             return;
-        var buffered = Buffers.Select( buffer => ( Buffer: buffer, Revision: buffer.Revision ) ).ToArray();
+        var buffered = Buffers.Select( buffer => ( Buffer: buffer, buffer.Revision ) ).ToArray();
         var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var revision = BookRevision.Capture( after );
         var version = ChangeVersion;
@@ -40,7 +40,7 @@ public sealed partial class EditingSession
         var decisions = CaptureReviewDecisions( ct );
         var reviewInputs = decisions.Inputs;
         var inputs = modified.Select( entry =>
-            ( Path: entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
+            ( entry.Buffer.Path, entry.Draft, MatchesBaseline: after.Resources.ContainsKey( entry.Buffer.Path ) && after.GetResourceSource( entry.Buffer.Path ) == entry.Baseline ) ).ToArray();
         ImmutableArray<DraftStyleInput> styleInputs = [ .. modified.Select( entry => new DraftStyleInput( entry.Buffer.Path, entry.Baseline, entry.Draft ) ) ];
         string[] unselected = selected is null ? [] : [ .. Buffers.Where( buffer => buffer.Modified && !selected.Contains( buffer.Path ) ).Select( buffer => buffer.Path ) ];
         var profile = Project.Profile;
@@ -90,7 +90,7 @@ public sealed partial class EditingSession
         // Optional cleanup is adopted only when every captured buffer remains current.
         var current = buffered.Length == Buffers.Count && buffered.All( entry => entry.Buffer.Revision == entry.Revision );
         var committed = current ? staged.Normalized : staged.Raw;
-        ImmutableArray<SourceFileTransformation> transformations = current ? staged.Transformations : [];
+        var transformations = current ? staged.Transformations : [];
         CommitRevision( snapshot,
             committed,
             () =>
@@ -109,7 +109,7 @@ public sealed partial class EditingSession
 
     /// <summary>Adopts the staged content and its matching review decisions as one history transaction.</summary>
     private void CommitRevision( Snapshot snapshot, PreparedRevision staged, Action? acceptCommittedBuffers = null,
-        ImmutableArray<SourceFileTransformation> transformations = default, CitationLibrary? citations = null )
+        ImmutableArray<SourceFileTransformation> transformations = default, CitationLibrary? citations = null, ReferenceSystemLibrary? references = null )
     {
         if ( citations is not null )
         {
@@ -118,6 +118,14 @@ public sealed partial class EditingSession
                 Citations = Project.Citations
             };
             Project.ReplaceCitations( citations );
+        }
+        if ( references is not null )
+        {
+            snapshot = snapshot with
+            {
+                References = Project.References
+            };
+            Project.ReplaceReferences( references );
         }
         _history.Push( snapshot );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
@@ -129,12 +137,11 @@ public sealed partial class EditingSession
         }
 
         RefreshCleanBuffers( transformations );
-        if ( !transformations.IsDefaultOrEmpty )
+        if ( transformations.IsDefaultOrEmpty )
+            return;
+        foreach ( var transformation in transformations )
         {
-            foreach ( var transformation in transformations )
-            {
-                transformation.MapView( Workspace.ViewFor( BookSide.Revision, transformation.Path ) );
-            }
+            transformation.MapView( Workspace.ViewFor( BookSide.Revision, transformation.Path ) );
         }
     }
 
@@ -142,7 +149,7 @@ public sealed partial class EditingSession
     {
         AcceptBuffers( () =>
         {
-            foreach ( var buffer in Buffers.Where( b => !b.Modified && b.Side == BookSide.Revision ) )
+            foreach ( var buffer in Buffers.Where( b => b is { Modified: false, Side: BookSide.Revision } ) )
             {
                 if ( Project.After?.FindResource( buffer.Path ) is { IsText: true } )
                 {

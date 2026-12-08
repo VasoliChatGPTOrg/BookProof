@@ -15,9 +15,14 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    // Shared by the workspace and Validation ribbon tests and SelectRibbonPage: one owner for finding a ribbon page by
+    // its kind, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static TabItem RibbonTab( StudioWindow studio, StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+
     private static TabItem SelectRibbonPage( StudioWindow studio, StudioRibbonTab kind )
     {
-        var tab = studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
+        var tab = RibbonTab( studio, kind );
         studio.Ribbon.SelectedItem = tab;
         studio.UpdateLayout();
         return tab;
@@ -45,15 +50,16 @@ internal sealed partial class GuiSuite
 
     private static Control OpenRibbonGroup( TabItem tab, string caption )
     {
-        var strip = ( Vipl.BookProof.App.Shell.Ribbon.RibbonStrip ) tab.Content!;
-        var group = strip.Children.OfType<Vipl.BookProof.App.Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
-        if ( group.Child is Button { Flyout: Flyout menu } trigger )
+        var strip = ( Shell.Ribbon.RibbonStrip ) tab.Content!;
+        var group = strip.Children.OfType<Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
+        if ( group.Child is not Button { Flyout: Flyout menu } trigger )
         {
-            menu.ShowAt( trigger );
-            Dispatcher.UIThread.RunJobs();
-            return ( Control ) menu.Content!;
+            return group.Child!;
         }
-        return group.Child!;
+
+        menu.ShowAt( trigger );
+        Dispatcher.UIThread.RunJobs();
+        return ( Control ) menu.Content!;
     }
 
     /// <summary>The card of one named style in the Styles tab gallery strip.</summary>
@@ -89,7 +95,7 @@ internal sealed partial class GuiSuite
     /// Runs a navigation command and checks the element it is at and the status it reports: the start of the status
     /// after a move, the whole status when the command has nowhere to go.
     /// </summary>
-    private void NavigateTo( StudioWindow studio, string command, string path, string id, string status, bool stays = false )
+    private static void NavigateTo( StudioWindow studio, string command, string path, string id, string status, bool stays = false )
     {
         Execute( studio, command );
         var reported = studio.GlobalStatus.Text ?? "";
@@ -106,7 +112,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Types into the revision's first document in Code before a marker and returns the resulting draft.</summary>
-    private string DraftBefore( StudioWindow studio, string marker, string typed )
+    private static string DraftBefore( StudioWindow studio, string marker, string typed )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 0 );
         code.Document.Insert( code.CaretOffset, typed );
@@ -147,8 +153,16 @@ internal sealed partial class GuiSuite
         return studio;
     }
 
+    /// <summary>The sample revision open in Code, with the editor of its book.xhtml.</summary>
+    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor ) OpenSampleRevisionCode()
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        Execute( studio, "view-code" );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
     /// <summary>Runs Undo, checks that the Revision's book.xhtml is <paramref name="before"/> again and closes the session.</summary>
-    private void UndoRestoresBook( StudioWindow studio, string before, string message )
+    private static void UndoRestoresBook( StudioWindow studio, string before, string message )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == before, message );
@@ -163,6 +177,16 @@ internal sealed partial class GuiSuite
         return OpenRevision( book );
     }
 
+    // Shared by the proofing rule, exclusion, ignore, navigation and dictionary tests: one owner for the closing check
+    // that the Revision's book.xhtml is still the opened source with no history step, and for closing the session,
+    // required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static void CloseUnchangedSource( StudioWindow studio, string source )
+    {
+        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
+        studio.CloseTestSession();
+    }
+
     private StudioWindow OpenTwoChapterRevision( string first, string second )
     {
         var book = LinkBook();
@@ -171,14 +195,14 @@ internal sealed partial class GuiSuite
         return OpenRevision( book );
     }
 
-    private void CheckTwoChapterSources( StudioWindow studio, string first, string second )
+    private static void CheckTwoChapterSources( StudioWindow studio, string first, string second )
     {
         var book = studio.Session.Project.After!;
         Check( book.GetDocumentSource( "book.xhtml" ) == first );
         Check( book.GetDocumentSource( "second.xhtml" ) == second );
     }
 
-    private void UndoRestoresChapter( StudioWindow studio, string expected )
+    private static void UndoRestoresChapter( StudioWindow studio, string expected )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected );
@@ -196,11 +220,11 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The text runs of the Revision's Design paragraphs, in reading order.</summary>
-    private static IEnumerable<Avalonia.Controls.Documents.Run> RevisionDesignRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
+    private static IEnumerable<Run> RevisionDesignRuns( StudioWindow studio ) => studio.Views[ BookSide.Revision ].DesignBlocks
         .OrderBy( entry => entry.Key.Index )
         .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) )
         .OfType<SelectableTextBlock>()
-        .SelectMany( display => display.Inlines!.OfType<Avalonia.Controls.Documents.Run>() );
+        .SelectMany( display => display.Inlines!.OfType<Run>() );
 
     /// <summary>Whether every menu item of a command shows it checked.</summary>
     private static bool MenuChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<MenuItem>().All( item => item.IsChecked );
@@ -221,10 +245,23 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Clicks the single button of a command, as a pointer would, and runs the work it queues.</summary>
-    private static void ClickCommandButton( StudioWindow studio, string id )
+    private static void ClickCommandButton( StudioWindow studio, string id, StudioRibbonTab? ribbon = null )
     {
-        studio.Commands[ id ].OfType<Button>().Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        CommandControls<Button>( studio, id, ribbon ).Single().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
+    }
+
+    // Issue #441 (Reading and Annotations ribbons, 199af93d) places panel toggles and display options on the Reading
+    // ribbon as well, so a command can own one control per ribbon. Tests written for one ribbon's control name that
+    // ribbon here; without a ribbon every control of the command is returned, as before.
+    private static IEnumerable<T> CommandControls<T>( StudioWindow studio, string id, StudioRibbonTab? ribbon = null )
+        where T : Control
+    {
+        var controls = studio.Commands[ id ].OfType<T>();
+        if ( ribbon is not { } kind )
+            return controls;
+        var tab = RibbonTab( studio, kind );
+        return controls.Where( control => control.GetLogicalAncestors().Contains( tab ) );
     }
 
     /// <summary>Second chapters in locked synchronization with the Revision Code editor that leads them.</summary>
@@ -253,8 +290,7 @@ internal sealed partial class GuiSuite
     /// <summary>Turns the wheel over the middle of a pane's viewport, as a reader does when starting to scroll it.</summary>
     private static void WheelOver( StudioWindow studio, ScrollViewer scroll ) =>
         studio.MouseWheel( scroll.TranslatePoint( new Point( scroll.Bounds.Width / 2, scroll.Bounds.Height / 2 ), studio )!.Value,
-            new Vector( 0, - 1 ),
-            RawInputModifiers.None );
+            new Vector( 0, - 1 ) );
 
     /// <summary>Lays out pending viewport changes, publishes their readings and waits for the synchronization they start.</summary>
     private static void SettleSynchronization( StudioWindow studio )
@@ -284,6 +320,26 @@ internal sealed partial class GuiSuite
         return editor;
     }
 
+    // Shared by the comparison option and Compare/Edit tab tests: one owner for selecting a range in the Revision editor
+    // of a resource and then focusing it, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    private static void SelectRevisionCode( StudioWindow studio, string path, int start, int length )
+    {
+        var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+        editor.Select( start, length );
+        editor.TextArea.Focus();
+    }
+
+    // Shared by the view continuity and DOM structure tests: one owner for opening the navigation book as the
+    // revision with one of its resources active in the given view. Same gate and owner request as above.
+    private StudioWindow OpenNavigationRevisionAt( string path, string viewCommand )
+    {
+        var studio = OpenRevision( NavigationBook() );
+        studio.ActivateBookSource( BookSide.Revision, path );
+        Execute( studio, viewCommand );
+        return studio;
+    }
+
     private ( StudioWindow Studio, Book Original, Dictionary<string, byte[]> OriginalBytes ) OpenNavigationBooks( string? screen = null )
     {
         var original = NavigationBook();
@@ -291,21 +347,28 @@ internal sealed partial class GuiSuite
         return ( OpenBooks( original, NavigationBook(), screen ), original, bytes );
     }
 
-    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Editor, string Draft ) ArrangeCodeDraft( StudioWindow studio,
-        string path, string suffix, int? selectionStart = null, int selectionLength = 0 )
+    // Opens the revision source and extends its draft, the usual way a check leaves unsaved work behind.
+    private static SourceBuffer AppendToDraft( StudioWindow studio, string path, string suffix )
     {
         var buffer = studio.Session.Open( BookSide.Revision, path );
         studio.Session.UpdateDraft( buffer, buffer.Draft + suffix );
+        return buffer;
+    }
+
+    private static ( SourceBuffer Buffer, string Draft ) ArrangeCodeDraft( StudioWindow studio,
+        string path, string suffix, int? selectionStart = null, int selectionLength = 0 )
+    {
+        var buffer = AppendToDraft( studio, path, suffix );
         var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
         if ( selectionStart is { } start )
         {
             editor.Select( start, selectionLength );
         }
 
-        return ( buffer, editor, buffer.Draft );
+        return ( buffer, buffer.Draft );
     }
 
-    private void PlaceLinkBookCaret( StudioWindow studio, string mode, int offset )
+    private static void PlaceLinkBookCaret( StudioWindow studio, string mode, int offset )
     {
         Execute( studio, mode );
         if ( mode == "view-code" )
@@ -340,7 +403,22 @@ internal sealed partial class GuiSuite
     private static EditableDesignParagraph DesignParagraphWithId( StudioWindow studio, string id ) =>
         studio.EditorHost.GetVisualDescendants().OfType<EditableDesignParagraph>().Single( item => item.Tag is DocumentLocation location && location.ElementId == id );
 
-    /// <summary>Saves the window as rendered when a capture directory is configured; otherwise does nothing.</summary>
+    /// <summary>
+    /// Saves the workspace as it is rendered now, without a layout pass of its own, when a capture directory is
+    /// configured; otherwise does nothing. The checks that follow see the window exactly as without the capture.
+    /// </summary>
+    private static void SaveCapture( StudioWindow studio, string file )
+    {
+        if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
+            return;
+        Directory.CreateDirectory( captures );
+        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, file ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+    }
+
+    /// <summary>Saves the workspace after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
+    private static void SaveLaidOutCapture( StudioWindow studio, string file ) => SaveCapture( ( Window ) studio, file );
+
+    /// <summary>Saves the window after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
     private static void SaveCapture( Window window, string file )
     {
         if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
@@ -355,6 +433,6 @@ internal sealed partial class GuiSuite
     private static ( StackPanel Row, Button[] Buttons ) ShellActions( Window dialog )
     {
         var actions = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-dialog-shell-actions" ) );
-        return ( actions, actions.Children.OfType<Button>().ToArray() );
+        return ( actions, [ .. actions.Children.OfType<Button>() ] );
     }
 }

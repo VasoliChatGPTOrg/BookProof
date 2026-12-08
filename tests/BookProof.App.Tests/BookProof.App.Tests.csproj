@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BookProof.App/BookProof.App.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
-    <!-- The failed-check exception of the Core suite, so both suites report a failed check with one type (#512). -->
-    <Compile Include="../BookProof.Tests/CheckFailedException.cs" Link="CheckFailedException.cs" />
   </ItemGroup>
 </Project>

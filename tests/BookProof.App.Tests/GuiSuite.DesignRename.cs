@@ -25,19 +25,22 @@ internal sealed partial class GuiSuite
             Execute( studio, "new-book-design" );
             var saved = BookThemes.Catalog( studio.Session.Project.After! ).Single( theme => theme.Name == "House style" );
 
+            Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignRenamed, "Press style" ),
+                "The saved design was not renamed: " + studio.GlobalStatus.Text );
+            Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
+            return;
+
             string? Renamed( string name )
             {
                 studio.DialogAnswers.RenameBookDesign = _ => Task.FromResult<string?>( name );
                 Execute( studio, "rename-book-design" );
                 return BookThemes.Catalog( studio.Session.Project.After! ).Single( theme => theme.Id == saved.Id ).Name;
             }
-
-            Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignRenamed, "Press style" ),
-                "The saved design was not renamed: " + studio.GlobalStatus.Text );
-            Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
-            studio.CloseTestSession();
         } );
 
+        // Issue #261: exporting a book design writes a portable file without changing the book; issue #260 added importing it,
+        // with a colliding name only after confirmation. Issue #501 (TD-54): the suggested file name is not checked, so it is a
+        // discard.
         Test( "Export and import book design write a portable file without changing the book and import a colliding name only after confirmation",
             () =>
         {
@@ -45,7 +48,7 @@ internal sealed partial class GuiSuite
             var revision = Snapshot( studio.Session.Project.After! );
             var path = Path.Combine( TempDirectory, "exported.bpdesign" );
             string? offered = null;
-            studio.Files.SavePath = ( name, pattern ) =>
+            studio.Files.SavePath = ( _, pattern ) =>
             {
                 offered = pattern;
                 return Task.FromResult<string?>( path );
@@ -69,7 +72,6 @@ internal sealed partial class GuiSuite
             Check( BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Name == previewed!.Design.Name && !BookThemes.IsPreset( theme ) )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignImported, previewed!.Design.Name ),
                 "The confirmed import was not saved: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         Test( "Book colors apply a chosen palette as the book's own stylesheet, cancel without edits and undo",

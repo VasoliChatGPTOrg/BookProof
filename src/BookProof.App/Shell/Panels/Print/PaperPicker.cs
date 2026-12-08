@@ -32,7 +32,7 @@ internal sealed class PaperPicker
         Favorite = new ToggleButton
         {
             Content = Glyph( "bookmark" ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
         Describe( Favorite, UiText.PaperPickerFavorite );
         Formats = new ComboBox
@@ -45,27 +45,27 @@ internal sealed class PaperPicker
         ApplyCustom = new Button
         {
             Content = UiText.PaperPickerApplyCustom,
-            Classes = { "studio-command-surface", "studio-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command }
         };
         var searchLine = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Classes = { "studio-paper-picker-line" },
+            Classes = { StudioClasses.PaperPickerLine },
             Children = { Search }
         };
         Place( searchLine, Favorite, 0, 1 );
         var customLine = new Grid
         {
             ColumnDefinitions = new( "*,Auto,*,Auto" ),
-            Classes = { "studio-paper-picker-line" },
+            Classes = { StudioClasses.PaperPickerLine },
             Children = { CustomWidth }
         };
-        Place( customLine, Text( UiText.PaperPickerBy, "muted" ), 0, 1 );
+        Place( customLine, Text( UiText.PaperPickerBy, StudioClasses.Muted ), 0, 1 );
         Place( customLine, CustomHeight, 0, 2 );
-        Place( customLine, Text( PaperUnits.Symbol( _unit ), "muted" ), 0, 3 );
+        Place( customLine, Text( PaperUnits.Symbol( _unit ), StudioClasses.Muted ), 0, 3 );
         Root = new StackPanel
         {
-            Classes = { "studio-paper-picker" },
+            Classes = { StudioClasses.PaperPicker },
             Children = { searchLine, Formats, customLine, ApplyCustom }
         };
         List();

@@ -4,7 +4,8 @@
     <TargetFramework>net11.0-ios</TargetFramework>
     <OutputType>Exe</OutputType>
     <AssemblyName>BookProof.iOS</AssemblyName>
-    <SupportedOSPlatformVersion>13.6</SupportedOSPlatformVersion>
+    <!-- The required PDFium framework targets iOS 17 on both device and simulator (#516, #518). -->
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
     <ApplicationId>org.bookproof.app</ApplicationId>
     <ApplicationTitle>BookProof</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>

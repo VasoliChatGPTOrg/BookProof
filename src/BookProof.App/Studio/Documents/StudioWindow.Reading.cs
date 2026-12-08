@@ -25,7 +25,26 @@ public sealed partial class StudioWindow
         _caretViewportReads.Add( side );
         _pendingViewportReads.Remove( ( side, EditorView.Code ) );
         // Layout scrolls caused by revealing a caret must not replace that caret with a viewport anchor.
-        Dispatcher.UIThread.Post( () => _caretViewportReads.Remove( side ), DispatcherPriority.Background );
+        Dispatcher.UIThread.Post( () => ReleaseCaretViewportReads( side ), DispatcherPriority.Background );
+    }
+
+    /// <summary>
+    /// Ends the suppression of a caret's reveal. The reveal scrolls the Code viewport in a layout pass, and every later pass can
+    /// raise another scroll event at that revealed position. The pending reveal is laid out now and its viewport becomes the
+    /// Code reading without navigating, so those events find the viewport unmoved and the caret keeps leading synchronization.
+    /// </summary>
+    private void ReleaseCaretViewportReads( BookSide side )
+    {
+        if ( !_closed )
+        {
+            UpdateLayout();
+            if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && ReadCodeViewport( side ) is { } revealed )
+            {
+                StoreRendererReading( revealed, EditorView.Code, ReadingInput( side ) == EditorView.Code );
+            }
+        }
+
+        _caretViewportReads.Remove( side );
     }
 
     private void SuppressBookRevealReads( BookSide side )
@@ -70,13 +89,12 @@ public sealed partial class StudioWindow
         {
             foreach ( var ( side, path ) in State.ReadingResources )
             {
-                if ( _syncReading.GetValueOrDefault( side ) && Session.BookFor( side ) is { } book && WorkspaceState.IsTextResource( book, path ) )
+                if ( !_syncReading.GetValueOrDefault( side ) || Session.BookFor( side ) is not { } book || !WorkspaceState.IsTextResource( book, path ) )
+                    continue;
+                State.ActiveResources[ side ] = path;
+                if ( State.ActiveSide == side )
                 {
-                    State.ActiveResources[ side ] = path;
-                    if ( State.ActiveSide == side )
-                    {
-                        State.ActivePath = path;
-                    }
+                    State.ActivePath = path;
                 }
             }
         }
@@ -133,11 +151,10 @@ public sealed partial class StudioWindow
             view.DesignReading = reading;
             State.DesignReadingResources[ side ] = path;
         }
-        if ( logical )
-        {
-            view.Reading = reading;
-            State.ReadingResources[ side ] = path;
-        }
+        if ( !logical )
+            return;
+        view.Reading = reading;
+        State.ReadingResources[ side ] = path;
     }
 
     private void CaptureDesignReading( BookSide side )
@@ -170,11 +187,18 @@ public sealed partial class StudioWindow
 
     private void CaptureCodeReading( BookSide side )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed )
-            return;
+        if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && ReadCodeViewport( side ) is { } reading )
+        {
+            PublishReading( reading, EditorView.Code );
+        }
+    }
+
+    /// <summary>The reading at the top of a side's Code viewport; the viewport's horizontal offset is kept with its document view.</summary>
+    private ReadingPosition? ReadCodeViewport( BookSide side )
+    {
         var editors = Views[ side ].Editors.Values.ToArray();
         if ( editors.Length == 0 )
-            return;
+            return null;
         NativeCodeEditor editor;
         double offset;
         var outer = Views[ side ].CodeScroll;
@@ -191,7 +215,7 @@ public sealed partial class StudioWindow
         var location = ( DocumentLocation ) editor.Tag!;
         var buffer = Session.FindBuffer( side, location.Path );
         if ( buffer is null )
-            return;
+            return null;
         var height = Math.Max( 1, editor.TextArea.TextView.DefaultLineHeight );
         var line = Math.Clamp( ( int ) ( offset / height ) + 1, 1, editor.Document.LineCount );
         var view = State.ViewFor( side, buffer.Path );
@@ -206,16 +230,14 @@ public sealed partial class StudioWindow
         var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * ReadingProbeFraction ) );
         var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
         var sourceLocation = SourceLocation( buffer, raw );
-        if ( sourceLocation.BlockIndex is null && buffer.Error is null && Session.BookFor( side )?.FindDocument( buffer.Path ) is not null )
+        if ( sourceLocation.BlockIndex is not null || buffer.Error is not null || Session.BookFor( side )?.FindDocument( buffer.Path ) is null )
+            return new ReadingPosition( sourceLocation, offset % height / height );
+        var opening = SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
+        if ( opening is { } start )
         {
-            var opening = SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
-            if ( opening is { } start )
-            {
-                sourceLocation = SourceLocation( buffer, start );
-            }
+            sourceLocation = SourceLocation( buffer, start );
         }
-        var reading = new ReadingPosition( sourceLocation, ( offset % height ) / height );
-        PublishReading( reading, EditorView.Code );
+        return new ReadingPosition( sourceLocation, offset % height / height );
     }
 
     private ReadingPosition? LastRendererReading( BookSide side, EditorView renderer )
@@ -278,21 +300,10 @@ public sealed partial class StudioWindow
             var active = State.ResourceFor( side, book );
             if ( active is null )
                 continue;
-            string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
-                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
-                book.FindDocument( remembered ) is not null ? remembered : active;
             var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );
             var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
             var independent = HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
-            ReadingPosition? RendererReading( EditorView renderer )
-            {
-                if ( !independent )
-                    return reading;
-                var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
-                var preference = State.ViewFor( side, ReadingResource( resources ) );
-                return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
-            }
             RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
             var design = RendererReading( EditorView.Design );
             if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error is not null )
@@ -301,6 +312,20 @@ public sealed partial class StudioWindow
             }
 
             RestoreDesignViewport( side, design );
+            continue;
+
+            string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
+                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
+                book.FindDocument( remembered ) is not null ? remembered : active;
+
+            ReadingPosition? RendererReading( EditorView renderer )
+            {
+                if ( !independent )
+                    return reading;
+                var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
+                var preference = State.ViewFor( side, ReadingResource( resources ) );
+                return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
+            }
         }
         foreach ( var ( key, target ) in Views.Blocks )
         {

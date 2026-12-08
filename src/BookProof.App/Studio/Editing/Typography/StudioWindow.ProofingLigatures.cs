@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
     {
         if ( Session.Project.After is not { IsEpub: true } )
             return UiText.OpenARevisionEPUBFirst;
-        if ( Session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Error is not null ) )
+        if ( Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Error: not null } ) )
             return UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
         return CurrentProofingScopeKind switch
         {
@@ -39,6 +39,7 @@ public sealed partial class StudioWindow
         await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );
         await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( UiText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
+        return;
 
         bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );
@@ -67,7 +68,7 @@ public sealed partial class StudioWindow
                 source.Text,
                 selection?.Range.Anchor ?? 0,
                 selection?.Range.Active ?? source.Text.Length,
-                State.ProofingExclusions.Where( exclusion => exclusion.Path == source.Path ).ToArray() ) )
+                [ .. State.ProofingExclusions.Where( exclusion => exclusion.Path == source.Path ) ] ) )
             .ToArray();
         var label = scope switch
         {

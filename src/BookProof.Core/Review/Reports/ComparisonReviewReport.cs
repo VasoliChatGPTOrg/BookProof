@@ -43,7 +43,7 @@ public static class ComparisonReviewReports
     public const string FileExtension = ".json";
 
     /// <summary>Original characters shown on each side of a difference in its context excerpt.</summary>
-    public const int ContextLength = 40;
+    private const int ContextLength = 40;
 
     /// <summary>
     /// The current differences in comparison order with their decisions, followed by the restored identities. A reviewed decision
@@ -60,10 +60,9 @@ public static class ComparisonReviewReports
             .ToArray();
         var listed = current.Select( row => row.Id ).ToHashSet( StringComparer.Ordinal );
         var gone = restored
-            .Where( fingerprint => listed.Add( fingerprint ) )
+            .Where( listed.Add )
             .Select( fingerprint => new ComparisonReviewRow( fingerprint, null, ChangeReviewStatus.Restored, null, null, null, null, null, null ) );
         ImmutableArray<ComparisonReviewRow> rows = [ .. current, .. gone ];
-        int Count( ChangeReviewStatus status ) => rows.Count( row => row.Status == status );
         return new( FormatName,
             CurrentVersion,
             FileName( project.Before?.Name ),
@@ -76,6 +75,7 @@ public static class ComparisonReviewReports
             Count( ChangeReviewStatus.Skipped ),
             Count( ChangeReviewStatus.Restored ),
             rows );
+        int Count( ChangeReviewStatus status ) => rows.Count( row => row.Status == status );
     }
 
     public static string Serialize( ComparisonReviewReport report ) => JsonSerializer.Serialize( report, ComparisonReviewReportJson.Default.ComparisonReviewReport );

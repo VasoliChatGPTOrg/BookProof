@@ -1,3 +1,4 @@
+using Avalonia.LogicalTree;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
@@ -26,9 +27,52 @@ internal sealed partial class GuiSuite
         CaptureRibbonSurfaces( output );
         CaptureRibbonTabs();
         CaptureReferenceImport();
+        CaptureCitationInsertion();
+        CaptureZoteroWebConnection();
         CapturePrintPageSetup();
+        CaptureTransformRules();
+        CaptureTextNormalization();
+        CaptureOcrHeuristics();
+        CaptureStructureReview();
+        CapturePrintProfileFindings();
+        CapturePrintParagraphPreview();
+        CapturePrintSpacingPreview();
+        CapturePrintFontFamilies();
+        CapturePrintCoverPreview();
+        CapturePrintPageMap();
+        CapturePrintComparison();
+        CaptureProofingFindings();
+        CaptureAccessibilityProblems();
+        CaptureCitationStyle();
+        CaptureBibliography();
+        CaptureBibliographySettings();
+        CaptureCitationRefresh();
         _captureReport.Save();
         return _failed == 0 ? 0 : 1;
+    }
+
+    // Issue #602: show native audit and validation rows together across the supported dock widths and themes.
+    private void CaptureAccessibilityProblems() => Test( "The shared Problems table renders accessibility and validation rows across themes and widths",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Problems captures need a capture report." );
+        var studio = OpenAccessibilityProblems();
+        CapturePanelAtWidths( report, studio, "accessibility-problems", studio.UpdateLayout );
+        studio.CloseTestSession();
+    } );
+
+    private static void CapturePanelAtWidths( GuiCaptureReport report, StudioWindow studio, string name, Action prepare )
+    {
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                Dispatcher.UIThread.RunJobs();
+                prepare();
+                report.Add( studio, name + "-" + theme + "-" + size, "panel", theme );
+            }
+        }
     }
 
     private void CaptureReferenceImport() => Test( "The reference import preview renders at the documented workspace widths and themes",
@@ -59,23 +103,259 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
-    private void CapturePrintPageSetup() => Test( "The print inspector's page setup with its paper and device pickers renders in each application theme",
+    // Issue #385 (native dialog, truthful state, localized and keyboard accessible): the key dialog is rendered in every
+    // application theme after the API refused a key, so its masked field, its refusal and its storage note can be reviewed.
+    private void CaptureZoteroWebConnection() => Test( "The Zotero web API connection dialog renders a refused key in each application theme",
         () =>
     {
-        var report = _captureReport ?? throw new InvalidOperationException( "Print settings captures need a capture report." );
-        var studio = OpenDemoDesign();
-        Execute( studio, "workspace-print", "print-paper" );
+        var report = _captureReport ?? throw new InvalidOperationException( "Zotero web captures need a capture report." );
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup );
-            studio.PrintSettings.PaperPickerOf( "paper" )!.Root.BringIntoView();
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
-            report.Add( studio, "print-page-setup-" + theme, "inspector", theme );
+            var ( command, dialog ) = OpenZoteroWebConnection( studio );
+            EnterZoteroWebKey( dialog, "Wrong000000000000000000A" );
+            dialog.UpdateLayout();
+            report.Add( dialog, "zotero-web-connection-" + theme, "popup-or-dialog", theme );
+            dialog.Close();
+            Pump( command );
         }
 
         studio.CloseTestSession();
     } );
+
+    // Issue #445 (paper and device pickers), from 09ffab34: the page setup capture. Issue #444 (findings in the inspector)
+    // gives its print inspector rendering one owner with the findings capture; what it renders is unchanged.
+    private void CapturePrintPageSetup() => CapturePrintInspector( "The print inspector's page setup with its paper and device pickers renders in each application theme",
+        "print-page-setup",
+        studio => Execute( studio, "print-paper" ),
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.PageSetup );
+            studio.PrintSettings.PaperPickerOf( "paper" )!.Root.BringIntoView();
+        } );
+
+    // Issue #444 (findings in the inspector): the list of a profile's refused values and unknown fields, with a refused
+    // value selected and its field showing the value it refused, is rendered for review in every theme.
+    private void CapturePrintProfileFindings() => CapturePrintInspector( "The print inspector's profile findings with a refused value selected render in each application theme",
+        "print-profile-findings",
+        studio =>
+        {
+            Execute( studio, "print-inspector" );
+            studio.PrintSettings.Change( PrintProfileFile.Parse( RefusedPrintProfile ), UiText.PrintProfileImport );
+        },
+        studio =>
+        {
+            var findings = studio.PrintSettings.Findings;
+            findings.List.SelectedIndex = 1;
+            findings.Root.BringIntoView();
+            Check( findings.List.IsEffectivelyVisible, "The print profile findings must be visible in the capture" );
+        } );
+
+    // Issue #587 (effective computed preview; GUI captures): the paragraph fields with a stated minimum line height and a
+    // blank line between paragraphs, each with the line that says what the print makes of it, rendered for review in every theme.
+    private void CapturePrintParagraphPreview() => CapturePrintInspector( "The print inspector's paragraph fields with their computed line height and spacing render in each application theme",
+        "print-paragraph-preview",
+        PreparePrintParagraphPreview,
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false ) );
+
+    /// <summary>Opens the paragraph settings and states a minimum line height and a blank line between paragraphs, as one inspector change.</summary>
+    private static void PreparePrintParagraphPreview( StudioWindow studio )
+    {
+        Execute( studio, "print-paragraph-settings" );
+        var profile = PrintProfiles.Edit( PrintProfiles.Edit( studio.PrintSettings.Profile, "minLeading", PrintSettingValue.Of( 160m ) ), "blankLine", PrintSettingValue.Of( true ) );
+        studio.PrintSettings.Change( profile, UiText.PrintProfileImport );
+    }
+
+    // Issue #587 (effective computed preview; GUI captures): the spacing fields of the same profile, where the blank line
+    // says the space it puts between paragraphs and the stated space after says that the print does not use it meanwhile.
+    private void CapturePrintSpacingPreview() => CapturePrintInspector( "The print inspector's paragraph spacing fields with the blank line's computed effect render in each application theme",
+        "print-spacing-preview",
+        PreparePrintParagraphPreview,
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "blankLineSize", false ) );
+
+    // Issue #592 ("installed font enumeration/selector"; "native GUI/captures"): the font fields with a stated body font that
+    // is not installed, so the field shows the print's warning beneath it, rendered for review in every theme.
+    private void CapturePrintFontFamilies() => CapturePrintInspector( "The print inspector's font fields with a stated family that is not installed render in each application theme",
+        "print-font-families",
+        studio =>
+        {
+            Execute( studio, "print-font-options" );
+            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), UiText.PrintProfileImport );
+        },
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Fonts, "font", false ) );
+
+    // Issue #590 ("native UI/captures"): the running matter page map as several lines, one of which the print leaves out
+    // and lists under the field, rendered for review in every theme.
+    private void CapturePrintPageMap() => CapturePrintInspector( "The print inspector's running matter page map with a statement it leaves out renders in each application theme",
+        "print-page-map",
+        studio =>
+        {
+            // Typed into the field, as a person edits it, so the inspector's edit reaches the project profile and the preview.
+            Execute( studio, "print-page-numbering" );
+            ( ( TextBox ) studio.PrintSettings.Editor( "pageMap" )! ).Text = "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}";
+            Dispatcher.UIThread.RunJobs();
+        },
+        studio =>
+        {
+            // The field after the map is brought into view, so the problem listed under the map shows above it.
+            studio.PrintSettings.Reveal( PrintSettingCategory.RunningMatter, "footnotePlacement", false );
+            Check( studio.PrintSettings.ProblemsOf( "pageMap" ) is not null, "The page map capture must show the statement the print leaves out" );
+            Dispatcher.UIThread.RunJobs();
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.Artifacts is { } shown && PeachDrawing.PDF.PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
+                "The preview of the page map capture does not show the labels of the map" );
+        } );
+
+    // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
+    // the print of a synthetic Original beside the print of its longer, reworded Revision, at one page in every theme and
+    // every capture width, and as facing spreads of the first changed page, so a person can review the comparison.
+    private void CapturePrintComparison() => Test( "Before and after renders the print of the Original beside the print of the Revision in each application theme and width",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Print comparison captures need a capture report." );
+        var studio = OpenBooks( PrintComparisonBook( 20 ), PrintComparisonBook( 30, revisedFrom: 10 ) );
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "workspace-print", "print-compare" );
+        SelectRibbonPage( studio, StudioRibbonTab.Typesetting );
+        CapturePanelAtWidths( report, studio, "print-compare", () =>
+        {
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
+        } );
+
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "theme-light", "print-view-facing" );
+        while ( studio.PrintPreview.View.Page < studio.PrintPreview.Before!.Pages.ChangedPages[ 0 ] )
+        {
+            Execute( studio, "print-next-page" );
+        }
+
+        SettlePrintPreview( studio );
+        report.Add( studio, "print-compare-facing-light-normal", "panel", "light" );
+        studio.CloseTestSession();
+    } );
+
+    /// <summary>
+    /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>
+    /// runs once, <paramref name="show"/> before each capture.
+    /// </summary>
+    private void CapturePrintInspector( string description, string name, Action<StudioWindow> prepare, Action<StudioWindow> show ) => Test( description,
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Print settings captures need a capture report." );
+        var studio = OpenDemoDesign();
+        Execute( studio, "workspace-print" );
+        prepare( studio );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            show( studio );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            SettlePrintPreview( studio );
+            report.Add( studio, name + "-" + theme, "inspector", theme );
+        }
+
+        studio.CloseTestSession();
+    } );
+
+    // Issue #454 (actual screenshots per #399): the text transform rule editor is rendered in every application theme after a
+    // dry run of ordered rules over Serbian Cyrillic and Latin text, with one change rejected and the selected change compared
+    // in its source, so a person can review the rule list, the editor, the changes and the compare.
+    private void CaptureTransformRules() => Test( "The text transform rule editor renders a dry run with a rejected change and its compare in each application theme",
+        () => CaptureReviewDialog<TransformRulesDialog>( OpenTransformBooks(), "print-add-rule", "transform-rules", DryRunCaptureRules, rejected: 3, selected: 4 ) );
+
+    /// <summary>Enters three ordered rules over Serbian Cyrillic and Latin text and runs their dry run, as the rule editor capture shows it.</summary>
+    private static void DryRunCaptureRules( TransformRulesDialog dialog )
+    {
+        EnterTransformRule( dialog, "Crtice", "--", "—" );
+        AddTransformRule( dialog, "Razmaci oko crte", @"\s—\s", "\u2009—\u2009", regex: true );
+        AddTransformRule( dialog, "Navodnici", "„([^“]*)“", "«$1»", regex: true );
+        RunTransformDryRun( dialog );
+    }
+
+    // Issue #451 (actual screenshots per #399): the text normalization review is rendered in every application theme after a
+    // preview of Serbian Cyrillic to Latin, with one word rejected, the word split by markup compared and the foreign word listed as
+    // left as written, so a person can review the options, the changes, the compare and the kept places.
+    private void CaptureTextNormalization() => Test( "The text normalization review renders a Cyrillic to Latin preview with a rejected word and its compare in each application theme",
+        () => CaptureReviewDialog<TextNormalizationDialog>( OpenNormalizationBooks(), "print-normalize-text", "text-normalization", PreviewCaptureNormalization, rejected: 1, selected: 2 ) );
+
+    /// <summary>Previews Serbian Cyrillic to Latin over the normalization books, as the normalization review capture shows it.</summary>
+    private static void PreviewCaptureNormalization( TextNormalizationDialog dialog )
+    {
+        Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
+        RunTransformDryRun( dialog );
+    }
+
+    // Issue #452 (actual screenshots per #399): the OCR heuristics review is rendered in every application theme after a preview
+    // of four rules over OCR damage in English and Serbian Cyrillic, with one join rejected and the heading proposal compared with
+    // its evidence, so a person can review the rules, their tuning and findings, the proposals and the compare.
+    private void CaptureOcrHeuristics() => Test( "The OCR heuristics review renders a preview of four rules with a rejected join and a compared heading in each application theme",
+        () => CaptureReviewDialog<OcrHeuristicsDialog>( OpenHeuristicBooks(), "print-heuristics", "ocr-heuristics", PreviewFixtureHeuristics, rejected: 2, selected: 3 ) );
+
+    // Issue #453 (actual screenshots per #399): the structure detection review is rendered in every application theme after a
+    // preview of chapters with a rule and page break, a scene break, the reading start, the first image and two contents levels
+    // over Latin and Cyrillic headings, with the scene break shown in its source, so a person can review the settings, the
+    // anchored matches and the source.
+    private void CaptureStructureReview() => Test( "The structure detection review renders a preview of anchored matches with a page break shown in its source in each application theme",
+        () => CaptureReviewDialog<StructureDetectionDialog>( OpenStructureBooks(), "print-detect-chapters", "structure-detection", EnterFixtureStructure, rejected: null, selected: 4 ) );
+
+    /// <summary>
+    /// Renders a review dialog of the Print workspace in each application theme once <paramref name="preview"/> has run its
+    /// preview, with one change rejected when the review decides changes and another selected for the compare, and closes the studio.
+    /// </summary>
+    private void CaptureReviewDialog<TDialog>( StudioWindow studio, string command, string name, Action<TDialog> preview, int? rejected, int selected )
+        where TDialog : Window
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Review dialog captures need a capture report." );
+        Execute( studio, "workspace-print" );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            var ( dialog, operation ) = OpenTextDialog<TDialog>( studio, command );
+            preview( dialog );
+            var changes = Find<ListBox>( dialog, "TransformChanges" );
+            if ( rejected is { } decided )
+            {
+                changes.SelectedIndex = decided;
+                ClickNamed( dialog, "TransformReject" );
+            }
+
+            changes.SelectedIndex = selected;
+            CaptureAndCancel( report, dialog, operation, name + "-" + theme, theme );
+        }
+
+        studio.CloseTestSession();
+    }
+
+    // Issue #446 (the preview beside the revision, laid out in the background), from 5d4d26fc (#442, actual native screenshots):
+    // the Print workspace captures waited only for pending UI jobs, so most showed "Preparing the print preview…" and one
+    // flipped with timing. A capture now waits for the print the preview asked for and for the images its layout requested.
+    /// <summary>
+    /// In the Print workspace, waits until the preview shows its print and every page image its current layout asked for,
+    /// bounded by <see cref="UiWaitTimeout"/>; elsewhere it does nothing.
+    /// </summary>
+    private static void SettlePrintPreview( StudioWindow studio )
+    {
+        if ( studio.State.ActiveWorkspace != WorkspaceKind.Print )
+            return;
+
+        var preview = studio.PrintPreview;
+        Pump( () => studio.PrintPreviewTask );
+        // The thumbnails and units of the shown print ask for their images once they are laid out.
+        studio.UpdateLayout();
+        Pump( preview.ImagesTask );
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        Check( preview.Artifacts is not null && preview.Message is null, "The print preview did not show its print before the capture: " + preview.Message );
+    }
+
+    private static void CaptureAndCancel( GuiCaptureReport report, Window dialog, Task command, string name, string theme )
+    {
+        Dispatcher.UIThread.RunJobs();
+        dialog.UpdateLayout();
+        report.Add( dialog, name, "popup-or-dialog", theme );
+        InvokeTextDialogButton( dialog, UiText.Cancel, command );
+    }
 
     private static IEnumerable<( string Name, AppearancePreference Preference )> ShowEachCaptureTheme( StudioWindow studio )
     {
@@ -113,14 +393,39 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Every group of every visible ribbon tab at a window width, with the tab it belongs to shown.</summary>
-    private static IEnumerable<( StudioRibbonTab Tab, RibbonGroup Group )> RibbonGroupsAt( StudioWindow studio, double width )
+    private static IEnumerable<( StudioRibbonTab Tab, RibbonGroup Group )> RibbonGroupsAt( StudioWindow studio, double width ) =>
+        ShowEachRibbonTab( studio, width )
+            .SelectMany( _ => ( ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content! ).Children.OfType<RibbonGroup>(),
+                ( tab, group ) => ( tab, group ) );
+
+    /// <summary>The ribbon tabs the header shows, in its order.</summary>
+    private static StudioRibbonTab[] ShownRibbonTabs( StudioWindow studio ) =>
+        [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( tab => tab.Tag ).OfType<StudioRibbonTab>() ];
+
+    /// <summary>
+    /// Shared by the print ribbon (#442) and Reading ribbon (#441) tests: at one window width, adds to <paramref name="faults"/> each
+    /// group of <paramref name="tabs"/> that runs past the ribbon, each chosen control without an accessible name (or tooltip, when
+    /// required) and each glyph that two icon commands of a group share, and returns the chosen controls it saw.
+    /// </summary>
+    private static IEnumerable<Control> RibbonGroupFaultsAt( StudioWindow studio, double width, Func<StudioRibbonTab, bool> tabs, Func<Control, bool> chosen, bool tooltips,
+        List<string> faults )
     {
-        foreach ( var tab in ShowEachRibbonTab( studio, width ) )
+        foreach ( var ( tab, group ) in RibbonGroupsAt( studio, width ).Where( entry => tabs( entry.Tab ) ) )
         {
-            var strip = ( RibbonStrip ) ( ( TabItem ) studio.Ribbon.SelectedItem! ).Content!;
-            foreach ( var group in strip.Children.OfType<RibbonGroup>() )
+            var where = $"{tab}/{AutomationProperties.GetName( group )} at {width}";
+            var strip = ( RibbonStrip ) group.Parent!;
+            if ( group.IsVisible && group.Bounds.Right > strip.Bounds.Width + 0.5 )
             {
-                yield return ( tab, group );
+                faults.Add( where + " runs past the ribbon" );
+            }
+
+            var controls = group.GetLogicalDescendants().OfType<Control>().Where( chosen ).ToArray();
+            faults.AddRange( controls.Where( control => string.IsNullOrWhiteSpace( AutomationProperties.GetName( control ) ) || tooltips && ToolTip.GetTip( control ) is null )
+                .Select( control => where + ": " + ( control.Tag ?? control.Name ) + " has no accessible name or tooltip" ) );
+            faults.AddRange( SharedGlyphs( controls.OfType<Button>().Where( button => button.Classes.Contains( "studio-icon-command" ) ) ).Select( same => where + ": one glyph for " + same ) );
+            foreach ( var control in controls )
+            {
+                yield return control;
             }
         }
     }
@@ -134,6 +439,9 @@ internal sealed partial class GuiSuite
         .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )
         .Select( same => string.Join( " = ", same.Select( entry => entry.Name ).Distinct() ) );
 
+    // Issue #470 (shared contextual validation ribbon; real screenshots per #399): the ribbon captures, which render the
+    // Compare tab in the comparison workspace since 9745d4b7 (#354, #359), also render the Validation ribbon of Structure,
+    // so a person can review it at every width.
     private void CaptureRibbonTabs() => Test( "Every visible ribbon tab renders at narrow, normal and wide widths in each application theme",
         () =>
     {
@@ -154,18 +462,50 @@ internal sealed partial class GuiSuite
 
         // The contextual Compare tab exists only in the comparison workspace.
         Execute( studio, "theme-light", "two-way" );
-        foreach ( var ( size, width ) in CaptureWidths )
-        {
-            ResizeStudio( studio, width );
-            SelectRibbonPage( studio, StudioRibbonTab.Compare );
-            Dispatcher.UIThread.RunJobs();
-            studio.UpdateLayout();
-            report.Add( studio, "ribbon-compare-light-" + size, "ribbon-tab", "light" );
-        }
+        CaptureLightTab( StudioRibbonTab.Compare );
         Execute( studio, "mode-edit" );
+        // Issue #470 (shared contextual validation ribbon): the checking workspaces show the Validation ribbon that Edit does not.
+        Execute( studio, "workspace-structure" );
+        CaptureLightTab( StudioRibbonTab.Validation );
+        // Issue #442 (test width 480-1440 DIP, all themes, actual native screenshots): the Print workspace's five ribbons with
+        // their compact fields and disabled engine commands, at each width in the light theme and in every theme at the normal width.
+        Execute( studio, "workspace-print" );
+        foreach ( var tab in PrintRibbonTabs )
+        {
+            CaptureLightTab( tab );
+        }
+
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ).Where( shown => shown.Name != "light" ) )
+        {
+            foreach ( var tab in PrintRibbonTabs )
+            {
+                CaptureTab( tab, theme, CaptureWidths.Single( item => item.Name == "normal" ) );
+            }
+        }
+
+        Execute( studio, "theme-light", "workspace-edit" );
 
         Check( Preserved( studio.Session.Project.After!, initial ) );
         studio.CloseTestSession();
+        return;
+
+        void CaptureTab( StudioRibbonTab tab, string theme, ( string Name, double Width ) size )
+        {
+            ResizeStudio( studio, size.Width );
+            SelectRibbonPage( studio, tab );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            SettlePrintPreview( studio );
+            report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-" + theme + "-" + size.Name, "ribbon-tab", theme );
+        }
+
+        void CaptureLightTab( StudioRibbonTab tab )
+        {
+            foreach ( var size in CaptureWidths )
+            {
+                CaptureTab( tab, "light", size );
+            }
+        }
     } );
 
     private void CaptureRibbonSurfaces( string? output = null )
@@ -178,6 +518,46 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             var initial = Snapshot( studio.Session.Project.After! );
+
+            foreach ( var ( id, scheme ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
+            {
+                Execute( studio, id );
+                SelectRibbonPage( studio, StudioRibbonTab.Home );
+                Frame( studio, "home-" + scheme.ToString().ToLowerInvariant() );
+            }
+            Execute( studio, "theme-light", "application-menu" );
+            var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
+            FlyoutFrame( save, "application-menu" );
+            KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
+            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
+            var layouts = ( Flyout ) picker.Flyout!;
+            layouts.ShowAt( picker );
+            Dispatcher.UIThread.RunJobs();
+            FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
+            layouts.Hide();
+            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, UiText.RibbonMoreStyles, "styles-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, UiText.RibbonMoreThemes, "design-expanded" );
+            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
+            OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
+            DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
+            DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
+            var reading = Track( new ReadingSettingsDialog( new() ) );
+            reading.Show( studio );
+            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
+            choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
+            Frame( reading, "reading-settings" );
+            var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
+            Check( Equals( sample.Background, reading.FindResource( "Studio.Document.SepiaPaper" ) ) );
+            reading.Close();
+            SelectRibbonPage( studio, StudioRibbonTab.Proofing );
+            Frame( studio, "review" );
+            Execute( studio, "two-way" );
+            SelectRibbonPage( studio, StudioRibbonTab.Compare );
+            Frame( studio, "compare-two-way" );
+            Execute( studio, "three-way" );
+            Frame( studio, "compare-three-way" );
+            Check( Preserved( studio.Session.Project.After!, initial ) );
+            return;
 
             void Frame( TopLevel surface, string name )
             {
@@ -230,46 +610,6 @@ internal sealed partial class GuiSuite
                 Frame( dialog, name );
                 dialog.Close();
             }
-
-            foreach ( var ( id, scheme ) in StudioThemes.Choices.Where( choice => choice.Preference != AppearancePreference.System ) )
-            {
-                Execute( studio, id );
-                SelectRibbonPage( studio, StudioRibbonTab.Home );
-                Frame( studio, "home-" + scheme.ToString().ToLowerInvariant() );
-            }
-            Execute( studio, "theme-light", "application-menu" );
-            var save = studio.Commands[ "save" ].OfType<Button>().Single( button => !button.Classes.Contains( "studio-icon-command" ) );
-            FlyoutFrame( save, "application-menu" );
-            KeyStroke( TopLevel.GetTopLevel( save )!, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
-            var picker = studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) );
-            var layouts = ( Flyout ) picker.Flyout!;
-            layouts.ShowAt( picker );
-            Dispatcher.UIThread.RunJobs();
-            FlyoutFrame( ( Control ) layouts.Content!, "workspace-layouts" );
-            layouts.Hide();
-            OpenGallery( StudioRibbonTab.Styles, UiText.RibbonStyleGallery, UiText.RibbonMoreStyles, "styles-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, UiText.RibbonMoreThemes, "design-expanded" );
-            OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
-            OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
-            DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
-            DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
-            var reading = Track( new ReadingSettingsDialog( new() ) );
-            reading.Show( studio );
-            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
-            choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
-            Frame( reading, "reading-settings" );
-            var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
-            Check( Equals( sample.Background, reading.FindResource( "Studio.Document.SepiaPaper" ) ) );
-            reading.Close();
-            SelectRibbonPage( studio, StudioRibbonTab.Proofing );
-            Frame( studio, "review" );
-            Execute( studio, "two-way" );
-            SelectRibbonPage( studio, StudioRibbonTab.Compare );
-            Frame( studio, "compare-two-way" );
-            Execute( studio, "three-way" );
-            Frame( studio, "compare-three-way" );
-            Check( Preserved( studio.Session.Project.After!, initial ) );
-            studio.CloseTestSession();
         } );
     }
 }

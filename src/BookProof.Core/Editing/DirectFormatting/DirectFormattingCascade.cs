@@ -72,7 +72,7 @@ internal static class DirectFormattingCascade
     private static string? DesiredValue( IElement element, string property, string value )
     {
         var parent = element.Parent ?? throw new InvalidOperationException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
-        var probe = ( IElement ) element.Clone( true );
+        var probe = ( IElement ) element.Clone();
         // Important belongs only to this disposable probe: it computes the requested value in the same ancestry and position.
         // Persisted override declarations always keep normal priority.
         probe.GetStyle().SetProperty( property, value, "important" );

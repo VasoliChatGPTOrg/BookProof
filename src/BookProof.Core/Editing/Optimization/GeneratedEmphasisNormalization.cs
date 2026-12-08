@@ -38,7 +38,7 @@ internal static class GeneratedEmphasisNormalization
             if ( SourceClassEditing.Replace( inputs.Source, written, tokens, ErrorText.OptimizationVisualEmphasis ) is not { } classes )
                 continue;
             var prefix = written.Name[ .. ( written.Name.IndexOf( ':' ) + 1 ) ];
-            string[] tags = [ .. ( bold ? new[] { prefix + HtmlTags.Bold } : [] ), .. ( italic ? new[] { prefix + HtmlTags.Italic } : [] ) ];
+            string[] tags = [ .. bold ? new[] { prefix + HtmlTags.Bold } : [], .. italic ? new[] { prefix + HtmlTags.Italic } : [] ];
             var opening = string.Concat( tags.Select( tag => "<" + tag + ">" ) );
             var closing = string.Concat( tags.Reverse().Select( tag => "</" + tag + ">" ) );
             var offsets = new List<int>();

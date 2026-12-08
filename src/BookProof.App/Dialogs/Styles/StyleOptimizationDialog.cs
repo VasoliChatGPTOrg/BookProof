@@ -9,21 +9,21 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
     internal StyleOptimizationOptionsDialog( bool currentAvailable, bool selectionAvailable )
     {
         Title = UiText.OptimizeStyles;
-        Classes.Add( "studio-style-optimization-options" );
+        Classes.Add( StudioClasses.StyleOptimizationOptions );
         DialogOption<StyleOptimizationScope>[] scopes =
         [
-            .. ( selectionAvailable ? new[]
+            .. selectionAvailable ? new[]
             {
                 new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.Selection, UiText.OptimizationSelection )
-            } : [] ),
-            .. ( currentAvailable ? new[]
+            } : [],
+            .. currentAvailable ? new[]
             {
                 new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.CurrentHtml, UiText.OptimizationCurrentHtml )
-            } : [] ),
+            } : [],
             new( StyleOptimizationScope.EntireEpub, UiText.OptimizationEntireEpub )
         ];
         var scope = ChoiceField( "OptimizationScope", scopes, scopes[ 0 ].Value, UiText.OptimizationScope );
-        var mode = ChoiceField<StyleOptimizationMode>( "OptimizationMode",
+        var mode = ChoiceField( "OptimizationMode",
             [
                 new( StyleOptimizationMode.Conservative, UiText.OptimizationConservative ),
                 new( StyleOptimizationMode.Consolidate, UiText.OptimizationConsolidate ),
@@ -34,14 +34,14 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
         var preview = PrimaryButton( UiText.Preview, () => new StyleOptimizationSettings(
             ( ( DialogOption<StyleOptimizationScope> ) scope.SelectedItem! ).Value,
             ( ( DialogOption<StyleOptimizationMode> ) mode.SelectedItem! ).Value ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.OptimizationExplanation ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.OptimizationExplanation ) ],
             preview,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    StudioControls.Text( UiText.OptimizationScope ), scope, StudioControls.Text( UiText.OptimizationMode ), mode
+                    Text( UiText.OptimizationScope ), scope, Text( UiText.OptimizationMode ), mode
                 }
             } );
     }
@@ -62,7 +62,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
     {
         _preview = preview;
         Title = UiText.OptimizeStyles;
-        Classes.Add( "studio-style-optimization-preview" );
+        Classes.Add( StudioClasses.StyleOptimizationPreview );
         var refactor = preview.Request.Mode == StyleOptimizationMode.RefactorSuggestions;
         _suggestions = Register( "OptimizationSuggestions", new ComboBox
         {
@@ -90,35 +90,29 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
         var counts = UiText.Format( UiText.OptimizationSummary, summary.Properties, summary.RemovedSpans, summary.MergedSpans,
             summary.Rules, summary.Consolidated, summary.Skipped );
         var notices = string.Join( "\n", preview.Notices.Select( notice => notice.Path.Length == 0 ? notice.Message : notice.Path + ": " + notice.Message ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( counts ),
-            StudioControls.WrappedText( refactor ? UiText.OptimizationRefactorApproval : UiText.OptimizationPreviewExplanation ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( counts ),
+            WrappedText( refactor ? UiText.OptimizationRefactorApproval : UiText.OptimizationPreviewExplanation ) ],
             _apply,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     _suggestions,
                     _name,
                     _css,
-                    StudioControls.Text( UiText.OptimizationAffectedFiles ),
+                    Text( UiText.OptimizationAffectedFiles ),
                     _files,
-                    StudioControls.Text( UiText.OptimizationBefore ),
+                    Text( UiText.OptimizationBefore ),
                     _before,
-                    StudioControls.Text( UiText.OptimizationAfter ),
+                    Text( UiText.OptimizationAfter ),
                     _after,
-                    StudioControls.WrappedText( notices )
+                    WrappedText( notices )
                 }
             } );
         _suggestions.SelectionChanged += ( _, _ ) => RefreshFiles();
         _files.SelectionChanged += ( _, _ ) => RefreshSource();
-        _name.PropertyChanged += ( _, args ) =>
-        {
-            if ( args.Property == TextBox.TextProperty )
-            {
-                RefreshSource();
-            }
-        };
+        _name.WhenTextChanges( RefreshSource );
         RefreshFiles();
     }
 
@@ -126,7 +120,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
     {
         IsReadOnly = true,
         AcceptsReturn = true,
-        Classes = { "studio-optimization-source" }
+        Classes = { StudioClasses.OptimizationSource }
     }, label );
 
     private void RefreshFiles()

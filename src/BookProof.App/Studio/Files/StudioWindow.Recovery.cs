@@ -7,9 +7,6 @@ public sealed partial class StudioWindow
     private Task _recoveryWrite = Task.CompletedTask;
     private ( EditingSession Session, long Version, long Revisions )? _recorded;
 
-    /// <summary>The pause before the next recovery version, or that version's write; tests wait for it.</summary>
-    internal Task RecoveryTask { get; private set; } = Task.CompletedTask;
-
     /// <summary>The folder holding this workspace's recovery versions, or null in a preview.</summary>
     internal string? RecoveryDirectory => _recovery?.Directory;
 
@@ -24,7 +21,7 @@ public sealed partial class StudioWindow
     {
         if ( _recovery is null || _closed )
             return;
-        RecoveryTask = WriteRecoveryAfterPauseAsync( _recoveryWork.Begin() );
+        _ = WriteRecoveryAfterPauseAsync( _recoveryWork.Begin() );
     }
 
     private async Task WriteRecoveryAfterPauseAsync( LatestOperation.Ticket operation )
@@ -56,7 +53,7 @@ public sealed partial class StudioWindow
     private async Task WriteChangedRecoveryVersionAsync()
     {
         var signature = RecoverySignature();
-        if ( _recovery is null || _closed || signature == _recorded || !Session.Dirty && !Session.HasDrafts )
+        if ( _recovery is null || _closed || signature == _recorded || Session is { Dirty: false, HasDrafts: false } )
             return;
         if ( Session.Project.Before is null && Session.Project.After is null )
             return;

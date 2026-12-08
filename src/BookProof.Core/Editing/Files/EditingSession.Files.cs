@@ -7,10 +7,10 @@ public sealed partial class EditingSession
     {
         string? path = null;
         await RevisionTransactionAsync( ( book, _ ) =>
-        {
-            path = BookFiles.AddDocument( book, name, title, after );
-            return Task.CompletedTask;
-        },
+            {
+                path = BookFiles.AddDocument( book, name, title, after );
+                return Task.CompletedTask;
+            },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct );
         return path!;
@@ -21,10 +21,10 @@ public sealed partial class EditingSession
     {
         string? renamed = null;
         await RevisionTransactionAsync( ( book, _ ) =>
-        {
-            renamed = BookFiles.Rename( book, path, name );
-            return Task.FromResult( new RevisionEdit( book, [], ( path, renamed ) ) );
-        },
+            {
+                renamed = BookFiles.Rename( book, path, name );
+                return Task.FromResult( new RevisionEdit( book, [], ( path, renamed ) ) );
+            },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct );
         Workspace.RenameResource( BookSide.Revision, path, renamed! );
@@ -37,10 +37,10 @@ public sealed partial class EditingSession
     {
         string? created = null;
         await RevisionTransactionAsync( ( book, _ ) =>
-        {
-            created = BookFiles.Split( book, path, expectedSource, offset, name );
-            return Task.FromResult( new RevisionEdit( book, [], ( path, created ) ) );
-        },
+            {
+                created = BookFiles.Split( book, path, expectedSource, offset, name );
+                return Task.FromResult( new RevisionEdit( book, [], ( path, created ) ) );
+            },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct );
         return created!;
@@ -50,10 +50,10 @@ public sealed partial class EditingSession
     public async Task RemoveResourceAsync( string path, CancellationToken ct = default )
     {
         await RevisionTransactionAsync( ( book, _ ) =>
-        {
-            BookFiles.Remove( book, path );
-            return Task.CompletedTask;
-        },
+            {
+                BookFiles.Remove( book, path );
+                return Task.CompletedTask;
+            },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct );
         ReleaseMissingBuffers();

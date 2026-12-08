@@ -106,7 +106,7 @@ public sealed partial class StudioWindow
     private Task ReplaceStyleAsync() => _sourceEdits.RunAsync( async work =>
     {
         var context = CaptureStyleManagement();
-        var activePath = State.ActiveSide == BookSide.Revision && State.ActivePath is { } path && context.Book.FindDocument( path ) is not null ? path : null;
+        var activePath = State is { ActiveSide: BookSide.Revision, ActivePath: { } path } && context.Book.FindDocument( path ) is not null ? path : null;
         var choice = await CurrentStyleChoiceAsync( work, context, Dialogs.StyleReplacementAsync( this, StyleCatalog( context ), activePath, Session.PreviewStyleReplacement ) );
         if ( choice is null )
             return;
@@ -160,10 +160,10 @@ public sealed partial class StudioWindow
         NamedStyle[] styles = [ .. catalog.Where( style => chosen.Contains( style.Id ) ) ];
         await WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
-        {
-            await Storage.WriteStyleLibraryAsync( styles, path, ProtectedFileInputs() );
-            GlobalStatus.Text = UiText.Format( UiText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) );
-        } );
+            {
+                await Storage.WriteStyleLibraryAsync( styles, path, ProtectedFileInputs() );
+                GlobalStatus.Text = UiText.Format( UiText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) );
+            } );
     }
 
     /// <summary>

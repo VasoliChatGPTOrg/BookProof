@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     private IReadOnlyList<Size> PdfPageSizes( ImmutableArray<byte> pdf )
     {
         var scale = Options.Pdf.PreviewDpi / PdfPointsPerInch;
-        return [ .. PdfRasterizer.PageSizes( pdf.ToArray() ).Select( size => size * scale ) ];
+        return [ .. PdfRasterizer.PageSizes( [ .. pdf ] ).Select( size => size * scale ) ];
     }
 
     private ScrollViewer LivePdfContinuous()
@@ -52,14 +52,11 @@ public sealed partial class StudioWindow
         Session.ShowPdfPage( page );
         Session.Touch();
         State.PdfView.Page = page;
-        if ( _livePdfPageInput is not null )
-        {
-            _livePdfPageInput.Value = page;
-        }
+        _livePdfPageInput?.Value = page;
 
         QueuePositionStatus();
         UpdateSelectedChangeDetails();
-        if ( State.ThreeWay && State.Mode == WorkMode.Compare )
+        if ( State is { ThreeWay: true, Mode: WorkMode.Compare } )
         {
             PdfNavigationChanged();
         }
@@ -73,10 +70,7 @@ public sealed partial class StudioWindow
             var fraction = State.PdfView.Page == page ? State.PdfView.ViewportY : 0;
             State.PdfView.Page = page;
             view.ScrollToPage( page, fraction );
-            if ( _livePdfPageInput is not null )
-            {
-                _livePdfPageInput.Value = page;
-            }
+            _livePdfPageInput?.Value = page;
         }
 
         QueuePositionStatus();
@@ -92,10 +86,7 @@ public sealed partial class StudioWindow
         State.PdfView.Page = page;
         State.PdfView.ViewportY = 0;
         view.ShowPage( page );
-        if ( _livePdfPageInput is not null )
-        {
-            _livePdfPageInput.Value = page;
-        }
+        _livePdfPageInput?.Value = page;
 
         QueuePositionStatus();
         UpdateSelectedChangeDetails();
@@ -149,7 +140,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( "pdf-continuous" ) ?? [] )
         {
-            control.Classes.Set( "selected", State.PdfView.Continuous );
+            control.Classes.Set( StudioClasses.Selected, State.PdfView.Continuous );
             if ( control is MenuItem item )
             {
                 item.IsChecked = State.PdfView.Continuous;

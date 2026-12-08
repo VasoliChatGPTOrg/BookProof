@@ -12,7 +12,6 @@ internal sealed partial class GuiSuite
         var list = Find<ListBox>( studio, "StudioBookmarks" );
         var filter = Find<TextBox>( studio, "StudioBookmarkFilter" );
         var progress = Find<TextBlock>( studio, "StudioReadingProgress" );
-        string[] Rows() => [ .. list.Items.Select( row => row!.ToString()! ) ];
         var marked = studio.State.Bookmarks.Single();
         var percent = ReadingProgress.Percent( ( double ) marked.Offset / original.Length );
         Check( marked.Book == studio.Session.Project.After!.Name && Rows().SequenceEqual( [ UiText.Format( UiText.BookmarkListDetail, "Marked sentence", "book.xhtml", UiText.Format( UiText.ProgressPercent, percent ) ) ] ),
@@ -69,9 +68,11 @@ internal sealed partial class GuiSuite
 
         // Workspaces share the bookmarks and the reopened project keeps them with their names.
         Execute( studio, "workspace-reading" );
-        Check( studio.State.Bookmarks.Count == 2 && studio.State.Bookmarks[ 0 ].Label == "Key passage", "Changing the workspace changed the bookmarks" );
+        Check( studio.State.Bookmarks is [ { Label: "Key passage" }, _ ], "Changing the workspace changed the bookmarks" );
         ReopenProject( studio, "bookmark-states.bookproof" );
         Check( studio.State.Bookmarks.Count == 2 && studio.State.Bookmarks[ 0 ] == renamed, "The renamed bookmark did not survive reopening the project" );
         studio.CloseTestSession();
+        return;
+        string[] Rows() => [ .. list.Items.Select( row => row!.ToString()! ) ];
     } );
 }

@@ -20,22 +20,8 @@ internal sealed class SourceViewDialog : StudioDialog
 
     internal SourceViewDialog( SourceViewChoice current )
     {
-        Classes.Add( "studio-source-view-dialog" );
+        Classes.Add( StudioClasses.SourceViewDialog );
         Title = UiText.CodeAndSplitPreferences2;
-        T Field<T>( string name, T field ) where T : Control
-        {
-            Register( name, field );
-            AutomationProperties.SetName( field,
-                field is ContentControl { Content: string label } ? label : name switch
-                {
-                    "SourceFontSize" => UiText.CodeFontSize,
-                    "SourceZoom" => UiText.CodeScalePercent,
-                    "SourceLayout" => UiText.SplitLayout,
-                    "SourceIndentationSize" => UiText.IndentationSizeInColumns,
-                    _ => name
-                } );
-            return field;
-        }
         var font = Field( "SourceFontSize", new NumericUpDown
         {
             Minimum = DocumentViewState.MinimumFontSize,
@@ -99,7 +85,7 @@ internal sealed class SourceViewDialog : StudioDialog
         {
             Content = UiText.ApplyView,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         } );
         apply.Click += ( _, _ ) =>
         {
@@ -119,7 +105,7 @@ internal sealed class SourceViewDialog : StudioDialog
         };
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 new TextBlock
@@ -151,5 +137,21 @@ internal sealed class SourceViewDialog : StudioDialog
             }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
+        return;
+
+        T Field<T>( string name, T field ) where T : Control
+        {
+            Register( name, field );
+            AutomationProperties.SetName( field,
+                field is ContentControl { Content: string label } ? label : name switch
+                {
+                    "SourceFontSize" => UiText.CodeFontSize,
+                    "SourceZoom" => UiText.CodeScalePercent,
+                    "SourceLayout" => UiText.SplitLayout,
+                    "SourceIndentationSize" => UiText.IndentationSizeInColumns,
+                    _ => name
+                } );
+            return field;
+        }
     }
 }

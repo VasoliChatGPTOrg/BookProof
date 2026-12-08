@@ -12,10 +12,9 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
     internal ProofingIgnoreDialog( string[] rows )
     {
         Title = UiText.RibbonManageIgnoreList;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var list = Register( "ProofingIgnoreList", new ListBox
         {
-            Classes = { "studio-style-usage-uses" },
             ItemsSource = rows,
             SelectedIndex = rows.Length == 0 ? - 1 : 0
         }, Title );
@@ -25,13 +24,14 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
         all.IsEnabled = rows.Length > 0;
         list.SelectionChanged += ( _, _ ) => UpdateSelection();
         UpdateSelection();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( rows.Length == 0 ? UiText.NoProofingIgnoreRules : UiText.ProofingIgnoreListHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( rows.Length == 0 ? UiText.NoProofingIgnoreRules : UiText.ProofingIgnoreListHelp ) ],
             reveal,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
-                Children = { list, StudioControls.Row( remove, all ) }
+                Classes = { StudioClasses.DialogForm },
+                Children = { list, Row( remove, all ) }
             } );
+        return;
 
         ProofingIgnoreChoice Choose( ProofingIgnoreAction action ) => new( action, list.SelectedIndex );
 

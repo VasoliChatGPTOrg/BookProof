@@ -46,13 +46,10 @@ public static partial class PageLabels
     {
         if ( Digits().IsMatch( label ) && long.TryParse( label, NumberStyles.None, CultureInfo.InvariantCulture, out var number ) )
             return ( number + 1 ).ToString( new string( '0', label.Length ), CultureInfo.InvariantCulture );
-        if ( RomanValue( label ) is { } value && value < MaximumRoman )
-        {
-            var next = Roman( value + 1 );
-            return HasNoLowercase( label ) ? next.ToUpperInvariant() : next;
-        }
-
-        return null;
+        if ( RomanValue( label ) is not ( { } value and < MaximumRoman ) )
+            return null;
+        var next = Roman( value + 1 );
+        return HasNoLowercase( label ) ? next.ToUpperInvariant() : next;
     }
 
     /// <summary>Whether a label keeps one letter case, as a Roman page numeral is written either in capitals or in small letters.</summary>

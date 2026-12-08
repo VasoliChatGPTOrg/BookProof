@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Pages;
 
 /// <summary>The source pages of the book being read and the page the reading place is on, or -1 before the first page.</summary>
 internal sealed record SourcePageRequest( SourcePageSet Set, int Current );
@@ -12,13 +12,31 @@ internal sealed class SourcePageDialog : StudioDialog
     internal SourcePageDialog( SourcePageRequest request )
     {
         Title = UiText.GoToSourcePage;
-        Classes.Add( "studio-style-replacement-dialog" );
+        Classes.Add( StudioClasses.StyleReplacementDialog );
         var pages = request.Set.Pages;
         var label = TextField( "SourcePageLabel", "", UiText.SourcePageLabel );
         label.PlaceholderText = UiText.SourcePageLabel;
         var list = Register( "SourcePageList", new ListBox(), UiText.SourcePages );
         var go = PrimaryButton( UiText.GoToSourcePage, () => ( list.SelectedItem as ListBoxItem )?.Tag );
         Register( "SourcePageGo", go );
+
+        label.WhenTextChanges( ShowMatchingPages );
+        list.SelectionChanged += ( _, _ ) => go.IsEnabled = list.SelectedItem is not null;
+        list.DoubleTapped += ( _, _ ) =>
+        {
+            if ( list.SelectedItem is ListBoxItem { Tag: int index } )
+            {
+                Close( index );
+            }
+        };
+        var origin = request.Set.Origin == SourcePageOrigin.PageList ? UiText.SourcePagesFromPageList : UiText.SourcePagesFromMarkers;
+        var note = request.Set.Unresolved > 0 ? UiText.Format( UiText.TwoPartDetail, origin, UiText.Format( UiText.SourcePagesUnresolved, request.Set.Unresolved ) ) : origin;
+        Content = ScrollingForm( [ DialogTitle( Title ), Register( "SourcePageNote", WrappedText( note ) ) ],
+            go,
+            FormFields( Text( UiText.SourcePageLabel ), label, list ) );
+        ShowMatchingPages();
+        Opened += ( _, _ ) => label.Focus();
+        return;
 
         void ShowMatchingPages()
         {
@@ -42,28 +60,5 @@ internal sealed class SourcePageDialog : StudioDialog
                 ?? ( wanted.Length == 0 ? rows.FirstOrDefault( row => ( int ) row.Tag! == request.Current ) : rows.FirstOrDefault() );
             go.IsEnabled = list.SelectedItem is not null;
         }
-
-        label.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                ShowMatchingPages();
-            }
-        };
-        list.SelectionChanged += ( _, _ ) => go.IsEnabled = list.SelectedItem is not null;
-        list.DoubleTapped += ( _, _ ) =>
-        {
-            if ( list.SelectedItem is ListBoxItem { Tag: int index } )
-            {
-                Close( index );
-            }
-        };
-        var origin = request.Set.Origin == SourcePageOrigin.PageList ? UiText.SourcePagesFromPageList : UiText.SourcePagesFromMarkers;
-        var note = request.Set.Unresolved > 0 ? UiText.Format( UiText.TwoPartDetail, origin, UiText.Format( UiText.SourcePagesUnresolved, request.Set.Unresolved ) ) : origin;
-        Content = ScrollingForm( [ DialogTitle( Title ), Register( "SourcePageNote", StudioControls.WrappedText( note ) ) ],
-            go,
-            FormFields( StudioControls.Text( UiText.SourcePageLabel ), label, list ) );
-        ShowMatchingPages();
-        Opened += ( _, _ ) => label.Focus();
     }
 }

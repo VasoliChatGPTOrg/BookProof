@@ -1,8 +1,6 @@
-using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Platform;
-using Avalonia.Styling;
 using System.Text.Json;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
@@ -54,7 +52,7 @@ public sealed partial class StudioWindow : Window
     internal StatusAnnouncer Announcer { get; } = new();
 
     internal WorkspaceState State;
-    internal bool Mockup;
+    internal readonly bool Mockup;
     private bool _actionsAttached;
     private readonly StudioRuntime _runtime;
     private readonly WorkspaceFiles _files;
@@ -117,14 +115,15 @@ public sealed partial class StudioWindow : Window
         Height = Options.Window.Height;
         MinWidth = Options.Window.MinimumWidth;
         MinHeight = Options.Window.MinimumHeight;
-        Classes.Add( "studio" );
+        Classes.Add( StudioClasses.Studio );
         ConfigureRibbonTitleBar();
         _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
         _document = new( _names );
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, StyleGallery( BookStyles.Defaults ) );
         _validation = new( _names );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
-        _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands );
+        _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
+            finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
         Shell = new Grid
         {
             RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
@@ -134,14 +133,14 @@ public sealed partial class StudioWindow : Window
         Body = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),
-            Classes = { "studio-workspace-body" }
+            Classes = { StudioClasses.WorkspaceBody }
         };
         _navigatorPanelWidth = Body.ColumnDefinitions[ 0 ].Width;
         _inspectorPanelWidth = Body.ColumnDefinitions[ 4 ].Width;
         LeftHost = Named( "StudioLeft", new ContentControl
         {
             Content = BuildNavigation(),
-            Classes = { "studio-side-panel" }
+            Classes = { StudioClasses.SidePanel }
         } );
         _correction = BuildCorrection();
         _pdfAlignment = new( _names,
@@ -171,9 +170,9 @@ public sealed partial class StudioWindow : Window
         InspectorHost = Named( "StudioInspector", new ContentControl
         {
             Content = _inspector.Root,
-            Classes = { "studio-side-panel" }
+            Classes = { StudioClasses.SidePanel }
         } );
-        Place( Body, LeftHost, 0, 0 );
+        Place( Body, LeftHost, 0 );
         Place( Body, Splitter(), 0, 1 );
         Place( Body, DocumentHost, 0, 2 );
         Place( Body, Splitter(), 0, 3 );
@@ -325,7 +324,7 @@ public sealed partial class StudioWindow : Window
                 new Grid
             {
                 ColumnDefinitions = new( "*,Auto" ),
-                Classes = { "studio-inspector-font" },
+                Classes = { StudioClasses.InspectorFont },
                 Children =
                 {
                     FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
@@ -349,7 +348,6 @@ public sealed partial class StudioWindow : Window
     {
         var tabs = _document.Tools;
         tabs.Items.Add( _correction.Tab );
-        var problems = _problems;
         tabs.Items.Add( new TabItem
         {
             Header = UiText.Validation,
@@ -361,7 +359,7 @@ public sealed partial class StudioWindow : Window
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                     Content = new StackPanel
                     {
-                        Children = { _validation.Scope, BuildSourceDiagnostics(), problems }
+                        Children = { _validation.Scope, BuildSourceDiagnostics(), _problems }
                     }
                 } )
         } );
@@ -381,16 +379,16 @@ public sealed partial class StudioWindow : Window
         return tabs;
     }
 
-    private ScrollViewer Paper( bool original, bool entire )
+    private static ScrollViewer Paper( bool original, bool entire )
     {
         var text = new StackPanel
         {
-            Classes = { "studio-preview-text" }
+            Classes = { StudioClasses.PreviewText }
         };
         text.Children.Add( new TextBlock
         {
             Text = Preview.Heading,
-            Classes = { "studio-preview-heading" },
+            Classes = { StudioClasses.PreviewHeading },
             FontWeight = FontWeight.Bold,
             HorizontalAlignment = HorizontalAlignment.Center,
             FontFamily = Serif
@@ -398,7 +396,7 @@ public sealed partial class StudioWindow : Window
         text.Children.Add( new TextBlock
         {
             Text = Preview.Subtitle,
-            Classes = { "studio-preview-subtitle" },
+            Classes = { StudioClasses.PreviewSubtitle },
             FontStyle = FontStyle.Italic,
             HorizontalAlignment = HorizontalAlignment.Center,
             FontFamily = Serif
@@ -409,49 +407,54 @@ public sealed partial class StudioWindow : Window
         }
         if ( entire )
         {
-            text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), "muted" ) );
-            text.Children.Add( new TextBlock
-            {
-                Text = Preview.NextHeading,
-                FontFamily = Serif,
-                Classes = { "studio-preview-heading" },
-                FontWeight = FontWeight.Bold
-            } );
-            foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
-            {
-                text.Children.Add( PreviewParagraph( paragraph ) );
-            }
+            AddNextChapterPreview( text );
         }
         return new ScrollViewer
         {
             Content = new Border
             {
-                Classes = { "studio-paper", "studio-preview-paper" },
+                Classes = { StudioClasses.Paper, StudioClasses.PreviewPaper },
                 Child = text
             }
         };
+    }
+
+    private static void AddNextChapterPreview( StackPanel text )
+    {
+        text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), StudioClasses.Muted ) );
+        text.Children.Add( new TextBlock
+        {
+            Text = Preview.NextHeading,
+            FontFamily = Serif,
+            Classes = { StudioClasses.PreviewHeading },
+            FontWeight = FontWeight.Bold
+        } );
+        foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
+        {
+            text.Children.Add( PreviewParagraph( paragraph ) );
+        }
     }
 
     private static SelectableTextBlock PreviewParagraph( string paragraph ) => new()
     {
         Text = paragraph,
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-preview-paragraph" },
+        Classes = { StudioClasses.PreviewParagraph },
         FontFamily = Serif
     };
 
-    private TextBox CodePreview( bool original = false ) => new TextBox
+    private static TextBox CodePreview( bool original = false ) => new()
     {
         Text = original ? Preview.Source.Replace( Preview.RevisedWord, Preview.OriginalWord ) : Preview.Source,
         IsReadOnly = true,
         AcceptsReturn = true,
         AcceptsTab = true,
         FontFamily = Mono,
-        Classes = { "studio-preview-code" },
+        Classes = { StudioClasses.PreviewCode },
         TextWrapping = TextWrapping.NoWrap
     };
 
-    private Grid PdfPreview() => new Grid
+    private Grid PdfPreview() => new()
     {
         RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
         Children =
@@ -462,7 +465,7 @@ public sealed partial class StudioWindow : Window
                 Choice( UiText.PDFZoom, UiText.FitWidth, "100%", "150%" ) ),
             At( new Border
             {
-                Classes = { "studio-scan", "studio-preview-scan" },
+                Classes = { StudioClasses.Scan, StudioClasses.PreviewScan },
                 Child = Paper( false, false )
             }, 1 )
         }
@@ -473,22 +476,22 @@ public sealed partial class StudioWindow : Window
     private Button EditorModeButton( string id, string label )
     {
         var button = Cmd( id, label );
-        button.Classes.Add( "studio-editor-mode" );
+        button.Classes.Add( StudioClasses.EditorMode );
         return button;
     }
 
     internal Button Cmd( string id, string label, string? icon = null, bool primary = false, bool checkable = false )
     {
-        Button button = checkable ? new Avalonia.Controls.Primitives.ToggleButton() : new Button();
+        var button = checkable ? new ToggleButton() : new Button();
         button.Tag = id;
         button.VerticalAlignment = VerticalAlignment.Center;
-        button.Classes.Add( "studio-command-surface" );
-        button.Classes.Add( primary ? "studio-primary" : "studio-command" );
+        button.Classes.Add( StudioClasses.CommandSurface );
+        button.Classes.Add( primary ? StudioClasses.Primary : StudioClasses.Command );
         var tone = StudioCommandCatalog.ToneOf( id ) switch
         {
-            CommandTone.Accent => "studio-accent-command",
-            CommandTone.Success => "studio-success-command",
-            CommandTone.Danger => "studio-danger-command",
+            CommandTone.Accent => StudioClasses.AccentCommand,
+            CommandTone.Success => StudioClasses.SuccessCommand,
+            CommandTone.Danger => StudioClasses.DangerCommand,
             _ => null
         };
         if ( tone is not null )
@@ -500,11 +503,10 @@ public sealed partial class StudioWindow : Window
         Describe( button, label );
         ToolTip.SetTip( button, CommandTip( id, label ) );
         Track( id, button );
-        if ( _actionsAttached )
-        {
-            button.Click += ( _, _ ) => StartCommand( id );
-            Views.Register( () => Commands[ id ].Remove( button ) );
-        }
+        if ( !_actionsAttached )
+            return button;
+        button.Click += ( _, _ ) => StartCommand( id );
+        Views.Register( () => Commands[ id ].Remove( button ) );
         return button;
     }
 
@@ -513,29 +515,6 @@ public sealed partial class StudioWindow : Window
         StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Shortcut?.ToString() is { Length: > 0 } shortcut
             ? UiText.Format( UiText.CommandTipWithShortcut, label, shortcut )
             : label;
-
-    private Menu Menu( string title, params ( string Label, string Id )[] entries )
-    {
-        var parent = new MenuItem
-        {
-            Header = title + " ▾"
-        };
-        foreach ( var ( label, id ) in entries )
-        {
-            var item = new MenuItem
-            {
-                Header = label,
-                Tag = id
-            };
-            parent.Items.Add( item );
-            Track( id, item );
-        }
-        return new Menu
-        {
-            Items = { parent },
-            VerticalAlignment = VerticalAlignment.Center
-        };
-    }
 
     private void Track( string id, Control control )
     {

@@ -119,6 +119,17 @@ internal static class XPathNameScanner
                     qualified.Append( expression, copied, token.Start - copied ).Append( elementPrefix ).Append( ':' );
                     copied = token.Start;
                     break;
+                case TokenKind.Opening:
+                case TokenKind.Closing:
+                case TokenKind.Operator:
+                case TokenKind.Literal:
+                case TokenKind.Number:
+                case TokenKind.NameTest:
+                case TokenKind.NodeType:
+                case TokenKind.FunctionName:
+                case TokenKind.AxisName:
+                default:
+                    break;
             }
 
             elementAxis = token.Kind switch

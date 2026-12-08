@@ -1,17 +1,17 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
 public sealed record ProofingDictionaryImport( string Language, string Encoding, int InputCount, int Duplicates, ImmutableArray<ProofingTerm> Terms );
 
 /// <summary>Reads and validates the portable versioned dictionary before proposing any changes.</summary>
-public static class ProofingDictionaryFile
+public static partial class ProofingDictionaryFile
 {
     public const string FileExtension = ".bookproofdict";
     private const int CurrentVersion = 1;
     public const int MaximumBytes = 4 * 1024 * 1024;
-    private static readonly JsonSerializerOptions Json = new( JsonSerializerDefaults.Web );
     private static readonly UTF8Encoding Utf8 = new( false, true );
     private static readonly UnicodeEncoding Utf16Le = new( false, true, true );
     private static readonly UnicodeEncoding Utf16Be = new( true, true, true );
@@ -28,7 +28,7 @@ public static class ProofingDictionaryFile
             .Distinct( StringComparer.OrdinalIgnoreCase )
             .Order( StringComparer.Ordinal )
             .ToArray();
-        var text = JsonSerializer.Serialize( new Document( CurrentVersion, tag, terms ), Json );
+        var text = JsonSerializer.Serialize( new Document( CurrentVersion, tag, terms ), DictionaryJson.Default.Document );
         if ( Utf8.GetByteCount( text ) > MaximumBytes )
         {
             throw new InvalidDataException( ErrorText.ProofingDictionaryFileSize );
@@ -45,10 +45,10 @@ public static class ProofingDictionaryFile
         }
         try
         {
-            var encoding = bytes.StartsWith( Utf16Le.Preamble ) ? ( Encoding ) Utf16Le : bytes.StartsWith( Utf16Be.Preamble ) ? Utf16Be : Utf8;
+            Encoding encoding = bytes.StartsWith( Utf16Le.Preamble ) ? Utf16Le : bytes.StartsWith( Utf16Be.Preamble ) ? Utf16Be : Utf8;
             var signature = encoding is UTF8Encoding ? Encoding.UTF8.Preamble : encoding.Preamble;
             var data = bytes.StartsWith( signature ) ? bytes[ signature.Length .. ] : bytes;
-            var dictionary = JsonSerializer.Deserialize<Document>( encoding.GetString( data ), Json );
+            var dictionary = JsonSerializer.Deserialize( encoding.GetString( data ), DictionaryJson.Default.Document );
             if ( dictionary is not { Version: CurrentVersion, Language: { } language, Terms: { } entries } )
             {
                 throw new InvalidDataException( ErrorText.InvalidProofingDictionaryFile );
@@ -71,4 +71,8 @@ public static class ProofingDictionaryFile
             throw new InvalidDataException( ErrorText.InvalidProofingDictionaryFile, error );
         }
     }
+
+    [ JsonSourceGenerationOptions( JsonSerializerDefaults.Web ) ]
+    [ JsonSerializable( typeof( Document ) ) ]
+    private sealed partial class DictionaryJson : JsonSerializerContext;
 }

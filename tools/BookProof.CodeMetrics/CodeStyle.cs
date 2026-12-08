@@ -29,7 +29,8 @@ internal static class CodeStyle
             .WithParseOptions( new CSharpParseOptions( LanguageVersion.CSharp15 ) )
             .AddAnalyzerConfigDocument( ".editorconfig", SourceText.From( File.ReadAllText( Path.Combine( root, ".editorconfig" ) ) ), filePath: Path.Combine( root, ".editorconfig" ) ).Project;
         var changed = 0;
-        foreach ( var directory in new[] { "src", "tests", "tools" }.Select( folder => Path.Combine( root, folder ) ).Where( Directory.Exists ) )
+        string[] styledFolders = [ "src", "tests", "tools" ];
+        foreach ( var directory in styledFolders.Select( folder => Path.Combine( root, folder ) ).Where( Directory.Exists ) )
         {
             foreach ( var path in Directory.GetFiles( directory, "*.cs", SearchOption.AllDirectories )
             .Where( path => !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" or "Assets" ) ) )

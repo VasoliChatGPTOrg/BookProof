@@ -1,5 +1,3 @@
-using Avalonia.Automation;
-using Avalonia.Controls.Templates;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
@@ -58,7 +56,7 @@ public sealed partial class StudioWindow
         } );
     }
 
-    internal void UpdateSourceFeatureContext( TextEditor editor )
+    private void UpdateSourceFeatureContext( TextEditor editor )
     {
         if ( !_closed && !_rendering.Suppressed && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var active ) && ReferenceEquals( active, editor ) )
         {
@@ -124,7 +122,7 @@ public sealed partial class StudioWindow
     /// A buffer's findings for its exact draft: those of its live Code editor once analyzed, otherwise its authoritative syntax
     /// diagnostic alone.
     /// </summary>
-    internal ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
+    private ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
     {
         if ( Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && SourceMarkers.GetValueOrDefault( editor ) is { Findings: { } findings } && findings.Draft == buffer.Draft )
             return findings.Items;
@@ -200,19 +198,32 @@ public sealed partial class StudioWindow
     {
         var bindings = new[]
         {
-            editor.Bind( TextEditor.BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.Bind( TextEditor.ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
+            editor.Bind( BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
+            editor.Bind( ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.Bind( TextEditor.LineNumbersForegroundProperty, this.GetResourceObservable( "Studio.Muted" ) ),
             editor.Bind( TextEditor.SearchResultsBrushProperty, this.GetResourceObservable( "Studio.Editor.Search" ) ),
             editor.TextArea.TextView.Bind( TextView.LinkTextForegroundBrushProperty, this.GetResourceObservable( "Studio.Syntax.Keyword" ) ),
             editor.TextArea.TextView.Bind( TextView.NonPrintableCharacterBrushProperty, this.GetResourceObservable( "Studio.Muted" ) ),
-            editor.TextArea.Bind( TextArea.BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.TextArea.Bind( TextArea.ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
+            editor.TextArea.Bind( BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
+            editor.TextArea.Bind( ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
             editor.TextArea.Bind( TextArea.CaretBrushProperty, this.GetResourceObservable( "Studio.Editor.Caret" ) ),
             editor.TextArea.Bind( TextArea.SelectionBrushProperty, this.GetResourceObservable( "Studio.Editor.Selection" ) ),
             editor.TextArea.Bind( TextArea.SelectionForegroundProperty, this.GetResourceObservable( "Studio.Editor.SelectionInk" ) ),
             editor.TextArea.Bind( TextArea.SelectionBorderProperty, this.GetResourceObservable( "Studio.Editor.SelectionBorder" ) )
         };
+
+        UpdateSyntax();
+        ActualThemeVariantChanged += ThemeChanged;
+        Views.Register( () =>
+        {
+            ActualThemeVariantChanged -= ThemeChanged;
+            foreach ( var binding in bindings )
+            {
+                binding.Dispose();
+            }
+        } );
+        return;
+
         void UpdateSyntax()
         {
             if ( language == SourceGrammar.PlainText )
@@ -224,16 +235,7 @@ public sealed partial class StudioWindow
                 this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color : throw new InvalidDataException( UiText.Format( UiText.MissingSourceSyntaxColor, role ) ) );
             editor.SyntaxHighlighting = SourceSyntax.Get( language, palette );
         }
+
         void ThemeChanged( object? sender, EventArgs args ) => UpdateSyntax();
-        UpdateSyntax();
-        ActualThemeVariantChanged += ThemeChanged;
-        Views.Register( () =>
-        {
-            ActualThemeVariantChanged -= ThemeChanged;
-            foreach ( var binding in bindings )
-            {
-                binding.Dispose();
-            }
-        } );
     }
 }

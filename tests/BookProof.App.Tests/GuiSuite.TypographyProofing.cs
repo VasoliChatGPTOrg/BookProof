@@ -17,7 +17,6 @@ internal sealed partial class GuiSuite
                 "The typography findings were wrong or the text changed" );
             Execute( studio, "proof-issue-next" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "\"", "The first finding's exact range was not selected" );
-            studio.CloseTestSession();
         } );
 
         Test( "Source panel shares the active live buffer and caret, keeps an invalid draft and leaves the main view when hidden",
@@ -35,7 +34,7 @@ internal sealed partial class GuiSuite
             panel.Text = "<html";
             Dispatcher.UIThread.RunJobs();
             var buffer = studio.Session.FindBuffer( BookSide.Revision, "book.xhtml" )!;
-            Check( buffer.Draft == "<html" && buffer.Error is not null, "The invalid draft did not reach the shared buffer" );
+            Check( buffer is { Draft: "<html", Error: not null }, "The invalid draft did not reach the shared buffer" );
             Execute( studio, "panel-source" );
             Dispatcher.UIThread.RunJobs();
             Check( studio.ToolDock!.IsHidden( "source" ) && buffer.Draft == "<html" && studio.State.ActivePath == "book.xhtml", "Hiding the panel changed the draft or the main view" );

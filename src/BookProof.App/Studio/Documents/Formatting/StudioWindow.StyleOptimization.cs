@@ -79,7 +79,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.BookStyleTargetChanged;
                 return;
             }
-            var target = selected && content is { } text ? new CharacterTarget( text.Source.Buffer.Path, text.Source.Text, text.Range.Anchor, text.Range.Active ) : null;
+            var target = selected && content is not null ? new CharacterTarget( content.Source.Buffer.Path, content.Source.Text, content.Range.Anchor, content.Range.Active ) : null;
             var request = new StyleOptimizationRequest( settings.Scope, settings.Mode, path, target );
             StyleOptimizationPreview preview;
             using ( Work.Begin( WorkKind.OptimizingStyles, UiText.OptimizationPreparing, _sourceEdits.Cancel ) )

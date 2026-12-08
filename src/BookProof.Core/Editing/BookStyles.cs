@@ -3,7 +3,6 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 using AngleSharp.Dom;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
@@ -124,12 +123,11 @@ public static partial class BookStyles
             var style = new NamedStyle( ClassStyleIdPrefix + token, token, tag, token, [] );
             foreach ( var selector in new[] { "." + NamedStyle.CssIdentifier( token ), style.Selector }.Distinct() )
             {
-                if ( rules.TryGetValue( selector, out var properties ) )
+                if ( !rules.TryGetValue( selector, out var properties ) )
+                    continue;
+                foreach ( var pair in properties )
                 {
-                    foreach ( var pair in properties )
-                    {
-                        style.Properties[ pair.Key ] = pair.Value;
-                    }
+                    style.Properties[ pair.Key ] = pair.Value;
                 }
             }
 
@@ -246,7 +244,7 @@ public static partial class BookStyles
         return SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ).Concat( replacements ) );
     }
 
-    internal static string SaveCatalog( Book book, IEnumerable<NamedStyle> requested )
+    private static string SaveCatalog( Book book, IEnumerable<NamedStyle> requested )
     {
         var definition = PrepareCatalog( book, requested, preserveSelectors: false );
         SaveDefinition( book, definition );
@@ -360,7 +358,7 @@ public static partial class BookStyles
         {
             throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
         }
-        var references = book.ClassReferences( default );
+        var references = book.ClassReferences( CancellationToken.None );
         if ( !references.UncertainResources.IsEmpty )
         {
             throw new BookOperationRefusedException( ErrorText.StyleUsageCannotBeVerified );
@@ -413,7 +411,7 @@ public static partial class BookStyles
     /// </summary>
     public static UnusedStyles FindUnused( Book book )
     {
-        var references = book.ClassReferences( default );
+        var references = book.ClassReferences( CancellationToken.None );
         var unused = ReadManaged( book ).Styles
             .Where( style => IsUserStyle( style ) && !CharacterStyles.Owns( style ) && !references.Counts.ContainsKey( style.ClassName ) )
             .Select( Copy );
@@ -540,7 +538,7 @@ public static partial class BookStyles
     /// <summary>Older character classes can be replaced without rewriting their named-styles stylesheet.</summary>
     internal static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> LegacyDirectClasses( Book book ) => ReadCatalog( book )
         .Where( CharacterStyles.Owns )
-        .ToDictionary( style => style.ClassName, style => ( IReadOnlyDictionary<string, string> ) style.Properties, StringComparer.Ordinal );
+        .ToDictionary( style => style.ClassName, IReadOnlyDictionary<string, string> ( style ) => style.Properties, StringComparer.Ordinal );
 
     internal static ImmutableHashSet<string> ApprovedGeneratedClasses( Book book, ValidationProfile profile )
     {
@@ -575,13 +573,13 @@ public static partial class BookStyles
             List<NamedStyle> styles;
             try
             {
-                styles = JsonSerializer.Deserialize<List<NamedStyle>>( css[ header.Length .. end ] ) ?? throw new JsonException();
+                styles = JsonSerializer.Deserialize( css[ header.Length .. end ], StyleJson.Default.ListNamedStyle ) ?? throw new JsonException();
             }
             catch ( JsonException ex )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheNamedStylesCatalogIsDamaged, path ), ex );
             }
-            styles = styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ).ToList();
+            styles = [ .. styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ) ];
             if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || requireUnchanged && css != Serialize( styles, legacy ) )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle, path ) );
@@ -598,7 +596,8 @@ public static partial class BookStyles
         var metadata = JsonSerializer.Serialize( styles.Select( s => s with
         {
             Properties = s.Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).ToDictionary()
-        } ) ).Replace( "/", "\\u002F" );
+        } ).ToList(),
+            StyleJson.Default.ListNamedStyle ).Replace( "/", "\\u002F" );
         return ( legacy ? LegacyHeader : Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ) : s.Css ) ) + "\n";
     }
 
@@ -685,4 +684,7 @@ public static partial class BookStyles
         SubtitleId => ErrorText.Lookup( nameof( ErrorText.SubtitleStyle ), culture ),
         _ => string.Format( culture, ErrorText.Lookup( nameof( ErrorText.HeadingStyle ), culture ), id[ HeadingIdPrefix.Length .. ] )
     };
+
+    [ JsonSerializable( typeof( List<NamedStyle> ) ) ]
+    private sealed partial class StyleJson : JsonSerializerContext;
 }

@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
         // Where typing focus was when the change was requested decides where navigation keeps it, even if focus moves during the delay.
         var codeFocused = Views.Editors.FirstOrDefault( editor => editor.IsKeyboardFocusWithin )?.Tag as DocumentLocation;
         var designFocused = _activeText?.IsKeyboardFocusWithin == true;
-        SelectedChangeTask = NavigateSelectedChangeAsync( LiveComparison, _liveChange, codeFocused, designFocused, _changeWork.Begin() );
+        SelectedChangeTask = NavigateSelectedChangeAsync( _liveChange, codeFocused, designFocused, _changeWork.Begin() );
     }
 
     private void UpdateSelectedChangeDetails( string? navigation = null )
@@ -50,17 +50,11 @@ public sealed partial class StudioWindow
             label.Text = UiText.NoSelectedChange;
             return;
         }
-        string Detail( TextProjection projection, int start, string role )
-        {
-            var block = projection.BlockAt( start );
-            var page = projection.PageAt( start );
-            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? UiText.NoChangeTextAnchor );
-            return page is null ? source : JoinPosition( source, UiText.Format( UiText.PdfPositionLabel, page.Label ) );
-        }
+
         var text = UiText.Format( UiText.CommittedChangeHeader, change.Number, ChangesPanel.KindLabel( change.Category ) )
-            + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
-            + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
-        if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
+                   + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
+                   + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
+        if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
         {
             text += "\n" + UiText.CommittedChangeDraftsExcluded;
         }
@@ -81,9 +75,18 @@ public sealed partial class StudioWindow
 
         label.Text = text;
         Describe( label, text );
+        return;
+
+        string Detail( TextProjection projection, int start, string role )
+        {
+            var block = projection.BlockAt( start );
+            var page = projection.PageAt( start );
+            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? UiText.NoChangeTextAnchor );
+            return page is null ? source : JoinPosition( source, UiText.Format( UiText.PdfPositionLabel, page.Label ) );
+        }
     }
 
-    private async Task NavigateSelectedChangeAsync( Comparison comparison, TextChange change, DocumentLocation? codeFocused, bool designFocused, LatestOperation.Ticket operation )
+    private async Task NavigateSelectedChangeAsync( TextChange change, DocumentLocation? codeFocused, bool designFocused, LatestOperation.Ticket operation )
     {
         using var lifetime = operation;
         var ct = operation.Token;
@@ -92,7 +95,7 @@ public sealed partial class StudioWindow
             await Task.Delay( Options.Timing.ChangeNavigationMilliseconds, ct );
             var leader = ActiveSyncPane;
             var visible = VisibleSyncPanes;
-            var linked = State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && State.EffectiveSyncGroup.HasFlag( leader );
+            var linked = State is { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } && State.EffectiveSyncGroup.HasFlag( leader );
             var targets = ( leader | ( linked ? State.EffectiveSyncGroup : 0 ) ) & visible;
             var map = await GetNavigationMapAsync( ct );
             ct.ThrowIfCancellationRequested();
@@ -100,7 +103,7 @@ public sealed partial class StudioWindow
                 return;
 
             // A refresh during the delay can replace the comparison while the same change stays selected; follow the current one.
-            comparison = LiveComparison;
+            var comparison = LiveComparison;
             change = _liveChange!;
             var messages = new List<string>();
             var glides = ( _changeGlides ??= new() ).Token;
@@ -177,12 +180,10 @@ public sealed partial class StudioWindow
         var page = marker is null ? null : Session.Project.PageMapping.Resolve( marker, _liveBaselinePages );
         if ( page is not ( >= 1 and var mapped ) || mapped > _scan.PageCount )
             return false;
-        if ( mapped != Session.Project.PdfPage )
-        {
-            Session.ShowPdfPage( mapped );
-            await RenderLivePdfAsync();
-        }
-
+        if ( mapped == Session.Project.PdfPage )
+            return true;
+        Session.ShowPdfPage( mapped );
+        await RenderLivePdfAsync();
         return true;
     }
 

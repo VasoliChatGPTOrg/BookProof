@@ -13,10 +13,10 @@ public sealed partial class EditingSession
         var snapshot = BookSnapshot.Capture( book, ct );
         var profile = Project.Profile;
         var plan = await Task.Run( async () =>
-        {
-            var staged = await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false );
-            return await StyleOptimizer.PreviewAsync( staged, request, profile, ct ).ConfigureAwait( false );
-        },
+            {
+                var staged = await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false );
+                return await StyleOptimizer.PreviewAsync( staged, request, profile, ct ).ConfigureAwait( false );
+            },
             ct );
         ct.ThrowIfCancellationRequested();
         RequireOptimizationStamp( stamp );
@@ -42,14 +42,14 @@ public sealed partial class EditingSession
         var profile = Project.Profile;
         var files = suggestion.Files;
         await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            var before = book.CaptureSourceResources( token );
-            var existing = EditConformance.Findings( book, profile, token );
-            await StyleRefactoring.ApplyAsync( book, suggestion, approvedName, token ).ConfigureAwait( false );
-            EditConformance.ThrowIfIntroduced( existing, book, profile, token );
-            files = files.AddRange( SourceOffsetMapping.MetadataChanges( before, book, token ) );
-            return new RevisionEdit( book, files );
-        },
+            {
+                var before = book.CaptureSourceResources( token );
+                var existing = EditConformance.Findings( book, profile, token );
+                await StyleRefactoring.ApplyAsync( book, suggestion, approvedName, token ).ConfigureAwait( false );
+                EditConformance.ThrowIfIntroduced( existing, book, profile, token );
+                files = files.AddRange( SourceOffsetMapping.MetadataChanges( before, book, token ) );
+                return new RevisionEdit( book, files );
+            },
             ErrorText.OptimizationTargetChanged,
             ct );
         return files;

@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Shell.Panels;
-
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -15,6 +13,8 @@ public sealed partial class StudioWindow
     private void RegisterBookmarkCommands()
     {
         RegisterAnnotationCommands();
+        RegisterReadingRibbonCommands();
+        RegisterCleanReading();
         _commandRouter.Register( "bookmark-add", AddBookmark, BookmarkSourceUnavailable );
         _commandRouter.Register( "bookmark-remove", RemoveSelectedBookmark, SelectedBookmarkUnavailable );
         _commandRouter.Register( "bookmark-go", GoToSelectedBookmarkAsync, SelectedBookmarkUnavailable );
@@ -156,18 +156,21 @@ public sealed partial class StudioWindow
         var range = Session.BookFor( bookmark.Side )?.FindResource( bookmark.Path ) is { IsText: true }
             ? BookBookmarks.Resolve( bookmark, Session.Open( bookmark.Side, bookmark.Path ).Draft )
             : new( BookmarkState.Missing, 0, 0 );
-        if ( range.State == BookmarkState.Missing )
+        switch ( range.State )
         {
-            GlobalStatus.Text = UiText.Format( UiText.BookmarkTargetMissing, bookmark.Label, bookmark.Path );
-            return;
-        }
-
-        if ( range.State == BookmarkState.Moved )
-        {
-            ChangeBookmarks( () => State.Bookmarks[ State.Bookmarks.FindIndex( item => item.Id == bookmark.Id ) ] = bookmark with
-            {
-                Offset = range.Offset
-            }, bookmark.Id );
+            case BookmarkState.Missing:
+                GlobalStatus.Text = UiText.Format( UiText.BookmarkTargetMissing, bookmark.Label, bookmark.Path );
+                return;
+            case BookmarkState.Moved:
+                ChangeBookmarks( () => State.Bookmarks[ State.Bookmarks.FindIndex( item => item.Id == bookmark.Id ) ] = bookmark with
+                {
+                    Offset = range.Offset
+                }, bookmark.Id );
+                break;
+            case BookmarkState.Exact:
+            case BookmarkState.Ambiguous:
+            default:
+                break;
         }
 
         await OpenExplorerLocationAsync( new DocumentLocation( bookmark.Side, bookmark.Path )

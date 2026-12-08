@@ -29,6 +29,15 @@
       "cost": "Free."
     },
     {
+      "id": "submodules",
+      "scope": "baseline",
+      "required": true,
+      "probe": "submodules",
+      "purpose": "Provide the sources of the Git submodules the solution compiles (external/PeachPDF for BookProof.Print).",
+      "request": "Run `git submodule update --init --recursive` in the repository root; the checkout needs read access to the submodule repositories. The preflight never downloads them itself.",
+      "cost": "Free."
+    },
+    {
       "id": "build",
       "scope": "baseline",
       "required": true,
@@ -44,15 +53,6 @@
       "probe": "gh",
       "purpose": "Read GitHub Actions runs, jobs and issues for the exact SHA; GitHub owns routine verification.",
       "request": "Install the GitHub CLI or connect the client's GitHub integration with access to VasoliChatGPTOrg/BookProof."
-    },
-    {
-      "id": "code-inspection",
-      "scope": "baseline",
-      "required": false,
-      "probe": "code-inspection",
-      "purpose": "Run the ReSharper inspections that scripts/check_inspections.py compares with the shrinking baseline; GitHub runs the same gate.",
-      "request": "Allow NuGet package restore (api.nuget.org) and run `dotnet tool restore` in the repository to install the JetBrains.ReSharper.GlobalTools version pinned in .config/dotnet-tools.json.",
-      "cost": "Free."
     },
     {
       "id": "repository-skills",

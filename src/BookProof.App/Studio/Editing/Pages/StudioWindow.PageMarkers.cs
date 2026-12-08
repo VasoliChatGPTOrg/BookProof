@@ -65,17 +65,18 @@ public sealed partial class StudioWindow
         }
         var result = await Session.EditPageMarkerAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.PageMarkerUpdated );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private void RegisterPageMarkerCommands()
     {
-        _commandRouter.Register( "insert-page", EditPageMarkerAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-page", EditPageMarkerAsync, ContentEditingUnavailable );
+        _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, ContentEditingUnavailable );
         _commandRouter.Register( PageFromPdfCommand, InsertPdfPageMarkerAsync, PageFromPdfUnavailable );
-        _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( AnchorCommand, InsertAnchorAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, ContentEditingUnavailable );
+        _commandRouter.Register( AnchorCommand, InsertAnchorAsync, ContentEditingUnavailable );
     }
 
     private const string AnchorCommand = "insert-anchor";

@@ -28,29 +28,24 @@ internal sealed partial class GuiSuite
             Check( studio.State.DesignReadingResources.GetValueOrDefault( BookSide.Revision ) == "second.xhtml", "Scrolling did not cross the XHTML boundary in the same pane" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().SequenceEqual( tabs ), "Crossing the boundary replaced the book tabs" );
             Check( Preserved( original, originalBytes ) && Preserved( revision, revisionBytes ), "Continuous comparison rewrote a source resource" );
-            studio.CloseTestSession();
         } );
 
         Test( "Compare and Edit keep their book or resource tabs while preserving inactive drafts and source selections",
             () =>
         {
             var studio = OpenComparison( NavigationBook(), NavigationBook() );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "second.xhtml", "<broken>" );
             var draft = buffer.Draft;
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            editor.Select( 12, 4 );
-            editor.TextArea.Focus();
+            SelectRevisionCode( studio, "book.xhtml", 12, 4 );
             Execute( studio, "mode-edit", "current-html" );
             Check( studio.DocumentTabs.Items.OfType<TabItem>().All( tab => tab.Tag is DocumentLocation ), "Edit lost its resource tabs" );
             Check( studio.Views[ BookSide.Revision ].Editors.Count == 1 && studio.State.Scope == BookViewScope.CurrentHtml, "Edit lost its current-resource scope" );
             Execute( studio, "mode-compare" );
             var restored = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( studio.DocumentTabs.ItemCount == 2 && studio.DocumentTabs.Items.OfType<TabItem>().All( tab => tab.Tag is BookSide ), "Returning to Compare restored resource tabs" );
-            Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "second.xhtml" ) && restored.SelectionStart == 12 && restored.SelectionLength == 4, "Compare lost a source or its selection" );
+            Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "second.xhtml" ) && restored is { SelectionStart: 12, SelectionLength: 4 }, "Compare lost a source or its selection" );
             Check( buffer.Draft == draft && buffer.Error is not null, "Switching modes overwrote an inactive invalid draft" );
             Check( studio.SearchCommandsFor( UiText.CurrentHTMLFile ).Single( match => match.Id == "current-html" ).DisabledReason == UiText.CompareReadsWholeBooks, "The current-HTML command did not explain Compare's book scope" );
-            studio.CloseTestSession();
         } );
 
         Test( "Book tabs switch active sources and explicit stylesheet navigation stays available in Compare",
@@ -65,8 +60,7 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, css );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.Views[ BookSide.Revision ].Editors.TryGetValue( css, out var editor ) && !editor.IsReadOnly, "Compare lost explicit stylesheet editing" );
-            Check( studio.DocumentTabs.SelectedItem is TabItem { Tag: BookSide.Revision } && studio.DocumentTabs.ItemCount == 2, "Stylesheet navigation created a primary resource tab" );
-            studio.CloseTestSession();
+            Check( studio.DocumentTabs is { SelectedItem: TabItem { Tag: BookSide.Revision }, ItemCount: 2 }, "Stylesheet navigation created a primary resource tab" );
         } );
     }
 }

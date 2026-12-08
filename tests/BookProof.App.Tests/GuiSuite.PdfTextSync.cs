@@ -28,7 +28,6 @@ internal sealed partial class GuiSuite
             Pump( () => studio.SynchronizationTask );
             Check( studio.Session.Project.PdfPage == 2 && studio.State.ViewFor( BookSide.Original, "original.html" ).Position is { BlockIndex: 2 },
                 $"The markerless book did not follow the scan's page by its text: {studio.State.ViewFor( BookSide.Original, "original.html" ).Position} · {studio.GlobalStatus.Text}" );
-            studio.CloseTestSession();
         } );
     }
 }

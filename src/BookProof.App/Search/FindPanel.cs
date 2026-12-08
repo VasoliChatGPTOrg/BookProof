@@ -59,7 +59,7 @@ internal sealed class FindPanel : ToolPanel
     internal FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ) : base( names )
     {
         RowDefinitions = new( "Auto,Auto,*,Auto" );
-        Classes.Add( "studio-find-panel" );
+        Classes.Add( StudioClasses.FindPanel );
         _scope = Named( "StudioFindScope",
             Choice( UiText.SearchTarget,
                 new ViewChoice<FindScope>( FindScope.CurrentDocument, UiText.FindCurrentDocument ),
@@ -70,20 +70,23 @@ internal sealed class FindPanel : ToolPanel
         ToolTip.SetTip( _representation, UiText.RawSourceSearchesTagsAttributesAndExactSourceCharacters );
         _query = Named( "StudioFind", Field( UiText.Find2 ) );
         _replacement = Named( "StudioReplace", Field( UiText.Replace ) );
-        _query.Classes.Add( "studio-find-field" );
-        _replacement.Classes.Add( "studio-find-field" );
+        _query.Classes.Add( StudioClasses.FindField );
+        _replacement.Classes.Add( StudioClasses.FindField );
         ToolTip.SetTip( _replacement, UiText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre );
-        _options = new[]
-        {
-            ( "StudioFindMatchCase", UiText.MatchCase ),
-            ( "StudioFindWholeWord", UiText.WholeWord ),
-            ( "StudioFindRegex", UiText.RegularExpressionDotNet )
-        }
-            .Select( item => Named( item.Item1, new MenuItem
+        _options =
+        [
+            .. new[]
             {
-                Header = item.Item2,
-                ToggleType = MenuItemToggleType.CheckBox
-            } ) ).ToArray();
+                ( "StudioFindMatchCase", UiText.MatchCase ),
+                ( "StudioFindWholeWord", UiText.WholeWord ),
+                ( "StudioFindRegex", UiText.RegularExpressionDotNet )
+            }
+                .Select( item => Named( item.Item1, new MenuItem
+                {
+                    Header = item.Item2,
+                    ToggleType = MenuItemToggleType.CheckBox
+                } ) )
+        ];
         var menu = new ContextMenu();
         foreach ( var option in _options )
         {
@@ -100,7 +103,7 @@ internal sealed class FindPanel : ToolPanel
         {
             Content = UiText.Options2,
             ContextMenu = menu,
-            Classes = { "studio-find-options" }
+            Classes = { StudioClasses.FindOptions }
         } );
         _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
         Describe( _optionsButton, UiText.FindOptions, UiText.Format( UiText.FindOptionsHelp, SourceSearch.RegexTimeout.TotalMilliseconds ) );
@@ -111,7 +114,7 @@ internal sealed class FindPanel : ToolPanel
         {
             Text = UiText.SelectASearchTargetAndEnterText,
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         Place( this, _status, 1 );
         Results = Named( "StudioFindResults", new ListBox
@@ -156,11 +159,10 @@ internal sealed class FindPanel : ToolPanel
         };
         _query.KeyDown += ( _, e ) =>
         {
-            if ( e.Key == Key.Enter )
-            {
-                e.Handled = true;
-                execute( "find-next" );
-            }
+            if ( e.Key != Key.Enter )
+                return;
+            e.Handled = true;
+            execute( "find-next" );
         };
     }
 
@@ -215,7 +217,7 @@ internal sealed class FindPanel : ToolPanel
             return false;
         using ( _settingResults.Enter() )
         {
-            Results.SelectedIndex = Results.SelectedIndex < 0 ? ( direction < 0 ? Results.ItemCount - 1 : 0 ) : ( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
+            Results.SelectedIndex = Results.SelectedIndex < 0 ? direction < 0 ? Results.ItemCount - 1 : 0 : ( Results.SelectedIndex + direction + Results.ItemCount ) % Results.ItemCount;
         }
         return true;
     }
@@ -224,12 +226,12 @@ internal sealed class FindPanel : ToolPanel
     {
         if ( hit is null )
             return new TextBlock();
-        var location = Text( hit.Location, "muted" );
+        var location = Text( hit.Location, StudioClasses.Muted );
         location.TextTrimming = TextTrimming.CharacterEllipsis;
         ToolTip.SetTip( location, hit.Location );
         var row = new StackPanel
         {
-            Classes = { "studio-find-result" },
+            Classes = { StudioClasses.FindResult },
             Children =
             {
                 new TextBlock

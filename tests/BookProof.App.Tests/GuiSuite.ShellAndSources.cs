@@ -2,6 +2,9 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>The most dispatcher and layout passes the header gets to stop moving after a theme or width change (#617).</summary>
+    private const int HeaderSettlePasses = 10;
+
     private void ShellAndSources()
     {
         Test( "Input leases preserve originally disabled controls and overlapping load or write locks",
@@ -63,12 +66,12 @@ internal sealed partial class GuiSuite
             var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             router.Register( "pending", () => release.Task );
             var pending = router.ExecuteAsync( "pending" );
-            Check( router.IsExecuting && router.CurrentId == "pending" && ReferenceEquals( router.LastExecution, pending ) );
+            Check( router is { IsExecuting: true, CurrentId: "pending" } && ReferenceEquals( router.LastExecution, pending ) );
             Pump( router.ExecuteAsync( "action" ) );
             Check( calls == 1 );
             release.SetResult();
             Pump( pending );
-            Check( !router.IsExecuting && router.CurrentId is null );
+            Check( router is { IsExecuting: false, CurrentId: null } );
             var command = ShortcutConvention.Current.CommandKey;
             foreach ( var ( key, modifiers, source, expected ) in new[]
             {
@@ -99,7 +102,7 @@ internal sealed partial class GuiSuite
             Check( !second.IsCurrent && !owner.IsRunning );
             var third = owner.Begin();
             owner.Cancel();
-            Check( !third.IsCurrent && third.Token.IsCancellationRequested );
+            Check( third is { IsCurrent: false, Token.IsCancellationRequested: true } );
         } );
         // Issue #95 (QUALITY-11): a crash report is written to the fallback folder when the application folder is not
         // writable.
@@ -110,7 +113,7 @@ internal sealed partial class GuiSuite
         {
             Check( typeof( StudioWindow ).Assembly.GetType( "Vipl.BookProof.App.MainWindow" ) is null );
             Check( !Avalonia.Platform.AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
-            Check( Track( Vipl.BookProof.App.App.CreateMainWindow( [], Scripted ) ) is StudioWindow { Mockup: false } );
+            Check( Track( App.CreateMainWindow( [], Scripted ) ) is StudioWindow { Mockup: false } );
         } );
         Test( "Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources",
             () =>
@@ -125,7 +128,7 @@ internal sealed partial class GuiSuite
                         AddSpineDocument( input, "long-chrome", path, "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Long path</title></head><body><p>Keep this draft intact.</p></body></html>" );
                         return await Book.LoadBytesAsync( name, await input.ExportBytesAsync() );
                     } ).GetAwaiter().GetResult();
-            var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, book.OriginalContent.ToArray() ) ).GetAwaiter().GetResult(), book, "edit" );
+            var studio = OpenBooks( Task.Run( () => Book.LoadBytesAsync( "original-" + name, [ .. book.OriginalContent ] ) ).GetAwaiter().GetResult(), book, "edit" );
             Execute( studio, "mode-edit" );
             studio.ActivateBookSource( BookSide.Revision, path );
             Execute( studio, "view-code" );
@@ -133,7 +136,6 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- retained long-path draft -->" );
             var draft = buffer.Draft;
             var baseline = Snapshot( book );
-            Rect Bounds( Control control ) => new( control.TranslatePoint( default, studio )!.Value, control.Bounds.Size );
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 foreach ( var width in new[] { 980, 1480 } )
@@ -141,11 +143,10 @@ internal sealed partial class GuiSuite
                     Pump( studio.ExecuteAsync( theme ) );
                     studio.Width = width;
                     studio.Height = 800;
-                    Dispatcher.UIThread.RunJobs();
-                    studio.UpdateLayout();
                     var search = studio.Commands[ "search-everywhere" ].OfType<Button>().Single();
+                    SettleHeader( search );
                     Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width > 20 && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && Bounds( studio.ProjectLabel ).Right <= Bounds( studio.SaveLabel ).X + .1 && Bounds( studio.SaveLabel ).Right <= Bounds( search ).X + .1 && Bounds( search ).Right <= studio.Bounds.Width,
-                        $"Title/search overlap at {theme} {width}" );
+                        $"Title/search overlap at {theme} {width}: window {studio.Bounds}, title {Bounds( studio.ProjectLabel )}, save {Bounds( studio.SaveLabel )}, search {Bounds( search )}" );
                     Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );
                     var ribbonTabs = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( Bounds ).ToArray();
                     Check( ribbonTabs.All( header => header.Y < Bounds( search ).Bottom && header.Bottom > Bounds( search ).Y ) && ribbonTabs.Max( header => header.Right ) <= Bounds( studio.ProjectLabel ).X + .1,
@@ -159,13 +160,13 @@ internal sealed partial class GuiSuite
                     var tree = Find<TreeView>( studio, "StudioBookTree" );
                     if ( tree.IsEffectivelyVisible )
                     {
-                        foreach ( var branch in TreeNodes( tree ).Where( item => item.Tag is string key && ( key == "Revision:root" || key == "Revision:group:Text" ) ) )
+                        foreach ( var branch in TreeNodes( tree ).Where( item => item.Tag is "Revision:root" or "Revision:group:Text" ) )
                         {
                             branch.IsExpanded = true;
                         }
 
                         studio.UpdateLayout();
-                        var nodes = TreeNodes( tree ).Where( item => item.Tag is DocumentLocation location && location.Side == BookSide.Revision && location.Path == path ).ToArray();
+                        var nodes = TreeNodes( tree ).Where( item => item.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path ).ToArray();
                         Check( nodes.Length == 1, "Long resource node missing from Book tree" );
                         var node = nodes[ 0 ];
                         node.BringIntoView();
@@ -177,10 +178,9 @@ internal sealed partial class GuiSuite
                         Check( label.Bounds.Width <= tree.Bounds.Width && label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( node )!.ToString()!.Contains( path ) );
                     }
                     Check( buffer.Draft == draft && Preserved( book, baseline ) );
-                    if ( width == 1480 && Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
+                    if ( width == 1480 )
                     {
-                        Directory.CreateDirectory( captures );
-                        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "long-chrome-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                        SaveCapture( studio, "long-chrome-" + theme + ".png" );
                     }
                 }
             }
@@ -206,7 +206,25 @@ internal sealed partial class GuiSuite
             var activeTab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
             Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · original-" + name && activeTab.Bounds.Width <= 230.1 );
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
-            studio.CloseTestSession();
+            return;
+            Rect Bounds( Control control ) => new( control.TranslatePoint( default, studio )!.Value, control.Bounds.Size );
+
+            // Issue #617: on macOS a theme switch combined with a narrower window sometimes needed more than one dispatcher
+            // pass before the header measured its new text, so the check read the previous width's geometry. Layout passes
+            // repeat until the header stops moving; the assertion itself is unchanged.
+            void SettleHeader( Button search )
+            {
+                ( Rect, Rect, Rect, Rect ) previous = default;
+                for ( var pass = 0; pass < HeaderSettlePasses; pass ++ )
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    studio.UpdateLayout();
+                    var current = ( studio.Bounds, Bounds( studio.ProjectLabel ), Bounds( studio.SaveLabel ), Bounds( search ) );
+                    if ( pass > 0 && current == previous )
+                        return;
+                    previous = current;
+                }
+            }
         } );
         Test( "Compact ribbon collapses and expands",
             () =>
@@ -247,12 +265,11 @@ internal sealed partial class GuiSuite
             Check( studio.State.RibbonCollapsed && studio.Ribbon.Classes.Contains( "peeking" ), "Selecting a collapsed tab did not open its temporary overlay" );
             KeyStroke( studio, Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
             Check( studio.State.RibbonCollapsed && !studio.Ribbon.Classes.Contains( "peeking" ) );
-            Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor.SelectionLength == 5 && editor.CaretOffset == 15 );
+            Check( ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && editor is { SelectionLength: 5, CaretOffset: 15 } );
             Check( buffer.Modified && buffer.Draft.Contains( "Pending ribbon edit" ) && buffer.Revision == revision && studio.State.ActivePath == location && studio.Ribbon.SelectedIndex == tab );
             studio.Commands[ "collapse-ribbon" ].OfType<Button>().Single( b => b.Classes.Contains( "studio-ribbon-toggle" ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( !studio.State.RibbonCollapsed );
-            studio.CloseTestSession();
         } );
         Test( "Task ribbon exposes its selected tab and stable content geometry",
             () =>
@@ -261,7 +278,7 @@ internal sealed partial class GuiSuite
             FixtureWindow.UpdateLayout();
             var selected = ( TabItem ) FixtureWindow.Ribbon.SelectedItem!;
             var line = selected.GetVisualDescendants().OfType<Border>().Single( b => b.Name == "SelectionLine" );
-            Check( line.IsVisible && line.Bounds.Width > 40, "The selected ribbon tab has no visible underline" );
+            Check( line is { IsVisible: true, Bounds.Width: > 40 }, "The selected ribbon tab has no visible underline" );
             Check( line.TranslatePoint( default, FixtureWindow )!.Value.Y < 74, "The ribbon surface covers the selected tab underline" );
             var compareHeight = FixtureWindow.Ribbon.Bounds.Height;
             foreach ( var tab in FixtureWindow.Ribbon.Items.OfType<TabItem>() )
@@ -383,16 +400,9 @@ internal sealed partial class GuiSuite
             preview.Show();
             Dispatcher.UIThread.RunJobs();
             var product = OpenStudio();
-            Button[] StyleButtons( StudioWindow window ) =>
-            [
-                .. window.Commands
-                    .Where( entry => entry.Key.StartsWith( "select-style:", StringComparison.Ordinal ) )
-                    .SelectMany( entry => entry.Value )
-                    .OfType<Button>()
-            ];
 
             Check( Find<TextBlock>( preview, "StudioCorrectionCaption" ).Text == UiText.Change1Of24OCRCorrection
-                && Find<TextBox>( preview, "StudioBeforeChange" ).Text is { Length: > 0 } && Find<TextBox>( preview, "StudioAfterChange" ).Text is { Length: > 0 },
+                   && Find<TextBox>( preview, "StudioBeforeChange" ).Text is { Length: > 0 } && Find<TextBox>( preview, "StudioAfterChange" ).Text is { Length: > 0 },
                 "The preview did not show its sample change." );
             var cards = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants( preview ).OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) ).ToArray();
             Check( preview.Commands.Values.All( controls => controls.All( control => control.IsEnabled ) ) && cards.All( card => card.IsEnabled ),
@@ -403,6 +413,15 @@ internal sealed partial class GuiSuite
                 "Without a revision the product offered a named style." );
             preview.Close();
             product.CloseTestSession();
+            return;
+
+            Button[] StyleButtons( StudioWindow window ) =>
+            [
+                .. window.Commands
+                    .Where( entry => entry.Key.StartsWith( "select-style:", StringComparison.Ordinal ) )
+                    .SelectMany( entry => entry.Value )
+                    .OfType<Button>()
+            ];
         } );
 
         foreach ( var screen in new[]
@@ -441,8 +460,7 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Before is null );
             Check( studio.State.Mode == WorkMode.Edit );
             Check( Find<TextBlock>( studio, "StudioProjectTitle" ).Text == book.Title );
-            Check( studio.Session.Buffers.Any( b => b.Side == BookSide.Revision && !b.ReadOnly ) );
-            studio.CloseTestSession();
+            Check( studio.Session.Buffers.Any( b => b is { Side: BookSide.Revision, ReadOnly: false } ) );
         } );
 
         Test( "Edit and Compare switches retain the same pending revision draft",
@@ -457,7 +475,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Modified && buffer.Draft.Contains( "Pending draft" ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
             Check( Find<ListBox>( studio, "StudioChanges" ).ItemCount > 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Contextual editor switch changes one source and original stays read only",
@@ -481,7 +498,6 @@ internal sealed partial class GuiSuite
                 rejected = true;
             }
             Check( rejected && buffer.ReadOnly );
-            studio.CloseTestSession();
         } );
 
         Test( "Edit chrome hides review tools and contextual editor actions sit in the global status bar below the document",
@@ -512,7 +528,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.RibbonTab == StudioRibbonTab.Compare && Find<TabControl>( studio, "StudioNavigator" ).SelectedIndex == 0 && Find<TabItem>( studio, "StudioCorrectionTab" ).IsVisible );
             Check( buffer.Modified && buffer.Draft.Contains( "Pending edit" ) && studio.State.Flow == flow && studio.State.Scope == scope );
             Check( studio.Session.Project.Before.GetDocumentSource( "original.html" ) == original );
-            studio.CloseTestSession();
         } );
 
         Test( "Source focus keeps independent files and background synchronization cannot steal context",
@@ -521,8 +536,7 @@ internal sealed partial class GuiSuite
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.ActivateBookSource( BookSide.Revision, "nav.xhtml" );
             Execute( studio, "view-code" );
-            var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "</title>", " pending</title>" ) );
+            var buffer = RewriteDraft( studio, "nav.xhtml", "</title>", " pending</title>" );
             studio.ActivateBookSource( BookSide.Original, "original.html" );
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors.ContainsKey( "nav.xhtml" ) && studio.Views[ BookSide.Original ].Editors.ContainsKey( "original.html" ), "Changing source replaced another pane's file" );
@@ -531,7 +545,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( " pending</title>", " background</title>" ) );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == "original.html" );
+            Check( studio.State is { ActiveSide: BookSide.Original, ActivePath: "original.html" } );
             Check( studio.DocumentStatus.Text!.Contains( "Original · original.html · Read-only" ) && ToolTip.GetTip( studio.DocumentStatus )?.ToString() == studio.DocumentStatus.Text );
             var statusBar = studio.GetVisualDescendants().OfType<Grid>().Single( grid => grid.Classes.Contains( "studio-status" ) );
             Control[] documentContext = [ studio.DocumentStatus, studio.SourcePositionStatus ];
@@ -544,7 +558,6 @@ internal sealed partial class GuiSuite
             studio.Views[ BookSide.Revision ].Editors[ "nav.xhtml" ].Text = "<html><broken>";
             Dispatcher.UIThread.RunJobs();
             Check( studio.DocumentStatus.Text!.Contains( "nav.xhtml" ) && studio.DocumentStatus.Text.Contains( "Invalid draft" ) );
-            studio.CloseTestSession();
         } );
         Test( "PDF toolbar focus identifies the read-only scan and scopes editor actions",
             () =>
@@ -559,7 +572,6 @@ internal sealed partial class GuiSuite
             Check( studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Check( studio.DocumentStatus.Text!.StartsWith( "Revision · book.xhtml", StringComparison.Ordinal ) && studio.Commands[ "view-code" ].All( c => c.IsVisible ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Pages and Continuous are view-only layouts of the same document",
@@ -576,7 +588,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( studio.State.Flow == DocumentFlow.Continuous );
             Check( book.GetDocumentSource( "book.xhtml" ) == before && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         // Issue #70 (FLOW-02): the entire EPUB flows across both spine documents while each keeps its own source buffer. Issue #76
@@ -616,27 +627,25 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html" );
             Check( studio.State.Scope == BookViewScope.CurrentHtml );
             Check( book.GetDocumentSource( "second.xhtml" ) == second.Baseline );
-            studio.CloseTestSession();
         } );
 
+        // CODE-01 (9ba2090e, native XHTML source editor): highlighting, line numbers and the shared draft. Issue #537 gave
+        // opening the sample revision in Code one owner, OpenSampleRevisionCode.
         Test( "Native code editor highlights XHTML, numbers lines and updates the shared draft",
             () =>
         {
-            var studio = OpenRevision( Sample( "revision.epub" ) );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, editor ) = OpenSampleRevisionCode();
             Check( editor.ShowLineNumbers && editor.SyntaxHighlighting is not null && !editor.IsReadOnly );
             editor.Text = editor.Text.Replace( "OCR error", "Native editor draft" );
             Dispatcher.UIThread.RunJobs();
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft.Contains( "Native editor draft" ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
-            studio.Session.Project.After.Resources[ "test.css" ] = [ .. System.Text.Encoding.UTF8.GetBytes( "p { font-weight: bold; }" ) ];
+            studio.Session.Project.After.Resources[ "test.css" ] = [ .. "p { font-weight: bold; }"u8 ];
             studio.State.ActiveSide = BookSide.Revision;
             studio.State.ActivePath = "test.css";
             studio.State.Scope = BookViewScope.CurrentHtml;
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "test.css" ].SyntaxHighlighting.Name == "CSS" );
-            studio.CloseTestSession();
         } );
     }
 }

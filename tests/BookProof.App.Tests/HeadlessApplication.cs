@@ -1,4 +1,3 @@
-using System.Runtime.Versioning;
 
 [ assembly: SupportedOSPlatform( "linux" ) ]
 [ assembly: SupportedOSPlatform( "windows" ) ]
@@ -17,7 +16,7 @@ internal static class HeadlessApplication
         Environment.SetEnvironmentVariable( "XDG_DATA_HOME", temp );
         try
         {
-            Vipl.BookProof.App.App.ConfigureFonts( AppBuilder.Configure<Vipl.BookProof.App.App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
+            App.ConfigureFonts( AppBuilder.Configure<App>().UseHeadless( new AvaloniaHeadlessPlatformOptions
             {
                 UseHeadlessDrawing = false
             } ).UseSkia() ).SetupWithoutStarting();

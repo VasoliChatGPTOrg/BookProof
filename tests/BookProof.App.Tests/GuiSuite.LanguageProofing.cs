@@ -13,33 +13,86 @@ internal sealed partial class GuiSuite
             var studio = OpenRevisionSource( source );
             CheckLanguageFinding( studio, source, ProofingDiagnosticKind.Grammar, "en", "is", "are",
                 UiText.Format( UiText.GrammarProofingUnavailable, "fr" ) );
-            studio.CloseTestSession();
         } );
 
+        // Issue #285 (installed spelling dictionaries, a7368d47): spelling follows the range language and reports a language
+        // without a dictionary. Issue #464 moved its dictionary setup into WithInstalledDictionary, which the choice check shares.
         Test( "Installed spelling dictionaries use range language, ignore mixed scripts and project terms, and report missing dictionaries",
             () =>
         {
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en-GB'><head><title>Proof</title></head><body><p><em>teh</em> BookProof pаssage</p><p lang='fr'>Bonjour.</p></body></html>";
-            var studio = OpenRevisionSource( source );
-            var folder = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, InstalledSpellingDictionaries.DirectoryName );
-            Directory.CreateDirectory( folder );
-            var dictionary = Path.Combine( folder, "language-test.bookproofdict" );
-            try
+            WithInstalledDictionary( source,
+                [ "the" ],
+                ( studio, folder ) =>
             {
-                Pump( ProofingDictionaryFile.WriteAsync( dictionary, "en", [ ProofingTerm.Create( "en", "the" ) ], [] ) );
                 studio.State.ProjectDictionary.Add( ProofingTerm.Create( "en-GB", "BookProof" ) );
                 CheckLanguageFinding( studio, source, ProofingDiagnosticKind.Spelling, "en-GB", "teh", "the",
                     UiText.Format( UiText.SpellingProofingUnavailable, "fr", folder ) );
-            }
-            finally
-            {
-                File.Delete( dictionary );
-                studio.CloseTestSession();
-            }
+            } );
+        } );
+        Test( "A misspelling offers its dictionary's suggestions and the proofing panel applies the one chosen, in each occurrence's casing",
+            CheckProofingSuggestionChoice );
+    }
+
+    // Issue #464 (a choice of several suggestions): the panel lists every suggestion of the selected finding, and Replace and
+    // Replace all apply the chosen one instead of the first, keeping each occurrence's casing; one Undo restores the book.
+    private void CheckProofingSuggestionChoice()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proof</title></head><body><p>Teh end and teh start.</p></body></html>";
+        // The fixture's navigation document names the book "A small editorial test".
+        WithInstalledDictionary( source,
+            [ "tea", "ten", "the", "end", "and", "start", "a", "small", "editorial", "test" ],
+            ( studio, _ ) =>
+        {
+            var findings = ReadProofingCandidates( studio, "proof-spelling" );
+            Check( findings.Length == 2 && findings[ 0 ].Replacements.SequenceEqual( [ "Tea", "Ten", "The" ] ) && findings[ 1 ].Replacements.SequenceEqual( [ "tea", "ten", "the" ] ),
+                "The misspellings did not offer their suggestions: " + string.Join( "; ", findings.Select( finding => finding.MatchText + ": " + string.Join( ", ", finding.Replacements ) ) ) );
+            Execute( studio, "panel-issues", "proof-issue-next" );
+            var suggestions = Find<ListBox>( studio, "StudioProofingSuggestions" );
+            Check( suggestions is { IsVisible: true, ItemCount: 3, SelectedIndex: 0 }, "The panel did not list the selected finding's suggestions" );
+            suggestions.SelectedIndex = 1;
+            Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).EndsWith( "Ten", StringComparison.Ordinal ), "The detail did not name the chosen suggestion" );
+            var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+            InvokeTextDialogButton( confirmation, UiText.Apply, apply );
+            ExpectBook( source.Replace( "Teh end", "Ten end", StringComparison.Ordinal ), "Replace did not apply the chosen suggestion" );
+            Execute( studio, "undo" );
+
+            ReadProofingCandidates( studio, "proof-spelling" );
+            Execute( studio, "proof-issue-next" );
+            suggestions.SelectedIndex = 2;
+            var ( selection, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
+            Check( Find<ListBox>( selection, "ProofingReplacementChoices" ).ItemCount == 2, "Replace all did not offer both occurrences of the word" );
+            InvokeTextDialogButton( selection, UiText.Apply, applying );
+            ExpectBook( source.Replace( "Teh end and teh", "The end and the", StringComparison.Ordinal ), "Replace all did not apply the chosen suggestion in each occurrence's casing" );
+            Execute( studio, "undo" );
+            ExpectBook( source, "Undo did not restore the book" );
+            Check( !suggestions.IsVisible, "A stale finding still offered suggestions" );
+            return;
+
+            void ExpectBook( string expected, string message ) => Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected, message );
         } );
     }
 
-    private void CheckLanguageFinding( StudioWindow studio, string source, ProofingDiagnosticKind kind, string language, string original, string replacement,
+    /// <summary>Opens the source with an installed English dictionary of the given words, which it removes afterwards.</summary>
+    private void WithInstalledDictionary( string source, string[] words, Action<StudioWindow, string> check )
+    {
+        var studio = OpenRevisionSource( source );
+        var folder = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, InstalledSpellingDictionaries.DirectoryName );
+        Directory.CreateDirectory( folder );
+        var dictionary = Path.Combine( folder, "language-test.bookproofdict" );
+        try
+        {
+            Pump( ProofingDictionaryFile.WriteAsync( dictionary, "en", [ .. words.Select( word => ProofingTerm.Create( "en", word ) ) ], [] ) );
+            check( studio, folder );
+        }
+        finally
+        {
+            File.Delete( dictionary );
+            studio.CloseTestSession();
+        }
+    }
+
+    private static void CheckLanguageFinding( StudioWindow studio, string source, ProofingDiagnosticKind kind, string language, string original, string replacement,
         string unsupported )
     {
         var commandName = kind == ProofingDiagnosticKind.Grammar ? "grammar" : "spelling";

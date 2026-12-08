@@ -21,7 +21,7 @@ internal static class CslJsonImport
         foreach ( var element in document.RootElement.EnumerateArray() )
         {
             ct.ThrowIfCancellationRequested();
-            if ( ReadItem( element, library ) is { } item && item.Metadata.IsValid )
+            if ( ReadItem( element, library ) is { Metadata.IsValid: true } item )
             {
                 items.Add( item );
             }

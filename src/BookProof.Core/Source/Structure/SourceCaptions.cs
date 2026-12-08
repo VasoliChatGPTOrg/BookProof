@@ -6,7 +6,7 @@ public sealed record CaptionTarget( string Kind, string Text );
 
 public static class SourceCaptions
 {
-    public static bool IsContainer( string tag ) => tag is HtmlTags.Figure or HtmlTags.Table;
+    private static bool IsContainer( string tag ) => tag is HtmlTags.Figure or HtmlTags.Table;
 
     public static CaptionTarget? Describe( string source, int anchor, int active, CancellationToken ct = default )
     {
@@ -58,11 +58,7 @@ public static class SourceCaptions
     private static XElement? Caption( XElement container )
     {
         var captions = container.Elements( CaptionName( container ) ).Take( 2 ).ToArray();
-        if ( captions.Length > 1 )
-        {
-            throw new InvalidDataException( ErrorText.CaptionIsAmbiguous );
-        }
-        return captions.FirstOrDefault();
+        return captions.Length > 1 ? throw new InvalidDataException( ErrorText.CaptionIsAmbiguous ) : captions.FirstOrDefault();
     }
 
     private static XName CaptionName( XElement container ) => container.Name.Namespace +

@@ -5,12 +5,12 @@ internal sealed record ProofingDictionariesEdit( ProofingTerm[] Project, Proofin
 internal sealed class ProofingDictionariesDialog : StudioDialog
 {
     /// <summary>The remove button, which the selection enables; it exists once the constructor created it.</summary>
-    private Button? _remove;
+    private readonly Button? _remove;
 
     internal ProofingDictionariesDialog( IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
         Title = UiText.RibbonManageDictionaries;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var lists = new[] { project.ToList(), personal.ToList() };
         var scope = ChoiceField( "DictionaryScope", [ new( 0, UiText.RibbonProjectDictionary ), new( 1, UiText.RibbonPersonalDictionary ) ], 0, UiText.ProofingDictionaryScope );
         var entries = Register( "DictionaryEntries", new ListBox
@@ -19,7 +19,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
         }, UiText.RibbonDictionaries );
         var language = TextField( "DictionaryLanguage", "", UiText.Language );
         var term = TextField( "DictionaryTerm", "", UiText.ProofingDictionaryTerm );
-        var status = StudioControls.WrappedText( "" );
+        var status = WrappedText( "" );
         var update = ActionButton( "DictionaryUpdate", UiText.ProofingDictionaryUpdate, UpdateEntry );
         _remove = ActionButton( "DictionaryRemove", UiText.ProofingDictionaryRemove, RemoveEntry );
         var add = ActionButton( "DictionaryNew",
@@ -32,20 +32,21 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             status.Text = "";
             term.Focus();
         } );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingProviderDictionariesReadOnly ) ],
-            PrimaryButton( UiText.Apply, () => new ProofingDictionariesEdit( lists[ 0 ].ToArray(), lists[ 1 ].ToArray() ) ),
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingProviderDictionariesReadOnly ) ],
+            PrimaryButton( UiText.Apply, () => new ProofingDictionariesEdit( [ .. lists[ 0 ] ], [ .. lists[ 1 ] ] ) ),
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    scope, entries, StudioControls.Text( UiText.Language ), language,
-                    StudioControls.Text( UiText.ProofingDictionaryTerm ), term, status, StudioControls.Row( add, update, _remove )
+                    scope, entries, Text( UiText.Language ), language,
+                    Text( UiText.ProofingDictionaryTerm ), term, status, Row( add, update, _remove )
                 }
             } );
         scope.SelectionChanged += ( _, _ ) => Refresh();
         entries.SelectionChanged += ( _, _ ) => Display();
         Refresh();
+        return;
 
         List<ProofingTerm> Current() => lists[ Math.Max( scope.SelectedIndex, 0 ) ];
 
@@ -68,10 +69,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             var selected = Selected();
             language.Text = selected?.Language ?? "";
             term.Text = selected?.Text ?? "";
-            if ( _remove is not null )
-            {
-                _remove.IsEnabled = selected is not null;
-            }
+            _remove?.IsEnabled = selected is not null;
 
             status.Text = "";
         }
@@ -103,11 +101,10 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
 
         void RemoveEntry()
         {
-            if ( Selected() is { } selected )
-            {
-                Current().Remove( selected );
-                Refresh();
-            }
+            if ( Selected() is not { } selected )
+                return;
+            Current().Remove( selected );
+            Refresh();
         }
     }
 }

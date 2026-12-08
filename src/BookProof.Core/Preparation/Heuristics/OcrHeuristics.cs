@@ -82,11 +82,10 @@ public static class OcrHeuristics
         var context = HeuristicBookContext.Collect( options, documents, input.LinkSources, unreadable.Count > 0, ct );
         var headings = options.DetectHeadings ? HeadingHeuristic.Survey( documents ) : null;
         var proposals = ImmutableArray.CreateBuilder<HeuristicProposal>();
-        foreach ( var document in documents )
+        foreach ( var candidates in documents.Select( document => Precedence
+            .Where( options.Enables )
+            .SelectMany( rule => Propose( rule, document, context, headings, ct ) ) ) )
         {
-            var candidates = Precedence
-                .Where( options.Enables )
-                .SelectMany( rule => Propose( rule, document, context, headings, ct ) );
             proposals.AddRange( Resolve( candidates ) );
         }
 
@@ -130,14 +129,14 @@ public static class OcrHeuristics
 
     private static IEnumerable<HeuristicProposal> Propose( HeuristicRule rule, HeuristicDocumentModel document, HeuristicBookContext context, HeadingSurvey? headings,
         CancellationToken ct ) => rule switch
-    {
-        HeuristicRule.Unwrap => UnwrapHeuristic.Propose( document, context, ct ),
-        HeuristicRule.Dehyphenate => DehyphenationHeuristic.Propose( document, context, ct ),
-        HeuristicRule.BlankParagraphs => BlankParagraphHeuristic.Propose( document, ct ),
-        HeuristicRule.SceneBreaks => SceneBreakHeuristic.Propose( document, context, ct ),
-        HeuristicRule.Headings => HeadingHeuristic.Propose( document, headings!, ct ),
-        _ => []
-    };
+        {
+            HeuristicRule.Unwrap => UnwrapHeuristic.Propose( document, context, ct ),
+            HeuristicRule.Dehyphenate => DehyphenationHeuristic.Propose( document, context, ct ),
+            HeuristicRule.BlankParagraphs => BlankParagraphHeuristic.Propose( document, ct ),
+            HeuristicRule.SceneBreaks => SceneBreakHeuristic.Propose( document, context, ct ),
+            HeuristicRule.Headings => HeadingHeuristic.Propose( document, headings!, ct ),
+            _ => []
+        };
 
     /// <summary>
     /// The candidates of one document without overlaps, in source order. Overlapping candidates form a cluster; inside it a rule

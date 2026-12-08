@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.Core;
 
 public sealed record SourceSearchInput( BookSide Side, string Path, string Source, bool ReadOnly )
@@ -22,14 +24,18 @@ public sealed record SourceSearchResult( IReadOnlyList<SourceSearchMatch> Matche
 
 public static partial class SourceSearch
 {
-    public const int DefaultMatchLimit = 1000;
+    private const int DefaultMatchLimit = 1000;
     private const int ExcerptLead = 30;
     private const int RawExcerptLength = 100;
 
     public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default )
     {
-        if ( Prepare( query, limit, options ) is not ( var settings, var pattern ) )
-            return new( [], false );
+        RequireMatchLimit( limit );
+        return Search( query, options, ( settings, pattern ) => FindInSources( documents, query, limit, settings, pattern, ct ) );
+    }
+
+    private static SourceSearchResult FindInSources( IReadOnlyList<SourceSearchInput> documents, string query, int limit, SourceSearchOptions settings, Regex? pattern, CancellationToken ct )
+    {
         var matches = new List<SourceSearchMatch>();
         foreach ( var document in documents )
         {

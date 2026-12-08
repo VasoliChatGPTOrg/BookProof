@@ -20,11 +20,10 @@ public static partial class ContentsNavigation
         var depth = entries[ index ].Depth;
         for ( var above = index - 1; above >= 0 && depth > 0; above -- )
         {
-            if ( entries[ above ].Depth < depth )
-            {
-                depth = entries[ above ].Depth;
-                path.Add( above );
-            }
+            if ( entries[ above ].Depth >= depth )
+                continue;
+            depth = entries[ above ].Depth;
+            path.Add( above );
         }
 
         path.Reverse();

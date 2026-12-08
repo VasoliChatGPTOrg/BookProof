@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
                     IsReadOnly = true,
                     AcceptsReturn = true,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-license-text" }
+                    Classes = { StudioClasses.LicenseText }
                 }
             } );
         }
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         {
             Title = UiText.BookProofLicensesAndNotices,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Classes = { "studio", "studio-licenses-dialog" },
+            Classes = { StudioClasses.Studio, StudioClasses.LicensesDialog },
             Content = tabs
         };
         await dialog.ShowDialog( this );

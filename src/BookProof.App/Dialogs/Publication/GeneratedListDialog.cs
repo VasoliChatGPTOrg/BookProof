@@ -7,14 +7,14 @@ internal sealed class GeneratedListDialog : StudioDialog
     {
         Title = title;
         Name = "StudioGeneratedListDialog";
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var preview = new ListBox
         {
             Name = "GeneratedListPreview",
             ItemsSource = lines
         };
-        StudioControls.Describe( preview, title );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( message ) ], PrimaryButton( UiText.Insert, () => true ), preview );
+        Describe( preview, title );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( message ) ], PrimaryButton( UiText.Insert, () => true ), preview );
     }
 }

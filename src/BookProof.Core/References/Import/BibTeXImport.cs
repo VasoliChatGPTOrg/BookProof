@@ -58,28 +58,23 @@ internal static class BibTeXImport
             Require( opening is '{' or '(' );
             _position ++;
             var closing = opening == '{' ? '}' : ')';
-            if ( type == "comment" )
+            switch ( type )
             {
-                _ = Delimited( opening, closing );
-                return null;
-            }
-
-            if ( type == "preamble" )
-            {
-                _ = Value();
-                Require( Take( closing ) );
-                return null;
-            }
-
-            if ( type == "string" )
-            {
-                var variable = Identifier();
-                Require( Take( '=' ) );
-                var value = Value();
-                _ = Take( ',' );
-                Require( Take( closing ) );
-                _variables[ variable ] = value;
-                return null;
+                case "comment":
+                    _ = Delimited( opening, closing );
+                    return null;
+                case "preamble":
+                    _ = Value();
+                    Require( Take( closing ) );
+                    return null;
+                case "string":
+                    var variable = Identifier();
+                    Require( Take( '=' ) );
+                    var value = Value();
+                    _ = Take( ',' );
+                    Require( Take( closing ) );
+                    _variables[ variable ] = value;
+                    return null;
             }
 
             var key = Identifier();
@@ -99,7 +94,6 @@ internal static class BibTeXImport
 
         private BibliographicItem Item( string key, string type, Dictionary<string, string> fields )
         {
-            string? Field( string field ) => fields.GetValueOrDefault( field ) is { } value ? Plain( value ) : null;
             return new( new( "bibtex", library, key ),
                 new()
                 {
@@ -114,6 +108,7 @@ internal static class BibTeXImport
                     Container = Field( "journal" ) ?? Field( "journaltitle" ) ?? Field( "booktitle" ),
                     Creators = [ .. Names( fields, "author" ), .. Names( fields, "editor" ), .. Names( fields, "translator" ) ]
                 } );
+            string? Field( string field ) => fields.GetValueOrDefault( field ) is { } value ? Plain( value ) : null;
         }
 
         private static IEnumerable<BibliographicCreator> Names( Dictionary<string, string> fields, string role )
@@ -180,13 +175,12 @@ internal static class BibTeXImport
             for ( var index = 0; index < value.Length; index ++ )
             {
                 var character = value[ index ];
-                if ( character is not ( '{' or '}' ) )
+                if ( character is '{' or '}' )
+                    continue;
+                text.Append( character );
+                if ( character == '\\' && index + 1 < value.Length )
                 {
-                    text.Append( character );
-                    if ( character == '\\' && index + 1 < value.Length )
-                    {
-                        text.Append( value[ ++ index ] );
-                    }
+                    text.Append( value[ ++ index ] );
                 }
             }
             return text.ToString().Trim();

@@ -173,12 +173,9 @@ public static class StructureDetection
         internal List<XPathNavigator> SelectAll( StructureDocument document, CancellationToken ct )
         {
             var ( elements, truncated ) = Select( document, ct );
-            if ( truncated )
-            {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.XPathMatchLimitReached, selector.Expression, MaximumMatchesPerDocument, MaximumMatches ) );
-            }
-
-            return elements;
+            return truncated
+                ? throw new InvalidDataException( ErrorText.Format( ErrorText.XPathMatchLimitReached, selector.Expression, MaximumMatchesPerDocument, MaximumMatches ) )
+                : elements;
         }
 
         private static int DocumentOrder( XPathNavigator first, XPathNavigator second ) => first.ComparePosition( second ) switch

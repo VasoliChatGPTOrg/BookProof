@@ -78,13 +78,13 @@ public static class PaperCatalog
 
     private static string SearchText( PaperFormat format )
     {
-        static string Size( PaperFormat format, PaperUnit unit ) => string.Create( CultureInfo.InvariantCulture,
-            $"{PaperUnits.FromMicrometers( format.WidthMicrometers, unit ):0.##} x {PaperUnits.FromMicrometers( format.HeightMicrometers, unit ):0.##} {PaperUnits.Symbol( unit )}" );
-
         return Normalized( string.Join( ' ',
             format.Aliases.Prepend( format.Standard ).Prepend( format.Family.ToString() ).Prepend( format.Name ).Prepend( format.Id )
             .Append( Size( format, PaperUnit.Millimeter ) )
             .Append( Size( format, PaperUnit.Inch ) ) ) );
+
+        static string Size( PaperFormat format, PaperUnit unit ) => string.Create( CultureInfo.InvariantCulture,
+            $"{PaperUnits.FromMicrometers( format.WidthMicrometers, unit ):0.##} x {PaperUnits.FromMicrometers( format.HeightMicrometers, unit ):0.##} {PaperUnits.Symbol( unit )}" );
     }
 
     /// <summary>Lower case with one spelling of the multiplication sign and a decimal point, so that "148×210" and "8,5" are found.</summary>

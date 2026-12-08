@@ -11,9 +11,7 @@ public sealed partial class StudioWindow
     private EditorView ReadingInput( BookSide side )
     {
         var path = State.ActiveResources.GetValueOrDefault( side );
-        if ( path is null )
-            return EditorView.Design;
-        if ( !Views[ side ].Editors.ContainsKey( path ) )
+        if ( path is null || !Views[ side ].Editors.ContainsKey( path ) )
             return EditorView.Design;
         return !HasSplit( side, path ) ? EditorView.Code : State.ViewFor( side, path ).ActiveSubview;
     }

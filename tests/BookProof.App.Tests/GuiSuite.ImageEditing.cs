@@ -21,6 +21,7 @@ internal sealed partial class GuiSuite
         }
         // Introduced by f3a1882a "Import image resources and edit accessible XHTML image properties" (no issue cited):
         // image commands protect the Original, invalid drafts and profiles, and a refused import leaks no resources.
+        // Issue #501 (TD-54): the refusing Code editor is not read, so it is a discard.
         Test( "Image commands protect Original invalid drafts and profiles without leaking resources from refused imports",
             () =>
         {
@@ -29,7 +30,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             studio.DialogAnswers.Image = _ => throw new CheckFailedException( "A protected source must not open the image editor" );
-            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
+            var ( _, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-image", NoElementsAllowed, AlphaOffset: 0, Focus: false, RequireError: false ) );
             var resources = studio.Session.Project.After!.Resources.Count;
             studio.DialogAnswers.Image = request =>
             {
@@ -45,7 +46,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "insert-image" );
             Check( other.Draft == "<html" && buffer.Draft == before && studio.Session.Project.After!.Resources.Count == resources );
             Check( Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
         Test( "Image dialogs discard source selection profile and resource changes before import",
             () =>
@@ -73,32 +73,27 @@ internal sealed partial class GuiSuite
                 var editing = studio.ExecuteAsync( "insert-image" );
                 Pump( entered.Task );
                 var expected = source;
-                if ( change == "selection" )
+                switch ( change )
                 {
-                    code.CaretOffset ++;
-                }
-                else if ( change == "source" )
-                {
-                    expected += "<!-- newer source -->";
-                    code.Text = expected;
-                }
-                else if ( change == "profile" )
-                {
-                    ChangeProfile( studio, profile => profile with
-                    {
-                        AllowedAttributes = With( profile.AllowedAttributes, "data-image-test" )
-                    } );
-                }
-                else
-                {
-                    studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                    case "selection":
+                        code.CaretOffset ++;
+                        break;
+                    case "source":
+                        expected += "<!-- newer source -->";
+                        code.Text = expected;
+                        break;
+                    case "profile":
+                        AllowAttribute( studio, "data-image-test" );
+                        break;
+                    default:
+                        studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+                        break;
                 }
                 choice.SetResult( new( new( "", "Image" ), GuiImageAsset() ) );
                 Pump( editing );
                 Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.ImageEditContextChanged, change );
                 Check( studio.Session.Project.After!.Resources.Count == resourceCount );
             }
-            studio.CloseTestSession();
         } );
         Test( "The native image editor reads an injected picker file retries bad images and validates dimensions with themed accessible fields",
             () =>
@@ -117,7 +112,7 @@ internal sealed partial class GuiSuite
             var import = dialog.FindControl<Button>( "ImageImport" )!;
             var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyImage ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == Vipl.BookProof.Core.Localization.ErrorText.ImageFormatNotSupported ) );
+            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == Core.Localization.ErrorText.ImageFormatNotSupported ) );
             Check( !apply.IsEnabled && dialog.IsVisible );
             File.WriteAllBytes( path, Convert.FromBase64String( GuiImagePng ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -134,8 +129,7 @@ internal sealed partial class GuiSuite
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             var choice = editing.GetAwaiter().GetResult();
-            Check( choice is { Asset: { Name: "import.png" }, Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
-            studio.CloseTestSession();
+            Check( choice is { Asset.Name: "import.png", Image: { Width: 12, Height: null, AlternativeText: "Read diagram", Description: "Detailed diagram" } } );
         } );
     }
 

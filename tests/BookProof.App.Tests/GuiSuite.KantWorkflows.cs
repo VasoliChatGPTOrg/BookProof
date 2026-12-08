@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
     private static readonly double[] KantReviewShares = [ .25, .75 ];
 
     /// <summary>One corpus book, after checking that it is the #215 file.</summary>
-    private Book LoadKantBook( string directory, string name )
+    private static Book LoadKantBook( string directory, string name )
     {
         var path = Path.Combine( directory, name );
         var expected = KantCorpus.Single( file => file.Name == name ).Sha256;
@@ -35,15 +35,17 @@ internal sealed partial class GuiSuite
         var comparison = ComparisonEngine.Compare( studio.Session.Project.Before!, studio.Session.Project.After!, new() );
         var length = Math.Max( 1, comparison.Before.Text.Length );
         var positions = comparison.Changes.ToDictionary( change => change.Fingerprint, change => change.BeforeStart / ( double ) length );
-        return Find<ListBox>( studio, "StudioChanges" ).Items
-            .OfType<TextChange>()
-            .Where( change => positions.ContainsKey( change.Fingerprint ) )
-            .Select( change => ( change, positions[ change.Fingerprint ] ) )
-            .ToArray();
+        return
+        [
+            .. Find<ListBox>( studio, "StudioChanges" ).Items
+                .OfType<TextChange>()
+                .Where( change => positions.ContainsKey( change.Fingerprint ) )
+                .Select( change => ( change, positions[ change.Fingerprint ] ) )
+        ];
     }
 
     /// <summary>Marks the changes nearest to each review share Reviewed, verifies each on the shown scan page and returns their fingerprints.</summary>
-    private string[] ReviewKantChanges( StudioWindow studio )
+    private static string[] ReviewKantChanges( StudioWindow studio )
     {
         var changes = KantChanges( studio );
         var list = Find<ListBox>( studio, "StudioChanges" );
@@ -107,7 +109,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( Preserved( studio.Session.Project.After!, bytes ) && !studio.Session.HasDrafts, "Scrolling or selecting changed the EPUB" );
-            studio.CloseTestSession();
         } );
 
         Test( "Kant corpus: reviewing the final EPUB against the intermediate HTML marks and scan-verifies changes on both sides of the midpoint, keeps book tabs and persists the decisions",
@@ -161,7 +162,7 @@ internal sealed partial class GuiSuite
                 .Where( block => block.Key.Path == path )
                 .Select( block => block.Value )
                 .OfType<EditableDesignParagraph>()
-                .First( block => string.Concat( block.Display.Inlines!.OfType<Avalonia.Controls.Documents.Run>().Select( run => run.Text ) ).StartsWith( edited, StringComparison.Ordinal ) );
+                .First( block => string.Concat( block.Display.Inlines!.OfType<Run>().Select( run => run.Text ) ).StartsWith( edited, StringComparison.Ordinal ) );
             paragraph.Display.Focus();
             paragraph.Display.SelectionStart = 0;
             paragraph.Display.SelectionEnd = word.Length;
@@ -182,7 +183,6 @@ internal sealed partial class GuiSuite
             Check( reopened.Resources[ "libel-suit-rg.ttf" ].SequenceEqual( revision.Resources[ "libel-suit-rg.ttf" ] )
                 && Book.Decode( reopened.Resources[ "style.css" ] ).Contains( KantEmbeddedFamily, StringComparison.Ordinal ),
                 "Exporting changed the embedded face or its declaration" );
-            studio.CloseTestSession();
         } );
 
         // Issue #215: on the Kant corpus the physical scan page, the EPUB's printed page label and its spine location are

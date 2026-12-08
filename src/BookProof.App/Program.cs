@@ -13,5 +13,5 @@ internal static class Program
         BuildAvaloniaApp().StartWithClassicDesktopLifetime( args );
     } );
 
-    public static AppBuilder BuildAvaloniaApp() => App.ConfigureFonts( AppBuilder.Configure<App>().UsePlatformDetect() ).LogToTrace();
+    private static AppBuilder BuildAvaloniaApp() => App.ConfigureFonts( AppBuilder.Configure<App>().UsePlatformDetect() ).LogToTrace();
 }

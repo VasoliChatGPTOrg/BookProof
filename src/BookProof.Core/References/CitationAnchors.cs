@@ -32,29 +32,61 @@ public static class CitationAnchors
         return ResolveIn( documents.Where( document => document != saved ), anchor ) ?? new( CitationAnchorStatus.Missing );
     }
 
-    internal static CitationLibrary? Relocate( CitationLibrary library, Book revision, string from, string to )
+    /// <summary>
+    /// Where a resolved citation is in its document's source: the cited text itself when it is written there as it
+    /// reads, otherwise its whole anchor element. Null when the anchor does not resolve.
+    /// </summary>
+    public static ( string Path, int Offset, int Length )? SourceRange( Book revision, CitationAnchor anchor, CancellationToken ct = default )
     {
-        if ( library.Occurrences.IsEmpty || revision.Documents.FirstOrDefault( document => document.Path == to ) is not { } target )
+        if ( Resolve( revision, anchor ) is not { Status: CitationAnchorStatus.Resolved, Path: { } path, ElementId: { } id, Start: { } start } )
             return null;
 
-        var previous = revision.Documents.FirstOrDefault( document => document.Path == from );
+        var source = revision.GetDocumentSource( path );
+        if ( SourceXml.Read( source, ct ).FirstOrDefault( candidate => candidate.Id == id ) is not { } element )
+            return null;
+
+        // Markup or an entity inside the cited text makes the source differ from what is read; the element is then the place.
+        var text = revision.Documents.First( document => document.Path == path ).Dom.All.First( candidate => candidate.Id == id ).TextContent;
+        var written = Occurrences( source.AsSpan( element.Start, element.End - element.Start ), anchor.Text );
+        var read = Occurrences( text, anchor.Text );
+        var ordinal = read.IndexOf( start );
+        return ordinal >= 0 && written.Count == read.Count
+            ? ( path, element.Start + written[ ordinal ], anchor.Text.Length )
+            : ( path, element.Start, element.End - element.Start );
+    }
+
+    private static List<int> Occurrences( ReadOnlySpan<char> text, string quote )
+    {
+        List<int> found = [];
+        for ( var at = text.IndexOf( quote, StringComparison.Ordinal ); at >= 0; )
+        {
+            found.Add( at );
+            var next = text[ ( at + 1 ) .. ].IndexOf( quote, StringComparison.Ordinal );
+            at = next < 0 ? - 1 : at + 1 + next;
+        }
+
+        return found;
+    }
+
+    /// <summary>Whether the anchor resolves exactly where it is saved: its path, element and offset.</summary>
+    internal static bool ResolvesAsSaved( Book revision, CitationAnchor anchor ) =>
+        Resolve( revision, anchor ) is { Status: CitationAnchorStatus.Resolved } resolved && resolved.Path == anchor.Path && resolved.Start == anchor.Start;
+
+    internal static CitationLibrary? Relocate( CitationLibrary library, Book revision, string from, string to )
+    {
+        if ( library.Occurrences.IsEmpty || Relocation( revision, from, to ) is not { } move )
+            return null;
+
         var occurrences = library.Occurrences.ToBuilder();
         var changed = false;
         for ( var index = 0; index < occurrences.Count; index ++ )
         {
-            var occurrence = occurrences[ index ];
-            var anchor = occurrence.Anchor;
-            if ( anchor.Path != from || previous?.Dom.GetElementById( anchor.ElementId ) is not null ||
-                ResolveIn( [ target ], anchor ) is not { Status: CitationAnchorStatus.Resolved, Start: { } start } )
+            if ( move( occurrences[ index ].Anchor ) is not { } anchor )
                 continue;
 
-            occurrences[ index ] = occurrence with
+            occurrences[ index ] = occurrences[ index ] with
             {
-                Anchor = anchor with
-                {
-                    Path = to,
-                    Start = start
-                }
+                Anchor = anchor
             };
             changed = true;
         }
@@ -62,6 +94,26 @@ public static class CitationAnchors
         {
             Occurrences = occurrences.ToImmutable()
         } : null;
+    }
+
+    /// <summary>
+    /// After a rename or split from <paramref name="from"/> to <paramref name="to"/>, moves an anchor whose element left its saved
+    /// document and resolves in the target; null for an anchor that stays. The citation library and the reference systems (#606) share it.
+    /// </summary>
+    internal static Func<CitationAnchor, CitationAnchor?>? Relocation( Book revision, string from, string to )
+    {
+        if ( revision.Documents.FirstOrDefault( document => document.Path == to ) is not { } target )
+            return null;
+
+        var previous = revision.Documents.FirstOrDefault( document => document.Path == from );
+        return anchor => anchor.Path != from || previous?.Dom.GetElementById( anchor.ElementId ) is not null ||
+            ResolveIn( [ target ], anchor ) is not { Status: CitationAnchorStatus.Resolved, Start: { } start }
+                ? null
+                : anchor with
+                {
+                    Path = to,
+                    Start = start
+                };
     }
 
     private static CitationAnchorResolution? ResolveIn( IEnumerable<ContentDocument> documents, CitationAnchor anchor )
@@ -85,15 +137,14 @@ public static class CitationAnchors
     {
         var quote = anchor.Text;
         var start = anchor.Start;
-        if ( start > text.Length - quote.Length || !text.AsSpan( start, quote.Length ).SequenceEqual( quote ) )
-        {
-            start = text.IndexOf( quote, StringComparison.Ordinal );
-            if ( start < 0 )
-                return new( CitationAnchorStatus.TextChanged );
-            if ( text.IndexOf( quote, start + 1, StringComparison.Ordinal ) >= 0 )
-                return new( CitationAnchorStatus.Ambiguous );
-        }
+        if ( start <= text.Length - quote.Length && text.AsSpan( start, quote.Length ).SequenceEqual( quote ) )
+            return new( CitationAnchorStatus.Resolved, path, anchor.ElementId, start, quote.Length );
 
+        start = text.IndexOf( quote, StringComparison.Ordinal );
+        if ( start < 0 )
+            return new( CitationAnchorStatus.TextChanged );
+        if ( text.IndexOf( quote, start + 1, StringComparison.Ordinal ) >= 0 )
+            return new( CitationAnchorStatus.Ambiguous );
         return new( CitationAnchorStatus.Resolved, path, anchor.ElementId, start, quote.Length );
     }
 }

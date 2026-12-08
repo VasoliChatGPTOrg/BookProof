@@ -20,7 +20,6 @@ public sealed partial class StudioWindow
         var session = Session;
         var version = session.ChangeVersion;
         var comparison = LiveComparison!;
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == version && ReferenceEquals( comparison, LiveComparison );
         GlobalStatus.Text = UiText.AnalyzingChangeTypes;
         var report = await ComparisonClassifier.DescribeAsync( comparison, work.Token );
         if ( !Current() )
@@ -37,5 +36,7 @@ public sealed partial class StudioWindow
         if ( source is null || !Current() )
             return;
         await OpenAnalyzedSourceAsync( source, Current, UiText.ChangeTypesStale );
+        return;
+        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && session.ChangeVersion == version && ReferenceEquals( comparison, LiveComparison );
     } );
 }

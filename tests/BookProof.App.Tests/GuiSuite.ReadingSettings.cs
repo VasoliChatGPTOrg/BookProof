@@ -16,18 +16,7 @@ internal sealed partial class GuiSuite
             Width = 900,
             Left = 30
         };
-        ReadingSettingsDialog Open( ReadingPreferences current, out Task<ReadingPreferences?> result )
-        {
-            var dialog = Track( new ReadingSettingsDialog( current, book ) );
-            result = dialog.ShowDialog<ReadingPreferences?>( studio );
-            Dispatcher.UIThread.RunJobs();
-            return dialog;
-        }
 
-        NumericUpDown Number( Window dialog, string label ) => dialog.GetVisualDescendants().OfType<NumericUpDown>().Single( input => AutomationProperties.GetName( input ) == label );
-        CheckBox Follows( Window dialog, string label ) => dialog.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
-        string Shown( NumericUpDown input ) => input.GetVisualDescendants().OfType<TextBox>().Single().Text ?? "";
-        Button Primary( Window dialog ) => dialog.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
         string[] labels = [ UiText.LineSpacing, UiText.PaperWidth, UiText.ReadingMargins ];
 
         // Fields that follow the book show the book's own numbers, not an empty box.
@@ -94,6 +83,21 @@ internal sealed partial class GuiSuite
         studio.DialogAnswers.Reading = ( _, _ ) => Task.FromResult<ReadingPreferences?>( before );
         Execute( studio, "reading-settings" );
         studio.CloseTestSession();
+        return;
+
+        ReadingSettingsDialog Open( ReadingPreferences current, out Task<ReadingPreferences?> result )
+        {
+            var opened = Track( new ReadingSettingsDialog( current, book ) );
+            result = opened.ShowDialog<ReadingPreferences?>( studio );
+            Dispatcher.UIThread.RunJobs();
+            return opened;
+        }
+
+        NumericUpDown Number( Window window, string label ) => window.GetVisualDescendants().OfType<NumericUpDown>().Single( input => AutomationProperties.GetName( input ) == label );
+
+        CheckBox Follows( Window window, string label ) => window.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+        string Shown( NumericUpDown input ) => input.GetVisualDescendants().OfType<TextBox>().Single().Text ?? "";
+        Button Primary( Window window ) => window.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
     } );
 
     private void SharedDialogShell() => Test( "Form dialogs share one shell: equal side insets, fields that scroll inside them, right-aligned Cancel and primary actions and Escape to cancel",
@@ -115,21 +119,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var name = dialog.GetType().Name;
             var inset = ( ( Thickness ) dialog.FindResource( "Studio.Layout.Dialog.ContentInset" )! ).Left;
-            double Left( Visual visual ) => visual.TranslatePoint( default, dialog )!.Value.X;
-            double Right( Visual visual ) => visual.TranslatePoint( new( visual.Bounds.Width, 0 ), dialog )!.Value.X;
-            void CheckShell( string width )
-            {
-                var ( actions, buttons ) = ShellActions( dialog );
-                Check( buttons.Length == 2 && buttons[ 0 ].IsCancel && buttons[ 1 ].IsDefault && buttons[ 1 ].Classes.Contains( "studio-primary" ), $"{name}: the actions are not Cancel and then the primary button" );
-                Check( Math.Abs( Right( actions ) - ( dialog.ClientSize.Width - inset ) ) < 1 && Left( actions ) >= inset - 1,
-                    $"{name} at {width} width: the actions are not right-aligned inside the inset" );
-                var title = dialog.GetVisualDescendants().OfType<TextBlock>().First( text => text.Classes.Contains( "studio-dialog-title" ) );
-                var fields = ( Control ) dialog.GetVisualDescendants().OfType<ScrollViewer>().Single( scroll => scroll.Classes.Contains( "studio-dialog-scroll" ) ).Content!;
-                Check( Math.Abs( Left( title ) - inset ) < 1 && Math.Abs( Left( fields ) - inset ) < 1 && Right( fields ) <= dialog.ClientSize.Width - inset + 1,
-                    $"{name} at {width} width: the title and fields do not share the side inset ({Left( title )}, {Left( fields )}–{Right( fields )} of {dialog.ClientSize.Width})" );
-                Check( fields.GetVisualDescendants().OfType<TextBox>().Where( box => !box.AcceptsReturn && box.IsEffectivelyVisible ).All( box => box.Bounds.Height is >= 28 and <= 36 ),
-                    $"{name}: a single-line field is not 28 to 36 DIP high" );
-            }
 
             CheckShell( "default" );
             dialog.Width = Math.Max( dialog.MinWidth, 380 );
@@ -144,6 +133,25 @@ internal sealed partial class GuiSuite
             dialog.KeyPress( Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null );
             Dispatcher.UIThread.RunJobs();
             Check( !dialog.IsVisible, $"{name}: Escape did not cancel the dialog" );
+            continue;
+
+            double Left( Visual visual ) => visual.TranslatePoint( default, dialog )!.Value.X;
+
+            double Right( Visual visual ) => visual.TranslatePoint( new( visual.Bounds.Width, 0 ), dialog )!.Value.X;
+
+            void CheckShell( string width )
+            {
+                var ( actions, buttons ) = ShellActions( dialog );
+                Check( buttons.Length == 2 && buttons[ 0 ].IsCancel && buttons[ 1 ].IsDefault && buttons[ 1 ].Classes.Contains( "studio-primary" ), $"{name}: the actions are not Cancel and then the primary button" );
+                Check( Math.Abs( Right( actions ) - ( dialog.ClientSize.Width - inset ) ) < 1 && Left( actions ) >= inset - 1,
+                    $"{name} at {width} width: the actions are not right-aligned inside the inset" );
+                var title = dialog.GetVisualDescendants().OfType<TextBlock>().First( text => text.Classes.Contains( "studio-dialog-title" ) );
+                var fields = ( Control ) dialog.GetVisualDescendants().OfType<ScrollViewer>().Single( scroll => scroll.Classes.Contains( "studio-dialog-scroll" ) ).Content!;
+                Check( Math.Abs( Left( title ) - inset ) < 1 && Math.Abs( Left( fields ) - inset ) < 1 && Right( fields ) <= dialog.ClientSize.Width - inset + 1,
+                    $"{name} at {width} width: the title and fields do not share the side inset ({Left( title )}, {Left( fields )}–{Right( fields )} of {dialog.ClientSize.Width})" );
+                Check( fields.GetVisualDescendants().OfType<TextBox>().Where( box => box is { AcceptsReturn: false, IsEffectivelyVisible: true } ).All( box => box.Bounds.Height is >= 28 and <= 36 ),
+                    $"{name}: a single-line field is not 28 to 36 DIP high" );
+            }
         }
 
         studio.CloseTestSession();

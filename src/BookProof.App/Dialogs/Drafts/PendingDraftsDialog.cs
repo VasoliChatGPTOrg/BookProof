@@ -17,7 +17,7 @@ internal sealed class PendingDraftsDialog : StudioDialog
 
     internal PendingDraftsDialog( PendingChanges changes, string? activePath, bool selectSubset = false )
     {
-        Classes.Add( "studio-pending-drafts-dialog" );
+        Classes.Add( StudioClasses.PendingDraftsDialog );
         Title = selectSubset ? UiText.RibbonApplySelectedDrafts : UiText.PendingDrafts;
         var rows = changes.Drafts
             .OrderBy( draft => draft.SyntaxValid )
@@ -29,7 +29,7 @@ internal sealed class PendingDraftsDialog : StudioDialog
                 ItemsSource = rows,
                 SelectionMode = selectSubset ? SelectionMode.Multiple | SelectionMode.Toggle : SelectionMode.Single,
                 SelectedItem = rows.FirstOrDefault( row => row.State.Path == activePath ) ?? ( selectSubset ? null : rows.FirstOrDefault() ),
-                Classes = { "studio-pending-drafts" }
+                Classes = { StudioClasses.PendingDrafts }
             },
             UiText.PendingDrafts );
         var detail = Register( "PendingDraftDetail", new TextBlock
@@ -46,7 +46,7 @@ internal sealed class PendingDraftsDialog : StudioDialog
         {
             Content = selectSubset ? UiText.RibbonApplySelectedDrafts : UiText.ApplyAllSourceDrafts,
             IsDefault = selectSubset,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         } );
         open.Click += ( _, _ ) => Close( new PendingDraftChoice( PendingDraftAction.Open, ( drafts.SelectedItem as DraftRow )?.State.Path ) );
         apply.Click += ( _, _ ) => Close( selectSubset
@@ -63,13 +63,14 @@ internal sealed class PendingDraftsDialog : StudioDialog
             ],
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
-                Children = { Docked( detail, Avalonia.Controls.Dock.Bottom ), drafts }
+                Classes = { StudioClasses.DialogDetailList },
+                Children = { Docked( detail, Dock.Bottom ), drafts }
             },
             CancelButton(),
             open,
             apply );
         SizeToContent = SizeToContent.Height;
+        return;
 
         IEnumerable<DraftRow> Selected() => drafts.SelectedItems!.OfType<DraftRow>();
 

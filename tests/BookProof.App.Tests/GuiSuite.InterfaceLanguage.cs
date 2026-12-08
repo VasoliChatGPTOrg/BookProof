@@ -27,8 +27,6 @@ internal sealed partial class GuiSuite
             () =>
         {
             var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-            string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
-            string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( UiText.BookPaletteOcean ) ).Caption;
             WithInterfaceLanguageRestored( () =>
             {
                 var studio = OpenStudio();
@@ -60,8 +58,19 @@ internal sealed partial class GuiSuite
                     && ReferenceEquals( english.Session, session ) && buffer.Draft == draft,
                     "The workspace did not return to English with its draft" );
                 Check( OceanPalette( english ) == englishOcean, $"The preset palette caption stayed in Serbian: {OceanPalette( english )}" );
-                english.CloseTestSession();
+
+                // Issue #604 (commands no test named): System saves the choice to follow the operating system and keeps the
+                // workspace, whichever language that resolves to on the test machine.
+                Execute( english, "interface-language-system" );
+                var system = english.Successor ?? english;
+                Pump( system.AdoptionTask );
+                Check( setting.Saved == InterfaceLanguage.System && ReferenceEquals( system.Session, session ) && buffer.Draft == draft,
+                    "Choosing System did not save it or lost the workspace" );
+                system.CloseTestSession();
             } );
+            return;
+            string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
+            string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( UiText.BookPaletteOcean ) ).Caption;
         } );
 
         Test( "The interface language is saved per user and applies English or Serbian text at the next start without changing the book language or bytes",

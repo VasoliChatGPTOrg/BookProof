@@ -48,21 +48,20 @@ internal sealed class InspectorPanel
         {
             Text = UiText.SelectAParagraphToInspectOrStyleIt,
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         Tag = RegisterControl( names, "StudioParagraphTag", Text( NoValue ) );
         Structure = RegisterControl( names, "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) );
         Breadcrumb = RegisterControl( names, "StudioBreadcrumb", new WrapPanel
         {
-            Classes = { "studio-breadcrumb" }
         } );
         DomTree = RegisterControl( names, "StudioDomTree", new TreeView
         {
-            Classes = { "studio-dom-tree" }
+            Classes = { StudioClasses.DomTree }
         } );
         StructurePanel = RegisterControl( names, "StudioParagraphStructurePanel", new StackPanel
         {
-            Classes = { "studio-dom-structure" },
+            Classes = { StudioClasses.DomStructure },
             Children = { Structure, Breadcrumb, DomTree }
         } );
         ResourceDetails = RegisterControl( names, "StudioResourceDetails", new SelectableTextBlock
@@ -74,13 +73,13 @@ internal sealed class InspectorPanel
             IsVisible = false,
             Stretch = Stretch.Uniform,
             StretchDirection = StretchDirection.DownOnly,
-            Classes = { "studio-resource-preview" }
+            Classes = { StudioClasses.ResourcePreview }
         } );
         ResourceStatus = RegisterControl( names, "StudioResourcePreviewStatus", WrappedText( "" ) );
         Resource = RegisterControl( names, "StudioResourceInspection", new StackPanel
         {
             IsVisible = false,
-            Classes = { "studio-resource-inspection" },
+            Classes = { StudioClasses.ResourceInspection },
             Children = { ResourceDetails, ResourcePreview, ResourceStatus, replaceResource }
         } );
         Css = RegisterControl( names, "StudioParagraphCss", new TextBox
@@ -89,36 +88,36 @@ internal sealed class InspectorPanel
             AcceptsReturn = true,
             FontFamily = Mono,
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-inspector-css-preview" }
+            Classes = { StudioClasses.InspectorCssPreview }
         } );
         Cascade = RegisterControl( names, "StudioCssCascade", new StackPanel
         {
-            Classes = { "studio-css-cascade" }
+            Classes = { StudioClasses.CssCascade }
         } );
         ChangeDetails = RegisterControl( names, "StudioSelectedChangeDetails", new TextBlock
         {
             Text = UiText.NoSelectedChange,
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         Tabs = RegisterControl( names, "StudioInspectorTabs", new TabControl
         {
-            Classes = { "studio-tool-tabs" }
+            Classes = { StudioClasses.ToolTabs }
         } );
         Tabs.Items.Add( Tab( UiText.Text, InspectorTab.Text, TextFields( names, formatting, choices, actions ) ) );
         Tabs.Items.Add( Tab( UiText.InspectorDom, InspectorTab.Structure, new Grid
         {
-            Classes = { "studio-inspector-detail" },
+            Classes = { StudioClasses.InspectorDetail },
             Children = { StructurePanel, Resource }
         } ) );
         Tabs.Items.Add( Tab( UiText.Css,
             InspectorTab.Css,
             new StackPanel
             {
-                Classes = { "studio-inspector-detail", "studio-inspector-css" },
+                Classes = { StudioClasses.InspectorDetail, StudioClasses.InspectorCss },
                 Children =
                 {
-                    Text( UiText.ComputedPreview, "muted" ), Css, Text( UiText.CssCascade, "muted" ), Cascade, stylesheet
+                    Text( UiText.ComputedPreview, StudioClasses.Muted ), Css, Text( UiText.CssCascade, StudioClasses.Muted ), Cascade, stylesheet
                 }
             } ) );
         Tabs.Items.Add( Tab( UiText.PrintSettingsTab, InspectorTab.Print, print ) );
@@ -126,7 +125,7 @@ internal sealed class InspectorPanel
         {
             Content = new StackPanel
             {
-                Classes = { "studio-inspector-content" },
+                Classes = { StudioClasses.InspectorContent },
                 Children = { ChangeDetails, Tabs, validation, pdf }
             }
         } );
@@ -137,7 +136,7 @@ internal sealed class InspectorPanel
     {
         var fields = new StackPanel
         {
-            Classes = { "studio-inspector-text" },
+            Classes = { StudioClasses.InspectorText },
             Children =
             {
                 Selection, PropertySection( UiText.Typography ), InspectorField( UiText.Style, Style )

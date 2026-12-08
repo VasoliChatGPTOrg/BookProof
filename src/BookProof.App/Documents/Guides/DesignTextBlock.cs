@@ -1,5 +1,4 @@
 using Avalonia.Media.TextFormatting;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 
@@ -15,7 +14,7 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
     /// <summary>The reader's annotations on this block's text, as display ranges; drawing them never changes the text or its layout.</summary>
     internal IReadOnlyList<AnnotationMark> Annotations
     {
-        get => field;
+        get;
         set
         {
             field = value;
@@ -24,6 +23,35 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
     } = [];
 
     internal int AnnotationsDrawn { get; private set; }
+
+    /// <summary>The reader's ink on this block, in the order it was drawn; drawing it never changes the text or its layout.</summary>
+    internal IReadOnlyList<InkMark> Strokes
+    {
+        get;
+        set
+        {
+            field = value;
+            InvalidateVisual();
+        }
+    } = [];
+
+    internal int StrokesDrawn { get; private set; }
+
+    /// <summary>
+    /// Whether the whole box takes pointer input, so a stroke can start beside or below the letters; otherwise only the
+    /// text itself is hit, as for any text block.
+    /// </summary>
+    internal bool TakesInk
+    {
+        get;
+        set
+        {
+            if ( field == value )
+                return;
+            field = value;
+            InvalidateVisual();
+        }
+    }
 
     private readonly SuppressionScope _releasingFocus = new();
 
@@ -37,12 +65,12 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
         using ( _releasingFocus.Enter() )
         {
             base.OnLostFocus( e );
-            if ( anchor != active && ( e.NewFocusedElement is null or TabItem || e.NewFocusedElement is Visual target &&
-                target.GetSelfAndVisualAncestors().Any( control => control is Button or SplitButton or MenuItem or ComboBox ) ) )
-            {
-                SetCurrentValue( SelectionStartProperty, anchor );
-                SetCurrentValue( SelectionEndProperty, active );
-            }
+            var keepsSelection = e.NewFocusedElement is null or TabItem || e.NewFocusedElement is Visual target &&
+                target.GetSelfAndVisualAncestors().Any( control => control is Button or SplitButton or MenuItem or ComboBox );
+            if ( anchor == active || !keepsSelection )
+                return;
+            SetCurrentValue( SelectionStartProperty, anchor );
+            SetCurrentValue( SelectionEndProperty, active );
         }
     }
 
@@ -52,9 +80,16 @@ internal sealed partial class DesignTextBlock : SelectableTextBlock
 
     protected override void RenderTextLayout( DrawingContext context, Point origin )
     {
+        if ( TakesInk )
+        {
+            context.FillRectangle( Brushes.Transparent, new Rect( Bounds.Size ) );
+        }
+
+        var behindText = InkMark.Draw( context, Bounds.Size, Strokes, behindText: true );
         AnnotationsDrawn = AnnotationMark.Draw( context, TextLayout, Annotations, origin );
         base.RenderTextLayout( context, origin );
         MarksDrawn = TextGuidePainter.Draw( context, this, TextLayout, Inlines?.Text ?? Text ?? "", origin, FontSize, Guides );
+        StrokesDrawn = behindText + InkMark.Draw( context, Bounds.Size, Strokes, behindText: false );
     }
 }
 

@@ -73,11 +73,12 @@ public static class EditConformance
     }
 
     private static string[] Introduced( IReadOnlyDictionary<( string Rule, string Value ), string> existing, IReadOnlyDictionary<( string Rule, string Value ), string> edited ) =>
-        edited.Where( finding => !existing.ContainsKey( finding.Key ) )
-            .Select( finding => finding.Value )
-            .Distinct( StringComparer.Ordinal )
-            .Order( StringComparer.Ordinal )
-            .ToArray();
+        [
+            .. edited.Where( finding => !existing.ContainsKey( finding.Key ) )
+                .Select( finding => finding.Value )
+                .Distinct( StringComparer.Ordinal )
+                .Order( StringComparer.Ordinal )
+        ];
 
     private static string Named( string[] findings )
     {

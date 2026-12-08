@@ -14,13 +14,13 @@ internal sealed class ProofingRunDialog : StudioDialog, IDisposable
     internal ProofingRunDialog( string scope, int files )
     {
         Title = UiText.RibbonCheck;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         _progress = Register( "ProofingProgress", new ProgressBar
         {
             Maximum = Math.Max( files, 1 )
         }, UiText.ProofingRunning );
-        Content = ChoiceForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ), _progress ], null, CancelButton() );
+        Content = ChoiceForm( [ DialogTitle( Title ), WrappedText( scope ), _progress ], null, CancelButton() );
     }
 
     /// <summary>Cancelled when the person closes the dialog before the run finished.</summary>

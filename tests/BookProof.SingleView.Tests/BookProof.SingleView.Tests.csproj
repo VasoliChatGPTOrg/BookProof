@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BookProof.SingleView/BookProof.SingleView.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
@@ -10,5 +13,6 @@
     <Using Include="Avalonia.Controls" />
     <Using Include="Avalonia.Headless" />
     <Using Include="Avalonia.VisualTree" />
+    <Using Include="System.Runtime.Versioning" />
   </ItemGroup>
 </Project>

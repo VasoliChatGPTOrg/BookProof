@@ -4,9 +4,8 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
-    /// <summary>Supplied geometries kept for commands that are not implemented yet, with the design issue that will use each one.</summary>
     /// <summary>Supplied icons that a feature reserves before it places them, by the feature that will; every icon is placed now.</summary>
-    private static readonly Dictionary<string, string> ReservedIcons = new( StringComparer.Ordinal );
+    private static readonly ImmutableDictionary<string, string> ReservedIcons = ImmutableDictionary<string, string>.Empty;
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
     [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" ) ]
@@ -38,15 +37,15 @@ internal sealed partial class GuiSuite
             Check( Find<NumericUpDown>( dialog, "PresentationWidth" ).Value == 740 && Find<NumericUpDown>( dialog, "PresentationZoom" ).Value == 100 && Find<CheckBox>( dialog, "PresentationFit" ).IsChecked == true );
             Check( typography.SelectedItem is ViewChoice<DocumentTypography> { Value: DocumentTypography.Book } );
             Check( font.SelectedItem is ViewChoice<ReadingFont> { Value: ReadingFont.Book } );
-            Check( paper.Width == 960 && paper.Left == 40 && !paper.FitToPane );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                dialog.UpdateLayout();
-                dialog.CaptureRenderedFrame()?.Save( Path.Combine( captures, "document-view-preferences.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            Check( paper is { Width: 960, Left: 40, FitToPane: false } );
+            SaveCapture( dialog, "document-view-preferences.png" );
             dialog.Close();
         } );
+        // Issue #135 (FLOW-08): page size, margins, zoom and wrapping are view preferences of one source with a clear
+        // reset, and changing them keeps drafts and the PDF as they were. Issue #501 (TD-54): the scripted answer
+        // ignores the presentation and zoom the dialog opens with, so it comes from AnswerPresentation, shared with the
+        // EPUB export test. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the
+        // temp folder member to TempDirectory leaves no copied block.
         Test( "Document view preferences reflow one source preserve drafts and reset independently of PDF",
             () =>
         {
@@ -55,7 +54,7 @@ internal sealed partial class GuiSuite
             var original = studio.Session.Project.Before!.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
             var pdf = studio.Session.Project.PdfContent;
             var page = studio.Session.Project.PdfPage;
-            studio.DialogAnswers.Presentation = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
+            AnswerPresentation( studio, new()
             {
                 Width = 960,
                 Height = 1200,
@@ -64,7 +63,7 @@ internal sealed partial class GuiSuite
                 Left = 60,
                 Right = 70,
                 FitToPane = false
-            }, 1.4 ) );
+            }, 1.4 );
             Execute( studio, "document-view-preferences" );
             studio.UpdateLayout();
             var flow = studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single( f => f.Children.Any( c => c.Tag is DocumentLocation { Side: BookSide.Revision } ) );
@@ -72,9 +71,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.PresentationFor( BookSide.Original ).Width == 740 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.4 && buffer.Modified && buffer.Draft == draft );
             Execute( studio, "continuous" );
             Check( studio.State.PresentationFor( BookSide.Revision ).Left == 60 );
-            var path = Path.Combine( TempDirectory, "document-geometry.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "document-geometry.bookproof" );
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Width: 960, Bottom: 50, FitToPane: false } );
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "reset-document-view" );
@@ -85,6 +82,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #136 (CODE-16): Split can stack its panes vertically, and Code keeps its own persisted font size and
+        // zoom without changing the shared draft. Issue #501 (TD-54): the scripted answers ignore the current Code
+        // appearance, so it is a discard. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so
+        // renaming the temp folder member to TempDirectory leaves no copied block.
         Test( "Stacked Split resizes vertically and persists Code appearance without changing the shared draft",
             () =>
         {
@@ -96,11 +97,11 @@ internal sealed partial class GuiSuite
             code.CaretOffset = 19;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var draft = buffer.Draft;
-            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( new( 19, 1.25, true ) );
+            studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 19, 1.25, true ) );
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( Math.Abs( code.FontSize - 23.75 ) < .01 && code.SelectionLength == 7 && code.CaretOffset == 19 && buffer.Draft == draft && buffer.Modified );
+            Check( Math.Abs( code.FontSize - 23.75 ) < .01 && code is { SelectionLength: 7, CaretOffset: 19 } && buffer.Draft == draft && buffer.Modified );
             var split = studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) );
             var divider = split.Children.OfType<GridSplitter>().Single();
             Check( split.RowDefinitions.Count == 3 && divider.ResizeDirection == GridResizeDirection.Rows && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1 );
@@ -109,16 +110,17 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.Down, RawInputModifiers.None, PhysicalKey.ArrowDown, null );
             studio.UpdateLayout();
             Check( split.RowDefinitions[ 0 ].ActualHeight > height + 8 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio > .5 );
-            var path = Path.Combine( TempDirectory, "stacked-code.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "stacked-code.bookproof" );
             Check( studio.State.StackedSplits[ BookSide.Revision ] && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ) is { SourceFontSize: 19, SourceZoom: 1.25 } && studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).RowDefinitions.Count == 3 );
-            studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
+            studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 13, 1, false ) );
             Execute( studio, "source-view-preferences" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Grid>().Single( g => g.Classes.Contains( "studio-linked-split" ) ).ColumnDefinitions.Count == 3 );
-            studio.CloseTestSession();
         } );
 
+        // Introduced by 89cbb73a "Implement REVIEW-02 file grouping and stable visible review selection": file grouping
+        // and review filters keep a visible change selected, search full resource paths and persist. Issue #503
+        // (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp folder member to
+        // TempDirectory leaves no copied block.
         Test( "File grouping and review filters retain a visible change and search full resource paths",
             () =>
         {
@@ -153,11 +155,8 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
             Check( list.ItemCount == 2 );
-            var path = Path.Combine( TempDirectory, "grouped-review.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "grouped-review.bookproof" );
             Check( studio.State.GroupChangesByFile && bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Comparison update retains the original change anchor marks pending drafts and clears resolved selection",
@@ -173,19 +172,16 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             var selected = ( TextChange ) list.SelectedItem!;
             Execute( studio, "reviewed" );
-            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph twenty:", "Paragraph thirty:" ) );
+            RewriteDraft( studio, "second.xhtml", "Paragraph twenty:", "Paragraph thirty:" );
             Check( Find<TextBlock>( studio, "StudioChangeCount" ).Text!.Contains( "drafts pending" ) && ( ( TextChange ) list.SelectedItem! ).Fingerprint == selected.Fingerprint );
             Execute( studio, "apply-drafts" );
             var retained = ( TextChange ) list.SelectedItem!;
             Check( retained.BeforeStart == selected.BeforeStart && retained.BeforeText == selected.BeforeText && retained.Fingerprint != selected.Fingerprint && !studio.Session.Project.Reviewed.Contains( retained.Fingerprint ) );
             Check( !Find<TextBlock>( studio, "StudioChangeCount" ).Text!.Contains( "drafts pending" ) );
-            buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Paragraph thirty:", "Paragraph 20:" ) );
+            RewriteDraft( studio, "second.xhtml", "Paragraph thirty:", "Paragraph 20:" );
             Execute( studio, "apply-drafts" );
-            Check( list.ItemCount == 1 && list.SelectedItem is null && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
+            Check( list is { ItemCount: 1, SelectedItem: null } && Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text == "No selected change", studio.GlobalStatus.Text! );
             Check( bytes.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF reference rectangles require explicit coordinates follow zoom and never imply verification",
@@ -215,11 +211,7 @@ internal sealed partial class GuiSuite
             Check( image.Region == region && Math.Abs( image.RegionBounds.Y - image.Bounds.Height * .3 ) < .01 );
             Execute( studio, "pdf-fit" );
             studio.UpdateLayout();
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-reference-rectangle.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "pdf-reference-rectangle.png" );
             Execute( studio, "pdf-next" );
             Check( image.Region is null );
             Execute( studio, "pdf-previous" );
@@ -249,12 +241,11 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is null && studio.Session.Project.PdfRegions.Count == 0 );
-            studio.DialogAnswers.PdfRegion = current => Task.FromResult<PdfReferenceRegion?>( current );
+            studio.DialogAnswers.PdfRegion = ScriptedDialogs.Unchanged;
             Execute( studio, "pdf-reference-region" );
             Check( image.Region is not null );
-            Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement.pdf" ) );
             Check( studio.Session.Project.PdfRegions.Count == 0 && bytes.SequenceEqual( studio.Session.Project.PdfContent ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF region dialog rejects empty and out-of-page coordinates",
@@ -299,9 +290,8 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( studio.CurrentPdfVerification() == proof && Find<TextBlock>( studio, "StudioSelectedChangeDetails" ).Text!.Contains( "Manually verified" ) );
-            Pump( studio.LoadLivePdfAsync( pdf.ToArray(), "replacement.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. pdf ], "replacement.pdf" ) );
             Check( studio.Session.Project.PdfVerifications.Count == 0 && studio.CurrentPdfVerification() is null && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && reviewed.SequenceEqual( studio.Session.Project.Reviewed ) );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF verification becomes stale after moved edited recalibrated or reselected-region change context",
@@ -348,7 +338,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.SelectedChangeTask );
             Check( studio.CurrentPdfVerification() is null && original.All( r => studio.Session.Project.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) && studio.Session.Project.Reviewed.Count == 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Format source is one native undoable draft edit and never applies other resources",
@@ -374,7 +363,6 @@ internal sealed partial class GuiSuite
             editor.Text = "<html";
             Execute( studio, "format-source" );
             Check( editor.Text == "<html" && studio.GlobalStatus.Text!.Contains( "invalid" ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Clean HTML requires an exact preview and preserves cancellation concurrent drafts and native Undo",
@@ -389,8 +377,10 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var preserved = other.Draft;
-            var dialog = new SourceCleanupDialog( source );
-            dialog.Width = 680;
+            var dialog = new SourceCleanupDialog( source )
+            {
+                Width = 680
+            };
             dialog.Show( studio );
             dialog.UpdateLayout();
             var boxes = dialog.GetVisualDescendants().OfType<TextBox>().Where( b => b.IsReadOnly ).ToArray();
@@ -513,22 +503,23 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-dark" );
             Check( label.Text!.Contains( "warnings" ) && studio.ValidationStatus.IsVisible );
             Execute( studio, "theme-light" );
-            studio.CloseTestSession();
         } );
 
-        // Issue #53 (THEME-06): every supplied icon geometry is used by a command or a placed control, or reserved by name for
-        // the design issue that will place it, so an unused or unknown icon fails.
+        // Issue #53 (THEME-06): every supplied icon geometry is used by a command or a placed control, or reserved by
+        // name for the design issue that will place it, so an unused or unknown icon fails. Issue #501 (TD-54): every
+        // icon is placed now, so the reservation table is an empty read-only map. Issue #503 (TD-56): the manifest ids
+        // come from ManifestIconIds, so renaming the repository root member to _repositoryRoot leaves no copied block.
         Test( "Every supplied icon geometry represents a command or a placed control unless a planned command reserves it",
             () =>
         {
-            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
-            var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToHashSet( StringComparer.Ordinal );
+            var manifestIds = ManifestIconIds();
+            var ids = manifestIds.ToHashSet( StringComparer.Ordinal );
             // The print ribbons place their commands from their own catalogue.
             var commandIcons = StudioCommandCatalog.Definitions.Select( definition => definition.Icon )
                 .OfType<string>()
                 .Concat( PrintRibbonCommands.Create().Select( command => command.Icon ) )
                 .ToHashSet( StringComparer.Ordinal );
-            Check( ids.Count == manifest.RootElement.GetProperty( "icons" ).GetArrayLength() && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
+            Check( ids.Count == manifestIds.Length && commandIcons.IsSubsetOf( ids ), "A command names an icon outside the supplied geometry" );
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             studio.UpdateLayout();
             var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
@@ -546,14 +537,16 @@ internal sealed partial class GuiSuite
             Check( unconnected.SequenceEqual( ReservedIcons.Keys.Order( StringComparer.Ordinal ) ),
                 "Icons without a command or control: " + string.Join( ", ", unconnected.Except( ReservedIcons.Keys ) ) + "; reserved icons now in use: " + string.Join( ", ", ReservedIcons.Keys.Except( unconnected ) ) );
             Check( studio.SearchCommandsFor( "theme" ).Any( match => match.Icon == "dark" ), "Command search lost the command icons" );
-            studio.CloseTestSession();
         } );
 
+        // Introduced by cebdef47 "Reuse native icon geometry across light and dark themes" (no issue cited): every
+        // action icon shares cached native geometry and recolors live without dark artwork. Issue #503 (TD-56): the
+        // manifest ids come from ManifestIconIds, so renaming the repository root member to _repositoryRoot leaves no
+        // copied block.
         Test( "All action icons share cached native geometry and recolor live without dark artwork",
             () =>
         {
-            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
-            var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( i => i.GetProperty( "id" ).GetString()! ).ToArray();
+            var ids = ManifestIconIds();
             Check( ids.Length > 0 );
             var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
             var panel = new WrapPanel();
@@ -562,10 +555,10 @@ internal sealed partial class GuiSuite
             {
                 foreach ( var size in new[] { 16d, 20d, 24d } )
                 {
-                    var icon = ( Viewbox ) StudioControls.Glyph( id );
+                    var icon = StudioControls.Glyph( id );
                     icon.Width = icon.Height = size;
                     var path = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
-                    var second = ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( id ) ).Child!;
+                    var second = ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( id ).Child!;
                     Check( path.Data is Avalonia.Media.StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill is null && path.StrokeThickness == 1.75 );
                     paths.Add( path );
                     panel.Children.Add( icon );
@@ -590,8 +583,8 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             gallery.UpdateLayout();
             Check( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color == Avalonia.Media.Color.Parse( "#E4E8EF" ) ).All( v => v ) );
-            Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( "unknown-icon" ) ).Child! ).Data,
-                ( ( Avalonia.Controls.Shapes.Path ) ( ( Viewbox ) StudioControls.Glyph( "document" ) ).Child! ).Data ) );
+            Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "unknown-icon" ).Child! ).Data,
+                ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "document" ).Child! ).Data ) );
             gallery.Close();
             StudioAppearance.Show( AppearancePreference.Light );
             studio.CloseTestSession();
@@ -615,7 +608,7 @@ internal sealed partial class GuiSuite
                 "disabled"
             } )
             {
-                var icon = ( Viewbox ) StudioControls.Glyph( "document", role == "normal" ? null : role );
+                var icon = StudioControls.Glyph( "document", role == "normal" ? null : role );
                 paths[ role ] = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
                 panel.Children.Add( icon );
             }
@@ -645,7 +638,12 @@ internal sealed partial class GuiSuite
                 var theme = tokens.RootElement.GetProperty( key );
                 foreach ( var ( role, path ) in paths )
                 {
-                    var token = role == "normal" ? "foreground" : role == "selected" ? "accent" : role;
+                    var token = role switch
+                    {
+                        "normal" => "foreground",
+                        "selected" => "accent",
+                        _ => role
+                    };
                     Check( ( ( Avalonia.Media.ISolidColorBrush ) path.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( token ).GetString()! ),
                         key + " " + role );
                 }
@@ -672,12 +670,6 @@ internal sealed partial class GuiSuite
             var revision = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( revision, revision.Draft + "<!-- pending revision -->" );
             var pending = revision.Draft;
-            string? ClipboardText()
-            {
-                var task = Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync( studio.Clipboard! );
-                Pump( task );
-                return task.GetAwaiter().GetResult();
-            }
             foreach ( var scope in new[] { BookViewScope.CurrentHtml, BookViewScope.EntireEpub } )
             {
                 foreach ( var flow in new[] { DocumentFlow.Pages, DocumentFlow.Continuous } )
@@ -720,7 +712,7 @@ internal sealed partial class GuiSuite
                             Dispatcher.UIThread.RunJobs();
                             Check( display.SelectedText == selected && Avalonia.Automation.AutomationProperties.GetHelpText( display )!.Contains( "Read-only original" ) );
                         }
-                        Check( studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b.ReadOnly && !b.Modified ) && revision.Draft == pending && Preserved( original, bytes ) );
+                        Check( studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b is { ReadOnly: true, Modified: false } ) && revision.Draft == pending && Preserved( original, bytes ) );
                     }
                 }
             }
@@ -737,8 +729,21 @@ internal sealed partial class GuiSuite
             }
             Check( refused && Preserved( original, bytes ) );
             studio.CloseTestSession();
+            return;
+
+            string? ClipboardText()
+            {
+                var task = Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync( studio.Clipboard! );
+                Pump( task );
+                return task.GetAwaiter().GetResult();
+            }
         } );
 
+        // Introduced by 83ccd10e "Verify presentation preferences never enter EPUB exports" (no issue cited): the
+        // theme, paper, ruler, source fonts and document presentation preferences never reach an exported EPUB. Issue
+        // #501 (TD-54): the scripted answer ignores the presentation and zoom the dialog opens with, so it comes from
+        // AnswerPresentation. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming
+        // the temp folder member to TempDirectory leaves no copied block.
         Test( "EPUB export excludes theme paper ruler source fonts and all document presentation preferences",
             () =>
         {
@@ -751,34 +756,36 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             studio.DialogAnswers.SourceView = _ => Task.FromResult<SourceViewChoice?>( new( 23, 1.7, true ) );
             Execute( studio, "source-view-preferences" );
-            studio.DialogAnswers.Presentation = ( paper, zoom ) => Task.FromResult<PresentationChoice?>( new( new()
-            {
-                Width = 920,
-                Height = 1150,
-                Top = 50,
-                Bottom = 60,
-                Left = 70,
-                Right = 80,
-                FitToPane = false,
-                Typography = DocumentTypography.Proofing,
-                Font = ReadingFont.Monospace
-            },
-                1.4 ) );
+            AnswerPresentation( studio,
+                new()
+                {
+                    Width = 920,
+                    Height = 1150,
+                    Top = 50,
+                    Bottom = 60,
+                    Left = 70,
+                    Right = 80,
+                    FitToPane = false,
+                    Typography = DocumentTypography.Proofing,
+                    Font = ReadingFont.Monospace
+                },
+                1.4 );
             Execute( studio, "document-view-preferences", "ruler", "paper-theme", "theme-dark", "entire-epub", "continuous" );
             var after = Path.Combine( TempDirectory, "after-presentation.epub" );
             Pump( studio.ExportRevisionToAsync( after ) );
             var first = Task.Run( () => Book.LoadAsync( before ) ).GetAwaiter().GetResult();
             var second = Task.Run( () => Book.LoadAsync( after ) ).GetAwaiter().GetResult();
             Check( baseline.Count == first.Resources.Count && first.Resources.Count == second.Resources.Count && baseline.All( r => first.Resources[ r.Key ].SequenceEqual( r.Value ) && second.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            Check( !studio.Session.HasDrafts && studio.State.DarkPaper && studio.State.ShowRuler && studio.State.PresentationFor( BookSide.Revision ).Width == 920 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
-            var projectPath = Path.Combine( TempDirectory, "presentation-only.bookproof" );
-            Pump( studio.SaveProjectToAsync( projectPath ) );
-            Pump( studio.LoadProjectLiveAsync( projectPath ) );
-            Check( studio.State.DarkPaper && studio.State.ShowRuler && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
+            Check( !studio.Session.HasDrafts && studio.State is { DarkPaper: true, ShowRuler: true } && studio.State.PresentationFor( BookSide.Revision ).Width == 920 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
+            ReopenProject( studio, "presentation-only.bookproof" );
+            Check( studio.State is { DarkPaper: true, ShowRuler: true } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SourceFontSize == 23 );
             Check( studio.State.PresentationFor( BookSide.Revision ) is { Typography: DocumentTypography.Proofing, Font: ReadingFont.Monospace } );
             Check( baseline.All( r => studio.Session.Project.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
             Execute( studio, "theme-system", "theme-light" );
-            studio.CloseTestSession();
         } );
     }
+
+    /// <summary>Answers the document view dialog with this presentation and zoom, whatever it opens with.</summary>
+    private static void AnswerPresentation( StudioWindow studio, DocumentPresentation presentation, double zoom ) =>
+        studio.DialogAnswers.Presentation = ( _, _ ) => Task.FromResult<PresentationChoice?>( new( presentation, zoom ) );
 }

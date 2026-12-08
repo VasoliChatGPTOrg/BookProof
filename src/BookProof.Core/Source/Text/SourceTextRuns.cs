@@ -2,9 +2,7 @@ namespace Vipl.BookProof.Core;
 
 internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
 {
-    internal bool Has( InlineFormat format ) => Ancestors.Any( element => InlineFormats.ForTag( element.Local ) == format );
-
-    internal bool Supported => Ancestors.Any( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ) &&
+    internal bool Supported => Ancestors.Any( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ) &&
         Ancestors.Where( element => element.InBody ).All( element => element.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.DesignSupportedElements.Contains( element.Local ) );
 }
 
@@ -37,14 +35,14 @@ internal static class SourceTextRuns
             {
                 var next = source.IndexOf( '<', offset );
                 next = next < 0 ? source.Length : next;
-                runs.Add( new( offset, next, ancestors.ToArray() ) );
+                runs.Add( new( offset, next, [ .. ancestors ] ) );
                 offset = next;
                 continue;
             }
             var finish = SourceFormatting.TagEnd( source, offset );
-            if ( selection is { } range && ( range.Offset > offset && range.Offset < finish ||
-                range.Offset + range.Length > offset && range.Offset + range.Length < finish ||
-                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < range.Offset + range.Length && finish > range.Offset ) )
+            if ( selection is not null && ( selection.Offset > offset && selection.Offset < finish ||
+                selection.Offset + selection.Length > offset && selection.Offset + selection.Length < finish ||
+                source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < selection.Offset + selection.Length && finish > selection.Offset ) )
             {
                 throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
             }
@@ -67,10 +65,16 @@ internal static class SourceTextRuns
         {
             throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
         }
-        var ampersand = source.LastIndexOf( '&', Math.Max( 0, offset - 1 ) );
-        if ( ampersand >= 0 && source.IndexOf( ';', ampersand ) is var semicolon && semicolon >= offset )
+        if ( SplitsEntity( source, offset ) )
         {
             throw new InvalidDataException( ErrorText.InlineFormattingSplitsAnEntity );
         }
+    }
+
+    /// <summary>Whether the offset lies inside a character reference such as <c>&amp;amp;</c>.</summary>
+    internal static bool SplitsEntity( string source, int offset )
+    {
+        var ampersand = source.LastIndexOf( '&', Math.Max( 0, offset - 1 ) );
+        return ampersand >= 0 && source.IndexOf( ';', ampersand ) is var semicolon && semicolon >= offset;
     }
 }

@@ -30,9 +30,9 @@ public sealed partial class StudioWindow
         Group( UiText.Validation,
             0,
             RibbonLarge( "validation", UiText.ValidateCommittedRevision, "validation" ),
-            Column( RibbonMenu( UiText.ValidationProfileCommand, "settings", ( UiText.RibbonEpub3, "validation-epub3" ), ( UiText.RibbonEpub2, "validation-epub2" ), ( UiText.RibbonCustom, "validation-profile" ) ),
-                RibbonMenu( UiText.RibbonExportReport, "export-epub", ( UiText.Html, "report-html" ), ( UiText.RibbonJson, "report" ), ( UiText.ChangeAspectText, "report-text" ) ) ),
-            Column( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ),
+            ValidationProfileAndReport(),
+            // Cancel is the Validation ribbon's own command, placed again beside the run it stops.
+            Column( Row( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ), IconCommand( CancelValidationCommand, UiText.CancelRunningValidation, "close" ) ),
                 Row( IconCommand( "problem-previous", UiText.RibbonPreviousProblem, "previous" ), IconCommand( "problem-next", UiText.RibbonNextProblem, "next" ) ) ) ) );
 
     private TabItem ProofingRibbonTab() => RibbonTab( StudioRibbonTab.Proofing,
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
             0,
             Column( Row( RibbonIconMenu( UiText.RibbonAddWord, "plus", ( UiText.RibbonProjectDictionary, "add-project-word" ), ( UiText.RibbonPersonalDictionary, "add-personal-word" ) ),
                 RibbonIconMenu( UiText.RibbonIgnore, "skip", ( UiText.RibbonIgnoreOnce, "ignore-once" ), ( UiText.RibbonIgnoreAll, "ignore-all" ), ( UiText.RibbonManageIgnoreList, "manage-ignore" ) ) ),
-                Row( RibbonIconMenu( UiText.RibbonDictionaries, "dictionary", ( UiText.RibbonManageDictionaries, "manage-dictionaries" ), ( UiText.RibbonImport, "import-dictionary" ), ( UiText.RibbonExport, "export-dictionary" ) ),
+                Row( RibbonIconMenu( UiText.RibbonDictionaries, "dictionary", ( UiText.DictionaryLookupCommandTitle, "dictionary-lookup" ), ( UiText.RibbonManageDictionaries, "manage-dictionaries" ), ( UiText.RibbonImport, "import-dictionary" ), ( UiText.RibbonExport, "export-dictionary" ) ),
                     RibbonIconMenu( UiText.RibbonAutocorrect, "refresh", ( UiText.RibbonReplacementLists, "autocorrect-list" ), ( UiText.RibbonAutocorrectOptions, "autocorrect-options" ) ) ) ) ),
         Group( UiText.RibbonTextCleanup,
             2,
@@ -228,7 +228,7 @@ public sealed partial class StudioWindow
         var panel = new Flyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight,
-            FlyoutPresenterClasses = { "studio-gallery-flyout" }
+            FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
         };
         panel.Opening += ( _, _ ) => panel.Content = LayoutPickerPanel( panel );
         panel.Closed += ( _, _ ) => panel.Content = null;
@@ -236,7 +236,7 @@ public sealed partial class StudioWindow
         {
             Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
             Flyout = panel,
-            Classes = { "studio-outline", "studio-layout-picker" }
+            Classes = { StudioClasses.Outline, StudioClasses.Markers.LayoutPicker }
         };
         Describe( picker, UiText.RibbonLayoutPreset );
         ShowActiveLayoutName();
@@ -268,8 +268,8 @@ public sealed partial class StudioWindow
                     }, 0, 2 )
                     }
                 } );
-            row.Classes.Add( "studio-layout-choice" );
-            row.Classes.Set( "selected", current );
+            row.Classes.Add( StudioClasses.LayoutChoice );
+            row.Classes.Set( StudioClasses.Selected, current );
             layouts.Children.Add( row );
         }
 
@@ -277,7 +277,7 @@ public sealed partial class StudioWindow
         foreach ( var saved in SavedLayouts() )
         {
             var row = GalleryListAction( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
-            row.Classes.AddRange( [ "studio-layout-choice", "studio-saved-layout" ] );
+            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.SavedLayout ] );
             row.IsEnabled = WorkspaceLayoutUnavailable( LayoutCommand( saved.Kind ) ) is null;
             ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, saved.Name, LayoutTitle( saved.Kind ) ) );
             layouts.Children.Add( row );
@@ -298,32 +298,32 @@ public sealed partial class StudioWindow
         };
         return new StackPanel
         {
-            Classes = { "studio-layout-panel" },
+            Classes = { StudioClasses.LayoutPanel },
             Children =
             {
                 new StackPanel
                 {
-                    Classes = { "studio-gallery-header" },
+                    Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( UiText.Workspaces, "strong" ),
-                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, WorkspaceTitle( State.ActiveWorkspace ) ), "muted" )
+                        Text( UiText.Workspaces, StudioClasses.Strong ),
+                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, WorkspaceTitle( State.ActiveWorkspace ) ), StudioClasses.Muted )
                     }
                 },
                 WorkspaceChoices( flyout ),
                 new StackPanel
                 {
-                    Classes = { "studio-gallery-header" },
+                    Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( UiText.WorkspaceLayouts, "strong" ),
-                        Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), "muted" )
+                        Text( UiText.WorkspaceLayouts, StudioClasses.Strong ),
+                        Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), StudioClasses.Muted )
                     }
                 },
                 layouts,
                 new Border
                 {
-                    Classes = { "studio-gallery-footer" },
+                    Classes = { StudioClasses.GalleryFooter },
                     Child = actions
                 }
             }
@@ -333,18 +333,8 @@ public sealed partial class StudioWindow
     /// <summary>A small drawing of a layout: the header strip, then the navigator, editors and inspector over the tools.</summary>
     private static Border LayoutSchematic( LayoutChoice choice )
     {
-        static Border Block( string kind ) => new()
-        {
-            Classes = { "studio-layout-schematic-" + kind }
-        };
-
         var columns = new List<string>();
         var middle = new Grid();
-        void Place( string kind, string width )
-        {
-            columns.Add( width );
-            middle.Children.Add( At( Block( kind ), 0, columns.Count - 1 ) );
-        }
 
         if ( choice.Navigator )
         {
@@ -372,8 +362,19 @@ public sealed partial class StudioWindow
         return new Border
         {
             Child = drawing,
-            Classes = { "studio-layout-schematic" }
+            Classes = { StudioClasses.LayoutSchematic }
         };
+
+        static Border Block( string kind ) => new()
+        {
+            Classes = { StudioClasses.Prefixes.LayoutSchematic + kind }
+        };
+
+        void Place( string kind, string width )
+        {
+            columns.Add( width );
+            middle.Children.Add( At( Block( kind ), 0, columns.Count - 1 ) );
+        }
     }
 
     private void ShowActiveLayoutName()

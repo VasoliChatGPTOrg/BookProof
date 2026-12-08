@@ -9,9 +9,9 @@ internal static class EmbeddedSourceSyntax
     private const string Identifier = @"[-\p{L}_][-\p{L}\p{N}_]*";
     private const string Dimension = @"(?<![-\w.])[+-]?(?:\d*\.\d+|\d+)(?:%|[a-zA-Z]+)(?![-\w])";
     private const string Function = Identifier + @"(?=\()";
-    private const string StyleOpening = @"<(?:" + Identifier + @":)?style(?=[\s/>]|$)";
+    private const string StyleOpening = "<(?:" + Identifier + @":)?style(?=[\s/>]|$)";
 
-    private const string StyleClosing = @"</(?:" + Identifier + @":)?style(?=[\s>]|$)";
+    private const string StyleClosing = "</(?:" + Identifier + @":)?style(?=[\s>]|$)";
     private const string StyleBoundary = "(?=" + StyleClosing + "|]]>)";
 
     internal static void ExtendXml( XElement xml, XElement? css )
@@ -22,7 +22,7 @@ internal static class EmbeddedSourceSyntax
         var tagRules = tag.Element( Xshd + "RuleSet" )!;
         var names = tagRules.Elements( Xshd + "Rule" ).First();
         names.Value = Identifier + @"(?=\s*=)";
-        names.AddBeforeSelf( Rule( "Namespace", Identifier + @"(?=:" + Identifier + ")" ) );
+        names.AddBeforeSelf( Rule( "Namespace", Identifier + "(?=:" + Identifier + ")" ) );
         if ( css is null )
             return;
 
@@ -50,7 +50,7 @@ internal static class EmbeddedSourceSyntax
         styleTag.Element( Xshd + "Begin" )!.Value = StyleOpening;
         var styleContent = new XElement( Xshd + "RuleSet",
             styleTag,
-            Span( "CData", @"<!\[CDATA\[", @"]]>", new XElement( Xshd + "RuleSet", Import( "EmbeddedStylesheet" ) ) ),
+            Span( "CData", @"<!\[CDATA\[", "]]>", new XElement( Xshd + "RuleSet", Import( "EmbeddedStylesheet" ) ) ),
             Import( "EmbeddedStylesheet" ) );
         tag.AddBeforeSelf( Span( "Text", "(?=" + StyleOpening + ")", "(?<=/>)(?!" + StyleOpening + ")|(?=" + StyleClosing + ")", styleContent ) );
 

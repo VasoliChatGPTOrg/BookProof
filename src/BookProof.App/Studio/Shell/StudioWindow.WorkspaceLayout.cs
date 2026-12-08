@@ -31,6 +31,8 @@ public sealed partial class StudioWindow
         "dictionaries" => UiText.RibbonDictionaries,
         "history" => UiText.History,
         NotesPane => UiText.RibbonNotes,
+        PublicationPane => UiText.RibbonPublication,
+        AutomationPane => UiText.AutomationPanel,
         _ => id
     };
 
@@ -38,7 +40,7 @@ public sealed partial class StudioWindow
     {
         var right = _rightDockTabs = new TabControl
         {
-            Classes = { "studio-tool-tabs" }
+            Classes = { StudioClasses.ToolTabs }
         };
         ToolDock = new DockWorkspace( this,
             Body,
@@ -57,8 +59,10 @@ public sealed partial class StudioWindow
                 _document.Tools
             }
         },
-            DockPanes( right ) );
-        ToolDock.CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed;
+            DockPanes( right ) )
+        {
+            CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed
+        };
         _lastNavigatorTool = WorkspaceTabs.DefaultNavigator( State.Mode );
         _lastBottomTool = WorkspaceTabs.DefaultBottom( State.Mode );
         ToolDock.Show( WorkspaceTabs.PaneId( _lastNavigatorTool ), false );
@@ -108,18 +112,22 @@ public sealed partial class StudioWindow
     {
         var region = ToolDock!.RegionFor( id );
         var pinned = ToolDock.PaneIds.Any( pane => ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
-        if ( region == DockRegion.Left )
+        switch ( region )
         {
-            State.NavigatorPinned = pinned;
-        }
+            case DockRegion.Left:
+                State.NavigatorPinned = pinned;
+                break;
+            case DockRegion.Right:
+                State.InspectorPinned = pinned;
+                if ( pinned )
+                {
+                    State.InspectorHidden = false;
+                }
 
-        if ( region == DockRegion.Right )
-        {
-            State.InspectorPinned = pinned;
-            if ( pinned )
-            {
-                State.InspectorHidden = false;
-            }
+                break;
+            case DockRegion.Bottom:
+            default:
+                break;
         }
         UpdateDockRegions();
     }
@@ -156,18 +164,20 @@ public sealed partial class StudioWindow
         var region = ToolDock.RegionFor( id );
         if ( activate && !ToolDock.IsFloating( id ) )
         {
-            if ( region == DockRegion.Left )
+            switch ( region )
             {
-                State.NavigatorPinned = true;
-            }
-            else if ( region == DockRegion.Right )
-            {
-                State.InspectorHidden = false;
-                State.InspectorPinned = true;
-            }
-            else if ( region == DockRegion.Bottom )
-            {
-                ShowBottomTools();
+                case DockRegion.Left:
+                    State.NavigatorPinned = true;
+                    break;
+                case DockRegion.Right:
+                    State.InspectorHidden = false;
+                    State.InspectorPinned = true;
+                    break;
+                case DockRegion.Bottom:
+                    ShowBottomTools();
+                    break;
+                default:
+                    throw new System.Diagnostics.UnreachableException();
             }
         }
         UpdateDockRegions();
@@ -190,21 +200,23 @@ public sealed partial class StudioWindow
         }
 
         // A region with one panel is named by its header alone.
-        _navigation.Tabs.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Left ) == 1 );
-        _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
+        _navigation.Tabs.Classes.Set( StudioClasses.InspectorOnlyDock, ToolDock.Count( DockRegion.Left ) == 1 );
+        _rightDockTabs?.Classes.Set( StudioClasses.InspectorOnlyDock,
+            ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
         var document = ( Grid ) DocumentHost.Content!;
         var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;
-        if ( !hasBottom && BottomHost.IsVisible )
+        switch ( hasBottom )
         {
-            _dockBottomCollapsed = true;
-            BottomHost.IsVisible = false;
-            document.RowDefinitions[ DocumentToolRow ].Height = new( 0 );
-            document.RowDefinitions[ DocumentToolDividerRow ].Height = new( 0 );
-        }
-        else if ( hasBottom && _dockBottomCollapsed )
-        {
-            _dockBottomCollapsed = false;
-            ShowBottomTools();
+            case false when BottomHost.IsVisible:
+                _dockBottomCollapsed = true;
+                BottomHost.IsVisible = false;
+                document.RowDefinitions[ DocumentToolRow ].Height = new( 0 );
+                document.RowDefinitions[ DocumentToolDividerRow ].Height = new( 0 );
+                break;
+            case true when _dockBottomCollapsed:
+                _dockBottomCollapsed = false;
+                ShowBottomTools();
+                break;
         }
         foreach ( var id in ToolDock.PaneIds )
         {
@@ -309,11 +321,8 @@ public sealed partial class StudioWindow
             }
             menu.Items.Add( parent );
         }
-        Control anchor = Commands[ "tool-docking" ].OfType<Button>().First();
-        if ( TopLevel.GetTopLevel( anchor ) is null )
-        {
-            anchor = GlobalStatus;
-        }
+        // The ribbon places Tool docking in a menu, so the command search can run it with no button to open at (#604).
+        var anchor = ( Control? ) Commands[ "tool-docking" ].OfType<Button>().FirstOrDefault( button => TopLevel.GetTopLevel( button ) is not null ) ?? GlobalStatus;
 
         anchor.ContextMenu = menu;
         menu.Open( anchor );
@@ -353,6 +362,7 @@ public sealed partial class StudioWindow
 
     private void CaptureToolDockState()
     {
+        CaptureFloatingDocumentBounds();
         if ( ToolDock is not null && !_restoringDockLayout.Suppressed && !_restoringToolLayout.Suppressed )
         {
             State.Docking = ToolDock.CaptureProjectState();
@@ -388,7 +398,7 @@ public sealed partial class StudioWindow
         {
             if ( _closed || FileWriteInProgress || ToolDock is null )
                 return;
-            var signature = string.Join( "|", Screens.All.Select( screen => screen.WorkingArea.ToString() + ":" + screen.Scaling ) );
+            var signature = string.Join( "|", Screens.All.Select( screen => screen.WorkingArea + ":" + screen.Scaling ) );
             if ( signature == _dockScreenSignature )
                 return;
             _dockScreenSignature = signature;
@@ -449,7 +459,6 @@ public sealed partial class StudioWindow
     private WorkspaceToolLayout CaptureToolLayout()
     {
         var editor = ( Grid ) DocumentHost.Content!;
-        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
         var result = WorkspaceToolLayout.Normalize( new()
         {
             NavigatorWidth = Width( 0, _navigatorPanelWidth, WorkspaceToolLayout.DefaultNavigatorWidth ),
@@ -466,6 +475,7 @@ public sealed partial class StudioWindow
         }
 
         return result;
+        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
     }
 
     private void ApplyToolLayout( WorkspaceToolLayout? saved )
@@ -516,16 +526,13 @@ public sealed partial class StudioWindow
         ShowBottomDivider( editor, true );
     }
 
-    private string? WorkspaceLayoutUnavailable( string command )
+    private string? WorkspaceLayoutUnavailable( string command ) => command switch
     {
-        if ( command == "layout-edit" )
-            return Session.Project.After is null ? UiText.OpenARevisionEPUBForTheEditLayout : null;
-        if ( command == "layout-pdf" )
-            return Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfContent.IsDefault ? UiText.OpenOriginalRevisionAndPDFSourcesForThePDF : null;
-        if ( command is "layout-compare" or "layout-save" )
-            return Session.Project.Before is null && Session.Project.After is null ? UiText.OpenABookSourceBeforeUsingOrSavingA : null;
-        return null;
-    }
+        "layout-edit" => Session.Project.After is null ? UiText.OpenARevisionEPUBForTheEditLayout : null,
+        "layout-pdf" => Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfContent.IsDefault ? UiText.OpenOriginalRevisionAndPDFSourcesForThePDF : null,
+        "layout-compare" or "layout-save" => Session.Project.Before is null && Session.Project.After is null ? UiText.OpenABookSourceBeforeUsingOrSavingA : null,
+        _ => null
+    };
 
     private WorkspaceLayoutPreset CaptureLayoutPreset()
     {
@@ -537,13 +544,13 @@ public sealed partial class StudioWindow
             InspectorHidden = State.InspectorHidden,
             RibbonCollapsed = State.RibbonCollapsed,
             RibbonTab = SelectedRibbonTab,
-            TwoWayWeights = State.SourcePaneWeights( 2 ).ToList(),
-            ThreeWayWeights = State.SourcePaneWeights( 3 ).ToList(),
+            TwoWayWeights = [ .. State.SourcePaneWeights( 2 ) ],
+            ThreeWayWeights = [ .. State.SourcePaneWeights( 3 ) ],
             Tools = CaptureToolLayout()
         };
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
-            if ( CurrentSourceView( side ) is ( _, _, var view ) )
+            if ( CurrentSourceView( side ) is var ( _, _, view ) )
             {
                 preset.Sources[ side ] = new()
                 {
@@ -639,12 +646,11 @@ public sealed partial class StudioWindow
     {
         foreach ( var ( side, source ) in preset.Sources )
         {
-            if ( CurrentSourceView( side ) is ( var book, var path, var view ) )
-            {
-                view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
-                view.SplitRatio = source.SplitRatio;
-                State.StackedSplits[ side ] = source.Stacked;
-            }
+            if ( CurrentSourceView( side ) is not var ( book, path, view ) )
+                continue;
+            view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
+            view.SplitRatio = source.SplitRatio;
+            State.StackedSplits[ side ] = source.Stacked;
         }
 
         if ( State.ActivePath is { } active )
@@ -669,12 +675,12 @@ public sealed partial class StudioWindow
         var compactChrome = width < StudioLayout.Number( "Title.CompactBelow" );
         foreach ( var action in _compactingActions )
         {
-            action.Classes.Set( "studio-compact", compactChrome );
+            action.Classes.Set( StudioClasses.Compact, compactChrome );
         }
 
         FitRibbonHeader();
         ArrangeGlobalStatus( width );
-        var triple = State.Mode == WorkMode.Compare && State.ThreeWay;
+        var triple = State is { Mode: WorkMode.Compare, ThreeWay: true };
         var hideNavigator = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
         var hideInspector = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
         ConstrainPanelWidths( width, hideNavigator, hideInspector );
@@ -696,30 +702,33 @@ public sealed partial class StudioWindow
         var minimum = ( left > 0 ? leftMinimum : 0 ) + ( right > 0 ? rightMinimum : 0 );
         var extra = Math.Max( 0, budget - minimum );
         var requested = Math.Max( 0, left - leftMinimum ) + Math.Max( 0, right - rightMinimum );
-        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
         if ( left > 0 )
         {
             _navigatorPanelWidth = new( Fit( left, leftMinimum ) );
             Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
         }
-        if ( right > 0 )
-        {
-            _inspectorPanelWidth = new( Fit( right, rightMinimum ) );
-            Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
-        }
+        if ( !( right > 0 ) )
+            return;
+        _inspectorPanelWidth = new( Fit( right, rightMinimum ) );
+        Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
+
+        return;
+
+        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
     }
 
     private void ApplyPanel( Control panel, int column, int gutter, bool hide, ref GridLength remembered )
     {
         var definition = Body.ColumnDefinitions[ column ];
-        if ( hide && definition.Width.Value > 0 )
+        switch ( hide )
         {
-            remembered = definition.Width;
-            definition.Width = new( 0 );
-        }
-        else if ( !hide && definition.Width.Value == 0 )
-        {
-            definition.Width = remembered;
+            case true when definition.Width.Value > 0:
+                remembered = definition.Width;
+                definition.Width = new( 0 );
+                break;
+            case false when definition.Width.Value == 0:
+                definition.Width = remembered;
+                break;
         }
 
         panel.IsVisible = !hide && definition.Width.Value > 0;
@@ -750,7 +759,7 @@ public sealed partial class StudioWindow
     private void RegisterLayoutAndAppearanceCommands()
     {
         _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], ChangeWorkspaceLayoutAsync, WorkspaceLayoutUnavailable );
-        _commandRouter.Register( StudioThemes.Choices.Select( choice => choice.Command ).ToArray(),
+        _commandRouter.Register( [ .. StudioThemes.Choices.Select( choice => choice.Command ) ],
             id =>
         {
             var theme = StudioThemes.Choices.Single( choice => choice.Command == id ).Preference;
@@ -796,12 +805,10 @@ public sealed partial class StudioWindow
         await ChooseBookSourceAsync( BookSide.Original );
         if ( _closed )
             return false;
-        if ( Session.Project.Before is null )
-        {
-            GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
-            return false;
-        }
-        return true;
+        if ( Session.Project.Before is not null )
+            return true;
+        GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
+        return false;
     }
 
     private async Task SwitchWorkModeAsync( WorkMode mode, bool? threeWay = null )
@@ -820,7 +827,7 @@ public sealed partial class StudioWindow
     private void RegisterDocumentTabCommands()
     {
         _commandRouter.Register( [ "previous-document-tab", "next-document-tab" ],
-            id => SelectAdjacentDocumentTab( id == "previous-document-tab" ? - 1 : 1 ),
+            id => SelectAdjacentDocumentTabAsync( id == "previous-document-tab" ? - 1 : 1 ),
             _ => DocumentTabs.ItemCount > 1 ? null : UiText.OpenAnotherDocumentToSwitchTabs );
         _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
             async id =>
@@ -846,8 +853,8 @@ public sealed partial class StudioWindow
     private void RegisterPanelCommands()
     {
         _commandRouter.Register( "collapse-ribbon", () => SetRibbonCollapsed( !State.RibbonCollapsed ) );
-        _commandRouter.Register( "auto-panels", () => RestoreAutomaticPanels() );
-        _commandRouter.Register( "tool-docking", () => OpenToolDockOptions() );
+        _commandRouter.Register( "auto-panels", RestoreAutomaticPanels );
+        _commandRouter.Register( "tool-docking", OpenToolDockOptions );
         _commandRouter.Register( "hide-inspector", async () =>
         {
             if ( ToolDock is not null )

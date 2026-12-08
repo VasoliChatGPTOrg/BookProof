@@ -14,6 +14,8 @@ import shutil
 import subprocess
 import zipfile
 
+import bundled_notices
+
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / 'src/BookProof.Browser'
 REPOSITORY = 'https://github.com/VasoliChatGPTOrg/BookProof'
@@ -44,6 +46,7 @@ def main():
     # AGPL-3.0: everyone who uses the site can find the licence, the notices and the exact corresponding source.
     shutil.copyfile(ROOT / 'LICENSE', site / 'LICENSE.txt')
     shutil.copyfile(ROOT / 'THIRD-PARTY-NOTICES.md', site / 'THIRD-PARTY-NOTICES.md')
+    bundled_notices.write(site)
     (site / 'SOURCE.txt').write_text(
         f'BookProof {args.version}\nLicence: AGPL-3.0-only (LICENSE.txt)\nCorresponding source: {REPOSITORY}/tree/{args.commit}\n',
         encoding='utf-8')

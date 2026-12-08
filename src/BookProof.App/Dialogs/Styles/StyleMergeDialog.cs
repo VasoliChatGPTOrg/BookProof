@@ -16,19 +16,31 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
     {
         var styles = catalog.Styles;
         Title = UiText.RibbonMergeSimilarStyles;
-        Classes.Add( "studio-style-merge-dialog" );
+        Classes.Add( StudioClasses.StyleMergeDialog );
         var options = StyleOptions( catalog );
         var initial = styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId && candidates.Any( group => group.Any( member => member.Id == style.Id ) ) )
             ?? candidates.FirstOrDefault().FirstOrDefault() ?? styles[ 0 ];
         var survivor = ChoiceField( "StyleMergeSurvivor", options, initial, UiText.StyleMergeSurvivor );
         var merged = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
-        var status = Register( "StyleMergeStatus", StudioControls.WrappedText( "" ) );
+        var status = Register( "StyleMergeStatus", WrappedText( "" ) );
         var merge = PrimaryButton( UiText.StyleMergeAction, () => _choice );
         Register( "StyleMergeMerge", merge );
-        CheckBox[] boxes = [];
+        CheckBox[] boxes;
+
+        survivor.SelectionChanged += ( _, _ ) => Rebuild();
+        Rebuild();
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleMergeHelp ), Text( UiText.StyleMergeSurvivor ), survivor ],
+            merge,
+            new StackPanel
+            {
+                Classes = { StudioClasses.DialogForm },
+                Children = { Text( UiText.StyleMergeMembers ), merged, status }
+            } );
+        return;
+
         void Refresh()
         {
             _choice = null;
@@ -70,15 +82,5 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
 
             Refresh();
         }
-
-        survivor.SelectionChanged += ( _, _ ) => Rebuild();
-        Rebuild();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleMergeHelp ), StudioControls.Text( UiText.StyleMergeSurvivor ), survivor ],
-            merge,
-            new StackPanel
-            {
-                Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.StyleMergeMembers ), merged, status }
-            } );
     }
 }

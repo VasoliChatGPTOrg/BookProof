@@ -75,7 +75,7 @@ public sealed partial class LinkTargets
             var source = Source( path );
             try
             {
-                elements = [ .. SourceXml.Read( source, ct ).Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml ).OrderBy( element => element.Start ) ];
+                elements = [ .. SourceXml.Read( source, ct ).Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml } ).OrderBy( element => element.Start ) ];
             }
             catch ( System.Xml.XmlException )
             {

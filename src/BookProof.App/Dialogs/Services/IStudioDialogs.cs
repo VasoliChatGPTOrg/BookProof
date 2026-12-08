@@ -21,9 +21,32 @@ internal interface IStudioDialogs
 
     Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request );
 
+    /// <summary>The edited text transform rules and the accepted changes of their current dry run, or null when cancelled.</summary>
+    Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request );
+
+    /// <summary>Edits the ordered CSS transform rules and reviews their dry run; null when cancelled.</summary>
+    Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request );
+
+    /// <summary>Edits the ordered HTML transform rules and reviews their dry run; null when cancelled.</summary>
+    Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request );
+
+    Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request );
+
+    /// <summary>Reviews one text normalization of the Revision; the accepted changes of a current preview, or null when cancelled.</summary>
+    Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request );
+
+    /// <summary>Reviews the opt-in OCR heuristics over the Revision; the accepted proposals of a current preview, or null when cancelled.</summary>
+    Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request );
+
+    /// <summary>Reviews the print output's structure settings over the Revision; the settings of a current preview, or null when cancelled.</summary>
+    Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request );
+
     Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview );
 
     Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId );
+
+    /// <summary>Shows the classes of the book; the result is the rule or use to open, or null.</summary>
+    Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request );
 
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 
@@ -65,9 +88,12 @@ internal interface IStudioDialogs
     /// <summary>The confirmed index term, or null when cancelled.</summary>
     Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target );
 
-    Task<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color );
+    Task<AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color );
 
     Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings );
+
+    /// <summary>The records and placement of a new citation at the described position, or null when cancelled.</summary>
+    Task<References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context );
 
     Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );
 
@@ -142,6 +168,21 @@ internal interface IStudioDialogs
     Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files );
 
     Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report );
+
+    /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
+    Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report );
+
+    /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
+    Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request );
+
+    /// <summary>Looks a word up in the imported dictionaries; a request to add or remove a dictionary, or null when closed.</summary>
+    Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request );
+
+    /// <summary>Shows the library's records with the places that cite them; the place to open, or null.</summary>
+    Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage );
+
+    /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
+    Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
 
     Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request );
 

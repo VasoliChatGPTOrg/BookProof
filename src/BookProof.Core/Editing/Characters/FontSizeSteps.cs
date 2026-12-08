@@ -40,12 +40,11 @@ public static class FontSizeSteps
             "rem", "em", "pt", "px", "%"
         } )
         {
-            if ( text.EndsWith( candidate, StringComparison.Ordinal ) &&
-                double.TryParse( text[ .. ^ candidate.Length ], NumberStyles.Float, CultureInfo.InvariantCulture, out number ) && number > 0 && double.IsFinite( number ) )
-            {
-                unit = candidate;
-                return true;
-            }
+            if ( !text.EndsWith( candidate, StringComparison.Ordinal ) ||
+                !double.TryParse( text[ .. ^ candidate.Length ], NumberStyles.Float, CultureInfo.InvariantCulture, out number ) || number <= 0 || !double.IsFinite( number ) )
+                continue;
+            unit = candidate;
+            return true;
         }
         return false;
     }
@@ -53,9 +52,9 @@ public static class FontSizeSteps
     private static double Ladder( double[] ladder, double current, bool larger )
     {
         const double tolerance = 0.001;
-        if ( larger )
-            return ladder.FirstOrDefault( step => step > current + tolerance, Math.Max( current, ladder[ ^ 1 ] ) );
-        return ladder.LastOrDefault( step => step < current - tolerance, Math.Min( current, ladder[ 0 ] ) );
+        return larger
+            ? ladder.FirstOrDefault( step => step > current + tolerance, Math.Max( current, ladder[ ^ 1 ] ) )
+            : ladder.LastOrDefault( step => step < current - tolerance, Math.Min( current, ladder[ 0 ] ) );
     }
 
     private static string Format( double number, string unit ) => number.ToString( "0.##", CultureInfo.InvariantCulture ) + unit;

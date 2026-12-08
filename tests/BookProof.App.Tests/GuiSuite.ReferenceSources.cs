@@ -13,14 +13,11 @@ internal sealed partial class GuiSuite
         var ( original, revision ) = SnapshotBooks( studio );
         var anchors = studio.Session.Project.PageMapping.Anchors.Count;
         var sync = ( studio.State.EffectiveSyncMode, studio.State.EffectiveSyncGroup );
-        int Columns() => studio.EditorHost.GetVisualDescendants().OfType<Border>().Count( border => border.Classes.Contains( "studio-source" ) );
-        bool Attached() => studio.Session.Project.Before is not null && !studio.Session.Project.PdfContent.IsDefault && studio.Session.Project.PageMapping.Anchors.Count == anchors
-            && BooksPreserved( studio, original, revision ) && sync == ( studio.State.EffectiveSyncMode, studio.State.EffectiveSyncGroup );
-        string? Reason( string id ) => studio.SearchCommandsFor( id ).Single( match => match.Id == id ).DisabledReason;
+
         Check( Columns() == 3 && studio.Views[ BookSide.Original ].Host is not null && studio.State.OriginalPaneShown, "Three-way does not start with three sources" );
 
         // The selector is one icon with an accessible name; its two choices are independent check boxes.
-        var selector = studio.Ribbon.GetLogicalDescendants().OfType<Button>().First( button => button.Name == "StudioReferenceSources" && button.IsEffectivelyVisible );
+        var selector = studio.Ribbon.GetLogicalDescendants().OfType<Button>().First( button => button is { Name: "StudioReferenceSources", IsEffectivelyVisible: true } );
         Check( Avalonia.Automation.AutomationProperties.GetName( selector ) == UiText.VisibleReferenceSources && !selector.GetLogicalDescendants().OfType<TextBlock>().Any(),
             "The reference selector is not an icon with an accessible name" );
 
@@ -59,5 +56,13 @@ internal sealed partial class GuiSuite
         Execute( studio, "mode-edit" );
         Check( Reason( "reference-original" ) == UiText.ReferenceSourcesNeedComparison, "A reference toggle is offered outside a comparison" );
         studio.CloseTestSession();
+        return;
+
+        int Columns() => studio.EditorHost.GetVisualDescendants().OfType<Border>().Count( border => border.Classes.Contains( "studio-source" ) );
+
+        bool Attached() => studio.Session.Project.Before is not null && !studio.Session.Project.PdfContent.IsDefault && studio.Session.Project.PageMapping.Anchors.Count == anchors
+                           && BooksPreserved( studio, original, revision ) && sync == ( studio.State.EffectiveSyncMode, studio.State.EffectiveSyncGroup );
+
+        string? Reason( string id ) => studio.SearchCommandsFor( id ).Single( match => match.Id == id ).DisabledReason;
     } );
 }

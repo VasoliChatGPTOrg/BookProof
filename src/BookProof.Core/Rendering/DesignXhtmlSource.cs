@@ -57,11 +57,10 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
 
     private BlockRanges? RangesFor( IElement element )
     {
-        if ( !_blocks.TryGetValue( element, out var ranges ) )
-        {
-            ranges = Map( element );
-            _blocks.Add( element, ranges );
-        }
+        if ( _blocks.TryGetValue( element, out var ranges ) )
+            return ranges;
+        ranges = Map( element );
+        _blocks.Add( element, ranges );
         return ranges;
     }
 

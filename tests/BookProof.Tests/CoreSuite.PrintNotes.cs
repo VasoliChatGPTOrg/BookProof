@@ -1,0 +1,238 @@
+using PeachDrawing.PDF;
+using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Print;
+
+namespace Vipl.BookProof.Tests;
+
+// Where a print sets the footnotes of a book (#460, setting footnotePlacement): where the book has them, at the foot of
+// the page of their call, behind their chapter or behind the book, without changing the book. Issue #594 completes the
+// collected notes: the default placement, their heading, backlinks, numbering per chapter, warnings and long notes.
+internal sealed partial class CoreSuite
+{
+    private async Task PrintNoteChecks()
+    {
+        const string first = "<h1>Prva glava</h1><p>Tekst prve<a id='p1' href='#n1' epub:type='noteref'>1</a> i dalje<a id='p2' href='#n2' epub:type='noteref'>2</a>.</p>"
+            + "<aside id='n1' epub:type='footnote'><p>Prva napomena.</p></aside><aside id='n2' epub:type='footnote'><p>Druga napomena.</p></aside>"
+            + "<p>Kraj prve glave<a href='#e1' epub:type='noteref'>a</a>.</p><aside id='e1' epub:type='endnote'><p>Završna napomena.</p></aside>";
+        const string second = "<h1>Druga glava</h1><aside id='n3' role='doc-footnote'><p>Трећа напомена.</p></aside><p>Tekst druge<a href='#n3' role='doc-noteref'>3</a>"
+            + " i opet<a href='#n3' epub:type='noteref'>3</a>.</p><p>Kraj druge glave.</p>";
+        var book = await PrintMatterBook( PrintMatterMetadata, first, second );
+
+        // Issue #460 ("print placement at page/section/end according to profile"; mockup field footnotePlacement with At
+        // source, Bottom of page, End of chapter, End of book). Issue #594 ("resolve at-source registry vs existing unstated
+        // bottom-of-page behavior by explicit spec decision before modifying tests"): the decision keeps the placement #522
+        // specified, so the registry's default is now bottom-of-page and an unstated profile reads as that placement;
+        // at-source applies only where stated. The numbering and the notes heading of the collected notes are read with it.
+        await Test( "An unstated profile sets footnotes at the foot of the page, which the registry names as its default, and the placement, numbering and notes heading are read as stated",
+            () =>
+            {
+                ( string? Stated, PrintNotePlacement Placement )[] placements =
+                [
+                    ( null, PrintNotePlacement.BottomOfPage ), ( "at-source", PrintNotePlacement.AtSource ), ( "bottom-of-page", PrintNotePlacement.BottomOfPage ),
+                    ( "end-of-chapter", PrintNotePlacement.EndOfChapter ), ( "end-of-book", PrintNotePlacement.EndOfBook )
+                ];
+                foreach ( var ( stated, placement ) in placements )
+                {
+                    var profile = stated is null ? PrintProfileStating() : PrintProfileStating( ( "footnotePlacement", stated ) );
+                    Check( PrintNoteSettings.Read( profile ).Placement == placement, $"The placement {stated ?? "(unstated)"} was not read as {placement}" );
+                }
+
+                Check( PrintNoteSettings.Read( PrintProfileStating() ) == new PrintNoteSettings( PrintNotePlacement.BottomOfPage, PrintNoteNumbering.Source, "Notes" )
+                       && PrintNoteSettings.Read( PrintProfileStating( ( "footnoteNumbering", "per-chapter" ), ( "footnoteTitle", " Napomene " ) ) ) is { Numbering: PrintNoteNumbering.PerChapter, Title: "Napomene" }
+                       && PrintNoteSettings.Read( PrintProfileStating( ( "footnoteNumbering", "continuous" ), ( "footnoteTitle", "" ) ) ) is { Numbering: PrintNoteNumbering.Continuous, Title: "" },
+                    "The numbering or the notes heading was not read as stated" );
+                Check( PrintSettingsAreKnown( PrintNoteSettings.SettingKeys ) && PrintSettingRegistry.Find( "footnotePlacement" ) is { Default.Text: "bottom-of-page" } placementSetting
+                       && placementSetting.Choices.SequenceEqual( [ "at-source", "bottom-of-page", "end-of-chapter", "end-of-book" ] )
+                       && PrintSettingRegistry.Find( "footnoteNumbering" ) is { Default.Text: "source" } numbering && numbering.Choices.SequenceEqual( [ "source", "per-chapter", "continuous" ] ),
+                    "The registry does not name the decided default or does not offer the placements and numberings this reader knows" );
+                return Task.CompletedTask;
+            } );
+
+        // Issue #460 ("preserve source anchors and footnote/endnote links, print placement at page/section/end according
+        // to profile"; "reuse semantic references and notes; no canonical modifications"; "test ... moved notes"): the
+        // footnotes stand where the profile says, in the order of their first calls; an endnote and the text never move;
+        // a moved note keeps the source anchors of its text; the book keeps every byte. Issue #594 ("collected-note
+        // headings, backlinks"; "endnotes semantics"): collected notes stand under the notes heading, behind the book also
+        // under the title of their chapter, and each starts with a link back to its call showing the call's label.
+        await Test( "Footnotes are printed where the book has them, at the foot of the page, behind their chapter or behind the book, in the order of their calls and with their source anchors",
+            async () =>
+            {
+                var before = ResourceBytes( book );
+                var atSource = ( await Print( book, "at-source" ) ).Layout;
+                Check( PrintFlowText( atSource ) == "Prva glava Tekst prve 1 i dalje 2 . Prva napomena. Druga napomena. Kraj prve glave a . Završna napomena. | Druga glava Трећа напомена. Tekst druge 3 i opet 3 . Kraj druge glave.",
+                    "Notes printed at their source are not where the book has them: " + PrintFlowText( atSource ) );
+
+                var unstated = ( await Print( book, null ) ).Layout;
+                var bottom = ( await Print( book, "bottom-of-page" ) ).Layout;
+                Check( PrintFlowText( bottom ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave." && PrintPagesText( unstated ) == PrintPagesText( bottom ),
+                    "Footnotes at the foot of the page did not leave the text with the endnote in place, or an unstated profile did otherwise: " + PrintFlowText( bottom ) );
+
+                var chapter = ( await Print( book, "end-of-chapter" ) ).Layout;
+                Check( PrintFlowText( chapter ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. Notes 1 Prva napomena. 2 Druga napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. Notes 3 Трећа напомена.",
+                    "The footnotes do not follow the text of their chapter in the order of their calls: " + PrintFlowText( chapter ) );
+
+                var end = ( await Print( book, "end-of-book" ) ).Layout;
+                Check( PrintFlowText( end ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. | Notes Prva glava 1 Prva napomena. 2 Druga napomena. Druga glava 3 Трећа напомена.",
+                    "The footnotes of the book do not follow its last chapter on a page of their own: " + PrintFlowText( end ) );
+
+                foreach ( var word in new[] { "Prva napomena", "Druga napomena", "Трећа" } )
+                {
+                    Check( AnchorOf( atSource, word ) is { } anchor && AnchorOf( chapter, word ) == anchor && AnchorOf( end, word ) == anchor, "A moved footnote lost the source anchor of its text: " + word );
+                }
+
+                Check( ( await Print( book, "end-of-book" ) ).Pdf.SequenceEqual( ( await Print( book, "end-of-book" ) ).Pdf ) && end.Findings.All( finding => finding.Kind == PrintFindingKind.MissingGlyph ),
+                    "The same placement did not give the same PDF, or moving notes was reported as a problem" );
+                Check( PrintLeftBook( book, before ), "Placing footnotes changed the book" );
+                return;
+
+                static StructureAnchor? AnchorOf( PrintLayout layout, string text ) => layout.Pages.SelectMany( page => page.TextRuns ).First( run => run.Text.Contains( text, StringComparison.Ordinal ) ).Source;
+            } );
+
+        // Issue #460 ("handle long notes and overflow"; "test notes crossing page"): a footnote longer than a page breaks
+        // across pages with every line printed once, behind its chapter and behind the book; at the foot of the page the
+        // text of the chapter is still complete and the layout ends. Issue #594 ("long-note/overflow text-layer
+        // verification"): the PDF's text layer holds every line of the long note once wherever the note may break across
+        // pages. At the foot of the page the engine sets a note whole and leaves out one taller than the foot of a page;
+        // the layout model records no text there, so the PDF's text shows the loss, which is reported, never silent.
+        await Test( "A footnote longer than a page is printed whole across pages wherever it can break, and at the foot of the page its loss is reported while the text around it stays complete",
+            async () =>
+            {
+                var lines = string.Join( "<br/>", Enumerable.Range( 1, 70 ).Select( number => "n" + number ) );
+                var longNote = await PrintMatterBook( PrintMatterMetadata, $"<h1>Glava</h1><p>Poziv<a href='#d' epub:type='noteref'>1</a> tekst.</p><aside id='d' epub:type='footnote'><p>{lines}</p></aside><p>Posle napomene.</p>",
+                    "<h1>Druga</h1><p>Kraj.</p>" );
+                string[] expected = [ .. Enumerable.Range( 1, 70 ).Select( number => "n" + number ) ];
+
+                foreach ( var placement in new[] { "at-source", "end-of-chapter", "end-of-book" } )
+                {
+                    var output = await Print( longNote, placement );
+                    var layout = output.Layout;
+                    Check( NoteLines( layout.Pages.SelectMany( page => page.TextRuns ).Select( run => run.Text ) ).SequenceEqual( expected ) && layout.PageCount >= 3,
+                        $"A long footnote placed {placement} was not printed whole across pages: {layout.PageCount} pages" );
+                    Check( NoteLines( PdfPageTexts( output ) ).SequenceEqual( expected ) && layout.Findings.All( finding => finding.Kind != PrintFindingKind.FootnoteNotPrinted ),
+                        $"The PDF text of a long footnote placed {placement} does not hold every line once, or a printed note was reported missing" );
+                }
+
+                var foot = await Print( longNote, "bottom-of-page" );
+                Check( PrintFlowText( foot.Layout ).Replace( " | ", " ", StringComparison.Ordinal ).Contains( "Poziv 1 tekst. Posle napomene.", StringComparison.Ordinal )
+                       && PrintFlowText( foot.Layout ).EndsWith( "Druga Kraj.", StringComparison.Ordinal ) && foot.Layout.PageCount >= 2,
+                    "A long footnote at the foot of the page broke the text of its chapter: " + PrintFlowText( foot.Layout ) );
+                Check( foot.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.FootnoteNotPrinted ).ToArray() is [ { DocumentPath: "OEBPS/prva.xhtml" } missing ]
+                       && missing.Message == ErrorText.Format( ErrorText.PrintFootnoteNotPrinted, string.Concat( expected )[ .. 60 ] + "…", "OEBPS/prva.xhtml" ),
+                    "The footnote the foot of the page cannot hold was not reported: " + string.Join( "; ", foot.Layout.Findings.Select( finding => finding.Message ) ) );
+                return;
+
+                static string[] NoteLines( IEnumerable<string> texts ) =>
+                [ .. texts
+                    .SelectMany( text => text.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) )
+                    .Where( text => text.Length > 1 && text[ 0 ] == 'n' && text[ 1 .. ].All( char.IsAsciiDigit ) ) ];
+            } );
+
+        // Issue #594 ("existing unstated bottom-of-page behavior"; Core tests that read the PDF) with #522 ("footnotes on
+        // the page of their call"): a footnote at the foot of the page stands in the PDF on the page its call lands on, also
+        // when that is a later page of its chapter or a page of a later chapter, and the engine's own number shows nowhere.
+        await Test( "A footnote at the foot of the page is printed on the page of its call, also on a later page and in a later chapter",
+            async () =>
+            {
+                var filler = string.Concat( Enumerable.Range( 1, 12 ).Select( number => $"<p>Pasus {number} sa dovoljno teksta da popuni stranu.</p>" ) );
+                var later = await PrintMatterBook( PrintMatterMetadata, $"<h1>Glava</h1>{filler}<p>Poziv<a href='#d' epub:type='noteref'>*</a> tekst.</p><aside id='d' epub:type='footnote'><p>Prva fusnota.</p></aside>",
+                    $"<h1>Druga</h1>{filler}<p>Kraj<a href='#x' epub:type='noteref'>†</a>.</p><aside id='x' epub:type='footnote'><p>Druga fusnota.</p></aside>{filler}" );
+                var output = await Print( later, null );
+                var pages = PdfPageTexts( output ).ToArray();
+                Check( NotePage( "Prva fusnota" ) is > 0 and var first && pages[ first ].Contains( "Poziv*", StringComparison.Ordinal )
+                       && NotePage( "Druga fusnota" ) is var second && second > first && pages[ second ].Contains( "Kraj†", StringComparison.Ordinal )
+                       && output.Layout.Findings.All( finding => finding.Kind != PrintFindingKind.FootnoteNotPrinted ),
+                    "A footnote is not on the page of its call: " + string.Join( " | ", pages ) );
+                return;
+
+                int NotePage( string text ) => Array.FindIndex( pages, page => page.Contains( text, StringComparison.Ordinal ) );
+            } );
+
+        await PrintCollectedNoteChecks();
+        return;
+
+        static Task<PrintOutput> Print( Book source, string? placement ) =>
+            PrintOnA6( source, placement is null ? PrintProfileStating() : PrintProfileStating( ( "footnotePlacement", placement ) ) );
+    }
+
+    /// <summary>The checks of the collected notes of #594: numbering per chapter, links and backlinks in the PDF, and warnings.</summary>
+    private async Task PrintCollectedNoteChecks()
+    {
+        // The book numbers its calls wrongly, and both chapters use the IDs n1 and r1, as books that number their notes per
+        // chapter do. The second chapter also calls a note that is not there, a note whose ID two notes carry, an endnote,
+        // and a note under a symbol.
+        string[] bodies =
+        [
+            "<h1>Prva glava</h1><p>Tekst<a id='r1' href='#n1' epub:type='noteref'>[2]</a> i<a id='r2' href='#n2' epub:type='noteref'>[7]</a>.</p>"
+            + "<aside id='n1' epub:type='footnote'><p>Prva napomena.</p></aside><aside id='n2' epub:type='footnote'><p><a href='#r2' role='doc-backlink'>7.</a> Druga napomena.</p></aside>",
+            "<h1>Druga glava</h1><p>Opet<a id='r1' href='#n1' epub:type='noteref'>[1]</a> i<a href='#n1' epub:type='noteref'>[1]</a> i<a href='#n9' epub:type='noteref'>[4]</a>"
+            + " i<a href='#d' epub:type='noteref'>*</a> i<a href='treca.xhtml#e1' epub:type='noteref'>[9]</a>.</p>"
+            + "<aside id='n1' epub:type='footnote'><p id='treca'>Treća napomena.</p></aside><aside id='d' epub:type='footnote'><p>Zvezdica.</p></aside><aside id='d' epub:type='footnote'><p>Dvojnik.</p></aside>",
+            "<h1>Napomene</h1><aside id='e1' epub:type='endnote'><p>Krajnja napomena.</p></aside>"
+        ];
+        var book = await PrintContentsBook( null, bodies );
+
+        // Issue #594 ("per-chapter numbering"; "backlinks"; "collected-note headings"; "preserve source IDs and anchors, no
+        // canonical mutations"; Core tests that read the PDF): numbered per chapter, the calls of each chapter count from
+        // one, a note called twice keeps one number, the author's backlink shows the same number and a symbol stays; the
+        // notes stand behind the book under the stated heading and the title of each chapter. In the PDF every call links to
+        // its own chapter's note although both chapters use one ID, every backlink returns to the page of its call, and the
+        // moved text keeps its source anchor. Numbered on through the book, the second chapter counts on.
+        await Test( "Notes collected behind the book are numbered per chapter under the title of each chapter, and in the PDF each call links to its note and each backlink to its call",
+            async () =>
+            {
+                var before = ResourceBytes( book );
+                var output = await Print( book, ( "footnotePlacement", "end-of-book" ), ( "footnoteNumbering", "per-chapter" ), ( "footnoteTitle", "Napomene uz tekst" ) );
+                var layout = output.Layout;
+                Check( PrintPageTexts( layout ) is [ "Prva glava Tekst [1] i [2] .", "Druga glava Opet [1] i [1] i [4] i * i [9] . Dvojnik.", "Napomene Krajnja napomena.",
+                        "Napomene uz tekst Prva glava 1 Prva napomena. 2. Druga napomena. Druga glava 1 Treća napomena. * Zvezdica." ],
+                    "The notes are not numbered per chapter behind the book: " + string.Join( " | ", PrintPageTexts( layout ) ) );
+                Check( layout.Pages[ 3 ].TextRuns.First( run => run.Text.Contains( "Treća", StringComparison.Ordinal ) ).Source is { Path: "OEBPS/druga.xhtml", ElementId: "treca" },
+                    "A collected note lost the source anchor of its text" );
+
+                var pdf = PdfPageSource.Open( [ .. output.Pdf ] );
+                Check( LinkedPages( pdf, 0 ) == "3 3" && LinkedPages( pdf, 1 ) == "3 3 3 2", "The calls do not link to their own notes: " + LinkedPages( pdf, 0 ) + " | " + LinkedPages( pdf, 1 ) );
+                Check( LinkedPages( pdf, 3 ) == "0 0 1 1", "The backlinks of the collected notes do not return to the pages of their calls: " + LinkedPages( pdf, 3 ) );
+                Check( pdf.GetText( 3 ).Text.Contains( "Druga glava", StringComparison.Ordinal ) && pdf.GetText( 1 ).Text.Contains( "Opet[1]", StringComparison.Ordinal ),
+                    "The PDF text does not hold the chapter title of the notes or the renumbered call: " + pdf.GetText( 3 ).Text + " | " + pdf.GetText( 1 ).Text );
+
+                var continuous = ( await Print( book, ( "footnotePlacement", "end-of-chapter" ), ( "footnoteNumbering", "continuous" ), ( "footnoteTitle", "" ) ) ).Layout;
+                Check( PrintPageTexts( continuous ) is [ "Prva glava Tekst [1] i [2] . 1 Prva napomena. 2. Druga napomena.", "Druga glava Opet [3] i [3] i [4] i * i [9] . Dvojnik. 3 Treća napomena. * Zvezdica.", .. ],
+                    "Numbered on through the book, the second chapter did not count on, or an empty heading was printed: " + string.Join( " | ", PrintPageTexts( continuous ) ) );
+                var source = ( await Print( book, ( "footnotePlacement", "end-of-chapter" ) ) ).Layout;
+                Check( PrintPageTexts( source )[ 0 ] == "Prva glava Tekst [2] i [7] . Notes 2 Prva napomena. 7. Druga napomena.", "The book's own labels did not stay: " + PrintPageTexts( source )[ 0 ] );
+                Check( PrintLeftBook( book, before ), "Numbering and collecting notes changed the book" );
+            } );
+
+        // Issue #594 ("unresolved/duplicate warnings"; "endnotes semantics"): a call of a note the print does not contain
+        // and a call of an ID two notes carry are findings that name the call and its document, wherever the notes are
+        // placed; an endnote in another document is no finding, stays where its author collected it and keeps its label.
+        await Test( "A note call that leads nowhere and one whose ID several notes carry are reported with their document, and an endnote stays where the book has it",
+            async () =>
+            {
+                foreach ( var placement in new[] { "at-source", "bottom-of-page", "end-of-chapter", "end-of-book" } )
+                {
+                    var layout = ( await Print( book, ( "footnotePlacement", placement ), ( "footnoteNumbering", "per-chapter" ) ) ).Layout;
+                    var notes = layout.Findings.Where( finding => finding.Kind is PrintFindingKind.NoteReferenceUnresolved or PrintFindingKind.NoteTargetDuplicated ).ToArray();
+                    Check( notes is [ { Kind: PrintFindingKind.NoteReferenceUnresolved, DocumentPath: "OEBPS/druga.xhtml" } unresolved, { Kind: PrintFindingKind.NoteTargetDuplicated } duplicated ]
+                           && unresolved.Message == ErrorText.Format( ErrorText.PrintNoteReferenceUnresolved, "[4]", "OEBPS/druga.xhtml" )
+                           && duplicated.Message == ErrorText.Format( ErrorText.PrintNoteTargetDuplicated, "*", "OEBPS/druga.xhtml", 2 ),
+                        $"Placed {placement}, the note problems were not reported once each: " + string.Join( "; ", notes.Select( finding => finding.Message ) ) );
+                    Check( PrintPageTexts( layout )[ 2 ] == "Napomene Krajnja napomena.", $"Placed {placement}, the endnote did not stay where the book has it" );
+                }
+            } );
+        return;
+
+        static string LinkedPages( PdfPageSource pdf, int pageIndex ) => string.Join( " ", pdf.GetLinks( pageIndex ).Select( link => link.Destination?.PageIndex ) );
+
+        static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintOnA6( source, PrintProfileStating( values ) );
+    }
+
+    /// <summary>The text layer of every page of a print's PDF, in page order.</summary>
+    private static IEnumerable<string> PdfPageTexts( PrintOutput output )
+    {
+        var pdf = PdfPageSource.Open( [ .. output.Pdf ] );
+        return Enumerable.Range( 0, pdf.PageCount ).Select( page => pdf.GetText( page ).Text );
+    }
+
+    private static string PrintFlowText( PrintLayout layout ) => string.Join( " | ", PrintPageTexts( layout ) );
+}

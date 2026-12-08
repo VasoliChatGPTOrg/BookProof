@@ -13,11 +13,7 @@ public static class SourceLinks
         var link = ContainingLink( elements, anchor, active );
         if ( link is not null )
             return new( true, link.Attribute( MarkupAttributes.Href, "" ) ?? "" );
-        if ( anchor == active )
-        {
-            throw new InvalidDataException( ErrorText.SelectLinkTextOrExistingAnchor );
-        }
-        return new( false, "" );
+        return anchor == active ? throw new InvalidDataException( ErrorText.SelectLinkTextOrExistingAnchor ) : new( false, "" );
     }
 
     public static SourceStructureResult Apply( string source, int anchor, int active, LinkEdit edit, ValidationProfile profile, LinkTargets targets, string path, CancellationToken ct = default )
@@ -52,8 +48,8 @@ public static class SourceLinks
         var end = Math.Max( anchor, active );
         var elements = SourceXml.Read( wrapped.Text, ct ).ToArray();
         var parent = elements.Single( element => element.Start == start && element.Local == HtmlTags.Span );
-        if ( elements.Any( element => element.Namespace == XmlNamespaces.Xhtml && element.Local == HtmlTags.Anchor &&
-            ( element.Start < parent.Start && element.End > parent.End || element.Start > parent.Start && element.End < parent.End ) ) )
+        if ( elements.Any( element => element is { Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Anchor } &&
+                                      ( element.Start < parent.Start && element.End > parent.End || element.Start > parent.Start && element.End < parent.End ) ) )
         {
             throw new InvalidDataException( ErrorText.LinkSelectionOverlapsAnchor );
         }
@@ -83,10 +79,7 @@ public static class SourceLinks
             {
                 changes.Add( Change( source, link.CloseStart + 2, link.Name.Length, name ) );
             }
-            foreach ( var attribute in link.Attributes.Except( retained ) )
-            {
-                changes.Add( Change( source, attribute.Start, attribute.End - attribute.Start, "" ) );
-            }
+            changes.AddRange( link.Attributes.Except( retained ).Select( attribute => Change( source, attribute.Start, attribute.End - attribute.Start, "" ) ) );
         }
         return ApplyChanges( source, anchor, active, changes, ct );
     }
@@ -100,7 +93,7 @@ public static class SourceLinks
     }
 
     private static SourceElement? ContainingLink( SourceElement[] elements, int anchor, int active ) => elements
-        .Where( element => element.InBody && element.Namespace == XmlNamespaces.Xhtml && element.Local == HtmlTags.Anchor &&
-            element.Start <= Math.Min( anchor, active ) && element.End >= Math.Max( anchor, active ) && ( anchor != active || active < element.End ) )
+        .Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Anchor } &&
+                           element.Start <= Math.Min( anchor, active ) && element.End >= Math.Max( anchor, active ) && ( anchor != active || active < element.End ) )
         .MinBy( element => element.End - element.Start );
 }

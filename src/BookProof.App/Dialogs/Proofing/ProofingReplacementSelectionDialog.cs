@@ -5,12 +5,11 @@ internal sealed class ProofingReplacementSelectionDialog : StudioDialog
     internal ProofingReplacementSelectionDialog( string scope, IReadOnlyList<ProofingDiagnostic> findings, string? title = null )
     {
         Title = title ?? UiText.RibbonReplaceAllMatchingFindings;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var choices = findings.Select( finding => new ViewChoice<ProofingDiagnostic>( finding,
             UiText.Format( UiText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, finding.Suggestion!.Before, finding.Suggestion.After ) ) ).ToArray();
         var list = Register( "ProofingReplacementChoices", new ListBox
         {
-            Classes = { "studio-style-usage-uses" },
             ItemsSource = choices,
             SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle
         }, UiText.ChooseTextOccurrences );
@@ -18,7 +17,7 @@ internal sealed class ProofingReplacementSelectionDialog : StudioDialog
         list.SelectionChanged += ( _, _ ) => apply.IsEnabled = list.SelectedItems?.Count > 0;
         list.SelectAll();
         apply.IsEnabled = choices.Length > 0;
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( scope ),
-            StudioControls.Text( UiText.Format( UiText.TypographyProposedCount, choices.Length ) ) ], apply, list );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( scope ),
+            Text( UiText.Format( UiText.TypographyProposedCount, choices.Length ) ) ], apply, list );
     }
 }

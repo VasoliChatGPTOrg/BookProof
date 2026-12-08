@@ -30,12 +30,6 @@ public sealed record SourceFileTransformation( string Path, string Before, strin
         Location = Location( reading.Location )!
     };
 
-    public int MapOffset( int offset )
-    {
-        foreach ( var stage in Stages )
-        {
-            offset = stage.MapOffset( offset );
-        }
-        return Math.Clamp( offset, 0, After.Length );
-    }
+    public int MapOffset( int offset ) =>
+        Math.Clamp( Stages.Aggregate( offset, ( mapped, stage ) => stage.MapOffset( mapped ) ), 0, After.Length );
 }

@@ -9,7 +9,7 @@ public sealed record FootnoteEdit( string Label, string Text, string Backlink = 
 public sealed record SourceFootnoteTarget( bool Existing, string ReferencePath, string NotePath, string Label, string Text, string Backlink, int References );
 
 /// <summary>What removing one note reference does: the note body goes only when no other reference still needs it.</summary>
-public sealed record SourceFootnoteRemoval( string ReferencePath, string NotePath, string Label, string Text, int RemainingReferences )
+public sealed record SourceFootnoteRemoval( string NotePath, string Label, string Text, int RemainingReferences )
 {
     public bool RemovesBody => RemainingReferences == 0;
 }
@@ -52,7 +52,7 @@ public static class SourceFootnotes
     {
         var context = Required( found );
         var ( reference, body, backlinks ) = Contents( sources, context );
-        return new SourceFootnoteRemoval( context.Reference.Path, context.Body.Path, reference.Value, BodyText( body, backlinks ), context.Incoming.Length - 1 );
+        return new SourceFootnoteRemoval( context.Body.Path, reference.Value, BodyText( body, backlinks ), context.Incoming.Length - 1 );
     },
             ct );
 
@@ -145,12 +145,9 @@ public static class SourceFootnotes
     /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/>, possibly another spine document.</summary>
     internal static FootnoteChanges CreateEndnote( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, string notesPath, ValidationProfile profile, CancellationToken ct )
     {
-        if ( !catalog.Spine.Contains( notesPath ) )
-        {
-            throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
-        }
-
-        return Write( catalog, path, anchor, active, edit, profile, notesPath, ct );
+        return !catalog.Spine.Contains( notesPath )
+            ? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid )
+            : Write( catalog, path, anchor, active, edit, profile, notesPath, ct );
     }
 
     /// <summary>
@@ -207,7 +204,7 @@ public static class SourceFootnotes
         note.Add( new XElement( note.Name.Namespace + HtmlTags.Paragraph, edit.Text ) );
         note.Add( Backlink( ( notesPath == path ? "" : SourceNavigation.Relative( notesPath, path ) ) + "#" + referenceId, edit.Backlink ) );
         var referenceEdit = ( anchor, 0, reference.ToString( SaveOptions.DisableFormatting ) );
-        var noteEdit = ( NoteInsertion( notesPath == path ? elements : SourceXml.Read( sources.Source( notesPath ), ct ).ToArray(), endnotes is not null ), 0,
+        var noteEdit = ( NoteInsertion( notesPath == path ? elements : [ .. SourceXml.Read( sources.Source( notesPath ), ct ) ], endnotes is not null ), 0,
             note.ToString( SaveOptions.DisableFormatting ) );
         List<TextResourceEdit> documents = [];
         string updated;
@@ -230,7 +227,7 @@ public static class SourceFootnotes
     private static int NoteInsertion( IReadOnlyList<SourceElement> elements, bool endnote )
     {
         var section = endnote ? elements.Where( element => element.InBody && IsEndnotesSection( element ) && !element.Empty ).MinBy( element => element.Start ) : null;
-        return section?.CloseStart ?? elements.Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ).CloseStart;
+        return section?.CloseStart ?? elements.Single( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ).CloseStart;
     }
 
     private static FootnoteChanges Update( FootnoteSources sources, NoteContext context, string path, int anchor, int active, FootnoteEdit edit, ValidationProfile profile, CancellationToken ct )
@@ -269,7 +266,7 @@ public static class SourceFootnotes
     private static ( XElement Reference, XElement Body, XElement[] Backlinks ) Contents( FootnoteSources sources, NoteContext context )
     {
         var body = sources.Element( context.Body );
-        return ( sources.Element( context.Reference ), body, Backlinks( sources, context, body ).ToArray() );
+        return ( sources.Element( context.Reference ), body, [ .. Backlinks( sources, context, body ) ] );
     }
 
     private static string BodyText( XElement body, XElement[] backlinks ) => string.Concat( body.DescendantNodes().OfType<XText>()

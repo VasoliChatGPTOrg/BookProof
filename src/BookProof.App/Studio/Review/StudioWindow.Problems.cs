@@ -12,6 +12,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( "problem-previous", () => StepProblemAsync( - 1 ), ProblemNavigationUnavailable );
         _commandRouter.Register( "problem-next", () => StepProblemAsync( 1 ), ProblemNavigationUnavailable );
+        RegisterValidationRibbonCommands();
     }
 
     private string? ProblemNavigationUnavailable() => _problems.HasListedProblems ? null : UiText.NoValidationProblemsListed;
@@ -27,13 +28,17 @@ public sealed partial class StudioWindow
         return ProblemNavigationTask = NavigateProblemAsync( row );
     }
 
+    /// <summary>Whether the problem belongs to the registry's validation result and that result checks the current revision and profile.</summary>
+    private bool IsProblemCurrent( InspectionRow row ) =>
+        _analysis.IsFindingCurrent( Session.Project, row ) && CurrentValidationFindings().Any( finding => ReferenceEquals( finding.Row, row ) );
+
     internal async Task NavigateProblemAsync( InspectionRow row )
     {
         if ( FileWriteInProgress || _closed )
             return;
         try
         {
-            if ( !_analysis.IsFindingCurrent( Session.Project, row ) )
+            if ( !IsProblemCurrent( row ) )
             {
                 GlobalStatus.Text = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
                 return;
@@ -43,7 +48,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.ThisIsABookWideFindingWithoutOneSource;
                 return;
             }
-            await OpenAnalyzedSourceAsync( source, () => _analysis.IsFindingCurrent( Session.Project, row ),
+            await OpenAnalyzedSourceAsync( source, () => IsProblemCurrent( row ),
                 UiText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding );
         }
         catch ( Exception ex )

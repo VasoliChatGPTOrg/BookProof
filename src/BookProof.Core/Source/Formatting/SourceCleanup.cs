@@ -4,10 +4,20 @@ namespace Vipl.BookProof.Core;
 
 public sealed record SourceCleanupOptions( bool RemoveEmptyClasses = true, bool DeduplicateClasses = false, bool SemanticEmphasis = false );
 
-public sealed record SourceCleanupChange( int Start, int Length, string Before, string After, string Description );
+public sealed record SourceCleanupChange( int Start, int Length, string Before, string After, string Description )
+{
+    /// <summary>Why the author should review this change, or this place left unchanged, before relying on it; null when it is certain.</summary>
+    public string? Warning { get; init; }
+}
 
 public sealed record SourceCleanupPreview( string Before, string After, IReadOnlyList<SourceCleanupChange> Changes )
 {
+    /// <summary>
+    /// Places the preview leaves as written because any change there would be a guess, such as an unpaired quotation mark or a foreign
+    /// word, in source order; each keeps its source text as both Before and After and gives the reason in its warning.
+    /// </summary>
+    public ImmutableArray<SourceCleanupChange> Unchanged { get; init; } = [];
+
     /// <summary>Applies edits to an XHTML source and refuses a result that is not well-formed XHTML.</summary>
     internal static SourceCleanupPreview Apply( string source, IEnumerable<SourceCleanupChange> edits, CancellationToken cancellationToken = default )
     {
@@ -25,7 +35,10 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
     }
 
     public SourceCleanupPreview SelectChanges( IReadOnlySet<int> selectedStarts ) =>
-        Apply( Before, Changes.Where( change => selectedStarts.Contains( change.Start ) ) );
+        Apply( Before, Changes.Where( change => selectedStarts.Contains( change.Start ) ) ) with
+        {
+            Unchanged = Unchanged
+        };
 
     public int MapOffset( int offset )
     {
@@ -52,12 +65,9 @@ public static class SourceCleanup
     {
         SourceStructure.CheckRange( source, start, end, cancellationToken );
         var result = SourceCleanupPreview.Apply( source, Changes( source, options, start, end, cancellationToken ), cancellationToken );
-        if ( !TextEvents( source ).SequenceEqual( TextEvents( result.After ) ) )
-        {
-            throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained );
-        }
-
-        return result;
+        return !TextEvents( source ).SequenceEqual( TextEvents( result.After ) )
+            ? throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained )
+            : result;
     }
 
     private static IEnumerable<SourceCleanupChange> Changes( string source, SourceCleanupOptions options, int start, int end, CancellationToken cancellationToken )
@@ -80,15 +90,13 @@ public static class SourceCleanup
 
                 SourceCleanupChange RenameAt( int offset )
                 {
-                    if ( !source.AsSpan( offset ).StartsWith( element.Name, StringComparison.Ordinal ) )
-                    {
-                        throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled );
-                    }
-                    return new( offset, element.Name.Length, element.Name, renamed, reason );
+                    return !source.AsSpan( offset ).StartsWith( element.Name, StringComparison.Ordinal )
+                        ? throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled )
+                        : new( offset, element.Name.Length, element.Name, renamed, reason );
                 }
             }
 
-            var attribute = element.Attributes.FirstOrDefault( item => item.Name == MarkupAttributes.Class && item.Namespace.Length == 0 );
+            var attribute = element.Attributes.FirstOrDefault( item => item is { Name: MarkupAttributes.Class, Namespace.Length: 0 } );
             if ( attribute is null || attribute.Start < start || attribute.End > end )
                 continue;
             var parts = attribute.Value.Split( [ ' ', '\t', '\r', '\n' ], StringSplitOptions.RemoveEmptyEntries );

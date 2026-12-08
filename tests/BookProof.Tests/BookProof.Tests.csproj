@@ -1,8 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BookProof.Core/BookProof.Core.csproj" />
-    <ProjectReference Include="../../src/BookProof.Generators/BookProof.Generators.csproj" />
+    <ProjectReference Include="../../src/BookProof.Print/BookProof.Print.csproj" />
+    <ProjectReference Include="../../src/BookProof.Generators/BookProof.Generators.csproj" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" />
+    <!-- CSL test styles: ieee.csl is the unmodified CSL repository style (CC BY-SA 3.0); see THIRD-PARTY-NOTICES.md. -->
+    <EmbeddedResource Include="Fixtures/Csl/*.csl" LogicalName="BookProof.Tests.Csl.%(Filename)%(Extension)" />
+    <!-- Portable test fonts for #592 (embedding rights, generic remapping), SIL Open Font License fonts from the PeachPDF submodule's test assets. -->
+    <EmbeddedResource Include="../../external/PeachPDF/assets/fonts/SourceSans3-Regular.ttf;../../external/PeachPDF/assets/fonts/LiberationMono-Regular.woff;../../external/PeachPDF/assets/fonts/Inter-Medium.woff2"
+                      LogicalName="BookProof.Tests.Fonts.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

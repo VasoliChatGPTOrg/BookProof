@@ -6,7 +6,6 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- net11.0 serves the mobile heads and the headless checks; the browser build compiles against the browser assets of
          the PDF renderer, whose platform annotations differ. -->
-    <TargetFramework />
     <TargetFrameworks>net11.0;net11.0-browser</TargetFrameworks>
     <AssemblyName>BookProof</AssemblyName>
     <RootNamespace>Vipl.BookProof.App</RootNamespace>
@@ -21,6 +20,10 @@
     <Compile Include="$(AppSources)**/*.cs" Exclude="$(AppSources)bin/**;$(AppSources)obj/**;$(AppSources)Program.cs;$(AppSources)App.Desktop.cs;$(AppSources)Startup/DistributionVerification.cs" Link="App/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Remove="$(AppSources)Pdf/PdfRasterizer.cs" Condition="'$(TargetFramework)' == 'net11.0-browser'" />
     <Compile Remove="Pdf/PdfRasterizer.Browser.cs" Condition="'$(TargetFramework)' != 'net11.0-browser'" />
+    <!-- No single-view head keeps secrets across sessions; Startup/PlatformCredentialStores.SingleView.cs says so. -->
+    <Compile Remove="$(AppSources)Startup/Credentials/**" />
+    <!-- No single-view head carries the print engine; Print/PrintEngine.SingleView.cs says so. -->
+    <Compile Remove="$(AppSources)Print/PrintEngine.cs" />
     <AvaloniaXaml Include="$(AppSources)**/*.axaml" Exclude="$(AppSources)bin/**;$(AppSources)obj/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <AvaloniaResource Include="$(AppSources)Assets/**" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(AppSources)Localization/*.resx" Link="Localization/%(Filename)%(Extension)" />
@@ -33,7 +36,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
-    <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="$(AppSources)Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
@@ -67,4 +70,5 @@
     <PackageReference Include="bblanchon.PDFium.Win32" Version="$(PdfiumVersion)" />
     <PackageReference Include="bblanchon.PDFium.macOS" Version="$(PdfiumVersion)" />
   </ItemGroup>
+  <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

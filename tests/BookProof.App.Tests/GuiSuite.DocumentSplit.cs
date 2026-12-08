@@ -1,0 +1,148 @@
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    // Issues #578 (split a document right or down: both orientations, closing either view, a draft edited in one view appearing in
+    // the other, saved with the workspace and restored on reopen, an invalid draft intact in both views) and #583 (more than one
+    // view per document: one canonical draft and history, independent carets, safe disposal, compare and read-only boundaries).
+    private void DocumentSplitViews() => Test( "A document splits right or down into two views of one draft and history with their own carets, closes either view, survives reopening and keeps an invalid draft in both",
+        () =>
+    {
+        var studio = OpenRevisionSource( AnnotatedSource );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "view-code", "split-document-right" );
+        var first = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        Check( studio.SecondDocumentView is not null, "Split right did not open a second view" );
+        var second = studio.SecondDocumentView!;
+        Check( !ReferenceEquals( first, second ) && Split() is { ColumnDefinitions.Count: 3 } && first.Text == buffer.Draft && second.Text == buffer.Draft,
+            "Split right did not show a second view of the draft beside the first" );
+
+        // An edit in either view is the one draft and one history step; each view keeps its own caret.
+        first.CaretOffset = 3;
+        var at = second.Text.IndexOf( "beautiful", StringComparison.Ordinal );
+        second.Document.Insert( at, "very " );
+        Dispatcher.UIThread.RunJobs();
+        Check( buffer.Draft == second.Text && first.Text == second.Text && first.Text.Contains( "very beautiful", StringComparison.Ordinal ) && first.CaretOffset == 3,
+            "An edit in the second view did not reach the draft and the first view, or moved the first caret" );
+        second.CaretOffset = 10;
+        first.Document.Insert( first.Text.IndexOf( "sublime", StringComparison.Ordinal ), "true " );
+        Dispatcher.UIThread.RunJobs();
+        Check( second.Text == buffer.Draft && second.Text.Contains( "true sublime", StringComparison.Ordinal ) && second.CaretOffset == 10,
+            "An edit in the first view did not reach the second, or moved its caret" );
+        Execute( studio, "undo", "undo" );
+        Check( first.Text == buffer.Draft && second.Text == buffer.Draft && !buffer.Draft.Contains( "very ", StringComparison.Ordinal ), "Undo did not restore both views" );
+
+        // An invalid draft stays in both views exactly as typed.
+        second.Document.Insert( second.Text.IndexOf( "<p>", StringComparison.Ordinal ), "<broken" );
+        Dispatcher.UIThread.RunJobs();
+        Check( buffer.Draft.Contains( "<broken<p>", StringComparison.Ordinal ) && first.Text == buffer.Draft && second.Text == buffer.Draft, "The invalid draft did not stay in both views" );
+        Execute( studio, "undo" );
+
+        // Down stacks the views; the split is saved with the workspace and restored with the project.
+        Execute( studio, "split-document-down" );
+        Check( Split() is { RowDefinitions.Count: 3 } && studio.State.DocumentSplits is [ { Orientation: DocumentSplitOrientation.Down } ], "Split down did not stack the views" );
+        ReopenProject( studio, "split-document.bookproof" );
+        Check( studio.State.DocumentSplits is [ { Path: "book.xhtml", Orientation: DocumentSplitOrientation.Down } ] && studio.SecondDocumentView is not null,
+            "The split did not survive reopening the project" );
+
+        // The second view closes by its command; comparison shows the books, not the split; closing the document ends the split.
+        Execute( studio, "close-document-split" );
+        Check( studio.State.DocumentSplits.Count == 0 && studio.SecondDocumentView is null && Split() is null, "Closing the second view left it" );
+        Execute( studio, "split-document-right" );
+        studio.Answers.CloseDocument = _ => Task.FromResult( ConfirmationChoice.Discard );
+        Execute( studio, "close-document" );
+        Check( studio.State.DocumentSplits.Count == 0 && studio.SecondDocumentView is null, "Closing the document kept its split" );
+        Check( Preserved( studio.Session.Project.After!, revision ), "A view change altered the book" );
+        studio.CloseTestSession();
+        return;
+
+        Grid? Split() => studio.EditorHost.GetVisualDescendants().OfType<Grid>().FirstOrDefault( grid => grid.Classes.Contains( "studio-document-split" ) );
+    } );
+
+    // Issue #623 (more than one document can be split at once; preserve split persistence and close behaviour of #578): two
+    // open documents keep their own splits, the pane shows the second view of whichever is shown, Close second view ends only
+    // the shown document's split, and both splits come back with the project.
+    private void SeveralDocumentSplits() => Test( "Two open documents keep their own splits, the pane shows the shown document's split, close ends only its split and both survive reopening",
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "current-html", "view-code" );
+        Show( "book.xhtml" );
+        Execute( studio, "split-document-right" );
+        Show( "second.xhtml" );
+        Execute( studio, "split-document-down" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.Orientation == DocumentSplitOrientation.Right
+               && studio.State.SplitOf( BookSide.Revision, "second.xhtml" )?.Orientation == DocumentSplitOrientation.Down
+               && studio.SecondDocumentView?.Text == studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft,
+            "Splitting a second document ended the first document's split or did not show its own: "
+            + string.Join( ", ", studio.State.DocumentSplits.Select( split => split.Path + " " + split.Orientation ) ) + "; active " + studio.State.ActivePath );
+
+        Show( "book.xhtml" );
+        Check( studio.SecondDocumentView?.Text == studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft, "The pane did not show the shown document's split" );
+        ReopenProject( studio, "several-splits.bookproof" );
+        Check( studio.State.DocumentSplits.Count == 2, "The splits did not survive reopening the project" );
+        Show( "book.xhtml" );
+        Execute( studio, "close-document-split" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" ) is null && studio.State.SplitOf( BookSide.Revision, "second.xhtml" ) is not null
+               && studio.SecondDocumentView is null,
+            "Closing the second view did not end only the shown document's split" );
+        studio.CloseTestSession();
+        return;
+
+        // Shows a document in the pane as the tab strip does: the active source changes and the pane is built again.
+        void Show( string path )
+        {
+            studio.ActivateBookSource( BookSide.Revision, path );
+            Pump( studio.RefreshLiveAsync() );
+            Settle( studio );
+        }
+    } );
+
+    // Issue #579 (float a document in its own window: float and redock, closing the window redocks instead of closing the
+    // document, position and size saved and restored within the monitors' work areas) on the view ownership of #583: the window
+    // edits the document's one draft, the pane says where the document is, and the book never changes.
+    private void FloatingDocumentWindow() => Test( "A document floats into its own window that edits the same draft, keeps its bounds across reopening and redocks when the window closes",
+        () =>
+    {
+        var studio = OpenRevisionSource( AnnotatedSource );
+        var revision = Snapshot( studio.Session.Project.After! );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "view-code", "float-document" );
+        Check( studio.FloatingDocumentWindow is { IsVisible: true } && studio.FloatingDocumentView is not null && studio.State.FloatingDocument is { Path: "book.xhtml" }
+            && !studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
+            "Float did not move the document into its own window" );
+
+        // The window's view is the document's draft.
+        var view = studio.FloatingDocumentView!;
+        view.Document.Insert( view.Text.IndexOf( "sublime", StringComparison.Ordinal ), "true " );
+        Dispatcher.UIThread.RunJobs();
+        Check( buffer.Draft == view.Text && buffer.Draft.Contains( "true sublime", StringComparison.Ordinal ), "An edit in the floating window did not reach the draft" );
+        Execute( studio, "undo" );
+        Check( view.Text == buffer.Draft && !buffer.Draft.Contains( "true ", StringComparison.Ordinal ), "Undo did not restore the floating view" );
+
+        // The window's bounds are saved with the workspace and the window opens there again.
+        var window = studio.FloatingDocumentWindow!;
+        window.Width = 520;
+        window.Height = 360;
+        window.Position = new( 40, 60 );
+        Dispatcher.UIThread.RunJobs();
+        ReopenProject( studio, "floating-document.bookproof" );
+        Check( studio.FloatingDocumentWindow is { IsVisible: true } floating && studio.State.FloatingDocument is { Path: "book.xhtml", Bounds.HasPosition: true }
+            && Math.Abs( floating.Width - studio.State.FloatingDocument.Bounds.Width ) < 1,
+            "The floating document did not reopen in its window with its bounds" );
+
+        // Closing the window redocks the document instead of closing it.
+        studio.FloatingDocumentWindow!.Close();
+        Settle( studio );
+        Check( studio.FloatingDocumentWindow is null && studio.State.FloatingDocument is null && studio.State.ActivePath == "book.xhtml"
+            && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
+            "Closing the floating window did not redock the document" );
+
+        // Float and Redock by command; the book bytes stay unchanged.
+        Execute( studio, "float-document", "redock-document" );
+        Check( studio.FloatingDocumentWindow is null && studio.State.FloatingDocument is null && Preserved( studio.Session.Project.After!, revision ),
+            "Redock did not return the document, or the book changed" );
+        studio.CloseTestSession();
+    } );
+}

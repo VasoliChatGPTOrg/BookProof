@@ -53,16 +53,6 @@ internal sealed partial class GuiSuite
         Pump( currentTask );
     }
 
-    /// <summary>Saves the rendered workspace for a visual check when a capture folder is named.</summary>
-    private static void SaveCapture( StudioWindow studio, string name )
-    {
-        var folder = Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" );
-        if ( string.IsNullOrEmpty( folder ) )
-            return;
-        Directory.CreateDirectory( folder );
-        studio.CaptureRenderedFrame()?.Save( Path.Combine( folder, name ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-    }
-
     private static ScrollViewer DesignScrollOf( StudioWindow studio, BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>()
         .Single( flow => flow.GetVisualDescendants().OfType<Control>().Any( control => control.Tag is DocumentLocation location && location.Side == side ) )
         .GetVisualAncestors()
@@ -113,7 +103,7 @@ internal sealed partial class GuiSuite
         var load = studio.LoadLivePdfAsync( pdf, KantCorpus[ 2 ].Name );
         PumpCorpus( () => load );
         PumpCorpus( () => studio.PdfTextTask );
-        return ( studio, original, revision, PdfTextReader.Read( [ .. pdf ], default ) );
+        return ( studio, original, revision, PdfTextReader.Read( [ .. pdf ], CancellationToken.None ) );
     }
 
     /// <summary>The share of a passage's longer words that occur on a scan page or the pages beside it.</summary>
@@ -249,16 +239,14 @@ internal sealed partial class GuiSuite
             var outOfText = footnotes.Count( pair => pair.Changes.HasFlag( FootnoteChange.OutOfText ) );
             var noteChanges = comparison.Changes.Count( change => comparison.AssessmentOf( change ).Aspect == ChangeAspect.Footnote );
             Console.WriteLine( $"  Kant corpus: {footnotes.Count} EPUB footnotes, {outOfText} found in the HTML running text, {noteChanges} running-text changes are moved footnotes" );
-            Check( footnotes.Count == 80 && outOfText >= KantCorpusNotesInHtml && outOfText <= KantCorpusNotesPartlyInHtml && noteChanges > 0,
+            Check( footnotes.Count == 80 && outOfText is >= KantCorpusNotesInHtml and <= KantCorpusNotesPartlyInHtml && noteChanges > 0,
                 $"The corpus notes kept in the HTML running text were not paired: {outOfText} of {footnotes.Count}" );
             studio.CloseTestSession();
         } );
 
         // The partially corrected HTML is broken from about its middle, so its scan alignment is checked before it.
-        foreach ( var ( name, shares ) in new[]
-        {
-            ( KantCorpus[ 0 ].Name, new[] { .3 } ), ( KantCorpus[ 1 ].Name, new[] { .3, .7 } )
-        } )
+        ( string Name, double[] Shares )[] aligned = [ ( KantCorpus[ 0 ].Name, [ .3 ] ), ( KantCorpus[ 1 ].Name, [ .3, .7 ] ) ];
+        foreach ( var ( name, shares ) in aligned )
         {
             Test( $"Kant corpus: the scan and {name} follow each other by the scan's text layer",
                 () =>
@@ -290,13 +278,13 @@ internal sealed partial class GuiSuite
                 var reached = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Reading!.Location;
                 var continuousPage = studio.Session.Project.PdfPage;
                 var shownShare = ScanPageShare( scan, continuousPage, BlockText( original, reached ) );
-                var pageTop = ( ( Control ) column.Children[ continuousPage - 1 ] ).Bounds.Y;
+                var pageTop = column.Children[ continuousPage - 1 ].Bounds.Y;
                 var viewport = column.GetVisualAncestors().OfType<ScrollViewer>().First();
                 Console.WriteLine( $"  Kant corpus: continuous scan shows page {continuousPage} for {name}, {shownShare:P0}" );
                 Check( shownShare >= KantCorpusPageShare && Math.Abs( viewport.Offset.Y - pageTop ) < viewport.Viewport.Height,
                     $"The continuous scan did not show page {continuousPage} for the passage: {shownShare:P0}, offset {viewport.Offset.Y} vs {pageTop}" );
                 WheelOver( studio, viewport );
-                viewport.Offset = new( 0, ( ( Control ) column.Children[ continuousPage + 4 ] ).Bounds.Y );
+                viewport.Offset = new( 0, column.Children[ continuousPage + 4 ].Bounds.Y );
                 Dispatcher.UIThread.RunJobs();
                 PumpCorpus( () => studio.SynchronizationTask );
                 var led = studio.State.ViewFor( BookSide.Original, original.Documents[ 0 ].Path ).Position!;

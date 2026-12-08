@@ -9,21 +9,22 @@ internal sealed record UnusedStyleRemoval( ImmutableArray<string> Ids, bool Acce
 /// </summary>
 internal sealed class UnusedStylesDialog : StyleCatalogDialog
 {
-    private CheckBox[] _choices = [];
+    /// <summary>The check boxes, once built; the primary button they enable is made first and reads them when pressed.</summary>
+    private readonly CheckBox[]? _choices;
 
     internal UnusedStylesDialog( UnusedStyles unused )
     {
         Title = UiText.RibbonRemoveUnusedStyles;
-        Classes.Add( "studio-unused-styles-dialog" );
+        Classes.Add( StudioClasses.UnusedStylesDialog );
         var uncertain = !unused.UncertainResources.IsEmpty;
-        var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ), uncertain ) );
+        var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ?? [] ), uncertain ) );
         Register( "UnusedStylesRemove", remove );
         _choices = StyleCheckList( unused.Styles, _ => !uncertain, "UnusedStyle-", remove );
-        List<Control> heading = [ DialogTitle( Title ), StudioControls.WrappedText( UiText.UnusedStylesHelp ) ];
+        List<Control> heading = [ DialogTitle( Title ), WrappedText( UiText.UnusedStylesHelp ) ];
         if ( uncertain )
         {
             heading.Add( Register( "UnusedStylesUncertain",
-                StudioControls.WrappedText( UiText.Format( UiText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
+                WrappedText( UiText.Format( UiText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
         }
 
         Content = ScrollingForm( heading, remove, StyleCheckFields( _choices ) );

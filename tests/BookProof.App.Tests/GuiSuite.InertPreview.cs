@@ -6,13 +6,16 @@ internal sealed partial class GuiSuite
 
     private void InertPreviewChecks()
     {
+        // Issue #49 (VALID-05): a preview never executes scripts, handlers or executable URLs or loads external
+        // resources; this covers the vectors that remained after the earlier checks, in every preview and in
+        // validation.
         Test( "Design, Split and Entire EPUB previews keep frames, media, srcset, SVG, refresh, base, handler and executable-URL content inert and local, and validation reports it",
             () =>
         {
             using var probe = new LocalResourceProbe();
             var address = probe.Address;
             var revision = NavigationBook();
-            var mark = $"document.body.setAttribute('{ExecutedMarker}','yes')";
+            const string mark = $"document.body.setAttribute('{ExecutedMarker}','yes')";
             var source = revision.GetDocumentSource( "second.xhtml" )
                 .Replace( "</head>", $"<meta http-equiv='refresh' content='0;url={address}refresh.html'/><base href='{address}base/'/></head>", StringComparison.Ordinal )
                 .Replace( "</body>",
@@ -53,7 +56,7 @@ internal sealed partial class GuiSuite
                 editor.CaretOffset = editor.Text.IndexOf( link, StringComparison.Ordinal ) + 1;
                 Execute( studio, "source-open-reference" );
                 Pump( studio.SourceNavigationTask );
-                Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( Vipl.BookProof.Core.Localization.ErrorText.ThisSourceDeclaresABaseURIUseBookTo, StringComparison.Ordinal ) == true,
+                Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( Core.Localization.ErrorText.ThisSourceDeclaresABaseURIUseBookTo, StringComparison.Ordinal ) == true,
                     $"Opening {link} under a base URI was not refused: {studio.GlobalStatus.Text}" );
                 var refusal = "";
                 try
@@ -65,7 +68,7 @@ internal sealed partial class GuiSuite
                     refusal = error.Message;
                 }
 
-                Check( refusal == Vipl.BookProof.Core.Localization.ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan, $"{link} was not refused as a non-local reference: {refusal}" );
+                Check( refusal == Core.Localization.ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan, $"{link} was not refused as a non-local reference: {refusal}" );
             }
 
             ChangeProfile( studio, profile => profile with
@@ -80,7 +83,6 @@ internal sealed partial class GuiSuite
             Check( probe.Connections == 0, "The preview or validation attempted resource connections: " + probe.Connections );
             Check( Preserved( revision, baseline ) && studio.Session.Project.After!.Documents.All( document => document.Dom.Body?.GetAttribute( ExecutedMarker ) is null ),
                 "Preview executed book script or changed the book" );
-            studio.CloseTestSession();
         } );
     }
 }

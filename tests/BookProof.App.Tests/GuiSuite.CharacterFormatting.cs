@@ -33,7 +33,6 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             Check( InlineWordHasFormat( buffer.Draft, "Target", InlineFormat.Bold ) && InlineWordHasFormat( buffer.Draft, "Target", InlineFormat.Italic ) );
             Check( !InlineWordHasFormat( buffer.Draft, "Target", InlineFormat.Underline ) && Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
         Test( "Clearing plain text adds no Undo entry and copying plain formatting remains an applicable painter value",
             () =>
@@ -45,12 +44,11 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             Check( studio.SearchCommandsFor( "formatting" ).Single( command => command.Id == "apply-formatting" ).DisabledReason is not null );
             Execute( studio, "clear-formatting" );
-            Check( buffer.Draft == source && !buffer.Modified && !buffer.CanUndo && studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged );
+            Check( buffer.Draft == source && buffer is { Modified: false, CanUndo: false } && studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged );
             Execute( studio, "copy-formatting" );
             SelectCharacterText( studio, "view-code", "to", "Target", 0, 6 );
             Execute( studio, "apply-formatting" );
             Check( buffer.Modified && !InlineWordHasFormat( buffer.Draft, "Target", InlineFormat.Underline ) );
-            studio.CloseTestSession();
         } );
     }
 
@@ -92,7 +90,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private void SelectCharacterText( StudioWindow studio, string view, string id, string word, int anchor, int active )
+    private static void SelectCharacterText( StudioWindow studio, string view, string id, string word, int anchor, int active )
     {
         if ( view == "view-code" )
         {

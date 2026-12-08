@@ -22,6 +22,19 @@ internal static class StudioControls
         return control;
     }
 
+    /// <summary>
+    /// Runs <paramref name="changed"/> as soon as the field's text changes, also when code sets it. The field's own
+    /// text-changed event is raised later, after the caller has gone on, so a dialog that must be consistent at once
+    /// follows the text property through this one owner.
+    /// </summary>
+    internal static void WhenTextChanges( this TextBox field, Action changed ) => field.PropertyChanged += ( _, change ) =>
+    {
+        if ( change.Property == TextBox.TextProperty )
+        {
+            changed();
+        }
+    };
+
     /// <summary>Pointer travel, in device-independent pixels, before a press becomes a drag.</summary>
     private const double DragThreshold = 8;
 
@@ -69,24 +82,24 @@ internal static class StudioControls
 
     internal static FontFamily Mono => new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );
 
-    internal static TextBlock Text( string text, string? kind = null )
+    internal static TextBlock Text( string text, string? styleClass = null )
     {
         var c = new TextBlock
         {
             Text = text,
             VerticalAlignment = VerticalAlignment.Center
         };
-        if ( kind is not null )
+        if ( styleClass is not null )
         {
-            c.Classes.Add( "studio-" + kind );
+            c.Classes.Add( styleClass );
         }
 
         return c;
     }
 
-    internal static TextBlock ChromeText( string value, string? kind = null )
+    internal static TextBlock ChromeText( string value, string? styleClass = null )
     {
-        var text = Text( value, kind );
+        var text = Text( value, styleClass );
         text.TextTrimming = TextTrimming.CharacterEllipsis;
         text.TextWrapping = TextWrapping.NoWrap;
         text.MaxLines = 1;
@@ -114,7 +127,7 @@ internal static class StudioControls
     {
         Text = text,
         FontWeight = FontWeight.SemiBold,
-        Classes = { "studio-panel-heading" }
+        Classes = { StudioClasses.PanelHeading }
     };
 
     internal static TextBox Field( string placeholder )
@@ -122,7 +135,7 @@ internal static class StudioControls
         var t = new TextBox
         {
             PlaceholderText = placeholder,
-            Classes = { "studio-field" }
+            Classes = { StudioClasses.Field }
         };
         AutomationProperties.SetName( t, placeholder );
         return t;
@@ -153,7 +166,7 @@ internal static class StudioControls
         {
             ItemsSource = values,
             SelectedIndex = 0,
-            Classes = { "studio-choice" }
+            Classes = { StudioClasses.Choice }
         };
         AutomationProperties.SetName( box, label );
         return box;
@@ -165,7 +178,7 @@ internal static class StudioControls
         var row = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
-            Classes = { "studio-inspector-field" }
+            Classes = { StudioClasses.InspectorField }
         };
         row.Children.Add( Text( label ) );
         NameField( control, label );
@@ -174,20 +187,20 @@ internal static class StudioControls
         return new Border
         {
             Child = row,
-            Classes = { "studio-property-row" }
+            Classes = { StudioClasses.PropertyRow }
         };
     }
 
     /// <summary>The caption of a group of property rows.</summary>
-    internal static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ), "property-section" );
+    internal static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ), StudioClasses.PropertySection );
 
     internal static Control Labeled( string label, Control control )
     {
         NameField( control, label );
         return new StackPanel
         {
-            Classes = { "studio-field-label" },
-            Children = { Text( label, "muted" ), control }
+            Classes = { StudioClasses.FieldLabel },
+            Children = { Text( label, StudioClasses.Muted ), control }
         };
     }
 
@@ -206,7 +219,7 @@ internal static class StudioControls
         {
             Orientation = Orientation.Horizontal
         };
-        panel.Classes.Add( "studio-wrap-row" );
+        panel.Classes.Add( StudioClasses.WrapRow );
         foreach ( var control in controls )
         {
             panel.Children.Add( control );
@@ -223,7 +236,7 @@ internal static class StudioControls
         var s = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Classes = { "studio-inline-row" },
+            Classes = { StudioClasses.InlineRow },
             VerticalAlignment = VerticalAlignment.Center
         };
         foreach ( var c in controls )
@@ -236,7 +249,7 @@ internal static class StudioControls
 
     internal static Border Surface( Control control ) => new()
     {
-        Classes = { "studio-surface" },
+        Classes = { StudioClasses.Surface },
         Child = control
     };
 
@@ -288,16 +301,16 @@ internal static class StudioControls
             StrokeThickness = icons.StrokeWidth,
             StrokeLineCap = PenLineCap.Round,
             StrokeJoin = PenLineJoin.Round,
-            Classes = { "studio-icon" }
+            Classes = { StudioClasses.Icon }
         };
         if ( role is not null )
         {
-            path.Classes.Add( "studio-icon-" + role );
+            path.Classes.Add( StudioClasses.Prefixes.Icon + role );
         }
 
         return new Viewbox
         {
-            Classes = { "studio-glyph" },
+            Classes = { StudioClasses.Glyph },
             Child = path
         };
     }

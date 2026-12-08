@@ -32,6 +32,7 @@ public sealed partial class StudioWindow
             ( source, anchor, active, ct ) => SourceImages.Apply( source, anchor, active, choice.Image, resource, input.Source.Buffer.Path, profile, ct ),
             UiText.ImageUpdatedDraft,
             Current );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );

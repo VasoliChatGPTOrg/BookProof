@@ -38,6 +38,9 @@ Last checked: 3 December 2026.
 | PDFium (Linux, Windows, macOS) | 160.0.8193 | 160.0.8193 | Apache-2.0 packaging; PDFium BSD-style | NuGet `bblanchon.PDFium.*` |
 | actions/checkout, setup-dotnet, setup-python, upload-artifact | v7, v6, v7, v7 | v7.0.1, v6.1.0, v7.1.0, v7.0.2 | MIT | github.com/actions |
 | actions/setup-java, setup-node | v6, v7 | v6.3.0, v7.2.0 | MIT | github.com/actions |
+| JetBrains/qodana-action and the `jetbrains/qodana-dotnet` linter image (CI inspection only, not distributed) | v2026.3, 2026.3 | v2026.3.2 | Apache-2.0 action; the linter is a licensed JetBrains product that needs the `QODANA_TOKEN` secret | github.com/JetBrains/qodana-action |
+| JetBrains.ReSharper.GlobalTools (CI InspectCode only) | 2026.3.0.2 | 2026.3.0.2 | JetBrains CLI license; not distributed | nuget.org/packages/JetBrains.ReSharper.GlobalTools |
+| github/codeql-action (CI only) | v4 | v4 | MIT action; CodeQL CLI license applies | github.com/github/codeql-action |
 | Node.js (browser checks) | 26 | 26.14.0 LTS | MIT | nodejs.org |
 | Python (Windows packaging) | 3.15 | 3.15.2 | PSF-2.0 | actions/python-versions |
 | Java (Android build) | 21 (Microsoft OpenJDK) | 25 LTS | GPL-2.0 with Classpath Exception | setup-java |
@@ -49,12 +52,14 @@ packages' own license files ship under `licenses/` in every desktop package.
 
 ## Exceptions
 
-- **One Skia and HarfBuzz release.** Avalonia 12.2.1 renders its browser head with SkiaSharp 4.151.2 and
+- **Matched Skia and HarfBuzz packages.** Avalonia 12.2.1 renders its browser head with SkiaSharp 4.151.2 and
   HarfBuzzSharp 14.2.1.200 while its desktop packages still list SkiaSharp 3.119.4 and HarfBuzzSharp 8.3.1.3 as
   minimum versions. Svg.Skia 5.2.5 requires SkiaSharp 4.151.1 and HarfBuzzSharp 14.4.0, and PDFtoImage 5.4.0 requires
-  SkiaSharp 4.150.1. Every head therefore names SkiaSharp 4.159.0 and HarfBuzzSharp 14.4.0.202 with all their native
-  assets, so the renderer, SVG images and PDF pages share one native ABI. HarfBuzzSharp 15 is a new major that no
-  Avalonia release uses yet.
+  SkiaSharp 4.150.1. The default pins are SkiaSharp 4.159.0 and HarfBuzzSharp 14.4.0.202. Windows x86
+  selects SkiaSharp 4.151.1 for both the managed package and its native assets after
+  [build 764](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47407316233/job/145321485677)
+  recorded a 4.159.0 access violation in the font stream API used by Avalonia. Native verification still
+  exercises that API with the packaged executable. HarfBuzzSharp 15 is a new major that no Avalonia release uses yet.
 - **Two Linux Skia native packages.** Avalonia lists `SkiaSharp.NativeAssets.Linux` and PDFtoImage the
   fontconfig-free `SkiaSharp.NativeAssets.Linux.NoDependencies`; both are pinned to 4.159.0 and both contain
   `libSkiaSharp.so`. The published `linux-x64` application carries the fontconfig build, identical to the file in
@@ -62,8 +67,10 @@ packages' own license files ship under `licenses/` in every desktop package.
 - **Transitive packages owned by their parents.** Tmds.DBus.Protocol (Avalonia.FreeDesktop) and the
   `System.*` and `Microsoft.CodeAnalysis.Analyzers` packages of the netstandard2.0 generators resolve to the versions
   their parents were built and tested with. The report lists their newer releases for review.
-- **Mobile PDFium.** The Android and iOS PDFium packages target only their platform frameworks. Until the mobile heads
-  pin them (#518), those heads receive PDFtoImage's PDFium 152.0.7961.
+- **Mobile PDFium.** Android and iOS pin PDFium 160.0.8193. The iOS app directly links the PDFium framework,
+  whose device and simulator binaries declare iOS 17. The older 152.0.7961 binaries declare iOS 26.
+  [Mobile build 59](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47449034924) published the inspected
+  artifacts. Mobile runtime verification remains in #518.
 - **Java 21.** The Android job stays on JDK 21, the version the .NET for Android workload is documented with; JDK 25
   is not validated for it here.
 - **Microsoft.CodeAnalysis.CSharp** moves only with the SDK in `global.json`, because the generators load into that

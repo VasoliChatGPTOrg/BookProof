@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         var packageLanguages = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
         var languageTags = packageLanguages.Concat( project.Concat( personal ).Select( term => term.Language ) ).Concat( disabled ).ToArray();
         var languages = await Task.Run( () => ProofingLanguages.Catalog( sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )
-            .Select( use => use.Language ).Concat( languageTags ) ),
+                .Select( use => use.Language ).Concat( languageTags ) ),
             token );
         if ( !isCurrent() )
             return;

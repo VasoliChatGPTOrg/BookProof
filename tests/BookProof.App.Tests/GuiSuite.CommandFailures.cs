@@ -84,6 +84,7 @@ internal sealed partial class GuiSuite
 
             Check( reports.Items.Count == 2, "An unexpected command was reported more than once" );
             studio.CloseTestSession();
+            return;
 
             // The runtime raises the null reference failure of a programming error; CA2201 reserves its construction (#512).
             static NullReferenceException RuntimeNullReference()
@@ -131,7 +132,6 @@ internal sealed partial class GuiSuite
             Check( reports.Items.Count == 2, "An event failure was reported more than once" );
             dialog.Close();
             Pump( showing );
-            studio.CloseTestSession();
         } );
 
         Test( "Repeated recovered errors share one counted error report while distinct and fatal errors keep their own",
@@ -139,17 +139,6 @@ internal sealed partial class GuiSuite
         {
             const string origin = "Workspace operation: Repeated fixture";
             using var reports = new CommandFailureReports( Path.Combine( TempDirectory, "repeated-errors" ) );
-            static Exception Thrown( string message )
-            {
-                try
-                {
-                    throw new InvalidOperationException( message );
-                }
-                catch ( InvalidOperationException error )
-                {
-                    return error;
-                }
-            }
 
             var first = Thrown( "Repeated fixture failure" );
             var path = reports.Record( first, origin );
@@ -174,6 +163,19 @@ internal sealed partial class GuiSuite
             Check( fatal is not null && fatal != path && Path.GetFileName( fatal ).StartsWith( "BookProof-crash-", StringComparison.Ordinal )
                 && File.ReadAllText( fatal ).Contains( "Process terminating: True", StringComparison.Ordinal ) && CrashReporting.Record( first, origin, true ) == fatal,
                 "A terminating failure did not keep its own crash report" );
+            return;
+
+            static Exception Thrown( string message )
+            {
+                try
+                {
+                    throw new InvalidOperationException( message );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    return error;
+                }
+            }
         } );
 
         Test( "Canceled commands preserve status books and command availability without reporting failure",
@@ -187,8 +189,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "open-revision" );
             Check( studio.GlobalStatus.Text == "Fixture status before cancellation" && studio.Session.ChangeVersion == version && studio.Session.Project.After is null,
                 "Cancellation changed the status or loaded book" );
-            Check( reports.Items.Count == 0 && studio.SearchCommandsFor( UiText.OpenEpub ).Any( match => match.Id == "open-revision" && match.DisabledReason is null ), "Cancellation reported a crash or left the command disabled" );
-            studio.CloseTestSession();
+            Check( reports.Items.Count == 0 && studio.SearchCommandsFor( UiText.OpenEpub ).Any( match => match is { Id: "open-revision", DisabledReason: null } ), "Cancellation reported a crash or left the command disabled" );
         } );
     }
 

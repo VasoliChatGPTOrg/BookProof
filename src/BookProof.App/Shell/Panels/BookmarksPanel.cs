@@ -18,30 +18,24 @@ internal sealed class BookmarksPanel
 
     internal BookmarksPanel( INameScope names, Action reveal, Action selectionChanged, params Control[] actions )
     {
-        _progress = RegisterControl( names, "StudioReadingProgress", StudioControls.WrappedText( "" ) );
+        _progress = RegisterControl( names, "StudioReadingProgress", WrappedText( "" ) );
         _filter = RegisterControl( names, "StudioBookmarkFilter", new TextBox
         {
             PlaceholderText = UiText.FilterBookmarks
         } );
-        StudioControls.Describe( _filter, UiText.FilterBookmarks );
+        Describe( _filter, UiText.FilterBookmarks );
         _list = RegisterControl( names, "StudioBookmarks", new ListBox
         {
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         } );
-        StudioControls.Describe( _list, UiText.RibbonBookmarks );
+        Describe( _list, UiText.RibbonBookmarks );
         _list.DoubleTapped += ( _, _ ) => reveal();
         _list.SelectionChanged += ( _, _ ) => selectionChanged();
         // The text property changes at once; TextChanged would follow only after the next layout pass.
-        _filter.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                ShowRows( null );
-            }
-        };
+        _filter.WhenTextChanges( () => ShowRows( null ) );
         var content = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children = { _progress, _filter, _list }
         };
         content.Children.AddRange( actions );

@@ -20,6 +20,8 @@ public sealed partial class StudioWindow
         "dictionaries" => "dictionary",
         "history" => "history",
         NotesPane => "footnote",
+        PublicationPane => "export-epub",
+        AutomationPane => "skip",
         _ => "panels"
     };
 
@@ -30,13 +32,13 @@ public sealed partial class StudioWindow
     private Grid DockRegionFrame( DockRegion region, TabControl tabs )
     {
         var icon = new ContentControl();
-        var title = ChromeText( "", "strong" );
+        var title = ChromeText( "", StudioClasses.Strong );
         var pin = new Avalonia.Controls.Primitives.ToggleButton
         {
             Content = Glyph( "pin" ),
             Classes =
             {
-                "studio-command-surface", "studio-command", "studio-icon-command", "studio-dock-action"
+                StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.DockAction
             }
         };
         Describe( pin, UiText.PinPanel );
@@ -46,7 +48,7 @@ public sealed partial class StudioWindow
             new Grid
             {
                 ColumnDefinitions = new( "Auto,*,Auto" ),
-                Classes = { "studio-dock-header" },
+                Classes = { StudioClasses.DockHeader },
                 Children =
                 {
                     icon, At( title, 0, 1 ), At( Row( pin, options, hide ), 0, 2 )
@@ -59,7 +61,6 @@ public sealed partial class StudioWindow
             Track( "hide-inspector", hide );
         }
 
-        string? Selected() => ToolDock?.SelectedId( region );
         pin.Click += ( _, _ ) =>
         {
             if ( Selected() is { } id )
@@ -86,16 +87,6 @@ public sealed partial class StudioWindow
             ToolDock!.Hide( id );
         } );
 
-        void Update()
-        {
-            var id = Selected();
-            header.IsVisible = id is not null;
-            if ( id is null )
-                return;
-            icon.Content = Glyph( ToolIcon( id ) );
-            title.Text = ToolTitle( id );
-            pin.IsChecked = ToolDock!.IsPinned( id );
-        }
         _dockHeaderUpdates.Add( Update );
         tabs.SelectionChanged += ( _, _ ) => Update();
 
@@ -106,6 +97,19 @@ public sealed partial class StudioWindow
         };
         Place( frame, tabs, 1 );
         return frame;
+
+        string? Selected() => ToolDock?.SelectedId( region );
+
+        void Update()
+        {
+            var id = Selected();
+            header.IsVisible = id is not null;
+            if ( id is null )
+                return;
+            icon.Content = Glyph( ToolIcon( id ) );
+            title.Text = ToolTitle( id );
+            pin.IsChecked = ToolDock!.IsPinned( id );
+        }
     }
 
     private static Button DockAction( string icon, string title )
@@ -113,7 +117,7 @@ public sealed partial class StudioWindow
         var button = new Button
         {
             Content = Glyph( icon ),
-            Classes = { "studio-command", "studio-icon-command", "studio-dock-action" }
+            Classes = { StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.DockAction }
         };
         Describe( button, title );
         return button;

@@ -8,8 +8,11 @@ namespace Vipl.BookProof.App.Documents.Guides;
 /// </summary>
 internal sealed record PrintedPageMark( Control Item, Control Block, PrintedBreak Break, int BlockTextLength, bool OpensItem );
 
-/// <summary>Where a printed page break falls in the flow: the top of its text line and, inside a paragraph, the break position.</summary>
-internal readonly record struct PrintedBreakPosition( double Top, double? Column, double LineHeight );
+/// <summary>
+/// Where a printed page break falls in the flow: the top of its text line and, inside a paragraph, the break position. In reading
+/// columns the line spans only its own column (<paramref name="Left"/> to <paramref name="Right"/>), not the whole paper.
+/// </summary>
+internal readonly record struct PrintedBreakPosition( double Top, double? Column, double LineHeight, double? Left = null, double? Right = null );
 
 /// <summary>Draws the book's printed page breaks as a zigzag or a plain line across the text column, with the page label in the margin.</summary>
 internal static class PrintedPageBreakPainter
@@ -25,29 +28,30 @@ internal static class PrintedPageBreakPainter
         var labelSize = StudioLayout.Number( "PageBreak.LabelSize", host );
         var pen = new Pen( ink, StudioLayout.Number( "PageBreak.Thickness", host ) );
         var opacity = StudioLayout.Number( "PageBreak.Opacity", host );
-        foreach ( var ( position, label ) in breaks )
+        foreach ( var ( ( y, breakColumn, lineHeight, spanLeft, spanRight ), label ) in breaks )
         {
-            var y = position.Top;
+            var left = spanLeft ?? columnLeft;
+            var right = spanRight ?? columnRight;
             // The line stays fainter than the text it crosses; the page label in the margin stays readable.
             using ( context.PushOpacity( opacity ) )
             {
                 if ( display == PageBreakDisplay.Zigzag )
                 {
-                    context.DrawGeometry( null, pen, Zigzag( columnLeft, columnRight, y, amplitude, period ) );
+                    context.DrawGeometry( null, pen, Zigzag( left, right, y, amplitude, period ) );
                 }
                 else
                 {
-                    context.DrawLine( pen, new( columnLeft, y ), new( columnRight, y ) );
+                    context.DrawLine( pen, new( left, y ), new( right, y ) );
                 }
 
-                if ( position.Column is { } column )
+                if ( breakColumn is { } column )
                 {
-                    context.DrawLine( pen, new( column, y ), new( column, y + position.LineHeight ) );
+                    context.DrawLine( pen, new( column, y ), new( column, y + lineHeight ) );
                 }
             }
 
             var text = new FormattedText( label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, labelSize, ink );
-            context.DrawText( text, new( columnRight + labelGap, y - text.Height / 2 ) );
+            context.DrawText( text, new( right + labelGap, y - text.Height / 2 ) );
         }
     }
 

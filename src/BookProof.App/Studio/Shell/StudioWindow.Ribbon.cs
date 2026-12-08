@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -16,8 +15,21 @@ public sealed partial class StudioWindow
     {
         Ribbon.VerticalAlignment = VerticalAlignment.Top;
         Ribbon.ZIndex = 1;
-        TabItem[] tabs = [ HomeRibbonTab(), StylesRibbonTab(), DesignRibbonTab(), InsertRibbonTab(), ReferencesRibbonTab(), EpubRibbonTab(), ProofingRibbonTab(), .. PrintRibbonTabs(),
-            CompareRibbonTab(), ViewRibbonTab() ];
+        TabItem[] tabs = [ HomeRibbonTab(),
+            StylesRibbonTab(),
+            DesignRibbonTab(),
+            InsertRibbonTab(),
+            ReferencesRibbonTab(),
+            EpubRibbonTab(),
+            ProofingRibbonTab(),
+            .. PrintRibbonTabs(),
+            ValidationRibbonTab(),
+            CompareRibbonTab(),
+            ViewRibbonTab(),
+            ReadingRibbonTab(),
+            AnnotationsRibbonTab(),
+            PublishingRibbonTab(),
+            AutomationRibbonTab() ];
         foreach ( var tab in tabs )
         {
             Ribbon.Items.Add( tab );
@@ -65,11 +77,11 @@ public sealed partial class StudioWindow
     private StackPanel RibbonActions()
     {
         var search = OutlineCommand( "search-everywhere", UiText.SearchEverywhere, "search" );
-        search.Classes.Add( "studio-command-search" );
+        search.Classes.Add( StudioClasses.CommandSearch );
         search.HorizontalContentAlignment = HorizontalAlignment.Left;
         ToolTip.SetTip( search, UiText.Format( UiText.SearchEverywhereWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );
         var collapse = IconCommand( "collapse-ribbon", UiText.CollapseRibbon, "chevron-down" );
-        collapse.Classes.Add( "studio-ribbon-toggle" );
+        collapse.Classes.Add( StudioClasses.Markers.RibbonToggle );
         var layouts = WorkspaceLayoutPicker();
         _compactingActions = [ layouts, search ];
         var actions = Row( layouts, search, collapse );
@@ -79,7 +91,7 @@ public sealed partial class StudioWindow
 
     private ContentControl BuildStyleGallery() => _ribbon.Gallery;
 
-    private Button IconCommand( string id, string label, string icon, string surface = "studio-icon-command", bool checkable = false )
+    private Button IconCommand( string id, string label, string icon, string surface = StudioClasses.IconCommand, bool checkable = false )
     {
         var button = Cmd( id, label, icon, checkable: checkable );
         button.Content = Glyph( icon );
@@ -90,8 +102,8 @@ public sealed partial class StudioWindow
     private Button OutlineCommand( string id, string label, string icon )
     {
         var button = Cmd( id, label, icon );
-        button.Classes.Remove( "studio-command" );
-        button.Classes.Add( "studio-outline" );
+        button.Classes.Remove( StudioClasses.Command );
+        button.Classes.Add( StudioClasses.Outline );
         return button;
     }
 
@@ -130,14 +142,15 @@ public sealed partial class StudioWindow
             var header = ( e.Source as Visual )?.GetSelfAndVisualAncestors().OfType<TabItem>().FirstOrDefault( t => Ribbon.Items.Contains( t ) );
             if ( header is null )
                 return;
-            if ( e.ClickCount == 1 && State.RibbonCollapsed )
+            switch ( e.ClickCount )
             {
-                PeekRibbon( true );
-            }
-            if ( e.ClickCount == 2 )
-            {
-                SetRibbonCollapsed( !State.RibbonCollapsed );
-                e.Handled = true;
+                case 1 when State.RibbonCollapsed:
+                    PeekRibbon( true );
+                    break;
+                case 2:
+                    SetRibbonCollapsed( !State.RibbonCollapsed );
+                    e.Handled = true;
+                    break;
             }
         },
             RoutingStrategies.Tunnel,
@@ -145,7 +158,7 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, e ) =>
         {
-            if ( e.Key == Key.Escape && Ribbon.Classes.Contains( "peeking" ) )
+            if ( e.Key == Key.Escape && Ribbon.Classes.Contains( StudioClasses.Peeking ) )
             {
                 PeekRibbon( false );
                 e.Handled = true;
@@ -174,7 +187,7 @@ public sealed partial class StudioWindow
 
     private void PeekRibbon( bool open )
     {
-        Ribbon.Classes.Set( "peeking", open && State.RibbonCollapsed );
+        Ribbon.Classes.Set( StudioClasses.Peeking, open && State.RibbonCollapsed );
         Grid.SetRowSpan( Ribbon, open && State.RibbonCollapsed ? 2 : 1 );
     }
 
@@ -183,7 +196,7 @@ public sealed partial class StudioWindow
         State.RibbonCollapsed = collapsed;
         PeekRibbon( false );
         Shell.RowDefinitions[ 0 ].Height = new( StudioLayout.Number( "Ribbon.TabHeight" ) + ( collapsed ? 0 : StudioLayout.Number( "Ribbon.Height" ) ) );
-        Ribbon.Classes.Set( "collapsed", collapsed );
+        Ribbon.Classes.Set( StudioClasses.Collapsed, collapsed );
         var label = collapsed ? UiText.ExpandRibbon : UiText.CollapseRibbon;
         foreach ( var button in ( Commands.GetValueOrDefault( "collapse-ribbon" ) ?? [] ).OfType<Button>() )
         {
@@ -193,7 +206,7 @@ public sealed partial class StudioWindow
                 icon.RenderTransform = new RotateTransform( 180 );
             }
 
-            button.Content = button.Classes.Contains( "studio-ribbon-toggle" ) ? icon : Row( icon, Text( label ) );
+            button.Content = button.Classes.Contains( StudioClasses.Markers.RibbonToggle ) ? icon : Row( icon, Text( label ) );
             AutomationProperties.SetName( button, label );
             ToolTip.SetTip( button, UiText.Format( UiText.CommandWithShortcut, label, ShortcutConvention.Current.Describe( Key.F1, ShortcutKeys.Command ) ) );
         }

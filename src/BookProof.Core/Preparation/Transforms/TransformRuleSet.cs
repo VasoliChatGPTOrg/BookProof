@@ -17,7 +17,7 @@ public sealed record TransformScope( TransformScopeKind Kind, ImmutableArray<str
 {
     public static TransformScope AllContentDocuments { get; } = new( TransformScopeKind.AllContentDocuments, [] );
 
-    public ImmutableArray<string> Paths { get; init; } = Paths.IsDefault ? [] : Paths;
+    public ImmutableArray<string> Paths { get; } = Paths.IsDefault ? [] : Paths;
 
     public static TransformScope Listed( IEnumerable<string> paths ) => new( TransformScopeKind.ListedResources, [ .. paths ] );
 
@@ -113,8 +113,10 @@ public sealed class TransformRuleSet : IEquatable<TransformRuleSet>
     public TransformRuleSet Replace( TextTransformRule rule ) => new( Rules.SetItem( IndexOf( rule.Id ), rule ) );
 
     /// <summary>Each rule that cannot run, with the reason; enabled or not, so an editor can mark every unfinished rule.</summary>
-    public ImmutableArray<TransformRuleProblem> Validate() => [ .. Rules
-        .Select( rule => ( rule.Id, Problem: TextRuleMatcher.Problem( rule ) ) )
+    public ImmutableArray<TransformRuleProblem> Validate() => Problems( Rules.Select( rule => ( rule.Id, TextRuleMatcher.Problem( rule ) ) ) );
+
+    /// <summary>The rules that cannot run among rules of any kind, each given with its id and its reason or null.</summary>
+    internal static ImmutableArray<TransformRuleProblem> Problems( IEnumerable<( string Id, string? Problem )> rules ) => [ .. rules
         .Where( entry => entry.Problem is not null )
         .Select( entry => new TransformRuleProblem( entry.Id, entry.Problem! ) ) ];
 
@@ -132,7 +134,7 @@ public sealed class TransformRuleSet : IEquatable<TransformRuleSet>
                 return index;
         }
 
-        throw new ArgumentException( "No rule has the id " + id, nameof( id ) );
+        throw new ArgumentException( ErrorText.Format( ErrorText.TransformRuleIdUnknown, id ), nameof( id ) );
     }
 
     private static void RequireStorable( TextTransformRule rule )
@@ -146,26 +148,38 @@ public sealed class TransformRuleSet : IEquatable<TransformRuleSet>
             throw new ArgumentOutOfRangeException( nameof( rule ) );
         }
 
-        if ( rule.Id is not { Length: > 0 and <= MaximumIdLength } || !rule.Id.All( character => char.IsAsciiLetterOrDigit( character ) || character is '-' or '_' ) )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleIdNotValid, MaximumIdLength ) );
-        }
-
-        if ( string.IsNullOrWhiteSpace( rule.Name ) || rule.Name.Length > MaximumNameLength || rule.Name.Any( char.IsControl ) )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleNameNotValid, MaximumNameLength ) );
-        }
-
+        RequireStorable( rule.Id, rule.Name, rule.Scope );
         if ( rule.Pattern.Length > MaximumTextLength || rule.Replacement.Length > MaximumTextLength )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleTextTooLong, rule.Name, MaximumTextLength ) );
         }
+    }
 
-        var paths = rule.Scope.Paths;
-        var listed = rule.Scope.Kind == TransformScopeKind.ListedResources;
+    /// <summary>What every kind of rule needs to be kept in a rules file: a usable id, a name, and a scope whose kind and paths agree.</summary>
+    /// <exception cref="InvalidDataException">The id, the name or the scope is not usable.</exception>
+    internal static void RequireStorable( string id, string name, TransformScope scope )
+    {
+        ArgumentNullException.ThrowIfNull( scope );
+        if ( !Enum.IsDefined( scope.Kind ) )
+        {
+            throw new ArgumentOutOfRangeException( nameof( scope ) );
+        }
+
+        if ( id is not { Length: > 0 and <= MaximumIdLength } || !id.All( character => char.IsAsciiLetterOrDigit( character ) || character is '-' or '_' ) )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleIdNotValid, MaximumIdLength ) );
+        }
+
+        if ( string.IsNullOrWhiteSpace( name ) || name.Length > MaximumNameLength || name.Any( char.IsControl ) )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleNameNotValid, MaximumNameLength ) );
+        }
+
+        var paths = scope.Paths;
+        var listed = scope.Kind == TransformScopeKind.ListedResources;
         if ( ( !listed && !paths.IsEmpty ) || paths.Any( string.IsNullOrWhiteSpace ) || paths.Distinct( StringComparer.Ordinal ).Count() != paths.Length )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleScopeNotValid, rule.Name ) );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.TransformRuleScopeNotValid, name ) );
         }
     }
 }

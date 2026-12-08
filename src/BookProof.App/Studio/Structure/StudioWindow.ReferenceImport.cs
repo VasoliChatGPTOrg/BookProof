@@ -15,10 +15,10 @@ public sealed partial class StudioWindow
         var project = session.Project.After is null ? null : session.Project.Citations;
         var local = await _runtime.LocalReferences.ReadAsync( work.Token );
         var ( localPreview, projectPreview ) = await Task.Run( () =>
-        {
-            var parsed = ReferenceImport.Parse( path, ReferenceImport.FileIdentity( path ), bytes.AsMemory(), work.Token );
-            return ( parsed.Preview( local, work.Token ), project is null ? null : parsed.Preview( project, work.Token ) );
-        },
+            {
+                var parsed = ReferenceImport.Parse( path, ReferenceImport.FileIdentity( path ), bytes.AsMemory(), work.Token );
+                return ( parsed.Preview( local, work.Token ), project is null ? null : parsed.Preview( project, work.Token ) );
+            },
             work.Token );
         if ( !Current() )
             return;
@@ -43,6 +43,8 @@ public sealed partial class StudioWindow
         {
             GlobalStatus.Text = UiText.Format( UiText.ReferenceImportCompleted, count );
         }
+
+        return;
 
         bool Current() => work.IsCurrent && !_closed && !FileWriteInProgress && ReferenceEquals( Session, session );
     } );

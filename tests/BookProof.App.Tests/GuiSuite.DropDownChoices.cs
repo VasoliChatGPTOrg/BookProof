@@ -25,7 +25,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( !rebuiltWhileOpen && !markers.IsDropDownOpen, "The marker choice rebuilt its items while its popup was closing" );
             Check( !ReferenceEquals( markers.ItemsSource, items ) && Equals( markers.SelectedItem, chosen ), "The picked marker was not kept after its items were rebuilt" );
-            studio.CloseTestSession();
         } );
 
         Test( "A paragraph style picked in the open Inspector drop-down applies after the popup closes and stays selected",
@@ -50,7 +49,6 @@ internal sealed partial class GuiSuite
             Check( !rebuiltWhileOpen && buffer.Draft.Contains( "bp-heading-2", StringComparison.Ordinal ) && Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2",
                 "The style picked in the open drop-down was not applied after the popup closed" );
             Check( inspector.SelectedItem is NamedStyle { Id: "heading-2" }, "The Inspector did not keep the applied style selected" );
-            studio.CloseTestSession();
         } );
     }
 }

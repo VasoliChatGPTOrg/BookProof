@@ -25,7 +25,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
     {
         _storage = storage;
         _canSet = request.CanSet;
-        Classes.Add( "studio-source-image-dialog" );
+        Classes.Add( StudioClasses.SourceImageDialog );
         Title = UiText.InsertOrEditImage;
         SizeToContent = SizeToContent.Height;
         _resources = Register( "ImageResource", new ComboBox
@@ -42,7 +42,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         {
             Content = UiText.ApplyImage,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         _apply.Click += ( _, _ ) => Apply();
         _import = Register( "ImageImport", new Button
@@ -64,11 +64,11 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         [ DialogTitle( UiText.InsertOrEditImage ), WrappedText( canSet ? UiText.ImageEditingHelp : UiText.ProfileDisallowsImagesHelp ), WrappedText( UiText.ImageImportCheckpointHelp ) ],
         _apply,
         FormFields( _resources,
-            StudioControls.Row( _import, _file ),
-            StudioControls.Text( UiText.ImageAlternativeText ),
+            Row( _import, _file ),
+            Text( UiText.ImageAlternativeText ),
             _alt,
             Pair( UiText.ImageWidthPixels, _width, UiText.ImageHeightPixels, _height ),
-            StudioControls.Text( UiText.ImageDescriptionTitle ),
+            Text( UiText.ImageDescriptionTitle ),
             _description,
             _status ) );
 
@@ -78,7 +78,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         RefreshActions();
         try
         {
-            var path = await _storage.PickAsync( StorageProvider, UiText.ImportImageFile, ImageAsset.FilePatterns.ToArray() );
+            var path = await _storage.PickAsync( StorageProvider, UiText.ImportImageFile, [ .. ImageAsset.FilePatterns ] );
             if ( path is null || !work.IsCurrent )
                 return;
             var asset = await _storage.ReadImageAsync( path, work.Token );
@@ -131,7 +131,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
             return null;
         if ( int.TryParse( field.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var value ) && value > 0 )
             return value;
-        throw new InvalidDataException( Vipl.BookProof.Core.Localization.ErrorText.ImageDimensionsMustBePositive );
+        throw new InvalidDataException( Core.Localization.ErrorText.ImageDimensionsMustBePositive );
     }
 
     public void Dispose() => _load.Dispose();

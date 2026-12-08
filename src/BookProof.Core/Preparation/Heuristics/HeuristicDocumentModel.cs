@@ -74,15 +74,6 @@ internal sealed class HeuristicDocumentModel
         return false;
     }
 
-    internal IEnumerable<SourceElement> Descendants( int index )
-    {
-        var element = Elements[ index ];
-        for ( var next = index + 1; next < Elements.Length && Elements[ next ].Start < element.End; next ++ )
-        {
-            yield return Elements[ next ];
-        }
-    }
-
     /// <summary>Whether only XML white space, and no text, comment or other markup, separates two source offsets.</summary>
     internal bool OnlySpaceBetween( int start, int end )
     {

@@ -38,7 +38,7 @@ internal sealed partial class GuiSuite
                             var boundaries = flow.Children.OfType<TextBlock>()
                                 .Where( label => label.Classes.Contains( "studio-design-resource-boundary" ) )
                                 .Select( label => ( label.Tag as DocumentLocation )?.Path );
-                            Check( paths.All( resourcePath => boundaries.Contains( resourcePath ) ), "The whole-book view lost a resource boundary" );
+                            Check( paths.All( boundaries.Contains ), "The whole-book view lost a resource boundary" );
                         }
 
                         var entries = pane.DesignBlocks.Where( item => item.Key.Path == path ).ToArray();
@@ -69,12 +69,11 @@ internal sealed partial class GuiSuite
                         var restored = ( EditableDesignParagraph ) host.Child!;
                         Check( restored.Editor.Text!.Contains( "Remember this edit.", StringComparison.Ordinal ) );
                         Check( studio.State.ViewFor( BookSide.Revision, path ).Selection == selection, "Recycling changed the semantic selection" );
-                        Check( restored.Display.SelectionStart == 7 && restored.Display.SelectionEnd == 3 );
+                        Check( restored.Display is { SelectionStart: 7, SelectionEnd: 3 } );
                     }
                 }
             }
             Check( Preserved( book, baseline ), "Virtualization changed committed book resources" );
-            studio.CloseTestSession();
         } );
     }
 }

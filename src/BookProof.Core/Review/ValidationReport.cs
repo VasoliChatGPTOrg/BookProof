@@ -57,10 +57,13 @@ public sealed class ValidationReportSnapshot
         _failure = failure;
         _validatedAt = validatedAt.ToUniversalTime();
         _profile = JsonSerializer.SerializeToElement( profile, ValidationProfile.JsonOptions );
-        _findings = Array.AsReadOnly( findings
-            .Where( row => row.Category == IssueCategory || row.Category == ChangeCategory && row.Severity != InformationSeverity )
-            .Select( row => new ValidationReportFinding( row.Category, row.Name, row.Severity, row.Value, row.Location, row.Detail ) )
-            .ToArray() );
+        ValidationReportFinding[] reported =
+        [
+            .. findings
+                .Where( row => row.Category == IssueCategory || row.Category == ChangeCategory && row.Severity != InformationSeverity )
+                .Select( row => new ValidationReportFinding( row.Category, row.Name, row.Severity, row.Value, row.Location, row.Detail ) )
+        ];
+        _findings = Array.AsReadOnly( reported );
     }
 
     public static ValidationReportSnapshot Capture( Book revision, Book? original, ValidationProfile profile, long version, IEnumerable<InspectionRow> findings, string? failure = null, DateTimeOffset? validatedAt = null )
@@ -68,10 +71,13 @@ public sealed class ValidationReportSnapshot
 
     public ValidationReportDocument Export( string applicationVersion, long currentVersion, bool contentChanged, bool profileChanged, IEnumerable<SourceBuffer> buffers, DateTimeOffset? generatedAt = null )
     {
-        var drafts = Array.AsReadOnly( buffers
-            .Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified )
-            .Select( buffer => new ValidationReportDraft( buffer.Path, buffer.Revision, buffer.Error is not null ) )
-            .ToArray() );
+        ValidationReportDraft[] pending =
+        [
+            .. buffers
+                .Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } )
+                .Select( buffer => new ValidationReportDraft( buffer.Path, buffer.Revision, buffer.Error is not null ) )
+        ];
+        var drafts = Array.AsReadOnly( pending );
         return new( SchemaVersion,
             applicationVersion,
             EngineName,

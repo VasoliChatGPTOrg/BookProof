@@ -27,7 +27,7 @@ internal sealed class StatusAnnouncer : IDisposable
     {
         Region = new TextBlock
         {
-            Classes = { "studio-live-announcement" },
+            Classes = { StudioClasses.LiveAnnouncement },
             IsHitTestVisible = false
         };
         AutomationProperties.SetLiveSetting( Region, AutomationLiveSetting.Polite );
@@ -38,15 +38,12 @@ internal sealed class StatusAnnouncer : IDisposable
 
     internal int SpokenCount { get; private set; }
 
-    /// <summary>The wait for the current quiet period; it completes when the pending updates are spoken or replaced.</summary>
-    internal Task PendingAnnouncement { get; private set; } = Task.CompletedTask;
-
     internal void Announce( AnnouncementTopic topic, string message )
     {
         if ( _spoken.GetValueOrDefault( topic ) == message && !_pending.ContainsKey( topic ) )
             return;
         _pending[ topic ] = message;
-        PendingAnnouncement = SpeakAfterQuietPeriodAsync( _quiet.Begin() );
+        _ = SpeakAfterQuietPeriodAsync( _quiet.Begin() );
     }
 
     private async Task SpeakAfterQuietPeriodAsync( LatestOperation.Ticket operation )

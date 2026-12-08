@@ -1,3 +1,5 @@
+using Vipl.BookProof.App.Dialogs.Source;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Shows each editor as a themed dialog owned by the requesting window.</summary>
@@ -29,10 +31,54 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         return await dialog.ShowDialog<TypographyPreview?>( owner );
     }
 
+    public async Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request )
+    {
+        using var dialog = new TransformRulesDialog( request );
+        return await dialog.ShowDialog<TransformRulesChoice?>( owner );
+    }
+
+    public async Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request )
+    {
+        using var dialog = new CssRulesDialog( request );
+        return await dialog.ShowDialog<CssRulesChoice?>( owner );
+    }
+
+    public async Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request )
+    {
+        using var dialog = new HtmlRulesDialog( request );
+        return await dialog.ShowDialog<HtmlRulesChoice?>( owner );
+    }
+
+    public async Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request )
+    {
+        var dialog = new MoveElementsDialog( request );
+        return await dialog.ShowDialog<HtmlMovePreview?>( owner );
+    }
+
+    public async Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request )
+    {
+        using var dialog = new TextNormalizationDialog( request );
+        return await dialog.ShowDialog<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner );
+    }
+
+    public async Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request )
+    {
+        using var dialog = new OcrHeuristicsDialog( request );
+        return await dialog.ShowDialog<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner );
+    }
+
+    public async Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request )
+    {
+        using var dialog = new StructureDetectionDialog( request );
+        return await dialog.ShowDialog<StructureReviewOptions?>( owner );
+    }
+
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
         => new StyleUsageDialog( title, usage, selectedStyleId ).ShowDialog<StyleUse?>( owner );
+
+    public Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request ) => new StyleInventoryDialog( request ).ShowDialog<StyleInventoryChoice?>( owner );
 
     public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => new UnusedStylesDialog( unused ).ShowDialog<UnusedStyleRemoval?>( owner );
 
@@ -55,20 +101,23 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
 
-    public Task<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
-        => new Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteDialog( excerpt, note, color ).ShowDialog<Vipl.BookProof.App.Dialogs.Notes.AnnotationNoteChoice?>( owner );
+    public Task<AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
+        => new AnnotationNoteDialog( excerpt, note, color ).ShowDialog<AnnotationNoteChoice?>( owner );
 
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
-        => new Vipl.BookProof.App.Dialogs.Validation.AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
+        => new AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
+
+    public Task<References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
+        => new References.CitationInsertDialog( context ).ShowDialog<References.CitationInsertChoice?>( owner );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
-        => new Vipl.BookProof.App.Dialogs.References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
+        => new References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => new Vipl.BookProof.App.Dialogs.References.CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
+        => new References.CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => new Vipl.BookProof.App.Dialogs.References.UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
+        => new References.UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 
@@ -168,6 +217,17 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => new SourceComparisonDialog( files ).ShowDialog( owner );
 
     public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => new ComparisonDetailsDialog( report ).ShowDialog<InspectionSource?>( owner );
+
+    public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => new StructureOverviewDialog( request ).ShowDialog<StructureOverviewChoice?>( owner );
+
+    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => new DictionaryLookupDialog( request ).ShowDialog<DictionaryLookupChoice?>( owner );
+
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new References.ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
+
+    public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
+
+    public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>
+        await new PrintPreflightDialog( report ).ShowDialog<PrintPreflightChoice?>( owner ) ?? new( PrintPreflightAction.Close );
 
     public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await new ReviewBatchDialog( request ).ShowDialog<bool?>( owner ) == true;
 

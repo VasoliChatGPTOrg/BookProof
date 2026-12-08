@@ -24,7 +24,6 @@ internal abstract class StyleCatalogDialog : StudioDialog
             IsChecked = initiallyChecked( style ),
             Tag = style.Id
         } ) ) ];
-        void Update() => action.IsEnabled = boxes.Any( box => box.IsChecked == true );
         foreach ( var box in boxes )
         {
             box.IsCheckedChanged += ( _, _ ) => Update();
@@ -32,6 +31,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
 
         Update();
         return boxes;
+        void Update() => action.IsEnabled = boxes.Any( box => box.IsChecked == true );
     }
 
     protected static ImmutableArray<string> CheckedStyles( IEnumerable<CheckBox> boxes ) => [ .. boxes.Where( box => box.IsChecked == true ).Select( box => ( string ) box.Tag! ) ];
@@ -40,7 +40,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
     {
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         fields.Children.AddRange( boxes );
         return fields;

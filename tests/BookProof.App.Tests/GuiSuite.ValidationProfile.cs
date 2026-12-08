@@ -14,8 +14,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "validation" );
             var problems = Find<ListBox>( studio, "StudioProblems" );
-            string? ExportRefusal() => studio.SearchCommandsFor( "export" ).Single( match => match.Id == "export" ).DisabledReason;
-            bool MarkReported() => problems.Items.OfType<InspectionRow>().Any( row => row.Name == "Unapproved element" && row.Value.Contains( "mark", StringComparison.Ordinal ) );
             Check( MarkReported() && ExportRefusal() == UiText.ValidationExportBlocked, "The default profile did not report the element or block Export on the duplicate ID" );
 
             var original = studio.Session.Project.Profile;
@@ -44,7 +42,9 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( path ) );
             var saved = Completed( ReviewProject.LoadAsync( path ) ).Profile;
             Check( saved.ToJson() == studio.Session.Project.Profile.ToJson() && !saved.BlockExportOnErrors && saved.AllowedElements.Contains( "mark" ), "The project did not keep the changed profile" );
-            studio.CloseTestSession();
+            return;
+            string? ExportRefusal() => studio.SearchCommandsFor( "export" ).Single( match => match.Id == "export" ).DisabledReason;
+            bool MarkReported() => problems.Items.OfType<InspectionRow>().Any( row => row.Name == "Unapproved element" && row.Value.Contains( "mark", StringComparison.Ordinal ) );
         } );
 
         Test( "Wrap and list commands refuse elements the active profile does not permit before the draft changes, and Apply refuses typed ones by name",
@@ -75,7 +75,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( buffer.Draft == typed && Preserved( studio.Session.Project.After!, committed ) && studio.GlobalStatus.Text?.Contains( "<ul>", StringComparison.Ordinal ) == true,
                 "Apply did not refuse a typed element by name: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
         } );
 
         Test( "The validation profile dialog lists every allowed set, refuses names with whitespace and yields an equal profile when unchanged",

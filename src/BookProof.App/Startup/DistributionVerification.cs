@@ -22,6 +22,7 @@ internal static class DistributionVerification
 
     internal static async Task RunAsync( string? reportPath )
     {
+        await Console.Error.WriteLineAsync( nameof( StudioRuntime.Create ) );
         using var runtime = StudioRuntime.Create();
         var applicationName = UiText.ApplicationName;
         var original = await Book.LoadBytesAsync( "original.html", BundledAssets.Sample( "original.html" ) );
@@ -34,10 +35,14 @@ internal static class DistributionVerification
 
         var pdfBytes = BundledAssets.Sample( "source.pdf" );
         using var countStream = new MemoryStream( pdfBytes );
+        await Console.Error.WriteLineAsync( nameof( PDFtoImage.Conversion.GetPageCount ) );
         var pages = PDFtoImage.Conversion.GetPageCount( countStream );
         using var pdf = new MemoryStream( pdfBytes );
+        await Console.Error.WriteLineAsync( nameof( PDFtoImage.Conversion.ToImage ) );
         using var image = PDFtoImage.Conversion.ToImage( pdf, page: 0, options: new PDFtoImage.RenderOptions( Dpi: ProbeDpi ) );
+        await Console.Error.WriteLineAsync( nameof( SKBitmap.Encode ) );
         using var encoded = image.Encode( SKEncodedImageFormat.Png, LosslessPngQuality );
+        await Console.Error.WriteLineAsync( nameof( SKTypeface.FromStream ) );
         using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font() ) );
         if ( pages < 1 || encoded.Size == 0 || typeface is null )
         {
@@ -67,9 +72,9 @@ internal static class DistributionVerification
         var report = JsonSerializer.Serialize( new
         {
             Version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
-            FileVersion = file.FileVersion,
+            file.FileVersion,
             Executable = process,
-            ApplicationDirectory = CrashReporting.ApplicationDirectory,
+            CrashReporting.ApplicationDirectory,
             ApplicationName = applicationName,
             ConfiguredPdfDpi = runtime.Options.Pdf.PreviewDpi,
             Changes = comparison.Changes.Count,

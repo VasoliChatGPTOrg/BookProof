@@ -35,17 +35,16 @@ internal sealed class FootnoteSources : IDisposable
     /// <summary>The note references of one document in source order.</summary>
     internal IEnumerable<NoteLocation> ReferencesIn( string path ) => _elements[ path ].Where( IsReference ).Select( element => new NoteLocation( path, element ) );
 
-    internal IEnumerable<NoteLocation> References => _elements.SelectMany( document => document.Value.Where( IsReference ).Select( element => new NoteLocation( document.Key, element ) ) );
+    private IEnumerable<NoteLocation> References => _elements.SelectMany( document => document.Value.Where( IsReference ).Select( element => new NoteLocation( document.Key, element ) ) );
 
     internal int NoteCount => _elements.Values.Sum( elements => elements.Count( IsNote ) );
 
     internal XhtmlSourceEdit Tree( string path )
     {
-        if ( !_trees.TryGetValue( path, out var tree ) )
-        {
-            tree = new( Source( path ), _ct );
-            _trees.Add( path, tree );
-        }
+        if ( _trees.TryGetValue( path, out var tree ) )
+            return tree;
+        tree = new( Source( path ), _ct );
+        _trees.Add( path, tree );
         return tree;
     }
 
@@ -72,7 +71,7 @@ internal sealed class FootnoteSources : IDisposable
         return new( target.Path, elements.Single( element => element.Id == id ) );
     }
 
-    internal bool Targets( string from, string? href, NoteLocation target )
+    private bool Targets( string from, string? href, NoteLocation target )
     {
         if ( href is null )
             return false;
@@ -87,7 +86,7 @@ internal sealed class FootnoteSources : IDisposable
         }
     }
 
-    internal NoteLocation[] Incoming( NoteLocation note ) => References.Where( reference => Targets( reference.Path, reference.Span.Attribute( MarkupAttributes.Href, "" ), note ) ).ToArray();
+    internal NoteLocation[] Incoming( NoteLocation note ) => [ .. References.Where( reference => Targets( reference.Path, reference.Span.Attribute( MarkupAttributes.Href, "" ), note ) ) ];
 
     internal bool Matches( string from, string? href, string path, string id )
     {

@@ -10,11 +10,12 @@ namespace Vipl.BookProof.App;
 /// <summary>
 /// The window type of platforms with one native view. The application's windows and dialogs derive from it here instead of
 /// from a native window: the first shown window fills the view, later ones are in-app panels and modal dialogs of
-/// <see cref="SingleViewHost"/>. Members that describe native chrome keep their values and have no effect.
+/// <see cref="SingleViewHost"/>. Setters of native chrome hints ignore their values; the window state and position keep
+/// theirs and have no effect.
 /// </summary>
 public class Window : ContentControl
 {
-    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Window, string?>( nameof( Title ) );
+    private static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Window, string?>( nameof( Title ) );
 
     private static readonly ControlTheme Surface = new( typeof( Window ) )
     {
@@ -62,16 +63,43 @@ public class Window : ContentControl
     public Window? Owner { get; private set; }
     public bool IsModal { get; private set; }
     public bool IsOpen { get; private set; }
-    public SizeToContent SizeToContent { get; set; }
-    public bool CanResize { get; set; } = true;
-    public bool ShowInTaskbar { get; set; } = true;
-    public bool Topmost { get; set; }
-    public WindowStartupLocation WindowStartupLocation { get; set; }
-    public WindowState WindowState { get; set; }
-    public WindowDecorations WindowDecorations { get; set; }
-    public bool ExtendClientAreaToDecorationsHint { get; set; }
-    public double ExtendClientAreaTitleBarHeightHint { get; set; }
+    protected WindowState WindowState { get; set; }
     public PixelPoint Position { get; set; }
+
+    public SizeToContent SizeToContent
+    {
+        set => _ = value;
+    }
+
+    public bool CanResize
+    {
+        set => _ = value;
+    }
+
+    public bool ShowInTaskbar
+    {
+        set => _ = value;
+    }
+
+    public WindowStartupLocation WindowStartupLocation
+    {
+        set => _ = value;
+    }
+
+    public WindowDecorations WindowDecorations
+    {
+        set => _ = value;
+    }
+
+    public bool ExtendClientAreaToDecorationsHint
+    {
+        set => _ = value;
+    }
+
+    public double ExtendClientAreaTitleBarHeightHint
+    {
+        set => _ = value;
+    }
 
     /// <summary>The window's own size once it is laid out; before that, the size of the view it will fill.</summary>
     public Size ClientSize => Bounds is { Width: > 0, Height: > 0 } ? Bounds.Size : SingleViewHost.Current.ViewSize;
@@ -80,9 +108,9 @@ public class Window : ContentControl
 
     public SingleViewScreens Screens => new( this );
 
-    public IClipboard? Clipboard => TopLevel.GetTopLevel( this )?.Clipboard;
+    protected IClipboard? Clipboard => TopLevel.GetTopLevel( this )?.Clipboard;
 
-    public IStorageProvider StorageProvider => TopLevel.GetTopLevel( this )?.StorageProvider
+    protected IStorageProvider StorageProvider => TopLevel.GetTopLevel( this )?.StorageProvider
         ?? throw new InvalidOperationException( "The window is not attached to a view with file access." );
 
     public event EventHandler? Opened;
@@ -167,8 +195,6 @@ public class Window : ContentControl
 public sealed class WindowClosingEventArgs : EventArgs
 {
     public bool Cancel { get; set; }
-
-    public bool IsProgrammatic => true;
 }
 
 /// <summary>The one view stands in for the screen that floating tool panels must stay within.</summary>

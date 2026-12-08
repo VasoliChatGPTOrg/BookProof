@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using System.Security;
 using System.Text;
 
@@ -52,18 +51,16 @@ public static class FigureList
         }
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         var markup = Markup( path, heading, figures );
-        if ( elements.FirstOrDefault( element => element.InBody && element.Id == SectionId ) is { } existing )
+        if ( elements.FirstOrDefault( element => element is { InBody: true, Id: SectionId } ) is { } existing )
         {
             var replaced = SourceText.ApplyEdits( source, [ ( existing.Start, existing.End - existing.Start, markup ) ], ct );
             return new( replaced, existing.Start, existing.Start + markup.Length );
         }
 
-        var body = elements.FirstOrDefault( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml )
+        var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
             ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
         var caret = Math.Max( anchor, active );
-        var block = elements
-            .Where( element => element.InBody && element.Depth == body.Depth + 1 && element.Start <= caret && element.End >= caret )
-            .LastOrDefault();
+        var block = elements.LastOrDefault( element => element.InBody && element.Depth == body.Depth + 1 && element.Start <= caret && element.End >= caret );
         var at = block?.End ?? body.CloseStart;
         var inserted = SourceText.ApplyEdits( source, [ ( at, 0, markup ) ], ct );
         return new( inserted, at, at + markup.Length );

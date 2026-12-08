@@ -35,7 +35,18 @@ internal sealed partial class GuiSuite
         }
         Execute( studio, "undo" );
         CheckTwoChapterSources( studio, first, second );
+
+        // Issue #604 (commands no test named): the scope chooser offers the scope in use first and applies the chosen one
+        // without changing either chapter.
+        var ( chooser, scopes, choosing ) = OpenTextChoices( studio, "source-scope" );
+        Check( scopes.ItemCount == 3 && scopes.SelectedItem is ViewChoice<string> { Caption: var shown } && shown == UiText.RibbonWholeBook,
+            "The scope chooser does not start at the whole book in use" );
+        scopes.SelectedItem = scopes.Items.OfType<ViewChoice<string>>().Single( choice => choice.Caption == UiText.OptimizationSelection );
+        InvokeTextDialogButton( chooser, UiText.Apply, choosing );
+        Check( studio.GlobalStatus.Text == UiText.OptimizationSelection, "The chosen scope was not applied: " + studio.GlobalStatus.Text );
+        CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
+        return;
 
         static string Expected( string source, string action ) => action == UiText.Cancel ? source : source.Replace( "class=''", "", StringComparison.Ordinal );
     }
@@ -53,7 +64,7 @@ internal sealed partial class GuiSuite
         Find<NumericUpDown>( options, "SourceFormatIndentation" ).Value = 3;
         var firstPreview = OpenSourceTransformPreview( studio, options, configuring );
         InvokeTextDialogButton( firstPreview, UiText.Cancel, configuring );
-        Check( buffer.Draft == source && !buffer.CanUndo );
+        Check( buffer is { Draft: source, CanUndo: false } );
 
         var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
         InvokeTextDialogButton( preview, UiText.Apply, formatting );
@@ -70,7 +81,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
+    private static ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
     {
         options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Preview ) )
             .RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

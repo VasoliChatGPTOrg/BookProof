@@ -36,13 +36,13 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     {
         _commands = commands;
         _places = places;
-        Classes.Add( "studio-command-palette-window" );
+        Classes.Add( StudioClasses.CommandPaletteWindow );
         Title = places is null ? UiText.SearchCommands2 : UiText.SearchEverywhere;
 
         Query = Register( "CommandQuery", new TextBox
         {
             PlaceholderText = places is null ? UiText.SearchByCommandPanelOrStyle : UiText.SearchEverywherePrompt,
-            Classes = { "studio-command-palette-query" }
+            Classes = { StudioClasses.CommandPaletteQuery }
         } );
         AutomationProperties.SetName( Query, Title );
         Results = Register( "CommandResults", new ListBox
@@ -52,24 +52,24 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         AutomationProperties.SetName( Results, places is null ? UiText.MatchingCommands : UiText.SearchEverywhereResults );
         _hint = Register( "CommandHint", new TextBlock
         {
-            Classes = { "studio-muted" },
+            Classes = { StudioClasses.Muted },
             TextWrapping = TextWrapping.Wrap
         } );
         var root = new Grid
         {
             RowDefinitions = new( "Auto,Auto,*,Auto" ),
-            Classes = { "studio-command-palette-layout" }
+            Classes = { StudioClasses.CommandPaletteLayout }
         };
         root.Children.Add( Query );
         if ( places is not null )
         {
             Categories = Register( "SearchCategories", CategoryStrip( category ) );
             Categories.SelectionChanged += ( _, _ ) => Refresh();
-            StudioControls.Place( root, Categories, 1 );
+            Place( root, Categories, 1 );
         }
 
-        StudioControls.Place( root, Results, 2 );
-        StudioControls.Place( root, _hint, 3 );
+        Place( root, Results, 2 );
+        Place( root, _hint, 3 );
         Content = root;
         Query.TextChanged += ( _, _ ) => Refresh();
         KeyDown += ( _, e ) => HandleKeyDown( e );
@@ -88,7 +88,6 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     {
         var strip = new TabStrip
         {
-            Classes = { "studio-search-categories" }
         };
         AutomationProperties.SetName( strip, UiText.SearchCategories );
         foreach ( var category in Enum.GetValues<SearchCategory>() )
@@ -106,28 +105,27 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
 
     private void HandleKeyDown( KeyEventArgs e )
     {
-        if ( e.Key == Key.Escape )
+        switch ( e )
         {
-            e.Handled = true;
-            Close();
-        }
-        else if ( e.Key == Key.Enter )
-        {
-            e.Handled = true;
-            Choose();
-        }
-        else if ( Categories is not null && e.Key == Key.Tab && e.KeyModifiers.HasFlag( KeyModifiers.Control ) )
-        {
-            // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
-            e.Handled = true;
-            var count = Categories.ItemCount;
-            Categories.SelectedIndex = ( Categories.SelectedIndex + ( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? count - 1 : 1 ) ) % count;
-        }
-        else if ( Query.IsKeyboardFocusWithin && e.Key is Key.Down or Key.Up )
-        {
-            e.Handled = true;
-            Results.Focus();
-            Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+            case { Key: Key.Escape }:
+                e.Handled = true;
+                Close();
+                break;
+            case { Key: Key.Enter }:
+                e.Handled = true;
+                Choose();
+                break;
+            case { Key: Key.Tab } when Categories is not null && e.KeyModifiers.HasFlag( KeyModifiers.Control ):
+                // Ctrl+Tab moves between categories without leaving the query, as the category strip's arrows do.
+                e.Handled = true;
+                var count = Categories.ItemCount;
+                Categories.SelectedIndex = ( Categories.SelectedIndex + ( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? count - 1 : 1 ) ) % count;
+                break;
+            case { Key: Key.Down or Key.Up } when Query.IsKeyboardFocusWithin:
+                e.Handled = true;
+                Results.Focus();
+                Results.SelectedIndex = Math.Clamp( Results.SelectedIndex + ( e.Key == Key.Down ? 1 : - 1 ), 0, Math.Max( 0, Results.ItemCount - 1 ) );
+                break;
         }
     }
 
@@ -136,7 +134,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     {
         var query = Query.Text ?? "";
         var category = Category;
-        IReadOnlyList<CommandMatch> commands = category switch
+        var commands = category switch
         {
             SearchCategory.Actions => _commands( query ),
             SearchCategory.All when query.Length == 0 => _commands( query ),
@@ -225,19 +223,19 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         var row = new Grid
         {
             ColumnDefinitions = new( "Auto,*,Auto" ),
-            Classes = { "studio-command-palette-row" }
+            Classes = { StudioClasses.CommandPaletteRow }
         };
-        var glyph = icon is { } id ? Glyph( id ) : new Viewbox();
-        glyph.Classes.Add( "studio-command-palette-icon" );
+        var glyph = icon is not null ? Glyph( icon ) : new Viewbox();
+        glyph.Classes.Add( StudioClasses.CommandPaletteIcon );
         row.Children.Add( glyph );
-        row.Classes.Set( "studio-command-unavailable", unavailable );
+        row.Classes.Set( StudioClasses.CommandUnavailable, unavailable );
 
         // An unavailable command stays listed with its reason but is disabled, so it reads and is announced as such.
         row.IsEnabled = !unavailable;
         Place( row,
             new StackPanel
             {
-                Classes = { "studio-command-palette-text" },
+                Classes = { StudioClasses.CommandPaletteText },
                 Children =
                 {
                     new TextBlock
@@ -249,7 +247,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
                     new TextBlock
                 {
                     Text = detail,
-                    Classes = { "studio-muted" },
+                    Classes = { StudioClasses.Muted },
                     TextWrapping = TextWrapping.Wrap
                 }
                 }
@@ -259,7 +257,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         Place( row, new TextBlock
         {
             Text = trailing ?? "",
-            Classes = { "studio-muted", "studio-command-palette-shortcut" },
+            Classes = { StudioClasses.Muted, StudioClasses.CommandPaletteShortcut },
             VerticalAlignment = VerticalAlignment.Center
         }, 0, 2 );
         return row;

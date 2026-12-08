@@ -11,8 +11,7 @@ internal static class GeneratedSpanNormalization
         ImmutableDictionary<string, ImmutableArray<byte>> resources, DirectStylesheet layer,
         IReadOnlySet<int>? blocks, IReadOnlySet<int> generated, CancellationToken ct )
     {
-        var lexical = SourceXml.Read( source, ct ).Where( element => element.Local == HtmlTags.Span
-            && element.Namespace == XmlNamespaces.Xhtml && element.InBody && generated.Contains( element.Start ) )
+        var lexical = SourceXml.Read( source, ct ).Where( element => element is { Local: HtmlTags.Span, Namespace: XmlNamespaces.Xhtml, InBody: true } && generated.Contains( element.Start ) )
             .ToDictionary( element => element.Start );
         var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
         var candidates = body.QuerySelectorAll( HtmlTags.Span )
@@ -39,16 +38,15 @@ internal static class GeneratedSpanNormalization
                 || written.Attribute( MarkupAttributes.Class, "" ) != nested.Attribute( MarkupAttributes.Class, "" )
                 || !pureGenerated.Contains( element ) )
                 continue;
-            if ( CssRules.PropertyIdentity( model.Formatting( element ) ) == CssRules.PropertyIdentity( model.Formatting( child ) ) )
+            if ( CssRules.PropertyIdentity( DesignDocument.Formatting( element ) ) == CssRules.PropertyIdentity( DesignDocument.Formatting( child ) ) )
             {
                 unwrap.Add( element );
             }
         }
         var changes = new List<SourceCleanupChange>();
         var removed = new HashSet<int>();
-        foreach ( var element in unwrap )
+        foreach ( var written in unwrap.Select( element => byElement[ element ] ) )
         {
-            var written = byElement[ element ];
             removed.Add( written.Start );
             if ( written.Empty )
             {
@@ -73,7 +71,7 @@ internal static class GeneratedSpanNormalization
             var classes = written.Attribute( MarkupAttributes.Class, "" );
             if ( string.IsNullOrEmpty( classes ) || classes != second.Attribute( MarkupAttributes.Class, "" )
                 || written.Name != second.Name || written.End != second.Start
-                || CssRules.PropertyIdentity( model.Formatting( first ) ) != CssRules.PropertyIdentity( model.Formatting( next ) ) )
+                || CssRules.PropertyIdentity( DesignDocument.Formatting( first ) ) != CssRules.PropertyIdentity( DesignDocument.Formatting( next ) ) )
                 continue;
             Delete( written.CloseStart, written.End, ErrorText.OptimizationMergeSpans );
             Delete( second.Start, second.OpenEnd, ErrorText.OptimizationMergeSpans );

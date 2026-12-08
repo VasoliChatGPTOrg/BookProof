@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
@@ -11,6 +12,10 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     private const string Header = "/* BookProof direct formatting v1\n";
     private const string StylesheetStem = "Styles/bookproof-overrides";
     private const string ClassNamespacePrefix = "bp-d-";
+
+    /// <summary>Whether a class is one this stylesheet generates for direct formatting.</summary>
+    internal static bool OwnsClass( string className ) => className.StartsWith( ClassNamespacePrefix, StringComparison.Ordinal );
+
     private const int NamespaceIdLength = 8;
     private static readonly byte[] HeaderBytes = Encoding.UTF8.GetBytes( Header );
 
@@ -97,11 +102,11 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
 
     internal DirectStylesheet Fork() => new( Path, Catalog );
 
-    internal int RemoveUnused( Book book, CancellationToken ct )
+    internal void RemoveUnused( Book book, CancellationToken ct )
     {
         if ( Catalog.Styles.IsEmpty )
-            return 0;
-        return RemoveUnused( book.ClassReferences( ct ) );
+            return;
+        RemoveUnused( book.ClassReferences( ct ) );
     }
 
     internal int RemoveUnused( ClassReferenceIndex.Snapshot references )
@@ -134,7 +139,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
         var result = new List<string>();
         foreach ( var token in classes )
         {
-            IReadOnlyDictionary<string, string>? properties = _byClass.TryGetValue( token, out var owned ) ? owned.Properties : legacy?.GetValueOrDefault( token );
+            var properties = _byClass.TryGetValue( token, out var owned ) ? owned.Properties : legacy?.GetValueOrDefault( token );
             if ( properties is null || !properties.Keys.Any( removed.Contains ) )
             {
                 result.Add( token );
@@ -159,7 +164,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     {
         try
         {
-            var catalog = Read( book, false, default )?.Catalog;
+            var catalog = Read( book, false, CancellationToken.None )?.Catalog;
             return catalog is null ? [] : catalog.Styles.Select( style => style.ClassName ).Append( catalog.ScopeClass ).ToImmutableHashSet( StringComparer.Ordinal );
         }
         catch ( InvalidDataException )
@@ -173,7 +178,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
     {
         try
         {
-            var catalog = Read( book, true, default )?.Catalog;
+            var catalog = Read( book, true, CancellationToken.None )?.Catalog;
             if ( catalog is null )
                 return [];
             var classes = catalog.Styles.Where( style => style.Properties.Keys.All( profile.AllowedCssProperties.Contains ) )
@@ -204,7 +209,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
             DirectStyleCatalog parsed;
             try
             {
-                parsed = JsonSerializer.Deserialize<DirectStyleCatalog>( css[ Header.Length .. end ], SavedEntries.Default ) ?? throw new JsonException();
+                parsed = JsonSerializer.Deserialize( css[ Header.Length .. end ], SavedCatalogJson.Default.DirectStyleCatalog ) ?? throw new JsonException();
             }
             catch ( JsonException error )
             {
@@ -257,7 +262,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
         {
             Styles = [ .. value.Styles.OrderBy( style => style.ClassName, StringComparer.Ordinal ) ]
         };
-        var metadata = JsonSerializer.Serialize( ordered ).Replace( "/", "\\u002F" );
+        var metadata = JsonSerializer.Serialize( ordered, CatalogJson.Default.DirectStyleCatalog ).Replace( "/", "\\u002F" );
         return Header + metadata + "\n*/\n\n" + string.Join( "\n\n", ordered.Styles.Select( style => style.Css ) ) + "\n";
     }
 
@@ -275,4 +280,12 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
 
         return prefix;
     }
+
+    [ JsonSerializable( typeof( DirectStyleCatalog ) ) ]
+    private sealed partial class CatalogJson : JsonSerializerContext;
+
+    /// <summary>Reads saved data under the <see cref="SavedEntries"/> policy: annotations and required parameters hold.</summary>
+    [ JsonSourceGenerationOptions( RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true ) ]
+    [ JsonSerializable( typeof( DirectStyleCatalog ) ) ]
+    private sealed partial class SavedCatalogJson : JsonSerializerContext;
 }

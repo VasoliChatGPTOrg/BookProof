@@ -133,7 +133,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.SourceStructureUpdatedInTheActiveDraft, UndoShortcut );
     }
 
-    private void AttachSourceContextMenu( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
+    private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
             menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
@@ -174,8 +174,8 @@ public sealed partial class StudioWindow
     private Task CompleteSourceAsync() => _sourceEdits.RunAsync( work => CompleteSourceAsync( work, false ) );
 
     /// <summary>Whether the active resource is a writable Revision stylesheet or XML resource open in a source editor.</summary>
-    private bool WritableVocabularyResourceSelected => !PdfFocused && State.ActiveSide == BookSide.Revision && State.ActivePath is { } path
-        && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.HasOwnVocabulary( book, path );
+    private bool WritableVocabularyResourceSelected => !PdfFocused && State is { ActiveSide: BookSide.Revision, ActivePath: { } path }
+                                                                   && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.HasOwnVocabulary( book, path );
 
     /// <summary>Completion works in writable XHTML source and in writable stylesheets, package documents, NCX and SVG resources.</summary>
     private string? CompletionUnavailable() => WritableVocabularyResourceSelected ? null : SourceStructureUnavailable( false );
@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
     /// Offers completion after a typed character that opens a tag, a closing tag or an attribute name or value. Typing
     /// in prose, comments or a read-only source, composed input and an open popup (which filters itself) start nothing.
     /// </summary>
-    private void OfferCompletionWhileTyping( AvaloniaEdit.TextEditor editor, SourceBuffer buffer, string? typed )
+    private void OfferCompletionWhileTyping( NativeEditor editor, SourceBuffer buffer, string? typed )
     {
         if ( State.ManualCompletionOnly || typed is not { Length: 1 } || ActiveSourceCompletion is not null || editor.IsReadOnly )
             return;
@@ -250,16 +250,6 @@ public sealed partial class StudioWindow
             EndOffset = result.End
         };
         ActiveSourceCompletion = window;
-        void Insert( ISegment segment, SourceCompletionEntry entry )
-        {
-            if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || CommandUnavailable( "source-complete" ) is not null || segment.Offset < 0 || segment.EndOffset > buffer.Draft.Length || buffer.Draft[ .. segment.Offset ] != before || buffer.Draft[ segment.EndOffset .. ] != after )
-            {
-                GlobalStatus.Text = UiText.SourceContextChangedRequestCompletionAgain;
-                return;
-            }
-            editor.Document.Replace( segment.Offset, segment.Length, entry.Text );
-            editor.CaretOffset = segment.Offset + entry.Text.Length;
-        }
         foreach ( var entry in result.Entries )
         {
             window.CompletionList.CompletionData.Add( new SourceCompletionData( entry, Insert ) );
@@ -275,9 +265,21 @@ public sealed partial class StudioWindow
         editor.TextArea.Focus();
         window.Show();
         GlobalStatus.Text = UiText.Format( UiText.LocalSuggestionsEnterTabInsertsEscapeCancels, result.Context, result.Entries.Count, result.Total > result.Entries.Count ? UiText.Format( UiText.SourceCompletionTruncated, result.Total ) : "" );
+        return;
+
+        void Insert( ISegment segment, SourceCompletionEntry entry )
+        {
+            if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || CommandUnavailable( "source-complete" ) is not null || segment.Offset < 0 || segment.EndOffset > buffer.Draft.Length || buffer.Draft[ .. segment.Offset ] != before || buffer.Draft[ segment.EndOffset .. ] != after )
+            {
+                GlobalStatus.Text = UiText.SourceContextChangedRequestCompletionAgain;
+                return;
+            }
+            editor.Document.Replace( segment.Offset, segment.Length, entry.Text );
+            editor.CaretOffset = segment.Offset + entry.Text.Length;
+        }
     }
 
-    private void AttachSourceCompletion( AvaloniaEdit.TextEditor editor, SourceBuffer buffer )
+    private void AttachSourceCompletion( NativeEditor editor, SourceBuffer buffer )
     {
         editor.TextArea.TextEntered += ( _, e ) => OfferCompletionWhileTyping( editor, buffer, e.Text );
         editor.AddHandler( KeyDownEvent,

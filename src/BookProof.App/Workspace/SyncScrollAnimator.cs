@@ -67,12 +67,10 @@ internal sealed class SyncScrollAnimator
 
         var motion = new Motion( current, apply, target, viewport, operation );
         _motions[ follower ] = motion;
-        if ( !_running )
-        {
-            _running = true;
-            _ = RunFramesAsync();
-        }
-
+        if ( _running )
+            return motion.Arrived.Task;
+        _running = true;
+        _ = RunFramesAsync();
         return motion.Arrived.Task;
     }
 

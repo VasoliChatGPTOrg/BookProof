@@ -15,10 +15,10 @@ namespace Vipl.BookProof.Core;
 internal static class SceneBreakHeuristic
 {
     /// <summary>An ornament line is short; a longer run of symbols is a rule drawn with characters or ordinary text.</summary>
-    internal const int MaximumMarkerLength = 16;
+    private const int MaximumMarkerLength = 16;
 
     /// <summary>Repeating this many ornaments is a deliberate scene break.</summary>
-    internal const int UnambiguousRepetition = 3;
+    private const int UnambiguousRepetition = 3;
 
     private static readonly FrozenSet<char> Ornaments = "*∗✱✲✳✴✵✶✷✸✹✺✻✼✽❋⁂#~∼•◦·⋅◊◇◆♦❖❦❧☙⸙★☆".ToFrozenSet();
 

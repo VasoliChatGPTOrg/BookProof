@@ -5,21 +5,18 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     /// <summary>The History panel's live view of the same snapshot the History dialog shows.</summary>
-    private readonly StackPanel _historyPanel = new()
+    internal StackPanel HistoryPanel { get; } = new()
     {
-        Name = "StudioHistoryPanel",
-        Classes = { "studio-history-panel" }
+        Name = "StudioHistoryPanel"
     };
 
-    private readonly TextBlock _historySummary = StudioControls.Text( string.Empty );
-    private readonly TextBlock _historyUndoTarget = StudioControls.Text( string.Empty );
-    private readonly TextBlock _historyRedoTarget = StudioControls.Text( string.Empty );
+    private readonly TextBlock _historySummary = Text( string.Empty );
+    private readonly TextBlock _historyUndoTarget = Text( string.Empty );
+    private readonly TextBlock _historyRedoTarget = Text( string.Empty );
     private readonly ListBox _historyDrafts = new()
     {
-        Classes = { "studio-history-drafts" }
+        Classes = { StudioClasses.HistoryDrafts }
     };
-
-    internal StackPanel HistoryPanel => _historyPanel;
 
     private StackPanel HistoryPanelContent()
     {
@@ -29,12 +26,12 @@ public sealed partial class StudioWindow
         }
 
         AutomationProperties.SetName( _historyDrafts, UiText.DraftHistory );
-        _historyPanel.Children.AddRange( [ _historySummary,
+        HistoryPanel.Children.AddRange( [ _historySummary,
             Row( Text( UiText.Undo ), _historyUndoTarget ),
             Row( Text( UiText.Redo ), _historyRedoTarget ),
             _historyDrafts,
             Row( Cmd( "undo", UiText.Undo, "undo" ), Cmd( "redo", UiText.Redo, "redo" ), Cmd( "history", UiText.History, "history" ) ) ] );
-        return _historyPanel;
+        return HistoryPanel;
     }
 
     /// <summary>Shows the current history in the panel; edits, undo, redo and draft changes refresh it with the history commands.</summary>

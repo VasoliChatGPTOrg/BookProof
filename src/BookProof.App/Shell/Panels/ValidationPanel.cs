@@ -21,13 +21,13 @@ internal sealed class ValidationPanel
             Text = UiText.NoRevisionValidated,
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness( ScopeInset ),
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         Summary = RegisterControl( names, "StudioInspectorValidation", new TextBlock
         {
             Text = UiText.OpenARevisionToValidateIt,
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         Inspector = new Expander
         {
@@ -37,22 +37,24 @@ internal sealed class ValidationPanel
         };
         Diagnostics = RegisterControl( names, "StudioSourceDiagnostics", new ListBox
         {
-            Classes = { "studio-source-diagnostics" },
+            Classes = { StudioClasses.SourceDiagnostics },
             ItemTemplate = new FuncDataTemplate<SourceDiagnosticRow>( ( row, _ ) => DiagnosticText( row ) )
         } );
         AutomationProperties.SetName( Diagnostics, UiText.SourceSyntaxDiagnostics );
-        SourceDiagnostics = RegisterControl( names, "StudioSourceDiagnosticsPanel", new StackPanel
-        {
-            IsVisible = false,
-            Children =
+        SourceDiagnostics = RegisterControl( names,
+            "StudioSourceDiagnosticsPanel",
+            new StackPanel
             {
-                new TextBlock
+                IsVisible = false,
+                Children =
+                {
+                    new TextBlock
                 {
                     Text = UiText.SourceSyntaxErrorsSelectToOpenTheExactRange, TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-source-diagnostics-heading" }
+                    Classes = { StudioClasses.SourceDiagnosticsHeading }
                 }, Diagnostics
-            }
-        } );
+                }
+            } );
     }
 
     private static TextBlock DiagnosticText( SourceDiagnosticRow? row )
@@ -63,7 +65,7 @@ internal sealed class ValidationPanel
         {
             Text = row.ToString(),
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-source-diagnostic" }
+            Classes = { StudioClasses.SourceDiagnostic }
         };
         AutomationProperties.SetName( text, row.ToString() );
         ToolTip.SetTip( text, row.ToString() );

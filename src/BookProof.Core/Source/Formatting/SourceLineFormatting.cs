@@ -20,7 +20,7 @@ public static partial class SourceFormatting
 {
     private readonly record struct LineBoundary( int Start, int Length, int Indent );
 
-    [ GeneratedRegex( "[ \\t\\r\\n\\f]+", RegexOptions.CultureInvariant ) ]
+    [ GeneratedRegex( @"[ \t\r\n\f]+", RegexOptions.CultureInvariant ) ]
     private static partial Regex HtmlSpaces();
 
     private static string CollapseHtmlSpaces( string value ) => HtmlSpaces().Replace( value, " " );
@@ -65,11 +65,9 @@ public static partial class SourceFormatting
             }
         }
         var formatted = WrapBoundaries( source, boundaries.Where( item => item.Start >= start && item.Start + item.Length <= end ), options, ct );
-        if ( !Equivalent( source, formatted.Text, safeWhitespace ) )
-        {
-            throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained );
-        }
-        return formatted;
+        return !Equivalent( source, formatted.Text, safeWhitespace )
+            ? throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained )
+            : formatted;
     }
 
     private static void AddBlockBoundaries( string source, SourceElement[] elements, List<LineBoundary> boundaries, CancellationToken ct )
@@ -85,8 +83,8 @@ public static partial class SourceFormatting
             }
             if ( parents.TryPeek( out var parent ) && parent.Namespace == XmlNamespaces.Xhtml && element.Namespace == XmlNamespaces.Xhtml &&
                 parents.All( ancestor => ancestor.Local != HtmlTags.Preformatted && !ancestor.IsSemanticReference ) &&
-                parent.Local is ( HtmlTags.Body or HtmlTags.Div or HtmlTags.Section ) &&
-                element.Local is ( HtmlTags.Paragraph or HtmlTags.Div or HtmlTags.Section ) && !element.IsSemanticReference )
+                parent.Local is HtmlTags.Body or HtmlTags.Div or HtmlTags.Section &&
+                element.Local is HtmlTags.Paragraph or HtmlTags.Div or HtmlTags.Section && !element.IsSemanticReference )
             {
                 if ( element.Start == parent.OpenEnd || previousBlocks.Contains( ( parent.Start, element.Start ) ) )
                 {
@@ -113,11 +111,9 @@ public static partial class SourceFormatting
         var boundaries = CssDeclarationBoundaries( source, ct );
         var formatted = WrapBoundaries( source, boundaries, options, ct );
         var parser = new CssParser();
-        if ( RuleText( source ) != RuleText( formatted.Text ) )
-        {
-            throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent );
-        }
-        return formatted;
+        return RuleText( source ) != RuleText( formatted.Text )
+            ? throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent )
+            : formatted;
 
         string RuleText( string css ) => string.Concat( parser.ParseStyleSheet( css ).Rules.Select( rule => rule.CssText ) );
     }
@@ -159,7 +155,12 @@ public static partial class SourceFormatting
                     open.Push( character );
                     break;
                 case '}' or ']' or ')':
-                    var opening = character == '}' ? '{' : character == ']' ? '[' : '(';
+                    var opening = character switch
+                    {
+                        '}' => '{',
+                        ']' => '[',
+                        _ => '('
+                    };
                     if ( !open.TryPop( out var actual ) || actual != opening )
                     {
                         throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent );
@@ -167,7 +168,7 @@ public static partial class SourceFormatting
                     break;
                 case ';' when open.Count == 1 && open.Peek() == '{':
                     var end = index + 1;
-                    while ( end < source.Length && source[ end ] is ( ' ' or '\t' ) )
+                    while ( end < source.Length && source[ end ] is ' ' or '\t' )
                     {
                         end ++;
                     }

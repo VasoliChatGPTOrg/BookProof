@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
 
-    private readonly TextBlock _changePosition = Text( string.Empty, "muted" );
+    private readonly TextBlock _changePosition = Text( string.Empty, StudioClasses.Muted );
 
     private void RegisterRibbonChoices()
     {
@@ -47,14 +47,16 @@ public sealed partial class StudioWindow
             return Session.Project.Options.Granularity == DiffGranularity.Character;
         if ( PrintCommandState( id ) is { } printed )
             return printed;
+        if ( ProblemFilterState( id ) is { } listed )
+            return listed;
         return id switch
         {
             "proof-live" => State.Proofing.Live,
             "small-caps" => SmallCapsShown,
             "maximize-editor" => EditorMaximized,
             "swap-text-panes" => State.TextPanesSwapped,
-            OriginalReferenceCommand => State.Mode == WorkMode.Compare && State.OriginalPaneShown && Session.Project.Before is not null,
-            PdfReferenceCommand => State.Mode == WorkMode.Compare && State.ThreeWay,
+            OriginalReferenceCommand => State is { Mode: WorkMode.Compare, OriginalPaneShown: true } && Session.Project.Before is not null,
+            PdfReferenceCommand => State is { Mode: WorkMode.Compare, ThreeWay: true },
             "validation-epub2" => Session.Project.Profile.Ruleset == EpubRuleset.Epub2,
             "validation-epub3" => Session.Project.Profile.Ruleset == EpubRuleset.Epub3,
             "validation-profile" => Session.Project.Profile.Ruleset == EpubRuleset.Custom,
@@ -145,19 +147,19 @@ public sealed partial class StudioWindow
         ShowActiveLayoutName();
         foreach ( var gap in _ribbonGaps.Values )
         {
-            if ( Commands.TryGetValue( gap.Id, out var controls ) )
+            if ( !Commands.TryGetValue( gap.Id, out var controls ) )
+                continue;
+            var enabled = CommandUnavailable( gap.Id ) is null;
+            foreach ( var control in controls )
             {
-                var enabled = CommandUnavailable( gap.Id ) is null;
-                foreach ( var control in controls )
-                {
-                    control.IsEnabled = enabled;
-                }
+                control.IsEnabled = enabled;
             }
         }
         ShowCommandToggle( "proof-live", State.Proofing.Live );
         ShowCommandToggle( "small-caps", SmallCapsShown );
         ShowInspectorTableActions();
         ShowChoiceValues();
+        ShowReadingToggles();
         var count = Session.Buffers.Count( b => b.Modified );
         _status.ShowDrafts( count );
         foreach ( var button in ( Commands.GetValueOrDefault( "drafts" ) ?? [] ).OfType<Button>() )
@@ -192,7 +194,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SelectMatchingDocumentObject;
             return;
         }
-        var target = Vipl.BookProof.Core.SourceNavigation.Resolve( book, buffer.Path, href );
+        var target = SourceNavigation.Resolve( book, buffer.Path, href );
         await OpenExplorerLocationAsync( new DocumentLocation( buffer.Side, target.Path )
         {
             ElementId = target.Fragment

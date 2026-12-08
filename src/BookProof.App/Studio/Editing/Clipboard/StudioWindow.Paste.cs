@@ -28,12 +28,10 @@ public sealed partial class StudioWindow
             ( source, _, _, ct ) =>
             {
                 var range = ContentTextRange( context.Selection );
-                if ( acrossBlocks )
-                {
-                    var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
-                    return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode.Value, context.Profile, ct );
-                }
-                return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
+                if ( !acrossBlocks )
+                    return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
+                var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
+                return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode.Value, context.Profile, ct );
             },
             UiText.PasteAddedToDraft,
             Current );
@@ -41,6 +39,8 @@ public sealed partial class StudioWindow
         {
             ResumeContentParagraph( context.Selection.Source.Buffer );
         }
+
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -68,6 +68,7 @@ public sealed partial class StudioWindow
             ( source, anchor, active, ct ) => SourceTables.InsertRows( source, anchor, active, table, headerRow, context.Profile, ct ),
             UiText.TableUpdatedDraft,
             Current );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -85,7 +86,7 @@ public sealed partial class StudioWindow
             ( _, args ) => Events.Start( async () =>
         {
             var paste = args.Key == Key.V && ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Alt ) ||
-                args.Key == Key.Insert && args.KeyModifiers == KeyModifiers.Shift;
+                args is { Key: Key.Insert, KeyModifiers: KeyModifiers.Shift };
             if ( !paste || ContentUsesCode || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;

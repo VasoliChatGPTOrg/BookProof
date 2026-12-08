@@ -35,9 +35,7 @@ public static class BinaryFormat
             return ".otf";
         if ( bytes.StartsWith( "wOFF"u8 ) )
             return ".woff";
-        if ( bytes.StartsWith( "wOF2"u8 ) )
-            return ".woff2";
-        return null;
+        return bytes.StartsWith( "wOF2"u8 ) ? ".woff2" : null;
     }
 
     /// <summary>The media type of a recognized format, or null when <paramref name="bytes"/> match none.</summary>

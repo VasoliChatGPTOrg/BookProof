@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>Runs Connect Zotero and returns its dialog once the first check has answered.</summary>
-    private ( Task Command, ZoteroConnectionDialog Dialog ) OpenZoteroConnection( StudioWindow studio )
+    private static ( Task Command, ZoteroConnectionDialog Dialog ) OpenZoteroConnection( StudioWindow studio )
     {
         var command = studio.ExecuteAsync( "zotero-connect" );
         WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroConnectionDialog>().Any() );
@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Sets what the scripted Zotero is, asks the dialog to check again and waits for the answer.</summary>
-    private void RecheckZotero( ZoteroConnectionDialog dialog, ReferenceProviderStatus state )
+    private static void RecheckZotero( ZoteroConnectionDialog dialog, ReferenceProviderStatus state )
     {
         ScriptedZotero.State = state;
         Find<Button>( dialog, "ZoteroCheck" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -23,7 +23,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Connects or disconnects the scripted Zotero through the connection dialog, as a reader does.</summary>
-    private void SetZoteroConnected( StudioWindow studio, bool connected )
+    private static void SetZoteroConnected( StudioWindow studio, bool connected )
     {
         ScriptedZotero.State = ReferenceProviderStatus.Connected;
         var ( command, dialog ) = OpenZoteroConnection( studio );
@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
         Pump( command );
     }
 
-    private ( Task Command, ZoteroLibraryDialog Dialog ) OpenZoteroLibrary( StudioWindow studio )
+    private static ( Task Command, ZoteroLibraryDialog Dialog ) OpenZoteroLibrary( StudioWindow studio )
     {
         var command = studio.ExecuteAsync( "citation-library" );
         WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroLibraryDialog>().Any() );
@@ -40,6 +40,8 @@ internal sealed partial class GuiSuite
         return ( command, dialog );
     }
 
+    // Issue #387: the citation picker searches and browses the connected Zotero library; this protects paging, telling
+    // editions apart, kept choices across searches, offline reuse of what was read and a single Undo step.
     private void ZoteroLibraryWorkflow() => Test( "Zotero library searches and pages real records, tells editions apart, keeps chosen records across searches, works offline from what it read and adds them in one Undo step",
         () =>
     {
@@ -57,7 +59,7 @@ internal sealed partial class GuiSuite
             var status = Find<TextBlock>( dialog, "ZoteroLibraryStatus" );
             var search = Find<TextBox>( dialog, "ZoteroLibrarySearch" );
             var add = Find<Button>( dialog, "ZoteroLibraryAdd" );
-            var total = ScriptedZotero.GeneratedRecords + 3;
+            const int total = ScriptedZotero.GeneratedRecords + 3;
             string[] Captions() => [ .. records.Items.OfType<ViewChoice<BibliographicItem>>().Select( row => row.Caption ) ];
             void Search( string text )
             {
@@ -97,7 +99,7 @@ internal sealed partial class GuiSuite
             add.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             var added = studio.Session.Project.Citations.Items;
-            Check( added.Select( item => item.Key.Item ).SequenceEqual( [ "KANT1781", "KANT1787", "ANDR1954" ] ) && added.All( item => item.Key is { Provider: "zotero", Library: "user:7001" } && item.Version == "7" )
+            Check( added.Select( item => item.Key.Item ).SequenceEqual( [ "KANT1781", "KANT1787", "ANDR1954" ] ) && added.All( item => item is { Key: { Provider: "zotero", Library: "user:7001" }, Version: "7" } )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.ZoteroRecordsAdded, 3, 0, 0 ),
                 "The chosen records were not added with their identity and version: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, initial ) && !studio.Session.HasDrafts, "Adding records changed the book" );

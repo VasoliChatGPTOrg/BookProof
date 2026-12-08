@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
             marker?.Label,
             marker?.Order,
             mapping?.Basis,
-            Anchor = mapping?.Anchor,
+            mapping?.Anchor,
             Session.Project.PageMapping.Offset
         },
             ValidationProfile.JsonOptions );
@@ -87,9 +87,9 @@ public sealed partial class StudioWindow
 
     internal PdfVerification? CurrentPdfVerification()
     {
-        if ( _liveChange is null )
-            return null;
-        return Session.Project.PdfVerifications.LastOrDefault( v => v.Fingerprint == _liveChange.Fingerprint && VerificationContext( v.Page ) is { } context && v.Matches( context ) );
+        return _liveChange is null
+            ? null
+            : Session.Project.PdfVerifications.LastOrDefault( v => v.Fingerprint == _liveChange.Fingerprint && VerificationContext( v.Page ) is { } context && v.Matches( context ) );
     }
 
     private bool HasStalePdfVerification()
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
             return null;
         if ( PdfRegionUnavailable() is { } unavailable )
             return unavailable;
-        if ( Session.Buffers.Any( b => b.Side == BookSide.Revision && b.Modified ) )
+        if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
             return UiText.ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification;
         return VerificationContext( Session.Project.PdfPage ) is null ? UiText.ShowTheSelectedChangeSResolvedPhysicalPDFPage : null;
     }
@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
     private void UpdatePdfInspector()
     {
         var loaded = !_pdfRetired && !Session.Project.PdfContent.IsDefault && _scan.PageCount > 0;
-        var ready = loaded && !_scan.Rendering && _scan.RenderError is null && _scan.Raster is not null && _scan.RenderedPage == Session.Project.PdfPage;
+        var ready = loaded && _scan is { Rendering: false, RenderError: null, Raster: not null } && _scan.RenderedPage == Session.Project.PdfPage;
         // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
         var visible = ready && _pdfInspection.Root.IsExpanded;
         _pdfInspection.Image.Source = visible ? _scan.Raster : null;

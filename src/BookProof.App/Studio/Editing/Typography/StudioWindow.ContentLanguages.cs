@@ -10,9 +10,8 @@ public sealed partial class StudioWindow
         var version = session.ChangeVersion;
         var sources = CaptureRevisionTextSources( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).Distinct( StringComparer.OrdinalIgnoreCase ).ToArray();
-        var excluded = session.Buffers.Count( buffer => buffer.Side == BookSide.Revision && buffer.Error is not null );
+        var excluded = session.Buffers.Count( buffer => buffer is { Side: BookSide.Revision, Error: not null } );
         var uses = await Task.Run( () => sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, work.Token ) ).ToArray(), work.Token );
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.After, book ) && session.ChangeVersion == version;
         if ( !Current() )
             return;
         var dialog = new LanguageInventoryDialog( uses, metadata, excluded );
@@ -27,5 +26,7 @@ public sealed partial class StudioWindow
         {
             SourceOffset = use.Offset
         } );
+        return;
+        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.After, book ) && session.ChangeVersion == version;
     } );
 }

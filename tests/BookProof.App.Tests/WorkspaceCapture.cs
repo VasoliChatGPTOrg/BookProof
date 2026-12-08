@@ -1,13 +1,5 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Headless;
-using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
-using Vipl.BookProof.App;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -78,6 +70,8 @@ internal static class WorkspaceCapture
         {
             studio.CloseTestSession();
         }
+
+        return;
 
         void Command( string id )
         {

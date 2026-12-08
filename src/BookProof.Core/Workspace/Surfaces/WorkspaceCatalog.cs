@@ -12,10 +12,10 @@ public enum WorkspaceKind
 /// </summary>
 public sealed class WorkspaceSurfaceState
 {
-    public StudioRibbonTab? RibbonTab { get; set; }
-    public WorkspaceLayoutKind Layout { get; set; }
-    public EditingArrangement Arrangement { get; set; }
-    public WorkspaceLayoutPreset? Preset { get; set; }
+    public StudioRibbonTab? RibbonTab { get; init; }
+    public WorkspaceLayoutKind Layout { get; init; }
+    public EditingArrangement Arrangement { get; init; }
+    public WorkspaceLayoutPreset? Preset { get; init; }
 }
 
 /// <summary>
@@ -47,35 +47,48 @@ public static class WorkspaceCatalog
             WorkMode.Compare,
             StudioRibbonTab.Compare,
             [ StudioRibbonTab.Home, StudioRibbonTab.Proofing, StudioRibbonTab.Compare, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub ] ),
-        new( WorkspaceKind.Reading, WorkMode.Edit, StudioRibbonTab.View, [ StudioRibbonTab.View ], [], EditingArrangement.Reading ),
+            [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Validation ] ),
+        new( WorkspaceKind.Reading,
+            WorkMode.Edit,
+            StudioRibbonTab.Reading,
+            [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ],
+            [],
+            EditingArrangement.Reading ),
         new( WorkspaceKind.Print,
             WorkMode.Edit,
             StudioRibbonTab.PageLayout,
             [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput, StudioRibbonTab.View ],
-            [] ),
+            [ StudioRibbonTab.Validation ] ),
         new( WorkspaceKind.Structure,
             WorkMode.Edit,
             StudioRibbonTab.Epub,
-            [ StudioRibbonTab.Epub, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
             [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Proofing ],
             EditingArrangement.Validation ),
         new( WorkspaceKind.Review,
             WorkMode.Edit,
             StudioRibbonTab.Proofing,
-            [ StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ],
             [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.References, StudioRibbonTab.Epub ],
             EditingArrangement.Proofreading ),
-        new( WorkspaceKind.Publishing, WorkMode.Edit, StudioRibbonTab.Epub, [ StudioRibbonTab.Epub, StudioRibbonTab.View ], [ StudioRibbonTab.Proofing ] ),
+        new( WorkspaceKind.Publishing,
+            WorkMode.Edit,
+            StudioRibbonTab.Publishing,
+            [ StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Proofing ] ),
         new( WorkspaceKind.Styles, WorkMode.Edit, StudioRibbonTab.Styles, [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.View ], [ StudioRibbonTab.Home ] ),
         new( WorkspaceKind.References, WorkMode.Edit, StudioRibbonTab.References,
             [ StudioRibbonTab.References, StudioRibbonTab.View ],
             [ StudioRibbonTab.Home, StudioRibbonTab.Insert ] ),
-        new( WorkspaceKind.Accessibility, WorkMode.Edit, StudioRibbonTab.Proofing,
-            [ StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
+        new( WorkspaceKind.Accessibility, WorkMode.Edit, StudioRibbonTab.Validation,
+            [ StudioRibbonTab.Validation, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
             [],
             EditingArrangement.Validation ),
-        new( WorkspaceKind.Automation, WorkMode.Edit, StudioRibbonTab.View, [ StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] ),
+        new( WorkspaceKind.Automation,
+            WorkMode.Edit,
+            StudioRibbonTab.Automation,
+            [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Epub ] ),
         new( WorkspaceKind.Designer, WorkMode.Edit, StudioRibbonTab.View, [ StudioRibbonTab.View ], [] )
     ];
 

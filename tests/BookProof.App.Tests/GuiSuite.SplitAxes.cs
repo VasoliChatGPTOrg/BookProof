@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Documents;
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -29,8 +27,6 @@ internal sealed partial class GuiSuite
                     Check( stacked ? layout.Grid.ColumnDefinitions.Count == 0 : layout.Grid.RowDefinitions.Count == 0, "The Split created definitions on the other axis" );
                 }
             }
-
-            studio.CloseTestSession();
         } );
     }
 }

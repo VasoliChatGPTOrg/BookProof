@@ -78,6 +78,9 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #154 (CODE-04): a diagnostic names the actual file, line, column and range, and selecting it navigates
+        // to the source; this protects navigation into invalid drafts without applying them or guessing from stale
+        // results.
         Test( "Source diagnostics navigate exact invalid draft ranges across resources without applying or guessing stale errors",
             () =>
         {
@@ -89,20 +92,20 @@ internal sealed partial class GuiSuite
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var valid = first.Draft;
             var other = second.Draft;
-            var bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Čć</wrong></body></html>";
+            const string bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body><p>Čć</wrong></body></html>";
             studio.Session.UpdateDraft( first, bad );
             studio.Session.UpdateDraft( second, other.Replace( "</body>", "<broken></body>" ) );
             Execute( studio, "validation" );
             var list = Find<ListBox>( studio, "StudioSourceDiagnostics" );
             Check( list.ItemCount == 2 && Find<StackPanel>( studio, "StudioSourceDiagnosticsPanel" ).IsVisible );
             var row = list.Items.OfType<SourceDiagnosticRow>().Single( r => r.Path == "book.xhtml" );
-            Check( row.IsDraft && row.Diagnostic.Line == 2 );
+            Check( row is { IsDraft: true, Diagnostic.Line: 2 } );
             studio.State.Scope = BookViewScope.EntireEpub;
             list.SelectedItem = row;
             Dispatcher.UIThread.RunJobs();
             Pump( studio.DiagnosticNavigationTask );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( editor.SelectedText == "wrong" && editor.IsKeyboardFocusWithin && studio.State.Scope == BookViewScope.EntireEpub && first.Draft == bad && second.Modified && Preserved( book, bytes ) );
+            Check( editor is { SelectedText: "wrong", IsKeyboardFocusWithin: true } && studio.State.Scope == BookViewScope.EntireEpub && first.Draft == bad && second.Modified && Preserved( book, bytes ) );
             studio.Session.UpdateDraft( first, valid );
             Check( list.ItemCount == 1 );
             var active = studio.State.ActivePath;
@@ -156,7 +159,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
             Check( !representation.IsEnabled );
-            studio.CloseTestSession();
         } );
 
         Test( "Find options expose case word and regex modes without normalizing text or claiming invalid regex success",
@@ -207,7 +209,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.FindTask );
             Check( Find<Button>( studio, "StudioFindOptions" ).IsEnabled && buffer.Draft == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Rendered Find Next Previous retains Code Design Split flow scope roles and draft selections",
@@ -273,7 +274,7 @@ internal sealed partial class GuiSuite
                             Check( target.Selection!.Active.BlockIndex != first, context + " next" );
                             Execute( studio, "find-previous" );
                             Check( target.Selection!.Active.BlockIndex == first, context + " previous" );
-                            Check( pending.Draft == draft && other.Draft == preserved && studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b.ReadOnly && !b.Modified ),
+                            Check( pending.Draft == draft && other.Draft == preserved && studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b is { ReadOnly: true, Modified: false } ),
                                 context + " draft safety" );
                         }
                     }
@@ -288,7 +289,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).Selection!.Direction == SelectionDirection.None && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( t => t.Tag is DocumentLocation { Side: BookSide.Revision, Path: "second.xhtml" } ).All( t => string.IsNullOrEmpty( t.SelectedText ) ),
                 "Zero-length rendered match expanded to its inline element" );
             Check( Preserved( original, before ) && Preserved( revision, after ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Replacement preview cancellation application and batch undo retain other drafts and original data",
@@ -329,10 +329,12 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "book.xhtml" );
             RunFind( studio, "title", 0 );
             Execute( studio, "find-next", "replace" );
-            Check( studio.GlobalStatus.Text!.Contains( "only for editable revision" ) && !studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
+            Check( studio.GlobalStatus.Text!.Contains( "only for editable revision" ) && studio.OwnedWindows.All( w => w.Name != "StudioReplacementPreview" ) );
             studio.CloseTestSession();
         } );
 
+        // Issue #159 (FIND-06): replacement across inline tags preserves structure; this protects markup and draft
+        // ownership through the Code, Design and Split previews and Undo.
         Test( "Structured replacement preserves markup and draft ownership through Code Design Split preview and Undo",
             () =>
         {
@@ -343,7 +345,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var unrelated = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
             studio.Session.UpdateDraft( unrelated, "<html" );
-            var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p id='keep'>Target <span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text</p></body></html>";
             foreach ( var editor in new[] { "code", "design", "split" } )
             {
                 studio.Session.UpdateDraft( buffer, source );
@@ -368,7 +370,7 @@ internal sealed partial class GuiSuite
             RunFind( studio, "Target (inline)", 0 );
             Find<TextBox>( studio, "StudioReplace" ).Text = "$1";
             Execute( studio, "replace-all" );
-            Check( studio.GlobalStatus.Text!.Contains( "substitutions are not supported" ) && buffer.Draft == source && !studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
+            Check( studio.GlobalStatus.Text!.Contains( "substitutions are not supported" ) && buffer.Draft == source && studio.OwnedWindows.All( w => w.Name != "StudioReplacementPreview" ) );
             Find<MenuItem>( studio, "StudioFindRegex" ).IsChecked = false;
             studio.Session.UpdateDraft( buffer, source.Replace( "Target ", "EndFile" ).Replace( "<span hidden='hidden'>Hidden</span><em id='inline'>inline</em> &amp; text", "" ) );
             var second = studio.Session.Open( BookSide.Revision, "second.xhtml" );
@@ -378,7 +380,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "replace-all" );
             Check( studio.GlobalStatus.Text!.Contains( "cross-file/unmapped" ) );
             Check( Preserved( book, saved ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Shared draft history spans Code Design Split view rebuilds keyboard Undo Redo and commit boundaries",
@@ -406,13 +407,14 @@ internal sealed partial class GuiSuite
                 studio.MouseUp( point, MouseButton.Left );
             }
             Dispatcher.UIThread.RunJobs();
-            Check( edit.IsVisible && edit.IsKeyboardFocusWithin, $"Design editor did not activate at {point}; display {display.Bounds}; visible {edit.IsVisible}; focus {edit.IsKeyboardFocusWithin}" );
+            Check( edit is { IsVisible: true, IsKeyboardFocusWithin: true }, $"Design editor did not activate at {point}; display {display.Bounds}; visible {edit.IsVisible}; focus {edit.IsKeyboardFocusWithin}" );
             edit.Text = edit.Text!.Replace( "Code edit", "Design edit" );
             Dispatcher.UIThread.RunJobs();
             Check( source.Text == buffer.Draft && buffer.Draft.Contains( "Design edit" ) && buffer.CanUndo && source.Document.UndoStack.SizeLimit == 0 && !edit.IsUndoEnabled );
             KeyStroke( studio, Key.Z, CommandKey, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Code edit" ) && !buffer.Draft.Contains( "Design edit" ) && buffer.CanRedo );
-            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t.IsVisible && t.IsKeyboardFocusWithin && t.Text!.Contains( "Code edit" ) ), "Undo lost the Design typing focus" );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t is { IsVisible: true, IsKeyboardFocusWithin: true } && t.Text!.Contains( "Code edit" ) ),
+                "Undo lost the Design typing focus" );
             KeyStroke( studio, Key.Z, CommandKey | RawInputModifiers.Shift, PhysicalKey.Z, "z" );
             Check( buffer.Draft.Contains( "Design edit" ) );
             Execute( studio, "view-code", "view-design", "view-split" );
@@ -432,7 +434,7 @@ internal sealed partial class GuiSuite
             Check( Preserved( book, committed ) );
             other.Discard();
             Execute( studio, "apply-drafts" );
-            Check( !buffer.Modified && !buffer.CanUndo && studio.Session.CanUndo );
+            Check( buffer is { Modified: false, CanUndo: false } && studio.Session.CanUndo );
             Execute( studio, "undo" );
             Check( buffer.Draft == baseline && !buffer.Modified );
             Execute( studio, "redo" );
@@ -495,7 +497,6 @@ internal sealed partial class GuiSuite
             }
 
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
-            studio.CloseTestSession();
         } );
         // Introduced by 27816614 "Export immutable scoped validation reports as protected JSON snapshots" (no issue cited):
         // a failed validation JSON write restores the controls, and concurrent edits do not change the exported snapshot.
@@ -547,9 +548,12 @@ internal sealed partial class GuiSuite
                 var document = File.ReadAllText( destination );
                 Check( document.Length > 0 && buffer.Modified && ( extension == ".html" ? document.Contains( "<table>", StringComparison.Ordinal ) : !document.StartsWith( "<!doctype", StringComparison.Ordinal ) ) );
             }
-            studio.CloseTestSession();
         } );
 
+        // Introduced by f45a6fa5 "Cover Design review mark isolation through copy preview and persistence" (no issue
+        // cited): Design difference and review marks stay out of copied XHTML and CSS, the saved project and the EPUB.
+        // Issue #503 (TD-56): the project save and the EPUB export go through SaveAndExport, so renaming the temp
+        // folder member to TempDirectory leaves no copied block.
         Test( "Design difference and review marks stay outside clipboard XHTML CSS and EPUB when invalid drafts use the last valid preview",
             () =>
         {
@@ -561,7 +565,10 @@ internal sealed partial class GuiSuite
             var revisionBytes = Snapshot( after );
             var studio = OpenBooks( before, after );
             Execute( studio, "current-html" );
-            var paragraph = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( block => block.Tag is DocumentLocation location && location.Side == BookSide.Original && block.Inlines!.OfType<Run>().Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
+            var paragraph = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( block => block.Tag is DocumentLocation
+            {
+                Side: BookSide.Original
+            } && block.Inlines!.OfType<Run>().Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
             paragraph.Focus();
             paragraph.SelectAll();
             var selected = paragraph.SelectedText;
@@ -575,22 +582,15 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- unclosed" );
             Pump( studio.RefreshLiveAsync() );
-            Check( buffer.Error is not null && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( block => block.Tag is DocumentLocation location && location.Side == BookSide.Revision ).SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).All( run => run.TextDecorations != Avalonia.Media.TextDecorations.Underline && run.TextDecorations != Avalonia.Media.TextDecorations.Strikethrough ) );
+            Check( buffer.Error is not null && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( block => block.Tag is DocumentLocation
+            {
+                Side: BookSide.Revision
+            } ).SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).All( run => run.TextDecorations != Avalonia.Media.TextDecorations.Underline && run.TextDecorations != Avalonia.Media.TextDecorations.Strikethrough ) );
             Check( Preserved( after, revisionBytes ) && Preserved( before, originalBytes ) && studio.Session.Project.Reviewed.Contains( change.Fingerprint ) );
             buffer.Discard();
             Pump( studio.RefreshLiveAsync() );
-            var project = Path.Combine( TempDirectory, "design-review-isolation.bookproof" );
-            var epub = Path.Combine( TempDirectory, "design-review-isolation.epub" );
-            Pump( studio.SaveProjectToAsync( project ) );
-            Pump( studio.ExportRevisionToAsync( epub ) );
-            var opening = ReviewProject.LoadAsync( project );
-            Pump( opening );
-            var reading = Book.LoadAsync( epub );
-            Pump( reading );
-            var loaded = opening.GetAwaiter().GetResult();
-            var exported = reading.GetAwaiter().GetResult();
+            var ( loaded, exported ) = SaveAndExport( studio, "design-review-isolation" );
             Check( loaded.Reviewed.Contains( change.Fingerprint ) && revisionBytes.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) && exported.Resources[ r.Key ].SequenceEqual( r.Value ) ) && originalBytes.All( r => loaded.Before!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Difference shape cues and accessible legend remain explicit across themes Code and edited Design without changing book markup",
@@ -609,11 +609,9 @@ internal sealed partial class GuiSuite
             }
             Execute( studio, "view-code" );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "Raw source view" ) );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- uncommitted difference test -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- uncommitted difference test -->" );
             Execute( studio, "view-design" );
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "without committed difference marks" ) && Preserved( book, bytes ) && buffer.Modified );
-            studio.CloseTestSession();
         } );
 
         Test( "Input opening picker cancellation invalid candidates and stale confirmation preserve every current draft and source",
@@ -622,8 +620,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( NavigationBook() );
             Execute( studio, "view-code" );
             var book = studio.Session.Project.After!;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- preserve input draft -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- preserve input draft -->" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, "<invalid" );
             var draft = buffer.Draft;
@@ -656,27 +653,33 @@ internal sealed partial class GuiSuite
                     };
             Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
             Check( prompts == 1 && ReferenceEquals( book, studio.Session.Project.After ) && buffer.Modified && buffer.Draft.Contains( "newer input" ) && other.Draft == "<invalid" );
-            studio.CloseTestSession();
         } );
+        // Introduced by 1e027128 "Guard every input replacement and pending-draft close decision" (no issue cited):
+        // replacing a book input honors a cancelled Save picker, Cancel and an explicit scoped Discard. Issue #503
+        // (TD-56): the three replacement attempts share one local function, so renaming the repository root member to
+        // _repositoryRoot leaves no copied block.
         Test( "Book input replacement honors Save picker cancellation Cancel and explicit scoped Discard after validation",
             () =>
         {
             var studio = OpenRevision( NavigationBook() );
             var before = studio.Session.Project.After!;
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save picker canceled -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- save picker canceled -->" );
             var draft = buffer.Draft;
-            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Save );
+
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( null );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
+            ReplaceRevision( ConfirmationChoice.Save );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Modified && buffer.Draft == draft );
-            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Cancel );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
+            ReplaceRevision( ConfirmationChoice.Cancel );
             Check( ReferenceEquals( before, studio.Session.Project.After ) && buffer.Draft == draft );
-            studio.Answers.Unsaved = () => Task.FromResult( ConfirmationChoice.Discard );
-            Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
+            ReplaceRevision( ConfirmationChoice.Discard );
             Check( !ReferenceEquals( before, studio.Session.Project.After ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
+            return;
+
+            void ReplaceRevision( ConfirmationChoice unsavedAnswer )
+            {
+                studio.Answers.Unsaved = () => Task.FromResult( unsavedAnswer );
+                Pump( studio.OpenBookFromPathAsync( BookSide.Revision, Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) );
+            }
         } );
         Test( "PDF replacement validates before prompting and retains unrelated valid or invalid book drafts on unsaved replacement",
             () =>
@@ -722,7 +725,6 @@ internal sealed partial class GuiSuite
                     };
             Pump( studio.OpenPdfFromPathAsync( Path.Combine( _repositoryRoot, "samples/source.pdf" ) ) );
             Check( prompts == 2 && studio.Session.Project.PdfName == "source.pdf" && buffer.Draft == draft && other.Draft == "<invalid" && buffer.Modified && other.Modified );
-            studio.CloseTestSession();
         } );
     }
 }

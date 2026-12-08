@@ -19,7 +19,8 @@ public sealed record AttributeTarget( string Path, int Start, string Element, Im
 public static class ElementAttributes
 {
     private const string NamespaceDeclaration = "xmlns";
-    private static readonly string[] IdListAttributes = [ "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-flowto", "headers", "for" ];
+    /// <summary>Attributes whose value lists IDs in the same document.</summary>
+    internal static readonly string[] IdListAttributes = [ "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-flowto", "headers", "for" ];
 
     /// <summary>One lexical replacement in a document source.</summary>
     private sealed record SourceEdit( int Start, int Length, string Text );
@@ -27,12 +28,9 @@ public static class ElementAttributes
     public static AttributeTarget Describe( string path, string source, int anchor, int active, CancellationToken ct = default )
     {
         var element = SourceXml.At( SourceXml.Read( source, ct ), anchor, active ) ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXMLElementOrTag );
-        if ( !element.InBody )
-        {
-            throw new InvalidDataException( ErrorText.SelectABodyElementToEditItsAttributes );
-        }
-
-        return new( path, element.Start, element.Name, Written( element ) );
+        return element.InBody
+            ? new( path, element.Start, element.Name, Written( element ) )
+            : throw new InvalidDataException( ErrorText.SelectABodyElementToEditItsAttributes );
     }
 
     /// <summary>Writes <paramref name="desired"/> as the element's attributes and updates references to a renamed ID.</summary>
@@ -165,7 +163,7 @@ public static class ElementAttributes
             {
                 foreach ( var attribute in element.Attributes )
                 {
-                    if ( attribute.Local == MarkupAttributes.Href && attribute.Namespace.Length == 0 && Targets( paths, document.Path, attribute.Value, path, id ) )
+                    if ( attribute is { Local: MarkupAttributes.Href, Namespace.Length: 0 } && Targets( paths, document.Path, attribute.Value, path, id ) )
                     {
                         yield return ( document.Path, new( attribute.ValueStart, attribute.ValueLength, SecurityElement.Escape( attribute.Value[ .. ( attribute.Value.IndexOf( '#' ) + 1 ) ] + replacement ) ) );
                     }
@@ -191,13 +189,7 @@ public static class ElementAttributes
         }
     }
 
-    private static string Rewrite( string source, IEnumerable<SourceEdit> edits )
-    {
-        foreach ( var edit in edits.OrderByDescending( edit => edit.Start ) )
-        {
-            source = source[ .. edit.Start ] + edit.Text + source[ ( edit.Start + edit.Length ) .. ];
-        }
-
-        return source;
-    }
+    private static string Rewrite( string source, IEnumerable<SourceEdit> edits ) => edits
+        .OrderByDescending( edit => edit.Start )
+        .Aggregate( source, ( text, edit ) => text[ .. edit.Start ] + edit.Text + text[ ( edit.Start + edit.Length ) .. ] );
 }

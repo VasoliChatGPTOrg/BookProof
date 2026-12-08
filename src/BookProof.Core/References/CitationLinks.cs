@@ -28,7 +28,7 @@ public static partial class CitationLinks
     public static CitationLinkTarget Describe( Book revision, string path, string source, int anchor, int active, CancellationToken ct = default )
     {
         var ( start, end ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
-        var elements = SourceXml.Read( source, ct ).Where( element => element.InBody && !element.Empty ).ToArray();
+        var elements = SourceXml.Read( source, ct ).Where( element => element is { InBody: true, Empty: false } ).ToArray();
         if ( start < 0 || end > source.Length || elements.Any( element => InsideTag( element, start ) || InsideTag( element, end ) ) )
         {
             throw new InvalidDataException( ErrorText.SelectExistingCitationText );
@@ -50,15 +50,36 @@ public static partial class CitationLinks
         if ( block.Id is { } id )
             return new( path, id, text, offset, null, block.Start );
 
-        var ids = revision.Documents
-            .SelectMany( document => document.Dom.All.Select( element => element.Id ) )
-            .OfType<string>()
-            .ToHashSet( StringComparer.Ordinal );
-        var newId = Enumerable.Range( 1, int.MaxValue )
-            .Select( number => LinkIdStem + "-" + number.ToString( CultureInfo.InvariantCulture ) )
-            .First( candidate => !ids.Contains( candidate ) );
+        var newId = NewElementId( revision, elements );
         return new( path, newId, text, offset, newId, block.Start );
     }
+
+    /// <summary>The first citation element ID that no spine document of the book and no element of the edited source uses.</summary>
+    internal static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
+
+    /// <summary>
+    /// Gives new element IDs from a stem: the first numbered ID that no spine document of the book, no element of the edited source and no
+    /// ID given before uses.
+    /// </summary>
+    internal static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source )
+    {
+        var ids = revision.Documents
+            .SelectMany( document => document.Dom.All.Select( element => element.Id ) )
+            .Concat( source.Select( element => element.Id ) )
+            .OfType<string>()
+            .ToHashSet( StringComparer.Ordinal );
+        return stem =>
+        {
+            var id = Enumerable.Range( 1, int.MaxValue )
+                .Select( number => stem + "-" + number.ToString( CultureInfo.InvariantCulture ) )
+                .First( candidate => !ids.Contains( candidate ) );
+            ids.Add( id );
+            return id;
+        };
+    }
+
+    /// <summary>Gives new citation element IDs, as <see cref="ElementIds"/> does.</summary>
+    internal static string NewElementId( Func<string, string> ids ) => ids( LinkIdStem );
 
     /// <summary>The source with the target block given its new ID; the visible text and every other byte stay as they were.</summary>
     internal static string GiveId( string source, CitationLinkTarget target, CancellationToken ct = default )
@@ -88,7 +109,8 @@ public static partial class CitationLinks
         };
     }
 
-    private static bool InsideTag( SourceElement element, int offset ) =>
+    /// <summary>Whether the offset lies inside the element's start or end tag.</summary>
+    internal static bool InsideTag( SourceElement element, int offset ) =>
         offset > element.Start && offset < element.OpenEnd || offset > element.CloseStart && offset < element.End;
 
     /// <summary>The DOM text of a source range: markup removed and character references decoded.</summary>

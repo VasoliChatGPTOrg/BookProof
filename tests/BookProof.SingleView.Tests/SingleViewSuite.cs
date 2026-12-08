@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using Vipl.BookProof.App;
+using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Tests;
 using BookProofApp = Vipl.BookProof.App.App;
 
@@ -67,6 +68,25 @@ internal sealed class SingleViewSuite( string? output )
             Settle( view );
             Check( !dialog.IsOpen && !host.GetVisualDescendants().Contains( dialog ), "The closed dialog is still in the view" );
             Check( answer.IsCompleted && answer.Result == "accepted", "The dialog result was lost" );
+            view.Close();
+        } );
+
+        // Issue #610 (single-view build regression from the explicit online dictionary lookup of #440): on the browser,
+        // Android and iOS heads the shared StudioWindow is a view inside the host's top level, not a TopLevel itself, so the
+        // explicit "open online" action must reach the host's launcher through the asking view, and a launcher that cannot
+        // open the address is reported as false rather than failing the lookup.
+        Test( "An explicitly opened external link reaches the launcher of the view's host top level",
+            () =>
+        {
+            var ( view, _, studio ) = Open( 800, 1280 );
+            Check( studio.ExternalLinks is ExternalLinks, "The single view does not open links with the production opener" );
+            Check( ReferenceEquals( TopLevel.GetTopLevel( studio ), view ), "The workspace does not resolve the view's top level" );
+            var address = new Uri( "https://example.org/" );
+            var opened = studio.ExternalLinks.OpenAsync( studio, address );
+            Wait( () => opened );
+            var launched = view.Launcher.LaunchUriAsync( address );
+            Wait( () => launched );
+            Check( opened.Result == launched.Result, "The link did not take the host launcher's answer: " + opened.Result );
             view.Close();
         } );
 

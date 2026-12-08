@@ -7,10 +7,16 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio();
         Execute( studio, "sync-manual" );
+        LoadRomanBooks( studio );
+        return studio;
+    }
+
+    /// <summary>Loads the sample original with its second printed page relabelled ii, and the sample revision.</summary>
+    private void LoadRomanBooks( StudioWindow studio )
+    {
         var source = File.ReadAllText( Path.Combine( _repositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
         Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
-        return studio;
     }
 
     /// <summary>Opens the sample scan in three-way comparison and calibrates its second page to the selected printed page.</summary>
@@ -24,7 +30,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Focuses the scan and returns the position status it reports.</summary>
-    private string PdfPositionStatus( StudioWindow studio )
+    private static string PdfPositionStatus( StudioWindow studio )
     {
         studio.ActivatePdfSource();
         PumpPosition( studio );
@@ -60,12 +66,7 @@ internal sealed partial class GuiSuite
             PumpPosition( studio );
             Check( !studio.PositionStatus.Text!.Contains( "Editor sheet" ) );
             Check( studio.Session.Project.PdfPage == 2 && !studio.Session.HasDrafts );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-position-numbering.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
-            studio.CloseTestSession();
+            SaveCapture( studio, "source-position-numbering.png" );
         } );
         Test( "Position status uses calibrated roman labels and refuses ambiguous or missing inverse pages",
             () =>
@@ -80,7 +81,6 @@ internal sealed partial class GuiSuite
             UnmapRomanPdfPages( studio );
             status = PdfPositionStatus( studio );
             Check( status.Contains( "unmapped" ) && status.Contains( "PDF page 2/3" ) && studio.Session.Project.PdfPage == 2 );
-            studio.CloseTestSession();
         } );
         Test( "Position status follows reading separately from the caret and never describes invalid Code as a known page",
             () =>
@@ -103,20 +103,21 @@ internal sealed partial class GuiSuite
             code.Text = "<html";
             PumpPosition( studio );
             Check( studio.PositionStatus.Text!.Contains( "unavailable" ) && studio.PositionStatus.Text.Contains( "invalid Code" ), studio.PositionStatus.Text! );
-            studio.CloseTestSession();
         } );
 
+        // Issue #125 (FLOW-07): editor page numbers, printed EPUB page labels and PDF page indices stay distinct in
+        // status and navigation; this protects printed Roman pages that have no IDs.
         Test( "Printed EPUB navigation identifies roman pages without IDs separately from editor sheets",
             () =>
         {
             var studio = OpenStudio();
-            var source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
+            const string source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
             Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "printed.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
             foreach ( var flow in new[] { "pages", "continuous" } )
             {
                 Pump( studio.ExecuteAsync( flow ) );
                 var tree = Find<TreeView>( studio, "StudioBookTree" );
-                var page = TreeNodes( tree ).Single( n => n.Header is string label && label == "EPUB page vii" );
+                var page = TreeNodes( tree ).Single( n => n.Header is "EPUB page vii" );
                 Check( Avalonia.Automation.AutomationProperties.GetName( page )!.Contains( "EPUB page vii" ) );
                 tree.SelectedItem = page;
                 Dispatcher.UIThread.RunJobs();
@@ -125,7 +126,6 @@ internal sealed partial class GuiSuite
                 Check( studio.PositionStatus.Text.Contains( "Editor sheet" ) == ( flow == "pages" ) );
             }
             Check( !studio.Session.HasDrafts && studio.Session.Project.Before!.Resources[ "printed.html" ].SequenceEqual( System.Text.Encoding.UTF8.GetBytes( source ) ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Three-source semantic navigation retains independent zoom and distinct paragraph geometry",
@@ -169,12 +169,11 @@ internal sealed partial class GuiSuite
                     Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Position is { BlockIndex: 5 } && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position is { ElementId: "page3" } && studio.StyleSelection is { Index: 4 },
                         studio.GlobalStatus.Text! );
                     Check( studio.State.ViewFor( BookSide.Original, "original.html" ).Zoom == 1.25 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Zoom == 1.75 && studio.State.PdfView.Zoom == 2 );
-                    Check( studio.State.ActiveSide == BookSide.Revision && !studio.State.PdfFocused && studio.PositionStatus.Text!.Contains( "EPUB p. 3" ) && studio.PositionStatus.Text.Contains( "PDF page 3/3" ) );
+                    Check( studio.State is { ActiveSide: BookSide.Revision, PdfFocused: false } && studio.PositionStatus.Text!.Contains( "EPUB p. 3" ) && studio.PositionStatus.Text.Contains( "PDF page 3/3" ) );
                 }
             }
 
             Check( project.Preserved( studio, ProjectPart.Original | ProjectPart.Revision | ProjectPart.Pdf ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views",
@@ -201,7 +200,7 @@ internal sealed partial class GuiSuite
             Find<NumericUpDown>( studio, "StudioPdfAlignmentPage" ).Value = 2;
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "set-anchor" );
-            Check( studio.Session.Project.PageMapping.Anchors.Count == 1 && studio.Session.Project.PageMapping.Anchors[ 0 ].PdfPage == 2 );
+            Check( studio.Session.Project.PageMapping.Anchors is [ { PdfPage: 2 } ] );
             markers.SelectedIndex = 3;
             Dispatcher.UIThread.RunJobs();
             Check( details.Text!.Contains( "Physical PDF page 4" ) && details.Text.Contains( "outside the loaded PDF" ) && details.Text.Contains( "Numeric label difference" ) && details.Text.Contains( "original.html#page1" ) );
@@ -254,7 +253,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "remove-anchor" );
             Check( studio.Session.Project.PageMapping.Anchors.Count == 0 && studio.Session.Project.PdfPage == page );
             Check( studio.SearchCommandsFor( "Reset PDF page anchors" ).Single().DisabledReason is not null && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         // Issue #128 (PDF-12): hiding the PDF retains its calibration, an invalid replacement is rejected, and a new scan
@@ -289,25 +287,25 @@ internal sealed partial class GuiSuite
 
             studio.UpdateLayout();
             viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
-            Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - y ) < 2 && Math.Abs( viewport.Offset.X - x ) < 2 && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && mapping.Offset == 4 && mapping.Anchors.Count == 1 );
+            Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.Zoom == 2 && Math.Abs( viewport.Offset.Y - y ) < 2 && Math.Abs( viewport.Offset.X - x ) < 2 && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && mapping is { Offset: 4, Anchors.Count: 1 } );
             var bytes = studio.Session.Project.PdfContent;
             var name = studio.Session.Project.PdfName;
             var view = studio.State.PdfView;
             try
             {
-                Pump( studio.LoadLivePdfAsync( System.Text.Encoding.ASCII.GetBytes( "This is not a PDF." ), "broken.pdf" ) );
+                Pump( studio.LoadLivePdfAsync( [ .. "This is not a PDF."u8 ], "broken.pdf" ) );
                 throw new CheckFailedException( "Accepted an invalid PDF" );
             }
             catch ( Exception ex ) when ( ex is not CheckFailedException )
             {
             }
             Check( bytes == studio.Session.Project.PdfContent && studio.Session.Project.PdfName == name && ReferenceEquals( mapping, studio.Session.Project.PageMapping ) && studio.State.PdfView == view && Math.Abs( viewport.Offset.Y - y ) < 2 );
-            Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement.pdf" ) );
             studio.UpdateLayout();
             viewport = studio.EditorHost.GetVisualDescendants().OfType<ScrollViewer>().Single( s => s.Content is Image );
-            Check( studio.Session.Project.PdfName == "replacement.pdf" && studio.Session.Project.PdfPage == 1 && studio.Session.Project.PageMapping is { Offset: 0, Anchors.Count: 0 } );
+            Check( studio.Session.Project is { PdfName: "replacement.pdf", PdfPage: 1, PageMapping: { Offset: 0, Anchors.Count: 0 } } );
             Check( studio.GlobalStatus.Text!.Contains( "calibration reset" ) );
-            Check( studio.State.PdfView.FitWidth && !studio.State.PdfView.FitPage && viewport.Offset.X < 1 && viewport.Offset.Y < 1,
+            Check( studio.State.PdfView is { FitWidth: true, FitPage: false } && viewport.Offset is { X: < 1, Y: < 1 },
                 $"Replacement retained stale viewport: {viewport.Offset}; saved={studio.State.PdfView.ViewportX}/{studio.State.PdfView.ViewportY}" );
             Check( buffer.Draft == draft && buffer.Modified && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == 90 && project.Preserved( studio, ProjectPart.Original | ProjectPart.Revision ) );
             studio.CloseTestSession();
@@ -352,7 +350,7 @@ internal sealed partial class GuiSuite
                         }
 
                         returned[ page ] = true;
-                        return Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ).ToArray();
+                        return [ .. Enumerable.Repeat( bytes[ 0 ], page == 4 ? 24 : 8 ) ];
                     } );
             cache.Bind( [ 1 ] );
             var first = cache.GetAsync( 1 );
@@ -367,7 +365,7 @@ internal sealed partial class GuiSuite
             Pump( cache.GetAsync( 2 ) );
             Pump( cache.GetAsync( 1 ) );
             Pump( cache.GetAsync( 3 ) );
-            Check( calls[ 1 ] == 1 && cache.CachedPages == 2 && cache.CachedBytes == 16 && ranOnUi == 0 );
+            Check( calls[ 1 ] == 1 && cache is { CachedPages: 2, CachedBytes: 16 } && ranOnUi == 0 );
             Pump( cache.GetAsync( 2 ) );
             Check( calls[ 2 ] == 2 );
             Pump( cache.GetAsync( 4 ) );
@@ -394,7 +392,7 @@ internal sealed partial class GuiSuite
             Pump( cache.GetAsync( 1 ) );
             gate.Set();
             WaitForUi( () => returned.ContainsKey( 6 ) );
-            Check( cache.CachedPages == 1 && cache.CachedBytes == 8 && cache.GetAsync( 1 ).Result[ 0 ] == 2 );
+            Check( cache is { CachedPages: 1, CachedBytes: 8 } && cache.GetAsync( 1 ).Result[ 0 ] == 2 );
             entered = new( TaskCreationOptions.RunContinuationsAsynchronously );
             blockedPage = 7;
             gate.Reset();
@@ -405,7 +403,7 @@ internal sealed partial class GuiSuite
             Check( retired.IsCanceled && !gate.IsSet );
             gate.Set();
             WaitForUi( () => returned.ContainsKey( 7 ) );
-            Check( cache.CachedPages == 0 && cache.CachedBytes == 0 && cache.PendingPages == 0 );
+            Check( cache is { CachedPages: 0, CachedBytes: 0, PendingPages: 0 } );
         } );
         Test( "Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry",
             () =>
@@ -424,14 +422,14 @@ internal sealed partial class GuiSuite
                             Interlocked.Exchange( ref onUi, 1 );
                         }
 
-                        if ( page == 3 )
+                        switch ( page )
                         {
-                            entered.TrySetResult();
-                            gate.Wait();
-                        }
-                        if ( page == 2 && Interlocked.Increment( ref attempts ) == 1 )
-                        {
-                            throw new InvalidDataException( "Simulated page decode failure" );
+                            case 3:
+                                entered.TrySetResult();
+                                gate.Wait();
+                                break;
+                            case 2 when Interlocked.Increment( ref attempts ) == 1:
+                                throw new InvalidDataException( "Simulated page decode failure" );
                         }
 
                         return PdfPng( 20 + page );
@@ -443,7 +441,7 @@ internal sealed partial class GuiSuite
             var delayed = studio.PdfRenderTask;
             Pump( entered.Task );
             var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source is not null );
-            Check( !image.IsVisible && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.IsVisible && t.Text == "Rendering PDF page 3…" ) );
+            Check( !image.IsVisible && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t is { IsVisible: true, Text: "Rendering PDF page 3…" } ) );
             code.Text += "\n<!-- Editable while the scan renders -->";
             code.TextArea.Focus();
             code.CaretOffset = 30;
@@ -485,18 +483,20 @@ internal sealed partial class GuiSuite
             studio.PdfRenderer = new( studio.Options.Pdf,
                 ( bytes, page ) =>
                     {
-                        if ( page == 2 )
+                        if ( page != 2 )
                         {
-                            if ( bytes == original )
-                            {
-                                oldEntered.TrySetResult();
-                                oldGate.Wait();
-                            }
-                            else
-                            {
-                                closeEntered.TrySetResult();
-                                closeGate.Wait();
-                            }
+                            return PdfPng( ( bytes == original ? 30 : 40 ) + page );
+                        }
+
+                        if ( bytes == original )
+                        {
+                            oldEntered.TrySetResult();
+                            oldGate.Wait();
+                        }
+                        else
+                        {
+                            closeEntered.TrySetResult();
+                            closeGate.Wait();
                         }
                         return PdfPng( ( bytes == original ? 30 : 40 ) + page );
                     } );
@@ -523,7 +523,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
             closeGate.Set();
             Pump( closing );
-            Check( !studio.IsVisible && studio.PdfRenderer.CachedPages == 0 && studio.PdfRenderer.PendingPages == 0 );
+            Check( studio is { IsVisible: false, PdfRenderer: { CachedPages: 0, PendingPages: 0 } } );
         } );
 
         Test( "Three-source columns resize by keyboard and mouse while Inspector collapse retains live drafts",
@@ -554,7 +554,7 @@ internal sealed partial class GuiSuite
             studio.MouseUp( point + new Vector( - 36, 0 ), MouseButton.Left );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            Check( columns.ColumnDefinitions[ 0 ].ActualWidth < start && buffer.Draft == draft && source.CaretOffset == 19 && source.SelectionLength == 7 );
+            Check( columns.ColumnDefinitions[ 0 ].ActualWidth < start && buffer.Draft == draft && source is { CaretOffset: 19, SelectionLength: 7 } );
             dividers[ 1 ].Focus();
             KeyStroke( studio, Key.Home, RawInputModifiers.None, PhysicalKey.Home, null );
             studio.UpdateLayout();
@@ -569,11 +569,7 @@ internal sealed partial class GuiSuite
             ResizeStudio( studio, 980 );
             Check( columns.ColumnDefinitions.Where( ( _, i ) => i % 2 == 0 ).All( c => c.ActualWidth >= 179 ) && !studio.LeftHost.IsVisible );
             Check( buffer.Modified && buffer.Draft == draft && source.SelectionLength == 7 && pdf.SequenceEqual( studio.Session.Project.PdfContent ) && original.SequenceEqual( studio.Session.Project.Before.OriginalContent ) );
-            if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-            {
-                Directory.CreateDirectory( captures );
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "resizable-three-source-columns.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-            }
+            SaveCapture( studio, "resizable-three-source-columns.png" );
             studio.CloseTestSession();
         } );
         Test( "Source column layouts remain independent through mode changes project reopen and explicit panel hiding",
@@ -581,12 +577,6 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "sync-manual" );
-            void Resize()
-            {
-                Execute( studio, "focus-source-divider" );
-                KeyStroke( studio, Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null );
-                studio.UpdateLayout();
-            }
             Execute( studio, "two-way" );
             Resize();
             var two = studio.State.TwoWayPaneWeights.ToArray();
@@ -613,7 +603,14 @@ internal sealed partial class GuiSuite
             Check( studio.State.TwoWayPaneWeights.Zip( two ).All( p => Math.Abs( p.First - p.Second ) < 1e-9 ) );
             Execute( studio, "focus-inspector" );
             Check( !studio.State.InspectorHidden && studio.InspectorHost.IsVisible );
-            studio.CloseTestSession();
+            return;
+
+            void Resize()
+            {
+                Execute( studio, "focus-source-divider" );
+                KeyStroke( studio, Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null );
+                studio.UpdateLayout();
+            }
         } );
 
         Test( "Source editor groups compose independent Code Split and PDF layouts without crossing input ownership",
@@ -646,17 +643,16 @@ internal sealed partial class GuiSuite
             Check( studio.State.ThreeWayPaneWeights[ 0 ] > 1d / 3 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == ratio && ReferenceEquals( original, studio.Views[ BookSide.Original ].Editors[ "original.html" ] ) && ReferenceEquals( revision, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
             original.TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
-            Check( studio.State.ActiveSide == BookSide.Original && studio.State.Editor == EditorView.Code && original.IsReadOnly );
+            Check( studio.State is { ActiveSide: BookSide.Original, Editor: EditorView.Code } && original.IsReadOnly );
             revision.TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
-            Check( studio.State.ActiveSide == BookSide.Revision && studio.State.Editor == EditorView.Split && !revision.IsReadOnly );
+            Check( studio.State is { ActiveSide: BookSide.Revision, Editor: EditorView.Split } && !revision.IsReadOnly );
             studio.ActivatePdfSource();
             Check( studio.DocumentStatus.Text!.Contains( "PDF" ) && studio.Commands[ "view-code" ].All( c => !c.IsVisible ) );
-            Check( buffer.Modified && buffer.Draft == draft && revision.SelectionLength == 7 && revision.CaretOffset == 19 && project.Preserved( studio, ProjectPart.Original | ProjectPart.Pdf ) );
+            Check( buffer.Modified && buffer.Draft == draft && revision is { SelectionLength: 7, CaretOffset: 19 } && project.Preserved( studio, ProjectPart.Original | ProjectPart.Pdf ) );
             Execute( studio, "two-way" );
             Check( ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 3 && studio.State.ViewFor( BookSide.Original, "original.html" ).Editor == EditorView.Code && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split );
             Check( ReferenceEquals( buffer, studio.Session.Open( BookSide.Revision, "book.xhtml" ) ) && buffer.Draft == draft && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == ratio );
-            studio.CloseTestSession();
         } );
 
         Test( "Heading ID and printed-page navigation reveals spine and auxiliary resources in every book view",
@@ -672,13 +668,19 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( book );
             foreach ( var editor in new[] { "view-design", "view-code", "view-split" } )
             {
+                var editorView = editor switch
+                {
+                    "view-code" => EditorView.Code,
+                    "view-split" => EditorView.Split,
+                    _ => EditorView.Design
+                };
                 foreach ( var scope in new[] { "current-html", "entire-epub" } )
                 {
                     foreach ( var flow in new[] { "pages", "continuous" } )
                     {
                         foreach ( var document in book.AllDocuments )
                         {
-                            studio.State.ViewFor( BookSide.Revision, document.Path ).Editor = editor == "view-code" ? EditorView.Code : editor == "view-split" ? EditorView.Split : EditorView.Design;
+                            studio.State.ViewFor( BookSide.Revision, document.Path ).Editor = editorView;
                         }
 
                         studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
@@ -698,20 +700,22 @@ internal sealed partial class GuiSuite
                             studio.UpdateLayout();
                             PumpPosition( studio );
                             var path = target == "target-heading" ? "second.xhtml" : "nav.xhtml";
-                            Check( studio.State.ActivePath == path && studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.Editor == ( editor == "view-code" ? EditorView.Code : editor == "view-split" ? EditorView.Split : EditorView.Design ),
+                            Check( studio.State.ActivePath == path && studio.State.Scope == ( scope == "entire-epub" ? BookViewScope.EntireEpub : BookViewScope.CurrentHtml ) && studio.State.Editor == editorView,
                                 $"{editor}/{scope}/{flow}/{target}: {studio.GlobalStatus.Text}" );
                             if ( target == "page" )
                             {
                                 Check( studio.PositionStatus.Text!.Contains( "EPUB p. ix" ) && studio.PositionStatus.Text.Contains( "¶2" ), studio.PositionStatus.Text! );
                             }
 
-                            if ( editor != "view-code" )
+                            if ( editor == "view-code" )
                             {
-                                var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path && ( ( target == "page" || target == "aux-text" ) ? location.ElementId == "aux-text" : location.ElementId == target ) );
-                                var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
-                                var y = block.TranslatePoint( default, scroll )!.Value.Y;
-                                Check( y >= - 2 && y < scroll.Bounds.Height, $"Hidden target {target}: {y} / {scroll.Bounds.Height}" );
+                                continue;
                             }
+
+                            var block = studio.EditorHost.GetVisualDescendants().OfType<Grid>().First( c => c.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path && ( target is "page" or "aux-text" ? location.ElementId == "aux-text" : location.ElementId == target ) );
+                            var scroll = block.GetVisualAncestors().OfType<ScrollViewer>().First();
+                            var y = block.TranslatePoint( default, scroll )!.Value.Y;
+                            Check( y >= - 2 && y < scroll.Bounds.Height, $"Hidden target {target}: {y} / {scroll.Bounds.Height}" );
                         }
                     }
                 }
@@ -721,6 +725,10 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Introduced by 5da3f9ee "Implement FLOW-12 complete spine and auxiliary navigation in both scopes": explicit
+        // auxiliary navigation survives scope changes and a project reopen, then yields to wheel scrolling. Issue #503
+        // (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp folder member to
+        // TempDirectory leaves no copied block.
         Test( "Explicit auxiliary navigation survives scope and project changes then yields to real wheel scrolling",
             () =>
         {
@@ -741,14 +749,12 @@ internal sealed partial class GuiSuite
             Execute( studio, "current-html" );
             Check( studio.State.ActivePath == "nav.xhtml" );
             Execute( studio, "entire-epub" );
-            var path = Path.Combine( TempDirectory, "auxiliary-navigation.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
+            ReopenProject( studio, "auxiliary-navigation.bookproof" );
             studio.UpdateLayout();
-            Check( studio.State.Scope == BookViewScope.EntireEpub && studio.State.ActivePath == "nav.xhtml" && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "nav.xhtml" ) );
+            Check( studio.State is { Scope: BookViewScope.EntireEpub, ActivePath: "nav.xhtml" } && studio.Views[ BookSide.Revision ].Editors.ContainsKey( "nav.xhtml" ) );
             var auxiliary = studio.Views[ BookSide.Revision ].Editors[ "nav.xhtml" ];
             var point = auxiliary.TranslatePoint( new Point( 20, Math.Min( 20, auxiliary.Bounds.Height / 2 ) ), studio )!.Value;
-            studio.MouseWheel( point, new Vector( 0, 20 ), RawInputModifiers.None );
+            studio.MouseWheel( point, new Vector( 0, 20 ) );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             PumpPosition( studio );
@@ -756,7 +762,6 @@ internal sealed partial class GuiSuite
             var reading = studio.State.ReadingResources[ BookSide.Revision ];
             Execute( studio, "current-html" );
             Check( studio.State.ActivePath == reading && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Whole-book source selection and invalid typing remain inside one explained resource boundary",
@@ -776,7 +781,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split" );
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ) is { Draft: "<html", Error: not null } && studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft == preserved );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) != "<html" && studio.Session.Project.After.GetDocumentSource( "second.xhtml" ) == preserved );
-            studio.CloseTestSession();
         } );
 
         Test( "Split immediately labels invalid and updating previews without letting stale Design overwrite Code",
@@ -797,11 +801,10 @@ internal sealed partial class GuiSuite
             WaitForUi( () => !stale.GetVisualAncestors().Contains( studio ) );
             Check( buffer.Error is not null && buffer.Draft == "<html" && label.IsVisible );
             source.Text = original.Replace( "OCR error", "Recovered source" );
-            Check( label.IsVisible && label.Text == "Updating Design preview…" );
+            Check( label is { IsVisible: true, Text: "Updating Design preview…" } );
             WaitForUi( () => !label.IsVisible );
             Check( !label.IsVisible && buffer.Error is null && buffer.Draft.Contains( "Recovered source" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original );
             Check( studio.EditorHost.GetVisualDescendants().OfType<TextBox>().Any( t => t.Text?.Contains( "Recovered source" ) == true ) );
-            studio.CloseTestSession();
         } );
     }
 }

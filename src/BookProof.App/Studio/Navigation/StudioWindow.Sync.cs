@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
 
@@ -27,12 +26,10 @@ public sealed partial class StudioWindow
             ToggleType = toggle
         };
         Track( id, item );
-        if ( _actionsAttached )
-        {
-            item.Click += ( _, _ ) => StartCommand( id );
-            Views.Register( () => Commands[ id ].Remove( item ) );
-        }
-
+        if ( !_actionsAttached )
+            return item;
+        item.Click += ( _, _ ) => StartCommand( id );
+        Views.Register( () => Commands[ id ].Remove( item ) );
         return item;
     }
 
@@ -91,11 +88,11 @@ public sealed partial class StudioWindow
     /// </summary>
     private Border DividerSyncControl( bool textPair )
     {
-        var sync = DividerSyncButton( "sync", UiText.SyncNow, "studio-divider-sync-now" );
+        var sync = DividerSyncButton( "sync", UiText.SyncNow, StudioClasses.Markers.DividerSyncNow );
         sync.Click += ( _, _ ) => StartCommand( "sync-now" );
-        var locked = DividerSyncButton( "lock", UiText.SyncLocked, "studio-divider-sync-lock" );
+        var locked = DividerSyncButton( "lock", UiText.SyncLocked, StudioClasses.DividerSyncLock );
         locked.Click += ( _, _ ) => StartCommand( State.EffectiveSyncMode == SynchronizationMode.Locked ? "sync-manual" : "sync-locked" );
-        var options = DividerSyncButton( "more", UiText.SynchronizationOptions, "studio-divider-sync-options" );
+        var options = DividerSyncButton( "more", UiText.SynchronizationOptions, StudioClasses.Markers.DividerSyncOptions );
         var menu = new MenuFlyout
         {
             Placement = PlacementMode.RightEdgeAlignedTop
@@ -118,7 +115,7 @@ public sealed partial class StudioWindow
         controls.Children.Add( options );
         return new Border
         {
-            Classes = { "studio-divider-sync" },
+            Classes = { StudioClasses.DividerSync },
             Child = controls
         };
     }
@@ -133,7 +130,7 @@ public sealed partial class StudioWindow
         var uniform = new Button
         {
             Content = Text( UiText.UniformTypographyMark ),
-            Classes = { "studio-divider-uniform" }
+            Classes = { StudioClasses.DividerUniform }
         };
         AutomationProperties.SetName( uniform, UiText.UniformTypography );
         uniform.Click += ( _, _ ) => StartCommand( UniformTypographyCommand );
@@ -147,17 +144,18 @@ public sealed partial class StudioWindow
         options.Items.Add( settings );
         options.Opening += ( _, _ ) => settings.IsEnabled = CommandUnavailable( UniformTypographySettingsCommand ) is null;
 
-        void UpdateUniformToggle()
-        {
-            var on = ActiveUniformComparison is not null;
-            uniform.Classes.Set( "locked", on );
-            uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
-            ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
-        }
         _dividerUniformUpdates.Add( UpdateUniformToggle );
         Views.Register( () => _dividerUniformUpdates.Remove( UpdateUniformToggle ) );
         UpdateUniformToggle();
         return uniform;
+
+        void UpdateUniformToggle()
+        {
+            var on = ActiveUniformComparison is not null;
+            uniform.Classes.Set( StudioClasses.Locked, on );
+            uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
+            ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
+        }
     }
 
     private readonly List<Action> _dividerUniformUpdates = [];
@@ -187,7 +185,7 @@ public sealed partial class StudioWindow
         sync.IsEnabled = unavailable is null;
         ToolTip.SetTip( sync, unavailable ?? UiText.SyncNowHelp );
         var isLocked = State.EffectiveSyncMode == SynchronizationMode.Locked;
-        locked.Classes.Set( "locked", isLocked );
+        locked.Classes.Set( StudioClasses.Locked, isLocked );
         ToolTip.SetTip( locked, isLocked ? UiText.LockedSynchronizationFollowNavigation : UiText.ManualSynchronizationKeepIndependentPositions );
     }
 
@@ -263,7 +261,7 @@ public sealed partial class StudioWindow
 
     private SyncPanes VisibleSyncPanes =>
         ( Views[ BookSide.Original ].Host is not null ? SyncPanes.Original : 0 ) | ( Views[ BookSide.Revision ].Host is not null ? SyncPanes.Revision : 0 ) |
-        ( State.Mode == WorkMode.Compare && State.ThreeWay && _scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
+        ( State is { Mode: WorkMode.Compare, ThreeWay: true } && _scan.PageCount > 0 ? SyncPanes.Pdf : 0 );
 
     private string? SyncUnavailable()
     {
@@ -288,7 +286,6 @@ public sealed partial class StudioWindow
     private bool _syncWaiting;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
-    private Task<NavigationMap>? _navigationMapBuild;
     private readonly LatestOperation _navigationMapWork = new();
     private NavigationInput? _navigationBefore, _navigationAfter;
     private PdfTextLayer? _navigationPdf;
@@ -317,17 +314,17 @@ public sealed partial class StudioWindow
     {
         if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _synchronizing.Suppressed || _applyingChangeNavigation.Suppressed || _closed || FileWriteInProgress || ActiveSyncPane != PaneFor( side ) )
             return;
-        if ( !reading && !explicitReveal )
+        switch ( reading )
         {
-            _bookRevealReads.Remove( side );
+            case false when !explicitReveal:
+                _bookRevealReads.Remove( side );
+                break;
+            case true when _bookRevealReads.Contains( side ):
+            // Reflow/caret visibility can emit scroll events while an explicit change is loading.
+            // Actual pointer input cancels that navigation at the source pane boundary instead.
+            case true when !SelectedChangeTask.IsCompleted && _changeWork.IsRunning:
+                return;
         }
-
-        if ( reading && _bookRevealReads.Contains( side ) )
-            return;
-        // Reflow/caret visibility can emit scroll events while an explicit change is loading.
-        // Actual pointer input cancels that navigation at the source pane boundary instead.
-        if ( reading && !SelectedChangeTask.IsCompleted && _changeWork.IsRunning )
-            return;
         CancelChangeNavigation();
         _syncReading[ side ] = reading;
         SynchronizeIfLocked();
@@ -344,14 +341,13 @@ public sealed partial class StudioWindow
 
     private void SynchronizeIfLocked()
     {
-        if ( State.EffectiveSyncMode == SynchronizationMode.Locked && State.SyncScrolling && SyncUnavailable() is null )
-        {
-            // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
-            // so followers move at that pace during the scroll instead of only after it stops.
-            if ( _syncWaiting && !SynchronizationTask.IsCompleted )
-                return;
-            StartSynchronization( false );
-        }
+        if ( State is not { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } || SyncUnavailable() is not null )
+            return;
+        // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
+        // so followers move at that pace during the scroll instead of only after it stops.
+        if ( _syncWaiting && !SynchronizationTask.IsCompleted )
+            return;
+        StartSynchronization( false );
     }
 
     private Task StartSynchronization( bool manual )
@@ -369,7 +365,7 @@ public sealed partial class StudioWindow
     /// for one background build: cancelling any of them leaves the build running, so a book that takes seconds to map still
     /// synchronizes while its panes keep scrolling. Only new inputs or closing the books retire a build.
     /// </summary>
-    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, string? waitingStatus = null )
+    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null )
     {
         while ( true )
         {
@@ -380,24 +376,23 @@ public sealed partial class StudioWindow
             }
 
             var build = CurrentNavigationMapBuild();
-            if ( !build.IsCompleted && waitingStatus is not null )
+            if ( !build.IsCompleted )
             {
-                GlobalStatus.Text = waitingStatus;
+                waiting?.Invoke();
             }
 
             var map = await build.WaitAsync( ct );
-            if ( ReferenceEquals( build, _navigationMapBuild ) )
+            if ( ReferenceEquals( build, NavigationMapBuild ) )
                 return map;
         }
     }
 
     private Task<NavigationMap> CurrentNavigationMapBuild()
     {
-        NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
         var before = Capture( BookSide.Original );
         var after = Capture( BookSide.Revision );
         var pdf = _pdfText;
-        if ( _navigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter )
+        if ( NavigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter )
             && ReferenceEquals( pdf, _navigationPdf ) )
             return current;
         RetireNavigationMap();
@@ -405,16 +400,17 @@ public sealed partial class StudioWindow
         _navigationBefore = before;
         _navigationAfter = after;
         _navigationPdf = pdf;
-        return _navigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
+        return NavigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
+        NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
     }
 
     /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
-    internal Task<NavigationMap>? NavigationMapBuild => _navigationMapBuild;
+    internal Task<NavigationMap>? NavigationMapBuild { get; private set; }
 
     /// <summary>Cancels the current map build and disposes its map once the build has finished; callers waiting for it build again.</summary>
     private void RetireNavigationMap()
     {
-        if ( _navigationMapBuild is not { } build )
+        if ( NavigationMapBuild is not { } build )
             return;
         _navigationMapWork.Cancel();
         _ = build.ContinueWith( finished =>
@@ -427,7 +423,7 @@ public sealed partial class StudioWindow
             CancellationToken.None,
             TaskContinuationOptions.ExecuteSynchronously,
             TaskScheduler.Default );
-        _navigationMapBuild = null;
+        NavigationMapBuild = null;
         _navigationBefore = _navigationAfter = null;
         _navigationPdf = null;
     }
@@ -455,7 +451,7 @@ public sealed partial class StudioWindow
             {
                 if ( manual )
                 {
-                    SetSyncResult( unavailable );
+                    SetSyncResult( unavailable, manual );
                 }
 
                 return;
@@ -473,15 +469,15 @@ public sealed partial class StudioWindow
             var ( location, fraction ) = NavigationPosition( side, path, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {
-                SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText );
+                SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText, manual );
                 return;
             }
             if ( leader != SyncPanes.Pdf && Session.FindBuffer( side, location!.Path ) is { Error: not null } && ( !reading || path is not null && State.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
             {
-                SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning );
+                SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning, manual );
                 return;
             }
-            var map = await GetNavigationMapAsync( ct, UiText.SyncPreparing );
+            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) );
             ct.ThrowIfCancellationRequested();
             if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
                 return;
@@ -504,7 +500,7 @@ public sealed partial class StudioWindow
             await Task.WhenAll( motions ).WaitAsync( ct );
             if ( ct.IsCancellationRequested || !operation.IsCurrent )
                 return;
-            SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ) );
+            SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ), manual );
         }
         catch ( OperationCanceledException )
         {
@@ -514,7 +510,8 @@ public sealed partial class StudioWindow
             var failure = OperationFailure( ex, UiText.SyncScrolling, UiText.SynchronizationFailed );
             if ( !ct.IsCancellationRequested && failure is not null )
             {
-                SetSyncResult( failure );
+                // A failure is reported in the global status even after automatic synchronization, so it is never hidden.
+                SetSyncResult( failure, manual: true );
             }
         }
     }
@@ -536,7 +533,7 @@ public sealed partial class StudioWindow
                     }
                     var buffer = Session.Open( target.Location.Side, target.Location.Path );
                     var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
-                    if ( buffer.Error is not null && ( targetView.Editor is EditorView.Code or EditorView.Split ) )
+                    if ( buffer.Error is not null && targetView.Editor is EditorView.Code or EditorView.Split )
                     {
                         messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
                         continue;
@@ -557,10 +554,19 @@ public sealed partial class StudioWindow
         return motions;
     }
 
-    private void SetSyncResult( string text )
+    /// <summary>
+    /// Records a synchronization result in the synchronization control's detail. Only a synchronization the reader asked for
+    /// also writes the global status: automatic synchronization runs an interval after a caret or text change, and writing
+    /// there would replace the message of a command that finished a moment earlier.
+    /// </summary>
+    private void SetSyncResult( string text, bool manual )
     {
         _syncDetail = text;
-        GlobalStatus.Text = text;
+        if ( manual )
+        {
+            GlobalStatus.Text = text;
+        }
+
         UpdateSyncControls();
     }
 

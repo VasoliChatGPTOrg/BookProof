@@ -103,7 +103,7 @@ public sealed class DocumentViewState
     public const int MaximumIndentation = 8;
     public const int DefaultIndentation = 4;
     public const double MinimumSplitRatio = .15;
-    public const double MaximumSplitRatio = .85;
+    private const double MaximumSplitRatio = .85;
     public const double BalancedSplitRatio = .5;
     public const double MinimumZoom = .1;
     public const double MaximumZoom = 5;
@@ -148,7 +148,7 @@ public sealed partial class WorkspaceState
 {
     public const int CurrentVersion = 1;
 
-    public int Version { get; set; } = CurrentVersion;
+    public int Version { get; init; } = CurrentVersion;
     public WorkMode Mode { get; set; } = WorkMode.Compare;
 
     /// <summary>The open workspace; projects saved before workspaces existed leave it empty and their work mode names it.</summary>
@@ -203,10 +203,10 @@ public sealed partial class WorkspaceState
     public UniformComparison UniformComparison { get; set; } = new();
 
     /// <summary>Fingerprints of the differences the reviewer skipped; skipping leaves the books and the reviewed decisions as they are.</summary>
-    public List<string> SkippedChanges { get; set; } = [];
+    public List<string> SkippedChanges { get; init; } = [];
 
     /// <summary>Fingerprints of the differences restored to the original text, which therefore left the queue.</summary>
-    public List<string> RestoredChanges { get; set; } = [];
+    public List<string> RestoredChanges { get; init; } = [];
 
     public bool ShowFormattingMarks { get; set; }
     public bool ShowWhitespace { get; set; }
@@ -216,7 +216,7 @@ public sealed partial class WorkspaceState
     public TypographyOptions TypographyCorrections { get; set; } = new();
     public ProofingSettings Proofing { get; set; } = new();
     [ JsonConverter( typeof( SavedEntryList<ProofingIgnoreRule> ) ) ]
-    public List<ProofingIgnoreRule> ProofingIgnoreRules { get; set; } = [];
+    public List<ProofingIgnoreRule> ProofingIgnoreRules { get; init; } = [];
 
     [ JsonConverter( typeof( SavedEntryList<ProofingExclusion> ) ) ]
     public List<ProofingExclusion> ProofingExclusions { get; set; } = [];
@@ -228,13 +228,29 @@ public sealed partial class WorkspaceState
     /// <summary>The project's print profile as a profile file, or null while the project states no print setting.</summary>
     public string? PrintProfile { get; set; }
 
+    /// <summary>The project's text transform rules as a rules file (#585), or null while it keeps none.</summary>
+    public string? TextTransformRules { get; set; }
+
+    /// <summary>The project's CSS transform rules as a rules file (#585), or null while it keeps none.</summary>
+    public string? CssTransformRules { get; set; }
+
+    /// <summary>The project's HTML transform rules as a rules file (#585), or null while it keeps none.</summary>
+    public string? HtmlTransformRules { get; set; }
+
+    /// <summary>The project's automation plan as a plan file (#598), or null while it keeps none.</summary>
+    public string? AutomationPlan { get; set; }
+
     /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
     [ JsonConverter( typeof( SavedEntryList<BookBookmark> ) ) ]
-    public List<BookBookmark> Bookmarks { get; set; } = [];
+    public List<BookBookmark> Bookmarks { get; init; } = [];
 
     /// <summary>The reader's annotations; changing them goes through <see cref="EditingSession.ChangeAnnotations"/> so Undo restores them.</summary>
     [ JsonConverter( typeof( SavedEntryImmutableArray<ReadingAnnotation> ) ) ]
     public ImmutableArray<ReadingAnnotation> Annotations { get; set; } = [];
+
+    /// <summary>The reader's ink strokes in the order they were drawn; changing them goes through <see cref="EditingSession.ChangeInk"/> so Undo restores them.</summary>
+    [ JsonConverter( typeof( SavedEntryImmutableArray<InkStroke> ) ) ]
+    public ImmutableArray<InkStroke> Ink { get; set; } = [];
 
     public AnnotationDisplay AnnotationDisplay { get; set; } = new();
 
@@ -254,13 +270,26 @@ public sealed partial class WorkspaceState
     public List<double> TwoWayPaneWeights { get; set; } = [ 1, 1 ];
     public List<double> ThreeWayPaneWeights { get; set; } = [ 1, 1, 1 ];
 
-    public IReadOnlyList<double> SourcePaneWeights( int count ) => NormalizePaneWeights( count == 3 ? ThreeWayPaneWeights : count == 2 ? TwoWayPaneWeights : null, count );
+    public IReadOnlyList<double> SourcePaneWeights( int count ) => NormalizePaneWeights( count switch
+    {
+        3 => ThreeWayPaneWeights,
+        2 => TwoWayPaneWeights,
+        _ => null
+    }, count );
+
+    /// <summary>
+    /// The widths of the Revision and the print preview beside it in the Print workspace (#591), kept apart from the two
+    /// book sides of Compare, so that resizing one workspace leaves the other as it was.
+    /// </summary>
+    public List<double> PrintPreviewPaneWeights { get; set; } = [ 1, 1 ];
+
+    public IReadOnlyList<double> PrintPreviewWeights() => NormalizePaneWeights( PrintPreviewPaneWeights, 2 );
 
     public WorkspaceDockingState? Docking { get; set; }
     public WorkspaceToolLayout? ToolLayout { get; set; }
     public Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset> LayoutPresets { get; set; } = [];
     public PdfViewState PdfView { get; set; } = new();
-    public Dictionary<BookSide, DocumentPresentation> Presentations { get; set; } = [];
+    public Dictionary<BookSide, DocumentPresentation> Presentations { get; init; } = [];
 
     public DocumentPresentation PresentationFor( BookSide side )
     {
@@ -272,20 +301,47 @@ public sealed partial class WorkspaceState
         return value;
     }
 
-    public Dictionary<BookSide, List<string>> OpenDocuments { get; set; } = [];
+    public Dictionary<BookSide, List<string>> OpenDocuments { get; init; } = [];
 
     /// <summary>Open documents pinned to the start of their strip, per source, in the order they were pinned.</summary>
-    public Dictionary<BookSide, List<string>> PinnedDocuments { get; set; } = [];
-    public Dictionary<BookSide, string> ActiveResources { get; set; } = [];
-    public Dictionary<BookSide, string> ReadingResources { get; set; } = [];
-    public Dictionary<BookSide, string> CodeReadingResources { get; set; } = [];
-    public Dictionary<BookSide, string> DesignReadingResources { get; set; } = [];
-    public Dictionary<BookSide, bool> StackedSplits { get; set; } = [];
-    public Dictionary<BookSide, bool> SplitScrollLinks { get; set; } = [];
+    public Dictionary<BookSide, List<string>> PinnedDocuments { get; init; } = [];
+
+    /// <summary>
+    /// The open documents each shown in a second Code view beside or below its first, which shares its draft and history (#578,
+    /// #583); any number of open documents may be split, each at most once (#623).
+    /// </summary>
+    [ JsonConverter( typeof( SavedEntryList<DocumentSplitView> ) ) ]
+    public List<DocumentSplitView> DocumentSplits { get; init; } = [];
+
+    /// <summary>The one split a project saved before several documents could be split; it is read into <see cref="DocumentSplits"/> and not written.</summary>
+    [ JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingNull ) ]
+    public DocumentSplitView? DocumentSplit { get; set; }
+
+    /// <summary>The split of an open document, or null when it is not split.</summary>
+    public DocumentSplitView? SplitOf( BookSide side, string path ) => DocumentSplits.FirstOrDefault( split => split.Side == side && split.Path == path );
+
+    /// <summary>Splits a document in the orientation, replacing its earlier split.</summary>
+    public void Split( BookSide side, string path, DocumentSplitOrientation orientation )
+    {
+        Unsplit( side, path );
+        DocumentSplits.Add( new( side, path, orientation ) );
+    }
+
+    /// <summary>Ends the split of a document, if it is split.</summary>
+    public bool Unsplit( BookSide side, string path ) => DocumentSplits.RemoveAll( split => split.Side == side && split.Path == path ) > 0;
+
+    /// <summary>The open document shown in its own window instead of the document pane, with that window's bounds (#579).</summary>
+    public FloatingDocumentView? FloatingDocument { get; set; }
+    public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
+    public Dictionary<BookSide, string> ReadingResources { get; init; } = [];
+    public Dictionary<BookSide, string> CodeReadingResources { get; init; } = [];
+    public Dictionary<BookSide, string> DesignReadingResources { get; init; } = [];
+    public Dictionary<BookSide, bool> StackedSplits { get; init; } = [];
+    public Dictionary<BookSide, bool> SplitScrollLinks { get; init; } = [];
 
     public bool IsSplitScrollLinked( BookSide side ) => SplitScrollLinks.GetValueOrDefault( side, true );
 
-    public Dictionary<string, DocumentViewState> Documents { get; set; } = new( StringComparer.Ordinal );
+    public Dictionary<string, DocumentViewState> Documents { get; init; } = new( StringComparer.Ordinal );
 
     public DocumentViewState ViewFor( BookSide side, string path )
     {
@@ -314,4 +370,19 @@ public sealed partial class WorkspaceState
         ThreeWay = screen == "pdf",
         RibbonTab = WorkspaceTabs.DefaultRibbon( PreviewMode( screen ) )
     };
+}
+
+/// <summary>Where the second view of a split document stands: to the right of its first view or below it.</summary>
+public enum DocumentSplitOrientation
+{
+    Right, Down
+}
+
+/// <summary>A document shown in two views of the same draft, and where the second view stands.</summary>
+public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSplitOrientation Orientation );
+
+/// <summary>A document floated into its own window, and where that window stood when it last moved.</summary>
+public sealed record FloatingDocumentView( BookSide Side, string Path )
+{
+    public FloatingToolBounds? Bounds { get; init; }
 }

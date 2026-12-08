@@ -1,5 +1,3 @@
-using System.Globalization;
-using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -10,8 +8,6 @@ namespace Vipl.BookProof.App.Dialogs;
 /// </summary>
 internal sealed class DesignDefinitionDialog : StudioDialog
 {
-    /// <summary>The page is not a style of its own: its paper and side margins live in the body style.</summary>
-    private const string PageRole = "page";
     private const int RoleFormColumns = 2;
 
     private static readonly ( string Property, Func<string> Label )[] TextFields =
@@ -33,7 +29,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         ( CssProperties.BackgroundColor, () => UiText.DesignPaper ), ( CssProperties.MarginLeft, () => UiText.LeftMargin ), ( CssProperties.MarginRight, () => UiText.RightMargin )
     ];
 
-    private sealed record Role( string Id, string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )
+    private sealed record Role( string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )
     {
         public override string ToString() => Caption;
     }
@@ -53,8 +49,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     {
         _initial = initial;
         Title = create ? UiText.RibbonNewTheme : UiText.RibbonEditTheme;
-        Classes.Add( "studio-book-themes-dialog" );
-        Classes.Add( "studio-design-definition-dialog" );
+        Classes.Add( StudioClasses.BookThemesDialog );
         _values = initial.Styles.ToDictionary( style => style.Id, style => style.Properties.ToDictionary( StringComparer.Ordinal ), StringComparer.Ordinal );
         _name = TextField( "DesignName", initial.Name, UiText.BookThemeName );
         _name.IsReadOnly = !create;
@@ -63,39 +58,39 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             ItemsSource = Roles( initial ),
             SelectedIndex = 0,
-            Classes = { "studio-design-roles" }
+            Classes = { StudioClasses.DesignRoles }
         }, UiText.DesignRoles );
         _form = new Avalonia.Controls.Primitives.UniformGrid
         {
             Columns = RoleFormColumns,
-            Classes = { "studio-design-role-form" }
+            Classes = { StudioClasses.DesignRoleForm }
         };
         _css = Register( "DesignRoleCss", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
-            FontFamily = StudioControls.Mono,
-            Classes = { "studio-design-role-css" }
+            FontFamily = Mono,
+            Classes = { StudioClasses.DesignRoleCss }
         }, UiText.GeneratedCSS );
         _error = Register( "DesignError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         } );
-        _save = PrimaryButton( UiText.Save, () => Candidate() );
+        _save = PrimaryButton( UiText.Save, Candidate );
         var editor = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "DesignDefinition.Columns" ),
-            Classes = { "studio-design-definition" },
+            Classes = { StudioClasses.DesignDefinition },
             Children = { _roles }
         };
-        StudioControls.Place( editor, _form, 0, 1 );
+        Place( editor, _form, 0, 1 );
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
-                StudioControls.Text( UiText.BookThemeName ), _name, StudioControls.WrappedText( UiText.DesignRolesHelp ), editor, _error, _preview, StudioControls.Text( UiText.GeneratedCSS ), _css
+                Text( UiText.BookThemeName ), _name, WrappedText( UiText.DesignRolesHelp ), editor, _error, _preview, Text( UiText.GeneratedCSS ), _css
             }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ], _save, fields );
@@ -108,12 +103,14 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     /// <summary>Body text first, then the headings by level and the design's other styles, and the page last.</summary>
     private static Role[] Roles( BookTheme theme )
     {
-        int Order( NamedStyleSnapshot style ) => style.Id == BookStyles.BodyId ? 0 : style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? 1 : 2;
         var styles = theme.Styles
             .OrderBy( Order )
             .ThenBy( style => Order( style ) == 1 ? style.Tag : style.ToString(), StringComparer.CurrentCulture )
-            .Select( style => new Role( style.Id, style.Id, style.ToString(), TextFields ) );
-        return [ .. styles, new Role( PageRole, BookStyles.BodyId, UiText.DesignPageLayout, PageFields ) ];
+            .Select( style => new Role( style.Id, style.ToString(), TextFields ) );
+
+        // The page is not a style of its own: its paper and side margins live in the body style.
+        return [ .. styles, new Role( BookStyles.BodyId, UiText.DesignPageLayout, PageFields ) ];
+        int Order( NamedStyleSnapshot style ) => style.Id == BookStyles.BodyId ? 0 : style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? 1 : 2;
     }
 
     private Role Current => ( Role ) _roles.SelectedItem!;
@@ -142,7 +139,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
                 Update();
             };
             _fields[ property ] = field;
-            _form.Children.Add( StudioControls.Labeled( label(), field ) );
+            _form.Children.Add( Labeled( label(), field ) );
         }
     }
 
@@ -183,7 +180,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         var candidate = Candidate();
         foreach ( var ( property, field ) in _fields.Where( entry => Current.Fields.Any( owned => owned.Property == entry.Key ) ) )
         {
-            field.Classes.Set( "studio-field-invalid", _values[ Current.StyleId ].TryGetValue( property, out var value ) && !Holds( candidate, Current.StyleId, property, value ) );
+            field.Classes.Set( StudioClasses.FieldInvalid, _values[ Current.StyleId ].TryGetValue( property, out var value ) && !Holds( candidate, Current.StyleId, property, value ) );
         }
 
         try
@@ -239,7 +236,6 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     {
         var page = new StackPanel
         {
-            Classes = { "studio-design-page" }
         };
         var body = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId ) ?? theme.Styles[ 0 ];
         foreach ( var ( tag, text ) in new[]
@@ -250,7 +246,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             var style = theme.Styles.FirstOrDefault( style => style.Tag == tag ) ?? body;
             var properties = style.Properties;
-            var line = StudioControls.Text( text );
+            var line = Text( text );
             line.FontFamily = StylePresentation.Font( properties.GetValueOrDefault( CssProperties.FontFamily ) );
             line.FontSize = StylePresentation.Length( properties.GetValueOrDefault( CssProperties.FontSize ), 14 );
             line.FontWeight = StylePresentation.Weight( properties.GetValueOrDefault( CssProperties.FontWeight ) );
@@ -265,12 +261,12 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             Child = page,
             Background = StylePresentation.Brush( body.Properties.GetValueOrDefault( CssProperties.BackgroundColor ) ) ?? Brushes.White,
-            Classes = { "studio-design-paper" }
+            Classes = { StudioClasses.Markers.DesignPaper }
         };
         return small ? new Viewbox
         {
             Child = paper,
-            Classes = { "studio-design-sample" }
+            Classes = { StudioClasses.DesignSample }
         } : paper;
     }
 }

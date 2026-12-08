@@ -5,8 +5,7 @@ public sealed partial class WorkspaceState
     public IReadOnlyList<string> OpenDocumentPathsFor( BookSide side, Book book )
     {
         var html = book.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        bool Available( string? path ) => path is not null && book.Resources.ContainsKey( path ) && ( html.Contains( path ) || IsTextResource( book, path ) );
-        var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? book.Documents.Select( document => document.Path ).ToList() )
+        var paths = ( OpenDocuments.GetValueOrDefault( side ) ?? [ .. book.Documents.Select( document => document.Path ) ] )
             .Where( Available )
             .Distinct( StringComparer.Ordinal )
             .ToList();
@@ -22,6 +21,7 @@ public sealed partial class WorkspaceState
         paths = [ .. pinned, .. paths.Where( path => !pinned.Contains( path, StringComparer.Ordinal ) ) ];
         OpenDocuments[ side ] = paths;
         return paths;
+        bool Available( string? path ) => path is not null && book.Resources.ContainsKey( path ) && ( html.Contains( path ) || IsTextResource( book, path ) );
     }
 
     public bool IsPinned( BookSide side, string path ) => PinnedDocuments.GetValueOrDefault( side )?.Contains( path, StringComparer.Ordinal ) == true;
@@ -54,6 +54,22 @@ public sealed partial class WorkspaceState
             pins[ pin ] = to;
         }
 
+        if ( SplitOf( side, from ) is { } split )
+        {
+            DocumentSplits[ DocumentSplits.IndexOf( split ) ] = split with
+            {
+                Path = to
+            };
+        }
+
+        if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == from )
+        {
+            FloatingDocument = floating with
+            {
+                Path = to
+            };
+        }
+
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == from )
@@ -74,6 +90,7 @@ public sealed partial class WorkspaceState
 
         BookBookmarks.Rename( Bookmarks, side, from, to );
         Annotations = ReadingAnnotations.Rename( Annotations, side, from, to );
+        Ink = ReadingInk.Rename( Ink, side, from, to );
     }
 
     private static string ViewKey( BookSide side, string path ) => $"{side}:{path}";
@@ -89,6 +106,13 @@ public sealed partial class WorkspaceState
 
         paths.RemoveAt( index );
         PinnedDocuments.GetValueOrDefault( side )?.Remove( path );
+        Unsplit( side, path );
+
+        if ( FloatingDocument is { } floating && floating.Side == side && floating.Path == path )
+        {
+            FloatingDocument = null;
+        }
+
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == path )
@@ -114,7 +138,6 @@ public sealed partial class WorkspaceState
 
     public string? ResourceFor( BookSide side, Book book )
     {
-        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
         if ( OpenDocuments.GetValueOrDefault( side ) is { Count: 0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
         {
             ActiveResources.Remove( side );
@@ -128,15 +151,16 @@ public sealed partial class WorkspaceState
         var path = side == ActiveSide && Available( ActivePath ) ? ActivePath :
             ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved :
             OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents is [ var first, .. ] ? first.Path : null );
-        if ( path is not null )
+        if ( path is null )
+            return null;
+        ActiveResources[ side ] = path;
+        if ( side == ActiveSide )
         {
-            ActiveResources[ side ] = path;
-            if ( side == ActiveSide )
-            {
-                ActivePath = path;
-            }
+            ActivePath = path;
         }
+
         return path;
+        bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
     }
 
     public static bool IsTextResource( Book book, string? path ) => path is not null && book.Resources.ContainsKey( path ) &&

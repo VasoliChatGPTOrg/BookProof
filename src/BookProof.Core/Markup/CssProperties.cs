@@ -13,6 +13,7 @@ public static class CssProperties
     public const string FontStyle = "font-style";
     public const string FontVariant = "font-variant";
     public const string FontVariantCaps = "font-variant-caps";
+    public const string Font = "font";
     public const string LineHeight = "line-height";
     public const string TextAlign = "text-align";
     public const string TextIndent = "text-indent";
@@ -69,6 +70,7 @@ public static class CssProperties
     public const string CounterIncrement = "counter-increment";
     public const string Content = "content";
     public const string Src = "src";
+    public const string Columns = "columns";
     public const string ColumnCount = "column-count";
     public const string ColumnGap = "column-gap";
 }
@@ -100,7 +102,7 @@ public static class CssPagedMedia
 /// <summary>The keywords of <c>hyphens</c> and its prefixed forms: no hyphenation, breaks only where the text marks them, or automatic.</summary>
 public static class CssHyphens
 {
-    public const string None = "none";
+    private const string None = "none";
     public const string Manual = "manual";
     public const string Auto = "auto";
 
@@ -125,11 +127,18 @@ public static class CssLengths
         [ "px" ] = ( 25_400, 96 )
     }.ToFrozenDictionary( StringComparer.OrdinalIgnoreCase );
 
-    /// <summary>The largest number read as a length, which keeps the exact arithmetic inside its range.</summary>
-    private const decimal LargestNumber = 1_000_000_000_000m;
+    /// <summary>The largest number read as a length: a million of any unit, far beyond any page or font.</summary>
+    private const decimal LargestNumber = 1_000_000m;
+
+    /// <summary>
+    /// The most decimal places an exact length has, as written and as converted. A conversion that would need more never
+    /// ends, as ten points in pixels; with <see cref="LargestNumber"/> it keeps every product inside decimal precision, so
+    /// the check that the conversion multiplies back is itself exact.
+    /// </summary>
+    private const int MaximumScale = 12;
 
     /// <summary>An absolute length in whole micrometers, the nearest one; null for a relative length or any other value.</summary>
-    public static long? ToMicrometers( string value ) => Measured( value ) is ( var number, var ( micrometers, per ) )
+    public static long? ToMicrometers( string value ) => Measured( value ) is var ( number, ( micrometers, per ) )
         ? ( long ) Math.Round( number * micrometers / per, MidpointRounding.AwayFromZero )
         : null;
 
@@ -139,11 +148,12 @@ public static class CssLengths
     /// </summary>
     public static decimal? ToExact( string value, string unit )
     {
-        if ( Measured( value ) is not ( var number, var ( micrometers, per ) ) || !UnitSizes.TryGetValue( unit, out var target ) )
+        if ( Measured( value ) is not var ( number, ( micrometers, per ) ) || number.Scale > MaximumScale || !UnitSizes.TryGetValue( unit, out var target ) )
             return null;
         var exact = number * micrometers * target.Per;
-        var converted = exact / ( per * target.Micrometers );
-        return converted * per * target.Micrometers == exact ? converted : null;
+        var divisor = per * target.Micrometers;
+        var converted = decimal.Round( exact / divisor, MaximumScale );
+        return converted * divisor == exact ? converted : null;
     }
 
     /// <summary>
@@ -189,7 +199,10 @@ public static class CssFontFamilies
 /// </summary>
 public static class CssVocabulary
 {
-    private const string Auto = "auto", None = "none", Normal = "normal", Avoid = "avoid", Always = "always", Left = "left", Right = "right", Center = "center";
+    /// <summary>The keywords the print settings declare: the automatic value of a size or break, and a break to avoid.</summary>
+    internal const string Auto = "auto", Avoid = "avoid";
+
+    private const string None = "none", Normal = "normal", Always = "always", Left = "left", Right = "right", Center = "center";
     private static readonly ImmutableArray<string> BreakKeywords = [ Auto, Avoid, Always, "page", Left, Right, "column" ];
     private static readonly ImmutableArray<string> BreakInsideKeywords = [ Auto, Avoid, "avoid-page", "avoid-column" ];
     private static readonly ImmutableArray<string> LineStyles = [ None, "hidden", "dotted", "dashed", "solid", "double", "groove", "ridge", "inset", "outset" ];
@@ -257,8 +270,11 @@ public static class CssVocabulary
     /// <summary>The keyword that takes the parent element's value.</summary>
     public const string Inherit = "inherit";
 
+    /// <summary>The CSS-wide keyword that gives a property its initial value instead of an inherited or stated one.</summary>
+    public const string Initial = "initial";
+
     /// <summary>Keywords every property accepts.</summary>
-    public static ImmutableArray<string> GlobalKeywords { get; } = [ Inherit, "initial", "unset" ];
+    public static ImmutableArray<string> GlobalKeywords { get; } = [ Inherit, Initial, "unset" ];
 
     public static ImmutableArray<string> AtRules { get; } =
         [ CssRules.CharsetRule, CssRules.FontFaceRule, CssRules.ImportRule, "@media", CssRules.NamespaceRule, "@page", "@supports" ];

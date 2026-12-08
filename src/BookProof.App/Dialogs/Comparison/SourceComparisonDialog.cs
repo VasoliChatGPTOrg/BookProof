@@ -3,7 +3,7 @@ using Avalonia.Controls.Templates;
 namespace Vipl.BookProof.App.Dialogs.Comparison;
 
 /// <summary>One displayed row of a source comparison: a line of each side, or one line with its kind when inline.</summary>
-internal sealed record SourceComparisonRow( SourceDiffLine? Before, SourceDiffLine? After, int Line )
+internal sealed record SourceComparisonRow( SourceDiffLine? Before, SourceDiffLine? After )
 {
     public bool Changed => Before?.Kind is SourceLineKind.Removed || After?.Kind is SourceLineKind.Added;
 }
@@ -16,14 +16,14 @@ internal sealed class SourceComparisonDialog : StudioDialog
 {
     private readonly ImmutableArray<SourceFileComparison> _files;
     private readonly ComboBox _file;
-    private readonly RadioButton _sideBySide, _inline;
+    private readonly RadioButton _sideBySide;
     private readonly ListBox _rows;
     private readonly TextBlock _position;
 
     internal SourceComparisonDialog( ImmutableArray<SourceFileComparison> files )
     {
         _files = files;
-        Classes.Add( "studio-source-comparison-dialog" );
+        Classes.Add( StudioClasses.SourceComparisonDialog );
         Title = UiText.SourceComparisonTitle;
         _file = Register( "SourceComparisonFile",
             new ComboBox
@@ -38,18 +38,17 @@ internal sealed class SourceComparisonDialog : StudioDialog
             GroupName = "SourceComparisonView",
             IsChecked = true
         } );
-        _inline = Register( "SourceComparisonInline", new RadioButton
+        var inline = Register( "SourceComparisonInline", new RadioButton
         {
             Content = UiText.InlineView,
             GroupName = "SourceComparisonView"
         } );
         _rows = Register( "SourceComparisonRows", new ListBox
         {
-            Classes = { "studio-source-comparison" }
         }, UiText.SourceComparisonTitle );
         _position = Register( "SourceComparisonPosition", new TextBlock
         {
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         _file.SelectionChanged += ( _, _ ) => ShowFile();
         _sideBySide.IsCheckedChanged += ( _, _ ) => ShowFile();
@@ -58,8 +57,8 @@ internal sealed class SourceComparisonDialog : StudioDialog
                 DialogTitle( Title ),
                 WrappedText( UiText.SourceComparisonExplanation ),
                 _file,
-                StudioControls.Row( _sideBySide,
-                    _inline,
+                Row( _sideBySide,
+                    inline,
                     ActionButton( "SourceComparisonPreviousFile", UiText.PreviousFile, () => MoveFile( - 1 ) ),
                     ActionButton( "SourceComparisonNextFile", UiText.NextFile, () => MoveFile( 1 ) ),
                     ActionButton( "SourceComparisonPreviousChange", UiText.PreviousChange, () => MoveChange( - 1 ) ),
@@ -94,7 +93,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
         }
 
         var sideBySide = _sideBySide.IsChecked == true;
-        Rows = sideBySide ? SideBySide( file.Lines ) : [ .. file.Lines.Select( ( line, index ) => new SourceComparisonRow( line.Kind == SourceLineKind.Added ? null : line, line.Kind == SourceLineKind.Removed ? null : line, index ) ) ];
+        Rows = sideBySide ? SideBySide( file.Lines ) : [ .. file.Lines.Select( line => new SourceComparisonRow( line.Kind == SourceLineKind.Added ? null : line, line.Kind == SourceLineKind.Removed ? null : line ) ) ];
         _rows.ItemTemplate = new FuncDataTemplate<SourceComparisonRow?>( ( row, _ ) => row is null ? new TextBlock() : sideBySide ? SideBySideRow( row ) : InlineRow( row ) );
         _rows.ItemsSource = Rows;
         MoveChange( 0 );
@@ -108,7 +107,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
         {
             if ( lines[ index ].Kind == SourceLineKind.Same )
             {
-                rows.Add( new( lines[ index ], lines[ index ], index ) );
+                rows.Add( new( lines[ index ], lines[ index ] ) );
                 index ++;
                 continue;
             }
@@ -117,7 +116,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
             var added = lines.Skip( index + removed.Length ).TakeWhile( line => line.Kind == SourceLineKind.Added ).ToArray();
             for ( var pair = 0; pair < Math.Max( removed.Length, added.Length ); pair ++ )
             {
-                rows.Add( new( pair < removed.Length ? removed[ pair ] : null, pair < added.Length ? added[ pair ] : null, index + pair ) );
+                rows.Add( new( pair < removed.Length ? removed[ pair ] : null, pair < added.Length ? added[ pair ] : null ) );
             }
 
             index += removed.Length + added.Length;
@@ -133,9 +132,9 @@ internal sealed class SourceComparisonDialog : StudioDialog
             ColumnDefinitions = StudioLayout.Columns( "SourceComparison.SideBySideColumns" )
         };
         grid.Children.Add( LineNumber( row.Before?.BeforeLine ) );
-        StudioControls.Place( grid, Line( row.Before, SourceLineKind.Removed ), 0, 1 );
-        StudioControls.Place( grid, LineNumber( row.After?.AfterLine ), 0, 2 );
-        StudioControls.Place( grid, Line( row.After, SourceLineKind.Added ), 0, 3 );
+        Place( grid, Line( row.Before, SourceLineKind.Removed ), 0, 1 );
+        Place( grid, LineNumber( row.After?.AfterLine ), 0, 2 );
+        Place( grid, Line( row.After, SourceLineKind.Added ), 0, 3 );
         return grid;
     }
 
@@ -147,15 +146,15 @@ internal sealed class SourceComparisonDialog : StudioDialog
             ColumnDefinitions = StudioLayout.Columns( "SourceComparison.InlineColumns" )
         };
         grid.Children.Add( LineNumber( line.BeforeLine ) );
-        StudioControls.Place( grid, LineNumber( line.AfterLine ), 0, 1 );
-        StudioControls.Place( grid, Line( line, line.Kind ), 0, 2 );
+        Place( grid, LineNumber( line.AfterLine ), 0, 1 );
+        Place( grid, Line( line, line.Kind ), 0, 2 );
         return grid;
     }
 
     private static TextBlock LineNumber( int? line ) => new()
     {
         Text = line?.ToString( System.Globalization.CultureInfo.CurrentCulture ) ?? "",
-        Classes = { "studio-source-line-number" }
+        Classes = { StudioClasses.SourceLineNumber }
     };
 
     /// <summary>A source line marked as removed or added when it differs; the marker is text, not only color.</summary>
@@ -165,15 +164,14 @@ internal sealed class SourceComparisonDialog : StudioDialog
         var marker = !marked ? "  " : changed == SourceLineKind.Removed ? UiText.RemovedLineMarker : UiText.AddedLineMarker;
         var border = new Border
         {
-            Classes = { "studio-source-line" },
             Child = new TextBlock
             {
                 Text = line is null ? "" : marker + line.Text,
                 FontFamily = Mono
             }
         };
-        border.Classes.Set( "studio-source-removed", marked && changed == SourceLineKind.Removed );
-        border.Classes.Set( "studio-source-added", marked && changed == SourceLineKind.Added );
+        border.Classes.Set( StudioClasses.SourceRemoved, marked && changed == SourceLineKind.Removed );
+        border.Classes.Set( StudioClasses.SourceAdded, marked && changed == SourceLineKind.Added );
         return border;
     }
 

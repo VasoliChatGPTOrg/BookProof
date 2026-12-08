@@ -15,7 +15,13 @@ public enum ReferenceProviderStatus
     Unsupported,
 
     /// <summary>Something answered, but not as the provider does.</summary>
-    InvalidResponse
+    InvalidResponse,
+
+    /// <summary>The provider refused the credential it was given: wrong, revoked or without read access. It is not sent again.</summary>
+    Unauthorized,
+
+    /// <summary>The provider asked this application to wait longer than it waits before asking again.</summary>
+    Throttled
 }
 
 /// <summary>What a provider reported when asked; <paramref name="InstanceId"/> identifies the installation that answered.</summary>
@@ -45,9 +51,6 @@ public sealed record ReferencePage( ImmutableArray<BibliographicItem> Items, int
 /// </summary>
 public interface IReferenceProvider
 {
-    /// <summary>The provider part of the identity of every record it returns.</summary>
-    string Id { get; }
-
     Task<ReferenceProviderState> CheckAsync( CancellationToken ct = default );
 
     Task<ImmutableArray<ReferenceLibraryInfo>> LibrariesAsync( CancellationToken ct = default );

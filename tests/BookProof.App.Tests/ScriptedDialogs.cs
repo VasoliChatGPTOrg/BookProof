@@ -1,9 +1,15 @@
+using Vipl.BookProof.App.Dialogs.References;
+using Vipl.BookProof.App.Print;
+
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
 internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs
 {
     private readonly StudioDialogs _native = new( storage );
+
+    /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
+    internal static Task<T?> Unchanged<T>( T offered ) where T : class => Task.FromResult<T?>( offered );
 
     internal Func<string, Task<SourceCleanupPreview?>>? Cleanup { get; set; }
     internal Func<bool, Task<string?>>? SourceTag { get; set; }
@@ -47,6 +53,22 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) => Typography?.Invoke( request ) ?? _native.TypographyAsync( owner, request );
 
+    public Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request ) => _native.TransformRulesAsync( owner, request );
+
+    public Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request ) => _native.CssRulesAsync( owner, request );
+
+    public Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request ) => _native.HtmlRulesAsync( owner, request );
+
+    public Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request ) => _native.MoveElementsAsync( owner, request );
+
+    public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request ) =>
+        _native.TextNormalizationAsync( owner, request );
+
+    public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request ) =>
+        _native.OcrHeuristicsAsync( owner, request );
+
+    public Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request ) => _native.StructureDetectionAsync( owner, request );
+
     public Func<HistoryOverview, Task<HistoryDirection?>>? History { get; set; }
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => History?.Invoke( overview ) ?? _native.HistoryAsync( owner, overview );
@@ -55,6 +77,10 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
         => StyleUsage?.Invoke( usage ) ?? _native.StyleUsageAsync( owner, title, usage, selectedStyleId );
+
+    public Func<StyleInventoryRequest, Task<StyleInventoryChoice?>>? StyleInventory { get; set; }
+
+    public Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request ) => StyleInventory?.Invoke( request ) ?? _native.StyleInventoryAsync( owner, request );
 
     public Func<UnusedStyles, Task<UnusedStyleRemoval?>>? UnusedStyles { get; set; }
 
@@ -112,10 +138,9 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Func<SourceIndexTarget, Task<string?>>? IndexEntry { get; set; }
     public Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationLink { get; set; }
+    public Func<CitationInsertionContext, Task<CitationInsertChoice?>>? CitationInsert { get; set; }
     public Func<IReadOnlyList<AccessibilityFinding>, Task<AccessibilityFinding?>>? AccessibilityFindings { get; set; }
     public Func<string, string?, string, Task<AnnotationNoteChoice?>>? AnnotationNote { get; set; }
-    public Func<CitationOccurrence, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationEdit { get; set; }
-    public Func<IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>>, CitationUnlinkScope, Task<CitationUnlinkScope?>>? UnlinkCitations { get; set; }
 
     public Func<IReadOnlyList<ViewChoice<string>>, Task<string?>>? BookPalette { get; set; }
 
@@ -135,14 +160,17 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => AccessibilityFindings?.Invoke( findings ) ?? _native.AccessibilityFindingsAsync( owner, findings );
 
+    public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
+        => CitationInsert?.Invoke( context ) ?? _native.CitationInsertAsync( owner, context );
+
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => CitationLink?.Invoke( target, records ) ?? _native.CitationLinkAsync( owner, target, records );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => CitationEdit?.Invoke( occurrence, records ) ?? _native.CitationEditAsync( owner, occurrence, records );
+        => _native.CitationEditAsync( owner, occurrence, records );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => UnlinkCitations?.Invoke( scopes, initial ) ?? _native.UnlinkCitationsAsync( owner, scopes, initial );
+        => _native.UnlinkCitationsAsync( owner, scopes, initial );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )
         => CrossReference?.Invoke( targets ) ?? _native.CrossReferenceAsync( owner, targets );
@@ -263,6 +291,26 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     internal Func<ComparisonDetails, Task<InspectionSource?>>? ComparisonDetails { get; set; }
 
     internal Func<ReviewBatchRequest, Task<bool>>? ReviewBatch { get; set; }
+
+    internal Func<StructureOverviewRequest, Task<StructureOverviewChoice?>>? StructureOverview { get; set; }
+
+    public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => StructureOverview?.Invoke( request ) ?? _native.StructureOverviewAsync( owner, request );
+
+    internal Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>>? DictionaryLookup { get; set; }
+
+    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _native.DictionaryLookupAsync( owner, request );
+
+    internal Func<ReferenceUsage, Task<ReferenceLocation?>>? ReferenceUsage { get; set; }
+
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => ReferenceUsage?.Invoke( usage ) ?? _native.ReferenceUsageAsync( owner, usage );
+
+    internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
+
+    public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => PublicationReadiness?.Invoke( readiness ) ?? _native.PublicationReadinessAsync( owner, readiness );
+
+    internal Func<PrintPreflightReport, Task<PrintPreflightChoice>>? PrintPreflight { get; set; }
+
+    public Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) => PrintPreflight?.Invoke( report ) ?? _native.PrintPreflightAsync( owner, report );
 
     public Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => ReviewBatch?.Invoke( request ) ?? _native.ReviewBatchAsync( owner, request );
 

@@ -37,7 +37,6 @@ internal sealed partial class GuiSuite
                 .SelectMany( panel => panel.Children.OfType<TextBlock>() );
             Check( labels.Any( label => label.Text == UiText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
             Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => Avalonia.Automation.AutomationProperties.GetHelpText( button ) == UiText.AcceptKeepsTheRevision ) );
-            studio.CloseTestSession();
         } );
 
         Test( "Apply plus Next commits a correction before advancing even when that hunk still differs from Original",
@@ -57,7 +56,6 @@ internal sealed partial class GuiSuite
             Check( list.Items.OfType<TextChange>().Any( change => change.AfterText.Contains( "final", StringComparison.Ordinal ) ), "The remaining difference was silently accepted" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After.GetDocumentSource( "book.xhtml" ) == revision.GetDocumentSource( "book.xhtml" ), "One Undo did not restore the preceding Revision" );
-            studio.CloseTestSession();
         } );
 
         Test( "Apply plus Next follows the displayed file groups and never selects a change hidden by the text filter",
@@ -81,7 +79,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-next" );
             Check( list.ItemCount == 1 && ( list.SelectedItem as TextChange )?.Fingerprint == selected.Fingerprint, "An unchanged correction navigated to a hidden hunk" );
             Check( ReferenceEquals( book, studio.Session.Project.After ), "An unchanged correction replaced the book" );
-            studio.CloseTestSession();
         } );
 
         Test( "A failed correction retains its selection correction text drafts and history while Accept remains review-only",
@@ -96,15 +93,13 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-next" );
             Check( ( list.SelectedItem as TextChange )?.Fingerprint == selected.Fingerprint && correction.Text == "\0", "A rejected correction lost the current edit or selection" );
             Check( ReferenceEquals( revision, studio.Session.Project.After ) && !studio.Session.CanUndo, "A rejected correction changed source or history" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             Execute( studio, "restore" );
             Check( studio.GlobalStatus.Text == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ), "The blocked correction did not explain the pending draft policy" );
             Check( buffer.Draft == draft && ( list.SelectedItem as TextChange )?.Fingerprint == selected.Fingerprint, "A blocked Restore lost the source draft or current hunk" );
             Execute( studio, "accept" );
             Check( buffer.Draft == draft && studio.Session.Project.Reviewed.Contains( selected.Fingerprint ), "Accept did not retain the unapplied source draft" );
-            studio.CloseTestSession();
         } );
     }
 }

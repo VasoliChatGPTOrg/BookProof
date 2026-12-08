@@ -47,8 +47,8 @@ internal sealed partial class GuiSuite
                 tab.Focus( NavigationMethod.Tab );
                 studio.UpdateLayout();
                 var outline = tab.GetVisualDescendants().OfType<Border>().Single( border => border.Name == "FocusOutline" );
-                Check( outline.IsEffectivelyVisible && outline.BorderBrush is ISolidColorBrush focus
-                    && Contrast( focus.Color, ActualBackground( tab ) ) >= MinimumGraphicContrast, $"{theme}: the keyboard focus outline is not visible enough" );
+                Check( outline is { IsEffectivelyVisible: true, BorderBrush: ISolidColorBrush focus }
+                       && Contrast( focus.Color, ActualBackground( tab ) ) >= MinimumGraphicContrast, $"{theme}: the keyboard focus outline is not visible enough" );
             }
             studio.CloseTestSession();
             Application.Current.RequestedThemeVariant = requested;
@@ -99,11 +99,6 @@ internal sealed partial class GuiSuite
                 StudioAppearance.Show( preference, platform );
                 Dispatcher.UIThread.RunJobs();
                 var theme = studio.ActualThemeVariant.Key;
-                void Surface( string name, Visual root )
-                {
-                    ( root as Avalonia.Layout.Layoutable )?.UpdateLayout();
-                    failures.AddRange( ContrastFailures( root, minimums ).Distinct().Select( failure => $"{theme} {name}: {failure}" ) );
-                }
 
                 Surface( "PDF 3-way", studio );
                 Surface( "floating find", floating );
@@ -139,6 +134,13 @@ internal sealed partial class GuiSuite
                 }
 
                 failures.AddRange( TokenContrastFailures( studio, minimums ).Select( failure => $"{theme}: {failure}" ) );
+                continue;
+
+                void Surface( string name, Visual root )
+                {
+                    ( root as Avalonia.Layout.Layoutable )?.UpdateLayout();
+                    failures.AddRange( ContrastFailures( root, minimums ).Distinct().Select( failure => $"{theme} {name}: {failure}" ) );
+                }
             }
 
             foreach ( var dialog in dialogs )
@@ -190,17 +192,18 @@ internal sealed partial class GuiSuite
             if ( !visual.IsEffectivelyVisible || visual.Bounds.Width < 1 || visual.Bounds.Height < 1 || visual.GetVisualAncestors().Any( IsBookContent ) )
                 continue;
             var enabled = visual is not InputElement input || input.IsEffectivelyEnabled;
-            if ( visual is TextBlock text )
+            switch ( visual )
             {
-                foreach ( var failure in TextContrastFailures( text, enabled, minimums ) )
-                {
-                    yield return failure;
-                }
-            }
-            else if ( visual is Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon && icon.Classes.Contains( "studio-icon" ) &&
-                ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure )
-            {
-                yield return iconFailure;
+                case TextBlock text:
+                    foreach ( var failure in TextContrastFailures( text, enabled, minimums ) )
+                    {
+                        yield return failure;
+                    }
+                    break;
+                case Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon when icon.Classes.Contains( "studio-icon" ) &&
+                    ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure:
+                    yield return iconFailure;
+                    break;
             }
         }
     }
@@ -213,7 +216,7 @@ internal sealed partial class GuiSuite
             yield break;
         }
 
-        var large = text.FontSize >= LargeTextSize || text.FontSize >= LargeBoldTextSize && text.FontWeight >= FontWeight.Bold;
+        var large = text.FontSize >= LargeTextSize || text is { FontSize: >= LargeBoldTextSize, FontWeight: >= FontWeight.Bold };
         var minimum = !enabled ? minimums.Disabled : large ? minimums.LargeText : minimums.Text;
         if ( text.Foreground is ISolidColorBrush foreground && ContrastFailure( text, foreground.Color, minimum, content ) is { } failure )
         {
@@ -230,7 +233,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Book pages and source editors show author content or are covered by the source palette checks.</summary>
-    private static bool IsBookContent( Visual visual ) => visual is Vipl.BookProof.App.Documents.DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
+    private static bool IsBookContent( Visual visual ) => visual is DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
 
     private static string? ContrastFailure( Visual visual, Color foreground, double minimum, string content )
     {
@@ -281,21 +284,23 @@ internal sealed partial class GuiSuite
 
     private static Color Blend( Color top, Color bottom, double alpha )
     {
-        byte Channel( byte upper, byte lower ) => ( byte ) Math.Round( upper * alpha + lower * ( 1 - alpha ) );
         return Color.FromRgb( Channel( top.R, bottom.R ), Channel( top.G, bottom.G ), Channel( top.B, bottom.B ) );
+        byte Channel( byte upper, byte lower ) => ( byte ) Math.Round( upper * alpha + lower * ( 1 - alpha ) );
     }
 
     /// <summary>The WCAG 2 contrast ratio of two opaque colors.</summary>
     private static double Contrast( Color first, Color second )
     {
+        var a = Luminance( first );
+        var b = Luminance( second );
+        return ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 );
+
         static double Linear( byte value )
         {
             var channel = value / 255d;
             return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
         }
+
         static double Luminance( Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
-        var a = Luminance( first );
-        var b = Luminance( second );
-        return ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 );
     }
 }

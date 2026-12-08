@@ -11,33 +11,33 @@ internal sealed partial class CoreSuite
     {
         await Test( "A validation report and a project archive read the same under every regional format as under the invariant culture",
             async () =>
-        {
-            var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString( "N" ) );
-            Directory.CreateDirectory( Path.Combine( directory, "Images" ) );
-            try
             {
-                await File.WriteAllTextAsync( Path.Combine( directory, "Index.html" ), "<html><head><title>Ispis</title><link rel='stylesheet' href='Images/Style.css'/></head><body><p id='p'>Iİıi 1234,5</p><img src='Images/Pixel.png' alt='Pixel'/></body></html>" );
-                await File.WriteAllTextAsync( Path.Combine( directory, "Images/Style.css" ), "p { color: #333; }" );
-                await File.WriteAllBytesAsync( Path.Combine( directory, "Images/Pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ) );
-                var book = await Book.LoadAsync( Path.Combine( directory, "Index.html" ) );
-                var archive = Path.Combine( directory, "culture.bookproof" );
-                await new ReviewProject
+                var directory = Path.Combine( Path.GetTempPath(), Guid.NewGuid().ToString( "N" ) );
+                Directory.CreateDirectory( Path.Combine( directory, "Images" ) );
+                try
                 {
-                    Before = book
-                }.SaveAsync( archive );
+                    await File.WriteAllTextAsync( Path.Combine( directory, "Index.html" ), "<html><head><title>Ispis</title><link rel='stylesheet' href='Images/Style.css'/></head><body><p id='p'>Iİıi 1234,5</p><img src='Images/Pixel.png' alt='Pixel'/></body></html>" );
+                    await File.WriteAllTextAsync( Path.Combine( directory, "Images/Style.css" ), "p { color: #333; }" );
+                    await File.WriteAllBytesAsync( Path.Combine( directory, "Images/Pixel.png" ), Convert.FromBase64String( "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=" ) );
+                    var book = await Book.LoadAsync( Path.Combine( directory, "Index.html" ) );
+                    var archive = Path.Combine( directory, "culture.bookproof" );
+                    await new ReviewProject
+                    {
+                        Before = book
+                    }.SaveAsync( archive );
 
-                var expected = await UnderCulture( CultureInfo.InvariantCulture, () => ReportAndArchive( book, archive ) );
-                foreach ( var name in RegionalFormats )
-                {
-                    var actual = await UnderCulture( CultureInfo.GetCultureInfo( name ), () => ReportAndArchive( book, archive ) );
-                    Check( actual.SequenceEqual( expected ), $"{name} changed the report or the archive it read." );
+                    var expected = await UnderCulture( CultureInfo.InvariantCulture, () => ReportAndArchive( book, archive ) );
+                    foreach ( var name in RegionalFormats )
+                    {
+                        var actual = await UnderCulture( CultureInfo.GetCultureInfo( name ), () => ReportAndArchive( book, archive ) );
+                        Check( actual.SequenceEqual( expected ), $"{name} changed the report or the archive it read." );
+                    }
                 }
-            }
-            finally
-            {
-                Directory.Delete( directory, true );
-            }
-        } );
+                finally
+                {
+                    Directory.Delete( directory, true );
+                }
+            } );
     }
 
     /// <summary>The text, HTML and JSON of one validation report and the resources of one archive, as one comparable sequence.</summary>

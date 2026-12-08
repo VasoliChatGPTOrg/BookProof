@@ -1,0 +1,18 @@
+<Project>
+  <!-- The licence of the PeachPDF fork that BookProof.Print lays out pages with, and the notices of the components its
+       libraries embed, read from the external/PeachPDF submodule as the fork ships them; every head imports this file so
+       its licence dialog and package carry them (#522). The parts of a notice share its name before '#' and follow
+       each other in the ordinal order of their names; scripts/bundled_notices.py writes the same files into packages. -->
+  <PropertyGroup><PeachPdfRoot>$(MSBuildThisFileDirectory)../../external/PeachPDF/</PeachPdfRoot></PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(PeachPdfRoot)LICENSE" LogicalName="BookProof.Bundled.PEACHPDF-LICENSE.txt" />
+    <EmbeddedResource Include="$(PeachPdfRoot)THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#1" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/engine/PeachBrackets/THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#2" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/drawing/PeachDrawing/THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#3" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/drawing/PeachDrawing.Core/THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#4" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/drawing/PeachDrawing.Text/THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#5" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/drawing/PeachDrawing.Text/Internal/Hinting/FreeType/FTL.TXT" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#6" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/drawing/PeachDrawing.Text.Data/THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#7" />
+    <EmbeddedResource Include="$(PeachPdfRoot)src/drawing/PeachDrawing.PDF/THIRD-PARTY-LICENSES.md" LogicalName="BookProof.Bundled.PEACHPDF-THIRD-PARTY-LICENSES.md#8" />
+  </ItemGroup>
+</Project>

@@ -17,11 +17,10 @@ public static class TableGeometry
             var occupied = - 1;
             for ( var slot = column; slot < Math.Min( column + width, takenUntil.Count ); slot ++ )
             {
-                if ( takenUntil[ slot ] > row )
-                {
-                    occupied = slot;
-                    break;
-                }
+                if ( takenUntil[ slot ] <= row )
+                    continue;
+                occupied = slot;
+                break;
             }
             if ( occupied < 0 )
                 break;

@@ -20,12 +20,12 @@ public sealed partial class StudioWindow
         var ( target, notes ) = await DescribeContentAsync( input,
             work,
             ( _, anchor, active, ct ) =>
-            ( SourceFootnotes.Describe( catalog, path, anchor, active, ct ), endnote ? SourceFootnotes.EndnoteDocument( catalog, ct ) : null ) );
+                ( SourceFootnotes.Describe( catalog, path, anchor, active, ct ), endnote ? SourceFootnotes.EndnoteDocument( catalog, ct ) : null ) );
         if ( !Current() )
             return;
         if ( endnote && target.Existing )
         {
-            GlobalStatus.Text = Vipl.BookProof.Core.Localization.ErrorText.FootnoteCaretRequired;
+            GlobalStatus.Text = Core.Localization.ErrorText.FootnoteCaretRequired;
             return;
         }
 
@@ -48,6 +48,7 @@ public sealed partial class StudioWindow
             ? await Session.EditFootnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, work.Token )
             : await Session.InsertEndnoteAsync( input.Source.Buffer, anchorOffset, activeOffset, choice, notes, work.Token );
         await ShowContentTransactionAsync( input, result, notes is null ? UiText.FootnoteUpdated : UiText.Format( UiText.EndnoteInserted, notes ) );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -64,7 +65,6 @@ public sealed partial class StudioWindow
         var language = input.Source.Book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
         var catalog = FootnoteCatalog.Capture( Session );
         var plan = await Task.Run( () => SourceIndex.Plan( catalog, language, work.Token ), work.Token );
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
         if ( !Current() )
             return;
         if ( plan.Entries.Count == 0 )
@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
         }
         string[] lines = [ .. plan.Entries.Select( entry => UiText.Format( UiText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];
         var message = UiText.Format( UiText.IndexPreview, plan.Entries.Count, plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators );
-        if ( !await new Vipl.BookProof.App.Dialogs.Publication.GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
+        if ( !await new GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
             return;
         if ( !Current() )
         {
@@ -83,6 +83,8 @@ public sealed partial class StudioWindow
         }
         var result = await Session.RegenerateIndexAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, language, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexGenerated, plan.Entries.Count, plan.IndexPath ) );
+        return;
+        bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
     private Task AddIndexEntryAsync() => RunContentDialogAsync( "insert-index-entry",
@@ -102,6 +104,7 @@ public sealed partial class StudioWindow
 
         var result = await Session.AddIndexEntryAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, term, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexEntryAdded, term, target.IndexPath ) );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -156,9 +159,9 @@ public sealed partial class StudioWindow
     private void RegisterFootnoteCommands()
     {
         _commandRouter.Register( "footnote-renumber", RenumberFootnotesAsync, RevisionUnavailable );
-        _commandRouter.Register( "insert-footnote", EditFootnoteAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-footnote", EditFootnoteAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, ContentEditingUnavailable );
         _commandRouter.Register( "insert-index", RegenerateIndexAsync, ContentEditingUnavailable );
         _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
     }

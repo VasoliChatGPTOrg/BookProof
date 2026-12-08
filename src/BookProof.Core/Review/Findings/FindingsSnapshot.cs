@@ -1,0 +1,73 @@
+namespace Vipl.BookProof.Core;
+
+/// <summary>Where the latest run of one source stands; a cancelled or superseded run leaves the last published result in place.</summary>
+public enum FindingsRunState
+{
+    Running, Completed, Failed, Cancelled, Superseded
+}
+
+/// <summary>
+/// The input a run checks: the editing session that is its independent context, the committed revision it read and the
+/// session's draft version when the run started. Proofing and accessibility read the revision alone and need no original.
+/// </summary>
+public sealed record FindingsInput( EditingSession Context, Book? Revision, long DraftVersion )
+{
+    public static FindingsInput Of( EditingSession session ) => new( session, session.Project.After, session.ChangeVersion );
+}
+
+/// <summary>
+/// One started run of a source, numbered in the order runs start. Only the latest run of a source and context can publish,
+/// so an older run that finishes late, or one that was cancelled, never replaces a newer result.
+/// </summary>
+public sealed record FindingsRun( FindingSource Source, FindingsInput Input, long Number )
+{
+    public FindingId Id( int ordinal ) => new( Source, Number, ordinal );
+}
+
+/// <summary>
+/// The immutable result of one run: its findings with their resolutions and, when the service failed, its failure. A new
+/// resolution makes a new snapshot of the same run, so every consumer reads one consistent result.
+/// </summary>
+public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> Findings, string? Failure = null )
+{
+    public FindingSource Source => Run.Source;
+
+    public FindingsInput Input => Run.Input;
+
+    /// <summary>The findings by severity; a failed run counts nothing, so it never reads as a pass or as a partial result.</summary>
+    public FindingCounts Counts => Failure is null ? FindingCounts.For( Findings.Select( finding => finding.Severity ) ) : default;
+
+    /// <summary>The findings no one has accepted or ignored yet.</summary>
+    public ImmutableArray<Finding> Open => [ .. Findings.Where( finding => finding.Resolution == FindingResolution.Open ) ];
+
+    public static FindingsSnapshot ForValidation( FindingsRun run, ValidationCheck check ) =>
+        new( run, [ .. check.Issues.Select( ( row, index ) => new ValidationFinding( run.Id( index ), row ) ) ], check.Failure );
+
+    /// <summary>The open findings of a proofing run followed by the findings resolved since its check, which stay listed.</summary>
+    public static FindingsSnapshot ForProofing( FindingsRun run, IEnumerable<ProofingDiagnostic> open,
+        IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> resolved ) =>
+        new( run,
+            [ .. open
+                .Select( diagnostic => ( Diagnostic: diagnostic, Resolution: FindingResolution.Open ) )
+                .Concat( resolved )
+                .Select( ( item, index ) => new ProofingFinding( run.Id( index ), item.Diagnostic )
+            {
+                Resolution = item.Resolution
+            } ) ] );
+
+    public static FindingsSnapshot ForAccessibility( FindingsRun run, IEnumerable<AccessibilityFinding> findings ) =>
+        new( run, [ .. findings.Select( ( finding, index ) => new AccessibilityAuditFinding( run.Id( index ), finding ) ) ] );
+
+    /// <summary>This result with the given findings resolved; a finding that is not open keeps its resolution.</summary>
+    public FindingsSnapshot Resolve( IEnumerable<FindingId> ids, FindingResolution resolution )
+    {
+        var chosen = ids.ToHashSet();
+        return this with
+        {
+            Findings = [ .. Findings.Select( finding => finding.Resolution == FindingResolution.Open && chosen.Contains( finding.Id ) ? finding with
+            {
+                Resolution = resolution
+            } : finding ) ]
+        };
+    }
+}

@@ -1,0 +1,184 @@
+using Vipl.BookProof.App.Dialogs.References;
+using Vipl.BookProof.App.Shell.Ribbon;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    private const string SettingsCommand = "bibliography-settings";
+
+    /// <summary>Opens Bibliography settings, fills the heading, level and placement, and uses them through the dialog's own button.</summary>
+    private static void UseBibliographySettings( StudioWindow studio, string heading, int level, BibliographyPlacement placement )
+    {
+        var ( dialog, confirming ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+        FillBibliographySettings( dialog, heading, level, placement );
+        InvokeTextDialogButton( dialog, UiText.BibliographySettingsUse, confirming );
+    }
+
+    private static void FillBibliographySettings( BibliographySettingsDialog dialog, string heading, int level, BibliographyPlacement placement )
+    {
+        Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text = heading;
+        SelectSettingsOption( dialog, "BibliographySettingsLevel", UiText.Format( UiText.BibliographyHeadingLevelOption, level ) );
+        SelectSettingsOption( dialog, "BibliographySettingsPlacement", placement switch
+        {
+            BibliographyPlacement.EndOfBook => UiText.BibliographyPlacementEndOfBook,
+            BibliographyPlacement.OwnDocument => UiText.BibliographyPlacementOwnDocument,
+            _ => UiText.BibliographyPlacementCaret
+        } );
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    private static void SelectSettingsOption( Window dialog, string name, string label )
+    {
+        var choice = Find<ComboBox>( dialog, name );
+        choice.SelectedItem = choice.Items.Cast<object>().Single( item => item.ToString() == label );
+    }
+
+    /// <summary>The heading, level and placement the settings dialog shows, as the reader sees them.</summary>
+    private static ( string? Heading, string? Level, string? Placement ) ShownSettings( BibliographySettingsDialog dialog ) =>
+        ( Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text, Find<ComboBox>( dialog, "BibliographySettingsLevel" ).SelectedItem?.ToString(),
+            Find<ComboBox>( dialog, "BibliographySettingsPlacement" ).SelectedItem?.ToString() );
+
+    /// <summary>The path of the last spine document the revision can edit, where the end of the book is.</summary>
+    private static string LastEditableDocument( Book revision ) => revision.Documents.Last( document => revision.CanEditSource( document.Path ) ).Path;
+
+    private void BibliographySettingsChecks()
+    {
+        // Issue #392 (Bibliography → Settings with heading and placement; stable command ID in the inherited References ribbon and the
+        // References/Research workspace; project settings persist across workspaces and reopening; preview/cancel leave dirty/history
+        // unchanged; one undoable operation; native StudioWindow event tests): the command must preview the heading and placement, change
+        // nothing on Cancel, save only the library setting as one Undo step, and keep it through a workspace switch and a reopen.
+        Test( "Bibliography settings previews the heading and placement, Cancel changes nothing, Use saves one Undo step that survives a workspace switch and a reopen",
+            () =>
+        {
+            var empty = OpenStudio( "edit" );
+            Check( empty.SearchCommandsFor( UiText.RibbonBibliographySettings ).Single( match => match.Id == SettingsCommand ).DisabledReason == UiText.OpenARevisionEPUBFirst,
+                "Bibliography settings was offered without a revision" );
+            empty.CloseTestSession();
+
+            var ( studio, original, originalBytes, revision, library, history ) = OpenBibliographyBaseline();
+            var ( dialog, cancelling ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+            Check( ShownSettings( dialog ) == ( UiText.BibliographyDefaultHeading, UiText.Format( UiText.BibliographyHeadingLevelOption, 2 ), UiText.BibliographyPlacementCaret ),
+                "The dialog did not start from the default settings" );
+            Check( DialogText( dialog, "BibliographySettingsFormat" ).Contains( UiText.BibliographySettingsInTextStyle, StringComparison.Ordinal ),
+                "The dialog did not name the in-text format of the APA project style" );
+            FillBibliographySettings( dialog, "Izvori", 3, BibliographyPlacement.OwnDocument );
+            Check( DialogText( dialog, "BibliographySettingsPreview" ) == "<h3>Izvori</h3>" + Environment.NewLine +
+                   UiText.Format( UiText.BibliographySettingsPreviewPlacement, UiText.BibliographyPlacementOwnDocument ),
+                "The preview did not show the heading markup and placement: " + DialogText( dialog, "BibliographySettingsPreview" ) );
+            Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text = "  ";
+            Dispatcher.UIThread.RunJobs();
+            Check( !Find<Button>( dialog, "BibliographySettingsUse" ).IsEnabled, "A blank heading could be used" );
+            InvokeTextDialogButton( dialog, UiText.Cancel, cancelling );
+            Check( ReferenceEquals( studio.Session.Project.Citations, library ) && studio.Session.HistoryCount == history && !studio.Session.Dirty,
+                "Previewing and cancelling changed the project" );
+
+            UseBibliographySettings( studio, "Izvori", 3, BibliographyPlacement.EndOfBook );
+            BibliographySettings saved = new( "Izvori", 3, BibliographyPlacement.EndOfBook );
+            Check( studio.Session.Project.Citations.Bibliography == saved && studio.Session.Project.Citations.Style == library.Style &&
+                   studio.Session.Project.Citations.Occurrences.SequenceEqual( library.Occurrences ) && studio.Session.HistoryCount == history + 1 && studio.Session.Dirty &&
+                   studio.GlobalStatus.Text == UiText.BibliographySettingsChanged,
+                "Use settings did not save only the settings as one step" );
+            Check( Preserved( studio.Session.Project.After!, revision ) && Preserved( original, originalBytes ), "Saving the settings changed a book" );
+
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.Citations.Bibliography is null, "Undo did not restore the default settings" );
+            Execute( studio, "redo" );
+            Check( studio.Session.Project.Citations.Bibliography == saved, "Redo did not restore the saved settings" );
+
+            // The References workspace shows the References ribbon first; the same command there reads the same project setting.
+            Execute( studio, "workspace-references" );
+            var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.References &&
+                   studio.Commands[ SettingsCommand ].Any( control => control.GetVisualAncestors().Contains( references ) ),
+                "The References workspace does not offer Bibliography settings" );
+            ExpectShownSettings( studio, saved, "after switching to the References workspace" );
+            Execute( studio, "workspace-edit" );
+            ExpectShownSettings( studio, saved, "after switching back to Edit" );
+
+            ReopenProject( studio, "bibliography-settings.bookproof" );
+            Check( studio.Session.Project.Citations.Bibliography == saved, "The settings did not survive a reopen" );
+            ExpectShownSettings( studio, saved, "after reopening the project" );
+            studio.CloseTestSession();
+        } );
+
+        // Issue #392 (Insert and Refresh use the settings; bibliography heading and placement; one undoable operation; preserve original
+        // bytes; native StudioWindow event tests): Insert bibliography must start from the saved heading and write it at the saved
+        // level, at the caret or at the end of the book without a caret, and Refresh must write a changed saved heading into the
+        // generated bibliography.
+        Test( "Insert bibliography uses the saved heading, level and placement, and Refresh writes the changed saved heading into it",
+            () =>
+        {
+            var ( studio, original, originalBytes ) = OpenBibliographyBook();
+            UseBibliographySettings( studio, "Izvori", 3, BibliographyPlacement.Caret );
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
+            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( atCaret, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            Check( Find<TextBox>( atCaret, "BibliographyHeading" ).Text == "Izvori", "The insert dialog did not start from the saved heading" );
+            InvokeTextDialogButton( atCaret, UiText.BibliographyInsert, inserting );
+            Check( buffer.Draft.Contains( "<h3>Izvori</h3>", StringComparison.Ordinal ) && buffer.Draft.IndexOf( "<section", StringComparison.Ordinal ) < buffer.Draft.IndexOf( "<p id='c2'>", StringComparison.Ordinal ),
+                "The bibliography was not inserted at the caret with the saved heading and level" );
+            buffer.Discard();
+
+            // At the end of the book the command needs no caret: it is offered from the read-only Original as well.
+            UseBibliographySettings( studio, "Izvori", 3, BibliographyPlacement.EndOfBook );
+            PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", "<body>", 0 );
+            Check( BibliographyRefusal( studio ) is null, "Insert bibliography at the end of the book was refused: " + BibliographyRefusal( studio ) );
+            var history = studio.Session.HistoryCount;
+            var last = LastEditableDocument( studio.Session.Project.After! );
+            var ( atEnd, placing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            Check( DialogText( atEnd, "BibliographyIntro" ).Contains( last, StringComparison.Ordinal ), "The dialog did not name the last document" );
+            InvokeTextDialogButton( atEnd, UiText.BibliographyInsert, placing );
+            var placed = studio.Session.Project.After!.GetDocumentSource( last );
+            Check( BibliographyGeneration.GeneratedIn( studio.Session.Project.After! ) == last && placed.Contains( "<h3>Izvori</h3>", StringComparison.Ordinal ) &&
+                   studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.BibliographyPlaced, 2, last ) && Preserved( original, originalBytes ),
+                "The bibliography was not placed at the end of the book as one step: " + studio.GlobalStatus.Text );
+
+            // Refresh writes a heading saved later into the generated bibliography, previewed as its own change.
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
+            UseBibliographySettings( studio, "Literatura i izvori", 2, BibliographyPlacement.EndOfBook );
+            var plan = CitationRefresh.Prepare( studio.Session.Project.Citations, studio.Session.Project.After! );
+            var heading = plan.Changes.Single( change => change.Target == CitationRefreshTarget.BibliographyHeading );
+            var ( refresh, applying ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            Check( RefreshChangeTexts( refresh ).Contains( CitationRefreshDialog.ChangeText( heading ) ) && heading.After == "h2 · Literatura i izvori",
+                "Refresh did not preview the saved heading" );
+            InvokeTextDialogButton( refresh, UiText.RefreshCitationsApply, applying );
+            var refreshed = studio.Session.Project.After!.GetDocumentSource( last );
+            Check( refreshed.Contains( "<h2>Literatura i izvori</h2>", StringComparison.Ordinal ) && !refreshed.Contains( "<h3>Izvori</h3>", StringComparison.Ordinal ),
+                "Refresh did not write the saved heading and level: " + studio.GlobalStatus.Text );
+
+            Execute( studio, "undo" );
+            Check( studio.Session.Project.After!.GetDocumentSource( last ) == placed, "One Undo did not restore the heading before the refresh" );
+            studio.CloseTestSession();
+        } );
+    }
+
+    /// <summary>Opens Bibliography settings, checks that it shows <paramref name="saved"/>, and cancels.</summary>
+    private static void ExpectShownSettings( StudioWindow studio, BibliographySettings saved, string when )
+    {
+        var ( dialog, closing ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+        Check( ShownSettings( dialog ) == ( saved.Heading, UiText.Format( UiText.BibliographyHeadingLevelOption, saved.HeadingLevel ), UiText.BibliographyPlacementEndOfBook ),
+            "The dialog did not show the saved settings " + when );
+        InvokeTextDialogButton( dialog, UiText.Cancel, closing );
+    }
+
+    // Issue #392 (record relevant native screenshots): the settings dialog with a saved heading, level and placement previewed and the
+    // note format of the Chicago notes style, in each application theme, so a person can review the form and its preview.
+    private void CaptureBibliographySettings() => Test( "The bibliography settings dialog with its preview and the style's citation format renders in each application theme",
+        () =>
+    {
+        var ( studio, _, _ ) = OpenBibliographyBook( chooseStyle: false );
+        var library = studio.Session.Project.Citations;
+        studio.Session.ChangeCitations( library, CitationStyleCatalog.Choose( library,
+            new( CitationStyleCatalog.Bundled.Single( style => style.Id == "http://www.zotero.org/styles/chicago-notes-bibliography" ), "sr-Latn-RS" ) ) );
+        CaptureDialogInEachTheme<BibliographySettingsDialog>( studio,
+            SettingsCommand,
+            "bibliography-settings",
+            dialog =>
+        {
+            FillBibliographySettings( dialog, "Literatura i izvori", 2, BibliographyPlacement.OwnDocument );
+            Check( DialogText( dialog, "BibliographySettingsFormat" ).Contains( UiText.BibliographySettingsNoteStyle, StringComparison.Ordinal ),
+                "The capture does not name the note format" );
+        } );
+    } );
+}

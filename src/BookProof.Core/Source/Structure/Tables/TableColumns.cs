@@ -92,6 +92,6 @@ internal static class TableColumns
                 }
             }
         }
-        return result.ToArray();
+        return [ .. result ];
     }
 }

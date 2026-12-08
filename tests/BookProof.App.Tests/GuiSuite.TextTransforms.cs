@@ -11,6 +11,9 @@ internal sealed partial class GuiSuite
         {
             ( "Case preview converts German sharp S with backward selection and one Undo",
                 "<p lang='de'><em>Stra</em>ße</p>", "Stra", "ße", "case-upper", "STRASSE", false ),
+            // Issue #604 (commands no test named): Change case offers every case; its first preview, sentence case, applies.
+            ( "Change case previews every case and applies the first, sentence case, in one Undo",
+                "<p>mixed CASE text</p>", "mixed", "text", "change-case", "Mixed case text", false ),
             ( "Unicode normalization previews selected author text and removes no markup",
                 "<p>c\u030cita</p>", "c\u030c", "ita", "cleanup-unicode", "čita", false ),
             ( "Ligature preview converts only the selected occurrence and preserves discretionary characters",
@@ -41,6 +44,12 @@ internal sealed partial class GuiSuite
         Test( "The independent proofing panel retains its finding while floating or hidden and restores its dock layout", CheckProofingIssuesPanel );
         Test( "The proofing panel filters findings by their text, navigates only the filtered findings and shows the selected finding's context, line and column",
             CheckProofingIssueSearch );
+        Test( "The proofing panel lists accepted and ignored findings with their status, refuses to correct them and hides them under Unresolved",
+            CheckProofingFindingStatus );
+        Test( "The proofing panel marks single-book proofing and refuses corrections while the read-only original is the active pane",
+            CheckProofingReadOnlyReference );
+        Test( "Validation problems and proofing findings share one findings table with aligned severity category and status columns",
+            CheckSharedFindingsTable );
         Test( "Live proofing debounces draft changes without moving the caret and cancels for invalid, disabled or closed sources", CheckLiveProofing );
         Test( "Batch proofing rejects a changed draft, then commits the selected cross-chapter matches together", CheckBatchProofingReplacement );
         Test( "Accepting the listed suggestions applies only the findings the filters list, in one undoable change", CheckListedProofingReplacement );
@@ -102,8 +111,7 @@ internal sealed partial class GuiSuite
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().OcrArtifact == OcrArtifact.LineWrap );
         ReopenProject( studio, "proofing-rules.bookproof" );
         Check( ReadProofingCandidates( studio ).Single().OcrArtifact == OcrArtifact.LineWrap );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
     }
 
     private void CheckProofingExclusion()
@@ -115,13 +123,13 @@ internal sealed partial class GuiSuite
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         var result = ReadProofingCandidates( studio ).Single();
-        Check( result.MatchText == "ﬃ" && result.Language == "en" );
+        Check( result is { MatchText: "ﬃ", Language: "en" } );
         Check( studio.State.ProofingExclusions.Single().Start == source.IndexOf( 'ﬀ', StringComparison.Ordinal ) );
 
         Pick( 1 );
         Check( ReadProofingCandidates( studio ).Length == 2 && studio.State.ProofingExclusions.Count == 0 );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
+        return;
 
         void Pick( int option )
         {
@@ -151,8 +159,8 @@ internal sealed partial class GuiSuite
         Check( ReadProofingCandidates( studio ).Length == 1 );
         Remove( UiText.RemoveAllProofingIgnores, UiText.RemoveAllProofingIgnores );
         Check( ReadProofingCandidates( studio ).Length == 2 );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
+        return;
 
         void Remove( string command, string confirmation )
         {
@@ -163,7 +171,7 @@ internal sealed partial class GuiSuite
         }
     }
 
-    private ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
+    private static ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
     {
         var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, command );
         var candidates = ReadProofingCandidates( dialog );
@@ -172,7 +180,7 @@ internal sealed partial class GuiSuite
     }
 
     private static ProofingDiagnostic[] ReadProofingCandidates( ProofingResultsDialog dialog ) =>
-        dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ).ToArray();
+        [ .. dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ) ];
 
     private void CheckIgnoreMatchingProofingIssues()
     {
@@ -189,7 +197,7 @@ internal sealed partial class GuiSuite
         Pump( studio.SaveProjectToAsync( path ) );
         Pump( studio.LoadProjectLiveAsync( path ) );
         var remaining = ReadProofingCandidates( studio ).Single();
-        Check( remaining.Language == "fr" && remaining.Evidence == "pаssage" );
+        Check( remaining is { Language: "fr", Evidence: "pаssage" } );
         Check( studio.State.ProofingIgnoreRules.Single().Language == "en" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
@@ -207,8 +215,8 @@ internal sealed partial class GuiSuite
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         code.Text = code.Text.Replace( "ﬀ first", "ﬁ first", StringComparison.Ordinal );
         CheckCandidates( 2 );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
+        return;
 
         void CheckCandidates( int expected )
         {
@@ -253,6 +261,15 @@ internal sealed partial class GuiSuite
         Check( candidates.Single().Value.Range.Offset == text.IndexOf( 'ﬃ', StringComparison.Ordinal ) );
         InvokeTextDialogButton( dialog, UiText.Cancel, command );
         Check( studio.Session.ChangeVersion == originalVersion && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == text );
+
+        // Issue #604 (commands no test named): Check grammar runs only the grammar provider, so the typography finding is not
+        // listed and the missing French grammar is still reported; the book stays unchanged.
+        var ( grammar, grammarCommand ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-grammar" );
+        Check( grammar.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( UiText.Format( UiText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true )
+            && grammar.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().All( finding => finding.Value.Kind == ProofingDiagnosticKind.Grammar ),
+            "Check grammar did not run only the grammar provider" );
+        InvokeTextDialogButton( grammar, UiText.Cancel, grammarCommand );
+        Check( studio.Session.ChangeVersion == originalVersion && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == text, "Check grammar changed the book" );
         studio.CloseTestSession();
     }
 
@@ -421,7 +438,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private ( T Dialog, Task Operation ) OpenTextDialog<T>( StudioWindow studio, string command ) where T : Window
+    private static ( T Dialog, Task Operation ) OpenTextDialog<T>( StudioWindow studio, string command ) where T : Window
     {
         var operation = studio.ExecuteAsync( command );
         WaitForUi( () => studio.OwnedWindows.OfType<T>().Any() || operation.IsCompleted );

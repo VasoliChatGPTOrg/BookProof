@@ -10,7 +10,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     private readonly CheckBox _smart, _bind, _normalize, _remove;
     private readonly ListBox _changes = new()
     {
-        Classes = { "studio-typography-changes" }
+        Classes = { StudioClasses.TypographyChanges }
     };
     private readonly TextBlock _summary = new()
     {
@@ -19,14 +19,14 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     private readonly TextBlock _error = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-file-error" }
+        Classes = { StudioClasses.FileError }
     };
     private readonly Button _apply = new()
     {
         Content = UiText.ApplyTypographyCorrections,
         IsDefault = true,
         IsEnabled = false,
-        Classes = { "studio-primary" }
+        Classes = { StudioClasses.Primary }
     };
     private readonly LatestOperation _work = new();
     private TypographyPreview? _result;
@@ -36,25 +36,23 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     internal TypographyDialog( TypographyDialogRequest request )
     {
         _request = request;
-        Classes.Add( "studio-typography-dialog" );
+        Classes.Add( StudioClasses.TypographyDialog );
         Title = UiText.TypographyCorrections;
         var options = request.Options;
         _scope = ChoiceField( "TypographyScope",
-            new DialogOption<TypographyScope>[]
-        {
-            new( TypographyScope.Selection, UiText.SelectedText ),
-            new( TypographyScope.CurrentHtml, UiText.CurrentHtml )
-        },
+            [
+                new( TypographyScope.Selection, UiText.SelectedText ),
+                new( TypographyScope.CurrentHtml, UiText.CurrentHtml )
+            ],
             request.Anchor == request.Active ? TypographyScope.CurrentHtml : options.Scope,
             UiText.TypographyScope );
         _quotes = ChoiceField( "TypographyQuotes",
-            new DialogOption<QuoteConvention>[]
-        {
-            new( QuoteConvention.LanguageDefault, UiText.QuotesFromLanguage ),
-            new( QuoteConvention.English, UiText.EnglishQuotes ),
-            new( QuoteConvention.LowHigh, UiText.LowHighQuotes ),
-            new( QuoteConvention.Guillemets, UiText.GuillemetQuotes )
-        },
+            [
+                new( QuoteConvention.LanguageDefault, UiText.QuotesFromLanguage ),
+                new( QuoteConvention.English, UiText.EnglishQuotes ),
+                new( QuoteConvention.LowHigh, UiText.LowHighQuotes ),
+                new( QuoteConvention.Guillemets, UiText.GuillemetQuotes )
+            ],
             options.Quotes,
             UiText.QuoteConvention );
         _language = TextField( "TypographyLanguage", options.Language.Length > 0 ? options.Language : request.Language ?? "", UiText.TypographyLanguage );
@@ -62,7 +60,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         var substitutionLines = options.Substitutions.Select( rule => rule.From + " " + SourceTypography.SubstitutionSeparator + " " + rule.To );
         _substitutions = TextField( "TypographySubstitutions", string.Join( Environment.NewLine, substitutionLines ), UiText.OcrSubstitutions );
         _substitutions.AcceptsReturn = true;
-        _substitutions.Classes.Add( "studio-typography-rules" );
+        _substitutions.Classes.Add( StudioClasses.TypographyRules );
         _smart = Toggle( "TypographySmartQuotes", UiText.ReplaceStraightQuotes, options.SmartQuotes );
         _bind = Toggle( "TypographyBindWords", UiText.BindNonbreakingWords, options.BindWords );
         _normalize = Toggle( "TypographyNormalize", UiText.NormalizeDiacritics, options.NormalizeDiacritics );
@@ -89,14 +87,14 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         } );
         preview.Click += ( _, _ ) => Events.Start( () => PreviewTask = PreviewAsync() );
         return FormFields( Pair( UiText.TypographyScope, _scope, UiText.TypographyLanguage, _language ),
-            StudioControls.Row( _smart, _quotes ),
+            Row( _smart, _quotes ),
             _bind,
             WrappedText( UiText.NonbreakingWords ),
             _words,
-            StudioControls.Row( _normalize, _remove ),
+            Row( _normalize, _remove ),
             WrappedText( UiText.OcrSubstitutionHelp ),
             _substitutions,
-            StudioControls.Row( preview, _summary ),
+            Row( preview, _summary ),
             _changes,
             _error );
     }

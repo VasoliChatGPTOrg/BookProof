@@ -57,7 +57,7 @@ internal sealed class DocumentViews
 
     internal void UpdateHeaders( EditingSession? session, bool pdfFocused )
     {
-        PdfHeader?.Classes.Set( "studio-active-source", pdfFocused );
+        PdfHeader?.Classes.Set( StudioClasses.ActiveSource, pdfFocused );
         if ( session is null )
             return;
 
@@ -181,14 +181,13 @@ internal sealed class BookPaneViews
     {
         if ( !TryGetLaidOutDesignBlock( location, out block ) )
             return false;
-        if ( block is DeferredDesignParagraph deferred )
+        if ( block is not DeferredDesignParagraph deferred )
+            return true;
+        var unloaded = deferred.Child is null;
+        block = deferred.Realize();
+        if ( unloaded )
         {
-            var unloaded = deferred.Child is null;
-            block = deferred.Realize();
-            if ( unloaded )
-            {
-                deferred.UpdateLayout();
-            }
+            deferred.UpdateLayout();
         }
         return true;
     }
@@ -212,10 +211,7 @@ internal sealed class BookPaneViews
     {
         editor.ApplyTemplate();
         var scroll = editor.TextArea.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( s => s.GetVisualAncestors().Contains( editor ) );
-        if ( scroll is not null )
-        {
-            scroll.Offset = new( x ?? scroll.Offset.X, y ?? scroll.Offset.Y );
-        }
+        scroll?.Offset = new( x ?? scroll.Offset.X, y ?? scroll.Offset.Y );
     }
 
     internal Control? ScrollDesignBlock( string path, int index, double fraction )
@@ -253,12 +249,11 @@ internal sealed class BookPaneViews
 
     internal DesignDocument SourceModel( SourceBuffer buffer, Book? book )
     {
-        if ( !_sourceModels.TryGetValue( buffer, out var cached ) || cached.Revision != buffer.Revision )
-        {
-            cached.Model?.Dispose();
-            cached = ( buffer.Revision, new DesignDocument( buffer.ValidPreview, book, buffer.Path ) );
-            _sourceModels[ buffer ] = cached;
-        }
+        if ( _sourceModels.TryGetValue( buffer, out var cached ) && cached.Revision == buffer.Revision )
+            return cached.Model;
+        cached.Model?.Dispose();
+        cached = ( buffer.Revision, new DesignDocument( buffer.ValidPreview, book, buffer.Path ) );
+        _sourceModels[ buffer ] = cached;
         return cached.Model;
     }
 
@@ -272,10 +267,7 @@ internal sealed class BookPaneViews
         var host = Host;
         Host = null;
         Header = null;
-        if ( host is not null )
-        {
-            host.Content = null;
-        }
+        host?.Content = null;
         Editors.Clear();
         DesignScroll = null;
         CodeScroll = null;
@@ -299,10 +291,7 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextB
     internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer, bool nameBook )
     {
         var readOnly = buffer?.ReadOnly ?? ( side == BookSide.Original || !book.CanEditSource( path ) );
-        if ( Icon is not null )
-        {
-            Icon.Data = IconGeometry( readOnly ? "lock" : "edit" );
-        }
+        Icon?.Data = IconGeometry( readOnly ? "lock" : "edit" );
 
         var role = DocumentStatusText.EditState( readOnly, buffer?.Modified == true, buffer?.Error is not null );
         // Compare shows which file each role comes from in one trimmed label; one open book names its file beside the resource.
@@ -310,8 +299,8 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextB
         BookName.Text = book.Name;
         BookName.IsVisible = !nameBook && book.Name != path;
         Role.Text = role;
-        Heading.Classes.Set( "studio-active-source", active );
-        Heading.Classes.Set( "studio-read-only", readOnly );
+        Heading.Classes.Set( StudioClasses.ActiveSource, active );
+        Heading.Classes.Set( StudioClasses.ReadOnly, readOnly );
         Heading.Tag = new DocumentLocation( side, path );
         Describe( Heading, UiText.Format( UiText.BookSourceIdentity, SideCaption( side ), book.Name, path, role ) );
         var help = ( active ? UiText.ActiveSourceHelpPrefix : "" ) +

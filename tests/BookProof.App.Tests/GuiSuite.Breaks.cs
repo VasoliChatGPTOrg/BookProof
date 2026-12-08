@@ -8,7 +8,7 @@ internal sealed partial class GuiSuite
     private static partial Regex PageBreakRole();
 
     /// <summary>Runs a page marker command at <paramref name="text"/> in Code and returns the target its editor was offered.</summary>
-    private SourcePageMarkerTarget? OfferedPageMarker( StudioWindow studio, string text, string command, Func<SourcePageMarkerTarget, PageMarkerEdit?> answer )
+    private static SourcePageMarkerTarget? OfferedPageMarker( StudioWindow studio, string text, string command, Func<SourcePageMarkerTarget, PageMarkerEdit?> answer )
     {
         SourcePageMarkerTarget? offered = null;
         studio.DialogAnswers.PageMarker = ( target, _ ) =>
@@ -32,7 +32,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Title", 2 );
             Execute( studio, "insert-thematic-break" );
-            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.ThematicBreaksBelongBetweenBlocks ),
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.ThematicBreaksBelongBetweenBlocks ),
                 "A thematic break went into a heading: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
@@ -42,7 +42,6 @@ internal sealed partial class GuiSuite
                 "The thematic break did not split the paragraph in the draft: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the split and the break together: " + buffer.Draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Insert page break makes the selected paragraph start a page with EPUB CSS, keeps its text and classes and undoes in one step",
@@ -61,8 +60,8 @@ internal sealed partial class GuiSuite
             {
                 var second = model.Blocks[ 1 ];
                 Check( DesignDocument.ComputedValue( second, CssProperties.BreakBefore ) == "page" && DesignDocument.ComputedValue( second, CssProperties.PageBreakBefore ) == "always" && DesignDocument.ComputedValue( model.Blocks[ 0 ], CssProperties.BreakBefore ) != "page"
-                    && second.ClassList.Contains( "lead" ) && second.ClassList.Contains( "quiet" ) && second.Id == "b" && second.TextContent == "Second text."
-                    && !book.GetDocumentSource( "book.xhtml" ).Contains( "doc-pagebreak", StringComparison.Ordinal ),
+                       && second.ClassList.Contains( "lead" ) && second.ClassList.Contains( "quiet" ) && second is { Id: "b", TextContent: "Second text." }
+                       && !book.GetDocumentSource( "book.xhtml" ).Contains( "doc-pagebreak", StringComparison.Ordinal ),
                     "The page break was not a CSS break on the selected paragraph: " + book.GetDocumentSource( "book.xhtml" ) );
             }
 
@@ -90,7 +89,7 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "first" );
             Execute( studio, "insert-anchor" );
-            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.AnchorIdAlreadyUsed, "first" ) ),
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.Format( Core.Localization.ErrorText.AnchorIdAlreadyUsed, "first" ) ),
                 "A duplicate anchor ID was accepted: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
@@ -100,7 +99,6 @@ internal sealed partial class GuiSuite
                 "The anchor was not inserted at the caret: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the anchor" );
-            studio.CloseTestSession();
         } );
 
         // Issue #271: auto-increment printed page proposes the label that follows the preceding marker, and the user
@@ -124,7 +122,6 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft.Contains( "aria-label=\"XIV\"", StringComparison.Ordinal ) && buffer.Draft.Contains( "aria-label='xii'", StringComparison.Ordinal )
                 && PageBreakRole().Matches( buffer.Draft ).Count == 3,
                 "The corrected marker was not inserted: " + buffer.Draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Use PDF page for marker proposes the calibrated label of the current PDF page and refuses missing or ambiguous labels",
@@ -148,7 +145,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "page-from-pdf" );
             Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PdfPageHasNoPrintedLabel, 2 ) ), "An unmapped PDF page invented a label: " + studio.GlobalStatus.Text );
             Check( draft != inserted, "The approved marker was not kept" );
-            studio.CloseTestSession();
         } );
 
         Test( "Insert section break splits the document into a named spine document after it, keeps note links working and refuses paragraph text",
@@ -171,7 +167,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "book-part.xhtml", null ) );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Second", 3 );
             Execute( studio, "insert-section-break" );
-            Check( studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
+            Check( studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
                 "A section break inside paragraph text was not refused: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='second'>", 0 );
@@ -184,7 +180,6 @@ internal sealed partial class GuiSuite
                 "The split did not place the new document or repoint the note links: " + string.Join( ", ", paths ) );
             Execute( studio, "undo" );
             Check( !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == chapter, "Undo did not restore the single document" );
-            studio.CloseTestSession();
         } );
     }
 }

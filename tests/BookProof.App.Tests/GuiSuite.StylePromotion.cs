@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
                 [ CssProperties.Color ] = "#123456"
             }.ToImmutableDictionary() ) );
             Execute( studio, "style-from-selection" );
-            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.GlobalStatus.Text!.Contains( Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.StyleNameAlreadyUsed, body ) ),
+            Check( Preserved( studio.Session.Project.After!, baseline ) && studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.Format( Core.Localization.ErrorText.StyleNameAlreadyUsed, body ) ),
                 "A new style could take an existing style's name: " + studio.GlobalStatus.Text );
 
             studio.DialogAnswers.StyleFromSelection = _ => Task.FromResult<StyleFromSelectionChoice?>( new( "Accent", new Dictionary<string, string>
@@ -75,7 +75,6 @@ internal sealed partial class GuiSuite
             }
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).All( style => style.Name != "Accent" ), "Undo did not remove the new style" );
-            studio.CloseTestSession();
         } );
 
         Test( "Style gallery context update and Styles ribbon command promote the chosen property and refresh other consumers",
@@ -88,7 +87,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleUpdate = preview =>
             {
                 inspected = true;
-                Check( preview.StyleId == BookStyles.BodyId && preview.Consumers == 2, "The approval targeted the wrong named style or scope" );
+                Check( preview is { StyleId: BookStyles.BodyId, Consumers: 2 }, "The approval targeted the wrong named style or scope" );
                 return ChoosePromotionFont();
             };
             var gallery = Find<ContentControl>( studio, "StudioStyleGallery" );
@@ -126,7 +125,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "update-style-from-selection" );
             Check( ReferenceEquals( revision, studio.Session.Project.After ), "A stale dialog replaced the book" );
             Check( buffer.Modified && buffer.Draft.Contains( "Newer draft.", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.DirectParagraphTargetChanged, "The stale approval lost the newer draft or its explanation" );
-            studio.CloseTestSession();
         } );
 
         Test( "Named style update approval starts with no properties checked and Cancel cannot mutate the book",
@@ -146,7 +144,6 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleUpdate = _ => Task.FromResult<ImmutableDictionary<string, string>?>( null );
             Execute( studio, "update-style-from-selection" );
             Check( ReferenceEquals( original, studio.Session.Project.After ), "Cancel committed a style update" );
-            studio.CloseTestSession();
         } );
     }
 }

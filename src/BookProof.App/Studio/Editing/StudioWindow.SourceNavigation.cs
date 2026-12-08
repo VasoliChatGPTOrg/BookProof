@@ -19,11 +19,13 @@ public sealed partial class StudioWindow
         if ( resource is null )
             return UiText.UseCodeOrSplitInATextualBookResource;
         var grammar = SourceSyntax.GrammarFor( resource );
-        if ( command == "source-match-tag" && grammar is not ( SourceGrammar.Xml or SourceGrammar.Xhtml ) || command == "source-match-bracket" && grammar == SourceGrammar.PlainText )
-            return UiText.MatchingTagsRequiresXMLOrXHTMLSource;
-        if ( command == "source-replace" && Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly )
-            return UiText.ThisSourceIsReadOnlyUseFindToInspect;
-        return null;
+        return command switch
+        {
+            "source-match-tag" when grammar is not ( SourceGrammar.Xml or SourceGrammar.Xhtml ) => UiText.MatchingTagsRequiresXMLOrXHTMLSource,
+            "source-match-bracket" when grammar == SourceGrammar.PlainText => UiText.MatchingTagsRequiresXMLOrXHTMLSource,
+            "source-replace" when Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly => UiText.ThisSourceIsReadOnlyUseFindToInspect,
+            _ => null
+        };
     }
 
     private void CancelSourceWork() => _sourceWork.Cancel();
@@ -78,7 +80,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SourceOrCaretChangedRetryGoToLineFrom;
             return;
         }
-        var target = Vipl.BookProof.Core.SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
+        var target = SourceNavigation.AtLine( context.Text, choice.Line, choice.Column );
         SelectSourceRange( context.Editor, context.Buffer, new( target.Offset, 0 ) );
         GlobalStatus.Text = UiText.Format( UiText.Source2, context.Buffer.Side, context.Buffer.Path, target.Line, target.Column );
     }
@@ -88,12 +90,12 @@ public sealed partial class StudioWindow
     {
         var caret = context.Length > 0 ? context.Start : context.Caret;
         var target = await Task.Run( () =>
-        {
-            if ( !css )
-                return Vipl.BookProof.Core.SourceNavigation.MatchingTag( context.Text, caret, token );
-            var layout = SourceLayout.Analyze( context.Text, true, token );
-            return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
-        },
+            {
+                if ( !css )
+                    return SourceNavigation.MatchingTag( context.Text, caret, token );
+                var layout = SourceLayout.Analyze( context.Text, true, token );
+                return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
+            },
             token );
         if ( !CurrentSourceContext( context ) )
         {
@@ -108,8 +110,8 @@ public sealed partial class StudioWindow
     private async Task FollowSourceReferenceAsync( SourceContext context, BookResource resource, bool css, CancellationToken token )
     {
         var html = !context.Book.IsEpub && resource.IsContent;
-        var reference = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
-        var destination = Vipl.BookProof.Core.SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
+        var reference = await Task.Run( () => SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
+        var destination = SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
         if ( !CurrentSourceContext( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedReferenceNavigationWasNotApplied;
@@ -131,7 +133,7 @@ public sealed partial class StudioWindow
                 throw new InvalidDataException( UiText.TheTargetSourceHasAnInvalidDraftFixIt );
             }
 
-            range = await Task.Run( () => Vipl.BookProof.Core.SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
+            range = await Task.Run( () => SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
         }
         if ( !CurrentSourceContext( context ) || !target.DraftUnchanged )
         {
@@ -146,7 +148,7 @@ public sealed partial class StudioWindow
         if ( !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
             return;
         SelectSourceRange( targetEditor, target.Buffer, range );
-        GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, ( destination.Fragment is null ? "" : " #" + destination.Fragment ) );
+        GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, destination.Fragment is null ? "" : " #" + destination.Fragment );
     }
 
     private void SelectSourceRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range )

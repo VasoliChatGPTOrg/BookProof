@@ -49,7 +49,6 @@ internal sealed partial class GuiSuite
             Pump( studio.SelectedChangeTask );
             Check( ReferenceEquals( list.SelectedItem, map.Data.Entries[ 1 ].Change ), "Arrow navigation skipped a visible change" );
             Check( map.IsKeyboardFocusWithin, "Change navigation took keyboard focus away from the overview" );
-            studio.CloseTestSession();
         } );
 
         Test( "Each overview track locates its nearest hunk by mouse and exposes both source locations",
@@ -78,8 +77,6 @@ internal sealed partial class GuiSuite
                 Check( peer.GetHelpText().Contains( "Arrow keys" ), "The overview did not explain keyboard navigation" );
                 Check( Find<TextBlock>( studio, "StudioChangeOverviewPosition" ).Text!.Contains( "line" ), "The selected source line was not visible" );
             }
-
-            studio.CloseTestSession();
         } );
 
         Test( "The overview respects review and text filters while keeping reviewed marks distinct and an empty map inert",
@@ -106,7 +103,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             OverviewKey( map, Key.Home );
             Check( map.Data.Entries.Length == 0 && !map.IsEnabled && list.SelectedItem is null, "An empty map navigated outside the current filter" );
-            studio.CloseTestSession();
         } );
 
         Test( "Committed overview navigation preserves an invalid Revision draft and every source byte",
@@ -145,7 +141,7 @@ internal sealed partial class GuiSuite
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
                     var studio = ComparisonWorkspace();
                     var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-                    foreach ( var platform in new Avalonia.Platform.PlatformColorValues?[] { null, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ) } )
+                    foreach ( var platform in new[] { null, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ) } )
                     {
                         foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                         {
@@ -154,7 +150,7 @@ internal sealed partial class GuiSuite
                             studio.UpdateLayout();
                             using var frame = studio.CaptureRenderedFrame();
                             Check( frame is not null && map.BandsDrawn > 0, "The themed overview did not render its hunks" );
-                            Check( map.OriginalInk is ISolidColorBrush && map.RevisionInk is ISolidColorBrush && map.OutlineInk is ISolidColorBrush, "The overview did not resolve semantic theme brushes" );
+                            Check( map is { OriginalInk: ISolidColorBrush, RevisionInk: ISolidColorBrush, OutlineInk: ISolidColorBrush }, "The overview did not resolve semantic theme brushes" );
                             Check( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( UiText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
                             var selected = Find<ListBox>( studio, "StudioChanges" ).SelectedItem;
                             map.IsEnabled = false;
@@ -197,8 +193,6 @@ internal sealed partial class GuiSuite
                 Check( ( ( TextChange ) panel.Results.SelectedItem! ).Number == number, "A dense hunk was unreachable by keyboard" );
                 OverviewKey( panel.Overview, Key.Down );
             }
-
-            studio.CloseTestSession();
         } );
     }
 }

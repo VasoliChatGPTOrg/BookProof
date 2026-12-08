@@ -13,7 +13,7 @@ public static class DomOutline
     public static ImmutableArray<DomNode> Read( string source, CancellationToken ct = default )
     {
         var elements = SourceXml.Read( source, ct ).ToArray();
-        var body = elements.FirstOrDefault( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml );
+        var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } );
         if ( body is null )
             return [];
         return [ .. elements

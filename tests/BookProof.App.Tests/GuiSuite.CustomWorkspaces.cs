@@ -8,9 +8,6 @@ internal sealed partial class GuiSuite
         () =>
     {
         var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "workspaces.json" );
-        string[] Kept() => [ .. studio.KeptWorkspaceNames() ];
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
-        string[] PickerRows() => [ .. LayoutPickerRows( studio, "studio-custom-workspace" ).Select( row => ( string ) ToolTip.GetTip( row )! ) ];
 
         // Export writes the open built-in workspace with the arrangement it has now; nothing in the project changes.
         Execute( studio, "workspace-review" );
@@ -32,7 +29,7 @@ internal sealed partial class GuiSuite
             Ribbons = [ new( "my-tools", "My tools", [ new( "clipboard", "Clipboard", [ new( "paste", RibbonCommandSize.Large ), new( "future-command", RibbonCommandSize.Icon ) ] ) ] ) ]
         };
         File.WriteAllText( file, CustomWorkspaceFile.Serialize( desk ) );
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( FilePatterns.WorkspacePattern ) ? file : null );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( FilePatterns.WorkspacePattern ) ? file : null );
         Execute( studio, "workspace-import" );
         Check( Kept().SequenceEqual( [ "Proofing desk" ] ) && File.Exists( store )
             && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportedUnresolved, "Proofing desk", 1, "future-command" ) && Untouched(),
@@ -41,22 +38,21 @@ internal sealed partial class GuiSuite
 
         // Opening it from another workspace restores its built-in workspace and arrangement; the draft and books stay.
         Execute( studio, "workspace-edit", "layout-reset" );
-        Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit && !studio.State.InspectorHidden, "The Edit workspace did not open with its Inspector" );
+        Check( studio.State is { ActiveWorkspace: WorkspaceKind.Edit, InspectorHidden: false }, "The Edit workspace did not open with its Inspector" );
         Execute( studio, "workspace-custom:desk-1" );
-        Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.State.InspectorHidden
-            && studio.GlobalStatus.Text == UiText.Format( UiText.CustomWorkspaceOpenedUnresolved, "Proofing desk", 1 ) && Untouched(),
+        Check( studio.State is { ActiveWorkspace: WorkspaceKind.Review, InspectorHidden: true }
+               && studio.GlobalStatus.Text == UiText.Format( UiText.CustomWorkspaceOpenedUnresolved, "Proofing desk", 1 ) && Untouched(),
             "The kept workspace was not opened over its built-in one: " + studio.GlobalStatus.Text );
 
         // Its own tab is drawn by the ribbon's command controls: Paste is the registered command although Home is hidden.
         studio.UpdateLayout();
-        TabItem[] Tabs() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ) ];
         var own = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Tag as string == "my-tools" );
         var placed = own.GetLogicalDescendants().OfType<Button>().ToArray();
         var paste = placed.Single( button => button.Tag as string == "paste" );
         Check( ReferenceEquals( studio.Ribbon.SelectedItem, own ) && own.Header as string == "My tools" && Tabs().All( tab => tab.Tag is not StudioRibbonTab.Home )
             && Tabs().Count( tab => tab.Tag is StudioRibbonTab.Proofing or StudioRibbonTab.View ) == 2,
             "The header does not show the workspace's own tab beside only the built-in tabs it names: " + string.Join( ", ", Tabs().Select( tab => tab.Header ) ) );
-        Check( paste.Classes.Contains( "studio-ribbon-large" ) && studio.Commands[ "paste" ].Contains( paste ) && paste.IsEnabled == ( studio.CommandUnavailable( "paste" ) is null )
+        Check( paste.Classes.Contains( "studio-ribbon-large" ) && studio.Commands[ "paste" ].Contains( paste ) && paste.IsEnabled == studio.CommandUnavailable( "paste" ) is null
             && placed.Single( button => button.Classes.Contains( "studio-unresolved-command" ) ) is { IsEnabled: false } missing
             && ToolTip.GetTip( missing ) as string == UiText.Format( UiText.UnresolvedWorkspaceCommand, "future-command" ),
             "The placed commands are not the ribbon's own controls, or the unknown command is not shown disabled" );
@@ -103,6 +99,23 @@ internal sealed partial class GuiSuite
 
         // A contradictory or foreign file is refused as a whole with its reason.
         before = File.ReadAllText( store );
+
+        Refused( CustomWorkspaceFile.Serialize( desk ).Replace( "\"initialTab\": \"my-tools\"", "\"initialTab\": \"Home\"", StringComparison.Ordinal ),
+            Core.Localization.ErrorText.Format( Core.Localization.ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
+        Refused( "{ not a workspace", Core.Localization.ErrorText.TheWorkspaceFileCannotBeRead );
+
+        File.Delete( store );
+        studio.CloseTestSession();
+        return;
+
+        string[] Kept() => [ .. studio.KeptWorkspaceNames() ];
+
+        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+
+        string[] PickerRows() => [ .. LayoutPickerRows( studio, "studio-custom-workspace" ).Select( row => ( string ) ToolTip.GetTip( row )! ) ];
+
+        TabItem[] Tabs() => [ .. studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ) ];
+
         void Refused( string text, string reason )
         {
             File.WriteAllText( file, text );
@@ -110,25 +123,12 @@ internal sealed partial class GuiSuite
             Check( File.ReadAllText( store ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportRefused, "review-desk.bpworkspace", reason ) && Untouched(),
                 "A file that is not a usable workspace changed the kept workspaces: " + studio.GlobalStatus.Text );
         }
-
-        Refused( CustomWorkspaceFile.Serialize( desk ).Replace( "\"initialTab\": \"my-tools\"", "\"initialTab\": \"Home\"", StringComparison.Ordinal ),
-            Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
-        Refused( "{ not a workspace", Vipl.BookProof.Core.Localization.ErrorText.TheWorkspaceFileCannotBeRead );
-
-        File.Delete( store );
-        studio.CloseTestSession();
     } );
 
     private void WorkspaceDesignerWorkflow() => Test( "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone, previews it with the ribbon's renderer, drags a placement, undoes an edit, refuses a taken name, and keeps nothing when cancelled",
         () =>
     {
         var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "workspaces.json" );
-        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
-        static void Press( Button button )
-        {
-            button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Dispatcher.UIThread.RunJobs();
-        }
 
         // Cancel keeps the ribbon and the kept workspaces as they were.
         Execute( studio, "workspace-edit" );
@@ -156,21 +156,10 @@ internal sealed partial class GuiSuite
                 TakenNames = [ "Taken desk" ]
             } ) );
             dialog.Show( studio );
-            Button Action( string id ) => Find<Button>( dialog, "WorkspaceDesigner" + id );
             var rows = Find<ListBox>( dialog, "WorkspaceDesignerStructure" );
             var entryName = Find<TextBox>( dialog, "WorkspaceDesignerEntryName" );
             var catalog = Find<ListBox>( dialog, "WorkspaceDesignerCatalog" );
             var search = Find<TextBox>( dialog, "WorkspaceDesignerSearch" );
-            string[] Rows() => [ .. rows.Items.OfType<object>().Select( row => row.ToString()!.Trim() ) ];
-            void Place( string command )
-            {
-                search.Text = command;
-                Dispatcher.UIThread.RunJobs();
-                var definition = request.Catalog.Single( entry => entry.Id == command );
-                catalog.SelectedItem = catalog.Items.OfType<object>().Single( option => option.ToString() == UiText.Format( UiText.TwoPartDetail, definition.Title, definition.Category ) );
-                Dispatcher.UIThread.RunJobs();
-                Press( Action( "AddCommand" ) );
-            }
 
             Check( Action( "Save" ).IsEnabled && !Action( "AddGroup" ).IsEnabled && !Action( "AddCommand" ).IsEnabled && !Action( "Undo" ).IsEnabled && !entryName.IsEnabled,
                 "An empty design offers edits that need a selection" );
@@ -196,7 +185,6 @@ internal sealed partial class GuiSuite
 
             // Dragging the second placement onto the first with the mouse does the same; the preview is the ribbon's own drawing.
             dialog.UpdateLayout();
-            Point RowCentre( int row ) => rows.ContainerFromIndex( row )!.TranslatePoint( new( 24, 8 ), dialog )!.Value;
             dialog.MouseDown( RowCentre( 3 ), MouseButton.Left );
             dialog.MouseMove( RowCentre( 2 ) );
             dialog.MouseUp( RowCentre( 2 ), MouseButton.Left );
@@ -206,7 +194,7 @@ internal sealed partial class GuiSuite
             var preview = Find<Border>( dialog, "WorkspaceDesignerPreview" );
             previewControls = [ .. preview.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) ];
             previewed = [ .. previewControls.Select( button => ( string ) button.Tag! ) ];
-            previewLive = preview.IsVisible && !preview.IsHitTestVisible && preview.Bounds.Height > 0 && previewControls.All( button => studio.Commands[ ( string ) button.Tag! ].Contains( button ) );
+            previewLive = preview is { IsVisible: true, IsHitTestVisible: false, Bounds.Height: > 0 } && previewControls.All( button => studio.Commands[ ( string ) button.Tag! ].Contains( button ) );
             Press( Action( "Undo" ) );
             Check( Rows().SequenceEqual( structure ), "Undo did not put a dragged placement back" );
 
@@ -224,11 +212,25 @@ internal sealed partial class GuiSuite
             var designed = dialog.Candidate();
             dialog.Close();
             return Task.FromResult( designed );
+
+            Button Action( string id ) => Find<Button>( dialog, "WorkspaceDesigner" + id );
+            string[] Rows() => [ .. rows.Items.OfType<object>().Select( row => row.ToString()!.Trim() ) ];
+
+            void Place( string command )
+            {
+                search.Text = command;
+                Dispatcher.UIThread.RunJobs();
+                var definition = request.Catalog.Single( entry => entry.Id == command );
+                catalog.SelectedItem = catalog.Items.OfType<object>().Single( option => option.ToString() == UiText.Format( UiText.TwoPartDetail, definition.Title, definition.Category ) );
+                Dispatcher.UIThread.RunJobs();
+                Press( Action( "AddCommand" ) );
+            }
+
+            Point RowCentre( int row ) => rows.ContainerFromIndex( row )!.TranslatePoint( new( 24, 8 ), dialog )!.Value;
         };
         Execute( studio, "workspace-customize" );
         var pasteTitle = asked!.Catalog.Single( command => command.Id == "paste" ).Title;
         var styleTitle = asked.Catalog.Single( command => command.Id == "new-style" ).Title;
-        string Row( string title, string size ) => UiText.Format( UiText.TwoPartDetail, title, size );
         Check( structure.SequenceEqual( [ "Desk", "Clipboard", Row( pasteTitle, UiText.CommandSizeLarge ), Row( styleTitle, UiText.CommandSizeSmall ) ] ),
             "The structure does not list the tab, group and placements: " + string.Join( " | ", structure ) );
         Check( reordered.SequenceEqual( [ "Desk", "Clipboard", structure[ 3 ], structure[ 2 ] ] ) && undone.SequenceEqual( structure ), "Move earlier and Undo did not reorder and restore the placements" );
@@ -253,12 +255,23 @@ internal sealed partial class GuiSuite
         studio.DialogAnswers.WorkspaceDesign = request =>
         {
             asked = request;
-            return Task.FromResult<CustomWorkspace?>( CustomRibbonEditing.Rename( request.Workspace, new( 0 ), "Bench" ) );
+            return Task.FromResult( CustomRibbonEditing.Rename( request.Workspace, new( 0 ), "Bench" ) );
         };
         Execute( studio, "workspace-customize" );
         Check( asked.TakenNames.Count == 0 && asked.Workspace is { Name: "Writing desk", Ribbons.Length: 1 } && studio.KeptWorkspaceNames().SequenceEqual( [ "Writing desk" ] )
             && studio.Ribbon.Items.OfType<TabItem>().Count( tab => tab.Header as string is "Bench" or "Desk" ) == 1 && Untouched(),
             "Editing the open custom workspace did not replace it in place" );
         studio.CloseTestSession();
+        return;
+
+        bool Untouched() => studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved();
+
+        static void Press( Button button )
+        {
+            button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        string Row( string title, string size ) => UiText.Format( UiText.TwoPartDetail, title, size );
     } );
 }

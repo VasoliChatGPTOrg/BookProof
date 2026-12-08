@@ -40,48 +40,23 @@ internal static class TransformTextNodes
 {
     internal static IEnumerable<TransformTextNode> Read( string source, CancellationToken ct )
     {
-        foreach ( var run in SourceTextRuns.Scan( source, ct ) )
-        {
-            if ( run.End > run.Start && Readable( run ) )
-            {
-                yield return Decode( source, run.Start, run.End, ct );
-            }
-        }
+        return SourceTextRuns.Scan( source, ct )
+            .Where( run => run.End > run.Start && Readable( run ) )
+            .Select( run => Decode( source, run.Start, run.End, ct ) );
     }
 
     private static bool Readable( SourceTextRun run ) =>
-        run.Ancestors.Any( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml )
-        && run.Ancestors.All( element => element.Namespace == XmlNamespaces.Xhtml && element.Local is not ( HtmlTags.Script or HtmlTags.Style ) && !element.IsSemanticReference );
+        run.Ancestors.Any( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
+        && run.Ancestors.All( element => element is { Namespace: XmlNamespaces.Xhtml, Local: not ( HtmlTags.Script or HtmlTags.Style ), IsSemanticReference: false } );
 
     private static TransformTextNode Decode( string source, int start, int end, CancellationToken ct )
     {
         if ( source.AsSpan( start, end - start ).IndexOfAny( '&', '\r' ) < 0 )
             return new( source[ start .. end ], start, null );
         var text = new StringBuilder( end - start );
-        var offsets = new List<int>( end - start + 1 );
-        var offset = start;
-        while ( offset < end )
-        {
-            ct.ThrowIfCancellationRequested();
-            var unit = SourceCharacterUnits.At( source, offset, end );
-            if ( unit.Decoded is { } decoded )
-            {
-                text.Append( decoded );
-            }
-            else
-            {
-                text.Append( source[ offset ] );
-            }
-
-            for ( var character = 0; character < unit.Characters; character ++ )
-            {
-                offsets.Add( offset );
-            }
-
-            offset += unit.Length;
-        }
-
-        offsets.Add( end );
-        return new( text.ToString(), start, [ .. offsets ] );
+        var origins = ImmutableArray.CreateBuilder<SourceTextRange>( end - start );
+        TypographyText.Decode( source, start, end, text, origins, ct );
+        int[] offsets = [ .. origins.Select( origin => origin.Offset ), end ];
+        return new( text.ToString(), start, offsets );
     }
 }

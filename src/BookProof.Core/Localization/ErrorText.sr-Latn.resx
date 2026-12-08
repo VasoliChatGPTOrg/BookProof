@@ -1412,6 +1412,36 @@ POSLE
   <data name="SerbianTransliterationChange" xml:space="preserve">
     <value>Transliteracija srpskog teksta</value>
   </data>
+  <data name="TransliterationOutsideAlphabet" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: reč sadrži znake van srpske azbuke i abecede, na primer strana reč, formula ili naziv sa ciframa.</value>
+  </data>
+  <data name="TransliterationAmbiguousDigraph" xml:space="preserve">
+    <value>Proverite ovu reč: prefiks se možda završava unutar njenog lj, nj ili dž, koje je pročitano kao jedno slovo.</value>
+  </data>
+  <data name="TransliterationPossibleRomanNumeral" xml:space="preserve">
+    <value>Proverite ovu reč: možda je rimski broj, koji ostaje napisan latinicom.</value>
+  </data>
+  <data name="TextChangeSplitByMarkup" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: izmena bi morala da pomeri oznake unutar ovog teksta.</value>
+  </data>
+  <data name="TextChangeNeedsWellFormedXhtml" xml:space="preserve">
+    <value>Tekst ne može da se promeni jer XHTML nije ispravno formiran u redu {0}, koloni {1}. Ništa nije promenjeno.</value>
+  </data>
+  <data name="AsciiFoldingChange" xml:space="preserve">
+    <value>Zapis u ASCII znacima</value>
+  </data>
+  <data name="AsciiFoldingLossy" xml:space="preserve">
+    <value>Sa gubitkom: zapis u ASCII znacima izostavlja znake ili slova koja iz njega ne mogu da se vrate.</value>
+  </data>
+  <data name="AsciiFoldingNoSpelling" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: reč sadrži slova koja nemaju zapis u ASCII znacima.</value>
+  </data>
+  <data name="PreparationDocumentRefused" xml:space="preserve">
+    <value>Dokument {0} ne može da se pripremi: {1}</value>
+  </data>
+  <data name="UnknownDeclaredEncoding" xml:space="preserve">
+    <value>Izvor navodi kodnu stranu „{0}“, koju BookProof ne može da pročita. Sačuvajte datoteku kao UTF-8 ili navedite podržanu kodnu stranu. Ništa nije uvezeno.</value>
+  </data>
   <data name="JoinOcrLineWrap" xml:space="preserve">
     <value>Spoji verovatan OCR prelom reda</value>
   </data>
@@ -1442,6 +1472,9 @@ POSLE
   <data name="HeuristicProposalsOverlap" xml:space="preserve">
     <value>Prihvaćeni heuristički predlozi se preklapaju. Ponovo pokrenite heuristike.</value>
   </data>
+  <data name="HeuristicDocumentUnreadable" xml:space="preserve">
+    <value>Dokument nije ispravan XHTML, pa ga nijedna heuristika nije pročitala i ostaje kako je napisan.</value>
+  </data>
   <data name="HeuristicEvidenceOpenSentence" xml:space="preserve">
     <value>Prvi blok se završava bez kraja rečenice ({0}).</value>
   </data>
@@ -1463,14 +1496,8 @@ POSLE
   <data name="HeuristicEvidenceUnknownLineLength" xml:space="preserve">
     <value>Premalo je blokova za poređenje dužine redova.</value>
   </data>
-  <data name="HeuristicEvidenceClassDropped" xml:space="preserve">
-    <value>Klasa {0} sledećeg bloka se razlikuje i ne zadržava se.</value>
-  </data>
   <data name="HeuristicEvidenceLineEndHyphen" xml:space="preserve">
     <value>Red se završava crticom u {0}.</value>
-  </data>
-  <data name="HeuristicEvidenceDiscretionaryHyphen" xml:space="preserve">
-    <value>Prelom se završava mekom crticom, koja samo označava gde red sme da se prelomi.</value>
   </data>
   <data name="HeuristicEvidenceJoinedWordFound" xml:space="preserve">
     <value>Spojena reč {0} javlja se drugde u knjizi (broj pojavljivanja: {1}).</value>
@@ -1483,9 +1510,6 @@ POSLE
   </data>
   <data name="HeuristicEvidenceHyphenatedFormMissing" xml:space="preserve">
     <value>Oblik sa crticom {0} se ne javlja drugde u knjizi.</value>
-  </data>
-  <data name="HeuristicEvidenceCapitalizedContinuation" xml:space="preserve">
-    <value>Nastavak počinje velikim slovom, kao u složenici ili imenu.</value>
   </data>
   <data name="HeuristicEvidenceCompoundPrefix" xml:space="preserve">
     <value>{0} je prefiks koji obično zadržava crticu.</value>
@@ -1676,6 +1700,9 @@ POSLE
   <data name="ProofingTextProposal" xml:space="preserve">
     <value>{0} → {1}</value>
   </data>
+  <data name="ProofingReplacementNotOffered" xml:space="preserve">
+    <value>Nalaz ne nudi ovu zamenu.</value>
+  </data>
   <data name="InvalidProofingTerm" xml:space="preserve">
     <value>Unesite termin koji sadrži slova.</value>
   </data>
@@ -1714,6 +1741,15 @@ POSLE
   </data>
   <data name="TypographyHyphenAsDash" xml:space="preserve">
     <value>Crtica umesto crte</value>
+  </data>
+  <data name="PlainPunctuationChange" xml:space="preserve">
+    <value>Obična interpunkcija</value>
+  </data>
+  <data name="PunctuationUnpairedQuote" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: ovaj navodnik nema para ili bi mogao i da otvara i da zatvara navod.</value>
+  </data>
+  <data name="PunctuationUnknownQuoteConvention" xml:space="preserve">
+    <value>Ostavljeno kako je napisano: navodnici jezika ovog teksta nisu poznati. Navedite jezik ili izaberite običnu interpunkciju.</value>
   </data>
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Razmak ispred interpunkcije</value>
@@ -1772,11 +1808,137 @@ POSLE
   <data name="CitationAnchorChanged" xml:space="preserve">
     <value>Izabrani opseg citata više ne odgovara tekstu revizije. Izaberite ga ponovo.</value>
   </data>
+  <data name="InvalidReferenceSystems" xml:space="preserve">
+    <value>Referentni sistemi sadrže neispravna ili nepodržana dela, izvore, sheme, oznake ili koordinate.</value>
+  </data>
+  <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
+    <value>Referentni sistemi projekta koriste verziju formata {0}; ovaj BookProof čita verziju {1}. Otvorite projekat u novijem BookProof-u.</value>
+  </data>
+  <data name="MalformedReferenceSystems" xml:space="preserve">
+    <value>Referentni sistemi projekta su neispravno zapisani na mestu {0}.</value>
+  </data>
+  <data name="ReferenceSystemsChanged" xml:space="preserve">
+    <value>Referentni sistemi su izmenjeni. Otvorite ih ponovo i pokušajte opet.</value>
+  </data>
+  <data name="ReferenceAnchorDraftPending" xml:space="preserve">
+    <value>Primenite ili odbacite izmene u dokumentu referentne koordinate pre promene njene veze sa tekstom.</value>
+  </data>
+  <data name="ReferenceAnchorChanged" xml:space="preserve">
+    <value>Tekst referentne koordinate više ne odgovara tekstu revizije. Izaberite ga ponovo.</value>
+  </data>
   <data name="ReferenceImportMalformed" xml:space="preserve">
     <value>Bibliografija sadrži neispravne podatke ili nije kodirana kao UTF-8.</value>
   </data>
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Izaberite datoteku BibTeX (.bib), RIS (.ris) ili CSL JSON (.json).</value>
+  </data>
+  <data name="CslStyleMalformed" xml:space="preserve">
+    <value>Stil citiranja nije ispravno oblikovan CSL 1.0 stil.</value>
+  </data>
+  <data name="CslStyleTooLarge" xml:space="preserve">
+    <value>Stil citiranja ima više od {0} znakova.</value>
+  </data>
+  <data name="CslStyleVersion" xml:space="preserve">
+    <value>CSL verzija „{0}“ nije podržana; izaberite CSL 1.0 stil.</value>
+  </data>
+  <data name="CslStyleDependent" xml:space="preserve">
+    <value>Ovo je zavisni stil citiranja. Instalirajte njegov roditeljski stil ({0}) i izaberite njega.</value>
+  </data>
+  <data name="CitationStyleUnavailable" xml:space="preserve">
+    <value>Stil citiranja projekta „{0}“ nije dostupan u ovom BookProof-u. Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
+  </data>
+  <data name="CitationStyleUnreadable" xml:space="preserve">
+    <value>Uvezeni stil citiranja projekta „{0}“ ne može da se pročita: {1} Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
+  </data>
+  <data name="BibliographyHasNoCitations" xml:space="preserve">
+    <value>Knjiga nema povezanih citata čiji je tekst još u knjizi, pa nema šta da se navede. Prvo povežite citate.</value>
+  </data>
+  <data name="BibliographyStyleHasNone" xml:space="preserve">
+    <value>Stil citiranja „{0}“ ne definiše bibliografiju. Izaberite stil sa bibliografijom.</value>
+  </data>
+  <data name="BibliographyIsEmpty" xml:space="preserve">
+    <value>Stil prikazuje svaki citirani zapis kao praznu stavku, pa bibliografija nije umetnuta. Dopunite metapodatke zapisa ili izaberite drugi stil.</value>
+  </data>
+  <data name="BibliographyHeadingInvalid" xml:space="preserve">
+    <value>Unesite naslov bibliografije od najviše {0} znakova.</value>
+  </data>
+  <data name="BibliographyAlreadyInDocument" xml:space="preserve">
+    <value>Ovaj dokument već sadrži generisanu bibliografiju, a knjiga ima samo jednu. Izmenite je ili uklonite pre nego što generišete novu.</value>
+  </data>
+  <data name="BibliographyAlreadyGenerated" xml:space="preserve">
+    <value>Knjiga već sadrži generisanu bibliografiju u {0}, a knjiga ima samo jednu. Izmenite je ili uklonite pre nego što generišete novu.</value>
+  </data>
+  <data name="BibliographyNeedsCaret" xml:space="preserve">
+    <value>Postavite kursor na mesto bibliografije umesto da birate tekst.</value>
+  </data>
+  <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
+    <value>Bibliografija ide između blokova ili na granicu pasusa, a ne u naslov, listu, tabelu ili linijski element.</value>
+  </data>
+  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
+    <value>Knjiga nema dokument u kičmi koji se može uređivati i u koji bi bibliografija mogla da se smesti.</value>
+  </data>
+  <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
+    <value>Ovaj dokument piše XHTML sa prefiksom imenskog prostora; bibliografija može da se umetne samo u dokument koji koristi podrazumevani XHTML imenski prostor.</value>
+  </data>
+  <data name="CslStyleUnknownMacro" xml:space="preserve">
+    <value>Stil citiranja poziva makro „{0}“, koji ne definiše.</value>
+  </data>
+  <data name="CslStyleMacroDepth" xml:space="preserve">
+    <value>Stil citiranja poziva makroe rekurzivno ili dublje od {0} nivoa.</value>
+  </data>
+  <data name="CslDocumentTooComplex" xml:space="preserve">
+    <value>Stil ili lokalizacija citiranja ima više od {0} elemenata ili ih ugnežđuje dublje od {1} nivoa.</value>
+  </data>
+  <data name="CslLocaleMalformed" xml:space="preserve">
+    <value>Lokalizacija citiranja nije ispravno oblikovana CSL datoteka lokalizacije.</value>
+  </data>
+  <data name="CslLocaleTooLarge" xml:space="preserve">
+    <value>Lokalizacija citiranja ima više od {0} znakova.</value>
+  </data>
+  <data name="CslItemsMalformed" xml:space="preserve">
+    <value>Bibliografski podaci nisu ispravan CSL JSON ili neka jedinica nema ID.</value>
+  </data>
+  <data name="CslItemsTooLarge" xml:space="preserve">
+    <value>Bibliografski podaci imaju više od {0} bajtova.</value>
+  </data>
+  <data name="CslTooManyItems" xml:space="preserve">
+    <value>Više od {0} bibliografskih jedinica ne može se prikazati odjednom.</value>
+  </data>
+  <data name="CslDuplicateItem" xml:space="preserve">
+    <value>Bibliografski podaci sadrže ID jedinice „{0}“ više puta.</value>
+  </data>
+  <data name="CslTooManyCites" xml:space="preserve">
+    <value>Više od {0} citiranih jedinica ne može se prikazati odjednom.</value>
+  </data>
+  <data name="CslRenderBudgetExceeded" xml:space="preserve">
+    <value>Stilu citiranja treba više od {0} koraka prikaza za jedan citat ili unos.</value>
+  </data>
+  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
+    <value>Razlikovanje citata zahteva više od {0} prikaza citata.</value>
+  </data>
+  <data name="CslFindingUnsupportedElement" xml:space="preserve">
+    <value>Red {1}: element stila „{0}“ nije podržan i ništa ne prikazuje.</value>
+  </data>
+  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
+    <value>Red {1}: atribut stila „{0}“ nije podržan i nema efekta.</value>
+  </data>
+  <data name="CslFindingUnsupportedValue" xml:space="preserve">
+    <value>Red {1}: podešavanje stila „{0}“ nije podržano; primenjuje se podrazumevana vrednost.</value>
+  </data>
+  <data name="CslFindingLocaleFallback" xml:space="preserve">
+    <value>Nijedna lokalizacija citiranja ne odgovara jeziku: {0}.</value>
+  </data>
+  <data name="CslFindingMissingTerm" xml:space="preserve">
+    <value>Nijedna lokalizacija citiranja ne definiše termin „{0}“; on se ne prikazuje.</value>
+  </data>
+  <data name="CslFindingUnresolvedItem" xml:space="preserve">
+    <value>Citat navodi „{0}“, čega nema u bibliografskim podacima; izostavljeno je.</value>
+  </data>
+  <data name="CslFindingEmptyOutput" xml:space="preserve">
+    <value>„{0}“ je prazno u ovom stilu jer nedostaju metapodaci.</value>
+  </data>
+  <data name="CslFindingsOmitted" xml:space="preserve">
+    <value>Još {0} nalaza o citiranju nije navedeno.</value>
   </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>Datoteka radnog prostora ne može da se pročita.</value>
@@ -1859,6 +2021,36 @@ POSLE
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>Ovaj tekst je već povezan sa istim zapisima.</value>
   </data>
+  <data name="CitationCaretRequired" xml:space="preserve">
+    <value>Postavite kursor u tekst pasusa ili drugog tekstualnog bloka, izvan oznake ili veze, da biste dodali citat.</value>
+  </data>
+  <data name="CitationOutsideReadingOrder" xml:space="preserve">
+    <value>Ovaj dokument nije u redosledu čitanja knjige (spine), pa citat u njemu ne bi bio ni numerisan ni naveden u bibliografiji. Dodajte citat u dokument iz redosleda čitanja.</value>
+  </data>
+  <data name="CitationRefreshHasNothing" xml:space="preserve">
+    <value>Knjiga nema citata u redosledu čitanja ni generisanu bibliografiju, pa nema šta da se osveži. Prvo dodajte ili povežite citate.</value>
+  </data>
+  <data name="CitationRefreshOutOfDate" xml:space="preserve">
+    <value>Knjiga ili njeni citati su izmenjeni posle pregleda osvežavanja. Ponovo pokrenite osvežavanje da biste pregledali trenutne izmene.</value>
+  </data>
+  <data name="CitationRefreshDraftPending" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt dokumenta {0} pre osvežavanja citata; osvežavanje menja taj dokument.</value>
+  </data>
+  <data name="CitationInsideCitation" xml:space="preserve">
+    <value>Kursor je unutar teksta drugog citata. Postavite ga ispred ili iza tog citata.</value>
+  </data>
+  <data name="CitationReplacementRefused" xml:space="preserve">
+    <value>Može se zameniti samo izbor unutar jednog pasusa koji sadrži cele linijske elemente bez ID-a i nijedan tekst citata. Umesto toga dodajte citat na mestu kursora.</value>
+  </data>
+  <data name="CitationRendersNoText" xml:space="preserve">
+    <value>Stil citiranja za ove zapise ne daje nikakav tekst. Izaberite druge zapise ili dopunite njihove metapodatke.</value>
+  </data>
+  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava element span i atribut ID koji su potrebni citatu.</value>
+  </data>
+  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava oznake fusnote koje su potrebne citatu u stilu sa fusnotama: elemente a, aside, p i span sa atributima id, href, epub:type, role i xmlns:epub.</value>
+  </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Ponovljen ID</value>
   </data>
@@ -1886,6 +2078,18 @@ POSLE
   <data name="CompletionVocabularyValueHelp" xml:space="preserve">
     <value>Vrednost koju ovaj format definiše za atribut</value>
   </data>
+  <data name="CredentialIdentityInvalid" xml:space="preserve">
+    <value>Naziv akreditiva sadrži od 1 do 64 ASCII slova, cifara, crtica, donjih crta ili tačaka.</value>
+  </data>
+  <data name="CredentialStoreUnavailable" xml:space="preserve">
+    <value>Ovaj sistem nema bezbedno skladište akreditiva, pa tajna nije sačuvana.</value>
+  </data>
+  <data name="CredentialStoreRefused" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo zahtev ili nije uspelo da ga izvrši.</value>
+  </data>
+  <data name="CredentialStoreTimedOut" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva nije odgovorilo na vreme.</value>
+  </data>
   <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
     <value>Biblioteka referenci je odgovorila u obliku koji BookProof ne čita.</value>
   </data>
@@ -1900,6 +2104,21 @@ POSLE
   </data>
   <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
     <value>Ovaj provajder ne nudi tu biblioteku referenci.</value>
+  </data>
+  <data name="ZoteroWebKeyMalformed" xml:space="preserve">
+    <value>Zotero API ključ se sastoji samo od slova i cifara.</value>
+  </data>
+  <data name="ZoteroWebKeyRefused" xml:space="preserve">
+    <value>Zotero je odbio API ključ. Neće biti ponovo poslat dok se ne povežete ispravnim ključem.</value>
+  </data>
+  <data name="ZoteroWebKeyCannotRead" xml:space="preserve">
+    <value>Ovaj Zotero API ključ nema pravo da čita nijednu biblioteku.</value>
+  </data>
+  <data name="ZoteroWebThrottled" xml:space="preserve">
+    <value>Zotero je zatražio od BookProof-a da sačeka pre sledećeg zahteva. Pokušajte ponovo za nekoliko minuta.</value>
+  </data>
+  <data name="ZoteroWebUnreachable" xml:space="preserve">
+    <value>Zotero veb API nije dostupan. Proverite internet vezu.</value>
   </data>
   <data name="SelectTextToAnnotate" xml:space="preserve">
     <value>Najpre izaberite tekst za anotaciju.</value>
@@ -1948,5 +2167,444 @@ POSLE
   </data>
   <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
     <value>Sopstveni format papira mora imati ivice od {0} mm do {1} mm.</value>
+  </data>
+  <data name="ThePrintMarginPresetIsUnknown" xml:space="preserve">
+    <value>Predložak margina „{0}” nije poznat; stranice koriste margine „{1}”.</value>
+  </data>
+  <data name="ThePrintLayoutMissesADocument" xml:space="preserve">
+    <value>Redosled čitanja navodi {0}, koji ne postoji u knjizi; ne štampa se.</value>
+  </data>
+  <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
+    <value>{0} ne može da se dekodira kodnim rasporedom koji navodi; ne štampa se.</value>
+  </data>
+  <data name="ThePrintLayoutDoesNotCarryRootAttributes" xml:space="preserve">
+    <value>Prelom za štampu ne primenjuje atribute {1} korenskog elementa ili elementa body u {0}.</value>
+  </data>
+  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
+    <value>{0} ne povezuje iste stilove kao prvi dokument; u prelomu za štampu svaki stil važi za celu knjigu.</value>
+  </data>
+  <data name="ThePrintLayoutCannotLoadAResource" xml:space="preserve">
+    <value>Prelom za štampu ne može da učita {0}; ono što upućuje na njega štampa se bez njega.</value>
+  </data>
+  <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
+    <value>Prelom za štampu ne može da iscrta sliku {0}.</value>
+  </data>
+  <data name="ThePrintLayoutClipsText" xml:space="preserve">
+    <value>Tekst „{0}” odseca okvir u kojem se nalazi.</value>
+  </data>
+  <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
+    <value>Nijedan font nema glif za „{0}” (U+{1}); na stranici se umesto njega vidi prazan pravougaonik.</value>
+  </data>
+  <data name="CssRuleNeedsSelector" xml:space="preserve">
+    <value>Pravilo „{0}” nema selektor.</value>
+  </data>
+  <data name="CssRuleSelectsNoElement" xml:space="preserve">
+    <value>Pravilo „{0}” bira pseudoelement, koji nema atribut stila za izmenu.</value>
+  </data>
+  <data name="CssRuleSelectorNotValid" xml:space="preserve">
+    <value>Selektor pravila „{0}” ne može da se pročita: {1}</value>
+  </data>
+  <data name="CssRuleNeedsOperation" xml:space="preserve">
+    <value>Pravilo „{0}” nema operaciju nad stilom.</value>
+  </data>
+  <data name="CssRuleOperationNotValid" xml:space="preserve">
+    <value>Pravilo „{0}” ima operaciju nad „{1}” koja ne može da se izvrši: ime svojstva nije ispravno, ili je vrednost prazna, nezatvorena, udaljena ili izvršna.</value>
+  </data>
+  <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Izmena stila {0} se oslanja na izmenu {1}, koja nije prihvaćena.</value>
+  </data>
+  <data name="HtmlRuleOperationNotValid" xml:space="preserve">
+    <value>Pravilo „{0}“ nema operaciju koju može da izvrši. Upišite naziv elementa ili „rename to NAZIV“, „wrap in NAZIV“, „unwrap“, „remove“, „set NAZIV=VREDNOST“ ili „unset NAZIV“; skripte, obrađivači događaja, ugrađeni sadržaj i udaljene reference se odbijaju.</value>
+  </data>
+  <data name="HtmlRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Izmena {0} menja element koji izmena {1} menja pre nje; prihvatite i izmenu {1}.</value>
+  </data>
+  <data name="HtmlRuleChangeBreaksLink" xml:space="preserve">
+    <value>Izmena {0} bi uklonila „{1}“, na šta pokazuje veza u {2}. Najpre izmenite vezu ili izostavite ovu izmenu.</value>
+  </data>
+  <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
+    <value>Prihvaćene izmene bi ostavile {0} neispravno oblikovanim: {1}</value>
+  </data>
+  <data name="PrintOnlyCssTooLong" xml:space="preserve">
+    <value>CSS samo za štampu je duži od {0} znakova; ne koristi se nijedan njegov deo.</value>
+  </data>
+  <data name="PrintOnlyCssNotClosed" xml:space="preserve">
+    <value>CSS samo za štampu ima blok, nisku, komentar ili zagradu koji nisu zatvoreni; ne koristi se nijedan njegov deo.</value>
+  </data>
+  <data name="PrintOnlyCssImportRefused" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: @import se ne koristi, jer CSS samo za štampu ne učitava druge stilove.</value>
+  </data>
+  <data name="PrintOnlyCssRuleNotSupported" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: {1} se ne koristi. CSS samo za štampu prima pravila stila, @media, @supports i @page.</value>
+  </data>
+  <data name="PrintOnlyCssResourceRefused" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: „{1}“ se ne koristi, jer CSS samo za štampu ne imenuje resurse.</value>
+  </data>
+  <data name="PrintOnlyCssScriptRefused" xml:space="preserve">
+    <value>CSS samo za štampu, red {0}: „{1}“ se ne koristi, jer bi moglo da pokrene skript ili krije vrednost iza izlazne sekvence.</value>
+  </data>
+  <data name="PrintStylePropertyNameNotValid" xml:space="preserve">
+    <value>„{0}“ u spisku CSS svojstava za uklanjanje nije ime svojstva; zanemaruje se.</value>
+  </data>
+  <data name="PrintShorthandsNotExpanded" xml:space="preserve">
+    <value>Skraćenih deklaracija zadržanih kako su napisane u {1}: {0}, jer se njihova vrednost ne može pouzdano razložiti.</value>
+  </data>
+  <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
+    <value>Profil uključuje i „bez razmaka između pasusa“ i „prazan red između pasusa“. Oni se međusobno isključuju, pa se ne primenjuje nijedan.</value>
+  </data>
+  <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
+    <value>Hifenacija je uključena, ali knjiga ne navodi jezik. Reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
+  </data>
+  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
+    <value>Hifenacija je uključena, ali štampa nema obrasce za deljenje reči na jeziku {0}. Njegove reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
+  </data>
+  <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
+    <value>Familija fonta „{0}“ nije instalirana i knjiga je ne sadrži. Štampa koristi zamenski font.</value>
+  </data>
+  <data name="PrintFontSizeScaleNotValid" xml:space="preserve">
+    <value>Skala veličina fonta mora da navede {0} veličina u tačkama, od najmanje. Koristi se podrazumevana skala.</value>
+  </data>
+  <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
+    <value>Profil isključuje ugrađivanje ili podskupove fontova. PDF i dalje ugrađuje podskupove fontova koje koristi.</value>
+  </data>
+  <data name="PrintFontLicenseForbidsEmbedding" xml:space="preserve">
+    <value>Licenca fonta „{0}“ ne dozvoljava ugrađivanje (OS/2 fsType {1}).</value>
+  </data>
+  <data name="PrintFontLicenseForbidsSubsetting" xml:space="preserve">
+    <value>Licenca fonta „{0}“ dozvoljava ugrađivanje samo celog fonta (OS/2 fsType {1}), a PDF ugrađuje fontove samo kao podskupove.</value>
+  </data>
+  <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
+    <value>Licenca fonta „{0}“ dozvoljava ugrađivanje samo bitmapa (OS/2 fsType {1}), a PDF ugrađuje konture.</value>
+  </data>
+  <data name="PrintBookFontRightsUnknown" xml:space="preserve">
+    <value>Datoteka fonta „{0}“ iz knjige ne navodi prava ugrađivanja koja BookProof može da pročita. Štampa je koristi bez potvrde da licenca dozvoljava ugrađivanje.</value>
+  </data>
+  <data name="PrintBookFontNotEmbedded" xml:space="preserve">
+    <value>{0} Štampa ne koristi ovu datoteku fonta iz knjige i njen tekst slaže zamenskim fontom.</value>
+  </data>
+  <data name="PrintInstalledFontAgainstLicense" xml:space="preserve">
+    <value>{0} Štampa slaže tekst ovim instaliranim fontom, a mašina ne može da izostavi iz PDF-a font kojim crta. Izaberite drugi font pre nego što PDF podelite.</value>
+  </data>
+  <data name="PrintOutputLanguageNotValid" xml:space="preserve">
+    <value>Izlazni jezik u profilu nije jezička oznaka kao što je „sr-Latn“. Koristi se jezik knjige.</value>
+  </data>
+  <data name="PrintCoverFileNotAbsolute" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ nije navedena apsolutnom putanjom. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileMissing" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ ne postoji. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileTooLarge" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ je veća od {1} MB. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileNotAnImage" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ nije PNG, JPEG, GIF ni WebP slika. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileUnreadable" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ ne može da se pročita. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintReplacementCoverTitlePageGenerated" xml:space="preserve">
+    <value>Profil umesto korica pravi naslovnu stranu, pa se zamenska slika korica ne štampa.</value>
+  </data>
+  <data name="PrintReplacementCoverOmitted" xml:space="preserve">
+    <value>Profil izostavlja korice, pa se zamenska slika korica ne štampa.</value>
+  </data>
+  <data name="PrintReplacementCoverSourcePreferred" xml:space="preserve">
+    <value>Knjiga ima sopstvenu stranu s koricama i profil daje prednost njoj, pa se zamenska slika korica ne štampa. Isključite „Daj prednost izvornoj slici korica“ da bi se štampala zamenska.</value>
+  </data>
+  <data name="PrintPublicationDateNotValid" xml:space="preserve">
+    <value>Datum izdanja „{0}“ nije datum kao što je 2026-05-01. PDF ne navodi datum izdanja.</value>
+  </data>
+  <data name="PrintRatingNotValid" xml:space="preserve">
+    <value>Ocena „{0}“ nije broj zvezdica od 0 do {1}. PDF ne navodi ocenu.</value>
+  </data>
+  <data name="PrintMetadataNeedsPublicationDate" xml:space="preserve">
+    <value>PDF navodi XMP metapodatke samo uz datum izdanja, pa se ova izlazna polja ne upisuju u PDF: {0}.</value>
+  </data>
+  <data name="PrintMetadataNotInPdfA" xml:space="preserve">
+    <value>PDF/A dozvoljava samo šeme metapodataka koje deklariše, pa se ova izlazna polja ne upisuju u PDF: {0}.</value>
+  </data>
+  <data name="PrintTitlePagePublisher" xml:space="preserve">
+    <value>Izdavač</value>
+  </data>
+  <data name="PrintTitlePageLanguage" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="PrintTitlePageIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PrintTitlePageSeries" xml:space="preserve">
+    <value>Edicija</value>
+  </data>
+  <data name="PrintTitlePagePublicationDate" xml:space="preserve">
+    <value>Datum izdanja</value>
+  </data>
+  <data name="PrintTitlePageDescription" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="PrintContentsFilterNotValid" xml:space="preserve">
+    <value>Filter sadržaja „{0}“ nije upotrebljiv regularni izraz; nijedna stavka nije izostavljena.</value>
+  </data>
+  <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
+    <value>Stavka sadržaja „{0}“ ne vodi ni do jednog mesta u odštampanoj knjizi; nema stranu.</value>
+  </data>
+  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
+    <value>Oznake strana u odštampanom sadržaju se nisu ustalile: strane koje neke stavke navode mogu se razlikovati od strana do kojih vode.</value>
+  </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ upućuje na {1}, gde knjiga ne označava nijedan pojam indeksa; štampani indeks izostavlja tu stranu.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ ponovo upućuje na {1}, koje već navodi jedan raniji lokator; štampani indeks tu stranu navodi jednom.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>Indeks navodi pojam „{0}“ više puta (broj odrednica: {1}); štampani indeks spaja njihove strane u jednu odrednicu.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>Štampani indeks je uključen, ali knjiga ne označava nijedan pojam indeksa; indeks se ne štampa.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>Knjiga nema odeljak indeksa; štampani indeks stoji iza poslednjeg dokumenta, bez naslova.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ navodi mesto koje nije u odštampanoj knjizi; tamo nema stranu.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>Oznake strana u štampanom indeksu se nisu ustalile: strane koje neke odrednice navode mogu se razlikovati od strana njihovih pojmova.</value>
+  </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>Poziv napomene „{0}“ u {1} ne vodi ni do jedne napomene štampane knjige; njegova veza ne vodi nikuda.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>Poziv napomene „{0}“ u {1} vodi do oznake koju nosi više elemenata njegovog dokumenta (broj: {2}); štampa ga povezuje s prvim od njih.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>Fusnota „{0}“ iz {1} viša je od podnožja strane, a štampa ne može da je podeli, pa je nema u štampi. Postavite fusnote iza poglavlja, iza knjige ili na njihovo mesto u tekstu.</value>
+  </data>
+  <data name="PrintPdfSettingNotApplied" xml:space="preserve">
+    <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>
+  </data>
+  <data name="PrintRunningTokenUnknown" xml:space="preserve">
+    <value>Zaglavlje ili podnožje navodi „{0}“, što nije poznata oznaka; štampa se kako je napisano.</value>
+  </data>
+  <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
+    <value>Zaglavlje ili podnožje ne staje: margina nema mesta za njega na zadatom odstojanju ili je tekst širi od površine teksta.</value>
+  </data>
+  <data name="PrintPageMapTooLong" xml:space="preserve">
+    <value>Mapa strana ima više od {0} naredbi; naredbe posle njih se ne primenjuju.</value>
+  </data>
+  <data name="PrintPageMapStatementNotUnderstood" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije opseg strana, varijanta zaglavlja ili podnožja ni poravnanje; ne primenjuje se.</value>
+  </data>
+  <data name="PrintPageMapRangeNotValid" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije opseg strana: fizičke strane se broje od 1 do {2}, a opseg ne može da se završi pre nego što počne.</value>
+  </data>
+  <data name="PrintPageMapLabelNotValid" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije oznaka prve strane: napišite none, broj do {2} ili rimski broj do {3}, po potrebi iza prefiksa; prefiks ispred rimskog broja ne završava se slovom.</value>
+  </data>
+  <data name="PrintPageMapRangeOverlaps" xml:space="preserve">
+    <value>Mapa strana, red {0}: strane {1} već numeriše raniji red; ovaj opseg se ne primenjuje.</value>
+  </data>
+  <data name="PrintPageMapAlignmentNotValid" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ nije poravnanje; napišite center, outside ili inside.</value>
+  </data>
+  <data name="PrintPageMapStatementRepeated" xml:space="preserve">
+    <value>Mapa strana, red {0}: „{1}“ ponovo navodi ono što navodi raniji red; ne primenjuje se.</value>
+  </data>
+  <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
+    <value>Plan automatizacije može imati najviše {0} faza.</value>
+  </data>
+  <data name="AutomationStageScopeIsNoDocument" xml:space="preserve">
+    <value>Faza „{0}“ je ograničena na „{1}“, što nije dokument sadržaja ove knjige.</value>
+  </data>
+  <data name="TheAutomationPlanFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka plana automatizacije ne može da se pročita.</value>
+  </data>
+  <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
+    <value>Datoteka plana automatizacije ima verziju {0}, koju ova aplikacija ne čita.</value>
+  </data>
+  <data name="ThePrintHasNothingToWrite" xml:space="preserve">
+    <value>Štampa nema strana za upis.</value>
+  </data>
+  <data name="ChoosePrintPdfDestination" xml:space="preserve">
+    <value>Izaberite .pdf datoteku za štampu.</value>
+  </data>
+  <data name="ThePrintPdfMustUseADifferentPath" xml:space="preserve">
+    <value>PDF mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="ChoosePrintReportDestination" xml:space="preserve">
+    <value>Izaberite .txt datoteku za izveštaj o štampi.</value>
+  </data>
+  <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
+    <value>Izveštaj o štampi mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>Manifest ne navodi ovu datoteku.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>Datoteka {0} nije u knjizi.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>Redosled čitanja navodi stavku „{0}“ koju manifest ne sadrži.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>Redosled čitanja navodi {0} više puta.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>Stavka redosleda čitanja {0} nije čitljiv XHTML dokument.</value>
+  </data>
+  <data name="StarDictInfoFileExpected" xml:space="preserve">
+    <value>Izaberite .ifo datoteku StarDict rečnika.</value>
+  </data>
+  <data name="StarDictInfoInvalid" xml:space="preserve">
+    <value>{0} nije informaciona datoteka StarDict rečnika.</value>
+  </data>
+  <data name="StarDictVersionNotSupported" xml:space="preserve">
+    <value>StarDict verzija „{0}“ nije podržana.</value>
+  </data>
+  <data name="StarDictFileMissing" xml:space="preserve">
+    <value>Nedostaje StarDict datoteka {0}.</value>
+  </data>
+  <data name="StarDictIndexInvalid" xml:space="preserve">
+    <value>StarDict datoteka {0} je oštećena.</value>
+  </data>
+  <data name="StarDictFileTooLarge" xml:space="preserve">
+    <value>StarDict datoteka {0} je veća od podržanih {1} MB.</value>
+  </data>
+  <data name="DrawOnTextToAddInk" xml:space="preserve">
+    <value>Crtajte po pasusu da biste dodali mastilo.</value>
+  </data>
+  <data name="InkChanged" xml:space="preserve">
+    <value>Mastilo je u međuvremenu promenjeno; pokušajte ponovo.</value>
+  </data>
+  <data name="TransformDocumentPathRepeated" xml:space="preserve">
+    <value>Svaki dokument mora imati svoju putanju.</value>
+  </data>
+  <data name="TransformRuleIdUnknown" xml:space="preserve">
+    <value>Nijedno pravilo nema id {0}</value>
+  </data>
+  <data name="PrintSettingUnknown" xml:space="preserve">
+    <value>Nepoznato podešavanje štampe: {0}</value>
+  </data>
+  <data name="HtmlMoveRefused" xml:space="preserve">
+    <value>Premeštanje ne može da se upiše: neki dokument ga odbija ili ništa ne bi bilo premešteno.</value>
+  </data>
+  <data name="ChooseAutomationPlanDestination" xml:space="preserve">
+    <value>Izaberite .bpautomation datoteku za plan automatizacije.</value>
+  </data>
+  <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
+    <value>Plan automatizacije mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="ChooseTransformRulesDestination" xml:space="preserve">
+    <value>Izaberite .bprules datoteku za pravila.</value>
+  </data>
+  <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
+    <value>Pravila moraju da se sačuvaju u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="ThePrintPdfCannotBeReadBack" xml:space="preserve">
+    <value>Upisani PDF ne može da se pročita da bi se proverilo šta sadrži.</value>
+  </data>
+  <data name="PrintPdfPageBoxes" xml:space="preserve">
+    <value>Stranica u datoteci: {0}; okvir medija {1}, okvir formata {2}, okvir za preklop {3}.</value>
+  </data>
+  <data name="PrintPdfBoxSize" xml:space="preserve">
+    <value>{0} × {1} mm</value>
+  </data>
+  <data name="PrintPdfNoBox" xml:space="preserve">
+    <value>nema</value>
+  </data>
+  <data name="PrintPdfPageSizeDiffers" xml:space="preserve">
+    <value>Stranica {0} datoteke je {1}; profil navodi {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPdfNoBleedBox" xml:space="preserve">
+    <value>Profil navodi preklop od {0} mm, ali datoteka nema okvir za preklop: njene stranice se završavaju na formatu.</value>
+  </data>
+  <data name="PrintPdfFonts" xml:space="preserve">
+    <value>Fontova u datoteci: {0}, ugrađenih {1}, kao podskup {2}: {3}.</value>
+  </data>
+  <data name="PrintPdfFontNotEmbedded" xml:space="preserve">
+    <value>Font {0} nije ugrađen u datoteku; preglednik ili štampač ga zamenjuje svojim fontom.</value>
+  </data>
+  <data name="PrintPdfImages" xml:space="preserve">
+    <value>Postavljenih slika u datoteci: {0}; najniža rezolucija je {1} ppi; slike nacrtane manje od svojih piksela preuzorkuju se na {2}.</value>
+  </data>
+  <data name="PrintPdfImagesKeptAsTheyAre" xml:space="preserve">
+    <value>ništa: ostaju onakve kakve su u knjizi</value>
+  </data>
+  <data name="PrintPdfImageBelowResolution" xml:space="preserve">
+    <value>Slika na stranici {0} štampa se sa {1} ppi ({2} × {3} px na {4} × {5} mm), ispod {6} ppi koliko profil navodi: slika u knjizi ima premalo piksela.</value>
+  </data>
+  <data name="PrintPdfNotTagged" xml:space="preserve">
+    <value>Profil traži označeni PDF, ali datoteka nema stablo strukture.</value>
+  </data>
+  <data name="PrintPdfTagged" xml:space="preserve">
+    <value>Datoteka je označena: {0} elemenata strukture ({1}).</value>
+  </data>
+  <data name="PrintPdfFiguresWithoutAlternativeText" xml:space="preserve">
+    <value>Slika u označenoj datoteci bez alternativnog teksta: {0}; slikama u knjizi treba alt tekst koji ih opisuje.</value>
+  </data>
+  <data name="PrintPdfTablesWithoutHeaders" xml:space="preserve">
+    <value>Tabela u označenoj datoteci bez ćelije zaglavlja: {0}.</value>
+  </data>
+  <data name="PrintPdfHeadingsSkipLevels" xml:space="preserve">
+    <value>Naslova u označenoj datoteci koji preskaču nivo: {0}.</value>
+  </data>
+  <data name="PrintPdfClaimDiffers" xml:space="preserve">
+    <value>Profil navodi {0}, ali datoteka tvrdi {1}.</value>
+  </data>
+  <data name="PrintPdfNoClaim" xml:space="preserve">
+    <value>nikakvu usklađenost</value>
+  </data>
+  <data name="PrintPdfClaimContradicted" xml:space="preserve">
+    <value>Datoteka tvrdi {0}, ali joj protivreči: {1}</value>
+  </data>
+  <data name="PrintPdfMissingXmp" xml:space="preserve">
+    <value>nema XMP metapodatke.</value>
+  </data>
+  <data name="PrintPdfMissingOutputIntent" xml:space="preserve">
+    <value>ne navodi izlaznu nameru (output intent).</value>
+  </data>
+  <data name="PrintPdfMissingEmbeddedFonts" xml:space="preserve">
+    <value>nisu svi fontovi ugrađeni.</value>
+  </data>
+  <data name="PrintPdfMissingStructureTree" xml:space="preserve">
+    <value>nema stablo strukture.</value>
+  </data>
+  <data name="PrintPdfMissingMarked" xml:space="preserve">
+    <value>ne navodi da je njen sadržaj označen.</value>
+  </data>
+  <data name="PrintPdfMissingLanguage" xml:space="preserve">
+    <value>ne navodi jezik.</value>
+  </data>
+  <data name="PrintPdfMissingDisplayedTitle" xml:space="preserve">
+    <value>ne traži od preglednika da prikažu njen naslov.</value>
+  </data>
+  <data name="PrintPdfAccessibleNotClaimed" xml:space="preserve">
+    <value>Profil navodi PDF/UA-1, ali datoteka to ne tvrdi.</value>
+  </data>
+  <data name="PrintPdfClaimNotValidated" xml:space="preserve">
+    <value>Datoteka tvrdi {0}. Tvrdnja je mašine za štampu, ovde proverena samo za gore navedene zahteve; nijedan nezavisni validator, poput veraPDF-a, nije proverio ovu datoteku.</value>
+  </data>
+  <data name="PrintDiagnosticsWithoutBookText" xml:space="preserve">
+    <value>BookProof dijagnostika štampe bez teksta knjige.
+Ove datoteke sadrže podešavanja štampe, provere upisanog PDF-a, njegove fontove, okvire stranica i slike, i vrste nalaza. Podešavanja sa slobodnim tekstom, objašnjenja nalaza, putanje dokumenata i tekst i vrednosti atributa sačuvanih faza izostavljeni su ili zamenjeni svojom dužinom u zagradama.
+</value>
+  </data>
+  <data name="PrintDiagnosticsWithBookText" xml:space="preserve">
+    <value>BookProof dijagnostika štampe sa tekstom knjige.
+Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalazi, izveštaj i sačuvane faze sadrže ono što knjiga navodi. Delite ih samo tamo gde sme da se deli i knjiga.
+</value>
+  </data>
+  <data name="ChoosePrintDiagnosticsDestination" xml:space="preserve">
+    <value>Izaberite .zip datoteku za dijagnostiku štampe.</value>
+  </data>
+  <data name="ThePrintDiagnosticsMustUseADifferentPath" xml:space="preserve">
+    <value>Dijagnostika štampe mora da se sačuva u datoteku različitu od otvorene knjige ili izvora.</value>
+  </data>
+  <data name="PrintAccessibilityNeedsLanguage" xml:space="preserve">
+    <value>Profil navodi PDF/UA-1, za koji je potreban jezik teksta, a ni knjiga ni profil ga ne navode; datoteka je označena, ali ne tvrdi PDF/UA-1.</value>
+  </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>Štampa primenjuje PDF i dijagnostička podešavanja koja profil navodi: {0}.</value>
   </data>
 </root>

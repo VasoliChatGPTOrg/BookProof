@@ -1,4 +1,3 @@
-using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
@@ -13,7 +12,7 @@ internal sealed partial class GuiSuite
         var baseline = Snapshot( book );
         var path = Path.Combine( TempDirectory, "replacement-list.tsv" );
         File.WriteAllText( path, "sr-Latn\tknjgia\tknjiga" );
-        studio.Files.Pick = ( _, patterns ) => Task.FromResult<string?>( patterns.Contains( "*.tsv" ) ? path : null );
+        studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.tsv" ) ? path : null );
         var ( dialog, command ) = OpenTextDialog<AutocorrectListDialog>( studio, "autocorrect-list" );
         var input = Find<TextBox>( dialog, "AutocorrectRules" );
         var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) );
@@ -63,6 +62,7 @@ internal sealed partial class GuiSuite
         TypeSpace();
         Check( ( paragraph.Editor.Text ?? "" ).StartsWith( "Teh", StringComparison.Ordinal ) );
         studio.CloseTestSession();
+        return;
 
         void TypeSpace()
         {

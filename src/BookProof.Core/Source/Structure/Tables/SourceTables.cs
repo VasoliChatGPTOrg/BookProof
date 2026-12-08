@@ -37,7 +37,7 @@ public static class SourceTables
             return Merge( tree, anchor, active, profile, ct );
         var context = Find( tree, anchor, active, ct );
         if ( edit.Operation == TableOperation.Insert )
-            return Insert( tree, anchor, active, edit, null, profile, ct );
+            return Insert( tree, InsertionCaret( anchor, active ), edit, null, profile, ct );
         if ( context is null )
         {
             throw new InvalidDataException( ErrorText.SelectTableCellFirst );
@@ -79,14 +79,15 @@ public static class SourceTables
         var table = found ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
         var span = XhtmlSourceEdit.Span( table );
         var grid = new TableGrid( table, ct );
-        // The cells holding the selection's two ends are opposite corners of the rectangle to merge.
-        TableCell? Corner( int offset ) => grid.Cells.FirstOrDefault( cell => XhtmlSourceEdit.Span( cell.Element ) is { } bounds && bounds.Start <= offset && bounds.End > offset );
         var first = Corner( start ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
         var last = Corner( Math.Max( start, end - 1 ) ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
         var target = TableSpans.Merge( grid, first == last ? [ first ] : [ first, last ], profile, ct );
         _ = new TableGrid( table, ct );
         var pointer = new XhtmlSourceEdit.Pointer( target, 0 );
         return tree.Complete( table, span.Start, span.End, new( pointer, pointer, false ), ct );
+
+        // The cells holding the selection's two ends are opposite corners of the rectangle to merge.
+        TableCell? Corner( int offset ) => grid.Cells.FirstOrDefault( cell => XhtmlSourceEdit.Span( cell.Element ) is { } bounds && bounds.Start <= offset && bounds.End > offset );
     }
 
     /// <summary>The ordered selection bounds and the innermost body table that contains them.</summary>
@@ -129,17 +130,20 @@ public static class SourceTables
     public static SourceStructureResult InsertRows( string source, int anchor, int active, ClipboardTable table, bool headerRow, ValidationProfile profile, CancellationToken ct = default )
     {
         using var tree = OpenTree( source, anchor, active, profile, ct );
-        return Insert( tree, anchor, active, new( TableOperation.Insert, table.Rows.Length, table.Columns, "", headerRow ), table, profile, ct );
+        return Insert( tree, InsertionCaret( anchor, active ), new( TableOperation.Insert, table.Rows.Length, table.Columns, "", headerRow ), table, profile, ct );
     }
 
-    private static SourceStructureResult Insert( XhtmlSourceEdit tree, int anchor, int active, TableEdit edit, ClipboardTable? contents, ValidationProfile profile, CancellationToken ct )
+    /// <summary>The caret a new table follows; a table is never inserted over a selection.</summary>
+    private static int InsertionCaret( int anchor, int active ) => anchor == active ? anchor : throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+
+    private static SourceStructureResult Insert( XhtmlSourceEdit tree, int caret, TableEdit edit, ClipboardTable? contents, ValidationProfile profile, CancellationToken ct )
     {
-        if ( anchor != active || edit.Rows < 1 || edit.Columns < 1 || edit.Rows > TableGeometry.MaximumRows || edit.Columns > TableGeometry.MaximumColumnSpan ||
+        if ( edit.Rows < 1 || edit.Columns < 1 || edit.Rows > TableGeometry.MaximumRows || edit.Columns > TableGeometry.MaximumColumnSpan ||
             ( long ) edit.Rows * edit.Columns > TableGeometry.MaximumGridSlots )
         {
             throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
         }
-        var block = tree.Document.Descendants().Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= anchor && span.End > anchor &&
+        var block = tree.Document.Descendants().Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= caret && span.End > caret &&
             ( HtmlGrammar.StyleBlocks.Contains( element.Name.LocalName ) || TableGrid.Is( element, HtmlTags.Table ) ) )
             .MinBy( element => XhtmlSourceEdit.Span( element ).End - XhtmlSourceEdit.Span( element ).Start );
         if ( block?.Parent is not { } parent || parent.Name.NamespaceName != XmlNamespaces.Xhtml ||
@@ -161,7 +165,7 @@ public static class SourceTables
             ct.ThrowIfCancellationRequested();
             // The row's cells are built now, while the row number still names this row.
             var rowIndex = row;
-            XElement[] cells = [ .. Enumerable.Range( 0, edit.Columns ).Select( column =>
+            List<XElement> cells = [ .. Enumerable.Range( 0, edit.Columns ).Select( column =>
             {
                 var cell = TableStructure.NewCell( rowIndex == 0 && edit.HeaderRow, HtmlGrammar.TableColumnScope, profile );
                 cell.Value = contents?.Cell( rowIndex, column ) ?? "";

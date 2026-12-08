@@ -50,7 +50,6 @@ internal sealed partial class GuiSuite
             Application.Current.RequestedThemeVariant = variant;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
-            Color Palette( string key ) => studio.FindResource( studio.ActualThemeVariant, key ) is ISolidColorBrush brush ? brush.Color : throw new InvalidOperationException( $"{variant}: {key} is not a brush" );
             var accent = Palette( "Studio.Accent" );
             Check( studio.ActualThemeVariant == variant && seen.Add( accent ), $"{variant}: the palette has no accent of its own" );
 
@@ -61,7 +60,7 @@ internal sealed partial class GuiSuite
             var shades = family.Select( color => ( color!.Value.R, color.Value.G, color.Value.B ) ).ToHashSet();
 
             // Default controls resolve their accent paint inside that family, in the main window and in a dialog.
-            foreach ( var host in new Window[] { studio, dialog } )
+            foreach ( var host in new[] { studio, dialog } )
             {
                 var painted = AccentPaintedResources
                     .Select( key => ( Key: key, Brush: host.FindResource( host.ActualThemeVariant, key ) as ISolidColorBrush ) )
@@ -84,6 +83,10 @@ internal sealed partial class GuiSuite
                 var distance = Math.Abs( Hue( accent ) - Hue( Palette( "Studio.Success" ) ) );
                 Check( Math.Min( distance, 360 - distance ) >= MinimumAccentSuccessHueDistance, $"{variant}: active and success differ by only {Math.Min( distance, 360 - distance ):0}° of hue" );
             }
+
+            continue;
+
+            Color Palette( string key ) => studio.FindResource( studio.ActualThemeVariant, key ) is ISolidColorBrush brush ? brush.Color : throw new InvalidOperationException( $"{variant}: {key} is not a brush" );
         }
 
         dialog.Close();

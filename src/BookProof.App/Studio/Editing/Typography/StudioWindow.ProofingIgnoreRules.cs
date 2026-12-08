@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         var rule = new ProofingIgnoreRule( issue.OcrArtifact, text, issue.Language, request.Kind,
             request.Kind == ProofingScopeKind.Book ? null : issue.Path, start, end, issue.Kind );
         var message = UiText.Format( UiText.ProofingIgnoreAllConfirmation, text, issue.Language ?? UiText.NotSpecified, request.Label );
-        var dialog = new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", "studio-confirm-changes-dialog", UiText.RibbonIgnoreAll,
+        var dialog = new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", StudioClasses.ConfirmChangesDialog, UiText.RibbonIgnoreAll,
             message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
@@ -25,14 +25,12 @@ public sealed partial class StudioWindow
         }
         State.ProofingIgnoreRules.Add( rule );
         request.Session.Touch();
-        _proofingQueue = queue with
+        var open = queue.Open;
+        var remaining = FilterByIgnoreRules( open );
+        ResolveProofingFindings( queue, open.Where( finding => !remaining.Contains( finding ) ), FindingResolution.Ignored, request with
         {
-            Request = request with
-            {
-                Version = request.Session.ChangeVersion
-            },
-            Findings = FilterByIgnoreRules( queue.Findings )
-        };
+            Version = request.Session.ChangeVersion
+        } );
         _activeProofingIssue = null;
         GlobalStatus.Text = UiText.ProofingIgnoreRuleSaved;
         UpdateContentCommands();

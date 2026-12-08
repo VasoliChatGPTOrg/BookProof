@@ -30,12 +30,12 @@ internal static class FontCatalog
 
     internal static IReadOnlyCollection<string> Installed => InstalledFamilies.Value;
 
-    internal static bool IsInstalled( string family ) => InstalledFamilies.Value.Contains( family );
+    private static bool IsInstalled( string family ) => InstalledFamilies.Value.Contains( family );
 
     /// <summary>The book's declared families, then the generic families, then every installed family, each family once.</summary>
     internal static ImmutableArray<FontChoice> Choices( Book? book )
     {
-        IEnumerable<FontChoice> declared = book is null ? [] : FontFamilies.Declared( book ).Select( font => new FontChoice( font.Family, FontSource.Book ) );
+        var declared = book is null ? [] : FontFamilies.Declared( book ).Select( font => new FontChoice( font.Family, FontSource.Book ) );
         var generic = CssFontFamilies.Generic.Select( family => new FontChoice( family, FontSource.Generic ) );
         var installed = Installed.Select( family => new FontChoice( family, FontSource.Installed ) );
         return [ .. declared.Concat( generic ).Concat( installed ).DistinctBy( choice => choice.Family, StringComparer.OrdinalIgnoreCase ) ];
@@ -61,14 +61,14 @@ internal static class FontCatalog
             if ( IsInstalled( family ) )
                 return new FontFamily( family );
         }
-        return StudioControls.Serif;
+        return Serif;
     }
 
     private static FontFamily? Generic( string family ) => family.ToLowerInvariant() switch
     {
         CssFontFamilies.SansSerif or CssFontFamilies.SystemUi => FontFamily.Default,
-        CssFontFamilies.Monospace => StudioControls.Mono,
-        CssFontFamilies.Serif or CssFontFamilies.Cursive or CssFontFamilies.Fantasy => StudioControls.Serif,
+        CssFontFamilies.Monospace => Mono,
+        CssFontFamilies.Serif or CssFontFamilies.Cursive or CssFontFamilies.Fantasy => Serif,
         _ => null
     };
 }

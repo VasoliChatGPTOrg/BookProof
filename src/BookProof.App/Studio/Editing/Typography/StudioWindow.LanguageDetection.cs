@@ -23,6 +23,7 @@ public sealed partial class StudioWindow
         var range = input.Range;
         var result = await Session.ApplyDetectedLanguageAsync( input.Source.Buffer, range.Anchor, range.Active, tag, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.DetectedLanguageApplied );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );

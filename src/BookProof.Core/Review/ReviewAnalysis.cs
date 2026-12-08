@@ -4,7 +4,11 @@ namespace Vipl.BookProof.Core;
 
 public sealed record DraftReview( long Version, Comparison? Comparison, ValidationCheck Validation );
 
-public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
+/// <summary>
+/// Compares and validates the current drafts on one worker at a time. It owns that worker's semaphore and is disposed by
+/// its owner, the application's service provider, after the last window closed.
+/// </summary>
+public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null ) : IDisposable
 {
     private static readonly CompareOptions PrintedPageOptions = new();
 
@@ -62,7 +66,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     {
         ct.ThrowIfCancellationRequested();
         var generation = ++ _previewGeneration;
-        var buffers = session.Buffers.Where( buffer => buffer.Side == BookSide.Revision && buffer.Modified ).ToArray();
+        var buffers = session.Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).ToArray();
         var after = session.Project.After;
         if ( buffers.Length == 0 || buffers.Any( buffer => buffer.Error is not null ) || after is null )
             return null;
@@ -228,7 +232,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         var time = DateTimeOffset.UtcNow;
         try
         {
-            issues = ( inspect?.Invoke( frozen ) ?? Inspect( frozen, cancellationToken ) ).ToArray();
+            issues = [ .. inspect?.Invoke( frozen ) ?? Inspect( frozen, cancellationToken ) ];
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
@@ -244,11 +248,24 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             ValidationReportSnapshot.Capture( after, before, frozen.Profile, input.Version, issues, failure, time ) );
     }
 
-    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => Inspect( project, default );
+    public static IEnumerable<InspectionRow> Inspect( ReviewProject project ) => Inspect( project, CancellationToken.None );
 
     private static IEnumerable<InspectionRow> Inspect( ReviewProject project, CancellationToken cancellationToken )
     {
         var findings = Inspector.InspectIssues( project.After!, project.Profile, cancellationToken );
         return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After!, cancellationToken ).Where( row => row.Severity != InformationSeverity ) );
+    }
+
+    /// <summary>
+    /// Disposes the worker semaphore when no analysis holds it. Work still running when the owner closes keeps it until it
+    /// releases it in its finally block; the semaphore then holds no system handle, because this class never reads its
+    /// AvailableWaitHandle, and later calls stop at their cancelled token before they wait.
+    /// </summary>
+    public void Dispose()
+    {
+        if ( _worker.Wait( 0 ) )
+        {
+            _worker.Dispose();
+        }
     }
 }

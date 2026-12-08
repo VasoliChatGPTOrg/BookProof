@@ -15,13 +15,13 @@ public sealed record SourceIndexTarget( string IndexPath, string Term, bool Exis
 /// </summary>
 public static partial class SourceIndex
 {
-    public const string IndexType = "index";
-    public const string TermType = "index-term";
-    public const string EntryType = "index-entry";
-    public const string EntryListType = "index-entry-list";
-    public const string LocatorType = "index-locator";
+    private const string IndexType = NoteSemantics.Index;
+    private const string TermType = NoteSemantics.IndexTerm;
+    private const string EntryType = NoteSemantics.IndexEntry;
+    private const string EntryListType = NoteSemantics.IndexEntryList;
+    private const string LocatorType = NoteSemantics.IndexLocator;
     private const string OccurrenceIdStem = "bookproof-index";
-    private static readonly string EpubNamespace = $"{MarkupAttributes.XmlnsEpub}=\"{XmlNamespaces.Epub}\"";
+    private const string EpubNamespace = $"{MarkupAttributes.XmlnsEpub}=\"{XmlNamespaces.Epub}\"";
 
     [ GeneratedRegex( "<[^>]*>" ) ]
     private static partial Regex Tags();
@@ -42,7 +42,7 @@ public static partial class SourceIndex
     }
 
     /// <summary>The first document in reading order with an index section, otherwise the last spine document.</summary>
-    public static string IndexDocument( FootnoteCatalog catalog, CancellationToken ct = default ) => catalog.ReadingOrder.FirstOrDefault( path =>
+    private static string IndexDocument( FootnoteCatalog catalog, CancellationToken ct = default ) => catalog.ReadingOrder.FirstOrDefault( path =>
         SourceXml.Read( catalog.Sources[ path ], ct ).Any( element => element.InBody && NoteSemantics.HasType( element.Types, IndexType ) ) )
         ?? catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( ErrorText.SelectAnIndexTerm );
 
@@ -88,7 +88,7 @@ public static partial class SourceIndex
     {
         var start = Math.Min( anchor, active );
         var wrapped = SourceStructure.Wrap( source, anchor, active, HtmlTags.Span ).Text;
-        var span = SourceXml.Read( wrapped, ct ).Single( element => element.Start == start && element.Local == HtmlTags.Span && element.AttributeCount == 0 );
+        var span = SourceXml.Read( wrapped, ct ).Single( element => element.Start == start && element is { Local: HtmlTags.Span, AttributeCount: 0 } );
         var attributes = $" {MarkupAttributes.Id}=\"{id}\" {EpubNamespace} epub:type=\"{TermType}\"";
         var text = wrapped[ .. ( span.OpenEnd - 1 ) ] + attributes + wrapped[ ( span.OpenEnd - 1 ) .. ];
         SourceBuffer.ValidateXhtml( text );
@@ -99,15 +99,15 @@ public static partial class SourceIndex
     {
         var elements = SourceXml.Read( source, ct ).Where( element => element.InBody ).OrderBy( element => element.Start ).ToArray();
         var key = term.Normalize( NormalizationForm.FormC );
-        foreach ( var item in elements.Where( element => NoteSemantics.HasType( element.Types, EntryType ) ) )
-        {
-            var termElement = elements.FirstOrDefault( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, TermType ) );
-            if ( termElement is null || !string.Equals( Clean( source[ termElement.OpenEnd .. termElement.CloseStart ] ).Normalize( NormalizationForm.FormC ), key, StringComparison.OrdinalIgnoreCase ) )
-                continue;
-            return new( item, elements.Count( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, LocatorType ) ) );
-        }
+        return elements
+            .Where( element => NoteSemantics.HasType( element.Types, EntryType ) )
+            .Where( item => Within( item, TermType ).FirstOrDefault() is { } termElement &&
+                string.Equals( Clean( source[ termElement.OpenEnd .. termElement.CloseStart ] ).Normalize( NormalizationForm.FormC ), key, StringComparison.OrdinalIgnoreCase ) )
+            .Select( item => new IndexEntry( item, Within( item, LocatorType ).Count() ) )
+            .FirstOrDefault();
 
-        return null;
+        IEnumerable<SourceElement> Within( SourceElement item, string type ) =>
+            elements.Where( element => element.Start > item.Start && element.End <= item.End && NoteSemantics.HasType( element.Types, type ) );
     }
 
     /// <summary>Where a new entry goes: the end of the index's entry list, else the end of the index section, else the end of the body.</summary>
@@ -123,7 +123,7 @@ public static partial class SourceIndex
     private static int Container( string source, CancellationToken ct )
     {
         var ( section, list ) = IndexParts( source, ct );
-        return list?.CloseStart ?? section?.CloseStart ?? SourceXml.Read( source, ct ).Single( element => element.Local == HtmlTags.Body && element.Namespace == XmlNamespaces.Xhtml ).CloseStart;
+        return list?.CloseStart ?? section?.CloseStart ?? SourceXml.Read( source, ct ).Single( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ).CloseStart;
     }
 
     private static string Insert( string source, int offset, string markup, bool newIndex = false )

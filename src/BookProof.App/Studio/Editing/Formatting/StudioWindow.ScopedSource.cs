@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     private void RegisterScopedSourceCommands()
     {
         _commandRouter.Register( "source-scope", SelectSourceScopeAsync, ContentEditingUnavailable );
-        _commandRouter.Register( SourceScopes.Select( option => option.Value ).ToArray(), SetSourceScope, _ => ContentEditingUnavailable() );
+        _commandRouter.Register( [ .. SourceScopes.Select( option => option.Value ) ], SetSourceScope, _ => ContentEditingUnavailable() );
     }
 
     private async Task SelectSourceScopeAsync()
@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SelectSourceRangeFirst;
             return;
         }
-        if ( session.Buffers.Any( buffer => buffer.Side == BookSide.Revision && buffer.Error is not null ) )
+        if ( session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Error: not null } ) )
         {
             GlobalStatus.Text = UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
             return;
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         var report = format is null ? null : UiText.Format( UiText.SourceFormattingLongLines,
             previews.Sum( change => SourceFormatting.CountLongLines( change.After, format ) ), format.Width );
         var preview = new ScopedSourcePreviewDialog( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes, report );
-        if ( await preview.ShowDialog<bool>( this ) != true )
+        if ( !await preview.ShowDialog<bool>( this ) )
             return;
         if ( !Current() )
         {
@@ -76,6 +76,7 @@ public sealed partial class StudioWindow
         }
         await session.ApplySourceTransformationsAsync( changes, work.Token );
         await RefreshLiveAsync( false );
+        return;
 
         bool Current() => work.IsCurrent && !_closed && scope == _sourceScope && CurrentContentDialog( context );
 

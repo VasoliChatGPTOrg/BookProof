@@ -61,10 +61,10 @@ clipped command and an unlabeled input and accepts scrolled content.
 
 `python3 scripts/capture_gui.py --compare` compares the captures with the approved baselines in
 `tests/BookProof.App.Tests/Baselines/<platform>/`. A pixel differs when a channel moves by more than
-24; a capture matches when at most 0.1 % of its pixels differ. A mismatch never rewrites a baseline:
-it writes `<name>.actual.png`, `<name>.expected.png`, `<name>.diff.png` (changed pixels in magenta)
-and `comparison.json` to `artifacts/gui-differences/`, and the test job publishes them as the
-`gui-differences` artifact.
+24. A capture matches when at most 0.1% of its pixels differ and no 64 × 64 region contains more
+than 204 differing pixels. Regions overlap by 32 pixels to detect localized changes across their
+boundaries. On a mismatch, the test job publishes the actual, expected and magenta-marked difference
+images along with `comparison.json` as the `gui-differences` artifact.
 
 A baseline changes only after a person has reviewed the new capture:
 `python3 scripts/capture_gui.py --approve <name> [<name> ...]`, committed with the change that caused
@@ -81,34 +81,6 @@ windows on a real desktop.
 phone and browser sizes without a display. `tests/browser/smoke.mjs` loads the published
 WebAssembly site in Chromium through Playwright. See [platforms](PLATFORMS.md) for the commands and
 what each proves.
-
-### Code inspections (free)
-
-`python3 scripts/check_inspections.py` restores the JetBrains.ReSharper.GlobalTools version pinned in
-`.config/dotnet-tools.json` and runs `jb inspectcode BookProof.slnx --severity=HINT`, so every
-inspection counts, including hints. The shared profile is `.editorconfig`; `BookProof.slnx.DotSettings`
-holds only what `.editorconfig` cannot express, and personal layers stay ignored (`*.user`). The SARIF
-report is reduced to counts per project and inspection and compared with
-`scripts/inspection-baseline.json`. The single-view, browser and mobile projects stay out of the solution because
-they compile the desktop sources as links (TD-45), so each line is inspected once, in its desktop project:
-
-- a new inspection or a larger count fails;
-- a smaller count is reported and passes; `--write` records it and never raises an entry;
-- an empty baseline means zero findings are required.
-
-The `inspect` job of the build workflow runs the same command on a standard runner and uploads the
-SARIF report as `inspection-report`. Locally, `--keep-report <path>` saves the report and
-`--report <path>` compares a saved one without inspecting again. A full run takes several minutes.
-The loop for a technical-debt issue of the
-[inspection classification](quality/2026-12-rider-inspection.md): fix its sites or record its setting with
-the reason, run the command, record the reduction with `--write`, and commit the smaller baseline with
-the change.
-
-The shared profile turns off the seven highlightings of the Heap Allocations Viewer plugin, because it marks every
-allocation rather than defects. To read the allocations of one measured hot path, such as PDF rendering, diffing or
-virtualized layout, set them back to `hint` in a personal layer that stays out of the repository: in Rider,
-**Settings → Editor → Inspection Settings → Inspection Severity → C# → Heap Allocations Viewer**, saved to the
-*This computer* layer. The command-line inspection does not load the plugin.
 
 ### Avalonia Build MCP (free)
 

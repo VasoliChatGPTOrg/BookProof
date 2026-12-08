@@ -12,6 +12,7 @@ public sealed partial class StudioWindow
     private const string DuplicateStyleCommand = "duplicate-style";
     private const string DeleteStyleCommand = "delete-style";
     private const string StyleUsageCommand = "style-usage";
+    private const string StyleInventoryCommand = "style-inventory";
     private const string RenameStyleCommand = "rename-style";
     private const string RenameStylePrefix = RenameStyleCommand + ":";
     private const string ModifyStylePrefix = ModifyStyleCommand + ":";
@@ -30,15 +31,12 @@ public sealed partial class StudioWindow
     private readonly SuppressionScope _updatingStyleControls = new();
 
     /// <summary>The Styles panel's live list of the book's styles, with the commands its rows registered.</summary>
-    private readonly StackPanel _stylesPanelList = new()
+    internal StackPanel StylesPanelList { get; } = new()
     {
-        Name = "StudioStylesPanelList",
-        Classes = { "studio-styles-panel-list" }
+        Name = "StudioStylesPanelList"
     };
 
     private List<( string Id, Control Control )> _stylesPanelCommands = [];
-
-    internal StackPanel StylesPanelList => _stylesPanelList;
 
     /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
     private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
@@ -67,7 +65,7 @@ public sealed partial class StudioWindow
 
         List<( string Id, Control Control )> commands = [];
         var usage = Session.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
-        _stylesPanelList.Children.Clear();
+        StylesPanelList.Children.Clear();
         foreach ( var style in styles )
         {
             var command = SelectStyleCommand( style.Id );
@@ -76,12 +74,12 @@ public sealed partial class StudioWindow
             commands.Add( ( command, button ) );
             button.Content = Row( StyleSpecimenText( style ), Text( name ) );
             button.ContextMenu = StyleContextMenu( style, commands );
-            button.Classes.Set( "selected", _selectedStyleId == style.Id );
+            button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
-            var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), "muted" );
+            var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), StudioClasses.Muted );
             Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
-            _stylesPanelList.Children.Add( Row( button, count ) );
+            StylesPanelList.Children.Add( Row( button, count ) );
         }
 
         _stylesPanelCommands = commands;
@@ -90,10 +88,10 @@ public sealed partial class StudioWindow
     private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
     {
         List<( string Id, Control Control )> commands = [];
-        Control Strip( bool quick ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, quick );
         var content = Strip( false );
         var quick = Strip( true );
         return new( content, quick, [ .. commands ] );
+        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, forQuickAccess );
     }
 
     /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
@@ -102,7 +100,7 @@ public sealed partial class StudioWindow
         var cards = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Classes = { "studio-style-gallery" }
+            Classes = { StudioClasses.StyleGallery }
         };
         foreach ( var style in styles )
         {
@@ -111,9 +109,9 @@ public sealed partial class StudioWindow
             commands.Add( ( command, button ) );
             button.ContextMenu = StyleContextMenu( style, commands );
             button.Content = StyleCardContent( style );
-            button.Classes.Remove( "studio-command" );
-            button.Classes.Add( "studio-style-card" );
-            button.Classes.Set( "selected", _selectedStyleId == style.Id );
+            button.Classes.Remove( StudioClasses.Command );
+            button.Classes.Add( StudioClasses.StyleCard );
+            button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
             PreviewOn( button, () => PreviewStyle( style ) );
             cards.Children.Add( button );
@@ -124,14 +122,14 @@ public sealed partial class StudioWindow
     /// <summary>The specimen above the style's name, as every gallery card shows it.</summary>
     private static StackPanel StyleCardContent( NamedStyle style ) => new()
     {
-        Classes = { "studio-style-card-content" },
+        Classes = { StudioClasses.StyleCardContent },
         Children =
         {
             StyleSpecimenText( style ),
             new TextBlock
             {
                 Text = BookStyles.DisplayName( style ),
-                Classes = { "studio-style-card-name" }
+                Classes = { StudioClasses.StyleCardName }
             }
         }
     };
@@ -208,15 +206,14 @@ public sealed partial class StudioWindow
         StyleSelection = selection;
         ActivateBookSource( buffer.Side, buffer.Path );
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        if ( !preserveSelection && view.Position?.BlockIndex != index && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) && target.Tag is DocumentLocation location )
+        if ( preserveSelection || view.Position?.BlockIndex == index || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) || target.Tag is not DocumentLocation location )
+            return;
+        view.Position = location with
         {
-            view.Position = location with
-            {
-                BlockIndex = index
-            };
-            view.Selection = new( view.Position, view.Position );
-            NavigationChanged( buffer.Side, false );
-        }
+            BlockIndex = index
+        };
+        view.Selection = new( view.Position, view.Position );
+        NavigationChanged( buffer.Side, false );
     }
 
     private void SelectCodeParagraph( SourceBuffer buffer, int offset )
@@ -323,7 +320,7 @@ public sealed partial class StudioWindow
         var selectedCommand = SelectStyleCommand( styleId );
         foreach ( var ( id, control ) in StyleSelectionControls() )
         {
-            control.Classes.Set( "selected", id == selectedCommand );
+            control.Classes.Set( StudioClasses.Selected, id == selectedCommand );
         }
     }
 
@@ -338,10 +335,10 @@ public sealed partial class StudioWindow
             inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
         _inspector.Tag.Text = element.LocalName;
         _inspector.Structure.Text = UiText.Format( UiText.IDClass,
-            string.Join( " › ", inspected.Ancestors<AngleSharp.Dom.IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-            ( inspected.Id ?? InspectorPanel.NoValue ),
+            string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
+            inspected.Id ?? InspectorPanel.NoValue,
             inspected.ClassName );
-        _inspector.Css.Text = string.Join( "\n", model.Formatting( inspected ).OrderBy( p => p.Key ).Select( p => p.Key + ": " + p.Value + ";" ) );
+        _inspector.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
         ShowDomStructure( selection.Side, selection.Path, model, inspected );
         ShowCssCascade( selection.Side, selection.Path, model, inspected );
     }
@@ -379,6 +376,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
         _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
+        _commandRouter.Register( StyleInventoryCommand, ShowStyleInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "replace-style", ReplaceStyleAsync, RevisionUnavailable );
         _commandRouter.Register( "merge-styles", MergeStylesAsync, RevisionUnavailable );
         _commandRouter.Register( "import-styles", ImportStylesAsync, RevisionUnavailable );
@@ -400,27 +398,66 @@ public sealed partial class StudioWindow
     private string LiveRevisionSource( Book book, string path ) => Session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetDocumentSource( path );
 
     /// <summary>Lists every use of each style and opens the chosen one.</summary>
-    private Task ShowStyleUsageAsync() => OpenStyleUseAsync( ( book, usage ) => Dialogs.StyleUsageAsync( this, UiText.RibbonStyleUsage, usage, _selectedStyleId ) );
+    private Task ShowStyleUsageAsync() => OpenStyleUseAsync( usage => Dialogs.StyleUsageAsync( this, UiText.RibbonStyleUsage, usage, _selectedStyleId ) );
 
     /// <summary>Lists the elements that carry the selected style's class, not elements that merely look alike, and opens the chosen one.</summary>
-    private Task FindStyleInstancesAsync() => OpenStyleUseAsync( ( book, usage ) =>
+    private Task FindStyleInstancesAsync() => OpenStyleUseAsync( usage =>
     {
         var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( Core.Localization.ErrorText.TheNamedStyleNoLongerExists );
         return Dialogs.StyleUsageAsync( this, UiText.Format( UiText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
     } );
 
     /// <summary>
+    /// Lists every class of the book with its rules, uses and effect (#466), read from the live sources, and opens the
+    /// rule or use that was chosen. Documents and stylesheets are read with their valid drafts (#599). A place is only
+    /// opened in the source it was found in: a resource that changed meanwhile, or one with an invalid draft, is not
+    /// navigated.
+    /// </summary>
+    private async Task ShowStyleInventoryAsync()
+    {
+        var session = Session;
+        var book = session.Project.After!;
+        var sources = new Dictionary<string, string>( StringComparer.Ordinal );
+
+        var selected = BookStyles.Catalog( book ).FirstOrDefault( style => style.Id == _selectedStyleId )?.ClassName;
+        var choice = await Dialogs.StyleInventoryAsync( this, new( StyleInventory.Read( book, Source ), name => StyleInventory.Effect( book, name, Source ), selected ) );
+        if ( choice is null )
+            return;
+        // A place holds for the source it was read from: the resource must still read the same, and an invalid draft,
+        // whose text is not the one that was read, is not navigated.
+        var current = !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( book, session.Project.After ) && book.Resources.ContainsKey( choice.Resource )
+            && session.FindBuffer( BookSide.Revision, choice.Resource ) is not { Error: not null } && Live( choice.Resource ) == Source( choice.Resource );
+        if ( !current )
+        {
+            GlobalStatus.Text = UiText.StyleUsageContextChanged;
+            return;
+        }
+
+        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, choice.Resource )
+        {
+            SourceOffset = choice.SourceOffset,
+            BlockIndex = choice.BlockIndex
+        } );
+        GlobalStatus.Text = UiText.Format( UiText.StyleInventoryOpened, choice.Resource );
+        return;
+
+        string Live( string path ) => book.FindDocument( path ) is not null ? LiveRevisionSource( book, path ) : session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetResourceSource( path );
+
+        string Source( string path ) => sources.TryGetValue( path, out var known ) ? known : sources[ path ] = Live( path );
+    }
+
+    /// <summary>
     /// Locates the style uses in the live sources, lets the user choose one and opens it in place, keeping any draft. The
     /// chosen document's source is rechecked after the dialog closes, because a position only holds for the source it
     /// was located in.
     /// </summary>
-    private async Task OpenStyleUseAsync( Func<Book, IReadOnlyList<StyleUsageEntry>, Task<StyleUse?>> choose )
+    private async Task OpenStyleUseAsync( Func<IReadOnlyList<StyleUsageEntry>, Task<StyleUse?>> choose )
     {
         var session = Session;
         var book = session.Project.After!;
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
         var usage = StyleUsage.Locate( book, BookStyles.Catalog( book ), path => sources[ path ] = LiveRevisionSource( book, path ) );
-        var use = await choose( book, usage );
+        var use = await choose( usage );
         if ( use is null )
             return;
         if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null

@@ -47,7 +47,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _request = request;
         _workspace = request.Workspace;
         Title = UiText.CustomizeRibbonTitle;
-        Classes.Add( "studio-workspace-designer-dialog" );
+        Classes.Add( StudioClasses.WorkspaceDesignerDialog );
         CanResize = true;
         _name = TextField( "WorkspaceDesignerName", _workspace.Name, UiText.WorkspaceName );
         _name.MaxLength = CustomWorkspaces.MaximumNameLength;
@@ -57,7 +57,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         }, UiText.WorkspaceOpensWith );
         var builtIn = new WrapPanel
         {
-            Classes = { "studio-workspace-designer-tabs" }
+            Classes = { StudioClasses.WorkspaceDesignerTabs }
         };
         foreach ( var ( tab, title ) in request.BuiltIn )
         {
@@ -73,15 +73,15 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _structure = Register( "WorkspaceDesignerStructure", new ListBox(), UiText.WorkspaceOwnTabs );
         _entryName = TextField( "WorkspaceDesignerEntryName", "", UiText.WorkspaceEntryName );
         _entryName.MaxLength = CustomWorkspaces.MaximumNameLength;
-        _size = ChoiceField<RibbonCommandSize>( "WorkspaceDesignerSize",
+        _size = ChoiceField( "WorkspaceDesignerSize",
             [ new( RibbonCommandSize.Large, UiText.CommandSizeLarge ), new( RibbonCommandSize.Small, UiText.CommandSizeSmall ), new( RibbonCommandSize.Icon, UiText.CommandSizeIcon ) ],
             RibbonCommandSize.Small,
             UiText.CommandSize );
         _search = TextField( "WorkspaceDesignerSearch", "", UiText.SearchCommands );
         _search.PlaceholderText = UiText.SearchCommands;
         _catalog = Register( "WorkspaceDesignerCatalog", new ListBox(), UiText.CommandCatalog );
-        _error = Register( "WorkspaceDesignerError", StudioControls.WrappedText( "" ) );
-        _error.Classes.Add( "studio-error" );
+        _error = Register( "WorkspaceDesignerError", WrappedText( "" ) );
+        _error.Classes.Add( StudioClasses.FileError );
 
         var addTab = ActionButton( "WorkspaceDesignerAddTab", UiText.AddRibbonTab, () => Edit( () => Selecting( CustomRibbonEditing.AddTab( _workspace, UiText.NewRibbonTabName ) ) ) );
         _addGroup = ActionButton( "WorkspaceDesignerAddGroup", UiText.AddRibbonGroup,
@@ -95,7 +95,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _moveDown = ActionButton( "WorkspaceDesignerMoveDown", UiText.MoveEntryLater, () => Move( 1 ) );
         _remove = ActionButton( "WorkspaceDesignerRemove", UiText.RibbonDelete, () => Edit( () => _selected is { } at ? CustomRibbonEditing.Remove( _workspace, at ) : null ) );
         _undoButton = ActionButton( "WorkspaceDesignerUndo", UiText.Undo, Undo );
-        _save = Register( "WorkspaceDesignerSave", PrimaryButton( UiText.Save, () => Candidate() ) );
+        _save = Register( "WorkspaceDesignerSave", PrimaryButton( UiText.Save, Candidate ) );
 
         _structure.SelectionChanged += ( _, _ ) =>
         {
@@ -118,7 +118,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
         _preview = Register( "WorkspaceDesignerPreview", new Border
         {
-            Classes = { "studio-workspace-designer-preview" },
+            Classes = { StudioClasses.WorkspaceDesignerPreview },
             IsHitTestVisible = false,
             IsVisible = request.Preview is not null
         }, UiText.WorkspaceRibbonPreview );
@@ -139,34 +139,34 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
         var own = new DockPanel
         {
-            Classes = { "studio-workspace-designer-column" },
+            Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( StudioControls.Text( UiText.WorkspaceOwnTabs, "strong" ), Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( _moveUp, _moveDown, _remove, _undoButton ), Avalonia.Controls.Dock.Bottom ),
-                Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Avalonia.Controls.Dock.Bottom ),
-                Docked( StudioControls.Row( addTab, _addGroup ), Avalonia.Controls.Dock.Bottom ),
+                Docked( Text( UiText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
+                Docked( Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
+                Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Dock.Bottom ),
+                Docked( Row( addTab, _addGroup ), Dock.Bottom ),
                 _structure
             }
         };
         var commands = new DockPanel
         {
-            Classes = { "studio-workspace-designer-column" },
+            Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( StudioControls.Text( UiText.CommandCatalog, "strong" ), Avalonia.Controls.Dock.Top ),
-                Docked( _search, Avalonia.Controls.Dock.Top ),
-                Docked( StudioControls.Row( _addCommand ), Avalonia.Controls.Dock.Bottom ),
+                Docked( Text( UiText.CommandCatalog, StudioClasses.Strong ), Dock.Top ),
+                Docked( _search, Dock.Top ),
+                Docked( Row( _addCommand ), Dock.Bottom ),
                 _catalog
             }
         };
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-dialog-pair" },
+            Classes = { StudioClasses.DialogPair },
             Children = { own }
         };
-        StudioControls.Place( columns, commands, 0, 1 );
+        Place( columns, commands, 0, 1 );
         Content = PreviewForm( [ DialogTitle( Title ), Pair( UiText.WorkspaceName, _name, UiText.WorkspaceOpensWith, _initial ), builtIn, _preview, _error ], _save, columns );
         ShowCatalog();
         ShowDesign();
@@ -201,7 +201,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         edit is { } done ? ( done.Workspace, done.Selected ) : null;
 
     /// <summary>Carries a dragged entry to the place of the entry it was released on; a drop that does not apply changes nothing.</summary>
-    internal void DropEntry( RibbonEntry from, RibbonEntry onto ) => Edit( () => Selecting( CustomRibbonEditing.Drop( _workspace, from, onto ) ) );
+    private void DropEntry( RibbonEntry from, RibbonEntry onto ) => Edit( () => Selecting( CustomRibbonEditing.Drop( _workspace, from, onto ) ) );
 
     /// <summary>The entry whose row is under the pointer, wherever the press that started the drag was captured.</summary>
     private RibbonEntry? EntryAt( Avalonia.Input.PointerEventArgs pointer ) =>

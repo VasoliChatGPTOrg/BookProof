@@ -1,0 +1,147 @@
+"""Owner request of 2026-12-06 and #543: all analyzers gate the build; InspectCode permits no warning.
+
+A later owner request of the same day (#543) moves InspectCode to the hint level: a warning stays forbidden, and suggestions
+and hints are permitted up to one committed number, starting at 10,000, that may only shrink.
+Owner decision of 2026-12-07 (#543): once the count reaches zero, zero is hardcoded. The full inspection of main
+reached zero suggestions and hints on 2026-12-07, so the workflow now runs the gate without a baseline and any
+InspectCode finding fails the build; the committed baseline file is gone.
+"""
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from check_sarif import annotations, findings, ratchet
+
+
+def sarif(results):
+    return {'version': '2.1.0', 'runs': [{'tool': {'driver': {'name': 'test'}}, 'results': results}]}
+
+
+class SarifGateTests(unittest.TestCase):
+    def test_zero_findings_pass(self):
+        self.assertEqual(0, findings(sarif([])))
+
+    def test_warnings_errors_and_findings_count_across_runs(self):
+        report = sarif([{'level': 'warning'}, {'level': 'error'}])
+        report['runs'].extend(sarif([{'ruleId': 'security'}])['runs'])
+        self.assertEqual(3, findings(report))
+
+    # #543: run 807's InspectCode gate printed only "12 findings" and the SARIF artifact could not be read, so a
+    # failed gate names every finding (bounded) as an annotation with its rule, file and line.
+    def test_each_finding_is_annotated_with_its_location(self):
+        report = sarif([{'ruleId': 'UnusedMember.Local', 'message': {'text': 'Unused\n  method'},
+                         'locations': [{'physicalLocation': {'artifactLocation': {'uri': 'src/A.cs'}, 'region': {'startLine': 4}}}]},
+                        {'ruleId': 'Other'}])
+        self.assertEqual(['::error file=src/A.cs,line=4::UnusedMember.Local: Unused method', '::error::Other:'], annotations(report))
+        self.assertEqual(1, len(annotations(report, limit=1)))
+
+    def test_missing_or_failed_analysis_is_not_clean(self):
+        for report in ({}, {'version': '2.1.0', 'runs': []}, {'version': '2.1.0', 'runs': [{}]}):
+            with self.subTest(report=report), self.assertRaises(ValueError):
+                findings(report)
+        report = sarif([])
+        report['runs'][0]['invocations'] = [{'executionSuccessful': False}]
+        with self.assertRaises(ValueError):
+            findings(report)
+
+
+class InspectionRatchetTests(unittest.TestCase):
+    """#543, owner request of 2026-12-06: suggestions and hints are counted against a number that cannot grow."""
+
+    def test_a_count_within_the_baseline_passes(self):
+        problems, hints = ratchet([{'ruleId': 'A', 'level': 'note'}], 2)
+        self.assertEqual(([], 1), (problems, hints))
+
+    def test_a_larger_count_fails(self):
+        problems, _ = ratchet([{'ruleId': 'A', 'level': 'note'}, {'ruleId': 'C', 'level': 'note'}], 1)
+        self.assertEqual(1, len(problems))
+
+    def test_a_warning_fails_whatever_the_baseline_permits(self):
+        problems, _ = ratchet([{'ruleId': 'A', 'level': 'warning'}], 5)
+        self.assertEqual(1, len(problems))
+
+    # Superseded 2026-12-07 (#543): the shrinking baseline reached zero and zero is hardcoded, so no baseline file
+    # may bring a tolerance back.
+    def test_no_baseline_file_permits_any_hint(self):
+        self.assertFalse((ROOT / 'scripts/inspectcode-baseline.json').exists())
+
+
+class WorkflowGateTests(unittest.TestCase):
+    # #543, owner request of 2026-12-08 ("inspekt traje predugo"): run 808 hit the 90 minute job limit while still in
+    # solution-wide analysis, which cannot be split by project. The inspection keeps solution-wide analysis, reuses
+    # ReSharper's caches from the previous run, saves them even after a failure, and has well over the longest
+    # completed run (75 minutes) instead of a limit at the threshold.
+    def test_inspection_keeps_solution_wide_analysis_with_caches_and_room_to_finish(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        job = workflow[workflow.index('  inspectcode:'):workflow.index('  codeql:')]
+        self.assertIn('--swea', job)
+        # Run 809: the parallel Debug solution build raced on BookProof.Generators.deps.json, as the tool's own build
+        # did in runs 791 and 792; every build job builds one project at a time.
+        self.assertIn('dotnet build BookProof.slnx -c Debug -m:1', job)
+        self.assertIn('--caches-home="$RUNNER_TEMP/inspectcode-caches"', job)
+        self.assertIn('uses: actions/cache/restore@', job)
+        self.assertIn("if: ${{ always() && steps.inspect.outcome != 'skipped' }}", job)
+        self.assertIn('timeout-minutes: 150', job)
+        self.assertIn('timeout-minutes: 180', job)
+
+    # #543, run 819: a successful build was followed by hundreds of unresolved StudioClasses references.
+    # Project and shared symbol changes must invalidate the cache without disabling the zero-finding gate.
+    def test_inspection_cache_follows_shared_symbols_and_project_inputs(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        job = workflow[workflow.index('  inspectcode:'):workflow.index('  codeql:')]
+        inputs = next(line for line in job.splitlines() if 'INPUT_HASH: ' in line)
+        for path in ('BookProof.slnx', 'Directory.Build.props', 'src/**/*.csproj', 'src/**/GlobalUsings.cs',
+                     'src/BookProof.App/Themes/StudioClasses.cs'):
+            self.assertIn(f"'{path}'", inputs)
+        self.assertIn('restore-keys: ${{ steps.inspect-cache.outputs.prefix }}', job)
+
+    # #543, run 819: the Qodana bootstrap must build the external PeachPDF references in the configuration
+    # the linter reads, including their base types used by BookProof.Print overrides.
+    def test_qodana_builds_external_references_in_its_release_configuration(self):
+        qodana = (ROOT / 'qodana.yaml').read_text(encoding='utf-8')
+        self.assertIn('configuration: Release', qodana)
+        self.assertIn('build /data/project/BookProof.slnx -c Release -m:1 -p:ShouldUnsetParentConfigurationAndPlatform=false', qodana)
+
+    def test_required_checks_and_publication_dependencies(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        self.assertIn('needs: [prepare, test, test-macos, browser, qodana, inspectcode, codeql]', workflow)
+        self.assertIn('needs: [checks, desktop, prepare-release]', workflow)
+        self.assertIn('needs: [prepare, prepare-release, desktop, quality-gate]', workflow)
+        self.assertIn('needs: [prepare, quality-gate]', workflow)
+        self.assertIn('PACKAGES_RESULT: ${{ needs.quality-gate.result }}', workflow)
+        # The owner raised the inspection from WARNING to HINT with a shrinking baseline on 2026-12-06 (#543).
+        self.assertIn('--severity=HINT', workflow)
+        # Zero is hardcoded since 2026-12-07 (#543): the inspection report is checked without a baseline.
+        self.assertIn('scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif', workflow)
+        self.assertNotIn('check_sarif.py --baseline', workflow)
+        self.assertIn('scripts/check_sarif.py artifacts/codeql/*.sarif', workflow)
+        self.assertIn('uses: ./.github/workflows/qodana.yml', workflow)
+        qodana = (ROOT / '.github/workflows/qodana.yml').read_text(encoding='utf-8')
+        self.assertIn('  workflow_call:', qodana)
+        self.assertNotIn('  workflow_dispatch:', qodana)
+
+
+class AnalyzerPolicyTests(unittest.TestCase):
+    # #542 (TD-42), closing verification "CA1849 enabled for BookProof.Core and clean": an async archive, dictionary
+    # or provider path must await its ZIP and stream calls, because on the single-threaded browser head a blocking
+    # call holds the thread that paints. The build treats warnings as errors, so the entry keeps Core clean.
+    # #539 (TD-39): Directory.Build.props owns the analyzer policy like the language and nullable policy. The SDK's
+    # Recommended set runs in every first-party project with warnings as errors; tests turn off only the Performance
+    # category (TD-47); the trim and AOT analyzers wait for TD-75 (#620), named beside the setting.
+    def test_shared_build_properties_own_the_recommended_analyzer_policy(self):
+        props = (ROOT / 'Directory.Build.props').read_text(encoding='utf-8')
+        self.assertIn('<AnalysisMode>Recommended</AnalysisMode>', props)
+        self.assertIn('<TreatWarningsAsErrors>true</TreatWarningsAsErrors>', props)
+        self.assertRegex(props, r"<AnalysisModePerformance Condition=\"[^\"]*/tests/[^\"]*\">None</AnalysisModePerformance>")
+        self.assertIn('#620', props)
+
+    def test_core_reports_blocking_calls_in_asynchronous_code(self):
+        editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
+        core = editorconfig.split('[src/BookProof.Core/**.cs]')[1:]
+        self.assertTrue(any('dotnet_diagnostic.CA1849.severity = warning' in section.split('\n[')[0] for section in core))
+
+
+if __name__ == '__main__':
+    unittest.main()

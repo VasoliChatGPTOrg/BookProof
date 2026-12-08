@@ -6,16 +6,26 @@ namespace Vipl.BookProof.App.Review;
 
 internal sealed class ProblemsPanel : ToolPanel
 {
-    private const string ErrorIcon = "error", WarningIcon = "warning", InformationIcon = "info";
-    private const string DangerTone = "danger", WarningTone = "warning";
     private readonly ListBox _list;
     private readonly ComboBox _filter;
+    private readonly ComboBox _category;
     private readonly Button _open;
     private readonly TextBlock _counts;
+    private readonly TextBlock _auditCounts = new()
+    {
+        Classes = { StudioClasses.Muted, StudioClasses.ProblemsCounts },
+        TextWrapping = TextWrapping.Wrap,
+        IsVisible = false
+    };
     private readonly Action _listed;
-    private InspectionRow[] _rows = [];
+    private object[] _rows = [];
+    private ImmutableArray<ValidationFinding> _findings = [];
+    private FindingsSnapshot? _accessibility;
+    private bool _accessibilityStale;
+    private FindingCounts _findingCounts;
     private ValidationCheck _check = new();
     private bool _hasRevision;
+    private bool _stale;
     private readonly SuppressionScope _setting = new();
 
     private sealed record SeverityFilter( string Caption, FindingLevel? Level )
@@ -23,19 +33,34 @@ internal sealed class ProblemsPanel : ToolPanel
         public override string ToString() => Caption;
     }
 
-    internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate, Action listed ) : base( names )
+    private sealed record CategoryFilter( string Caption, ValidationRuleFamily? Family )
+    {
+        public override string ToString() => Caption;
+    }
+
+    /// <summary>The rule families a reader can list on their own; findings without an internal rule are listed under all categories.</summary>
+    internal static ValidationRuleFamily[] FilteredFamilies { get; } = [ .. Enum.GetValues<ValidationRuleFamily>().Where( family => family != ValidationRuleFamily.Other ) ];
+
+    internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate, Action listed,
+        Action<AccessibilityAuditFinding>? navigateAccessibility = null ) : base( names )
     {
         _listed = listed;
-        RowDefinitions = new( "Auto,*" );
-        Classes.Add( "studio-problems" );
+        RowDefinitions = new( "Auto,Auto,*" );
+        Classes.Add( StudioClasses.Problems );
         _list = Named( "StudioProblems",
             new ListBox
             {
-                Classes = { "studio-problems-list" },
-                ItemTemplate = new FuncDataTemplate<InspectionRow?>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, glyph ) )
+                Classes = { StudioClasses.ProblemsList },
+                ItemTemplate = new FuncDataTemplate<object>( ( row, _ ) => row switch
+                {
+                    InspectionRow problem => ProblemRow( problem, _stale, glyph ),
+                    AccessibilityAuditFinding audit => AccessibilityRow( audit, _accessibilityStale, glyph ),
+                    _ => new TextBlock()
+                } )
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
         _filter = BuildFilter();
+        _category = BuildCategoryFilter();
         _open = Named( "StudioProblemOpenSource", new Button
         {
             Content = UiText.OpenSource,
@@ -44,16 +69,20 @@ internal sealed class ProblemsPanel : ToolPanel
         AutomationProperties.SetName( _open, UiText.OpenSelectedProblemSource );
         _counts = Named( "StudioProblemCounts", new TextBlock
         {
-            Classes = { "studio-muted", "studio-problems-counts" }
+            Classes = { StudioClasses.Muted, StudioClasses.ProblemsCounts }
         } );
-        AttachNavigation( navigate );
+        AttachNavigation( navigate, navigateAccessibility );
         Children.Add( new WrapPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Classes = { "studio-problems-toolbar" },
-            Children = { _filter, _open, _counts }
+            Classes = { StudioClasses.ProblemsToolbar },
+            Children =
+            {
+                _filter, _category, _open, _counts, _auditCounts
+            }
         } );
-        Place( this, _list, 1 );
+        Place( this, FindingsTable.Header(), 1 );
+        Place( this, _list, 2 );
     }
 
     private ComboBox BuildFilter()
@@ -68,9 +97,31 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             ItemsSource = filters,
             SelectedIndex = 0,
-            Classes = { "studio-problems-filter" }
+            Classes = { StudioClasses.ProblemsFilter }
         } );
         AutomationProperties.SetName( filter, UiText.FilterValidationProblemsBySeverity );
+        return Rendering( filter );
+    }
+
+    private ComboBox BuildCategoryFilter()
+    {
+        CategoryFilter[] filters = [
+            new( UiText.AllCategories, null ),
+            .. FilteredFamilies.Select( family => new CategoryFilter( UiText.Caption( family ), family ) )
+        ];
+        var filter = Named( "StudioProblemCategoryFilter", new ComboBox
+        {
+            ItemsSource = filters,
+            SelectedIndex = 0,
+            Classes = { StudioClasses.ProblemsFilter }
+        } );
+        AutomationProperties.SetName( filter, UiText.FilterValidationProblemsByCategory );
+        return Rendering( filter );
+    }
+
+    /// <summary>Lists the problems again when a filter changes, once its drop-down has closed.</summary>
+    private ComboBox Rendering( ComboBox filter )
+    {
         filter.SelectionChanged += ( _, _ ) =>
         {
             if ( !_setting.Suppressed )
@@ -81,22 +132,14 @@ internal sealed class ProblemsPanel : ToolPanel
         return filter;
     }
 
-    private void AttachNavigation( Action<InspectionRow> navigate )
+    private void AttachNavigation( Action<InspectionRow> navigate, Action<AccessibilityAuditFinding>? navigateAccessibility )
     {
-        void Navigate()
-        {
-            if ( _list.SelectedItem is InspectionRow row )
-            {
-                navigate( row );
-            }
-        }
         _list.KeyDown += ( _, args ) =>
         {
-            if ( args.Key == Key.Enter )
-            {
-                args.Handled = true;
-                Navigate();
-            }
+            if ( args.Key != Key.Enter )
+                return;
+            args.Handled = true;
+            Navigate();
         };
         _list.DoubleTapped += ( _, args ) =>
         {
@@ -108,65 +151,83 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             if ( !_setting.Suppressed )
             {
-                _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
+                UpdateOpenButton();
             }
         };
+        return;
+
+        void Navigate()
+        {
+            if ( _list.SelectedItem is InspectionRow row )
+            {
+                navigate( row );
+            }
+            else if ( _list.SelectedItem is AccessibilityAuditFinding audit )
+            {
+                navigateAccessibility?.Invoke( audit );
+            }
+        }
     }
 
-    private static StackPanel ProblemRow( InspectionRow row, Func<string, string?, Control> glyph )
+    private void UpdateOpenButton() => _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null } or AccessibilityAuditFinding;
+
+    /// <summary>A problem as a row of the shared findings table; its status says whether the validation is still current.</summary>
+    private static StackPanel ProblemRow( InspectionRow row, bool stale, Func<string, string?, Control> glyph )
     {
-        var ( label, icon, tone ) = row.Level switch
-        {
-            FindingLevel.Error => ( UiText.ErrorLabel, ErrorIcon, DangerTone ),
-            FindingLevel.Warning => ( UiText.WarningLabel, WarningIcon, WarningTone ),
-            _ => ( UiText.SuggestionLabel, InformationIcon, ( string? ) null )
-        };
-        var panel = new StackPanel
-        {
-            Classes = { "studio-problems-row" },
-            Children =
-            {
-                Row( glyph( icon, tone ), Text( label, "strong" ) ),
-                Wrapped( row.DisplayValue ),
-                Wrapped( UiText.Format( UiText.ValidationRule, row.DisplayName ) ),
-                Wrapped( row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ), true )
-            }
-        };
+        var table = new FindingsTableRow( row.Level,
+            UiText.Caption( row.Family ),
+            stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
+            row.DisplayValue,
+            row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ),
+            UiText.Format( UiText.ValidationRule, row.DisplayName ) );
         var detail = row.DisplayDetail;
-        if ( detail.Length > 0 )
+        if ( detail.Length == 0 )
+            return FindingsTable.Row( table, glyph );
+        return FindingsTable.Row( table, glyph, new Expander
         {
-            panel.Children.Add( new Expander
+            Header = UiText.Details,
+            Content = new SelectableTextBlock
             {
-                Header = UiText.Details,
-                Content = new SelectableTextBlock
-                {
-                    Text = detail,
-                    TextWrapping = TextWrapping.Wrap
-                }
-            } );
-        }
-        Describe( panel, UiText.Format( UiText.ValidationProblemDescription, label, row.DisplayValue, row.DisplayName, row.Source?.Location ?? row.DisplayLocation ) );
-        return panel;
+                Text = detail,
+                TextWrapping = TextWrapping.Wrap
+            }
+        } );
     }
 
-    private static TextBlock Wrapped( string text, bool muted = false )
-    {
-        var block = WrappedText( text );
-        if ( muted )
-        {
-            block.Classes.Add( "studio-muted" );
-        }
-        return block;
-    }
+    private static StackPanel AccessibilityRow( AccessibilityAuditFinding finding, bool stale, Func<string, string?, Control> glyph ) =>
+        FindingsTable.Row( new( finding.Severity,
+            UiText.RibbonAccessibilityAudit,
+            stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
+            finding.Message,
+            finding.Audit.Path,
+            UiText.Caption( finding.Audit.Rule ) ),
+            glyph );
 
     internal void SelectError( InspectionRow row )
     {
-        _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == FindingLevel.Error );
+        Filter = FindingLevel.Error;
+        Category = null;
         _list.SelectedItem = row;
     }
 
-    /// <summary>Whether the severity filter lists any problem.</summary>
-    internal bool HasListedProblems => _rows.Length > 0;
+    /// <summary>The severity the list shows, or null for every severity; setting it lists that severity at once.</summary>
+    internal FindingLevel? Filter
+    {
+        get => ( _filter.SelectedItem as SeverityFilter )?.Level;
+        set => _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == value );
+    }
+
+    /// <summary>The rule family the list shows, or null for every family; it combines with the severity filter.</summary>
+    internal ValidationRuleFamily? Category
+    {
+        get => ( _category.SelectedItem as CategoryFilter )?.Family;
+        set => _category.SelectedItem = _category.Items.OfType<CategoryFilter>().Single( filter => filter.Family == value );
+    }
+
+    /// <summary>Whether the severity and category filters list any problem.</summary>
+    internal bool HasListedProblems => _rows.Any( row => row is InspectionRow );
+
+    internal bool HasAccessibilityFindings => _accessibility?.Findings.IsEmpty == false;
 
     /// <summary>
     /// Selects the listed problem after the selected one, or before it when <paramref name="direction"/> is negative,
@@ -174,35 +235,75 @@ internal sealed class ProblemsPanel : ToolPanel
     /// </summary>
     internal InspectionRow? Step( int direction )
     {
-        if ( _rows.Length == 0 )
+        if ( FindingNavigation.Step( _rows.Length, _list.SelectedIndex, direction, index => _rows[ index ] is InspectionRow ) is not { } next )
             return null;
-        var index = _list.SelectedIndex;
-        var next = index < 0 ? ( direction < 0 ? _rows.Length - 1 : 0 ) : ( index + direction + _rows.Length ) % _rows.Length;
         _list.SelectedIndex = next;
         _list.ScrollIntoView( next );
-        return _rows[ next ];
+        return ( InspectionRow ) _rows[ next ];
     }
 
-    internal void Show( ValidationCheck check, bool hasRevision )
+    /// <summary>
+    /// Marks the listed problems as stale while drafts or changes are not validated, or as current again; the status column
+    /// of each row says so, and the rows are listed again only when that state changes.
+    /// </summary>
+    internal void MarkStale( bool stale )
     {
+        if ( _stale == stale )
+            return;
+        _stale = stale;
+        Render();
+    }
+
+    /// <summary>
+    /// Lists the findings of the registry's validation result, or none without one, with the committed check that says
+    /// whether validation failed or is still pending.
+    /// </summary>
+    internal void Show( FindingsSnapshot? results, ValidationCheck check, bool hasRevision )
+    {
+        _findings = results is null ? [] : [ .. results.Findings.OfType<ValidationFinding>() ];
+        _findingCounts = results?.Counts ?? default;
         _check = check;
         _hasRevision = hasRevision;
         Render();
     }
 
+    internal void ShowAccessibility( FindingsSnapshot? results, bool stale )
+    {
+        if ( ReferenceEquals( results, _accessibility ) && stale == _accessibilityStale )
+            return;
+        _accessibility = results;
+        _accessibilityStale = stale;
+        Render();
+    }
+
     private void Render()
     {
-        var selected = _list.SelectedItem as InspectionRow;
-        var level = ( _filter.SelectedItem as SeverityFilter )?.Level;
-        _rows = _check.Issues.Where( row => level is null || row.Level == level ).OrderBy( row => row.Level ).ToArray();
+        var selected = _list.SelectedItem;
+        var level = Filter;
+        var family = Category;
+        IEnumerable<Finding> validation = _findings.Where( finding => family is null || finding.Row.Family == family );
+        _rows =
+        [
+            .. validation
+                .Concat( family is null ? _accessibility?.Findings ?? [] : [] )
+                .Where( finding => level is null || finding.Severity == level )
+                .OrderBy( finding => finding.Severity )
+                .Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding )
+        ];
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;
             _list.ItemsSource = _rows;
-            _list.SelectedItem = _rows.FirstOrDefault( row => row == selected );
-            _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
-            _counts.Text = ValidationStatusText.ProblemCounts( _check, _hasRevision );
+            _list.SelectedItem = _rows.FirstOrDefault( row => Equals( row, selected ) );
+            UpdateOpenButton();
+            _counts.Text = ValidationStatusText.ProblemCounts( _check, _findingCounts, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );
+            _auditCounts.IsVisible = _accessibility is not null;
+            if ( _accessibility is { Counts: var counts } )
+            {
+                _auditCounts.Text = UiText.Format( UiText.AccessibilityAuditSummary, counts.Errors, counts.Warnings );
+                AutomationProperties.SetName( _auditCounts, _auditCounts.Text );
+            }
         }
 
         _listed();

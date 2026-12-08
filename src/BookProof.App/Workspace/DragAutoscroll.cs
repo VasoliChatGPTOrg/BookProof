@@ -14,7 +14,7 @@ internal sealed class DragAutoscroll
     internal static readonly TimeSpan TickInterval = TimeSpan.FromMilliseconds( 40 );
 
     /// <summary>How far each tick scrolls the viewer, in device-independent pixels.</summary>
-    internal const double StepPixels = 20;
+    private const double StepPixels = 20;
 
     private readonly ScrollViewer _viewer;
     private readonly Action<Point> _scrolled;

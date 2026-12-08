@@ -14,9 +14,9 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
     internal ComparisonDetailsDialog( ComparisonDetails report )
     {
         _report = report;
-        Classes.Add( "studio-comparison-details-dialog" );
+        Classes.Add( StudioClasses.ComparisonDetailsDialog );
         Title = UiText.ChangeTypes;
-        _filter = ChoiceField<ChangeAspect?>( "ChangeAspectFilter",
+        _filter = ChoiceField( "ChangeAspectFilter",
             [ new( null, UiText.AllChangeTypes ), .. Enum.GetValues<ChangeAspect>().Select( aspect => new DialogOption<ChangeAspect?>( aspect, ChangeTypeText.Caption( aspect ) ) ) ],
             null,
             UiText.ChangeTypeFilter );
@@ -33,19 +33,19 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
             () => Close( ( _rows.SelectedItem as ComparisonObservation )?.OriginalReference ) );
         _revisionReference = ActionButton( "ComparisonObservationRevisionReference", UiText.OpenRevisionReference,
             () => Close( ( _rows.SelectedItem as ComparisonObservation )?.RevisionReference ) );
-        var close = ActionButton( "ComparisonDetailsClose", UiText.Close, () => Close( null ) );
+        var close = ActionButton( "ComparisonDetailsClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         Content = ChoiceForm(
             [
                 DialogTitle( UiText.ChangeTypes ),
                 WrappedText( UiText.ChangeTypesHelp ),
                 WrappedText( UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ChangeTypeText.Scope( report.Options.Scope ) ) ),
-                StudioControls.Labeled( UiText.ChangeTypeFilter, _filter )
+                Labeled( UiText.ChangeTypeFilter, _filter )
             ],
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
-                Children = { Docked( _position, Avalonia.Controls.Dock.Bottom ), _rows }
+                Classes = { StudioClasses.DialogDetailList },
+                Children = { Docked( _position, Dock.Bottom ), _rows }
             },
             close,
             _original,

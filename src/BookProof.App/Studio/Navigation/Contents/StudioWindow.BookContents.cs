@@ -21,11 +21,10 @@ public sealed partial class StudioWindow
 
     private readonly TextBox _contentsFilter = new()
     {
-        PlaceholderText = UiText.FilterContents,
-        Classes = { "studio-contents-filter" }
+        PlaceholderText = UiText.FilterContents
     };
-    private readonly TextBlock _contentsBreadcrumb = ChromeText( "", "muted" );
-    private readonly TextBlock _contentsSource = ChromeText( UiText.ContentsFromHeadings, "muted" );
+    private readonly TextBlock _contentsBreadcrumb = ChromeText( "", StudioClasses.Muted );
+    private readonly TextBlock _contentsSource = ChromeText( UiText.ContentsFromHeadings, StudioClasses.Muted );
     private readonly NavigationHistory<object> _contentsHistory = new();
     private ImmutableArray<ContentsEntry> _contentsEntries = [];
     private BookSide _contentsSide;
@@ -35,9 +34,9 @@ public sealed partial class StudioWindow
 
     private readonly ListBox _contentsList = new()
     {
-        Classes = { "studio-contents-list" }
+        Classes = { StudioClasses.ContentsList }
     };
-    private readonly TextBlock _contentsBook = ChromeText( "", "property-section" );
+    private readonly TextBlock _contentsBook = ChromeText( "", StudioClasses.PropertySection );
     private readonly ToggleButton _contentsView = BookViewChoice( UiText.Contents );
     private readonly ToggleButton _resourcesView = BookViewChoice( UiText.RibbonResources );
     private readonly SuppressionScope _fillingContents = new();
@@ -47,7 +46,7 @@ public sealed partial class StudioWindow
         var choice = new ToggleButton
         {
             Content = Text( title ),
-            Classes = { "studio-command-surface", "studio-command", "studio-book-view" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.BookView }
         };
         Describe( choice, title );
         return choice;
@@ -87,13 +86,13 @@ public sealed partial class StudioWindow
             }
         };
         // The text property changes at once; the list follows without waiting for a layout pass and without navigating.
-        _contentsFilter.PropertyChanged += ( _, change ) =>
+        _contentsFilter.WhenTextChanges( () =>
         {
-            if ( change.Property == TextBox.TextProperty && !_closed )
+            if ( !_closed )
             {
                 FillContents();
             }
-        };
+        } );
         var views = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
@@ -102,13 +101,8 @@ public sealed partial class StudioWindow
                 Row( _contentsView, _resourcesView ), At( contents, 1 ), At( resources, 1 )
             }
         };
-        views.Children[ 0 ].Classes.Add( "studio-book-views" );
+        views.Children[ 0 ].Classes.Add( StudioClasses.BookViews );
 
-        void SelectBookView( bool showResources )
-        {
-            _contentsView.IsChecked = contents.IsVisible = !showResources;
-            _resourcesView.IsChecked = resources.IsVisible = showResources;
-        }
         _contentsView.Click += ( _, _ ) => SelectBookView( false );
         _resourcesView.Click += ( _, _ ) => SelectBookView( true );
         SelectBookView( false );
@@ -138,6 +132,12 @@ public sealed partial class StudioWindow
             }
         } );
         return views;
+
+        void SelectBookView( bool showResources )
+        {
+            _contentsView.IsChecked = contents.IsVisible = !showResources;
+            _resourcesView.IsChecked = resources.IsVisible = showResources;
+        }
     }
 
     private void ShowBookView( bool resources ) =>
@@ -256,7 +256,7 @@ public sealed partial class StudioWindow
     private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,
         async () =>
     {
-        await FocusToolAsync( Vipl.BookProof.Core.WorkspaceDockingState.BookPane );
+        await FocusToolAsync( WorkspaceDockingState.BookPane );
         ShowBookView( false );
         // The marked entry takes the focus so the arrow keys continue from the document being read.
         UpdateLayout();

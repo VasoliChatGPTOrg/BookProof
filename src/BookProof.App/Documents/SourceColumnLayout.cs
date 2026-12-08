@@ -21,7 +21,7 @@ internal sealed class SourceColumnLayout : IDisposable
 
     internal Grid Grid { get; } = new()
     {
-        Classes = { "studio-source-columns" }
+        Classes = { StudioClasses.Markers.SourceColumns }
     };
 
     /// <param name="panes">The columns' content, from left to right.</param>
@@ -92,17 +92,16 @@ internal sealed class SourceColumnLayout : IDisposable
             Focusable = true,
             KeyboardIncrement = KeyboardResizeStep,
             DragIncrement = 1,
-            Classes = { "studio-linked-divider" }
+            Classes = { StudioClasses.LinkedDivider }
         };
         AutomationProperties.SetName( divider, UiText.Format( UiText.ResizeAndSourceColumns, before, after ) );
         Explain( divider, UiText.SourceColumnDividerHelp );
         divider.KeyDown += ( _, e ) =>
         {
-            if ( e.Key == Key.Home )
-            {
-                Balance();
-                e.Handled = true;
-            }
+            if ( e.Key != Key.Home )
+                return;
+            Balance();
+            e.Handled = true;
         };
         divider.DoubleTapped += ( _, e ) =>
         {

@@ -8,7 +8,6 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     private readonly WorkspaceStorage _native = new();
 
     internal Func<string, string[], Task<string?>>? Pick { get; set; }
-    internal Func<string, CancellationToken, Task<ImageAsset>>? ReadImage { get; set; }
     internal Func<string, string, Task<string?>>? SavePath { get; set; }
     internal Func<ReviewProject, string, Task>? SaveProject { get; set; }
     internal Func<Book, string, IEnumerable<string?>, Task>? WriteRevision { get; set; }
@@ -19,7 +18,7 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     public Task<string?> PickAsync( IStorageProvider storage, string title, string[] patterns )
         => Pick?.Invoke( title, patterns ) ?? _native.PickAsync( storage, title, patterns );
 
-    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => ReadImage?.Invoke( path, ct ) ?? _native.ReadImageAsync( path, ct );
+    public Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct ) => _native.ReadImageAsync( path, ct );
 
     public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => _native.ReadResourceAsync( path, ct );
 
@@ -43,7 +42,17 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => _native.WriteWorkspaceAsync( workspace, path, protectedPaths );
 
+    public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) => _native.WriteAutomationPlanAsync( plan, path, protectedPaths );
+
+    public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => _native.WriteTransformRulesAsync( serialized, path, protectedPaths );
+
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintProfileAsync( profile, path, protectedPaths );
+
+    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintPdfAsync( pdf, path, protectedPaths );
+
+    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintReportAsync( report, path, protectedPaths );
+
+    public Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths ) => _native.WritePrintDiagnosticsAsync( diagnostics, path, protectedPaths );
 
     public Task WriteReviewReportAsync( ComparisonReviewReport report, string path, IEnumerable<string?> protectedPaths ) => _native.WriteReviewReportAsync( report, path, protectedPaths );
 

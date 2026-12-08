@@ -1,66 +1,113 @@
+using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
 /// <summary>
-/// The print settings inspector: every setting of the registry by category, found by search or narrowed to the changed
-/// ones. It edits the profile it is shown and reports each accepted edit; it never applies a setting to any output.
+/// The print settings inspector: every setting of the registry by group and category, found by search or narrowed to
+/// the changed ones. Each field says where its effective value comes from, resolved with the book's CSS, and what the
+/// profile keeps without applying (refused values and fields of a newer file) is listed, a refused value with its field.
+/// Every edit and every field, category or group reset is one profile change that undo returns; the inspector never
+/// applies a setting to any output. Issue #443 (contextual dependencies, engine-not-applied status, diagnostics): a field
+/// says when the print does not apply it yet, when it conflicts with or waits for a toggle, and lists what the print takes
+/// no part of in its value; switching on a toggle switches off the one it excludes, and fields whose value follows an edit
+/// show their new value at once.
 /// </summary>
 internal sealed class PrintSettingsPanel
 {
-    /// <summary>What a setting's row shows: its editor, the line that says where the value comes from, and its reset.</summary>
-    private sealed record Row( Control Editor, TextBlock State, Button Reset );
+    /// <summary>
+    /// What a setting's row shows: its editor, the line that says where the value comes from, and its reset. The row
+    /// remembers the value its editor shows, so that an editor reporting that value back states nothing. The problems line
+    /// lists what the print takes no part of in the stated value, and is hidden while there is none. Issue #587: the computed
+    /// line says what the print makes of the value together with the other settings and the book, hidden while it has nothing to add.
+    /// </summary>
+    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, TextBlock problems, TextBlock computed, Button reset, PrintSettingValue shown )
+    {
+        public PrintSettingDefinition Definition { get; } = definition;
+        public Control Editor { get; } = editor;
+        public TextBlock State { get; } = state;
+        public TextBlock Problems { get; } = problems;
+        public TextBlock Computed { get; } = computed;
+        public Button Reset { get; } = reset;
+        public PrintSettingValue Shown { get; set; } = shown;
+    }
 
     private readonly Dictionary<string, Row> _rows = new( StringComparer.Ordinal );
     private readonly Dictionary<string, PaperPicker> _paperPickers = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, PrintFileField> _fileFields = new( StringComparer.Ordinal );
     private readonly PaperFavorites _paperFavorites;
+    private readonly Func<Task<string?>>? _pickImage;
+    private readonly Lazy<PrintFontCatalog> _fonts;
+    private readonly PrintProfileHistory _history = new();
     private string _listedQuery = "";
     private readonly StackPanel _fields;
     private readonly SuppressionScope _showing = new();
+    private PrintAuthorStyle _bookStyle = PrintAuthorStyle.None;
+    private bool _bookOpen;
 
     /// <summary>The setting whose unit the paper pickers show and take custom dimensions in.</summary>
     private const string UnitKey = "unit";
 
-    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites )
+    /// <param name="names">The window's name scope the inspector's controls are registered in.</param>
+    /// <param name="paperFavorites">The person's favorite paper formats.</param>
+    /// <param name="pickImage">Asks for an image file for a file setting (#593), or returns null when the person cancels; without it, a path is typed.</param>
+    /// <param name="fonts">
+    /// The font families the print can use on this system (#592), asked for when a font field is first shown; without it,
+    /// the font fields offer their listed choices and report no missing or restricted family.
+    /// </param>
+    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null, Func<PrintFontCatalog>? fonts = null )
     {
         _paperFavorites = paperFavorites;
+        _pickImage = pickImage;
+        _fonts = new( fonts ?? ( () => PrintFontCatalog.Empty ) );
         Profile = PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
         Search = RegisterControl( names, "StudioPrintSettingsSearch", new TextBox
         {
             PlaceholderText = UiText.PrintSettingsSearch
         } );
         Describe( Search, UiText.PrintSettingsSearch );
-        ModifiedOnly = RegisterControl( names, "StudioPrintSettingsModifiedOnly", new ToggleButton
-        {
-            Content = Glyph( "filter" ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
-        } );
-        Describe( ModifiedOnly, UiText.PrintSettingsModifiedOnly );
-        KeepCategory = RegisterControl( names, "StudioPrintSettingsKeepCategory", new ToggleButton
-        {
-            Content = Glyph( "pin" ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
-        } );
-        Describe( KeepCategory, UiText.PrintSettingsKeepCategory );
+        ModifiedOnly = RegisterControl( names, "StudioPrintSettingsModifiedOnly", IconToggle( "filter", UiText.PrintSettingsModifiedOnly ) );
+        KeepCategory = RegisterControl( names, "StudioPrintSettingsKeepCategory", IconToggle( "pin", UiText.PrintSettingsKeepCategory ) );
+        Undo = RegisterControl( names, "StudioPrintSettingsUndo", IconButton( "undo", UiText.PrintSettingsUndo ) );
+        Redo = RegisterControl( names, "StudioPrintSettingsRedo", IconButton( "redo", UiText.PrintSettingsRedo ) );
+        Group = RegisterControl( names,
+            "StudioPrintSettingsGroup",
+            new ComboBox
+            {
+                ItemsSource = Enum.GetValues<PrintSettingGroup>().Select( group => new ViewChoice<PrintSettingGroup>( group, PrintSettingText.Group( group ) ) ).ToArray(),
+                SelectedIndex = 0,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            } );
+        Describe( Group, UiText.PrintSettingsGroupLabel );
         Category = RegisterControl( names,
             "StudioPrintSettingsCategory",
             new ComboBox
             {
-                ItemsSource = Enum.GetValues<PrintSettingCategory>().Select( category => new ViewChoice<PrintSettingCategory>( category, PrintSettingText.Category( category ) ) ).ToArray(),
+                ItemsSource = CategoryChoices( PrintSettingGroup.PageLayout ),
                 SelectedIndex = 0,
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
             } );
         Describe( Category, UiText.PrintSettingsCategoryLabel );
         Status = RegisterControl( names, "StudioPrintSettingsStatus", WrappedText( "" ) );
-        Status.Classes.Add( "studio-muted" );
+        Status.Classes.Add( StudioClasses.Muted );
+        BookStyle = RegisterControl( names, "StudioPrintSettingsBookStyle", WrappedText( "" ) );
+        BookStyle.Classes.Add( StudioClasses.Muted );
+        Findings = new( names, ( setting, focus ) => Reveal( setting.Category, setting.Key, focus ) );
         _fields = RegisterControl( names, "StudioPrintSettingsFields", new StackPanel
         {
-            Classes = { "studio-print-settings-fields" }
+            Classes = { StudioClasses.PrintSettingsFields }
         } );
         ResetCategory = RegisterControl( names, "StudioPrintSettingsResetCategory", new Button
         {
             Content = UiText.PrintSettingsResetCategory,
-            Classes = { "studio-command-surface", "studio-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command }
+        } );
+        ResetGroup = RegisterControl( names, "StudioPrintSettingsResetGroup", new Button
+        {
+            Content = UiText.PrintSettingsResetGroup,
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command }
         } );
         Search.TextChanged += ( _, _ ) =>
         {
@@ -70,25 +117,47 @@ internal sealed class PrintSettingsPanel
                 Render();
             }
         };
+        Search.AddHandler( InputElement.KeyDownEvent, SearchKeyDown, RoutingStrategies.Tunnel );
         ModifiedOnly.IsCheckedChanged += ( _, _ ) => Render();
+        Group.SelectionChanged += ( _, _ ) =>
+        {
+            if ( _showing.Suppressed || Group.SelectedItem is not ViewChoice<PrintSettingGroup> chosen || chosen.Value == ShownGroup )
+                return;
+            SelectCategory( PrintSettingGroups.Categories( chosen.Value ).First() );
+            Render();
+        };
         Category.SelectionChanged += ( _, _ ) => Render();
-        ResetCategory.Click += ( _, _ ) => Edit( PrintProfiles.Reset( Profile, ShownCategory ) );
+        ResetCategory.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, ShownCategory ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Category( ShownCategory ) ) );
+        ResetGroup.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, ShownGroup ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Group( ShownGroup ) ) );
+        Undo.Click += ( _, _ ) => UndoChange();
+        Redo.Click += ( _, _ ) => RedoChange();
+        // The search takes the whole width of a narrow inspector; the filters and the history sit on the line below it.
         var top = new Grid
         {
-            ColumnDefinitions = new( "*,Auto,Auto" ),
-            Classes = { "studio-print-settings-top" },
+            ColumnDefinitions = new( "Auto,Auto,*,Auto,Auto" ),
+            RowDefinitions = new( "Auto,Auto" ),
+            Classes = { StudioClasses.PrintSettingsTop },
             Children = { Search }
         };
-        Place( top, ModifiedOnly, 0, 1 );
-        Place( top, KeepCategory, 0, 2 );
+        Grid.SetColumnSpan( Search, 5 );
+        Place( top, ModifiedOnly, 1 );
+        Place( top, KeepCategory, 1, 1 );
+        Place( top, Undo, 1, 3 );
+        Place( top, Redo, 1, 4 );
+        var resets = new WrapPanel
+        {
+            Classes = { StudioClasses.PrintSettingsResets },
+            Children = { ResetCategory, ResetGroup }
+        };
         Root = new StackPanel
         {
-            Classes = { "studio-inspector-detail", "studio-print-settings" },
+            Classes = { StudioClasses.InspectorDetail, StudioClasses.PrintSettings },
             Children =
             {
-                top, Category, Status, _fields, ResetCategory
+                top, Group, Category, Status, BookStyle, Findings.Root, _fields, resets
             }
         };
+        Root.AddHandler( InputElement.KeyDownEvent, HistoryKeyDown );
         Render();
     }
 
@@ -96,53 +165,123 @@ internal sealed class PrintSettingsPanel
     internal TextBox Search { get; }
     internal ToggleButton ModifiedOnly { get; }
     internal ToggleButton KeepCategory { get; }
+    internal Button Undo { get; }
+    internal Button Redo { get; }
+    internal ComboBox Group { get; }
     internal ComboBox Category { get; }
     internal TextBlock Status { get; }
+    internal TextBlock BookStyle { get; }
     internal Button ResetCategory { get; }
+    internal Button ResetGroup { get; }
 
     /// <summary>The profile as edited so far.</summary>
     internal PrintProfile Profile { get; private set; }
 
-    /// <summary>Raised with the profile after each edit a setting accepted.</summary>
+    /// <summary>The last change of the profile that undo would return, whose profile before it the print can be compared with (#591).</summary>
+    internal PrintProfileChange? LastChange => _history.NextUndo;
+
+    /// <summary>Raised with the profile after each edit, reset, undo or redo the inspector made.</summary>
     internal event Action<PrintProfile>? Edited;
 
     private string ListedQuery => Search.Text?.Trim() ?? "";
 
     internal PrintSettingCategory ShownCategory => ( Category.SelectedItem as ViewChoice<PrintSettingCategory> )?.Value ?? default;
 
+    internal PrintSettingGroup ShownGroup => PrintSettingGroups.Of( ShownCategory );
+
     /// <summary>The settings listed now, in order.</summary>
     internal IReadOnlyList<string> ShownKeys => [ .. _rows.Keys ];
+
+    /// <summary>What the profile keeps without applying, as the inspector lists it.</summary>
+    internal PrintProfileFindings Findings { get; }
+
+    /// <summary>The places of the fields the profile keeps without applying, as the inspector lists them.</summary>
+    internal IReadOnlyList<string> FindingsShown => Findings.Root.IsVisible ? [ .. Findings.Shown.Select( finding => finding.Path ) ] : [];
 
     internal Control? Editor( string key ) => _rows.GetValueOrDefault( key )?.Editor;
 
     internal PaperPicker? PaperPickerOf( string key ) => _paperPickers.GetValueOrDefault( key );
 
+    /// <summary>Issue #593: the editor of a listed file setting, with its Browse button and image preview.</summary>
+    internal PrintFileField? FileFieldOf( string key ) => _fileFields.GetValueOrDefault( key );
+
     internal string? StateOf( string key ) => _rows.GetValueOrDefault( key )?.State.Text;
+
+    /// <summary>What a listed field's problems line shows, or null while it shows none.</summary>
+    internal string? ProblemsOf( string key ) => _rows.GetValueOrDefault( key )?.Problems is { IsVisible: true } problems ? problems.Text : null;
+
+    /// <summary>Issue #587: what a listed field's computed line shows, or null while it shows none.</summary>
+    internal string? ComputedOf( string key ) => _rows.GetValueOrDefault( key )?.Computed is { IsVisible: true } computed ? computed.Text : null;
 
     internal Button? ResetOf( string key ) => _rows.GetValueOrDefault( key )?.Reset;
 
-    /// <summary>Shows another profile, or the same one after a command changed it, keeping the search and the category.</summary>
+    /// <summary>Where a setting's effective value comes from, with the book's CSS the inspector was last given.</summary>
+    internal PrintSettingStatus StatusOf( string key )
+    {
+        var definition = PrintSettingRegistry.Find( key )!;
+        return PrintSettingStatuses.Of( Profile, definition, _bookStyle, PrintFontStyle.NamesFamily( definition ) ? _fonts.Value : null );
+    }
+
+    /// <summary>
+    /// Shows another project's profile, or the same one after the window changed its view of it, keeping the search and the
+    /// category. The undo steps belong to the profile shown before, so they are forgotten.
+    /// </summary>
     internal void Show( PrintProfile profile )
     {
+        if ( profile != Profile )
+        {
+            _history.Clear();
+        }
+
         Profile = profile;
         Render();
     }
 
-    /// <summary>Lists a category without a search or filter in the way, and moves the focus to one of its settings when named.</summary>
-    internal void Reveal( PrintSettingCategory category, string? key = null )
+    /// <summary>
+    /// Shows a profile a command or a ribbon field changed, as one step that undo returns. Changes with the merge key of the
+    /// last step, such as the values a ribbon field reports while a person types, extend it; a field's key is its setting's.
+    /// </summary>
+    internal void Change( PrintProfile profile, string description, string? mergeKey = null )
+    {
+        _history.Record( Profile, profile, description, mergeKey );
+        Profile = profile;
+        Render();
+    }
+
+    /// <summary>Resolves the fields again with what the book's CSS states; without an open book they inherit from the device and the defaults.</summary>
+    internal void ShowBookStyle( PrintAuthorStyle bookStyle, bool bookOpen )
+    {
+        _bookStyle = bookStyle;
+        _bookOpen = bookOpen;
+        Render();
+    }
+
+    /// <summary>Returns the profile before the last change; false when there is nothing to undo.</summary>
+    internal bool UndoChange() => Step( _history.Undo() );
+
+    /// <summary>Repeats the last undone change; false when there is nothing to redo.</summary>
+    internal bool RedoChange() => Step( _history.Redo() );
+
+    /// <summary>
+    /// Lists a category without a search or filter in the way, and shows one of its settings when named, moving the focus
+    /// to it unless <paramref name="focus"/> is false.
+    /// </summary>
+    internal void Reveal( PrintSettingCategory category, string? key = null, bool focus = true )
     {
         using ( _showing.Enter() )
         {
             Search.Text = "";
             ModifiedOnly.IsChecked = false;
-            Category.SelectedItem = Category.Items.OfType<ViewChoice<PrintSettingCategory>>().Single( choice => choice.Value == category );
+            SelectCategory( category );
         }
 
         Render();
-        if ( key is not null && Editor( key ) is { } editor )
+        if ( key is null || Editor( key ) is not { } editor )
+            return;
+        editor.BringIntoView();
+        if ( focus )
         {
-            editor.BringIntoView();
-            ( PaperPickerOf( key )?.Formats ?? editor ).Focus();
+            ( PaperPickerOf( key )?.Formats ?? FileFieldOf( key )?.Path ?? editor ).Focus();
         }
     }
 
@@ -154,38 +293,140 @@ internal sealed class PrintSettingsPanel
     {
         if ( KeepCategory.IsChecked == true || !Category.IsEnabled || categories.Count == 0 || categories.Contains( ShownCategory ) )
             return;
-        Category.SelectedItem = Category.Items.OfType<ViewChoice<PrintSettingCategory>>().Single( choice => choice.Value == categories[ 0 ] );
+        SelectCategory( categories[ 0 ] );
+        Render();
     }
 
-    private void Edit( PrintProfile edited )
+    private static ViewChoice<PrintSettingCategory>[] CategoryChoices( PrintSettingGroup group ) =>
+        [ .. PrintSettingGroups.Categories( group ).Select( category => new ViewChoice<PrintSettingCategory>( category, PrintSettingText.Category( category ) ) ) ];
+
+    /// <summary>Chooses a category and its group in the two pickers without listing anything yet.</summary>
+    private void SelectCategory( PrintSettingCategory category )
     {
-        Profile = edited;
-        Render();
-        Edited?.Invoke( edited );
+        using ( _showing.Enter() )
+        {
+            var group = PrintSettingGroups.Of( category );
+            Group.SelectedItem = Group.Items.OfType<ViewChoice<PrintSettingGroup>>().Single( choice => choice.Value == group );
+            var choices = CategoryChoices( group );
+            Category.ItemsSource = choices;
+            Category.SelectedItem = choices.Single( choice => choice.Value == category );
+        }
+    }
+
+    private static ToggleButton IconToggle( string glyph, string name )
+    {
+        var toggle = new ToggleButton
+        {
+            Content = Glyph( glyph ),
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
+        };
+        Describe( toggle, name );
+        return toggle;
+    }
+
+    private static Button IconButton( string glyph, string name )
+    {
+        var button = new Button
+        {
+            Content = Glyph( glyph ),
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
+        };
+        Describe( button, name );
+        return button;
+    }
+
+    /// <summary>Enter moves from the search to the first listed field; Escape clears a search before anything else reacts to it.</summary>
+    private void SearchKeyDown( object? sender, KeyEventArgs e )
+    {
+        if ( e.KeyModifiers != KeyModifiers.None )
+            return;
+        switch ( e )
+        {
+            case { Key: Key.Escape } when ListedQuery.Length > 0:
+                Search.Text = "";
+                e.Handled = true;
+                break;
+            case { Key: Key.Enter } when _rows.Values.FirstOrDefault() is { } first:
+                first.Editor.BringIntoView();
+                ( PaperPickerOf( first.Definition.Key )?.Formats ?? FileFieldOf( first.Definition.Key )?.Path ?? first.Editor ).Focus( NavigationMethod.Tab );
+                e.Handled = true;
+                break;
+        }
     }
 
     /// <summary>
-    /// States a value from a field. A field that only reports the value it already shows states nothing: text fields
-    /// report their first text after they are listed. A refused value leaves the profile alone and is explained on the field's own line.
+    /// The undo and redo keys step through the profile's changes while the focus is in the inspector outside a text field,
+    /// which keeps its own text undo; they never reach the book's draft history from here.
+    /// </summary>
+    private void HistoryKeyDown( object? sender, KeyEventArgs e )
+    {
+        if ( !ShortcutConvention.Current.IsHistoryKey( e.KeyModifiers, e.Key, out var redo ) )
+            return;
+        e.Handled = true;
+        _ = redo ? RedoChange() : UndoChange();
+    }
+
+    private bool Step( PrintProfile? profile )
+    {
+        if ( profile is null )
+            return false;
+        Profile = profile;
+        Render();
+        Edited?.Invoke( profile );
+        return true;
+    }
+
+    /// <summary>Takes an edit the inspector made as one undoable step, shows it and reports it.</summary>
+    private void Commit( PrintProfile edited, string description )
+    {
+        _history.Record( Profile, edited, description );
+        Step( edited );
+    }
+
+    /// <summary>
+    /// States a value from a field as a person's edit, which switches off a toggle it excludes. A field that only reports the
+    /// value it already shows states nothing: text fields report their first text after they are listed. Successive values
+    /// of one field are one undoable step. A refused value leaves the profile alone and is explained on the field's own line.
+    /// When another listed field's value follows the edit, the fields are listed again with the focus kept where it was.
     /// </summary>
     private void State( PrintSettingDefinition definition, PrintSettingValue value )
     {
-        if ( _showing.Suppressed || PrintProfiles.Value( Profile, definition.Key ) == value || !_rows.ContainsKey( definition.Key ) )
+        if ( _showing.Suppressed || !_rows.TryGetValue( definition.Key, out var row ) || row.Shown == value )
             return;
-        var row = _rows[ definition.Key ];
+        PrintProfile edited;
         try
         {
-            Profile = PrintProfiles.Set( Profile, definition.Key, value );
+            edited = PrintProfiles.Edit( Profile, definition.Key, value );
         }
         catch ( InvalidDataException refused )
         {
             row.State.Text = refused.Message;
-            row.State.Classes.Set( "studio-error", true );
+            row.State.Classes.Set( StudioClasses.FileError, true );
             return;
         }
 
-        ShowState( definition, row );
-        ShowStatus();
+        _history.Record( Profile, edited, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), definition.Key );
+        Profile = edited;
+        row.Shown = value;
+        if ( _rows.Values.Any( listed => listed != row && StatusOf( listed.Definition.Key ).Effective.Value != listed.Shown ) )
+        {
+            var focused = row.Editor.IsKeyboardFocusWithin;
+            Render();
+            if ( focused )
+            {
+                Editor( definition.Key )?.Focus();
+            }
+        }
+        else
+        {
+            foreach ( var listed in _rows.Values )
+            {
+                ShowState( listed );
+            }
+
+            ShowStatus();
+        }
+
         Edited?.Invoke( Profile );
     }
 
@@ -200,67 +441,135 @@ internal sealed class PrintSettingsPanel
             var listed = PrintSettingRegistry.All
                 .Where( definition => narrowed ? Matches( definition, query ) : definition.Category == ShownCategory )
                 .Where( definition => ModifiedOnly.IsChecked != true || PrintProfiles.IsModified( Profile, definition.Key ) )
-                .ToArray();
+                .ToLookup( definition => definition.Category );
+            var rulesListed = narrowed ? RulesMatch( query ) : ShownCategory == PrintSettingCategory.TransformRules;
             _rows.Clear();
             _paperPickers.Clear();
+            _fileFields.Clear();
             _fields.Children.Clear();
-            foreach ( var category in listed.GroupBy( definition => definition.Category ) )
+            PrintSettingGroup? heading = null;
+            foreach ( var category in Enum.GetValues<PrintSettingCategory>() )
             {
+                var rules = rulesListed && category == PrintSettingCategory.TransformRules;
+                if ( !listed[ category ].Any() && !rules )
+                    continue;
                 if ( narrowed )
                 {
-                    _fields.Children.Add( PropertySection( PrintSettingText.Category( category.Key ) ) );
+                    ListSection( category, ref heading );
                 }
 
-                _fields.Children.AddRange( category.Select( Field ) );
+                _fields.Children.AddRange( listed[ category ].Select( Field ) );
+                if ( rules )
+                {
+                    _fields.Children.Add( WrappedText( UiText.Format( UiText.PrintSettingsRulesSummary, Profile.Rules.Length ) ) );
+                }
             }
 
-            if ( !narrowed && ShownCategory == PrintSettingCategory.TransformRules )
+            if ( _fields.Children.Count == 0 )
             {
-                _fields.Children.Add( WrappedText( UiText.Format( UiText.PrintSettingsRulesSummary, Profile.Rules.Length ) ) );
-            }
-            else if ( listed.Length == 0 )
-            {
-                _fields.Children.Add( Text( UiText.PrintSettingsNoMatch, "muted" ) );
+                _fields.Children.Add( Text( UiText.PrintSettingsNoMatch, StudioClasses.Muted ) );
             }
 
-            Category.IsEnabled = !narrowed;
+            Group.IsEnabled = Category.IsEnabled = !narrowed;
         }
 
         ShowStatus();
     }
 
-    /// <summary>Names the profile and offers the category reset while the listed category states something.</summary>
+    /// <summary>Heads a found category with its group the first time the group comes up, so that search results read by group.</summary>
+    private void ListSection( PrintSettingCategory category, ref PrintSettingGroup? heading )
+    {
+        var group = PrintSettingGroups.Of( category );
+        if ( heading != group )
+        {
+            heading = group;
+            _fields.Children.Add( Heading( PrintSettingText.Group( group ) ) );
+        }
+
+        _fields.Children.Add( PropertySection( PrintSettingText.Category( category ) ) );
+    }
+
+    /// <summary>
+    /// Names the profile and the book's CSS, lists what the profile keeps without supporting, and offers the resets, undo
+    /// and redo while they would change something.
+    /// </summary>
     private void ShowStatus()
     {
-        Status.Text = UiText.Format( UiText.PrintSettingsStoredNotApplied, Profile.Name );
-        ResetCategory.IsEnabled = Category.IsEnabled && ( ShownCategory == PrintSettingCategory.TransformRules
-            ? !Profile.Rules.IsEmpty
-            : PrintSettingRegistry.In( ShownCategory ).Any( definition => PrintProfiles.States( Profile, definition.Key ) ) );
+        Status.Text = UiText.Format( UiText.PrintSettingsStored, Profile.Name );
+        string[] notApplied = [ .. PrintSettingRegistry.All.Where( definition => !definition.Printed && PrintProfiles.States( Profile, definition.Key ) ).Select( PrintSettingText.Label ) ];
+        if ( notApplied.Length > 0 )
+        {
+            Status.Text += " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, notApplied.Length, string.Join( ", ", notApplied ) );
+        }
+
+        string[] fromBook = [ .. PrintSettingStatuses.StatedByBookCss( _bookStyle ).Select( PrintSettingText.Label ) ];
+        BookStyle.Text = !_bookOpen ? UiText.PrintSettingsNoBook
+            : fromBook.Length == 0 ? UiText.PrintSettingsBookCssNone
+            : UiText.Format( UiText.PrintSettingsBookCssStates, string.Join( ", ", fromBook ) );
+        if ( _bookOpen && _bookStyle.TooLargeStylesheets > 0 )
+        {
+            BookStyle.Text += " " + UiText.Format( UiText.PrintSettingsBookCssTooLarge, _bookStyle.TooLargeStylesheets, PrintAuthorStyle.MaximumStylesheetLength );
+        }
+
+        Findings.Show( Profile );
+        ResetCategory.IsEnabled = Category.IsEnabled && StatesAny( [ ShownCategory ] );
+        ResetGroup.IsEnabled = Category.IsEnabled && StatesAny( PrintSettingGroups.Categories( ShownGroup ) );
+        Describe( ResetCategory, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Category( ShownCategory ) ) );
+        Describe( ResetGroup, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Group( ShownGroup ) ) );
+        Undo.IsEnabled = _history.NextUndo is not null;
+        Redo.IsEnabled = _history.NextRedo is not null;
+        Describe( Undo, _history.NextUndo is { } undo ? UiText.Format( UiText.PrintSettingsUndoNamed, undo.Description ) : UiText.PrintSettingsUndo );
+        Describe( Redo, _history.NextRedo is { } redo ? UiText.Format( UiText.PrintSettingsRedoNamed, redo.Description ) : UiText.PrintSettingsRedo );
     }
+
+    /// <summary>Whether the profile states or holds a refused value for a setting of the categories, or a rule where the rule category is among them.</summary>
+    private bool StatesAny( IEnumerable<PrintSettingCategory> categories ) => categories.Any( category => category == PrintSettingCategory.TransformRules
+        ? !Profile.Rules.IsEmpty
+        : PrintSettingRegistry.In( category ).Any( definition => PrintProfiles.Holds( Profile, definition.Key ) ) );
 
     private static bool Matches( PrintSettingDefinition definition, string query ) => query.Length == 0
         || new[]
         {
-            PrintSettingText.Label( definition ), PrintSettingText.Help( definition ), PrintSettingText.Category( definition.Category ), definition.Key
+            PrintSettingText.Label( definition ), PrintSettingText.Help( definition ), PrintSettingText.Category( definition.Category ),
+            PrintSettingText.Group( PrintSettingGroups.Of( definition.Category ) ), definition.Key
         }
-            .Any( text => text?.Contains( query, StringComparison.CurrentCultureIgnoreCase ) == true );
+            .Any( text => Contains( text, query ) );
+
+    /// <summary>Whether a search lists the transform rules: it names their category or their group, and the filter keeps them while the profile has rules.</summary>
+    private bool RulesMatch( string query ) => ( ModifiedOnly.IsChecked != true || !Profile.Rules.IsEmpty )
+        && ( Contains( PrintSettingText.Category( PrintSettingCategory.TransformRules ), query ) || Contains( PrintSettingText.Group( PrintSettingGroup.Preparation ), query ) );
+
+    private static bool Contains( string? text, string query ) => text?.Contains( query, StringComparison.CurrentCultureIgnoreCase ) == true;
 
     private Control Field( PrintSettingDefinition definition )
     {
         var label = PrintSettingText.LabelWithUnit( definition );
-        var editor = EditorFor( definition );
+        var shown = StatusOf( definition.Key ).Effective.Value;
+        var editor = EditorFor( definition, shown );
         editor.Name = "PrintSetting_" + definition.Key;
         Describe( editor, label, PrintSettingText.Help( definition ) );
         var reset = new Button
         {
             Content = Glyph( "undo" ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
         Describe( reset, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
-        reset.Click += ( _, _ ) => Edit( PrintProfiles.Reset( Profile, definition.Key ) );
-        var row = new Row( editor, Text( "", "muted" ), reset );
+        reset.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, definition.Key ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
+        var problems = WrappedText( "" );
+        problems.Name = "PrintSettingProblems_" + definition.Key;
+        problems.Classes.Add( StudioClasses.FileError );
+        var computed = WrappedText( "" );
+        computed.Name = "PrintSettingComputed_" + definition.Key;
+        computed.Classes.Add( StudioClasses.Muted );
+        var row = new Row( definition, editor, Text( "", StudioClasses.Muted ), problems, computed, reset, shown )
+        {
+            State =
+            {
+                TextWrapping = TextWrapping.Wrap
+            }
+        };
         _rows[ definition.Key ] = row;
-        ShowState( definition, row );
+        ShowState( row );
         var line = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
@@ -269,7 +578,7 @@ internal sealed class PrintSettingsPanel
         Place( line, reset, 0, 1 );
         var field = new StackPanel
         {
-            Classes = { "studio-print-setting" }
+            Classes = { StudioClasses.PrintSetting }
         };
         if ( definition.Kind != PrintSettingKind.Toggle )
         {
@@ -278,19 +587,18 @@ internal sealed class PrintSettingsPanel
 
         field.Children.Add( line );
         field.Children.Add( row.State );
-        if ( PrintSettingText.Help( definition ) is { } help )
-        {
-            var explained = WrappedText( help );
-            explained.Classes.Add( "studio-muted" );
-            field.Children.Add( explained );
-        }
-
+        field.Children.Add( row.Computed );
+        field.Children.Add( row.Problems );
+        if ( PrintSettingText.Help( definition ) is not { } help )
+            return field;
+        var explained = WrappedText( help );
+        explained.Classes.Add( StudioClasses.Muted );
+        field.Children.Add( explained );
         return field;
     }
 
-    private Control EditorFor( PrintSettingDefinition definition )
+    private Control EditorFor( PrintSettingDefinition definition, PrintSettingValue value )
     {
-        var value = PrintProfiles.Value( Profile, definition.Key );
         switch ( definition.Kind )
         {
             case PrintSettingKind.Toggle:
@@ -319,7 +627,7 @@ internal sealed class PrintSettingsPanel
                 };
                 return number;
             case PrintSettingKind.Choice:
-                return ChoiceBox( definition, definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) ), value );
+                return ChoiceBox( definition, ChoicesOf( definition, value ), value );
             case PrintSettingKind.Device:
                 var input = definition.Key == DeviceProfileCatalog.InputSettingKey;
                 var devices = input ? DeviceProfileCatalog.Inputs : DeviceProfileCatalog.Outputs;
@@ -329,22 +637,49 @@ internal sealed class PrintSettingsPanel
                 var paper = new PaperPicker( value.Text, unit, _paperFavorites, stated => State( definition, stated ) );
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
+            case PrintSettingKind.File:
+                var file = new PrintFileField( definition, value.Text, _pickImage, stated => State( definition, stated ) );
+                Describe( file.Path, PrintSettingText.LabelWithUnit( definition ), PrintSettingText.Help( definition ) );
+                _fileFields[ definition.Key ] = file;
+                return file.Root;
+            case PrintSettingKind.Text:
+            case PrintSettingKind.LongText:
+            case PrintSettingKind.Margins:
             default:
-                var text = new TextBox
-                {
-                    Text = value.Text,
-                    AcceptsReturn = definition.Kind == PrintSettingKind.LongText,
-                    TextWrapping = definition.Kind == PrintSettingKind.LongText ? TextWrapping.Wrap : TextWrapping.NoWrap,
-                    MaxLength = PrintSettingDefinition.MaximumTextLength
-                };
-                if ( definition.Kind == PrintSettingKind.LongText )
-                {
-                    text.Classes.Add( "studio-print-setting-long" );
-                }
-
-                text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
-                return text;
+                break;
         }
+
+        // Every other kind is edited as the text the profile writes.
+        var text = new TextBox
+        {
+            Text = value.Text,
+            AcceptsReturn = definition.Kind == PrintSettingKind.LongText,
+            TextWrapping = definition.Kind == PrintSettingKind.LongText ? TextWrapping.Wrap : TextWrapping.NoWrap,
+            MaxLength = PrintSettingDefinition.MaximumTextLength
+        };
+        if ( definition.Kind == PrintSettingKind.LongText )
+        {
+            text.Classes.Add( StudioClasses.PrintSettingLong );
+        }
+
+        text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
+        return text;
+    }
+
+    /// <summary>
+    /// The choices a choice field offers: its listed choices and, for an open choice of font families (#592), every family the
+    /// print finds installed, then the stated value where nothing lists it, so the field always shows what the profile states.
+    /// </summary>
+    private IEnumerable<ViewChoice<string>> ChoicesOf( PrintSettingDefinition definition, PrintSettingValue value )
+    {
+        var listed = definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) );
+        if ( !definition.OpenChoices )
+            return listed;
+        var installed = PrintFontStyle.NamesFamily( definition ) ? _fonts.Value.Families : [];
+        return listed
+            .Concat( installed.Select( family => new ViewChoice<string>( family, family ) ) )
+            .Append( new( value.Text, value.Text ) )
+            .DistinctBy( choice => choice.Value, StringComparer.Ordinal );
     }
 
     private ComboBox ChoiceBox( PrintSettingDefinition definition, IEnumerable<ViewChoice<string>> options, PrintSettingValue value )
@@ -366,14 +701,22 @@ internal sealed class PrintSettingsPanel
         return choice;
     }
 
-    /// <summary>Says where the row's value comes from: inherited with the default, stated, or changed from the default.</summary>
-    private void ShowState( PrintSettingDefinition definition, Row row )
+    /// <summary>
+    /// Says where the row's value comes from, resolved with the book's CSS, and gives the same words to assistive
+    /// technology as the editor's status, followed by what the print makes of the value (#587) and what it takes no part of
+    /// in it. The reset is offered while the profile states the setting or holds a refused value for it.
+    /// </summary>
+    private void ShowState( Row row )
     {
-        var original = PrintSettingText.Value( definition, definition.Default );
-        row.State.Classes.Set( "studio-error", false );
-        row.State.Text = !PrintProfiles.States( Profile, definition.Key ) ? UiText.Format( UiText.PrintSettingStateInherited, original )
-            : PrintProfiles.IsModified( Profile, definition.Key ) ? UiText.Format( UiText.PrintSettingStateChanged, original )
-            : UiText.PrintSettingStateStated;
-        row.Reset.IsEnabled = PrintProfiles.States( Profile, definition.Key );
+        var status = StatusOf( row.Definition.Key );
+        row.State.Classes.Set( StudioClasses.FileError, false );
+        row.State.Text = PrintSettingText.Status( status );
+        string[] computed = [ .. PrintSettingText.Computed( status ) ];
+        row.Computed.Text = string.Join( Environment.NewLine, computed );
+        row.Computed.IsVisible = computed.Length > 0;
+        row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
+        row.Problems.IsVisible = !status.Problems.IsEmpty;
+        AutomationProperties.SetItemStatus( row.Editor, computed.Concat( status.Problems ).Aggregate( row.State.Text, ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) ) );
+        row.Reset.IsEnabled = status.Resettable;
     }
 }

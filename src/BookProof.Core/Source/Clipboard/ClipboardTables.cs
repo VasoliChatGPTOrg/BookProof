@@ -47,12 +47,9 @@ public static class ClipboardTables
         var rows = table.QuerySelectorAll( HtmlTags.TableRow ).Where( row => row.Closest( HtmlTags.Table ) == table ).ToArray();
         var cells = rows.Select( row => row.Children.Where( cell => cell.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader ).ToArray() ).ToArray();
         ct.ThrowIfCancellationRequested();
-        if ( cells.SelectMany( row => row ).Any( cell => Span( cell.GetAttribute( MarkupAttributes.Colspan ) ) || Span( cell.GetAttribute( MarkupAttributes.Rowspan ) ) ) )
-        {
-            throw new InvalidDataException( ErrorText.ClipboardTableHasSpans );
-        }
-
-        return [ .. cells.Select( row => row.Select( cell => Clean( cell.TextContent ) ).ToImmutableArray() ) ];
+        return cells.SelectMany( row => row ).Any( cell => Span( cell.GetAttribute( MarkupAttributes.Colspan ) ) || Span( cell.GetAttribute( MarkupAttributes.Rowspan ) ) )
+            ? throw new InvalidDataException( ErrorText.ClipboardTableHasSpans )
+            : [ .. cells.Select( row => row.Select( cell => Clean( cell.TextContent ) ).ToImmutableArray() ) ];
     }
 
     private static ImmutableArray<ImmutableArray<string>> FromText( string text ) => [ .. text.Replace( "\r\n", "\n" ).TrimEnd( '\n' ).Split( '\n' )

@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Configuration;
-using Vipl.BookProof.App.Files;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -56,20 +54,10 @@ internal sealed partial class GuiSuite
         var directory = Path.Combine( TempDirectory, "preference-fallbacks" );
         foreach ( var ( state, content ) in new[]
         {
-            ( "missing", ( string? ) null ), ( "damaged", "{ not json" ), ( "refused", "42" )
+            ( "missing", null ), ( "damaged", "{ not json" ), ( "refused", "42" )
         } )
         {
             Directory.CreateDirectory( directory );
-            string Prepared( string name )
-            {
-                var path = Path.Combine( directory, name );
-                File.Delete( path );
-                if ( content is not null )
-                {
-                    File.WriteAllText( path, content );
-                }
-                return path;
-            }
 
             var personal = new PersonalProofingDictionary( Prepared( "proofing-dictionary.json" ) );
             var refreshed = personal.RefreshAsync( CancellationToken.None );
@@ -81,6 +69,18 @@ internal sealed partial class GuiSuite
             Check( new StudioAppearance( Prepared( "appearance.json" ) ).Saved == AppearancePreference.System, $"The appearance read a {state} file." );
             Check( new InterfaceLanguageSetting( Prepared( "interface-language.json" ) ).Saved == InterfaceLanguage.System,
                 $"The interface language read a {state} file." );
+            continue;
+
+            string Prepared( string name )
+            {
+                var path = Path.Combine( directory, name );
+                File.Delete( path );
+                if ( content is not null )
+                {
+                    File.WriteAllText( path, content );
+                }
+                return path;
+            }
         }
     }
 }

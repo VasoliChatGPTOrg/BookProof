@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
@@ -7,13 +8,13 @@ namespace Vipl.BookProof.Core;
 /// palette stylesheet. It is stored in the book, so it survives saving the project, and restoring it changes only stylesheets and their
 /// links, never the text.
 /// </summary>
-public static class BookDesignOrigin
+public static partial class BookDesignOrigin
 {
     private const string SnapshotFormat = "BookProof design origin v1";
     private const string Stem = "Styles/bookproof-design-origin";
     private const string ManifestIdStem = "bookproof-design-origin";
 
-    private sealed record Snapshot( string Format, string ManagedPath, string? Managed, ImmutableArray<string> LinkedDocuments, string? PalettePath, string? Palette );
+    private sealed record Snapshot( string Format, string? ManagedPath, string? Managed, ImmutableArray<string> LinkedDocuments, string? PalettePath, string? Palette );
 
     /// <summary>Whether the book remembers the styling it had before its first design.</summary>
     public static bool IsAvailable( Book book ) => Read( book ) is not null;
@@ -36,26 +37,26 @@ public static class BookDesignOrigin
             palette,
             palette is null ? null : Convert.ToBase64String( book.Resources[ palette ].AsSpan() ) );
         var path = BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( snapshot ) ];
+        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( snapshot, OriginJson.Default.Snapshot ) ];
         BookAssets.Register( book, path, EpubFormat.Json, ManifestIdStem );
     }
 
     /// <summary>Puts the recorded named-styles and palette stylesheets back and forgets the record.</summary>
     internal static void Restore( Book book )
     {
-        var ( path, snapshot ) = Read( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOriginalDesign );
+        var ( path, managedPath, snapshot ) = Read( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOriginalDesign );
         if ( snapshot.Managed is { } managed )
         {
-            book.Resources[ snapshot.ManagedPath ] = [ .. Convert.FromBase64String( managed ) ];
-            BookStyles.UnlinkEverywhere( book, snapshot.ManagedPath, snapshot.LinkedDocuments.ToHashSet( StringComparer.Ordinal ) );
+            book.Resources[ managedPath ] = [ .. Convert.FromBase64String( managed ) ];
+            BookStyles.UnlinkEverywhere( book, managedPath, snapshot.LinkedDocuments.ToHashSet( StringComparer.Ordinal ) );
         }
-        else if ( book.Resources.ContainsKey( snapshot.ManagedPath ) )
+        else if ( book.Resources.ContainsKey( managedPath ) )
         {
-            BookStyles.UnlinkEverywhere( book, snapshot.ManagedPath );
-            BookFiles.Remove( book, snapshot.ManagedPath );
+            BookStyles.UnlinkEverywhere( book, managedPath );
+            BookFiles.Remove( book, managedPath );
         }
 
-        if ( snapshot.Palette is { } palette && snapshot.PalettePath is { } palettePath )
+        if ( snapshot is { Palette: { } palette, PalettePath: { } palettePath } )
         {
             if ( BookPalette.StylesheetPath( book ) is { } current && current != palettePath )
             {
@@ -74,14 +75,14 @@ public static class BookDesignOrigin
         BookFiles.Remove( book, path );
     }
 
-    private static ( string Path, Snapshot Snapshot )? Read( Book book )
+    private static ( string Path, string ManagedPath, Snapshot Snapshot )? Read( Book book )
     {
         foreach ( var ( path, bytes ) in BookAssets.JsonCatalogs( book, "{\"Format\":\"" + SnapshotFormat + "\"," ) )
         {
             try
             {
-                if ( JsonSerializer.Deserialize<Snapshot>( bytes.AsSpan() ) is { Format: SnapshotFormat, ManagedPath: not null, LinkedDocuments.IsDefault: false } snapshot )
-                    return ( path, snapshot );
+                if ( JsonSerializer.Deserialize( bytes.AsSpan(), OriginJson.Default.Snapshot ) is { Format: SnapshotFormat, ManagedPath: { } managedPath, LinkedDocuments.IsDefault: false } snapshot )
+                    return ( path, managedPath, snapshot );
             }
             catch ( Exception error ) when ( error is JsonException or FormatException )
             {
@@ -91,4 +92,7 @@ public static class BookDesignOrigin
 
         return null;
     }
+
+    [ JsonSerializable( typeof( Snapshot ) ) ]
+    private sealed partial class OriginJson : JsonSerializerContext;
 }

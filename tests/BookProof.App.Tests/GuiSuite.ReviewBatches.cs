@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.ReviewBatch = request =>
             {
                 var preview = request.Preview;
-                Check( preview.Scope == ReviewBatchScope.WholeBook && preview.Targets.Length == 2 && preview.ExcludedChanges == 0 );
+                Check( preview is { Scope: ReviewBatchScope.WholeBook, Targets.Length: 2, ExcludedChanges: 0 } );
                 Check( preview.Files.Select( file => file.File?.Path ).ToHashSet().SetEquals( [ "book.xhtml", "second.xhtml" ] ) );
                 return Task.FromResult( true );
             };
@@ -37,7 +37,6 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Reviewed.Count == 2 );
             Execute( studio, "undo" );
             Check( studio.Session.Project.Reviewed.Count == 0 );
-            studio.CloseTestSession();
         } );
 
         Test( "Accepting visible file hunks is one decision Undo and Redo without replacing either book",
@@ -52,7 +51,7 @@ internal sealed partial class GuiSuite
             var revisionBytes = Snapshot( revision );
             studio.DialogAnswers.ReviewBatch = request =>
             {
-                Check( request.Preview.Scope == ReviewBatchScope.SelectedFile && request.Preview.File?.Path == "book.xhtml", "The selected-file preview named another scope" );
+                Check( request.Preview is { Scope: ReviewBatchScope.SelectedFile, File.Path: "book.xhtml" }, "The selected-file preview named another scope" );
                 return Task.FromResult( true );
             };
             Execute( studio, "accept-file" );
@@ -90,7 +89,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "accept-visible" );
             Check( !called && correction.Text == "pending correction", "Batch acceptance discarded the unapplied correction" );
             Check( studio.GlobalStatus.Text == UiText.ReviewBatchPendingCorrection, "The pending-correction policy was not explained" );
-            studio.CloseTestSession();
         } );
 
         Test( "Committed batch review excludes and preserves invalid source drafts",
@@ -98,8 +96,7 @@ internal sealed partial class GuiSuite
         {
             var ( original, revision ) = ReviewBooks();
             var studio = OpenComparison( original, revision );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<broken>" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             studio.DialogAnswers.ReviewBatch = request =>
             {

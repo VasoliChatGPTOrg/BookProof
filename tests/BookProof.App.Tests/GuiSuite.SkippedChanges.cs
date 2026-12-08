@@ -63,14 +63,6 @@ internal sealed partial class GuiSuite
     private static bool BooksPreserved( StudioWindow studio, Dictionary<string, byte[]> original, Dictionary<string, byte[]> revision ) =>
         Preserved( studio.Session.Project.Before!, original ) && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts;
 
-    /// <summary>Saves the project under the test folder and opens it again in the same window.</summary>
-    private void ReopenProject( StudioWindow studio, string name )
-    {
-        var path = Path.Combine( TempDirectory, name );
-        Pump( studio.SaveProjectToAsync( path ) );
-        Pump( studio.LoadProjectLiveAsync( path ) );
-    }
-
     private void SkippedChangeChecks()
     {
         Test( "A right-clicked difference offers the ribbon's review commands with their state and runs them on that difference",
@@ -79,14 +71,13 @@ internal sealed partial class GuiSuite
             var ( studio, list, first ) = OpenFirstOfTwoChanges();
             var ( original, revision ) = SnapshotBooks( studio );
             var menu = list.ContextMenu!;
-            MenuItem Item( string id ) => menu.Items.OfType<MenuItem>().Single( item => item.Tag as string == id );
             // A menu opens only on a list that is on screen: the differences are a tab of the navigator.
             var navigator = Find<TabControl>( studio, "StudioNavigator" );
             navigator.SelectedItem = navigator.Items.OfType<TabItem>().Single( tab => tab.GetLogicalDescendants().Contains( list ) );
             studio.UpdateLayout();
             Check( ReferenceEquals( RequestedMenu( list ), menu ), "The list did not open its own menu" );
             string[] offered = [ "accept", "restore", "focus-correction", "skip-change", "mark-unresolved", "batch-selected" ];
-            Check( menu.Items.OfType<MenuItem>().Count() == offered.Length && offered.All( id => Item( id ).IsEnabled == ( studio.CommandUnavailable( id ) is null ) ),
+            Check( menu.Items.OfType<MenuItem>().Count() == offered.Length && offered.All( id => Item( id ).IsEnabled == studio.CommandUnavailable( id ) is null ),
                 "The difference menu does not offer the review commands with their availability: " + string.Join( "; ", offered.Select( id => $"{id} {Item( id ).IsEnabled}" ) ) );
             Check( !Item( "mark-unresolved" ).IsEnabled && ToolTip.GetTip( Item( "mark-unresolved" ) ) as string == studio.CommandUnavailable( "mark-unresolved" ), "A decision that does not apply is offered or does not say why" );
             Check( Item( "skip-change" ).Header as string == UiText.RibbonSkipChange && Item( "skip-change" ).IsEnabled, "Skip is not offered on a pending difference" );
@@ -95,6 +86,8 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Check( studio.State.SkippedChanges.SequenceEqual( [ first.Fingerprint ] ) && BooksPreserved( studio, original, revision ), "The menu did not skip the clicked difference: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
+            return;
+            MenuItem Item( string id ) => menu.Items.OfType<MenuItem>().Single( item => item.Tag as string == id );
         } );
         Test( "Skip change records a distinct skipped state, advances in the queue, keeps the books and survives reopening the project",
             () =>
@@ -144,7 +137,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "reviewed" );
             SelectChange( list, second );
             Execute( studio, "skip-change" );
-            string[] Visible() => [ .. list.Items.OfType<TextChange>().Select( change => change.Fingerprint ) ];
             Execute( studio, "review-filter-reviewed" );
             Check( Visible().SequenceEqual( [ first.Fingerprint ] ) && ( list.SelectedItem as TextChange )?.Fingerprint == first.Fingerprint, "Confirmed did not show the reviewed change" );
             Execute( studio, "review-filter-skipped" );
@@ -162,6 +154,8 @@ internal sealed partial class GuiSuite
             ReopenProject( studio, "statuses.bookproof" );
             Check( studio.Session.Project.Reviewed.Contains( first.Fingerprint ) && studio.State.RestoredChanges.SequenceEqual( [ second.Fingerprint ] ), "Reopening lost the decisions" );
             studio.CloseTestSession();
+            return;
+            string[] Visible() => [ .. list.Items.OfType<TextChange>().Select( change => change.Fingerprint ) ];
         } );
     }
 }

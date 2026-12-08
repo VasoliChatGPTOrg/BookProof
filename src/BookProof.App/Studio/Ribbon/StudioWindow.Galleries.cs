@@ -1,6 +1,4 @@
-using Avalonia.Controls.Primitives;
 using Avalonia.Data;
-using Avalonia.Layout;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -14,7 +12,7 @@ public sealed partial class StudioWindow
     {
         ItemsSource = HtmlGrammar.StyleBlocks,
         ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>( ( tag, _ ) => ChromeText( BlockCaption( tag ) ) ),
-        Classes = { "studio-choice", "studio-block-choice" }
+        Classes = { StudioClasses.Choice, StudioClasses.BlockChoice }
     };
 
     private static string BlockCaption( string? tag )
@@ -54,19 +52,6 @@ public sealed partial class StudioWindow
 
     private void PreviewOn( Button button, Action show )
     {
-        void Begin()
-        {
-            ClearGalleryPreview();
-            _previewOwner = button;
-            show();
-        }
-        void End()
-        {
-            if ( _previewOwner == button )
-            {
-                ClearGalleryPreview();
-            }
-        }
         button.PointerEntered += ( _, _ ) => Begin();
         button.GotFocus += ( _, _ ) => Begin();
         button.PointerExited += ( _, _ ) => End();
@@ -80,6 +65,22 @@ public sealed partial class StudioWindow
             }
         };
         button.DetachedFromVisualTree += ( _, _ ) => End();
+        return;
+
+        void Begin()
+        {
+            ClearGalleryPreview();
+            _previewOwner = button;
+            show();
+        }
+
+        void End()
+        {
+            if ( _previewOwner == button )
+            {
+                ClearGalleryPreview();
+            }
+        }
     }
 
     private void PreviewValue<T>( AvaloniaObject target, StyledProperty<T> property, T value )
@@ -119,7 +120,7 @@ public sealed partial class StudioWindow
             Tag = id,
             Content = sample ?? Text( title ),
             IsEnabled = CommandUnavailable( id ) is null,
-            Classes = { "studio-style-card" }
+            Classes = { StudioClasses.StyleCard }
         };
         Describe( button, title );
         button.Click += ( _, _ ) => Events.Start( async () =>
@@ -138,27 +139,27 @@ public sealed partial class StudioWindow
     /// The frame of an expanded gallery: a titled panel over the strip with the preview hint and a collapse button.
     /// Sections of whole cards and a list of actions follow it.
     /// </summary>
-    private StackPanel GalleryPanel( string title, Flyout flyout )
+    private static StackPanel GalleryPanel( string title, Flyout flyout )
     {
         var collapse = new Button
         {
             Content = Glyph( "chevron-up" ),
-            Classes = { "studio-command", "studio-icon-command", "studio-gallery-collapse" }
+            Classes = { StudioClasses.Command, StudioClasses.IconCommand }
         };
         Describe( collapse, UiText.CollapseGallery );
         collapse.Click += ( _, _ ) => flyout.Hide();
         return new StackPanel
         {
-            Classes = { "studio-gallery-panel" },
+            Classes = { StudioClasses.GalleryPanel },
             Children =
             {
                 new Grid
                 {
                     ColumnDefinitions = new( "*,Auto,Auto" ),
-                    Classes = { "studio-gallery-header" },
+                    Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( title, "strong" ), At( Text( UiText.GalleryHoverHint, "muted" ), 0, 1 ), At( collapse, 0, 2 )
+                        Text( title, StudioClasses.Strong ), At( Text( UiText.GalleryHoverHint, StudioClasses.Muted ), 0, 1 ), At( collapse, 0, 2 )
                     }
                 }
             }
@@ -170,10 +171,10 @@ public sealed partial class StudioWindow
         var grid = new Avalonia.Controls.Primitives.UniformGrid
         {
             Columns = columns,
-            Classes = { "studio-gallery-grid" }
+            Classes = { StudioClasses.GalleryGrid }
         };
         grid.Children.AddRange( cards );
-        panel.Children.Add( Text( caption, "gallery-section" ) );
+        panel.Children.Add( Text( caption, StudioClasses.GallerySection ) );
         panel.Children.Add( grid );
     }
 
@@ -183,13 +184,13 @@ public sealed partial class StudioWindow
         list.Children.AddRange( actions.Select( action => GalleryListAction( action.Id, action.Title, action.Icon, flyout ) ) );
         panel.Children.Add( new Border
         {
-            Classes = { "studio-gallery-footer" },
+            Classes = { StudioClasses.GalleryFooter },
             Child = list
         } );
         return new ScrollViewer
         {
             Content = panel,
-            Classes = { "studio-gallery-scroll" }
+            Classes = { StudioClasses.GalleryScroll }
         };
     }
 
@@ -220,7 +221,7 @@ public sealed partial class StudioWindow
     private Button ExpandedStyleCard( NamedStyle style, Flyout flyout )
     {
         var button = GalleryAction( SelectStyleCommand( style.Id ), BookStyles.DisplayName( style ), StyleCardContent( style ), flyout );
-        button.Classes.Set( "selected", _selectedStyleId == style.Id );
+        button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
         var menu = new ContextMenu();
         foreach ( var definition in NamedStyleCommands( style ).Skip( 1 ) )
         {
@@ -252,7 +253,7 @@ public sealed partial class StudioWindow
             Tag = id,
             Content = content,
             IsEnabled = CommandUnavailable( id ) is null,
-            Classes = { "studio-command", "studio-gallery-list-action" }
+            Classes = { StudioClasses.Command, StudioClasses.GalleryListAction }
         };
         Describe( button, title );
         button.Click += ( _, _ ) => Events.Start( async () =>
@@ -283,8 +284,8 @@ public sealed partial class StudioWindow
             _designBook = current;
         }
 
-        var cards = Row( [ .. themes.Select( theme => ( Control ) DesignCard( theme ) ) ] );
-        cards.Classes.Add( "studio-design-gallery" );
+        var cards = Row( [ .. themes.Select( Control ( theme ) => DesignCard( theme ) ) ] );
+        cards.Classes.Add( StudioClasses.DesignGallery );
         _designGallery.Content = RibbonGallery.Create( cards,
             UiText.RibbonMoreThemes,
             flyout =>
@@ -314,14 +315,14 @@ public sealed partial class StudioWindow
                 {
                     Child = Glyph( "accept", "selected" ),
                     IsVisible = current,
-                    Classes = { "studio-gallery-check" }
+                    Classes = { StudioClasses.GalleryCheck }
                 }
             }
         };
         var button = GalleryAction( "apply-design:" + theme.Id, name, Column( sample, Text( name ) ), flyout );
         button.IsEnabled = RevisionUnavailable() is null;
-        button.Classes.Add( "studio-design-card" );
-        button.Classes.Set( "selected", current );
+        button.Classes.Add( StudioClasses.DesignCard );
+        button.Classes.Set( StudioClasses.Selected, current );
         var menu = new ContextMenu();
         foreach ( var ( id, label ) in new[]
         {
@@ -386,30 +387,28 @@ public sealed partial class StudioWindow
         foreach ( var ( key, colors ) in BookPalettes )
         {
             var title = UiText.Lookup( key );
-            var swatches = Row( [ .. colors.Select( color => ( Control ) new Border
+            var swatches = Row( [ .. colors.Select( Control ( color ) => new Border
             {
-                Background = Brush.Parse( color ), Classes = { "studio-palette-sample" }
+                Background = Brush.Parse( color ), Classes = { StudioClasses.PaletteSample }
             } ) ] );
             var button = GalleryAction( BookColorsPrefix + key, title, Row( Text( title ), swatches ), flyout );
             PreviewOn( button,
                 () =>
             {
-                if ( Views[ BookSide.Revision ].DesignFlow is { } flow )
+                if ( Views[ BookSide.Revision ].DesignFlow is not { } flow )
+                    return;
+                var brushes = colors.Select( Brush.Parse ).ToArray();
+                PreviewValue( flow, DocumentFlowPanel.PaperProperty, brushes[ 0 ] );
+                PreviewValue( flow, DocumentFlowPanel.ChangeAccentProperty, brushes[ 3 ] );
+                foreach ( var ( element, text ) in Views[ BookSide.Revision ].VisibleDesignText() )
                 {
-                    var brushes = colors.Select( color => ( IBrush ) Brush.Parse( color ) ).ToArray();
-                    PreviewValue( flow, DocumentFlowPanel.PaperProperty, brushes[ 0 ] );
-                    PreviewValue( flow, DocumentFlowPanel.ChangeAccentProperty, brushes[ 3 ] );
-                    foreach ( var ( element, text ) in Views[ BookSide.Revision ].VisibleDesignText() )
+                    var ink = HtmlGrammar.Headings.Contains( element.LocalName ) ? brushes[ 2 ] : brushes[ 1 ];
+                    PreviewValue( text, TextBlock.ForegroundProperty, ink );
+                    if ( element.QuerySelector( HtmlTags.Anchor ) is null || text.Inlines is not { } inlines )
+                        continue;
+                    foreach ( var inline in inlines.OfType<Avalonia.Controls.Documents.Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
                     {
-                        var ink = HtmlGrammar.Headings.Contains( element.LocalName ) ? brushes[ 2 ] : brushes[ 1 ];
-                        PreviewValue( text, TextBlock.ForegroundProperty, ink );
-                        if ( element.QuerySelector( HtmlTags.Anchor ) is not null && text.Inlines is { } inlines )
-                        {
-                            foreach ( var inline in inlines.OfType<Avalonia.Controls.Documents.Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
-                            {
-                                PreviewValue( inline, Avalonia.Controls.Documents.TextElement.ForegroundProperty, brushes[ 4 ] );
-                            }
-                        }
+                        PreviewValue( inline, Avalonia.Controls.Documents.TextElement.ForegroundProperty, brushes[ 4 ] );
                     }
                 }
             } );

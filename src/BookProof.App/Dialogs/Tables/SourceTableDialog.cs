@@ -18,7 +18,7 @@ internal sealed class SourceTableDialog : StudioDialog
 
     internal SourceTableDialog( SourceTableTarget target, TableOperation initial )
     {
-        Classes.Add( "studio-source-table-dialog" );
+        Classes.Add( StudioClasses.SourceTableDialog );
         Title = UiText.InsertOrEditTable;
         SizeToContent = SizeToContent.Height;
         var choices = TableEditingCommands.Actions.Where( action => target.Existing ? action.Operation is not ( TableOperation.Insert or TableOperation.MergeCells ) : action.Operation == TableOperation.Insert ).ToArray();
@@ -45,18 +45,12 @@ internal sealed class SourceTableDialog : StudioDialog
         }, _caption
             }
         };
-        void ShowFields()
-        {
-            var operation = ( _operation.SelectedItem as TableAction )?.Operation;
-            size.IsVisible = _headers.IsVisible = operation == TableOperation.Insert;
-            caption.IsVisible = operation is TableOperation.Insert or TableOperation.Caption;
-        }
         _operation.SelectionChanged += ( _, _ ) => ShowFields();
         var apply = new Button
         {
             Content = UiText.ApplyToDrafts,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         apply.Click += ( _, _ ) => Apply();
         Content = ScrollingForm( [
@@ -67,6 +61,14 @@ internal sealed class SourceTableDialog : StudioDialog
             apply,
             FormFields( _operation, size, _headers, caption, _status ) );
         ShowFields();
+        return;
+
+        void ShowFields()
+        {
+            var operation = ( _operation.SelectedItem as TableAction )?.Operation;
+            size.IsVisible = _headers.IsVisible = operation == TableOperation.Insert;
+            caption.IsVisible = operation is TableOperation.Insert or TableOperation.Caption;
+        }
     }
 
     private void Apply()
@@ -79,7 +81,7 @@ internal sealed class SourceTableDialog : StudioDialog
             !int.TryParse( _columns.Text, NumberStyles.None, CultureInfo.InvariantCulture, out columns ) || rows < 1 || columns < 1 ||
             rows > TableGeometry.MaximumRows || columns > TableGeometry.MaximumColumnSpan || ( long ) rows * columns > TableGeometry.MaximumGridSlots ) )
         {
-            _status.Text = Vipl.BookProof.Core.Localization.ErrorText.TableCreationRangeInvalid;
+            _status.Text = Core.Localization.ErrorText.TableCreationRangeInvalid;
             return;
         }
         Close( new TableEdit( action.Operation, rows, columns, _caption.Text ?? "", _headers.IsChecked == true ) );

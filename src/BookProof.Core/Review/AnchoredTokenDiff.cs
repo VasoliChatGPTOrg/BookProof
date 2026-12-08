@@ -17,7 +17,7 @@ internal readonly record struct TokenRegion( int Before, int BeforeCount, int Af
 /// </summary>
 internal static class AnchoredTokenDiff
 {
-    internal const int ExactDiffMaximumTokens = 4000;
+    private const int ExactDiffMaximumTokens = 4000;
 
     /// <summary>
     /// The hunks of a token region in order. Regions above <see cref="ExactDiffMaximumTokens"/> are split at tokens that occur
@@ -71,9 +71,9 @@ internal static class AnchoredTokenDiff
     {
         if ( region.BeforeCount == 0 || region.AfterCount == 0 )
             return region.Size == 0 ? [] : [ new( region.Before, region.BeforeCount, region.After, region.AfterCount ) ];
-        string Joined( IReadOnlyList<string> keys, int start, int count ) => string.Join( '\n', Enumerable.Range( start, count ).Select( index => keys[ index ] ) );
         var diff = new Differ().CreateCustomDiffs( Joined( left, region.Before, region.BeforeCount ), Joined( right, region.After, region.AfterCount ), false, text => text.Split( '\n' ) );
         return diff.DiffBlocks.Select( block => new TokenHunk( region.Before + block.DeleteStartA, block.DeleteCountA, region.After + block.InsertStartB, block.InsertCountB ) );
+        string Joined( IReadOnlyList<string> keys, int start, int count ) => string.Join( '\n', Enumerable.Range( start, count ).Select( index => keys[ index ] ) );
     }
 
     /// <summary>The token pairs that the hunks leave equal, as runs in order.</summary>
@@ -139,11 +139,10 @@ internal static class AnchoredTokenDiff
         {
             ct.ThrowIfCancellationRequested();
             var key = keys[ index ];
-            if ( !repeated.Contains( key ) && !positions.TryAdd( key, index ) )
-            {
-                positions.Remove( key );
-                repeated.Add( key );
-            }
+            if ( repeated.Contains( key ) || positions.TryAdd( key, index ) )
+                continue;
+            positions.Remove( key );
+            repeated.Add( key );
         }
 
         return positions;

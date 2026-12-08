@@ -1,0 +1,644 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Templates;
+using Avalonia.Input;
+using Avalonia.Media.Imaging;
+
+namespace Vipl.BookProof.App.Print;
+
+/// <summary>
+/// The print preview (#446): the units of one print as thumbnails and, beside them, the group the view stands in, at the
+/// view's scale with its guides. Comparing (#591), the same group of the print it is compared with stands before it, at
+/// the same scale. It shows the artifacts it is given and holds only the view; the profile, the book and the artifacts
+/// are never changed here. Page images are rendered on workers from the same PDFs an output writes, again at a sharper
+/// resolution once the view is zoomed beyond the preview's own, and kept in bounded caches; an image that arrives for a
+/// print, a group or a resolution no longer shown is dropped.
+/// </summary>
+internal sealed class PrintPreviewPanel : Border, IDisposable
+{
+    private sealed record Thumbnail( int Unit );
+
+    /// <summary>
+    /// The units of one print in the group the stage shows, with the print they come from and the resolution of their
+    /// images. A newer generation asks for the images again; an image asked for by an older one is dropped.
+    /// </summary>
+    private sealed class StageHalf( PrintArtifacts artifacts, PrintProfile profile, PrintPreviewImages images, Grid units, TextBlock? caption, bool before )
+    {
+        internal PrintArtifacts Artifacts => artifacts;
+
+        internal PrintProfile Profile => profile;
+
+        internal PrintPreviewImages Images => images;
+
+        internal Grid Units => units;
+
+        internal TextBlock? Caption => caption;
+
+        internal bool Before => before;
+
+        internal int Dpi { get; set; }
+
+        internal int Generation { get; set; }
+
+        internal IEnumerable<PrintPreviewUnit> Shown => units.Children.OfType<PrintPreviewUnit>();
+    }
+
+    /// <summary>The way through a print without pages, which keeps a view's arrangement, surface, scale and guides until a print is shown.</summary>
+    private static readonly PrintPreviewPlan NoPrint = PrintPreviewPlan.Create( 0,
+        PrintImpositionPlan.Create( 0, 0, 0, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) ),
+        false );
+
+    private readonly PrintPreviewOptions _options;
+    private readonly PrintPreviewImages _images, _beforeImages;
+    private readonly List<StageHalf> _halves = [];
+    private readonly ListBox _thumbnails;
+    private readonly ScrollViewer _viewport;
+    private readonly Grid _stage = new()
+    {
+        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+    };
+
+    private readonly TextBlock _status = Text( "", StudioClasses.Muted );
+    private readonly TextBlock _problems = Text( "", StudioClasses.PrintPreviewProblems );
+    private readonly TextBlock _message = Text( "", StudioClasses.Muted );
+    private readonly List<Task> _loads = [];
+    private PrintProfile? _profile;
+    private int _generation;
+    private bool _showing;
+    private bool _disposed;
+
+    internal PrintPreviewPanel( PrintPreviewOptions options )
+    {
+        _options = options;
+        _images = new( options );
+        _beforeImages = new( options );
+        Classes.Add( StudioClasses.PrintPreview );
+        _thumbnails = new()
+        {
+            // A recycled container is built once without its item.
+            ItemTemplate = new FuncDataTemplate<Thumbnail?>( ( thumbnail, _ ) => thumbnail is null ? new StackPanel() : ThumbnailRow( thumbnail ) )
+        };
+        AutomationProperties.SetName( _thumbnails, UiText.PrintPreviewThumbnails );
+        _thumbnails.SelectionChanged += ( _, _ ) =>
+        {
+            if ( !_showing && _thumbnails.SelectedItem is Thumbnail thumbnail )
+            {
+                Change( ( view, plan ) => plan.Go( view, thumbnail.Unit ) );
+            }
+        };
+        _viewport = new()
+        {
+            Classes = { StudioClasses.PrintPreviewViewport },
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            Content = _stage
+        };
+        _viewport.SizeChanged += ( _, _ ) => ScaleStage();
+        // The wheel with Control zooms by the stated steps; without it, the viewport scrolls.
+        _viewport.AddHandler( PointerWheelChangedEvent, ZoomByWheel, Avalonia.Interactivity.RoutingStrategies.Tunnel );
+        _message.TextWrapping = _problems.TextWrapping = TextWrapping.Wrap;
+        _message.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        _message.TextAlignment = TextAlignment.Center;
+
+        var footer = new StackPanel
+        {
+            Classes = { StudioClasses.PrintPreviewStatus },
+            Children = { _status, _problems }
+        };
+        var grid = new Grid
+        {
+            ColumnDefinitions = StudioLayout.Columns( "PrintPreview.Columns" ),
+            RowDefinitions = new( "*,Auto" )
+        };
+        Place( grid, _thumbnails, 0, 0 );
+        Place( grid, _viewport, 0, 1 );
+        Place( grid, _message, 0, 1 );
+        Place( grid, footer, 1, 0 );
+        Grid.SetColumnSpan( footer, 2 );
+        Child = grid;
+        ShowMessage( UiText.PrintPreviewPreparing );
+    }
+
+    /// <summary>What the preview shows and where it stands.</summary>
+    internal PrintPreviewView View { get; private set; } = PrintPreviewView.Default;
+
+    /// <summary>The units of the shown print and the way through them; null while no print is shown.</summary>
+    internal PrintPreviewPlan? Plan { get; private set; }
+
+    internal PrintArtifacts? Artifacts { get; private set; }
+
+    /// <summary>The print the shown print is compared with, while the view compares and that print is laid out (#591).</summary>
+    internal PrintComparisonPrint? Before { get; private set; }
+
+    /// <summary>Why the view compares but no print stands before the shown one, or null.</summary>
+    internal string? BeforeNote { get; private set; }
+
+    /// <summary>Whether the stage shows the print it is compared with before the shown print.</summary>
+    internal bool Comparing => View.Compare && Before is not null && Artifacts is not null;
+
+    /// <summary>Whether the shown print is older than the book or the profile, while a newer one is being made.</summary>
+    internal bool Stale { get; private set; }
+
+    internal string StatusText => _status.Text ?? "";
+
+    internal string ProblemText => _problems.Text ?? "";
+
+    /// <summary>The text shown instead of pages, or null while pages are shown.</summary>
+    internal string? Message => _message.IsVisible ? _message.Text : null;
+
+    internal int ThumbnailCount => _thumbnails.ItemCount;
+
+    internal int SelectedThumbnail => _thumbnails.SelectedIndex;
+
+    internal IReadOnlyList<PrintPreviewUnit> ShownUnits => [ .. _halves.Where( half => !half.Before ).SelectMany( half => half.Shown ) ];
+
+    /// <summary>The units of the print compared with, in the places of the shown units; a place that print has no unit for is an empty unit without guides.</summary>
+    internal IReadOnlyList<PrintPreviewUnit> ShownBeforeUnits => [ .. _halves.Where( half => half.Before ).SelectMany( half => half.Shown ) ];
+
+    /// <summary>The captions over the two prints while comparing: before, then after.</summary>
+    internal IReadOnlyList<string> Captions => [ .. _halves.Select( half => half.Caption?.Text ).OfType<string>() ];
+
+    /// <summary>The resolution the images of the shown units are rendered at for the view's scale.</summary>
+    internal int StageDpi => _halves.FirstOrDefault( half => !half.Before )?.Dpi ?? _options.PreviewDpi;
+
+    /// <summary>The percentage of actual size the stage is shown at.</summary>
+    internal decimal ShownPercent { get; private set; } = PrintPreviewScale.ActualSizePercent;
+
+    internal Size ViewportSize => _viewport.Bounds.Size;
+
+    /// <summary>Completes once every image asked for so far has arrived or been dropped.</summary>
+    internal Task ImagesTask => Task.WhenAll( _loads.ToArray() );
+
+    /// <summary>The view changed: through a command, a thumbnail or a new print.</summary>
+    internal event Action? ViewChanged;
+
+    /// <summary>
+    /// Shows a print, and the print it is compared with or why there is none. The view keeps its arrangement, surface,
+    /// scale, guides and comparison, and its place where the new print still has it.
+    /// </summary>
+    internal void Show( PrintArtifacts artifacts, PrintProfile profile, PrintComparisonPrint? before = null, string? beforeNote = null )
+    {
+        ArgumentNullException.ThrowIfNull( artifacts );
+        Artifacts = artifacts;
+        _profile = profile;
+        Before = before;
+        BeforeNote = before is null ? beforeNote : null;
+        Stale = false;
+        Plan = PrintPreviewPlan.Create( artifacts.PageCount, artifacts.Sheets, PrintMargins.BoundRight( profile ) );
+        View = Plan.Normalize( View );
+        ShowView( true );
+    }
+
+    /// <summary>Shows a text instead of pages: there is no print to show, or it could not be made.</summary>
+    internal void ShowMessage( string text )
+    {
+        Artifacts = null;
+        Before = null;
+        BeforeNote = null;
+        Plan = null;
+        Stale = false;
+        _generation ++;
+        ClearStage();
+        _showing = true;
+        _thumbnails.ItemsSource = null;
+        _showing = false;
+        _status.Text = _problems.Text = "";
+        _problems.IsVisible = false;
+        ShowText( text );
+        ViewChanged?.Invoke();
+    }
+
+    /// <summary>Marks the shown print as older than the book or profile; its pages stay until the newer print arrives.</summary>
+    internal void ShowStale()
+    {
+        if ( Artifacts is null )
+        {
+            ShowText( UiText.PrintPreviewPreparing );
+            return;
+        }
+
+        Stale = true;
+        ShowStatus();
+    }
+
+    /// <summary>Changes the view. Without a print the arrangement, surface, scale and guides are kept for the next one.</summary>
+    internal void Change( Func<PrintPreviewView, PrintPreviewPlan, PrintPreviewView> change )
+    {
+        ArgumentNullException.ThrowIfNull( change );
+        var plan = Plan ?? NoPrint;
+        var changed = plan.Normalize( change( View, plan ) );
+        if ( changed == View )
+            return;
+
+        var relaid = changed.Surface != View.Surface;
+        var rescaled = changed with
+        {
+            Zoom = View.Zoom,
+            ZoomPercent = View.ZoomPercent
+        } == View;
+        View = changed;
+        if ( Plan is null )
+        {
+            ViewChanged?.Invoke();
+            return;
+        }
+
+        if ( rescaled && _halves.Count > 0 )
+        {
+            // Only the scale changed: the shown units keep their images until sharper ones arrive.
+            ScaleStage();
+            ViewChanged?.Invoke();
+            return;
+        }
+
+        ShowView( relaid );
+    }
+
+    public void Dispose()
+    {
+        if ( _disposed )
+            return;
+        _disposed = true;
+        _generation ++;
+        ClearStage();
+        _images.Dispose();
+        _beforeImages.Dispose();
+    }
+
+    private static void Place( Grid grid, Control control, int row, int column )
+    {
+        Grid.SetRow( control, row );
+        Grid.SetColumn( control, column );
+        grid.Children.Add( control );
+    }
+
+    private void ShowText( string text )
+    {
+        _message.Text = text;
+        _message.IsVisible = true;
+        _viewport.IsVisible = false;
+    }
+
+    /// <summary>Shows the view: the thumbnails of its surface, the group it stands in and the status.</summary>
+    private void ShowView( bool surfaceChanged )
+    {
+        var ( artifacts, plan ) = ( Artifacts!, Plan! );
+        var pdf = artifacts.Pdf( View.Surface );
+        if ( _images.Bind( pdf ) || surfaceChanged )
+        {
+            // Another PDF: every image asked for so far belongs to the one before it.
+            _generation ++;
+            _showing = true;
+            _thumbnails.ItemsSource = pdf.IsDefaultOrEmpty ? null : Enumerable.Range( 0, plan.UnitCount( View.Surface ) ).Select( unit => new Thumbnail( unit ) ).ToArray();
+            _showing = false;
+        }
+
+        ClearStage();
+        if ( pdf.IsDefaultOrEmpty || plan.UnitCount( View.Surface ) == 0 )
+        {
+            ShowText( View.Surface == PrintPreviewSurface.Sheets && !artifacts.Sheets.Problems.IsEmpty ? PrintProblemText.Of( artifacts ) : UiText.PrintPreviewNoPages );
+        }
+        else
+        {
+            _message.IsVisible = false;
+            _viewport.IsVisible = true;
+            FillStage( artifacts, plan );
+            _showing = true;
+            _thumbnails.SelectedIndex = View.Unit;
+            _thumbnails.ScrollIntoView( View.Unit );
+            _showing = false;
+        }
+
+        ShowStatus();
+        ViewChanged?.Invoke();
+    }
+
+    private void ClearStage()
+    {
+        foreach ( var unit in _halves.SelectMany( half => half.Shown ) )
+        {
+            unit.Image = null;
+        }
+
+        _halves.Clear();
+        _stage.Children.Clear();
+        _stage.ColumnDefinitions.Clear();
+        _loads.RemoveAll( load => load.IsCompleted );
+    }
+
+    /// <summary>
+    /// Places the units of the group the view stands in: beside each other, or as the rows of a grid. Comparing, the same
+    /// places of the print compared with stand first, each print under its caption.
+    /// </summary>
+    private void FillStage( PrintArtifacts artifacts, PrintPreviewPlan plan )
+    {
+        var spread = plan.Spreads( View.Arrangement, View.Surface )[ plan.SpreadIndex( View ) ];
+        _stage.ColumnSpacing = Comparing ? StudioLayout.Number( "PrintPreview.CompareGap" ) : 0;
+        if ( Comparing )
+        {
+            var before = Before!;
+            _beforeImages.Bind( before.Artifacts.Pdf( View.Surface ) );
+            AddHalf( new( before.Artifacts, before.Profile, _beforeImages, StageGrid(), Text( before.Caption, StudioClasses.Muted ), true ), spread );
+            AddHalf( new( artifacts, _profile!, _images, StageGrid(), Text( UiText.PrintCompareAfter, StudioClasses.Muted ), false ), spread );
+        }
+        else
+        {
+            AddHalf( new( artifacts, _profile!, _images, StageGrid(), null, false ), spread );
+        }
+
+        ScaleStage();
+    }
+
+    private Grid StageGrid()
+    {
+        var gap = View.Arrangement == PrintPreviewArrangement.Multiple ? StudioLayout.Number( "PrintPreview.UnitGap" ) : 0;
+        return new()
+        {
+            ColumnSpacing = gap,
+            RowSpacing = gap
+        };
+    }
+
+    /// <summary>Places the units of one print in the places of the spread; a place its print has no unit for stays empty and says so.</summary>
+    private void AddHalf( StageHalf half, PrintPreviewSpread spread )
+    {
+        var columns = Columns( spread.Units.Length );
+        for ( var column = 0; column < columns; column ++ )
+        {
+            half.Units.ColumnDefinitions.Add( new( GridLength.Auto ) );
+        }
+
+        for ( var row = 0; row < ( spread.Units.Length + columns - 1 ) / columns; row ++ )
+        {
+            half.Units.RowDefinitions.Add( new( GridLength.Auto ) );
+        }
+
+        var count = UnitCount( half.Artifacts );
+        for ( var place = 0; place < spread.Units.Length; place ++ )
+        {
+            if ( spread.Units[ place ] is not { } unit )
+                continue;
+
+            var present = unit < count;
+            var shown = new PrintPreviewUnit( unit, present ? Guides( half.Artifacts, half.Profile, unit ) : [], View.Guides );
+            var name = present ? UnitName( half.Artifacts, unit ) : UiText.PrintCompareNoUnit;
+            AutomationProperties.SetName( shown, half.Before ? UiText.Format( UiText.PrintCompareBeforeUnit, name ) : name );
+            shown.PointerPressed += ( _, _ ) => Change( ( view, way ) => way.Go( view, unit ) );
+            Place( half.Units, shown, place / columns, place % columns );
+        }
+
+        var content = new StackPanel
+        {
+            Spacing = StudioLayout.Number( "PrintPreview.UnitGap" )
+        };
+        if ( half.Caption is { } caption )
+        {
+            content.Children.Add( caption );
+        }
+
+        content.Children.Add( half.Units );
+        _stage.ColumnDefinitions.Add( new( GridLength.Auto ) );
+        Place( _stage, content, 0, _halves.Count );
+        _halves.Add( half );
+    }
+
+    /// <summary>The units of a print on the view's surface; a surface without a PDF has none.</summary>
+    private int UnitCount( PrintArtifacts artifacts ) =>
+        artifacts.Pdf( View.Surface ).IsDefaultOrEmpty ? 0 : View.Surface == PrintPreviewSurface.Sheets ? artifacts.Sheets.Sides.Length : artifacts.PageCount;
+
+    private int Columns( int units ) => View.Arrangement == PrintPreviewArrangement.Multiple ? Math.Min( units, PrintPreviewPlan.MultipleColumns ) : units;
+
+    /// <summary>
+    /// Gives every shown unit its size at the view's scale, one scale for both prints; a fitted group is measured against
+    /// the viewport as it is now. A scale beyond the preview's resolution asks for sharper images.
+    /// </summary>
+    private void ScaleStage()
+    {
+        if ( Artifacts is null || _halves.Count == 0 )
+            return;
+
+        var grid = _halves[ 0 ].Units;
+        var ( columns, rows ) = ( grid.ColumnDefinitions.Count, grid.RowDefinitions.Count );
+        var inset = 2 * StudioLayout.Number( "PrintPreview.FitInset" );
+        var captions = _halves.Max( half => half.Caption is { } caption ? Measured( caption ) + StudioLayout.Number( "PrintPreview.UnitGap" ) : 0 );
+        ShownPercent = PrintPreviewScale.Percent( View,
+            _halves.Sum( half => half.Artifacts.UnitSize( View.Surface ).Width * columns ),
+            _halves.Max( half => half.Artifacts.UnitSize( View.Surface ).Height ) * rows,
+            _viewport.Bounds.Width - inset - _halves.Count * grid.ColumnSpacing * ( columns - 1 ) - _stage.ColumnSpacing * ( _halves.Count - 1 ),
+            _viewport.Bounds.Height - inset - grid.RowSpacing * ( rows - 1 ) - captions,
+            _options.DisplayCalibration );
+        var pixelsPerPoint = PrintPreviewScale.PixelsPerPointAt( ShownPercent, _options.DisplayCalibration );
+        var renderScaling = TopLevel.GetTopLevel( this )?.RenderScaling ?? 1;
+        foreach ( var half in _halves )
+        {
+            var unit = half.Artifacts.UnitSize( View.Surface );
+            foreach ( var shown in half.Shown )
+            {
+                shown.Scale( unit, pixelsPerPoint );
+            }
+
+            var dpi = PrintPreviewScale.RasterDpi( pixelsPerPoint, renderScaling, _options.PreviewDpi, _options.MaximumZoomDpi, unit.Width, unit.Height );
+            if ( dpi != half.Dpi )
+            {
+                half.Dpi = dpi;
+                LoadHalf( half );
+            }
+        }
+
+        ShowStatus();
+
+        static double Measured( TextBlock caption )
+        {
+            caption.Measure( Size.Infinity );
+            return caption.DesiredSize.Height;
+        }
+    }
+
+    /// <summary>Asks for the images of a print's units at the resolution of the scale; each keeps its image until the new one arrives.</summary>
+    private void LoadHalf( StageHalf half )
+    {
+        var generation = ++ half.Generation;
+        var count = UnitCount( half.Artifacts );
+        foreach ( var shown in half.Shown.Where( unit => unit.Unit < count ) )
+        {
+            _loads.Add( LoadAsync( half.Images, shown.Unit, half.Dpi, () => half.Generation == generation && _halves.Contains( half ), bitmap => shown.Image = bitmap ) );
+        }
+    }
+
+    /// <summary>Zooms by the stated steps from the scale shown now, while Control is held.</summary>
+    private void ZoomByWheel( object? sender, PointerWheelEventArgs wheel )
+    {
+        if ( !wheel.KeyModifiers.HasFlag( KeyModifiers.Control ) || wheel.Delta.Y == 0 || Plan is null )
+            return;
+
+        wheel.Handled = true;
+        var percent = PrintPreviewScale.Step( ShownPercent, wheel.Delta.Y > 0 );
+        Change( ( view, _ ) => view with
+        {
+            Zoom = PrintPreviewZoom.Custom,
+            ZoomPercent = percent
+        } );
+    }
+
+    private ImmutableArray<PrintGuide> Guides( PrintArtifacts artifacts, PrintProfile profile, int unit )
+    {
+        if ( View.Surface == PrintPreviewSurface.Pages )
+        {
+            var page = PrintPreviewGuides.ForPage( profile, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers );
+            return [ new( PrintGuideKind.Bleed, page.Bleed ), new( PrintGuideKind.Text, page.Text ), new( PrintGuideKind.Trim, page.Trim ) ];
+        }
+
+        var side = PrintPreviewGuides.ForSide( artifacts.Sheets, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers );
+        return
+        [
+            new( PrintGuideKind.Printable, side.Printable ),
+            .. side.Pages.Select( page => new PrintGuide( PrintGuideKind.Bleed, page.Bleed ) ),
+            .. side.Pages.Select( page => new PrintGuide( PrintGuideKind.Trim, page.Trim ) )
+        ];
+    }
+
+    private IEnumerable<PrintGuideProblem> GuideProblems( PrintArtifacts artifacts, int unit ) => View.Surface == PrintPreviewSurface.Pages
+        ? PrintPreviewGuides.ForPage( _profile!, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).Problems
+        : PrintPreviewGuides.ForSide( artifacts.Sheets, unit, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).Problems;
+
+    private string UnitName( PrintArtifacts artifacts, int unit )
+    {
+        if ( View.Surface == PrintPreviewSurface.Pages )
+            return UiText.Format( UiText.PrintPreviewPageOf, unit + 1, artifacts.PageCount );
+        var side = artifacts.Sheets.Sides[ unit ];
+        return UiText.Format( UiText.PrintPreviewSideOf, side.Sheet + 1, artifacts.Sheets.SheetCount, side.Back ? UiText.PrintPreviewBack : UiText.PrintPreviewFront );
+    }
+
+    /// <summary>Says where the view stands and at what scale, and names what cannot be printed as stated; nothing is hidden or clamped.</summary>
+    private void ShowStatus()
+    {
+        if ( Artifacts is not { } artifacts || Plan is not { } plan || plan.UnitCount( View.Surface ) == 0 || artifacts.Pdf( View.Surface ).IsDefaultOrEmpty )
+        {
+            _status.Text = Stale ? UiText.PrintPreviewUpdating : "";
+            _problems.Text = "";
+            _problems.IsVisible = false;
+            return;
+        }
+
+        var place = UnitName( artifacts, View.Unit );
+        var scale = UiText.Format( UiText.PrintPreviewScale, ShownPercent );
+        _status.Text = string.Join( " · ", new[]
+        {
+            place, scale, ComparisonStatus( artifacts ), Stale ? UiText.PrintPreviewUpdating : null
+        }.OfType<string>() );
+
+        List<string> problems =
+        [
+            .. ShownUnits.SelectMany( unit => GuideProblems( artifacts, unit.Unit ) )
+                .Distinct()
+                .Select( PrintProblemText.Of )
+        ];
+
+        if ( View.Compare && BeforeNote is { } note )
+        {
+            problems.Add( note );
+        }
+
+        if ( View.Surface == PrintPreviewSurface.Pages && !artifacts.Sheets.Problems.IsEmpty )
+        {
+            problems.Add( PrintProblemText.SheetNote( artifacts ) );
+        }
+
+        if ( View is { Guides: true, Surface: PrintPreviewSurface.Pages } && PrintPreviewGuides.ForPage( _profile!, View.Page, artifacts.PageWidthMicrometers, artifacts.PageHeightMicrometers ).BookMarginsMayDiffer )
+        {
+            problems.Add( UiText.PrintPreviewBookMargins );
+        }
+
+        if ( View.Zoom == PrintPreviewZoom.ActualSize )
+        {
+            problems.Add( UiText.PrintPreviewActualSizeNote );
+        }
+
+        if ( !artifacts.Findings.IsEmpty )
+        {
+            problems.Add( UiText.Format( UiText.PrintPreviewFindings, artifacts.Findings.Length ) );
+        }
+
+        _problems.Text = string.Join( " ", problems );
+        _problems.IsVisible = problems.Count > 0;
+        ToolTip.SetTip( _problems, artifacts.Findings.IsEmpty ? null : string.Join( Environment.NewLine, artifacts.Findings ) );
+    }
+
+    /// <summary>What the comparison finds: how many pages differ in all, and whether the units shown differ; null while the view does not compare.</summary>
+    private string? ComparisonStatus( PrintArtifacts artifacts )
+    {
+        if ( !Comparing )
+            return null;
+
+        var pages = Before!.Pages;
+        var all = pages.Same ? UiText.PrintCompareSame : UiText.Format( UiText.PrintCompareDiffers, pages.ChangedPages.Length, Math.Max( pages.BeforePageCount, pages.AfterPageCount ) );
+        var shownDiffer = ShownUnits.Any( unit => View.Surface == PrintPreviewSurface.Sheets ? pages.Differs( artifacts.Sheets.Sides[ unit.Unit ] ) : pages.Differs( unit.Unit ) );
+        return string.Join( " · ", all, shownDiffer ? UiText.PrintCompareShownDiffer : UiText.PrintCompareShownSame );
+    }
+
+    private StackPanel ThumbnailRow( Thumbnail thumbnail )
+    {
+        var image = new Image
+        {
+            Classes = { StudioClasses.PrintPreviewThumbnail }
+        };
+        var row = new StackPanel
+        {
+            Children =
+            {
+                image, Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), StudioClasses.Muted )
+            }
+        };
+        bool attached;
+
+        row.AttachedToVisualTree += ( _, _ ) =>
+        {
+            attached = true;
+            var generation = _generation;
+            _loads.Add( LoadAsync( _images, thumbnail.Unit, _options.PreviewDpi, () => generation == _generation, ShowThumbnail ) );
+        };
+        row.DetachedFromVisualTree += ( _, _ ) =>
+        {
+            attached = false;
+            ( image.Source as IDisposable )?.Dispose();
+            image.Source = null;
+        };
+        return row;
+
+        void ShowThumbnail( Bitmap bitmap )
+        {
+            if ( !attached )
+            {
+                bitmap.Dispose();
+                return;
+            }
+
+            ( image.Source as IDisposable )?.Dispose();
+            image.Source = bitmap;
+        }
+    }
+
+    /// <summary>Renders one unit of a bound PDF at a resolution on a worker and hands its image over, unless it is no longer wanted by then.</summary>
+    private async Task LoadAsync( PrintPreviewImages images, int unit, int dpi, Func<bool> wanted, Action<Bitmap> show )
+    {
+        try
+        {
+            var png = await images.GetAsync( unit + 1, dpi );
+            var bitmap = await Task.Run( () => PdfDisplayBitmap.Create( png, false ) );
+            if ( !wanted() || _disposed )
+            {
+                bitmap.Dispose();
+                return;
+            }
+
+            show( bitmap );
+        }
+        catch ( OperationCanceledException )
+        {
+        }
+        catch ( Exception error ) when ( error is InvalidDataException or InvalidOperationException or ObjectDisposedException )
+        {
+            // The image of one unit could not be made; the unit stays empty with its guides and its place in the status.
+        }
+    }
+}

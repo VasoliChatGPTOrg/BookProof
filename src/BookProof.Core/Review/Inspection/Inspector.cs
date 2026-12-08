@@ -38,6 +38,7 @@ public static partial class Inspector
         private IElement? _issueElement;
         private readonly Dictionary<string, int> _elements = [], _classes = [], _attributes = [], _pageLabels = [];
         private readonly Dictionary<string, ( string Css, InspectionSource? Source )> _cssSources = [];
+        private readonly HashSet<string> _classesOutsideGeneratedBibliography = new( StringComparer.Ordinal );
         private readonly HashSet<IElement> _referenceTargets = [];
         private readonly List<( ContentDocument Doc, IElement Note )> _allNotes = [];
         private readonly ImmutableHashSet<string> _generatedClasses = profile.AllowGeneratedStyleClasses
@@ -46,7 +47,7 @@ public static partial class Inspector
 
         private void Issue( InspectionRule rule, string message, string location, string severity = WarningSeverity, InspectionSource? source = null, InspectionMessage? caption = null )
         {
-            var row = InspectionRow.ForRule( IssueCategory, rule, message, location, severity ) with
+            var row = ForRule( IssueCategory, rule, message, location, severity ) with
             {
                 Source = source ?? _issueSource ?? ( _issueDocument is not null && _issueElement is not null ? _sourceIndex.Element( _issueDocument, _issueElement ) : null ),
                 LocalizedValue = caption?.Localized()
@@ -117,9 +118,14 @@ public static partial class Inspector
                 _elements[ e.LocalName ] = _elements.GetValueOrDefault( e.LocalName ) + 1;
             }
 
+            var generatedBibliography = InGeneratedBibliography( e );
             foreach ( var c in e.ClassList )
             {
                 _classes[ c ] = _classes.GetValueOrDefault( c ) + 1;
+                if ( !generatedBibliography || !BibliographySemantics.GeneratedClasses.Contains( c ) )
+                {
+                    _classesOutsideGeneratedBibliography.Add( c );
+                }
             }
 
             foreach ( var a in e.Attributes )
@@ -128,7 +134,7 @@ public static partial class Inspector
                 {
                     _attributes[ a.Name ] = _attributes.GetValueOrDefault( a.Name ) + 1;
                 }
-                if ( !profile.AllowedAttributes.Contains( a.Name ) )
+                if ( !profile.AllowedAttributes.Contains( a.Name ) && !IsGeneratedBibliographyMarker( e, a ) )
                 {
                     Issue( InspectionRule.UnapprovedAttribute, a.Name, location );
                 }
@@ -162,7 +168,7 @@ public static partial class Inspector
             }
 
             InspectLinks( doc, e, location );
-            if ( includeInventory && e.LocalName.Length == 2 && e.LocalName[ 0 ] == 'h' && char.IsDigit( e.LocalName[ 1 ] ) )
+            if ( includeInventory && e.LocalName is [ 'h', _ ] && char.IsDigit( e.LocalName[ 1 ] ) )
             {
                 _rows.Add( new InspectionRow( "Structure", e.LocalName, Clip( e.TextContent ), location, Detail: e.OuterHtml ) );
             }
@@ -189,7 +195,7 @@ public static partial class Inspector
             if ( separator < 1 )
                 return name;
             var declaration = MarkupAttributes.Xmlns + ":" + name[ .. separator ];
-            for ( IElement? owner = element; owner is not null; owner = owner.ParentElement )
+            for ( var owner = element; owner is not null; owner = owner.ParentElement )
             {
                 if ( owner.GetAttribute( declaration ) is { } ns )
                     return ns == XmlNamespaces.Xhtml ? name[ ( separator + 1 ) .. ] : name;
@@ -230,80 +236,77 @@ public static partial class Inspector
                     Issue( InspectionRule.PageListTargetIsNotAPageMarker, internalHref, location );
                 }
             }
-            if ( e.LocalName == HtmlTags.Link && ( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation ) && e.GetAttribute( MarkupAttributes.Href ) is { } href && !Book.IsRemote( href ) )
+            if ( e.LocalName != HtmlTags.Link || !( e.GetAttribute( MarkupAttributes.Rel ) ?? "" ).Contains( HtmlGrammar.StylesheetRelation ) || e.GetAttribute( MarkupAttributes.Href ) is not { } href || Book.IsRemote( href ) )
+                return;
+            var path = Book.ResolvePath( doc.Path, href );
+            if ( book.Resources.TryGetValue( path, out var bytes ) )
             {
-                var path = Book.ResolvePath( doc.Path, href );
-                if ( book.Resources.TryGetValue( path, out var bytes ) )
-                {
-                    _cssSources[ path ] = ( Book.Decode( bytes ), _sourceIndex.Resource( path ) );
-                }
-                else
-                {
-                    Issue( InspectionRule.MissingStylesheet, path, location, ErrorSeverity );
-                }
+                _cssSources[ path ] = ( Book.Decode( bytes ), _sourceIndex.Resource( path ) );
+            }
+            else
+            {
+                Issue( InspectionRule.MissingStylesheet, path, location, ErrorSeverity );
             }
         }
 
         private void InspectPage( IElement e, string location )
         {
-            if ( Semantics.IsPage( e ) )
+            if ( !Semantics.IsPage( e ) )
+                return;
+            var label = Semantics.PageLabel( e );
+            _pageLabels[ label ] = _pageLabels.GetValueOrDefault( label ) + 1;
+            if ( includeInventory )
             {
-                var label = Semantics.PageLabel( e );
-                _pageLabels[ label ] = _pageLabels.GetValueOrDefault( label ) + 1;
-                if ( includeInventory )
-                {
-                    _rows.Add( new InspectionRow( "Pages", $"{++ _pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
-                }
-                if ( string.IsNullOrWhiteSpace( label ) )
-                {
-                    Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
-                }
+                _rows.Add( new InspectionRow( "Pages", $"{++ _pageNumber:000} · {label}", e.Id ?? "", location, Detail: e.OuterHtml ) );
+            }
+            if ( string.IsNullOrWhiteSpace( label ) )
+            {
+                Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
+            }
 
-                if ( string.IsNullOrEmpty( e.Id ) )
-                {
-                    Issue( InspectionRule.PageIdMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageIdHelp ) ), location );
-                }
+            if ( string.IsNullOrEmpty( e.Id ) )
+            {
+                Issue( InspectionRule.PageIdMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageIdHelp ) ), location );
             }
         }
 
         private void InspectFootnote( ContentDocument doc, IElement e, string location )
         {
-            if ( Semantics.IsNoteRef( e ) )
+            if ( !Semantics.IsNoteRef( e ) )
+                return;
+            var target = Semantics.ResolveLink( book, doc, e.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDoc );
+            if ( target is null || !Semantics.IsNote( target ) )
             {
-                var target = Semantics.ResolveLink( book, doc, e.GetAttribute( MarkupAttributes.Href ) ?? "", out var targetDoc );
-                if ( target is null || !Semantics.IsNote( target ) )
+                if ( e.GetAttribute( MarkupAttributes.Href ) is { } href )
                 {
-                    if ( e.GetAttribute( MarkupAttributes.Href ) is { } href )
-                    {
-                        Issue( InspectionRule.BrokenFootnoteReference, href, location, ErrorSeverity );
-                    }
-                    else
-                    {
-                        Issue( InspectionRule.BrokenFootnoteReference, new InspectionMessage( nameof( ErrorText.InspectionMissingHref ) ), location, ErrorSeverity );
-                    }
+                    Issue( InspectionRule.BrokenFootnoteReference, href, location, ErrorSeverity );
                 }
                 else
                 {
-                    _referenceTargets.Add( target );
-                    var backlinks = target.QuerySelectorAll( HtmlGrammar.LocalLinks ).Where( a =>
-                    {
-                        var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( MarkupAttributes.Href )!, out _ );
-                        return resolved == e;
-                    } ).ToList();
-                    if ( backlinks.Count == 0 )
-                    {
-                        Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ErrorText.InspectionMissingFootnoteBacklinkHelp ) ), location );
-                    }
+                    Issue( InspectionRule.BrokenFootnoteReference, new InspectionMessage( nameof( ErrorText.InspectionMissingHref ) ), location, ErrorSeverity );
                 }
-                if ( includeInventory )
+            }
+            else
+            {
+                _referenceTargets.Add( target );
+                var backlinks = target.QuerySelectorAll( HtmlGrammar.LocalLinks ).Where( a =>
                 {
-                    _rows.Add( new InspectionRow( "Footnotes",
-                        $"{++ _noteNumber:000} · {e.TextContent.Trim()}",
-                        e.GetAttribute( MarkupAttributes.Href ) ?? "",
-                        location,
-                        target is null ? ErrorSeverity : InformationSeverity,
-                        $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
+                    var resolved = Semantics.ResolveLink( book, targetDoc!, a.GetAttribute( MarkupAttributes.Href )!, out _ );
+                    return resolved == e;
+                } ).ToList();
+                if ( backlinks.Count == 0 )
+                {
+                    Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ErrorText.InspectionMissingFootnoteBacklinkHelp ) ), location );
                 }
+            }
+            if ( includeInventory )
+            {
+                _rows.Add( new InspectionRow( "Footnotes",
+                    $"{++ _noteNumber:000} · {e.TextContent.Trim()}",
+                    e.GetAttribute( MarkupAttributes.Href ) ?? "",
+                    location,
+                    target is null ? ErrorSeverity : InformationSeverity,
+                    $"REFERENCE\n{e.OuterHtml}\n\nNOTE\n{target?.TextContent}\n\nMARKUP\n{target?.OuterHtml}" ) );
             }
         }
 
@@ -311,15 +314,14 @@ public static partial class Inspector
         {
             foreach ( var ( doc, note ) in _allNotes )
             {
-                if ( !_referenceTargets.Contains( note ) )
-                {
-                    var unnamed = new InspectionMessage( nameof( ErrorText.InspectionMissingId ) );
-                    Issue( InspectionRule.UnreferencedFootnote,
-                        note.Id ?? unnamed.Invariant(),
-                        doc.Path + "#" + note.Id,
-                        source: _sourceIndex.Element( doc, note ),
-                        caption: note.Id is null ? unnamed : null );
-                }
+                if ( _referenceTargets.Contains( note ) )
+                    continue;
+                var unnamed = new InspectionMessage( nameof( ErrorText.InspectionMissingId ) );
+                Issue( InspectionRule.UnreferencedFootnote,
+                    note.Id ?? unnamed.Invariant(),
+                    doc.Path + "#" + note.Id,
+                    source: _sourceIndex.Element( doc, note ),
+                    caption: note.Id is null ? unnamed : null );
             }
 
             foreach ( var ( label, count ) in _pageLabels.Where( x => x.Value > 1 ) )
@@ -359,7 +361,29 @@ public static partial class Inspector
             }
         }
 
-        private bool ApprovedClass( string name ) => profile.AllowedClasses.Contains( name ) || _generatedClasses.Contains( name );
+        /// <summary>
+        /// A class is approved by the profile, as a generated style class, or as generated bibliography vocabulary that the
+        /// book uses only inside generated bibliographies.
+        /// </summary>
+        private bool ApprovedClass( string name ) => profile.AllowedClasses.Contains( name ) || _generatedClasses.Contains( name ) ||
+            BibliographySemantics.GeneratedClasses.Contains( name ) && !_classesOutsideGeneratedBibliography.Contains( name );
+
+        /// <summary>Whether <paramref name="attribute"/> is the marker of a generated bibliography section.</summary>
+        private static bool IsGeneratedBibliographyMarker( IElement element, IAttr attribute )
+            => attribute.Name == MarkupAttributes.DataBookproofGenerated && IsGeneratedBibliographySection( element );
+
+        private static bool IsGeneratedBibliographySection( IElement element )
+            => element.LocalName == HtmlTags.Section && element.GetAttribute( MarkupAttributes.DataBookproofGenerated ) == BibliographySemantics.Generated;
+
+        private static bool InGeneratedBibliography( IElement element )
+        {
+            for ( var current = element; current is not null; current = current.ParentElement )
+            {
+                if ( IsGeneratedBibliographySection( current ) )
+                    return true;
+            }
+            return false;
+        }
 
         private void InspectMetadata()
         {
@@ -380,10 +404,9 @@ public static partial class Inspector
         private void InspectStyles()
         {
             var parser = new CssParser();
-            foreach ( var ( source, entry ) in _cssSources )
+            foreach ( var ( source, ( css, issueSource ) ) in _cssSources )
             {
-                var css = entry.Css;
-                _issueSource = entry.Source;
+                _issueSource = issueSource;
                 if ( CssImport().IsMatch( css ) )
                 {
                     Issue( InspectionRule.CssImport, new InspectionMessage( nameof( ErrorText.InspectionCssImportHelp ) ), source );

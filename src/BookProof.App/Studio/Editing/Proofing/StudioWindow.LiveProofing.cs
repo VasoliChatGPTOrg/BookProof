@@ -16,8 +16,7 @@ public sealed partial class StudioWindow
         };
         if ( !State.Proofing.Live && _proofingQueue?.Live == true )
         {
-            _proofingQueue = null;
-            _activeProofingIssue = null;
+            ClearProofingQueue();
         }
         Session.Touch();
     }
@@ -38,17 +37,27 @@ public sealed partial class StudioWindow
         var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         LiveProofingTask = _liveProofing.RunAsync( async work =>
         {
-            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token );
-            var scanned = await Task.Run( () => Inspect( work.Token ), work.Token );
-            if ( work.IsCurrent && !_closed && State.Proofing.Live && ReferenceEquals( session, Session ) && session.ChangeVersion == version &&
-                OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.ActivePath == buffer.Path &&
-                State.OpenDocumentPathsFor( BookSide.Revision, book ).Contains( buffer.Path ) )
+            // A cancelled or outdated pass is recorded as cancelled; the registry keeps the last published result.
+            var run = _findings.Begin( FindingSource.Proofing, new( session, book, version ) );
+            try
             {
-                var request = new ProofingScope( session, book, version, ProofingScopeKind.Section, buffer.Path, null,
-                    [ scanned.Source ], UiText.LiveProofingChangedSource );
-                SetProofingResults( request, settings, scanned.Findings, live: true, providers: scanned.Providers );
+                await Task.Delay( Options.Timing.DraftPreviewMilliseconds, work.Token );
+                var scanned = await Task.Run( () => Inspect( work.Token ), work.Token );
+                if ( work.IsCurrent && !_closed && State.Proofing.Live && ReferenceEquals( session, Session ) && session.ChangeVersion == version &&
+                    OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.ActivePath == buffer.Path &&
+                    State.OpenDocumentPathsFor( BookSide.Revision, book ).Contains( buffer.Path ) )
+                {
+                    var request = new ProofingScope( session, book, version, ProofingScopeKind.Section, buffer.Path, null,
+                        [ scanned.Source ], UiText.LiveProofingChangedSource );
+                    SetProofingResults( run, request, settings, scanned.Findings, live: true, providers: scanned.Providers );
+                }
+            }
+            finally
+            {
+                _findings.Cancel( run );
             }
         } );
+        return;
 
         ( ScopedProofingSource Source, ProofingDiagnostic[] Findings, ProofingProviders Providers ) Inspect( CancellationToken ct )
         {
@@ -56,18 +65,16 @@ public sealed partial class StudioWindow
             var source = new ScopedProofingSource( buffer.Path, snapshot.Text, range.Offset, range.Offset + range.Length, exclusions );
             var providers = LoadProofingProviders( settings, ct );
             var findings = ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, settings, providers, ct );
-            return ( source, source.Included( findings, finding => finding.Range ).ToArray(), providers );
+            return ( source, [ .. source.Included( findings, finding => finding.Range ) ], providers );
         }
     }
 
     private void StopLiveProofing()
     {
         _liveProofing.Cancel();
-        if ( _proofingQueue?.Live == true )
-        {
-            _proofingQueue = null;
-            _activeProofingIssue = null;
-        }
+        if ( _proofingQueue?.Live != true )
+            return;
+        ClearProofingQueue();
     }
 
     private void UpdateLiveProofingStatus( int visible )

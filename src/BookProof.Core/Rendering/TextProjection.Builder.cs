@@ -15,7 +15,6 @@ public sealed partial class TextProjection
         private readonly Dictionary<IElement, bool> _hidden = [];
         private Dictionary<string, PageMarker?> _referencePages = [];
         private readonly Dictionary<string, int> _referencePositions = [];
-        private readonly List<InlineAnnotation> _annotations = [];
         private int _blockStart;
         private string _blockKind = HtmlTags.Paragraph, _blockLabel = "";
         private ContentDocument? _document;
@@ -52,7 +51,6 @@ public sealed partial class TextProjection
                 Tokens = Tokenize( raw, options, cancellationToken ).AsReadOnly(),
                 ReferencePages = new ReadOnlyDictionary<string, PageMarker?>( _referencePages ),
                 ReferencePositions = new ReadOnlyDictionary<string, int>( _referencePositions ),
-                Annotations = _annotations.AsReadOnly(),
                 MainTextLength = mainTextLength
             };
         }
@@ -125,7 +123,7 @@ public sealed partial class TextProjection
             cancellationToken.ThrowIfCancellationRequested();
             switch ( node )
             {
-                case IText text when text.Data.Length > 0:
+                case IText { Data.Length: > 0 } text:
                     _segments.Add( new TextSegment( text, Document, _text.Length, text.Data.Length, inherited ) );
                     _text.Append( text.Data );
                     break;
@@ -157,11 +155,10 @@ public sealed partial class TextProjection
             {
                 Visit( child, style, root );
             }
-            if ( isBlock )
-            {
-                Flush();
-                _blockKind = previousKind;
-            }
+            if ( !isBlock )
+                return;
+            Flush();
+            _blockKind = previousKind;
         }
 
         private bool Exclude( IElement element, IElement? root )
@@ -178,15 +175,14 @@ public sealed partial class TextProjection
                 AppendReference( element );
                 return true;
             }
-            if ( _readingNotes && element != root && Semantics.IsNote( element ) )
+            if ( !_readingNotes )
+                return IsHidden( element );
+            if ( element != root && Semantics.IsNote( element ) )
                 return true;
-            if ( _readingNotes && element.LocalName == HtmlTags.Anchor )
-            {
-                var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-                if ( Semantics.IsBacklink( element ) || target is not null && Semantics.IsNoteRef( target ) )
-                    return true;
-            }
-            return IsHidden( element );
+            if ( element.LocalName != HtmlTags.Anchor )
+                return IsHidden( element );
+            var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
+            return Semantics.IsBacklink( element ) || target is not null && Semantics.IsNoteRef( target ) || IsHidden( element );
         }
 
         private void AppendPage( IElement element )
@@ -196,7 +192,6 @@ public sealed partial class TextProjection
             var key = Semantics.Key( Document.Path, element );
             var label = Semantics.PageLabel( element );
             _pages.Add( new PageMarker( key, label, Document.Path, _text.Length, _pages.Count ) );
-            _annotations.Add( new InlineAnnotation( _text.Length, InlineAnnotation.PageKind, label, key, "" ) );
         }
 
         private void AppendReference( IElement element )
@@ -206,8 +201,6 @@ public sealed partial class TextProjection
             var key = Semantics.Key( Document.Path, element );
             _referencePages[ key ] = _pages.LastOrDefault();
             _referencePositions[ key ] = _text.Length;
-            var target = Semantics.ResolveLink( book, Document, element.GetAttribute( MarkupAttributes.Href ) ?? "", out _ );
-            _annotations.Add( new InlineAnnotation( _text.Length, InlineAnnotation.FootnoteKind, element.TextContent.Trim(), key, target?.TextContent ?? ErrorText.InspectionRuleBrokenFootnoteReference ) );
         }
 
         private bool IsHidden( IElement element )

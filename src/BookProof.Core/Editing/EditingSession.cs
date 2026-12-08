@@ -3,10 +3,10 @@ namespace Vipl.BookProof.Core;
 /// <summary>Shared document, draft and transaction model; rendering never owns book data.</summary>
 public sealed partial class EditingSession
 {
-    public const int DefaultHistoryLimit = 64;
+    private const int DefaultHistoryLimit = 64;
     public const long DefaultHistoryByteLimit = 128L * 1024 * 1024;
 
-    public ReviewProject Project { get; private set; }
+    public ReviewProject Project { get; }
     public WorkspaceState Workspace { get; }
 
     private readonly List<SourceBuffer> _buffers = [];
@@ -88,6 +88,8 @@ public sealed partial class EditingSession
                     Occurrences = []
                 } );
             }
+
+            Project.ReplaceReferences( Project.References.Unplaced() );
         }
     }
 

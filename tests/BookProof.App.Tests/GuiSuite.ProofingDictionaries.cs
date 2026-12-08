@@ -20,8 +20,7 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( dialog, UiText.Apply, saving );
         Check( studio.State.ProjectDictionary.Single().Text == "accepted" );
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().Evidence == "pаssage" );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && studio.Session.HistoryCount == 0 );
-        studio.CloseTestSession();
+        CloseUnchangedSource( studio, source );
 
         var second = OpenRevisionSource( source );
         var ( reopened, pending ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
@@ -51,8 +50,8 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( stale, UiText.Apply, editing );
         Check( second.GlobalStatus.Text?.Contains( UiText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
         Check( File.ReadAllText( settings ).Contains( "livre", StringComparison.Ordinal ) && second.State.ProjectDictionary.Count == 0 );
-        Check( buffer.Draft == draft && buffer.Error is not null && second.Session.ChangeVersion == version &&
-            second.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
+        Check( buffer is { Draft: draft, Error: not null } && second.Session.ChangeVersion == version &&
+               second.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         second.CloseTestSession();
     }
 
@@ -108,7 +107,7 @@ internal sealed partial class GuiSuite
         other.CloseTestSession();
     }
 
-    private void PickProofingTerm( StudioWindow studio, string term )
+    private static void PickProofingTerm( StudioWindow studio, string term )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", term, 0 );
         var anchor = code.CaretOffset;

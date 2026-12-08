@@ -46,10 +46,10 @@ internal static class CrashReportText
         {ExceptionHeading}
         """.ReplaceLineEndings( Environment.NewLine ) + Environment.NewLine + exception + Environment.NewLine;
 
-    private static string OccurrenceLines( ReportOccurrences? occurrences ) => occurrences is not { } repeated ? "" : $"""
+    private static string OccurrenceLines( ReportOccurrences? occurrences ) => occurrences is null ? "" : $"""
 
-        {Occurrences}: {repeated.Count}
-        {FirstOccurrence}: {repeated.First:O}
-        {LastOccurrence}: {repeated.Last:O}
+        {Occurrences}: {occurrences.Count}
+        {FirstOccurrence}: {occurrences.First:O}
+        {LastOccurrence}: {occurrences.Last:O}
         """;
 }

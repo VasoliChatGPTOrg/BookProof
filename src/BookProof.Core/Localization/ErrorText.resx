@@ -1412,6 +1412,36 @@ AFTER
   <data name="SerbianTransliterationChange" xml:space="preserve">
     <value>Serbian transliteration</value>
   </data>
+  <data name="TransliterationOutsideAlphabet" xml:space="preserve">
+    <value>Left as written: the word has characters outside the Serbian alphabet, such as a foreign word, a formula or a name with digits.</value>
+  </data>
+  <data name="TransliterationAmbiguousDigraph" xml:space="preserve">
+    <value>Check this word: a prefix may end inside its lj, nj or dž, which was read as one letter.</value>
+  </data>
+  <data name="TransliterationPossibleRomanNumeral" xml:space="preserve">
+    <value>Check this word: it may be a Roman numeral, which stays in Latin letters.</value>
+  </data>
+  <data name="TextChangeSplitByMarkup" xml:space="preserve">
+    <value>Left as written: the change would have to move markup inside this text.</value>
+  </data>
+  <data name="TextChangeNeedsWellFormedXhtml" xml:space="preserve">
+    <value>The text cannot be changed because the XHTML is not well-formed at line {0}, column {1}. Nothing was changed.</value>
+  </data>
+  <data name="AsciiFoldingChange" xml:space="preserve">
+    <value>ASCII spelling</value>
+  </data>
+  <data name="AsciiFoldingLossy" xml:space="preserve">
+    <value>Lossy: the ASCII spelling drops marks or letters that cannot be restored from it.</value>
+  </data>
+  <data name="AsciiFoldingNoSpelling" xml:space="preserve">
+    <value>Left as written: the word has letters without an ASCII spelling.</value>
+  </data>
+  <data name="PreparationDocumentRefused" xml:space="preserve">
+    <value>{0} could not be prepared: {1}</value>
+  </data>
+  <data name="UnknownDeclaredEncoding" xml:space="preserve">
+    <value>The source declares the encoding “{0}”, which BookProof cannot read. Save the file as UTF-8 or declare a supported encoding. Nothing was imported.</value>
+  </data>
   <data name="JoinOcrLineWrap" xml:space="preserve">
     <value>Join likely OCR line wrap</value>
   </data>
@@ -1442,6 +1472,9 @@ AFTER
   <data name="HeuristicProposalsOverlap" xml:space="preserve">
     <value>The accepted heuristic proposals overlap. Run the heuristics again.</value>
   </data>
+  <data name="HeuristicDocumentUnreadable" xml:space="preserve">
+    <value>The document is not well-formed XHTML, so no heuristic read it and it stays as written.</value>
+  </data>
   <data name="HeuristicEvidenceOpenSentence" xml:space="preserve">
     <value>The first block ends without closing its sentence ({0}).</value>
   </data>
@@ -1463,14 +1496,8 @@ AFTER
   <data name="HeuristicEvidenceUnknownLineLength" xml:space="preserve">
     <value>There are too few blocks to compare line lengths.</value>
   </data>
-  <data name="HeuristicEvidenceClassDropped" xml:space="preserve">
-    <value>The next block's class {0} differs and is not kept.</value>
-  </data>
   <data name="HeuristicEvidenceLineEndHyphen" xml:space="preserve">
     <value>The line ends with the hyphen in {0}.</value>
-  </data>
-  <data name="HeuristicEvidenceDiscretionaryHyphen" xml:space="preserve">
-    <value>The split ends with a soft hyphen, which only marks where a line may break.</value>
   </data>
   <data name="HeuristicEvidenceJoinedWordFound" xml:space="preserve">
     <value>The joined word {0} occurs elsewhere in the book (occurrences: {1}).</value>
@@ -1483,9 +1510,6 @@ AFTER
   </data>
   <data name="HeuristicEvidenceHyphenatedFormMissing" xml:space="preserve">
     <value>The hyphenated form {0} does not occur elsewhere in the book.</value>
-  </data>
-  <data name="HeuristicEvidenceCapitalizedContinuation" xml:space="preserve">
-    <value>The continuation starts with a capital letter, as a compound or a name does.</value>
   </data>
   <data name="HeuristicEvidenceCompoundPrefix" xml:space="preserve">
     <value>{0} is a prefix that usually keeps its hyphen.</value>
@@ -1676,6 +1700,9 @@ AFTER
   <data name="ProofingTextProposal" xml:space="preserve">
     <value>{0} → {1}</value>
   </data>
+  <data name="ProofingReplacementNotOffered" xml:space="preserve">
+    <value>The finding does not offer this replacement.</value>
+  </data>
   <data name="InvalidProofingTerm" xml:space="preserve">
     <value>Enter a nonempty term containing letters.</value>
   </data>
@@ -1714,6 +1741,15 @@ AFTER
   </data>
   <data name="TypographyHyphenAsDash" xml:space="preserve">
     <value>Hyphen used as a dash</value>
+  </data>
+  <data name="PlainPunctuationChange" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="PunctuationUnpairedQuote" xml:space="preserve">
+    <value>Left as written: this quotation mark has no partner, or it could either open or close a quotation.</value>
+  </data>
+  <data name="PunctuationUnknownQuoteConvention" xml:space="preserve">
+    <value>Left as written: the quotation marks of this text's language are not known. Declare the language or choose plain punctuation.</value>
   </data>
   <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
     <value>Space before punctuation</value>
@@ -1772,11 +1808,137 @@ AFTER
   <data name="CitationAnchorChanged" xml:space="preserve">
     <value>The selected citation range no longer matches the revision. Select it again.</value>
   </data>
+  <data name="InvalidReferenceSystems" xml:space="preserve">
+    <value>The reference systems contain invalid or unsupported works, sources, schemes, labels or coordinates.</value>
+  </data>
+  <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
+    <value>The project's reference systems use format version {0}; this BookProof reads version {1}. Open the project in a newer BookProof.</value>
+  </data>
+  <data name="MalformedReferenceSystems" xml:space="preserve">
+    <value>The project's reference systems are malformed at {0}.</value>
+  </data>
+  <data name="ReferenceSystemsChanged" xml:space="preserve">
+    <value>The reference systems changed. Reopen them and try again.</value>
+  </data>
+  <data name="ReferenceAnchorDraftPending" xml:space="preserve">
+    <value>Apply or discard edits to the document of a reference coordinate before changing its anchor.</value>
+  </data>
+  <data name="ReferenceAnchorChanged" xml:space="preserve">
+    <value>The text of a reference coordinate no longer matches the revision. Select it again.</value>
+  </data>
   <data name="ReferenceImportMalformed" xml:space="preserve">
     <value>The bibliography contains malformed data or is not encoded as UTF-8.</value>
   </data>
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
+  </data>
+  <data name="CslStyleMalformed" xml:space="preserve">
+    <value>The citation style is not a well-formed CSL 1.0 style.</value>
+  </data>
+  <data name="CslStyleTooLarge" xml:space="preserve">
+    <value>The citation style is larger than {0} characters.</value>
+  </data>
+  <data name="CslStyleVersion" xml:space="preserve">
+    <value>CSL version “{0}” is not supported; choose a CSL 1.0 style.</value>
+  </data>
+  <data name="CslStyleDependent" xml:space="preserve">
+    <value>This is a dependent citation style. Install its parent style ({0}) and choose that one.</value>
+  </data>
+  <data name="CitationStyleUnavailable" xml:space="preserve">
+    <value>The project's citation style “{0}” is not available in this BookProof. Choose another style; citation text in the book is unchanged.</value>
+  </data>
+  <data name="CitationStyleUnreadable" xml:space="preserve">
+    <value>The project's imported citation style “{0}” cannot be read: {1} Choose another style; citation text in the book is unchanged.</value>
+  </data>
+  <data name="BibliographyHasNoCitations" xml:space="preserve">
+    <value>The book has no linked citations whose text is still in the book, so there is nothing to list. Link citations first.</value>
+  </data>
+  <data name="BibliographyStyleHasNone" xml:space="preserve">
+    <value>The citation style “{0}” defines no bibliography. Choose a style with a bibliography.</value>
+  </data>
+  <data name="BibliographyIsEmpty" xml:space="preserve">
+    <value>The style renders every cited record as an empty entry, so no bibliography was inserted. Complete the records’ metadata or choose another style.</value>
+  </data>
+  <data name="BibliographyHeadingInvalid" xml:space="preserve">
+    <value>Enter a bibliography heading of at most {0} characters.</value>
+  </data>
+  <data name="BibliographyAlreadyInDocument" xml:space="preserve">
+    <value>This document already holds the generated bibliography, and a book holds one. Edit or remove it before generating another.</value>
+  </data>
+  <data name="BibliographyAlreadyGenerated" xml:space="preserve">
+    <value>The book already holds the generated bibliography in {0}, and a book holds one. Edit or remove it before generating another.</value>
+  </data>
+  <data name="BibliographyNeedsCaret" xml:space="preserve">
+    <value>Place the caret where the bibliography goes instead of selecting text.</value>
+  </data>
+  <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
+    <value>A bibliography goes between blocks or at a paragraph boundary, not inside a heading, list, table or inline element.</value>
+  </data>
+  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
+    <value>The book has no editable spine document that could hold the bibliography.</value>
+  </data>
+  <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
+    <value>This document writes XHTML with a namespace prefix; the bibliography can be inserted only in a document that uses the default XHTML namespace.</value>
+  </data>
+  <data name="CslStyleUnknownMacro" xml:space="preserve">
+    <value>The citation style calls the macro “{0}”, which it does not define.</value>
+  </data>
+  <data name="CslStyleMacroDepth" xml:space="preserve">
+    <value>The citation style calls macros recursively or more than {0} levels deep.</value>
+  </data>
+  <data name="CslDocumentTooComplex" xml:space="preserve">
+    <value>The citation style or locale has more than {0} elements or nests them more than {1} levels deep.</value>
+  </data>
+  <data name="CslLocaleMalformed" xml:space="preserve">
+    <value>The citation locale is not a well-formed CSL locale file.</value>
+  </data>
+  <data name="CslLocaleTooLarge" xml:space="preserve">
+    <value>The citation locale is larger than {0} characters.</value>
+  </data>
+  <data name="CslItemsMalformed" xml:space="preserve">
+    <value>The bibliographic data is not valid CSL JSON, or an item has no ID.</value>
+  </data>
+  <data name="CslItemsTooLarge" xml:space="preserve">
+    <value>The bibliographic data is larger than {0} bytes.</value>
+  </data>
+  <data name="CslTooManyItems" xml:space="preserve">
+    <value>More than {0} bibliographic items cannot be rendered at once.</value>
+  </data>
+  <data name="CslDuplicateItem" xml:space="preserve">
+    <value>The bibliographic data contains the item ID “{0}” more than once.</value>
+  </data>
+  <data name="CslTooManyCites" xml:space="preserve">
+    <value>More than {0} cited items cannot be rendered at once.</value>
+  </data>
+  <data name="CslRenderBudgetExceeded" xml:space="preserve">
+    <value>The citation style needs more than {0} rendering steps for one citation or entry.</value>
+  </data>
+  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
+    <value>Disambiguating the citations needs more than {0} citation renderings.</value>
+  </data>
+  <data name="CslFindingUnsupportedElement" xml:space="preserve">
+    <value>Line {1}: the style element “{0}” is not supported and renders nothing.</value>
+  </data>
+  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
+    <value>Line {1}: the style attribute “{0}” is not supported and has no effect.</value>
+  </data>
+  <data name="CslFindingUnsupportedValue" xml:space="preserve">
+    <value>Line {1}: the style setting “{0}” is not supported; the default applies.</value>
+  </data>
+  <data name="CslFindingLocaleFallback" xml:space="preserve">
+    <value>No citation locale matches the language: {0}.</value>
+  </data>
+  <data name="CslFindingMissingTerm" xml:space="preserve">
+    <value>No citation locale defines the term “{0}”; it renders nothing.</value>
+  </data>
+  <data name="CslFindingUnresolvedItem" xml:space="preserve">
+    <value>A citation cites “{0}”, which is not in the bibliographic data; it is left out.</value>
+  </data>
+  <data name="CslFindingEmptyOutput" xml:space="preserve">
+    <value>“{0}” renders empty with this style, because its metadata is missing.</value>
+  </data>
+  <data name="CslFindingsOmitted" xml:space="preserve">
+    <value>{0} more citation findings are not listed.</value>
   </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>The workspace file cannot be read.</value>
@@ -1859,6 +2021,36 @@ AFTER
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>This text is already linked to the same records.</value>
   </data>
+  <data name="CitationCaretRequired" xml:space="preserve">
+    <value>Place the caret in the text of a paragraph or other text block, outside a tag or link, to add a citation.</value>
+  </data>
+  <data name="CitationOutsideReadingOrder" xml:space="preserve">
+    <value>This document is not in the book’s reading order (spine), so a citation in it would be neither numbered nor listed in the bibliography. Add the citation in a spine document.</value>
+  </data>
+  <data name="CitationRefreshHasNothing" xml:space="preserve">
+    <value>The book has no citations in its reading order and no generated bibliography, so there is nothing to refresh. Add or link citations first.</value>
+  </data>
+  <data name="CitationRefreshOutOfDate" xml:space="preserve">
+    <value>The book or its citations changed after the refresh was previewed. Refresh again to review the current changes.</value>
+  </data>
+  <data name="CitationRefreshDraftPending" xml:space="preserve">
+    <value>Apply or discard the draft of {0} before refreshing citations; the refresh rewrites that document.</value>
+  </data>
+  <data name="CitationInsideCitation" xml:space="preserve">
+    <value>The caret is inside the text of another citation. Place it before or after that citation.</value>
+  </data>
+  <data name="CitationReplacementRefused" xml:space="preserve">
+    <value>Only a selection inside one paragraph that holds whole inline elements without IDs and no citation text can be replaced. Add the citation at the caret instead.</value>
+  </data>
+  <data name="CitationRendersNoText" xml:space="preserve">
+    <value>The citation style renders no text for these records. Choose other records or add their metadata.</value>
+  </data>
+  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
+    <value>The active validation profile does not allow the span element and ID attribute a citation needs.</value>
+  </data>
+  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
+    <value>The active validation profile does not allow the note markup a citation in a note style needs: the a, aside, p and span elements with the id, href, epub:type, role and xmlns:epub attributes.</value>
+  </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Duplicate ID</value>
   </data>
@@ -1886,6 +2078,18 @@ AFTER
   <data name="CompletionVocabularyValueHelp" xml:space="preserve">
     <value>Value this format defines for the attribute</value>
   </data>
+  <data name="CredentialIdentityInvalid" xml:space="preserve">
+    <value>A credential name consists of 1 to 64 ASCII letters, digits, hyphens, underscores or periods.</value>
+  </data>
+  <data name="CredentialStoreUnavailable" xml:space="preserve">
+    <value>This system offers no secure credential storage, so the secret was not kept.</value>
+  </data>
+  <data name="CredentialStoreRefused" xml:space="preserve">
+    <value>The system credential storage refused or failed the request.</value>
+  </data>
+  <data name="CredentialStoreTimedOut" xml:space="preserve">
+    <value>The system credential storage did not answer in time.</value>
+  </data>
   <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
     <value>The reference library answered in a form BookProof does not read.</value>
   </data>
@@ -1900,6 +2104,21 @@ AFTER
   </data>
   <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
     <value>That reference library is not one this provider offers.</value>
+  </data>
+  <data name="ZoteroWebKeyMalformed" xml:space="preserve">
+    <value>A Zotero API key consists of letters and digits only.</value>
+  </data>
+  <data name="ZoteroWebKeyRefused" xml:space="preserve">
+    <value>Zotero refused the API key. It is not sent again until you connect with a valid key.</value>
+  </data>
+  <data name="ZoteroWebKeyCannotRead" xml:space="preserve">
+    <value>The Zotero API key is not allowed to read any library.</value>
+  </data>
+  <data name="ZoteroWebThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait before asking again. Try again in a few minutes.</value>
+  </data>
+  <data name="ZoteroWebUnreachable" xml:space="preserve">
+    <value>The Zotero web API cannot be reached. Check the internet connection.</value>
   </data>
   <data name="SelectTextToAnnotate" xml:space="preserve">
     <value>Select the text to annotate first.</value>
@@ -1948,5 +2167,444 @@ AFTER
   </data>
   <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
     <value>A custom paper size needs edges from {0} mm to {1} mm.</value>
+  </data>
+  <data name="ThePrintMarginPresetIsUnknown" xml:space="preserve">
+    <value>The margin preset “{0}” is not known; the pages use the “{1}” margins.</value>
+  </data>
+  <data name="ThePrintLayoutMissesADocument" xml:space="preserve">
+    <value>The reading order lists {0}, which the book does not contain; it is not printed.</value>
+  </data>
+  <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
+    <value>{0} cannot be decoded with the encoding it declares; it is not printed.</value>
+  </data>
+  <data name="ThePrintLayoutDoesNotCarryRootAttributes" xml:space="preserve">
+    <value>The print layout does not apply the attributes {1} of the root or body element of {0}.</value>
+  </data>
+  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
+    <value>{0} does not link the same stylesheets as the first document; in the print layout every stylesheet applies to the whole book.</value>
+  </data>
+  <data name="ThePrintLayoutCannotLoadAResource" xml:space="preserve">
+    <value>The print layout cannot load {0}; what refers to it is printed without it.</value>
+  </data>
+  <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
+    <value>The print layout cannot draw the image {0}.</value>
+  </data>
+  <data name="ThePrintLayoutClipsText" xml:space="preserve">
+    <value>The text “{0}” is cut off by the box that holds it.</value>
+  </data>
+  <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
+    <value>No font has a glyph for “{0}” (U+{1}); the page shows an empty box in its place.</value>
+  </data>
+  <data name="CssRuleNeedsSelector" xml:space="preserve">
+    <value>Rule “{0}” has no selector.</value>
+  </data>
+  <data name="CssRuleSelectsNoElement" xml:space="preserve">
+    <value>Rule “{0}” selects a pseudo-element, which has no style attribute to change.</value>
+  </data>
+  <data name="CssRuleSelectorNotValid" xml:space="preserve">
+    <value>Rule “{0}” has a selector that cannot be read: {1}</value>
+  </data>
+  <data name="CssRuleNeedsOperation" xml:space="preserve">
+    <value>Rule “{0}” has no style operation.</value>
+  </data>
+  <data name="CssRuleOperationNotValid" xml:space="preserve">
+    <value>Rule “{0}” has an operation on “{1}” that cannot run: a property name is not valid, or a value is empty, unbalanced, remote or executable.</value>
+  </data>
+  <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Style change {0} builds on change {1}, which is not accepted.</value>
+  </data>
+  <data name="HtmlRuleOperationNotValid" xml:space="preserve">
+    <value>Rule “{0}” has no operation it can run. Write an element name or “rename to NAME”, “wrap in NAME”, “unwrap”, “remove”, “set NAME=VALUE” or “unset NAME”; scripts, event handlers, embedded content and remote references are refused.</value>
+  </data>
+  <data name="HtmlRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Change {0} changes an element that change {1} changes first; accept change {1} as well.</value>
+  </data>
+  <data name="HtmlRuleChangeBreaksLink" xml:space="preserve">
+    <value>Change {0} would take away “{1}”, which a link in {2} points to. Change the link first or leave this change out.</value>
+  </data>
+  <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
+    <value>The accepted changes would leave {0} not well-formed: {1}</value>
+  </data>
+  <data name="PrintOnlyCssTooLong" xml:space="preserve">
+    <value>The print-only CSS is longer than {0} characters; none of it is used.</value>
+  </data>
+  <data name="PrintOnlyCssNotClosed" xml:space="preserve">
+    <value>The print-only CSS has a block, string, comment or parenthesis that does not close; none of it is used.</value>
+  </data>
+  <data name="PrintOnlyCssImportRefused" xml:space="preserve">
+    <value>Print-only CSS, line {0}: @import is not used, because print-only CSS loads no other stylesheet.</value>
+  </data>
+  <data name="PrintOnlyCssRuleNotSupported" xml:space="preserve">
+    <value>Print-only CSS, line {0}: {1} is not used. Print-only CSS takes style rules, @media, @supports and @page.</value>
+  </data>
+  <data name="PrintOnlyCssResourceRefused" xml:space="preserve">
+    <value>Print-only CSS, line {0}: “{1}” is not used, because print-only CSS names no resource.</value>
+  </data>
+  <data name="PrintOnlyCssScriptRefused" xml:space="preserve">
+    <value>Print-only CSS, line {0}: “{1}” is not used, because it could run script or hides its value behind an escape.</value>
+  </data>
+  <data name="PrintStylePropertyNameNotValid" xml:space="preserve">
+    <value>“{0}” in the list of CSS properties to remove is not a property name; it is ignored.</value>
+  </data>
+  <data name="PrintShorthandsNotExpanded" xml:space="preserve">
+    <value>{0} shorthand declarations in {1} were kept as written, because their value cannot be split with certainty.</value>
+  </data>
+  <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
+    <value>The profile switches on both "no paragraph spacing" and "blank line between paragraphs". They exclude each other, so neither applies.</value>
+  </data>
+  <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
+    <value>Hyphenation is on, but the book states no language. Words are hyphenated only where the text itself holds soft hyphens.</value>
+  </data>
+  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
+    <value>Hyphenation is on, but the print has no hyphenation patterns for the language {0}. Its words are hyphenated only where the text itself holds soft hyphens.</value>
+  </data>
+  <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
+    <value>The font family “{0}” is not installed and the book does not provide it. The print uses a fallback font.</value>
+  </data>
+  <data name="PrintFontSizeScaleNotValid" xml:space="preserve">
+    <value>The font size scale must list {0} sizes in points, smallest first. The default scale is used.</value>
+  </data>
+  <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
+    <value>The profile switches font embedding or subsetting off. The PDF still embeds subsets of the fonts it uses.</value>
+  </data>
+  <data name="PrintFontLicenseForbidsEmbedding" xml:space="preserve">
+    <value>The license of the font “{0}” does not permit embedding (OS/2 fsType {1}).</value>
+  </data>
+  <data name="PrintFontLicenseForbidsSubsetting" xml:space="preserve">
+    <value>The license of the font “{0}” permits embedding only of the whole font (OS/2 fsType {1}), and the PDF embeds fonts only as subsets.</value>
+  </data>
+  <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
+    <value>The license of the font “{0}” permits embedding bitmaps only (OS/2 fsType {1}), and the PDF embeds outlines.</value>
+  </data>
+  <data name="PrintBookFontRightsUnknown" xml:space="preserve">
+    <value>The font file “{0}” of the book states no embedding rights BookProof can read. The print uses it without confirming that its license permits embedding.</value>
+  </data>
+  <data name="PrintBookFontNotEmbedded" xml:space="preserve">
+    <value>{0} The print does not use this font file of the book and sets its text in a fallback font.</value>
+  </data>
+  <data name="PrintInstalledFontAgainstLicense" xml:space="preserve">
+    <value>{0} The print sets text in this installed font, and the engine cannot leave a font it draws with out of the PDF. Choose another font before distributing the PDF.</value>
+  </data>
+  <data name="PrintOutputLanguageNotValid" xml:space="preserve">
+    <value>The output language of the profile is not a language tag such as “sr-Latn”. The book’s language is used.</value>
+  </data>
+  <data name="PrintCoverFileNotAbsolute" xml:space="preserve">
+    <value>The replacement cover image “{0}” is not named by an absolute path. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileMissing" xml:space="preserve">
+    <value>The replacement cover image “{0}” does not exist. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileTooLarge" xml:space="preserve">
+    <value>The replacement cover image “{0}” is larger than {1} MB. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileNotAnImage" xml:space="preserve">
+    <value>The replacement cover image “{0}” is not a PNG, JPEG, GIF or WebP image. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileUnreadable" xml:space="preserve">
+    <value>The replacement cover image “{0}” cannot be read. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintReplacementCoverTitlePageGenerated" xml:space="preserve">
+    <value>The profile generates a title page in place of the cover, so the replacement cover image is not printed.</value>
+  </data>
+  <data name="PrintReplacementCoverOmitted" xml:space="preserve">
+    <value>The profile leaves the cover out, so the replacement cover image is not printed.</value>
+  </data>
+  <data name="PrintReplacementCoverSourcePreferred" xml:space="preserve">
+    <value>The book has its own cover page and the profile prefers it, so the replacement cover image is not printed. Switch off “Prefer source cover image” to print the replacement.</value>
+  </data>
+  <data name="PrintPublicationDateNotValid" xml:space="preserve">
+    <value>The publication date “{0}” is not a date such as 2026-05-01. The PDF states no publication date.</value>
+  </data>
+  <data name="PrintRatingNotValid" xml:space="preserve">
+    <value>The rating “{0}” is not a number of stars from 0 to {1}. The PDF states no rating.</value>
+  </data>
+  <data name="PrintMetadataNeedsPublicationDate" xml:space="preserve">
+    <value>A PDF states XMP metadata only with a publication date, so these output fields are not written to the PDF: {0}.</value>
+  </data>
+  <data name="PrintMetadataNotInPdfA" xml:space="preserve">
+    <value>PDF/A allows only the metadata schemas it declares, so these output fields are not written to the PDF: {0}.</value>
+  </data>
+  <data name="PrintTitlePagePublisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="PrintTitlePageLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="PrintTitlePageIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PrintTitlePageSeries" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="PrintTitlePagePublicationDate" xml:space="preserve">
+    <value>Publication date</value>
+  </data>
+  <data name="PrintTitlePageDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="PrintContentsFilterNotValid" xml:space="preserve">
+    <value>The contents filter "{0}" is not a regular expression that can be used; no entry was left out.</value>
+  </data>
+  <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
+    <value>The contents entry "{0}" leads to no place in the printed book; it has no page.</value>
+  </data>
+  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed contents did not settle: the pages some entries name may differ from the pages they lead to.</value>
+  </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>The index entry "{0}" points to {1}, where the book marks no index term; the printed index leaves that page out.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>The index entry "{0}" points again to {1}, which an earlier locator already names; the printed index names that page once.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>The index lists the term "{0}" in {1} entries; the printed index joins their pages under one entry.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>The printed index is switched on, but the book marks no index term; no index is printed.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>The book has no index section; the printed index stands behind the last document, without a heading.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>The index entry "{0}" names a place that is not in the printed book; it has no page there.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed index did not settle: the pages some entries name may differ from the pages of their terms.</value>
+  </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to no note of the printed book; its link leads nowhere.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to an ID that {2} elements of its document carry; the print links it to the first of them.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>The footnote "{0}" of {1} is taller than the foot of a page, which the print cannot split, so it is missing from the print. Place the footnotes behind the chapter, behind the book or at their source.</value>
+  </data>
+  <data name="PrintPdfSettingNotApplied" xml:space="preserve">
+    <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
+  </data>
+  <data name="PrintRunningTokenUnknown" xml:space="preserve">
+    <value>The header or footer names "{0}", which is no token; it is printed as written.</value>
+  </data>
+  <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
+    <value>The header or footer does not fit: the margin has no room for it at its offset, or its text is wider than the text area.</value>
+  </data>
+  <data name="PrintPageMapTooLong" xml:space="preserve">
+    <value>The page map holds more than {0} statements; the statements after them are not applied.</value>
+  </data>
+  <data name="PrintPageMapStatementNotUnderstood" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is not a page range, a header or footer variant or an alignment; it is not applied.</value>
+  </data>
+  <data name="PrintPageMapRangeNotValid" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is not a page range: physical pages count from 1 to {2}, and a range cannot end before it starts.</value>
+  </data>
+  <data name="PrintPageMapLabelNotValid" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is not the label of a first page: write none, a number up to {2} or a Roman numeral up to {3}, optionally after a prefix; a prefix before a Roman numeral ends in something other than a letter.</value>
+  </data>
+  <data name="PrintPageMapRangeOverlaps" xml:space="preserve">
+    <value>Page map, line {0}: the pages {1} are already numbered by an earlier line; this range is not applied.</value>
+  </data>
+  <data name="PrintPageMapAlignmentNotValid" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" is no alignment; write center, outside or inside.</value>
+  </data>
+  <data name="PrintPageMapStatementRepeated" xml:space="preserve">
+    <value>Page map, line {0}: "{1}" states again what an earlier line states; it is not applied.</value>
+  </data>
+  <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
+    <value>An automation plan can hold at most {0} stages.</value>
+  </data>
+  <data name="AutomationStageScopeIsNoDocument" xml:space="preserve">
+    <value>The stage "{0}" is limited to "{1}", which is no content document of the book.</value>
+  </data>
+  <data name="TheAutomationPlanFileCannotBeRead" xml:space="preserve">
+    <value>The automation plan file cannot be read.</value>
+  </data>
+  <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
+    <value>The automation plan file has version {0}, which this application does not read.</value>
+  </data>
+  <data name="ThePrintHasNothingToWrite" xml:space="preserve">
+    <value>The print has no pages to write.</value>
+  </data>
+  <data name="ChoosePrintPdfDestination" xml:space="preserve">
+    <value>Choose a .pdf file for the print.</value>
+  </data>
+  <data name="ThePrintPdfMustUseADifferentPath" xml:space="preserve">
+    <value>The PDF must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="ChoosePrintReportDestination" xml:space="preserve">
+    <value>Choose a .txt file for the print report.</value>
+  </data>
+  <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
+    <value>The print report must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>The manifest does not list this file.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>The file {0} is not in the book.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>The spine names the item “{0}”, which the manifest does not list.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>The spine lists {0} more than once.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>The spine item {0} is not a readable XHTML document.</value>
+  </data>
+  <data name="StarDictInfoFileExpected" xml:space="preserve">
+    <value>Choose the .ifo file of a StarDict dictionary.</value>
+  </data>
+  <data name="StarDictInfoInvalid" xml:space="preserve">
+    <value>{0} is not a StarDict dictionary information file.</value>
+  </data>
+  <data name="StarDictVersionNotSupported" xml:space="preserve">
+    <value>StarDict version “{0}” is not supported.</value>
+  </data>
+  <data name="StarDictFileMissing" xml:space="preserve">
+    <value>The StarDict file {0} is missing.</value>
+  </data>
+  <data name="StarDictIndexInvalid" xml:space="preserve">
+    <value>The StarDict file {0} is damaged.</value>
+  </data>
+  <data name="StarDictFileTooLarge" xml:space="preserve">
+    <value>The StarDict file {0} is larger than the supported {1} MB.</value>
+  </data>
+  <data name="DrawOnTextToAddInk" xml:space="preserve">
+    <value>Draw on a paragraph to add ink.</value>
+  </data>
+  <data name="InkChanged" xml:space="preserve">
+    <value>The ink changed meanwhile; try again.</value>
+  </data>
+  <data name="TransformDocumentPathRepeated" xml:space="preserve">
+    <value>Each document needs its own path.</value>
+  </data>
+  <data name="TransformRuleIdUnknown" xml:space="preserve">
+    <value>No rule has the id {0}</value>
+  </data>
+  <data name="PrintSettingUnknown" xml:space="preserve">
+    <value>Unknown print setting: {0}</value>
+  </data>
+  <data name="HtmlMoveRefused" xml:space="preserve">
+    <value>The move cannot be written: a document refuses it or nothing would move.</value>
+  </data>
+  <data name="ChooseAutomationPlanDestination" xml:space="preserve">
+    <value>Choose a .bpautomation file for the automation plan.</value>
+  </data>
+  <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
+    <value>The automation plan must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="ChooseTransformRulesDestination" xml:space="preserve">
+    <value>Choose a .bprules file for the rules.</value>
+  </data>
+  <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
+    <value>The rules must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="ThePrintPdfCannotBeReadBack" xml:space="preserve">
+    <value>The written PDF cannot be read back to check what it holds.</value>
+  </data>
+  <data name="PrintPdfPageBoxes" xml:space="preserve">
+    <value>{0} page(s) in the file: media box {1}, trim box {2}, bleed box {3}.</value>
+  </data>
+  <data name="PrintPdfBoxSize" xml:space="preserve">
+    <value>{0} × {1} mm</value>
+  </data>
+  <data name="PrintPdfNoBox" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="PrintPdfPageSizeDiffers" xml:space="preserve">
+    <value>Page {0} of the file is {1}; the profile states {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPdfNoBleedBox" xml:space="preserve">
+    <value>The profile states a bleed of {0} mm, but the file has no bleed box: its pages end at the trim.</value>
+  </data>
+  <data name="PrintPdfFonts" xml:space="preserve">
+    <value>Fonts in the file: {0}, embedded {1}, as subsets {2}: {3}.</value>
+  </data>
+  <data name="PrintPdfFontNotEmbedded" xml:space="preserve">
+    <value>The font {0} is not embedded in the file; a viewer or printer replaces it with a font of its own.</value>
+  </data>
+  <data name="PrintPdfImages" xml:space="preserve">
+    <value>Image placements in the file: {0}; the lowest resolution is {1} ppi; images drawn smaller than their pixels are resampled to {2}.</value>
+  </data>
+  <data name="PrintPdfImagesKeptAsTheyAre" xml:space="preserve">
+    <value>nothing: they are kept as the book has them</value>
+  </data>
+  <data name="PrintPdfImageBelowResolution" xml:space="preserve">
+    <value>An image on page {0} prints at {1} ppi ({2} × {3} px over {4} × {5} mm), below the {6} ppi the profile states: the book's image has too few pixels.</value>
+  </data>
+  <data name="PrintPdfNotTagged" xml:space="preserve">
+    <value>The profile asks for a tagged PDF, but the file has no structure tree.</value>
+  </data>
+  <data name="PrintPdfTagged" xml:space="preserve">
+    <value>The file is tagged: {0} structure elements ({1}).</value>
+  </data>
+  <data name="PrintPdfFiguresWithoutAlternativeText" xml:space="preserve">
+    <value>{0} figure(s) of the tagged file have no alternative text; the book's images need an alt text that describes them.</value>
+  </data>
+  <data name="PrintPdfTablesWithoutHeaders" xml:space="preserve">
+    <value>{0} table(s) of the tagged file have no header cell.</value>
+  </data>
+  <data name="PrintPdfHeadingsSkipLevels" xml:space="preserve">
+    <value>{0} heading(s) of the tagged file skip a level.</value>
+  </data>
+  <data name="PrintPdfClaimDiffers" xml:space="preserve">
+    <value>The profile states {0}, but the file claims {1}.</value>
+  </data>
+  <data name="PrintPdfNoClaim" xml:space="preserve">
+    <value>no conformance</value>
+  </data>
+  <data name="PrintPdfClaimContradicted" xml:space="preserve">
+    <value>The file claims {0} but contradicts it: {1}</value>
+  </data>
+  <data name="PrintPdfMissingXmp" xml:space="preserve">
+    <value>it has no XMP metadata.</value>
+  </data>
+  <data name="PrintPdfMissingOutputIntent" xml:space="preserve">
+    <value>it states no output intent.</value>
+  </data>
+  <data name="PrintPdfMissingEmbeddedFonts" xml:space="preserve">
+    <value>not every font is embedded.</value>
+  </data>
+  <data name="PrintPdfMissingStructureTree" xml:space="preserve">
+    <value>it has no structure tree.</value>
+  </data>
+  <data name="PrintPdfMissingMarked" xml:space="preserve">
+    <value>it does not say that its content is marked.</value>
+  </data>
+  <data name="PrintPdfMissingLanguage" xml:space="preserve">
+    <value>it states no language.</value>
+  </data>
+  <data name="PrintPdfMissingDisplayedTitle" xml:space="preserve">
+    <value>it does not ask viewers to show its title.</value>
+  </data>
+  <data name="PrintPdfAccessibleNotClaimed" xml:space="preserve">
+    <value>The profile states PDF/UA-1, but the file does not claim it.</value>
+  </data>
+  <data name="PrintPdfClaimNotValidated" xml:space="preserve">
+    <value>The file claims {0}. The claim is the print engine's, checked here only for the requirements listed above; no independent validator such as veraPDF has checked this file.</value>
+  </data>
+  <data name="PrintDiagnosticsWithoutBookText" xml:space="preserve">
+    <value>BookProof print diagnostics without the book's text.
+These files hold the print settings, the checks of the written PDF, its fonts, page boxes and images, and the kinds of the findings. Free-text settings, the explanations of findings, document paths and the text and attribute values of the retained stages are left out or replaced by their length in brackets.
+</value>
+  </data>
+  <data name="PrintDiagnosticsWithBookText" xml:space="preserve">
+    <value>BookProof print diagnostics with the book's text.
+The person who saved these files chose to include the book's text: the findings, the report and the retained stages hold what the book states. Share them only where the book may be shared.
+</value>
+  </data>
+  <data name="ChoosePrintDiagnosticsDestination" xml:space="preserve">
+    <value>Choose a .zip file for the print diagnostics.</value>
+  </data>
+  <data name="ThePrintDiagnosticsMustUseADifferentPath" xml:space="preserve">
+    <value>The print diagnostics must be saved to a different file than an open book or source.</value>
+  </data>
+  <data name="PrintAccessibilityNeedsLanguage" xml:space="preserve">
+    <value>The profile states PDF/UA-1, which needs the language of the text, and neither the book nor the profile states one; the file is tagged but does not claim PDF/UA-1.</value>
+  </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
   </data>
 </root>

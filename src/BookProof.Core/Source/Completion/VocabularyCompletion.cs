@@ -12,7 +12,7 @@ internal static partial class VocabularyCompletion
 {
     private const string TypeAttribute = "type";
 
-    [ GeneratedRegex( @"<(?:[\p{L}_][\p{L}\p{N}_.\-]*:)?item\s[^<>]*?\bid\s*=\s*(?:""(?<id>[^""]*)""|'(?<id>[^']*)')", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: SourceCompletion.MatchTimeoutMilliseconds ) ]
+    [ GeneratedRegex( """<(?:[\p{L}_][\p{L}\p{N}_.\-]*:)?item\s[^<>]*?\bid\s*=\s*(?:"(?<id>[^"]*)"|'(?<id>[^']*)')""", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: MatchTimeoutMilliseconds ) ]
     private static partial Regex ManifestItemId();
 
 
@@ -49,7 +49,7 @@ internal static partial class VocabularyCompletion
         var rules = vocabulary.AttributesOf( LocalName( source[ tag.NameStart .. tag.NameEnd ] ) );
         if ( quoted is null )
         {
-            if ( AttributeWord( source, caret, tag.NameEnd ) is not ( var word, var wordEnd, var existing ) )
+            if ( AttributeWord( source, caret, tag.NameEnd ) is not var ( word, wordEnd, existing ) )
                 return null;
             var names = rules
                 .Select( rule => rule.Name )

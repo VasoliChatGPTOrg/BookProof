@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
         var tree = _navigation.Tree;
         var build = new ExplorerBuild( tree,
             tree.ItemCount == 0,
-            ExplorerNodes( tree ).Where( n => n.IsExpanded && n.Tag is not null ).Select( n => n.Tag! ).ToHashSet() );
+            [ .. ExplorerNodes( tree ).Where( n => n is { IsExpanded: true, Tag: not null } ).Select( n => n.Tag! ) ] );
         var selected = ( tree.SelectedItem as TreeViewItem )?.Tag;
         if ( selected is ExplorerResource && _inspectedResource is null )
         {
@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
         {
             Header = title,
             HeaderTemplate = TreeChromeHeader( build.Tree, 3 ),
-            Tag = resource.IsText ? ( object ) location : new ExplorerResource( side, resource.Path ),
+            Tag = resource.IsText ? location : new ExplorerResource( side, resource.Path ),
             IsExpanded = build.Expanded.Contains( location )
         };
         Describe( file, UiText.Format( UiText.ExplorerResourceDescription, side, resource.Path, role, resource.MediaType, resource.ByteLength ) );

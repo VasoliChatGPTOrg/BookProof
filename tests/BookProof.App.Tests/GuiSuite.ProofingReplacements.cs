@@ -13,7 +13,7 @@ internal sealed partial class GuiSuite
         SelectFirst();
         var ( stale, pending ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
         var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
-        var draft = second + "<!-- edited after the preview -->";
+        const string draft = second + "<!-- edited after the preview -->";
         studio.Session.UpdateDraft( buffer, draft );
         InvokeTextDialogButton( stale, UiText.Apply, pending );
         Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
@@ -31,6 +31,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
+        return;
 
         void SelectFirst()
         {
@@ -55,7 +56,7 @@ internal sealed partial class GuiSuite
 
         var ( dialog, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
         var list = Find<ListBox>( dialog, "ProofingReplacementChoices" );
-        Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list.ItemCount == 2 && list.SelectedItems?.Count == 2,
+        Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list is { ItemCount: 2, SelectedItems.Count: 2 },
             "The dialog did not list exactly the filtered suggestions" );
         InvokeTextDialogButton( dialog, UiText.Apply, applying );
         CheckTwoChapterSources( studio, first, second.Replace( "ﬀ", "ff", StringComparison.Ordinal ) );

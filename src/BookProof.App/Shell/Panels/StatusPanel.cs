@@ -12,8 +12,8 @@ internal sealed class StatusPanel
     internal TextBlock SaveState { get; }
     internal Button Drafts { get; }
     internal Button Issues { get; }
-    internal TextBlock Reviewed { get; }
-    internal TextBlock Language { get; }
+    private TextBlock Reviewed { get; }
+    private TextBlock Language { get; }
 
     private readonly Border _reviewedSeparator = Separator();
     private readonly Border _languageSeparator = Separator();
@@ -33,29 +33,29 @@ internal sealed class StatusPanel
         {
             ColumnDefinitions = new( "3*,2*,Auto" ),
             RowDefinitions = new( "Auto,Auto" ),
-            Classes = { "studio-status" }
+            Classes = { StudioClasses.Status }
         };
-        GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? UiText.StaticPreviewStatus : UiText.LocalProcessing, "muted" ) );
-        ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( UiText.ValidationPending, "muted" ) );
+        GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? UiText.StaticPreviewStatus : UiText.LocalProcessing, StudioClasses.Muted ) );
+        ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( UiText.ValidationPending, StudioClasses.Muted ) );
         ValidationText.TextTrimming = TextTrimming.CharacterEllipsis;
         ValidationStatus = RegisterControl( names, "StudioValidationStatus", new Button
         {
             Content = ValidationText,
-            Classes = { "studio-status-action" }
+            Classes = { StudioClasses.StatusAction }
         } );
-        SaveState = RegisterControl( names, "StudioStatusSaveState", Text( "", "status-save" ) );
-        Drafts = RegisterControl( names, "StudioStatusDrafts", Segment( "status-drafts" ) );
-        Issues = RegisterControl( names, "StudioStatusIssues", Segment( "status-issues" ) );
+        SaveState = RegisterControl( names, "StudioStatusSaveState", Text( "", StudioClasses.StatusSave ) );
+        Drafts = RegisterControl( names, "StudioStatusDrafts", Segment( StudioClasses.StatusDrafts ) );
+        Issues = RegisterControl( names, "StudioStatusIssues", Segment( StudioClasses.StatusIssues ) );
         ShowDrafts( 0 );
         ShowIssues( 0 );
         // Save state, drafts, issues and validation are separate segments; the transient message takes the rest.
         var messages = Messages = new Grid
         {
             ColumnDefinitions = new( "Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ),
-            Classes = { "studio-status-messages" }
+            Classes = { StudioClasses.StatusMessages }
         };
-        Reviewed = RegisterControl( names, "StudioStatusReviewed", Text( "", "status-reviewed" ) );
-        Language = RegisterControl( names, "StudioStatusLanguage", Text( "", "status-language" ) );
+        Reviewed = RegisterControl( names, "StudioStatusReviewed", Text( "", StudioClasses.StatusReviewed ) );
+        Language = RegisterControl( names, "StudioStatusLanguage", Text( "", StudioClasses.StatusLanguage ) );
         ShowReviewed( null );
         ShowLanguage( null );
         Control[] segments = [ SaveState, Drafts, Issues, ValidationStatus ];
@@ -69,7 +69,7 @@ internal sealed class StatusPanel
         var transient = new Grid
         {
             ColumnDefinitions = new( "Auto,Auto,*" ),
-            Classes = { "studio-status-messages" },
+            Classes = { StudioClasses.StatusMessages },
             Children =
             {
                 Reviewed, At( _reviewedSeparator, 0, 1 ), At( GlobalStatus, 0, 2 ), At( announcer, 0, 2 )
@@ -77,20 +77,22 @@ internal sealed class StatusPanel
         };
         Place( messages, transient, 0, segments.Length * 2 );
         Root.Children.Add( messages );
-        DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", "muted" ) );
+        DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? UiText.Format( UiText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", StudioClasses.Muted ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
-        SourcePositionStatus = RegisterControl( names, "StudioSourcePosition", Text( "", "muted" ) );
+        SourcePositionStatus = RegisterControl( names, "StudioSourcePosition", Text( "", StudioClasses.Muted ) );
         SourcePositionStatus.IsVisible = false;
-        SourcePositionStatus.Classes.Add( "studio-source-position" );
+        SourcePositionStatus.Classes.Add( StudioClasses.SourcePosition );
         Place( Root, Document = BuildDocument( views ), 0, 1 );
         ZoomLabel = RegisterControl( names, "StudioZoomLabel", Text( "100%" ) );
-        ZoomSlider = RegisterControl( names, "StudioZoom", new Slider
-        {
-            Minimum = DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
-            Maximum = DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
-            Value = DocumentViewState.PercentScale,
-            Classes = { "studio-status-zoom" }
-        } );
+        ZoomSlider = RegisterControl( names,
+            "StudioZoom",
+            new Slider
+            {
+                Minimum = DocumentViewState.MinimumZoom * DocumentViewState.PercentScale,
+                Maximum = DocumentViewState.MaximumZoom * DocumentViewState.PercentScale,
+                Value = DocumentViewState.PercentScale,
+                Classes = { StudioClasses.StatusZoom }
+            } );
         AutomationProperties.SetName( ZoomSlider, UiText.ActiveSourceZoom );
         ResetZoom = new MenuItem
         {
@@ -100,9 +102,9 @@ internal sealed class StatusPanel
         {
             Items = { ResetZoom }
         };
-        PositionStatus = RegisterControl( names, "StudioPositionStatus", Text( "", "muted" ) );
+        PositionStatus = RegisterControl( names, "StudioPositionStatus", Text( "", StudioClasses.Muted ) );
         PositionStatus.TextTrimming = TextTrimming.CharacterEllipsis;
-        var localProcessing = RegisterControl( names, "StudioLocalProcessing", Text( UiText.LocalProcessing, "muted" ) );
+        var localProcessing = RegisterControl( names, "StudioLocalProcessing", Text( UiText.LocalProcessing, StudioClasses.Muted ) );
         AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
         ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( Root,
@@ -139,15 +141,15 @@ internal sealed class StatusPanel
 
     internal void ShowIssues( int count ) => ( ( TextBlock ) Issues.Content! ).Text = UiText.Format( UiText.StatusIssueCount, count );
 
-    private static Button Segment( string kind ) => new()
+    private static Button Segment( string styleClass ) => new()
     {
-        Content = Text( "", kind ),
-        Classes = { "studio-status-action" }
+        Content = Text( "", styleClass ),
+        Classes = { StudioClasses.StatusAction }
     };
 
     private static Border Separator() => new()
     {
-        Classes = { "studio-status-separator" }
+        Classes = { StudioClasses.StatusSeparator }
     };
 
     /// <summary>A button beside the zoom slider that moves it by one of the slider's own steps.</summary>
@@ -156,7 +158,7 @@ internal sealed class StatusPanel
         var button = new Button
         {
             Content = Glyph( icon ),
-            Classes = { "studio-command", "studio-icon-command", "studio-status-zoom-step" }
+            Classes = { StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.StatusZoomStep }
         };
         Describe( button, title );
         button.Click += ( _, _ ) => ZoomSlider.Value = Math.Clamp( ZoomSlider.Value + direction * ZoomSlider.LargeChange, ZoomSlider.Minimum, ZoomSlider.Maximum );
@@ -178,7 +180,7 @@ internal sealed class StatusPanel
         var document = new Grid
         {
             ColumnDefinitions = new( "*,Auto,Auto" ),
-            Classes = { "studio-status-document" }
+            Classes = { StudioClasses.StatusDocument }
         };
         document.Children.Add( DocumentStatus );
         Place( document, SourcePositionStatus, 0, 1 );

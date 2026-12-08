@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Print layout of a book revision: pages, text runs with their sources and the PDF, laid out by the PeachPDF fork.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
+    <!-- The PeachPDF fork (external/PeachPDF, a pinned submodule) builds with its own src/Directory.Build.props and
+         Directory.Packages.props; external/.editorconfig keeps BookProof's analyzer rules out of its sources. -->
+    <ProjectReference Include="../../external/PeachPDF/src/engine/PeachBrackets/PeachBrackets.csproj" />
+    <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.PDF/PeachDrawing.PDF.csproj" />
+  </ItemGroup>
+</Project>

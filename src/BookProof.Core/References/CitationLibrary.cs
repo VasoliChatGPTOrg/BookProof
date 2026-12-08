@@ -12,48 +12,80 @@ public sealed record CitationLibrary
     public const int CurrentVersion = 1;
 
     [ JsonRequired ] public int SchemaVersion { get; init; } = CurrentVersion;
+
+    /// <summary>The CSL ID of the project's citation style; null until a style is chosen.</summary>
     public string? Style { get; init; }
+
+    /// <summary>The chosen style's info/updated value when it was chosen, so a reopened project can tell that a bundled style changed.</summary>
+    public string? StyleVersion { get; init; }
+
+    /// <summary>The CSL locale the project renders citations in; null uses the style's default locale.</summary>
+    public string? StyleLocale { get; init; }
+
+    /// <summary>
+    /// The CSL source of a style imported from a local file, kept in the project so that it renders offline after reopening on any
+    /// computer; null for a bundled style.
+    /// </summary>
+    public string? CustomStyle { get; init; }
+
+    /// <summary>The bibliography heading, heading level and placement (#392); null until they are saved, which uses the defaults.</summary>
+    public BibliographySettings? Bibliography { get; init; }
+
     [ JsonRequired ] public ImmutableArray<BibliographicItem> Items { get; init; } = [];
     [ JsonRequired ] public ImmutableArray<CitationOccurrence> Occurrences { get; init; } = [];
 
     public bool Equals( CitationLibrary? other ) => other is not null && SchemaVersion == other.SchemaVersion && Style == other.Style &&
+        StyleVersion == other.StyleVersion && StyleLocale == other.StyleLocale && CustomStyle == other.CustomStyle && Bibliography == other.Bibliography &&
         ContentEquality.Same( Items, other.Items ) && ContentEquality.Same( Occurrences, other.Occurrences );
 
-    public override int GetHashCode() => HashCode.Combine( SchemaVersion, Style, ContentEquality.Hash( Items ), ContentEquality.Hash( Occurrences ) );
+    public override int GetHashCode() =>
+        HashCode.Combine( SchemaVersion, Style, StyleVersion, StyleLocale, CustomStyle?.Length, Bibliography, ContentEquality.Hash( Items ), ContentEquality.Hash( Occurrences ) );
 
     /// <summary>Whether both libraries hold the same content; the records compare their arrays by content, so this is equality.</summary>
     public bool HasSameContent( CitationLibrary other ) => Equals( other );
 
     public void Validate()
     {
-        if ( SchemaVersion != CurrentVersion || Items.IsDefault || Occurrences.IsDefault || Style is not null && string.IsNullOrWhiteSpace( Style ) )
+        if ( SchemaVersion != CurrentVersion || Items.IsDefault || Occurrences.IsDefault || !HasValidStyleSettings || Bibliography is { IsValid: false } )
         {
             throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }
 
         var records = new HashSet<BibliographicKey>();
-        foreach ( var item in Items )
+        if ( Items.Any( item => item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) ) )
         {
-            if ( item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) )
-            {
-                throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
-            }
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }
 
         var clusterIds = new HashSet<Guid>();
-        foreach ( var citation in Occurrences )
+        var invalid = Occurrences.Any( citation => citation is not { Anchor.IsValid: true } || citation.Id == Guid.Empty || !clusterIds.Add( citation.Id ) ||
+            !Enum.IsDefined( citation.Ownership ) || citation.Items.IsDefaultOrEmpty ||
+            citation.Items.Any( item => item is not { HasValidLocator: true } || !records.Contains( item.Key ) ) );
+        if ( invalid )
         {
-            if ( citation is not { Anchor.IsValid: true } || citation.Id == Guid.Empty || !clusterIds.Add( citation.Id ) ||
-                !Enum.IsDefined( citation.Ownership ) || citation.Items.IsDefaultOrEmpty ||
-                citation.Items.Any( item => item is not { HasValidLocator: true } || !records.Contains( item.Key ) ) )
-            {
-                throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
-            }
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+        }
+    }
+
+    /// <summary>
+    /// A style ID is not blank; the version, locale and imported source belong to a chosen style, are not blank either, and the
+    /// imported source stays within the processor's style limit.
+    /// </summary>
+    private bool HasValidStyleSettings
+    {
+        get
+        {
+            string?[] settings = [ Style, StyleVersion, StyleLocale, CustomStyle ];
+            if ( settings.Any( setting => setting is not null && string.IsNullOrWhiteSpace( setting ) ) )
+                return false;
+            if ( Style is null )
+                return StyleVersion is null && StyleLocale is null && CustomStyle is null;
+            return CustomStyle is null || CustomStyle.Length <= CslLimits.MaximumStyleCharacters;
         }
     }
 
     /// <summary>Logical retained payload, including offline snapshots, item identities and captured citation text.</summary>
-    internal long HistoryBytes => TextBytes( Style ) +
+    internal long HistoryBytes => TextBytes( Style, StyleVersion, StyleLocale, CustomStyle ) + ( Bibliography?.HistoryBytes ?? 0 ) +
         Items.Sum( item => item.Key.HistoryBytes + item.Metadata.HistoryBytes + TextBytes( item.Version ) ) +
         Occurrences.Sum( citation => Unsafe.SizeOf<Guid>() + Unsafe.SizeOf<CitationOwnership>() + sizeof( int ) +
             TextBytes( citation.Anchor.Path, citation.Anchor.ElementId, citation.Anchor.Text ) +

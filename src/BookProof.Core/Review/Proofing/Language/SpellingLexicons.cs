@@ -8,12 +8,15 @@ public sealed partial class SpellingLexicons
     /// <summary>The terms are read twice, for the set and for the length index, so they arrive materialized.</summary>
     private sealed class Lexicon( IReadOnlyCollection<string> terms )
     {
-        internal HashSet<string> Terms { get; } = new( terms, StringComparer.OrdinalIgnoreCase );
+        internal HashSet<string> Terms { get; } = [ with( StringComparer.OrdinalIgnoreCase ), .. terms ];
         internal ILookup<int, string> ByLength { get; } = terms.Where( IsSingleWord ).Order( StringComparer.Ordinal ).ToLookup( term => term.Length );
     }
 
     private readonly Dictionary<string, Lexicon> _languages;
     private const int LongestSuggestedWord = 48;
+
+    /// <summary>The most replacements one unknown word offers; the panel lists them for the reader to choose from.</summary>
+    public const int MaximumSuggestions = 5;
 
     public SpellingLexicons( IEnumerable<ProofingDictionaryImport> dictionaries ) =>
         _languages = dictionaries.GroupBy( item => item.Language, StringComparer.OrdinalIgnoreCase ).ToDictionary( group => group.Key,
@@ -21,10 +24,8 @@ public sealed partial class SpellingLexicons
             StringComparer.OrdinalIgnoreCase );
 
     /// <summary>A language's terms from all of its imported dictionaries, each once regardless of case.</summary>
-    private static string[] DistinctTerms( IEnumerable<ProofingDictionaryImport> imports ) => imports
-        .SelectMany( item => item.Terms.Select( term => term.Text ) )
-        .Distinct( StringComparer.OrdinalIgnoreCase )
-        .ToArray();
+    private static string[] DistinctTerms( IEnumerable<ProofingDictionaryImport> imports ) =>
+        [ .. imports.SelectMany( item => item.Terms.Select( term => term.Text ) ).Distinct( StringComparer.OrdinalIgnoreCase ) ];
 
     [ GeneratedRegex( @"[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*", RegexOptions.CultureInvariant ) ]
     private static partial Regex Words();
@@ -35,7 +36,7 @@ public sealed partial class SpellingLexicons
     {
         if ( Find( group.Language ) is not { } lexicon )
             return false;
-        var suggestions = new Dictionary<string, string?>( StringComparer.Ordinal );
+        var suggestions = new Dictionary<string, string[]>( StringComparer.Ordinal );
         foreach ( Match match in Words().Matches( group.Text ) )
         {
             ct.ThrowIfCancellationRequested();
@@ -68,11 +69,16 @@ public sealed partial class SpellingLexicons
         }
     }
 
-    private static string? Suggest( Lexicon lexicon, string word, CancellationToken ct )
+    /// <summary>
+    /// The lexicon's words one edit away, in the casing of the unknown word: those of its length first, then shorter and longer
+    /// ones, at most <see cref="MaximumSuggestions"/>.
+    /// </summary>
+    private static string[] Suggest( Lexicon lexicon, string word, CancellationToken ct )
     {
         if ( word.Length > LongestSuggestedWord )
-            return null;
+            return [];
         var normalized = word.ToUpperInvariant();
+        var suggestions = new List<string>( MaximumSuggestions );
         foreach ( var length in new[]
         {
             word.Length, word.Length - 1, word.Length + 1
@@ -81,15 +87,23 @@ public sealed partial class SpellingLexicons
             foreach ( var candidate in lexicon.ByLength[ length ] )
             {
                 ct.ThrowIfCancellationRequested();
-                if ( OneEditAway( normalized, candidate.ToUpperInvariant() ) )
+                if ( !OneEditAway( normalized, candidate.ToUpperInvariant() ) )
+                    continue;
+                var cased = InCasingOf( word, candidate );
+                if ( !suggestions.Contains( cased, StringComparer.Ordinal ) )
                 {
-                    return word.All( character => !char.IsLetter( character ) || char.IsUpper( character ) ) ? candidate.ToUpperInvariant()
-                        : char.IsUpper( word[ 0 ] ) ? char.ToUpperInvariant( candidate[ 0 ] ) + candidate[ 1 .. ] : candidate;
+                    suggestions.Add( cased );
                 }
+                if ( suggestions.Count == MaximumSuggestions )
+                    return [ .. suggestions ];
             }
         }
-        return null;
+        return [ .. suggestions ];
     }
+
+    private static string InCasingOf( string word, string candidate ) =>
+        word.All( character => !char.IsLetter( character ) || char.IsUpper( character ) ) ? candidate.ToUpperInvariant()
+            : char.IsUpper( word[ 0 ] ) ? char.ToUpperInvariant( candidate[ 0 ] ) + candidate[ 1 .. ] : candidate;
 
     private static bool OneEditAway( ReadOnlySpan<char> left, ReadOnlySpan<char> right )
     {

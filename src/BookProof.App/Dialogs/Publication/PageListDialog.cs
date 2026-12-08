@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>The page list as read, the entries the book's page markers propose and the problems of a candidate list.</summary>
 internal sealed record PageListDialogRequest( ImmutableArray<PageListEntry> Entries, ImmutableArray<PageListEntry> Markers,
@@ -14,7 +14,7 @@ internal sealed class PageListDialog : StudioDialog
     private readonly PageListDialogRequest _request;
     private readonly StackPanel _rows = new()
     {
-        Classes = { "studio-dialog-form" }
+        Classes = { StudioClasses.DialogForm }
     };
     private readonly TextBlock _summary;
     private readonly Button _apply;
@@ -24,12 +24,11 @@ internal sealed class PageListDialog : StudioDialog
         _request = request;
         _entries = [ .. request.Entries ];
         Title = UiText.RibbonPageList;
-        Classes.Add( "studio-page-list-dialog" );
-        _summary = Register( "PageListSummary", StudioControls.WrappedText( string.Empty ) );
+        _summary = Register( "PageListSummary", WrappedText( string.Empty ) );
         _apply = Register( "PageListApply", PrimaryButton( UiText.ApplyPageList, () => _entries.ToImmutableArray() ) );
         var build = ActionButton( "PageListBuild", UiText.BuildPageListFromMarkers, () => Replace( _request.Markers ) );
         var add = ActionButton( "PageListAdd", UiText.AddPageListEntry, () => Replace( [ .. _entries, new PageListEntry( "", "" ) ] ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.PageListHelp ), StudioControls.Row( build, add ), _summary ], _apply, _rows );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.PageListHelp ), Row( build, add ), _summary ], _apply, _rows );
         Rebuild();
     }
 
@@ -68,10 +67,10 @@ internal sealed class PageListDialog : StudioDialog
                 _entries.RemoveAt( position );
                 Rebuild();
             } );
-            _rows.Children.Add( StudioControls.Row( label, target, remove ) );
+            _rows.Children.Add( Row( label, target, remove ) );
             if ( rows[ index ].Problem is { } problem )
             {
-                _rows.Children.Add( Register( "PageListProblem-" + index, StudioControls.WrappedText( problem ) ) );
+                _rows.Children.Add( Register( "PageListProblem-" + index, WrappedText( problem ) ) );
             }
         }
 

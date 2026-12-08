@@ -117,7 +117,13 @@ async function editChapter(page, engine, shots) {
     const undone = await page.screenshot({ clip: SOURCE_SURFACE, path: join(shots, `${engine}-document-undo.png`) });
     assert.ok(!edited.equals(undone), 'Undo did not change the rendered editor');
     await placeParagraphCaret(page);
+    // Issue #574, restored from #404 (edit text, undo, export and reopen): builds 716 and 719 inserted the edit with
+    // keyboard.insertText after </html> and exported the chapter without it. Avalonia's browser host takes text from
+    // keydown and compositionend only, so a bare beforeinput/input pair never reaches the editor. This check keeps
+    // such lost input apart from an export that loses a committed edit.
     await page.keyboard.type(EDIT);
+    const committed = await page.screenshot({ clip: SOURCE_SURFACE, path: join(shots, `${engine}-document-edit.png`) });
+    assert.ok(!committed.equals(undone), 'The typed browser edit did not reach the Code editor');
 }
 
 async function checkSystemTheme(page, engine, shots) {
@@ -183,6 +189,20 @@ export async function exerciseDocuments(browser, engine, url, shots) {
     }
 }
 
+async function waitForBookTitle(page, title, message) {
+    const deadline = Date.now() + OPEN_TIMEOUT_MS;
+    let currentTitle;
+    do {
+        currentTitle = await page.screenshot({ clip: BOOK_TITLE });
+        if (currentTitle.equals(title)) return;
+        await page.waitForTimeout(CONTROL_PAINT_MS);
+    } while (Date.now() < deadline);
+    assert.fail(message);
+}
+
+// Issue #537, restored from #483 (a large EPUB exports from the browser head in every installed engine): 3600945
+// dropped this export after runs 725 and 726 timed out waiting for its download, and 1839e9f6 restored it. The export
+// must download intact entries and the copy must open again, so the check also reopens it and records its duration.
 async function exerciseLargeBook(context, page, engine, url, shots) {
     // Both EPUB fixtures use the same title. Match the painted title of the already opened fixture.
     const openedTitle = await page.screenshot({ clip: BOOK_TITLE });
@@ -201,15 +221,7 @@ async function exerciseLargeBook(context, page, engine, url, shots) {
         };
         const before = cdp ? await memoryMiB() : null;
         await openEpub(page, 'large-proof.epub', large.buffer);
-
-        const deadline = Date.now() + OPEN_TIMEOUT_MS;
-        let currentTitle;
-        do {
-            currentTitle = await page.screenshot({ clip: BOOK_TITLE });
-            if (currentTitle.equals(openedTitle)) break;
-            await page.waitForTimeout(CONTROL_PAINT_MS);
-        } while (Date.now() < deadline);
-        assert.ok(currentTitle.equals(openedTitle), 'The large EPUB title did not appear');
+        await waitForBookTitle(page, openedTitle, 'The large EPUB title did not appear');
 
         if (cdp) {
             memory = {
@@ -224,12 +236,20 @@ async function exerciseLargeBook(context, page, engine, url, shots) {
     }
 
     await page.screenshot({ path: join(shots, `${engine}-large-document.png`) });
+    const exportStarted = Date.now();
     const exported = await exportEpub(page, join(shots, `${engine}-large-export-menu.png`));
+    const largeExportMs = Date.now() - exportStarted;
     const originalFiles = unzipSync(large.buffer);
     const exportedFiles = unzipSync(exported.bytes);
     assert.deepEqual(Object.keys(exportedFiles).sort(), Object.keys(originalFiles).sort(), 'Large EPUB entries changed');
     for (const [path, bytes] of Object.entries(originalFiles)) {
         assert.deepEqual(exportedFiles[path], bytes, `The large EPUB changed ${path}`);
     }
-    return { largeExportedBytes: exported.bytes.length, memory };
+
+    // The downloaded copy is a valid EPUB for the browser head itself: it opens again in a fresh workspace.
+    await waitForCanvas(page, url);
+    await openEpub(page, 'large-proof.edited.epub', exported.bytes);
+    await waitForBookTitle(page, openedTitle, 'The exported large EPUB did not reopen');
+    await page.screenshot({ path: join(shots, `${engine}-large-reopened.png`) });
+    return { largeExportedBytes: exported.bytes.length, largeExportMs, memory };
 }

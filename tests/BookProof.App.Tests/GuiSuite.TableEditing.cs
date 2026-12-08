@@ -51,7 +51,6 @@ internal sealed partial class GuiSuite
             Pump( editing );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.TableEditContextChanged );
             Check( Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
         Test( "The native table dialog exposes accessible dimensions caption and operation choices and rejects invalid creation sizes",
             () =>
@@ -74,7 +73,6 @@ internal sealed partial class GuiSuite
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Operation: TableOperation.Insert, Rows: 2, Columns: 3, Caption: "Caption & identity", HeaderRow: true } );
-            studio.CloseTestSession();
         } );
     }
 
@@ -143,8 +141,7 @@ internal sealed partial class GuiSuite
             return Task.FromResult<TableEdit?>( new( TableOperation.Insert, 2, 2, "Data" ) );
         };
         Execute( studio, "insert-table" );
-        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        Check( buffer.Modified && buffer.Error is null );
+        var buffer = ModifiedValidDraft( studio, "book.xhtml" );
         var xml = XDocument.Parse( buffer.Draft );
         Check( xml.Descendants().Count( element => element.Name.LocalName == "th" ) == 2 );
         Execute( studio, "table-row-below", "table-column-after", "table-header-column" );

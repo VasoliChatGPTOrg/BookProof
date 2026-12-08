@@ -6,7 +6,7 @@ internal sealed class SourceLineDialog : StudioDialog
 {
     internal SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
     {
-        Classes.Add( "studio-source-line-dialog" );
+        Classes.Add( StudioClasses.SourceLineDialog );
         Title = UiText.GoToSourceLine;
         var line = new NumericUpDown
         {
@@ -38,7 +38,7 @@ internal sealed class SourceLineDialog : StudioDialog
             Name = "SourceGoConfirm",
             Content = UiText.GoToLine,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         Register( go.Name!, go );
         go.Click += ( _, _ ) =>
@@ -55,7 +55,7 @@ internal sealed class SourceLineDialog : StudioDialog
             MaxLines = 1
         };
         Describe( file, path );
-        Content = ScrollingForm( [ file ], go, FormFields( StudioControls.Text( UiText.Line ), line, StudioControls.Text( UiText.Column ), column ) );
+        Content = ScrollingForm( [ file ], go, FormFields( Text( UiText.Line ), line, Text( UiText.Column ), column ) );
         Opened += ( _, _ ) => line.Focus();
     }
 }

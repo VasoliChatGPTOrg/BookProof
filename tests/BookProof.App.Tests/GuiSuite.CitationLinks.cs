@@ -23,14 +23,20 @@ internal sealed partial class GuiSuite
         var opened = OpenSourceSelection( CitationLinkSource, "(<em>", "(<em>Kant</em>, 1790)".Length );
         if ( withRecords )
         {
-            opened.Studio.Session.ChangeCitations( opened.Studio.Session.Project.Citations, new()
-            {
-                Items = [ .. CitationLinkRecords ]
-            } );
-            opened.Studio.Session.MarkSaved();
+            GiveCitationRecords( opened.Studio );
         }
 
         return opened;
+    }
+
+    /// <summary>Puts both Kant editions into the project library as a saved state, as an import followed by Save leaves it.</summary>
+    private static void GiveCitationRecords( StudioWindow studio )
+    {
+        studio.Session.ChangeCitations( studio.Session.Project.Citations, new()
+        {
+            Items = [ .. CitationLinkRecords ]
+        } );
+        studio.Session.MarkSaved();
     }
 
     private void CitationLinkChecks()
@@ -81,10 +87,12 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #395: unlinking citations previews the selection, document and book scopes and removes only the confirmed links,
+        // keeping the text and records. Issue #501 (TD-54): the Code editor of the selection is not read, so it is a discard.
         Test( "Unlink citations previews the selection, document and book scopes, removes only the confirmed links and keeps the text and records",
             () =>
         {
-            var ( studio, code, original ) = OpenCitationSelection();
+            var ( studio, _, original ) = OpenCitationSelection();
             var anchor = new CitationAnchor( "book.xhtml", "cited", CitationLinkText, "As shown ".Length );
             Pump( studio.Session.Project.After!.ReplaceDocumentSourceAsync( "book.xhtml", original.Replace( "<p>", "<p id='cited'>", StringComparison.Ordinal ) ) );
             var library = studio.Session.Project.Citations;
@@ -111,10 +119,13 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #389: editing a citation opens the linked citation at the selection and changes its records and locator without a
+        // duplicate insertion, keeping its identity and text, in one undoable step. Issue #501 (TD-54): neither the selection's
+        // Code editor nor the original source is read, so both are discards.
         Test( "Edit citation opens the linked citation at the selection, reorders and adds records with a locator, keeps its identity and text, and undoes in one step",
             () =>
         {
-            var ( studio, _, original ) = OpenCitationSelection();
+            var ( studio, _, _ ) = OpenCitationSelection();
             Execute( studio, "edit-citation" );
             Check( studio.GlobalStatus.Text == UiText.SelectALinkedCitation || studio.SearchCommandsFor( "edit-citation" ).Single( match => match.Id == "edit-citation" ).DisabledReason == UiText.NoLinkedCitations,
                 "Editing was offered for unlinked text" );

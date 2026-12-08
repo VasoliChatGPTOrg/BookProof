@@ -117,6 +117,13 @@ The PNG icon reference illustrates style, not a production sprite. Exact SVG/
 Avalonia paths and every contact sheet come from one manifest. StudioWindow uses
 these vector paths.
 
+## Engine evaluations
+
+- [Paged-layout engine evaluation for print output](PRINT-ENGINE-EVALUATION.md)
+  ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)): measured
+  candidates, licence and maintenance facts, and the recommended engine for the
+  print preview, PDF export and printer output; the owner makes the final choice.
+
 ## Design epics
 
 GitHub Issues holds the implementation tasks. Each task has a stable ID, an

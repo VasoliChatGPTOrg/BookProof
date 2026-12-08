@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         var change = new SourceFileTransformation( buffer.Path, source, formatted.Text, [ review ] );
         var report = UiText.Format( UiText.SourceFormattingLongLines, SourceFormatting.CountLongLines( formatted.Text, options ), options.Width );
         var dialog = new ScopedSourcePreviewDialog( UiText.FormatSource, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
-        if ( await dialog.ShowDialog<bool>( this ) != true )
+        if ( !await dialog.ShowDialog<bool>( this ) )
             return;
         if ( !work.IsCurrent || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {

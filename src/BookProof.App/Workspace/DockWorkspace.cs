@@ -19,7 +19,6 @@ public sealed partial class DockWorkspace
     private readonly Grid _grid;
     private readonly Dictionary<DockRegion, TabControl> _regions = [];
     private readonly Dictionary<string, Pane> _panes = [];
-    private readonly Dictionary<DockRegion, string[]> _defaults = [];
 
     private bool _shuttingDown;
 
@@ -31,12 +30,12 @@ public sealed partial class DockWorkspace
         HorizontalAlignment = HorizontalAlignment.Left,
         VerticalAlignment = VerticalAlignment.Top,
         ZIndex = DropPreviewLayer,
-        Classes = { "studio-dock-drop-preview" },
+        Classes = { StudioClasses.DockDropPreview },
         Child = new TextBlock
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
-            Classes = { "studio-dock-drop-caption" }
+            Classes = { StudioClasses.DockDropCaption }
         }
     };
 
@@ -86,7 +85,7 @@ public sealed partial class DockWorkspace
 
     public event Action<string, bool>? PinChanged;
 
-    public Func<bool>? CanModifyLayout { get; set; }
+    public Func<bool>? CanModifyLayout { get; init; }
 
     public Control ContentFor( string id ) => _panes[ id ].Content;
 
@@ -123,8 +122,7 @@ public sealed partial class DockWorkspace
         foreach ( var ( region, tabs ) in regions )
         {
             _regions[ region ] = tabs;
-            _defaults[ region ] = panes.Where( pane => pane.Region == region ).Select( pane => pane.Id ).ToArray();
-            _logicalOrder[ region ] = _defaults[ region ].ToList();
+            _logicalOrder[ region ] = [ .. panes.Where( pane => pane.Region == region ).Select( pane => pane.Id ) ];
             tabs.SelectionChanged += ( _, args ) =>
             {
                 if ( !ReferenceEquals( args.Source, tabs ) )
@@ -301,27 +299,6 @@ public sealed partial class DockWorkspace
         _regions[ pane.Region ].SelectedItem = pane.Tab;
     }
 
-    public void Reset()
-    {
-        foreach ( var ( region, ids ) in _defaults )
-        {
-            _logicalOrder[ region ] = ids.ToList();
-        }
-
-        foreach ( var ( region, ids ) in _defaults )
-        {
-            foreach ( var id in ids )
-            {
-                var pane = _panes[ id ];
-                Dock( pane, region );
-                if ( WorkspaceDockingState.StartsHidden( id ) )
-                {
-                    Hide( id );
-                }
-            }
-        }
-    }
-
     private StackPanel Header( Pane pane )
     {
         var label = new TextBlock
@@ -329,13 +306,13 @@ public sealed partial class DockWorkspace
             Text = pane.Title,
             VerticalAlignment = VerticalAlignment.Center,
             Cursor = new Cursor( StandardCursorType.SizeAll ),
-            Classes = { "studio-dock-title" }
+            Classes = { StudioClasses.DockTitle }
         };
         ToolTip.SetTip( label, UiText.DragToMoveThisTabDragOutsideTheWorkspace );
         var menuButton = new Button
         {
             Content = Glyph( "more" ),
-            Classes = { "studio-dock-menu" }
+            Classes = { StudioClasses.DockMenu }
         };
         ToolTip.SetTip( menuButton, UiText.MoveFloatOrHidePanel );
         var menu = new MenuFlyout();
@@ -382,12 +359,11 @@ public sealed partial class DockWorkspace
             if ( start is not { } p )
                 return;
             var current = e.GetPosition( _grid );
-            moved |= StudioControls.ExceedsDragThreshold( p, current );
-            if ( moved )
-            {
-                _grid.Opacity = DraggingOpacity;
-                ShowDropPreview( current );
-            }
+            moved |= ExceedsDragThreshold( p, current );
+            if ( !moved )
+                return;
+            _grid.Opacity = DraggingOpacity;
+            ShowDropPreview( current );
         };
         handle.PointerReleased += ( _, e ) =>
         {
@@ -443,14 +419,12 @@ public sealed partial class DockWorkspace
             _regions[ pane.Region ].Items.Remove( pane.Tab );
             pane.Tab = null;
         }
-        if ( pane.Floating is not null )
-        {
-            var window = pane.Floating;
-            pane.Bounds = CaptureBounds( window );
-            pane.Floating = null;
-            window.Release( pane.Content );
-            window.Close();
-        }
+        if ( pane.Floating is not { } window )
+            return;
+        pane.Bounds = CaptureBounds( window );
+        pane.Floating = null;
+        window.Release( pane.Content );
+        window.Close();
     }
 
     private void Dock( Pane pane, DockRegion region, int? index = null )
@@ -523,7 +497,7 @@ public sealed partial class DockWorkspace
 
     private void UpdateRegions()
     {
-        foreach ( var ( region, tabs ) in _regions )
+        foreach ( var tabs in _regions.Values )
         {
             tabs.IsVisible = tabs.ItemCount > 0;
         }

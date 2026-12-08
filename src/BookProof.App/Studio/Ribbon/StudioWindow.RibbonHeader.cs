@@ -1,8 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Chrome;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
-using Avalonia.Layout;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
@@ -40,7 +38,7 @@ public sealed partial class StudioWindow
             {
                 Content = glyph,
                 Width = StudioLayout.Number( "Ribbon.CaptionWidth" ),
-                Classes = { "studio-command" }
+                Classes = { StudioClasses.Command }
             };
             Describe( button, label );
             WindowDecorationProperties.SetElementRole( button, role );
@@ -164,7 +162,7 @@ public sealed partial class StudioWindow
         var model = SourceLocationModel( buffer );
         var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );
         return offset is { } value ? model.ElementAtSourceOffset( value ) :
-            position.BlockIndex is { } index && index >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
+            position.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;
     }
 
     private bool RibbonElementIsInside( string tag )
@@ -194,17 +192,17 @@ public sealed partial class StudioWindow
             {
                 _availableContexts.Add( StudioRibbonTab.Footnote );
             }
-            if ( element.LocalName == HtmlTags.Table )
+            switch ( element.LocalName )
             {
-                _availableContexts.Add( StudioRibbonTab.Table );
-            }
-            if ( element.LocalName is HtmlTags.Image or HtmlTags.Figure )
-            {
-                _availableContexts.Add( StudioRibbonTab.Image );
-            }
-            if ( element.LocalName == HtmlTags.Anchor && element.HasAttribute( MarkupAttributes.Href ) )
-            {
-                _availableContexts.Add( StudioRibbonTab.Link );
+                case HtmlTags.Table:
+                    _availableContexts.Add( StudioRibbonTab.Table );
+                    break;
+                case HtmlTags.Image or HtmlTags.Figure:
+                    _availableContexts.Add( StudioRibbonTab.Image );
+                    break;
+                case HtmlTags.Anchor when element.HasAttribute( MarkupAttributes.Href ):
+                    _availableContexts.Add( StudioRibbonTab.Link );
+                    break;
             }
         }
         foreach ( var tab in _contextTabs )

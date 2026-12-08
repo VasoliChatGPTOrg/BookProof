@@ -144,10 +144,10 @@ public sealed partial class StudioWindow
 
         var path = SelectedRevisionFile()!;
         if ( await RunFileStructureAsync( async session =>
-        {
-            await change( session, path );
-            return path;
-        } ) is null )
+            {
+                await change( session, path );
+                return path;
+            } ) is null )
             return;
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( status, path );

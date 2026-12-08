@@ -40,7 +40,7 @@ public sealed partial class Book
             while ( ( read = await stream.ReadAsync( buffer.AsMemory(), ct ).ConfigureAwait( false ) ) > 0 )
             {
                 CheckInputSize( content.Length + read );
-                content.Write( buffer, 0, read );
+                await content.WriteAsync( buffer.AsMemory( 0, read ), ct ).ConfigureAwait( false );
             }
         }
         finally
@@ -96,7 +96,7 @@ public sealed partial class Book
 
     private async Task ReadArchiveAsync( CancellationToken ct )
     {
-        using var archive = new ZipArchive( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read );
+        await using var archive = new ZipArchive( new MemoryStream( Storage( OriginalContent ), writable: false ), ZipArchiveMode.Read );
         long total = 0;
         foreach ( var entry in archive.Entries )
         {
@@ -114,7 +114,7 @@ public sealed partial class Book
                 throw new InvalidDataException( ErrorText.Format( ErrorText.DuplicateEPUBResource, key ) );
             }
 
-            await using var input = entry.Open();
+            await using var input = await entry.OpenAsync( ct );
             using var memory = new MemoryStream();
             await input.CopyToAsync( memory, ct ).ConfigureAwait( false );
             Resources[ key ] = ImmutableCollectionsMarshal.AsImmutableArray( memory.ToArray() );
@@ -154,7 +154,7 @@ public sealed partial class Book
                 _importWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
                 continue;
             }
-            if ( ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+            if ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
                 continue;
             await AddDocumentAsync( path, Decode( content ), ct ).ConfigureAwait( false );
         }
@@ -166,7 +166,7 @@ public sealed partial class Book
         foreach ( var item in manifest.Values )
         {
             ct.ThrowIfCancellationRequested();
-            if ( ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
+            if ( ( string? ) item.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
                 continue;
             var path = ResolvePath( PackagePath, ( string? ) item.Attribute( MarkupAttributes.Href ) ?? "" );
             if ( !seen.Add( path ) || !Resources.TryGetValue( path, out var content ) )

@@ -54,6 +54,9 @@
   <data name="AllSeverities" xml:space="preserve">
     <value>Sve ozbiljnosti</value>
   </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Sve kategorije</value>
+  </data>
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>Više od jedne oznake originalnog EPUB-a odgovara ovoj fizičkoj strani; jedinstvena lokacija u izvoru se ne navodi.</value>
   </data>
@@ -851,6 +854,9 @@
   </data>
   <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
     <value>Filtriraj probleme validacije po ozbiljnosti</value>
+  </data>
+  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
+    <value>Filtriraj probleme validacije po kategoriji</value>
   </data>
   <data name="Find" xml:space="preserve">
     <value>Pronađi</value>
@@ -3347,6 +3353,21 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationBookWideLocation" xml:space="preserve">
     <value>{0} · nalaz na nivou knjige</value>
   </data>
+  <data name="FindingsColumnSeverity" xml:space="preserve">
+    <value>Ozbiljnost</value>
+  </data>
+  <data name="FindingsColumnCategory" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="FindingsColumnStatus" xml:space="preserve">
+    <value>Stanje</value>
+  </data>
+  <data name="FindingStatusCurrent" xml:space="preserve">
+    <value>Aktuelno</value>
+  </data>
+  <data name="FindingStatusStale" xml:space="preserve">
+    <value>Zastarelo</value>
+  </data>
   <data name="ValidationCommittedDetail" xml:space="preserve">
     <value>{0} · verzija projekta {1} · {2} grešaka · {3} upozorenja</value>
   </data>
@@ -3397,9 +3418,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ValidationProblemCounts" xml:space="preserve">
     <value>{0} grešaka · {1} upozorenja · {2} predloga</value>
-  </data>
-  <data name="ValidationProblemDescription" xml:space="preserve">
-    <value>{0} · {1} · Pravilo: {2} · {3}</value>
   </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Problem validacije je zastareo; pokrenite Validaciju i izaberite trenutni nalaz.</value>
@@ -5533,7 +5551,88 @@ Revizija: {1}</value>
     <value>Otvori sledeći prikazani problem validacije</value>
   </data>
   <data name="NoValidationProblemsListed" xml:space="preserve">
-    <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost.</value>
+    <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost ili kategoriju.</value>
+  </data>
+  <data name="RibbonFindings" xml:space="preserve">
+    <value>Nalazi</value>
+  </data>
+  <data name="RibbonProblems" xml:space="preserve">
+    <value>Problemi</value>
+  </data>
+  <data name="RibbonProblemSeverity" xml:space="preserve">
+    <value>Ozbiljnost</value>
+  </data>
+  <data name="RibbonProblemCategory" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
+    <value>Veze i ID-ovi</value>
+  </data>
+  <data name="ValidationFamilyCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="ValidationFamilyNotes" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
+  <data name="ValidationFamilyPages" xml:space="preserve">
+    <value>Stranice</value>
+  </data>
+  <data name="ValidationFamilyPackage" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="ValidationFamilyMarkup" xml:space="preserve">
+    <value>Označavanje</value>
+  </data>
+  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
+    <value>Provera prema originalu</value>
+  </data>
+  <data name="ValidationFamilyOther" xml:space="preserve">
+    <value>Ostalo</value>
+  </data>
+  <data name="ValidationFamilyCount" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ValidationFamilyCountsName" xml:space="preserve">
+    <value>Nalazi validacije po kategorijama: {0}</value>
+  </data>
+  <data name="RibbonValidationProfiles" xml:space="preserve">
+    <value>Profili</value>
+  </data>
+  <data name="ListProblemsOfEverySeverity" xml:space="preserve">
+    <value>Prikaži probleme validacije svih ozbiljnosti</value>
+  </data>
+  <data name="ListOnlyValidationErrors" xml:space="preserve">
+    <value>Prikaži samo greške validacije</value>
+  </data>
+  <data name="ListOnlyValidationWarnings" xml:space="preserve">
+    <value>Prikaži samo upozorenja validacije</value>
+  </data>
+  <data name="ListOnlyValidationSuggestions" xml:space="preserve">
+    <value>Prikaži samo predloge validacije</value>
+  </data>
+  <data name="ListProblemsOfEveryCategory" xml:space="preserve">
+    <value>Prikaži probleme validacije svih kategorija</value>
+  </data>
+  <data name="ListOnlyValidationCategory" xml:space="preserve">
+    <value>Prikaži samo probleme validacije u kategoriji {0}</value>
+  </data>
+  <data name="RibbonEpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RunEpubCheck" xml:space="preserve">
+    <value>Pokreni EPUBCheck</value>
+  </data>
+  <data name="EpubCheckUnavailable" xml:space="preserve">
+    <value>EPUBCheck nije uključen u ovo izdanje. Interne provere BookProof-a nisu EPUBCheck i nikada ne prijavljuju njegov rezultat; pokrenite EPUBCheck zasebno pre objavljivanja.</value>
+  </data>
+  <data name="CancelRunningValidation" xml:space="preserve">
+    <value>Otkaži validaciju u toku</value>
+  </data>
+  <data name="NoValidationRunning" xml:space="preserve">
+    <value>Nijedna validacija nije u toku.</value>
+  </data>
+  <data name="ValidationCanceled" xml:space="preserve">
+    <value>Validacija je otkazana · zadržan je poslednji završeni rezultat</value>
   </data>
   <data name="RibbonAllIssues" xml:space="preserve">
     <value>Svi nalazi</value>
@@ -6807,6 +6906,33 @@ Revizija: {1}</value>
   <data name="SelectProofingIssueFirst" xml:space="preserve">
     <value>Prvo izaberite nalaz provere.</value>
   </data>
+  <data name="ProofingFindingResolved" xml:space="preserve">
+    <value>Ovaj nalaz je već prihvaćen ili zanemaren.</value>
+  </data>
+  <data name="ProofingFindingRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingFindingLocation" xml:space="preserve">
+    <value>{0} · znak {1}</value>
+  </data>
+  <data name="ProofingStatusAccepted" xml:space="preserve">
+    <value>Prihvaćeno</value>
+  </data>
+  <data name="ProofingStatusIgnored" xml:space="preserve">
+    <value>Zanemareno</value>
+  </data>
+  <data name="ProofingSuggestionChoices" xml:space="preserve">
+    <value>Predlozi</value>
+  </data>
+  <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
+    <value>Izaberite zamenu koja se primenjuje na izabrani nalaz i na nalaze koji mu odgovaraju.</value>
+  </data>
+  <data name="ProofingNoReferenceBasis" xml:space="preserve">
+    <value>{0} · provera jedne knjige prema rečnicima i pravilima; referentna knjiga nije potrebna.</value>
+  </data>
+  <data name="ProofingReadOnlyPane" xml:space="preserve">
+    <value>Original i PDF su samo za čitanje. Idite na nalaz u reviziji da biste ga ispravili ili zanemarili.</value>
+  </data>
   <data name="ProofingOccurrenceIgnored" xml:space="preserve">
     <value>Ova pojava je zanemarena u ovoj sesiji.</value>
   </data>
@@ -7077,11 +7203,278 @@ Predlog: {4}</value>
   <data name="RibbonBibliography" xml:space="preserve">
     <value>Bibliografija</value>
   </data>
+  <data name="BibliographyDefaultHeading" xml:space="preserve">
+    <value>Literatura</value>
+  </data>
+  <data name="BibliographyHeading" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="BibliographyIntro" xml:space="preserve">
+    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, na mesto kursora u {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+  </data>
+  <data name="BibliographySummary" xml:space="preserve">
+    <value>Broj stavki: {0}; broj povezanih citata: {1}.</value>
+  </data>
+  <data name="CitationsLeftOut" xml:space="preserve">
+    <value>Izostavljeni su povezani citati čiji tekst više nije u redosledu čitanja knjige (spine) (broj: {0}).</value>
+  </data>
+  <data name="BibliographyEntries" xml:space="preserve">
+    <value>Stavke</value>
+  </data>
+  <data name="BibliographyMoreEntries" xml:space="preserve">
+    <value>… i još stavki: {0}.</value>
+  </data>
+  <data name="BibliographyInsert" xml:space="preserve">
+    <value>Umetni bibliografiju</value>
+  </data>
+  <data name="BibliographyInserted" xml:space="preserve">
+    <value>Bibliografija je umetnuta u nacrt (broj stavki: {0}).</value>
+  </data>
+  <data name="BibliographyContextChanged" xml:space="preserve">
+    <value>Dokument ili kursor su se promenili dok je dijalog bibliografije bio otvoren, pa ništa nije umetnuto.</value>
+  </data>
+  <data name="BibliographyIntroEndOfBook" xml:space="preserve">
+    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, posle poslednjeg bloka dokumenta {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+  </data>
+  <data name="BibliographyIntroOwnDocument" xml:space="preserve">
+    <value>Umeće bibliografiju zapisa koje knjiga citira, prikazanu u stilu {0}, u novi dokument posle dokumenta {1} kao jednu izmenu koja može da se opozove. Zapisi biblioteke koje nijedan citat ne citira nisu navedeni.</value>
+  </data>
+  <data name="BibliographyPlaced" xml:space="preserve">
+    <value>Bibliografija je umetnuta u {1} (broj stavki: {0}).</value>
+  </data>
+  <data name="BibliographyHeadingLevel" xml:space="preserve">
+    <value>Nivo naslova</value>
+  </data>
+  <data name="BibliographyHeadingLevelOption" xml:space="preserve">
+    <value>Naslov {0}</value>
+  </data>
+  <data name="BibliographyPlacement" xml:space="preserve">
+    <value>Mesto</value>
+  </data>
+  <data name="BibliographyPlacementCaret" xml:space="preserve">
+    <value>Na mestu kursora</value>
+  </data>
+  <data name="BibliographyPlacementEndOfBook" xml:space="preserve">
+    <value>Na kraju knjige</value>
+  </data>
+  <data name="BibliographyPlacementOwnDocument" xml:space="preserve">
+    <value>U posebnom dokumentu</value>
+  </data>
+  <data name="BibliographySettingsIntro" xml:space="preserve">
+    <value>Ova podešavanja pripadaju ovom projektu i čuvaju se s njim. Umetanje bibliografije upisuje naslov na ovom nivou i smešta bibliografiju na izabrano mesto; osvežavanje upisuje naslov u generisanu bibliografiju, ali je ne premešta.</value>
+  </data>
+  <data name="BibliographySettingsCitationFormat" xml:space="preserve">
+    <value>Format citata: {0}. {1} To određuje stil projekta {2}; da biste to promenili, izaberite drugi stil u odeljku Stil citiranja.</value>
+  </data>
+  <data name="BibliographySettingsNoteStyle" xml:space="preserve">
+    <value>Citati se upisuju u fusnote.</value>
+  </data>
+  <data name="BibliographySettingsInTextStyle" xml:space="preserve">
+    <value>Citati ostaju u tekstu.</value>
+  </data>
+  <data name="BibliographySettingsNoBibliography" xml:space="preserve">
+    <value>Stil {0} ne definiše bibliografiju, pa se umetanje bibliografije odbija dok je to stil projekta.</value>
+  </data>
+  <data name="BibliographySettingsPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
+    <value>Mesto: {0}</value>
+  </data>
+  <data name="BibliographySettingsUse" xml:space="preserve">
+    <value>Primeni podešavanja</value>
+  </data>
+  <data name="BibliographySettingsChanged" xml:space="preserve">
+    <value>Podešavanja bibliografije su sačuvana u projektu. Knjiga ostaje nepromenjena dok ih umetanje bibliografije ili osvežavanje ne primene.</value>
+  </data>
   <data name="RibbonCitationStyle" xml:space="preserve">
     <value>Stil citiranja</value>
   </data>
+  <data name="CitationStyleSearch" xml:space="preserve">
+    <value>Pretraži stilove</value>
+  </data>
+  <data name="CitationStyleList" xml:space="preserve">
+    <value>Stilovi citiranja</value>
+  </data>
+  <data name="CitationStyleNoMatch" xml:space="preserve">
+    <value>Nijedan stil ne odgovara pretrazi.</value>
+  </data>
+  <data name="CitationStyleImport" xml:space="preserve">
+    <value>Uvezi CSL datoteku…</value>
+  </data>
+  <data name="CitationStyleImportFailed" xml:space="preserve">
+    <value>Datoteka stila ne može da se koristi: {0}</value>
+  </data>
+  <data name="CitationStyleImported" xml:space="preserve">
+    <value>{0} (uvezen)</value>
+  </data>
+  <data name="CitationStyleProjectMarker" xml:space="preserve">
+    <value>{0} · stil projekta</value>
+  </data>
+  <data name="CitationStyleLocale" xml:space="preserve">
+    <value>Jezik citata</value>
+  </data>
+  <data name="CitationStyleLocaleDefault" xml:space="preserve">
+    <value>Podrazumevani jezik stila</value>
+  </data>
+  <data name="CitationLocaleEnglishUnitedStates" xml:space="preserve">
+    <value>Engleski (Sjedinjene Države)</value>
+  </data>
+  <data name="CitationLocaleSerbianLatin" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
+  <data name="CitationLocaleSerbianCyrillic" xml:space="preserve">
+    <value>Srpski (ćirilica)</value>
+  </data>
+  <data name="CitationStyleDetails" xml:space="preserve">
+    <value>{0} · {1} · ažuriran {2}</value>
+  </data>
+  <data name="CitationStyleOriginBundled" xml:space="preserve">
+    <value>Ugrađeni stil</value>
+  </data>
+  <data name="CitationStyleOriginImported" xml:space="preserve">
+    <value>Uvezen iz lokalne datoteke i sačuvan u projektu</value>
+  </data>
+  <data name="CitationFormatAuthorDate" xml:space="preserve">
+    <value>autor-godina</value>
+  </data>
+  <data name="CitationFormatAuthor" xml:space="preserve">
+    <value>autor</value>
+  </data>
+  <data name="CitationFormatNumeric" xml:space="preserve">
+    <value>numerički</value>
+  </data>
+  <data name="CitationFormatLabel" xml:space="preserve">
+    <value>oznaka</value>
+  </data>
+  <data name="CitationFormatNote" xml:space="preserve">
+    <value>napomene</value>
+  </data>
+  <data name="CitationFormatUnknown" xml:space="preserve">
+    <value>format citiranja nije naveden</value>
+  </data>
+  <data name="CitationStyleVersionChanged" xml:space="preserve">
+    <value>Ugrađeni stil je izmenjen otkako ga je projekat izabrao (sačuvana verzija {0}). Ponovnim izborom čuva se trenutna verzija.</value>
+  </data>
+  <data name="CitationStyleAllRendered" xml:space="preserve">
+    <value>Pregled prikazuje svaki deo stila koji koristi.</value>
+  </data>
+  <data name="CitationStyleFindings" xml:space="preserve">
+    <value>Pregled navodi {0} stavki koje ne prikazuje:</value>
+  </data>
+  <data name="CitationStylePreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="CitationStylePreviewChoose" xml:space="preserve">
+    <value>Izaberite stil da biste videli pregled citata i bibliografije.</value>
+  </data>
+  <data name="CitationStylePreviewCitations" xml:space="preserve">
+    <value>Citati u knjizi (prvih {0} od {1})</value>
+  </data>
+  <data name="CitationStylePreviewLibrary" xml:space="preserve">
+    <value>Knjiga još nema povezanih citata; bibliografija prikazuje prve zapise iz biblioteke.</value>
+  </data>
+  <data name="CitationStylePreviewEmpty" xml:space="preserve">
+    <value>Projekat nema reference za pregled.</value>
+  </data>
+  <data name="CitationStylePreviewBibliography" xml:space="preserve">
+    <value>Bibliografija</value>
+  </data>
+  <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
+    <value>Ovaj stil ne definiše bibliografiju.</value>
+  </data>
+  <data name="CitationStylePreviewFailed" xml:space="preserve">
+    <value>Pregled ne može da se prikaže: {0}</value>
+  </data>
+  <data name="CitationStyleUse" xml:space="preserve">
+    <value>Koristi stil</value>
+  </data>
+  <data name="CitationStyleChanged" xml:space="preserve">
+    <value>Stil citiranja projekta je sada {0}. Tekst citata u knjizi je nepromenjen.</value>
+  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Osveži</value>
+  </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Osvežavanje citata i bibliografije</value>
+  </data>
+  <data name="RefreshCitationsIntro" xml:space="preserve">
+    <value>Ponovo prikazuje citate koje je BookProof generisao i generisanu bibliografiju u stilu {0} ({1}), prema trenutnom redosledu čitanja knjige, tako da njihovi brojevi, pozicije i slovne oznake uz godinu prate knjigu. Tekst povezanih citata i generisani citati koje ste izmenili ostaju kako su napisani. Ništa se ne menja dok ne primenite osvežavanje, koje je jedna izmena koja može da se opozove.</value>
+  </data>
+  <data name="RefreshCitationsSummary" xml:space="preserve">
+    <value>Broj izmena: {0}; broj dokumenata: {1}.</value>
+  </data>
+  <data name="RefreshCitationsUpToDate" xml:space="preserve">
+    <value>Generisani citati i bibliografija već odgovaraju stilu projekta i redosledu čitanja knjige.</value>
+  </data>
+  <data name="RefreshCitationsChanges" xml:space="preserve">
+    <value>Izmene</value>
+  </data>
+  <data name="RefreshCitationsCitationLocation" xml:space="preserve">
+    <value>Citat {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsEntryLocation" xml:space="preserve">
+    <value>Stavka bibliografije {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
+    <value>Jezik bibliografije · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsHeadingLocation" xml:space="preserve">
+    <value>Naslov bibliografije · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
+    <value>Broj fusnote citata {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoNoteLocation" xml:space="preserve">
+    <value>Citat {0} prelazi u fusnotu · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoTextLocation" xml:space="preserve">
+    <value>Citat {0} prelazi iz fusnote u tekst · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsBefore" xml:space="preserve">
+    <value>Pre: {0}</value>
+  </data>
+  <data name="RefreshCitationsAfter" xml:space="preserve">
+    <value>Posle: {0}</value>
+  </data>
+  <data name="RefreshCitationsNone" xml:space="preserve">
+    <value>(ništa)</value>
+  </data>
+  <data name="RefreshCitationsKept" xml:space="preserve">
+    <value>Zadržano kako je napisano</value>
+  </data>
+  <data name="RefreshCitationsNothingKept" xml:space="preserve">
+    <value>Svi generisani citati i bibliografija mogu da se osveže.</value>
+  </data>
+  <data name="RefreshCitationsKeptLinked" xml:space="preserve">
+    <value>Povezani tekst u {0}#{1} ostaje „{2}”; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEdited" xml:space="preserve">
+    <value>Generisani citat u {0}#{1} izmenjen je u „{2}” i ostaje takav; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptInsideLinked" xml:space="preserve">
+    <value>Generisani citat u {0}#{1} nalazi se u tekstu povezanog citata i ostaje „{2}”; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEmpty" xml:space="preserve">
+    <value>Stil ne daje nikakav tekst za {0}#{1}, pa ostaje kako je napisano.</value>
+  </data>
+  <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
+    <value>Generisana bibliografija u {0}#{1} sadrži i nešto osim generisanih stavki, pa ostaje kako je napisana.</value>
+  </data>
+  <data name="RefreshCitationsKeptHeading" xml:space="preserve">
+    <value>Generisana bibliografija u {0}#{1} ne počinje naslovom od običnog teksta, pa njen naslov „{2}” ostaje kako je napisan umesto sačuvanog „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptNote" xml:space="preserve">
+    <value>Fusnota generisanog citata u {0}#{1} sadrži i nešto osim citata „{2}”, pa ostaje kako je napisana; stil u tekstu daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsApply" xml:space="preserve">
+    <value>Primeni osvežavanje</value>
+  </data>
+  <data name="RefreshCitationsApplied" xml:space="preserve">
+    <value>Osveženo citata i stavki bibliografije: {0}; broj dokumenata: {1}.</value>
+  </data>
+  <data name="RefreshCitationsRevisionOnly" xml:space="preserve">
+    <value>Osvežavanje menja reviziju. Izaberite dokument revizije; original i PDF su samo za čitanje.</value>
   </data>
   <data name="RibbonBibliographySettings" xml:space="preserve">
     <value>Podešavanja bibliografije</value>
@@ -7103,6 +7496,15 @@ Predlog: {4}</value>
   </data>
   <data name="RibbonConnectZotero" xml:space="preserve">
     <value>Poveži</value>
+  </data>
+  <data name="RibbonConnectZoteroWeb" xml:space="preserve">
+    <value>Veb API</value>
+  </data>
+  <data name="RibbonRefreshZoteroWeb" xml:space="preserve">
+    <value>Osveži Zotero veb API</value>
+  </data>
+  <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
+    <value>Prekini vezu sa Zotero veb API-jem</value>
   </data>
   <data name="RibbonUnlinkCitations" xml:space="preserve">
     <value>Raskini veze citata</value>
@@ -7995,6 +8397,36 @@ Predlog: {4}</value>
   <data name="CitationEdited" xml:space="preserve">
     <value>„{0}“ sada citira {1} zapisa; tekst je nepromenjen.</value>
   </data>
+  <data name="CitationInsertionPoint" xml:space="preserve">
+    <value>Na mestu kursora u {0}. Citat se prikazuje na jeziku „{1}“ teksta u kome se nalazi.</value>
+  </data>
+  <data name="CitationSelectedText" xml:space="preserve">
+    <value>Izabrani tekst: „{0}“</value>
+  </data>
+  <data name="CitationPlacement" xml:space="preserve">
+    <value>Izabrani tekst</value>
+  </data>
+  <data name="CitationKeepSelection" xml:space="preserve">
+    <value>Zadrži ga i dodaj citat na mestu kursora</value>
+  </data>
+  <data name="CitationReplaceSelection" xml:space="preserve">
+    <value>Zameni ga citatom</value>
+  </data>
+  <data name="CitationPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="CitationPreviewEmpty" xml:space="preserve">
+    <value>Dodajte zapis da biste videli citat.</value>
+  </data>
+  <data name="InsertCitation" xml:space="preserve">
+    <value>Umetni</value>
+  </data>
+  <data name="CitationInsertionContextChanged" xml:space="preserve">
+    <value>Kursor, nacrt ili biblioteka su se promenili dok je citat sastavljan. Ništa nije umetnuto; dodajte ga ponovo.</value>
+  </data>
+  <data name="CitationInserted" xml:space="preserve">
+    <value>Umetnut je citat „{0}“ u {1}.</value>
+  </data>
   <data name="RibbonAccessibilityAudit" xml:space="preserve">
     <value>Provera pristupačnosti</value>
   </data>
@@ -8150,6 +8582,99 @@ Predlog: {4}</value>
   </data>
   <data name="ZoteroRecordsAdded" xml:space="preserve">
     <value>U projekat dodato zapisa: {0}; već postoji: {1}, izmenjeno u Zoteru i ostavljeno za osvežavanje: {2}.</value>
+  </data>
+  <data name="ZoteroDesktopSource" xml:space="preserve">
+    <value>Zotero na računaru</value>
+  </data>
+  <data name="ZoteroWebSource" xml:space="preserve">
+    <value>Zotero veb</value>
+  </data>
+  <data name="ZoteroLibrarySourceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ZoteroLibraryRefused" xml:space="preserve">
+    <value>Zotero je odbio ključ. Prikazano {0} od {1} ranije pročitanih zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryThrottled" xml:space="preserve">
+    <value>Zotero je zatražio od BookProof-a da sačeka. Prikazano {0} od {1} ranije pročitanih zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryNoRememberedMatch" xml:space="preserve">
+    <value>Zotero trenutno ne može da se čita, a nijedan ranije pročitan zapis ne odgovara pretrazi.</value>
+  </data>
+  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem</value>
+  </data>
+  <data name="ZoteroWebInstructions" xml:space="preserve">
+    <value>Na zotero.org/settings/keys napravite ključ koji sme da čita vašu biblioteku i grupe iz kojih citirate, pa ga nalepite ovde. Pravo upisa nije potrebno.</value>
+  </data>
+  <data name="ZoteroWebKeyLabel" xml:space="preserve">
+    <value>Zotero API ključ</value>
+  </data>
+  <data name="ZoteroWebKeyMalformedHint" xml:space="preserve">
+    <value>Zotero API ključ se sastoji samo od slova i cifara.</value>
+  </data>
+  <data name="ZoteroWebChecking" xml:space="preserve">
+    <value>Proveravam kod Zotera šta ovaj ključ sme da čita…</value>
+  </data>
+  <data name="ZoteroWebStatusConnected" xml:space="preserve">
+    <value>Zotero veb API je povezan kao {0}.</value>
+  </data>
+  <data name="ZoteroWebStatusRefused" xml:space="preserve">
+    <value>Zotero je odbio ovaj ključ: pogrešan je, opozvan ili ne sme da čita nijednu biblioteku. Neće biti ponovo poslat; povežite se ispravnim ključem.</value>
+  </data>
+  <data name="ZoteroWebStatusThrottled" xml:space="preserve">
+    <value>Zotero je zatražio od BookProof-a da sačeka pre sledećeg zahteva. Ranije pročitani zapisi ostaju dostupni; osvežite za nekoliko minuta.</value>
+  </data>
+  <data name="ZoteroWebStatusUnreachable" xml:space="preserve">
+    <value>Zotero veb API nije dostupan. Ranije pročitani zapisi ostaju dostupni; osvežite kada se veza vrati.</value>
+  </data>
+  <data name="ZoteroWebStatusInvalid" xml:space="preserve">
+    <value>Zotero veb API je odgovorio na način koji BookProof ne čita.</value>
+  </data>
+  <data name="ZoteroWebNotConnected" xml:space="preserve">
+    <value>Zotero veb API nije povezan.</value>
+  </data>
+  <data name="ZoteroWebRememberKey" xml:space="preserve">
+    <value>Zapamti ključ na ovom uređaju</value>
+  </data>
+  <data name="ZoteroWebSessionOnlyNote" xml:space="preserve">
+    <value>Ovaj uređaj ne nudi BookProof-u bezbedno skladište akreditiva, pa ključ neće biti zapamćen: čuva se samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
+  </data>
+  <data name="ZoteroWebStoredNote" xml:space="preserve">
+    <value>Zapamćeni ključ se čuva u bezbednom skladištu akreditiva ovog sistema (Credential Manager, Keychain ili Secret Service) dok ne prekinete vezu, a Zoteru se šalje tek kada osvežite vezu. U suprotnom se ključ čuva samo dok se BookProof ne zatvori.</value>
+  </data>
+  <data name="ZoteroWebNoSecretServiceNote" xml:space="preserve">
+    <value>Nijedan Secret Service (na primer GNOME Keyring ili KWallet) ne odgovara preko alata secret-tool u ovoj sesiji, pa ključ neće biti zapamćen: čuva se samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
+  </data>
+  <data name="ZoteroWebPrivacyNote" xml:space="preserve">
+    <value>BookProof samo čita vaše Zotero biblioteke. Nikada ne šalje tekst knjige i nikada ne menja vašu biblioteku. Prekid veze uklanja ključ i čuva sve zapise i citate koji su već u projektu.</value>
+  </data>
+  <data name="ZoteroWebKeyRemembered" xml:space="preserve">
+    <value>Zotero veb API ključ je zapamćen na ovom uređaju. Osvežite vezu da biste se povezali njime.</value>
+  </data>
+  <data name="ZoteroWebKeyKeptOnDevice" xml:space="preserve">
+    <value>Ključ je zapamćen na ovom uređaju dok ne prekinete vezu.</value>
+  </data>
+  <data name="ZoteroWebKeyStoreRefused" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo da sačuva ključ, pa on neće biti zapamćen i važi samo dok se BookProof ne zatvori.</value>
+  </data>
+  <data name="ZoteroWebKeyUnreadable" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo da da zapamćeni ključ, pa Zoteru ništa nije poslato. Dozvolite pristup i ponovo osvežite vezu ili se povežite ključem.</value>
+  </data>
+  <data name="ZoteroWebKeyNotRemoved" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem je prekinuta, ali je sistemsko skladište akreditiva odbilo da ukloni ključ. BookProof ga više neće koristiti; uklonite tamo stavku „{0}”.</value>
+  </data>
+  <data name="ZoteroWebDisconnected" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem je prekinuta i ključ je uklonjen; sačuvani citati su nepromenjeni.</value>
+  </data>
+  <data name="ZoteroWebNoStoredKey" xml:space="preserve">
+    <value>Nijedan Zotero veb API ključ nije sačuvan. Povežite se ključem.</value>
+  </data>
+  <data name="ZoteroWebConnectFirst" xml:space="preserve">
+    <value>Prvo povežite Zotero veb API.</value>
+  </data>
+  <data name="ZoteroWebDesktopOnly" xml:space="preserve">
+    <value>Zotero veb API može da se poveže samo u desktop aplikaciji.</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Anotacije</value>
@@ -8397,6 +8922,9 @@ Predlog: {4}</value>
   <data name="PrintCommandInputEncoding" xml:space="preserve">
     <value>Kodna strana ulaza</value>
   </data>
+  <data name="PrintCommandNormalizeText" xml:space="preserve">
+    <value>Normalizuj tekst knjige</value>
+  </data>
   <data name="PrintCommandHeuristics" xml:space="preserve">
     <value>Heuristička obrada</value>
   </data>
@@ -8529,6 +9057,9 @@ Predlog: {4}</value>
   <data name="PrintCommandBleed" xml:space="preserve">
     <value>Napust i margine štampača</value>
   </data>
+  <data name="PrintCommandPrinterOffsets" xml:space="preserve">
+    <value>Kalibracija štampača</value>
+  </data>
   <data name="PrintCommandViewLogical" xml:space="preserve">
     <value>Logičke strane</value>
   </data>
@@ -8546,6 +9077,345 @@ Predlog: {4}</value>
   </data>
   <data name="PrintCommandAdvancedPdf" xml:space="preserve">
     <value>Napredna PDF podešavanja</value>
+  </data>
+  <data name="PrintCommandNeedsPrinter" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: potrebno je slanje na štampač, koje još ne postoji (GitHub prijava #{1}). „Izvezi PDF“ upisuje istu štampu u datoteku.</value>
+  </data>
+  <data name="PrintCommandNeedsPreparation" xml:space="preserve">
+    <value>„{0}“ još nije dostupno: štampa još ne primenjuje podešavanja pripreme i pravila transformacije, pa nema izmena pripreme koje bi se prikazale (GitHub prijava #{1}). Uređivači pravila za tekst, CSS i HTML prikazuju izmene svojih pravila pre primene.</value>
+  </data>
+  <data name="TransformRulesHelp" xml:space="preserve">
+    <value>Pravila se primenjuju redom kojim su navedena na tekst sadržajnih dokumenata revizije, nikada na njihove oznake. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="TransformRuleList" xml:space="preserve">
+    <value>Pravila</value>
+  </data>
+  <data name="TransformRuleAdd" xml:space="preserve">
+    <value>Dodaj pravilo</value>
+  </data>
+  <data name="TransformRuleRemove" xml:space="preserve">
+    <value>Ukloni pravilo</value>
+  </data>
+  <data name="TransformRuleMoveUp" xml:space="preserve">
+    <value>Pomeri gore</value>
+  </data>
+  <data name="TransformRuleMoveDown" xml:space="preserve">
+    <value>Pomeri dole</value>
+  </data>
+  <data name="TransformRuleEnabled" xml:space="preserve">
+    <value>Pravilo je uključeno</value>
+  </data>
+  <data name="TransformRuleName" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="TransformRuleKind" xml:space="preserve">
+    <value>Poklapanje</value>
+  </data>
+  <data name="TransformRuleLiteral" xml:space="preserve">
+    <value>Doslovan tekst</value>
+  </data>
+  <data name="TransformRuleRegex" xml:space="preserve">
+    <value>Regularni izraz</value>
+  </data>
+  <data name="TransformRulePattern" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="TransformRuleReplacement" xml:space="preserve">
+    <value>Zameni sa</value>
+  </data>
+  <data name="TransformRuleMatchCase" xml:space="preserve">
+    <value>Razlikuj mala i velika slova</value>
+  </data>
+  <data name="TransformRuleWholeWord" xml:space="preserve">
+    <value>Samo cele reči</value>
+  </data>
+  <data name="TransformRuleScope" xml:space="preserve">
+    <value>Opseg</value>
+  </data>
+  <data name="TransformRuleScopeAll" xml:space="preserve">
+    <value>Svi sadržajni dokumenti</value>
+  </data>
+  <data name="TransformRuleScopeListed" xml:space="preserve">
+    <value>Izabrani dokumenti</value>
+  </data>
+  <data name="TransformRuleDocuments" xml:space="preserve">
+    <value>Dokumenti koje pravilo čita</value>
+  </data>
+  <data name="TransformRuleDefaultName" xml:space="preserve">
+    <value>Pravilo {0}</value>
+  </data>
+  <data name="TransformRuleNone" xml:space="preserve">
+    <value>Još nema pravila. Dodajte pravilo da biste počeli.</value>
+  </data>
+  <data name="TransformRuleRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="TransformRuleRowOff" xml:space="preserve">
+    <value>{0} (isključeno)</value>
+  </data>
+  <data name="TransformRuleRowProblem" xml:space="preserve">
+    <value>{0} (ne može da se pokrene)</value>
+  </data>
+  <data name="TransformRuleRowFound" xml:space="preserve">
+    <value>{0} · izmena: {1}, poklapanja: {2}</value>
+  </data>
+  <data name="TransformDryRun" xml:space="preserve">
+    <value>Probno pokreni</value>
+  </data>
+  <data name="TransformDryRunRequired" xml:space="preserve">
+    <value>Probno pokrenite pravila da biste videli izmene koje bi napravila. Ništa se ne menja dok ih ne primenite.</value>
+  </data>
+  <data name="TransformDryRunRunning" xml:space="preserve">
+    <value>Pravila se primenjuju na kopije revizije…</value>
+  </data>
+  <data name="TransformDryRunStale" xml:space="preserve">
+    <value>Pravila su se promenila posle probnog pokretanja. Pokrenite ga ponovo da biste videli izmene ovih pravila.</value>
+  </data>
+  <data name="TransformDryRunSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Poklapanja: {1}. Izmenjenih dokumenata: {2}. Preskočenih praznih poklapanja: {3}.</value>
+  </data>
+  <data name="TransformDryRunRefused" xml:space="preserve">
+    <value>Probno pokretanje je odbijeno: {0}</value>
+  </data>
+  <data name="TransformChanges" xml:space="preserve">
+    <value>Predložene izmene</value>
+  </data>
+  <data name="TransformChangeAccepted" xml:space="preserve">
+    <value>Prihvaćeno · {0}. {1} · {2}: „{3}“ → „{4}“</value>
+  </data>
+  <data name="TransformChangeRejected" xml:space="preserve">
+    <value>Odbijeno · {0}. {1} · {2}: „{3}“ → „{4}“</value>
+  </data>
+  <data name="TransformChangeStateAccepted" xml:space="preserve">
+    <value>prihvaćena</value>
+  </data>
+  <data name="TransformChangeStateRejected" xml:space="preserve">
+    <value>odbijena</value>
+  </data>
+  <data name="TransformAccept" xml:space="preserve">
+    <value>Prihvati</value>
+  </data>
+  <data name="TransformReject" xml:space="preserve">
+    <value>Odbij</value>
+  </data>
+  <data name="TransformAcceptAll" xml:space="preserve">
+    <value>Prihvati sve</value>
+  </data>
+  <data name="TransformRejectAll" xml:space="preserve">
+    <value>Odbij sve</value>
+  </data>
+  <data name="TransformAcceptedCount" xml:space="preserve">
+    <value>Prihvaćeno: {0} od {1}.</value>
+  </data>
+  <data name="TransformCompareBefore" xml:space="preserve">
+    <value>Izvor pre</value>
+  </data>
+  <data name="TransformCompareAfter" xml:space="preserve">
+    <value>Izvor sa prihvaćenim izmenama</value>
+  </data>
+  <data name="TransformCompareSource" xml:space="preserve">
+    <value>Izvor kako je napisan</value>
+  </data>
+  <data name="TransformCompareNone" xml:space="preserve">
+    <value>Izaberite izmenu da biste uporedili njen izvor pre i posle.</value>
+  </data>
+  <data name="TransformCompareChange" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}.</value>
+  </data>
+  <data name="TransformCompareDerived" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}. Ona čita tekst koji upisuju izmene {4}, pa se prihvata samo zajedno s njima i prikazuje se na mestu njihovog izvornog teksta.</value>
+  </data>
+  <data name="TransformLineBreakMarker" xml:space="preserve">
+    <value>↵</value>
+  </data>
+  <data name="TransformTabMarker" xml:space="preserve">
+    <value>⇥</value>
+  </data>
+  <data name="TransformApply" xml:space="preserve">
+    <value>Primeni prihvaćene izmene</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Prihvaćene izmene transformacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="TransformRulesNothingWritten" xml:space="preserve">
+    <value>Prihvaćene izmene ostavljaju sve dokumente kakvi su bili, pa ništa nije upisano.</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Pregledaj</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Pregledajte izmene da biste ih videli. Ništa se ne menja dok ne primenite prihvaćene.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Čitaju se kopije revizije…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>Opcije su se promenile posle pregleda. Pregledajte ponovo da biste videli izmene sa ovim opcijama.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Izmenjenih dokumenata: {1}. Mesta ostavljenih kako su napisana: {2}.</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Ostavljeno kako je napisano</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: „{1}“ · {2}</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Izmena {0} ({1}) u {2} je {3}. {4}</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Normalizuje autorski tekst svih sadržajnih dokumenata revizije, nikada njihove oznake, atribute, komentare, kôd ili adrese. Pregled čita kopije revizije i njenih ispravnih nacrta; pregledajte svaku izmenu i primenite prihvaćene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Normalizacija</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Srpska latinica u ćirilicu</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Srpska ćirilica u latinicu</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Tipografska interpunkcija</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Obična interpunkcija</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>Zapis u ASCII znacima (sa gubitkom)</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Preslovljava cele reči teksta čiji je jezik srpski. Tekst na drugom jeziku, strane reči, rimski brojevi, kôd i adrese ostaju kako su napisani; dvosmisleno lj, nj ili dž i mogući rimski broj preslovljavaju se uz upozorenje.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Piše navodnike, apostrofe, crte i tri tačke onako kako ih piše jezik svakog teksta: „…“ na srpskom, “…” na engleskom. Tekst bez jezika prati jezik knjige; znak bez para ostaje kako je napisan.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Piše sve navodnike, tri tačke i crte ASCII znacima, za sisteme koji ne prihvataju ništa drugo.</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Piše slova sa dijakritičkim znacima ASCII znacima, na primer đ kao dj i ß kao ss. Svaka izmena gubi podatke i nosi upozorenje; reč koja nema ASCII zapis, kao ćirilična reč, ostaje kako je napisana.</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Preslovi i tekst koji ne navodi jezik</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>Izmena nesumnjivo prati dokumentovana pravila.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Prihvaćene izmene normalizacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Predlaže popravke OCR teksta u svakom sadržajnom dokumentu Revizije. Svako pravilo je isključeno dok ga ne uključite i predlaže izmenu samo tamo gde je dokazi podržavaju. Napomene, veze i smisleni prazni markeri ostaju. Pregled čita kopije Revizije i njenih ispravnih nacrta. Pregledajte svaki predlog sa dokazima, pa primenite prihvaćene kao jedan korak koji „Opozovi“ poništava. Original se nikad ne menja.</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Dokazi: {1}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>visoka pouzdanost</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>srednja pouzdanost</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>niska pouzdanost</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Prihvaćeni heuristički predlozi ({0}) primenjeni su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Prepoznavanje strukture</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Pregleda gde izlaz za štampu nalazi početke poglavlja, prelome strane, početak čitanja, prvu sliku i stavke sadržaja u svakom dokumentu redosleda čitanja revizije. Pregled čita kopije revizije i njenih ispravnih nacrta i navodi svako poklapanje sa dokumentom, redom, kolonom i elementom. Ništa se u knjizi ne menja: „Sačuvaj podešavanja“ upisuje ova podešavanja u profil štampe kao jedan korak koji „Opozovi“ u inspektoru poništava. Original se nikad ne menja.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Nepročitani dokumenti</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Sačuvaj podešavanja</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Pregledajte podešavanja da biste videli šta pronalaze. Pregled ništa ne menja.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>Podešavanja su se promenila posle pregleda. Pregledajte ponovo da biste videli šta ova podešavanja pronalaze.</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Počeci poglavlja: {0}. Prelomi strane: {1}. Stavke sadržaja po nivoima: {2}. Nepročitani dokumenti: {3}.</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Poklapanje {0}: {1} u {2}, red {3}, kolona {4}, element &lt;{5}&gt;, sidro #{6}. Izvor je prikazan kako je napisan; knjiga se ne menja.</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Početak poglavlja ({0})</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Pravilo preloma ({0})</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Ovde počinje čitanje</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>Prva slika, izostavljena iz štampe: {0}</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Nivo sadržaja {0}</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>prelom strane ispred</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>počinje na desnoj strani</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>počinje na levoj strani</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>bez preloma</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>linija iznad, {0}</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Podešavanja strukture sačuvana su u profilu štampe; „Opozovi“ u inspektoru to poništava. Knjiga nije izmenjena.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>Profil štampe već sadrži ova podešavanja strukture, pa ništa nije sačuvano.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>Projekat se promenio dok je pregled strukture bio otvoren, pa njegova podešavanja nisu sačuvana.</value>
   </data>
   <data name="PrintGroupProfile" xml:space="preserve">
     <value>Profil</value>
@@ -9000,11 +9870,35 @@ Predlog: {4}</value>
   <data name="PrintSettingCoverAspect" xml:space="preserve">
     <value>Zadrži odnos stranica korica</value>
   </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Uklapa zamensku sliku u površinu teksta uz njene proporcije; isključeno, slika ispunjava površinu. Sopstvena strana s koricama štampa se kako je knjiga oblikuje.</value>
+  </data>
   <data name="PrintSettingPreferSourceCover" xml:space="preserve">
     <value>Daj prednost izvornoj slici korica</value>
   </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>Uključeno, zamenska slika se štampa samo za knjigu bez sopstvene strane s koricama; isključeno, ona zamenjuje stranu s koricama knjige.</value>
+  </data>
   <data name="PrintSettingCoverFile" xml:space="preserve">
     <value>Zamenska slika korica</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>PNG, JPEG, GIF ili WebP datoteka na ovom računaru, koja se koristi samo u štampi: profil čuva njenu putanju, a slika se ne kopira ni u projekat ni u EPUB. Korice knjige u radnom prostoru Objavljivanje menjaju sopstvene korice knjige.</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Pregledaj…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Izaberite datoteku za {0}</value>
+  </data>
+  <data name="PrintCoverFilePick" xml:space="preserve">
+    <value>Izaberite zamensku sliku korica</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Pregled zamenskih korica</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
   </data>
   <data name="PrintSettingMetaPage" xml:space="preserve">
     <value>Umetni stranu sa metapodacima</value>
@@ -9043,7 +9937,7 @@ Predlog: {4}</value>
     <value>Zamena jezika</value>
   </data>
   <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje metapodatke knjige. Navodi jezik PDF-a i generisane naslovne strane; tekst knjige se slaže i deli na slogove na njenom sopstvenom jeziku.</value>
   </data>
   <data name="PrintSettingMetaISBN" xml:space="preserve">
     <value>Zamena ISBN-a</value>
@@ -9073,7 +9967,7 @@ Predlog: {4}</value>
     <value>Zamena datuma izdanja</value>
   </data>
   <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje metapodatke knjige. Datum kao što je 2026-05-01, 2026-05 ili 2026, koji PDF navodi kao datum nastanka.</value>
   </data>
   <data name="PrintSettingMetaProducer" xml:space="preserve">
     <value>Zamena proizvođača</value>
@@ -9091,7 +9985,7 @@ Predlog: {4}</value>
     <value>Zamena ocene</value>
   </data>
   <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje Calibre ocenu knjige. Zvezdice od 0 do 5, na primer 4.5.</value>
   </data>
   <data name="PrintSettingTocMode" xml:space="preserve">
     <value>Izvor sadržaja</value>
@@ -9157,10 +10051,16 @@ Predlog: {4}</value>
     <value>Napredna mapa brojeva strana</value>
   </data>
   <data name="PrintSettingPageMapHelp" xml:space="preserve">
-    <value>Deklarativni opsezi brojeva strana.</value>
+    <value>Jedna naredba u svakom redu ili između tačaka i zareza; # počinje komentar. Numeracija po fizičkim stranama: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varijante: first header =, odd header = {section}, even header = {title}, section 2 footer = {page}, blank footer = {page}. Preslikavanje: align = outside, inside ili center. Šabloni mogu navesti i {physical} i {historical}. Ništa iz mape se ne izvršava.</value>
   </data>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Fusnote</value>
+  </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Numerisanje fusnota</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Naslov napomena</value>
   </data>
   <data name="PrintSettingHeaderOffset" xml:space="preserve">
     <value>Rastojanje zaglavlja</value>
@@ -9197,6 +10097,42 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingCropMarks" xml:space="preserve">
     <value>Oznake za sečenje i savijanje</value>
+  </data>
+  <data name="PrintSettingGridColumns" xml:space="preserve">
+    <value>Strana po širini</value>
+  </data>
+  <data name="PrintSettingGridColumnsHelp" xml:space="preserve">
+    <value>Koristi se za impoziciju sa više strana: koliko strana stoji jedna pored druge na svakoj strani tabaka.</value>
+  </data>
+  <data name="PrintSettingGridRows" xml:space="preserve">
+    <value>Strana po visini</value>
+  </data>
+  <data name="PrintSettingGridRowsHelp" xml:space="preserve">
+    <value>Koristi se za impoziciju sa više strana: koliko redova strana stoji na svakoj strani tabaka.</value>
+  </data>
+  <data name="PrintSettingSignaturePages" xml:space="preserve">
+    <value>Strana u tabaku</value>
+  </data>
+  <data name="PrintSettingSignaturePagesHelp" xml:space="preserve">
+    <value>Koristi se za tabak po meri: broj deljiv sa četiri, jer svaki presavijeni list nosi četiri strane.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetX" xml:space="preserve">
+    <value>Pomak lica vodoravno</value>
+  </data>
+  <data name="PrintSettingFrontOffsetXHelp" xml:space="preserve">
+    <value>Kalibracija štampača: pomera lice svakog tabaka pri štampi, da nadoknadi mesto na koje ga štampač stvarno stavlja. Pozitivne vrednosti pomeraju udesno i nadole.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetY" xml:space="preserve">
+    <value>Pomak lica uspravno</value>
+  </data>
+  <data name="PrintSettingBackOffsetX" xml:space="preserve">
+    <value>Pomak poleđine vodoravno</value>
+  </data>
+  <data name="PrintSettingBackOffsetXHelp" xml:space="preserve">
+    <value>Kalibracija poleđine: odštampajte probni tabak, izmerite koliko poleđina odstupa od lica i unesite suprotnu vrednost. Pozitivne vrednosti pomeraju udesno i nadole, kako se poleđina štampa.</value>
+  </data>
+  <data name="PrintSettingBackOffsetY" xml:space="preserve">
+    <value>Pomak poleđine uspravno</value>
   </data>
   <data name="PrintSettingCopies" xml:space="preserve">
     <value>Kopije</value>
@@ -9281,6 +10217,15 @@ Predlog: {4}</value>
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>Kraj poglavlja</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Neprekidno</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Iznova u svakom poglavlju</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>Kao u knjizi</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Nametni XPath pravila</value>
@@ -9374,6 +10319,12 @@ Predlog: {4}</value>
   </data>
   <data name="PrintChoiceSignature32" xml:space="preserve">
     <value>Tabak od 32 strane</value>
+  </data>
+  <data name="PrintChoiceNUp" xml:space="preserve">
+    <value>Mreža strana</value>
+  </data>
+  <data name="PrintChoiceSignatureCustom" xml:space="preserve">
+    <value>Tabak po meri</value>
   </data>
   <data name="PrintChoiceSmartPunctuation" xml:space="preserve">
     <value>Tipografska interpunkcija</value>
@@ -9489,14 +10440,20 @@ Predlog: {4}</value>
   <data name="PrintSettingsCategoryLabel" xml:space="preserve">
     <value>Kategorija podešavanja štampe</value>
   </data>
-  <data name="PrintSettingsStoredNotApplied" xml:space="preserve">
-    <value>Čuva se u profilu štampe „{0}”. Nijedan mehanizam štampe još ne primenjuje ova podešavanja (issue #417).</value>
+  <data name="PrintSettingsStored" xml:space="preserve">
+    <value>Čuva se u profilu štampe „{0}”. Štampa revizije se prelama sa ovim podešavanjima, osim onih za koja polje kaže da ih štampa još ne primenjuje.</value>
+  </data>
+  <data name="PrintSettingsStatesNotApplied" xml:space="preserve">
+    <value>Profil navodi podešavanja koja štampa još ne primenjuje ({0}): {1}.</value>
   </data>
   <data name="PrintSettingsNoMatch" xml:space="preserve">
     <value>Nijedno podešavanje štampe ne odgovara.</value>
   </data>
   <data name="PrintSettingsResetCategory" xml:space="preserve">
     <value>Vrati kategoriju</value>
+  </data>
+  <data name="PrintSettingsResetGroup" xml:space="preserve">
+    <value>Vrati grupu</value>
   </data>
   <data name="PrintSettingsResetField" xml:space="preserve">
     <value>Vrati: {0}</value>
@@ -9509,6 +10466,93 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingStateChanged" xml:space="preserve">
     <value>Izmenjeno, bilo {0}</value>
+  </data>
+  <data name="PrintSettingStateNotApplied" xml:space="preserve">
+    <value>Štampa ovo još ne primenjuje (GitHub prijava #{0})</value>
+  </data>
+  <data name="PrintSettingStateInterfaceOnly" xml:space="preserve">
+    <value>Menja samo prikaz vrednosti u interfejsu; štampa ga ne koristi</value>
+  </data>
+  <data name="PrintSettingStateConflict" xml:space="preserve">
+    <value>Isključuje „{0}“, koje je takođe uključeno: štampa ne primenjuje nijedno</value>
+  </data>
+  <data name="PrintSettingStateWaitsFor" xml:space="preserve">
+    <value>Deluje samo dok je „{0}“ uključeno</value>
+  </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>U štampi: razmak redova tačno {0} pt</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>U štampi: prored {0} × veličina slova, podignut na najmanji</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>U štampi: prored {0} × veličina slova</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>U štampi: prored same knjige, {0} × veličina slova</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Proredi iz pravila i stilova same knjige podignuti na najmanji: {0}; knjiga ih zadržava</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Proredi knjige koji se ne porede sa najmanjim, jer nisu zadati u odnosu na veličinu slova: {0}</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Štampa ga ne koristi dok je „{0}“ uključeno</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>U štampi: bez razmaka između pasusa</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>U štampi: prazan red od {0} em između pasusa</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>U štampi: razmak pre i posle svakog pasusa</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Skraćene deklaracije knjige koje zadržavaju boju, jer ih štampa ne rastavlja: {0}</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Atributi style iz knjige koje štampa izostavlja: {0}; knjiga ih zadržava</value>
+  </data>
+  <data name="PrintSettingStateFromBookCss" xml:space="preserve">
+    <value>Iz CSS-a knjige ({1}): {0}</value>
+  </data>
+  <data name="PrintSettingStateRefused" xml:space="preserve">
+    <value>Vrednost {0} iz profila nije prihvaćena i nema dejstvo. {1}</value>
+  </data>
+  <data name="PrintSettingSourceStyleRule" xml:space="preserve">
+    <value>pravilo za html ili body</value>
+  </data>
+  <data name="PrintSettingSourcePageRule" xml:space="preserve">
+    <value>pravilo @page</value>
+  </data>
+  <data name="PrintSettingSourceParagraphRule" xml:space="preserve">
+    <value>pravilo za p</value>
+  </data>
+  <data name="PrintSettingStateFromDevice" xml:space="preserve">
+    <value>Iz izlaznog uređaja: {0}</value>
+  </data>
+  <data name="PrintSettingStateYieldsToBookCss" xml:space="preserve">
+    <value>Iz CSS-a knjige: {0}, jer je uključeno „{1}”. Vrednost {2} iz profila se ne primenjuje.</value>
+  </data>
+  <data name="PrintSettingStateYieldsToDevice" xml:space="preserve">
+    <value>Iz izlaznog uređaja: {0}, jer je uključeno „{1}”. Vrednost {2} iz profila se ne primenjuje.</value>
+  </data>
+  <data name="PrintSettingStateExplicitEmpty" xml:space="preserve">
+    <value>Izričito prazno ili nula u profilu; zamenjuje {0}</value>
+  </data>
+  <data name="PrintSettingStateOverridesBookCss" xml:space="preserve">
+    <value>Postavljeno u profilu; zamenjuje {0} iz CSS-a knjige</value>
+  </data>
+  <data name="PrintSettingInheritedDefault" xml:space="preserve">
+    <value>podrazumevano {0}</value>
+  </data>
+  <data name="PrintSettingInheritedBookCss" xml:space="preserve">
+    <value>{0} iz CSS-a knjige</value>
+  </data>
+  <data name="PrintSettingInheritedDevice" xml:space="preserve">
+    <value>{0} iz izlaznog uređaja</value>
   </data>
   <data name="PaperPickerSearch" xml:space="preserve">
     <value>Pronađi papir po nazivu, standardu ili dimenzijama</value>
@@ -9559,7 +10603,10 @@ Predlog: {4}</value>
     <value>{0} je u inspektoru podešavanja štampe.</value>
   </data>
   <data name="PrintSettingStored" xml:space="preserve">
-    <value>{0}: {1}. Sačuvano u profilu štampe; još se ne primenjuje ni na jedan izlaz.</value>
+    <value>{0}: {1}. Sačuvano u profilu štampe; štampa revizije ga koristi.</value>
+  </data>
+  <data name="PrintSettingStoredNotApplied" xml:space="preserve">
+    <value>{0}: {1}. Sačuvano u profilu štampe; štampa ga još ne primenjuje (GitHub prijava #{2}).</value>
   </data>
   <data name="PrintSettingOn" xml:space="preserve">
     <value>uključeno</value>
@@ -9615,6 +10662,54 @@ Predlog: {4}</value>
   <data name="PrintSettingsKeepCategory" xml:space="preserve">
     <value>Zadrži ovu kategoriju kada se otvori druga traka za štampu</value>
   </data>
+  <data name="PrintSettingsGroupLabel" xml:space="preserve">
+    <value>Grupa podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsUndo" xml:space="preserve">
+    <value>Opozovi izmenu podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsUndoNamed" xml:space="preserve">
+    <value>Opozovi izmenu podešavanja štampe: {0}</value>
+  </data>
+  <data name="PrintSettingsRedo" xml:space="preserve">
+    <value>Ponovi izmenu podešavanja štampe</value>
+  </data>
+  <data name="PrintSettingsRedoNamed" xml:space="preserve">
+    <value>Ponovi izmenu podešavanja štampe: {0}</value>
+  </data>
+  <data name="PrintSettingsChangeField" xml:space="preserve">
+    <value>Izmena: {0}</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Upotreba profila „{0}”</value>
+  </data>
+  <data name="PrintSettingsBookCssNone" xml:space="preserve">
+    <value>CSS knjige ne navodi nijedno od ovih podešavanja štampe.</value>
+  </data>
+  <data name="PrintSettingsBookCssStates" xml:space="preserve">
+    <value>CSS knjige navodi: {0}. Podešavanje koje profil ne postavlja nasleđuje tu vrednost.</value>
+  </data>
+  <data name="PrintSettingsBookCssTooLarge" xml:space="preserve">
+    <value>Listovi stilova duži od {1} znakova ({0}) ne uzimaju se u obzir.</value>
+  </data>
+  <data name="PrintSettingsNoBook" xml:space="preserve">
+    <value>Nijedna knjiga nije otvorena, pa se podešavanja nasleđuju samo od uređaja i podrazumevanih vrednosti.</value>
+  </data>
+  <data name="PrintSettingsFindingsHeading" xml:space="preserve">
+    <value>Nalazi profila ({0})</value>
+  </data>
+  <data name="PrintSettingsFindingsExplained" xml:space="preserve">
+    <value>Ova polja ovde nemaju dejstvo i pri izvozu se zapisuju nepromenjena. Izaberite odbijenu vrednost da prikažete njeno polje; Enter prelazi na njega.</value>
+  </data>
+  <data name="PrintSettingsFindingRefusedValue" xml:space="preserve">
+    <value>{0} ({1}): vrednost {2} nije prihvaćena, pa polje nasleđuje</value>
+  </data>
+  <data name="PrintSettingsFindingUnsupportedSetting" xml:space="preserve">
+    <value>{0}: podešavanje nije podržano, čuva se nepromenjeno</value>
+  </data>
+  <data name="PrintSettingsUnsupportedField" xml:space="preserve">
+    <value>{0}: nije podržano, čuva se nepromenjeno</value>
+  </data>
   <data name="FilterProofingIssues" xml:space="preserve">
     <value>Filtriraj nalaze</value>
   </data>
@@ -9629,5 +10724,1023 @@ Predlog: {4}</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Prihvati sve prikazane predloge</value>
+  </data>
+  <data name="CssRuleSelector" xml:space="preserve">
+    <value>Selektor</value>
+  </data>
+  <data name="CssRuleOperations" xml:space="preserve">
+    <value>Operacije nad stilom</value>
+  </data>
+  <data name="CssRuleOperationsExample" xml:space="preserve">
+    <value>font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green</value>
+  </data>
+  <data name="CssRulesHelp" xml:space="preserve">
+    <value>Pravila se primenjuju redom kojim su navedena. Svako pravilo menja atribut style elemenata koje njegov selektor izabere u sadržajnim dokumentima revizije; nijedan stil se ne menja u datoteci stilova i ništa se ne učitava niti izvršava. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="CssRulesDryRunSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Izabranih elemenata: {1}. Izmenjenih dokumenata: {2}. Izmena koje datoteka stilova nadjačava: {3}.</value>
+  </data>
+  <data name="CssChangeAccepted" xml:space="preserve">
+    <value>Prihvaćeno · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssChangeRejected" xml:space="preserve">
+    <value>Odbijeno · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssValueNone" xml:space="preserve">
+    <value>nije deklarisano</value>
+  </data>
+  <data name="CssCompareChange" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}. Važeća vrednost {4} pre: {5}; posle: {6}.</value>
+  </data>
+  <data name="CssCompareOverridden" xml:space="preserve">
+    <value>Izmena {0} pravila „{1}“ u {2} je {3}. Važeća vrednost {4} pre: {5}; posle: {6}. Deklaracija iz datoteke stilova označena kao važna nadjačava novu deklaraciju.</value>
+  </data>
+  <data name="CssEffectiveValue" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CssSourceStyleAttribute" xml:space="preserve">
+    <value>atribut style</value>
+  </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Prihvaćene CSS izmene ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="HtmlRuleSelector" xml:space="preserve">
+    <value>Selektor ili XPath</value>
+  </data>
+  <data name="HtmlRuleOperation" xml:space="preserve">
+    <value>Operacija</value>
+  </data>
+  <data name="HtmlRuleOperationExample" xml:space="preserve">
+    <value>h2 · wrap in div · unwrap · remove · set class=note · unset class</value>
+  </data>
+  <data name="HtmlRulesHelp" xml:space="preserve">
+    <value>Pravila se primenjuju redom kojim su navedena. Svako pravilo bira elemente u telu sadržajnih dokumenata revizije, CSS selektorom ili XPath izrazom koji počinje kosom crtom (nazivi elemenata nose prefiks h:), i preimenuje ih, obmotava, razmotava ili uklanja, ili menja jedan atribut. Selektori čitaju dokumente onakve kakvi su pre primene ijednog pravila. Skripte, obrađivači događaja, ugrađeni sadržaj i udaljene reference se odbijaju, a izmena koja bi prekinula vezu ne može da se prihvati. Probno pokretanje ništa ne menja; „Primeni“ upisuje prihvaćene izmene kao jedan korak koji „Opozovi“ poništava. Original se nikada ne menja.</value>
+  </data>
+  <data name="HtmlRulesDryRunSummary" xml:space="preserve">
+    <value>Predloženih izmena: {0}. Izabranih elemenata: {1}. Izmenjenih dokumenata: {2}. Izmena koje bi prekinule vezu: {3}.</value>
+  </data>
+  <data name="HtmlChangeAccepted" xml:space="preserve">
+    <value>Prihvaćeno · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeRejected" xml:space="preserve">
+    <value>Odbijeno · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeBlocked" xml:space="preserve">
+    <value>Ne može da se prihvati · {0}. {1} · {2} · {3}: veza u {5} pokazuje na „{4}“</value>
+  </data>
+  <data name="HtmlTagsRemoved" xml:space="preserve">
+    <value>(uklonjeno)</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Prihvaćene HTML izmene ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
+  </data>
+  <data name="PrintPreviewCaption" xml:space="preserve">
+    <value>Pregled štampe</value>
+  </data>
+  <data name="PrintPreviewThumbnails" xml:space="preserve">
+    <value>Strane štampe</value>
+  </data>
+  <data name="PrintPreviewPreparing" xml:space="preserve">
+    <value>Pregled štampe se priprema…</value>
+  </data>
+  <data name="PrintPreviewUpdating" xml:space="preserve">
+    <value>osvežava se…</value>
+  </data>
+  <data name="PrintPreviewNoPages" xml:space="preserve">
+    <value>Štampa nema strana.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>Pregled štampe nije mogao da se napravi: {0}</value>
+  </data>
+  <data name="PrintCompareAfter" xml:space="preserve">
+    <value>Posle: revizija</value>
+  </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Pre: original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Pre: profil pre izmene „{0}“</value>
+  </data>
+  <data name="PrintCompareBeforeUnit" xml:space="preserve">
+    <value>Pre: {0}</value>
+  </data>
+  <data name="PrintCompareNoUnit" xml:space="preserve">
+    <value>Nema u ovoj štampi</value>
+  </data>
+  <data name="PrintCompareSame" xml:space="preserve">
+    <value>nijedna strana se ne razlikuje</value>
+  </data>
+  <data name="PrintCompareDiffers" xml:space="preserve">
+    <value>razlikuje se {0} od {1} strana</value>
+  </data>
+  <data name="PrintCompareShownDiffer" xml:space="preserve">
+    <value>prikazane strane se razlikuju</value>
+  </data>
+  <data name="PrintCompareShownSame" xml:space="preserve">
+    <value>prikazane strane su iste</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>„{0}“ traži original ili izmenjeno podešavanje štampe u ovom projektu, sa kojim bi se štampa uporedila.</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>Štampa za poređenje nije mogla da se napravi: {0}</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>Nema sa čim da se štampa uporedi: projekat nema original ni raniji profil.</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>Za štampu je potrebna desktop aplikacija; ovo izdanje nema mehanizam štampe.</value>
+  </data>
+  <data name="PrintPreviewPageOf" xml:space="preserve">
+    <value>Strana {0} od {1}</value>
+  </data>
+  <data name="PrintPreviewSideOf" xml:space="preserve">
+    <value>Tabak {0} od {1}, {2}</value>
+  </data>
+  <data name="PrintPreviewFront" xml:space="preserve">
+    <value>lice</value>
+  </data>
+  <data name="PrintPreviewBack" xml:space="preserve">
+    <value>naličje</value>
+  </data>
+  <data name="PrintPreviewScale" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="PrintPreviewNoTextArea" xml:space="preserve">
+    <value>Margine ne ostavljaju prostor za tekst.</value>
+  </data>
+  <data name="PrintPreviewNoPrintableArea" xml:space="preserve">
+    <value>Margine štampača ne ostavljaju površinu za štampu na tabaku.</value>
+  </data>
+  <data name="PrintPreviewPageOutsidePrintable" xml:space="preserve">
+    <value>Strana sa napustom izlazi izvan površine tabaka koja može da se štampa.</value>
+  </data>
+  <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
+    <value>Tabak ne može da primi ove strane u njihovoj veličini: strane jedne strane tabaka sa napustom traže {0} × {1} mm, a površina tabaka koja može da se štampa ima {2} × {3} mm. Izaberite veći tabak, manje strana po strani tabaka, manje margine štampača ili manji napust; ništa se ne skalira.</value>
+  </data>
+  <data name="PrintPreviewSheetsDoNotFit" xml:space="preserve">
+    <value>Strane tabaka ne mogu da se prikažu: strane jedne strane tabaka sa napustom traže {0} × {1} mm, a tabak štampa {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
+    <value>Presavijeni tabaci traže obe strane, a profil štampa samo jednu.</value>
+  </data>
+  <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
+    <value>Tabak od {0} strana ne može se složiti od celih presavijenih listova od po četiri strane. Izaberite broj deljiv sa četiri.</value>
+  </data>
+  <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
+    <value>Pomaci štampača pomeraju strane i njihov napust u marginu štampača: sa pomacima strane traže {0} × {1} mm, a površina za štampu je {2} × {3} mm. Smanjite pomake ili margine štampača; ništa se ne skalira.</value>
+  </data>
+  <data name="PrintPreviewBookMargins" xml:space="preserve">
+    <value>Odlučuju margine same knjige, pa tekst može da stoji izvan vođica margina.</value>
+  </data>
+  <data name="PrintPreviewActualSizeNote" xml:space="preserve">
+    <value>Stvarna veličina pretpostavlja da ekran tačno prijavljuje svoju gustinu.</value>
+  </data>
+  <data name="PrintPreviewFindings" xml:space="preserve">
+    <value>Prelom ima nalaza: {0}.</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Štampa se prelama…</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>PDF sa {0} strana izvezen je u {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>PDF sa {0} strana tabaka izvezen je u {1}.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Provera pred štampu navodi {0} upozorenja.</value>
+  </data>
+  <data name="PrintPdfNotExported" xml:space="preserve">
+    <value>PDF nije upisan: {0}</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Izveštaj o štampi sačuvan je u {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>Izveštaj o štampi nije sačuvan: {0}</value>
+  </data>
+  <data name="PrintPreflightTitle" xml:space="preserve">
+    <value>Provera pred štampu</value>
+  </data>
+  <data name="PrintPreflightHelp" xml:space="preserve">
+    <value>Šta sadrži štampa ove revizije sa trenutnim profilom i šta nije moglo da se odštampa onako kako knjiga i profil navode. Ništa se ne menja.</value>
+  </data>
+  <data name="PrintPreflightSummary" xml:space="preserve">
+    <value>Profil {0}: {1} strana na {2} tabaka ({3} strana tabaka).</value>
+  </data>
+  <data name="PrintPreflightOutputPages" xml:space="preserve">
+    <value>„Izvezi PDF“ upisuje strane knjige.</value>
+  </data>
+  <data name="PrintPreflightOutputSheets" xml:space="preserve">
+    <value>„Izvezi PDF“ upisuje montirane strane tabaka.</value>
+  </data>
+  <data name="PrintPreflightClean" xml:space="preserve">
+    <value>Ništa ne stoji na putu ovoj štampi.</value>
+  </data>
+  <data name="PrintPreflightBlocking" xml:space="preserve">
+    <value>Sprečava izlaz: {0}</value>
+  </data>
+  <data name="PrintPreflightWarning" xml:space="preserve">
+    <value>Upozorenje: {0}</value>
+  </data>
+  <data name="PrintPreflightNote" xml:space="preserve">
+    <value>Napomena: {0}</value>
+  </data>
+  <data name="PrintPreflightFindings" xml:space="preserve">
+    <value>Nalazi provere pred štampu</value>
+  </data>
+  <data name="PrintPreflightSaveReport" xml:space="preserve">
+    <value>Sačuvaj izveštaj…</value>
+  </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="StyleInventoryCommandTitle" xml:space="preserve">
+    <value>Popis klasa</value>
+  </data>
+  <data name="StyleInventoryTitle" xml:space="preserve">
+    <value>Klase knjige</value>
+  </data>
+  <data name="StyleInventoryHelp" xml:space="preserve">
+    <value>Svaka klasa knjige: pravila koja je definišu i gde se nalaze, koliko se često koristi i šta radi na prvom mestu upotrebe. Ovde se ništa ne menja.</value>
+  </data>
+  <data name="StyleInventoryClasses" xml:space="preserve">
+    <value>Klase</value>
+  </data>
+  <data name="StyleInventoryRules" xml:space="preserve">
+    <value>Pravila koja navode klasu</value>
+  </data>
+  <data name="StyleInventoryEffect" xml:space="preserve">
+    <value>Dejstvo na prvom mestu upotrebe</value>
+  </data>
+  <data name="StyleInventoryRow" xml:space="preserve">
+    <value>{0} · .{1} · upotreba: {2} · dokumenata: {3}</value>
+  </data>
+  <data name="StyleOriginNamed" xml:space="preserve">
+    <value>Imenovani stil</value>
+  </data>
+  <data name="StyleOriginGenerated" xml:space="preserve">
+    <value>Neposredno oblikovanje</value>
+  </data>
+  <data name="StyleOriginAuthor" xml:space="preserve">
+    <value>CSS knjige</value>
+  </data>
+  <data name="StyleOriginUndefined" xml:space="preserve">
+    <value>Nije definisana</value>
+  </data>
+  <data name="StyleInventoryRule" xml:space="preserve">
+    <value>{0} · {1}:{2}</value>
+  </data>
+  <data name="StyleInventoryRuleConditional" xml:space="preserve">
+    <value>{0} · {1}:{2} · unutar {3}</value>
+  </data>
+  <data name="StyleInventoryProperty" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4}</value>
+  </data>
+  <data name="StyleInventoryEffectAt" xml:space="preserve">
+    <value>Dejstvo na prvom mestu upotrebe: {0}</value>
+  </data>
+  <data name="StyleInventoryNoRules" xml:space="preserve">
+    <value>Nijedan stilski list knjige ne definiše ovu klasu.</value>
+  </data>
+  <data name="StyleInventoryNoUse" xml:space="preserve">
+    <value>Nijedan element ne nosi ovu klasu, pa nema dejstva za prikaz.</value>
+  </data>
+  <data name="StyleInventoryEmpty" xml:space="preserve">
+    <value>Knjiga nema klasa.</value>
+  </data>
+  <data name="StyleInventoryOpenRule" xml:space="preserve">
+    <value>Otvori pravilo</value>
+  </data>
+  <data name="StyleInventoryGoToUse" xml:space="preserve">
+    <value>Idi na prvu upotrebu</value>
+  </data>
+  <data name="StyleInventoryOpened" xml:space="preserve">
+    <value>Otvoreno: {0}, iz popisa klasa.</value>
+  </data>
+  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
+    <value>Spremnost publikacije</value>
+  </data>
+  <data name="PublicationReadinessHelp" xml:space="preserve">
+    <value>Šta revizija ima i šta njenom izvozu još treba. Blokirajuće stavke zaustavljaju izvoz EPUB-a; ostale vredi pogledati pre objavljivanja. Ovde se ništa ne menja.</value>
+  </data>
+  <data name="PublicationReadinessChecks" xml:space="preserve">
+    <value>Provere publikacije</value>
+  </data>
+  <data name="PublicationReadinessRow" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="PublicationReadinessReady" xml:space="preserve">
+    <value>Publikacija je spremna za izvoz.</value>
+  </data>
+  <data name="PublicationReadinessAttention" xml:space="preserve">
+    <value>Izvoz je moguć. Stavke koje traže pažnju: {0}.</value>
+  </data>
+  <data name="PublicationReadinessBlocked" xml:space="preserve">
+    <value>Izvoz je blokiran. Blokirajuće stavke: {0}.</value>
+  </data>
+  <data name="PublicationReadinessSettle" xml:space="preserve">
+    <value>Reši izabrano</value>
+  </data>
+  <data name="PublicationReadinessShown" xml:space="preserve">
+    <value>Spremnost publikacije: {0}</value>
+  </data>
+  <data name="PublicationLevelReady" xml:space="preserve">
+    <value>Spremno</value>
+  </data>
+  <data name="PublicationLevelAttention" xml:space="preserve">
+    <value>Pažnja</value>
+  </data>
+  <data name="PublicationLevelBlocking" xml:space="preserve">
+    <value>Blokira izvoz</value>
+  </data>
+  <data name="PublicationCheckRevision" xml:space="preserve">
+    <value>Revizija</value>
+  </data>
+  <data name="PublicationCheckDrafts" xml:space="preserve">
+    <value>Nacrti</value>
+  </data>
+  <data name="PublicationCheckTitle" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="PublicationCheckIdentifier" xml:space="preserve">
+    <value>Identifikator</value>
+  </data>
+  <data name="PublicationCheckCreator" xml:space="preserve">
+    <value>Autor</value>
+  </data>
+  <data name="PublicationCheckCover" xml:space="preserve">
+    <value>Korice</value>
+  </data>
+  <data name="PublicationCheckContents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="PublicationFindingListed" xml:space="preserve">
+    <value>naveden u navigacionom dokumentu</value>
+  </data>
+  <data name="PublicationFindingMissing" xml:space="preserve">
+    <value>nedostaje</value>
+  </data>
+  <data name="PublicationFindingNoDrafts" xml:space="preserve">
+    <value>sve izmene su primenjene</value>
+  </data>
+  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
+    <value>izmenjeni nacrti: {0}; izvoz ih primenjuje</value>
+  </data>
+  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
+    <value>neispravni nacrti: {0}; ispravite ih ili odbacite</value>
+  </data>
+  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
+    <value>aktuelna, bez grešaka i upozorenja</value>
+  </data>
+  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
+    <value>aktuelna, upozorenja: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationErrors" xml:space="preserve">
+    <value>greške: {0}; profil dozvoljava izvoz</value>
+  </data>
+  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
+    <value>greške koje blokiraju izvoz: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationFailed" xml:space="preserve">
+    <value>nije uspela: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
+    <value>još nije pokrenuta</value>
+  </data>
+  <data name="PublicationFindingValidationStale" xml:space="preserve">
+    <value>zastarela; pokrenite je ponovo</value>
+  </data>
+  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
+    <value>rezultati opisuju potvrđenu reviziju, a ne izmenjene nacrte: {0}</value>
+  </data>
+  <data name="StructureOverviewCommandTitle" xml:space="preserve">
+    <value>Pregled strukture</value>
+  </data>
+  <data name="StructureOverviewHelp" xml:space="preserve">
+    <value>Sadržaj, redosled čitanja i manifest revizije. Izbor čvora bira čvorove u drugim listama koji vode do iste datoteke; neispravna veza je navedena na svom čvoru. Ovde se ništa ne menja.</value>
+  </data>
+  <data name="StructureOverviewSummary" xml:space="preserve">
+    <value>Stavke sadržaja: {0}; stavke redosleda čitanja: {1}; stavke manifesta: {2}; neispravne veze: {3}.</value>
+  </data>
+  <data name="StructureOverviewContents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="StructureOverviewSpine" xml:space="preserve">
+    <value>Redosled čitanja (spine)</value>
+  </data>
+  <data name="StructureOverviewManifest" xml:space="preserve">
+    <value>Manifest</value>
+  </data>
+  <data name="StructureOverviewContentsRow" xml:space="preserve">
+    <value>{0}{1} → {2}</value>
+  </data>
+  <data name="StructureOverviewSpineRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="StructureOverviewManifestRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="StructureOverviewProblemRow" xml:space="preserve">
+    <value>{0} — problem: {1}</value>
+  </data>
+  <data name="StructureOverviewLinked" xml:space="preserve">
+    <value>{0} — povezani čvorovi: sadržaj {1}, redosled čitanja {2}, manifest {3}.</value>
+  </data>
+  <data name="StructureOverviewEmpty" xml:space="preserve">
+    <value>Revizija nema čvorove strukture.</value>
+  </data>
+  <data name="StructureOverviewGoTo" xml:space="preserve">
+    <value>Idi na</value>
+  </data>
+  <data name="StructureOverviewEditManifest" xml:space="preserve">
+    <value>Uredi manifest</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Otvoreno {0} iz pregleda strukture.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>Knjiga je promenjena dok je pregled strukture bio otvoren; ništa nije otvoreno.</value>
+  </data>
+  <data name="DictionaryLookupCommandTitle" xml:space="preserve">
+    <value>Potraži reč u rečniku</value>
+  </data>
+  <data name="DictionaryLookupHelp" xml:space="preserve">
+    <value>Traži reč u rečnicima uvezenim za njen jezik. Čitaju se samo te datoteke; reč se šalje na wiktionary.org tek kada pritisnete Otvori u Vikirečniku. Reč koje nema u rečniku nije greška. Rečniku koji dodate dodeljuje se jezik iz polja Jezik.</value>
+  </data>
+  <data name="DictionaryLookupWord" xml:space="preserve">
+    <value>Reč</value>
+  </data>
+  <data name="DictionaryLookupFind" xml:space="preserve">
+    <value>Potraži</value>
+  </data>
+  <data name="DictionaryLookupResults" xml:space="preserve">
+    <value>Odrednice</value>
+  </data>
+  <data name="DictionaryLookupDictionaries" xml:space="preserve">
+    <value>Uvezeni rečnici</value>
+  </data>
+  <data name="DictionaryLookupAdd" xml:space="preserve">
+    <value>Dodaj rečnik…</value>
+  </data>
+  <data name="DictionaryLookupRemove" xml:space="preserve">
+    <value>Ukloni rečnik</value>
+  </data>
+  <data name="DictionaryLookupFound" xml:space="preserve">
+    <value>Pronađeno odrednica za „{1}”: {0}.</value>
+  </data>
+  <data name="DictionaryLookupNotFound" xml:space="preserve">
+    <value>Nijedan uvezeni rečnik ovog jezika nema „{0}”. Reč zbog toga nije greška.</value>
+  </data>
+  <data name="DictionaryLookupNoDictionary" xml:space="preserve">
+    <value>Nijedan rečnik nije uvezen za ovaj jezik ({0}). Dodajte StarDict rečnik da biste tražili reči.</value>
+  </data>
+  <data name="DictionaryLookupNoLanguage" xml:space="preserve">
+    <value>jezik nije zadat</value>
+  </data>
+  <data name="DictionaryLookupNoWord" xml:space="preserve">
+    <value>Upišite reč ili postavite kursor u reč pre otvaranja pretrage.</value>
+  </data>
+  <data name="DictionaryLookupMatchRow" xml:space="preserve">
+    <value>{0} — {1} ({2})
+{3}</value>
+  </data>
+  <data name="DictionaryLookupMatchExact" xml:space="preserve">
+    <value>tačno</value>
+  </data>
+  <data name="DictionaryLookupMatchCase" xml:space="preserve">
+    <value>druga veličina slova</value>
+  </data>
+  <data name="DictionaryLookupMatchForm" xml:space="preserve">
+    <value>oblik reči</value>
+  </data>
+  <data name="DictionaryLookupMatchScript" xml:space="preserve">
+    <value>drugo pismo</value>
+  </data>
+  <data name="DictionaryLookupDictionaryRow" xml:space="preserve">
+    <value>{0} · {1} · odrednica: {2}</value>
+  </data>
+  <data name="DictionaryLookupUnavailableRow" xml:space="preserve">
+    <value>{0} — ne može da se pročita: {1}</value>
+  </data>
+  <data name="DictionaryLookupAdded" xml:space="preserve">
+    <value>Dodat je rečnik „{0}” (odrednica: {1}).</value>
+  </data>
+  <data name="DictionaryLookupRemoved" xml:space="preserve">
+    <value>Rečnik {0} je uklonjen sa spiska; njegove datoteke nisu dirane.</value>
+  </data>
+  <data name="DictionaryLookupNotSaved" xml:space="preserve">
+    <value>Spisak rečnika nije mogao da se sačuva.</value>
+  </data>
+  <data name="DictionaryLookupImportTitle" xml:space="preserve">
+    <value>Uvoz StarDict rečnika (.ifo)</value>
+  </data>
+  <data name="DictionaryLookupRefused" xml:space="preserve">
+    <value>Rečnik nije dodat: {0}</value>
+  </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Korišćeni izvori</value>
+  </data>
+  <data name="ReferenceUsageHelp" xml:space="preserve">
+    <value>Prikazuje zapise iz biblioteke ovog projekta i svako mesto revizije koje ih citira. Ništa se ne čita iz mrežne biblioteke i ništa se ne menja.</value>
+  </data>
+  <data name="ReferenceUsageSummary" xml:space="preserve">
+    <value>Zapisa: {0} · citirano: {1} · necitirano: {2} · citata: {3} · nepronađenih mesta: {4}</value>
+  </data>
+  <data name="ReferenceUsageSources" xml:space="preserve">
+    <value>Izvori</value>
+  </data>
+  <data name="ReferenceUsageLocations" xml:space="preserve">
+    <value>Mesta koja citiraju izvor</value>
+  </data>
+  <data name="ReferenceUsageSourceRow" xml:space="preserve">
+    <value>{0} · citata: {1}</value>
+  </data>
+  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
+    <value>{0} · nije citiran</value>
+  </data>
+  <data name="ReferenceUsageLocationRow" xml:space="preserve">
+    <value>{0}. {1} — „{2}”</value>
+  </data>
+  <data name="ReferenceUsageLocatorRow" xml:space="preserve">
+    <value>{0} · {1} {2}</value>
+  </data>
+  <data name="ReferenceUsageLostRow" xml:space="preserve">
+    <value>{0} — „{1}” — {2}</value>
+  </data>
+  <data name="ReferenceUsageMissing" xml:space="preserve">
+    <value>citirani tekst više nije u knjizi</value>
+  </data>
+  <data name="ReferenceUsageAmbiguous" xml:space="preserve">
+    <value>citirani tekst više ne može da se razlikuje od istog teksta u blizini</value>
+  </data>
+  <data name="ReferenceUsageTextChanged" xml:space="preserve">
+    <value>citirani tekst je izmenjen</value>
+  </data>
+  <data name="ReferenceUsageGoTo" xml:space="preserve">
+    <value>Idi na citat</value>
+  </data>
+  <data name="ReferenceUsageOpened" xml:space="preserve">
+    <value>Otvoren je citat u {0}.</value>
+  </data>
+  <data name="ReferenceUsageContextChanged" xml:space="preserve">
+    <value>Knjiga ili njena biblioteka su se promenile dok su izvori bili otvoreni; ništa nije otvoreno.</value>
+  </data>
+  <data name="ReferenceUsageNoPlaces" xml:space="preserve">
+    <value>Ovaj izvor nije citiran u reviziji.</value>
+  </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Crtaj olovkom za mastilo</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Crtaj grafitnom olovkom</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Crtaj markerom</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Briši poteze mastila</value>
+  </data>
+  <data name="InkDrawingOn" xml:space="preserve">
+    <value>Crtanje je uključeno: prevucite preko teksta u prikazu Dizajn da biste crtali. Ponovo izaberite alat da biste birali tekst kao obično.</value>
+  </data>
+  <data name="InkEraserOn" xml:space="preserve">
+    <value>Gumica je uključena: kliknite na potez u prikazu Dizajn da biste ga obrisali celog. Ponovo izaberite gumicu za kraj.</value>
+  </data>
+  <data name="InkModeOff" xml:space="preserve">
+    <value>Crtanje je isključeno; pokazivač bira tekst.</value>
+  </data>
+  <data name="InkStrokeDrawn" xml:space="preserve">
+    <value>Dodat je jedan potez mastila; knjiga nije menjana.</value>
+  </data>
+  <data name="InkStrokeErased" xml:space="preserve">
+    <value>Obrisan je jedan potez mastila.</value>
+  </data>
+  <data name="InkNothingToErase" xml:space="preserve">
+    <value>Ovde nema poteza mastila za brisanje.</value>
+  </data>
+  <data name="ReferenceUsageFilter" xml:space="preserve">
+    <value>Pretraži izvore</value>
+  </data>
+  <data name="ReferenceUsageOrigin" xml:space="preserve">
+    <value>Iz {0}, biblioteka {1}</value>
+  </data>
+  <data name="DictionaryLookupOnline" xml:space="preserve">
+    <value>Otvori u Vikirečniku</value>
+  </data>
+  <data name="DictionaryLookupOnlineHelp" xml:space="preserve">
+    <value>Otvara stranicu reči na wiktionary.org u vašem pregledaču. Reč se šalje tek kada pritisnete ovo dugme.</value>
+  </data>
+  <data name="DictionaryLookupOnlineOpened" xml:space="preserve">
+    <value>Stranica reči na {0} je otvorena u pregledaču.</value>
+  </data>
+  <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
+    <value>Pregledač nije mogao da se otvori za {0}; ništa nije poslato.</value>
+  </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Margine za beleške</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Širina margine za beleške</value>
+  </data>
+  <data name="ReadAtFirstChapter" xml:space="preserve">
+    <value>Ovo je prvo poglavlje knjige.</value>
+  </data>
+  <data name="ReadAtLastChapter" xml:space="preserve">
+    <value>Ovo je poslednje poglavlje knjige.</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Početak knjige</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>Kraj knjige</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Sledeće poglavlje</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Prethodno poglavlje</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Sledeći ekran</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Prethodni ekran</value>
+  </data>
+  <data name="ReadOpenDesignFirst" xml:space="preserve">
+    <value>Najpre otvorite prikaz za čitanje nekog dokumenta.</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Poglavlja</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Čist ekran</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Crtanje</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Tok teksta</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Margine</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Strane izvora</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Oznake teksta</value>
+  </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Kolone</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Automatske kolone</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>Kolona: {0}</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>Jedna kolona</value>
+  </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Čist ekran: pomerite pokazivač do gornje ivice za traku; Escape vraća radni prostor.</value>
+  </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>Radni prostor je ponovo prikazan.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
+    <value>Izaberite otvoren dokument knjige koji ćete podeliti.</value>
+  </data>
+  <data name="NoDocumentIsSplit" xml:space="preserve">
+    <value>Nijedan dokument nije podeljen.</value>
+  </data>
+  <data name="DocumentSplitShown" xml:space="preserve">
+    <value>{0} je prikazan u drugom prikazu istog nacrta.</value>
+  </data>
+  <data name="DocumentSplitClosed" xml:space="preserve">
+    <value>Drugi prikaz je zatvoren.</value>
+  </data>
+  <data name="CloseSecondView" xml:space="preserve">
+    <value>Zatvori drugi prikaz</value>
+  </data>
+  <data name="SecondView" xml:space="preserve">
+    <value>Drugi prikaz</value>
+  </data>
+  <data name="SecondViewIdentity" xml:space="preserve">
+    <value>Drugi prikaz: {0} {1}, isti nacrt</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
+    <value>Izaberite otvoren dokument knjige koji će dobiti svoj prozor.</value>
+  </data>
+  <data name="NoDocumentIsFloating" xml:space="preserve">
+    <value>Nijedan dokument nije u svom prozoru.</value>
+  </data>
+  <data name="DocumentFloated" xml:space="preserve">
+    <value>{0} je prikazan u svom prozoru.</value>
+  </data>
+  <data name="DocumentRedocked" xml:space="preserve">
+    <value>{0} je vraćen u okno dokumenata.</value>
+  </data>
+  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
+    <value>{0} je prikazan u svom prozoru. Vrati ga ovde vraća u okno.</value>
+  </data>
+  <data name="RedockDocument" xml:space="preserve">
+    <value>Vrati u okno</value>
+  </data>
+  <data name="RibbonPublishing" xml:space="preserve">
+    <value>Objavljivanje</value>
+  </data>
+  <data name="RibbonPublication" xml:space="preserve">
+    <value>Publikacija</value>
+  </data>
+  <data name="RibbonPreflight" xml:space="preserve">
+    <value>Provera pre izdavanja</value>
+  </data>
+  <data name="EpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RibbonPrintAndPdf" xml:space="preserve">
+    <value>Štampa / PDF</value>
+  </data>
+  <data name="RibbonExportGroup" xml:space="preserve">
+    <value>Izvoz</value>
+  </data>
+  <data name="PublicationPanel" xml:space="preserve">
+    <value>Panel publikacije</value>
+  </data>
+  <data name="PublicationPanelState" xml:space="preserve">
+    <value>{0} · {1} · poglavlja: {2}. Prikazano iz potvrđene revizije; nacrta na čekanju: {3}. {4}</value>
+  </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Premesti elemente</value>
+  </data>
+  <data name="MoveElementsLabel" xml:space="preserve">
+    <value>Premesti</value>
+  </data>
+  <data name="MoveElementsHelp" xml:space="preserve">
+    <value>Premešta elemente koje bira izvorni selektor ispred, iza ili unutar jednog elementa koji bira odredišni selektor u istom dokumentu. Prihvata se CSS selektor ili XPath izraz koji počinje sa / ili (. Probni prolaz ništa ne menja; ID-ovi se premeštaju sa elementima, pa veze i dalje vode na njih.</value>
+  </data>
+  <data name="MoveSourceSelector" xml:space="preserve">
+    <value>Elementi koji se premeštaju</value>
+  </data>
+  <data name="MoveDestinationSelector" xml:space="preserve">
+    <value>Odredište</value>
+  </data>
+  <data name="MovePosition" xml:space="preserve">
+    <value>Položaj</value>
+  </data>
+  <data name="MovePositionBefore" xml:space="preserve">
+    <value>Ispred odredišta</value>
+  </data>
+  <data name="MovePositionAfter" xml:space="preserve">
+    <value>Iza odredišta</value>
+  </data>
+  <data name="MovePositionFirstChild" xml:space="preserve">
+    <value>Na početak odredišta</value>
+  </data>
+  <data name="MovePositionLastChild" xml:space="preserve">
+    <value>Na kraj odredišta</value>
+  </data>
+  <data name="MovePreview" xml:space="preserve">
+    <value>Planirana premeštanja</value>
+  </data>
+  <data name="MovePreviewRun" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="MoveNotPreviewed" xml:space="preserve">
+    <value>Pokrenite Pregled da vidite šta bi bilo premešteno.</value>
+  </data>
+  <data name="MoveNothingChosen" xml:space="preserve">
+    <value>Elementi koji se premeštaju ne biraju ništa u knjizi.</value>
+  </data>
+  <data name="MoveReady" xml:space="preserve">
+    <value>Elemenata za premeštanje: {0}, u dokumenata: {1}.</value>
+  </data>
+  <data name="MoveRefused" xml:space="preserve">
+    <value>Neki dokument odbija premeštanje; ništa ne može da se upiše.</value>
+  </data>
+  <data name="MoveFindingRow" xml:space="preserve">
+    <value>{0}: {1} → {2}; ID-ovi koji se premeštaju: {3}</value>
+  </data>
+  <data name="MoveFindingRefused" xml:space="preserve">
+    <value>{0}: {1} ne može da se premesti: {2}</value>
+  </data>
+  <data name="MoveNoIds" xml:space="preserve">
+    <value>nijedan</value>
+  </data>
+  <data name="MoveRefusalNoDestination" xml:space="preserve">
+    <value>odredište nije u ovom dokumentu</value>
+  </data>
+  <data name="MoveRefusalAmbiguous" xml:space="preserve">
+    <value>odredište bira više od jednog elementa</value>
+  </data>
+  <data name="MoveRefusalCycle" xml:space="preserve">
+    <value>odredište je unutar elementa koji se premešta</value>
+  </data>
+  <data name="MoveRefusalStructure" xml:space="preserve">
+    <value>odredište ne prihvata ove elemente na tom mestu</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>Premešteno elemenata: {0}, u dokumenata: {1}.</value>
+  </data>
+  <data name="RibbonAutomation" xml:space="preserve">
+    <value>Automatizacija</value>
+  </data>
+  <data name="RibbonAutomationPlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="RibbonAutomationRun" xml:space="preserve">
+    <value>Pokretanje</value>
+  </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>Plan automatizacije</value>
+  </data>
+  <data name="AutomationStages" xml:space="preserve">
+    <value>Faze plana</value>
+  </data>
+  <data name="AutomationAddTextStage" xml:space="preserve">
+    <value>Dodaj tekstualnu fazu</value>
+  </data>
+  <data name="AutomationAddCssStage" xml:space="preserve">
+    <value>Dodaj CSS fazu</value>
+  </data>
+  <data name="AutomationAddHtmlStage" xml:space="preserve">
+    <value>Dodaj HTML fazu</value>
+  </data>
+  <data name="AutomationEditStage" xml:space="preserve">
+    <value>Uredi pravila</value>
+  </data>
+  <data name="AutomationToggleStage" xml:space="preserve">
+    <value>Uključi ili isključi</value>
+  </data>
+  <data name="AutomationStageKeepRules" xml:space="preserve">
+    <value>Koristi u fazi</value>
+  </data>
+  <data name="AutomationDryRun" xml:space="preserve">
+    <value>Probno pokreni plan</value>
+  </data>
+  <data name="AutomationApply" xml:space="preserve">
+    <value>Primeni izabrane faze</value>
+  </data>
+  <data name="AutomationImport" xml:space="preserve">
+    <value>Uvezi plan</value>
+  </data>
+  <data name="AutomationExport" xml:space="preserve">
+    <value>Izvezi plan</value>
+  </data>
+  <data name="AutomationStageResults" xml:space="preserve">
+    <value>Šta je svaka faza uradila; primenjuju se izabrane faze</value>
+  </data>
+  <data name="AutomationChangedDocuments" xml:space="preserve">
+    <value>Dokumenti koje plan menja</value>
+  </data>
+  <data name="AutomationComparison" xml:space="preserve">
+    <value>Promenjeni redovi izabranog dokumenta</value>
+  </data>
+  <data name="AutomationKindText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="AutomationKindCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="AutomationKindHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="AutomationStageRow" xml:space="preserve">
+    <value>{0}. {1} · {2} · pravila: {3}</value>
+  </data>
+  <data name="AutomationStageRowOff" xml:space="preserve">
+    <value>{0}. {1} · {2} · pravila: {3} · isključena</value>
+  </data>
+  <data name="AutomationResultRan" xml:space="preserve">
+    <value>{0}. {1}: promena {2}, dokumenata {3}</value>
+  </data>
+  <data name="AutomationResultSkipped" xml:space="preserve">
+    <value>{0}. {1}: nije pokrenuta</value>
+  </data>
+  <data name="AutomationResultRefused" xml:space="preserve">
+    <value>{0}. {1}: odbijena — {2}</value>
+  </data>
+  <data name="AutomationLineRemoved" xml:space="preserve">
+    <value>− {0}  {1}</value>
+  </data>
+  <data name="AutomationLineAdded" xml:space="preserve">
+    <value>+ {0}  {1}</value>
+  </data>
+  <data name="AutomationLinesNotShown" xml:space="preserve">
+    <value>Još {0} promenjenih redova nije prikazano.</value>
+  </data>
+  <data name="AutomationPlanEmpty" xml:space="preserve">
+    <value>Plan automatizacije još nema faza.</value>
+  </data>
+  <data name="AutomationDryRunRunning" xml:space="preserve">
+    <value>Probno pokretanje plana je u toku.</value>
+  </data>
+  <data name="AutomationDryRunFirst" xml:space="preserve">
+    <value>Prvo probno pokrenite plan.</value>
+  </data>
+  <data name="AutomationNoStageChosen" xml:space="preserve">
+    <value>Izaberite bar jednu fazu koja je pokrenuta.</value>
+  </data>
+  <data name="AutomationDryRunRequired" xml:space="preserve">
+    <value>Plan je promenjen; probno ga pokrenite pre primene.</value>
+  </data>
+  <data name="AutomationDryRunStarting" xml:space="preserve">
+    <value>Pokretanje probnog izvršavanja…</value>
+  </data>
+  <data name="AutomationDryRunStage" xml:space="preserve">
+    <value>Faza {0} od {1}: {2}</value>
+  </data>
+  <data name="AutomationDryRunSummary" xml:space="preserve">
+    <value>Probno pokretanje: pokrenuto faza {0}, promena {1} u dokumenata: {2}. Još ništa nije primenjeno.</value>
+  </data>
+  <data name="AutomationDryRunRefused" xml:space="preserve">
+    <value>Plan ne može da se primeni: {0}</value>
+  </data>
+  <data name="AutomationDryRunCanceled" xml:space="preserve">
+    <value>Probno pokretanje je otkazano; ništa nije promenjeno.</value>
+  </data>
+  <data name="AutomationApplied" xml:space="preserve">
+    <value>Primenjeno faza plana: {0} na dokumenata: {1} kao jedan korak.</value>
+  </data>
+  <data name="AutomationStageKept" xml:space="preserve">
+    <value>Pravila faze {0} su zadržana; ponovo pokrenite plan.</value>
+  </data>
+  <data name="AutomationStageMoved" xml:space="preserve">
+    <value>Faza {0} se sada izvršava kao faza {1}.</value>
+  </data>
+  <data name="AutomationStageOn" xml:space="preserve">
+    <value>Faza {0} se ponovo izvršava.</value>
+  </data>
+  <data name="AutomationStageOff" xml:space="preserve">
+    <value>Faza {0} je isključena.</value>
+  </data>
+  <data name="AutomationStageRemoved" xml:space="preserve">
+    <value>Faza {0} je uklonjena iz plana.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Uvezeno faza: {0} iz {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} nije uvezen: {1}</value>
+  </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Izvezeno faza: {0} u {1}.</value>
+  </data>
+  <data name="AutomationResultsHeading" xml:space="preserve">
+    <value>Probno pokretanje po fazama</value>
+  </data>
+  <data name="AutomationRemoveStage" xml:space="preserve">
+    <value>Ukloni fazu</value>
+  </data>
+  <data name="TransformRulesImport" xml:space="preserve">
+    <value>Uvezi pravila</value>
+  </data>
+  <data name="TransformRulesExport" xml:space="preserve">
+    <value>Izvezi pravila</value>
+  </data>
+  <data name="TransformRulesImported" xml:space="preserve">
+    <value>Uvezeno pravila: {0} iz {1}; ponovo probno pokrenite.</value>
+  </data>
+  <data name="TransformRulesNotImported" xml:space="preserve">
+    <value>Pravila nisu uvezena: {0}</value>
+  </data>
+  <data name="TransformRulesExported" xml:space="preserve">
+    <value>Izvezeno pravila: {0} u {1}.</value>
+  </data>
+  <data name="TransformRulesNotExported" xml:space="preserve">
+    <value>Pravila nisu izvezena: {0}</value>
+  </data>
+  <data name="TransformDryRunSelectedRule" xml:space="preserve">
+    <value>Probno pokreni izabrano pravilo</value>
+  </data>
+  <data name="TransformDryRunSelectedOnly" xml:space="preserve">
+    <value>Pokrenuto je samo „{0}“; Apply upisuje samo njegove prihvaćene promene.</value>
+  </data>
+  <data name="TransformDryRunNote" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="CssRulesInlineStylesRefused" xml:space="preserve">
+    <value>Aktivni validacioni profil ne dozvoljava inline stilove, pa će Apply biti odbijen; prvo ih dozvolite u validacionom profilu.</value>
+    </data>
+  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
+    <value>JPEG kvalitet preuzorkovanih slika</value>
+  </data>
+  <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
+    <value>Sačuvaj dijagnostiku…</value>
+  </data>
+  <data name="PrintPreflightIncludeBookText" xml:space="preserve">
+    <value>Uključi tekst knjige u dijagnostiku</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Dijagnostika štampe sačuvana je u {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>Dijagnostika štampe nije sačuvana: {0}</value>
   </data>
 </root>

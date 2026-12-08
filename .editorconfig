@@ -43,6 +43,13 @@ csharp_indent_switch_labels = true
 # inserts; the style command owns the exception for a single simple return, break or continue.
 csharp_prefer_braces = when_multiline:warning
 resharper_braces_redundant = false
+# Object creation (TD-59, owner decision 2026-12-03): target-typed new() is the rule where the declaration beside it
+# states the type. Elsewhere (an argument, a return value, a branch of a conditional) either form is accepted and
+# nothing is reported: new( first, last ) is not a missing type, and return new StudioWindow( ... ) is not a
+# redundant one, because there the written type is the only place a reader sees it.
+resharper_object_creation_when_type_evident = target_typed
+resharper_object_creation_when_type_not_evident = target_typed
+resharper_arrange_object_creation_when_type_not_evident_highlighting = none
 csharp_style_namespace_declarations = file_scoped:suggestion
 csharp_style_prefer_primary_constructors = true:suggestion
 csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
@@ -127,6 +134,12 @@ dotnet_diagnostic.CA1862.severity = warning
 dotnet_diagnostic.CA1859.severity = none
 dotnet_diagnostic.CA1863.severity = none
 
+# The single-view window stands in for Avalonia's Window on the browser, Android and iOS heads. The shared StudioWindow
+# code sets desktop-only window properties in object initializers, so they stay write-only instance members that accept
+# and ignore the value; static members could not be set there (TD-39).
+[src/BookProof.SingleView/SingleViewWindow.cs]
+dotnet_diagnostic.CA1822.severity = none
+
 # The generators target netstandard2.0, which has no GeneratedRegexAttribute (TD-57).
 [src/BookProof.Generators/**.cs]
 dotnet_diagnostic.SYSLIB1045.severity = none
@@ -135,6 +148,11 @@ dotnet_diagnostic.SYSLIB1045.severity = none
 # folders are not namespace providers; the App's module namespaces follow its folders and stay checked (TD-46).
 [src/BookProof.Core/**.cs]
 resharper_check_namespace_highlighting = none
+
+# Asynchronous archive I/O (TD-42, #542): an async EPUB or project path awaits the asynchronous ZIP and stream calls
+# instead of blocking the thread it runs on, which on the single-threaded browser head is the thread that paints.
+[src/BookProof.Core/**.cs]
+dotnet_diagnostic.CA1849.severity = warning
 
 # The Serbian catalogs hold every entry of the English ones (tests/ci/test_localization.py); brand names, file names,
 # formats and symbols stay the same in both, so an identical value is not an untranslated one (TD-46).
@@ -158,3 +176,49 @@ resharper_access_to_disposed_closure_highlighting = none
 # A test disposes a resource early to check what disposal does; the using declaration still owns it when a check
 # fails before that line.
 resharper_dispose_on_using_variable_highlighting = none
+
+# The samples are book data and stay byte for byte as written. Their EPUB structural semantics and DPUB-ARIA roles,
+# such as doc-pagebreak, are a vocabulary the HTML inspection does not know, so it cannot resolve those values.
+[samples/**]
+resharper_html_attribute_value_not_resolved_highlighting = none
+
+# Level and Kind are read by the record's value equality, which compares owner sets: the same value on another
+# wrapper, or as another kind of owner, stays a different owner. No code names them, so the inspection sees no reader.
+[src/BookProof.Core/Rendering/Projection/SourceOwnerParts.cs]
+resharper_not_accessed_positional_property_global_highlighting = none
+
+# C# accepts a named attribute argument only for a property with both accessors, and StyledPropertyGenerator reads
+# DefaultMember from the attribute's syntax at build time, so nothing calls its getter at run time.
+# RegisteredBy holds the constructor argument the generator reads from syntax; without it the parameter is unread.
+[src/BookProof.App/Infrastructure/StyledPropertyAttribute.cs]
+resharper_unused_auto_property_accessor_global_highlighting = none
+resharper_unused_member_global_highlighting = none
+
+# The navigators of an XPathDocument implement IXmlLineInfo through an internal framework type the inspection cannot
+# see, so it finds no type that is both an XPathNavigator and an IXmlLineInfo.
+[src/BookProof.Core/Preparation/Structure/StructureDocument.cs]
+resharper_suspicious_type_conversion_global_highlighting = none
+
+# StudioWindow is a Window in the desktop application and a plain control in the single-view build (TD-45), where it
+# does not inherit TopLevel's static members, so these files must name TopLevel although the desktop build inherits it.
+[src/BookProof.App/Studio/**/StudioWindow.{DictionaryLookup,UniformComparison,CommandMenus,WorkspaceLayout,CitationStyle}.cs]
+resharper_arrange_static_member_qualifier_highlighting = none
+
+# Panes and Selected keep their init accessors so that the JSON reader assigns them: get-only dictionaries would be
+# populated in place, and a null in a damaged layout file would then escape the JsonException the readers recover from.
+[src/BookProof.Core/Workspace/WorkspaceDocking.cs]
+resharper_auto_property_can_be_made_get_only_global_highlighting = none
+
+# PaperFamily and PrintSettingKind values are named only by the embedded PaperFormats.json and PrintSettings.json
+# catalogs, which Enum.Parse reads, so no code refers to some of them.
+[src/BookProof.Core/Print/{Paper/PaperFormat,PrintSettings}.cs]
+resharper_unused_member_global_highlighting = none
+
+# Walk takes the node count for its range check alone, so that the check has one owner instead of five call sites.
+[src/BookProof.Core/Preparation/Transforms/TransformPipeline.cs]
+resharper_parameter_only_used_for_precondition_check_global_highlighting = none
+
+# CslStyle.Parse over bytes returns the style like its other overloads; its one caller is the test that expects it to
+# refuse a damaged style, which has no result to read.
+[src/BookProof.Core/References/Csl/CslStyle.cs]
+resharper_unused_method_return_value_global_highlighting = none

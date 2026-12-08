@@ -70,8 +70,11 @@ public sealed partial class StudioWindow
             }
 
             var markers = _pdfAlignment.Markers;
-            var choices = new List<PdfMarkerChoice> { new( null, UiText.PdfAnchorFollowSelection ) };
-            choices.AddRange( _liveBaselinePages.Select( p => new PdfMarkerChoice( p, UiText.Format( UiText.PdfMarkerLabel, p.Label, p.Key ) ) ) );
+            List<PdfMarkerChoice> choices =
+            [
+                new( null, UiText.PdfAnchorFollowSelection ),
+                .. _liveBaselinePages.Select( p => new PdfMarkerChoice( p, UiText.Format( UiText.PdfMarkerLabel, p.Label, p.Key ) ) )
+            ];
             if ( _pdfCalibrationKey is not null && choices.All( c => c.Marker?.Key != _pdfCalibrationKey ) )
             {
                 choices.Add( new( null, UiText.Format( UiText.PdfMarkerMissing, _pdfCalibrationKey ) ) );
@@ -96,7 +99,12 @@ public sealed partial class StudioWindow
                 {
                     var reason = PdfAnchorUnavailable( id );
                     control.IsEnabled = reason is null;
-                    ToolTip.SetTip( control, reason ?? ( id == "set-anchor" ? UiText.PdfAnchorSetHelp : id == "remove-anchor" ? UiText.PdfAnchorRemoveHelp : UiText.PdfAnchorResetHelp ) );
+                    ToolTip.SetTip( control, reason ?? id switch
+                    {
+                        "set-anchor" => UiText.PdfAnchorSetHelp,
+                        "remove-anchor" => UiText.PdfAnchorRemoveHelp,
+                        _ => UiText.PdfAnchorResetHelp
+                    } );
                 }
             }
         }
@@ -108,29 +116,32 @@ public sealed partial class StudioWindow
             return UiText.WaitForTheCurrentFileWriteToFinish;
         if ( Session.Project.PdfContent.IsDefault )
             return UiText.OpenAnOriginalPDFFirst;
-        if ( id == "reset-anchors" )
-            return Session.Project.PageMapping.Anchors.Count == 0 ? UiText.NoExplicitAnchorsToReset : null;
-        if ( id == "remove-anchor" && _pdfSelectedAnchor is not null )
-            return null;
+        switch ( id )
+        {
+            case "reset-anchors":
+                return Session.Project.PageMapping.Anchors.Count == 0 ? UiText.NoExplicitAnchorsToReset : null;
+            case "remove-anchor" when _pdfSelectedAnchor is not null:
+                return null;
+        }
         var marker = SelectedLiveSourceMarker();
         if ( marker is null )
             return UiText.SelectAnUnambiguousOriginalPageMarkerFirst;
-        return id == "remove-anchor" && !Session.Project.PageMapping.Anchors.Any( a => a.MarkerKey == marker.Key ) ? UiText.ThisMarkerHasNoExplicitAnchor : null;
+        return id == "remove-anchor" && Session.Project.PageMapping.Anchors.All( a => a.MarkerKey != marker.Key ) ? UiText.ThisMarkerHasNoExplicitAnchor : null;
     }
 
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )
     {
         var text = UiText.Format( UiText.PdfMarkerLabel, marker.Label, marker.Key ) + "\n";
         text += mapping.PdfPage is { } page ? UiText.Format( UiText.PdfMappingPhysicalPage, page ) + ( page > _scan.PageCount ? UiText.PdfMappingOutOfRange : "" ) : UiText.PdfMappingNeedsCalibration;
-        text += "\n" + ( mapping.Basis switch
+        text += "\n" + mapping.Basis switch
         {
             PageMappingBasis.Offset => UiText.Format( UiText.PdfMappingOffset, Session.Project.PageMapping.Offset ),
             PageMappingBasis.ExplicitAnchor => UiText.PdfMappingExplicit,
             PageMappingBasis.NumericFromAnchor => UiText.PdfMappingNumeric,
             PageMappingBasis.OrdinalFromAnchor => UiText.PdfMappingOrdinal,
             _ => UiText.PdfMappingUnresolved
-        } );
-        if ( mapping.Anchor is { } anchor && mapping.AnchorMarker is { } source )
+        };
+        if ( mapping is { Anchor: { } anchor, AnchorMarker: { } source } )
         {
             text += "\n" + UiText.Format( UiText.PdfMappingBasedOnAnchor, source.Label, source.Key, anchor.PdfPage );
         }

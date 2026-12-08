@@ -12,12 +12,8 @@ public static partial class SourceParagraphKeys
         var right = BlockAt( elements, end );
         if ( left is null || right is null || left == right || left.Local is not ( HtmlTags.Paragraph or HtmlTags.ListItem ) ||
             ParentOf( elements, left ) is not { } parent || ParentOf( elements, right ) != parent ||
-            !CompatibleMerge( elements, parent, left, right ) )
-        {
-            throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
-        }
-
-        if ( source.AsSpan( start, end - start ).Contains( XmlSyntax.CommentStart, StringComparison.Ordinal ) ||
+            !CompatibleMerge( elements, parent, left, right ) ||
+            source.AsSpan( start, end - start ).Contains( XmlSyntax.CommentStart, StringComparison.Ordinal ) ||
             source.AsSpan( start, end - start ).Contains( XmlSyntax.ProcessingInstructionStart, StringComparison.Ordinal ) )
         {
             throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
@@ -61,11 +57,11 @@ public static partial class SourceParagraphKeys
     }
 
     private static SourceElement? BlockAt( SourceElement[] elements, int position ) =>
-        elements.Where( item => item.InBody && item.Namespace == XmlNamespaces.Xhtml && ( HtmlGrammar.ContextTextBlocks.Contains( item.Local ) || HtmlGrammar.ContextParagraphContainers.Contains( item.Local ) ) &&
-            item.OpenEnd <= position && position <= item.CloseStart ).MaxBy( item => item.Depth );
+        elements.Where( item => item is { InBody: true, Namespace: XmlNamespaces.Xhtml } && ( HtmlGrammar.ContextTextBlocks.Contains( item.Local ) || HtmlGrammar.ContextParagraphContainers.Contains( item.Local ) ) &&
+                                item.OpenEnd <= position && position <= item.CloseStart ).MaxBy( item => item.Depth );
 
     private static SourceElement[] InlineAt( SourceElement[] elements, SourceElement block, int position ) =>
-        elements.Where( item => item.Depth > block.Depth && !item.Empty && item.OpenEnd <= position && position <= item.CloseStart ).ToArray();
+        [ .. elements.Where( item => item.Depth > block.Depth && !item.Empty && item.OpenEnd <= position && position <= item.CloseStart ) ];
 
     private static void EnsureBlockGaps( string source, SourceElement[] elements, SourceElement left, SourceElement right )
     {

@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
     /// comparison decisions go with it, and the workspace switches to the layout the remaining sources support. The file
     /// the book was loaded from is not touched.
     /// </summary>
-    internal async Task RemoveBookAsync( BookSide side )
+    private async Task RemoveBookAsync( BookSide side )
     {
         if ( Session.BookFor( side ) is not { } book )
             return;
@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
         var previousComparison = LiveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
-        if ( !await _analysis.PrepareAsync( session.Project, session.ChangeVersion, ct: work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
+        if ( !await PrepareAnalysisAsync( session, false, work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         _analysis.ReconcileReviewDecisions( session );
         if ( captureLocations )
@@ -127,7 +127,7 @@ public sealed partial class StudioWindow
     {
         UpdateWorkModeControls();
         CleanupLiveViews();
-        var triple = State.ThreeWay && State.Mode == WorkMode.Compare;
+        var triple = State is { ThreeWay: true, Mode: WorkMode.Compare };
         PdfFocused &= triple;
         ApplyResponsiveWorkspace();
         if ( !triple )
@@ -224,22 +224,31 @@ public sealed partial class StudioWindow
         {
             panes.Add( LivePdfPane() );
         }
-        BookSide[] order = State.Mode == WorkMode.Compare && State.TextPanesSwapped ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
-        foreach ( var side in order )
-        {
-            if ( State.Mode == WorkMode.Edit && ( side == BookSide.Original || !hasRevision ) )
-                continue;
+        BookSide[] order = State is { Mode: WorkMode.Compare, TextPanesSwapped: true } ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
+        panes.AddRange( order
+            .Where( side => State.Mode != WorkMode.Edit || side != BookSide.Original && hasRevision )
             // A reference out of view stays attached and compared; only its pane is left out.
-            if ( side == BookSide.Original && triple && !State.OriginalPaneShown )
-                continue;
-            panes.Add( LivePane( side ) );
+            .Where( side => side != BookSide.Original || !triple || State.OriginalPaneShown )
+            .Select( LivePane ) );
+
+        // The Print workspace shows the print of the revision beside it.
+        _printPreviewPaneShown = PrintPreviewOffered && panes.Count == 1;
+        if ( _printPreviewPaneShown )
+        {
+            panes.Add( PrintPreviewPane() );
         }
+        else
+        {
+            // Outside the Print workspace nobody looks at the print: work on it stops.
+            QueuePrintPreview();
+        }
+
         return panes;
     }
 
     private StackPanel EmptyWorkspace() => new()
     {
-        Classes = { "studio-empty-workspace" },
+        Classes = { StudioClasses.EmptyWorkspace },
         HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
         Children =
@@ -269,14 +278,12 @@ public sealed partial class StudioWindow
         var title = State.Mode == WorkMode.Edit ? UiText.CurrentEpubTitle
             : side == BookSide.Revision ? UiText.CurrentEpubSourceHeader
             : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader;
-        if ( book is null )
-        {
-            var original = side == BookSide.Original;
-            var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
-            return SourcePane( BookSourceKind( side ), title, UiText.Format( UiText.NoLoaded, source ),
-                Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
-        }
-        return Views.Render( side, () => BuildBookPane( side, title ) );
+        if ( book is not null )
+            return Views.Render( side, () => BuildBookPane( side, title ) );
+        var original = side == BookSide.Original;
+        var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
+        return SourcePane( BookSourceKind( side ), title, UiText.Format( UiText.NoLoaded, source ),
+            Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
     }
 
     private Control BuildBookPane( BookSide side, string title )
@@ -299,12 +306,12 @@ public sealed partial class StudioWindow
                 .ToArray()
             : [ Session.Open( side, path ) ];
         var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
-        Control view = presentation switch
+        var view = WithFloatingDocument( buffers, () => presentation switch
         {
             EditorView.Code => LiveCodeDocuments( buffers ),
             EditorView.Split => LiveSplit( buffers ),
             _ => LiveDesignDocuments( buffers )
-        };
+        } );
         var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
         pane.AddHandler( PointerPressedEvent,
             ( _, _ ) =>
@@ -349,7 +356,7 @@ public sealed partial class StudioWindow
             ShowLineNumbers = true,
             FontFamily = Mono,
             FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
-            Classes = { "studio-code-surface" },
+            Classes = { StudioClasses.CodeSurface },
             WordWrap = false
         };
         ApplySourceTheme( source, syntax );
@@ -420,14 +427,26 @@ public sealed partial class StudioWindow
     private void AttachCodeDraftSync( NativeCodeEditor source, SourceBuffer buffer, DocumentViewState state )
     {
         var syncing = false;
+        source.TextArea.SelectionChanged += SelectionChanged;
+        source.TextArea.Caret.PositionChanged += SelectionChanged;
+        buffer.Changed += SyncSource;
+        Views.Register( () => buffer.Changed -= SyncSource );
+        source.TextChanged += ( _, _ ) =>
+        {
+            if ( _rendering.Suppressed || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
+                return;
+            Session.UpdateDraft( buffer, source.Text );
+            PublishSourceSelection();
+        };
+        return;
+
         void SelectionChanged( object? sender, EventArgs args )
         {
             if ( syncing || _rendering.Suppressed || _restoringLocations.Suppressed || !Views.IsCurrent( buffer, source ) || source.Text != buffer.Draft )
                 return;
             PublishSourceSelection();
         }
-        source.TextArea.SelectionChanged += SelectionChanged;
-        source.TextArea.Caret.PositionChanged += SelectionChanged;
+
         void SyncSource( object? sender, EventArgs args )
         {
             if ( source.Text == buffer.Draft )
@@ -451,15 +470,7 @@ public sealed partial class StudioWindow
                 syncing = false;
             }
         }
-        buffer.Changed += SyncSource;
-        Views.Register( () => buffer.Changed -= SyncSource );
-        source.TextChanged += ( _, _ ) =>
-        {
-            if ( _rendering.Suppressed || !Views.IsCurrent( buffer, source ) || buffer.ReadOnly || source.Text == buffer.Draft )
-                return;
-            Session.UpdateDraft( buffer, source.Text );
-            PublishSourceSelection();
-        };
+
         void PublishSourceSelection()
         {
             CaptureCodeSelection( buffer, source, state );
@@ -481,7 +492,7 @@ public sealed partial class StudioWindow
             return LiveCodeSurface( buffers[ 0 ] );
         var stack = new StackPanel
         {
-            Classes = { "studio-resource-stack" }
+            Classes = { StudioClasses.ResourceStack }
         };
         foreach ( var buffer in buffers )
         {
@@ -493,14 +504,15 @@ public sealed partial class StudioWindow
             Content = stack
         };
         Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
-        void ActivateCode()
-        {
-            ActivateRenderedSubview( buffers[ 0 ].Side, State.ActiveResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Code );
-        }
         scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
         scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
         return scroll;
+
+        void ActivateCode()
+        {
+            ActivateRenderedSubview( buffers[ 0 ].Side, State.ActiveResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Code );
+        }
     }
 
     private Grid LiveSplit( SourceBuffer[] buffers )
@@ -513,7 +525,7 @@ public sealed partial class StudioWindow
         var validity = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-preview-state" }
+            Classes = { StudioClasses.PreviewState }
         };
         var design = new Grid
         {
@@ -554,13 +566,6 @@ public sealed partial class StudioWindow
     {
         var work = new LatestOperation();
         Views.Own( work );
-        void RefreshPreview( object? sender, EventArgs args )
-        {
-            if ( ReferenceEquals( sender, _designChanging ) )
-                return;
-            UpdateSplitPreviewStatus( buffers, preview, validity );
-            PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
-        }
         foreach ( var buffer in buffers )
         {
             buffer.Changed += RefreshPreview;
@@ -573,6 +578,15 @@ public sealed partial class StudioWindow
                 buffer.Changed -= RefreshPreview;
             }
         } );
+        return;
+
+        void RefreshPreview( object? sender, EventArgs args )
+        {
+            if ( ReferenceEquals( sender, _designChanging ) )
+                return;
+            UpdateSplitPreviewStatus( buffers, preview, validity );
+            PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
+        }
     }
 
     private async Task RefreshSplitPreviewAsync( SourceBuffer[] buffers, ContentControl preview, TextBlock validity, LatestOperation work )

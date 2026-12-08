@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
         editor.AddHandler( KeyDownEvent,
             ( _, args ) => Events.Start( async () =>
         {
-            var enter = args.Key == Key.Enter && args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift;
+            var enter = args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift };
             var backward = args.Key == Key.Back;
             var merge = args.KeyModifiers == KeyModifiers.None && ( backward || args.Key == Key.Delete ) &&
                 editor.SelectionStart == editor.SelectionEnd && editor.CaretIndex == ( backward ? 0 : editor.Text?.Length );

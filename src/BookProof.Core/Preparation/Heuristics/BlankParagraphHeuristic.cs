@@ -13,7 +13,7 @@ namespace Vipl.BookProof.Core;
 internal static class BlankParagraphHeuristic
 {
     /// <summary>Blanks between at least this share of neighbouring text paragraphs are separators, not meaningful breaks.</summary>
-    internal const double SeparatorShare = 0.5;
+    private const double SeparatorShare = 0.5;
 
     internal static IEnumerable<HeuristicProposal> Propose( HeuristicDocumentModel document, CancellationToken ct )
     {
@@ -70,8 +70,9 @@ internal static class BlankParagraphHeuristic
     /// An empty running-text paragraph whose only content is white space, line breaks or empty inline formatting, and which
     /// carries nothing a link, a note, a page list or a reader could depend on.
     /// </summary>
-    private static bool IsRemovable( HeuristicTextBlock? block ) => block is { RunningText: true, IsParagraph: true, IsBlank: true, HasEmbeddedContent: false,
-        HasMarkedDescendant: false, HasOpaqueMarkup: false } && block.Element.Attributes.All( IsPresentational );
+    private static bool IsRemovable( HeuristicTextBlock? block ) =>
+        block is { RunningText: true, IsParagraph: true, IsBlank: true, HasEmbeddedContent: false, HasMarkedDescendant: false, HasOpaqueMarkup: false } &&
+        block.Element.Attributes.All( IsPresentational );
 
     private static bool IsPresentational( SourceAttribute attribute ) => attribute.Namespace.Length == 0 && attribute.Local is MarkupAttributes.Class or
         MarkupAttributes.Style or MarkupAttributes.Lang or MarkupAttributes.Direction || attribute is { Namespace: XmlNamespaces.Xml, Local: MarkupAttributes.Lang };

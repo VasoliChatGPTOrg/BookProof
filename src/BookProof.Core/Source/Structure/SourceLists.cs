@@ -28,7 +28,7 @@ public static class SourceLists
             HtmlTags.UnorderedList => edit == ListEdit.Unordered,
             _ => false
         };
-        var selection = tree.Capture( unlisting ? selected.Items.Select( item => ListStructure.UnwrappedParagraph( item ) ?? item ).ToArray() : selected.Items,
+        var selection = tree.Capture( unlisting ? [ .. selected.Items.Select( item => ListStructure.UnwrappedParagraph( item ) ?? item ) ] : selected.Items,
             anchor, active );
         if ( selected.List is null )
         {
@@ -72,11 +72,9 @@ public static class SourceLists
             throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
         }
         var siblings = parent.Elements().SkipWhile( element => element != first ).TakeWhile( element => element != last ).Append( last ).ToArray();
-        if ( siblings.Any( element => !IsEditableBlock( element ) || element.Name.LocalName == HtmlTags.ListItem ) )
-        {
-            throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
-        }
-        return new( null, siblings );
+        return siblings.Any( element => !IsEditableBlock( element ) || element.Name.LocalName == HtmlTags.ListItem )
+            ? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems )
+            : new( null, siblings );
     }
 
     private static XElement BlockAt( XhtmlSourceEdit tree, int offset )
@@ -85,7 +83,7 @@ public static class SourceLists
             .Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= offset && span.End > offset )
             .OrderBy( element => XhtmlSourceEdit.Span( element ).End - XhtmlSourceEdit.Span( element ).Start )
             .ToArray();
-        return containing.FirstOrDefault( element => element.Name.NamespaceName == XmlNamespaces.Xhtml && element.Name.LocalName == HtmlTags.ListItem )
+        return containing.FirstOrDefault( element => element.Name is { NamespaceName: XmlNamespaces.Xhtml, LocalName: HtmlTags.ListItem } )
             ?? containing.FirstOrDefault( IsEditableBlock )
             ?? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
     }

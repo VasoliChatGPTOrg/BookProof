@@ -2,7 +2,6 @@ using AngleSharp.Css;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
-using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 
@@ -55,6 +54,19 @@ public static class CssInspection
         return [ .. properties.Values ];
     }
 
+    /// <summary>
+    /// A lookup of the stylesheet declaration that wins for one property of one element of the document, leaving the
+    /// element's own style attribute and inherited values out; the stylesheets are read once for the whole lookup.
+    /// </summary>
+    internal static Func<IElement, string, CssDeclaration?> StylesheetCascade( DesignDocument model, string documentPath )
+    {
+        var rules = Rules( model, documentPath );
+        return ( element, property ) => Winners( Candidates( rules, element, documentPath, model )
+                .Where( candidate => !candidate.Inline && InlineStyle.SameProperty( candidate.Declaration.Property, property ) ) )
+            .Select( winner => winner.Declarations[ 0 ] )
+            .FirstOrDefault();
+    }
+
     /// <summary>An element's tag with its ID and classes, as Structure shows it.</summary>
     public static string Label( IElement element )
     {
@@ -74,26 +86,14 @@ public static class CssInspection
             var text = style.TextContent;
             var start = injected is null && model.CurrentSourceOffset( style ) is { } offset ? model.Source.IndexOf( '>', offset ) + 1 : 0;
             var lines = injected is null ? model.Source[ .. start ].Count( character => character == '\n' ) : 0;
-            var cursor = 0;
-            foreach ( var rule in sheet.Rules.OfType<ICssStyleRule>().Where( Parsed ) )
+            foreach ( var ( rule, index, line ) in CssRules.Located( sheet, text ) )
             {
-                // A rule is found by its first selector followed by a comma or its block, after the previous rule.
-                var first = rule.SelectorText.Split( ',' )[ 0 ].Trim();
-                var match = first.Length == 0 ? Match.Empty : new Regex( Regex.Escape( first ) + @"(?=\s*[{,])" ).Match( text, cursor );
-                var index = match.Success ? match.Index : cursor;
-                cursor = match.Success ? match.Index + match.Length : cursor;
-                rules.Add( ( rule, injected ?? documentPath, start + index, lines + text[ .. index ].Count( character => character == '\n' ) + 1 ) );
+                rules.Add( ( rule, injected ?? documentPath, start + index, lines + line ) );
             }
         }
 
         return rules;
     }
-
-    /// <summary>
-    /// AngleSharp.Css keeps a rule whose selector it could not parse, without a selector or selector text, although its
-    /// annotations declare both present. Such a rule matches nothing.
-    /// </summary>
-    private static bool Parsed( ICssStyleRule rule ) => rule is { Selector: { }, SelectorText.Length: > 0 };
 
     private static IEnumerable<Candidate> Candidates( IReadOnlyList<( ICssStyleRule Rule, string Origin, int Offset, int Line )> rules, IElement element, string documentPath, DesignDocument model )
     {

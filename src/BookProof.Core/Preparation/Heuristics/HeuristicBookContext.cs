@@ -10,9 +10,7 @@ namespace Vipl.BookProof.Core;
 internal sealed class HeuristicBookContext
 {
     /// <summary>Fewer blocks than this give no meaningful median line length.</summary>
-    internal const int MinimumLengthSample = 5;
-
-    private static readonly string[] IdReferenceAttributes = [ MarkupAttributes.AriaLabelledby, MarkupAttributes.AriaDescribedby, MarkupAttributes.Headers ];
+    private const int MinimumLengthSample = 5;
 
     private readonly HashSet<( string Path, string Id )> _targets = [];
     private readonly Dictionary<string, int> _words = new( StringComparer.Ordinal );
@@ -34,17 +32,21 @@ internal sealed class HeuristicBookContext
         {
             _targetsUnknown = unreadableDocuments
         };
+        var paths = documents
+            .Select( document => document.Path )
+            .Concat( linkSources.Select( source => source.Path ) )
+            .ToImmutableHashSet( StringComparer.Ordinal );
         foreach ( var document in documents )
         {
             ct.ThrowIfCancellationRequested();
-            context.AddReferences( document.Path, document.Elements, document.DeclaresBase );
+            context.AddReferences( paths, document.Path, document.Elements, document.DeclaresBase );
             context.AddWords( document );
             context.AddMedian( document );
         }
 
         foreach ( var source in linkSources )
         {
-            context.AddReferences( source, ct );
+            context.AddReferences( paths, source, ct );
         }
 
         context._bookMedian = Median( documents.SelectMany( LineLengths ) );
@@ -61,13 +63,11 @@ internal sealed class HeuristicBookContext
     internal double? ReferenceLength( string path ) => _medians.TryGetValue( path, out var median ) ? median : _bookMedian;
 
     /// <summary>A word as the lexicon counts it: composed, lower case, with one hyphen and one apostrophe character.</summary>
-    internal static string NormalizeWord( string word )
+    private static string NormalizeWord( string word )
     {
         var normalized = new StringBuilder( word.Length );
-        foreach ( var character in word.Normalize( NormalizationForm.FormC ) )
+        foreach ( var character in word.Normalize( NormalizationForm.FormC ).Where( character => char.GetUnicodeCategory( character ) != UnicodeCategory.Format ) )
         {
-            if ( char.GetUnicodeCategory( character ) == UnicodeCategory.Format )
-                continue;
             normalized.Append( character switch
             {
                 _ when HeuristicWords.IsHyphen( character ) => '-',
@@ -79,12 +79,12 @@ internal sealed class HeuristicBookContext
         return normalized.ToString();
     }
 
-    private void AddReferences( HeuristicDocument source, CancellationToken ct )
+    private void AddReferences( IReadOnlySet<string> paths, HeuristicDocument source, CancellationToken ct )
     {
         try
         {
             var elements = SourceXml.Read( source.Source, ct ).ToArray();
-            AddReferences( source.Path, elements, elements.Any( SourceNavigation.DeclaresBase ) );
+            AddReferences( paths, source.Path, elements, elements.Any( SourceNavigation.DeclaresBase ) );
         }
         catch ( System.Xml.XmlException )
         {
@@ -92,7 +92,7 @@ internal sealed class HeuristicBookContext
         }
     }
 
-    private void AddReferences( string path, IReadOnlyList<SourceElement> elements, bool declaresBase )
+    private void AddReferences( IReadOnlySet<string> paths, string path, IReadOnlyList<SourceElement> elements, bool declaresBase )
     {
         _targetsUnknown |= declaresBase;
         foreach ( var element in elements )
@@ -101,9 +101,9 @@ internal sealed class HeuristicBookContext
             {
                 if ( HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Local ) && attribute.Namespace is "" or XmlNamespaces.Xlink )
                 {
-                    AddLink( path, attribute.Value );
+                    AddLink( paths, path, attribute.Value );
                 }
-                else if ( attribute.Namespace.Length == 0 && IdReferenceAttributes.Contains( attribute.Local ) )
+                else if ( attribute.Namespace.Length == 0 && ElementAttributes.IdListAttributes.Contains( attribute.Local ) )
                 {
                     _targets.UnionWith( attribute.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Select( id => ( path, id ) ) );
                 }
@@ -111,32 +111,26 @@ internal sealed class HeuristicBookContext
         }
     }
 
-    private void AddLink( string from, string reference )
+    private void AddLink( IReadOnlySet<string> paths, string from, string reference )
     {
-        var hash = reference.IndexOf( '#' );
-        if ( hash < 0 || hash == reference.Length - 1 || Book.IsRemote( reference ) )
-            return;
-
         try
         {
-            var path = hash == 0 ? from : Book.ResolvePath( from, reference );
-            _targets.Add( ( path, Uri.UnescapeDataString( reference[ ( hash + 1 ) .. ] ) ) );
+            if ( SourceNavigation.Resolve( paths, from, reference.Trim() ) is { Fragment: { } fragment } target )
+            {
+                _targets.Add( ( target.Path, fragment ) );
+            }
         }
         catch ( InvalidDataException )
         {
-            // A reference that leaves the book points at nothing the heuristics could change.
+            // A remote reference, or one that leaves the analysed documents, points at nothing the heuristics could change.
         }
     }
 
     private void AddWords( HeuristicDocumentModel document )
     {
-        foreach ( var block in document.Blocks )
+        foreach ( var key in document.Blocks.SelectMany( HeuristicWords.Read ).Select( NormalizeWord ) )
         {
-            foreach ( var word in HeuristicWords.Read( block ) )
-            {
-                var key = NormalizeWord( word );
-                _words[ key ] = _words.GetValueOrDefault( key ) + 1;
-            }
+            _words[ key ] = _words.GetValueOrDefault( key ) + 1;
         }
     }
 
@@ -149,7 +143,7 @@ internal sealed class HeuristicBookContext
     }
 
     private static IEnumerable<int> LineLengths( HeuristicDocumentModel document ) => document.Blocks
-        .Where( block => block.RunningText && block.IsLine && !block.IsBlank )
+        .Where( block => block is { RunningText: true, IsLine: true, IsBlank: false } )
         .Select( block => block.VisibleText.Length );
 
     private static double? Median( IEnumerable<int> lengths )

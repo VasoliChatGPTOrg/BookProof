@@ -27,8 +27,8 @@ public sealed partial class StudioWindow
         var book = Session.BookFor( side )!;
         var tab = new TabItem
         {
-            Classes = { "studio-book-tab" },
-            Header = ChromeText( "", "document-tab-title" ),
+            Classes = { StudioClasses.BookTab },
+            Header = ChromeText( "", StudioClasses.DocumentTabTitle ),
             Tag = side
         };
         Describe( tab, UiText.Format( UiText.BookTabIdentity, SideCaption( side ), book.Name ) );

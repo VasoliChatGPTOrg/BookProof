@@ -110,12 +110,12 @@ internal sealed partial class ChangeOverview : Control
 
     private void DrawTrack( DrawingContext context, ImmutableArray<OverviewBand> bands, IBrush? ink, double width, double center, double height )
     {
-        var edge = OutlineInk is null ? null : new Pen( OutlineInk, 1 );
+        var edge = OutlineInk is null ? null : new Pen( OutlineInk );
         if ( edge is not null )
         {
             context.DrawLine( edge, new( EdgeInset, center ), new( EdgeInset + width, center ) );
         }
-        var outline = ink is null ? null : new Pen( ink, 1 );
+        var outline = ink is null ? null : new Pen( ink );
         foreach ( var band in bands )
         {
             var mark = Mark( band.Start, band.End, width, center, height );

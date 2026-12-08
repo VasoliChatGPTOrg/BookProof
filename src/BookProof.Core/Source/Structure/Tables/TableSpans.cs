@@ -67,7 +67,7 @@ internal static class TableSpans
     /// <summary>Splits a spanning cell into single cells of the same kind and scope; the original keeps its children and identity.</summary>
     internal static XElement Split( TableGrid grid, TableCell selected, ValidationProfile profile, CancellationToken ct )
     {
-        if ( selected.Width == 1 && selected.Height == 1 )
+        if ( selected is { Width: 1, Height: 1 } )
         {
             throw new InvalidDataException( ErrorText.SelectSpanningTableCell );
         }

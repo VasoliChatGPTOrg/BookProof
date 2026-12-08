@@ -46,7 +46,6 @@ internal sealed partial class SourceOverview : Control, IDisposable
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
         Cursor = new Cursor( StandardCursorType.Hand );
         Tag = new DocumentLocation( buffer.Side, buffer.Path );
-        Classes.Add( "studio-source-overview" );
         editor.TextChanged += Refresh;
         editor.TextArea.Caret.PositionChanged += Refresh;
         buffer.Changed += Refresh;
@@ -57,19 +56,16 @@ internal sealed partial class SourceOverview : Control, IDisposable
 
     private void Refresh( object? sender, EventArgs args )
     {
-        if ( Dispatcher.UIThread.CheckAccess() )
-        {
-            if ( !_disposed )
-            {
-                UpdateDescription();
-                InvalidateMeasure();
-                InvalidateVisual();
-            }
-        }
-        else
+        if ( !Dispatcher.UIThread.CheckAccess() )
         {
             Dispatcher.UIThread.Post( () => Refresh( sender, args ) );
+            return;
         }
+        if ( _disposed )
+            return;
+        UpdateDescription();
+        InvalidateMeasure();
+        InvalidateVisual();
     }
 
     private void UpdateDescription()

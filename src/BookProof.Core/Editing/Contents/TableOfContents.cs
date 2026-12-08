@@ -15,11 +15,11 @@ public sealed record TocEntry( string Label, string Href, int Depth, int? Origin
 public sealed record TocForm( string NavigationPath, string Source, ImmutableArray<TocEntry> Entries );
 
 /// <summary>
-/// An entry with the document it leads to, that document's position in the spine, whether it comes before the
-/// previous entry in reading order, and the problem that keeps it from being applied. A problem the table already
-/// had for the same target does not block an unrelated change.
+/// An entry with the spine position of the document it leads to, whether it comes before the previous entry in
+/// reading order, and the problem that keeps it from being applied. A problem the table already had for the same
+/// target does not block an unrelated change.
 /// </summary>
-public sealed record TocRow( TocEntry Entry, string? Path, int? SpineIndex, bool BeforePreviousInSpine, string? Problem, bool Blocking );
+public sealed record TocRow( TocEntry Entry, int? SpineIndex, bool BeforePreviousInSpine, string? Problem, bool Blocking );
 
 /// <summary>A proposed table of contents and the headings it could not link to, which have no ID.</summary>
 public sealed record TocGeneration( ImmutableArray<TocEntry> Entries, ImmutableArray<string> Skipped );
@@ -34,6 +34,7 @@ public static partial class TableOfContents
 {
     private const string NavigationProperty = "nav";
     private const string TocType = "toc";
+    private const string NcxSpineAttribute = "toc";
     private const string IndentUnit = "  ";
 
     [ GeneratedRegex( "<[^>]*>" ) ]
@@ -59,12 +60,64 @@ public static partial class TableOfContents
         return book.FindDocument( path ) is null ? null : path;
     }
 
+    /// <summary>
+    /// The EPUB 2 NCX the package names (#589): the manifest item the spine's <c>toc</c> attribute names, or else the one
+    /// manifest item of the NCX media type; null when the book has none or it is not in the book.
+    /// </summary>
+    public static string? NcxPath( Book book )
+    {
+        if ( !book.IsEpub || book.PackagePath is not { } package )
+            return null;
+
+        var document = Book.ReadXml( book.Resources[ package ] );
+        var manifest = EpubFormat.PackageChildren( document, EpubElements.Manifest ).ToArray();
+        var named = ( string? ) document.Descendants().FirstOrDefault( element => element.Name.LocalName == EpubElements.Spine )?.Attribute( NcxSpineAttribute );
+        var mediaType = EpubFormat.MediaTypeFor( EpubFormat.NcxExtension );
+        var item = manifest.FirstOrDefault( entry => named is not null && ( string? ) entry.Attribute( MarkupAttributes.Id ) == named )
+                   ?? manifest.FirstOrDefault( entry => ( string? ) entry.Attribute( MarkupAttributes.MediaType ) == mediaType );
+        if ( ( string? ) item?.Attribute( MarkupAttributes.Href ) is not { Length: > 0 } href || Book.IsRemote( href ) )
+            return null;
+
+        try
+        {
+            var path = Book.ResolvePath( package, href );
+            return book.Resources.ContainsKey( path ) ? path : null;
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+
     public static TocForm Read( Book book )
     {
         var path = NavigationPath( book ) ?? throw new InvalidDataException( ErrorText.ThisEPUBHasNoNavigationDocument );
         var source = book.GetDocumentSource( path );
         var ( _, entries ) = Parse( source );
         return new( path, source, [ .. entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ] );
+    }
+
+    /// <summary>The table of contents, or null when the book has no navigation document or that document has no toc list.</summary>
+    internal static TocForm? TryRead( Book book )
+    {
+        if ( NavigationPath( book ) is null )
+            return null;
+        try
+        {
+            return Read( book );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
+    }
+
+    /// <summary>The entries of the toc list in the source of a navigation document, or none when it has no such list.</summary>
+    internal static ImmutableArray<TocEntry> ReadEntries( string source )
+    {
+        if ( NavigationLists.Find( source, TocType ).List is null )
+            return [];
+        return [ .. Parse( source ).Entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ];
     }
 
     /// <summary>Links an entry can use: every spine document, followed by its headings that have an ID, relative to the navigation document.</summary>
@@ -138,7 +191,7 @@ public static partial class TableOfContents
         List<TocEntry> entries = [];
         foreach ( var ( entry, _ ) in merged )
         {
-            var depth = Math.Max( 0, entry.Depth == int.MaxValue ? ( entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth ) : entry.Depth - shallowest );
+            var depth = Math.Max( 0, entry.Depth == int.MaxValue ? entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth : entry.Depth - shallowest );
             entries.Add( entry with
             {
                 Depth = Math.Min( depth, entries.Count == 0 ? 0 : entries[ ^ 1 ].Depth + 1 )
@@ -189,19 +242,19 @@ public static partial class TableOfContents
         for ( var index = 0; index < entries.Count; index ++ )
         {
             var entry = entries[ index ];
-            var ( path, spine, problem ) = Target( book, paths, navigationPath, entry );
+            var ( spine, problem ) = Target( book, paths, navigationPath, entry );
             problem = entry.Label.Trim().Length == 0 ? ErrorText.EnterATableOfContentsLabel
                 : entry.Depth < 0 || entry.Depth > ( index == 0 ? 0 : entries[ index - 1 ].Depth + 1 ) ? ErrorText.TableOfContentsEntrySkipsALevel
                 : problem;
-            yield return new( entry, path, spine, spine < previous, problem, false );
+            yield return new( entry, spine, spine < previous, problem, false );
             previous = spine ?? previous;
         }
     }
 
-    private static ( string? Path, int? Spine, string? Problem ) Target( Book book, IReadOnlySet<string> paths, string navigationPath, TocEntry entry )
+    private static ( int? Spine, string? Problem ) Target( Book book, IReadOnlySet<string> paths, string navigationPath, TocEntry entry )
     {
         if ( entry.Href.Trim().Length == 0 )
-            return ( null, null, ErrorText.EnterATableOfContentsTarget );
+            return ( null, ErrorText.EnterATableOfContentsTarget );
         LocalSourceTarget target;
         try
         {
@@ -209,17 +262,17 @@ public static partial class TableOfContents
         }
         catch ( InvalidDataException error )
         {
-            return ( null, null, error.Message );
+            return ( null, error.Message );
         }
 
         var spine = book.Documents.Select( document => document.Path ).ToList().IndexOf( target.Path );
         if ( book.FindDocument( target.Path ) is not { } targetDocument )
-            return ( target.Path, null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotADocument, target.Path ) );
+            return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotADocument, target.Path ) );
         if ( spine < 0 )
-            return ( target.Path, null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
+            return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
         if ( target.Fragment is { } fragment && targetDocument.Dom.GetElementById( fragment ) is null )
-            return ( target.Path, spine + 1, ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
-        return ( target.Path, spine + 1, null );
+            return ( spine + 1, ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
+        return ( spine + 1, null );
     }
 
     /// <summary>The toc nav's top-level list and its entries in document order.</summary>
@@ -247,24 +300,26 @@ public static partial class TableOfContents
     {
         var lineStart = source.LastIndexOf( '\n', Math.Max( 0, list.Start - 1 ) ) + 1;
         var indent = string.Concat( source[ lineStart .. list.Start ].TakeWhile( char.IsWhiteSpace ) );
-        string Line( int level ) => "\n" + indent + IndentUnit + string.Concat( Enumerable.Repeat( IndentUnit + IndentUnit, level ) );
         var markup = new StringBuilder();
         var current = - 1;
         foreach ( var entry in entries )
         {
             // A level that an existing table already skipped is written one level deeper, so the list stays well formed.
             var depth = Math.Clamp( entry.Depth, 0, current + 1 );
-            if ( current >= 0 && depth > current )
+            switch ( current )
             {
-                markup.Append( Line( current ) ).Append( IndentUnit ).Append( '<' ).Append( HtmlTags.OrderedList ).Append( '>' );
-            }
-            else if ( current >= 0 )
-            {
-                markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
-                for ( ; current > depth; current -- )
-                {
-                    markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
-                }
+                case >= 0 when depth > current:
+                    markup.Append( Line( current ) ).Append( IndentUnit ).Append( '<' ).Append( HtmlTags.OrderedList ).Append( '>' );
+                    break;
+
+                case >= 0:
+                    markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
+                    for ( ; current > depth; current -- )
+                    {
+                        markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
+                    }
+
+                    break;
             }
 
             markup.Append( Line( depth ) ).Append( ItemMarkup( source, entry, entry.Origin is { } origin && origin < original.Length ? original[ origin ] : null ) );
@@ -274,13 +329,15 @@ public static partial class TableOfContents
         if ( current >= 0 )
         {
             markup.Append( "</" ).Append( HtmlTags.ListItem ).Append( '>' );
-            for ( ; current > 0; current -- )
-            {
-                markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
-            }
+        }
+
+        for ( ; current > 0; current -- )
+        {
+            markup.Append( "</" ).Append( HtmlTags.OrderedList ).Append( "></" ).Append( HtmlTags.ListItem ).Append( '>' );
         }
 
         return markup.Append( '\n' ).Append( indent ).ToString();
+        string Line( int level ) => "\n" + indent + IndentUnit + string.Concat( Enumerable.Repeat( IndentUnit + IndentUnit, level ) );
     }
 
     /// <summary>An open list item with its link or heading span; the caller closes the item after any nested list.</summary>

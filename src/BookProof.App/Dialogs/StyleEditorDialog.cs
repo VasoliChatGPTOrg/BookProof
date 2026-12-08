@@ -1,5 +1,4 @@
 using Avalonia.Layout;
-using Vipl.BookProof.App.Documents.Fonts;
 using Vipl.BookProof.Core.Editing.Characters;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -34,26 +33,26 @@ internal sealed class StyleEditorDialog : StudioDialog
     internal StyleEditorDialog( NamedStyle style, bool create = false, StyleEditorContext? context = null )
     {
         _context = context ?? new();
-        Classes.Add( "studio-style-editor-dialog" );
+        Classes.Add( StudioClasses.StyleEditorDialog );
         _original = BookStyles.Copy( style );
         Title = create ? UiText.CreateStyle : UiText.ModifyStyle2;
         CanResize = true;
         var header = new StackPanel
         {
-            Classes = { "studio-style-editor-header" },
+            Classes = { StudioClasses.StyleEditorHeader },
             Children =
             {
                 new TextBlock
                 {
                     Text = Title,
-                    Classes = { "studio-dialog-title-large" },
+                    Classes = { StudioClasses.DialogTitleLarge },
                     FontWeight = FontWeight.SemiBold
                 },
                 new TextBlock
                 {
                     Text = UiText.UpdateEveryParagraphUsingThisStyleExportUsesA,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-muted" }
+                    Classes = { StudioClasses.Muted }
                 },
                 // Every use changes with the definition, so the editor says how many there are.
                 Register( "StyleUsage",
@@ -61,13 +60,13 @@ internal sealed class StyleEditorDialog : StudioDialog
                 {
                     Text = _context.Uses is { } uses ? uses == 0 ? UiText.StyleNotUsedYet : UiText.Format( UiText.StyleUsedByElements, uses ) : "",
                     IsVisible = _context.Uses is not null,
-                    Classes = { "studio-muted" }
+                    Classes = { StudioClasses.Muted }
                 } )
             }
         };
         var form = new StackPanel
         {
-            Classes = { "studio-style-editor-form" }
+            Classes = { StudioClasses.StyleEditorForm }
         };
         _name = Register( "StyleName", new TextBox
         {
@@ -87,7 +86,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         form.Children.Add( Pair( UiText.FontFamily,
             FontField( UiText.FontFamily ),
             UiText.FontSizeWithUnits,
-            Stepped( CssProperties.FontSize, "1em", UiText.FontSizeWithUnits, ( value, larger ) => FontSizeSteps.Step( value, larger ) ) ) );
+            Stepped( CssProperties.FontSize, "1em", UiText.FontSizeWithUnits, FontSizeSteps.Step ) ) );
         form.Children.Add( Pair( UiText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), UiText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
         form.Children.Add( Pair( UiText.TextColor, ColorField( CssProperties.Color, "#202020", UiText.TextColor ), UiText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", UiText.Highlight ) ) );
         form.Children.Add( Pair( UiText.Alignment,
@@ -101,25 +100,25 @@ internal sealed class StyleEditorDialog : StudioDialog
         {
             Text = UiText.TheJudgementOfTasteANamedStyleKeepsYour,
             TextWrapping = TextWrapping.Wrap,
-            FontFamily = StudioControls.Serif
+            FontFamily = Serif
         } );
         _css = Register( "StyleCssPreview", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
-            FontFamily = StudioControls.Mono,
-            Classes = { "studio-style-editor-css-preview" },
+            FontFamily = Mono,
+            Classes = { StudioClasses.StyleEditorCssPreview },
             TextWrapping = TextWrapping.NoWrap
         } );
-        StudioControls.NameField( _css, UiText.GeneratedCSS );
+        NameField( _css, UiText.GeneratedCSS );
         _inheritance = Register( "StyleInheritance", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         var details = new StackPanel
         {
-            Classes = { "studio-style-editor-details" },
+            Classes = { StudioClasses.StyleEditorDetails },
             Children =
             {
                 new TextBlock
@@ -130,7 +129,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 Register( "StylePreviewPaper",
                     new Border
                 {
-                    Classes = { "studio-style-paper", "studio-style-editor-paper-preview" },
+                    Classes = { StudioClasses.StylePaper, StudioClasses.StyleEditorPaperPreview },
                     Child = _preview
                 } ),
                 new TextBlock
@@ -144,7 +143,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 {
                     Text = UiText.BlankFieldsInheritFromTheBookExistingInlineDeclarations,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-muted" }
+                    Classes = { StudioClasses.Muted }
                 }
             }
         };
@@ -157,7 +156,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             Content = form,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         } );
-        StudioControls.Place( content, new ScrollViewer
+        Place( content, new ScrollViewer
         {
             Content = details,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
@@ -165,12 +164,12 @@ internal sealed class StyleEditorDialog : StudioDialog
         _error = Register( "StyleError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         } );
         _apply = Register( "StyleApply", new Button
         {
             Content = create ? UiText.CreateStyle : UiText.SaveStyle,
-            Classes = { "studio-primary" },
+            Classes = { StudioClasses.Primary },
             IsDefault = true
         } );
         _apply.Click += ( _, _ ) =>
@@ -182,8 +181,8 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         Content = PreviewForm( [ header ], _apply, new DockPanel
         {
-            Classes = { "studio-dialog-detail-list" },
-            Children = { Docked( _error, Avalonia.Controls.Dock.Bottom ), content }
+            Classes = { StudioClasses.DialogDetailList },
+            Children = { Docked( _error, Dock.Bottom ), content }
         } );
         _name.TextChanged += ( _, _ ) => Refresh();
         _tag.SelectionChanged += ( _, _ ) => Refresh();
@@ -209,16 +208,16 @@ internal sealed class StyleEditorDialog : StudioDialog
     /// <summary>A field with its helper buttons at the right edge; the field keeps the label's accessible name.</summary>
     private static Grid WithHelpers( TextBox field, string label, params Control[] helpers )
     {
-        StudioControls.NameField( field, label );
+        NameField( field, label );
         var row = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Classes = { "studio-style-editor-field" },
+            Classes = { StudioClasses.StyleEditorField },
             Children = { field }
         };
-        var buttons = StudioControls.Row( helpers );
-        buttons.Classes.Add( "studio-style-editor-helpers" );
-        StudioControls.Place( row, buttons, 0, 1 );
+        var buttons = Row( helpers );
+        buttons.Classes.Add( StudioClasses.StyleEditorHelpers );
+        Place( row, buttons, 0, 1 );
         return row;
     }
 
@@ -227,7 +226,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         var button = Register( name, new Button
         {
             Content = content,
-            Classes = { "studio-style-editor-helper" }
+            Classes = { StudioClasses.StyleEditorHelper }
         }, label );
         ToolTip.SetTip( button, label );
         return button;
@@ -241,12 +240,12 @@ internal sealed class StyleEditorDialog : StudioDialog
         var list = Register( "StyleFontChoices", new ListBox
         {
             ItemsSource = choices,
-            Classes = { "studio-style-editor-fonts" }
+            Classes = { StudioClasses.StyleEditorFonts }
         }, UiText.ChooseFontFamily );
         var flyout = new Flyout
         {
             Content = list,
-            Placement = Avalonia.Controls.PlacementMode.BottomEdgeAlignedRight
+            Placement = PlacementMode.BottomEdgeAlignedRight
         };
         var showing = false;
         flyout.Opening += ( _, _ ) =>
@@ -257,13 +256,12 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         list.SelectionChanged += ( _, _ ) =>
         {
-            if ( !showing && list.SelectedItem is FontChoice choice )
-            {
-                field.Text = CharacterStyles.FamilyValue( choice.Family );
-                flyout.Hide();
-            }
+            if ( showing || list.SelectedItem is not FontChoice choice )
+                return;
+            field.Text = CharacterStyles.FamilyValue( choice.Family );
+            flyout.Hide();
         };
-        var pick = Helper( "StyleFontPicker", UiText.ChooseFontFamily, StudioControls.Glyph( "chevron-down" ) );
+        var pick = Helper( "StyleFontPicker", UiText.ChooseFontFamily, Glyph( "chevron-down" ) );
         pick.Flyout = flyout;
         return WithHelpers( field, label, pick );
     }
@@ -272,15 +270,16 @@ internal sealed class StyleEditorDialog : StudioDialog
     private Grid Stepped( string property, string placeholder, string label, Func<string?, bool, string> step )
     {
         var field = Value( property, placeholder );
+
+        return WithHelpers( field, label, Step( false ), Step( true ) );
+
         Button Step( bool larger )
         {
             var caption = UiText.Format( larger ? UiText.IncreaseValue : UiText.DecreaseValue, label );
-            var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? StudioControls.Glyph( "chevron-up" ) : StudioControls.Glyph( "chevron-down" ) );
+            var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? Glyph( "chevron-up" ) : Glyph( "chevron-down" ) );
             button.Click += ( _, _ ) => field.Text = step( field.Text, larger );
             return button;
         }
-
-        return WithHelpers( field, label, Step( false ), Step( true ) );
     }
 
     private Control Length( string property, string placeholder, string label, double minimum = 0 ) =>
@@ -292,26 +291,47 @@ internal sealed class StyleEditorDialog : StudioDialog
         var field = Value( property, placeholder );
         var sample = new Border
         {
-            Classes = { "studio-style-editor-swatch" }
+            Classes = { StudioClasses.StyleEditorSwatch }
         };
         var choices = new WrapPanel
         {
-            Classes = { "studio-style-editor-palette" }
+            Classes = { StudioClasses.StyleEditorPalette }
         };
         var flyout = new Flyout
         {
             Content = choices,
-            Placement = Avalonia.Controls.PlacementMode.BottomEdgeAlignedRight
+            Placement = PlacementMode.BottomEdgeAlignedRight
         };
+
+        foreach ( var color in Palette )
+        {
+            Offer( color, color, new Border
+            {
+                Background = Brush.Parse( color ),
+                Classes = { StudioClasses.StyleEditorSwatch }
+            } );
+        }
+
+        // A blank field inherits from the book; a highlight can also be removed outright.
+        Offer( UiText.Inherit, "", Text( UiText.Inherit ) );
+        if ( property == CssProperties.BackgroundColor )
+        {
+            Offer( UiText.HighlightNone, "transparent", Text( UiText.HighlightNone ) );
+        }
+
+        var pick = Helper( "Style-" + property + "-picker", UiText.Format( UiText.ChooseColorFor, label ), sample );
+        pick.Flyout = flyout;
+        _swatchUpdates.Add( () => sample.Background = StylePresentation.Brush( field.Text?.Trim() ) );
+        return WithHelpers( field, label, pick );
+
         void Offer( string caption, string value, Control content )
         {
             var choice = new Button
             {
                 Content = content,
-                Tag = value,
-                Classes = { "studio-style-editor-color" }
+                Tag = value
             };
-            StudioControls.Describe( choice, caption );
+            Describe( choice, caption );
             ToolTip.SetTip( choice, caption );
             choice.Click += ( _, _ ) =>
             {
@@ -320,27 +340,6 @@ internal sealed class StyleEditorDialog : StudioDialog
             };
             choices.Children.Add( choice );
         }
-
-        foreach ( var color in Palette )
-        {
-            Offer( color, color, new Border
-            {
-                Background = Brush.Parse( color ),
-                Classes = { "studio-style-editor-swatch" }
-            } );
-        }
-
-        // A blank field inherits from the book; a highlight can also be removed outright.
-        Offer( UiText.Inherit, "", StudioControls.Text( UiText.Inherit ) );
-        if ( property == CssProperties.BackgroundColor )
-        {
-            Offer( UiText.HighlightNone, "transparent", StudioControls.Text( UiText.HighlightNone ) );
-        }
-
-        var pick = Helper( "Style-" + property + "-picker", UiText.Format( UiText.ChooseColorFor, label ), sample );
-        pick.Flyout = flyout;
-        _swatchUpdates.Add( () => sample.Background = StylePresentation.Brush( field.Text?.Trim() ) );
-        return WithHelpers( field, label, pick );
     }
 
     /// <summary>Marks each field whose own value the style cannot hold, so the error is visible where it was typed.</summary>
@@ -367,7 +366,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 }
             }
 
-            field.Classes.Set( "studio-field-invalid", error is not null );
+            field.Classes.Set( StudioClasses.FieldInvalid, error is not null );
             ToolTip.SetTip( field, error );
         }
     }
@@ -380,7 +379,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         {
             ItemsSource = choices,
             SelectedItem = choices.FirstOrDefault( choice => choice.Value == field.Text ) ?? choices[ 0 ],
-            Classes = { "studio-style-editor-option" },
+            Classes = { StudioClasses.StyleEditorOption },
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
         selector.SelectionChanged += ( _, _ ) => field.Text = ( selector.SelectedItem as OptionalChoice )?.Value ?? "";
@@ -417,7 +416,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             } );
             _css.Text = Candidate.Css;
             var inherited = _values.Keys.Where( key => !Candidate.Properties.ContainsKey( key ) ).ToArray();
-            _inheritance.Text = UiText.Format( UiText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? Vipl.BookProof.App.Shell.Panels.InspectorPanel.NoValue : string.Join( ", ", inherited ) );
+            _inheritance.Text = UiText.Format( UiText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? InspectorPanel.NoValue : string.Join( ", ", inherited ) );
             _apply.IsEnabled = true;
             _error.Text = "";
             var p = Candidate.Properties;

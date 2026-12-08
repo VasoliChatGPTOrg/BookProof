@@ -19,8 +19,7 @@ internal sealed partial class GuiSuite
             editor.Document.Replace( offset, "margin-left:12px".Length, "margin-left:36px" );
             editor.CaretOffset = editor.Text.IndexOf( "Alpha", StringComparison.Ordinal ) + 2;
             CheckParagraphValues( studio, "36px", "1.75" );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            Check( buffer.Modified && buffer.Error is null && Preserved( book, baseline ) );
+            ModifiedValidDraft( studio, "book.xhtml", () => Preserved( book, baseline ) );
             Execute( studio, "view-design" );
             var paragraph = studio.Views[ BookSide.Revision ].DesignBlocks
                 .Single( item => item.Value.Tag is DocumentLocation { ElementId: "a" } );
@@ -34,7 +33,6 @@ internal sealed partial class GuiSuite
             studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text = "<html";
             Check( Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "—" );
             Check( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "—" );
-            studio.CloseTestSession();
         } );
 
         Test( "Paragraph Inspector reports mixed values in reverse and whole-body Code selections and excludes empty endpoints",
@@ -63,7 +61,6 @@ internal sealed partial class GuiSuite
                 editor.Text.IndexOf( "</body>", StringComparison.Ordinal ) ).Restore( editor, true );
             CheckParagraphValues( studio, UiText.MixedFormattingValues, UiText.MixedFormattingValues );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
 
         Test( "Paragraph Inspector reads Original formatting without enabling author edits or changing imported bytes",
@@ -80,12 +77,13 @@ internal sealed partial class GuiSuite
             CheckParagraphValues( studio, "12px", "1.75" );
             Check( editor.IsReadOnly && !Find<ComboBox>( studio, "StudioInspectorStyle" ).IsEnabled );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
     }
 
     private void RelativeLengthChecks()
     {
+        // Issue #213: viewport, font-relative and percentage lengths terminated Design and the Style inspector; this
+        // protects Design and the Paragraph Inspector following Design and Code selections in a book that uses them.
         Test( "Design renders and the Paragraph Inspector follows Design and Code selections in a book whose CSS uses viewport, font-relative and percentage lengths",
             () =>
         {
@@ -102,19 +100,18 @@ internal sealed partial class GuiSuite
             var css = Find<TextBox>( studio, "StudioParagraphCss" ).Text ?? "";
             Check( Find<TextBlock>( studio, "StudioParagraphLeftIndent" ).Text == "16px" && css.Contains( "min-height: 921.6px;", StringComparison.Ordinal ),
                 "The inspector did not follow the Code caret into the heading: " + css );
-            studio.CloseTestSession();
         } );
     }
 
     private Book ParagraphFormattingBook()
     {
         var book = Sample( "revision.epub" );
-        var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><style>p{text-align:right;margin-right:20px;text-indent:8px;margin-top:4px;margin-bottom:9px;} #a{margin-left:12px;line-height:1.75;} #b{margin-left:24px;line-height:2;} em{line-height:3;}</style></head><body><p id='a'><em>Alpha</em> paragraph</p><p id='b'>Beta paragraph</p></body></html>";
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><style>p{text-align:right;margin-right:20px;text-indent:8px;margin-top:4px;margin-bottom:9px;} #a{margin-left:12px;line-height:1.75;} #b{margin-left:24px;line-height:2;} em{line-height:3;}</style></head><body><p id='a'><em>Alpha</em> paragraph</p><p id='b'>Beta paragraph</p></body></html>";
         Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
         return book;
     }
 
-    private void CheckParagraphValues( StudioWindow studio, string left, string lineHeight )
+    private static void CheckParagraphValues( StudioWindow studio, string left, string lineHeight )
     {
         var expected = new Dictionary<string, string>
         {

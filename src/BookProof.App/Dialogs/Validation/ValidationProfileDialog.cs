@@ -16,7 +16,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
     internal ValidationProfileDialog( ValidationProfile current )
     {
         _current = current;
-        Classes.Add( "studio-validation-profile-dialog" );
+        Classes.Add( StudioClasses.ValidationProfileDialog );
         Title = UiText.ValidationProfile;
         _blockExport = Register( "ProfileBlockExport",
             new CheckBox
@@ -59,13 +59,13 @@ internal sealed class ValidationProfileDialog : StudioDialog
             {
                 TextWrapping = TextWrapping.Wrap,
                 IsVisible = false,
-                Classes = { "studio-file-error" }
+                Classes = { StudioClasses.FileError }
             } );
         _apply = new Button
         {
             Content = UiText.ApplyValidationProfile,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         _apply.Click += ( _, _ ) =>
         {
@@ -127,8 +127,7 @@ internal sealed class ValidationProfileDialog : StudioDialog
         new TextBox
         {
             Text = string.Join( "\n", names.Order( StringComparer.Ordinal ) ),
-            AcceptsReturn = true,
-            Classes = { "studio-validation-profile-list" }
+            AcceptsReturn = true
         },
         label ), names );
 }

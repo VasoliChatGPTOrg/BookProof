@@ -32,13 +32,14 @@ public sealed partial class StudioWindow
         {
             foreach ( var control in controls )
             {
-                if ( control is Button button )
+                switch ( control )
                 {
-                    button.Click += ( _, _ ) => StartCommand( id );
-                }
-                else if ( control is MenuItem menu )
-                {
-                    menu.Click += ( _, _ ) => StartCommand( id );
+                    case Button button:
+                        button.Click += ( _, _ ) => StartCommand( id );
+                        break;
+                    case MenuItem menu:
+                        menu.Click += ( _, _ ) => StartCommand( id );
+                        break;
                 }
             }
         }
@@ -87,13 +88,13 @@ public sealed partial class StudioWindow
         } );
         _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
-            if ( !_rendering.Suppressed && _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
+            if ( _rendering.Suppressed )
+                return;
+            if ( _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
             {
                 ShowResourceInspection( resource );
                 return;
             }
-            if ( _rendering.Suppressed )
-                return;
             try
             {
                 await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag );
@@ -211,7 +212,7 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.FinishingTheFileWriteBeforeClosing;
                 return;
             }
-            if ( _liveClosingApproved || ( !Session.Dirty && !Session.HasDrafts ) )
+            if ( _liveClosingApproved || Session is { Dirty: false, HasDrafts: false } )
                 return;
             e.Cancel = true;
             if ( _confirmingClose.Suppressed )
@@ -247,6 +248,8 @@ public sealed partial class StudioWindow
             }
             CleanupLiveViews();
             DisposeLivePdf();
+            _printPreviewRefresh.Cancel();
+            _printOutput.Cancel();
             // A successor window shows the same comparison; it clears it when it closes.
             if ( !_handedOver )
             {
@@ -282,23 +285,30 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
             return;
         }
-        if ( id is "command-search" or "search-everywhere" )
+        switch ( id )
         {
-            await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
-            return;
-        }
-        if ( ( id is "save" or "export" ) && FileCommandUnavailable( id ) is { } unavailable )
-        {
-            if ( BlockingFileIssue() is not null )
-            {
-                await ShowFileBlockAsync( unavailable );
-            }
-            else
-            {
-                GlobalStatus.Text = unavailable;
-            }
+            case "command-search" or "search-everywhere":
+                await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
+                return;
+            case "save" or "export" when FileCommandUnavailable( id ) is { } unavailable:
+                if ( BlockingFileIssue() is not null )
+                {
+                    await ShowFileBlockAsync( unavailable );
+                }
+                else
+                {
+                    GlobalStatus.Text = unavailable;
+                }
 
-            return;
+                return;
+            // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
+            case CancelValidationCommand:
+                if ( !CommandRefused( id ) )
+                {
+                    CancelValidation();
+                }
+
+                return;
         }
         if ( CommandExecuting )
             return;
@@ -321,6 +331,8 @@ public sealed partial class StudioWindow
         RegisterContentsHistory();
         RegisterNamedLayouts();
         RegisterDocumentTabPin();
+        RegisterDocumentSplitCommands();
+        RegisterFloatingDocumentCommands();
         RegisterNotesPanel();
         RegisterRibbonCommands();
         RegisterSourceCommands();
@@ -332,6 +344,8 @@ public sealed partial class StudioWindow
         RegisterCommandMenus();
         RegisterClipboardCommands();
         RegisterTypographyCommands();
+        RegisterDictionaryLookupCommand();
+        RegisterInkCommands();
         RegisterListCommands();
         RegisterLinkCommands();
         RegisterImageCommands();
@@ -355,13 +369,22 @@ public sealed partial class StudioWindow
         RegisterStyleCommands();
         RegisterFindCommands();
         RegisterSynchronizationCommands();
-        _commandRouter.Register( "licenses", () => ShowLicensesAsync() );
+        _commandRouter.Register( "licenses", ShowLicensesAsync );
         _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? UiText.ReferenceImportDesktopOnly : null );
-        _commandRouter.Register( "link-citation", LinkExistingCitationAsync, LinkCitationUnavailable );
+        _commandRouter.Register( "add-citation", AddCitationAsync, CitationRecordsUnavailable );
+        _commandRouter.Register( "link-citation", LinkExistingCitationAsync, CitationRecordsUnavailable );
+        RegisterReferenceUsageCommand();
         _commandRouter.Register( "unlink-citations", UnlinkCitationsAsync, UnlinkCitationsUnavailable );
         _commandRouter.Register( "edit-citation", EditCitationAsync, EditCitationUnavailable );
         _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, ZoteroLibraryUnavailable );
         _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, () => OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : null );
+        _commandRouter.Register( "citation-style", ChooseCitationStyleAsync, RevisionUnavailable );
+        _commandRouter.Register( InsertBibliographyCommand, InsertBibliographyAsync, InsertBibliographyUnavailable );
+        _commandRouter.Register( BibliographySettingsCommand, EditBibliographySettingsAsync, RevisionUnavailable );
+        _commandRouter.Register( RefreshCitationsCommand, RefreshCitationsAsync, RefreshCitationsUnavailable );
+        _commandRouter.Register( "zotero-web-connect", ConnectZoteroWebAsync, ZoteroWebConnectUnavailable );
+        _commandRouter.Register( "zotero-web-refresh", RefreshZoteroWebAsync, ZoteroWebRefreshUnavailable );
+        _commandRouter.Register( "zotero-web-disconnect", DisconnectZoteroWebAsync, ZoteroWebDisconnectUnavailable );
         _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
@@ -443,7 +466,7 @@ public sealed partial class StudioWindow
             return false;
         var session = Session;
         var version = session.ChangeVersion;
-        if ( !session.Dirty && !session.HasDrafts )
+        if ( session is { Dirty: false, HasDrafts: false } )
             return true;
         var result = await Choices.UnsavedProjectAsync( this );
         if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
@@ -454,7 +477,7 @@ public sealed partial class StudioWindow
         if ( result == ConfirmationChoice.Save )
         {
             await SaveLiveAsync();
-            return ReplacementSessionCurrent( session ) && !session.Dirty && !session.HasDrafts;
+            return ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
         }
         if ( result != ConfirmationChoice.Discard )
             return false;

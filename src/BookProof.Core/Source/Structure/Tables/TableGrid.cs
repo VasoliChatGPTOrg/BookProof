@@ -30,7 +30,7 @@ internal sealed class TableGrid
         {
             throw new InvalidDataException( ErrorText.TableStructureNotEditable );
         }
-        Rows = table.Descendants().Where( element => Is( element, HtmlTags.TableRow ) && element.Ancestors().FirstOrDefault( ancestor => Is( ancestor, HtmlTags.Table ) ) == table ).ToArray();
+        Rows = [ .. table.Descendants().Where( element => Is( element, HtmlTags.TableRow ) && element.Ancestors().FirstOrDefault( ancestor => Is( ancestor, HtmlTags.Table ) ) == table ) ];
         if ( Rows.Length == 0 || Rows.Length > TableGeometry.MaximumRows || Rows.Any( row => row.Parent is not { } parent || parent != table &&
             ( parent.Parent != table || !TableGeometry.RowGroups.Contains( parent.Name.LocalName ) || parent.Name.Namespace != table.Name.Namespace ) ) )
         {

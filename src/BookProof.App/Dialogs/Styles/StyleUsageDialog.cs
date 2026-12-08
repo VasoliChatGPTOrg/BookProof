@@ -6,19 +6,17 @@ internal sealed class StyleUsageDialog : StudioDialog
     internal StyleUsageDialog( string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
     {
         Title = title;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var styles = Register( "StyleUsageStyles",
             new ListBox
             {
-                ItemsSource = usage.Select( entry => new DialogOption<StyleUsageEntry>( entry, UiText.Format( UiText.StyleUsageRow, BookStyles.DisplayName( entry.Style ), entry.Uses.Length ) ) ).ToArray(),
-                Classes = { "studio-style-usage-styles" }
+                ItemsSource = usage.Select( entry => new DialogOption<StyleUsageEntry>( entry, UiText.Format( UiText.StyleUsageRow, BookStyles.DisplayName( entry.Style ), entry.Uses.Length ) ) ).ToArray()
             },
             UiText.Styles );
         var uses = Register( "StyleUsageUses", new ListBox
         {
-            Classes = { "studio-style-usage-uses" }
         }, UiText.StyleUsageLocations );
-        var empty = StudioControls.Text( UiText.StyleUsageNone, "muted" );
+        var empty = Text( UiText.StyleUsageNone, StudioClasses.Muted );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( uses.SelectedItem as DialogOption<StyleUse> )?.Value );
         Register( "StyleUsageGoTo", go );
         styles.SelectionChanged += ( _, _ ) =>
@@ -37,10 +35,10 @@ internal sealed class StyleUsageDialog : StudioDialog
             }
         };
         styles.SelectedIndex = Math.Max( 0, usage.ToList().FindIndex( entry => entry.Style.Id == selectedStyleId ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleUsageHelp ) ], go,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleUsageHelp ) ], go,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { styles, empty, uses }
             } );
     }

@@ -71,6 +71,44 @@ runtimes keep shipping; x86 Windows remains supported by .NET 11.
   it is not the launcher's file-integrity gate. Native dialogs, Cmd shortcuts and floating
   windows retain their separate manual platform checks in #63.
 
+## Credential storage
+
+Secrets the reader enters, such as a Zotero web API key (#603), are kept only through `ICredentialStore`
+(`src/BookProof.Core/Infrastructure/CredentialStore.cs`). `StudioRuntime` registers the store that
+`PlatformCredentialStores.Create()` chooses (`src/BookProof.App/Startup/Credentials`); creating it asks the platform
+nothing. Every secret is named `BookProof/<service>/<account>`, so a store reads, replaces and removes only BookProof's
+own entries and no provider or account reads another's. A secret is never written to a project, an EPUB, a workspace
+export, a preference file, a log, a crash report or a message, and no store falls back to weaker storage: where none is
+available the key lasts until BookProof closes and the dialog says so.
+
+| Platform | Store | Mechanism | Runtime evidence |
+|---|---|---|---|
+| Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet |
+| macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | Compiles; not run on macOS yet. macOS may ask to allow access; a refusal is reported |
+| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is on an absolute `PATH` entry and a Secret Service answers on the session bus |
+| Browser, Android, iOS | none | `UnavailableCredentialStore` (`src/BookProof.SingleView/Startup`) | Session-only by construction; the Zotero web API is desktop-only |
+
+No new package or native library is needed: the Windows and macOS stores call system libraries, and the Linux store
+runs the system's `secret-tool` rather than speaking D-Bus through Tmds.DBus.Protocol, which stays a transitive
+package owned by Avalonia.FreeDesktop. On Linux the store asks the Secret Service once per session whether it
+answers, with a lookup of an item nobody stores, which reads no secret and shows no prompt; a request that waits for an
+unlock prompt is stopped after two minutes or when cancelled.
+
+**Startup policy.** BookProof contacts neither the store nor the network at startup. The preference file
+`zotero-web.json` records only whether the reader chose to remember the key. When they did, the ribbon says a key is
+remembered, and the key is read from the store and sent to Zotero first when the reader chooses Refresh. A store that
+refuses to give it is reported and nothing is sent.
+
+**Evidence from the development container (Ubuntu 24.04, 8 December 2026).** No Secret Service is available there:
+`secret-tool` is not installed, `DBUS_SESSION_BUS_ADDRESS` is unset and no keyring daemon is installed. On a private
+session bus started with `dbus-daemon --session`, `NameHasOwner org.freedesktop.secrets` returned false, no activatable
+name provides it, and a call answered `ServiceUnknown: The name org.freedesktop.secrets was not provided by any .service
+files`. The built application's `PlatformCredentialStores.Create()` chose `SecretServiceCredentialStore` and reported
+`SecretServiceMissing`, so the connect dialog explains that the key will not be remembered. The Secret Service store's
+process handling is specified against a fake `secret-tool` (`GuiSuite.CredentialStores`), and the connection's storage
+behavior against an in-memory fake store (`GuiSuite.ZoteroWebCredentials`). Real Secret Service, Credential Manager and
+Keychain round trips remain to be checked on those systems.
+
 ## Browser, Android and iOS
 
 The same workspace runs where there are no native windows. `src/BookProof.SingleView` compiles the
@@ -85,7 +123,7 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
 |---|---|---|
 | Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book) |
 | Android 12+ (arm64, x64) | `src/BookProof.Android` | A debug-signed APK builds in the mobile workflow; not yet run on an emulator or device |
-| iOS and iPadOS 13.6+ | `src/BookProof.iOS` | Project written; the simulator build has not completed yet |
+| iOS and iPadOS 17.0+ | `src/BookProof.iOS` | The simulator build passes on GitHub. PDFium 160.0.8193 requires iOS 17. Simulator launch and signed device execution remain in #518. |
 | HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
 
 ### What differs from the desktop
@@ -102,6 +140,8 @@ and differs in three seams only: `App.Desktop.cs` (lifetime and window chrome), 
   uncompressed and 21 MB as a ZIP.
 - **Phones.** The workspace is scaled to fit a narrow screen. That keeps every command reachable
   but is not yet a touch-first layout.
+- **Credentials.** No single-view head keeps a secret across sessions (see
+  [Credential storage](#credential-storage)); the Zotero web API commands are desktop-only as well.
 - **Source and licence.** The published site carries `LICENSE.txt`, `THIRD-PARTY-NOTICES.md` and
   `SOURCE.txt` with the exact source commit, as AGPL-3.0 requires for network use.
 
@@ -132,13 +172,28 @@ In Chromium the 41-chapter fixture measured 56,420 bytes compressed and 10,571,3
 uncompressed. The reported V8 heap was 10 MiB before opening and 11 MiB when the book
 title appeared. Backing storage was 1 MiB at both samples. The values are rounded V8
 counters for the page and its backing storage. Renderer process memory and native allocations
-are outside these counters.
+are outside these counters. [Build 818](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47995387436/job/147251366415)
+at `801019ed` passed the same workflow in all three engines and measured the same 10 and 11 MiB heap
+and 1 MiB backing storage in Chromium.
+
+The test types its edits with key events. Avalonia's browser host (12.2.1) takes text from `keydown`
+and `compositionend`, so Playwright's `insertText`, a bare `beforeinput`/`input` pair, never reaches
+the editor. Builds 716 and 719 inserted their edit that way, after `</html>`, and exported the chapter
+without it; the export itself keeps a typed paragraph edit.
 
 [Build 742](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47129890826/job/144367960432)
 also verified the 41-chapter EPUB download in Chromium, Firefox and WebKit. The smoke test
 waits for the large book's title to paint before starting the export, then compares every
 archive entry with the input. Each browser downloaded an 86,754-byte EPUB with identical
 uncompressed entry contents and no upload requests.
+
+The large export then opens the downloaded copy in a fresh workspace, and `smoke.json` records
+how long the download took (`largeExportMs`). The browser runs .NET on its only thread, so work
+that a desktop build moves to the thread pool still holds the page there. The status bar's position
+lookup used to rebuild the navigation map during the export's own refresh. For the 41-chapter fixture
+that rebuild reparsed every document, took 11 to 14 seconds and grew the managed heap from about 200
+to 800 MiB, and the download waited behind it. Position lookups now wait until a file write ends.
+In local Chromium the same download takes about 3 seconds.
 
 
 `dotnet publish src/BookProof.Android -c Release` needs

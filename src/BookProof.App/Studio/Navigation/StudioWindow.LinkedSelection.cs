@@ -50,8 +50,8 @@ public sealed partial class StudioWindow
                 var b = key.Index == last ? end.TextOffset : model.Blocks[ key.Index ].TextContent.Length;
                 DesignTextSelection.Select( display, backward ? b : a, backward ? a : b );
             }
-            if ( expandCaretElement && selection.Direction == SelectionDirection.None && selection.Active.SourceOffset is { } offset && model.ElementAtSourceOffset( offset ) is { } inline &&
-                inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && DesignDocument.SourceStart( inline ) is { } opening )
+            if ( expandCaretElement && selection is { Direction: SelectionDirection.None, Active.SourceOffset: { } offset } && model.ElementAtSourceOffset( offset ) is { } inline &&
+                 inline != model.Blocks[ active ] && inline.Ancestors<IElement>().Contains( model.Blocks[ active ] ) && DesignDocument.SourceStart( inline ) is { } opening )
             {
                 var display = EditableDesignParagraph.DisplayOf( target );
                 var begin = model.LocationAtSource( buffer.Side, buffer.Path, opening ).TextOffset;
@@ -117,15 +117,14 @@ public sealed partial class StudioWindow
     {
         SourceFeatures.GetValueOrDefault( code )?.Reveal( code.SelectionStart, code.SelectionLength );
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );
-        if ( Views[ side ].CodeScroll is { Content: Control content } outer )
+        if ( Views[ side ].CodeScroll is not { Content: Control content } outer )
+            return;
+        UpdateLayout();
+        var textView = code.TextArea.TextView;
+        var point = textView.GetVisualPosition( code.TextArea.Caret.Position, VisualYPosition.LineMiddle ) - textView.ScrollOffset;
+        if ( textView.TranslatePoint( point, content ) is { } caret )
         {
-            UpdateLayout();
-            var textView = code.TextArea.TextView;
-            var point = textView.GetVisualPosition( code.TextArea.Caret.Position, VisualYPosition.LineMiddle ) - textView.ScrollOffset;
-            if ( textView.TranslatePoint( point, content ) is { } caret )
-            {
-                outer.Offset = new( Math.Max( 0, caret.X - outer.Viewport.Width / 2 ), Math.Max( 0, caret.Y - outer.Viewport.Height / 2 ) );
-            }
+            outer.Offset = new( Math.Max( 0, caret.X - outer.Viewport.Width / 2 ), Math.Max( 0, caret.Y - outer.Viewport.Height / 2 ) );
         }
     }
 

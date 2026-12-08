@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
@@ -24,6 +23,18 @@ internal sealed partial class GuiSuite
 
     private static readonly double[] IconSizes = [ 16, 20, 24 ];
     private static readonly double[] RenderScales = [ 1, 1.5, 2 ];
+
+    /// <summary>The ids of the supplied icon geometries, in the order of the icon manifest.</summary>
+    private string[] ManifestIconIds()
+    {
+        using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
+        return
+        [
+            .. manifest.RootElement.GetProperty( "icons" )
+                .EnumerateArray()
+                .Select( icon => icon.GetProperty( "id" ).GetString()! )
+        ];
+    }
 
     private static PlatformColorValues HighContrastPlatform( PlatformThemeVariant brightness ) => new()
     {
@@ -85,14 +96,15 @@ internal sealed partial class GuiSuite
             }
             StudioAppearance.Show( AppearancePreference.Light );
             Check( studio.ActualThemeVariant == ThemeVariant.Light );
-            studio.CloseTestSession();
         } );
 
+        // Issue #54 (THEME-10): every icon stays inside its 24-unit grid and draws visible strokes at each size and
+        // scale in standard and high-contrast themes. Issue #503 (TD-56): the manifest ids come from ManifestIconIds,
+        // so renaming the repository root member to _repositoryRoot leaves no copied block.
         Test( "Every icon stays inside its grid and draws visible strokes at 16, 20 and 24 pixels and 100, 150 and 200 percent in standard and high-contrast themes",
             () =>
         {
-            using var manifest = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
-            var ids = manifest.RootElement.GetProperty( "icons" ).EnumerateArray().Select( icon => icon.GetProperty( "id" ).GetString()! ).ToArray();
+            var ids = ManifestIconIds();
             var pen = new Pen( Brushes.Black, IconStroke, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round );
             var grid = new Rect( 0, 0, IconGrid, IconGrid );
             var outside = ids.Where( id => !grid.Contains( StudioControls.IconGeometry( id ).GetRenderBounds( pen ) ) ).ToArray();

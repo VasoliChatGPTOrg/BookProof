@@ -74,15 +74,16 @@ internal sealed class DesignAlignment( Action geometryChanged )
             leftPaired.Add( a );
             rightPaired.Add( b );
             var difference = left._tops[ a ] + leftOffset - right._tops[ b ] - rightOffset;
-            if ( difference > LayoutTolerance )
+            switch ( difference )
             {
-                rightSpaces.Add( b, difference );
-                rightOffset += difference;
-            }
-            else if ( difference < - LayoutTolerance )
-            {
-                leftSpaces.Add( a, - difference );
-                leftOffset -= difference;
+                case > LayoutTolerance:
+                    rightSpaces.Add( b, difference );
+                    rightOffset += difference;
+                    break;
+                case < - LayoutTolerance:
+                    leftSpaces.Add( a, - difference );
+                    leftOffset -= difference;
+                    break;
             }
         }
         return left.Update( original, leftSpaces, [ .. leftPaired ], true ) | right.Update( revision, rightSpaces, [ .. rightPaired ], true );

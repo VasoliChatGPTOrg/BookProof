@@ -10,13 +10,13 @@ internal sealed class HistoryDialog : StudioDialog
 {
     internal HistoryDialog( HistoryOverview overview )
     {
-        Classes.Add( "studio-history-dialog" );
+        Classes.Add( StudioClasses.HistoryDialog );
         Title = UiText.History;
         var drafts = Register( "HistoryDrafts",
             new ListBox
             {
                 ItemsSource = HistoryPresentation.DraftRows( overview ),
-                Classes = { "studio-history-drafts" }
+                Classes = { StudioClasses.HistoryDrafts }
             },
             UiText.DraftHistory );
         var undo = StepButton( "HistoryUndo", HistoryDirection.Undo, overview.Undo.CanStep );

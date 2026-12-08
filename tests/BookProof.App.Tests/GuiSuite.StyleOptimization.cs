@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
     private static bool ShowsFontDeclaration( Window dialog, string name )
         => Find<TextBox>( dialog, name ).Text?.Contains( CssProperties.FontFamily, StringComparison.Ordinal ) == true;
 
-    private void UndoSingleStyleChange( StudioWindow studio, string path, string source )
+    private static void UndoSingleStyleChange( StudioWindow studio, string path, string source )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( path ) == source && !studio.Session.CanUndo,
@@ -127,8 +127,7 @@ internal sealed partial class GuiSuite
             code.Focus();
             Pump( () => studio.BackgroundStyleTask );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code.IsKeyboardFocusWithin
-                && code.SelectedText == "newword" && code.Text.Contains( ">newword tail</span>", StringComparison.Ordinal ),
+            Check( ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && code is { IsKeyboardFocusWithin: true, SelectedText: "newword" } && code.Text.Contains( ">newword tail</span>", StringComparison.Ordinal ),
                 "Background cleanup replaced the editor, stole focus or moved the selected text" );
             Check( ReferenceEquals( committed, studio.Session.Project.After ) && buffer.Modified && !studio.Session.CanUndo,
                 "Background draft cleanup committed a separate book transaction" );
@@ -161,7 +160,6 @@ internal sealed partial class GuiSuite
                 && Find<ComboBox>( options, "OptimizationMode" ).Items.Count == 3,
                 "The scope chooser offered an unavailable selection or lost an optimization mode" );
             options.Close();
-            studio.CloseTestSession();
         } );
 
         Test( "Optimizing the EPUB retains a caret in an unchanged generated CSS rule while unused rules retire",
@@ -183,7 +181,6 @@ internal sealed partial class GuiSuite
             var current = studio.Views[ BookSide.Revision ].Editors[ sheet ];
             Check( current.CaretOffset == current.Text.LastIndexOf( "font-family: monospace;", StringComparison.Ordinal ) + 5
                 && !current.Text.Contains( "24pt", StringComparison.Ordinal ), "CSS cleanup moved the caret away from its retained declaration" );
-            studio.CloseTestSession();
         } );
 
         Test( "Named style refactoring is an explicit suggested pattern and name approval in the Styles workflow",
@@ -219,7 +216,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "optimize-styles" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Any( style => style.Id == approved && style.Name == "Pasus Ћ" ),
                 "The approved refactor suggestion did not create its named style" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -17,11 +17,11 @@ internal static class BrandMark
         var mark = new Avalonia.Controls.Shapes.Path
         {
             Data = Geometry,
-            Classes = { "studio-brand-mark" }
+            Classes = { StudioClasses.BrandMark }
         };
         var logo = new Border
         {
-            Classes = { "studio-logo" },
+            Classes = { StudioClasses.Logo },
             Child = new Viewbox
             {
                 Stretch = Stretch.Uniform,

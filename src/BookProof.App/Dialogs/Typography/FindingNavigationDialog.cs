@@ -5,17 +5,16 @@ internal class FindingNavigationDialog<T> : StudioDialog
     protected FindingNavigationDialog( string title, string scope, string help, ViewChoice<T>[] findings )
     {
         Title = title;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var list = new ListBox
         {
-            Classes = { "studio-style-usage-uses" },
             ItemsSource = findings,
             SelectedIndex = findings.Length > 0 ? 0 : - 1
         };
-        StudioControls.Describe( list, UiText.StyleUsageLocations );
-        var navigate = PrimaryButton( UiText.StyleUsageGoTo, () => list.SelectedItem is ViewChoice<T> choice ? ( object? ) choice.Value : null );
+        Describe( list, UiText.StyleUsageLocations );
+        var navigate = PrimaryButton( UiText.StyleUsageGoTo, () => list.SelectedItem is ViewChoice<T> choice ? choice.Value : null );
         navigate.IsEnabled = list.SelectedIndex >= 0;
         list.SelectionChanged += ( _, _ ) => navigate.IsEnabled = list.SelectedIndex >= 0;
-        Content = ScrollingForm( [ DialogTitle( title ), StudioControls.WrappedText( scope ), StudioControls.WrappedText( help ) ], navigate, list );
+        Content = ScrollingForm( [ DialogTitle( title ), WrappedText( scope ), WrappedText( help ) ], navigate, list );
     }
 }

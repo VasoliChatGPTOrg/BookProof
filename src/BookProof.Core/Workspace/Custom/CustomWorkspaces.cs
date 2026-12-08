@@ -48,7 +48,7 @@ public static class CustomWorkspaces
     public const int MaximumNameLength = 60;
     public const int MaximumCount = 32;
     public const int MaximumIdLength = 64;
-    public const int MaximumCommandIdLength = 120;
+    private const int MaximumCommandIdLength = 120;
     public const int MaximumRibbons = 12;
     public const int MaximumGroups = 16;
     public const int MaximumCommands = 48;

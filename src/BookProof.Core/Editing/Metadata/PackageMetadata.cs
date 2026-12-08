@@ -34,7 +34,7 @@ public static class PackageMetadata
             || ReferenceEquals( element, Language ) || ReferenceEquals( element, Identifier );
     }
 
-    public static bool CanEdit( Book book ) => book.IsEpub && book.PackagePath is not null;
+    public static bool CanEdit( Book book ) => book is { IsEpub: true, PackagePath: not null };
 
     public static MetadataForm Read( Book book )
     {

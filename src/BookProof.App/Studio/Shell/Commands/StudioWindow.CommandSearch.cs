@@ -9,8 +9,10 @@ public sealed partial class StudioWindow
     internal IReadOnlyList<CommandMatch> SearchCommandsFor( string query )
     {
         // Listed once, because both the known identifiers and the search read them.
-        List<CommandDefinition> extra = [ .. ToolDockCommandDefinitions(), .. PanelAliasDefinitions(),
-            .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ) ];
+        List<CommandDefinition> extra = [ .. ToolDockCommandDefinitions(),
+            .. PanelAliasDefinitions(),
+            .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ),
+            .. _printCommands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];
         if ( Session.Project.After is { } book )
         {
             extra.AddRange( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
@@ -106,7 +108,7 @@ public sealed partial class StudioWindow
             return;
         }
         await ExecuteAsync( command );
-        if ( ( command is "view-code" or "view-split" ) && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
+        if ( command is "view-code" or "view-split" && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) )
         {
             editor.TextArea.Focus();
         }
@@ -120,7 +122,6 @@ public sealed partial class StudioWindow
     {
         await Task.Delay( Options.Timing.FindMilliseconds, ct );
         var limit = category == SearchCategory.All ? SearchEverywhere.GroupPreviewLimit : SearchEverywhere.GroupLimit;
-        bool Wants( SearchCategory group ) => category == SearchCategory.All || category == group;
         var places = new List<PlaceMatch>();
         try
         {
@@ -158,6 +159,7 @@ public sealed partial class StudioWindow
         }
 
         return places;
+        bool Wants( SearchCategory group ) => category == SearchCategory.All || category == group;
     }
 
     private IEnumerable<( BookSide Side, Book Book )> LoadedBooks()
@@ -201,7 +203,6 @@ public sealed partial class StudioWindow
     /// <summary>Selects a searched change in Changes, clearing the Changes text filter when it hides the change.</summary>
     private async Task SelectSearchedChangeAsync( TextChange change )
     {
-        TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
         if ( Listed() is null && !string.IsNullOrEmpty( _navigation.Changes.Query.Text ) )
         {
             _navigation.Changes.Query.Text = "";
@@ -213,8 +214,10 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SearchEverywhereChangeHidden;
             return;
         }
-        await FocusToolAsync( WorkspaceDockingState.ChangesPane );
+        await FocusToolAsync( ChangesPane );
         _navigation.Changes.Results.SelectedItem = current;
+        return;
+        TextChange? Listed() => _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( listed => listed.Fingerprint == change.Fingerprint );
     }
 
     private async Task FocusToolAsync( string pane )
@@ -228,19 +231,21 @@ public sealed partial class StudioWindow
         }
         SelectToolPane( pane );
         // Focusing the book panel by its resources command shows the resources; the contents have their own command.
-        if ( pane == BookPane )
+        switch ( pane )
         {
-            ShowBookView( true );
-        }
-
-        if ( pane == FindPane )
-        {
-            EnsureFindPaneSpace();
-            _findPanel.FocusQuery();
-        }
-        if ( pane == PdfAlignmentPane )
-        {
-            EnsurePdfAlignmentSpace();
+            case BookPane:
+                ShowBookView( true );
+                break;
+            case FindPane:
+                EnsureFindPaneSpace();
+                _findPanel.FocusQuery();
+                break;
+            case PdfAlignmentPane:
+                EnsurePdfAlignmentSpace();
+                break;
+            case ValidationPane when _problems.HasAccessibilityFindings:
+                EnsureBottomToolSpace( pane, "Panel.AuditProblemsMinimumHeight" );
+                break;
         }
 
         GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );

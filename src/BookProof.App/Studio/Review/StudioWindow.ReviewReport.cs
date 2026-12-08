@@ -31,9 +31,9 @@ public sealed partial class StudioWindow
 
         await WriteFileAsync( FileWrite.Report,
             async () =>
-        {
-            await Storage.WriteReviewReportAsync( report, path, ProtectedFileInputs() );
-            GlobalStatus.Text = UiText.Format( UiText.ReviewReportExported, report.Rows.Length, report.Unresolved, report.Reviewed, report.Skipped, report.Restored );
-        } );
+            {
+                await Storage.WriteReviewReportAsync( report, path, ProtectedFileInputs() );
+                GlobalStatus.Text = UiText.Format( UiText.ReviewReportExported, report.Rows.Length, report.Unresolved, report.Reviewed, report.Skipped, report.Restored );
+            } );
     }
 }

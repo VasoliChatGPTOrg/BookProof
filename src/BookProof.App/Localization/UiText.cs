@@ -19,7 +19,20 @@ internal static partial class UiText
 
     internal static string Caption( BookSide side ) => side == BookSide.Original ? Original : Revision;
 
-    internal static string Caption( EditorView view ) => view switch
+    internal static string Caption( AccessibilityRule rule ) => rule switch
+    {
+        AccessibilityRule.MissingBookLanguage => AccessibilityMissingBookLanguage,
+        AccessibilityRule.MissingDocumentLanguage => AccessibilityMissingDocumentLanguage,
+        AccessibilityRule.ImageWithoutAlternative => AccessibilityImageWithoutAlternative,
+        AccessibilityRule.SvgWithoutName => AccessibilitySvgWithoutName,
+        AccessibilityRule.EmptyHeading => AccessibilityEmptyHeading,
+        AccessibilityRule.SkippedHeadingLevel => AccessibilitySkippedHeadingLevel,
+        AccessibilityRule.DuplicateHeading => AccessibilityDuplicateHeading,
+        AccessibilityRule.LinkWithoutText => AccessibilityLinkWithoutText,
+        _ => AccessibilityTableWithoutHeaders
+    };
+
+    private static string Caption( EditorView view ) => view switch
     {
         EditorView.Code => Code,
         EditorView.Split => Split,
@@ -42,8 +55,20 @@ internal static partial class UiText
         _ => System
     };
 
+    internal static string Caption( ValidationRuleFamily family ) => family switch
+    {
+        ValidationRuleFamily.LinksAndIds => ValidationFamilyLinksAndIds,
+        ValidationRuleFamily.Css => ValidationFamilyCss,
+        ValidationRuleFamily.Notes => ValidationFamilyNotes,
+        ValidationRuleFamily.Pages => ValidationFamilyPages,
+        ValidationRuleFamily.Package => ValidationFamilyPackage,
+        ValidationRuleFamily.Markup => ValidationFamilyMarkup,
+        ValidationRuleFamily.OriginalAudit => ValidationFamilyOriginalAudit,
+        _ => ValidationFamilyOther
+    };
+
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
-    internal static string Caption( InterfaceLanguage language ) => language switch
+    private static string Caption( InterfaceLanguage language ) => language switch
     {
         InterfaceLanguage.English => EnglishLanguageName,
         InterfaceLanguage.Serbian => SerbianLanguageName,
@@ -57,6 +82,7 @@ internal static partial class UiText
         ChangeKind kind => Caption( kind ),
         AppearancePreference preference => Caption( preference ),
         InterfaceLanguage language => Caption( language ),
+        ValidationRuleFamily family => Caption( family ),
         _ => argument
     };
 }

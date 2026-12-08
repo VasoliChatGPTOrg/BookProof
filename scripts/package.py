@@ -13,6 +13,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
+import bundled_notices
+
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIMES = ("win-x64", "win-arm64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64")
 MACOS_INTEGRITY_MANIFEST = "BookProof.app.sha256"
@@ -115,6 +117,7 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
         for doc in ("LICENSE", "THIRD-PARTY-NOTICES.md", "README.md"):
             shutil.copy2(ROOT / doc, staging / doc)
         shutil.copy2(ROOT / "src/BookProof.App/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
+        bundled_notices.write(staging)
         (binaries / executable).chmod(0o755)
         if mac_text is not None:
             manifest = write_macos_manifest(staging)

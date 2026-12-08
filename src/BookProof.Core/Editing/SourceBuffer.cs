@@ -9,7 +9,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     public BookSide Side { get; } = side;
     public string Path { get; } = path;
     public bool ReadOnly { get; } = readOnly;
-    public string Baseline { get; internal set; } = source;
+    public string Baseline { get; private set; } = source;
     public string Draft { get; private set; } = source;
     public string ValidPreview { get; private set; } = source;
     public string? Error { get; private set; }
@@ -21,12 +21,9 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
 
     public bool Modified => !ReadOnly && Draft != Baseline;
 
-    private bool _requireXhtml = true;
-    private ResourceSyntax? _resourceSyntax;
+    internal ResourceSyntax? ResourceSyntax { get; private set; }
 
-    internal ResourceSyntax? ResourceSyntax => _resourceSyntax;
-
-    internal bool RequiresXhtml => _requireXhtml;
+    internal bool RequiresXhtml { get; private set; } = true;
 
     public event EventHandler? Changed;
 
@@ -40,11 +37,11 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         if ( value == Draft )
             return;
         var before = Draft;
-        var beforeXhtml = _requireXhtml;
+        var beforeXhtml = RequiresXhtml;
         var beforePreview = Error is null ? null : ValidPreview;
         Draft = value;
         Revision ++;
-        _requireXhtml = requireXhtml;
+        RequiresXhtml = requireXhtml;
         ValidateCurrent();
         RecordDraftEdit( before, beforeXhtml, beforePreview );
         Changed?.Invoke( this, EventArgs.Empty );
@@ -52,27 +49,27 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
 
     internal void Inspect( bool requireXhtml )
     {
-        _requireXhtml = requireXhtml;
+        RequiresXhtml = requireXhtml;
         ValidateCurrent();
     }
 
     internal void InspectResource( BookResource resource )
     {
-        _resourceSyntax = ResourceSource.SyntaxFor( resource );
-        _requireXhtml = false;
+        ResourceSyntax = ResourceSource.SyntaxFor( resource );
+        RequiresXhtml = false;
         ValidateCurrent();
     }
 
     internal void RequireValidSource( string source )
     {
-        if ( _resourceSyntax is { } syntax )
+        if ( ResourceSyntax is { } syntax )
         {
             if ( ResourceSource.Diagnose( source, syntax ) is { } diagnostic )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
             }
         }
-        else if ( _requireXhtml )
+        else if ( RequiresXhtml )
         {
             ValidateXhtml( source );
         }
@@ -82,7 +79,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     {
         try
         {
-            if ( _resourceSyntax is { } syntax )
+            if ( ResourceSyntax is { } syntax )
             {
                 if ( ResourceSource.Diagnose( Draft, syntax ) is { } diagnostic )
                 {
@@ -91,7 +88,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
                     return;
                 }
             }
-            else if ( _requireXhtml )
+            else if ( RequiresXhtml )
             {
                 ValidateXhtml( Draft );
             }

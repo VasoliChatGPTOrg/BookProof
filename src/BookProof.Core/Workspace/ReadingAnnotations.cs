@@ -25,19 +25,23 @@ public sealed record ReadingAnnotation( string Id, AnnotationKind Kind, string C
 /// <summary>Display options of the reader's annotations, saved with the project.</summary>
 public sealed record AnnotationDisplay( bool Shown = true, AnnotationMargin Margin = AnnotationMargin.Right, double MarginWidth = AnnotationDisplay.DefaultMarginWidth )
 {
-    public const double DefaultMarginWidth = 180;
+    /// <summary>The color the next highlight or note is made in; an underline keeps its own default unless one is chosen.</summary>
+    public string? Color { get; init; }
+
+    private const double DefaultMarginWidth = 180;
     public const double MinimumMarginWidth = 80;
     public const double MaximumMarginWidth = 480;
 
     internal static AnnotationDisplay Restore( AnnotationDisplay? saved ) => saved is null ? new() : saved with
     {
         Margin = Enum.IsDefined( saved.Margin ) ? saved.Margin : AnnotationMargin.Right,
-        MarginWidth = double.IsFinite( saved.MarginWidth ) ? Math.Clamp( saved.MarginWidth, MinimumMarginWidth, MaximumMarginWidth ) : DefaultMarginWidth
+        MarginWidth = double.IsFinite( saved.MarginWidth ) ? Math.Clamp( saved.MarginWidth, MinimumMarginWidth, MaximumMarginWidth ) : DefaultMarginWidth,
+        Color = saved.Color is { } color && ReadingAnnotations.Colors.Contains( color ) ? color : null
     };
 }
 
 /// <summary>The part of an annotation shown in one Design block, as offsets in the block's text.</summary>
-public readonly record struct AnnotationSpan( ReadingAnnotation Annotation, BookmarkState State, int BlockIndex, int Start, int End );
+public readonly record struct AnnotationSpan( ReadingAnnotation Annotation, int BlockIndex, int Start, int End );
 
 /// <summary>Creates, finds, edits and maintains reading annotations without touching the book.</summary>
 public static class ReadingAnnotations
@@ -95,7 +99,7 @@ public static class ReadingAnnotations
                 var to = block == last ? end.TextOffset : model.Blocks[ block ].TextContent.Length;
                 if ( to > from )
                 {
-                    yield return new( annotation, place.State, block, from, to );
+                    yield return new( annotation, block, from, to );
                 }
             }
         }
@@ -133,8 +137,8 @@ public static class ReadingAnnotations
     internal static ImmutableArray<ReadingAnnotation> Restore( IEnumerable<ReadingAnnotation>? saved ) =>
         [ .. saved?
             .Where( annotation => !string.IsNullOrWhiteSpace( annotation.Id ) && Enum.IsDefined( annotation.Kind ) &&
-                Enum.IsDefined( annotation.Side ) && Colors.Contains( annotation.Color ) && !string.IsNullOrWhiteSpace( annotation.Path ) &&
-                annotation.Offset >= 0 && annotation.Length > 0 && !string.IsNullOrEmpty( annotation.Excerpt ) )
+                                  Enum.IsDefined( annotation.Side ) && Colors.Contains( annotation.Color ) && !string.IsNullOrWhiteSpace( annotation.Path ) &&
+                                  annotation is { Offset: >= 0, Length: > 0 } && !string.IsNullOrEmpty( annotation.Excerpt ) )
             .DistinctBy( annotation => annotation.Id, StringComparer.Ordinal ) ?? [] ];
 
     private static string? Normalize( string? note ) => string.IsNullOrWhiteSpace( note ) ? null : note.Trim();

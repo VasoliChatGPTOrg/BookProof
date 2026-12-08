@@ -12,7 +12,7 @@ internal sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) :
     UiText.Format( UiText.StyleFromSelectionHelp, seed.Selector, BookStyles.DisplayName( seed.Template ) ),
     UiText.CreateStyleAction,
     [ .. seed.Properties.Select( property => new ParagraphFormatField( property.Property, Label( property ), property.Mixed ? null : property.Values[ 0 ], property.Mixed ) ) ],
-    StudioControls.Row( StudioControls.Text( UiText.StyleName ), name ) )
+    Row( Text( UiText.StyleName ), name ) )
 {
     internal StyleFromSelectionDialog( StyleSeed seed, string suggestedName ) : this( seed, new TextBox
     {

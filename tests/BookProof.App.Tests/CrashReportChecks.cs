@@ -1,10 +1,5 @@
 using System.Diagnostics;
-using System.Reflection;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Headless;
-using Avalonia.Threading;
-using Vipl.BookProof.App;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -128,22 +123,17 @@ internal static class CrashReportChecks
             }
         }
 
-        if ( scenario == "startup" && ( !report.Contains( "Probe inner cause" ) || !report.Contains( "CrashReportChecks" ) ) )
+        switch ( scenario )
         {
-            throw new CheckFailedException( "Missing inner exception or stack trace." );
+            case "startup" when !report.Contains( "Probe inner cause" ) || !report.Contains( "CrashReportChecks" ):
+                throw new CheckFailedException( "Missing inner exception or stack trace." );
+            case "ui" when !report.Contains( "Origin: Avalonia UI dispatcher" ):
+                throw new CheckFailedException( "Dispatcher hook did not record the failure." );
+            case "thread" when !report.Contains( "Origin: AppDomain unhandled exception" ):
+                throw new CheckFailedException( "Background thread hook did not record the failure." );
         }
 
-        if ( scenario == "ui" && !report.Contains( "Origin: Avalonia UI dispatcher" ) )
-        {
-            throw new CheckFailedException( "Dispatcher hook did not record the failure." );
-        }
-
-        if ( scenario == "thread" && !report.Contains( "Origin: AppDomain unhandled exception" ) )
-        {
-            throw new CheckFailedException( "Background thread hook did not record the failure." );
-        }
-
-        if ( scenario == "task" ? ( process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) ) : process.ExitCode == 0 )
+        if ( scenario == "task" ? process.ExitCode != 0 || !report.Contains( "Process terminating: False" ) : process.ExitCode == 0 )
         {
             throw new CheckFailedException( "Unexpected crash probe exit state: " + scenario + " " + process.ExitCode );
         }

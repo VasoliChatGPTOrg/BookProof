@@ -17,7 +17,7 @@ var limit = int.Parse( options.GetValueOrDefault( "--line-limit", "40" ), System
 
 if ( limit < 1 )
 {
-    throw new ArgumentOutOfRangeException( nameof( limit ) );
+    throw new ArgumentOutOfRangeException( nameof( args ), limit, "--line-limit must be at least 1." );
 }
 
 var before = Measure( options[ "--baseline" ] );
@@ -39,8 +39,9 @@ return 0;
 
 Dictionary<string, Summary> Measure( string? revision )
 {
+    string[] measuredFolders = [ "src", "tests" ];
     var paths = revision is null
-        ? new[] { "src", "tests" }
+        ? measuredFolders
             .Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
             .SelectMany( folder => Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
             .Select( path => Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )

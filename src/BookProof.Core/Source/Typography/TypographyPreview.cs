@@ -21,14 +21,7 @@ public sealed class TypographyPreview
         _passes = [ .. passes ];
     }
 
-    public int MapOffset( int offset )
-    {
-        foreach ( var pass in _passes )
-        {
-            offset = pass.MapOffset( offset );
-        }
-        return offset;
-    }
+    private int MapOffset( int offset ) => _passes.Aggregate( offset, ( mapped, pass ) => pass.MapOffset( mapped ) );
 
     public SourceStructureResult Result( int anchor, int active ) => new( After, MapOffset( anchor ), MapOffset( active ) );
 }

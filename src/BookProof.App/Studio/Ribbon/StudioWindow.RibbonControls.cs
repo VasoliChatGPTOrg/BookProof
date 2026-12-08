@@ -1,6 +1,3 @@
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.Layout;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -11,7 +8,7 @@ public sealed partial class StudioWindow
     {
         var panel = new StackPanel
         {
-            Classes = { "studio-ribbon-stack" }
+            Classes = { StudioClasses.RibbonStack }
         };
         panel.Children.AddRange( controls );
         return panel;
@@ -20,7 +17,7 @@ public sealed partial class StudioWindow
     private static RibbonGroup Group( string caption, int priority, params Control[] controls )
     {
         var row = Row( controls );
-        row.Classes.Add( "studio-ribbon-commands" );
+        row.Classes.Add( StudioClasses.RibbonCommands );
         return new( caption, priority, row );
     }
 
@@ -39,7 +36,7 @@ public sealed partial class StudioWindow
     private Button RibbonSmall( string id, string label, string icon, bool checkable = false )
     {
         var button = Cmd( id, label, icon, checkable: checkable );
-        button.Classes.Add( "studio-ribbon-small" );
+        button.Classes.Add( StudioClasses.RibbonSmall );
         return button;
     }
 
@@ -50,9 +47,9 @@ public sealed partial class StudioWindow
         button.Content = Row( new Border
         {
             Child = Glyph( "accept" ),
-            Classes = { "studio-check-box" }
+            Classes = { StudioClasses.CheckBox }
         }, Text( label ) );
-        button.Classes.AddRange( [ "studio-ribbon-small", "studio-ribbon-check" ] );
+        button.Classes.AddRange( [ StudioClasses.RibbonSmall, StudioClasses.RibbonCheck ] );
         return button;
     }
 
@@ -60,7 +57,7 @@ public sealed partial class StudioWindow
     {
         var button = Cmd( id, label );
         button.Content = Column( Glyph( icon ), Text( label ) );
-        button.Classes.Add( "studio-ribbon-large" );
+        button.Classes.Add( StudioClasses.RibbonLarge );
         if ( id == "accept" )
         {
             Explain( button, UiText.AcceptKeepsTheRevision );
@@ -95,11 +92,10 @@ public sealed partial class StudioWindow
             {
                 var id = ( string ) item.Tag!;
                 ReadAvailability( item );
-                if ( RibbonChoiceState( id ) is { } selected )
-                {
-                    item.ToggleType = IndependentChoice( id ) ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
-                    item.IsChecked = selected;
-                }
+                if ( RibbonChoiceState( id ) is not { } selected )
+                    continue;
+                item.ToggleType = IndependentChoice( id ) ? MenuItemToggleType.CheckBox : MenuItemToggleType.Radio;
+                item.IsChecked = selected;
             }
         };
         return menu;
@@ -115,7 +111,7 @@ public sealed partial class StudioWindow
         {
             Content = showLabel ? Row( Glyph( icon ), ChromeText( label ), Glyph( "chevron-down" ) ) : Row( Glyph( icon ), Glyph( "chevron-down" ) ),
             Flyout = RibbonChoices( options ),
-            Classes = { "studio-command", "studio-ribbon-small" }
+            Classes = { StudioClasses.Command, StudioClasses.RibbonSmall }
         };
         Describe( button, label );
         return button;
@@ -128,7 +124,7 @@ public sealed partial class StudioWindow
             Tag = id,
             Content = Column( Glyph( icon ), Text( label ) ),
             Flyout = RibbonChoices( options ),
-            Classes = { "studio-ribbon-large" }
+            Classes = { StudioClasses.RibbonLarge }
         };
         Describe( split, label );
         Track( id, split );

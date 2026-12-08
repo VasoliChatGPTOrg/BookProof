@@ -5,7 +5,7 @@ internal sealed record SearchRequest( BookSide Side, string? Path, bool Pdf, Fin
 internal sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary<BookSide, Book> Books,
     SourceSearchResult Result, string Target, IReadOnlyList<string> Skipped )
 {
-    internal bool Complete => !Result.Truncated && Result.Unmapped == 0 && Skipped.Count == 0;
+    internal bool Complete => Result is { Truncated: false, Unmapped: 0 } && Skipped.Count == 0;
 }
 
 internal sealed class DocumentSearch : IDisposable

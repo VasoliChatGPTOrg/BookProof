@@ -42,7 +42,6 @@ internal sealed partial class GuiSuite
             Check( language.Text == "la", "The paragraph's own language was not shown: " + language.Text );
             Execute( studio, "undo", "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Undo did not restore the paragraph" );
-            studio.CloseTestSession();
         } );
     }
 }

@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
-                Check( ReferenceEquals( xml, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft && buffer.Revision == revision && xml.SelectionStart == 20 && xml.SelectionLength == 5 && xml.CaretOffset == 25 && original.IsReadOnly && buffer.CanUndo );
+                Check( ReferenceEquals( xml, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft && buffer.Revision == revision && xml is { SelectionStart: 20, SelectionLength: 5, CaretOffset: 25 } && original.IsReadOnly && buffer.CanUndo );
                 CheckPalette( xml );
                 CheckPalette( original );
                 Check( global.GetNamedColor( "AttributeValue" ).Foreground!.GetColor( null ) == globalColor, "Theme changed the shared library grammar" );
@@ -72,22 +72,29 @@ internal sealed partial class GuiSuite
             }
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             studio.CloseTestSession();
+            return;
+
             void CheckPalette( AvaloniaEdit.TextEditor editor )
             {
-                Avalonia.Media.Color Color( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
                 var background = Color( editor.Background );
                 Check( Color( editor.Foreground ).A == 255 && Contrast( Color( editor.Foreground ), background ) >= 4.5 );
                 foreach ( var color in editor.SyntaxHighlighting.NamedHighlightingColors )
                 {
-                    Check( color.Foreground?.GetColor( null ) is { } foreground && foreground.A == 255 && Contrast( foreground, background ) >= 4.5,
+                    Check( color.Foreground?.GetColor( null ) is { A: 255 } foreground && Contrast( foreground, background ) >= 4.5,
                         $"Low source contrast: {editor.SyntaxHighlighting.Name}/{color.Name} in {studio.ActualThemeVariant}" );
                 }
 
                 Check( Contrast( Color( editor.TextArea.SelectionForeground ), Color( editor.TextArea.SelectionBrush ) ) >= 4.5 && Contrast( Color( editor.TextArea.CaretBrush ), background ) >= 3 && Contrast( Color( editor.LineNumbersForeground ), background ) >= 4.5 );
                 Check( Contrast( Color( editor.Foreground ), Color( editor.SearchResultsBrush ) ) >= 4.5 && Color( editor.TextArea.Caret.CaretBrush ) == Color( editor.TextArea.CaretBrush ) );
                 Check( Contrast( Color( editor.TextArea.TextView.LinkTextForegroundBrush ), background ) >= 4.5, "Native hyperlink overlay bypassed the source palette" );
+                return;
+                Avalonia.Media.Color Color( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
             }
         } );
+        // Introduced by 0517f6db "Theme live source editors and add a bounded accessible source overview" (no issue
+        // cited): the optional source overview samples large files, navigates lines and persists without changing the
+        // source. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp
+        // folder member to TempDirectory leaves no copied block.
         Test( "Optional themed source overview samples large files navigates lines and persists without source mutation",
             () =>
         {
@@ -109,7 +116,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var map = studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-            Check( map.Tag is DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" } && map.Bounds.Width == 16 && map.Bounds.Height <= 320 && map.Bounds.Height > 0 );
+            Check( map is { Tag: DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" }, Bounds: { Width: 16, Height: <= 320 and > 0 } } );
             var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
             Check( peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
@@ -117,8 +124,8 @@ internal sealed partial class GuiSuite
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
                 using var frame = studio.CaptureRenderedFrame();
-                Check( frame is not null && map.SamplesDrawn > 0 && map.SamplesDrawn <= 512 );
-                Check( map.Surface is Avalonia.Media.ISolidColorBrush && map.Density is Avalonia.Media.ISolidColorBrush && map.Accent is Avalonia.Media.ISolidColorBrush && map.Error is Avalonia.Media.ISolidColorBrush );
+                Check( frame is not null && map.SamplesDrawn is > 0 and <= 512 );
+                Check( map is { Surface: Avalonia.Media.ISolidColorBrush, Density: Avalonia.Media.ISolidColorBrush, Accent: Avalonia.Media.ISolidColorBrush, Error: Avalonia.Media.ISolidColorBrush } );
                 map.RaiseEvent( new KeyEventArgs
                 {
                     RoutedEvent = InputElement.KeyDownEvent,
@@ -153,9 +160,7 @@ internal sealed partial class GuiSuite
             Check( Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "syntax error at line" ) && buffer.Error is not null );
             editor.Text = source;
             Check( buffer.Error is null && !buffer.Modified );
-            var projectPath = Path.Combine( TempDirectory, "source-overview.bookproof" );
-            Pump( studio.SaveProjectToAsync( projectPath ) );
-            Pump( studio.LoadProjectLiveAsync( projectPath ) );
+            ReopenProject( studio, "source-overview.bookproof" );
             Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview && studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Count() == 1 && bytes.All( item => studio.Session.Project.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
             var current = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             var offset = current.CaretOffset;
@@ -171,7 +176,6 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "source-view-preferences" );
             Check( !studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Any() && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "Themed diff text validation icons and read-only source overview retain semantic roles across theme changes",
             () =>
@@ -190,18 +194,22 @@ internal sealed partial class GuiSuite
                 Check( runs.Length > 0 && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
                 foreach ( var run in runs )
                 {
-                    Check( run.Foreground is Avalonia.Media.ISolidColorBrush && run.Background is Avalonia.Media.ISolidColorBrush );
+                    Check( run is { Foreground: Avalonia.Media.ISolidColorBrush, Background: Avalonia.Media.ISolidColorBrush } );
                     var ink = ( ( Avalonia.Media.ISolidColorBrush ) run.Foreground! ).Color;
                     var paper = ( ( Avalonia.Media.ISolidColorBrush ) run.Background! ).Color;
+
+                    var a = Light( ink );
+                    var b = Light( paper );
+                    Check( ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 ) >= 4.5, "Low rendered diff contrast" );
+                    continue;
+
                     double Linear( byte value )
                     {
                         var channel = value / 255d;
                         return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
                     }
+
                     double Light( Avalonia.Media.Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
-                    var a = Light( ink );
-                    var b = Light( paper );
-                    Check( ( Math.Max( a, b ) + .05 ) / ( Math.Min( a, b ) + .05 ) >= 4.5, "Low rendered diff contrast" );
                 }
                 var background = ( ( Avalonia.Media.ISolidColorBrush ) runs[ 0 ].Background! ).Color;
                 if ( previousBackground is { } old )
@@ -228,7 +236,6 @@ internal sealed partial class GuiSuite
                 Key = Key.End
             } );
             Check( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsReadOnly && Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "read-only" ) && Preserved( original, bytes ) && !studio.Session.HasDrafts );
-            studio.CloseTestSession();
         } );
         Test( "Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact",
             () =>
@@ -242,8 +249,7 @@ internal sealed partial class GuiSuite
             expander.IsExpanded = true;
             studio.UpdateLayout();
             Check( preview.Source is null && status.Text!.Contains( "No PDF" ) && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- preview draft -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- preview draft -->" );
             var draft = buffer.Draft;
             var bytes = SampleBytes( "source.pdf" );
             var calls = 0;
@@ -265,13 +271,13 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( raster, preview.Source ) && calls == 1 && studio.Session.ChangeVersion == version && editor.SelectionLength == 5 );
             Find<Button>( studio, "StudioInspectorPdfNext" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.PdfRenderTask );
-            Check( studio.Session.Project.PdfPage == 2 && !studio.State.PdfFocused && studio.State.Mode == WorkMode.Edit && studio.State.ActivePath == "book.xhtml" && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft );
+            Check( studio.Session.Project.PdfPage == 2 && studio.State is { PdfFocused: false, Mode: WorkMode.Edit, ActivePath: "book.xhtml" } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft );
             Execute( studio, "pdf-night-colors" );
             Check( status.Text!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetName( preview )!.Contains( "display only" ) );
             Execute( studio, "three-way" );
             var full = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( expander.IsExpanded && ReferenceEquals( full.Source, preview.Source ) );
-            studio.DialogAnswers.PdfRegion = region => Task.FromResult<PdfReferenceRegion?>( region );
+            studio.DialogAnswers.PdfRegion = ScriptedDialogs.Unchanged;
             Execute( studio, "pdf-reference-region" );
             Check( preview.Region is not null && preview.Region == full.Region && studio.Session.Project.PdfVerifications.Count == 0 );
             Execute( studio, "pdf-previous" );
@@ -299,16 +305,17 @@ internal sealed partial class GuiSuite
             studio.PdfRenderer = new PdfPageCache( studio.Options.Pdf,
                 ( _, page ) =>
                     {
-                        if ( page == 2 && block )
+                        if ( page != 2 || !block )
                         {
-                            started.Set();
-                            if ( !release.Wait( TimeSpan.FromSeconds( 10 ) ) )
-                            {
-                                throw new TimeoutException( "Preview worker was not released" );
-                            }
-                            throw new IOException( "Preview render failure" );
+                            return PdfPng( 70 + page );
                         }
-                        return PdfPng( 70 + page );
+
+                        started.Set();
+                        if ( !release.Wait( TimeSpan.FromSeconds( 10 ) ) )
+                        {
+                            throw new TimeoutException( "Preview worker was not released" );
+                        }
+                        throw new IOException( "Preview render failure" );
                     } );
             Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "preview-errors.pdf" ) );
             Check( preview.Source is not null );
@@ -330,7 +337,6 @@ internal sealed partial class GuiSuite
             Pump( withoutPdf.SaveAsync( path ) );
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
-            studio.CloseTestSession();
         } );
         Test( "PDF zoom fits width or the whole page inside its inset and manual steps stay within view bounds",
             () =>
@@ -363,6 +369,10 @@ internal sealed partial class GuiSuite
                 Check( PdfPixel( restored, x ) == PdfPixel( original, x ) );
             }
         } );
+        // Introduced by fd684144 "Add independent display-only PDF night colors without altering scans" (no issue
+        // cited): PDF night colors stay independent of the app and paper themes, keep drafts and reopen with the
+        // project. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the temp
+        // folder member to TempDirectory leaves no copied block.
         Test( "PDF night colors stay independent of app and EPUB paper themes retain drafts and reopen with the project",
             () =>
         {
@@ -399,7 +409,7 @@ internal sealed partial class GuiSuite
             Pump( command );
             Check( studio.State.PdfView.NightColors && calls == 1 && studio.PdfRenderer.CachedBytes == cached && studio.Session.Project.PdfPage == page && studio.State.PdfView.Zoom == zoom );
             Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.IsKeyboardFocusWithin && buffer.Draft == draft && Preserved( book, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
-            Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 && Avalonia.Automation.AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
+            Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 && Avalonia.Automation.AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var item = studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single();
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.PdfRenderTask );
@@ -409,10 +419,8 @@ internal sealed partial class GuiSuite
             Check( calls == 1, $"Appearance requested {calls} native page renders" );
             Check( buffer.Draft == draft, "Menu changed the source draft" );
             Execute( studio, "pdf-night-colors" );
-            var path = Path.Combine( TempDirectory, "pdf-night.bookproof" );
-            Pump( studio.SaveProjectToAsync( path ) );
-            Pump( studio.LoadProjectLiveAsync( path ) );
-            Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked == true );
+            ReopenProject( studio, "pdf-night.bookproof" );
+            Check( studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == draft && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var regionDialogs = 0;
             studio.DialogAnswers.PdfRegion = region =>
                     {
@@ -424,7 +432,7 @@ internal sealed partial class GuiSuite
             Check( regionDialogs == 1 && studio.Session.Project.PdfRegions.Count == 1 && studio.State.PdfView.NightColors );
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Manual reference rectangle" ) );
-            Pump( studio.LoadLivePdfAsync( bytes.ToArray(), "replacement-scan.pdf" ) );
+            Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement-scan.pdf" ) );
             Check( !studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
         } );
@@ -437,13 +445,16 @@ internal sealed partial class GuiSuite
             using var gate = new ManualResetEventSlim();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             studio.PdfRenderer.Dispose();
-            studio.PdfRenderer = new( studio.Options.Pdf, ( _, page ) =>
+            studio.PdfRenderer = new( studio.Options.Pdf,
+                ( _, page ) =>
                     {
-                        if ( page == 2 )
+                        if ( page != 2 )
                         {
-                            entered.TrySetResult();
-                            gate.Wait();
+                            return PdfColorPng();
                         }
+
+                        entered.TrySetResult();
+                        gate.Wait();
                         return PdfColorPng();
                     } );
             studio.PdfRenderer.Bind( studio.Session.Project.PdfContent );
@@ -463,7 +474,6 @@ internal sealed partial class GuiSuite
             Pump( old );
             Pump( night );
             Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.NightColors && PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 );
-            studio.CloseTestSession();
         } );
 
         // The themed brand mark of 437b68eb. #503 (TD-56: no local function hides a suite member): the contrast checks call
@@ -501,16 +511,11 @@ internal sealed partial class GuiSuite
                 {
                     logo.Width = logo.Height = size;
                     studio.UpdateLayout();
-                    Check( logo.Bounds.Width == size && logo.Bounds.Height == size && mark.Bounds.Width > 0 && mark.Bounds.Height > 0 );
+                    Check( logo.Bounds.Width == size && logo.Bounds.Height == size && mark.Bounds is { Width: > 0, Height: > 0 } );
                 }
-                if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
-                {
-                    Directory.CreateDirectory( captures );
-                    studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "brand-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-                }
+                SaveCapture( studio, "brand-" + theme + ".png" );
             }
             Check( light != dark );
-            studio.CloseTestSession();
         } );
 
         Test( "Appearance persists and native System restores OS tracking",

@@ -63,8 +63,10 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Tab menu / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
 | Tab menu / Reveal in Resources | `focus-book` for that tab | Tab open | `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Pin tab | `pin-document-tab` | Book | `StudioWindow.DocumentTabs` | Implemented, #422 |
-| Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | Book | `RibbonGaps` | Missing, #423 |
-| Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
+| Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | An open book document in Edit | `StudioWindow.DocumentSplit`, `WorkspaceState.DocumentSplit` | Implemented, [#578](https://github.com/VasoliChatGPTOrg/BookProof/issues/578) (#423): a second Code view of the same draft and history, its own caret and scroll, saved with the workspace; `DocumentSplitViews` (GuiSuite.DocumentSplit.cs). The second view is Code only; one document is split at a time, in the current-HTML scope |
+| Second view header / Close second view | `close-document-split` | A document is split | `StudioWindow.DocumentSplit` | Implemented, #578; closing the document also ends its split |
+| Tab menu / Float | `float-document` | An open book document in Edit | `StudioWindow.FloatingDocument`, `WorkspaceState.FloatingDocument` | Implemented, [#579](https://github.com/VasoliChatGPTOrg/BookProof/issues/579) (#424): the document moves into its own window owned by the workspace, which edits the same draft and history; the pane says where it is; bounds saved and kept within the monitors' work areas; an in-app panel on single-view platforms; `FloatingDocumentWindow` (GuiSuite.DocumentSplit.cs). The window's view is Code; redocking by dragging is not implemented |
+| Floating window header, document pane / Redock | `redock-document` | A document floats | `StudioWindow.FloatingDocument` | Implemented, #579; closing the window also redocks |
 
 ## Difference list
 
@@ -118,6 +120,7 @@ The heading menu left the Home ribbon; headings remain in the block selector and
 | Style gallery / Cards, paging, expand | `select-style:*` | Editable | `StudioWindow.Galleries` | Implemented |
 | Definitions / New style, Duplicate, Rename | `new-style`, `duplicate-style`, `rename-style` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Definitions / Modify, Find instances, Delete | `modify-style`, `find-style-instances`, `delete-style` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
+| Definitions / Style actions menu: Class inventory (V17 Styles catalog) | `style-inventory` | Book | `StudioWindow.Styles`, `Core/Editing/StyleInventory` | Implemented [#466](https://github.com/VasoliChatGPTOrg/BookProof/issues/466) |
 | Optimization / Optimize styles, Merge similar, Replace, Remove unused, Style usage | `optimize-styles`, `merge-styles`, `replace-style`, `remove-unused-styles`, `style-usage` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Library / Import, Export | `import-styles`, `export-styles` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 
@@ -182,15 +185,15 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Notes / Endnote | `insert-endnote` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #264 |
 | Notes / Next note, Previous note | `next-note`, `previous-note` | Book | `StudioWindow.NoteNavigation` | Implemented |
 | Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
-| Citations / Add citation | `add-citation` | Editable | `RibbonGaps` | Missing, #388 |
-| Citations / Zotero library | `citation-library` | Book, Zotero connected | `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog` | Implemented |
+| Citations / Add citation | `add-citation` | Editable, project library | `StudioWindow.CitationLinks`, `CitationInsertDialog` | Implemented, #388 |
+| Citations / Zotero library | `citation-library` | Book, Zotero Desktop or the web API connected | `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog`, `ReferenceProviders` | Implemented |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `StudioWindow.CitationEditing` | Implemented, #389 |
 | Citations / Link existing | `link-citation` | Editable | `StudioWindow.CitationLinks` | Implemented, #390 |
-| Bibliography / Bibliography | `insert-bibliography` | Editable | `RibbonGaps` | Missing, #393 |
-| Bibliography / Citation style | `citation-style` | Book | `RibbonGaps` | Missing, #392 |
-| Bibliography / Refresh | `refresh-citations` | Editable | `RibbonGaps` | Missing, #394 |
-| Bibliography / Settings | `bibliography-settings` | Book | `RibbonGaps` | Missing, #392 |
+| Bibliography / Bibliography | `insert-bibliography` | Editable at the caret; Revision for the end of the book or its own document | `StudioWindow.Bibliography`, `BibliographyDialog`, `BibliographyGeneration` | Implemented, #393 (cited records in the project style at the caret; Refresh #394 updates it; #392 heading, level and placement from Bibliography settings) |
+| Bibliography / Citation style | `citation-style` | Revision | `StudioWindow.CitationStyle`, `CitationStyleDialog` | Implemented, #392 (style and locale setting with preview; Refresh #394 applies it to generated citation text) |
+| Bibliography / Refresh | `refresh-citations` | Revision, not the Original or PDF, linked citations | `StudioWindow.CitationRefresh`, `CitationRefreshDialog`, `CitationRefresh` | Implemented, #394 (re-renders generated citations and the generated bibliography in the project style and reading order with a per-change preview; provider metadata refresh is not part of it) |
+| Bibliography / Settings | `bibliography-settings` | Revision | `StudioWindow.Bibliography`, `BibliographySettingsDialog`, `BibliographySettings` | Implemented, #392 (project heading, heading level and placement at the caret, at the end of the book or in its own document; Insert bibliography and Refresh use them; the citation format is shown as the project style defines it) |
 | Navigation / Contents | `generate-toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Navigation / TOC entry | `toc` | Book | `StudioWindow.AuthoringRibbon` | Implemented |
 | Navigation / Cross-reference | `insert-cross-reference` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #265 |
@@ -199,6 +202,9 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
 | Zotero / Connect | `zotero-connect` | Desktop | `StudioWindow.ZoteroConnection` | Implemented |
+| Zotero / Web API | `zotero-web-connect` | Desktop application; no key connected | `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385; the key lasts for the session only |
+| Zotero / Refresh web API (icon) | `zotero-web-refresh` | A web key in use that the API has not refused | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
+| Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | A web key in use | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking` | Implemented, #395 |
 
 The citation, bibliography and Zotero placeholders report their unavailable status.

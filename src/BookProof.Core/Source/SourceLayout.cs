@@ -91,26 +91,25 @@ public static class SourceLayout
                     if ( end < 0 )
                         break;
                     index = end + CssCommentEnd.Length - 1;
+                    continue;
                 }
-                else if ( value is '\'' or '"' )
+                switch ( value )
                 {
-                    index = StringEnd( index );
-                }
-                else if ( value == '\\' )
-                {
-                    index ++;
-                }
-                else if ( value == '(' && StartsUrlFunction( index ) )
-                {
-                    index = ReadUrl( index );
-                }
-                else if ( value is '(' or '[' or '{' )
-                {
-                    open.Push( ( value, index ) );
-                }
-                else if ( value is ')' or ']' or '}' )
-                {
-                    Close( open, value, index );
+                    case '\'' or '"':
+                        index = StringEnd( index );
+                        break;
+                    case '\\':
+                        index ++;
+                        break;
+                    case '(' when StartsUrlFunction( index ):
+                        index = ReadUrl( index );
+                        break;
+                    case '(' or '[' or '{':
+                        open.Push( ( value, index ) );
+                        break;
+                    case ')' or ']' or '}':
+                        Close( open, value, index );
+                        break;
                 }
             }
         }
@@ -148,19 +147,21 @@ public static class SourceLayout
                 if ( item == '\\' )
                 {
                     index ++;
+                    continue;
                 }
-                else if ( quote != '\0' )
+                if ( quote != '\0' )
                 {
                     quote = item == quote ? '\0' : quote;
+                    continue;
                 }
-                else if ( item is '\'' or '"' )
+                switch ( item )
                 {
-                    quote = item;
-                }
-                else if ( item == ')' )
-                {
-                    Pair( urlStart, 1, index, 1, SourceBracketKind.CssDelimiter );
-                    return index;
+                    case '\'' or '"':
+                        quote = item;
+                        break;
+                    case ')':
+                        Pair( urlStart, 1, index, 1, SourceBracketKind.CssDelimiter );
+                        return index;
                 }
             }
             return source.Length;

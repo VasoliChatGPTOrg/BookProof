@@ -1,11 +1,17 @@
+using System.Text.RegularExpressions;
+
 namespace Vipl.BookProof.Core;
 
 public static partial class SourceSearch
 {
     public static SourceSearchResult FindRendered( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default )
     {
-        if ( Prepare( query, limit, options ) is not ( var settings, var pattern ) )
-            return new( [], false );
+        RequireMatchLimit( limit );
+        return Search( query, options, ( settings, pattern ) => FindInRenderedText( documents, query, resources, limit, settings, pattern, ct ) );
+    }
+
+    private static SourceSearchResult FindInRenderedText( IReadOnlyList<SourceSearchInput> documents, string query, IReadOnlyDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> resources, int limit, SourceSearchOptions settings, Regex? pattern, CancellationToken ct )
+    {
         var matches = new List<SourceSearchMatch>();
         var unmapped = 0;
         var skipped = new List<string>();

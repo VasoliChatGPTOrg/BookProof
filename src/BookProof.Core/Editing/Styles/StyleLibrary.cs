@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
@@ -6,19 +7,13 @@ namespace Vipl.BookProof.Core;
 public sealed record StyleLibraryDocument( int Version, ImmutableArray<NamedStyle> Styles );
 
 /// <summary>Writes and reads style libraries: JSON with a format version, validated definitions and unique identities.</summary>
-public static class StyleLibrary
+public static partial class StyleLibrary
 {
     public const int CurrentVersion = 1;
     public const string FileExtension = ".bpstyles";
 
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-    };
-
     public static string Serialize( IEnumerable<NamedStyle> styles ) =>
-        JsonSerializer.Serialize( new StyleLibraryDocument( CurrentVersion, [ .. Validated( styles ) ] ), JsonOptions );
+        JsonSerializer.Serialize( new StyleLibraryDocument( CurrentVersion, [ .. Validated( styles ) ] ), LibraryJson.Default.StyleLibraryDocument );
 
     /// <summary>Reads a library, refusing another format version, unsupported CSS and repeated identities or classes.</summary>
     public static StyleLibraryDocument Parse( string json )
@@ -26,7 +21,7 @@ public static class StyleLibrary
         StyleLibraryDocument? document;
         try
         {
-            document = JsonSerializer.Deserialize<StyleLibraryDocument>( json, JsonOptions );
+            document = JsonSerializer.Deserialize( json, LibraryJson.Default.StyleLibraryDocument );
         }
         catch ( JsonException error )
         {
@@ -63,4 +58,8 @@ public static class StyleLibrary
 
         return validated;
     }
+
+    [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase ) ]
+    [ JsonSerializable( typeof( StyleLibraryDocument ) ) ]
+    private sealed partial class LibraryJson : JsonSerializerContext;
 }

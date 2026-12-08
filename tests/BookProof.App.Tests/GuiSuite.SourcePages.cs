@@ -13,7 +13,6 @@ internal sealed partial class GuiSuite
             "<h1>Closing</h1><p>Two <span id='p1b' epub:type='pagebreak' role='doc-pagebreak' aria-label='1'></span>end</p>" );
         Pump( book.ReplaceDocumentSourceAsync( "nav.xhtml", SourcePageNavigation ) );
         var ( studio, draft, baseline ) = OpenWithDraft( book, "Before", "x" );
-        void Move( string command, string path, string id, string label, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.SourcePagePlace, label, place, 3 ) );
 
         Check( studio.SearchCommandsFor( "source-page-go" ).Any() && studio.CommandUnavailable( "source-page-next" ) is null, "The source page commands are not registered" );
         Move( "source-page-next", "book.xhtml", "pv", "v", 1 );
@@ -48,7 +47,6 @@ internal sealed partial class GuiSuite
         var label = Find<TextBox>( dialog, "SourcePageLabel" );
         var list = Find<ListBox>( dialog, "SourcePageList" );
         var go = Find<Button>( dialog, "SourcePageGo" );
-        int? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as int?;
         Check( list.ItemCount == 3 && Selected() == 1 && go.IsEnabled && Find<TextBlock>( dialog, "SourcePageNote" ).Text!.EndsWith( UiText.Format( UiText.SourcePagesUnresolved, 1 ), StringComparison.Ordinal ),
             "The dialog does not open on the current page with the unresolved entries named" );
         label.Text = "1";
@@ -66,5 +64,10 @@ internal sealed partial class GuiSuite
         Execute( plain, "source-page-next" );
         Check( plain.GlobalStatus.Text == UiText.NoSourcePages && plain.State.ActivePath == active, "A book without source pages did not say so: " + plain.GlobalStatus.Text );
         plain.CloseTestSession();
+        return;
+
+        void Move( string command, string path, string id, string pageLabel, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.SourcePagePlace, pageLabel, place, 3 ) );
+
+        int? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as int?;
     } );
 }

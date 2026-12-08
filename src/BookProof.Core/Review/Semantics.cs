@@ -49,7 +49,7 @@ public sealed class PageMapping
     public const int MaximumOffset = 10_000;
 
     public int Offset { get; set; }
-    public List<PageCalibration> Anchors { get; set; } = [];
+    public List<PageCalibration> Anchors { get; init; } = [];
 
     public int? Resolve( PageMarker marker, IReadOnlyList<PageMarker> pages ) => Describe( marker, pages ).PdfPage;
 
@@ -62,18 +62,19 @@ public sealed class PageMapping
             .Select( a => ( a, p: pages.FirstOrDefault( p => p.Key == a.MarkerKey ) ) )
             .Where( x => x.p is not null && x.p.Order <= marker.Order )
             .OrderByDescending( x => x.p!.Order ).FirstOrDefault();
-        if ( anchor.p is not null )
+        if ( anchor.p is null )
         {
-            if ( pages.Where( p => p.Key == anchor.p.Key ).Select( p => p.Order ).Distinct().Count() != 1 || Anchors.Count( a => a.MarkerKey == anchor.p.Key ) != 1 )
-                return new( null, PageMappingBasis.Unresolved, anchor.a, anchor.p, ErrorText.CalibrationAnchorAmbiguous );
-            if ( marker.Key == anchor.p.Key )
-                return Result( anchor.a.PdfPage, PageMappingBasis.ExplicitAnchor, anchor.a, anchor.p );
-            if ( int.TryParse( marker.Label, out var current ) && int.TryParse( anchor.p.Label, out var start ) )
-                return Result( ( long ) anchor.a.PdfPage + current - start, PageMappingBasis.NumericFromAnchor, anchor.a, anchor.p );
-            return Result( ( long ) anchor.a.PdfPage + marker.Order - anchor.p.Order, PageMappingBasis.OrdinalFromAnchor, anchor.a, anchor.p );
+            return int.TryParse( marker.Label, out var printed ) ? Result( ( long ) printed + Offset, PageMappingBasis.Offset, null, null ) :
+                new( null, PageMappingBasis.Unresolved, null, null, ErrorText.NonnumericLabelRequiresCalibration );
         }
-        return int.TryParse( marker.Label, out var printed ) ? Result( ( long ) printed + Offset, PageMappingBasis.Offset, null, null ) :
-            new( null, PageMappingBasis.Unresolved, null, null, ErrorText.NonnumericLabelRequiresCalibration );
+
+        if ( pages.Where( p => p.Key == anchor.p.Key ).Select( p => p.Order ).Distinct().Count() != 1 || Anchors.Count( a => a.MarkerKey == anchor.p.Key ) != 1 )
+            return new( null, PageMappingBasis.Unresolved, anchor.a, anchor.p, ErrorText.CalibrationAnchorAmbiguous );
+        if ( marker.Key == anchor.p.Key )
+            return Result( anchor.a.PdfPage, PageMappingBasis.ExplicitAnchor, anchor.a, anchor.p );
+        if ( int.TryParse( marker.Label, out var current ) && int.TryParse( anchor.p.Label, out var start ) )
+            return Result( ( long ) anchor.a.PdfPage + current - start, PageMappingBasis.NumericFromAnchor, anchor.a, anchor.p );
+        return Result( ( long ) anchor.a.PdfPage + marker.Order - anchor.p.Order, PageMappingBasis.OrdinalFromAnchor, anchor.a, anchor.p );
     }
 
     private static int? ValidIndex( long value ) => value is >= 1 and <= int.MaxValue ? ( int ) value : null;

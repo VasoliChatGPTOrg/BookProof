@@ -9,7 +9,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
     internal UnicodeInsertionDialog()
     {
         Title = UiText.RibbonSpecialCharacter;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var search = new TextBox
         {
@@ -20,9 +20,9 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
             PlaceholderText = "U+00A7"
         };
         var choices = new ComboBox();
-        var error = StudioControls.Text( UiText.InvalidUnicodeCodePoint );
+        var error = Text( UiText.InvalidUnicodeCodePoint );
         error.TextWrapping = TextWrapping.Wrap;
-        var insert = PrimaryButton( UiText.Insert, () => Selected() );
+        var insert = PrimaryButton( UiText.Insert, Selected );
         var symbols = new[]
         {
             Choice( '§', UiText.UnicodeSection ),
@@ -34,22 +34,23 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
             Choice( '→', UiText.UnicodeRightArrow ),
             Choice( '•', UiText.UnicodeBullet )
         };
-        StudioControls.Describe( search, UiText.UnicodeSearch );
-        StudioControls.Describe( input, UiText.UnicodeCodePoint );
-        StudioControls.Describe( choices, UiText.RibbonSpecialCharacters );
+        Describe( search, UiText.UnicodeSearch );
+        Describe( input, UiText.UnicodeCodePoint );
+        Describe( choices, UiText.RibbonSpecialCharacters );
 
         Content = ScrollingForm( [ DialogTitle( Title ) ], insert, new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
-                search, choices, StudioControls.Text( UiText.UnicodeCodePoint ), input, error
+                search, choices, Text( UiText.UnicodeCodePoint ), input, error
             }
         } );
         search.TextChanged += ( _, _ ) => Filter();
         input.TextChanged += ( _, _ ) => Update();
         choices.SelectionChanged += ( _, _ ) => Update();
         Filter();
+        return;
 
         static ViewChoice<string> Choice( char symbol, string name ) => new( symbol.ToString(), $"U+{( int ) symbol:X4}  {symbol} · {name}" );
         string? Selected() => string.IsNullOrWhiteSpace( input.Text ) ? ( choices.SelectedItem as ViewChoice<string> )?.Value : CodePoint( input.Text );

@@ -13,16 +13,7 @@ internal sealed partial class GuiSuite
             var task = studio.ExecuteAsync( "search-everywhere" );
             Dispatcher.UIThread.RunJobs();
             var palette = studio.ActiveCommandPalette!;
-            Check( palette.Category == SearchCategory.All && palette.Categories is { ItemCount: 6 }, "Search Everywhere did not open on All with its categories" );
-
-            IReadOnlyList<PlaceMatch> Search( string query, SearchCategory category )
-            {
-                palette.Categories!.SelectedIndex = ( int ) category;
-                palette.Query.Text = query;
-                Dispatcher.UIThread.RunJobs();
-                Pump( () => palette.SearchTask );
-                return [ .. palette.Results.Items.OfType<PlaceMatch>() ];
-            }
+            Check( palette is { Category: SearchCategory.All, Categories.ItemCount: 6 }, "Search Everywhere did not open on All with its categories" );
 
             var text = Search( "judgement", SearchCategory.Text );
             Check( text.Count > 0 && text.All( place => place.Category == SearchCategory.Text ) && !palette.Results.Items.OfType<CommandMatch>().Any()
@@ -47,11 +38,20 @@ internal sealed partial class GuiSuite
                 Key = Key.Enter
             } );
             Pump( task );
-            Check( studio.ActiveCommandPalette is null && studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "book.xhtml"
-                && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.SourceOffset == ( ( DocumentLocation ) heading.Target ).SourceOffset,
+            Check( studio.ActiveCommandPalette is null && studio.State is { ActiveSide: BookSide.Revision, ActivePath: "book.xhtml" }
+                                                       && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.SourceOffset == ( ( DocumentLocation ) heading.Target ).SourceOffset,
                 "The chosen heading was not opened" );
             Check( Preserved( studio.Session.Project.Before!, before ) && !studio.Session.HasDrafts, "Searching changed a book or left a draft" );
-            studio.CloseTestSession();
+            return;
+
+            IReadOnlyList<PlaceMatch> Search( string query, SearchCategory category )
+            {
+                palette.Categories!.SelectedIndex = ( int ) category;
+                palette.Query.Text = query;
+                Dispatcher.UIThread.RunJobs();
+                Pump( () => palette.SearchTask );
+                return [ .. palette.Results.Items.OfType<PlaceMatch>() ];
+            }
         } );
 
         Test( "Double Shift opens Search Everywhere while Shift held for another key does not",
@@ -78,7 +78,6 @@ internal sealed partial class GuiSuite
             } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.ActiveCommandPalette is null, "Escape did not close Search Everywhere" );
-            studio.CloseTestSession();
         } );
     }
 }

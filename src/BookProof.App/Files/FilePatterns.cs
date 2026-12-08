@@ -3,7 +3,7 @@ namespace Vipl.BookProof.App.Files;
 /// <summary>Storage picker patterns and default names composed from the owners of each file format.</summary>
 internal static class FilePatterns
 {
-    internal const string PdfExtension = ".pdf";
+    private const string DefaultPrintName = "BookProof-print";
     internal const string AutocorrectListPattern = "*.tsv";
     private const string ReviewedBookSuffix = ".reviewed";
     private const string EditedBookSuffix = ".edited";
@@ -13,7 +13,7 @@ internal static class FilePatterns
 
     internal static string Epub { get; } = Pattern( EpubFormat.Extension );
 
-    internal static string Pdf { get; } = Pattern( PdfExtension );
+    internal static string Pdf { get; } = Pattern( PrintOutputFiles.PdfExtension );
 
     internal static string ProofingDictionaryPattern { get; } = Pattern( ProofingDictionaryFile.FileExtension );
 
@@ -23,7 +23,7 @@ internal static class FilePatterns
 
     internal static string StyleLibraryPattern { get; } = Pattern( StyleLibrary.FileExtension );
 
-    internal static string StyleLibraryFileName { get; } = "BookProof-styles" + StyleLibrary.FileExtension;
+    internal const string StyleLibraryFileName = "BookProof-styles" + StyleLibrary.FileExtension;
 
     internal static string BookDesignPattern { get; } = Pattern( BookDesignFile.FileExtension );
 
@@ -35,7 +35,27 @@ internal static class FilePatterns
 
     internal static string PrintProfilePattern { get; } = Pattern( PrintProfileFile.FileExtension );
 
+    internal static string AutomationPlanPattern { get; } = Pattern( AutomationPlanFile.FileExtension );
+
+    internal const string AutomationPlanFileName = "BookProof-automation" + AutomationPlanFile.FileExtension;
+
+    internal static string TransformRulesPattern { get; } = Pattern( TransformRuleFile.FileExtension );
+
+    internal const string TransformRulesFileName = "BookProof-rules" + TransformRuleFile.FileExtension;
+
     internal static string PrintProfileFileName( string name ) => NamedFile( name, "BookProof-print-profile", PrintProfileFile.FileExtension );
+
+    /// <summary>The PDF of a book's print, named after the book.</summary>
+    internal static string PrintPdfFileName( string? bookName ) =>
+        ( Path.GetFileNameWithoutExtension( bookName ) is { Length: > 0 } stem ? stem : DefaultPrintName ) + PrintOutputFiles.PdfExtension;
+
+    internal static string PrintReportPattern { get; } = Pattern( PrintOutputFiles.ReportExtension );
+
+    internal const string PrintReportFileName = "BookProof-print-report" + PrintOutputFiles.ReportExtension;
+
+    internal static string PrintDiagnosticsPattern { get; } = Pattern( PrintDiagnostics.Extension );
+
+    internal const string PrintDiagnosticsFileName = "BookProof-print-diagnostics" + PrintDiagnostics.Extension;
 
     internal static string WorkspaceFileName( string name ) => NamedFile( name, "BookProof-workspace", CustomWorkspaceFile.FileExtension );
 
@@ -43,7 +63,7 @@ internal static class FilePatterns
 
     internal static string ReviewReportPattern { get; } = Pattern( ComparisonReviewReports.FileExtension );
 
-    internal static string ReviewReportFileName { get; } = "BookProof-comparison-review" + ComparisonReviewReports.FileExtension;
+    internal const string ReviewReportFileName = "BookProof-comparison-review" + ComparisonReviewReports.FileExtension;
 
     internal static string[] OriginalBook { get; } = [ Epub, Pattern( EpubFormat.HtmlExtension ), Pattern( EpubFormat.XhtmlExtension ) ];
 

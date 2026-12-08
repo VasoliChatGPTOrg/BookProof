@@ -18,8 +18,26 @@ BookProof uses the following open-source components. Their licenses remain appli
 | DejaVu Serif / DejaVu Sans Mono | Bitstream Vera / DejaVu license | https://dejavu-fonts.github.io/ |
 | Tmds.DBus.Protocol | MIT | https://github.com/tmds/Tmds.DBus |
 | Microsoft.Extensions configuration, dependency injection and options | MIT | https://github.com/dotnet/runtime |
+| CSL locale files en-US, sr-Latn-RS and sr-Cyrl-RS (unmodified) | CC BY-SA 3.0 | https://github.com/citation-style-language/locales |
+| CSL styles APA 7th edition, Chicago 18th edition (notes and bibliography, author-date) and IEEE (unmodified) | CC BY-SA 3.0 | https://github.com/citation-style-language/styles |
+| PeachPDF (BookProof fork: PeachBrackets, PeachDrawing libraries) | BSD-3-Clause; embedded components: see `PEACHPDF-THIRD-PARTY-LICENSES.md` | https://github.com/VasoliChatGPTOrg/PeachPDF |
+| TeX hyphenation patterns (hyph-utf8), in PeachDrawing.Text.Data | LPPL and other permissive licences per language; patterns unmodified | https://github.com/hyphenation/tex-hyphen |
+| MimeKit.Core | MIT | https://github.com/jstedfast/MimeKit |
+| PeachImage | MIT | https://github.com/jhaygood86/PeachImage |
+| System.Security.Cryptography.Pkcs | MIT | https://github.com/dotnet/runtime |
 
-The DejaVu font license is included in `src/BookProof.App/Assets/Fonts/LICENSE.txt`. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.
+The citation processor bundles locale files of the Citation Style Language (CSL) project, https://citationstyles.org/,
+unmodified in `src/BookProof.Core/References/Csl/Locales/` (from the locales repository at commit 1d8cae8d), under the
+Creative Commons Attribution-ShareAlike 3.0 Unported license (https://creativecommons.org/licenses/by-sa/3.0/); each file
+names its translators and rights. The citation style settings offer the unmodified CSL styles `apa.csl`,
+`chicago-notes-bibliography.csl`, `chicago-author-date.csl` and `ieee.csl` (styles repository commit f7085cfc) in
+`src/BookProof.Core/References/Csl/Styles/`, under the same license; each file names its authors and contributors. The test
+suite keeps its own copy of `ieee.csl` by Michael Berkowitz and its contributors (same commit and license) in
+`tests/BookProof.Tests/Fixtures/Csl/`. The Core tests also transcribe the styles, items and expected output of named cases
+of the CSL processor test suite (https://github.com/citation-style-language/test-suite, commit 6eefc5b0), whose repository
+states no license of its own; `tests/BookProof.Tests/CoreSuite.CslDisambiguation.cs` names each case.
+
+The DejaVu font license is included in `src/BookProof.App/Assets/Fonts/LICENSE.txt`. The PeachPDF fork's licence and the notices of the components its libraries embed, among them the hyphenation patterns with each language's own licence, ship as `PEACHPDF-LICENSE.txt` and `PEACHPDF-THIRD-PARTY-LICENSES.md`, taken unchanged from the `external/PeachPDF` submodule. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.
 
 ## Earlier BookProof contributions
 

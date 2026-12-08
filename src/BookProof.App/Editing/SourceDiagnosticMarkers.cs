@@ -1,9 +1,7 @@
 using Avalonia.Input;
-using Avalonia.Media;
 using Avalonia.Threading;
 using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit;
-using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
 
@@ -34,7 +32,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
 
     internal SourceFindings? Findings { get; private set; }
 
-    internal Task AnalysisTask { get; private set; } = Task.CompletedTask;
+    private Task AnalysisTask { get; set; } = Task.CompletedTask;
 
     /// <summary>Underlines drawn by the last render, for the visual checks.</summary>
     internal int UnderlinesDrawn { get; private set; }
@@ -128,7 +126,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
                 StartOffset = start,
                 Length = Math.Min( finding.Length, length - start )
             };
-            var pen = new Pen( Brush( finding.Severity ), 1 );
+            var pen = new Pen( Brush( finding.Severity ) );
             var rectangles = segment.Length == 0 ? EmptyRange( textView, start ) : BackgroundGeometryBuilder.GetRectsForSegment( textView, segment );
             foreach ( var rectangle in rectangles )
             {

@@ -5,7 +5,7 @@ internal sealed class ProofingLanguagesDialog : StudioDialog
     internal ProofingLanguagesDialog( string[] languages, IReadOnlyList<string> disabled, IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
         Title = UiText.RibbonManageLanguages;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var rows = languages.Select( language => new CheckBox
         {
             Tag = language,
@@ -16,7 +16,7 @@ internal sealed class ProofingLanguagesDialog : StudioDialog
         {
             ItemsSource = rows
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingLanguagesHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingLanguagesHelp ) ],
             PrimaryButton( UiText.Apply, () => rows.Where( row => row.IsChecked != true ).Select( row => ( string ) row.Tag! ).ToArray() ),
             fields );
     }

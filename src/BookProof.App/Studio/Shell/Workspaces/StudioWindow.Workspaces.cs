@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     /// <summary>The open workspace's definition: its work mode and the ribbons it offers.</summary>
     private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? WorkspaceCatalog.For( State.ActiveWorkspace );
 
-    internal static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
+    private static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
     {
         WorkspaceKind.Compare => UiText.WorkspaceCompareTitle,
         WorkspaceKind.Reading => UiText.WorkspaceReadingTitle,
@@ -51,15 +51,14 @@ public sealed partial class StudioWindow
     {
         var grid = new UniformGrid
         {
-            Columns = WorkspaceChoiceColumns,
-            Classes = { "studio-workspace-choices" }
+            Columns = WorkspaceChoiceColumns
         };
         foreach ( var ( kind, command, icon ) in WorkspaceCommands )
         {
             var row = GalleryListAction( command, WorkspaceTitle( kind ), icon, flyout );
             row.Name = "StudioWorkspace" + kind;
-            row.Classes.AddRange( [ "studio-layout-choice", "studio-workspace-choice" ] );
-            row.Classes.Set( "selected", kind == State.ActiveWorkspace );
+            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
+            row.Classes.Set( StudioClasses.Selected, kind == State.ActiveWorkspace );
             grid.Children.Add( row );
         }
 
@@ -67,8 +66,8 @@ public sealed partial class StudioWindow
         foreach ( var kept in KeptWorkspaces() )
         {
             var row = GalleryListAction( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
-            row.Classes.AddRange( [ "studio-layout-choice", "studio-workspace-choice", "studio-custom-workspace" ] );
-            row.Classes.Set( "selected", kept.Id == _customWorkspace?.Id );
+            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice, StudioClasses.Markers.CustomWorkspace ] );
+            row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
             row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
             ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, WorkspaceTitle( kept.Base ) ) );
             grid.Children.Add( row );
@@ -126,12 +125,10 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>
-    private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor )
-    {
-        if ( descriptor.Mode == WorkMode.Compare )
-            return ChangeWorkspaceLayoutAsync( State.ThreeWay && WorkspaceLayoutUnavailable( "layout-pdf" ) is null ? "layout-pdf" : "layout-compare" );
-        return OpenEditingArrangementAsync( EditingArrangements.First( entry => entry.Arrangement == descriptor.Arrangement ).Command );
-    }
+    private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor ) =>
+        descriptor.Mode == WorkMode.Compare
+            ? ChangeWorkspaceLayoutAsync( State.ThreeWay && WorkspaceLayoutUnavailable( "layout-pdf" ) is null ? "layout-pdf" : "layout-compare" )
+            : OpenEditingArrangementAsync( EditingArrangements.First( entry => entry.Arrangement == descriptor.Arrangement ).Command );
 
     private void RegisterWorkspaces()
     {

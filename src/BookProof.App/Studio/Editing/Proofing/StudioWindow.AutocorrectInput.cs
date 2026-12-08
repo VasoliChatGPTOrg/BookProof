@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
     {
         var armed = false;
         editor.AddHandler( KeyDownEvent,
-            ( _, args ) => armed = ( args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift ) &&
+            ( _, args ) => armed = args.KeyModifiers is KeyModifiers.None or KeyModifiers.Shift &&
             args.Key is Key.Space or Key.OemPeriod or Key.OemComma or Key.OemSemicolon or Key.OemQuestion or Key.D1 && !composing(),
             RoutingStrategies.Tunnel );
         editor.AddHandler( KeyUpEvent, ( _, _ ) => armed = false, RoutingStrategies.Tunnel );

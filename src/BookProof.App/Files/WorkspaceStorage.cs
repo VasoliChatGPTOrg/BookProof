@@ -78,7 +78,17 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 
     public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => CustomWorkspaceFile.WriteAsync( workspace, path, protectedPaths );
 
+    public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) => AutomationPlanFile.WriteAsync( plan, path, protectedPaths );
+
+    public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => TransformRuleFile.WriteAsync( serialized, path, protectedPaths );
+
     public Task WritePrintProfileAsync( PrintProfile profile, string path, IEnumerable<string?> protectedPaths ) => PrintProfileFile.WriteAsync( profile, path, protectedPaths );
+
+    public Task WritePrintPdfAsync( ImmutableArray<byte> pdf, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WritePdfAsync( pdf, path, protectedPaths );
+
+    public Task WritePrintReportAsync( string report, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WriteReportAsync( report, path, protectedPaths );
+
+    public Task WritePrintDiagnosticsAsync( byte[] diagnostics, string path, IEnumerable<string?> protectedPaths ) => PrintOutputFiles.WriteDiagnosticsAsync( diagnostics, path, protectedPaths );
 
     public Task WriteProofingDictionaryAsync( string path, string language, IReadOnlyList<ProofingTerm> entries, IEnumerable<string?> protectedPaths )
         => ProofingDictionaryFile.WriteAsync( path, language, entries, protectedPaths );

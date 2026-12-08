@@ -32,12 +32,9 @@ public static class PrintProfileLibrary
                 Name = FreeName( kept, profile.Name )
             }
             : profile;
-        if ( next.Length >= MaximumCount )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TooManyPrintProfiles, MaximumCount ) );
-        }
-
-        return next.Add( added );
+        return next.Length >= MaximumCount
+            ? throw new InvalidDataException( ErrorText.Format( ErrorText.TooManyPrintProfiles, MaximumCount ) )
+            : next.Add( added );
     }
 
     /// <summary>A copy of a kept profile under a new identity and a numbered name, placed after it.</summary>

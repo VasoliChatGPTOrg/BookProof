@@ -37,7 +37,7 @@ public static partial class BookNotes
         var referenced = new HashSet<( string Path, string Id )>();
         foreach ( var document in book.Documents )
         {
-            foreach ( var reference in document.Dom.QuerySelectorAll( HtmlTags.Anchor ).Where( anchor => IsReference( anchor ) ) )
+            foreach ( var reference in document.Dom.QuerySelectorAll( HtmlTags.Anchor ).Where( IsReference ) )
             {
                 var ( path, id ) = Target( document.Path, reference.GetAttribute( MarkupAttributes.Href ) );
                 var note = path is null || id is null ? null : book.FindDocument( path )?.Dom.GetElementById( id );

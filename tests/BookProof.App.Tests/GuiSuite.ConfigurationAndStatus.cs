@@ -22,15 +22,6 @@ internal sealed partial class GuiSuite
                 Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( status ) == Avalonia.Automation.AutomationLiveSetting.Off, status.Name + " announces every update" );
             }
 
-            void SettleAnnouncer()
-            {
-                var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
-                while ( DateTime.UtcNow < until )
-                {
-                    Dispatcher.UIThread.RunJobs();
-                    Thread.Sleep( 5 );
-                }
-            }
             SettleAnnouncer();
             var settled = announcer.SpokenCount;
             for ( var step = 0; step < 5; step ++ )
@@ -61,7 +52,17 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split", "view-code" );
             SettleAnnouncer();
             Check( announcer.SpokenCount == saved, "An unchanged save state was announced again" );
-            studio.CloseTestSession();
+            return;
+
+            void SettleAnnouncer()
+            {
+                var until = DateTime.UtcNow + StatusAnnouncer.QuietPeriod * 2;
+                while ( DateTime.UtcNow < until )
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    Thread.Sleep( 5 );
+                }
+            }
         } );
         Test( "Embedded settings work without an external JSON file and create independent workspaces",
             () =>
@@ -89,9 +90,12 @@ internal sealed partial class GuiSuite
                     group[ name ] = value!.GetValue<decimal>() - 1;
                 }
             }
-            File.WriteAllText( Path.Combine( temp, StudioRuntime.SettingsFileName ), settings.ToJsonString() );
-            using var runtime = StudioRuntime.Create( configurationDirectory: temp );
-            Check( groups.Count == 4, "The embedded settings no longer hold the four option groups" );
+            File.WriteAllText( Path.Combine( TempDirectory, StudioRuntime.SettingsFileName ), settings.ToJsonString() );
+            using var runtime = StudioRuntime.Create( configurationDirectory: TempDirectory );
+            // Issue #446 (print preview): the preview's refresh delay, image cache and display calibration are a fifth typed
+            // option group, Print; TD-52 (#499) counted the four groups that existed then. Every setting of every group,
+            // the new one included, must still reach its option.
+            Check( groups.Count == 5, "The embedded settings no longer hold the five option groups" );
             foreach ( var ( groupName, group ) in groups )
             {
                 var options = typeof( StudioOptions ).GetProperty( groupName )!.GetValue( runtime.Options )!;
@@ -110,7 +114,7 @@ internal sealed partial class GuiSuite
             var analysis = new ReviewAnalysis();
             using var runtime = ScriptedRuntime( analysis, TempDirectory );
             var studio = Track( new StudioWindow( runtime ) );
-            Check( studio.Width == 1250 && studio.MinWidth == 480 && studio.Options.Timing.FindMilliseconds == 25 && studio.Options.Pdf.CachedPages == 1 );
+            Check( studio is { Width: 1250, MinWidth: 480, Options: { Timing.FindMilliseconds: 25, Pdf.CachedPages: 1 } } );
             Check( ReferenceEquals( runtime.Analysis, analysis ) && ReferenceEquals( studio.PdfRenderer, runtime.Pdf ) );
             studio.Show();
             studio.CloseTestSession();

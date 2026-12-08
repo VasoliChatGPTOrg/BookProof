@@ -5,35 +5,37 @@ internal sealed class ProofingRulesDialog : StudioDialog
     internal ProofingRulesDialog( string[] languages, IReadOnlyList<ProofingRuleSetting> disabled )
     {
         Title = UiText.RibbonProofingRules;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var settings = disabled.ToHashSet();
-        var language = ChoiceField<string?>( "ProofingRuleLanguage", [ new( null, UiText.ProofingRulesAllLanguages ),
+        var language = ChoiceField( "ProofingRuleLanguage", [ new( null, UiText.ProofingRulesAllLanguages ),
             .. languages.Select( tag => new DialogOption<string?>( tag, tag ) ) ], null, UiText.Language );
         var rules = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children = { language, rules }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingRulesHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingRulesHelp ) ],
             PrimaryButton( UiText.Apply, () => settings.OrderBy( item => item.Rule ).ThenBy( item => item.Language, StringComparer.Ordinal ).ToArray() ),
             fields );
         language.SelectionChanged += ( _, _ ) => Refresh();
         Refresh();
+        return;
 
         void Refresh()
         {
             var tag = ( ( DialogOption<string?> ) language.SelectedItem! ).Value;
             rules.Children.Clear();
-            rules.Children.Add( StudioControls.Text( UiText.BuiltInOcrProvider ) );
+            rules.Children.Add( Text( UiText.BuiltInOcrProvider ) );
             Add( ProofingRuleKind.OcrLineWrap, UiText.PossibleOcrLineWrap );
             Add( ProofingRuleKind.OcrLookalike, UiText.PossibleOcrLookalike );
             Add( ProofingRuleKind.OcrRepetition, UiText.PossibleOcrRepetition );
-            rules.Children.Add( StudioControls.Text( UiText.TypographyGroup ) );
+            rules.Children.Add( Text( UiText.TypographyGroup ) );
             Add( ProofingRuleKind.PresentationLigature, UiText.ProofingLigatureRule );
+            return;
 
             void Add( ProofingRuleKind kind, string label )
             {

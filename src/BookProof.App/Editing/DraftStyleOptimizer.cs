@@ -30,17 +30,17 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
             if ( _revisions.TryGetValue( buffer, out var previous ) && previous == buffer.Revision )
                 continue;
             _revisions[ buffer ] = buffer.Revision;
-            if ( buffer.Modified && buffer.Side == BookSide.Revision && buffer.Error is null )
+            if ( buffer is { Modified: true, Side: BookSide.Revision, Error: null } )
             {
                 _pending.Add( buffer );
             }
         }
-        if ( _pending.Count == 0 )
-        {
-            _work.Cancel();
-            return Task.CompletedTask;
-        }
-        return _work.RunAsync( async ticket =>
+        if ( _pending.Count != 0 )
+            return _work.RunAsync( OptimizePendingAsync );
+        _work.Cancel();
+        return Task.CompletedTask;
+
+        async Task OptimizePendingAsync( LatestOperation.Ticket ticket )
         {
             await Task.Delay( options.Value.Timing.StyleOptimizationMilliseconds, ticket.Token );
             foreach ( var buffer in _pending.ToArray() )
@@ -60,7 +60,7 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
                 }
                 _pending.Remove( buffer );
             }
-        } );
+        }
     }
 
     internal void Reset()

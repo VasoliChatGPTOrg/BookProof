@@ -22,12 +22,12 @@ public sealed record MonitorWorkArea( double X, double Y, double Width, double H
 
 public sealed class DockedToolState
 {
-    public ToolDockRegion Region { get; set; }
-    public int Order { get; set; }
-    public bool Hidden { get; set; }
+    public ToolDockRegion Region { get; init; }
+    public int Order { get; init; }
+    public bool Hidden { get; init; }
     public bool Floating { get; set; }
-    public bool Pinned { get; set; }
-    public FloatingToolBounds Bounds { get; set; } = new();
+    public bool Pinned { get; init; }
+    public FloatingToolBounds Bounds { get; init; } = new();
 }
 
 public sealed class WorkspaceDockingState
@@ -51,9 +51,13 @@ public sealed class WorkspaceDockingState
     private const int MaximumSavedHeight = 1800;
     private static readonly MonitorWorkArea DefaultWorkArea = new( 0, 0, 1920, 1080 );
 
-    public int Version { get; set; } = CurrentVersion;
-    public Dictionary<string, DockedToolState> Panes { get; set; } = new( StringComparer.Ordinal );
-    public Dictionary<ToolDockRegion, string> Selected { get; set; } = [];
+    public int Version { get; init; } = CurrentVersion;
+
+    // Reading saved docking replaces these dictionaries through their init accessors. Get-only dictionaries would be
+    // populated instead, and a null in a damaged file would then fail with InvalidOperationException rather than the
+    // JsonException that the project, preference and workspace file readers recover from.
+    public Dictionary<string, DockedToolState> Panes { get; init; } = new( StringComparer.Ordinal );
+    public Dictionary<ToolDockRegion, string> Selected { get; init; } = [];
 
     public static ImmutableArray<( string Id, ToolDockRegion Region )> AdditionalPanes { get; } = [
         ( "styles", ToolDockRegion.Right ),
@@ -63,7 +67,9 @@ public sealed class WorkspaceDockingState
         ( "dictionaries", ToolDockRegion.Left ),
         ( "history", ToolDockRegion.Bottom ),
         ( "notes", ToolDockRegion.Right ),
-        ( "annotations", ToolDockRegion.Right ) ];
+        ( "annotations", ToolDockRegion.Right ),
+        ( "publication", ToolDockRegion.Right ),
+        ( "automation", ToolDockRegion.Right ) ];
 
     public static bool StartsHidden( string id ) => AdditionalPanes.Any( pane => pane.Id == id );
 
@@ -105,7 +111,7 @@ public sealed class WorkspaceDockingState
         foreach ( var region in Enum.GetValues<ToolDockRegion>() )
         {
             var id = saved?.Selected?.GetValueOrDefault( region );
-            if ( id is not null && result.Panes.TryGetValue( id, out var pane ) && pane.Region == region && !pane.Hidden && !pane.Floating )
+            if ( id is not null && result.Panes.TryGetValue( id, out var pane ) && pane.Region == region && pane is { Hidden: false, Floating: false } )
             {
                 result.Selected[ region ] = id;
             }
@@ -133,13 +139,12 @@ public sealed class WorkspaceDockingState
             area.Width,
             area.Height,
             area.Scale
-        }.All( double.IsFinite ) && area.Width > 0 && area.Height > 0 && area.Scale > 0 ).ToArray();
+        }.All( double.IsFinite ) && area is { Width: > 0, Height: > 0, Scale: > 0 } ).ToArray();
         if ( areas.Length == 0 )
         {
             areas = [ DefaultWorkArea ];
         }
 
-        double Intersection( MonitorWorkArea area ) => Math.Max( 0, Math.Min( bounds.X + bounds.Width * bounds.Scale, area.X + area.Width ) - Math.Max( bounds.X, area.X ) ) * Math.Max( 0, Math.Min( bounds.Y + bounds.Height * bounds.Scale, area.Y + area.Height ) - Math.Max( bounds.Y, area.Y ) );
         var target = areas.OrderByDescending( Intersection ).First();
         bounds.Scale = target.Scale;
         bounds.Width = Math.Min( bounds.Width, target.Width / target.Scale );
@@ -148,6 +153,8 @@ public sealed class WorkspaceDockingState
         bounds.Y = Math.Clamp( bounds.Y, target.Y, Math.Max( target.Y, target.Y + target.Height - bounds.Height * target.Scale ) );
         bounds.HasPosition = true;
         return bounds;
+
+        double Intersection( MonitorWorkArea area ) => Math.Max( 0, Math.Min( bounds.X + bounds.Width * bounds.Scale, area.X + area.Width ) - Math.Max( bounds.X, area.X ) ) * Math.Max( 0, Math.Min( bounds.Y + bounds.Height * bounds.Scale, area.Y + area.Height ) - Math.Max( bounds.Y, area.Y ) );
     }
 
     private static double Bound( double value, double min, double max, double fallback ) => double.IsFinite( value ) ? Math.Clamp( value, min, max ) : fallback;

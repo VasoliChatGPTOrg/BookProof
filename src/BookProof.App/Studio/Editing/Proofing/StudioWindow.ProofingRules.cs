@@ -14,10 +14,10 @@ public sealed partial class StudioWindow
             .Select( use => use.Language )
             .Concat( metadata )
             .Where( tag => !string.IsNullOrWhiteSpace( tag ) )
-            .OfType<string>()
-            .Distinct( StringComparer.OrdinalIgnoreCase )
-            .Order( StringComparer.OrdinalIgnoreCase )
-            .ToArray(),
+                .OfType<string>()
+                .Distinct( StringComparer.OrdinalIgnoreCase )
+                .Order( StringComparer.OrdinalIgnoreCase )
+                .ToArray(),
             token );
         if ( !isCurrent() )
             return;

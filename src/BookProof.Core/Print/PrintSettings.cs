@@ -84,6 +84,12 @@ public readonly record struct PrintSettingValue
 /// state is marked, and may name the profile toggle that lets the document or the output device decide instead.
 /// Choices are invariant tokens the interface translates, unless they are names such as font families; a setting may
 /// have a help text in the interface catalog.
+/// Issue #443 (engine-not-applied status, contextual dependencies, no fake effect): a setting the print does not apply
+/// yet names the issue that builds it (<see cref="NotAppliedIssue"/>), and one that only changes how the interface shows
+/// values says so (<see cref="InterfaceOnly"/>). A toggle may exclude another toggle (<see cref="Excludes"/>), and a
+/// setting may take effect only while a toggle is on (<see cref="AppliesWhen"/>).
+/// Issue #592 (installed-font selection): a choice of names may be open (<see cref="OpenChoices"/>), accepting any name
+/// besides its listed choices, such as a font family installed on the system that prints.
 /// </summary>
 public sealed record PrintSettingDefinition( string Key,
     PrintSettingCategory Category,
@@ -98,10 +104,21 @@ public sealed record PrintSettingDefinition( string Key,
     string? YieldsToDocumentWhen = null,
     string? YieldsToDeviceWhen = null,
     bool ChoicesAreNames = false,
-    bool HasHelp = false )
+    bool HasHelp = false,
+    int? NotAppliedIssue = null,
+    bool InterfaceOnly = false,
+    string? Excludes = null,
+    string? AppliesWhen = null,
+    bool OpenChoices = false )
 {
     /// <summary>The longest text a profile holds in one setting; a stylesheet or a description fits, a pasted book does not.</summary>
     public const int MaximumTextLength = 64 * 1024;
+
+    /// <summary>The longest name an open choice accepts, such as the name of an installed font family.</summary>
+    public const int MaximumNameLength = 256;
+
+    /// <summary>Whether a print uses the setting: it changes the print, rather than waiting for an issue or changing only the interface.</summary>
+    public bool Printed => NotAppliedIssue is null && !InterfaceOnly;
 
     public PrintValueKind ValueKind => Kind switch
     {
@@ -117,12 +134,15 @@ public sealed record PrintSettingDefinition( string Key,
     public bool Accepts( PrintSettingValue value ) => value.Kind == ValueKind && Kind switch
     {
         PrintSettingKind.Number => value.Number >= Minimum && value.Number <= Maximum,
-        PrintSettingKind.Choice => Choices.Contains( value.Text, StringComparer.Ordinal ),
+        PrintSettingKind.Choice => Choices.Contains( value.Text, StringComparer.Ordinal ) || ( OpenChoices && IsName( value.Text ) ),
         PrintSettingKind.Toggle => true,
         PrintSettingKind.Paper => PaperCatalog.Resolve( value.Text ) is not null,
         PrintSettingKind.Device => DeviceProfileCatalog.Find( value.Text ) is not null,
         _ => value.Text.Length <= MaximumTextLength
     };
+
+    /// <summary>A name an open choice accepts besides its choices: one line of bounded length that is not only white space.</summary>
+    private static bool IsName( string text ) => text.Trim().Length > 0 && text.Length <= MaximumNameLength && !text.Any( char.IsControl );
 }
 
 /// <summary>

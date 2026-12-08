@@ -18,7 +18,7 @@ public sealed class DraftReplacementPlan
     {
         Owner = owner;
         Book = book;
-        Edits = Array.AsReadOnly( edits.ToArray() );
+        Edits = [ .. edits ];
     }
 }
 
@@ -180,6 +180,10 @@ public sealed partial class EditingSession
             UpdateDraft( buffer, edit.After );
         }
 
-        return new( this, plan.Book, plan.Edits.Select( edit => new DraftReplacementEdit( edit.Path, edit.After, edit.Before, edit.Matches ) ) );
+        return new( this, plan.Book, plan.Edits.Select( edit => edit with
+        {
+            Before = edit.After,
+            After = edit.Before
+        } ) );
     }
 }

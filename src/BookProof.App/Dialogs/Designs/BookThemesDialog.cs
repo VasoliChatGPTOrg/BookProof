@@ -15,7 +15,7 @@ internal sealed class BookThemesDialog : StudioDialog
     internal BookThemesDialog( BookThemeRequest request )
     {
         Title = UiText.BookThemes;
-        Classes.Add( "studio-book-themes-dialog" );
+        Classes.Add( StudioClasses.BookThemesDialog );
         _themes = Register( "BookThemeChoice", new ComboBox
         {
             ItemsSource = request.Themes,
@@ -28,7 +28,7 @@ internal sealed class BookThemesDialog : StudioDialog
         {
             IsReadOnly = true,
             AcceptsReturn = true,
-            Classes = { "studio-style-editor-css-preview" }
+            Classes = { StudioClasses.StyleEditorCssPreview }
         }, UiText.Preview );
         _summary = Register( "BookThemeSummary", new TextBlock
         {
@@ -45,22 +45,16 @@ internal sealed class BookThemesDialog : StudioDialog
             () => Close( new BookThemeChange( BookThemeOperation.Delete, ( BookTheme ) _themes.SelectedItem! ) ) );
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
-                StudioControls.Text( UiText.AvailableBookThemes ), _themes, _summary,
-                StudioControls.Text( UiText.BookThemeName ), _name, _save, _delete, _preview
+                Text( UiText.AvailableBookThemes ), _themes, _summary,
+                Text( UiText.BookThemeName ), _name, _save, _delete, _preview
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.BookThemesExplanation ) ], _apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.BookThemesExplanation ) ], _apply, fields );
         _themes.SelectionChanged += ( _, _ ) => Refresh();
-        _name.PropertyChanged += ( _, args ) =>
-        {
-            if ( args.Property == TextBox.TextProperty )
-            {
-                _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text );
-            }
-        };
+        _name.WhenTextChanges( () => _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text ) );
         Refresh();
     }
 

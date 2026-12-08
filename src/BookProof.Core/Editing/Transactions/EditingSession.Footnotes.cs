@@ -45,17 +45,17 @@ public sealed partial class EditingSession
     {
         SourceStructureResult? result = null;
         await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            var changes = plan( FootnoteCatalog.Capture( book ), token );
-            foreach ( var document in changes.Documents )
             {
-                if ( book.GetDocumentSource( document.Path ) != document.Source )
+                var changes = plan( FootnoteCatalog.Capture( book ), token );
+                foreach ( var document in changes.Documents )
                 {
-                    await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+                    if ( book.GetDocumentSource( document.Path ) != document.Source )
+                    {
+                        await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+                    }
                 }
-            }
-            result = changes.Active;
-        },
+                result = changes.Active;
+            },
             ErrorText.FootnoteContextChanged,
             ct );
         return result ?? throw new InvalidOperationException( ErrorText.FootnoteContextChanged );
@@ -66,15 +66,15 @@ public sealed partial class EditingSession
     {
         var changed = 0;
         await RevisionTransactionAsync( async ( book, token ) =>
-        {
-            var documents = FootnoteNumbering.Renumber( FootnoteCatalog.Capture( book ), excluded, token );
-            foreach ( var document in documents )
             {
-                await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
-            }
+                var documents = FootnoteNumbering.Renumber( FootnoteCatalog.Capture( book ), excluded, token );
+                foreach ( var document in documents )
+                {
+                    await book.ReplaceDocumentSourceAsync( document.Path, document.Source, token ).ConfigureAwait( false );
+                }
 
-            changed = documents.Count;
-        },
+                changed = documents.Count;
+            },
             ErrorText.FootnoteContextChanged,
             ct );
         return changed;

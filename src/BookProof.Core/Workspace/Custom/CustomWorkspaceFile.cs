@@ -13,27 +13,17 @@ public sealed record CustomWorkspaceImport( CustomWorkspace Workspace, Immutable
 /// file instead of guessing, and a saved layout from before workspace files is migrated into a workspace over the
 /// built-in one it arranged.
 /// </summary>
-public static class CustomWorkspaceFile
+public static partial class CustomWorkspaceFile
 {
     public const string FormatName = "bookproof-workspace";
-    public const int CurrentVersion = 1;
+    private const int CurrentVersion = 1;
     public const string FileExtension = ".bpworkspace";
 
     /// <summary>The largest file read; a definition is a few kilobytes, so anything larger is not one.</summary>
     public const int MaximumCharacters = 256 * 1024;
 
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        PropertyNameCaseInsensitive = true,
-        RespectNullableAnnotations = true,
-        RespectRequiredConstructorParameters = true,
-        Converters = { new JsonStringEnumConverter() }
-    };
-
     public static string Serialize( CustomWorkspace workspace ) =>
-        JsonSerializer.Serialize( new CustomWorkspaceDocument( FormatName, CurrentVersion, CustomWorkspaces.Validate( workspace, _ => true ).Workspace ), JsonOptions );
+        JsonSerializer.Serialize( new CustomWorkspaceDocument( FormatName, CurrentVersion, CustomWorkspaces.Validate( workspace, _ => true ).Workspace ), WorkspaceFileJson.Default.CustomWorkspaceDocument );
 
     /// <summary>Reads a workspace file as a whole: any malformed, oversized, foreign or contradictory file is refused with the reason.</summary>
     /// <exception cref="InvalidDataException">The file is not a usable workspace definition.</exception>
@@ -55,7 +45,7 @@ public static class CustomWorkspaceFile
 
             if ( !Has( root, nameof( CustomWorkspaceDocument.Format ) ) )
                 return Migrated( root, knownCommand );
-            var document = root.Deserialize<CustomWorkspaceDocument>( JsonOptions );
+            var document = root.Deserialize( WorkspaceFileJson.Default.CustomWorkspaceDocument );
             if ( document is null || document.Format != FormatName )
             {
                 throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
@@ -88,7 +78,7 @@ public static class CustomWorkspaceFile
     /// </summary>
     private static CustomWorkspaceImport Migrated( JsonElement root, Func<string, bool> knownCommand )
     {
-        var layout = root.Deserialize<NamedWorkspaceLayout>( JsonOptions );
+        var layout = root.Deserialize( WorkspaceFileJson.Default.NamedWorkspaceLayout );
         if ( layout is null || !Has( root, nameof( NamedWorkspaceLayout.Kind ) ) || !Enum.IsDefined( layout.Kind ) )
         {
             throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
@@ -108,4 +98,10 @@ public static class CustomWorkspaceFile
             knownCommand );
         return new( check.Workspace, check.Unresolved, true );
     }
+
+    [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, PropertyNameCaseInsensitive = true,
+        RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true, UseStringEnumConverter = true ) ]
+    [ JsonSerializable( typeof( CustomWorkspaceDocument ) ) ]
+    [ JsonSerializable( typeof( NamedWorkspaceLayout ) ) ]
+    private sealed partial class WorkspaceFileJson : JsonSerializerContext;
 }

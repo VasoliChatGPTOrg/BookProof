@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     {
         _draftReviewRefresh.Cancel();
         _draftReview = null;
-        if ( !Session.HasDrafts || Session.Buffers.Any( buffer => buffer.Modified && buffer.Error is not null ) )
+        if ( !Session.HasDrafts || Session.Buffers.Any( buffer => buffer is { Modified: true, Error: not null } ) )
             return;
 
         var session = Session;

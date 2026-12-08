@@ -31,6 +31,9 @@ internal sealed class DesignTextRenderer( Control theme,
 
     internal IBrush Paper => PaperBrush( "Paper" );
 
+    /// <summary>The canvas around the paper when the reader chose a reading scheme; otherwise the workspace's own background stays.</summary>
+    internal IBrush? Canvas => reading?.Scheme is ReadingScheme.Light or ReadingScheme.Sepia or ReadingScheme.Dark ? PaperBrush( "Canvas" ) : null;
+
     private bool ReaderColors => reading?.Scheme is ReadingScheme.Light or ReadingScheme.Sepia or ReadingScheme.Dark || darkPaper;
 
     private IBrush PaperBrush( string role )
@@ -49,16 +52,15 @@ internal sealed class DesignTextRenderer( Control theme,
     {
         zoom *= reading?.Scale ?? 1;
         var proofing = presentation.Typography == DocumentTypography.Proofing;
-        string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
         var fontSize = StylePresentation.Length( Value( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
         var block = new DesignTextBlock
         {
             Guides = new( workspace?.ShowWhitespace == true, workspace?.ShowFormattingMarks == true, Ink ),
             FontFamily = presentation.Font switch
             {
-                ReadingFont.Serif => StudioControls.Serif,
+                ReadingFont.Serif => Serif,
                 ReadingFont.SansSerif => FontFamily.Default,
-                ReadingFont.Monospace => StudioControls.Mono,
+                ReadingFont.Monospace => Mono,
                 _ => StylePresentation.Font( Value( CssProperties.FontFamily ), bookFaces )
             },
             FontSize = Math.Max( 1, fontSize * zoom ),
@@ -78,6 +80,7 @@ internal sealed class DesignTextRenderer( Control theme,
 
         ApplyUniformTypography( block );
         return block;
+        string? Value( string property ) => proofing ? null : css.GetValueOrDefault( property );
     }
 
     internal void ApplyUniformTypography( TextBlock block )
@@ -87,8 +90,8 @@ internal sealed class DesignTextRenderer( Control theme,
         block.FontFamily = uniform.Font switch
         {
             ReadingFont.SansSerif => FontFamily.Default,
-            ReadingFont.Monospace => StudioControls.Mono,
-            _ => StudioControls.Serif
+            ReadingFont.Monospace => Mono,
+            _ => Serif
         };
         block.FontSize = uniform.FontPixels();
         block.LineHeight = block.FontSize * UniformLeading;
@@ -109,6 +112,9 @@ internal sealed class DesignTextRenderer( Control theme,
         var byPath = _segmentsByPath ??= _projection.Segments.ToLookup( segment => segment.Document.Path, StringComparer.Ordinal );
         var segments = byPath[ buffer.Path ].ToDictionary( segment => segment.Node, segment => segment.Start );
         var positions = new Dictionary<IText, int>();
+        Map( original, copy );
+        return positions;
+
         void Map( INode left, INode right )
         {
             if ( left is IText originalText && right is IText previewText && originalText.Data == previewText.Data && segments.TryGetValue( originalText, out var position ) )
@@ -123,8 +129,6 @@ internal sealed class DesignTextRenderer( Control theme,
                 Map( left.ChildNodes[ index ], right.ChildNodes[ index ] );
             }
         }
-        Map( original, copy );
-        return positions;
     }
 
     internal void Fill( SelectableTextBlock display, IElement element, IReadOnlyDictionary<IText, int>? positions )
@@ -137,29 +141,27 @@ internal sealed class DesignTextRenderer( Control theme,
         Append( element );
         // Direct formatting marks are a view decoration: they describe the paragraph to assistive technology and never reach the book.
         AutomationProperties.SetItemStatus( display, directRanges > 0 ? UiText.Format( UiText.DirectFormattingRanges, directRanges ) : null );
+        return;
 
         void Append( INode node )
         {
-            if ( node is IText text )
+            switch ( node )
             {
-                var direct = markDirect && text.Data.Length > 0 && DirectFormattingMarks.IsDirect( text, element );
-                directRanges += direct ? 1 : 0;
-                AddText( target,
-                    text,
-                    InlineTypography( text, element, UsesUniformTypography ),
-                    fonts?.Of( text ) ?? default,
-                    positions,
-                    direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
-                return;
-            }
-            if ( node is IElement el )
-            {
-                if ( SkipsInlineContent( el ) )
+                case IText text:
+                    var direct = markDirect && text.Data.Length > 0 && DirectFormattingMarks.IsDirect( text, element );
+                    directRanges += direct ? 1 : 0;
+                    AddText( target,
+                        text,
+                        InlineTypography( text, element, UsesUniformTypography ),
+                        fonts?.Of( text ) ?? default,
+                        positions,
+                        direct ? StylePresentation.MergeDecorations( display.TextDecorations, DirectFormattingMark() ) : display.TextDecorations );
                     return;
-                if ( el.LocalName == HtmlTags.LineBreak )
-                {
+                case IElement el when SkipsInlineContent( el ):
+                    return;
+                case IElement { LocalName: HtmlTags.LineBreak }:
                     target.Add( new LineBreak() );
-                }
+                    break;
             }
             foreach ( var child in node.ChildNodes )
             {
@@ -175,9 +177,9 @@ internal sealed class DesignTextRenderer( Control theme,
         {
             Location = TextDecorationLocation.Underline,
             Stroke = theme.FindResource( "Studio.Accent" ) as IBrush ?? Ink,
-            StrokeThickness = StudioLayout.Number( "DirectFormatting.MarkThickness", theme as StyledElement ),
+            StrokeThickness = StudioLayout.Number( "DirectFormatting.MarkThickness", theme ),
             StrokeDashArray = [ 1, 2 ],
-            StrokeOffset = StudioLayout.Number( "DirectFormatting.MarkOffset", theme as StyledElement ),
+            StrokeOffset = StudioLayout.Number( "DirectFormatting.MarkOffset", theme ),
             StrokeOffsetUnit = TextDecorationUnit.Pixel
         }
     ];
@@ -288,13 +290,43 @@ internal sealed class DesignTextRenderer( Control theme,
         var text = node.Data;
         if ( text.Length == 0 )
             return;
+
+        if ( positions?.TryGetValue( node, out var start ) != true )
+        {
+            Add( text );
+            return;
+        }
+
+        var end = start + text.Length;
+        var changes = _changes.Where( change => change.End > start && change.Start < end ).ToArray();
+        if ( changes.Length == 0 )
+        {
+            Add( text );
+            return;
+        }
+
+        var cuts = new SortedSet<int> { start, end };
+        foreach ( var change in changes )
+        {
+            cuts.Add( Math.Max( change.Start, start ) );
+            cuts.Add( Math.Min( change.End, end ) );
+        }
+        var previous = start;
+        foreach ( var cut in cuts.Skip( 1 ) )
+        {
+            Add( text[ ( previous - start ) .. ( cut - start ) ], changes.Any( change => change.Start < cut && change.End > previous ) );
+            previous = cut;
+        }
+
+        return;
+
         void Add( string content, bool changed = false )
         {
             var run = new Run( content )
             {
-                BaselineAlignment = typography.Baseline
+                BaselineAlignment = typography.Baseline,
+                TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations )
             };
-            run.TextDecorations = StylePresentation.MergeDecorations( inheritedDecorations, typography.Decorations );
             if ( typography.Weight is { } weight )
             {
                 run.FontWeight = weight;
@@ -327,38 +359,11 @@ internal sealed class DesignTextRenderer( Control theme,
             {
                 var original = side == BookSide.Original;
                 var role = original ? "Delete" : "Insert";
-                run.Bind( Run.BackgroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Background" ) );
-                run.Bind( Run.ForegroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Text" ) );
+                run.Bind( TextElement.BackgroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Background" ) );
+                run.Bind( TextElement.ForegroundProperty, theme.GetResourceObservable( $"Studio.Diff.{role}Text" ) );
                 run.TextDecorations = StylePresentation.MergeDecorations( run.TextDecorations, original ? TextDecorations.Strikethrough : TextDecorations.Underline );
             }
             target.Add( run );
-        }
-
-        if ( positions?.TryGetValue( node, out var start ) != true )
-        {
-            Add( text );
-            return;
-        }
-
-        var end = start + text.Length;
-        var changes = _changes.Where( change => change.End > start && change.Start < end ).ToArray();
-        if ( changes.Length == 0 )
-        {
-            Add( text );
-            return;
-        }
-
-        var cuts = new SortedSet<int> { start, end };
-        foreach ( var change in changes )
-        {
-            cuts.Add( Math.Max( change.Start, start ) );
-            cuts.Add( Math.Min( change.End, end ) );
-        }
-        var previous = start;
-        foreach ( var cut in cuts.Skip( 1 ) )
-        {
-            Add( text[ ( previous - start ) .. ( cut - start ) ], changes.Any( change => change.Start < cut && change.End > previous ) );
-            previous = cut;
         }
     }
 }

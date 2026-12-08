@@ -1,0 +1,178 @@
+using System.Globalization;
+using System.Text;
+
+namespace Vipl.BookProof.Core;
+
+/// <summary>How a part of a dictionary article is written, so a view can show it without guessing.</summary>
+public enum LexicalTextKind
+{
+    Plain, Html, Phonetic, Markup
+}
+
+public sealed record LexicalText( LexicalTextKind Kind, string Text );
+
+/// <summary>One article: the headword as the dictionary spells it and the parts of its text in their order.</summary>
+public sealed record LexicalEntry( string Headword, ImmutableArray<LexicalText> Parts );
+
+/// <summary>
+/// What a dictionary says about itself, shown as attribution with every article: its name, author and description as
+/// its files state them, the language its headwords are in as the user assigned it, and the file it was read from.
+/// </summary>
+public sealed record LexicalDictionaryInfo( string Name, string? Language, int WordCount, string Author, string Description, string Source );
+
+/// <summary>How a word led to an article.</summary>
+public enum LexicalMatchKind
+{
+    Exact, CaseFolded, Inflected, Transliterated
+}
+
+public sealed record LexicalMatch( LexicalDictionaryInfo Dictionary, LexicalEntry Entry, LexicalMatchKind Kind );
+
+/// <summary>
+/// An offline dictionary of definitions or translations (#440). It is distinct from a spelling list: it answers what
+/// a word means, and a word it lacks is not a mistake. A provider reads its own file format behind this contract.
+/// </summary>
+public interface ILexicalDictionary
+{
+    LexicalDictionaryInfo Info { get; }
+
+    /// <summary>
+    /// The articles for <paramref name="word"/>: headwords spelled exactly so, then headwords that differ in case, then
+    /// headwords the dictionary lists the word as a form of. Empty when the dictionary does not know the word.
+    /// </summary>
+    ImmutableArray<LexicalMatch> Find( string word, CancellationToken cancellationToken = default );
+}
+
+public enum LexicalLookupStatus
+{
+    Found, NotFound, NoDictionary, NoWord
+}
+
+/// <summary>The word that was looked up, the language it was looked up in, and every article found, best match first.</summary>
+public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Word, string? Language, ImmutableArray<LexicalMatch> Matches );
+
+/// <summary>
+/// Looks a word up in the dictionaries of its language. Nothing leaves the process: only the given dictionaries are
+/// read. A Serbian word is also looked up in the other script, because a dictionary is written in one of them.
+/// </summary>
+public static class LexicalLookup
+{
+    private const string Serbian = "sr";
+    private static readonly char[] InnerWordMarks = [ '\'', '’', '-', '‑' ];
+
+    /// <summary>
+    /// The word at <paramref name="offset"/> of <paramref name="text"/>: letters, marks and digits with apostrophes and
+    /// hyphens between them, or null when the offset is not in or at the end of a word.
+    /// </summary>
+    public static string? WordAt( string text, int offset )
+    {
+        if ( offset < 0 || offset > text.Length )
+            return null;
+
+        var start = offset;
+        if ( !Inside( start ) )
+        {
+            start --;
+        }
+
+        if ( !Inside( start ) )
+            return null;
+        var end = start;
+        while ( Inside( start - 1 ) )
+        {
+            start --;
+        }
+
+        while ( Inside( end + 1 ) )
+        {
+            end ++;
+        }
+
+        return text[ start .. ( end + 1 ) ].Normalize( NormalizationForm.FormC );
+
+        bool Inside( int index ) => index >= 0 && index < text.Length && ( IsWordCharacter( text[ index ] )
+                                                                           || InnerWordMarks.Contains( text[ index ] ) && index > 0 && index < text.Length - 1 && IsWordCharacter( text[ index - 1 ] ) && IsWordCharacter( text[ index + 1 ] ) );
+    }
+
+    /// <summary>
+    /// The word to look up in markup <paramref name="source"/> for a caret or selection: the word at a caret outside a
+    /// tag, or the first word of the selected text. Tag and attribute names are never words.
+    /// </summary>
+    public static string? WordInMarkup( string source, int anchor, int active )
+    {
+        var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
+        var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
+
+        if ( start == end )
+            return InTag( start ) ? null : WordAt( Text( source ), start );
+        for ( var offset = start; offset < end; offset ++ )
+        {
+            if ( IsWordCharacter( source[ offset ] ) && !InTag( offset ) )
+                return WordAt( Text( source ), offset );
+        }
+
+        return null;
+
+        bool InTag( int offset ) => offset > 0 && source.LastIndexOf( '<', offset - 1 ) > source.LastIndexOf( '>', offset - 1 );
+    }
+
+    /// <summary>The source with every tag blanked, so a word never runs into a tag name; offsets stay the same.</summary>
+    private static string Text( string source )
+    {
+        var text = source.ToCharArray();
+        var inTag = false;
+        for ( var index = 0; index < text.Length; index ++ )
+        {
+            inTag = text[ index ] == '<' || inTag;
+            var closes = text[ index ] == '>';
+            text[ index ] = inTag ? ' ' : text[ index ];
+            inTag &= !closes;
+        }
+
+        return new( text );
+    }
+
+    /// <summary>The dictionaries nearest to <paramref name="language"/>: those of its primary language, else those without a language.</summary>
+    private static ImmutableArray<ILexicalDictionary> Nearest( IEnumerable<ILexicalDictionary> dictionaries, string? language )
+    {
+        var all = dictionaries.ToImmutableArray();
+        if ( Primary( language ) is not { } primary )
+            return all;
+        var same = all.Where( dictionary => Primary( dictionary.Info.Language ) == primary ).ToImmutableArray();
+        return same.IsEmpty ? [ .. all.Where( dictionary => Primary( dictionary.Info.Language ) is null ) ] : same;
+    }
+
+    public static LexicalLookupResult Find( IEnumerable<ILexicalDictionary> dictionaries, string word, string? language, CancellationToken cancellationToken = default )
+    {
+        var query = word.Trim().Normalize( NormalizationForm.FormC );
+        if ( query.Length == 0 || !query.Any( IsWordCharacter ) )
+            return new( LexicalLookupStatus.NoWord, query, language, [] );
+        var nearest = Nearest( dictionaries, language );
+        if ( nearest.IsEmpty )
+            return new( LexicalLookupStatus.NoDictionary, query, language, [] );
+        var matches = ImmutableArray.CreateBuilder<LexicalMatch>();
+        foreach ( var dictionary in nearest )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var found = dictionary.Find( query, cancellationToken );
+            if ( found.IsEmpty && Primary( dictionary.Info.Language ?? language ) == Serbian && SerbianScript.OtherScript( query ) is { } other )
+            {
+                found = [ .. dictionary.Find( other, cancellationToken ).Select( match => match with
+                {
+                    Kind = LexicalMatchKind.Transliterated
+                } ) ];
+            }
+
+            matches.AddRange( found );
+        }
+
+        var ordered = matches
+            .OrderBy( match => match.Kind )
+            .ToImmutableArray();
+        return new( ordered.IsEmpty ? LexicalLookupStatus.NotFound : LexicalLookupStatus.Found, query, language, ordered );
+    }
+
+    private static bool IsWordCharacter( char character ) => char.IsLetterOrDigit( character ) || char.GetUnicodeCategory( character ) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark;
+
+    private static string? Primary( string? language ) => string.IsNullOrWhiteSpace( language ) ? null : language.Split( '-', '_' )[ 0 ].ToLowerInvariant();
+}

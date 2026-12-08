@@ -16,6 +16,7 @@ internal sealed partial class GuiSuite
         // Introduced by caf1dd50 "Implement reciprocal footnote editing across XHTML resources" (no issue cited): footnote
         // commands protect the Original, invalid drafts and restrictive profiles and discard a stale dialog after another
         // draft changes.
+        // Issue #501 (TD-54): the refusing Code editor is not read, so it is a discard.
         Test( "Footnote commands protect Original invalid drafts and restrictive profiles and discard a stale dialog after another draft changes",
             () =>
         {
@@ -24,7 +25,7 @@ internal sealed partial class GuiSuite
             var baseline = Snapshot( original );
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             studio.DialogAnswers.Footnote = ( _, _ ) => throw new CheckFailedException( "A protected source opened the footnote editor" );
-            var ( code, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-footnote", NoElementsAllowed ) );
+            var ( _, buffer, before, profile ) = RefuseOriginalAndInvalidDraft( studio, new( "insert-footnote", NoElementsAllowed ) );
             studio.DialogAnswers.Footnote = ( _, canSet ) =>
             {
                 Check( !canSet );
@@ -49,7 +50,6 @@ internal sealed partial class GuiSuite
             Pump( editing );
             Check( buffer.Draft == before && other.Draft == newer && studio.GlobalStatus.Text == UiText.FootnoteEditContextChanged );
             Check( Preserved( original, baseline ) );
-            studio.CloseTestSession();
         } );
 
         Test( "The native footnote dialog exposes accessible fields and themed geometry and returns the complete edit",
@@ -73,7 +73,6 @@ internal sealed partial class GuiSuite
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Label: "[1]", Text: "Č & 😀", Backlink: "return" } );
-            studio.CloseTestSession();
         } );
     }
 
@@ -95,7 +94,7 @@ internal sealed partial class GuiSuite
         var created = buffer.Draft;
         var xml = XDocument.Parse( created );
         Check( xml.Descendants().Any( element => element.Attribute( "role" )?.Value == "doc-footnote" ), studio.GlobalStatus.Text ?? "Footnote was not inserted" );
-        Check( !buffer.Modified && buffer.Error is null );
+        Check( buffer is { Modified: false, Error: null } );
         studio.DialogAnswers.Footnote = ( target, _ ) =>
         {
             Check( target is { Existing: true, Label: "[1]", Text: "First note", References: 1 } );

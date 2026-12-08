@@ -41,8 +41,11 @@ public partial class App
         return host;
     }
 
-    /// <summary>A successor workspace replaces the current one when it is shown; the view itself stays.</summary>
-    internal static void ReplaceMainWindow( Window current, Window successor )
+    /// <summary>
+    /// A successor workspace replaces the current one when it is shown and the view itself stays, so the workspaces that
+    /// the desktop application hands its main window between are discarded here.
+    /// </summary>
+    internal static readonly Action<Window, Window> ReplaceMainWindow = static ( _, _ ) =>
     {
-    }
+    };
 }

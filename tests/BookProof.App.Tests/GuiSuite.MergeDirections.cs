@@ -33,7 +33,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "restore" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR eror", StringComparison.Ordinal ) && Preserved( studio.Session.Project.Before!, originalBytes ),
                 "Restore did not copy the Original text into the revision, or it changed the Original" );
-            studio.CloseTestSession();
         } );
     }
 }

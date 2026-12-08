@@ -31,7 +31,7 @@ internal static partial class ProofingGrammar
                 expected = char.ToUpperInvariant( expected[ 0 ] ) + expected[ 1 .. ];
             }
             var evidence = ErrorText.Format( ErrorText.GrammarAgreement, match.Value, expected );
-            findings.Add( group.Diagnostic( path, source, verb.Index, verb.Length, match.Value, evidence, expected, ProofingDiagnosticKind.Grammar ) );
+            findings.Add( group.Diagnostic( path, source, verb.Index, verb.Length, match.Value, evidence, [ expected ], ProofingDiagnosticKind.Grammar ) );
         }
     }
 }

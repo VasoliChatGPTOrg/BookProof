@@ -1,4 +1,3 @@
-using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Automation;
 using Vipl.BookProof.App.Shell.Geometry;
@@ -69,7 +68,6 @@ internal sealed class RibbonGroup : Border
     };
     private readonly TextBlock _shortLabel;
     private double _compactWidth;
-    private double _fullWidth;
 
     internal int Priority { get; }
     internal RibbonGroupSize Size { get; private set; }
@@ -78,22 +76,22 @@ internal sealed class RibbonGroup : Border
     {
         Priority = priority;
         AutomationProperties.SetName( this, label );
-        Classes.Add( "studio-group" );
+        Classes.Add( StudioClasses.Group );
         _full = new Grid
         {
-            Classes = { "studio-ribbon-content" },
+            Classes = { StudioClasses.RibbonContent },
             RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
         };
         _full.Children.Add( commands );
-        var caption = StudioControls.Text( label, "ribbon-group-label" );
-        caption.Classes.Add( "studio-muted" );
+        var caption = Text( label, StudioClasses.RibbonGroupLabel );
+        caption.Classes.Add( StudioClasses.Muted );
         caption.HorizontalAlignment = HorizontalAlignment.Center;
         Grid.SetRow( caption, 1 );
         _full.Children.Add( caption );
         Child = _full;
 
         // A collapsed group keeps its whole caption: it wraps onto a second line instead of ending in an ellipsis.
-        _shortLabel = StudioControls.Text( label );
+        _shortLabel = Text( label );
         _shortLabel.TextWrapping = TextWrapping.Wrap;
         _shortLabel.TextAlignment = TextAlignment.Center;
         _shortLabel.MaxLines = CollapsedCaptionLines;
@@ -101,26 +99,25 @@ internal sealed class RibbonGroup : Border
         {
             Content = new StackPanel
             {
-                Children = { StudioControls.Glyph( "chevron-down" ), _shortLabel }
+                Children = { Glyph( "chevron-down" ), _shortLabel }
             },
-            Classes = { "studio-ribbon-group-trigger" }
+            Classes = { StudioClasses.RibbonGroupTrigger },
+            Flyout = _flyout
         };
-        _button.Flyout = _flyout;
         AutomationProperties.SetName( _button, label );
         ToolTip.SetTip( _button, label );
         _flyout.Opening += ( _, _ ) =>
         {
-            _full.Classes.Remove( "studio-ribbon-compact" );
+            _full.Classes.Remove( StudioClasses.RibbonCompact );
             _flyout.Content = _full;
         };
         _flyout.Closed += ( _, _ ) =>
         {
             _flyout.Content = null;
-            if ( Size != RibbonGroupSize.Collapsed )
-            {
-                _full.Classes.Set( "studio-ribbon-compact", Size == RibbonGroupSize.Compact );
-                Child = _full;
-            }
+            if ( Size == RibbonGroupSize.Collapsed )
+                return;
+            _full.Classes.Set( StudioClasses.RibbonCompact, Size == RibbonGroupSize.Compact );
+            Child = _full;
         };
     }
 
@@ -136,17 +133,18 @@ internal sealed class RibbonGroup : Border
         if ( _collapsedCaptionWidth > 0 )
             return _collapsedCaptionWidth;
         var caption = _shortLabel.Text ?? "";
-        var probe = StudioControls.Text( caption );
+        var probe = Text( caption );
+
+        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
+        var whole = Measured( caption );
+        return _collapsedCaptionWidth = Math.Ceiling( Math.Max( longestWord, whole / CollapsedCaptionLines ) + CollapsedCaptionInset );
+
         double Measured( string text )
         {
             probe.Text = text;
             probe.Measure( Avalonia.Size.Infinity );
             return probe.DesiredSize.Width;
         }
-
-        var longestWord = caption.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Select( Measured ).DefaultIfEmpty( 0 ).Max();
-        var whole = Measured( caption );
-        return _collapsedCaptionWidth = Math.Ceiling( Math.Max( longestWord, whole / CollapsedCaptionLines ) + CollapsedCaptionInset );
     }
 
     private double MeasureCommands()
@@ -159,30 +157,31 @@ internal sealed class RibbonGroup : Border
     {
         get
         {
-            if ( Size == RibbonGroupSize.Full || _fullWidth <= 0 )
-            {
-                var width = MeasureCommands();
-                if ( !LayoutValue.Unchanged( _fullWidth, width ) )
-                {
-                    _fullWidth = width;
-                    _compactWidth = 0;
-                }
-            }
-            return _fullWidth;
+            if ( Size != RibbonGroupSize.Full && field > 0 )
+                return field;
+            var width = MeasureCommands();
+            if ( LayoutValue.Unchanged( field, width ) )
+                return field;
+            field = width;
+            _compactWidth = 0;
+            return field;
         }
     }
 
-    internal double WidthFor( RibbonGroupSize size )
+    internal double WidthFor( RibbonGroupSize size ) => size switch
     {
-        if ( size == RibbonGroupSize.Full )
-            return FullWidth;
-        if ( size == RibbonGroupSize.Collapsed )
-            return Math.Min( FullWidth, Math.Max( StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ), CollapsedCaptionWidth() ) );
+        RibbonGroupSize.Full => FullWidth,
+        RibbonGroupSize.Collapsed => Math.Min( FullWidth, Math.Max( StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ), CollapsedCaptionWidth() ) ),
+        _ => CompactWidth()
+    };
+
+    private double CompactWidth()
+    {
         if ( _compactWidth > 0 )
             return _compactWidth;
-        _full.Classes.Add( "studio-ribbon-compact" );
+        _full.Classes.Add( StudioClasses.RibbonCompact );
         _compactWidth = MeasureCommands();
-        _full.Classes.Set( "studio-ribbon-compact", Size == RibbonGroupSize.Compact );
+        _full.Classes.Set( StudioClasses.RibbonCompact, Size == RibbonGroupSize.Compact );
         return _compactWidth;
     }
 
@@ -195,7 +194,7 @@ internal sealed class RibbonGroup : Border
         {
             _flyout.Hide();
         }
-        _full.Classes.Set( "studio-ribbon-compact", size == RibbonGroupSize.Compact );
+        _full.Classes.Set( StudioClasses.RibbonCompact, size == RibbonGroupSize.Compact );
         Child = size == RibbonGroupSize.Collapsed || _flyout.IsOpen ? _button : _full;
     }
 }

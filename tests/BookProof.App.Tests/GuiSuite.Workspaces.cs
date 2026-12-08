@@ -1,5 +1,4 @@
 using Avalonia.LogicalTree;
-using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -19,8 +18,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var buffer = studio.Session.Buffers.Single( candidate => candidate.Modified );
             var draft = buffer.Draft;
-            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
-            bool Kept() => buffer.Draft == draft && buffer.Modified && buffer.CanUndo && Preserved( studio.Session.Project.After!, revision );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit && Tab( StudioRibbonTab.Home ).IsVisible && !Tab( StudioRibbonTab.Compare ).IsVisible,
                 "A project with one book did not start in the Edit workspace" );
 
@@ -63,7 +60,9 @@ internal sealed partial class GuiSuite
             ReopenProject( studio, "workspace-review.bookproof" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.State.Surfaces.ContainsKey( WorkspaceKind.Styles ),
                 "The open workspace or another workspace's state did not survive reopening the project" );
-            studio.CloseTestSession();
+            return;
+            TabItem Tab( StudioRibbonTab kind ) => RibbonTab( studio, kind );
+            bool Kept() => buffer.Draft == draft && buffer is { Modified: true, CanUndo: true } && Preserved( studio.Session.Project.After!, revision );
         } );
 
         Test( "Work mode commands and workspaces stay consistent and a workspace without its sources explains why",
@@ -72,7 +71,6 @@ internal sealed partial class GuiSuite
             var studio = OpenBooks( NavigationBook(), NavigationBook() );
             ResizeStudio( studio, 1440 );
             var ( original, revision ) = SnapshotBooks( studio );
-            TabItem Tab( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Single( tab => Equals( tab.Tag, kind ) );
             Execute( studio, "workspace-compare" );
             Check( studio.State is { ActiveWorkspace: WorkspaceKind.Compare, Mode: WorkMode.Compare } && Tab( StudioRibbonTab.Compare ).IsVisible && !Tab( StudioRibbonTab.Insert ).IsVisible,
                 "Compare did not open with its ribbons" );
@@ -95,6 +93,8 @@ internal sealed partial class GuiSuite
             Execute( empty, "workspace-review" );
             Check( empty.State.ActiveWorkspace != WorkspaceKind.Review, "A workspace opened without its sources" );
             empty.CloseTestSession();
+            return;
+            TabItem Tab( StudioRibbonTab kind ) => RibbonTab( studio, kind );
         } );
     }
 }

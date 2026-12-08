@@ -8,12 +8,24 @@ internal sealed class AnchorDialog : StudioDialog
     internal AnchorDialog( string path, ImmutableHashSet<string> usedIds, string suggested )
     {
         Title = UiText.RibbonAnchor;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var name = TextField( "AnchorId", suggested, UiText.AnchorId );
-        var status = Register( "AnchorStatus", StudioControls.WrappedText( "" ) );
+        var status = Register( "AnchorStatus", WrappedText( "" ) );
         var insert = PrimaryButton( UiText.InsertAnchorAction, () => name.Text?.Trim() );
         Register( "AnchorInsert", insert );
+
+        name.TextChanged += ( _, _ ) => Update();
+        Update();
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.AnchorHelp, path ) ) ],
+            insert,
+            new StackPanel
+            {
+                Classes = { StudioClasses.DialogForm },
+                Children = { Text( UiText.AnchorId ), name, status }
+            } );
+        return;
+
         void Update()
         {
             var id = name.Text?.Trim() ?? "";
@@ -21,16 +33,6 @@ internal sealed class AnchorDialog : StudioDialog
                 : IsName( id ) ? "" : Core.Localization.ErrorText.AnchorIdInvalid;
             insert.IsEnabled = status.Text.Length == 0;
         }
-
-        name.TextChanged += ( _, _ ) => Update();
-        Update();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.Format( UiText.AnchorHelp, path ) ) ],
-            insert,
-            new StackPanel
-            {
-                Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( UiText.AnchorId ), name, status }
-            } );
     }
 
     private static bool IsName( string id )

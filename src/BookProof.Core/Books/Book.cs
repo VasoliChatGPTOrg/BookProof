@@ -17,7 +17,7 @@ public sealed partial class Book
     private const int EncodingDeclarationWindow = 4096;
 
     public required string Name { get; init; }
-    public string? SourcePath { get; init; }
+    public string? SourcePath { get; private init; }
     public bool IsEpub { get; init; }
 
     public ImmutableArray<byte> OriginalContent { get; private init; } = [];
@@ -118,15 +118,15 @@ public sealed partial class Book
 
     private async Task LoadHtmlAssetsAsync( string sourcePath, CancellationToken ct )
     {
-        var root = System.IO.Path.GetDirectoryName( System.IO.Path.GetFullPath( sourcePath ) )!;
+        var root = Path.GetDirectoryName( Path.GetFullPath( sourcePath ) )!;
         foreach ( var element in Documents[ 0 ].Dom.QuerySelectorAll( HtmlGrammar.StandaloneAssets ) )
         {
             var href = element.GetAttribute( element.LocalName == HtmlTags.Link ? MarkupAttributes.Href : MarkupAttributes.Src ) ?? "";
             if ( IsRemote( href ) || href.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) )
                 continue;
             var key = ResolvePath( Name, href );
-            var full = System.IO.Path.GetFullPath( System.IO.Path.Combine( root, key.Replace( '/', System.IO.Path.DirectorySeparatorChar ) ) );
-            if ( !full.StartsWith( root + System.IO.Path.DirectorySeparatorChar, StringComparison.Ordinal ) )
+            var full = Path.GetFullPath( Path.Combine( root, key.Replace( '/', Path.DirectorySeparatorChar ) ) );
+            if ( !full.StartsWith( root + Path.DirectorySeparatorChar, StringComparison.Ordinal ) )
                 continue;
             if ( File.Exists( full ) && new FileInfo( full ).Length < MaximumResourceBytes )
             {
@@ -147,7 +147,7 @@ public sealed partial class Book
 
     public static string SourceEncodingName( ImmutableArray<byte> bytes ) => SourceEncodingName( Storage( bytes ) );
 
-    public static XDocument ReadXml( byte[] bytes )
+    private static XDocument ReadXml( byte[] bytes )
     {
         using var reader = XmlReader.Create( new MemoryStream( bytes ), new XmlReaderSettings
         {
@@ -175,8 +175,24 @@ public sealed partial class Book
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
         var header = Encoding.Latin1.GetString( bytes.AsSpan( 0, Math.Min( EncodingDeclarationWindow, bytes.Length ) ) );
         var declaration = DeclaredEncoding().Match( header );
-        var encoding = declaration.Success ? Encoding.GetEncoding( declaration.Groups[ 1 ].Value, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback ) : new UTF8Encoding( false, true );
+        var encoding = declaration.Success ? ResolveDeclaredEncoding( declaration.Groups[ 1 ].Value ) : new UTF8Encoding( false, true );
         return new StreamReader( new MemoryStream( bytes ), encoding, true );
+    }
+
+    /// <summary>The encoding a source declares, decoding strictly so that bytes it cannot hold are refused rather than replaced.</summary>
+    /// <exception cref="InvalidDataException">The declared encoding is not one .NET or its code pages know; the message names it.</exception>
+    private static Encoding ResolveDeclaredEncoding( string name )
+    {
+        try
+        {
+            return Encoding.GetEncoding( name, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback );
+        }
+        catch ( ArgumentException unknown )
+        {
+            // Issue #451 (encoding at import, malformed encodings): an unknown declared encoding is a localized refusal of
+            // the source, never an unlocalized framework error and never a guess at another encoding.
+            throw new InvalidDataException( ErrorText.Format( ErrorText.UnknownDeclaredEncoding, name ), unknown );
+        }
     }
 
     public static bool IsRemote( string value ) => value.StartsWith( "//", StringComparison.Ordinal ) || ( Uri.TryCreate( value, UriKind.Absolute, out var uri ) && uri.Scheme is not "data" );
@@ -197,20 +213,23 @@ public sealed partial class Book
         var parts = new List<string>();
         foreach ( var part in path.Split( '/' ) )
         {
-            if ( part is "" or "." )
-                continue;
-            if ( part == ".." )
+            switch ( part )
             {
-                if ( parts.Count == 0 )
-                {
-                    throw new InvalidDataException( ErrorText.ResourcePathEscapesTheBook );
-                }
+                case "" or ".":
+                    continue;
 
-                parts.RemoveAt( parts.Count - 1 );
-            }
-            else
-            {
-                parts.Add( part );
+                case "..":
+                    if ( parts.Count == 0 )
+                    {
+                        throw new InvalidDataException( ErrorText.ResourcePathEscapesTheBook );
+                    }
+
+                    parts.RemoveAt( parts.Count - 1 );
+                    break;
+
+                default:
+                    parts.Add( part );
+                    break;
             }
         }
         return string.Join( '/', parts );

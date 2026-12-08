@@ -15,7 +15,7 @@ internal sealed class AttributesDialog : StudioDialog
 
     internal AttributesDialog( AttributeDialogRequest request )
     {
-        Classes.Add( "studio-attributes-dialog" );
+        Classes.Add( StudioClasses.AttributesDialog );
         Title = UiText.ElementAttributesTitle;
         _written = [ .. request.Target.Attributes.Select( ( attribute, index ) => ( attribute,
             TextField( "AttributeValue" + index, attribute.Value, attribute.Name ),
@@ -34,11 +34,11 @@ internal sealed class AttributesDialog : StudioDialog
         _newValue = TextField( "AttributeNewValue", "", UiText.NewAttributeValue );
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
         foreach ( var ( attribute, value, remove ) in _written )
         {
-            fields.Children.Add( StudioControls.Labeled( attribute.Name, StudioControls.Row( value, remove ) ) );
+            fields.Children.Add( Labeled( attribute.Name, Row( value, remove ) ) );
         }
 
         fields.Children.Add( Pair( UiText.AddAttribute, _newName, UiText.NewAttributeValue, _newValue ) );

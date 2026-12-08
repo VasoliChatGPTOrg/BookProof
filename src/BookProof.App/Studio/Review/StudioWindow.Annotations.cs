@@ -1,6 +1,4 @@
 using System.Runtime.CompilerServices;
-using Vipl.BookProof.App.Documents.Guides;
-using Vipl.BookProof.App.Dialogs.Notes;
 
 namespace Vipl.BookProof.App;
 
@@ -11,7 +9,7 @@ namespace Vipl.BookProof.App;
 /// </summary>
 public sealed partial class StudioWindow
 {
-    internal const string AnnotationsPane = "annotations";
+    private const string AnnotationsPane = "annotations";
 
     /// <summary>How far one margin command widens or narrows the note margins.</summary>
     private const double AnnotationMarginStep = 40;
@@ -20,7 +18,7 @@ public sealed partial class StudioWindow
     private ListBox? _annotationList;
     private TextBox? _annotationFilter;
 
-    internal ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
+    private ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
 
     private void RegisterAnnotationCommands()
     {
@@ -63,7 +61,7 @@ public sealed partial class StudioWindow
         var buffer = input.Source.Buffer;
         var expected = State.Annotations;
         var annotation = ReadingAnnotations.Create( kind,
-            kind == AnnotationKind.Underline ? "blue" : "yellow",
+            State.AnnotationDisplay.Color ?? ( kind == AnnotationKind.Underline ? "blue" : "yellow" ),
             buffer.Side,
             buffer.Path,
             input.Source.Text,
@@ -160,7 +158,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( "annotations-show" ) ?? [] )
         {
-            control.Classes.Set( "studio-panel-shown", State.AnnotationDisplay.Shown );
+            control.Classes.Set( StudioClasses.PanelShown, State.AnnotationDisplay.Shown );
         }
     }
 
@@ -170,19 +168,19 @@ public sealed partial class StudioWindow
         {
             PlaceholderText = UiText.AnnotationFilter
         } );
-        StudioControls.Describe( _annotationFilter, UiText.AnnotationFilter );
+        Describe( _annotationFilter, UiText.AnnotationFilter );
         _annotationList = RegisterControl( _names, "StudioAnnotations", new ListBox
         {
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         } );
-        StudioControls.Describe( _annotationList, UiText.RibbonAnnotations );
+        Describe( _annotationList, UiText.RibbonAnnotations );
         _annotationFilter.TextChanged += ( _, _ ) => ShowAnnotationList( SelectedAnnotation?.Id );
         _annotationList.SelectionChanged += ( _, _ ) => UpdateContentCommands();
         _annotationList.DoubleTapped += ( _, _ ) => _ = ExecuteCommandAsync( "annotation-go" );
         ShowAnnotationList();
         return new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 _annotationFilter,
@@ -190,7 +188,8 @@ public sealed partial class StudioWindow
                 Cmd( "annotation-go", UiText.RibbonGoToAnnotation, "next" ),
                 Cmd( "annotation-edit", UiText.RibbonEditAnnotation, "edit" ),
                 Cmd( "annotation-remove", UiText.RibbonRemoveAnnotation, "trash" ),
-                Cmd( "annotations-show", UiText.RibbonShowAnnotations, "eye" )
+                Cmd( "annotations-show", UiText.RibbonShowAnnotations, "eye" ),
+                InkToolControls()
             }
         };
     }

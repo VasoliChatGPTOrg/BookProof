@@ -13,6 +13,12 @@
   </array>
   <key>UILaunchScreen</key>
   <dict/>
+  <!-- AvaloniaAppDelegate supplies the scene configuration and its delegate programmatically. -->
+  <key>UIApplicationSceneManifest</key>
+  <dict>
+    <key>UIApplicationSupportsMultipleScenes</key>
+    <false/>
+  </dict>
   <key>UIRequiresFullScreen</key>
   <false/>
   <key>UISupportedInterfaceOrientations</key>

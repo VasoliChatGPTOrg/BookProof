@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Shell.Panels;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -29,12 +28,12 @@ public sealed partial class StudioWindow
         var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
         var actions = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         switch ( pane )
         {
             case "styles":
-                actions.Children.Add( _stylesPanelList );
+                actions.Children.Add( StylesPanelList );
                 actions.Children.Add( Cmd( "new-style", UiText.NewStyle, "plus" ) );
                 actions.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "edit" ) );
                 actions.Children.Add( Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) );
@@ -44,13 +43,12 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
                 actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
                 _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ), ShowSelectedProofingIssue, SetProofingSearch,
-                    ProofingIssueContext );
+                    ProofingIssueContext, ChooseProofingReplacement );
                 actions.Children.Add( _proofingIssuesPanel.Content );
-                string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
                 foreach ( var id in new[]
-                {
-                    "proof-check", "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
-                } )
+                         {
+                             "proof-check", "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
+                         } )
                 {
                     actions.Children.Add( Cmd( id, Title( id ) ) );
                 }
@@ -58,8 +56,9 @@ public sealed partial class StudioWindow
                 // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
                 _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, Title( id ) ) ) );
                 break;
+                string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
             case "source":
-                actions.Children.Add( _sourcePanelEditor );
+                actions.Children.Add( SourcePanelEditor );
                 actions.Children.Add( Cmd( "view-code", UiText.RibbonEditHtml, "code" ) );
                 actions.Children.Add( Cmd( "drafts", UiText.RibbonDrafts, "draft" ) );
                 break;
@@ -79,6 +78,12 @@ public sealed partial class StudioWindow
             case NotesPane:
                 actions.Children.Add( NotesPanelContent() );
                 break;
+            case PublicationPane:
+                actions.Children.Add( PublicationPanelContent() );
+                break;
+            case AutomationPane:
+                actions.Children.Add( AutomationPanelContent() );
+                break;
             case "history":
                 actions.Children.Add( HistoryPanelContent() );
                 break;
@@ -92,5 +97,18 @@ public sealed partial class StudioWindow
         {
             Content = actions
         };
+    }
+
+    /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>
+    private Button PanelButton( string name, string label, Action run )
+    {
+        var button = RegisterControl( _names, name, new Button
+        {
+            Content = label,
+            Classes = { StudioClasses.Command }
+        } );
+        Describe( button, label );
+        button.Click += ( _, _ ) => run();
+        return button;
     }
 }

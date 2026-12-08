@@ -11,7 +11,7 @@ namespace Vipl.BookProof.Core;
 internal sealed class TransformedSource
 {
     /// <summary>The change number of a piece that holds original source.</summary>
-    internal const int OriginalText = - 1;
+    private const int OriginalText = - 1;
 
     /// <summary>One source character by where it came from: an offset into the original or into one change's written text.</summary>
     internal readonly record struct Origin( int Change, int Offset );

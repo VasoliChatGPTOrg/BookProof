@@ -9,7 +9,7 @@ namespace Vipl.BookProof.App.Tests;
 /// <summary>Writes rendered frames, their control reports and one manifest that an agent can read without a display.</summary>
 internal sealed class GuiCaptureReport
 {
-    internal const string ManifestName = "manifest.json";
+    private const string ManifestName = "manifest.json";
     private const int SchemaVersion = 1;
     // Borders and focus adorners overlap their hosts by a pixel or two on purpose.
     private const double ClipTolerance = 2;
@@ -87,7 +87,7 @@ internal sealed class GuiCaptureReport
         var controls = new JsonArray();
         var reported = surface.GetVisualDescendants()
             .OfType<Control>()
-            .Where( control => control.IsEffectivelyVisible && control.Bounds is { Width: > 0, Height: > 0 } )
+            .Where( control => control is { IsEffectivelyVisible: true, Bounds: { Width: > 0, Height: > 0 } } )
             .Where( control => !IsScrollPart( control ) && ( IsInteractive( control ) || Identity( control ) is not null ) );
 
         foreach ( var control in reported )
@@ -145,7 +145,7 @@ internal sealed class GuiCaptureReport
     private static string? AccessibleName( Control control )
     {
         // The two halves of a split button speak with the name of the button they belong to.
-        for ( Control? speaker = control; speaker is not null; speaker = speaker.TemplatedParent as SplitButton )
+        for ( var speaker = control; speaker is not null; speaker = speaker.TemplatedParent as SplitButton )
         {
             string?[] candidates = [ AutomationProperties.GetName( speaker ), Text( speaker ), ToolTip.GetTip( speaker ) as string ];
             if ( candidates.FirstOrDefault( candidate => !string.IsNullOrWhiteSpace( candidate ) ) is { } name )

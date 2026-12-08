@@ -315,9 +315,17 @@
       <SolidColorBrush x:Key="Studio.Document.DarkPaper">#1F242C</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.DarkInk">#E4E8EF</SolidColorBrush>
       <SolidColorBrush x:Key="Studio.Document.DarkEdge">#465465</SolidColorBrush>
+      <!-- The canvas around the paper of a chosen reading scheme (#434), so a clean screen is one reading surface. -->
+      <SolidColorBrush x:Key="Studio.Document.LightCanvas">#EEF1F5</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.SepiaCanvas">#E3D6B8</SolidColorBrush>
+      <SolidColorBrush x:Key="Studio.Document.DarkCanvas">#151A20</SolidColorBrush>
     </ResourceDictionary>
   </Styles.Resources>
   <!-- One keyboard focus ring for every control, in the accent color that keeps 3:1 in both themes. -->
+  <!-- Clean reading screen (#434): the pane headers stand back so only the book shows. -->
+  <Style Selector="Window.studio-clean-reading Border.studio-source">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
   <Style Selector="Window.studio :is(Control)">
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
@@ -640,6 +648,12 @@
   <Style Selector="Window.studio GridSplitter.studio-linked-divider:pointerover">
     <Setter Property="Background" Value="{DynamicResource Studio.Accent}" />
   </Style>
+  <Style Selector="Window.studio TextBlock.studio-print-preview-problems">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Warning}" />
+  </Style>
+  <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport">
+    <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
+  </Style>
   <Style Selector="Window.studio Border.studio-pdf-continuous-page">
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
   </Style>
@@ -863,6 +877,21 @@
   </Style>
   <Style Selector="Window.studio Border.studio-source-added TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-transform-compare-source">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio Run.studio-transform-removed">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
+  </Style>
+  <Style Selector="Window.studio Run.studio-transform-added">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
+  </Style>
+  <Style Selector="Window.studio Run.studio-transform-kept">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-source-line-number">
     <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />

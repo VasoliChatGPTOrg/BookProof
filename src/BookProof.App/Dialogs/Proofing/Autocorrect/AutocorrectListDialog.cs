@@ -10,15 +10,15 @@ internal sealed class AutocorrectListDialog : StudioDialog
     internal AutocorrectListDialog( IReadOnlyList<AutocorrectRule> rules, string? error )
     {
         Title = UiText.RibbonAutocorrectReplacementLists;
-        Classes.Add( "studio-typography-dialog" );
+        Classes.Add( StudioClasses.TypographyDialog );
         var input = Register( "AutocorrectRules", new TextBox
         {
             Text = AutocorrectRule.Text( rules ),
             AcceptsReturn = true,
             AcceptsTab = true,
-            Classes = { "studio-typography-rules" }
+            Classes = { StudioClasses.TypographyRules }
         }, Title );
-        var message = StudioControls.WrappedText( error ?? "" );
+        var message = WrappedText( error ?? "" );
         var save = PrimaryButton( UiText.Apply, () => _draft is null ? null : new AutocorrectListChoice( _draft ) );
         var import = ActionButton( "AutocorrectImport", UiText.RibbonImport, () =>
         {
@@ -27,20 +27,15 @@ internal sealed class AutocorrectListDialog : StudioDialog
                 Close( new AutocorrectListChoice( _draft, true ) );
             }
         } );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.AutocorrectListHelp ) ], save,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.AutocorrectListHelp ) ], save,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { input, message, import }
             } );
-        input.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == TextBox.TextProperty )
-            {
-                Validate( null );
-            }
-        };
+        input.WhenTextChanges( () => Validate( null ) );
         Validate( error );
+        return;
 
         void Validate( string? currentError )
         {

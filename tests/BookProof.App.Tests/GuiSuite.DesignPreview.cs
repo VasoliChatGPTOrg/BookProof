@@ -1,6 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
-using Avalonia.Input;
 using Avalonia.Media;
 
 namespace Vipl.BookProof.App.Tests;
@@ -16,17 +14,6 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         var pane = studio.Views[ BookSide.Revision ];
         var pointer = new Avalonia.Input.Pointer( Avalonia.Input.Pointer.GetNextFreeId(), PointerType.Mouse, true );
-        void Hover( Button card, bool enter )
-        {
-            card.RaiseEvent( new PointerEventArgs( enter ? InputElement.PointerEnteredEvent : InputElement.PointerExitedEvent, card, pointer, studio, default, 0, new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None ) );
-            Dispatcher.UIThread.RunJobs();
-        }
-
-        string Look() => string.Join( "|",
-            pane.VisibleDesignText().Select( text => $"{text.Display.FontFamily.Name}/{text.Display.FontSize:0.##}/{text.Display.FontWeight}/{text.Display.FontStyle}/{( text.Display.Foreground as ISolidColorBrush )?.Color}" ) )
-            + "#" + ( pane.DesignFlow!.Paper as ISolidColorBrush )?.Color;
-        bool Untouched() => Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && studio.CommandUnavailable( "undo" ) is not null;
-        Button[] Inline() => [ .. studio.Ribbon.GetVisualDescendants().OfType<Button>().Where( card => card.Classes.Contains( "studio-design-card" ) && card.IsEffectivelyVisible ) ];
 
         var original = Look();
         var cards = Inline();
@@ -64,7 +51,7 @@ internal sealed partial class GuiSuite
         distinct[ 1 ].Focus();
         Dispatcher.UIThread.RunJobs();
         Check( Look() == looks[ distinct[ 1 ] ], "Focusing the next card did not preview it" );
-        studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => !button.Classes.Contains( "studio-design-card" ) && button.IsEffectivelyVisible && button.IsEffectivelyEnabled && button.Focusable ).Focus();
+        studio.Ribbon.GetVisualDescendants().OfType<Button>().First( button => !button.Classes.Contains( "studio-design-card" ) && button is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, Focusable: true } ).Focus();
         Dispatcher.UIThread.RunJobs();
         Check( Look() == original && Untouched(), "Moving focus away did not restore the pane" );
 
@@ -93,5 +80,20 @@ internal sealed partial class GuiSuite
         Settle( studio );
         Check( Preserved( studio.Session.Project.After!, revision ), "One undo did not restore the book before the design" );
         studio.CloseTestSession();
+        return;
+
+        void Hover( Button card, bool enter )
+        {
+            card.RaiseEvent( new PointerEventArgs( enter ? InputElement.PointerEnteredEvent : InputElement.PointerExitedEvent, card, pointer, studio, default, 0, new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None ) );
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        string Look() => string.Join( "|",
+            pane.VisibleDesignText().Select( text => $"{text.Display.FontFamily.Name}/{text.Display.FontSize:0.##}/{text.Display.FontWeight}/{text.Display.FontStyle}/{( text.Display.Foreground as ISolidColorBrush )?.Color}" ) )
+                         + "#" + ( pane.DesignFlow!.Paper as ISolidColorBrush )?.Color;
+
+        bool Untouched() => Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && studio.CommandUnavailable( "undo" ) is not null;
+
+        Button[] Inline() => [ .. studio.Ribbon.GetVisualDescendants().OfType<Button>().Where( card => card.Classes.Contains( "studio-design-card" ) && card.IsEffectivelyVisible ) ];
     } );
 }

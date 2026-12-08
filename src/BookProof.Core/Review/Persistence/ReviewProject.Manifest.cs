@@ -59,7 +59,7 @@ public sealed partial class ReviewProject
         }
         catch ( JsonException ex )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ( ex.Path ?? "$" ) ), ex );
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ex.Path ?? "$" ), ex );
         }
         if ( SavedEntries.HasNullEntry( manifest.Reviewed ) )
         {
@@ -103,6 +103,6 @@ public sealed partial class ReviewProject
         public CitationLibrary Citations { get; init; } = new();
 
         [ JsonExtensionData ]
-        public Dictionary<string, JsonElement>? AdditionalSettings { get; set; }
+        public Dictionary<string, JsonElement>? AdditionalSettings { get; init; }
     }
 }

@@ -1,0 +1,225 @@
+using System.IO.Compression;
+using System.Text;
+using Avalonia.Automation;
+using Vipl.BookProof.App.Dialogs.References;
+using Vipl.BookProof.App.Shell.Ribbon;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    /// <summary>Runs Connect Zotero web API and returns its dialog.</summary>
+    private static ( Task Command, ZoteroWebConnectionDialog Dialog ) OpenZoteroWebConnection( StudioWindow studio )
+    {
+        var command = studio.ExecuteAsync( "zotero-web-connect" );
+        WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroWebConnectionDialog>().Any() );
+        var dialog = studio.OwnedWindows.OfType<ZoteroWebConnectionDialog>().SingleOrDefault() ?? throw new CheckFailedException( "The web connection did not open: " + studio.GlobalStatus.Text );
+        return ( command, dialog );
+    }
+
+    /// <summary>Types <paramref name="key"/> into the dialog and presses Connect, as a reader does, and waits for the API's answer.</summary>
+    private static void EnterZoteroWebKey( ZoteroWebConnectionDialog dialog, string key )
+    {
+        Find<TextBox>( dialog, "ZoteroWebKey" ).Text = key;
+        Dispatcher.UIThread.RunJobs();
+        Find<Button>( dialog, "ZoteroWebConnect" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        WaitForUi( () => dialog.Connecting.IsCompleted );
+    }
+
+    /// <summary>Connects the scripted web API with its valid key through the dialog.</summary>
+    private static void ConnectZoteroWeb( StudioWindow studio )
+    {
+        ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
+        var ( command, dialog ) = OpenZoteroWebConnection( studio );
+        EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
+        Pump( command );
+    }
+
+    /// <summary>Whether a file under <paramref name="directory"/>, or an entry of an archive there, contains <paramref name="secret"/>.</summary>
+    private static bool AnyFileContains( string directory, string secret )
+    {
+        var needle = Encoding.UTF8.GetBytes( secret );
+        // The open recovery session holds its lock file exclusively; it is empty and is the only file skipped.
+        foreach ( var path in Directory.EnumerateFiles( directory, "*", SearchOption.AllDirectories ).Where( path => Path.GetFileName( path ) != "session.lock" ) )
+        {
+            var bytes = File.ReadAllBytes( path );
+            if ( bytes.AsSpan().IndexOf( needle ) >= 0 )
+                return true;
+            if ( bytes is not [ ( byte ) 'P', ( byte ) 'K', .. ] )
+                continue;
+            using var archive = new ZipArchive( new MemoryStream( bytes ), ZipArchiveMode.Read );
+            foreach ( var entry in archive.Entries )
+            {
+                using var content = entry.Open();
+                using var copy = new MemoryStream();
+                content.CopyTo( copy );
+                if ( copy.ToArray().AsSpan().IndexOf( needle ) >= 0 )
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Issue #385 (explicit opt-in, truthful connection state, secure credential abstraction, disconnect): the web API is
+    // connected only when the reader enters a key and the API accepts it, the ribbon says what state it is in, offline,
+    // throttled and revoked states are named truthfully with records read earlier still usable, and disconnecting removes
+    // the key; this protects against silent connections, fake success and a key that leaks into files or messages.
+    // Issue #603 (explicit session-only fallback, no leaks): on a device without a credential store the dialog offers no
+    // option to remember the key and says it will not be remembered, and a session-only key never reaches the store.
+    private void ZoteroWebConnectionWorkflow() => Test( "The Zotero web API connects only on an entered key the API accepts, reports offline, throttled and revoked states truthfully, keeps records read earlier usable and disconnects without a trace of the key",
+        () =>
+    {
+        ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+        ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
+        ScriptedZoteroWeb.Requests.Clear();
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        var statuses = new List<string>();
+        try
+        {
+            var initial = Snapshot( studio.Session.Project.After! );
+            var web = studio.ZoteroWeb;
+
+            // Nothing connects at startup or when the workspace changes, and the ribbon says it is not connected.
+            Execute( studio, "workspace-references", "workspace-reading", "workspace-edit" );
+            Check( ScriptedZoteroWeb.Requests.Count == 0 && web.Status is null && StoredKey() is null, "The web API was asked before the reader connected it" );
+            var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
+            Control Placed( string id ) => studio.Commands[ id ].Single( control => control.GetVisualAncestors().Contains( references ) );
+            Check( AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == UiText.ZoteroWebNotConnected && Placed( "zotero-web-connect" ).IsEnabled
+                && !Placed( "zotero-web-refresh" ).IsEnabled && !Placed( "zotero-web-disconnect" ).IsEnabled,
+                "The References ribbon does not show the disconnected state" );
+            Check( studio.CommandUnavailable( "zotero-web-refresh" ) == UiText.ZoteroWebConnectFirst && studio.CommandUnavailable( "zotero-web-disconnect" ) == UiText.ZoteroWebConnectFirst
+                && studio.CommandUnavailable( "citation-library" ) == UiText.ZoteroConnectFirst,
+                "Refresh, Disconnect or the library are offered without a key" );
+
+            // The dialog masks the key, offers no option to remember it on a device without a store, says the key lasts for this
+            // session only, and refuses a malformed key without sending it.
+            var ( command, dialog ) = OpenZoteroWebConnection( studio );
+            var key = Find<TextBox>( dialog, "ZoteroWebKey" );
+            var connect = Find<Button>( dialog, "ZoteroWebConnect" );
+            var status = Find<TextBlock>( dialog, "ZoteroWebStatus" );
+            Check( key.PasswordChar != '\0' && connect is { IsEnabled: false, IsDefault: true } && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebSessionOnlyNote
+                   && dialog.FindControl<CheckBox>( "ZoteroWebRemember" ) is null
+                   && AutomationProperties.GetName( key ) == UiText.ZoteroWebKeyLabel && ShellActions( dialog ).Buttons.Last() == connect && ShellActions( dialog ).Buttons.First().IsCancel,
+                "The key field, its storage note or the dialog's keyboard actions are wrong" );
+            key.Text = "not a key!";
+            Dispatcher.UIThread.RunJobs();
+            Check( !connect.IsEnabled && status.Text == UiText.ZoteroWebKeyMalformedHint && ScriptedZoteroWeb.Requests.Count == 0, "A malformed key can be sent" );
+
+            // A key the API refuses is reported in the open dialog and is neither stored nor used.
+            EnterZoteroWebKey( dialog, "Wrong000000000000000000A" );
+            Check( dialog.IsVisible && status.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Unauthorized ) && web.Status is null && StoredKey() is null,
+                "A refused key closed the dialog, was stored or connected: " + status.Text );
+            SaveCapture( dialog, "zotero-web-connection.png" );
+
+            // An accepted key connects for the session without asking the store; the status line and the ribbon name the account, never the key.
+            EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
+            Pump( command );
+            Status();
+            var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, "reader" );
+            Check( studio.GlobalStatus.Text == connected && web.Status == ReferenceProviderStatus.Connected && web.HasKey && !web.KeyRemembered
+                && StoredKey() is null && ScriptedZoteroWeb.Credentials.Requests == 0,
+                "An accepted key was not connected for the session only: " + studio.GlobalStatus.Text );
+            Check( AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == connected && !Placed( "zotero-web-connect" ).IsEnabled && Placed( "zotero-web-refresh" ).IsEnabled && Placed( "zotero-web-disconnect" ).IsEnabled
+                && studio.CommandUnavailable( "zotero-web-connect" ) == connected && studio.CommandUnavailable( "citation-library" ) is null,
+                "The ribbon does not show the connected state" );
+            Check( ScriptedZoteroWeb.Requests.All( request => request.Method == HttpMethod.Get && request.Address.Host == "api.zotero.org" && !request.Address.AbsoluteUri.Contains( ScriptedZoteroWeb.ValidKey, StringComparison.Ordinal ) ),
+                "A request was not a GET to the API with the key in its header only" );
+
+            // With Zotero Desktop also connected, the library offers both sources by name, desktop first, and only the authorized group.
+            SetZoteroConnected( studio, true );
+            var ( browse, library ) = OpenZoteroLibrary( studio );
+            var scope = Find<ComboBox>( library, "ZoteroLibraryScope" );
+            string Named( string name, string source ) => UiText.Format( UiText.ZoteroLibrarySourceName, name, source );
+            var own = Core.Localization.ErrorText.ReferenceProviderOwnLibrary;
+            Check( scope.Items.Select( item => item!.ToString() ).SequenceEqual( [ Named( own, UiText.ZoteroDesktopSource ), Named( own, UiText.ZoteroWebSource ), Named( "Seminar", UiText.ZoteroWebSource ) ] ),
+                "The library does not name both sources and the authorized group only: " + string.Join( ", ", scope.Items ) );
+            scope.SelectedIndex = 1;
+            Dispatcher.UIThread.RunJobs();
+            WaitForUi( () => library.Loading.IsCompleted );
+            var records = Find<ListBox>( library, "ZoteroLibraryRecords" );
+            Check( records.ItemCount == 2, "The web library's records are not listed" );
+            records.SelectAll();
+            Find<Button>( library, "ZoteroLibraryAdd" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( browse );
+            Check( studio.Session.Project.Citations.Items.Select( item => item.Key ).SequenceEqual( [ new BibliographicKey( "zotero", "user:7001", "WEBREC01" ), new( "zotero", "user:7001", "KANT1781" ) ] ),
+                "The web records were not added with their Zotero identity" );
+
+            // The desktop client's record of the same library and key is the record just added; its other edition is not.
+            ( browse, library ) = OpenZoteroLibrary( studio );
+            Find<TextBox>( library, "ZoteroLibrarySearch" ).Text = "Kritik";
+            Dispatcher.UIThread.RunJobs();
+            WaitForUi( () => library.Loading.IsCompleted );
+            var marked = Find<ListBox>( library, "ZoteroLibraryRecords" ).Items.OfType<ViewChoice<BibliographicItem>>().ToDictionary( row => row.Value.Key.Item, row => row.Caption.EndsWith( UiText.Format( UiText.ZoteroRecordInProject, "" ), StringComparison.Ordinal ) );
+            Check( marked is { Count: 2 } && marked[ "KANT1781" ] && !marked[ "KANT1787" ], "The same Zotero item read from the desktop is not recognized as the web record, or another edition is" );
+            library.Close();
+            Pump( browse );
+            SetZoteroConnected( studio, false );
+            var version = studio.Session.ChangeVersion;
+            var citations = studio.Session.Project.Citations;
+
+            // Offline, Refresh says so and the records read earlier stay available in the library.
+            ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Offline;
+            Execute( studio, "zotero-web-refresh" );
+            Status();
+            Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.NotRunning ) && web.Status == ReferenceProviderStatus.NotRunning && web.HasKey,
+                "An unreachable API was not reported: " + studio.GlobalStatus.Text );
+            ( browse, library ) = OpenZoteroLibrary( studio );
+            Check( Find<ListBox>( library, "ZoteroLibraryRecords" ).ItemCount == 2 && Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text == UiText.Format( UiText.ZoteroLibraryOffline, 2, 2 ),
+                "The records read earlier are not offered offline: " + Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text );
+            library.Close();
+            Pump( browse );
+
+            // A request to wait longer than the policy is reported, and nothing is sent while the wait lasts.
+            ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Throttled;
+            Execute( studio, "zotero-web-refresh" );
+            Status();
+            var sent = ScriptedZoteroWeb.Requests.Count;
+            Execute( studio, "zotero-web-refresh" );
+            Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Throttled ) && web.Status == ReferenceProviderStatus.Throttled && ScriptedZoteroWeb.Requests.Count == sent,
+                "A throttled API was not reported, or was asked during its wait" );
+
+            // Disconnect removes the key and the state and keeps the project's records.
+            Execute( studio, "zotero-web-disconnect" );
+            Status();
+            Check( studio.GlobalStatus.Text == UiText.ZoteroWebDisconnected && web.Status is null && !web.HasKey && studio.CommandUnavailable( "citation-library" ) == UiText.ZoteroConnectFirst
+                && AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == UiText.ZoteroWebNotConnected,
+                "Disconnect left the key, the state or the library behind" );
+            Check( ReferenceEquals( studio.Session.Project.Citations, citations ) && studio.Session.ChangeVersion == version && !studio.Session.HasDrafts, "Refreshing or disconnecting changed the project" );
+
+            // A key revoked after connecting is reported, removed and not offered for Refresh again.
+            ConnectZoteroWeb( studio );
+            ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Refused;
+            Execute( studio, "zotero-web-refresh" );
+            Status();
+            Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Unauthorized ) && web.Status == ReferenceProviderStatus.Unauthorized && StoredKey() is null && !web.KeyRemembered
+                && studio.CommandUnavailable( "zotero-web-refresh" ) == UiText.ZoteroWebStatusRefused && studio.CommandUnavailable( "zotero-web-connect" ) is null && studio.CommandUnavailable( "zotero-web-disconnect" ) is null,
+                "A revoked key is not reported, is kept, or Refresh would send it again" );
+            Execute( studio, "zotero-web-disconnect" );
+
+            // The key is in no message, setting, saved project or exported book.
+            ReopenProject( studio, "zotero-web.bookproof" );
+            Check( studio.Session.Project.Citations.Items.Length == 2 && Preserved( studio.Session.Project.After!, initial ), "The project lost its records or the book changed" );
+            Check( statuses.All( text => !text.Contains( ScriptedZoteroWeb.ValidKey, StringComparison.Ordinal ) ) && !AnyFileContains( TempDirectory, ScriptedZoteroWeb.ValidKey ),
+                "The key appears in a status message or a written file" );
+        }
+        finally
+        {
+            foreach ( var open in studio.OwnedWindows.ToArray() )
+            {
+                open.Close();
+            }
+
+            Dispatcher.UIThread.RunJobs();
+            Pump( studio.ZoteroWeb.DisconnectAsync() );
+            ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
+            ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+            studio.CloseTestSession();
+        }
+
+        return;
+
+        void Status() => statuses.Add( studio.GlobalStatus.Text ?? "" );
+        string? StoredKey() => ScriptedZoteroWeb.Credentials.Secrets.GetValueOrDefault( ZoteroWebConnection.KeyIdentity );
+    } );
+}

@@ -9,18 +9,22 @@ internal sealed partial class GuiSuite
         return ( studio, Snapshot( studio.Session.Project.After! ), Find<TreeView>( studio, "StudioBookTree" ) );
     }
 
+    /// <summary>Selects the Revision file <paramref name="path"/> in the Book tree, as the file commands read their target from it.</summary>
+    private static void SelectRevisionFile( TreeView tree, string path )
+    {
+        tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is DocumentLocation { Side: BookSide.Revision, SourceOffset: null, ElementId: null } location && location.Path == path );
+        Dispatcher.UIThread.RunJobs();
+    }
+
     private void FileStructureChecks()
     {
+        // Issue #39 (EPUB-03): adding, renaming, removing and reordering files are explicit undoable operations that update the
+        // manifest, spine and internal references atomically. Issue #501 (TD-54): the answer for the added document does not
+        // inspect the request, so it is a discard.
         Test( "Book renames, reorders and adds revision documents with their links, refuses removing a linked file, follows the active document and undoes each step",
             () =>
         {
             var ( studio, original, tree ) = OpenNavigationBookTree();
-            string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
-            void Select( string path )
-            {
-                tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is DocumentLocation { Side: BookSide.Revision, SourceOffset: null, ElementId: null } location && location.Path == path );
-                Dispatcher.UIThread.RunJobs();
-            }
 
             Select( "second.xhtml" );
             FileNameRequest? asked = null;
@@ -39,7 +43,7 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             Execute( studio, "file-remove" );
             Check( studio.Session.ChangeVersion == version && studio.Session.Project.After!.Resources.ContainsKey( "chapter-two.xhtml" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
+                && studio.GlobalStatus.Text == UiText.Format( UiText.FileOperationFailed, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.TheFileIsStillReferenced, "chapter-two.xhtml", 1, "nav.xhtml" ) ),
                 "A linked file was removed: " + studio.GlobalStatus.Text );
 
             Select( "chapter-two.xhtml" );
@@ -47,7 +51,7 @@ internal sealed partial class GuiSuite
             Check( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "book.xhtml" } ), "The document did not move earlier in the spine" );
 
             Select( "chapter-two.xhtml" );
-            studio.DialogAnswers.FileName = request => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
+            studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
             Execute( studio, "file-add-document" );
             Check( Spine().SequenceEqual( new[] { "chapter-two.xhtml", "appendix.xhtml", "book.xhtml" } ) && studio.State.ActivePath == "appendix.xhtml"
                 && studio.Session.Project.After!.GetDocumentSource( "appendix.xhtml" ).Contains( "<h1>Appendix</h1>", StringComparison.Ordinal ),
@@ -56,6 +60,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo", "undo", "undo" );
             Check( studio.Session.Project.After!.Resources.Count == original.Count && Preserved( studio.Session.Project.After!, original ), "Undo did not restore the files" );
             studio.CloseTestSession();
+            return;
+
+            string[] Spine() => [ .. studio.Session.Project.After!.Documents.Select( document => document.Path ) ];
+
+            void Select( string path ) => SelectRevisionFile( tree, path );
         } );
 
         Test( "Find references lists where the Revision names the file selected in Book and changes nothing",

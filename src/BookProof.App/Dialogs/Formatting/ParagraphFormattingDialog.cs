@@ -1,3 +1,5 @@
+using Avalonia.Controls.Primitives;
+
 namespace Vipl.BookProof.App.Dialogs.Formatting;
 
 internal sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed );
@@ -20,13 +22,13 @@ internal class CssPropertyDialog : StudioDialog
     /// <param name="leading">An optional control shown above the property rows, such as a name the result also needs.</param>
     protected CssPropertyDialog( string title, string help, string applyLabel, ImmutableArray<ParagraphFormatField> requestedFields, Control? leading = null )
     {
-        Classes.Add( "studio-paragraph-formatting-dialog" );
+        Classes.Add( StudioClasses.ParagraphFormattingDialog );
         Title = title;
         CanResize = true;
-        _error = Register( "ParagraphFormattingError", StudioControls.WrappedText( "" ) );
+        _error = Register( "ParagraphFormattingError", WrappedText( "" ) );
         var fields = new StackPanel
         {
-            Classes = { "studio-paragraph-property-fields" }
+            Classes = { StudioClasses.ParagraphPropertyFields }
         };
         if ( leading is not null )
         {
@@ -47,7 +49,6 @@ internal class CssPropertyDialog : StudioDialog
             }, field.Label );
             var row = new Grid
             {
-                Classes = { "studio-paragraph-property-row" },
                 ColumnDefinitions = StudioLayout.Columns( "ParagraphFormattingDialog.Columns" ),
                 Children = { enabled }
             };
@@ -57,26 +58,20 @@ internal class CssPropertyDialog : StudioDialog
             _fields.Add( field.Property, ( enabled, value ) );
         }
 
-        _error.Classes.Add( "studio-error" );
+        _error.Classes.Add( StudioClasses.FileError );
         fields.Children.Add( _error );
         _apply = Register( "ParagraphFormattingApply", PrimaryButton( applyLabel, Result ), applyLabel );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ], _apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( help ) ], _apply, fields );
         foreach ( var ( enabled, value ) in _fields.Values )
         {
             enabled.PropertyChanged += ( _, args ) =>
             {
-                if ( args.Property == CheckBox.IsCheckedProperty )
+                if ( args.Property == ToggleButton.IsCheckedProperty )
                 {
                     Refresh();
                 }
             };
-            value.PropertyChanged += ( _, args ) =>
-            {
-                if ( args.Property == TextBox.TextProperty )
-                {
-                    Refresh();
-                }
-            };
+            value.WhenTextChanges( Refresh );
         }
 
         Refresh();
@@ -114,6 +109,4 @@ internal class CssPropertyDialog : StudioDialog
 
 internal sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
     UiText.DirectParagraphFormatting, UiText.Format( UiText.DirectParagraphFormattingHelp, request.Paragraphs ),
-    UiText.ApplyToSelectedParagraphs, request.Fields )
-{
-}
+    UiText.ApplyToSelectedParagraphs, request.Fields );

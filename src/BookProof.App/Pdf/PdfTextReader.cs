@@ -15,7 +15,7 @@ internal static partial class PdfTextReader
     internal static PdfTextLayer Read( ImmutableArray<byte> pdf, CancellationToken ct )
     {
         // Any PDFtoImage call loads and initializes PDFium once per process.
-        using ( var probe = new MemoryStream( pdf.ToArray(), false ) )
+        using ( var probe = new MemoryStream( [ .. pdf ], false ) )
         {
             PdfRasterizer.PageCount( probe );
         }
@@ -23,7 +23,7 @@ internal static partial class PdfTextReader
         var data = Marshal.AllocHGlobal( pdf.Length );
         try
         {
-            Marshal.Copy( pdf.ToArray(), 0, data, pdf.Length );
+            Marshal.Copy( [ .. pdf ], 0, data, pdf.Length );
             var document = Locked( () => NativeMethods.FPDF_LoadMemDocument( data, pdf.Length, 0 ) );
             if ( document == 0 )
                 return new( [] );
@@ -114,7 +114,7 @@ internal static partial class PdfTextReader
     /// The text in a form that can be normalized: PDFium's line-break hyphens become soft hyphens, so the broken word joins
     /// again, and unpaired surrogates, which OCR text layers contain, become U+FFFD.
     /// </summary>
-    internal static string WellFormed( string text )
+    private static string WellFormed( string text )
     {
         if ( !text.Any( character => character == LineBreakHyphen || char.IsSurrogate( character ) ) )
             return text;

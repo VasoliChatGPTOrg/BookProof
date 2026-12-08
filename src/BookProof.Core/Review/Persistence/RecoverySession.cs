@@ -109,7 +109,7 @@ public sealed class RecoverySession : IDisposable
         {
             await using var drafts = File.OpenRead( Path.Combine( version.Directory, DraftsFile ) );
             return await JsonSerializer.DeserializeAsync<RecoveredDraft[]>( drafts, cancellationToken: cancellationToken ).ConfigureAwait( false )
-                ?? throw new InvalidDataException( ErrorText.TheRecoveryVersionIsDamaged );
+                   ?? throw new InvalidDataException( ErrorText.TheRecoveryVersionIsDamaged );
         }
         catch ( JsonException error )
         {

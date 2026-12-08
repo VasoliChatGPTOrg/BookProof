@@ -42,6 +42,8 @@
 - Place braces on new lines. Control-flow bodies require braces except a single
   simple return, break or continue; keep else-if chains flat. Automatic properties
   stay on one line. Simple expression bodies and using declarations remain appropriate.
+- Use target-typed `new()` wherever the declaration, signature or return type states the created type.
+  Local functions follow the method's last statement, after an explicit `return` or `continue`.
 - Short array/collection initializers may share one line. Prefer collection
   expressions such as `List<int> positions = [ 0 ];` when the target type is clear.
 - Common UI framework imports live in BookProof.App/GlobalUsings.cs. Keep native
@@ -69,6 +71,9 @@
 - Keep HTML/CSS/XML vocabulary and structural groups in Core/Markup. Compose shared
   groups while retaining different editing, rendering and completion boundaries. Protocol
   names remain invariant; user-facing errors belong in the owning localization catalog.
+- Apply Avalonia style classes only through `Themes/StudioClasses.cs` (TD-30, #529): a member there
+  needs a theme selector, a marker needs a GUI test or behavior that reads it, and no class literal
+  appears elsewhere. `tests/ci/test_architecture.py` enforces this.
 - Put dialog and shared-control geometry in Themes/StudioLayout.axaml. Resource defaults
   must yield to explicit user/saved sizes; main-window startup geometry uses typed options.
 - Group files by responsibility. StudioWindow partial declarations keep their common
@@ -85,6 +90,25 @@
   operator spacing and exact brace exceptions.
 - Measure reduction with language syntax tokens, not identifier length, byte
   count or formatting compression. Report nonblank lines and token density too.
+
+## Architecture and agent context locality
+
+- Treat modularity as an optimization of agent context and token consumption,
+  parallel development capacity, and the marginal cost of future maintenance.
+  Minimize the context needed to understand, change and verify one responsibility.
+- Keep commands horizontally independent and vertically dependent on explicit,
+  cohesive domain contracts. A command should not need to know how unrelated
+  commands are implemented. Share document transactions, state ownership, undo,
+  validation and persistence through their appropriate owners rather than through
+  other handlers or ambient mutable state.
+- Judge a boundary by the knowledge, components, invariants and tests affected by
+  a representative change, not by line count, file count or formal separation
+  alone. Avoid speculative abstractions, god services and artificial independence
+  that duplicates domain policy. Accept necessary domain dependencies explicitly.
+- Use architecture review to reduce accidental coupling and the cost of future
+  diagnosis, correction and verification within finite human and AI resources.
+  Prefer evidence-backed, incremental improvements over perfection or blanket
+  rewrites. Audit this principle in periodic quality reviews (initial audit #527).
 
 ## Continuous execution and stopping conditions
 
@@ -117,11 +141,8 @@
   Implement one feature at a time and write the regression tests it needs.
   Commit and push each completed change to main. Record its SHA on the issue, then close it with the passing GitHub test job. Add new design issues to the appropriate epic and area label.
 - Track technical debt as `technical-debt` issues with a `TD-NN` ID in the
-  [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200), one finding per issue,
+  [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/611), one finding per issue,
   closed like a feature. The monthly `code-quality-review` issue lists what to inspect across the whole code base.
-- `scripts/check_inspections.py` runs the pinned ReSharper inspections at the HINT level against
-  `scripts/inspection-baseline.json`, which may only shrink; `--write` records a reduction. Settle findings in
-  code or in `.editorconfig` with the reason beside the setting, never with suppression comments or personal layers.
 - GitHub Actions owns routine verification, including builds, formatting, tests
   and packaging. While it runs or waits for a runner, start the next independent
   task. Avoid local test runs, duplicate builds and repeated polling. Inspect the

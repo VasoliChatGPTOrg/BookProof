@@ -7,16 +7,16 @@ internal sealed record ValidationPresentation( string Detail, string Summary, st
 
 internal static class ValidationStatusText
 {
-    internal static ValidationPresentation Describe( ValidationState state, DraftReview? preview = null )
+    internal static ValidationPresentation Describe( ValidationState state, FindingCounts committedCounts, DraftReview? preview = null )
     {
         var summary = state.Phase switch
         {
             ValidationPhase.NoRevision => UiText.OpenARevisionToValidateIt,
             ValidationPhase.Failed => UiText.ValidationFailedSummary,
             ValidationPhase.Pending => UiText.ValidationPending,
-            ValidationPhase.Drafts => UiText.Format( UiText.ValidationDraftSummary, Counts( state.Check ) ),
+            ValidationPhase.Drafts => UiText.Format( UiText.ValidationDraftSummary, Counts( committedCounts ) ),
             ValidationPhase.Stale => UiText.ValidationStaleSummary,
-            _ => Counts( state.Check )
+            _ => Counts( committedCounts )
         };
         var global = state.Phase switch
         {
@@ -27,12 +27,11 @@ internal static class ValidationStatusText
             ValidationPhase.Stale => UiText.ValidationStale,
             _ => summary
         };
-        var detail = Detail( state );
-        if ( state.Phase == ValidationPhase.Drafts && preview is not null )
-        {
-            summary = DraftSummary( preview );
-            detail += "\n" + summary;
-        }
+        var detail = Detail( state, committedCounts );
+        if ( state.Phase != ValidationPhase.Drafts || preview is null )
+            return new( detail, summary, global, state.IsStale );
+        summary = DraftSummary( preview );
+        detail += "\n" + summary;
         return new( detail, summary, global, state.IsStale );
     }
 
@@ -45,9 +44,9 @@ internal static class ValidationStatusText
             : UiText.Format( UiText.DraftValidationSummary, preview.Validation.Counts.Errors, preview.Validation.Counts.Warnings );
     }
 
-    private static string Counts( ValidationCheck check ) => UiText.Format( UiText.ValidationCounts, check.Counts.Errors, check.Counts.Warnings );
+    private static string Counts( FindingCounts counts ) => UiText.Format( UiText.ValidationCounts, counts.Errors, counts.Warnings );
 
-    private static string Detail( ValidationState state )
+    private static string Detail( ValidationState state, FindingCounts committedCounts )
     {
         var detail = state.Phase switch
         {
@@ -57,30 +56,30 @@ internal static class ValidationStatusText
             _ => UiText.Format( UiText.ValidationCommittedDetail,
                 state.Check.AuditsOriginal ? UiText.CommittedRevisionAudit : UiText.CommittedRevision,
                 state.Check.Version,
-                state.Check.Counts.Errors,
-                state.Check.Counts.Warnings )
+                committedCounts.Errors,
+                committedCounts.Warnings )
         };
-        if ( state.Phase == ValidationPhase.Drafts )
+        detail += state.Phase switch
         {
-            detail += state.InvalidDrafts > 0
-                ? UiText.Format( UiText.ValidationInvalidDraftsSuffix, state.PendingDrafts, state.InvalidDrafts )
-                : UiText.Format( UiText.ValidationPendingDraftsSuffix, state.PendingDrafts );
-        }
-        else if ( state.Phase == ValidationPhase.Stale )
-        {
-            detail += UiText.ValidationStaleSuffix;
-        }
+            ValidationPhase.Drafts when state.InvalidDrafts > 0 => UiText.Format( UiText.ValidationInvalidDraftsSuffix, state.PendingDrafts, state.InvalidDrafts ),
+            ValidationPhase.Drafts => UiText.Format( UiText.ValidationPendingDraftsSuffix, state.PendingDrafts ),
+            ValidationPhase.Stale => UiText.ValidationStaleSuffix,
+            _ => ""
+        };
         return state.HasRevision ? detail + UiText.InternalValidationSuffix : detail;
     }
 
-    internal static string ProblemCounts( ValidationCheck check, bool hasRevision )
+    /// <param name="check">The committed validation, which says whether it failed or is still pending.</param>
+    /// <param name="counts">The counts of the registry's validation result that the Problems panel lists.</param>
+    /// <param name="hasRevision">Whether a revision is open.</param>
+    internal static string ProblemCounts( ValidationCheck check, FindingCounts counts, bool hasRevision )
     {
         if ( check.Failure is not null )
             return UiText.ValidationFailedSummary;
         if ( !hasRevision )
             return UiText.NoRevisionValidatedCounts;
-        if ( check.Version < 0 )
-            return UiText.ValidationPending;
-        return UiText.Format( UiText.ValidationProblemCounts, check.Counts.Errors, check.Counts.Warnings, check.Counts.Suggestions );
+        return check.Version < 0
+            ? UiText.ValidationPending
+            : UiText.Format( UiText.ValidationProblemCounts, counts.Errors, counts.Warnings, counts.Suggestions );
     }
 }

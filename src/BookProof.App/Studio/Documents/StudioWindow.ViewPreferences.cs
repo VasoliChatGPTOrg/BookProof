@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using System.Globalization;
 
 namespace Vipl.BookProof.App;
@@ -8,7 +9,7 @@ public sealed partial class StudioWindow
     private const string SourceWordWrapCommand = "source-word-wrap";
 
     private string? SourceWordWrapUnavailable() =>
-        !PdfFocused && State.Editor is ( EditorView.Code or EditorView.Split ) && State.ActivePath is { } path &&
+        !PdfFocused && State.Editor is EditorView.Code or EditorView.Split && State.ActivePath is { } path &&
         Views[ State.ActiveSide ].Editors.ContainsKey( path ) ? null : UiText.SelectATextualBookResourceFirst;
 
     private void ToggleSourceWordWrap()
@@ -85,7 +86,7 @@ public sealed partial class StudioWindow
     {
         ZoomSlider.PropertyChanged += ( _, e ) => Events.Start( async () =>
         {
-            if ( e.Property == Slider.ValueProperty && !_updatingZoom.Suppressed )
+            if ( e.Property == RangeBase.ValueProperty && !_updatingZoom.Suppressed )
             {
                 await ExecuteAsync( "zoom-active" );
             }

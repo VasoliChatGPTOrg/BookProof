@@ -1,6 +1,8 @@
+using System.Collections.Frozen;
 using System.Globalization;
 using System.Security;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 
@@ -12,12 +14,30 @@ public enum TextTransform
 /// <summary>Previews edits to author text with exact source offsets and untouched inline markup.</summary>
 public static class SourceTextTransform
 {
+    /// <summary>
+    /// Lowercase spellings of letters that keep no ASCII letter when their marks are removed; a capital takes a capital spelling.
+    /// </summary>
+    private static readonly FrozenDictionary<char, string> AsciiLetterSpellings = new Dictionary<char, string>
+    {
+        [ 'đ' ] = "dj",
+        [ 'ð' ] = "d",
+        [ 'æ' ] = "ae",
+        [ 'œ' ] = "oe",
+        [ 'ø' ] = "o",
+        [ 'ł' ] = "l",
+        [ 'ß' ] = "ss",
+        [ 'þ' ] = "th",
+        [ 'ı' ] = "i",
+        [ 'ħ' ] = "h",
+        [ 'ŧ' ] = "t"
+    }.ToFrozenDictionary();
+
     public static SourceCleanupPreview Preview( string source, int anchor, int active, TextTransform transform, string? fallbackLanguage = null, CancellationToken ct = default )
         => Preview( source, anchor, active, transform, fallbackLanguage, null, ct );
 
     public static SourceCleanupPreview PreviewProofingLigatures( string source, int anchor, int active, string? bookLanguage, CancellationToken ct = default )
     {
-        var documentLanguage = SourceXml.Read( source, ct ).FirstOrDefault( element => element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml )?.Effective;
+        var documentLanguage = SourceXml.Read( source, ct ).FirstOrDefault( element => element is { Local: HtmlTags.Html, Namespace: XmlNamespaces.Xhtml } )?.Effective;
         var language = LanguageTag.NormalizeOrNull( bookLanguage ) ?? LanguageTag.NormalizeOrNull( documentLanguage ) ?? "";
         return Preview( source, anchor, active, TextTransform.ExpandLigatures, language, language, ct );
     }
@@ -25,7 +45,7 @@ public static class SourceTextTransform
     private static SourceCleanupPreview Preview( string source, int anchor, int active, TextTransform transform, string? fallbackLanguage,
         string? proofingLanguage, CancellationToken ct )
     {
-        SourceStructure.CheckRange( source, anchor, active, ct );
+        TypographyText.CheckSelection( source, anchor, active, ct );
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
         var groups = TypographyText.Read( source, start, end, proofingLanguage ?? "", ct );
         var description = transform switch
@@ -53,7 +73,7 @@ public static class SourceTextTransform
                     TextTransform.SentenceCase => Sentence( original, culture, ref sentenceStart ),
                     TextTransform.Compose => original.Normalize( NormalizationForm.FormC ),
                     TextTransform.Decompose => original.Normalize( NormalizationForm.FormD ),
-                    TextTransform.ExpandLigatures => original.Length == 1 && original[ 0 ] is >= '\ufb00' and <= '\ufb06' ? original.Normalize( NormalizationForm.FormKC ) : original,
+                    TextTransform.ExpandLigatures => original is [ >= '\ufb00' and <= '\ufb06' ] ? original.Normalize( NormalizationForm.FormKC ) : original,
                     _ => throw new ArgumentOutOfRangeException( nameof( transform ) )
                 };
                 if ( changed != original )
@@ -65,9 +85,63 @@ public static class SourceTextTransform
         return SourceCleanupPreview.Apply( source, edits, ct );
     }
 
+    /// <summary>
+    /// Previews the ASCII spelling of the author text between <paramref name="anchor"/> and <paramref name="active"/>, for systems that
+    /// accept nothing else. Marks are dropped and letters without an ASCII base are spelled out: đ as dj, Đ as Dj or DJ among capitals,
+    /// æ as ae, ß as ss, ø as o, ł as l and þ as th. Every change loses information, so each one carries a warning. A word with a letter that
+    /// has no ASCII spelling, such as a Cyrillic word, stays as written and is listed; code, addresses and markup never change.
+    /// </summary>
+    public static SourceCleanupPreview PreviewAsciiFolding( string source, int anchor, int active, CancellationToken ct = default )
+    {
+        var review = new TextReview( source );
+        foreach ( var group in TypographyText.ReadSelection( source, anchor, active, ct ) )
+        {
+            var addresses = group.Addresses();
+            foreach ( Match word in TypographyText.Words().Matches( group.Text ) )
+            {
+                ct.ThrowIfCancellationRequested();
+                if ( Ascii.IsValid( word.ValueSpan ) || TypographyText.Overlaps( addresses, word.Index, word.Index + word.Length ) )
+                    continue;
+                if ( TypographyText.SpellGraphemes( group.Text, word.Index, word.Index + word.Length, ( index, length ) => AsciiSpelling( group.Text, index, length ) ) is { } graphemes )
+                {
+                    review.Change( group, word.Index, word.Length, graphemes, ErrorText.AsciiFoldingChange, ErrorText.AsciiFoldingLossy );
+                }
+                else
+                {
+                    review.Keep( group, word.Index, word.Length, ErrorText.AsciiFoldingChange, ErrorText.AsciiFoldingNoSpelling );
+                }
+            }
+        }
+        return review.Preview( ct );
+    }
+
+    /// <summary>The compatibility decomposition of the grapheme without its marks, with letters such as đ spelled out; null when a character has no ASCII form.</summary>
+    private static string? AsciiSpelling( string text, int index, int length )
+    {
+        var spelling = new StringBuilder();
+        foreach ( var character in text.Substring( index, length ).Normalize( NormalizationForm.FormKD ) )
+        {
+            if ( char.IsAscii( character ) )
+            {
+                spelling.Append( character );
+            }
+            else if ( AsciiLetterSpellings.TryGetValue( char.ToLowerInvariant( character ), out var letter ) )
+            {
+                spelling.Append( !char.IsUpper( character ) ? letter
+                    : letter.Length == 1 ? letter.ToUpperInvariant()
+                    : SerbianScript.CapitalSpelling( letter, text, index, index + length ) );
+            }
+            else if ( !TypographyText.IsCombiningMark( character ) )
+            {
+                return null;
+            }
+        }
+        return spelling.ToString();
+    }
+
     public static SourceCleanupPreview PreviewWhitespace( string source, int anchor, int active, Book book, string path, bool includeNonbreaking, CancellationToken ct = default )
     {
-        SourceStructure.CheckRange( source, anchor, active, ct );
+        TypographyText.CheckSelection( source, anchor, active, ct );
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
         using var model = new DesignDocument( source, book, path );
         var edits = new List<SourceCleanupChange>();

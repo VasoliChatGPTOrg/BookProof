@@ -20,6 +20,7 @@ public sealed partial class StudioWindow
         if ( choice is null )
             return;
         await ApplyLinkAsync( input, choice, profile, targets, UiText.LinkUpdatedDraft, Current );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -34,7 +35,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         if ( input.Range.Anchor == input.Range.Active )
         {
-            GlobalStatus.Text = Vipl.BookProof.Core.Localization.ErrorText.SelectLinkTextOrExistingAnchor;
+            GlobalStatus.Text = Core.Localization.ErrorText.SelectLinkTextOrExistingAnchor;
             return;
         }
 
@@ -44,6 +45,7 @@ public sealed partial class StudioWindow
         if ( !Current() || await Dialogs.CrossReferenceAsync( this, choices ) is not { } href )
             return;
         await ApplyLinkAsync( input, new( href ), context.Profile, targets, UiText.Format( UiText.CrossReferenceInserted, href ), Current );
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -63,7 +65,7 @@ public sealed partial class StudioWindow
 
     private void RegisterLinkCommands()
     {
-        _commandRouter.Register( "insert-link", EditLinkAsync, () => ContentEditingUnavailable() );
-        _commandRouter.Register( "insert-cross-reference", InsertCrossReferenceAsync, () => ContentEditingUnavailable() );
+        _commandRouter.Register( "insert-link", EditLinkAsync, ContentEditingUnavailable );
+        _commandRouter.Register( "insert-cross-reference", InsertCrossReferenceAsync, ContentEditingUnavailable );
     }
 }

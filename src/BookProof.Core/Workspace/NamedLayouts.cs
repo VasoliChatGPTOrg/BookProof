@@ -6,9 +6,9 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public sealed class NamedWorkspaceLayout
 {
-    public string Name { get; set; } = "";
-    public WorkspaceLayoutKind Kind { get; set; }
-    public WorkspaceLayoutPreset Preset { get; set; } = new();
+    public string Name { get; init; } = "";
+    public WorkspaceLayoutKind Kind { get; init; }
+    public WorkspaceLayoutPreset Preset { get; init; } = new();
 }
 
 /// <summary>Why a name cannot be given to a saved layout.</summary>
@@ -50,10 +50,15 @@ public static class NamedLayouts
     public static LayoutNameProblem Check( IReadOnlyList<NamedWorkspaceLayout> layouts, IEnumerable<string> reserved, string? name, string? renaming = null )
     {
         var wanted = name?.Trim() ?? "";
-        if ( wanted.Length == 0 )
-            return LayoutNameProblem.Empty;
-        if ( wanted.Length > MaximumNameLength )
-            return LayoutNameProblem.TooLong;
+        switch ( wanted.Length )
+        {
+            case 0:
+                return LayoutNameProblem.Empty;
+
+            case > MaximumNameLength:
+                return LayoutNameProblem.TooLong;
+        }
+
         if ( reserved.Contains( wanted, StringComparer.OrdinalIgnoreCase ) )
             return LayoutNameProblem.Reserved;
         return layouts.Any( layout => Same( layout.Name, wanted ) && !Same( layout.Name, renaming ) ) ? LayoutNameProblem.Taken : LayoutNameProblem.None;

@@ -11,16 +11,8 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            string Chapter() => studio.Session.Project.After!.GetDocumentSource( "second.xhtml" );
-            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
             var chapter = Chapter();
             var navigation = Navigation();
-            void SelectHeading()
-            {
-                editor.TextArea.Focus();
-                editor.Select( editor.Text.IndexOf( ">Shared title</h2>", StringComparison.Ordinal ) + 2, 0 );
-                Dispatcher.UIThread.RunJobs();
-            }
 
             SelectHeading();
             AttributeDialogRequest? offered = null;
@@ -31,7 +23,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "element-attributes" );
             Check( offered is { Target.Element: "h2" } && offered.Target.Attributes.SequenceEqual( new ElementAttribute[] { new( "id", "target-heading" ) } ) && offered.Permitted.Contains( "class" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.AttributesCouldNotBeChanged, Vipl.BookProof.Core.Localization.ErrorText.Format( Vipl.BookProof.Core.Localization.ErrorText.TheIDIsAlreadyUsedInThisDocument, "start" ) )
+                && studio.GlobalStatus.Text == UiText.Format( UiText.AttributesCouldNotBeChanged, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.TheIDIsAlreadyUsedInThisDocument, "start" ) )
                 && Chapter() == chapter,
                 "A duplicate ID was not refused: " + studio.GlobalStatus.Text );
 
@@ -44,7 +36,17 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "undo" );
             Check( Chapter() == chapter && Navigation() == navigation, "Undo did not restore both documents" );
-            studio.CloseTestSession();
+            return;
+
+            string Chapter() => studio.Session.Project.After!.GetDocumentSource( "second.xhtml" );
+            string Navigation() => studio.Session.Project.After!.GetDocumentSource( "nav.xhtml" );
+
+            void SelectHeading()
+            {
+                editor.TextArea.Focus();
+                editor.Select( editor.Text.IndexOf( ">Shared title</h2>", StringComparison.Ordinal ) + 2, 0 );
+                Dispatcher.UIThread.RunJobs();
+            }
         } );
 
         Test( "The attributes dialog edits, removes and adds attributes and yields the written attributes when unchanged",

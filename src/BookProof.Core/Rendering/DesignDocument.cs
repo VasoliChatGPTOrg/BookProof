@@ -8,7 +8,6 @@ namespace Vipl.BookProof.Core;
 /// <summary>Local XHTML editing surface. Text operations retain existing inline nodes and IDs.</summary>
 public sealed partial class DesignDocument : IDisposable
 {
-    private readonly IDocument _document;
     private readonly Dictionary<int, int> _sourceEnds;
     private readonly DesignXhtmlSource? _xhtml;
     private readonly string _source;
@@ -16,9 +15,9 @@ public sealed partial class DesignDocument : IDisposable
 
     public IReadOnlyList<IElement> Blocks { get; }
 
-    public IElement? Body => _document.Body;
+    public IElement? Body => Document.Body;
 
-    internal IDocument Document => _document;
+    internal IDocument Document { get; }
 
     internal bool HasUnresolvedStylesheets { get; }
 
@@ -36,34 +35,33 @@ public sealed partial class DesignDocument : IDisposable
     private DesignDocument( string source, string? path, IReadOnlyDictionary<string, ImmutableArray<byte>>? resources )
     {
         _source = source;
-        _document = new HtmlParser( new HtmlParserOptions
+        Document = new HtmlParser( new HtmlParserOptions
         {
             IsKeepingSourceReferences = true
         }, BrowsingContext.New( CssEnvironment.Configuration ) ).ParseDocument( source );
         _sourceEnds = ReadSourceEnds( source, out _xhtml );
-        Blocks = GetBlocks( _document );
+        Blocks = GetBlocks( Document );
         EstimateBlockEnds();
-        if ( resources is not null && path is not null )
+        if ( resources is null || path is null )
+            return;
+        foreach ( var resource in Book.LocalStylesheetPaths( Document, path ) )
         {
-            foreach ( var resource in Book.LocalStylesheetPaths( _document, path ) )
-            {
-                if ( !resources.TryGetValue( resource, out var bytes ) )
-                    continue;
-                var style = _document.CreateElement( HtmlTags.Style );
-                style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
-                style.TextContent = Book.Decode( bytes );
-                _document.Head?.AppendChild( style );
-                _injectedStylesheets.Add( style );
-            }
-            HasUnresolvedStylesheets = _document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Length != _injectedStylesheets.Count;
+            if ( !resources.TryGetValue( resource, out var bytes ) )
+                continue;
+            var style = Document.CreateElement( HtmlTags.Style );
+            style.SetAttribute( MarkupAttributes.DataBookproofInjected, resource );
+            style.TextContent = Book.Decode( bytes );
+            Document.Head?.AppendChild( style );
+            _injectedStylesheets.Add( style );
         }
+        HasUnresolvedStylesheets = Document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ).Length != _injectedStylesheets.Count;
     }
 
     /// <summary>
     /// The source index of an element's start tag, or null for an element the HTML parser implied, such as the empty
     /// paragraph a stray end tag creates; AngleSharp reports a negative position for those.
     /// </summary>
-    public static int? SourceStart( IElement element ) => element.SourceReference?.Position.Index is { } index && index >= 0 ? index : null;
+    public static int? SourceStart( IElement element ) => element.SourceReference?.Position.Index is { } index and >= 0 ? index : null;
 
     /// <summary>
     /// Ends each block the XHTML reader did not measure at its end tag or, without one, where the next block in the source
@@ -110,7 +108,7 @@ public sealed partial class DesignDocument : IDisposable
     /// <summary>One computed property of an element of a parsed document, or null when its style cannot be computed.</summary>
     public static string? ComputedValue( IElement element, string property ) => CssEnvironment.ComputedStyle( element )?.GetPropertyValue( property );
 
-    public IReadOnlyDictionary<string, string> Formatting( IElement element )
+    public static IReadOnlyDictionary<string, string> Formatting( IElement element )
     {
         var css = CssEnvironment.ComputedStyle( element );
         return css?.ToDictionary( p => p.Name, p => p.Value, StringComparer.Ordinal ) ?? [];
@@ -119,8 +117,6 @@ public sealed partial class DesignDocument : IDisposable
     /// <summary>Selected paragraph indices, excluding an empty endpoint at the next paragraph's start.</summary>
     public ImmutableArray<int> SelectedBlockIndices( DocumentSelection? selection, int fallback = - 1 )
     {
-        ImmutableArray<int> SingleBlock() => fallback >= 0 && fallback < Blocks.Count ? [ fallback ] : [];
-
         if ( selection is null || selection.Anchor == selection.Active )
             return SingleBlock();
         if ( selection.Anchor.Side != selection.Active.Side || selection.Anchor.Path != selection.Active.Path )
@@ -148,6 +144,8 @@ public sealed partial class DesignDocument : IDisposable
             .Select( ( element, index ) => ( Element: element, Index: index ) )
             .Where( item => SourceStart( item.Element ) is { } opening && opening < end && ElementSourceEnd( item.Element, opening ) > start )
             .Select( item => item.Index ) ];
+
+        ImmutableArray<int> SingleBlock() => fallback >= 0 && fallback < Blocks.Count ? [ fallback ] : [];
     }
 
     public string Source
@@ -157,7 +155,7 @@ public sealed partial class DesignDocument : IDisposable
             if ( _xhtml is not null )
                 return _xhtml.Source;
 
-            using var clone = ( IDocument ) _document.Clone( true );
+            using var clone = ( IDocument ) Document.Clone();
             foreach ( var style in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
             {
                 style.Remove();
@@ -166,6 +164,10 @@ public sealed partial class DesignDocument : IDisposable
             return XmlSyntax.Utf8Declaration + clone.DocumentElement.ToHtml( ContentDocument.Formatter );
         }
     }
+
+    /// <summary>The source range of a block, from its start tag to the end of its element, or null for a block the parser implied.</summary>
+    public ( int Start, int End )? BlockSourceRange( int index ) =>
+        index >= 0 && index < Blocks.Count && SourceStart( Blocks[ index ] ) is { } start && _sourceEnds.TryGetValue( start, out var end ) && end > start ? ( start, end ) : null;
 
     public int? BlockAtSourceOffset( int offset )
     {
@@ -178,7 +180,7 @@ public sealed partial class DesignDocument : IDisposable
         return null;
     }
 
-    public IElement? ElementAtSourceOffset( int offset ) => _document.All
+    public IElement? ElementAtSourceOffset( int offset ) => Document.All
         .Where( e => SourceStart( e ) is { } start && start <= offset && _sourceEnds.TryGetValue( start, out var end ) && offset < end )
         .OrderByDescending( SourceStart ).FirstOrDefault()
         ?? ( BlockAtSourceOffset( offset ) is { } block ? Blocks[ block ] : null );
@@ -187,7 +189,7 @@ public sealed partial class DesignDocument : IDisposable
     {
         if ( sourceOffset is { } offset && BlockAtSourceOffset( offset ) is { } sourceBlock )
             return sourceBlock;
-        var target = string.IsNullOrEmpty( elementId ) ? null : _document.GetElementById( elementId );
+        var target = string.IsNullOrEmpty( elementId ) ? null : Document.GetElementById( elementId );
         return BlockContaining( Blocks, target );
     }
 
@@ -244,7 +246,7 @@ public sealed partial class DesignDocument : IDisposable
     /// </summary>
     private bool TryResolveElement( DocumentLocation location, out IElement? element )
     {
-        var known = location.BlockIndex is { } candidate && candidate >= 0 && candidate < Blocks.Count ? candidate : ( int? ) null;
+        var known = location.BlockIndex is { } candidate and >= 0 && candidate < Blocks.Count ? candidate : ( int? ) null;
         if ( string.IsNullOrEmpty( location.ElementId ) )
         {
             element = ( known ?? BlockAtAnchor( location.ElementId, null ) ) is { } block ? Blocks[ block ] : null;
@@ -255,7 +257,7 @@ public sealed partial class DesignDocument : IDisposable
             element = Blocks[ index ];
             return true;
         }
-        element = _document.All.Count( e => e.Id == location.ElementId ) > 1 ? null : _document.GetElementById( location.ElementId );
+        element = Document.All.Count( e => e.Id == location.ElementId ) > 1 ? null : Document.GetElementById( location.ElementId );
         return element is not null;
     }
 
@@ -404,7 +406,7 @@ public sealed partial class DesignDocument : IDisposable
         }
         if ( nodes.Length == 0 )
         {
-            var text = _document.CreateTextNode( "" );
+            var text = Document.CreateTextNode( "" );
             SetText( text, value );
             element.AppendChild( text );
             return;
@@ -414,20 +416,23 @@ public sealed partial class DesignDocument : IDisposable
         foreach ( var node in nodes )
         {
             var length = node.Data.Length;
-            if ( removed == 0 && first && offset <= prefix && prefix <= offset + length )
+            switch ( removed )
             {
-                SetText( node, node.Data.Insert( prefix - offset, inserted ) );
-                first = false;
-            }
-            else if ( removed > 0 && offset < prefix + removed && offset + length > prefix )
-            {
-                var start = Math.Max( 0, prefix - offset );
-                var end = Math.Min( length, prefix + removed - offset );
-                SetText( node, node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ] );
-                first = false;
+                case 0 when first && offset <= prefix && prefix <= offset + length:
+                    SetText( node, node.Data.Insert( prefix - offset, inserted ) );
+                    first = false;
+                    break;
+                case > 0 when offset < prefix + removed && offset + length > prefix:
+                    var start = Math.Max( 0, prefix - offset );
+                    var end = Math.Min( length, prefix + removed - offset );
+                    SetText( node, node.Data[ .. start ] + ( first ? inserted : "" ) + node.Data[ end .. ] );
+                    first = false;
+                    break;
             }
             offset += length;
         }
+
+        return;
 
         void SetText( IText node, string text )
         {
@@ -436,5 +441,5 @@ public sealed partial class DesignDocument : IDisposable
         }
     }
 
-    public void Dispose() => _document.Dispose();
+    public void Dispose() => Document.Dispose();
 }

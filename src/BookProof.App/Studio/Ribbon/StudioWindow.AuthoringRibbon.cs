@@ -60,7 +60,8 @@ public sealed partial class StudioWindow
             Column( Row( RibbonSmall( "new-style", UiText.NewStyle, "plus" ), IconCommand( "duplicate-style", UiText.DuplicateStyle, "copy" ), IconCommand( "rename-style", UiText.RibbonRename, "change-case" ) ),
                 Row( RibbonSmall( "modify-style", UiText.RibbonModify, "edit" ), IconCommand( "find-style-instances", UiText.RibbonFindInstances, "search" ), IconCommand( "delete-style", UiText.RibbonDelete, "trash" ) ) ),
             // Promotion from the selection is definition work: it stays with the definitions, and in the gallery footer.
-            RibbonIconMenu( UiText.RibbonStyleActions, "stylesheet", ( UiText.RibbonUpdateFromSelection, "update-style-from-selection" ), ( UiText.CreateStyle, "style-from-selection" ) ) ),
+            RibbonIconMenu( UiText.RibbonStyleActions, "stylesheet", ( UiText.RibbonUpdateFromSelection, "update-style-from-selection" ), ( UiText.CreateStyle, "style-from-selection" ),
+                ( UiText.StyleInventoryCommandTitle, StyleInventoryCommand ) ) ),
         Group( UiText.RibbonOptimization,
             0,
             RibbonLarge( "optimize-styles", UiText.OptimizeStyles, "sparkle" ),
@@ -134,5 +135,7 @@ public sealed partial class StudioWindow
             Column( RibbonSmall( "insert-index-entry", UiText.RibbonMarkIndexEntry, "page-anchor" ), RibbonSmall( "insert-index", UiText.RibbonInsertIndex, "book" ) ) ),
         Group( UiText.RibbonZotero,
             4,
-            Column( RibbonSmall( "zotero-connect", UiText.RibbonConnectZotero, "sync" ), RibbonSmall( "unlink-citations", UiText.RibbonUnlinkCitations, "unlink" ) ) ) );
+            Column( RibbonSmall( "zotero-connect", UiText.RibbonConnectZotero, "sync" ), RibbonSmall( "unlink-citations", UiText.RibbonUnlinkCitations, "unlink" ) ),
+            Column( RibbonSmall( "zotero-web-connect", UiText.RibbonConnectZoteroWeb, "globe" ),
+                Row( IconCommand( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, "refresh" ), IconCommand( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, "close" ) ) ) ) );
 }

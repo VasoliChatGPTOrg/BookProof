@@ -5,7 +5,7 @@ internal sealed class ProofingSettingsDialog : StudioDialog
     internal ProofingSettingsDialog( ProofingSettings current )
     {
         Title = UiText.RibbonProofingOptions;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var scope = ChoiceField( "ProofingDefaultScope",
             [ new( ProofingScopeKind.Book, UiText.RibbonEntireBook ), new( ProofingScopeKind.Section, UiText.RibbonCurrentSection ),
                 new( ProofingScopeKind.Selection, UiText.OptimizationSelection ) ],
@@ -18,25 +18,26 @@ internal sealed class ProofingSettingsDialog : StudioDialog
         var spelling = Check( "ProofingSpellingEnabled", UiText.RibbonSpelling, current.CheckSpelling );
         var grammar = Check( "ProofingGrammarEnabled", UiText.RibbonGrammar, current.CheckGrammar );
         var typography = Check( "ProofingTypographyEnabled", UiText.TypographyGroup, current.CheckTypography );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.ProofingSettingsProjectScope ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingSettingsProjectScope ) ],
             PrimaryButton( UiText.Apply, Selected ),
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    StudioControls.Text( UiText.ProofingDefaultScope ),
+                    Text( UiText.ProofingDefaultScope ),
                     scope,
-                    StudioControls.Text( UiText.ProofingOcrProvider ),
+                    Text( UiText.ProofingOcrProvider ),
                     provider,
-                    StudioControls.Text( UiText.ProofingChecksInRun ),
+                    Text( UiText.ProofingChecksInRun ),
                     ocr,
                     spelling,
                     grammar,
                     typography,
-                    StudioControls.WrappedText( UiText.ProofingProviderAvailability )
+                    WrappedText( UiText.ProofingProviderAvailability )
                 }
             } );
+        return;
 
         CheckBox Check( string name, string label, bool value ) => Register( name, new CheckBox
         {

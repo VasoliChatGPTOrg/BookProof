@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Vipl.BookProof.App.Dialogs.Publication;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -8,7 +7,7 @@ internal sealed partial class GuiSuite
     private const string XhtmlOpen = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Generated</title></head><body>";
 
     /// <summary>Runs a generating command, checks its preview and confirms or cancels it.</summary>
-    private string[] PreviewGeneratedList( StudioWindow studio, string command, bool insert )
+    private static string[] PreviewGeneratedList( StudioWindow studio, string command, bool insert )
     {
         var ( dialog, operation ) = OpenTextDialog<GeneratedListDialog>( studio, command );
         var lines = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<string>().ToArray();
@@ -53,7 +52,6 @@ internal sealed partial class GuiSuite
             Check( code.Text.Contains( FigureList.SectionId, StringComparison.Ordinal ), "The list was not written: " + studio.GlobalStatus.Text );
             var section = XDocument.Parse( code.Text ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == FigureList.SectionId );
             var items = section.Descendants().Where( element => element.Name.LocalName == "li" ).ToArray();
-            string? Href( XElement item ) => ( string? ) item.Elements().SingleOrDefault()?.Attribute( "href" );
             Check( items.Length == 4 && Href( items[ 0 ] ) == "#f1" && Href( items[ 1 ] ) is null && items[ 1 ].Value == "No identifier" && Href( items[ 2 ] ) == "second.xhtml#f2" && Href( items[ 3 ] ) is null,
                 "The generated list does not link exactly the unique targets: " + section );
             Check( section.ElementsBeforeSelf().Last().Attribute( "id" )?.Value == "start", "The list was not inserted after the caret's block" );
@@ -71,7 +69,8 @@ internal sealed partial class GuiSuite
             // A committed transaction rebuilds the pane, so the book's own source is read instead of the earlier editor.
             Check( XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Count( element => ( string? ) element.Attribute( "id" ) == FigureList.SectionId ) == 1,
                 "Generating again added a second list: " + studio.GlobalStatus.Text );
-            studio.CloseTestSession();
+            return;
+            string? Href( XElement item ) => ( string? ) item.Elements().SingleOrDefault()?.Attribute( "href" );
         } );
 
         Test( "Insert index rebuilds the entry list from marked terms, drops locators without an occurrence, sorts for the book and undoes in one step",
@@ -90,14 +89,14 @@ internal sealed partial class GuiSuite
             Check( lines.Length == 3 && lines[ 0 ].StartsWith( "Apple", StringComparison.Ordinal ), "The preview is not sorted: " + string.Join( " | ", lines ) );
             var index = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "ul" );
             var entries = index.Elements().ToArray();
-            string[] Targets( XElement entry ) => [ .. entry.Elements().Where( element => element.Name.LocalName == "a" ).Select( element => ( string ) element.Attribute( "href" )! ) ];
             Check( entries.Length == 3 && entries[ 0 ].Elements().First().Value == "Apple" && Targets( entries[ 0 ] ).SequenceEqual( [ "book.xhtml#bookproof-index-2" ] ),
                 "Apple did not get its own entry first: " + index );
             Check( entries[ 1 ].Value == "See also: mammals", "The hand-written entry was changed or moved out of order: " + index );
             Check( Targets( entries[ 2 ] ).SequenceEqual( [ "book.xhtml#bookproof-index-1", "book.xhtml#bookproof-index-3" ] ) && entries[ 2 ].Elements().Where( element => element.Name.LocalName == "a" ).Select( element => element.Value ).SequenceEqual( [ "1", "2" ] ),
                 "The zebra entry kept a dead locator or missed an occurrence: " + index );
             UndoRestores( studio, () => Preserved( studio.Session.Project.After!, baseline ), "Undo did not restore both documents" );
-            studio.CloseTestSession();
+            return;
+            string[] Targets( XElement entry ) => [ .. entry.Elements().Where( element => element.Name.LocalName == "a" ).Select( element => ( string ) element.Attribute( "href" )! ) ];
         } );
 
         Test( "Compare names each pane by its role, swapping changes only their order and the status bar repeats no editor mode",
@@ -105,10 +104,6 @@ internal sealed partial class GuiSuite
         {
             var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
             Execute( studio, "two-way" );
-            Border Header( BookSide side ) => SourceHeader( studio, side );
-            string Title( BookSide side ) => Header( side ).GetVisualDescendants().OfType<TextBlock>().First().Text!;
-            string File( BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == $"Studio{side}SourceFile" ).Text!;
-            double Left( BookSide side ) => Header( side ).TranslatePoint( default, studio )!.Value.X;
 
             Check( Title( BookSide.Revision ) == UiText.CurrentEpubSourceHeader && Title( BookSide.Original ) == UiText.OriginalEpubSourceHeader,
                 $"Pane titles: {Title( BookSide.Original )} / {Title( BookSide.Revision )}" );
@@ -124,6 +119,15 @@ internal sealed partial class GuiSuite
 
             Check( !studio.Commands[ "view-code" ].OfType<Button>().Any( button => button.Classes.Contains( "studio-editor-mode" ) ), "The status bar still repeats the editor modes" );
             studio.CloseTestSession();
+            return;
+
+            Border Header( BookSide side ) => SourceHeader( studio, side );
+
+            string Title( BookSide side ) => Header( side ).GetVisualDescendants().OfType<TextBlock>().First().Text!;
+
+            string File( BookSide side ) => studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == $"Studio{side}SourceFile" ).Text!;
+
+            double Left( BookSide side ) => Header( side ).TranslatePoint( default, studio )!.Value.X;
         } );
 
         Test( "A document tab offers Close others, Maximize editor and Reveal in Resources and names the tracked issue of Pin, Split and Float",
@@ -141,7 +145,6 @@ internal sealed partial class GuiSuite
             Pump( studio.DocumentTabActionTask );
             Settle( studio );
             Check( studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).SequenceEqual( [ "second.xhtml" ] ), "Close others did not leave exactly the chosen tab" );
-            studio.CloseTestSession();
         } );
     }
 }

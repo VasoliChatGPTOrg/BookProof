@@ -69,7 +69,13 @@ public static class SourceLanguage
             throw new InvalidDataException( ErrorText.ChooseTagInheritOrUnknownLanguage );
         }
 
-        var value = setting.Mode == LanguageMode.Inherit ? null : setting.Mode == LanguageMode.Unknown ? "" : LanguageTag.Normalize( setting.Tag ?? "" );
+        var value = setting.Mode switch
+        {
+            LanguageMode.Inherit => null,
+            LanguageMode.Unknown => "",
+            LanguageMode.Tag => LanguageTag.Normalize( setting.Tag ?? "" ),
+            _ => throw new InvalidDataException( ErrorText.ChooseTagInheritOrUnknownLanguage )
+        };
         var elements = Read( source, ct );
         var element = elements.SingleOrDefault( element => element.Start == target.Offset && element.End == target.End && element.Name == target.Name && element.Namespace == XmlNamespaces.Xhtml ) ?? throw new InvalidDataException( ErrorText.TheLanguageTargetIsNoLongerAvailable );
         if ( target.Document && element.Start != elements.Min( item => item.Start ) )
@@ -105,17 +111,16 @@ public static class SourceLanguage
                 changes.Add( new( start, length, before, after, value is null ? ErrorText.InheritSourceLanguage : ErrorText.SetSourceLanguage ) );
             }
         }
-        if ( missing.Count > 0 )
+        if ( missing.Count == 0 )
+            return SourceCleanupPreview.Apply( source, changes, ct );
+        var position = element.OpenEnd - 1;
+        if ( source[ position - 1 ] == '/' )
         {
-            var position = element.OpenEnd - 1;
-            if ( source[ position - 1 ] == '/' )
-            {
-                position --;
-            }
-
-            var attributes = string.Concat( missing.Select( name => " " + name + "=\"" + value + "\"" ) );
-            changes.Add( new( position, 0, "", attributes, ErrorText.SetSourceLanguage ) );
+            position --;
         }
+
+        var attributes = string.Concat( missing.Select( name => " " + name + "=\"" + value + "\"" ) );
+        changes.Add( new( position, 0, "", attributes, ErrorText.SetSourceLanguage ) );
         return SourceCleanupPreview.Apply( source, changes, ct );
     }
 
@@ -125,11 +130,8 @@ public static class SourceLanguage
     private static List<SourceElement> Read( string source, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToList();
-        if ( elements.Count( element => element.Depth == 0 && element.Local == HtmlTags.Html && element.Namespace == XmlNamespaces.Xhtml ) != 1 )
-        {
-            throw new InvalidDataException( ErrorText.LanguageEditingRequiresOneXHTMLDocumentRoot );
-        }
-
-        return elements;
+        return elements.Count( element => element is { Depth: 0, Local: HtmlTags.Html, Namespace: XmlNamespaces.Xhtml } ) != 1
+            ? throw new InvalidDataException( ErrorText.LanguageEditingRequiresOneXHTMLDocumentRoot )
+            : elements;
     }
 }

@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
         var personal = command == "add-personal-word";
-        IReadOnlyList<ProofingTerm> dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
+        var dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
         if ( !Current() )
             return;
         var title = personal ? UiText.RibbonPersonalDictionary : UiText.RibbonProjectDictionary;
@@ -62,6 +62,7 @@ public sealed partial class StudioWindow
         }
         UpdateContentCommands();
         GlobalStatus.Text = UiText.ProofingDictionaryTermAdded;
+        return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
@@ -116,10 +117,10 @@ public sealed partial class StudioWindow
         token.ThrowIfCancellationRequested();
         await WriteFileAsync( FileWrite.ProofingDictionary,
             async () =>
-        {
-            await Storage.WriteProofingDictionaryAsync( path, choice.Language, entries, protectedPaths );
-            GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryExported, Path.GetFileName( path ) );
-        } );
+            {
+                await Storage.WriteProofingDictionaryAsync( path, choice.Language, entries, protectedPaths );
+                GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryExported, Path.GetFileName( path ) );
+            } );
     } );
 
     private Task RunDictionaryDialogAsync( string command,

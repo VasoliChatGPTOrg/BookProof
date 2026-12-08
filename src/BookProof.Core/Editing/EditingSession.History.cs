@@ -38,11 +38,33 @@ public sealed partial class EditingSession
             return;
         }
 
+        if ( previous.ReferencesOnly )
+        {
+            ct.ThrowIfCancellationRequested();
+            _history.Move( Capture( after, ct ) with
+            {
+                References = Project.References,
+                ReferencesOnly = true
+            }, redo );
+            Project.ReplaceReferences( previous.References! );
+            Touch();
+            return;
+        }
+
         if ( previous.Annotations is { } annotations )
         {
             ct.ThrowIfCancellationRequested();
             _history.Move( CaptureAnnotations( after, ct ), redo );
             Workspace.Annotations = annotations;
+            Touch();
+            return;
+        }
+
+        if ( previous.Ink is { } ink )
+        {
+            ct.ThrowIfCancellationRequested();
+            _history.Move( CaptureInk( after, ct ), redo );
+            Workspace.Ink = ink;
             Touch();
             return;
         }
@@ -65,13 +87,19 @@ public sealed partial class EditingSession
         _history.Move( Capture( after, ct ) with
         {
             Citations = previous.Citations is null ? null : Project.Citations,
+            References = previous.References is null ? null : Project.References,
             PreserveUnselectedDrafts = previous.PreserveUnselectedDrafts
-        }, redo );
+        },
+            redo );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
         if ( previous.Citations is { } citations )
         {
             Project.ReplaceCitations( citations );
+        }
+        if ( previous.References is { } references )
+        {
+            Project.ReplaceReferences( references );
         }
 
         Touch();
@@ -80,7 +108,7 @@ public sealed partial class EditingSession
 
     private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, ct ), [ .. Project.Reviewed ] );
 
-    private bool PreservesDrafts( Snapshot previous ) => previous.CitationOnly || previous.Annotations is not null || previous.PreserveUnselectedDrafts && Project.After is { } book &&
+    private bool PreservesDrafts( Snapshot previous ) => previous.CitationOnly || previous.ReferencesOnly || previous.Annotations is not null || previous.Ink is not null || previous.PreserveUnselectedDrafts && Project.After is { } book &&
         Buffers.Where( buffer => buffer.Modified ).All( buffer => book.FindResource( buffer.Path ) is { IsText: true } &&
             book.GetResourceSource( buffer.Path ) == buffer.Baseline && previous.Book.HasSource( buffer.Path, buffer.Baseline ) );
 
@@ -91,8 +119,15 @@ public sealed partial class EditingSession
         internal CitationLibrary? Citations { get; init; }
         internal bool CitationOnly { get; init; }
 
+        /// <summary>The reference systems before a change (#606); with ReferencesOnly the snapshot restores nothing else.</summary>
+        internal ReferenceSystemLibrary? References { get; init; }
+        internal bool ReferencesOnly { get; init; }
+
         /// <summary>The annotations before an annotation-only change; such a snapshot restores nothing else.</summary>
         internal ImmutableArray<ReadingAnnotation>? Annotations { get; init; }
+
+        /// <summary>The ink before an ink-only change; such a snapshot restores nothing else.</summary>
+        internal ImmutableArray<InkStroke>? Ink { get; init; }
         internal ImmutableArray<ReviewFlag> ReviewFlags { get; init; } = [];
         internal bool PreserveUnselectedDrafts { get; init; }
     }
@@ -101,12 +136,12 @@ public sealed partial class EditingSession
     {
         ct.ThrowIfCancellationRequested();
         var reviewedBefore = Project.Reviewed;
-        var inverse = previous.ReviewFlags.Select( flag => new ReviewFlag( flag.Fingerprint, reviewedBefore.Contains( flag.Fingerprint ) ) ).ToImmutableArray();
-        var current = reviewedBefore;
-        foreach ( var flag in previous.ReviewFlags )
+        var inverse = previous.ReviewFlags.Select( flag => flag with
         {
-            current = flag.Reviewed ? current.Add( flag.Fingerprint ) : current.Remove( flag.Fingerprint );
-        }
+            Reviewed = reviewedBefore.Contains( flag.Fingerprint )
+        } ).ToImmutableArray();
+        var current = previous.ReviewFlags.Aggregate( reviewedBefore,
+            ( reviewed, flag ) => flag.Reviewed ? reviewed.Add( flag.Fingerprint ) : reviewed.Remove( flag.Fingerprint ) );
 
         var version = ChangeVersion;
         var revision = BookRevision.Capture( after );
@@ -147,7 +182,8 @@ public sealed partial class EditingSession
     }
 
     /// <summary>Logical UTF-16 decision payloads also consume the retained-history budget.</summary>
-    private static long ReviewMetadataBytes( Snapshot snapshot ) => ( snapshot.Citations?.HistoryBytes ?? 0 ) +
-        ( snapshot.Annotations?.Sum( annotation => ( long ) ( annotation.Excerpt.Length + ( annotation.Note?.Length ?? 0 ) + annotation.Path.Length ) * sizeof( char ) ) ?? 0 ) + snapshot.Reviewed.Sum( fingerprint => ( long ) fingerprint.Length * sizeof( char ) ) +
+    private static long ReviewMetadataBytes( Snapshot snapshot ) => ( snapshot.Citations?.HistoryBytes ?? 0 ) + ( snapshot.References?.HistoryBytes ?? 0 ) +
+        ( snapshot.Annotations?.Sum( annotation => ( long ) ( annotation.Excerpt.Length + ( annotation.Note?.Length ?? 0 ) + annotation.Path.Length ) * sizeof( char ) ) ?? 0 ) +
+        ( snapshot.Ink is { } ink ? ReadingInk.HistoryBytes( ink ) : 0 ) + snapshot.Reviewed.Sum( fingerprint => ( long ) fingerprint.Length * sizeof( char ) ) +
         snapshot.ReviewFlags.Sum( flag => ( long ) flag.Fingerprint.Length * sizeof( char ) + sizeof( bool ) );
 }

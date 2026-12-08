@@ -40,9 +40,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Button>().Any( item => item.Tag is DocumentLocation { ElementId: "book-widget" } ) );
             Check( buffer.Draft == draft, "Returning to Design changed the unsupported source" );
-            studio.CloseTestSession();
         } );
 
+        // Issue #9 (DESIGN-06): neutral proofing typography and reading fonts are kept apart from the EPUB styles and change
+        // neither the book nor its draft. Issue #501 (TD-54): the scripted answer ignores the zoom it is given, so it is a
+        // discard.
         Test( "Neutral proofing and reading fonts preserve the book typography and draft",
             () =>
         {
@@ -54,10 +56,8 @@ internal sealed partial class GuiSuite
             var studio = OpenRevision( book );
             var buffer = studio.Session.Open( BookSide.Revision, path );
 
-            SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
-                .Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "proofing-text" } );
             Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "EPUB typography did not reach Design" );
-            studio.DialogAnswers.Presentation = ( paper, zoom ) =>
+            studio.DialogAnswers.Presentation = ( paper, _ ) =>
             {
                 paper.Typography = DocumentTypography.Proofing;
                 paper.Font = ReadingFont.Monospace;
@@ -68,13 +68,16 @@ internal sealed partial class GuiSuite
             Check( proofing.FontSize == StylePresentation.DefaultFontSize * 1.25, "Neutral proofing used the book font size" );
             Check( proofing.TextAlignment == TextAlignment.Left, "Neutral proofing retained book alignment" );
             Check( proofing.FontFamily == StudioControls.Mono, "The reading font override was ignored" );
-            Check( proofing.Inlines!.OfType<Run>().Any( run => run.Text == "emphasis" && run.FontStyle == FontStyle.Italic ) );
+            Check( proofing.Inlines!.OfType<Run>().Any( run => run is { Text: "emphasis", FontStyle: FontStyle.Italic } ) );
             Check( buffer.Draft == source && !buffer.Modified, "Reading preferences changed the draft" );
 
             Execute( studio, "reset-document-view" );
             Check( Paragraph() is { FontSize: 30, TextAlignment: TextAlignment.Right }, "Reset did not restore EPUB typography" );
             Check( studio.State.PresentationFor( BookSide.Revision ).Font == ReadingFont.Book );
-            studio.CloseTestSession();
+            return;
+
+            SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
+                .Single( paragraph => paragraph.Tag is DocumentLocation { ElementId: "proofing-text" } );
         } );
 
         Test( "Design renders lists table spans quotations notes and local images while preserving media source",
@@ -130,12 +133,12 @@ internal sealed partial class GuiSuite
             Check( cellEditors.Any( paragraph => paragraph.Tag is DocumentLocation { ElementId: "table-text" } ), "The table lost its editable paragraph" );
 
             WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Any( image => image.Source is not null ) );
-            var diagram = flow.GetVisualDescendants().OfType<Image>().Single( image => image.Source is not null && Avalonia.Automation.AutomationProperties.GetName( image ) == imageName );
-            Check( Avalonia.Automation.AutomationProperties.GetName( diagram ) == imageName, "The picture lost its alternate text" );
+            var diagram = flow.GetVisualDescendants().OfType<Image>().Single( image => image.Source is not null && AutomationProperties.GetName( image ) == imageName );
+            Check( AutomationProperties.GetName( diagram ) == imageName, "The picture lost its alternate text" );
             var fallbacks = flow.GetVisualDescendants().OfType<TextBlock>().Select( item => item.Text ).ToArray();
             Check( fallbacks.Contains( UiText.Format( UiText.DesignImageOpenInCode, missingImage ) ) );
             WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Any( image => image.Source is not null &&
-                Avalonia.Automation.AutomationProperties.GetName( image ) == UiText.DesignBookImage ) );
+                AutomationProperties.GetName( image ) == UiText.DesignBookImage ) );
             var mixed = flow.GetVisualDescendants().OfType<SelectableTextBlock>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "mixed-media" } );
             Check( mixed.Parent is not EditableDesignParagraph, "An editor exposed text that Design could not display" );
@@ -143,7 +146,6 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
             Check( editor.Text == source, "Rendering changed the XHTML source" );
-            studio.CloseTestSession();
         } );
 
         Test( "Design applies its CSS subset and offers Code help for preserved source",
@@ -176,7 +178,6 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ path ].Text == source, "Code lost source outside the CSS subset" );
-            studio.CloseTestSession();
         } );
     }
 }

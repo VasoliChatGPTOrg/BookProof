@@ -159,9 +159,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('id: verify-windows', verification)
         preview = workflow.split('- name: Publish Windows x64 download for manual testing', 1)[1]
         artifact = preview.split('- uses: actions/upload-artifact', 1)[1].split('\n  release:', 1)[0]
-        self.assertIn("needs.test.result == 'failure' && steps.verify-windows.outcome == 'success'", artifact)
+        self.assertIn("needs.checks.result == 'failure' && steps.verify-windows.outcome == 'success'", artifact)
         self.assertIn("steps.preview.outcome != 'success'", artifact)
         self.assertIn('path: artifacts/downloads/*', artifact)
+
+    # Build 759: x86 verification failed after x64 passed and the draft was discarded.
+    def test_verified_windows_x64_survives_another_runtimes_failed_verification(self):
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        backup = workflow.split('- name: Retain verified Windows x64 for manual testing if another package fails', 1)[1].split('- name:', 1)[0]
+        self.assertIn("matrix.rid == 'win-x64' && steps.verify-windows.outcome == 'success'", backup)
+        self.assertIn('path: artifacts/downloads/BookProof-*-win-x64.exe', backup)
+        self.assertIn('continue-on-error: true', backup)
 
 
 class GitHubRequestTests(unittest.TestCase):

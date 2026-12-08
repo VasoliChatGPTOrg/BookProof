@@ -19,7 +19,7 @@ internal sealed partial class CoreSuite
         await Test( "Unicode whitespace cleanup keeps nonbreaking space and CSS-defined preservation when requested", CheckWhitespace );
     }
 
-    private Task RefuseOverlappingProofingReplacements()
+    private static Task RefuseOverlappingProofingReplacements()
     {
         var source = XhtmlSource( "<p>First ﬀ.</p>" );
         var diagnostics = ProofingRun.Inspect( "book.xhtml", source, 0, source.Length, "en", new() );
@@ -39,7 +39,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckLigatureLanguageFallback()
+    private static Task CheckLigatureLanguageFallback()
     {
         var source = XhtmlSource( "<p>Oﬃce <span lang='fr'>ﬂeur</span> <span lang='bad_tag'>ﬁ</span></p>" );
         var preview = SourceTextTransform.PreviewProofingLigatures( source, 0, source.Length, null );
@@ -48,7 +48,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckSentenceCase()
+    private static Task CheckSentenceCase()
     {
         var source = XhtmlSource( "<p lang='sr-Latn'><em id='part'>ǆ</em>UNGLa. lJUBAV.</p>" );
         var start = source.IndexOf( "ǆ", StringComparison.Ordinal );
@@ -58,7 +58,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckNormalization()
+    private static Task CheckNormalization()
     {
         const string decomposed = "c\u030c";
         var source = XhtmlSource( $"<p id='{decomposed}'><a href='#{decomposed}'>{decomposed}</a> <code>{decomposed}</code></p>" );
@@ -70,7 +70,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private async Task CheckWhitespace()
+    private static async Task CheckWhitespace()
     {
         const string preserved = "<p style='white-space:pre-wrap'>keep   exactly</p>";
         var source = XhtmlSource( "<p>Join&#160;terms   on\nthis line</p>" + preserved + "<pre>Keep   code</pre>" );
@@ -83,7 +83,7 @@ internal sealed partial class CoreSuite
         Check( include.After.Contains( "Join terms on this line", StringComparison.Ordinal ) );
     }
 
-    private Task CheckContentLanguages()
+    private static Task CheckContentLanguages()
     {
         var source = XhtmlSource( "<p lang='sr-Latn'>Jedan <em>dva</em><span xml:lang='de'>Deutsch</span><i lang=''>Unknown</i></p><p>Plain</p>" );
         var uses = ContentLanguages.Read( "book.xhtml", source );
@@ -93,7 +93,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckRepeatedText()
+    private static Task CheckRepeatedText()
     {
         const string passage = "An adjacent duplicate passage";
         var source = XhtmlSource( $"<p>{passage}</p><p>An adjacent <em>duplicate</em> passage</p><p>Different text</p><p>{passage}</p><pre>{passage}\n{passage}</pre>" );
@@ -103,16 +103,16 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckMixedScripts()
+    private static Task CheckMixedScripts()
     {
         var source = XhtmlSource( "<p lang='en'>pаssage <em>proper</em> <span lang='sr-Cyrl'>пример</span> id_pаssage <code>pаssage</code></p>" );
         var match = ScriptDiagnostics.Inspect( source, 0, source.Length ).Single();
-        Check( match.Word == "pаssage" && match.Suggestion == "passage" && match.Scripts == "Latn / Cyrl" );
+        Check( match is { Word: "pаssage", Suggestion: "passage", Scripts: "Latn / Cyrl" } );
         Check( source.Substring( match.Range.Offset, match.Range.Length ) == match.Word );
         return Task.CompletedTask;
     }
 
-    private Task CheckConfusableSelection()
+    private static Task CheckConfusableSelection()
     {
         var source = XhtmlSource( "<p lang='en'>pаssage tеxt id_pаssage <span lang='el'>pаssage</span><code>pаssage</code></p>" );
         var preview = ScriptDiagnostics.PreviewConfusables( source, 0, source.Length );
@@ -122,7 +122,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckSerbianTransliteration()
+    private static Task CheckSerbianTransliteration()
     {
         var source = XhtmlSource( "<p lang='sr'>LJUBAV Njegoš nadživeti injekcija <em>čovek</em> <span lang='en'>Language</span></p>" );
         var cyrillic = SerbianTransliteration.Preview( source, 0, source.Length, true, false );
@@ -131,7 +131,7 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
-    private Task CheckDehyphenation()
+    private static Task CheckDehyphenation()
     {
         var source = XhtmlSource( "<p>exam-\nple and well-\nknown co\u00adpy</p><pre>exam-\nple</pre>" );
         var wrap = OcrHyphenation.Preview( source, 0, source.Length, false );

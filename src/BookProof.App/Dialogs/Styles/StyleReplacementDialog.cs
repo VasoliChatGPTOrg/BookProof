@@ -15,23 +15,42 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
     {
         var styles = catalog.Styles;
         Title = UiText.RibbonReplaceStyle;
-        Classes.Add( "studio-style-replacement-dialog" );
+        Classes.Add( StudioClasses.StyleReplacementDialog );
         var options = StyleOptions( catalog );
         var source = ChoiceField( "StyleReplacementSource", options, styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId ) ?? styles[ 0 ], UiText.StyleReplacementSource );
         var target = ChoiceField( "StyleReplacementTarget", options, styles.FirstOrDefault( style => style.Id != ( ( DialogOption<NamedStyle> ) source.SelectedItem! ).Value.Id ) ?? styles[ 0 ], UiText.StyleReplacementTarget );
         DialogOption<string?>[] scopes = [ new( null, UiText.OptimizationEntireEpub ),
-            .. ( activePath is null ? [] : new[]
+            .. activePath is null ? [] : new[]
 {
     new DialogOption<string?>( activePath, UiText.Format( UiText.StyleReplacementDocument, activePath ) )
-} ) ];
+} ];
         var scope = ChoiceField( "StyleReplacementScope", scopes, null, UiText.OptimizationScope );
         var matches = Register( "StyleReplacementMatches", new ListBox
         {
-            Classes = { "studio-style-replacement-matches" }
         }, UiText.StyleReplacementMatches );
-        var status = Register( "StyleReplacementStatus", StudioControls.WrappedText( "" ) );
+        var status = Register( "StyleReplacementStatus", WrappedText( "" ) );
         var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
         Register( "StyleReplacementReplace", replace );
+
+        foreach ( var field in new[] { source, target, scope } )
+        {
+            field.SelectionChanged += ( _, _ ) => Refresh();
+        }
+
+        Refresh();
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleReplacementHelp ) ],
+            replace,
+            new StackPanel
+            {
+                Classes = { StudioClasses.DialogForm },
+                Children =
+                {
+                    Text( UiText.StyleReplacementSource ), source, Text( UiText.StyleReplacementTarget ), target,
+                    Text( UiText.OptimizationScope ), scope, matches, status
+                }
+            } );
+        return;
+
         void Refresh()
         {
             _choice = null;
@@ -57,23 +76,5 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
 
             replace.IsEnabled = _choice is not null;
         }
-
-        foreach ( var field in new[] { source, target, scope } )
-        {
-            field.SelectionChanged += ( _, _ ) => Refresh();
-        }
-
-        Refresh();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( UiText.StyleReplacementHelp ) ],
-            replace,
-            new StackPanel
-            {
-                Classes = { "studio-dialog-form" },
-                Children =
-                {
-                    StudioControls.Text( UiText.StyleReplacementSource ), source, StudioControls.Text( UiText.StyleReplacementTarget ), target,
-                    StudioControls.Text( UiText.OptimizationScope ), scope, matches, status
-                }
-            } );
     }
 }

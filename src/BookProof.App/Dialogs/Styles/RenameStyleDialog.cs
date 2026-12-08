@@ -14,16 +14,17 @@ internal abstract class RenameDialog : StudioDialog
         name.MaxLength = maximumLength;
         var rename = PrimaryButton( action, () => name.Text?.Trim() );
         Register( controls.Confirm, rename );
-        void Update() => rename.IsEnabled = !string.IsNullOrWhiteSpace( name.Text ) && name.Text.Trim() != current;
         name.TextChanged += ( _, _ ) => Update();
         Update();
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( help ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( help ) ],
             rename,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
-                Children = { StudioControls.Text( label ), name }
+                Classes = { StudioClasses.DialogForm },
+                Children = { Text( label ), name }
             } );
+        return;
+        void Update() => rename.IsEnabled = !string.IsNullOrWhiteSpace( name.Text ) && name.Text.Trim() != current;
     }
 }
 
@@ -39,7 +40,7 @@ internal sealed class RenameStyleDialog : RenameDialog
             UiText.Format( UiText.RenameStyleHelp, style.Selector ),
             new( "RenameStyleName", "RenameStyleConfirm" ) )
     {
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
     }
 }
 
@@ -50,6 +51,6 @@ internal sealed class RenameBookDesignDialog : RenameDialog
         : base( UiText.Format( UiText.RenameBookDesignTitle, design.Name ), design.Name, BookThemes.MaximumNameLength,
             UiText.BookDesignName, UiText.RenameBookDesignAction, UiText.RenameBookDesignHelp, new( "RenameBookDesignName", "RenameBookDesignConfirm" ) )
     {
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
     }
 }

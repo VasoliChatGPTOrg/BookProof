@@ -9,7 +9,7 @@ internal sealed class UniformComparisonDialog : StudioDialog
 {
     internal UniformComparisonDialog( UniformComparison current )
     {
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         Title = UiText.UniformTypographySettings;
         var font = ChoiceField( "UniformComparisonFont",
             [
@@ -35,10 +35,10 @@ internal sealed class UniformComparisonDialog : StudioDialog
             apply,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    StudioControls.Text( UiText.ReadingFont ), font,
+                    Text( UiText.ReadingFont ), font,
                     Pair( UiText.UniformTypographyPointSize, size, UiText.UniformTypographyColumnWidth, width )
                 }
             } );
@@ -66,12 +66,12 @@ internal sealed class PresentationDialog : StudioDialog
 
     internal PresentationDialog( DocumentPresentation paper, double zoom )
     {
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         Title = UiText.DocumentViewPreferences2;
         CanResize = true;
         var form = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         form.Children.Add( DialogTitle( UiText.DocumentViewPreferences2, large: true ) );
         form.Children.Add( WrappedText( UiText.ActiveBookSourceOnlyViewPixelsControlReadingGeometry ) );
@@ -119,7 +119,7 @@ internal sealed class PresentationDialog : StudioDialog
         {
             Content = UiText.ApplyView,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         } );
         var reset = Register( "PresentationReset", new Button
         {
@@ -131,14 +131,14 @@ internal sealed class PresentationDialog : StudioDialog
         var root = new Grid
         {
             RowDefinitions = new( "*,Auto" ),
-            Classes = { "studio-dialog-content" }
+            Classes = { StudioClasses.DialogContent }
         };
         root.Children.Add( new ScrollViewer
         {
             Content = form,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         } );
-        StudioControls.Place( root, StudioControls.Row( reset, cancel, _apply ), 1 );
+        Place( root, Row( reset, cancel, _apply ), 1 );
         Content = root;
         foreach ( var field in _fields.Values )
         {

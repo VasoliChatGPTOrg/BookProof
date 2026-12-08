@@ -21,7 +21,7 @@ internal sealed partial class GuiSuite
             var sync = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-now" ) );
             var locked = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-lock" ) );
             var options = buttons.Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
-            Check( buttons.All( button => button.IsEffectivelyVisible && button.Bounds.Width > 0 ) && sync.IsEnabled && !locked.Classes.Contains( "locked" ),
+            Check( buttons.All( button => button is { IsEffectivelyVisible: true, Bounds.Width: > 0 } ) && sync.IsEnabled && !locked.Classes.Contains( "locked" ),
                 "Manual synchronization did not show the sync, lock and options buttons with the lock released" );
             // Pointer hit testing uses the rendered scene, and a disabled workspace passes the pointer through to the window: the
             // check waits for an enabled workspace and renders the laid-out divider before pointing at it.
@@ -37,7 +37,7 @@ internal sealed partial class GuiSuite
                 Check( hit is not null && ( ReferenceEquals( hit, button ) || hit.GetVisualAncestors().Contains( button ) ),
                     $"The divider does not pass the pointer to its {Avalonia.Automation.AutomationProperties.GetName( button )} button at {center} in {studio.Bounds}: "
                     + string.Join( " < ",
-                        ( hit is null ? [] : hit.GetVisualAncestors().Prepend( hit ) ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( ( visual as StyledElement )?.Classes.Select( name => "." + name ) ?? [] ) ) )
+                        ( hit is null ? [] : hit.GetVisualAncestors().Prepend( hit ) ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( visual.Classes.Select( name => "." + name ) ) ) )
                     + " · open popups: " + string.Join( ", ",
                         studio.GetLogicalDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Where( popup => popup.IsOpen ).Select( popup => ( popup.PlacementTarget ?? popup.Parent as Control )?.GetType().Name + "/" + popup.Child?.GetType().Name ) ) );
             }
@@ -72,7 +72,6 @@ internal sealed partial class GuiSuite
             Check( studio.State.EffectiveSyncMode == SynchronizationMode.Locked && locked.Classes.Contains( "locked" ) && items.Single( item => Equals( item.Tag, "sync-locked" ) ).IsChecked,
                 "Choosing Locked in the options menu did not lock synchronization" );
             menu.Hide();
-            studio.CloseTestSession();
         } );
 
         Test( "A synchronization cancelled by the next one leaves the shared map build running and new drafts replace it",
@@ -98,6 +97,35 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issue #520 (TD-66, owner and fix): automatic synchronization reports through the synchronization control's
+        // detail, so a command refused a moment earlier keeps its message while the books' navigation map is still built.
+        Test( "Automatic synchronization keeps a refused command's status and reports its result in the sync control detail",
+            () =>
+        {
+            // In freshly opened books the navigation map may still be building when the selection's automatic
+            // synchronization asks for it, which is when it used to report its waiting message.
+            var ( studio, leader ) = OpenLockedSecondChapter();
+            var locked = SyncDetail();
+            Check( leader.TextArea.Focus(), "The Revision Code editor could not receive keyboard focus" );
+            leader.Select( leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ), "Paragraph".Length );
+            Dispatcher.UIThread.RunJobs();
+            Execute( studio, "clear-formatting" );
+            Check( studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged, "Clearing plain text was not refused: " + studio.GlobalStatus.Text );
+            SettleSynchronization( studio );
+            var automatic = SyncDetail();
+            Check( studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( UiText.SyncPreparing, StringComparison.Ordinal ),
+                $"Automatic synchronization replaced the refused command's status or left no result: {studio.GlobalStatus.Text} · detail {automatic}" );
+
+            // Synchronizing on request reports its result in the global status and in the detail.
+            Execute( studio, "sync-now" );
+            Pump( () => studio.SynchronizationTask );
+            Check( studio.GlobalStatus.Text != UiText.ContentSelectionUnchanged && SyncDetail().EndsWith( studio.GlobalStatus.Text!, StringComparison.Ordinal ),
+                $"Sync now did not report its result in both places: {studio.GlobalStatus.Text} · detail {SyncDetail()}" );
+            studio.CloseTestSession();
+            return;
+            string SyncDetail() => Avalonia.Automation.AutomationProperties.GetHelpText( studio.Commands[ "sync" ].First() ) ?? "";
+        } );
+
         Test( "Scrolling the other book with the wheel makes it lead locked synchronization",
             () =>
         {
@@ -105,7 +133,7 @@ internal sealed partial class GuiSuite
             var focused = studio.FocusManager.GetFocusedElement();
             WheelOver( studio, scroll );
             Dispatcher.UIThread.RunJobs();
-            Check( studio.State.ActiveSide == BookSide.Original && ReferenceEquals( studio.FocusManager?.GetFocusedElement(), focused ),
+            Check( studio.State.ActiveSide == BookSide.Original && ReferenceEquals( studio.FocusManager.GetFocusedElement(), focused ),
                 $"The wheel did not make the Original pane lead synchronization without moving focus: active {studio.State.ActiveSide}" );
             var target = studio.Views[ BookSide.Original ].DesignBlocks.Single( entry => entry.Key == ( "second.xhtml", 15 ) ).Value;
             scroll.Offset = new( 0, target.TranslatePoint( default, ( Control ) scroll.Content! )!.Value.Y );

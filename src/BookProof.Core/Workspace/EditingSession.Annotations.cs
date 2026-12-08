@@ -17,7 +17,7 @@ public sealed partial class EditingSession
             return;
         if ( Project.After is { } revision )
         {
-            _history.Push( CaptureAnnotations( revision, default ) );
+            _history.Push( CaptureAnnotations( revision, CancellationToken.None ) );
         }
 
         Workspace.Annotations = updated;

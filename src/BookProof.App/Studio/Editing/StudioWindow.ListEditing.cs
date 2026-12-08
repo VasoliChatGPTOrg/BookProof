@@ -44,6 +44,7 @@ public sealed partial class StudioWindow
         var kinds = ActiveListKinds();
         ShowCommandToggle( "list", StateOf( HtmlTags.UnorderedList ) );
         ShowCommandToggle( "ordered-list", StateOf( HtmlTags.OrderedList ) );
+        return;
 
         bool? StateOf( string tag ) => !kinds.Contains( tag ) ? false : kinds.Length == 1 ? true : null;
     }
@@ -62,14 +63,16 @@ public sealed partial class StudioWindow
         {
             end --;
         }
-        return blocks
-            .Skip( start )
-            .Take( end - start + 1 )
-            .Select( item => item.Ancestors<IElement>()
-            .FirstOrDefault( parent => parent.NamespaceUri == XmlNamespaces.Xhtml && parent.LocalName is HtmlTags.OrderedList or HtmlTags.UnorderedList )?.LocalName )
-            .Distinct( StringComparer.Ordinal )
-            .ToArray();
+        return
+        [
+            .. blocks
+                .Skip( start )
+                .Take( end - start + 1 )
+                .Select( item => item.Ancestors<IElement>()
+                    .FirstOrDefault( parent => parent is { NamespaceUri: XmlNamespaces.Xhtml, LocalName: HtmlTags.OrderedList or HtmlTags.UnorderedList } )?.LocalName )
+                .Distinct( StringComparer.Ordinal )
+        ];
     }
 
-    private void RegisterListCommands() => _commandRouter.Register( ListCommandIds.ToArray(), EditListAsync, _ => ContentEditingUnavailable() );
+    private void RegisterListCommands() => _commandRouter.Register( [ .. ListCommandIds ], EditListAsync, _ => ContentEditingUnavailable() );
 }

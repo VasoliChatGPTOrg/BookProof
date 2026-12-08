@@ -31,7 +31,6 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
             Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == UiText.Saved
                 && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
-            studio.CloseTestSession();
         } );
 
         Test( "Pending drafts lists inactive XHTML and CSS and opens an exact syntax error without applying any source",
@@ -55,11 +54,10 @@ internal sealed partial class GuiSuite
             Execute( studio, "drafts" );
             Check( studio.State.ActivePath == css.Path && studio.State.Editor == EditorView.Code );
             var editor = studio.Views[ BookSide.Revision ].Editors[ css.Path ];
-            Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css.Modified && css.Error is not null );
+            Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css is { Modified: true, Error: not null } );
             Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.InvalidDraft && Preserved( book, baseline ) );
             var help = UiText.Format( UiText.ProjectHasPendingDraftsHelp, 3, 1 );
             Check( Equals( ToolTip.GetTip( studio.SaveLabel ), help ) && AutomationProperties.GetHelpText( studio.SaveLabel ) == help );
-            studio.CloseTestSession();
         } );
 
         Test( "Apply from the pending overview commits one global transaction keeps Original intact and still requires project Save",
@@ -83,22 +81,20 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.ApplyAll ) );
             };
             Execute( studio, "drafts" );
-            Check( !studio.Session.HasDrafts && studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved );
+            Check( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == UiText.Unsaved );
             Check( studio.Session.Project.After!.GetResourceSource( first.Path ) == sourceDraft
                 && studio.Session.Project.After.GetResourceSource( css.Path ) == styleDraft && Preserved( original, originalBytes ) );
             Execute( studio, "undo" );
             Check( Preserved( studio.Session.Project.After!, baseline ) && !studio.Session.HasDrafts );
             Execute( studio, "redo" );
             Check( first.Draft == sourceDraft && css.Draft == styleDraft && Preserved( original, originalBytes ) );
-            studio.CloseTestSession();
         } );
 
         Test( "A changed or cancelled pending overview cannot apply newer drafts",
             () =>
         {
             var studio = OpenRevision( StylesheetNavigationBook() );
-            var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending -->" );
+            var buffer = AppendToDraft( studio, "book.xhtml", "<!-- pending -->" );
             var source = buffer.Draft;
             var version = studio.Session.ChangeVersion;
             studio.DialogAnswers.PendingDrafts = ( _, _ ) => Task.FromResult<PendingDraftChoice?>( null );
@@ -118,7 +114,6 @@ internal sealed partial class GuiSuite
             answer.SetResult( new( PendingDraftAction.ApplyAll ) );
             Pump( showing );
             Check( buffer.Draft == newer && buffer.Modified && studio.GlobalStatus.Text == UiText.PendingDraftListChanged );
-            studio.CloseTestSession();
         } );
 
         Test( "The native pending overview explains Apply separately from Save disables invalid bulk application and exposes accessible themed rows",
@@ -143,7 +138,6 @@ internal sealed partial class GuiSuite
             Find<Button>( dialog, "PendingDraftOpen" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( shown );
             Check( shown.GetAwaiter().GetResult() is { Action: PendingDraftAction.Open, Path: DraftStylesheet } && css.Modified && first.Modified );
-            studio.CloseTestSession();
         } );
     }
 
@@ -182,6 +176,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "redo" );
         CheckSources( edited );
         studio.CloseTestSession();
+        return;
 
         void CheckSources( string committed )
         {
@@ -191,5 +186,5 @@ internal sealed partial class GuiSuite
     }
 
     private static TabItem PendingTab( StudioWindow studio, string path ) => studio.DocumentTabs.Items.OfType<TabItem>()
-        .Single( tab => tab.Tag is DocumentLocation location && location.Side == BookSide.Revision && location.Path == path );
+        .Single( tab => tab.Tag is DocumentLocation { Side: BookSide.Revision } location && location.Path == path );
 }

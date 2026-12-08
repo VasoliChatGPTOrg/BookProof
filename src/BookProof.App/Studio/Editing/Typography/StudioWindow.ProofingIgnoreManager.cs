@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
                 ReferenceEquals( session, _ignoredOccurrenceSession ) ? _ignoredOccurrences.Select( item => new IgnoreEntry(
                     UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) : [] )
             .ToArray();
-        var dialog = new ProofingIgnoreDialog( entries.Select( entry => entry.Caption ).ToArray() );
+        var dialog = new ProofingIgnoreDialog( [ .. entries.Select( entry => entry.Caption ) ] );
         if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ) is not { } choice || !isCurrent() )
             return;
         var selected = choice.Index >= 0 && choice.Index < entries.Length ? entries[ choice.Index ] : null;
@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
             return;
         var all = choice.Action == ProofingIgnoreAction.RemoveAll;
         var title = all ? UiText.RemoveAllProofingIgnores : UiText.RemoveProofingIgnore;
-        var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", "studio-confirm-changes-dialog", title,
+        var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
             all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
             ( title, ConfirmationChoice.Discard ) );
         if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !isCurrent() )
@@ -57,8 +57,7 @@ public sealed partial class StudioWindow
         {
             Session.Touch();
         }
-        _proofingQueue = null;
-        _activeProofingIssue = null;
+        ClearProofingQueue();
         GlobalStatus.Text = UiText.ProofingIgnoresRemoved;
         UpdateContentCommands();
     }
@@ -67,7 +66,7 @@ public sealed partial class StudioWindow
     {
         var sources = CaptureRevisionTextSources( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
         var defaultLanguage = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var found = await Task.Run( () => Find(), ct );
+        var found = await Task.Run( Find, ct );
         if ( !current() )
             return;
         if ( found is null )
@@ -79,16 +78,17 @@ public sealed partial class StudioWindow
         {
             SourceOffset = found.Range.Offset
         } );
+        return;
 
         ProofingDiagnostic? Find()
         {
-            if ( entry.Occurrence is { } occurrence )
+            if ( entry.Occurrence is not { } occurrence )
             {
-                var source = sources.FirstOrDefault().Text;
-                return source is not null && ProofingContext( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
+                return sources.SelectMany( source => ProofingRun.Inspect( source.Path, source.Text, 0, source.Text.Length, defaultLanguage, new(), ct: ct ) )
+                    .FirstOrDefault( finding => entry.Rule!.Matches( finding ) );
             }
-            return sources.SelectMany( source => ProofingRun.Inspect( source.Path, source.Text, 0, source.Text.Length, defaultLanguage, new(), ct: ct ) )
-                .FirstOrDefault( finding => entry.Rule!.Matches( finding ) );
+            var source = sources.FirstOrDefault().Text;
+            return source is not null && ProofingContext( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
         }
     }
 

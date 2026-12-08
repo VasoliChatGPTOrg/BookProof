@@ -14,15 +14,15 @@ internal sealed class ChangeOverviewPanel : ToolPanel
         {
             RowDefinitions = StudioLayout.Rows( "ChangeOverview.Rows" ),
             ColumnDefinitions = StudioLayout.Columns( "ChangeOverview.Columns" ),
-            Classes = { "studio-change-overview-tracks" }
+            Classes = { StudioClasses.ChangeOverviewTracks }
         };
-        tracks.Children.Add( Text( UiText.Original, "muted" ) );
-        Place( tracks, Text( UiText.Revision, "muted" ), 1 );
+        tracks.Children.Add( Text( UiText.Original, StudioClasses.Muted ) );
+        Place( tracks, Text( UiText.Revision, StudioClasses.Muted ), 1 );
         Map = Named( "StudioChangeOverview", new ChangeOverview( navigate ) );
         Place( tracks, Map, 0, 1 );
-        Grid.SetRowSpan( Map, 2 );
+        SetRowSpan( Map, 2 );
         Children.Add( tracks );
-        _position = Named( "StudioChangeOverviewPosition", Text( UiText.ChangeOverviewEmpty, "muted" ) );
+        _position = Named( "StudioChangeOverviewPosition", Text( UiText.ChangeOverviewEmpty, StudioClasses.Muted ) );
         _position.TextTrimming = TextTrimming.CharacterEllipsis;
         Place( this, _position, 1 );
     }

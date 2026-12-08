@@ -67,7 +67,7 @@ internal static class GeneratedStyleAppearance
         {
             if ( !computedStyles.TryGetValue( element, out var computed ) )
             {
-                computedStyles[ element ] = computed = model.Formatting( element );
+                computedStyles[ element ] = computed = DesignDocument.Formatting( element );
             }
             return computed;
         }

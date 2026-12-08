@@ -10,22 +10,23 @@ internal sealed class ReferenceImportDialog : StudioDialog
     internal ReferenceImportDialog( string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
     {
         Title = UiText.ImportBibliographicLibrary;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var localOption = new DialogOption<ReferenceImportScope?>( ReferenceImportScope.Local, UiText.ReferenceImportLocal );
         var choose = new DialogOption<ReferenceImportScope?>( null, UiText.ReferenceImportChooseDestination );
         var destination = ChoiceField<ReferenceImportScope?>( "ReferenceImportDestination", project is null ? [ choose, localOption ] :
             [ choose, new( ReferenceImportScope.Project, UiText.ReferenceImportProject ), localOption ], null, UiText.ReferenceImportDestination );
-        var summary = StudioControls.WrappedText( "" );
-        var titles = StudioControls.WrappedText( "" );
+        var summary = WrappedText( "" );
+        var titles = WrappedText( "" );
         var import = PrimaryButton( UiText.RibbonImport, () => Scope() );
-        Content = ScrollingForm( [ DialogTitle( Title ), StudioControls.WrappedText( filename ) ], import,
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( filename ) ], import,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { destination, summary, titles }
             } );
         destination.SelectionChanged += ( _, _ ) => Update();
         Update();
+        return;
 
         ReferenceImportScope? Scope() => ( destination.SelectedItem as DialogOption<ReferenceImportScope?> )?.Value;
 

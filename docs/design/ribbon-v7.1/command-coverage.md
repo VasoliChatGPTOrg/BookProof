@@ -259,6 +259,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Validation / Profile / EPUB 3 | `validation-epub3` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#280](https://github.com/VasoliChatGPTOrg/BookProof/issues/280) |
 | Validation / Profile / EPUB 2 | `validation-epub2` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#279](https://github.com/VasoliChatGPTOrg/BookProof/issues/279) |
 | Validation / Profile / Custom… | `validation-profile` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
+| Validation / Cancel validation (the Validation ribbon's command, placed again) | `validation-cancel` | A validation is running | `StudioWindow.ValidationRibbon` | Implemented [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470) |
 | Validation / Previous problem | `problem-previous` | Listed validation problems | `StudioWindow.Problems` | Implemented [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470) |
 | Validation / Next problem | `problem-next` | Listed validation problems | `StudioWindow.Problems` | Implemented [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470) |
 | Validation / Export report / HTML | `report-html` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#281](https://github.com/VasoliChatGPTOrg/BookProof/issues/281) |

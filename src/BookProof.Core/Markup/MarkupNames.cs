@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+
 namespace Vipl.BookProof.Core.Markup;
 
 public static class HtmlTags
@@ -76,7 +78,6 @@ public static class HtmlTags
     public const string Isolate = "bdi";
     public const string Override = "bdo";
     public const string Svg = "svg";
-    public const string Math = "math";
     public const string Iframe = "iframe";
     public const string Object = "object";
     public const string Embed = "embed";
@@ -131,6 +132,7 @@ public static class MarkupAttributes
     public const string DataPage = "data-page";
     public const string XmlBase = "xml:base";
     public const string DataBookproofInjected = "data-bookproof-injected";
+    public const string DataBookproofGenerated = "data-bookproof-generated";
     public const string MediaType = "media-type";
     public const string FullPath = "full-path";
     public const string Idref = "idref";
@@ -139,6 +141,27 @@ public static class MarkupAttributes
     public const string Version = "version";
     public const string Poster = "poster";
     public const string Data = "data";
+}
+
+/// <summary>The vocabulary of a generated bibliography: its DPUB-ARIA role, the value that marks it as generated and its CSL classes.</summary>
+public static class BibliographySemantics
+{
+    public const string Role = "doc-bibliography";
+    public const string Generated = "bibliography";
+    public const string SectionClass = "bibliography";
+    public const string BodyClass = "csl-bib-body";
+    public const string EntryClass = "csl-entry";
+    public const string BlockClass = "csl-block";
+    public const string LeftMarginClass = "csl-left-margin";
+    public const string RightInlineClass = "csl-right-inline";
+    public const string IndentClass = "csl-indent";
+
+    /// <summary>
+    /// The classes BookProof writes inside a generated bibliography: the section, its body and entries, and the CSL display
+    /// classes of its entries. The reader's validation profile did not choose this vocabulary, so validation approves it there.
+    /// </summary>
+    public static readonly FrozenSet<string> GeneratedClasses = FrozenSet.Create( StringComparer.Ordinal,
+        SectionClass, BodyClass, EntryClass, BlockClass, LeftMarginClass, RightInlineClass, IndentClass );
 }
 
 public static class EpubElements

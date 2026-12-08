@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Validation;
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -38,7 +36,6 @@ internal sealed partial class GuiSuite
             var caret = code.CaretOffset;
             Execute( studio, "accessibility-audit" );
             Check( studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale && code.CaretOffset == caret, "A finding from before an edit was still navigated to" );
-            studio.CloseTestSession();
         } );
     }
 }

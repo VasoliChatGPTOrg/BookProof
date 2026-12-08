@@ -6,21 +6,18 @@ namespace Vipl.BookProof.App.Dialogs.Formatting;
 /// </summary>
 internal sealed class ReadingSettingsDialog : StudioDialog
 {
-    // The line height a book gets when its CSS names none.
-    private const double BookLeading = 1.5;
-
     private readonly List<Action> _followBook = [];
 
     internal ReadingSettingsDialog( ReadingPreferences value, DocumentPresentation? book = null )
     {
         Title = UiText.ReadingSettings;
-        Classes.Add( "studio-presentation-dialog" );
-        Classes.Add( "studio-reading-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
+        Classes.Add( StudioClasses.ReadingDialog );
         var bookPaper = DocumentPresentation.Normalize( book );
         var fields = new Grid
         {
             ColumnDefinitions = new( "Auto,*,Auto" ),
-            Classes = { "studio-reading-fields" }
+            Classes = { StudioClasses.ReadingFields }
         };
         Action? refresh = null;
         var scheme = Field( UiText.RibbonReadingStyle,
@@ -38,10 +35,10 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             ( ReadingFont.SansSerif, UiText.ReadingSans ),
             ( ReadingFont.Monospace, UiText.ReadingMono ) );
         var scale = Field( UiText.Zoom, value.Scale, 1d, ( .8, "80%" ), ( 1d, "100%" ), ( 1.2, "120%" ), ( 1.5, "150%" ), ( 2d, "200%" ) );
-        var leading = Number( UiText.LineSpacing, value.Leading, BookLeading, 1, 3, .1m, "0.0" );
+        var leading = Number( UiText.LineSpacing, value.Leading, ReadingPreferences.BookLeading, 1, 3, .1m, "0.0" );
         var width = Number( UiText.PaperWidth, value.Width, bookPaper.Width, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth, 10, "0" );
         var margin = Number( UiText.ReadingMargins, value.Margin, bookPaper.Left, 0, 150, 5, "0" );
-        var alignment = Field<TextAlignment?>( UiText.Alignment,
+        var alignment = Field( UiText.Alignment,
             value.Alignment,
             null,
             ( null, UiText.FollowBookCss ),
@@ -51,9 +48,8 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             ( TextAlignment.Right, UiText.AlignRight ) );
         var page = new Border
         {
-            Classes = { "studio-design-paper" }
+            Classes = { StudioClasses.Markers.DesignPaper }
         };
-        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment() );
         refresh = () =>
         {
             var choice = Choice();
@@ -74,33 +70,36 @@ internal sealed class ReadingSettingsDialog : StudioDialog
 
             refresh();
         } );
-        reset.Classes.Add( "studio-reading-reset" );
+        reset.Classes.Add( StudioClasses.ReadingReset );
         var form = new StackPanel
         {
-            Classes = { "studio-dialog-form", "studio-reading-form" },
+            Classes = { StudioClasses.DialogForm, StudioClasses.ReadingForm },
             Children = { fields, reset, page }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ],
             PrimaryButton( UiText.Apply, Choice ),
             form );
+        return;
+
+        // The columns are chosen in the Reading ribbon (#434); the dialog keeps them.
+        ReadingPreferences Choice() => new( scheme(), font(), scale(), leading(), width(), margin(), alignment(), value.Columns );
 
         void AddRow( string label, Control field, Control? state = null )
         {
             var row = fields.RowDefinitions.Count;
             fields.RowDefinitions.Add( new( GridLength.Auto ) );
-            StudioControls.Describe( field, label );
-            fields.Children.Add( StudioControls.At( StudioControls.Text( label ), row ) );
-            fields.Children.Add( StudioControls.At( field, row, 1 ) );
+            Describe( field, label );
+            fields.Children.Add( At( Text( label ), row ) );
+            fields.Children.Add( At( field, row, 1 ) );
             if ( state is not null )
             {
-                fields.Children.Add( StudioControls.At( state, row, 2 ) );
+                fields.Children.Add( At( state, row, 2 ) );
             }
         }
 
         Func<T> Field<T>( string label, T current, T followed, params ( T Value, string Caption )[] items )
         {
             var choices = items.Select( item => new ViewChoice<T>( item.Value, item.Caption ) ).ToArray();
-            ViewChoice<T> Find( T wanted ) => choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, wanted ) ) ?? choices[ 0 ];
             var box = new ComboBox
             {
                 ItemsSource = choices,
@@ -110,6 +109,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             _followBook.Add( () => box.SelectedItem = Find( followed ) );
             AddRow( label, box );
             return () => ( ( ViewChoice<T> ) box.SelectedItem! ).Value;
+            ViewChoice<T> Find( T wanted ) => choices.FirstOrDefault( choice => EqualityComparer<T>.Default.Equals( choice.Value, wanted ) ) ?? choices[ 0 ];
         }
 
         Func<double?> Number( string label, double? current, double followed, decimal min, decimal max, decimal step, string format )
@@ -127,15 +127,8 @@ internal sealed class ReadingSettingsDialog : StudioDialog
                 Content = UiText.FollowBookCss,
                 IsChecked = current is null
             };
-            StudioControls.Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+            Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
             var restoring = false;
-            void Follow()
-            {
-                restoring = true;
-                input.Value = ( decimal ) followed;
-                follows.IsChecked = true;
-                restoring = false;
-            }
 
             // An edited value is the reader's own; following the book again shows the book's value.
             input.ValueChanged += ( _, _ ) =>
@@ -159,6 +152,14 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             _followBook.Add( Follow );
             AddRow( label, input, follows );
             return () => follows.IsChecked == true || input.Value is null ? null : ( double ) input.Value;
+
+            void Follow()
+            {
+                restoring = true;
+                input.Value = ( decimal ) followed;
+                follows.IsChecked = true;
+                restoring = false;
+            }
         }
     }
 
@@ -167,7 +168,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
     {
         var sample = new StackPanel
         {
-            Classes = { "studio-reading-sample" }
+            Classes = { StudioClasses.ReadingSample }
         };
         ( string Tag, string Text, Dictionary<string, string> Css )[] blocks =
         [
@@ -198,24 +199,24 @@ internal sealed class RibbonColorDialog : StudioDialog
     internal RibbonColorDialog()
     {
         Title = UiText.ColorCssValue;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         var input = TextField( "RibbonColorValue", "#000000", Title );
         var swatch = new Border
         {
-            Classes = { "studio-palette-sample" },
+            Classes = { StudioClasses.PaletteSample },
             Background = Brushes.Black
         };
         var apply = PrimaryButton( UiText.Apply, () => input.Text );
         input.TextChanged += ( _, _ ) =>
         {
             var color = input.Text;
-            apply.IsEnabled = color is { Length: 7 } && color[ 0 ] == '#' && Color.TryParse( color, out _ );
+            apply.IsEnabled = color is [ '#', _, _, _, _, _, _ ] && Color.TryParse( color, out _ );
             if ( apply.IsEnabled )
             {
                 swatch.Background = Brush.Parse( color! );
             }
         };
         SizeToContent = SizeToContent.WidthAndHeight;
-        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, StudioControls.Row( swatch, input ) );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, Row( swatch, input ) );
     }
 }

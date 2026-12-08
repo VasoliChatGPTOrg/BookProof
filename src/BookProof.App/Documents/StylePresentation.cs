@@ -29,19 +29,19 @@ internal static partial class StylePresentation
         var match = CssLength().Match( css );
         if ( !match.Success || !double.TryParse( match.Groups[ 1 ].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var value ) )
             return basis;
-        return Math.Clamp( value * ( match.Groups[ 2 ].Value switch
+        return Math.Clamp( value * match.Groups[ 2 ].Value switch
         {
             "em" => basis,
             "rem" => DefaultFontSize,
             "pt" => CssPixelsPerInch / PointsPerInch,
             "%" => basis / 100,
             _ => 1
-        } ),
+        },
             0,
             MaximumPixels );
     }
 
-    internal static double LineHeight( string? css, double fontSize ) => css is null || css == "normal" ? fontSize * DefaultLineHeight : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, MaximumPixels ) : Math.Max( 1, Length( css, fontSize ) );
+    internal static double LineHeight( string? css, double fontSize ) => css is null or "normal" ? fontSize * DefaultLineHeight : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, MaximumPixels ) : Math.Max( 1, Length( css, fontSize ) );
 
     internal static IBrush? Brush( string? value )
     {
@@ -56,9 +56,9 @@ internal static partial class StylePresentation
     /// <summary>A brush for a computed rgb() or rgba() color; a fully transparent color paints nothing.</summary>
     private static IBrush? RgbBrush( Match rgb )
     {
-        byte Channel( int group ) => ( byte ) Math.Clamp( int.Parse( rgb.Groups[ group ].Value, CultureInfo.InvariantCulture ), 0, byte.MaxValue );
         var alpha = rgb.Groups[ 4 ].Success ? double.Parse( rgb.Groups[ 4 ].Value, CultureInfo.InvariantCulture ) : 1;
         return alpha <= 0 ? null : new SolidColorBrush( Color.FromArgb( ( byte ) Math.Round( Math.Clamp( alpha, 0, 1 ) * byte.MaxValue ), Channel( 1 ), Channel( 2 ), Channel( 3 ) ) );
+        byte Channel( int group ) => ( byte ) Math.Clamp( int.Parse( rgb.Groups[ group ].Value, CultureInfo.InvariantCulture ), 0, byte.MaxValue );
     }
 
     internal static TextAlignment Alignment( string? css ) => css switch
@@ -75,7 +75,7 @@ internal static partial class StylePresentation
     {
         "underline" => TextDecorations.Underline,
         "line-through" => TextDecorations.Strikethrough,
-        "underline line-through" => new TextDecorationCollection( TextDecorations.Underline.Concat( TextDecorations.Strikethrough ) ),
+        "underline line-through" => [ .. TextDecorations.Underline, .. TextDecorations.Strikethrough ],
         _ => null
     };
 
@@ -93,9 +93,10 @@ internal static partial class StylePresentation
             return second;
         if ( second is not { Count: > 0 } || ReferenceEquals( first, second ) )
             return first;
-        var decorations = first.Concat( second )
-            .DistinctBy( decoration => decoration.Location )
-            .ToArray();
-        return new TextDecorationCollection( decorations );
+        return
+        [
+            .. first.Concat( second )
+                .DistinctBy( decoration => decoration.Location )
+        ];
     }
 }

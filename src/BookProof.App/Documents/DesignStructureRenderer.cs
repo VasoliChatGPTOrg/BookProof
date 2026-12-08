@@ -23,7 +23,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             yield break;
         }
-        if ( element.NamespaceUri == XmlNamespaces.Svg && element.LocalName == HtmlTags.Svg )
+        if ( element is { NamespaceUri: XmlNamespaces.Svg, LocalName: HtmlTags.Svg } )
         {
             if ( IsMediaVisible( element ) )
             {
@@ -64,7 +64,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         var isNote = Semantics.IsNote( element );
         if ( element.LocalName == HtmlTags.Blockquote || isNote )
         {
-            yield return Frame( Content( element ), isNote ? "studio-design-note" : "studio-design-quote" );
+            yield return Frame( Content( element ), isNote ? StudioClasses.DesignNote : StudioClasses.DesignQuote );
             yield break;
         }
         foreach ( var part in Content( element ) )
@@ -77,9 +77,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
     {
         if ( !paragraphs.TryGetValue( element, out var paragraph ) )
             return Children( element );
-        if ( paragraph is null )
-            return [];
-        return new[] { paragraph }.Concat( EmbeddedContent( element ) );
+        return paragraph is null ? [] : new[] { paragraph }.Concat( EmbeddedContent( element ) );
     }
 
     private IEnumerable<Control> EmbeddedContent( IElement parent )
@@ -110,19 +108,18 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         for ( var index = 0; index < items.Length; index ++ )
         {
             var item = items[ index ];
-            if ( !DesignTextRenderer.IsHidden( item ) )
+            if ( DesignTextRenderer.IsHidden( item ) )
+                continue;
+            var row = new Grid
             {
-                var row = new Grid
-                {
-                    ColumnDefinitions = new( "Auto,*" ),
-                    Classes = { "studio-design-list-item", DocumentFlowPanel.BoundaryClass }
-                };
-                row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
-                var content = Stack( Content( item ) );
-                Grid.SetColumn( content, 1 );
-                row.Children.Add( content );
-                yield return row;
-            }
+                ColumnDefinitions = new( "Auto,*" ),
+                Classes = { StudioClasses.DesignListItem, StudioClasses.Markers.DesignBlockBoundary }
+            };
+            row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
+            var content = Stack( Content( item ) );
+            Grid.SetColumn( content, 1 );
+            row.Children.Add( content );
+            yield return row;
         }
     }
 
@@ -138,7 +135,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             .ToDictionary( group => group.Key, group => group.Last().End );
         var grid = new Grid
         {
-            Classes = { "studio-design-table", DocumentFlowPanel.BoundaryClass }
+            Classes = { StudioClasses.Markers.DesignTable, StudioClasses.Markers.DesignBlockBoundary }
         };
         var takenUntil = new List<int>();
         for ( var row = 0; row < rows.Length; row ++ )
@@ -153,7 +150,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
     private void AddTableRow( Grid grid, IElement row, int index, int remaining, List<int> takenUntil )
     {
         var column = 0;
-        var cells = row.Children.Where( element => ( element.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader ) && !DesignTextRenderer.IsHidden( element ) );
+        var cells = row.Children.Where( element => element.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader && !DesignTextRenderer.IsHidden( element ) );
         foreach ( var cell in cells )
         {
             var width = Math.Clamp( Integer( cell, MarkupAttributes.Colspan ) ?? 1, 1, TableGeometry.MaximumColumnSpan );
@@ -170,7 +167,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 takenUntil[ slot ] = index + height;
             }
 
-            var frame = Frame( Content( cell ), "studio-design-table-cell" );
+            var frame = Frame( Content( cell ), StudioClasses.DesignTableCell );
             Grid.SetRow( frame, index );
             Grid.SetColumn( frame, column );
             Grid.SetRowSpan( frame, height );
@@ -180,9 +177,9 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         }
     }
 
-    private bool IsMediaVisible( IElement element )
+    private static bool IsMediaVisible( IElement element )
     {
-        var css = document.Model.Formatting( element );
+        var css = DesignDocument.Formatting( element );
         return !CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) );
     }
 
@@ -195,7 +192,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         var image = new Image
         {
             Stretch = Stretch.Uniform,
-            Classes = { "studio-design-image" }
+            Classes = { StudioClasses.DesignImage }
         };
         AutomationProperties.SetName( image, alt ?? UiText.DesignBookImage );
         AutomationProperties.SetHelpText( image, element.GetAttribute( MarkupAttributes.Title ) ?? "" );
@@ -208,22 +205,21 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             Content = image,
             Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id ),
             HorizontalAlignment = ImageAlignment( element ),
-            Classes = { "studio-design-image-target" }
+            Classes = { StudioClasses.DesignImageTarget }
         };
         AutomationProperties.SetName( host, alt ?? UiText.DesignBookImage );
         ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? UiText.EditImageHelp );
         host.Click += ( _, args ) =>
         {
-            if ( ReferenceEquals( args.Source, host ) )
+            if ( !ReferenceEquals( args.Source, host ) )
+                return;
+            if ( inlineSvg )
             {
-                if ( inlineSvg )
-                {
-                    openCode( element );
-                }
-                else
-                {
-                    selectImage( element );
-                }
+                openCode( element );
+            }
+            else
+            {
+                selectImage( element );
             }
         };
         host.Loaded += ( _, _ ) => events.Start( async () =>
@@ -303,25 +299,25 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             Content = UiText.OpenElementInCode,
             Tag = location,
-            Classes = { "studio-design-code-link" }
+            Classes = { StudioClasses.DesignCodeLink }
         };
         AutomationProperties.SetHelpText( action, message );
         action.Click += ( _, _ ) => openCode( element );
-        return Frame( [ Text( message ), action ], "studio-design-fallback" );
+        return Frame( [ Text( message ), action ], StudioClasses.DesignFallback );
     }
 
     private Border Frame( IEnumerable<Control> content, string role ) => new()
     {
         BorderBrush = text.Edge,
         Child = Stack( content ),
-        Classes = { role, DocumentFlowPanel.BoundaryClass }
+        Classes = { role, StudioClasses.Markers.DesignBlockBoundary }
     };
 
     private static StackPanel Stack( IEnumerable<Control> content )
     {
         var panel = new StackPanel
         {
-            Classes = { "studio-design-structure-content" }
+            Classes = { StudioClasses.DesignStructureContent }
         };
         panel.Children.AddRange( content );
         return panel;

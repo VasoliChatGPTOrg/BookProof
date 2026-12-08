@@ -12,7 +12,7 @@ internal sealed partial class GuiSuite
     };
 
     /// <summary>Undoes the given number of steps, checks that the package bytes are back and closes the session.</summary>
-    private void UndoRestoresPackage( StudioWindow studio, string package, byte[] original, int steps )
+    private static void UndoRestoresPackage( StudioWindow studio, string package, byte[] original, int steps )
     {
         for ( var step = 0; step < steps; step ++ )
         {
@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevision( ContentsBook() );
         var package = studio.Session.Project.After!.PackagePath!;
-        return ( studio, package, studio.Session.Project.After!.Resources[ package ].ToArray() );
+        return ( studio, package, [ .. studio.Session.Project.After!.Resources[ package ] ] );
     }
 
     private void PageListChecks()
@@ -51,7 +51,6 @@ internal sealed partial class GuiSuite
                 "The page list was not applied: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( NavigationSource( studio ) == original, "Undo did not remove the page list" );
-            studio.CloseTestSession();
         } );
 
         Test( "Book cover chooses an existing image or imports a file, keeps the shared image and its text, cancels without edits and undoes",

@@ -17,14 +17,14 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "apply-book-design", () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Apply ), RevisionUnavailable );
         _commandRouter.Register( "delete-book-design",
             () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Delete ),
-            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? Vipl.BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
+            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
         _commandRouter.Register( "export-book-design", ExportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "restore-book-design", RestoreOriginalDesignAsync,
-            () => RevisionUnavailable() ?? ( BookDesignOrigin.IsAvailable( Session.Project.After! ) ? null : Vipl.BookProof.Core.Localization.ErrorText.TheBookHasNoOriginalDesign ) );
+            () => RevisionUnavailable() ?? ( BookDesignOrigin.IsAvailable( Session.Project.After! ) ? null : Core.Localization.ErrorText.TheBookHasNoOriginalDesign ) );
         _commandRouter.Register( "import-book-design", ImportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "rename-book-design", RenameBookDesignAsync,
-            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? Vipl.BookProof.Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
+            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( "preview-book-design",
             async () =>
         {
@@ -66,10 +66,10 @@ public sealed partial class StudioWindow
             return;
         await WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
-        {
-            await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() );
-            GlobalStatus.Text = UiText.Format( UiText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
-        } );
+            {
+                await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() );
+                GlobalStatus.Text = UiText.Format( UiText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
+            } );
     }
 
     /// <summary>

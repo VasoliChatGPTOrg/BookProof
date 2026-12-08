@@ -24,12 +24,14 @@ public sealed partial class StudioWindow
         ( "panel-dictionaries", "dictionaries" ),
         ( "panel-source", SourceToolPane ),
         ( "panel-bookmarks", "bookmarks" ) ,
-        ( "panel-annotations", AnnotationsPane ) ];
+        ( "panel-annotations", AnnotationsPane ),
+        ( "panel-publication", PublicationPane ),
+        ( "panel-automation", AutomationPane ) ];
 
     /// <summary>One icon per panel: it shows a hidden panel and hides a visible one, and its marked state follows the panel.</summary>
     private StackPanel PanelToggleControls()
     {
-        Control[] toggles = [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( panel => ( Control ) IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ];
+        Control[] toggles = [ .. ToggledPanels.Where( panel => panel.Pane is not ( BookPane or FindPane ) ).Select( Control ( panel ) => IconCommand( TogglePanelPrefix + panel.Pane, ToolTitle( panel.Pane ), panel.Icon ) ) ];
         // The toggles stand on the ribbon's two icon rows like the panel icons beside them.
         var upper = ( toggles.Length + 1 ) / 2;
         return Column( Row( toggles[ .. upper ] ), Row( toggles[ upper .. ] ) );
@@ -46,7 +48,7 @@ public sealed partial class StudioWindow
 
     private string? PanelToggleUnavailable() => ToolDock is null ? UiText.WaitForTheCurrentToolOrDocumentOperation : null;
 
-    private IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
+    private static IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
         PanelCommandAliases.Select( alias => new CommandDefinition( alias.Command, ToolTitle( alias.Pane ), UiText.View ) );
 
     /// <summary>
@@ -93,7 +95,7 @@ public sealed partial class StudioWindow
             var aliases = PanelCommandAliases.Where( alias => alias.Pane == pane ).Select( alias => alias.Command ).Prepend( TogglePanelPrefix + pane );
             foreach ( var control in aliases.SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
             {
-                control.Classes.Set( "studio-panel-shown", visible );
+                control.Classes.Set( StudioClasses.PanelShown, visible );
                 if ( control is MenuItem item )
                 {
                     item.ToggleType = MenuItemToggleType.CheckBox;
