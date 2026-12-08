@@ -107,6 +107,7 @@ internal static class PrintRibbonCommands
         new( "print-text-rules", UiText.PrintCommandTextRules, "search", UiText.PrintLabelTextRules ),
         new( "print-css-rules", UiText.PrintCommandCssRules, "stylesheet-rule", UiText.PrintLabelCssRules ),
         new( "print-html-rules", UiText.PrintCommandHtmlRules, "code", UiText.PrintLabelHtmlRules ),
+        new( "print-move-elements", UiText.MoveElements, "indent", UiText.MoveElementsLabel ),
         new( "print-add-rule", UiText.PrintCommandAddRule, "plus", UiText.PrintLabelAddRule ),
         new( "print-all-rules", UiText.PrintCommandAllRules, "list" ),
         new( "print-compare-changes", UiText.PrintCommandCompareChanges, "compare", UiText.PrintLabelCompareChanges ),

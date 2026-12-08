@@ -6,6 +6,7 @@ public sealed partial class StudioWindow
     private const string AddTextRuleCommand = "print-add-rule";
     private const string CssRulesCommand = "print-css-rules";
     private const string HtmlRulesCommand = "print-html-rules";
+    private const string MoveElementsCommand = "print-move-elements";
 
     /// <summary>
     /// The text transform rules of this window. The editor starts from them and updates them when the user confirms
@@ -25,6 +26,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( AddTextRuleCommand, () => EditTransformRulesAsync( AddTextRuleCommand, true ), RevisionUnavailable );
         _commandRouter.Register( CssRulesCommand, EditCssRulesAsync, RevisionUnavailable );
         _commandRouter.Register( HtmlRulesCommand, EditHtmlRulesAsync, RevisionUnavailable );
+        _commandRouter.Register( MoveElementsCommand, MoveElementsAsync, RevisionUnavailable );
     }
 
     /// <summary>
@@ -75,6 +77,26 @@ public sealed partial class StudioWindow
             ct => session.ApplyHtmlTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
             choice.Changes.Accepted.Count,
             UiText.HtmlRulesApplied );
+    } );
+
+    /// <summary>
+    /// Opens the move editor (#601) over the Revision under the same guards as the rule editors: its dry runs change nothing,
+    /// and the plan it returns is written as one undoable step only while no document refuses it and every document it changes
+    /// still reads as it did.
+    /// </summary>
+    private Task MoveElementsAsync() => EditRulesAsync( MoveElementsCommand,
+        async ( session, _ ) =>
+    {
+        if ( await Dialogs.MoveElementsAsync( this, new( session.PreviewHtmlMoveAsync ) ) is not { } plan )
+            return null;
+        return new( null,
+            async ct =>
+            {
+                await session.ApplyHtmlMoveAsync( plan, ct );
+                return plan.Changes;
+            },
+            plan.Findings.Sum( finding => finding.Moved.Length ),
+            UiText.MoveElementsApplied );
     } );
 
     /// <summary>

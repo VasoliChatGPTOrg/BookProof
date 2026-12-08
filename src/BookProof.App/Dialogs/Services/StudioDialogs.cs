@@ -49,6 +49,12 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         return await dialog.ShowDialog<HtmlRulesChoice?>( owner );
     }
 
+    public async Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request )
+    {
+        var dialog = new MoveElementsDialog( request );
+        return await dialog.ShowDialog<HtmlMovePreview?>( owner );
+    }
+
     public async Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request )
     {
         using var dialog = new TextNormalizationDialog( request );

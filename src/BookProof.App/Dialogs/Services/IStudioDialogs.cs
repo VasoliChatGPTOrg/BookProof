@@ -30,6 +30,8 @@ internal interface IStudioDialogs
     /// <summary>Edits the ordered HTML transform rules and reviews their dry run; null when cancelled.</summary>
     Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request );
 
+    Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request );
+
     /// <summary>Reviews one text normalization of the Revision; the accepted changes of a current preview, or null when cancelled.</summary>
     Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request );
 

@@ -130,7 +130,7 @@ public static class PrintRibbons
     public const int MaximumRows = 2;
 
     private const int ProfileIssue = 444, PaperIssue = 445, PreviewIssue = 446, FontIssue = 447, ParagraphIssue = 448, FlowIssue = 449, CssIssue = 450,
-        NormalizationIssue = 451, HeuristicsIssue = 452, StructureIssue = 453, TextRulesIssue = 454, CssRulesIssue = 455, HtmlRulesIssue = 456,
+        NormalizationIssue = 451, HeuristicsIssue = 452, StructureIssue = 453, TextRulesIssue = 454, CssRulesIssue = 455, HtmlRulesIssue = 456, MoveIssue = 601,
         CoverIssue = 457, ContentsIssue = 458, RunningIssue = 459, NotesIssue = 460, PdfIssue = 461, SheetIssue = 462, MarginsIssue = 416,
         InspectorIssue = 443, OutputIssue = 418, PrintComparisonIssue = 591;
 
@@ -199,6 +199,7 @@ public static class PrintRibbons
         new( "print-text-rules", TextRulesIssue, PrintRibbonAction.Rules ),
         new( "print-css-rules", CssRulesIssue, PrintRibbonAction.Rules ),
         new( "print-html-rules", HtmlRulesIssue, PrintRibbonAction.Rules ),
+        new( "print-move-elements", MoveIssue, PrintRibbonAction.Rules ),
         new( "print-add-rule", TextRulesIssue, PrintRibbonAction.Rules ),
         Open( "print-all-rules", TextRulesIssue, PrintSettingCategory.TransformRules ),
         Waits( "print-compare-changes", TextRulesIssue, PrintRibbonPrerequisite.Preparation ),
@@ -274,8 +275,11 @@ public static class PrintRibbons
                     [ Small( "print-dehyphenate" ), Small( "print-detect-headings" ) ] ),
                 Section( PrintRibbonSection.Structure, 1, [], [ Small( "print-detect-chapters" ), Small( "print-page-break-rules" ) ],
                     Icons( "print-toc-detection", "print-first-image", "print-fake-margins" ) ),
-                Section( PrintRibbonSection.Transform, 0, [], [ Small( "print-text-rules" ), Small( "print-css-rules" ), Small( "print-html-rules" ) ],
-                    [ Small( "print-add-rule" ), Icon( "print-all-rules" ) ] ),
+                Section( PrintRibbonSection.Transform,
+                    0,
+                    [],
+                    [ Small( "print-text-rules" ), Small( "print-css-rules" ), Small( "print-html-rules" ) ],
+                    [ Small( "print-add-rule" ), Small( "print-move-elements" ), Icon( "print-all-rules" ) ] ),
                 Section( PrintRibbonSection.Review, 2, [ Large( "print-compare-changes" ) ], Icons( "print-inspect-changes", "print-reset-preparation" ),
                     Icons( "print-inspector", "print-diagnostics" ) )
         ] ),

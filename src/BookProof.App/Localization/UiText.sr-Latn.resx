@@ -11221,4 +11221,76 @@ Predlog: {4}</value>
   <data name="PublicationPanelState" xml:space="preserve">
     <value>{0} · {1} · poglavlja: {2}. Prikazano iz potvrđene revizije; nacrta na čekanju: {3}. {4}</value>
   </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Premesti elemente</value>
+  </data>
+  <data name="MoveElementsLabel" xml:space="preserve">
+    <value>Premesti</value>
+  </data>
+  <data name="MoveElementsHelp" xml:space="preserve">
+    <value>Premešta elemente koje bira izvorni selektor ispred, iza ili unutar jednog elementa koji bira odredišni selektor u istom dokumentu. Prihvata se CSS selektor ili XPath izraz koji počinje sa / ili (. Probni prolaz ništa ne menja; ID-ovi se premeštaju sa elementima, pa veze i dalje vode na njih.</value>
+  </data>
+  <data name="MoveSourceSelector" xml:space="preserve">
+    <value>Elementi koji se premeštaju</value>
+  </data>
+  <data name="MoveDestinationSelector" xml:space="preserve">
+    <value>Odredište</value>
+  </data>
+  <data name="MovePosition" xml:space="preserve">
+    <value>Položaj</value>
+  </data>
+  <data name="MovePositionBefore" xml:space="preserve">
+    <value>Ispred odredišta</value>
+  </data>
+  <data name="MovePositionAfter" xml:space="preserve">
+    <value>Iza odredišta</value>
+  </data>
+  <data name="MovePositionFirstChild" xml:space="preserve">
+    <value>Na početak odredišta</value>
+  </data>
+  <data name="MovePositionLastChild" xml:space="preserve">
+    <value>Na kraj odredišta</value>
+  </data>
+  <data name="MovePreview" xml:space="preserve">
+    <value>Planirana premeštanja</value>
+  </data>
+  <data name="MovePreviewRun" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="MoveNotPreviewed" xml:space="preserve">
+    <value>Pokrenite Pregled da vidite šta bi bilo premešteno.</value>
+  </data>
+  <data name="MoveNothingChosen" xml:space="preserve">
+    <value>Elementi koji se premeštaju ne biraju ništa u knjizi.</value>
+  </data>
+  <data name="MoveReady" xml:space="preserve">
+    <value>Elemenata za premeštanje: {0}, u dokumenata: {1}.</value>
+  </data>
+  <data name="MoveRefused" xml:space="preserve">
+    <value>Neki dokument odbija premeštanje; ništa ne može da se upiše.</value>
+  </data>
+  <data name="MoveFindingRow" xml:space="preserve">
+    <value>{0}: {1} → {2}; ID-ovi koji se premeštaju: {3}</value>
+  </data>
+  <data name="MoveFindingRefused" xml:space="preserve">
+    <value>{0}: {1} ne može da se premesti: {2}</value>
+  </data>
+  <data name="MoveNoIds" xml:space="preserve">
+    <value>nijedan</value>
+  </data>
+  <data name="MoveRefusalNoDestination" xml:space="preserve">
+    <value>odredište nije u ovom dokumentu</value>
+  </data>
+  <data name="MoveRefusalAmbiguous" xml:space="preserve">
+    <value>odredište bira više od jednog elementa</value>
+  </data>
+  <data name="MoveRefusalCycle" xml:space="preserve">
+    <value>odredište je unutar elementa koji se premešta</value>
+  </data>
+  <data name="MoveRefusalStructure" xml:space="preserve">
+    <value>odredište ne prihvata ove elemente na tom mestu</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>Premešteno elemenata: {0}, u dokumenata: {1}.</value>
+  </data>
 </root>

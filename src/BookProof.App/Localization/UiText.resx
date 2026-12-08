@@ -11221,4 +11221,76 @@ Suggestion: {4}</value>
   <data name="PublicationPanelState" xml:space="preserve">
     <value>{0} · {1} · {2} chapters. Shown from the committed revision; {3} drafts pending. {4}</value>
   </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Move elements</value>
+  </data>
+  <data name="MoveElementsLabel" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="MoveElementsHelp" xml:space="preserve">
+    <value>Move the elements the source selector chooses before, after or into the one element the destination selector chooses in the same document. A CSS selector or an XPath expression starting with / or ( is accepted. The dry run changes nothing; ids move with their elements, so links keep resolving.</value>
+  </data>
+  <data name="MoveSourceSelector" xml:space="preserve">
+    <value>Elements to move</value>
+  </data>
+  <data name="MoveDestinationSelector" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="MovePosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="MovePositionBefore" xml:space="preserve">
+    <value>Before the destination</value>
+  </data>
+  <data name="MovePositionAfter" xml:space="preserve">
+    <value>After the destination</value>
+  </data>
+  <data name="MovePositionFirstChild" xml:space="preserve">
+    <value>At the start of the destination</value>
+  </data>
+  <data name="MovePositionLastChild" xml:space="preserve">
+    <value>At the end of the destination</value>
+  </data>
+  <data name="MovePreview" xml:space="preserve">
+    <value>Planned moves</value>
+  </data>
+  <data name="MovePreviewRun" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="MoveNotPreviewed" xml:space="preserve">
+    <value>Run Preview to see what would move.</value>
+  </data>
+  <data name="MoveNothingChosen" xml:space="preserve">
+    <value>The elements to move choose nothing in the book.</value>
+  </data>
+  <data name="MoveReady" xml:space="preserve">
+    <value>{0} elements move in {1} documents.</value>
+  </data>
+  <data name="MoveRefused" xml:space="preserve">
+    <value>A document refuses the move; nothing can be written.</value>
+  </data>
+  <data name="MoveFindingRow" xml:space="preserve">
+    <value>{0}: {1} → {2}; ids that move: {3}</value>
+  </data>
+  <data name="MoveFindingRefused" xml:space="preserve">
+    <value>{0}: {1} cannot move: {2}</value>
+  </data>
+  <data name="MoveNoIds" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="MoveRefusalNoDestination" xml:space="preserve">
+    <value>the destination is not in this document</value>
+  </data>
+  <data name="MoveRefusalAmbiguous" xml:space="preserve">
+    <value>the destination chooses more than one element</value>
+  </data>
+  <data name="MoveRefusalCycle" xml:space="preserve">
+    <value>the destination lies inside a moved element</value>
+  </data>
+  <data name="MoveRefusalStructure" xml:space="preserve">
+    <value>the destination does not admit these elements there</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>{0} elements moved in {1} documents.</value>
+  </data>
 </root>
