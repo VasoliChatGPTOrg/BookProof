@@ -54,6 +54,14 @@ public sealed partial class WorkspaceState
             pins[ pin ] = to;
         }
 
+        if ( DocumentSplit is { } split && split.Side == side && split.Path == from )
+        {
+            DocumentSplit = split with
+            {
+                Path = to
+            };
+        }
+
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == from )
@@ -90,6 +98,11 @@ public sealed partial class WorkspaceState
 
         paths.RemoveAt( index );
         PinnedDocuments.GetValueOrDefault( side )?.Remove( path );
+        if ( DocumentSplit is { } split && split.Side == side && split.Path == path )
+        {
+            DocumentSplit = null;
+        }
+
         foreach ( var resources in new[] { ActiveResources, ReadingResources, CodeReadingResources, DesignReadingResources } )
         {
             if ( resources.GetValueOrDefault( side ) == path )
