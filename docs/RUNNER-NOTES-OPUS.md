@@ -36,6 +36,30 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — Capture findings fixed: floating title class (TD-30, #529) and the print preview capture race
+
+State: pushed to main. The full capture comparison now matches **17/17** approved baselines, and no baseline needs
+approval.
+
+- **Status bar:** the culprit was `6455617e` (TD-30). `StudioControls.Text` began taking the full class name, but
+  `StatusPanel` still passed `status-drafts`/`status-issues`. Main fixed this in parallel in `c355dc52`, and that fix
+  is kept.
+- **Floating window title** (TD-30 follow-up, "Restore the weight of the floating document title…"):
+  - The floating document window title from `ed84f40d` (#579) still passed `"strong"`, so it lost its bold weight.
+    It now uses `StudioClasses.Strong`.
+  - `tests/ci/test_architecture.py` now refuses a string literal as the class argument of `Text`/`ChromeText`. The
+    check fails when `"strong"` is restored.
+- **Print preview capture race** ("Wait for the print preview before the Print workspace captures", test-only, src
+  unchanged):
+  - `SettlePrintPreview` waits for `PrintPreviewTask`, one layout pass and `PrintPreviewPanel.ImagesTask`, then checks
+    that a print is shown. `CaptureTab` and `CapturePrintInspector` use it.
+  - The waits share a named `UiWaitTimeout` (20 s) with `Pump`/`WaitForUi`, and there is no blind sleep.
+  - Two renders of the 84 ribbon captures were byte-identical, and none shows "Preparing the print preview".
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Format 0; clones exit 0; `tests/ci` OK.
+  - `capture_gui.py --compare`: 164 captures, 17 of 17 baselines match.
+
 ## 2026-12-08 — #602 Unified versioned findings registry (see `git log --grep "#602"`, local `c92ec572`)
 
 State: pushed to main and verified locally with the **full** GUI suite. Do **not** close #602: no CI run covers it,
