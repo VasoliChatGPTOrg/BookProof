@@ -11674,4 +11674,7 @@ Suggestion: {4}</value>
   <data name="TransformDryRunNote" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
+  <data name="CssRulesInlineStylesRefused" xml:space="preserve">
+    <value>The active validation profile does not permit inline styles, so Apply will be refused; allow them in the validation profile first.</value>
+  </data>
 </root>

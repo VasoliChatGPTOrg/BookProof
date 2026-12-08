@@ -285,7 +285,8 @@ public sealed partial class StudioWindow
         var name = stage?.Name ?? UiText.Format( UiText.NumberedName, AutomationKindTitle( kind ), AutomationPlan.Stages.Length + 1 );
         var edited = kind switch
         {
-            AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles ) ) is { } css
+            AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles,
+                !session.Project.Profile.AllowInlineStyles ) ) is { } css
                 ? AutomationStage.Of( name, css.Rules )
                 : null,
             AutomationStageKind.Html => await Dialogs.HtmlRulesAsync( this, new( stage?.HtmlRules ?? HtmlTransformRuleSet.Empty, documents, session.PreviewHtmlTransformsAsync, true, RuleFiles ) ) is { } html

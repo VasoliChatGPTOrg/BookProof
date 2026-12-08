@@ -2,11 +2,13 @@ namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>What the CSS rule editor starts from: the rules, the content documents a scope may list and the dry run.</summary>
 /// <param name="Preview">Runs the rules over copies of the Revision and changes nothing; it is refused with the reason when the rules cannot run.</param>
+/// <param name="InlineStylesRefused">The active validation profile does not permit inline styles, so applying a style change is refused.</param>
 /// <param name="Files">Imports and exports rules files, or null when the editor offers neither.</param>
 /// <param name="ForStage">The editor edits the rules of an automation stage: it returns them without applying any change.</param>
 internal sealed record CssRulesRequest( CssTransformRuleSet Rules, ImmutableArray<string> Documents, Func<CssTransformRuleSet, CancellationToken, Task<CssTransformPreview>> Preview,
     bool ForStage = false,
-    RuleFiles? Files = null );
+    RuleFiles? Files = null,
+    bool InlineStylesRefused = false );
 
 /// <summary>The CSS rules as the editor leaves them and the changes of their current dry run the reviewer accepted.</summary>
 internal sealed record CssRulesChoice( CssTransformRuleSet Rules, CssTransformSelection Changes );
@@ -18,6 +20,9 @@ internal sealed record CssRulesChoice( CssTransformRuleSet Rules, CssTransformSe
 /// </summary>
 internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssTransformSelection>
 {
+    /// <summary>Whether the active validation profile refuses the style attributes the rules would write (#585).</summary>
+    private readonly bool _inlineStylesRefused;
+
     private readonly TextBox _selector, _operations;
 
     /// <summary>The piece of each rule's operation text that cannot be read, by rule id; such a rule holds no operation and cannot run.</summary>
@@ -30,6 +35,7 @@ internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssT
             request.ForStage,
             request.Files )
     {
+        _inlineStylesRefused = request.InlineStylesRefused;
         _selector = SourceField( "CssRuleSelector", UiText.CssRuleSelector );
         _operations = SourceField( "CssRuleOperations", UiText.CssRuleOperations );
         _operations.PlaceholderText = UiText.CssRuleOperationsExample;
@@ -56,6 +62,14 @@ internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssT
     protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( PreviewedRules );
 
     protected override string Summary => ElementSummary( UiText.CssRulesDryRunSummary, Preview, finding => finding.Overridden );
+
+    /// <summary>
+    /// Says before Apply that the active validation profile will refuse the style attributes a dry run with changes would write
+    /// (#585, the edit conformance of #455); the refusal on Apply stays the authority.
+    /// </summary>
+    protected override string? SummaryNote => _inlineStylesRefused && Preview.Findings.Length > 0
+        ? base.SummaryNote is { } note ? UiText.Format( UiText.TransformDryRunNote, note, UiText.CssRulesInlineStylesRefused ) : UiText.CssRulesInlineStylesRefused
+        : base.SummaryNote;
 
     /// <summary>The operations a line states; an unreadable line leaves the rule without operations and is remembered as its problem.</summary>
     private ImmutableArray<CssStyleOperation> Read( string ruleId, string text )

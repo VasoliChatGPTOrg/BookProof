@@ -13,6 +13,9 @@ internal sealed partial class GuiSuite
         // the editor, which names an unusable selector and an unreadable operation, lists a dry run's changes with the tag
         // before and after, and writes only the accepted changes as one Undo step. A profile that forbids inline styles
         // refuses the apply whole under the existing edit-conformance policy, and Cancel changes nothing.
+        // Issue #585 (clearer pre-Apply refusal for inline styles, the hint the #455 notes left open) changes one expectation:
+        // under that profile the dry run's summary now also says that Apply will be refused; once the profile allows inline
+        // styles the summary is the plain one again. The refusal on Apply and every other #455 assertion are unchanged.
         Test( "The CSS rule editor diagnoses selectors and operations, previews each style change in its tag and applies the accepted ones as one Undo step",
             () =>
         {
@@ -26,7 +29,7 @@ internal sealed partial class GuiSuite
             EnterRuleField( dialog, "CssRuleOperations", "text-align: right; text-indent: 0", "", "A complete rule was named as one that cannot run" );
 
             RunTransformDryRun( dialog );
-            Check( DryRunLists( dialog, 6, UiText.Format( UiText.CssRulesDryRunSummary, 6, 3, 2, 0 ) )
+            Check( DryRunLists( dialog, 6, UiText.Format( UiText.TransformDryRunNote, UiText.Format( UiText.CssRulesDryRunSummary, 6, 3, 2, 0 ), UiText.CssRulesInlineStylesRefused ) )
                 && ChangeRows( dialog )[ 0 ] == UiText.Format( UiText.CssChangeAccepted, 1, "Pasusi", "book.xhtml", "p#a", "text-align", UiText.CssValueNone, "right" ),
                 "The dry run did not list every style change: " + string.Join( " | ", ChangeRows( dialog ) ) );
             Check( Compares( dialog,
@@ -51,6 +54,8 @@ internal sealed partial class GuiSuite
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Pasusi" ] ) && Find<TextBox>( dialog, "CssRuleOperations" ).Text == "text-align: right; text-indent: 0",
                 "The editor did not start from the kept rules" );
             RunTransformDryRun( dialog );
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.CssRulesDryRunSummary, 6, 3, 2, 0 ),
+                "A profile that permits inline styles still warns that Apply will be refused" );
             Find<ListBox>( dialog, "TransformChanges" ).SelectedIndex = 1;
             ClickNamed( dialog, "TransformReject" );
             InvokeTextDialogButton( dialog, UiText.TransformApply, command );

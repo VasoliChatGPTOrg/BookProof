@@ -95,7 +95,8 @@ public sealed partial class StudioWindow
     private Task EditCssRulesAsync() => EditRulesAsync( CssRulesCommand,
         async ( session, documents ) =>
     {
-        var request = new CssRulesRequest( CssTransformRules, documents, session.PreviewCssTransformsAsync, Files: RuleFiles );
+        var request = new CssRulesRequest( CssTransformRules, documents, session.PreviewCssTransformsAsync, Files: RuleFiles,
+            InlineStylesRefused: !session.Project.Profile.AllowInlineStyles );
         if ( await Dialogs.CssRulesAsync( this, request ) is not { } choice )
             return null;
         return new( () => CssTransformRules = choice.Rules,
