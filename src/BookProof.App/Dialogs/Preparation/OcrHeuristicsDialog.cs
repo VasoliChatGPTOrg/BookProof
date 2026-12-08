@@ -22,7 +22,7 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
     private readonly TextBlock _findings = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-muted" }
+        Classes = { StudioClasses.Muted }
     };
 
     internal OcrHeuristicsDialog( OcrHeuristicsRequest request )

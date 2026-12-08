@@ -20,13 +20,13 @@ public sealed partial class StudioWindow
         {
             var row = new StackPanel
             {
-                Classes = { "studio-css-property" },
+                Classes = { StudioClasses.CssProperty },
                 Children =
                 {
-                    Text( UiText.Format( UiText.CssPropertyComputed, property.Property, property.Computed ), "strong" ),
+                    Text( UiText.Format( UiText.CssPropertyComputed, property.Property, property.Computed ), StudioClasses.Strong ),
                     Text( property.InheritedFrom is { } ancestor
                         ? UiText.Format( UiText.CssPropertyInherited, property.Specified, ancestor )
-                        : UiText.Format( UiText.CssPropertySpecified, property.Specified ), "muted" )
+                        : UiText.Format( UiText.CssPropertySpecified, property.Specified ), StudioClasses.Muted )
                 }
             };
             foreach ( var declaration in property.Declarations )
@@ -50,10 +50,7 @@ public sealed partial class StudioWindow
         var link = new Button
         {
             Content = WrappedText( text ),
-            Classes =
-            {
-                "studio-css-source", declaration.Applied ? "studio-css-applied" : "studio-css-overridden"
-            }
+            Classes = { StudioClasses.CssSource }
         };
         Describe( link, UiText.Format( UiText.OpenCssRule, text ) );
         link.Click += ( _, _ ) => CssSourceTask = OpenCssRuleAsync( side, declaration );

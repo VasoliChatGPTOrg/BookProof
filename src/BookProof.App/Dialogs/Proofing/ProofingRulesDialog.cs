@@ -5,17 +5,17 @@ internal sealed class ProofingRulesDialog : StudioDialog
     internal ProofingRulesDialog( string[] languages, IReadOnlyList<ProofingRuleSetting> disabled )
     {
         Title = UiText.RibbonProofingRules;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var settings = disabled.ToHashSet();
         var language = ChoiceField( "ProofingRuleLanguage", [ new( null, UiText.ProofingRulesAllLanguages ),
             .. languages.Select( tag => new DialogOption<string?>( tag, tag ) ) ], null, UiText.Language );
         var rules = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children = { language, rules }
         };
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.ProofingRulesHelp ) ],

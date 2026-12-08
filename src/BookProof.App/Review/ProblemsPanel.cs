@@ -35,11 +35,11 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         _listed = listed;
         RowDefinitions = new( "Auto,Auto,*" );
-        Classes.Add( "studio-problems" );
+        Classes.Add( StudioClasses.Problems );
         _list = Named( "StudioProblems",
             new ListBox
             {
-                Classes = { "studio-problems-list" },
+                Classes = { StudioClasses.ProblemsList },
                 ItemTemplate = new FuncDataTemplate<InspectionRow?>( ( row, _ ) => row is null ? new TextBlock() : ProblemRow( row, _stale, glyph ) )
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
@@ -53,13 +53,13 @@ internal sealed class ProblemsPanel : ToolPanel
         AutomationProperties.SetName( _open, UiText.OpenSelectedProblemSource );
         _counts = Named( "StudioProblemCounts", new TextBlock
         {
-            Classes = { "studio-muted", "studio-problems-counts" }
+            Classes = { StudioClasses.Muted, StudioClasses.ProblemsCounts }
         } );
         AttachNavigation( navigate );
         Children.Add( new WrapPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Classes = { "studio-problems-toolbar" },
+            Classes = { StudioClasses.ProblemsToolbar },
             Children = { _filter, _category, _open, _counts }
         } );
         Place( this, FindingsTable.Header(), 1 );
@@ -78,7 +78,7 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             ItemsSource = filters,
             SelectedIndex = 0,
-            Classes = { "studio-problems-filter" }
+            Classes = { StudioClasses.ProblemsFilter }
         } );
         AutomationProperties.SetName( filter, UiText.FilterValidationProblemsBySeverity );
         return Rendering( filter );
@@ -94,7 +94,7 @@ internal sealed class ProblemsPanel : ToolPanel
         {
             ItemsSource = filters,
             SelectedIndex = 0,
-            Classes = { "studio-problems-filter" }
+            Classes = { StudioClasses.ProblemsFilter }
         } );
         AutomationProperties.SetName( filter, UiText.FilterValidationProblemsByCategory );
         return Rendering( filter );

@@ -9,7 +9,7 @@ internal sealed class CitationEditDialog : CitationDialog
     internal CitationEditDialog( CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
     {
         Title = UiText.RibbonEditCitation;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         List<CitationItem> items = [ .. occurrence.Items ];
         var save = Register( "CitationEditSave", PrimaryButton( UiText.Save, items.ToArray ) );
         var editor = ClusterEditor( "CitationEdit", items, records, () => save.IsEnabled = CompleteCluster( items ) );

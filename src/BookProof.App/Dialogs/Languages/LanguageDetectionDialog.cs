@@ -7,7 +7,7 @@ internal sealed class LanguageDetectionDialog : StudioDialog
     internal LanguageDetectionDialog( DetectedLanguage result, bool canApply )
     {
         Title = UiText.RibbonDetectLanguage;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var confidence = result.Evidence switch
         {

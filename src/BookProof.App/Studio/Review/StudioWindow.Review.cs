@@ -262,7 +262,7 @@ public sealed partial class StudioWindow
             {
                 control.IsEnabled = enabled;
                 control.IsVisible = !PdfFocused;
-                control.Classes.Set( "studio-editor-active", active );
+                control.Classes.Set( StudioClasses.EditorActive, active );
                 AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, active ? UiText.ActiveViewSuffix : "" ) );
                 var description = EditorViewHelp( view );
                 if ( view == EditorView.Design )

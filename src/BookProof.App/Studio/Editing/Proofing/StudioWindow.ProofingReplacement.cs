@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
         var ( queue, finding, chosen ) = replacement;
         var suggestion = chosen.Suggestion!;
         var message = UiText.Format( UiText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
-        var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", "studio-confirm-changes-dialog", UiText.RibbonReplaceProofingSuggestion,
+        var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", StudioClasses.ConfirmChangesDialog, UiText.RibbonReplaceProofingSuggestion,
             message, ( UiText.Apply, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;

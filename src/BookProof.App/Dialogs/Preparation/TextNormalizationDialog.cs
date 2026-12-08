@@ -17,7 +17,7 @@ internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNorm
     private readonly TextBlock _kindHelp = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-muted" }
+        Classes = { StudioClasses.Muted }
     };
 
     internal TextNormalizationDialog( TextNormalizationRequest request )

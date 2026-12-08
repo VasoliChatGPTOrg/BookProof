@@ -11,13 +11,13 @@ internal sealed class ReadingSettingsDialog : StudioDialog
     internal ReadingSettingsDialog( ReadingPreferences value, DocumentPresentation? book = null )
     {
         Title = UiText.ReadingSettings;
-        Classes.Add( "studio-presentation-dialog" );
-        Classes.Add( "studio-reading-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
+        Classes.Add( StudioClasses.ReadingDialog );
         var bookPaper = DocumentPresentation.Normalize( book );
         var fields = new Grid
         {
             ColumnDefinitions = new( "Auto,*,Auto" ),
-            Classes = { "studio-reading-fields" }
+            Classes = { StudioClasses.ReadingFields }
         };
         Action? refresh = null;
         var scheme = Field( UiText.RibbonReadingStyle,
@@ -48,7 +48,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             ( TextAlignment.Right, UiText.AlignRight ) );
         var page = new Border
         {
-            Classes = { "studio-design-paper" }
+            Classes = { StudioClasses.Markers.DesignPaper }
         };
         refresh = () =>
         {
@@ -70,10 +70,10 @@ internal sealed class ReadingSettingsDialog : StudioDialog
 
             refresh();
         } );
-        reset.Classes.Add( "studio-reading-reset" );
+        reset.Classes.Add( StudioClasses.ReadingReset );
         var form = new StackPanel
         {
-            Classes = { "studio-dialog-form", "studio-reading-form" },
+            Classes = { StudioClasses.DialogForm, StudioClasses.ReadingForm },
             Children = { fields, reset, page }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ],
@@ -168,7 +168,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
     {
         var sample = new StackPanel
         {
-            Classes = { "studio-reading-sample" }
+            Classes = { StudioClasses.ReadingSample }
         };
         ( string Tag, string Text, Dictionary<string, string> Css )[] blocks =
         [
@@ -199,11 +199,11 @@ internal sealed class RibbonColorDialog : StudioDialog
     internal RibbonColorDialog()
     {
         Title = UiText.ColorCssValue;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         var input = TextField( "RibbonColorValue", "#000000", Title );
         var swatch = new Border
         {
-            Classes = { "studio-palette-sample" },
+            Classes = { StudioClasses.PaletteSample },
             Background = Brushes.Black
         };
         var apply = PrimaryButton( UiText.Apply, () => input.Text );

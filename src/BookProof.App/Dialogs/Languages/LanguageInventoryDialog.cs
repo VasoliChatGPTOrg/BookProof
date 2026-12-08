@@ -5,7 +5,7 @@ internal sealed class LanguageInventoryDialog : StudioDialog
     internal LanguageInventoryDialog( IReadOnlyList<ContentLanguageUse> uses, IReadOnlyList<string> metadata, int excluded )
     {
         Title = UiText.RibbonBookLanguages;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var languages = uses
             .GroupBy( use => string.IsNullOrWhiteSpace( use.Language ) ? UiText.NotSpecified : use.Language!, StringComparer.OrdinalIgnoreCase )
             .OrderBy( group => group.Key, StringComparer.CurrentCultureIgnoreCase )
@@ -18,7 +18,6 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         Describe( choose, UiText.Language );
         var locations = new ListBox
         {
-            Classes = { "studio-style-usage-uses" }
         };
         Describe( locations, UiText.StyleUsageLocations );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
@@ -27,7 +26,7 @@ internal sealed class LanguageInventoryDialog : StudioDialog
             ? UiText.LanguageInventoryMixed : UiText.LanguageInventoryContent;
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children = { WrappedText( meta ), WrappedText( summary ) }
         };
         if ( excluded > 0 )

@@ -10,13 +10,13 @@ internal sealed class AutocorrectListDialog : StudioDialog
     internal AutocorrectListDialog( IReadOnlyList<AutocorrectRule> rules, string? error )
     {
         Title = UiText.RibbonAutocorrectReplacementLists;
-        Classes.Add( "studio-typography-dialog" );
+        Classes.Add( StudioClasses.TypographyDialog );
         var input = Register( "AutocorrectRules", new TextBox
         {
             Text = AutocorrectRule.Text( rules ),
             AcceptsReturn = true,
             AcceptsTab = true,
-            Classes = { "studio-typography-rules" }
+            Classes = { StudioClasses.TypographyRules }
         }, Title );
         var message = WrappedText( error ?? "" );
         var save = PrimaryButton( UiText.Apply, () => _draft is null ? null : new AutocorrectListChoice( _draft ) );
@@ -30,7 +30,7 @@ internal sealed class AutocorrectListDialog : StudioDialog
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.AutocorrectListHelp ) ], save,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { input, message, import }
             } );
         input.WhenTextChanges( () => Validate( null ) );

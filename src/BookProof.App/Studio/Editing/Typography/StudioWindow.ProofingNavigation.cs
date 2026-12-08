@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
     private ( WorkspaceState Workspace, string Text )? _proofingSearch;
     private ProofingQueue? _proofingQueue;
     private ProofingDiagnostic? _activeProofingIssue;
-    private readonly TextBlock _proofingCounter = Text( "", "muted" );
+    private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
     private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next", "proof-issue-reveal" ];
 

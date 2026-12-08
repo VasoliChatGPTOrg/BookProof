@@ -39,6 +39,7 @@ global using Vipl.BookProof.App.Dialogs.Output;
 global using Vipl.BookProof.App.Pdf;
 global using Vipl.BookProof.App.Print;
 global using Vipl.BookProof.App.Shell;
+global using Vipl.BookProof.App.Themes;
 global using Vipl.BookProof.App.Shell.Panels;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.Review;

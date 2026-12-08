@@ -11,11 +11,11 @@ internal sealed class NavigationPanel
     {
         Tabs = RegisterControl( names, "StudioNavigator", new TabControl
         {
-            Classes = { "studio-tool-tabs" }
+            Classes = { StudioClasses.ToolTabs }
         } );
         Tree = RegisterControl( names, "StudioBookTree", new TreeView
         {
-            Classes = { "studio-book-tree" },
+            Classes = { StudioClasses.BookTree },
             ClipToBounds = true
         } );
         Changes = new( names, icon, preview );

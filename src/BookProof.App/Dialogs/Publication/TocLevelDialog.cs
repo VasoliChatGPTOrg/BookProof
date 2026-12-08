@@ -8,7 +8,7 @@ internal sealed class TocLevelDialog : StudioDialog
     internal TocLevelDialog()
     {
         Title = UiText.RibbonGenerateToc;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         DialogOption<int>[] levels = [ .. Enumerable.Range( 1, HtmlGrammar.Headings.Length ).Select( level => new DialogOption<int>( level, UiText.Format( UiText.TocHeadingLevels, level ) ) ) ];
         var level = ChoiceField( "TocDeepestLevel", levels, DefaultDeepestLevel, UiText.TocDeepestLevel );
@@ -17,7 +17,7 @@ internal sealed class TocLevelDialog : StudioDialog
             preview,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { Text( UiText.TocDeepestLevel ), level }
             } );
     }

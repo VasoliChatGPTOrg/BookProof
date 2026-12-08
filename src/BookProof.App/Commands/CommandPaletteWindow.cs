@@ -36,13 +36,13 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     {
         _commands = commands;
         _places = places;
-        Classes.Add( "studio-command-palette-window" );
+        Classes.Add( StudioClasses.CommandPaletteWindow );
         Title = places is null ? UiText.SearchCommands2 : UiText.SearchEverywhere;
 
         Query = Register( "CommandQuery", new TextBox
         {
             PlaceholderText = places is null ? UiText.SearchByCommandPanelOrStyle : UiText.SearchEverywherePrompt,
-            Classes = { "studio-command-palette-query" }
+            Classes = { StudioClasses.CommandPaletteQuery }
         } );
         AutomationProperties.SetName( Query, Title );
         Results = Register( "CommandResults", new ListBox
@@ -52,13 +52,13 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         AutomationProperties.SetName( Results, places is null ? UiText.MatchingCommands : UiText.SearchEverywhereResults );
         _hint = Register( "CommandHint", new TextBlock
         {
-            Classes = { "studio-muted" },
+            Classes = { StudioClasses.Muted },
             TextWrapping = TextWrapping.Wrap
         } );
         var root = new Grid
         {
             RowDefinitions = new( "Auto,Auto,*,Auto" ),
-            Classes = { "studio-command-palette-layout" }
+            Classes = { StudioClasses.CommandPaletteLayout }
         };
         root.Children.Add( Query );
         if ( places is not null )
@@ -88,7 +88,6 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     {
         var strip = new TabStrip
         {
-            Classes = { "studio-search-categories" }
         };
         AutomationProperties.SetName( strip, UiText.SearchCategories );
         foreach ( var category in Enum.GetValues<SearchCategory>() )
@@ -224,19 +223,19 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         var row = new Grid
         {
             ColumnDefinitions = new( "Auto,*,Auto" ),
-            Classes = { "studio-command-palette-row" }
+            Classes = { StudioClasses.CommandPaletteRow }
         };
         var glyph = icon is not null ? Glyph( icon ) : new Viewbox();
-        glyph.Classes.Add( "studio-command-palette-icon" );
+        glyph.Classes.Add( StudioClasses.CommandPaletteIcon );
         row.Children.Add( glyph );
-        row.Classes.Set( "studio-command-unavailable", unavailable );
+        row.Classes.Set( StudioClasses.CommandUnavailable, unavailable );
 
         // An unavailable command stays listed with its reason but is disabled, so it reads and is announced as such.
         row.IsEnabled = !unavailable;
         Place( row,
             new StackPanel
             {
-                Classes = { "studio-command-palette-text" },
+                Classes = { StudioClasses.CommandPaletteText },
                 Children =
                 {
                     new TextBlock
@@ -248,7 +247,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
                     new TextBlock
                 {
                     Text = detail,
-                    Classes = { "studio-muted" },
+                    Classes = { StudioClasses.Muted },
                     TextWrapping = TextWrapping.Wrap
                 }
                 }
@@ -258,7 +257,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         Place( row, new TextBlock
         {
             Text = trailing ?? "",
-            Classes = { "studio-muted", "studio-command-palette-shortcut" },
+            Classes = { StudioClasses.Muted, StudioClasses.CommandPaletteShortcut },
             VerticalAlignment = VerticalAlignment.Center
         }, 0, 2 );
         return row;

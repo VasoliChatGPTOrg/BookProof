@@ -14,7 +14,7 @@ internal sealed class PageListDialog : StudioDialog
     private readonly PageListDialogRequest _request;
     private readonly StackPanel _rows = new()
     {
-        Classes = { "studio-dialog-form" }
+        Classes = { StudioClasses.DialogForm }
     };
     private readonly TextBlock _summary;
     private readonly Button _apply;
@@ -24,7 +24,6 @@ internal sealed class PageListDialog : StudioDialog
         _request = request;
         _entries = [ .. request.Entries ];
         Title = UiText.RibbonPageList;
-        Classes.Add( "studio-page-list-dialog" );
         _summary = Register( "PageListSummary", WrappedText( string.Empty ) );
         _apply = Register( "PageListApply", PrimaryButton( UiText.ApplyPageList, () => _entries.ToImmutableArray() ) );
         var build = ActionButton( "PageListBuild", UiText.BuildPageListFromMarkers, () => Replace( _request.Markers ) );

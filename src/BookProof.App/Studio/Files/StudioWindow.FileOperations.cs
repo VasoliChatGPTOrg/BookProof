@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
         var compatibilityCopy = Session.Project.RequiresCompatibilityCopy;
         SaveLabel.Text = _fileWrites.Active == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
             : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
-        SaveLabel.Classes.Set( "studio-file-error", saveFailure is not null );
+        SaveLabel.Classes.Set( StudioClasses.FileError, saveFailure is not null );
         if ( saveFailure is not null )
         {
             Announcer.Announce( AnnouncementTopic.Save, UiText.SaveFailed );
@@ -147,7 +147,7 @@ public sealed partial class StudioWindow
         foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
         {
             control.IsEnabled = reason is null;
-            control.Classes.Set( "studio-file-error", error is not null && !busy );
+            control.Classes.Set( StudioClasses.FileError, error is not null && !busy );
             Describe( control, name, help );
             var caption = ( control as Button )?.Content switch
             {
@@ -659,7 +659,7 @@ public sealed partial class StudioWindow
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
                 control.IsEnabled = reason is null;
-                control.Classes.Set( "studio-file-error", failure is not null );
+                control.Classes.Set( StudioClasses.FileError, failure is not null );
                 Describe( control, title, help );
             }
         }

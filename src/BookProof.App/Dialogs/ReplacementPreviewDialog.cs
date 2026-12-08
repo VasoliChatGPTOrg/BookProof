@@ -9,7 +9,7 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
     {
         Name = "StudioReplacementPreview";
         Title = UiText.PreviewReplacement;
-        Classes.Add( "studio-replace-preview-dialog" );
+        Classes.Add( StudioClasses.ReplacePreviewDialog );
         var pages = new TabControl();
         foreach ( var edit in plan.Edits )
         {
@@ -22,7 +22,7 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
 
         var apply = Choice( "StudioConfirmReplacement", UiText.ApplyToDrafts, true );
         apply.IsDefault = true;
-        apply.Classes.Add( "studio-primary" );
+        apply.Classes.Add( StudioClasses.Primary );
         var cancel = Choice( "StudioCancelReplacement", UiText.Cancel, false );
         cancel.IsCancel = true;
         var summary = new TextBlock
@@ -55,10 +55,10 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
         var grid = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-replace-preview-page" }
+            Classes = { StudioClasses.ReplacePreviewPage }
         };
-        Place( grid, Draft( edit.Before, UiText.Before, UiText.Format( UiText.Before2, edit.Path ), "studio-replace-preview-before", first ), 0 );
-        Place( grid, Draft( edit.After, UiText.After, UiText.Format( UiText.After2, edit.Path ), "studio-replace-preview-after", first ), 0, 1 );
+        Place( grid, Draft( edit.Before, UiText.Before, UiText.Format( UiText.Before2, edit.Path ), StudioClasses.ReplacePreviewBefore, first ), 0 );
+        Place( grid, Draft( edit.After, UiText.After, UiText.Format( UiText.After2, edit.Path ), StudioClasses.ReplacePreviewAfter, first ), 0, 1 );
         return grid;
     }
 

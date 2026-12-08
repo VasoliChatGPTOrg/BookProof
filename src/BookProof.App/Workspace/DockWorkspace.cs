@@ -30,12 +30,12 @@ public sealed partial class DockWorkspace
         HorizontalAlignment = HorizontalAlignment.Left,
         VerticalAlignment = VerticalAlignment.Top,
         ZIndex = DropPreviewLayer,
-        Classes = { "studio-dock-drop-preview" },
+        Classes = { StudioClasses.DockDropPreview },
         Child = new TextBlock
         {
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
-            Classes = { "studio-dock-drop-caption" }
+            Classes = { StudioClasses.DockDropCaption }
         }
     };
 
@@ -306,13 +306,13 @@ public sealed partial class DockWorkspace
             Text = pane.Title,
             VerticalAlignment = VerticalAlignment.Center,
             Cursor = new Cursor( StandardCursorType.SizeAll ),
-            Classes = { "studio-dock-title" }
+            Classes = { StudioClasses.DockTitle }
         };
         ToolTip.SetTip( label, UiText.DragToMoveThisTabDragOutsideTheWorkspace );
         var menuButton = new Button
         {
             Content = Glyph( "more" ),
-            Classes = { "studio-dock-menu" }
+            Classes = { StudioClasses.DockMenu }
         };
         ToolTip.SetTip( menuButton, UiText.MoveFloatOrHidePanel );
         var menu = new MenuFlyout();

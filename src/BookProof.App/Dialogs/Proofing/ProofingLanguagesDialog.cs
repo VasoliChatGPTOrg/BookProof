@@ -5,7 +5,7 @@ internal sealed class ProofingLanguagesDialog : StudioDialog
     internal ProofingLanguagesDialog( string[] languages, IReadOnlyList<string> disabled, IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
         Title = UiText.RibbonManageLanguages;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var rows = languages.Select( language => new CheckBox
         {
             Tag = language,

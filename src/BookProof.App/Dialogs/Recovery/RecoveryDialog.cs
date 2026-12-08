@@ -17,7 +17,6 @@ internal sealed class RecoveryDialog : StudioDialog
 {
     internal RecoveryDialog( IReadOnlyList<RecoveryVersion> versions )
     {
-        Classes.Add( "studio-recovery-dialog" );
         Title = UiText.RecoverUnsavedWork;
         SizeToContent = SizeToContent.Height;
         var list = Register( "StudioRecoveryVersions",
@@ -31,7 +30,7 @@ internal sealed class RecoveryDialog : StudioDialog
         {
             Content = UiText.RestoreSelectedVersion,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         var discard = new Button
         {

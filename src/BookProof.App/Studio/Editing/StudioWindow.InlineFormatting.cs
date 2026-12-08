@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
             var mixed = !selected && state.Present.HasFlag( format );
             foreach ( var button in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<Button>() )
             {
-                button.Classes.Set( "studio-editor-active", selected );
+                button.Classes.Set( StudioClasses.EditorActive, selected );
                 Describe( button, label, mixed ? UiText.MixedFormattingValues : null );
             }
         }

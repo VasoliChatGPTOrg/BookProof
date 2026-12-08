@@ -158,7 +158,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( "annotations-show" ) ?? [] )
         {
-            control.Classes.Set( "studio-panel-shown", State.AnnotationDisplay.Shown );
+            control.Classes.Set( StudioClasses.PanelShown, State.AnnotationDisplay.Shown );
         }
     }
 
@@ -180,7 +180,7 @@ public sealed partial class StudioWindow
         ShowAnnotationList();
         return new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 _annotationFilter,

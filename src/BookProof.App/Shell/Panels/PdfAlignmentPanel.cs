@@ -27,7 +27,7 @@ internal sealed class PdfAlignmentPanel
             Minimum = 1,
             Maximum = 1,
             Value = 1,
-            Classes = { "studio-pdf-alignment-page" },
+            Classes = { StudioClasses.PdfAlignmentPage },
             ShowButtonSpinner = false
         } );
         Offset = RegisterControl( names, "StudioPdfOffset", new NumericUpDown
@@ -35,13 +35,13 @@ internal sealed class PdfAlignmentPanel
             Minimum = - PageMapping.MaximumOffset,
             Maximum = PageMapping.MaximumOffset,
             Value = 0,
-            Classes = { "studio-pdf-alignment-offset" },
+            Classes = { StudioClasses.PdfAlignmentOffset },
             ShowButtonSpinner = false
         } );
         Markers = RegisterControl( names, "StudioPdfMarkers", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch,
-            Classes = { "studio-pdf-alignment-markers" }
+            Classes = { StudioClasses.PdfAlignmentMarkers }
         } );
         AutomationProperties.SetName( Markers, UiText.OriginalEPUBMarkerForPDFCalibration );
         ToolTip.SetTip( Markers, UiText.ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument );
@@ -49,12 +49,12 @@ internal sealed class PdfAlignmentPanel
             "StudioPdfAnchors",
             new ListBox
             {
-                Classes = { "studio-pdf-alignment-anchors" },
+                Classes = { StudioClasses.PdfAlignmentAnchors },
                 ItemTemplate = new FuncDataTemplate<PdfAnchorChoice?>( ( item, _ ) => new TextBlock
                 {
                     Text = item?.Label,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-pdf-anchor-item" }
+                    Classes = { StudioClasses.PdfAnchorItem }
                 } )
             } );
         AutomationProperties.SetName( Anchors, UiText.ExistingPDFCalibrationAnchors );
@@ -63,7 +63,7 @@ internal sealed class PdfAlignmentPanel
         {
             Text = UiText.NoSourcePageSelected,
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-pdf-mapping" }
+            Classes = { StudioClasses.PdfMapping }
         } );
         Follow = RegisterControl( names, "StudioPdfFollow", new CheckBox
         {
@@ -74,7 +74,7 @@ internal sealed class PdfAlignmentPanel
         {
             RowDefinitions = new( "Auto,*" ),
             ColumnDefinitions = StudioLayout.Columns( "PdfAlignment.Columns" ),
-            Classes = { "studio-pdf-alignment" }
+            Classes = { StudioClasses.PdfAlignment }
         };
         var actions = Wrap( Text( UiText.PhysicalPDFPage ), Page, Text( UiText.FallbackOffset ), Offset, setAnchor, removeAnchor, resetAnchors );
         Grid.SetColumnSpan( actions, 2 );
@@ -82,7 +82,7 @@ internal sealed class PdfAlignmentPanel
         var sources = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
-            Classes = { "studio-pdf-alignment-sources" }
+            Classes = { StudioClasses.PdfAlignmentSources }
         };
         sources.Children.Add( Markers );
         Place( sources, Anchors, 1 );
@@ -93,7 +93,7 @@ internal sealed class PdfAlignmentPanel
                 HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
                 Content = new StackPanel
                 {
-                    Classes = { "studio-pdf-alignment-details" },
+                    Classes = { StudioClasses.PdfAlignmentDetails },
                     Children = { Mapping, Wrap( Follow, verify ) }
                 }
             },

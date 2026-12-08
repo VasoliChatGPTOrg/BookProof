@@ -7,7 +7,7 @@ internal sealed class GeneratedListDialog : StudioDialog
     {
         Title = title;
         Name = "StudioGeneratedListDialog";
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var preview = new ListBox
         {

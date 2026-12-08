@@ -23,7 +23,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
     internal SourceComparisonDialog( ImmutableArray<SourceFileComparison> files )
     {
         _files = files;
-        Classes.Add( "studio-source-comparison-dialog" );
+        Classes.Add( StudioClasses.SourceComparisonDialog );
         Title = UiText.SourceComparisonTitle;
         _file = Register( "SourceComparisonFile",
             new ComboBox
@@ -45,11 +45,10 @@ internal sealed class SourceComparisonDialog : StudioDialog
         } );
         _rows = Register( "SourceComparisonRows", new ListBox
         {
-            Classes = { "studio-source-comparison" }
         }, UiText.SourceComparisonTitle );
         _position = Register( "SourceComparisonPosition", new TextBlock
         {
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         _file.SelectionChanged += ( _, _ ) => ShowFile();
         _sideBySide.IsCheckedChanged += ( _, _ ) => ShowFile();
@@ -155,7 +154,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
     private static TextBlock LineNumber( int? line ) => new()
     {
         Text = line?.ToString( System.Globalization.CultureInfo.CurrentCulture ) ?? "",
-        Classes = { "studio-source-line-number" }
+        Classes = { StudioClasses.SourceLineNumber }
     };
 
     /// <summary>A source line marked as removed or added when it differs; the marker is text, not only color.</summary>
@@ -165,15 +164,14 @@ internal sealed class SourceComparisonDialog : StudioDialog
         var marker = !marked ? "  " : changed == SourceLineKind.Removed ? UiText.RemovedLineMarker : UiText.AddedLineMarker;
         var border = new Border
         {
-            Classes = { "studio-source-line" },
             Child = new TextBlock
             {
                 Text = line is null ? "" : marker + line.Text,
                 FontFamily = Mono
             }
         };
-        border.Classes.Set( "studio-source-removed", marked && changed == SourceLineKind.Removed );
-        border.Classes.Set( "studio-source-added", marked && changed == SourceLineKind.Added );
+        border.Classes.Set( StudioClasses.SourceRemoved, marked && changed == SourceLineKind.Removed );
+        border.Classes.Set( StudioClasses.SourceAdded, marked && changed == SourceLineKind.Added );
         return border;
     }
 

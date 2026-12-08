@@ -9,7 +9,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
     internal UnicodeInsertionDialog()
     {
         Title = UiText.RibbonSpecialCharacter;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var search = new TextBox
         {
@@ -40,7 +40,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
 
         Content = ScrollingForm( [ DialogTitle( Title ) ], insert, new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 search, choices, Text( UiText.UnicodeCodePoint ), input, error

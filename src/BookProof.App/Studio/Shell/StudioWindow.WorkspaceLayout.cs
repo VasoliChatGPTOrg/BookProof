@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
     {
         var right = _rightDockTabs = new TabControl
         {
-            Classes = { "studio-tool-tabs" }
+            Classes = { StudioClasses.ToolTabs }
         };
         ToolDock = new DockWorkspace( this,
             Body,
@@ -198,8 +198,9 @@ public sealed partial class StudioWindow
         }
 
         // A region with one panel is named by its header alone.
-        _navigation.Tabs.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Left ) == 1 );
-        _rightDockTabs?.Classes.Set( "studio-inspector-only-dock", ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
+        _navigation.Tabs.Classes.Set( StudioClasses.InspectorOnlyDock, ToolDock.Count( DockRegion.Left ) == 1 );
+        _rightDockTabs?.Classes.Set( StudioClasses.InspectorOnlyDock,
+            ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
         var document = ( Grid ) DocumentHost.Content!;
         var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;
         switch ( hasBottom )
@@ -671,7 +672,7 @@ public sealed partial class StudioWindow
         var compactChrome = width < StudioLayout.Number( "Title.CompactBelow" );
         foreach ( var action in _compactingActions )
         {
-            action.Classes.Set( "studio-compact", compactChrome );
+            action.Classes.Set( StudioClasses.Compact, compactChrome );
         }
 
         FitRibbonHeader();

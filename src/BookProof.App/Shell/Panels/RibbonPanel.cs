@@ -20,7 +20,7 @@ internal sealed class RibbonPanel
     {
         Tabs = RegisterControl( names, "StudioRibbon", new TabControl
         {
-            Classes = { "studio-ribbon" }
+            Classes = { StudioClasses.Ribbon }
         } );
         CurrentGallery = gallery;
         Gallery = RegisterControl( names, "StudioStyleGallery", new ContentControl
@@ -33,7 +33,7 @@ internal sealed class RibbonPanel
         } );
         Mark = RegisterControl( names, "StudioBrandMark", BrandMark.Create() );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
-        Save = RegisterControl( names, "StudioSaveState", Text( preview ? UiText.Preview : UiText.Saved, "muted" ) );
+        Save = RegisterControl( names, "StudioSaveState", Text( preview ? UiText.Preview : UiText.Saved, StudioClasses.Muted ) );
         ComparisonOptions = RegisterControl( names, "StudioComparisonOptions", new MenuItem
         {
             Header = UiText.Options
@@ -41,7 +41,7 @@ internal sealed class RibbonPanel
         DocumentTitle = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Classes = { "studio-title-bar" }
+            Classes = { StudioClasses.TitleBar }
         };
         DocumentTitle.Children.Add( Project );
         Place( DocumentTitle, Save, 0, 1 );

@@ -9,7 +9,7 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
     internal StyleOptimizationOptionsDialog( bool currentAvailable, bool selectionAvailable )
     {
         Title = UiText.OptimizeStyles;
-        Classes.Add( "studio-style-optimization-options" );
+        Classes.Add( StudioClasses.StyleOptimizationOptions );
         DialogOption<StyleOptimizationScope>[] scopes =
         [
             .. selectionAvailable ? new[]
@@ -38,7 +38,7 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
             preview,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     Text( UiText.OptimizationScope ), scope, Text( UiText.OptimizationMode ), mode
@@ -62,7 +62,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
     {
         _preview = preview;
         Title = UiText.OptimizeStyles;
-        Classes.Add( "studio-style-optimization-preview" );
+        Classes.Add( StudioClasses.StyleOptimizationPreview );
         var refactor = preview.Request.Mode == StyleOptimizationMode.RefactorSuggestions;
         _suggestions = Register( "OptimizationSuggestions", new ComboBox
         {
@@ -95,7 +95,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
             _apply,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     _suggestions,
@@ -120,7 +120,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
     {
         IsReadOnly = true,
         AcceptsReturn = true,
-        Classes = { "studio-optimization-source" }
+        Classes = { StudioClasses.OptimizationSource }
     }, label );
 
     private void RefreshFiles()

@@ -14,12 +14,12 @@ public sealed partial class StudioWindow
 
     private readonly ListBox _notesList = new()
     {
-        Classes = { "studio-contents-list" }
+        Classes = { StudioClasses.ContentsList }
     };
     private readonly TextBox _notesSearch = new();
     private readonly ComboBox _notesFilter = new()
     {
-        Classes = { "studio-choice" }
+        Classes = { StudioClasses.Choice }
     };
     private readonly TextBlock _notesSummary = WrappedText( "" );
     private Button? _goToNoteReference, _goToNoteBody;
@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
         UpdateNoteActions();
         return new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 _notesSearch, _notesFilter, _notesSummary, _notesList, Row( _goToNoteReference, _goToNoteBody )
@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
         var button = new Button
         {
             Content = Row( Glyph( icon ), Text( title ) ),
-            Classes = { "studio-command" }
+            Classes = { StudioClasses.Command }
         };
         Describe( button, title );
         button.Click += ( _, _ ) => Events.Start( async () =>
@@ -160,10 +160,13 @@ public sealed partial class StudioWindow
                 Tag = note,
                 Content = new StackPanel
                 {
-                    Children = { ChromeText( heading, "strong" ), ChromeText( detail, "muted" ) }
+                    Children =
+                    {
+                        ChromeText( heading, StudioClasses.Strong ), ChromeText( detail, StudioClasses.Muted )
+                    }
                 }
             };
-            item.Classes.Set( "studio-note-problem", note.Problem != NoteProblem.None );
+            item.Classes.Set( StudioClasses.Markers.NoteProblem, note.Problem != NoteProblem.None );
             AutomationProperties.SetName( item, UiText.Format( UiText.TwoPartDetail, heading, detail ) );
             ToolTip.SetTip( item, detail );
             _notesList.Items.Add( item );

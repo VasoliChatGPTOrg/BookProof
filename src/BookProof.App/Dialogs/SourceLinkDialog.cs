@@ -6,7 +6,7 @@ internal sealed class SourceLinkDialog : StudioDialog
 {
     internal SourceLinkDialog( LinkDialogRequest request )
     {
-        Classes.Add( "studio-source-link-dialog" );
+        Classes.Add( StudioClasses.SourceLinkDialog );
         Title = UiText.InsertOrEditLink;
         SizeToContent = SizeToContent.Height;
         var href = Register( "LinkReference", new TextBox
@@ -30,7 +30,7 @@ internal sealed class SourceLinkDialog : StudioDialog
         {
             Content = UiText.ApplyToDrafts,
             IsDefault = true,
-            Classes = { "studio-primary" },
+            Classes = { StudioClasses.Primary },
             IsEnabled = request.CanSet
         };
         var remove = new Button

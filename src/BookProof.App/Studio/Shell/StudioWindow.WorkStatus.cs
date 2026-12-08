@@ -8,20 +8,20 @@ public sealed partial class StudioWindow
     private readonly ProgressBar _workProgressControl = new()
     {
         IsIndeterminate = true,
-        Classes = { "studio-status-progress" }
+        Classes = { StudioClasses.StatusProgress }
     };
 
-    private readonly TextBlock _workLabelControl = Text( "", "muted" );
+    private readonly TextBlock _workLabelControl = Text( "", StudioClasses.Muted );
 
     private readonly Button _workCancelControl = new()
     {
-        Classes = { "studio-status-action" }
+        Classes = { StudioClasses.StatusAction }
     };
 
     private readonly StackPanel _workStatusControl = new()
     {
         Orientation = Avalonia.Layout.Orientation.Horizontal,
-        Classes = { "studio-status-work" },
+        Classes = { StudioClasses.StatusWork },
         IsVisible = false
     };
 

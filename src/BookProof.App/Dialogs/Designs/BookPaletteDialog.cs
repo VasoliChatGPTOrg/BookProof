@@ -9,18 +9,18 @@ internal sealed class BookPaletteDialog : StudioDialog
     internal BookPaletteDialog( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
     {
         Title = UiText.BookColorEdit;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var sample = new StackPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
         var preview = new Border
         {
             Child = sample,
-            Classes = { "studio-palette-sample" }
+            Classes = { StudioClasses.PaletteSample }
         };
         Describe( preview, UiText.BookPalettePreview );
-        var heading = Text( UiText.GalleryChapterSample, "brand" );
+        var heading = Text( UiText.GalleryChapterSample, StudioClasses.Brand );
         var body = Text( UiText.GalleryBodySample );
         var accent = new Separator();
         var link = Text( UiText.BookColorLink );
@@ -29,7 +29,7 @@ internal sealed class BookPaletteDialog : StudioDialog
         string[] roles = [ UiText.BookColorPaper, UiText.BookColorText, UiText.BookColorHeading, UiText.BookColorAccent, UiText.BookColorLink ];
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         var inputs = roles.Select( ( label, index ) => TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
         var name = TextField( "BookPaletteName", UiText.CustomBookPalette, UiText.BookPaletteName );

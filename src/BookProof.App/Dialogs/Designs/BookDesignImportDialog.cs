@@ -6,7 +6,7 @@ internal sealed class BookDesignImportDialog : StudioDialog
     internal BookDesignImportDialog( BookDesignImport import )
     {
         Title = UiText.RibbonImportBookDesign;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var confirm = Register( "BookDesignImportConfirm", PrimaryButton( UiText.ImportBookDesignAction, () => true ) );
         List<Control> lines =

@@ -7,7 +7,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
 {
     internal SourceCleanupDialog( string source )
     {
-        Classes.Add( "studio-source-cleanup-dialog" );
+        Classes.Add( StudioClasses.SourceCleanupDialog );
         Title = UiText.PreviewCleanHTML;
         var options = new SourceCleanupOptionsFields();
         var summary = new TextBlock
@@ -16,14 +16,14 @@ internal sealed class SourceCleanupDialog : StudioDialog
         };
         var changes = new ListBox
         {
-            Classes = { "studio-source-cleanup-edit-list" }
+            Classes = { StudioClasses.SourceCleanupEditList }
         };
         var before = Source( UiText.CurrentXhtmlSource, source );
         var after = Source( UiText.ProposedXhtmlSource, source );
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-source-cleanup-columns" }
+            Classes = { StudioClasses.SourceCleanupColumns }
         };
         columns.Children.Add( before );
         Grid.SetColumn( after, 1 );
@@ -32,7 +32,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
         {
             Content = UiText.UsePreviewAsDraft,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         SourceCleanupPreview? proposed = null;
         options.Changed += ( _, _ ) => Refresh();
@@ -41,7 +41,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
         var preview = new Grid
         {
             RowDefinitions = new( "Auto,*" ),
-            Classes = { "studio-source-cleanup-preview" },
+            Classes = { StudioClasses.SourceCleanupPreview },
             Children = { changes }
         };
         Place( preview, columns, 1 );

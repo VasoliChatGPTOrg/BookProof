@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
         {
             foreach ( var control in Commands.GetValueOrDefault( command ) ?? [] )
             {
-                control.Classes.Set( "studio-panel-shown", ActiveInkMode == candidate );
+                control.Classes.Set( StudioClasses.PanelShown, ActiveInkMode == candidate );
             }
         }
     }

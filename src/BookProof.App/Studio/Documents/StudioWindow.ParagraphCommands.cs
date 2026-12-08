@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
     private readonly ComboBox _paragraphTagChoice = new()
     {
-        Classes = { "studio-choice" },
+        Classes = { StudioClasses.Choice },
         ItemsSource = HtmlGrammar.StyleBlocks,
         IsEnabled = false
     };

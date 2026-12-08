@@ -69,7 +69,6 @@ public sealed partial class DocumentFlowPanel : Panel
     [ StyledProperty ]
     public partial bool ShowBlockBoundaries { get; set; }
 
-    internal const string BoundaryClass = "studio-design-block-boundary";
     private const int DecoratorCount = 2;
     private readonly PageBackdrop _backdrop;
     private readonly BlockBoundaryOverlay _boundaries;
@@ -77,7 +76,7 @@ public sealed partial class DocumentFlowPanel : Panel
     internal IEnumerable<Rect> BlockBoundaries => Children
         .Skip( DecoratorCount )
         .SelectMany( child => child.GetSelfAndVisualDescendants().OfType<Control>() )
-        .Where( child => child.IsEffectivelyVisible && child.Classes.Contains( BoundaryClass ) )
+        .Where( child => child.IsEffectivelyVisible && child.Classes.Contains( StudioClasses.Markers.DesignBlockBoundary ) )
         .Select( BoundsInPaper ).OfType<Rect>().Where( bounds => bounds is { Width: > 1, Height: > 1 } );
 
     public DocumentFlowPanel()

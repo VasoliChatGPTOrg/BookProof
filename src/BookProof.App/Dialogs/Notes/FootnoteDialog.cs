@@ -4,21 +4,21 @@ internal sealed class FootnoteDialog : StudioDialog
 {
     internal FootnoteDialog( SourceFootnoteTarget target, bool canSet )
     {
-        Classes.Add( "studio-footnote-dialog" );
+        Classes.Add( StudioClasses.FootnoteDialog );
         Title = UiText.InsertOrEditFootnote;
         SizeToContent = SizeToContent.Height;
         var label = TextField( "FootnoteLabel", target.Label, UiText.FootnoteReferenceLabel );
         var text = TextField( "FootnoteText", target.Text, UiText.FootnoteBodyText );
         text.AcceptsReturn = true;
         text.TextWrapping = TextWrapping.Wrap;
-        text.Classes.Add( "studio-note-body" );
+        text.Classes.Add( StudioClasses.NoteBody );
         var backlink = TextField( "FootnoteBacklink", target.Backlink, UiText.FootnoteBacklinkLabel );
         var apply = new Button
         {
             Content = UiText.ApplyFootnote,
             IsDefault = true,
             IsEnabled = canSet,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         apply.Click += ( _, _ ) => Close( new FootnoteEdit( label.Text ?? "", text.Text ?? "", backlink.Text ?? "" ) );
         Content = ScrollingForm( [

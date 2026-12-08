@@ -18,7 +18,6 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     private readonly ObservableCollection<string> _noteRows = [];
     private readonly ListBox _notes = new()
     {
-        Classes = { "studio-preparation-notes" },
         // A kept place states its reason in full, so its row wraps instead of running past the list.
         ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>( ( row, _ ) => new TextBlock
         {
@@ -31,7 +30,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     protected PreparationReviewDialog( Func<TOptions, CancellationToken, Task<PreparationPreview<TOptions, TFinding>>> preview )
     {
         _preview = preview;
-        Classes.Add( "studio-transform-rules-dialog" );
+        Classes.Add( StudioClasses.TransformRulesDialog );
         _notes.ItemsSource = _noteRows;
         ScrollViewer.SetHorizontalScrollBarVisibility( _notes, Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled );
         Register( "PreparationNotes", _notes, UiText.PreparationNotes );
@@ -78,15 +77,15 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
         var options = new Grid
         {
             RowDefinitions = new( "Auto,Auto,*" ),
-            Classes = { "studio-transform-rules-panel" }
+            Classes = { StudioClasses.TransformRulesPanel }
         };
         options.Children.Add( FormFields( fields ) );
-        Place( options, Text( UiText.PreparationNotes, "muted" ), 1 );
+        Place( options, Text( UiText.PreparationNotes, StudioClasses.Muted ), 1 );
         Place( options, _notes, 2 );
         var body = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
-            Classes = { "studio-transform-rules-body" }
+            Classes = { StudioClasses.TransformRulesBody }
         };
         body.Children.Add( options );
         Place( body, Review(), 0, 1 );

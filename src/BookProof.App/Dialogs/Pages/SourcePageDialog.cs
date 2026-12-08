@@ -12,7 +12,7 @@ internal sealed class SourcePageDialog : StudioDialog
     internal SourcePageDialog( SourcePageRequest request )
     {
         Title = UiText.GoToSourcePage;
-        Classes.Add( "studio-style-replacement-dialog" );
+        Classes.Add( StudioClasses.StyleReplacementDialog );
         var pages = request.Set.Pages;
         var label = TextField( "SourcePageLabel", "", UiText.SourcePageLabel );
         label.PlaceholderText = UiText.SourcePageLabel;

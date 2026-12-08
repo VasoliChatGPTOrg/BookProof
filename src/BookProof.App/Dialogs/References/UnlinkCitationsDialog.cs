@@ -12,7 +12,7 @@ internal sealed class UnlinkCitationsDialog : StudioDialog
     internal UnlinkCitationsDialog( IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
     {
         Title = UiText.RibbonUnlinkCitations;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         DialogOption<CitationUnlinkScope>[] options = [ .. scopes.Keys.Order().Select( scope => new DialogOption<CitationUnlinkScope>( scope, ScopeLabel( scope ) ) ) ];
         var scope = ChoiceField( "UnlinkCitationsScope", options, initial, UiText.UnlinkCitationsScope );
         var summary = WrappedText( "" );

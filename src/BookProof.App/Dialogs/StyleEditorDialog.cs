@@ -33,26 +33,26 @@ internal sealed class StyleEditorDialog : StudioDialog
     internal StyleEditorDialog( NamedStyle style, bool create = false, StyleEditorContext? context = null )
     {
         _context = context ?? new();
-        Classes.Add( "studio-style-editor-dialog" );
+        Classes.Add( StudioClasses.StyleEditorDialog );
         _original = BookStyles.Copy( style );
         Title = create ? UiText.CreateStyle : UiText.ModifyStyle2;
         CanResize = true;
         var header = new StackPanel
         {
-            Classes = { "studio-style-editor-header" },
+            Classes = { StudioClasses.StyleEditorHeader },
             Children =
             {
                 new TextBlock
                 {
                     Text = Title,
-                    Classes = { "studio-dialog-title-large" },
+                    Classes = { StudioClasses.DialogTitleLarge },
                     FontWeight = FontWeight.SemiBold
                 },
                 new TextBlock
                 {
                     Text = UiText.UpdateEveryParagraphUsingThisStyleExportUsesA,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-muted" }
+                    Classes = { StudioClasses.Muted }
                 },
                 // Every use changes with the definition, so the editor says how many there are.
                 Register( "StyleUsage",
@@ -60,13 +60,13 @@ internal sealed class StyleEditorDialog : StudioDialog
                 {
                     Text = _context.Uses is { } uses ? uses == 0 ? UiText.StyleNotUsedYet : UiText.Format( UiText.StyleUsedByElements, uses ) : "",
                     IsVisible = _context.Uses is not null,
-                    Classes = { "studio-muted" }
+                    Classes = { StudioClasses.Muted }
                 } )
             }
         };
         var form = new StackPanel
         {
-            Classes = { "studio-style-editor-form" }
+            Classes = { StudioClasses.StyleEditorForm }
         };
         _name = Register( "StyleName", new TextBox
         {
@@ -107,18 +107,18 @@ internal sealed class StyleEditorDialog : StudioDialog
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = Mono,
-            Classes = { "studio-style-editor-css-preview" },
+            Classes = { StudioClasses.StyleEditorCssPreview },
             TextWrapping = TextWrapping.NoWrap
         } );
         NameField( _css, UiText.GeneratedCSS );
         _inheritance = Register( "StyleInheritance", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         } );
         var details = new StackPanel
         {
-            Classes = { "studio-style-editor-details" },
+            Classes = { StudioClasses.StyleEditorDetails },
             Children =
             {
                 new TextBlock
@@ -129,7 +129,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 Register( "StylePreviewPaper",
                     new Border
                 {
-                    Classes = { "studio-style-paper", "studio-style-editor-paper-preview" },
+                    Classes = { StudioClasses.StylePaper, StudioClasses.StyleEditorPaperPreview },
                     Child = _preview
                 } ),
                 new TextBlock
@@ -143,7 +143,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 {
                     Text = UiText.BlankFieldsInheritFromTheBookExistingInlineDeclarations,
                     TextWrapping = TextWrapping.Wrap,
-                    Classes = { "studio-muted" }
+                    Classes = { StudioClasses.Muted }
                 }
             }
         };
@@ -164,12 +164,12 @@ internal sealed class StyleEditorDialog : StudioDialog
         _error = Register( "StyleError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         } );
         _apply = Register( "StyleApply", new Button
         {
             Content = create ? UiText.CreateStyle : UiText.SaveStyle,
-            Classes = { "studio-primary" },
+            Classes = { StudioClasses.Primary },
             IsDefault = true
         } );
         _apply.Click += ( _, _ ) =>
@@ -181,7 +181,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         Content = PreviewForm( [ header ], _apply, new DockPanel
         {
-            Classes = { "studio-dialog-detail-list" },
+            Classes = { StudioClasses.DialogDetailList },
             Children = { Docked( _error, Dock.Bottom ), content }
         } );
         _name.TextChanged += ( _, _ ) => Refresh();
@@ -212,11 +212,11 @@ internal sealed class StyleEditorDialog : StudioDialog
         var row = new Grid
         {
             ColumnDefinitions = new( "*,Auto" ),
-            Classes = { "studio-style-editor-field" },
+            Classes = { StudioClasses.StyleEditorField },
             Children = { field }
         };
         var buttons = Row( helpers );
-        buttons.Classes.Add( "studio-style-editor-helpers" );
+        buttons.Classes.Add( StudioClasses.StyleEditorHelpers );
         Place( row, buttons, 0, 1 );
         return row;
     }
@@ -226,7 +226,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         var button = Register( name, new Button
         {
             Content = content,
-            Classes = { "studio-style-editor-helper" }
+            Classes = { StudioClasses.StyleEditorHelper }
         }, label );
         ToolTip.SetTip( button, label );
         return button;
@@ -240,7 +240,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         var list = Register( "StyleFontChoices", new ListBox
         {
             ItemsSource = choices,
-            Classes = { "studio-style-editor-fonts" }
+            Classes = { StudioClasses.StyleEditorFonts }
         }, UiText.ChooseFontFamily );
         var flyout = new Flyout
         {
@@ -291,11 +291,11 @@ internal sealed class StyleEditorDialog : StudioDialog
         var field = Value( property, placeholder );
         var sample = new Border
         {
-            Classes = { "studio-style-editor-swatch" }
+            Classes = { StudioClasses.StyleEditorSwatch }
         };
         var choices = new WrapPanel
         {
-            Classes = { "studio-style-editor-palette" }
+            Classes = { StudioClasses.StyleEditorPalette }
         };
         var flyout = new Flyout
         {
@@ -308,7 +308,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             Offer( color, color, new Border
             {
                 Background = Brush.Parse( color ),
-                Classes = { "studio-style-editor-swatch" }
+                Classes = { StudioClasses.StyleEditorSwatch }
             } );
         }
 
@@ -329,8 +329,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             var choice = new Button
             {
                 Content = content,
-                Tag = value,
-                Classes = { "studio-style-editor-color" }
+                Tag = value
             };
             Describe( choice, caption );
             ToolTip.SetTip( choice, caption );
@@ -367,7 +366,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 }
             }
 
-            field.Classes.Set( "studio-field-invalid", error is not null );
+            field.Classes.Set( StudioClasses.FieldInvalid, error is not null );
             ToolTip.SetTip( field, error );
         }
     }
@@ -380,7 +379,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         {
             ItemsSource = choices,
             SelectedItem = choices.FirstOrDefault( choice => choice.Value == field.Text ) ?? choices[ 0 ],
-            Classes = { "studio-style-editor-option" },
+            Classes = { StudioClasses.StyleEditorOption },
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
         selector.SelectionChanged += ( _, _ ) => field.Text = ( selector.SelectedItem as OptionalChoice )?.Value ?? "";

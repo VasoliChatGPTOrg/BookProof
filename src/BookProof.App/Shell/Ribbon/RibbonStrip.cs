@@ -76,15 +76,15 @@ internal sealed class RibbonGroup : Border
     {
         Priority = priority;
         AutomationProperties.SetName( this, label );
-        Classes.Add( "studio-group" );
+        Classes.Add( StudioClasses.Group );
         _full = new Grid
         {
-            Classes = { "studio-ribbon-content" },
+            Classes = { StudioClasses.RibbonContent },
             RowDefinitions = StudioLayout.Rows( "Ribbon.GroupRows" )
         };
         _full.Children.Add( commands );
-        var caption = Text( label, "ribbon-group-label" );
-        caption.Classes.Add( "studio-muted" );
+        var caption = Text( label, StudioClasses.RibbonGroupLabel );
+        caption.Classes.Add( StudioClasses.Muted );
         caption.HorizontalAlignment = HorizontalAlignment.Center;
         Grid.SetRow( caption, 1 );
         _full.Children.Add( caption );
@@ -101,14 +101,14 @@ internal sealed class RibbonGroup : Border
             {
                 Children = { Glyph( "chevron-down" ), _shortLabel }
             },
-            Classes = { "studio-ribbon-group-trigger" },
+            Classes = { StudioClasses.RibbonGroupTrigger },
             Flyout = _flyout
         };
         AutomationProperties.SetName( _button, label );
         ToolTip.SetTip( _button, label );
         _flyout.Opening += ( _, _ ) =>
         {
-            _full.Classes.Remove( "studio-ribbon-compact" );
+            _full.Classes.Remove( StudioClasses.RibbonCompact );
             _flyout.Content = _full;
         };
         _flyout.Closed += ( _, _ ) =>
@@ -116,7 +116,7 @@ internal sealed class RibbonGroup : Border
             _flyout.Content = null;
             if ( Size == RibbonGroupSize.Collapsed )
                 return;
-            _full.Classes.Set( "studio-ribbon-compact", Size == RibbonGroupSize.Compact );
+            _full.Classes.Set( StudioClasses.RibbonCompact, Size == RibbonGroupSize.Compact );
             Child = _full;
         };
     }
@@ -179,9 +179,9 @@ internal sealed class RibbonGroup : Border
     {
         if ( _compactWidth > 0 )
             return _compactWidth;
-        _full.Classes.Add( "studio-ribbon-compact" );
+        _full.Classes.Add( StudioClasses.RibbonCompact );
         _compactWidth = MeasureCommands();
-        _full.Classes.Set( "studio-ribbon-compact", Size == RibbonGroupSize.Compact );
+        _full.Classes.Set( StudioClasses.RibbonCompact, Size == RibbonGroupSize.Compact );
         return _compactWidth;
     }
 
@@ -194,7 +194,7 @@ internal sealed class RibbonGroup : Border
         {
             _flyout.Hide();
         }
-        _full.Classes.Set( "studio-ribbon-compact", size == RibbonGroupSize.Compact );
+        _full.Classes.Set( StudioClasses.RibbonCompact, size == RibbonGroupSize.Compact );
         Child = size == RibbonGroupSize.Collapsed || _flyout.IsOpen ? _button : _full;
     }
 }

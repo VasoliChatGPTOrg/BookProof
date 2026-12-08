@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private readonly Flyout _applicationMenu = new()
     {
         Placement = PlacementMode.BottomEdgeAlignedLeft,
-        FlyoutPresenterClasses = { "studio-gallery-flyout" }
+        FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
     };
 
     /// <summary>The application menu's command sections in reading order.</summary>
@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         trigger.Content = Row( _ribbon.Mark, Glyph( "chevron-down" ) );
         var actions = new StackPanel
         {
-            Classes = { "studio-application-commands" }
+            Classes = { StudioClasses.ApplicationCommands }
         };
         foreach ( var ( caption, commands ) in ApplicationMenuSections() )
         {
@@ -41,13 +41,13 @@ public sealed partial class StudioWindow
                 continue;
             var settings = WithCommandMenu( Cmd( "settings", UiText.Settings, "settings" ),
                 SettingsChoices() );
-            settings.Classes.Add( "studio-application-command" );
+            settings.Classes.Add( StudioClasses.ApplicationCommand );
             actions.Children.Add( settings );
         }
 
         var recent = new StackPanel
         {
-            Classes = { "studio-application-recent" }
+            Classes = { StudioClasses.ApplicationRecent }
         };
         _applicationMenu.Opening += ( _, _ ) =>
         {
@@ -66,13 +66,13 @@ public sealed partial class StudioWindow
         var columns = new Grid
         {
             ColumnDefinitions = new( "Auto,Auto,*" ),
-            Classes = { "studio-application-menu" },
+            Classes = { StudioClasses.ApplicationMenu },
             Children =
             {
                 actions,
                 At( new Border
                 {
-                    Classes = { "studio-application-divider" }
+                    Classes = { StudioClasses.ApplicationDivider }
                 }, 0, 1 ),
                 At( recent, 0, 2 )
             }
@@ -100,7 +100,7 @@ public sealed partial class StudioWindow
         var definition = StudioCommandCatalog.Definitions.Single( entry => entry.Id == id );
         // Export remains the emphasized action of the menu.
         var button = Cmd( id, label, definition.Icon, primary: id == "export" );
-        button.Classes.Add( "studio-application-command" );
+        button.Classes.Add( StudioClasses.ApplicationCommand );
         if ( definition.Shortcut?.ToString() is { Length: > 0 } shortcut )
         {
             // The icon and name leave the button before they join the row that also holds the shortcut.
@@ -111,7 +111,7 @@ public sealed partial class StudioWindow
                 ColumnDefinitions = new( "*,Auto" ),
                 Children =
                 {
-                    name, At( Text( shortcut, "muted" ), 0, 1 )
+                    name, At( Text( shortcut, StudioClasses.Muted ), 0, 1 )
                 }
             };
         }
@@ -122,11 +122,11 @@ public sealed partial class StudioWindow
 
     private void AddRecentSection( Panel panel, string label, IEnumerable<RecentWorkspaceFile> entries )
     {
-        panel.Children.Add( Text( label, "application-recent-title" ) );
+        panel.Children.Add( Text( label, StudioClasses.ApplicationRecentTitle ) );
         var items = entries.ToArray();
         if ( items.Length == 0 )
         {
-            panel.Children.Add( Text( UiText.NoRecentFiles, "muted" ) );
+            panel.Children.Add( Text( UiText.NoRecentFiles, StudioClasses.Muted ) );
         }
         foreach ( var entry in items )
         {
@@ -135,8 +135,8 @@ public sealed partial class StudioWindow
             {
                 Children =
                 {
-                    ChromeText( Path.GetFileNameWithoutExtension( entry.Path ), "strong" ),
-                    ChromeText( project ? UiText.BookProofProject : Path.GetFileName( entry.Path ), "muted" )
+                    ChromeText( Path.GetFileNameWithoutExtension( entry.Path ), StudioClasses.Strong ),
+                    ChromeText( project ? UiText.BookProofProject : Path.GetFileName( entry.Path ), StudioClasses.Muted )
                 }
             };
             var button = new Button
@@ -149,7 +149,7 @@ public sealed partial class StudioWindow
                         Glyph( project ? "document" : "book" ), At( name, 0, 1 ), At( Glyph( "chevron-right" ), 0, 2 )
                     }
                 },
-                Classes = { "studio-command", "studio-application-recent-item" }
+                Classes = { StudioClasses.Command, StudioClasses.ApplicationRecentItem }
             };
             Describe( button, entry.Path );
             button.Click += ( _, _ ) => Events.Start( async () =>

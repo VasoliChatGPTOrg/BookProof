@@ -26,7 +26,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
     {
         _connect = connect;
         Title = UiText.ZoteroWebConnectionTitle;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         SizeToContent = SizeToContent.Height;
         _key = TextField( "ZoteroWebKey", "", UiText.ZoteroWebKeyLabel );
         _key.PasswordChar = KeyMask;
@@ -36,7 +36,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
         {
             Content = UiText.ZoteroConnect,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         }, UiText.ZoteroConnect );
         _connectButton.Click += ( _, _ ) => Connecting = ConnectAsync();
         var storage = Register( "ZoteroWebStorage", WrappedText( keepsKeyAcrossSessions ? UiText.ZoteroWebStoredNote : UiText.ZoteroWebSessionOnlyNote ) );

@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private void PresentPreview()
     {
-        var galleryCards = this.GetLogicalDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) );
+        var galleryCards = this.GetLogicalDescendants().OfType<Button>().Where( button => button.Classes.Contains( StudioClasses.StyleCard ) );
         foreach ( var control in Commands.Values.SelectMany( controls => controls ).Concat( galleryCards ) )
         {
             control.IsEnabled = true;

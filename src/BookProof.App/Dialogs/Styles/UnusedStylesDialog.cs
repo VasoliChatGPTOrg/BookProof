@@ -15,7 +15,7 @@ internal sealed class UnusedStylesDialog : StyleCatalogDialog
     internal UnusedStylesDialog( UnusedStyles unused )
     {
         Title = UiText.RibbonRemoveUnusedStyles;
-        Classes.Add( "studio-unused-styles-dialog" );
+        Classes.Add( StudioClasses.UnusedStylesDialog );
         var uncertain = !unused.UncertainResources.IsEmpty;
         var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ?? [] ), uncertain ) );
         Register( "UnusedStylesRemove", remove );

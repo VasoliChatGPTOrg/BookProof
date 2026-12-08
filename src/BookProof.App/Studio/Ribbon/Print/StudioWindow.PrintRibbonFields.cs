@@ -27,10 +27,9 @@ public sealed partial class StudioWindow
         var field = Row( Glyph( command.Icon ), editor );
         if ( definition.Unit.Length > 0 )
         {
-            field.Children.Add( Text( definition.Unit, "muted" ) );
+            field.Children.Add( Text( definition.Unit, StudioClasses.Muted ) );
         }
 
-        field.Classes.Add( "studio-print-field" );
         return field;
     }
 
@@ -41,7 +40,7 @@ public sealed partial class StudioWindow
             Minimum = definition.Minimum,
             Maximum = definition.Maximum,
             Increment = definition.Step,
-            Classes = { "studio-print-field-number" }
+            Classes = { StudioClasses.PrintFieldNumber }
         };
         number.ValueChanged += ( _, _ ) =>
         {
@@ -58,7 +57,7 @@ public sealed partial class StudioWindow
         var choice = new ComboBox
         {
             ItemsSource = definition.Choices.Select( option => new ViewChoice<string>( option, PrintSettingText.Choice( definition, option ) ) ).ToArray(),
-            Classes = { "studio-print-field-choice" }
+            Classes = { StudioClasses.PrintFieldChoice }
         };
         choice.AttachedToVisualTree += ( _, _ ) => FitPrintChoice( choice );
         choice.SelectionChanged += ( _, _ ) =>

@@ -22,7 +22,7 @@ internal sealed class LanguageDialog : StudioDialog
     internal LanguageDialog( string path, SourceLanguageTarget target, bool canSet )
     {
         _canSet = canSet;
-        Classes.Add( "studio-language-dialog" );
+        Classes.Add( StudioClasses.LanguageDialog );
         Name = "StudioLanguageDialog";
         Title = target.Document ? UiText.CurrentHTMLDocumentLanguage : UiText.ElementLanguage;
         var current = target.Language ?? target.XmlLanguage;
@@ -40,13 +40,13 @@ internal sealed class LanguageDialog : StudioDialog
         _summary = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         };
         _error = Register( "LanguageError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             IsVisible = false,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         }, UiText.LanguageValidationError );
         _setting.SelectionChanged += ( _, _ ) => RefreshMode();
         _tag.WhenTextChanges( () => _error.IsVisible = false );
@@ -56,12 +56,12 @@ internal sealed class LanguageDialog : StudioDialog
         {
             Content = UiText.ApplyToTarget,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         }, UiText.ApplyLanguageToTarget );
         apply.Click += ( _, _ ) => Apply();
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-fields" }
+            Classes = { StudioClasses.DialogFields }
         };
         fields.Children.AddRange( TargetDescription( path, target ) );
         fields.Children.AddRange( [ _setting, _tag, Shortcuts(), _summary, _error ] );
@@ -81,7 +81,7 @@ internal sealed class LanguageDialog : StudioDialog
         {
             Text = path,
             TextTrimming = TextTrimming.CharacterEllipsis,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         };
         Describe( file, path );
         yield return file;
@@ -105,7 +105,7 @@ internal sealed class LanguageDialog : StudioDialog
             {
                 Text = UiText.ExistingLangAndXmlLangDisagreeApplyingATag,
                 TextWrapping = TextWrapping.Wrap,
-                Classes = { "studio-file-error" }
+                Classes = { StudioClasses.FileError }
             };
         }
 
@@ -113,7 +113,7 @@ internal sealed class LanguageDialog : StudioDialog
         {
             Text = UiText.Format( UiText.InheritedXHTMLLanguage, target.InheritedLanguage is null ? UiText.NoLanguageDeclared : target.InheritedLanguage.Length == 0 ? UiText.UnknownLanguage : target.InheritedLanguage ),
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-muted" }
+            Classes = { StudioClasses.Muted }
         };
     }
 

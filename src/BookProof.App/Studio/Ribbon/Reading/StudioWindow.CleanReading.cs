@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         _status.Root.IsVisible = !clean;
         DocumentTabs.IsVisible = !clean;
         CollapseRow( ( ( Grid ) DocumentHost.Content! ).RowDefinitions[ 0 ], clean );
-        Classes.Set( "studio-clean-reading", clean );
+        Classes.Set( StudioClasses.CleanReading, clean );
         ShowCommandToggle( CleanReadingCommand, clean );
         GlobalStatus.Text = clean ? UiText.CleanReadingShown : UiText.CleanReadingHidden;
     }

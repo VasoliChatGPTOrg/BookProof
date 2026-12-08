@@ -8,7 +8,7 @@ internal sealed class ClipboardTableDialog : StudioDialog
     internal ClipboardTableDialog( ClipboardTable table )
     {
         Title = UiText.RibbonTableFromClipboard;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var header = Register( "ClipboardTableHeader", new CheckBox
         {

@@ -27,12 +27,12 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     private readonly ObservableCollection<ViewChoice<int>> _changeRows = [];
     private readonly ListBox _changes = new()
     {
-        Classes = { "studio-transform-changes" }
+        Classes = { StudioClasses.TransformChanges }
     };
     private readonly TextBlock _compareNote = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-muted" }
+        Classes = { StudioClasses.Muted }
     };
     private readonly SelectableTextBlock _before = CompareText(), _after = CompareText();
     private readonly SuppressionScope _listing = new();
@@ -125,14 +125,14 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         };
         var top = new DockPanel
         {
-            Classes = { "studio-transform-dry-run" }
+            Classes = { StudioClasses.TransformDryRun }
         };
         top.Children.Add( Docked( dryRun, Dock.Left ) );
         top.Children.Add( _status );
         var review = new Grid
         {
             RowDefinitions = new( "Auto,Auto,*,Auto,Auto" ),
-            Classes = { "studio-transform-review" }
+            Classes = { StudioClasses.TransformReview }
         };
         review.Children.Add( top );
         Place( review, Wrap( _accept, _reject, _acceptAll, _rejectAll, _acceptedCount ), 1 );
@@ -147,7 +147,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-transform-compare" }
+            Classes = { StudioClasses.TransformCompare }
         };
         columns.Children.Add( Labeled( UiText.TransformCompareBefore, CompareSurface( _before ) ) );
         Place( columns, Labeled( UiText.TransformCompareAfter, CompareSurface( _after ) ), 0, 1 );
@@ -156,7 +156,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
 
     private static Border CompareSurface( SelectableTextBlock text ) => new()
     {
-        Classes = { "studio-transform-compare-source" },
+        Classes = { StudioClasses.TransformCompareSource },
         Child = new ScrollViewer
         {
             Content = text
@@ -244,7 +244,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
             : _refusal ?? ( Selection is null ? PreviewRequired
             : !current ? PreviewStale
             : Summary );
-        _status.Classes.Set( "studio-file-error", _refusal is not null );
+        _status.Classes.Set( StudioClasses.FileError, _refusal is not null );
         var reviewing = current && !_work.IsRunning;
         _acceptedCount.Text = reviewing ? UiText.Format( UiText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
@@ -296,8 +296,8 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         var comparison = Comparison( row.Value );
         var note = CompareNote( row.Value, comparison );
         _compareNote.Text = note;
-        Show( _before, comparison.BeforeChange, comparison.Before, "studio-transform-removed" );
-        Show( _after, comparison.AfterChange, comparison.After, comparison.Accepted ? "studio-transform-added" : "studio-transform-kept" );
+        Show( _before, comparison.BeforeChange, comparison.Before, StudioClasses.TransformRemoved );
+        Show( _after, comparison.AfterChange, comparison.After, comparison.Accepted ? StudioClasses.TransformAdded : StudioClasses.TransformKept );
         ShowReview();
     }
 

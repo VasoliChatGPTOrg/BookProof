@@ -21,7 +21,7 @@ internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
     {
         _check = check;
         Title = UiText.ZoteroConnectionTitle;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         SizeToContent = SizeToContent.Height;
         Register( "ZoteroStatus", _status, UiText.ZoteroConnectionTitle );
         Register( "ZoteroInstructions", _instructions );

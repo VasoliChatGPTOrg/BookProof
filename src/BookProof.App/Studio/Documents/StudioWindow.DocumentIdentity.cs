@@ -38,7 +38,6 @@ public sealed partial class StudioWindow
             ( EditorView.Design, "view-design", UiText.DesignView, "design" )
         ];
         var row = Row();
-        row.Classes.Add( "studio-pane-modes" );
         // One open book offers the comparison from its own header; a comparison already shows both.
         if ( State.Mode == WorkMode.Edit )
         {
@@ -55,7 +54,7 @@ public sealed partial class StudioWindow
                 IsEnabled = path is not null && ( designable || view == EditorView.Code ),
                 Classes =
                 {
-                    "studio-command-surface", "studio-command", "studio-icon-command", "studio-pane-mode"
+                    StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.PaneMode
                 }
             };
             Describe( choice, label, EditorViewHelp( view ) );
@@ -89,7 +88,10 @@ public sealed partial class StudioWindow
         {
             Content = Glyph( icon ),
             IsEnabled = CommandUnavailable( id ) is null,
-            Classes = { "studio-command", "studio-icon-command", "studio-pane-command" }
+            Classes =
+            {
+                StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.Markers.PaneCommand
+            }
         };
         Describe( button, title );
         button.Click += ( _, _ ) => Events.Start( async () =>
@@ -110,29 +112,29 @@ public sealed partial class StudioWindow
             SourcePaneKind.Code => "code",
             _ => "edit"
         } );
-        var file = SourceHeaderLabel( filename, "studio-source-filename" );
+        var file = SourceHeaderLabel( filename, StudioClasses.SourceFilename );
         // The identity reads title, book file, resource and edit state from the left; the pane's own commands stay right.
-        var bookName = SourceHeaderLabel( "", "studio-source-book" );
+        var bookName = SourceHeaderLabel( "", StudioClasses.SourceBook );
         bookName.IsVisible = false;
-        var roleText = SourceHeaderLabel( role ?? "", "studio-source-role" );
+        var roleText = SourceHeaderLabel( role ?? "", StudioClasses.Markers.SourceRole );
         var badge = new Border
         {
             Child = roleText,
             IsVisible = bookSide is not null || role is not null,
-            Classes = { "studio-source-badge" }
+            Classes = { StudioClasses.SourceBadge }
         };
         var header = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "SourcePane.HeaderColumns" ),
-            Children = { Row( icon, Text( title, "strong" ) ) }
+            Children = { Row( icon, Text( title, StudioClasses.Strong ) ) }
         };
         Place( header, new TrimmingRow( file, bookName, file, badge ), 0, 1 );
         var heading = new Border
         {
-            Classes = { "studio-source" },
+            Classes = { StudioClasses.Source },
             Child = header
         };
-        heading.Classes.Set( "studio-revision-header", kind == SourcePaneKind.Revision );
+        heading.Classes.Set( StudioClasses.RevisionHeader, kind == SourcePaneKind.Revision );
         if ( bookSide is not null || role is not null )
         {
             if ( bookSide is { } side )
@@ -151,8 +153,8 @@ public sealed partial class StudioWindow
                 if ( kind == SourcePaneKind.Pdf )
                 {
                     heading.Name = "StudioPdfSourceHeader";
-                    heading.Classes.Add( "studio-read-only" );
-                    heading.Classes.Set( "studio-active-source", PdfFocused );
+                    heading.Classes.Add( StudioClasses.ReadOnly );
+                    heading.Classes.Set( StudioClasses.ActiveSource, PdfFocused );
                     Views.PdfHeader = heading;
                 }
             }
@@ -182,14 +184,14 @@ public sealed partial class StudioWindow
 
     private static TextBlock SourceHeaderLabel( string value, string role )
     {
-        var label = ChromeText( value, "muted" );
+        var label = ChromeText( value, StudioClasses.Muted );
         label.Classes.Add( role );
         return label;
     }
 
     private static StackPanel SourcePlaceholder( string message, Button action ) => new()
     {
-        Classes = { "studio-source-placeholder" },
+        Classes = { StudioClasses.SourcePlaceholder },
         Children = { WrappedText( message ), action }
     };
 
@@ -200,7 +202,7 @@ public sealed partial class StudioWindow
         var invalid = draft && buffer?.Error is not null;
         SetDocumentTabState( tab, Path.GetFileName( location.Path ), readOnly, draft, invalid );
         var pinned = State.IsPinned( location.Side, location.Path );
-        tab.Classes.Set( "studio-pinned", pinned );
+        tab.Classes.Set( StudioClasses.Pinned, pinned );
         // The tab's menu names the action that is possible now.
         tab.ContextMenu?.Items.OfType<MenuItem>().FirstOrDefault( item => Equals( item.Tag, PinMenuItem ) )?.Header = pinned ? UiText.UnpinTab : UiText.PinTab;
         if ( pinned )
@@ -211,8 +213,8 @@ public sealed partial class StudioWindow
 
     private static void SetDocumentTabState( TabItem tab, string title, bool readOnly, bool draft, bool invalid )
     {
-        tab.Classes.Set( "studio-draft", draft );
-        tab.Classes.Set( "studio-read-only", readOnly );
+        tab.Classes.Set( StudioClasses.Draft, draft );
+        tab.Classes.Set( StudioClasses.ReadOnly, readOnly );
         if ( tab.Header is TextBlock label )
         {
             label.Text = title + ( draft ? " ●" : "" );
@@ -243,10 +245,10 @@ public sealed partial class StudioWindow
 
     private TabItem DocumentTab( DocumentLocation location )
     {
-        var header = ChromeText( Path.GetFileName( location.Path ), "document-tab-title" );
+        var header = ChromeText( Path.GetFileName( location.Path ), StudioClasses.DocumentTabTitle );
         var tab = new TabItem
         {
-            Classes = { "studio-document-tab" },
+            Classes = { StudioClasses.DocumentTab },
             Header = header,
             Tag = location
         };
@@ -293,10 +295,10 @@ public sealed partial class StudioWindow
     {
         var inSpine = Session.BookFor( buffer.Side )!.Documents.Any( document => document.Path == buffer.Path );
         var caption = inSpine ? design ? UiText.ChapterBoundarySuffix : UiText.SourceDocumentSuffix : UiText.AuxiliaryDocumentSuffix;
-        var label = ChromeText( buffer.Path + caption, "muted" );
+        var label = ChromeText( buffer.Path + caption, StudioClasses.Muted );
         if ( design )
         {
-            label.Classes.Add( "studio-design-resource-boundary" );
+            label.Classes.Add( StudioClasses.DesignResourceBoundary );
         }
 
         label.Tag = new DocumentLocation( buffer.Side, buffer.Path );

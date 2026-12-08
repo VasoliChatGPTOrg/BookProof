@@ -21,11 +21,10 @@ public sealed partial class StudioWindow
 
     private readonly TextBox _contentsFilter = new()
     {
-        PlaceholderText = UiText.FilterContents,
-        Classes = { "studio-contents-filter" }
+        PlaceholderText = UiText.FilterContents
     };
-    private readonly TextBlock _contentsBreadcrumb = ChromeText( "", "muted" );
-    private readonly TextBlock _contentsSource = ChromeText( UiText.ContentsFromHeadings, "muted" );
+    private readonly TextBlock _contentsBreadcrumb = ChromeText( "", StudioClasses.Muted );
+    private readonly TextBlock _contentsSource = ChromeText( UiText.ContentsFromHeadings, StudioClasses.Muted );
     private readonly NavigationHistory<object> _contentsHistory = new();
     private ImmutableArray<ContentsEntry> _contentsEntries = [];
     private BookSide _contentsSide;
@@ -35,9 +34,9 @@ public sealed partial class StudioWindow
 
     private readonly ListBox _contentsList = new()
     {
-        Classes = { "studio-contents-list" }
+        Classes = { StudioClasses.ContentsList }
     };
-    private readonly TextBlock _contentsBook = ChromeText( "", "property-section" );
+    private readonly TextBlock _contentsBook = ChromeText( "", StudioClasses.PropertySection );
     private readonly ToggleButton _contentsView = BookViewChoice( UiText.Contents );
     private readonly ToggleButton _resourcesView = BookViewChoice( UiText.RibbonResources );
     private readonly SuppressionScope _fillingContents = new();
@@ -47,7 +46,7 @@ public sealed partial class StudioWindow
         var choice = new ToggleButton
         {
             Content = Text( title ),
-            Classes = { "studio-command-surface", "studio-command", "studio-book-view" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.BookView }
         };
         Describe( choice, title );
         return choice;
@@ -102,7 +101,7 @@ public sealed partial class StudioWindow
                 Row( _contentsView, _resourcesView ), At( contents, 1 ), At( resources, 1 )
             }
         };
-        views.Children[ 0 ].Classes.Add( "studio-book-views" );
+        views.Children[ 0 ].Classes.Add( StudioClasses.BookViews );
 
         _contentsView.Click += ( _, _ ) => SelectBookView( false );
         _resourcesView.Click += ( _, _ ) => SelectBookView( true );

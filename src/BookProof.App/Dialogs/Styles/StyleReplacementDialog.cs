@@ -15,7 +15,7 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
     {
         var styles = catalog.Styles;
         Title = UiText.RibbonReplaceStyle;
-        Classes.Add( "studio-style-replacement-dialog" );
+        Classes.Add( StudioClasses.StyleReplacementDialog );
         var options = StyleOptions( catalog );
         var source = ChoiceField( "StyleReplacementSource", options, styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId ) ?? styles[ 0 ], UiText.StyleReplacementSource );
         var target = ChoiceField( "StyleReplacementTarget", options, styles.FirstOrDefault( style => style.Id != ( ( DialogOption<NamedStyle> ) source.SelectedItem! ).Value.Id ) ?? styles[ 0 ], UiText.StyleReplacementTarget );
@@ -27,7 +27,6 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
         var scope = ChoiceField( "StyleReplacementScope", scopes, null, UiText.OptimizationScope );
         var matches = Register( "StyleReplacementMatches", new ListBox
         {
-            Classes = { "studio-style-replacement-matches" }
         }, UiText.StyleReplacementMatches );
         var status = Register( "StyleReplacementStatus", WrappedText( "" ) );
         var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
@@ -43,7 +42,7 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
             replace,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     Text( UiText.StyleReplacementSource ), source, Text( UiText.StyleReplacementTarget ), target,

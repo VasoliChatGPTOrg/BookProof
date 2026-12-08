@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
             var aliases = PanelCommandAliases.Where( alias => alias.Pane == pane ).Select( alias => alias.Command ).Prepend( TogglePanelPrefix + pane );
             foreach ( var control in aliases.SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
             {
-                control.Classes.Set( "studio-panel-shown", visible );
+                control.Classes.Set( StudioClasses.PanelShown, visible );
                 if ( control is MenuItem item )
                 {
                     item.ToggleType = MenuItemToggleType.CheckBox;

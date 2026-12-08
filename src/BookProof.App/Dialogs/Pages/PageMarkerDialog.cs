@@ -4,7 +4,7 @@ internal sealed class PageMarkerDialog : StudioDialog
 {
     internal PageMarkerDialog( SourcePageMarkerTarget target, bool canSet )
     {
-        Classes.Add( "studio-page-marker-dialog" );
+        Classes.Add( StudioClasses.PageMarkerDialog );
         Title = UiText.InsertOrEditPageMarker;
         SizeToContent = SizeToContent.Height;
         var label = TextField( "PageMarkerLabel", target.Label, UiText.PrintedPageLabel );
@@ -12,7 +12,7 @@ internal sealed class PageMarkerDialog : StudioDialog
         var apply = new Button
         {
             Content = UiText.ApplyPageMarker,
-            Classes = { "studio-primary" },
+            Classes = { StudioClasses.Primary },
             IsDefault = true,
             IsEnabled = canSet
         };

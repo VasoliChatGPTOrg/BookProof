@@ -88,11 +88,11 @@ public sealed partial class StudioWindow
     /// </summary>
     private Border DividerSyncControl( bool textPair )
     {
-        var sync = DividerSyncButton( "sync", UiText.SyncNow, "studio-divider-sync-now" );
+        var sync = DividerSyncButton( "sync", UiText.SyncNow, StudioClasses.Markers.DividerSyncNow );
         sync.Click += ( _, _ ) => StartCommand( "sync-now" );
-        var locked = DividerSyncButton( "lock", UiText.SyncLocked, "studio-divider-sync-lock" );
+        var locked = DividerSyncButton( "lock", UiText.SyncLocked, StudioClasses.DividerSyncLock );
         locked.Click += ( _, _ ) => StartCommand( State.EffectiveSyncMode == SynchronizationMode.Locked ? "sync-manual" : "sync-locked" );
-        var options = DividerSyncButton( "more", UiText.SynchronizationOptions, "studio-divider-sync-options" );
+        var options = DividerSyncButton( "more", UiText.SynchronizationOptions, StudioClasses.Markers.DividerSyncOptions );
         var menu = new MenuFlyout
         {
             Placement = PlacementMode.RightEdgeAlignedTop
@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
         controls.Children.Add( options );
         return new Border
         {
-            Classes = { "studio-divider-sync" },
+            Classes = { StudioClasses.DividerSync },
             Child = controls
         };
     }
@@ -130,7 +130,7 @@ public sealed partial class StudioWindow
         var uniform = new Button
         {
             Content = Text( UiText.UniformTypographyMark ),
-            Classes = { "studio-divider-uniform" }
+            Classes = { StudioClasses.DividerUniform }
         };
         AutomationProperties.SetName( uniform, UiText.UniformTypography );
         uniform.Click += ( _, _ ) => StartCommand( UniformTypographyCommand );
@@ -152,7 +152,7 @@ public sealed partial class StudioWindow
         void UpdateUniformToggle()
         {
             var on = ActiveUniformComparison is not null;
-            uniform.Classes.Set( "locked", on );
+            uniform.Classes.Set( StudioClasses.Locked, on );
             uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
             ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
         }
@@ -185,7 +185,7 @@ public sealed partial class StudioWindow
         sync.IsEnabled = unavailable is null;
         ToolTip.SetTip( sync, unavailable ?? UiText.SyncNowHelp );
         var isLocked = State.EffectiveSyncMode == SynchronizationMode.Locked;
-        locked.Classes.Set( "locked", isLocked );
+        locked.Classes.Set( StudioClasses.Locked, isLocked );
         ToolTip.SetTip( locked, isLocked ? UiText.LockedSynchronizationFollowNavigation : UiText.ManualSynchronizationKeepIndependentPositions );
     }
 

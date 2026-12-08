@@ -12,26 +12,25 @@ internal static class RibbonGallery
     {
         var viewport = new ScrollViewer
         {
-            Classes = { "studio-style-gallery-viewport" },
+            Classes = { StudioClasses.StyleGalleryViewport },
             HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
             Content = cards
         };
-        viewport.Classes.Set( "studio-quick-gallery", quick );
+        viewport.Classes.Set( StudioClasses.QuickGallery, quick );
         // The expanded gallery covers the strip it expands, starting at the strip's top-left corner.
         var menu = new Flyout
         {
             Placement = PlacementMode.AnchorAndGravity,
             PlacementAnchor = Avalonia.Controls.Primitives.PopupPositioning.PopupAnchor.TopLeft,
             PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight,
-            FlyoutPresenterClasses = { "studio-gallery-flyout" }
+            FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
         };
         var previous = Arrow( UiText.RibbonPreviousGalleryItems, Glyph( "chevron-up" ) );
-        previous.Classes.Add( "studio-gallery-page" );
+        previous.Classes.Add( StudioClasses.GalleryPage );
         var next = Arrow( UiText.RibbonNextGalleryItems, Glyph( "chevron-down" ) );
-        next.Classes.Add( "studio-gallery-page" );
+        next.Classes.Add( StudioClasses.GalleryPage );
         var more = Arrow( title, Glyph( "gallery-expand" ) );
-        more.Classes.Add( "studio-gallery-more" );
         more.Tag = menu;
         more.Click += ( _, _ ) => menu.ShowAt( viewport );
         menu.Opening += ( _, _ ) => menu.Content = expand( menu );
@@ -44,7 +43,6 @@ internal static class RibbonGallery
         next.Click += ( _, _ ) => viewport.Offset = new( Math.Min( Math.Max( 0, viewport.Extent.Width - viewport.Viewport.Width ), viewport.Offset.X + viewport.Viewport.Width ), 0 );
         return Row( viewport, new StackPanel
         {
-            Classes = { "studio-gallery-navigation" },
             Children = { previous, next, more }
         } );
     }
@@ -54,7 +52,7 @@ internal static class RibbonGallery
         var button = new Button
         {
             Content = glyph,
-            Classes = { "studio-gallery-arrow", "studio-command" }
+            Classes = { StudioClasses.GalleryArrow, StudioClasses.Command }
         };
         Describe( button, caption );
         return button;

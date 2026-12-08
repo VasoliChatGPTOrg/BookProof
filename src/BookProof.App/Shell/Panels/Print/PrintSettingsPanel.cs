@@ -77,23 +77,23 @@ internal sealed class PrintSettingsPanel
             } );
         Describe( Category, UiText.PrintSettingsCategoryLabel );
         Status = RegisterControl( names, "StudioPrintSettingsStatus", WrappedText( "" ) );
-        Status.Classes.Add( "studio-muted" );
+        Status.Classes.Add( StudioClasses.Muted );
         BookStyle = RegisterControl( names, "StudioPrintSettingsBookStyle", WrappedText( "" ) );
-        BookStyle.Classes.Add( "studio-muted" );
+        BookStyle.Classes.Add( StudioClasses.Muted );
         Findings = new( names, ( setting, focus ) => Reveal( setting.Category, setting.Key, focus ) );
         _fields = RegisterControl( names, "StudioPrintSettingsFields", new StackPanel
         {
-            Classes = { "studio-print-settings-fields" }
+            Classes = { StudioClasses.PrintSettingsFields }
         } );
         ResetCategory = RegisterControl( names, "StudioPrintSettingsResetCategory", new Button
         {
             Content = UiText.PrintSettingsResetCategory,
-            Classes = { "studio-command-surface", "studio-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command }
         } );
         ResetGroup = RegisterControl( names, "StudioPrintSettingsResetGroup", new Button
         {
             Content = UiText.PrintSettingsResetGroup,
-            Classes = { "studio-command-surface", "studio-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command }
         } );
         Search.TextChanged += ( _, _ ) =>
         {
@@ -122,7 +122,7 @@ internal sealed class PrintSettingsPanel
         {
             ColumnDefinitions = new( "Auto,Auto,*,Auto,Auto" ),
             RowDefinitions = new( "Auto,Auto" ),
-            Classes = { "studio-print-settings-top" },
+            Classes = { StudioClasses.PrintSettingsTop },
             Children = { Search }
         };
         Grid.SetColumnSpan( Search, 5 );
@@ -132,12 +132,12 @@ internal sealed class PrintSettingsPanel
         Place( top, Redo, 1, 4 );
         var resets = new WrapPanel
         {
-            Classes = { "studio-print-settings-resets" },
+            Classes = { StudioClasses.PrintSettingsResets },
             Children = { ResetCategory, ResetGroup }
         };
         Root = new StackPanel
         {
-            Classes = { "studio-inspector-detail", "studio-print-settings" },
+            Classes = { StudioClasses.InspectorDetail, StudioClasses.PrintSettings },
             Children =
             {
                 top, Group, Category, Status, BookStyle, Findings.Root, _fields, resets
@@ -291,7 +291,7 @@ internal sealed class PrintSettingsPanel
         var toggle = new ToggleButton
         {
             Content = Glyph( glyph ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
         Describe( toggle, name );
         return toggle;
@@ -302,7 +302,7 @@ internal sealed class PrintSettingsPanel
         var button = new Button
         {
             Content = Glyph( glyph ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
         Describe( button, name );
         return button;
@@ -374,7 +374,7 @@ internal sealed class PrintSettingsPanel
         catch ( InvalidDataException refused )
         {
             row.State.Text = refused.Message;
-            row.State.Classes.Set( "studio-error", true );
+            row.State.Classes.Set( StudioClasses.FileError, true );
             return;
         }
 
@@ -439,7 +439,7 @@ internal sealed class PrintSettingsPanel
 
             if ( _fields.Children.Count == 0 )
             {
-                _fields.Children.Add( Text( UiText.PrintSettingsNoMatch, "muted" ) );
+                _fields.Children.Add( Text( UiText.PrintSettingsNoMatch, StudioClasses.Muted ) );
             }
 
             Group.IsEnabled = Category.IsEnabled = !narrowed;
@@ -523,14 +523,14 @@ internal sealed class PrintSettingsPanel
         var reset = new Button
         {
             Content = Glyph( "undo" ),
-            Classes = { "studio-command-surface", "studio-icon-command" }
+            Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
         Describe( reset, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
         reset.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, definition.Key ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
         var problems = WrappedText( "" );
         problems.Name = "PrintSettingProblems_" + definition.Key;
-        problems.Classes.Add( "studio-error" );
-        var row = new Row( definition, editor, Text( "", "muted" ), problems, reset, shown )
+        problems.Classes.Add( StudioClasses.FileError );
+        var row = new Row( definition, editor, Text( "", StudioClasses.Muted ), problems, reset, shown )
         {
             State =
             {
@@ -547,7 +547,7 @@ internal sealed class PrintSettingsPanel
         Place( line, reset, 0, 1 );
         var field = new StackPanel
         {
-            Classes = { "studio-print-setting" }
+            Classes = { StudioClasses.PrintSetting }
         };
         if ( definition.Kind != PrintSettingKind.Toggle )
         {
@@ -560,7 +560,7 @@ internal sealed class PrintSettingsPanel
         if ( PrintSettingText.Help( definition ) is not { } help )
             return field;
         var explained = WrappedText( help );
-        explained.Classes.Add( "studio-muted" );
+        explained.Classes.Add( StudioClasses.Muted );
         field.Children.Add( explained );
         return field;
     }
@@ -623,7 +623,7 @@ internal sealed class PrintSettingsPanel
         };
         if ( definition.Kind == PrintSettingKind.LongText )
         {
-            text.Classes.Add( "studio-print-setting-long" );
+            text.Classes.Add( StudioClasses.PrintSettingLong );
         }
 
         text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
@@ -657,7 +657,7 @@ internal sealed class PrintSettingsPanel
     private void ShowState( Row row )
     {
         var status = StatusOf( row.Definition.Key );
-        row.State.Classes.Set( "studio-error", false );
+        row.State.Classes.Set( StudioClasses.FileError, false );
         row.State.Text = PrintSettingText.Status( status );
         row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
         row.Problems.IsVisible = !status.Problems.IsEmpty;

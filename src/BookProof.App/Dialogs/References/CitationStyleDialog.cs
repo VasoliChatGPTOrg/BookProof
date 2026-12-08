@@ -63,13 +63,13 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         }
 
         Title = UiText.RibbonCitationStyle;
-        Classes.Add( "studio-citation-style-dialog" );
+        Classes.Add( StudioClasses.CitationStyleDialog );
         _search = TextField( "CitationStyleSearch", "", UiText.CitationStyleSearch );
         _search.PlaceholderText = UiText.CitationStyleSearch;
         _list = Register( "CitationStyleList",
             new ListBox
             {
-                Classes = { "studio-citation-style-list" },
+                Classes = { StudioClasses.CitationStyleList },
                 ItemTemplate = new FuncDataTemplate<ViewChoice<CitationStyleOption>?>( ( row, _ ) => WrappedText( row?.Caption ?? "" ) )
             },
             UiText.CitationStyleList );
@@ -88,12 +88,12 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         }, _locale, _details, _problem );
         var preview = new ScrollViewer
         {
-            Classes = { "studio-dialog-scroll" },
+            Classes = { StudioClasses.DialogScroll },
             Content = FormFields( DialogTitle( UiText.CitationStylePreview ), _citationsHeading, _citationText,
                 new TextBlock
                 {
                     Text = UiText.CitationStylePreviewBibliography,
-                    Classes = { "studio-dialog-title" }
+                    Classes = { StudioClasses.DialogTitle }
                 },
                 _bibliographyText,
                 _findings )
@@ -101,7 +101,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-citation-style-columns" }
+            Classes = { StudioClasses.CitationStyleColumns }
         };
         columns.Children.Add( choices );
         Place( columns, preview, 0, 1 );

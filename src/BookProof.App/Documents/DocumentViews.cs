@@ -57,7 +57,7 @@ internal sealed class DocumentViews
 
     internal void UpdateHeaders( EditingSession? session, bool pdfFocused )
     {
-        PdfHeader?.Classes.Set( "studio-active-source", pdfFocused );
+        PdfHeader?.Classes.Set( StudioClasses.ActiveSource, pdfFocused );
         if ( session is null )
             return;
 
@@ -299,8 +299,8 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextB
         BookName.Text = book.Name;
         BookName.IsVisible = !nameBook && book.Name != path;
         Role.Text = role;
-        Heading.Classes.Set( "studio-active-source", active );
-        Heading.Classes.Set( "studio-read-only", readOnly );
+        Heading.Classes.Set( StudioClasses.ActiveSource, active );
+        Heading.Classes.Set( StudioClasses.ReadOnly, readOnly );
         Heading.Tag = new DocumentLocation( side, path );
         Describe( Heading, UiText.Format( UiText.BookSourceIdentity, SideCaption( side ), book.Name, path, role ) );
         var help = ( active ? UiText.ActiveSourceHelpPrefix : "" ) +

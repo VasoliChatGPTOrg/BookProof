@@ -46,7 +46,6 @@ internal sealed partial class SourceOverview : Control, IDisposable
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
         Cursor = new Cursor( StandardCursorType.Hand );
         Tag = new DocumentLocation( buffer.Side, buffer.Path );
-        Classes.Add( "studio-source-overview" );
         editor.TextChanged += Refresh;
         editor.TextArea.Caret.PositionChanged += Refresh;
         buffer.Changed += Refresh;

@@ -6,7 +6,7 @@ internal sealed class BookmarkNameDialog : StudioDialog
     internal BookmarkNameDialog( BookBookmark bookmark )
     {
         Title = UiText.RenameBookmark;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var name = TextField( "BookmarkName", bookmark.Label, UiText.BookmarkName );
         var rename = PrimaryButton( UiText.RibbonRename, () => name.Text?.Trim() ?? "" );

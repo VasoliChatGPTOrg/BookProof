@@ -6,7 +6,7 @@ internal sealed class CrossReferenceDialog : StudioDialog
     internal CrossReferenceDialog( IReadOnlyList<CrossReferenceTarget> targets )
     {
         Title = UiText.RibbonCrossReference;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var options = targets.Select( target => new DialogOption<string>( target.Href, UiText.Format( UiText.CrossReferenceTargetRow, target.Label, target.Href ) ) ).ToArray();
         var choice = ChoiceField( "CrossReferenceTarget", options, targets is [ var first, .. ] ? first.Href : "", UiText.CrossReferenceTarget );

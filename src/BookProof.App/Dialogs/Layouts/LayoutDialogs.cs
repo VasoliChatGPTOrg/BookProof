@@ -14,7 +14,7 @@ internal sealed class LayoutNameDialog : StudioDialog
         var renaming = request.Renaming is not null;
         Title = renaming ? UiText.Format( UiText.RenameLayoutTitle, request.Renaming ) : UiText.SaveCurrentLayout;
         SizeToContent = SizeToContent.Height;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         var name = TextField( "LayoutName", request.Renaming ?? "", UiText.LayoutName );
         name.MaxLength = NamedLayouts.MaximumNameLength;
         var note = Register( "LayoutNameNote", WrappedText( "" ) );
@@ -27,7 +27,7 @@ internal sealed class LayoutNameDialog : StudioDialog
             confirm,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { Text( UiText.LayoutName ), name, note }
             } );
         return;
@@ -61,7 +61,6 @@ internal sealed class ManageLayoutsDialog : StudioDialog
     {
         _layouts = [ .. layouts ];
         Title = UiText.ManageLayoutsTitle;
-        Classes.Add( "studio-manage-layouts-dialog" );
         var list = Register( "ManagedLayouts", new ListBox(), UiText.ManageLayoutsTitle );
         var name = TextField( "ManagedLayoutName", "", UiText.LayoutName );
         name.MaxLength = NamedLayouts.MaximumNameLength;
@@ -101,7 +100,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
             done,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     list, Text( UiText.LayoutName ), name, Row( rename, duplicate, delete )

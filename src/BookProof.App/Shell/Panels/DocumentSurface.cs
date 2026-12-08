@@ -14,11 +14,11 @@ internal sealed class DocumentSurface
         Documents = RegisterControl( names, "StudioDocumentTabs", new TabControl
         {
             SelectedIndex = 0,
-            Classes = { "studio-documents" }
+            Classes = { StudioClasses.Documents }
         } );
         Tools = RegisterControl( names, "StudioToolTabs", new TabControl
         {
-            Classes = { "studio-tool-tabs" }
+            Classes = { StudioClasses.ToolTabs }
         } );
         Editor = RegisterControl( names, "StudioEditorContent", new ContentControl() );
         Bottom = RegisterControl( names, "StudioBottom", new ContentControl() );

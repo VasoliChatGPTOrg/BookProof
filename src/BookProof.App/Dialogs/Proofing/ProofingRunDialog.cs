@@ -14,7 +14,7 @@ internal sealed class ProofingRunDialog : StudioDialog, IDisposable
     internal ProofingRunDialog( string scope, int files )
     {
         Title = UiText.RibbonCheck;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         _progress = Register( "ProofingProgress", new ProgressBar
         {

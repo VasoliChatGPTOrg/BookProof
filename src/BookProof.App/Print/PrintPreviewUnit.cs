@@ -43,7 +43,6 @@ internal sealed partial class PrintPreviewUnit : Panel
     {
         Unit = unit;
         Guides = guides;
-        Classes.Add( "studio-print-preview-unit" );
         ClipToBounds = false;
         _overlay = new( this )
         {

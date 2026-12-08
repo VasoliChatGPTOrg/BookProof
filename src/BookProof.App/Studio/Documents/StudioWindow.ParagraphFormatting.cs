@@ -37,9 +37,9 @@ public sealed partial class StudioWindow
         var applied = property?.Declarations.FirstOrDefault( declaration => declaration.Applied );
         var inherited = property?.InheritedFrom is not null;
         var local = !inherited && applied?.Selector == MarkupAttributes.Style;
-        control.Classes.Set( "studio-property-inherited", inherited );
-        control.Classes.Set( "studio-property-local", local );
-        control.Classes.Set( "studio-property-mixed", mixed );
+        control.Classes.Set( StudioClasses.PropertyInherited, inherited );
+        control.Classes.Set( StudioClasses.PropertyLocal, local );
+        control.Classes.Set( StudioClasses.PropertyMixed, mixed );
         ToolTip.SetTip( control,
             property switch
             {

@@ -224,7 +224,7 @@ public sealed partial class StudioWindow
         var detail = describe is null ? message : await describe( context.Selection, work );
         if ( !work.IsCurrent )
             return;
-        var dialog = new ConfirmationDialog( name, "studio-confirm-changes-dialog", title, detail, ( title, ConfirmationChoice.Discard ) );
+        var dialog = new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )

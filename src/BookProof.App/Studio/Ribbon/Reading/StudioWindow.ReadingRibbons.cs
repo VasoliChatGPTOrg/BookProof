@@ -131,7 +131,7 @@ public sealed partial class StudioWindow
             Minimum = ( decimal ) minimum,
             Maximum = ( decimal ) maximum,
             Increment = step,
-            Classes = { "studio-print-field-number" }
+            Classes = { StudioClasses.PrintFieldNumber }
         } );
         Describe( number, label );
         ToolTip.SetTip( number, label );
@@ -150,7 +150,6 @@ public sealed partial class StudioWindow
         };
         ShowReadingField( () => number.Value = ( decimal ) Math.Clamp( current(), minimum, maximum ) );
         var field = Row( Glyph( icon ), number );
-        field.Classes.Add( "studio-print-field" );
         return field;
     }
 
@@ -216,7 +215,7 @@ public sealed partial class StudioWindow
         var choice = RegisterControl( _names, name, new ComboBox
         {
             ItemsSource = choices,
-            Classes = { "studio-print-field-choice" }
+            Classes = { StudioClasses.PrintFieldChoice }
         } );
         Describe( choice, label );
         ToolTip.SetTip( choice, label );
@@ -230,7 +229,6 @@ public sealed partial class StudioWindow
         };
         ShowReadingField( () => choice.SelectedItem = choices.FirstOrDefault( item => EqualityComparer<T>.Default.Equals( item.Value, current() ) ) );
         var field = Row( Glyph( icon ), choice );
-        field.Classes.Add( "studio-print-field" );
         return field;
     }
 
@@ -256,9 +254,9 @@ public sealed partial class StudioWindow
         button.Content = new Border
         {
             Background = AnnotationBrush( color ),
-            Classes = { "studio-annotation-swatch" }
+            Classes = { StudioClasses.AnnotationSwatch }
         };
-        button.Classes.Add( "studio-icon-command" );
+        button.Classes.Add( StudioClasses.IconCommand );
         return button;
     }
 

@@ -69,14 +69,14 @@ public sealed partial class StudioWindow
             {
                 if ( _inspector.Breadcrumb.Children.Count > 0 )
                 {
-                    _inspector.Breadcrumb.Children.Add( Text( UiText.BreadcrumbSeparator, "muted" ) );
+                    _inspector.Breadcrumb.Children.Add( Text( UiText.BreadcrumbSeparator, StudioClasses.Muted ) );
                 }
 
                 var crumb = new Button
                 {
                     Content = DomLabel( node ),
                     Tag = node,
-                    Classes = { "studio-breadcrumb-item" }
+                    Classes = { StudioClasses.BreadcrumbItem }
                 };
                 Describe( crumb, UiText.Format( UiText.SelectElement, DomLabel( node ) ) );
                 crumb.Click += ( _, _ ) => DomStructureTask = SelectDomNodeAsync( side, path, node );

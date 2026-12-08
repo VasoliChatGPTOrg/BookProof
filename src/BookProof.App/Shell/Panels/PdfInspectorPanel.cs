@@ -25,7 +25,7 @@ internal sealed class PdfInspectorPanel
             Text = UiText.NoPDFLoaded,
             TextWrapping = TextWrapping.Wrap,
             TextTrimming = TextTrimming.CharacterEllipsis,
-            Classes = { "studio-muted", "studio-pdf-inspector-status" }
+            Classes = { StudioClasses.Muted, StudioClasses.PdfInspectorStatus }
         } );
         Previous = RegisterControl( names, "StudioInspectorPdfPrevious", previous );
         Next = RegisterControl( names, "StudioInspectorPdfNext", next );
@@ -34,7 +34,7 @@ internal sealed class PdfInspectorPanel
         Retry.IsVisible = false;
         Preview = new Viewbox
         {
-            Classes = { "studio-pdf-inspector-preview" },
+            Classes = { StudioClasses.PdfInspectorPreview },
             Stretch = Stretch.Uniform,
             Child = Image,
             IsVisible = false
@@ -42,7 +42,7 @@ internal sealed class PdfInspectorPanel
         var controls = new WrapPanel
         {
             Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Classes = { "studio-pdf-actions" },
+            Classes = { StudioClasses.PdfActions },
             Children = { Previous, Next, open, threeWay }
         };
         Root = RegisterControl( names,
@@ -53,7 +53,7 @@ internal sealed class PdfInspectorPanel
                 IsExpanded = false,
                 Content = new StackPanel
                 {
-                    Classes = { "studio-pdf-inspector-content" },
+                    Classes = { StudioClasses.PdfInspectorContent },
                     Children = { Status, Preview, controls, Retry }
                 }
             } );

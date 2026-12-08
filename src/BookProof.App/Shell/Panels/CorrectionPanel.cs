@@ -13,7 +13,7 @@ internal sealed class CorrectionPanel
 
     internal CorrectionPanel( INameScope names, string caption, string before, string after, bool visible, Control actions )
     {
-        Caption = RegisterControl( names, "StudioCorrectionCaption", Text( caption, "muted" ) );
+        Caption = RegisterControl( names, "StudioCorrectionCaption", Text( caption, StudioClasses.Muted ) );
         Before = RegisterControl( names, "StudioBeforeChange", new TextBox
         {
             Text = before,
@@ -27,13 +27,13 @@ internal sealed class CorrectionPanel
         {
             RowDefinitions = StudioLayout.Rows( "Correction.Rows" ),
             ColumnDefinitions = StudioLayout.Columns( "Correction.Columns" ),
-            Classes = { "studio-correction" }
+            Classes = { StudioClasses.Correction }
         };
         Grid.SetColumnSpan( Caption, 3 );
         correction.Children.Add( Caption );
         Place( correction, Labeled( UiText.Original, Before ), 1 );
         Place( correction, Labeled( UiText.Revision, After ), 1, 1 );
-        ProofingStatus = RegisterControl( names, "StudioLiveProofingStatus", Text( "", "muted" ) );
+        ProofingStatus = RegisterControl( names, "StudioLiveProofingStatus", Text( "", StudioClasses.Muted ) );
         ProofingStatus.IsVisible = false;
         var tools = new StackPanel
         {

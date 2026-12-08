@@ -8,7 +8,7 @@ internal sealed class ReviewBatchDialog : StudioDialog
     internal ReviewBatchDialog( ReviewBatchRequest request )
     {
         var preview = request.Preview;
-        Classes.Add( "studio-review-batch-dialog" );
+        Classes.Add( StudioClasses.ReviewBatchDialog );
         Title = UiText.ReviewBatchTitle;
         var files = Register( "ReviewBatchFiles",
             new ListBox
@@ -22,7 +22,7 @@ internal sealed class ReviewBatchDialog : StudioDialog
             Content = UiText.AcceptPreviewedRevisionChanges,
             IsEnabled = preview.NewDecisions > 0,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         }, UiText.AcceptPreviewedRevisionChanges );
         accept.Click += ( _, _ ) => Close( true );
         Content = PreviewForm(
