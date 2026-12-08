@@ -2282,6 +2282,15 @@ POSLE
   <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
     <value>Oznake strana u štampanom indeksu se nisu ustalile: strane koje neke odrednice navode mogu se razlikovati od strana njihovih pojmova.</value>
   </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>Poziv napomene „{0}“ u {1} ne vodi ni do jedne napomene štampane knjige; njegova veza ne vodi nikuda.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>Poziv napomene „{0}“ u {1} vodi do oznake koju nosi više elemenata njegovog dokumenta (broj: {2}); štampa ga povezuje s prvim od njih.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>Fusnota „{0}“ iz {1} viša je od podnožja strane, a štampa ne može da je podeli, pa je nema u štampi. Postavite fusnote iza poglavlja, iza knjige ili na njihovo mesto u tekstu.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>
   </data>

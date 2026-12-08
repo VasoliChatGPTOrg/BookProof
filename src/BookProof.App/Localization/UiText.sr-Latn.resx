@@ -10029,6 +10029,12 @@ Predlog: {4}</value>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Fusnote</value>
   </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Numerisanje fusnota</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Naslov napomena</value>
+  </data>
   <data name="PrintSettingHeaderOffset" xml:space="preserve">
     <value>Rastojanje zaglavlja</value>
   </data>
@@ -10148,6 +10154,15 @@ Predlog: {4}</value>
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>Kraj poglavlja</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Neprekidno</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Iznova u svakom poglavlju</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>Kao u knjizi</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Nametni XPath pravila</value>

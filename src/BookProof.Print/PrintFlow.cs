@@ -48,6 +48,7 @@ internal sealed class PrintFlow
     {
         Contents = contents.Targets;
         Index = contents.Index;
+        Footnotes = contents.Footnotes;
         ElementOrder = contents.ElementOrder;
         Xhtml = xhtml;
         BaseUri = baseUri;
@@ -73,6 +74,9 @@ internal sealed class PrintFlow
     /// <summary>The entries of the printed index with the flow elements of their occurrences (#595); empty where nothing is indexed.</summary>
     internal PrintIndexFlow Index { get; }
 
+    /// <summary>The footnotes the flow sets at the foot of a page, whose text the PDF must hold (#594).</summary>
+    internal ImmutableArray<PrintPlacedFootnote> Footnotes { get; }
+
     /// <summary>The position of every element ID in the flow, which orders the lines of the layout by where their elements stand.</summary>
     internal IReadOnlyDictionary<string, int> ElementOrder { get; }
 
@@ -81,7 +85,7 @@ internal sealed class PrintFlow
     /// index, with the page label each entry of the printed contents shows where the labels are not the engine's page
     /// numbers (#589) and the label of each occurrence the printed index names once the layout has given them (#595).
     /// </summary>
-    internal sealed record Additions( PrintFrontMatter Matter, PrintNotePlacement Notes, PrintContents Contents, PrintContentsSettings ContentsSettings )
+    internal sealed record Additions( PrintFrontMatter Matter, PrintNoteSettings Notes, PrintContents Contents, PrintContentsSettings ContentsSettings )
     {
         public PrintIndex Index { get; init; } = PrintIndex.None;
 
@@ -99,7 +103,7 @@ internal sealed class PrintFlow
         public bool SameAs( PrintPageLabels other ) => Contents.SequenceEqual( other.Contents ) && Index.SequenceEqual( other.Index );
     }
 
-    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder );
+    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder, ImmutableArray<PrintPlacedFootnote> Footnotes );
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
@@ -178,7 +182,6 @@ internal sealed class PrintFlow
     private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, Additions additions,
         ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
     {
-        var notes = additions.Notes;
         var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
         var root = flow.DocumentElement;
         root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
@@ -192,11 +195,12 @@ internal sealed class PrintFlow
 
         var ids = new PrintIds( documents.SelectMany( document => document.Dom.All ).Select( element => element.Id ).OfType<string>().Where( id => id.Length > 0 ) );
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
+        var repeated = new PrintRepeatedIds( documents.Select( document => ( document.Path, ( IElement? ) document.Dom.Body ) ), ids );
         var head = new PrintFlowHead( flow, book, styles );
         var anchors = new PrintAnchors();
         var indexHolder = additions.Index.Entries.IsEmpty ? null : ids.Next( IndexIdPrefix );
         var indexPlaced = false;
-        List<INode> endOfBook = [];
+        var notes = new PrintFootnotes( flow, additions.Notes );
         foreach ( var document in documents )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -205,41 +209,38 @@ internal sealed class PrintFlow
             styles.ApplyToText( document.Dom );
             head.Add( document, findings );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
-            AnchorElements( document, section.Id!, ids, anchors );
-            if ( notes is PrintNotePlacement.Unstated or PrintNotePlacement.BottomOfPage )
-            {
-                PrintFootnotes.Place( document.Dom );
-            }
-
-            RewriteReferences( document, sectionIds );
+            AnchorElements( document, section.Id!, ids, repeated, anchors );
+            RewriteReferences( document, sectionIds, repeated );
+            notes.Prepare( document.Dom, document.Path );
             if ( indexHolder is not null && document.Path == additions.Index.SectionPath && !indexPlaced )
             {
                 indexPlaced = PrintIndexPages.MakeRoom( document.Dom, indexHolder );
             }
 
-            INode[] moved = notes is PrintNotePlacement.EndOfChapter or PrintNotePlacement.EndOfBook ? [ .. PrintFootnotes.Collect( document.Dom ).Select( note => flow.Import( note ) ) ] : [];
+            var collected = notes.Collect( document.Dom );
             foreach ( var child in document.Dom.Body?.ChildNodes.ToArray() ?? [] )
             {
                 section.AppendChild( flow.Import( child ) );
             }
 
-            if ( notes == PrintNotePlacement.EndOfChapter && moved.Length > 0 )
+            if ( collected is not null )
             {
-                section.AppendChild( PrintFootnotes.Collected( flow, moved ) );
+                section.AppendChild( collected );
             }
 
-            endOfBook.AddRange( notes == PrintNotePlacement.EndOfBook ? moved : [] );
             flow.Body!.AppendChild( section );
         }
 
-        if ( endOfBook.Count > 0 )
+        if ( notes.CollectedBehindBook() is { } bookNotes )
         {
             // The notes of the whole book are a document of their own behind the last one, so they start on a new page.
             var last = flow.CreateElement( DocumentElement );
             last.Id = ids.Next( DocumentIdPrefix );
-            last.AppendChild( PrintFootnotes.Collected( flow, endOfBook ) );
+            last.AppendChild( bookNotes );
             flow.Body!.AppendChild( last );
         }
+
+        findings.AddRange( PrintFootnotes.Problems( flow, DocumentPathAttribute, repeated ) );
 
         var index = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
         var targets = PrintContentsPages.Resolve( additions.Contents, anchors, sectionIds );
@@ -251,7 +252,7 @@ internal sealed class PrintFlow
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order ) );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order, notes.Placed ) );
     }
 
     /// <summary>
@@ -382,9 +383,10 @@ internal sealed class PrintFlow
 
     /// <summary>
     /// Gives every element of the body that the source contains an ID and records where it stands in its document. The body
-    /// itself is anchored by the document's element, which takes its place.
+    /// itself is anchored by the document's element, which takes its place. An ID the flow already uses is replaced by the
+    /// flow ID <paramref name="repeated"/> gives it (#594); its source anchor keeps the author's ID.
     /// </summary>
-    private static void AnchorElements( SourceDocument document, string sectionId, PrintIds ids, PrintAnchors anchors )
+    private static void AnchorElements( SourceDocument document, string sectionId, PrintIds ids, PrintRepeatedIds repeated, PrintAnchors anchors )
     {
         var root = document.Dom.DocumentElement;
         var body = document.Dom.Body;
@@ -415,6 +417,11 @@ internal sealed class PrintFlow
             {
                 element.Id = ids.Next( GeneratedIdPrefix );
             }
+            else if ( repeated.Of( element ) is { } flowId )
+            {
+                element.Id = flowId;
+            }
+
             anchors.Add( element.Id, document.Index, anchor );
         }
     }
@@ -446,15 +453,16 @@ internal sealed class PrintFlow
 
     /// <summary>
     /// Points links between the documents into the flow and makes every other reference to a resource of the book an
-    /// absolute address. Fragments, data, remote and unresolvable references stay as they are.
+    /// absolute address. A fragment names the flow ID of a repeated ID (#594); other fragments, data, remote and
+    /// unresolvable references stay as they are.
     /// </summary>
-    private static void RewriteReferences( SourceDocument document, Dictionary<string, string> sectionIds )
+    private static void RewriteReferences( SourceDocument document, Dictionary<string, string> sectionIds, PrintRepeatedIds repeated )
     {
         foreach ( var element in document.Dom.Body?.Descendants<IElement>() ?? [] )
         {
             foreach ( var attribute in element.Attributes.Where( attribute => HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.LocalName ) ).ToArray() )
             {
-                if ( Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds ) is { } rewritten )
+                if ( Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds, repeated ) is { } rewritten )
                 {
                     attribute.Value = rewritten;
                 }
@@ -462,9 +470,15 @@ internal sealed class PrintFlow
         }
     }
 
-    private static string? Reference( string documentPath, string value, bool link, Dictionary<string, string> sectionIds )
+    private static string? Reference( string documentPath, string value, bool link, Dictionary<string, string> sectionIds, PrintRepeatedIds repeated )
     {
-        if ( value.Length == 0 || value.StartsWith( FragmentStart, StringComparison.Ordinal ) || value.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) || Book.IsRemote( value ) )
+        if ( value.StartsWith( FragmentStart, StringComparison.Ordinal ) )
+        {
+            var id = Uri.UnescapeDataString( value[ 1 .. ] );
+            return repeated.Target( documentPath, id ) is var target && target != id ? FragmentStart + target : null;
+        }
+
+        if ( value.Length == 0 || value.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) || Book.IsRemote( value ) )
             return null;
 
         if ( ResolvePath( documentPath, value ) is not { } path )
@@ -472,7 +486,7 @@ internal sealed class PrintFlow
 
         var fragment = value.Split( FragmentStart, 2 ) is [ _, { Length: > 0 } stated ] ? stated : null;
         if ( link && sectionIds.TryGetValue( path, out var sectionId ) )
-            return FragmentStart + ( fragment ?? sectionId );
+            return FragmentStart + ( fragment is null ? sectionId : repeated.Target( path, Uri.UnescapeDataString( fragment ) ) );
         var address = BookRenderContext.ResourceUri( path ).AbsoluteUri;
         return fragment is null ? address : address + FragmentStart + fragment;
     }

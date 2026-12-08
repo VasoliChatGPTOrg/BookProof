@@ -49,7 +49,7 @@ public static class BookPrintService
             PrintIndexProblemKind.Duplicated => PrintFindingKind.IndexEntryDuplicated,
             _ => PrintFindingKind.IndexNotPlaced
         }, problem.Message ) ) );
-        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), entries, contents )
+        var additions = new PrintFlow.Additions( matter, PrintNoteSettings.Read( profile ), entries, contents )
         {
             Index = index
         };
@@ -131,6 +131,7 @@ public static class BookPrintService
             return new PrintIndexLine( target.Term, occurrences );
         } ).ToImmutableArray();
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
+        findings.AddRange( PrintFootnotes.NotPrinted( flow.Footnotes, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );

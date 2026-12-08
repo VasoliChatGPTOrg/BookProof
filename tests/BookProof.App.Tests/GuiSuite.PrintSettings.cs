@@ -451,6 +451,41 @@ internal sealed partial class GuiSuite
         ClosePrintSession( studio, untouched, "The printed index setting" );
     } );
 
+    // Issue #594 ("resolve at-source registry vs existing unstated bottom-of-page behavior by explicit spec decision";
+    // "per-chapter numbering"; "collected-note headings"; GUI checks through real inspector events; native controls per
+    // #399): the ribbon's print footnotes command reveals the footnote placement with the decided default, at the foot of
+    // the page, and beside it the numbering and the notes heading, all applied without a not-applied notice. Choosing a
+    // numbering and typing a heading in their inspector controls store them in the project's profile, and undo takes them
+    // back one step at a time. Only the project's profile changes, never the book.
+    private void PrintFootnoteSettings() => Test( "The print footnotes command reveals the footnote placement at the foot of the page by default, and the numbering and notes heading are stored through the inspector and undone",
+        () =>
+    {
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-footnotes" );
+        Check( panel.Editor( "footnotePlacement" ) is ComboBox { SelectedItem: ViewChoice<string> { Value: "bottom-of-page" } } placement && placement.IsKeyboardFocusWithin
+               && panel.StateOf( "footnotePlacement" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintChoiceBottomOfPage ),
+            "The footnote placement is not revealed with the default at the foot of the page: " + panel.StateOf( "footnotePlacement" ) );
+        foreach ( var key in PrintNoteSettings.SettingKeys )
+        {
+            Check( panel.ShownKeys.Contains( key ) && PrintSettingRegistry.Find( key ) is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( PrintSettingRegistry.Find( key )! ) is null,
+                $"The footnote setting {key} is not listed as an applied setting" );
+        }
+
+        var numbering = ( ComboBox ) panel.Editor( "footnoteNumbering" )!;
+        Check( numbering.Items.OfType<ViewChoice<string>>().Select( choice => choice.Caption ).SequenceEqual( [ UiText.PrintChoiceSource, UiText.PrintChoicePerChapter, UiText.PrintChoiceContinuous ] ),
+            "The numbering does not offer the book's labels, per chapter and continuous" );
+        numbering.SelectedItem = numbering.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "per-chapter" );
+        Dispatcher.UIThread.RunJobs();
+        ( ( TextBox ) panel.Editor( "footnoteTitle" )! ).Text = "Napomene";
+        Dispatcher.UIThread.RunJobs();
+        Check( PrintNoteSettings.Read( panel.Profile ) == new PrintNoteSettings( PrintNotePlacement.BottomOfPage, PrintNoteNumbering.PerChapter, "Napomene" )
+               && PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile,
+            "The numbering and the notes heading were not stored in the project's profile" );
+        Check( panel.UndoChange() && PrintNoteSettings.Read( panel.Profile ) is { Numbering: PrintNoteNumbering.PerChapter, Title: "Notes" }
+               && panel.UndoChange() && panel.Profile.Values.IsEmpty,
+            "Undo did not take back the heading and then the numbering" );
+        ClosePrintSession( studio, untouched, "The footnote settings" );
+    } );
+
     // Issue #443 (engine-not-applied status; no fake effect; field/command consistency) and #442 (tooltips; no fake
     // effects): a setting the print does not apply yet says so with the issue that builds it in its inspector field, in the
     // tooltip of the ribbon command that states or reveals it and in the status after the command stores it, and the

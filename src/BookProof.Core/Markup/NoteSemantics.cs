@@ -19,9 +19,9 @@ public static class NoteSemantics
     public const string IndexLocator = "index-locator";
     public const string IndexGroup = "index-group";
     private const string FootnoteCollection = "footnotes";
-    private const string EndnoteCollection = "endnotes";
+    public const string EndnoteCollection = "endnotes";
     private const string RearnoteCollection = "rearnotes";
-    private const string EndnoteCollectionRole = "doc-endnotes";
+    public const string EndnoteCollectionRole = "doc-endnotes";
 
     public static bool HasType( string? types, string type ) => ( types ?? "" ).Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( type, StringComparer.Ordinal );
 

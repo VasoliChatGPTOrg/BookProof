@@ -10029,6 +10029,12 @@ Suggestion: {4}</value>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Footnotes</value>
   </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Footnote numbering</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Notes heading</value>
+  </data>
   <data name="PrintSettingHeaderOffset" xml:space="preserve">
     <value>Header distance</value>
   </data>
@@ -10148,6 +10154,15 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>End of chapter</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Restart each chapter</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>As in the book</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Force XPath rules</value>

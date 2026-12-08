@@ -2282,6 +2282,15 @@ AFTER
   <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
     <value>The page labels of the printed index did not settle: the pages some entries name may differ from the pages of their terms.</value>
   </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to no note of the printed book; its link leads nowhere.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to an ID that {2} elements of its document carry; the print links it to the first of them.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>The footnote "{0}" of {1} is taller than the foot of a page, which the print cannot split, so it is missing from the print. Place the footnotes behind the chapter, behind the book or at their source.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
   </data>

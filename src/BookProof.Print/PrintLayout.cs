@@ -100,6 +100,15 @@ public enum PrintFindingKind
     /// <summary>The page labels the printed index shows still moved the pages they name after the last layout allowed for them (#595).</summary>
     IndexPageLabelsUnsettled,
 
+    /// <summary>A note reference leads to no element of the printed book, or out of it; its link leads nowhere (#594).</summary>
+    NoteReferenceUnresolved,
+
+    /// <summary>A note reference leads to an ID that several elements of its document carry; the print links it to the first (#594).</summary>
+    NoteTargetDuplicated,
+
+    /// <summary>A footnote set at the foot of a page is taller than the foot of a page; the engine cannot split it, and it is missing from the print (#594).</summary>
+    FootnoteNotPrinted,
+
     /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
     PdfSettingNotApplied,
 

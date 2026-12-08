@@ -8,11 +8,14 @@ internal sealed partial class CoreSuite
 {
     private async Task PrintProfileChecks()
     {
+        // Issue #444 (typed setting registry of the V17 fields), extended for Issue #594 ("per-chapter numbering",
+        // "collected-note headings"; the V17 footnote options' Numbering field): the 138 settings of the V17 reference are
+        // joined by footnoteNumbering and footnoteTitle, which the collected notes read.
         await Test( "The print setting registry lists every V17 setting once with a default it accepts itself",
             () =>
             {
                 var all = PrintSettingRegistry.All;
-                Check( all.Length == 138 && all.Select( definition => definition.Key ).Distinct( StringComparer.Ordinal ).Count() == all.Length, "The registry does not hold the 138 distinct settings" );
+                Check( all.Length == 140 && all.Select( definition => definition.Key ).Distinct( StringComparer.Ordinal ).Count() == all.Length, "The registry does not hold the 140 distinct settings" );
                 Check( all.All( definition => definition.Accepts( definition.Default ) ),
                     "A default is refused by its own setting: " + string.Join( ", ", all.Where( definition => !definition.Accepts( definition.Default ) ).Select( definition => definition.Key ) ) );
                 Check( Enum.GetValues<PrintSettingCategory>().Where( category => category != PrintSettingCategory.TransformRules ).All( category => PrintSettingRegistry.In( category ).Any() )

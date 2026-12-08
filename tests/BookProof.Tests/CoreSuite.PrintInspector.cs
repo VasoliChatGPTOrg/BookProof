@@ -69,7 +69,7 @@ internal sealed partial class CoreSuite
                     PrintOutputMetadata.SettingKeys,
                     PrintContentsSettings.SettingKeys,
                     PrintIndex.SettingKeys,
-                    PrintNotePlacements.SettingKeys,
+                    PrintNoteSettings.SettingKeys,
                     PrintRunningSettings.SettingKeys,
                     PrintPdfSettings.SettingKeys,
                     PrintImpositionSettings.SettingKeys
