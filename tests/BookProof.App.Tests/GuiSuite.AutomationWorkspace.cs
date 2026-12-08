@@ -175,4 +175,40 @@ internal sealed partial class GuiSuite
         Check( studio.AutomationPlan.Stages.Single().Scope.IsEmpty && studio.ShownAutomationPreview is null, "Clearing the choice did not run the stage on every document again" );
         studio.CloseTestSession();
     } );
+
+    // Issue #598 (large-book GUI coverage; progress, atomic apply/Undo), on the #469 large-book Core check: a two-stage plan over
+    // a book of two hundred added chapters dry runs through the panel, reports every changed chapter, applies as one undoable
+    // step and is undone whole.
+    private void AutomationLargeBook() => Test( "A two-stage plan over two hundred chapters dry runs in the panel, applies as one step and is undone whole",
+        () =>
+    {
+        const int Chapters = 200;
+        var book = Task.Run( () => Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) ).GetAwaiter().GetResult();
+        for ( var number = 1; number <= Chapters; number ++ )
+        {
+            AddSpineDocument( book, $"large{number}", $"large{number}.xhtml",
+                $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Chapter {number}</title></head><body>\n<p>Alpha of chapter {number}.</p>\n<p>Plain line.</p>\n</body></html>" );
+        }
+
+        var studio = OpenRevision( book );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "workspace-automation", "panel-automation" );
+        Settle( studio );
+        AddAutomationTextStage( studio, "Alpha", "Gamma" );
+        AddAutomationTextStage( studio, "Gamma of", "Delta of" );
+        Execute( studio, "automation-dry-run" );
+        Settle( studio );
+        var preview = studio.ShownAutomationPreview;
+        Check( preview is { Refusal: null } && preview.Files.Count( file => file.Path.StartsWith( "large", StringComparison.Ordinal ) ) == Chapters
+               && preview.Stages.All( stage => stage.Ran ) && Find<ListBox>( studio, "StudioAutomationFiles" ).ItemCount == preview.Files.Length,
+            "The dry run did not report every changed chapter: " + studio.GlobalStatus.Text );
+
+        Execute( studio, "automation-apply" );
+        Settle( studio );
+        Check( studio.Session.HistoryCount == 1 && studio.Session.Project.After!.GetDocumentSource( $"large{Chapters}.xhtml" ).Contains( $"Delta of chapter {Chapters}.", StringComparison.Ordinal ),
+            "The plan was not applied to every chapter as one step: " + studio.GlobalStatus.Text );
+        Execute( studio, "undo" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Undo did not restore every chapter" );
+        studio.CloseTestSession();
+    } );
 }
