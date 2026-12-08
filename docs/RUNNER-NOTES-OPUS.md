@@ -36,6 +36,45 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #597 Grids, custom signatures, right-bound imposition, bleed, fold marks and printer calibration (see `git log --grep "#597"`, local `89ed246b`)
+
+State: pushed to main and verified locally. Do **not** close #597: no CI run covers it, nothing was checked on a real
+printer (a documented simulation stands in), two captures await a person's approval, and six decisions need the owner.
+
+- **Custom signatures:** `signature-custom` with `signaturePages` (4–64, step 4). A signature that is not whole
+  sheets is reported as `SignatureIsNotWholeSheets`; no PDF is made and nothing is scaled.
+- **N-up grid:** `n-up` with `gridColumns` and `gridRows` (1–8), pages in reading order; the new
+  `PrintImpositionKind.Grid` generalizes the column/row arrangement.
+- **Right-to-left binding:** the existing `binding` setting reverses every row on every sheet side.
+- **Bleed beyond trim:** 2-up and grids get a 2×bleed gutter; a folded sheet has no bleed at the fold; each page is
+  drawn clipped to its bleed box.
+- **Marks:** `PrintSheetMarks` draws crop marks (5 mm, starting bleed + 2 mm from the block) and dashed fold marks at
+  the middle of a folded block, under the existing `cropMarks`.
+- **Offsets and calibration:** `frontOffsetX/Y` and `backOffsetX/Y` (±10 mm, step 0.1) apply in printer coordinates
+  after the back side is turned; offsets that push pages into the printer margin raise `OffsetsLeavePrintableArea`
+  with the numbers. The sheet preview guides follow grids, right binding and offsets. New command
+  `print-printer-offsets` opens the offsets in the inspector (Sheet & binding); command-coverage row added and the
+  command matrix regenerated.
+- **Finishing simulation:** `PrintFinishing.Simulate` is a documented physical model of long-edge, short-edge and
+  manual duplex turning, signature nesting and reading order, manual feed order and front/back misregistration; the
+  printer simulator has an adjustable back shift for negative controls.
+- **Test changes with provenance:** `CoreSuite.PrintProfiles` registry count 141 → 148 for seven #597 settings (the
+  #444/#594 registry requirement is unchanged); #462 tests in `CoreSuite.PrintSheets` now use shared helpers with
+  unchanged assertions.
+- **New tests:** `CoreSuite.PrintImposition` (4: settings and permutations for 11 variants with no lost or duplicate
+  pages; finishing simulation with negative controls; bleed, marks, offsets, calibration and problems; imposed PDF);
+  `GuiSuite.PrintImposition` (grid, right binding and offsets on the sheet preview, offset warning, calibration
+  command, byte-identical Export PDF, book/drafts/history untouched).
+- **Local evidence (on `25661617`):** clean (`--no-incremental`) Release build 0 warnings — the agent's one unexplained
+  warning after its rebase did not reproduce; Core 697/697; GUI imposition 1, sheet 11, print 31; format 0; clones
+  exit 0; `tests/ci` OK; `command_matrix.py --check` OK.
+- **Owner decisions:** `cropMarks` also covers fold marks; `binding` drives right-bound imposition; N-up is reading
+  order (handout), not cut-and-stack; the gutter is 2×bleed and crop marks start outside the bleed; offsets apply
+  after the back side is turned; an invalid signature blocks the PDF instead of scaling. Captures
+  `print-preview-sheet-grid.png` and `print-preview-sheet-grid-calibrated.png` await approval.
+- **Open:** real printer and paper path; the logical print draws nothing outside the page box, so the bleed area is
+  empty; cut-and-stack N-up; copies, page range and native printing stay with #418.
+
 ## 2026-12-08 — #596 PDF read-back preflight, image resolution, tagging and stage diagnostics (see `git log --grep "#596"`, local `99ffc418`)
 
 State: pushed to main and verified locally. Do **not** close #596: no CI run covers it, no independent PDF/A or
