@@ -327,6 +327,18 @@ public sealed partial class WorkspaceState
         DocumentSplits.Add( new( side, path, orientation ) );
     }
 
+    /// <summary>Shows the split document's second view as Code or Design; a split it does not have, or another view, changes nothing.</summary>
+    public bool ShowSecondView( BookSide side, string path, EditorView view )
+    {
+        if ( view is not ( EditorView.Code or EditorView.Design ) || SplitOf( side, path ) is not { } split || split.View == view )
+            return false;
+        DocumentSplits[ DocumentSplits.IndexOf( split ) ] = split with
+        {
+            View = view
+        };
+        return true;
+    }
+
     /// <summary>Ends the split of a document, if it is split.</summary>
     public bool Unsplit( BookSide side, string path ) => DocumentSplits.RemoveAll( split => split.Side == side && split.Path == path ) > 0;
 
@@ -379,7 +391,11 @@ public enum DocumentSplitOrientation
 }
 
 /// <summary>A document shown in two views of the same draft, and where the second view stands.</summary>
-public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSplitOrientation Orientation );
+public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSplitOrientation Orientation )
+{
+    /// <summary>What the second view shows (#623): the editable Code view, or a Design view of the same draft that follows it.</summary>
+    public EditorView View { get; init; } = EditorView.Code;
+}
 
 /// <summary>A document floated into its own window, and where that window stood when it last moved.</summary>
 public sealed record FloatingDocumentView( BookSide Side, string Path )

@@ -205,7 +205,11 @@ public sealed partial class WorkspaceState
             if ( split.Side == side && split.Path is { } splitPath && open.Contains( splitPath, StringComparer.Ordinal ) && Enum.IsDefined( split.Orientation )
                 && SplitOf( side, splitPath ) is null )
             {
-                DocumentSplits.Add( split );
+                // A second view this version cannot show is shown as Code.
+                DocumentSplits.Add( split.View is EditorView.Code or EditorView.Design ? split : split with
+                {
+                    View = EditorView.Code
+                } );
             }
         }
 

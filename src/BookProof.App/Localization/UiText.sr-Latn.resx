@@ -12139,4 +12139,10 @@ Predlog: {4}</value>
   <data name="AutomationStageScoped" xml:space="preserve">
     <value>Faza {0} se izvršava na izabranim dokumentima: {1}.</value>
   </data>
+  <data name="SecondViewCode" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="SecondViewDesign" xml:space="preserve">
+    <value>Dizajn</value>
+  </data>
 </root>

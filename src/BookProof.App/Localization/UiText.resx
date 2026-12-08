@@ -12139,4 +12139,10 @@ Suggestion: {4}</value>
   <data name="AutomationStageScoped" xml:space="preserve">
     <value>Stage {0} runs on {1} chosen documents.</value>
   </data>
+  <data name="SecondViewCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SecondViewDesign" xml:space="preserve">
+    <value>Design</value>
+  </data>
 </root>

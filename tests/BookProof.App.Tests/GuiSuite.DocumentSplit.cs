@@ -1,3 +1,5 @@
+using Avalonia.Controls.Primitives;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -106,6 +108,53 @@ internal sealed partial class GuiSuite
             Pump( studio.RefreshLiveAsync() );
             Settle( studio );
         }
+    } );
+
+    // Issue #623 (the secondary view can choose Code or Design independently; independent scroll; persistence; no cloned
+    // editing engine or buffer): the second view's Design choice shows the draft's blocks with the first view's renderer, follows
+    // an edit made in the first view, is kept when the project reopens, and Code brings the editable second view back.
+    private void SecondDesignView() => Test( "The second view shows the draft in Design, follows edits in the first view, survives reopening and returns to Code",
+        () =>
+    {
+        var studio = OpenRevisionSource( AnnotatedSource );
+        var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+        Execute( studio, "view-code", "split-document-right" );
+        ClickToggle( "StudioSecondViewDesign" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.View == EditorView.Design && studio.SecondDocumentView is null
+               && DesignText().Contains( "beautiful and the sublime", StringComparison.Ordinal ),
+            "The second view did not show the draft in Design: " + DesignText() );
+
+        SaveCapture( studio, "second-design-view.png" );
+        var first = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        first.Document.Insert( first.Text.IndexOf( "sublime", StringComparison.Ordinal ), "true " );
+        Dispatcher.UIThread.RunJobs();
+        Settle( studio );
+        Check( buffer.Draft.Contains( "true sublime", StringComparison.Ordinal ) && DesignText().Contains( "true sublime", StringComparison.Ordinal ),
+            "The Design second view did not follow the first view's edit" );
+        Execute( studio, "undo" );
+
+        ReopenProject( studio, "second-design-view.bookproof" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.View == EditorView.Design && DesignText().Length > 0, "The Design second view did not survive reopening" );
+        ClickToggle( "StudioSecondViewCode" );
+        Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.View == EditorView.Code && studio.SecondDocumentView?.Text == studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft,
+            "Code did not bring the editable second view back" );
+        studio.CloseTestSession();
+        return;
+
+        void ClickToggle( string name )
+        {
+            Named<ToggleButton>( name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            Pump( studio.RefreshLiveAsync() );
+            Settle( studio );
+            studio.UpdateLayout();
+        }
+
+        T Named<T>( string name ) where T : Control => studio.EditorHost.GetVisualDescendants().OfType<T>().First( control => control.Name == name );
+
+        string DesignText() => studio.State.SplitOf( BookSide.Revision, "book.xhtml" )?.View != EditorView.Design
+            ? ""
+            : string.Join( "\n", Named<ScrollViewer>( "StudioSecondDesignView" ).GetVisualDescendants().OfType<TextBlock>().Select( block => block.Inlines?.Text ?? block.Text ) );
     } );
 
     // Issue #579 (float a document in its own window: float and redock, closing the window redocks instead of closing the

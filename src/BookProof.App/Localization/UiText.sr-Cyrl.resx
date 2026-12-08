@@ -12140,4 +12140,10 @@ ID: {1}
   <data name="AutomationStageScoped" xml:space="preserve">
     <value>Фаза {0} се извршава на изабраним документима: {1}.</value>
   </data>
+  <data name="SecondViewCode" xml:space="preserve">
+    <value>Код</value>
+  </data>
+  <data name="SecondViewDesign" xml:space="preserve">
+    <value>Дизајн</value>
+  </data>
 </root>

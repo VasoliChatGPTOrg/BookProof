@@ -9,6 +9,17 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>The renderer of a side's Design blocks in the window's paper, reading scheme and fonts.</summary>
+    private DesignTextRenderer NewDesignRenderer( BookSide side, DocumentPresentation presentation, UniformComparison? uniform ) => new( this,
+        side,
+        State.DarkPaper,
+        State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? LiveComparison : null,
+        presentation,
+        State,
+        BookFontFaces.For( Session.BookFor( side ) ),
+        _runtime.Reading.Current,
+        uniform );
+
     private Control LiveDesignDocuments( SourceBuffer[] buffers, bool split = false )
     {
         var ( side, firstPath ) = ( buffers[ 0 ].Side, buffers[ 0 ].Path );
@@ -16,15 +27,7 @@ public sealed partial class StudioWindow
         var reading = _runtime.Reading.Current;
         var uniform = ActiveUniformComparison;
         var presentation = uniform is null ? reading.ApplyTo( State.PresentationFor( side ) ) : UniformPaper( uniform );
-        var renderer = new DesignTextRenderer( this,
-            side,
-            State.DarkPaper,
-            State.Mode == WorkMode.Compare && ( State.ShowOcrDifferences || uniform is not null ) ? LiveComparison : null,
-            presentation,
-            State,
-            BookFontFaces.For( Session.BookFor( side ) ),
-            reading,
-            uniform );
+        var renderer = NewDesignRenderer( side, presentation, uniform );
         var flow = new DocumentFlowPanel
         {
             Flow = State.Flow,
