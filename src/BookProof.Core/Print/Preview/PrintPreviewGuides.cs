@@ -15,6 +15,13 @@ public readonly record struct PrintBox( long Left, long Top, long Width, long He
     /// <summary>The box as it lies after a half turn of the area of the given size it stands on.</summary>
     public PrintBox Turned( long areaWidth, long areaHeight ) => new( areaWidth - Right, areaHeight - Bottom, Width, Height );
 
+    /// <summary>The box moved right and down by the given lengths; negative lengths move it left and up.</summary>
+    public PrintBox Moved( long right, long down ) => this with
+    {
+        Left = Left + right,
+        Top = Top + down
+    };
+
     public bool Contains( PrintBox other ) => other.Left >= Left && other.Top >= Top && other.Right <= Right && other.Bottom <= Bottom;
 }
 
@@ -44,7 +51,7 @@ public sealed record PrintPlacedPage( int? Page, PrintBox Trim, PrintBox Bleed )
 /// <summary>
 /// The guides of one side of a sheet (#446), each a separate box: the media (the sheet), the area a printer can print
 /// inside its hard margins, and the trim and bleed of every page on the side as the side is printed, turned where the
-/// plan turns it.
+/// plan turns it and moved by the printer offset of the side (#597).
 /// </summary>
 public sealed record PrintSheetGuides( PrintBox Media, PrintBox Printable, ImmutableArray<PrintPlacedPage> Pages, ImmutableArray<PrintGuideProblem> Problems );
 
@@ -82,14 +89,10 @@ public static class PrintPreviewGuides
         var media = new PrintBox( 0, 0, plan.Settings.SheetWidthMicrometers, plan.Settings.SheetHeightMicrometers );
         var hard = plan.Settings.HardMarginMicrometers;
         var printable = media.Inset( hard, hard, hard, hard );
-        var bleed = plan.Settings.BleedMicrometers;
-
-        var pages = shown.Pages.Select( ( page, position ) =>
-        {
-            var place = plan.Place( shown, position, pageWidthMicrometers, pageHeightMicrometers );
-            var trim = new PrintBox( place.LeftMicrometers, place.TopMicrometers, pageWidthMicrometers, pageHeightMicrometers );
-            return new PrintPlacedPage( page, AsPrinted( trim ), AsPrinted( trim.Inset( - bleed, - bleed, - bleed, - bleed ) ) );
-        } ).ToImmutableArray();
+        var pages = shown.Pages.Select( ( page, position ) => new PrintPlacedPage( page,
+            plan.AsPrinted( shown, plan.Trim( shown, position, pageWidthMicrometers, pageHeightMicrometers ) ),
+            plan.AsPrinted( shown, plan.Bleed( shown, position, pageWidthMicrometers, pageHeightMicrometers ) ) ) )
+            .ToImmutableArray();
         var problems = ImmutableArray.CreateBuilder<PrintGuideProblem>();
         if ( printable.IsEmpty )
         {
@@ -101,7 +104,5 @@ public static class PrintPreviewGuides
         }
 
         return new( media, printable, pages, problems.ToImmutable() );
-
-        PrintBox AsPrinted( PrintBox box ) => shown.Rotated ? box.Turned( media.Width, media.Height ) : box;
     }
 }

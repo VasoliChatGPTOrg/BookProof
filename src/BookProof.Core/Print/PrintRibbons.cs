@@ -132,7 +132,7 @@ public static class PrintRibbons
     private const int ProfileIssue = 444, PaperIssue = 445, PreviewIssue = 446, FontIssue = 447, ParagraphIssue = 448, FlowIssue = 449, CssIssue = 450,
         NormalizationIssue = 451, HeuristicsIssue = 452, StructureIssue = 453, TextRulesIssue = 454, CssRulesIssue = 455, HtmlRulesIssue = 456, MoveIssue = 601,
         CoverIssue = 457, ContentsIssue = 458, RunningIssue = 459, NotesIssue = 460, PdfIssue = 461, SheetIssue = 462, MarginsIssue = 416,
-        InspectorIssue = 443, OutputIssue = 418, PrintComparisonIssue = 591;
+        InspectorIssue = 443, OutputIssue = 418, PrintComparisonIssue = 591, CalibrationIssue = 597;
 
     public static ImmutableArray<PrintRibbonBinding> Commands { get; } =
     [
@@ -232,6 +232,7 @@ public static class PrintRibbons
         Edit( "print-copies", OutputIssue, "copies" ),
         Toggle( "print-crop-marks", SheetIssue, "cropMarks" ),
         Reveal( "print-bleed", SheetIssue, "bleed" ),
+        Reveal( "print-printer-offsets", CalibrationIssue, "frontOffsetX" ),
         Shows( "print-view-logical", PrintPreviewCommand.Pages ),
         Shows( "print-view-sheet", PrintPreviewCommand.Sheets ),
         Writes( "print-preflight", PdfIssue, PrintOutputCommand.Preflight ),
@@ -295,8 +296,11 @@ public static class PrintRibbons
             [
                 Section( PrintRibbonSection.Output, 0, [ Large( "print-document" ), Large( "print-export-pdf" ) ], [ Field( "print-pdf-format" ) ],
                     [ Small( "print-pdf-options" ), Icon( "print-profile-export" ) ] ),
-                Section( PrintRibbonSection.Sheet, 1, [ Large( "print-sheet-size" ) ], [ Field( "print-imposition" ), Field( "print-duplex" ) ],
-                    [ Field( "print-sheet-orientation" ), Icon( "print-sheet-settings" ) ] ),
+                Section( PrintRibbonSection.Sheet,
+                    1,
+                    [ Large( "print-sheet-size" ) ],
+                    [ Field( "print-imposition" ), Field( "print-duplex" ) ],
+                    [ Field( "print-sheet-orientation" ), Icon( "print-sheet-settings" ), Icon( "print-printer-offsets" ) ] ),
                 Section( PrintRibbonSection.Range, 1, [], [ Field( "print-page-range" ), Field( "print-copies" ) ], [ Small( "print-crop-marks" ), Icon( "print-bleed" ) ] ),
                 Section( PrintRibbonSection.Preview, 2, [], Icons( "print-view-logical", "print-view-sheet", "print-fit-page" ),
                     Icons( "print-previous-page", "print-next-page", "print-inspector" ) ),

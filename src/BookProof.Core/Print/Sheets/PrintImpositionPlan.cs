@@ -7,22 +7,30 @@ public enum PrintImpositionProblem
     PagesDoNotFitSheet,
 
     /// <summary>Folded sheets need both of their sides, but the profile prints one side only.</summary>
-    FoldedSheetsNeedBothSides
+    FoldedSheetsNeedBothSides,
+
+    /// <summary>A signature of a stated count of pages that whole folded sheets of four pages cannot make (#597).</summary>
+    SignatureIsNotWholeSheets,
+
+    /// <summary>The pages fit the printable area, but the printer offsets move them and their bleed into the hard margin (#597).</summary>
+    OffsetsLeavePrintableArea
 }
 
 /// <summary>
-/// One side of a sheet: the sheet it belongs to, whether it is the back, the pages on it from left to right by their
-/// zero-based position in the book (null for a blank), whether the side is turned by half a turn so that it reads upright
-/// once the sheet is turned over, and how far its pages move towards the fold.
+/// One side of a sheet: the sheet it belongs to, whether it is the back, the pages on it row by row from the left by
+/// their zero-based position in the book (null for a blank), whether the side is turned by half a turn so that it reads
+/// upright once the sheet is turned over, how far its pages move towards the fold, and the zero-based booklet or
+/// signature its folded sheet is nested in (#597; zero for unfolded sheets).
 /// </summary>
-public sealed record PrintSheetSide( int Sheet, bool Back, ImmutableArray<int?> Pages, bool Rotated, long CreepMicrometers );
+public sealed record PrintSheetSide( int Sheet, bool Back, ImmutableArray<int?> Pages, bool Rotated, long CreepMicrometers, int Signature = 0 );
 
 /// <summary>
 /// What the pages beside each other need of a sheet and what its printable area offers (#591), in micrometres: the pages
 /// across at their own size with the bleed around the block, against the sheet less its hard margins. A sheet that does
-/// not fit them is a problem, never a reason to scale them.
+/// not fit them is a problem, never a reason to scale them. Issue #597: the rows of a grid count as the pages across do,
+/// and pages that are cut apart keep the bleed of both between them.
 /// </summary>
-public readonly record struct PrintSheetFit( int PagesAcross, long NeededWidth, long NeededHeight, long PrintableWidth, long PrintableHeight )
+public readonly record struct PrintSheetFit( int PagesAcross, long NeededWidth, long NeededHeight, long PrintableWidth, long PrintableHeight, int PagesDown = 1 )
 {
     public bool Fits => NeededWidth <= PrintableWidth && NeededHeight <= PrintableHeight;
 
@@ -33,11 +41,16 @@ public readonly record struct PrintSheetFit( int PagesAcross, long NeededWidth, 
     {
         ArgumentNullException.ThrowIfNull( settings );
         return new( settings.PagesAcross,
-            settings.PagesAcross * pageWidthMicrometers + 2 * settings.BleedMicrometers,
-            pageHeightMicrometers + 2 * settings.BleedMicrometers,
+            PrintImpositionPlan.BlockLength( settings.PagesAcross, pageWidthMicrometers, settings.GutterMicrometers ) + 2 * settings.BleedMicrometers,
+            PrintImpositionPlan.BlockLength( settings.PagesDown, pageHeightMicrometers, settings.GutterMicrometers ) + 2 * settings.BleedMicrometers,
             settings.SheetWidthMicrometers - 2 * settings.HardMarginMicrometers,
-            settings.SheetHeightMicrometers - 2 * settings.HardMarginMicrometers );
+            settings.SheetHeightMicrometers - 2 * settings.HardMarginMicrometers,
+            settings.PagesDown );
     }
+
+    /// <summary>Whether the pages still fit once the printer offsets move them as far as they move either side.</summary>
+    public bool FitsWith( PrintSheetOffsets offsets ) =>
+        NeededWidth + 2 * offsets.Largest.X <= PrintableWidth && NeededHeight + 2 * offsets.Largest.Y <= PrintableHeight;
 }
 
 /// <summary>Where a page stands on its side of a sheet: its top-left corner from the top-left corner of the sheet, before the side is turned.</summary>
@@ -60,6 +73,10 @@ public readonly record struct PrintPagePlace( long LeftMicrometers, long TopMicr
 /// <item>Pages keep their size. They are centred on the sheet as one block; a sheet too small for them is a problem,
 /// never a reason to scale.</item>
 /// </list>
+/// Issue #597 adds: a grid of pages filled row by row; signatures of any whole count of folded sheets; a book bound on
+/// its right edge, whose sides are the mirror image of a book bound on the left (every row read from the right); pages
+/// that are cut apart, which stand the bleed of both apart and keep their bleed, while folded pages meet at the fold and
+/// keep their bleed on the other three edges; and printer offsets, which move each side as it is printed.
 /// </summary>
 public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, ImmutableArray<PrintSheetSide> Sides, int SheetCount, ImmutableArray<PrintImpositionProblem> Problems )
 {
@@ -77,80 +94,141 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
         var landscape = settings.SheetWidthMicrometers > settings.SheetHeightMicrometers;
         var rotatesBack = settings.Duplex == PrintSheetDuplex.LongEdge ? landscape : settings.Duplex == PrintSheetDuplex.ShortEdge && !landscape;
         var bothSides = settings.Duplex != PrintSheetDuplex.Off;
-        var sheets = settings.Folds ? Folded( pageCount, settings ) : Flat( pageCount, settings.PagesAcross, bothSides );
+        var sheets = settings.Folds ? Folded( pageCount, settings ) : Flat( pageCount, settings.PagesPerSide, bothSides );
         var sides = sheets.SelectMany( ( sheet, index ) => new[]
         {
-            new PrintSheetSide( index, false, sheet.Front, false, sheet.Creep ),
-            sheet.Back is { } back ? new PrintSheetSide( index, true, back, rotatesBack, sheet.Creep ) : null
+            new PrintSheetSide( index, false, Bound( sheet.Front ), false, sheet.Creep, sheet.Signature ),
+            sheet.Back is { } back ? new PrintSheetSide( index, true, Bound( back ), rotatesBack, sheet.Creep, sheet.Signature ) : null
         } ).OfType<PrintSheetSide>();
         if ( settings.Duplex == PrintSheetDuplex.Manual )
         {
             sides = sides.OrderBy( side => side.Back ).ThenBy( side => side.Sheet );
         }
 
-        var problems = ImmutableArray.CreateBuilder<PrintImpositionProblem>();
-        if ( !PrintSheetFit.Of( settings, pageWidthMicrometers, pageHeightMicrometers ).Fits )
-        {
-            problems.Add( PrintImpositionProblem.PagesDoNotFitSheet );
-        }
+        return new( settings, [ .. sides ], sheets.Count, Check( settings, pageWidthMicrometers, pageHeightMicrometers ) );
 
-        if ( settings.Folds && !bothSides )
-        {
-            problems.Add( PrintImpositionProblem.FoldedSheetsNeedBothSides );
-        }
-
-        return new( settings, [ .. sides ], sheets.Count, problems.ToImmutable() );
+        // A book bound on its right edge reads every row from the right: its sides are the mirror image of the left-bound ones.
+        ImmutableArray<int?> Bound( ImmutableArray<int?> pages ) => settings.BoundRight
+            ? [ .. pages.Chunk( settings.PagesAcross ).SelectMany( row => row.Reverse() ) ]
+            : pages;
     }
+
+    /// <summary>The length of pages in a row or a column with the gutter between them.</summary>
+    internal static long BlockLength( int pages, long pageLength, long gutter ) => pages * pageLength + Math.Max( pages - 1, 0 ) * gutter;
 
     /// <summary>Where the page in a position of a side stands on the sheet, at its own size, moved towards the fold by the creep of the side.</summary>
     /// <param name="side">The side of the sheet.</param>
-    /// <param name="position">The position of the page on the side, from the left.</param>
+    /// <param name="position">The position of the page on the side, row by row from the left.</param>
     /// <param name="pageWidthMicrometers">The width of a page.</param>
     /// <param name="pageHeightMicrometers">The height of a page.</param>
     public PrintPagePlace Place( PrintSheetSide side, int position, long pageWidthMicrometers, long pageHeightMicrometers )
     {
         ArgumentNullException.ThrowIfNull( side );
-        var across = side.Pages.Length;
-        var left = ( Settings.SheetWidthMicrometers - across * pageWidthMicrometers ) / 2 + position * pageWidthMicrometers;
+        var ( column, row ) = ( position % Settings.PagesAcross, position / Settings.PagesAcross );
+        var gutter = Settings.GutterMicrometers;
+        var left = ( Settings.SheetWidthMicrometers - BlockLength( Settings.PagesAcross, pageWidthMicrometers, gutter ) ) / 2 + column * ( pageWidthMicrometers + gutter );
+        var top = ( Settings.SheetHeightMicrometers - BlockLength( Settings.PagesDown, pageHeightMicrometers, gutter ) ) / 2 + row * ( pageHeightMicrometers + gutter );
 
-        // The fold is between the two pages of a side: the left page moves right, the right page left.
-        var towardsFold = across == 2 ? position == 0 ? side.CreepMicrometers : - side.CreepMicrometers : 0;
-        return new( left + towardsFold, ( Settings.SheetHeightMicrometers - pageHeightMicrometers ) / 2 );
+        // The fold is between the two pages of a folded side: the left page moves right, the right page left.
+        var towardsFold = Settings.Folds ? column == 0 ? side.CreepMicrometers : - side.CreepMicrometers : 0;
+        return new( left + towardsFold, top );
     }
 
-    private readonly record struct Sheet( ImmutableArray<int?> Front, ImmutableArray<int?>? Back, long Creep );
+    /// <summary>The trim of the page in a position of a side on the sheet, before the side is turned.</summary>
+    public PrintBox Trim( PrintSheetSide side, int position, long pageWidthMicrometers, long pageHeightMicrometers )
+    {
+        var place = Place( side, position, pageWidthMicrometers, pageHeightMicrometers );
+        return new( place.LeftMicrometers, place.TopMicrometers, pageWidthMicrometers, pageHeightMicrometers );
+    }
 
-    /// <summary>Unfolded sheets: the pages in reading order, as many beside each other as the imposition states, on one side or on both.</summary>
-    private static List<Sheet> Flat( int pageCount, int across, bool bothSides )
+    /// <summary>
+    /// The trim of the page in a position of a side with its bleed, before the side is turned (#597): the page as far as it
+    /// is drawn. A page of a folded sheet has no bleed at the fold, where it meets the page beside it.
+    /// </summary>
+    public PrintBox Bleed( PrintSheetSide side, int position, long pageWidthMicrometers, long pageHeightMicrometers )
+    {
+        var bleed = Settings.BleedMicrometers;
+        var column = position % Settings.PagesAcross;
+        var ( left, right ) = Settings.Folds ? column == 0 ? ( bleed, 0L ) : ( 0L, bleed ) : ( bleed, bleed );
+        return Trim( side, position, pageWidthMicrometers, pageHeightMicrometers ).Inset( - left, - bleed, - right, - bleed );
+    }
+
+    /// <summary>A box of a side as the printer puts it on the sheet: turned with the side where the plan turns it, then moved by the printer offset of the side (#597).</summary>
+    public PrintBox AsPrinted( PrintSheetSide side, PrintBox box )
+    {
+        ArgumentNullException.ThrowIfNull( side );
+        var turned = side.Rotated ? box.Turned( Settings.SheetWidthMicrometers, Settings.SheetHeightMicrometers ) : box;
+        var ( x, y ) = Settings.Offsets.Of( side.Back );
+        return turned.Moved( x, y );
+    }
+
+    private static ImmutableArray<PrintImpositionProblem> Check( PrintImpositionSettings settings, long pageWidthMicrometers, long pageHeightMicrometers )
+    {
+        var problems = ImmutableArray.CreateBuilder<PrintImpositionProblem>();
+        var fit = PrintSheetFit.Of( settings, pageWidthMicrometers, pageHeightMicrometers );
+        if ( !fit.Fits )
+        {
+            problems.Add( PrintImpositionProblem.PagesDoNotFitSheet );
+        }
+        else if ( !fit.FitsWith( settings.Offsets ) )
+        {
+            problems.Add( PrintImpositionProblem.OffsetsLeavePrintableArea );
+        }
+
+        if ( settings.Folds && settings.Duplex == PrintSheetDuplex.Off )
+        {
+            problems.Add( PrintImpositionProblem.FoldedSheetsNeedBothSides );
+        }
+
+        if ( settings.Kind == PrintImpositionKind.Signatures && ( settings.SignaturePages < PagesPerFoldedSheet || settings.SignaturePages % PagesPerFoldedSheet != 0 ) )
+        {
+            problems.Add( PrintImpositionProblem.SignatureIsNotWholeSheets );
+        }
+
+        return problems.ToImmutable();
+    }
+
+    private readonly record struct Sheet( ImmutableArray<int?> Front, ImmutableArray<int?>? Back, long Creep, int Signature );
+
+    /// <summary>Unfolded sheets: the pages in reading order, as many on each side as the imposition states, on one side or on both.</summary>
+    private static List<Sheet> Flat( int pageCount, int perSide, bool bothSides )
     {
         List<Sheet> sheets = [];
-        for ( var first = 0; first < pageCount; first += bothSides ? 2 * across : across )
+        for ( var first = 0; first < pageCount; first += bothSides ? 2 * perSide : perSide )
         {
-            sheets.Add( new( Side( first ), bothSides ? Side( first + across ) : null, 0 ) );
+            sheets.Add( new( Side( first ), bothSides ? Side( first + perSide ) : null, 0, 0 ) );
         }
 
         return sheets;
 
-        ImmutableArray<int?> Side( int first ) => [ .. Enumerable.Range( first, across ).Select( page => page < pageCount ? page : ( int? ) null ) ];
+        ImmutableArray<int?> Side( int first ) => [ .. Enumerable.Range( first, perSide ).Select( page => page < pageCount ? page : ( int? ) null ) ];
     }
 
-    /// <summary>Folded sheets: one booklet of the whole book, or one booklet for every signature.</summary>
+    /// <summary>
+    /// Folded sheets: one booklet of the whole book, or one booklet for every signature. A signature that whole sheets
+    /// cannot make is a problem of the plan; its sheets are still worked out from the next whole count, so that the
+    /// sheet view can show what the stated count would need.
+    /// </summary>
     private static List<Sheet> Folded( int pageCount, PrintImpositionSettings settings )
     {
-        var signature = settings.Kind == PrintImpositionKind.Signatures ? settings.SignaturePages : Math.Max( pageCount, 1 );
+        var signature = settings.Kind == PrintImpositionKind.Signatures
+            ? Math.Max( ( settings.SignaturePages + PagesPerFoldedSheet - 1 ) / PagesPerFoldedSheet, 1 ) * PagesPerFoldedSheet
+            : Math.Max( pageCount, 1 );
         List<Sheet> sheets = [];
         for ( var first = 0; first < pageCount; first += signature )
         {
             var pages = Math.Min( signature, pageCount - first );
             var folded = ( pages + PagesPerFoldedSheet - 1 ) / PagesPerFoldedSheet;
             var padded = folded * PagesPerFoldedSheet;
+            var gathering = first / signature;
 
             for ( var sheet = 0; sheet < folded; sheet ++ )
             {
                 var creep = folded > 1 ? settings.CreepMicrometers * sheet / ( folded - 1 ) : 0;
                 sheets.Add( new( [ Page( padded - 1 - 2 * sheet ), Page( 2 * sheet ) ],
                     [ Page( 2 * sheet + 1 ), Page( padded - 2 - 2 * sheet ) ],
-                    creep ) );
+                    creep,
+                    gathering ) );
             }
 
             continue;

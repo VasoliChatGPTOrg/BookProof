@@ -9057,6 +9057,9 @@ Predlog: {4}</value>
   <data name="PrintCommandBleed" xml:space="preserve">
     <value>Napust i margine štampača</value>
   </data>
+  <data name="PrintCommandPrinterOffsets" xml:space="preserve">
+    <value>Kalibracija štampača</value>
+  </data>
   <data name="PrintCommandViewLogical" xml:space="preserve">
     <value>Logičke strane</value>
   </data>
@@ -10095,6 +10098,42 @@ Predlog: {4}</value>
   <data name="PrintSettingCropMarks" xml:space="preserve">
     <value>Oznake za sečenje i savijanje</value>
   </data>
+  <data name="PrintSettingGridColumns" xml:space="preserve">
+    <value>Strana po širini</value>
+  </data>
+  <data name="PrintSettingGridColumnsHelp" xml:space="preserve">
+    <value>Koristi se za impoziciju sa više strana: koliko strana stoji jedna pored druge na svakoj strani tabaka.</value>
+  </data>
+  <data name="PrintSettingGridRows" xml:space="preserve">
+    <value>Strana po visini</value>
+  </data>
+  <data name="PrintSettingGridRowsHelp" xml:space="preserve">
+    <value>Koristi se za impoziciju sa više strana: koliko redova strana stoji na svakoj strani tabaka.</value>
+  </data>
+  <data name="PrintSettingSignaturePages" xml:space="preserve">
+    <value>Strana u tabaku</value>
+  </data>
+  <data name="PrintSettingSignaturePagesHelp" xml:space="preserve">
+    <value>Koristi se za tabak po meri: broj deljiv sa četiri, jer svaki presavijeni list nosi četiri strane.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetX" xml:space="preserve">
+    <value>Pomak lica vodoravno</value>
+  </data>
+  <data name="PrintSettingFrontOffsetXHelp" xml:space="preserve">
+    <value>Kalibracija štampača: pomera lice svakog tabaka pri štampi, da nadoknadi mesto na koje ga štampač stvarno stavlja. Pozitivne vrednosti pomeraju udesno i nadole.</value>
+  </data>
+  <data name="PrintSettingFrontOffsetY" xml:space="preserve">
+    <value>Pomak lica uspravno</value>
+  </data>
+  <data name="PrintSettingBackOffsetX" xml:space="preserve">
+    <value>Pomak poleđine vodoravno</value>
+  </data>
+  <data name="PrintSettingBackOffsetXHelp" xml:space="preserve">
+    <value>Kalibracija poleđine: odštampajte probni tabak, izmerite koliko poleđina odstupa od lica i unesite suprotnu vrednost. Pozitivne vrednosti pomeraju udesno i nadole, kako se poleđina štampa.</value>
+  </data>
+  <data name="PrintSettingBackOffsetY" xml:space="preserve">
+    <value>Pomak poleđine uspravno</value>
+  </data>
   <data name="PrintSettingCopies" xml:space="preserve">
     <value>Kopije</value>
   </data>
@@ -10280,6 +10319,12 @@ Predlog: {4}</value>
   </data>
   <data name="PrintChoiceSignature32" xml:space="preserve">
     <value>Tabak od 32 strane</value>
+  </data>
+  <data name="PrintChoiceNUp" xml:space="preserve">
+    <value>Mreža strana</value>
+  </data>
+  <data name="PrintChoiceSignatureCustom" xml:space="preserve">
+    <value>Tabak po meri</value>
   </data>
   <data name="PrintChoiceSmartPunctuation" xml:space="preserve">
     <value>Tipografska interpunkcija</value>
@@ -10838,6 +10883,12 @@ Predlog: {4}</value>
   </data>
   <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
     <value>Presavijeni tabaci traže obe strane, a profil štampa samo jednu.</value>
+  </data>
+  <data name="PrintPreviewSignatureNotWholeSheets" xml:space="preserve">
+    <value>Tabak od {0} strana ne može se složiti od celih presavijenih listova od po četiri strane. Izaberite broj deljiv sa četiri.</value>
+  </data>
+  <data name="PrintPreviewOffsetsLeavePrintableArea" xml:space="preserve">
+    <value>Pomaci štampača pomeraju strane i njihov napust u marginu štampača: sa pomacima strane traže {0} × {1} mm, a površina za štampu je {2} × {3} mm. Smanjite pomake ili margine štampača; ništa se ne skalira.</value>
   </data>
   <data name="PrintPreviewBookMargins" xml:space="preserve">
     <value>Odlučuju margine same knjige, pa tekst može da stoji izvan vođica margina.</value>

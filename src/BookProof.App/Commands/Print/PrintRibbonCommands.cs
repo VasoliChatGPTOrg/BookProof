@@ -139,6 +139,7 @@ internal static class PrintRibbonCommands
         new( "print-copies", UiText.PrintCommandCopies, "copy" ),
         new( "print-crop-marks", UiText.PrintCommandCropMarks, "crop-marks" ),
         new( "print-bleed", UiText.PrintCommandBleed, "print-margins" ),
+        new( "print-printer-offsets", UiText.PrintCommandPrinterOffsets, "ruler" ),
         new( "print-view-logical", UiText.PrintCommandViewLogical, "print-spread" ),
         new( "print-view-sheet", UiText.PrintCommandViewSheet, "print-sheet" ),
         new( "print-preflight", UiText.PrintCommandPreflight, "print-preflight" ),
