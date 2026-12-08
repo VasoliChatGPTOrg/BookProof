@@ -36,6 +36,56 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #603 Platform credential storage for the Zotero Web API key (see `git log --grep "#603"`)
+
+State: pushed to main and verified locally. Do **not** close #603: no CI run covers it, and the Windows and macOS
+stores have only been compiled.
+
+- **Core** (`Infrastructure/CredentialStore.cs`):
+  - `ICredentialStore`, asynchronous and cancellable;
+  - `CredentialIdentity`, named `BookProof/<service>/<account>`, which refuses names that could collide;
+  - availability reasons;
+  - `CredentialStoreException`, whose message never contains the secret;
+  - `UnavailableCredentialStore`, which keeps nothing and refuses writes.
+- **Platform stores** (`App/Startup/Credentials`):
+  - Windows: Credential Manager through P/Invoke (`CredReadW`/`CredWriteW`/`CredDeleteW`), generic type, kept on this
+    computer only.
+  - macOS: the login Keychain through the Security framework.
+  - Linux: the Secret Service through `secret-tool`. The secret goes only over standard input and output, the
+    arguments go through `ArgumentList`, and there are time limits and cancellation.
+  - The browser, Android and iOS builds are session-only.
+  - No new package or native library.
+- **Behaviour:**
+  - The key is remembered only on opt-in ("Remember the key on this device"). The option is shown only when a store
+    is available; otherwise the dialog says why.
+  - A new key replaces the remembered one. A key the API refuses is removed, and Disconnect removes it.
+  - An unreachable Zotero keeps the key.
+  - Only the remembered/not choice is written to `zotero-web.json`.
+  - A store that refuses never leads to a silent downgrade, and a key it would not remove is never used again.
+  - Startup contacts neither the store nor the network, by decision. The key is read only on Refresh.
+- **Tests** use fake keys and an in-memory scripted store:
+  - remembering, replacing and removing the key, with account and provider isolation and offline work;
+  - unavailable and refusing stores;
+  - the dialog option;
+  - a restart with zero store reads and zero API requests;
+  - no written file contains the key;
+  - a fake `secret-tool` round trip, denial and cancellation.
+- **Local evidence:**
+  - Release build and single-view build (net11.0 and browser): 0 warnings.
+  - Core 628/628.
+  - GUI: zotero 8, web api 5, credential 3.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Platform evidence:** this container has no Secret Service (no `secret-tool` and no `org.freedesktop.secrets` on
+  a private session bus). The real factory chose the Secret Service store and reported it missing, so the
+  unavailable path was exercised for real. Windows and macOS were compiled only.
+- **Open:**
+  - Real round trips against Credential Manager, the Keychain and a running Secret Service. The macOS runner could
+    host an opt-in Keychain check.
+  - Stores for the Android Keystore and the iOS Keychain.
+  - No retry for a key the store refuses to delete.
+  - The Linux availability answer is cached for the session.
+  - No capture of the new dialog option.
+
 ## 2026-12-08 — #388 Add citation in the saved project style and locale (`9ee961db`)
 
 State: pushed to main and verified locally. Do **not** close #388: no CI run covers it, and the open points below
