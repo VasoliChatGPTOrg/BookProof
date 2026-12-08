@@ -240,6 +240,7 @@ internal sealed partial class GuiSuite : IDisposable
         CitationRefreshChecks();
         CitationNoteChecks();
         AccessibilityAuditChecks();
+        FindingsRegistryChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();
         AnnotationCommandChecks();

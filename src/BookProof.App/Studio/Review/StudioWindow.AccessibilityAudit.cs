@@ -17,15 +17,27 @@ public sealed partial class StudioWindow
         var sources = CaptureRevisionTextSources( book ).Where( source => spine.Contains( source.Path ) ).ToArray();
         var ordered = book.Documents.Select( document => sources.FirstOrDefault( source => source.Path == document.Path ) ).Where( source => source.Path is not null ).ToArray();
         var language = book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
-        var findings = await Task.Run( () => AccessibilityAudit.Run( ordered, book.PackagePath, language, work.Token ), work.Token );
-        if ( !Current() )
-            return;
+        // The audit is a registry run; a cancelled or outdated audit publishes nothing and the last result stays.
+        var run = _findings.Begin( FindingSource.Accessibility, new( session, book, version ) );
+        FindingsSnapshot results;
+        try
+        {
+            var findings = await Task.Run( () => AccessibilityAudit.Run( ordered, book.PackagePath, language, work.Token ), work.Token );
+            results = FindingsSnapshot.ForAccessibility( run, findings );
+            if ( !Current() || !_findings.Publish( results ) )
+                return;
+        }
+        finally
+        {
+            _findings.Cancel( run );
+        }
 
-        GlobalStatus.Text = UiText.Format( UiText.AccessibilityAuditSummary, findings.Count( finding => finding.Severity == AccessibilitySeverity.Error ),
-            findings.Count( finding => finding.Severity == AccessibilitySeverity.Warning ) );
-        if ( await Dialogs.AccessibilityFindingsAsync( this, findings ) is not { } chosen )
+        GlobalStatus.Text = UiText.Format( UiText.AccessibilityAuditSummary, results.Counts.Errors, results.Counts.Warnings );
+        var audited = results.Findings.OfType<AccessibilityAuditFinding>().Select( finding => finding.Audit ).ToImmutableArray();
+        if ( await Dialogs.AccessibilityFindingsAsync( this, audited ) is not { } chosen )
             return;
-        if ( !Current() )
+        // Going to a finding needs the audited text and the registry result it was chosen from to be current.
+        if ( !Current() || !ReferenceEquals( _findings.Current( session, FindingSource.Accessibility ), results ) )
         {
             GlobalStatus.Text = UiText.AccessibilityFindingsStale;
             return;

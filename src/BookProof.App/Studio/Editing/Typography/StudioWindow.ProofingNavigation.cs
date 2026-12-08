@@ -10,19 +10,25 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// A finding the queue no longer offers for correction: accepted (its range is the replacement's range in the corrected
-    /// text) or ignored. It stays listed with its status until the next check.
+    /// The parameters of the current proofing check and the registry result it published. The findings and their
+    /// resolutions belong to <see cref="Results"/>: an accepted finding (its range is the replacement's range in the corrected
+    /// text) or an ignored one stays listed with its status until the next check. The queue is current only while the
+    /// registry still publishes that result.
     /// </summary>
-    private sealed record ResolvedProofingFinding( ProofingDiagnostic Finding, ProofingFindingStatus Status );
-
-    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, ImmutableArray<ProofingDiagnostic> Findings, bool Live, ProofingProviders? Providers )
+    private sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, FindingsSnapshot Results, bool Live, ProofingProviders? Providers )
     {
-        public ImmutableArray<ResolvedProofingFinding> Resolved { get; init; } = [];
+        internal IEnumerable<ProofingFinding> Findings => Results.Findings.OfType<ProofingFinding>();
 
-        internal ProofingQueue Resolve( IEnumerable<ProofingDiagnostic> findings, ProofingFindingStatus status ) => this with
-        {
-            Resolved = Resolved.AddRange( findings.Select( finding => new ResolvedProofingFinding( finding, status ) ) )
-        };
+        /// <summary>The findings still to correct, in the order the check reported them.</summary>
+        internal ImmutableArray<ProofingDiagnostic> Open => [ .. Findings.Where( finding => finding.Resolution == FindingResolution.Open ).Select( finding => finding.Diagnostic ) ];
+
+        /// <summary>The findings accepted or ignored since the check, with their resolutions.</summary>
+        internal IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> Resolved =>
+            Findings.Where( finding => finding.Resolution != FindingResolution.Open ).Select( finding => ( finding.Diagnostic, finding.Resolution ) );
+
+        /// <summary>The registry finding of a listed diagnostic, preferring the open one when an equal finding was resolved too.</summary>
+        internal ProofingFinding? Find( ProofingDiagnostic diagnostic ) =>
+            Findings.Where( finding => finding.Diagnostic == diagnostic ).OrderBy( finding => finding.Resolution ).FirstOrDefault();
     }
 
     private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
@@ -33,7 +39,8 @@ public sealed partial class StudioWindow
 
     private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next", "proof-issue-reveal" ];
 
-    private ProofingQueue? CurrentProofingQueue => _proofingQueue is { } queue && CurrentProofingQueueRequest( queue.Request ) ? queue : null;
+    private ProofingQueue? CurrentProofingQueue => _proofingQueue is { } queue && CurrentProofingQueueRequest( queue.Request ) &&
+        ReferenceEquals( CurrentFindings( FindingSource.Proofing ), queue.Results ) ? queue : null;
 
     private bool CurrentProofingQueueRequest( ProofingScope request ) => !_closed &&
         ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, Session.Project.After ) && request.Version == Session.ChangeVersion;
@@ -97,11 +104,11 @@ public sealed partial class StudioWindow
 
     /// <summary>The findings the correction commands act on: the listed findings that are still unresolved.</summary>
     private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues() =>
-        [ .. ListedProofingFindings().Where( row => row.Status == ProofingFindingStatus.Unresolved ).Select( row => row.Finding ) ];
+        [ .. ListedProofingFindings().Where( row => row.Status == FindingResolution.Open ).Select( row => row.Finding ) ];
 
     /// <summary>
-    /// The findings the table lists: the queue's findings and those accepted or ignored since the check, in source order,
-    /// narrowed by the kind and text filters. The Unresolved filter leaves out the accepted and ignored ones.
+    /// The findings the table lists: the registry result's open findings and those accepted or ignored since the check, in
+    /// source order, narrowed by the kind and text filters. The Unresolved filter leaves out the accepted and ignored ones.
     /// </summary>
     private ImmutableArray<ProofingFindingRow> ListedProofingFindings()
     {
@@ -112,10 +119,9 @@ public sealed partial class StudioWindow
         var sourceOrder = queue.Request.Sources
             .Select( ( source, index ) => ( source.Path, index ) )
             .ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
-        var resolved = filter == ProofingFilter.Unresolved ? [] : queue.Resolved.Select( entry => new ProofingFindingRow( entry.Finding, entry.Status ) );
         return [ .. queue.Findings
-            .Select( finding => new ProofingFindingRow( finding, ProofingFindingStatus.Unresolved ) )
-            .Concat( resolved )
+            .Where( finding => filter != ProofingFilter.Unresolved || finding.Resolution == FindingResolution.Open )
+            .Select( finding => new ProofingFindingRow( finding.Diagnostic, finding.Resolution ) )
             .Where( row => Listed( row.Finding ) )
             .OrderBy( row => sourceOrder.GetValueOrDefault( row.Finding.Path ) )
             .ThenBy( row => row.Finding.Range.Offset ) ];
@@ -150,17 +156,53 @@ public sealed partial class StudioWindow
         _status.ShowIssues( visible.Length );
     }
 
-    private void SetProofingResults( ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
-        ProofingProviders? providers = null, ImmutableArray<ResolvedProofingFinding> resolved = default )
+    /// <summary>The registry input of a proofing check: its session, the revision it read and the draft version it read.</summary>
+    private static FindingsInput ProofingInput( ProofingScope request ) => new( request.Session, request.Book, request.Version );
+
+    /// <summary>
+    /// Publishes the findings of <paramref name="run"/> as the registry's proofing result and makes it the queue. A run that
+    /// is no longer the latest, or reads an older draft, publishes nothing and the current queue stays.
+    /// </summary>
+    private void SetProofingResults( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
+        ProofingProviders? providers = null, IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )>? resolved = null )
     {
         var open = FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) );
         // An occurrence ignored once returns when its context changed; it is then listed once, as unresolved.
-        _proofingQueue = new( request, settings, open, live, providers )
-        {
-            Resolved = resolved.IsDefault ? [] : [ .. resolved.Where( entry => !open.Contains( entry.Finding ) ) ]
-        };
+        var results = FindingsSnapshot.ForProofing( run, open, ( resolved ?? [] ).Where( entry => !open.Contains( entry.Diagnostic ) ) );
+        if ( !_findings.Publish( results ) )
+            return;
+        _proofingQueue = new( request, settings, results, live, providers );
         _activeProofingIssue = null;
         UpdateContentCommands();
+    }
+
+    /// <summary>
+    /// Records that <paramref name="findings"/> were accepted or ignored as a new registry snapshot of the queue's run, and
+    /// keeps the queue on it. Refused when the queue's result is no longer the published one.
+    /// </summary>
+    private bool ResolveProofingFindings( ProofingQueue queue, IEnumerable<ProofingDiagnostic> findings, FindingResolution resolution, ProofingScope? request = null )
+    {
+        var chosen = findings.ToHashSet();
+        var ids = queue.Findings
+            .Where( finding => finding.Resolution == FindingResolution.Open && chosen.Contains( finding.Diagnostic ) )
+            .Select( finding => finding.Id );
+        var revised = queue.Results.Resolve( ids, resolution );
+        if ( !_findings.Revise( queue.Results, revised ) )
+            return false;
+        _proofingQueue = queue with
+        {
+            Request = request ?? queue.Request,
+            Results = revised
+        };
+        return true;
+    }
+
+    /// <summary>Forgets the proofing queue and withdraws its registry result.</summary>
+    private void ClearProofingQueue()
+    {
+        _proofingQueue = null;
+        _activeProofingIssue = null;
+        _findings.Withdraw( Session, FindingSource.Proofing );
     }
 
     private async Task ShowProofingIssuesAsync()
@@ -179,19 +221,13 @@ public sealed partial class StudioWindow
         if ( CommandRefused( direction < 0 ? "proof-issue-previous" : "proof-issue-next" ) || CurrentProofingQueue is not { } queue )
             return;
         var listed = ListedProofingFindings();
-        if ( !listed.Any( row => row.Status == ProofingFindingStatus.Unresolved ) )
+        // Previous and next step over accepted and ignored rows to the nearest unresolved finding in that direction.
+        var index = _activeProofingIssue is { } active ? listed.Select( row => row.Finding ).ToList().IndexOf( active ) : - 1;
+        if ( FindingNavigation.Step( listed.Length, index, direction, candidate => listed[ candidate ].Status == FindingResolution.Open ) is not { } next )
         {
             GlobalStatus.Text = UiText.ProofingFilterEmpty;
             return;
         }
-        // Previous and next step over accepted and ignored rows to the nearest unresolved finding in that direction.
-        var index = _activeProofingIssue is { } active ? listed.Select( row => row.Finding ).ToList().IndexOf( active ) : - 1;
-        var next = index < 0 && direction < 0 ? listed.Length : index;
-        do
-        {
-            next = ( next + direction + listed.Length ) % listed.Length;
-        }
-        while ( listed[ next ].Status != ProofingFindingStatus.Unresolved );
         await RevealProofingIssueAsync( queue, listed[ next ].Finding );
     }
 

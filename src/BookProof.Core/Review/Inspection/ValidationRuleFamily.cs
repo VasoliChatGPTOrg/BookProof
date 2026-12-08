@@ -14,10 +14,13 @@ public enum ValidationRuleFamily
 public readonly record struct RuleFamilyCount( ValidationRuleFamily Family, int Count )
 {
     /// <summary>The families that list at least one finding, in family order.</summary>
-    internal static ImmutableArray<RuleFamilyCount> For( ImmutableArray<InspectionRow> findings ) =>
+    internal static ImmutableArray<RuleFamilyCount> For( ImmutableArray<InspectionRow> findings ) => For( findings.Select( row => row.Family ) );
+
+    /// <summary>How many of the given families each family lists, for the families that list any, in family order.</summary>
+    public static ImmutableArray<RuleFamilyCount> For( IEnumerable<ValidationRuleFamily> families ) =>
     [
-        .. findings
-            .GroupBy( row => row.Family )
+        .. families
+            .GroupBy( family => family )
             .OrderBy( group => group.Key )
             .Select( group => new RuleFamilyCount( group.Key, group.Count() ) )
     ];

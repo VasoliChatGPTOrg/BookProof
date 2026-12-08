@@ -114,12 +114,13 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// Counts the findings of the shared validation by rule family, with the stale state of the severity counter, so a
-    /// result that drafts or changes outdated is never shown as current. Nothing is counted without a completed result.
+    /// Counts the findings of the registry's validation result by rule family, with the stale state of the severity counter,
+    /// so a result that drafts or changes outdated is never shown as current. Nothing is counted without a completed result.
     /// </summary>
     private void ShowValidationFamilyCounts( ValidationState state, bool stale )
     {
-        var counts = state.Phase is ValidationPhase.NoRevision or ValidationPhase.Failed ? [] : state.Check.FamilyCounts;
+        var counts = state.Phase is ValidationPhase.NoRevision or ValidationPhase.Failed ? []
+            : RuleFamilyCount.For( CurrentValidationFindings().Select( finding => finding.Row.Family ) );
         var text = string.Join( FamilyCountSeparator, counts.Select( count => UiText.Format( UiText.ValidationFamilyCount, count.Family, count.Count ) ) );
         _validationFamilyCounter.Text = text;
         _validationFamilyCounter.IsVisible = text.Length > 0;

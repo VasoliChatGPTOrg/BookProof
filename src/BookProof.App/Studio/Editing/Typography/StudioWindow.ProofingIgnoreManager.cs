@@ -57,8 +57,7 @@ public sealed partial class StudioWindow
         {
             Session.Touch();
         }
-        _proofingQueue = null;
-        _activeProofingIssue = null;
+        ClearProofingQueue();
         GlobalStatus.Text = UiText.ProofingIgnoresRemoved;
         UpdateContentCommands();
     }

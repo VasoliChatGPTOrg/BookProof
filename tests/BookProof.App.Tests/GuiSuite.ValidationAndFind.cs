@@ -28,6 +28,7 @@ internal sealed partial class GuiSuite
         // Issue #164 (VALID-03): the Problems panel lists errors, warnings and suggestions with their rule, location and source
         // navigation, and keeps its selection and severity filter without a Studio window; the Find panel half came with the
         // same component extraction (e9e62d57). Issue #470: Step walks the listed problems in order and wraps at either end.
+        // Issue #602 (the Review table consumes the registry's results): the panel lists the findings of a registry snapshot.
         Test( "Find and problem panels own selection filtering and metadata without a Studio window",
             () =>
         {
@@ -67,14 +68,15 @@ internal sealed partial class GuiSuite
             var warning = new InspectionRow( "Issues", "Rule", "Warning finding", "two.xhtml", "Warning" );
             InspectionRow? opened = null;
             var listed = 0;
+            var context = new EditingSession();
             var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), row => opened = row, () => listed ++ );
             var list = ( ListBox ) names.Find( "StudioProblems" )!;
             var open = ( Button ) names.Find( "StudioProblemOpenSource" )!;
-            problems.Show( new( version: 3, findings: [ warning, error ] ), true );
+            problems.Show( Results( new( version: 3, findings: [ warning, error ] ) ), new( version: 3 ), true );
             Check( list.ItemCount == 2 && Equals( list.Items[ 0 ], error ) );
             list.SelectedItem = error;
             Check( open.IsEnabled );
-            problems.Show( new( version: 4, findings: [ error, warning ] ), true );
+            problems.Show( Results( new( version: 4, findings: [ error, warning ] ) ), new( version: 4 ), true );
             Check( ReferenceEquals( list.SelectedItem, error ) && opened is null );
             Check( ReferenceEquals( problems.Step( 1 ), warning ) && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( problems.Step( - 1 ), warning )
                 && ReferenceEquals( problems.Step( 1 ), error ) && ReferenceEquals( list.SelectedItem, error ) && opened is null && listed == 2,
@@ -83,9 +85,14 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( opened, error ) );
             ( ( ComboBox ) names.Find( "StudioProblemFilter" )! ).SelectedIndex = 2;
             Check( list.ItemCount == 1 && ReferenceEquals( list.Items[ 0 ], warning ) && !open.IsEnabled );
-            problems.Show( new( failure: "Profile failed" ), true );
+            var failed = new ValidationCheck( failure: "Profile failed" );
+            problems.Show( Results( failed ), failed, true );
             Check( list.ItemCount == 0 && ( ( TextBlock ) names.Find( "StudioProblemCounts" )! ).Text == "Validation failed · results unavailable" );
             Check( !problems.HasListedProblems && problems.Step( 1 ) is null && listed == 4, "With nothing listed there is nothing to step to" );
+            return;
+
+            FindingsSnapshot Results( ValidationCheck check ) =>
+                FindingsSnapshot.ForValidation( new( FindingSource.Validation, FindingsInput.Of( context ), check.Version ), check );
         } );
         // Introduced by c55e95b0 "Separate analysis and operation ownership and bound committed history" (no issue cited):
         // background analysis keeps replacement protected and validation and draft editing responsive. Issue #470 moved its
@@ -434,6 +441,7 @@ internal sealed partial class GuiSuite
         // Validation ribbon although that run holds the command router; the last completed result stays listed with its own
         // stale state, the cancelled run records nothing, and a later run validates normally. Issue #470 (Cancel in the EPUB
         // ribbon's Validation group): the same command is placed in both ribbons, and Edit cancels from its EPUB placement.
+        // Issue #602 (stale and cancelled runs): the blocked, outdated run now starts through the gate's one owner of that setup.
         Test( "Cancel validation stops the running check keeps the last completed result and never presents a stale result as current",
             () =>
         {
@@ -454,12 +462,7 @@ internal sealed partial class GuiSuite
             Check( placements[ StudioRibbonTab.Validation ].Any() && Avalonia.Automation.AutomationProperties.GetName( epubCancel ) == UiText.CancelRunningValidation,
                 "Cancel must be one command placed in the Validation ribbon and, with its name, in the EPUB ribbon" );
 
-            studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
-            {
-                Ruleset = EpubRuleset.Epub2
-            } );
-            gate.Blocked = true;
-            var validation = studio.ExecuteAsync( "validation" );
+            var validation = gate.StartOutdatedValidation( studio );
             try
             {
                 WaitForUi( () => gate.Entered.IsSet );
@@ -879,6 +882,20 @@ internal sealed partial class GuiSuite
         internal bool Blocked
         {
             set => Volatile.Write( ref _blocked, value ? 1 : 0 );
+        }
+
+        /// <summary>
+        /// Changes the validation profile, so the committed result turns stale, and starts a validation that this gate holds
+        /// until <see cref="Release"/>. Issue #602 gave this blocked run one owner for the cancel checks of #470 and #602.
+        /// </summary>
+        internal Task StartOutdatedValidation( StudioWindow studio )
+        {
+            studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
+            {
+                Ruleset = EpubRuleset.Epub2
+            } );
+            Blocked = true;
+            return studio.ExecuteAsync( "validation" );
         }
 
         public void Dispose()

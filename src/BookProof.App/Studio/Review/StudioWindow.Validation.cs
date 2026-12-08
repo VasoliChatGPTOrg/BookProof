@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
 
     private void RenderValidationState()
     {
-        _problems.Show( _analysis.Validation, Session.Project.After is not null );
+        _problems.Show( CurrentFindings( FindingSource.Validation ), _analysis.Validation, Session.Project.After is not null );
         UpdateValidationStatus();
         if ( _analysis.Validation.Version != ValidationCheck.UnvalidatedVersion && !_analysis.StateFor( Session ).IsStale )
         {

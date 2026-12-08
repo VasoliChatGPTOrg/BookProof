@@ -7,11 +7,29 @@ public enum ValidationPhase
 
 public readonly record struct FindingCounts( int Errors, int Warnings, int Suggestions )
 {
-    internal static FindingCounts For( ImmutableArray<InspectionRow> findings )
+    internal static FindingCounts For( ImmutableArray<InspectionRow> findings ) => For( findings.Select( row => row.Level ) );
+
+    internal static FindingCounts For( IEnumerable<FindingLevel> levels )
     {
-        var errors = findings.Count( row => row.Level == FindingLevel.Error );
-        var warnings = findings.Count( row => row.Level == FindingLevel.Warning );
-        return new( errors, warnings, findings.Length - errors - warnings );
+        var errors = 0;
+        var warnings = 0;
+        var suggestions = 0;
+        foreach ( var level in levels )
+        {
+            switch ( level )
+            {
+                case FindingLevel.Error:
+                    errors ++;
+                    break;
+                case FindingLevel.Warning:
+                    warnings ++;
+                    break;
+                default:
+                    suggestions ++;
+                    break;
+            }
+        }
+        return new( errors, warnings, suggestions );
     }
 }
 
