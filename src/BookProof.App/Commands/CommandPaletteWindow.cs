@@ -65,11 +65,11 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         {
             Categories = Register( "SearchCategories", CategoryStrip( category ) );
             Categories.SelectionChanged += ( _, _ ) => Refresh();
-            StudioControls.Place( root, Categories, 1 );
+            Place( root, Categories, 1 );
         }
 
-        StudioControls.Place( root, Results, 2 );
-        StudioControls.Place( root, _hint, 3 );
+        Place( root, Results, 2 );
+        Place( root, _hint, 3 );
         Content = root;
         Query.TextChanged += ( _, _ ) => Refresh();
         KeyDown += ( _, e ) => HandleKeyDown( e );

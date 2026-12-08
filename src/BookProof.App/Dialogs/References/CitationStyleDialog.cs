@@ -104,7 +104,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
             Classes = { "studio-citation-style-columns" }
         };
         columns.Children.Add( choices );
-        StudioControls.Place( columns, preview, 0, 1 );
+        Place( columns, preview, 0, 1 );
         Content = PreviewForm( [ DialogTitle( Title ) ], _use, columns );
 
         _search.TextChanged += ( _, _ ) => ShowStyles();

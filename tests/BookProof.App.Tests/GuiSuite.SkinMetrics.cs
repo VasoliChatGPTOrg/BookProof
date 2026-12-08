@@ -295,10 +295,7 @@ internal sealed partial class GuiSuite
             Check( editor.Padding == StudioLayout.Metric<Thickness>( "CodeSurface.Padding", studio ), "The code surface ignored its skin padding" );
             var glyph = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First( path => path.Classes.Contains( "studio-icon" ) );
             Check( glyph is { Width: 24, StrokeThickness: 1.75 }, "Icon glyphs ignored the icon manifest grid or stroke" );
-            var palette = Track( new CommandPaletteWindow( _ => [ new CommandMatch( "save", "Save", "File", null, "Unavailable for this test" ) ] ) );
-            palette.Show( studio );
-            Dispatcher.UIThread.RunJobs();
-            var row = palette.GetVisualDescendants().OfType<Grid>().First( grid => grid.Classes.Contains( "studio-command-palette-row" ) );
+            var ( palette, row ) = ShowPaletteRow( studio, new CommandMatch( "save", "Save", "File", null, "Unavailable for this test" ) );
             Check( row.Margin == StudioLayout.Metric<Thickness>( "CommandPalette.Row.Margin", palette ) && row.Opacity == StudioLayout.Number( "CommandPalette.Unavailable.Opacity", palette ),
                 "Unavailable palette commands ignored their skin roles" );
             palette.Close();

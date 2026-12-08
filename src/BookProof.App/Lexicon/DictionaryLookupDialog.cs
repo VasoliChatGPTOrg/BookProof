@@ -93,9 +93,9 @@ internal sealed class DictionaryLookupDialog : StudioDialog
             ColumnDefinitions = StudioLayout.Columns( "DictionaryLookup.QueryColumns" ),
             Classes = { "studio-dictionary-lookup" }
         };
-        Place( query, _word, 0 );
-        Place( query, _language, 1 );
-        Place( query, find, 2 );
+        Place( query, _word, 0, 0 );
+        Place( query, _language, 0, 1 );
+        Place( query, find, 0, 2 );
         _status = Register( "DictionaryLookupStatus", WrappedText( "" ) );
 
         _results = WrappedList( "DictionaryLookupResults", UiText.DictionaryLookupResults );

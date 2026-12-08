@@ -133,9 +133,9 @@ internal sealed class SourceComparisonDialog : StudioDialog
             ColumnDefinitions = StudioLayout.Columns( "SourceComparison.SideBySideColumns" )
         };
         grid.Children.Add( LineNumber( row.Before?.BeforeLine ) );
-        StudioControls.Place( grid, Line( row.Before, SourceLineKind.Removed ), 0, 1 );
-        StudioControls.Place( grid, LineNumber( row.After?.AfterLine ), 0, 2 );
-        StudioControls.Place( grid, Line( row.After, SourceLineKind.Added ), 0, 3 );
+        Place( grid, Line( row.Before, SourceLineKind.Removed ), 0, 1 );
+        Place( grid, LineNumber( row.After?.AfterLine ), 0, 2 );
+        Place( grid, Line( row.After, SourceLineKind.Added ), 0, 3 );
         return grid;
     }
 
@@ -147,8 +147,8 @@ internal sealed class SourceComparisonDialog : StudioDialog
             ColumnDefinitions = StudioLayout.Columns( "SourceComparison.InlineColumns" )
         };
         grid.Children.Add( LineNumber( line.BeforeLine ) );
-        StudioControls.Place( grid, LineNumber( line.AfterLine ), 0, 1 );
-        StudioControls.Place( grid, Line( line, line.Kind ), 0, 2 );
+        Place( grid, LineNumber( line.AfterLine ), 0, 1 );
+        Place( grid, Line( line, line.Kind ), 0, 2 );
         return grid;
     }
 

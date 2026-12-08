@@ -138,7 +138,7 @@ internal sealed class PresentationDialog : StudioDialog
             Content = form,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         } );
-        StudioControls.Place( root, Row( reset, cancel, _apply ), 1 );
+        Place( root, Row( reset, cancel, _apply ), 1 );
         Content = root;
         foreach ( var field in _fields.Values )
         {
