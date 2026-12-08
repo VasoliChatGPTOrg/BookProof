@@ -858,6 +858,12 @@
   <data name="FilterValidationProblemsByCategory" xml:space="preserve">
     <value>Filtriraj probleme validacije po kategoriji</value>
   </data>
+  <data name="SearchProblems" xml:space="preserve">
+    <value>Pretraži probleme</value>
+  </data>
+  <data name="SearchProblemsHelp" xml:space="preserve">
+    <value>Filtrirajte tabelu po tekstu nalaza, pravilu, ozbiljnosti, kategoriji, statusu ili mestu u izvoru.</value>
+  </data>
   <data name="Find" xml:space="preserve">
     <value>Pronađi</value>
   </data>

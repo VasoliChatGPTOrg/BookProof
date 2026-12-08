@@ -38,6 +38,15 @@ internal static class FindingsTable
         _ => UiText.SuggestionLabel
     };
 
+    /// <summary>Matches the same localized labels and text that the table presents to the reader.</summary>
+    internal static bool Matches( FindingsTableRow row, string search ) =>
+        Caption( row.Severity ).Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
+        row.Category.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
+        row.Status.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
+        row.Finding.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
+        row.Location.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
+        row.Detail.Contains( search, StringComparison.CurrentCultureIgnoreCase );
+
     /// <summary>
     /// A row of the table. Its accessible name reads every column and line in order, so an assistive technology hears the
     /// severity, category and status before the finding.

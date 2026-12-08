@@ -147,7 +147,8 @@ validation result, Problems list, severity and category filters and report. Each
 result; none of them stands in for another.
 
 The Problems table also lists the latest accessibility audit from the same registry (#602). The severity filter applies
-to both sources. A validation category or the Previous and Next commands scope navigation to validation problems.
+to both sources. The search field filters the displayed text, severity, category, status and location (#464). A validation
+category or the Previous and Next commands scope navigation to validation problems.
 Audit rows have a separate count and show when their input is stale. Open source selects the audited range while its
 result and draft are current.
 

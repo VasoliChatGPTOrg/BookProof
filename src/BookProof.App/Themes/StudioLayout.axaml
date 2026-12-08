@@ -1476,7 +1476,7 @@
     <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.Problems.ListMinHeight}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.Problems.ListMaxHeight}" />
   </Style>
-  <Style Selector="Window.studio ComboBox.studio-problems-filter">
+  <Style Selector="Window.studio :is(Control).studio-problems-filter">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.Problems.FilterWidth}" />
   </Style>
   <Style Selector="Window.studio TextBlock.studio-validation-family-counter">

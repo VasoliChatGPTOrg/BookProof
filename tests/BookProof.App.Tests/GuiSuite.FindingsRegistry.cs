@@ -6,6 +6,45 @@ internal sealed partial class GuiSuite
 {
     private void FindingsRegistryChecks()
     {
+        // Issues #464 and #602 (native searchable findings table; same published identities): search composes with severity,
+        // uses the labels and locations the table displays, and never leaves an invisible finding actionable.
+        Test( "Problems search matches validation and audit details and clears a filtered-out selection",
+            () =>
+        {
+            var studio = OpenAccessibilityProblems();
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            var search = Find<TextBox>( studio, "StudioProblemsSearch" );
+            var open = Find<Button>( studio, "StudioProblemOpenSource" );
+            var book = studio.Session.Project.After!;
+            var bytes = Snapshot( book );
+            var history = studio.Session.HistoryCount;
+            var row = list.Items.OfType<InspectionRow>().Single();
+            var audit = list.Items.OfType<AccessibilityAuditFinding>().Single();
+
+            Filter( "  BOOK.XHTML  " );
+            Check( list.Items.Contains( row ) && list.Items.Contains( audit ), "Source-path search did not find both kinds of problem" );
+            Filter( row.DisplayName );
+            Check( ReferenceEquals( list.Items.Single(), row ), "Rule search did not return the published validation row" );
+            Filter( UiText.RibbonAccessibilityAudit );
+            Check( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
+                "Search did not scope the audit and validation navigation independently" );
+            list.SelectedItem = audit;
+            Execute( studio, "problem-filter-suggestions" );
+            Check( list.ItemCount == 0 && list.SelectedItem is null && !open.IsEnabled, "A filtered-out result stayed available to open" );
+            Execute( studio, "problem-filter-all" );
+            Filter( "" );
+            Check( list.ItemCount == 2 && Preserved( book, bytes ) && studio.Session.HistoryCount == history,
+                "Clearing search did not restore both findings or filtering changed the project" );
+            studio.CloseTestSession();
+            return;
+
+            void Filter( string text )
+            {
+                search.Text = text;
+                Dispatcher.UIThread.RunJobs();
+            }
+        } );
+
         // Issue #602 (Review table, Validation ribbon, navigation/counters consume the same results; shared counts and
         // navigation; invalid draft): the Problems table lists exactly the registry's validation findings, its counts, the
         // ribbon's severity counter and its category counter all count that one result, and Next problem steps through it.

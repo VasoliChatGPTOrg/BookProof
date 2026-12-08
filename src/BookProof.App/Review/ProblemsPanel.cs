@@ -9,6 +9,7 @@ internal sealed class ProblemsPanel : ToolPanel
     private readonly ListBox _list;
     private readonly ComboBox _filter;
     private readonly ComboBox _category;
+    private readonly TextBox _search;
     private readonly Button _open;
     private readonly TextBlock _counts;
     private readonly TextBlock _auditCounts = new()
@@ -54,13 +55,19 @@ internal sealed class ProblemsPanel : ToolPanel
                 ItemTemplate = new FuncDataTemplate<object>( ( row, _ ) => row switch
                 {
                     InspectionRow problem => ProblemRow( problem, _stale, glyph ),
-                    AccessibilityAuditFinding audit => AccessibilityRow( audit, _accessibilityStale, glyph ),
+                    AccessibilityAuditFinding audit => FindingsTable.Row( AccessibilityRow( audit, _accessibilityStale ), glyph ),
                     _ => new TextBlock()
                 } )
             } );
         Describe( _list, UiText.ValidationProblems, UiText.ValidationProblemsHelp );
         _filter = BuildFilter();
         _category = BuildCategoryFilter();
+        _search = Named( "StudioProblemsSearch", new TextBox
+        {
+            Classes = { StudioClasses.ProblemsFilter },
+            PlaceholderText = UiText.SearchProblems
+        } );
+        Describe( _search, UiText.SearchProblems, UiText.SearchProblemsHelp );
         _open = Named( "StudioProblemOpenSource", new Button
         {
             Content = UiText.OpenSource,
@@ -78,11 +85,18 @@ internal sealed class ProblemsPanel : ToolPanel
             Classes = { StudioClasses.ProblemsToolbar },
             Children =
             {
-                _filter, _category, _open, _counts, _auditCounts
+                _filter, _category, _search, _open, _counts, _auditCounts
             }
         } );
         Place( this, FindingsTable.Header(), 1 );
         Place( this, _list, 2 );
+        _search.TextChanged += ( _, _ ) =>
+        {
+            if ( !_setting.Suppressed )
+            {
+                Render();
+            }
+        };
     }
 
     private ComboBox BuildFilter()
@@ -175,12 +189,7 @@ internal sealed class ProblemsPanel : ToolPanel
     /// <summary>A problem as a row of the shared findings table; its status says whether the validation is still current.</summary>
     private static StackPanel ProblemRow( InspectionRow row, bool stale, Func<string, string?, Control> glyph )
     {
-        var table = new FindingsTableRow( row.Level,
-            UiText.Caption( row.Family ),
-            stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
-            row.DisplayValue,
-            row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ),
-            UiText.Format( UiText.ValidationRule, row.DisplayName ) );
+        var table = ValidationRow( row, stale );
         var detail = row.DisplayDetail;
         if ( detail.Length == 0 )
             return FindingsTable.Row( table, glyph );
@@ -195,19 +204,29 @@ internal sealed class ProblemsPanel : ToolPanel
         } );
     }
 
-    private static StackPanel AccessibilityRow( AccessibilityAuditFinding finding, bool stale, Func<string, string?, Control> glyph ) =>
-        FindingsTable.Row( new( finding.Severity,
-            UiText.RibbonAccessibilityAudit,
-            stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
-            finding.Message,
-            finding.Audit.Path,
-            UiText.Caption( finding.Audit.Rule ) ),
-            glyph );
+    private static FindingsTableRow ValidationRow( InspectionRow row, bool stale ) => new( row.Level,
+        UiText.Caption( row.Family ),
+        stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
+        row.DisplayValue,
+        row.Source?.Location ?? UiText.Format( UiText.ValidationBookWideLocation, row.DisplayLocation ),
+        UiText.Format( UiText.ValidationRule, row.DisplayName ) );
+
+    private static FindingsTableRow AccessibilityRow( AccessibilityAuditFinding finding, bool stale ) => new( finding.Severity,
+        UiText.RibbonAccessibilityAudit,
+        stale ? UiText.FindingStatusStale : UiText.FindingStatusCurrent,
+        finding.Message,
+        finding.Audit.Path,
+        UiText.Caption( finding.Audit.Rule ) );
 
     internal void SelectError( InspectionRow row )
     {
-        Filter = FindingLevel.Error;
-        Category = null;
+        using ( _setting.Enter() )
+        {
+            Filter = FindingLevel.Error;
+            Category = null;
+            _search.Text = "";
+        }
+        Render();
         _list.SelectedItem = row;
     }
 
@@ -225,7 +244,7 @@ internal sealed class ProblemsPanel : ToolPanel
         set => _category.SelectedItem = _category.Items.OfType<CategoryFilter>().Single( filter => filter.Family == value );
     }
 
-    /// <summary>Whether the severity and category filters list any problem.</summary>
+    /// <summary>Whether the filters list any validation problem that the ribbon can step to.</summary>
     internal bool HasListedProblems => _rows.Any( row => row is InspectionRow );
 
     internal bool HasAccessibilityFindings => _accessibility?.Findings.IsEmpty == false;
@@ -282,12 +301,14 @@ internal sealed class ProblemsPanel : ToolPanel
         var selected = _list.SelectedItem;
         var level = Filter;
         var family = Category;
+        var search = _search.Text?.Trim() ?? "";
         IEnumerable<Finding> validationFindings = _findings.Where( finding => family is null || finding.Row.Family == family );
         _rows =
         [
             .. validationFindings
                 .Concat( family is null ? _accessibility?.Findings ?? [] : [] )
                 .Where( finding => level is null || finding.Severity == level )
+                .Where( finding => search.Length == 0 || MatchesSearch( finding, search ) )
                 .OrderBy( finding => finding.Severity )
                 .Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding )
         ];
@@ -309,4 +330,12 @@ internal sealed class ProblemsPanel : ToolPanel
 
         _listed();
     }
+
+    private bool MatchesSearch( Finding finding, string search ) => finding switch
+    {
+        ValidationFinding validation => FindingsTable.Matches( ValidationRow( validation.Row, _stale ), search ) ||
+            validation.Row.DisplayDetail.Contains( search, StringComparison.CurrentCultureIgnoreCase ),
+        AccessibilityAuditFinding audit => FindingsTable.Matches( AccessibilityRow( audit, _accessibilityStale ), search ),
+        _ => false
+    };
 }

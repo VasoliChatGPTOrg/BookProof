@@ -858,6 +858,12 @@
   <data name="FilterValidationProblemsByCategory" xml:space="preserve">
     <value>Filter validation problems by category</value>
   </data>
+  <data name="SearchProblems" xml:space="preserve">
+    <value>Search problems</value>
+  </data>
+  <data name="SearchProblemsHelp" xml:space="preserve">
+    <value>Filter the table by finding text, rule, severity, category, status, or source location.</value>
+  </data>
   <data name="Find" xml:space="preserve">
     <value>Find</value>
   </data>
