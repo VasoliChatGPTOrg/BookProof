@@ -137,6 +137,7 @@ internal sealed partial class GuiSuite
             show( studio );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
+            SettlePrintPreview( studio );
             report.Add( studio, name + "-" + theme, "inspector", theme );
         }
 
@@ -209,6 +210,28 @@ internal sealed partial class GuiSuite
         }
 
         studio.CloseTestSession();
+    }
+
+    // Issue #446 (the preview beside the revision, laid out in the background), from 5d4d26fc (#442, actual native screenshots):
+    // the Print workspace captures waited only for pending UI jobs, so most showed "Preparing the print preview…" and one
+    // flipped with timing. A capture now waits for the print the preview asked for and for the images its layout requested.
+    /// <summary>
+    /// In the Print workspace, waits until the preview shows its print and every page image its current layout asked for,
+    /// bounded by <see cref="UiWaitTimeout"/>; elsewhere it does nothing.
+    /// </summary>
+    private static void SettlePrintPreview( StudioWindow studio )
+    {
+        if ( studio.State.ActiveWorkspace != WorkspaceKind.Print )
+            return;
+
+        var preview = studio.PrintPreview;
+        Pump( () => studio.PrintPreviewTask );
+        // The thumbnails and units of the shown print ask for their images once they are laid out.
+        studio.UpdateLayout();
+        Pump( preview.ImagesTask );
+        Dispatcher.UIThread.RunJobs();
+        studio.UpdateLayout();
+        Check( preview.Artifacts is not null && preview.Message is null, "The print preview did not show its print before the capture: " + preview.Message );
     }
 
     private static void CaptureAndCancel( GuiCaptureReport report, Window dialog, Task command, string name, string theme )
@@ -357,6 +380,7 @@ internal sealed partial class GuiSuite
             SelectRibbonPage( studio, tab );
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
+            SettlePrintPreview( studio );
             report.Add( studio, "ribbon-" + tab.ToString().ToLowerInvariant() + "-" + theme + "-" + size.Name, "ribbon-tab", theme );
         }
 
