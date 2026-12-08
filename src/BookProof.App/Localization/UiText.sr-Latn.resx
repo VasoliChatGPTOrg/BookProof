@@ -10051,7 +10051,7 @@ Predlog: {4}</value>
     <value>Napredna mapa brojeva strana</value>
   </data>
   <data name="PrintSettingPageMapHelp" xml:space="preserve">
-    <value>Jedna naredba u svakom redu ili između tačaka i zareza; # počinje komentar. Numeracija po fizičkim stranama: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varijante: first header =, odd header = {section}, even header = {title}, section 2 footer = {page}, blank footer = {page}. Preslikavanje: align = outside, inside ili center. Šabloni mogu navesti i {physical} i {historical}. Ništa iz mape se ne izvršava.</value>
+    <value>Jedna naredba u svakom redu ili između tačaka i zareza; # počinje komentar. Numeracija po fizičkim stranama: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Varijante: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Preslikavanje: align = outside, inside ili center. Šabloni mogu navesti i {{physical}} i {{historical}}. Ništa iz mape se ne izvršava.</value>
   </data>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Fusnote</value>

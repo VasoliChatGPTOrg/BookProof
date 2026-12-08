@@ -19,7 +19,7 @@ internal static class PrintSettingText
     internal static string LabelWithUnit( PrintSettingDefinition definition ) =>
         definition.Unit.Length == 0 ? Label( definition ) : UiText.Format( UiText.LabelWithUnit, Label( definition ), definition.Unit );
 
-    internal static string? Help( PrintSettingDefinition definition ) => definition.HasHelp ? UiText.Lookup( SettingKey( definition ) + HelpSuffix ) : null;
+    internal static string? Help( PrintSettingDefinition definition ) => definition.HasHelp ? UiText.Format( UiText.Lookup( SettingKey( definition ) + HelpSuffix ) ) : null;
 
     internal static string Category( PrintSettingCategory category ) => UiText.Lookup( CategoryPrefix + category );
 

@@ -10051,7 +10051,7 @@ Suggestion: {4}</value>
     <value>Advanced page number map</value>
   </data>
   <data name="PrintSettingPageMapHelp" xml:space="preserve">
-    <value>One statement on each line or between semicolons; # starts a comment. Numbering by physical page: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variants: first header =, odd header = {section}, even header = {title}, section 2 footer = {page}, blank footer = {page}. Mirroring: align = outside, inside or center. Templates may also name {physical} and {historical}. Nothing in the map is run.</value>
+    <value>One statement on each line or between semicolons; # starts a comment. Numbering by physical page: 1-4 = i, 5 = none, 6- = 1, 200- = A-1. Variants: first header =, odd header = {{section}}, even header = {{title}}, section 2 footer = {{page}}, blank footer = {{page}}. Mirroring: align = outside, inside or center. Templates may also name {{physical}} and {{historical}}. Nothing in the map is run.</value>
   </data>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Footnotes</value>
