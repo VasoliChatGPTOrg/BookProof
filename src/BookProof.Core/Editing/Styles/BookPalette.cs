@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
@@ -78,7 +79,7 @@ public static partial class BookPalette
         }
 
         path ??= BookAssets.AvailablePath( book, CatalogStem, EpubFormat.JsonExtension );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( new Catalog( CatalogFormat, [ .. palettes, valid ] ) ) ];
+        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( new Catalog( CatalogFormat, [ .. palettes, valid ] ), PaletteJson.Default.Catalog ) ];
         BookAssets.Register( book, path, EpubFormat.Json, CatalogStem.Replace( "Styles/", "", StringComparison.Ordinal ) );
         return;
         static string Key( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
@@ -90,7 +91,7 @@ public static partial class BookPalette
         {
             try
             {
-                var catalog = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan() );
+                var catalog = JsonSerializer.Deserialize( bytes.AsSpan(), PaletteJson.Default.Catalog );
                 if ( catalog is null || catalog.Palettes.IsDefault || catalog.Palettes.Any( palette => BookDesignFile.ValidatePalette( palette ) is null ) )
                 {
                     throw new JsonException();
@@ -128,4 +129,7 @@ public static partial class BookPalette
             .Append( "a { color: var(--bookproof-link); }\n" )
             .ToString();
     }
+
+    [ JsonSerializable( typeof( Catalog ) ) ]
+    private sealed partial class PaletteJson : JsonSerializerContext;
 }
