@@ -77,6 +77,9 @@ class WorkflowGateTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         job = workflow[workflow.index('  inspectcode:'):workflow.index('  codeql:')]
         self.assertIn('--swea', job)
+        # Run 809: the parallel Debug solution build raced on BookProof.Generators.deps.json, as the tool's own build
+        # did in runs 791 and 792; every build job builds one project at a time.
+        self.assertIn('dotnet build BookProof.slnx -c Debug -m:1', job)
         self.assertIn('--caches-home="$RUNNER_TEMP/inspectcode-caches"', job)
         self.assertIn('uses: actions/cache/restore@', job)
         self.assertIn("if: ${{ always() && steps.inspect.outcome != 'skipped' }}", job)
