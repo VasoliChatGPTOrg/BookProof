@@ -123,8 +123,8 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
 | Target | Head project | State on 2 December 2026 |
 |---|---|---|
 | Browser (WebAssembly) | `src/BookProof.Browser` | Built, smoke-tested in Chromium and published by every tested main build; live at <https://vasolichatgptorg.github.io/BookProof/app/> (`?demo` opens the sample book and its scan) |
-| Android 12+ (arm64, x64) | `src/BookProof.Android` | A debug-signed APK builds in the mobile workflow; not yet run on an emulator or device |
-| iOS and iPadOS 17.0+ | `src/BookProof.iOS` | The simulator build passes on GitHub. PDFium 160.0.8193 requires iOS 17. Simulator launch and signed device execution remain in #518. |
+| Android 12+ (arm64, x64) | `src/BookProof.Android` | The mobile workflow builds a debug-signed APK and checks startup on Android 12 AOSP (#575). |
+| iOS and iPadOS 17.0+ | `src/BookProof.iOS` | The simulator build passes on GitHub. PDFium 160.0.8193 requires iOS 17. The mobile workflow checks simulator startup on both form factors (#575); signed device execution remains in #518. |
 | HarmonyOS NEXT / OpenHarmony | none | Blocked, see [#401](https://github.com/VasoliChatGPTOrg/BookProof/issues/401); never part of default builds |
 
 ### What differs from the desktop
@@ -161,6 +161,15 @@ npm ci --prefix tests/browser                                      # the pinned 
 node tests/browser/smoke.mjs artifacts/browser/site
 dotnet run --project tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
 ```
+
+The Android mobile job installs the built APK on an Android 12 x64 AOSP emulator without Google Play services.
+It checks that BookProof starts and stays in the foreground. The workspace screenshot and log are published as
+`BookProof-android-emulator-smoke`.
+
+The iOS mobile job installs the arm64 simulator build on an iPhone and an iPad from the newest available iOS
+runtimes. It launches with `--demo`, checks that the launched app remains running, and publishes each simulator's
+model, runtime, screenshot and diagnostics as `BookProof-ios-simulator-smoke`. The devices' edit and export workflow,
+document pickers, restart persistence and signed device builds remain open in #575.
 
 The browser smoke test serves the site under `/BookProof/app/`, as GitHub Pages does, and fails on
 runtime errors, failed or cross-origin requests, a blank canvas or an unresponsive application menu.
