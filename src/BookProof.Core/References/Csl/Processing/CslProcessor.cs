@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using static Vipl.BookProof.Core.CslVocabulary;
 
 namespace Vipl.BookProof.Core;
@@ -55,8 +54,9 @@ public sealed record CslRendering( string Language, ImmutableArray<CslRenderedCi
 /// A deterministic CSL 1.0.2 processor for the subset that <see cref="CslVocabulary"/> lists. Rendering is a pure function of the
 /// request: it reads no files and makes no network requests, its sorting uses <see cref="CslCollation"/> rather than the current
 /// culture, and anything the style or data asks for that it does not render is reported in <see cref="CslRendering.Findings"/>.
-/// It assigns citation numbers in bibliography order, positions (first, subsequent, ibid, ibid with locator, near note) in reading
-/// order, year suffixes to otherwise identical author-date citations, and collapses runs of citation numbers.
+/// It assigns citation numbers in bibliography order and positions (first, subsequent, ibid, ibid with locator, near note) in reading
+/// order, disambiguates otherwise identical cites (<see cref="CslDisambiguation"/>), and groups and collapses the cites of a
+/// cluster (<see cref="CslCiteGrouping"/>).
 /// </summary>
 public static class CslProcessor
 {
@@ -76,9 +76,6 @@ public static class CslProcessor
     private sealed class CslRun
     {
         private const int DefaultNearNoteDistance = 5;
-        private const string CollapsedRangeDelimiter = "–";
-        private const int MinimumCollapsedRun = 3;
-        private const int SuffixLetters = 26;
 
         private readonly CslRenderRequest _request;
         private readonly CslStyle _style;
@@ -125,9 +122,12 @@ public static class CslProcessor
                 ? SortItems( included, sort, element )
                 : included;
             _evaluator.Numbers = Numbering( bibliography );
-            if ( _style.Citation.IsTrue( "disambiguate-add-year-suffix" ) )
+            if ( CslDisambiguation.Applies( _style ) )
             {
-                _evaluator.YearSuffixes = YearSuffixes( [ .. bibliography.Where( cited.Contains ) ] );
+                var citedItems = cited.ToHashSet( StringComparer.Ordinal );
+                var disambiguation = new CslDisambiguation( _style, _items, [ .. bibliography.Where( citedItems.Contains ) ], DisambiguationForm, _ct );
+                _evaluator.Disambiguation = disambiguation;
+                _evaluator.YearSuffixes = disambiguation.Run();
             }
 
             var citations = RenderClusters();
@@ -223,40 +223,15 @@ public static class CslProcessor
             return new( CslOutput.PlainText( CslOutput.RichText( value ) ), null, null );
         }
 
-        /// <summary>
-        /// Year suffixes (a, b, … z, aa …) in bibliography order for items whose first citation, rendered without a locator, would
-        /// otherwise be identical, such as two works of one author in one year.
-        /// </summary>
-        private Dictionary<string, string> YearSuffixes( List<string> bibliographyOrder )
-        {
-            var suffixes = new Dictionary<string, string>( StringComparer.Ordinal );
-            var groups = bibliographyOrder.GroupBy( id => CslOutput.PlainText( Cite( new( new CslCite( id ), CslPosition.First, false, 0 ) ) ), StringComparer.Ordinal );
-            foreach ( var group in groups.Where( group => group.Skip( 1 ).Any() ) )
-            {
-                var index = 0;
-                foreach ( var id in group )
-                {
-                    suffixes[ id ] = Letters( index );
-                    index ++;
-                }
-            }
-            return suffixes;
-        }
+        /// <summary>The cite of an item that decides its ambiguity: its subsequent form without locator, affixes or author suppression.</summary>
+        private string DisambiguationForm( string id ) => CslOutput.PlainText( Cite( new( new CslCite( id ), CslPosition.Subsequent, false, 0 ) ).Segments );
 
-        private static string Letters( int index )
-        {
-            var letters = new StringBuilder();
-            for ( var remaining = index + 1; remaining > 0; remaining = ( remaining - 1 ) / SuffixLetters )
-            {
-                letters.Insert( 0, ( char ) ( 'a' + ( remaining - 1 ) % SuffixLetters ) );
-            }
-            return letters.ToString();
-        }
-
-        private List<CslSegment> Cite( CslCiteState state )
+        /// <summary>A cite's output and the plain text of the first names it rendered.</summary>
+        private ( List<CslSegment> Segments, string? Names ) Cite( CslCiteState state )
         {
             var scope = new CslScope( _items[ state.Cite.ItemId ], state, _style.Citation, _ct );
-            return _evaluator.Children( _style.Citation.Child( Elements.Layout )!.Children, scope ).Segments;
+            var segments = _evaluator.Children( _style.Citation.Child( Elements.Layout )!.Children, scope ).Segments;
+            return ( segments, scope.FirstNames );
         }
 
         private ImmutableArray<CslRenderedCitation> RenderClusters()
@@ -296,7 +271,7 @@ public static class CslProcessor
                 {
                     states = SortCites( states, sort );
                 }
-                var segments = Collapse( states, [ .. states.Select( WithAffixes ) ], layout[ "delimiter" ] );
+                var segments = CslCiteGrouping.Join( _style.Citation, layout[ "delimiter" ], [ .. states.Select( ClusterCite ) ], _evaluator.Numbers );
                 if ( states.Count > 0 && CslOutput.IsEmpty( segments ) )
                 {
                     _findings.Add( CslFindingKind.EmptyOutput, cluster.Id );
@@ -318,48 +293,21 @@ public static class CslProcessor
             return same ? CslPosition.Ibid : CslPosition.IbidWithLocator;
         }
 
-        private List<CslSegment> WithAffixes( CslCiteState state )
+        private CslClusterCite ClusterCite( CslCiteState state )
         {
-            var segments = Cite( state );
-            return CslOutput.IsEmpty( segments ) ? segments : [ .. CslOutput.RichText( state.Cite.Prefix ?? "" ), .. segments, .. CslOutput.RichText( state.Cite.Suffix ?? "" ) ];
-        }
-
-        /// <summary>
-        /// Joins the cites of a cluster. With collapse="citation-number", three or more consecutive numbers without locator or
-        /// affixes render as the first and last cite around an en dash.
-        /// </summary>
-        private List<CslSegment> Collapse( List<CslCiteState> states, List<List<CslSegment>> cites, string? delimiter )
-        {
-            if ( _style.Citation[ "collapse" ] != CitationNumber )
-                return CslOutput.Join( cites, delimiter );
-            var afterCollapse = _style.Citation[ "after-collapse-delimiter" ] ?? delimiter;
-
-            var output = new List<CslSegment>();
-            var collapsedBefore = false;
-            var start = 0;
-            while ( start < cites.Count )
+            var ( segments, names ) = Cite( state );
+            var withoutNames = state with
             {
-                var end = start;
-                while ( end + 1 < cites.Count && Collapsible( end ) && Collapsible( end + 1 ) && NumberOf( end + 1 ) == NumberOf( end ) + 1 )
+                Cite = state.Cite with
                 {
-                    end ++;
+                    SuppressAuthor = true
                 }
-                var collapsed = end - start + 1 >= MinimumCollapsedRun;
-                var piece = collapsed ? [ .. cites[ start ], new( CollapsedRangeDelimiter ), .. cites[ end ] ] : cites[ start ];
-                if ( output.Count > 0 && !CslOutput.IsEmpty( piece ) && !string.IsNullOrEmpty( collapsedBefore ? afterCollapse : delimiter ) )
-                {
-                    output.Add( new( collapsedBefore ? afterCollapse! : delimiter! ) );
-                }
-                output.AddRange( piece );
-                collapsedBefore = collapsed;
-                start = collapsed ? end + 1 : start + 1;
-            }
-            return output;
-
-            bool Collapsible( int index ) => states[ index ].Cite is { Locator: null, Prefix: null, Suffix: null };
-
-            int NumberOf( int index ) => _evaluator.Numbers[ states[ index ].Cite.ItemId ];
+            };
+            return new( state, WithAffixes( state, segments ), state.Cite.SuppressAuthor ? null : names, () => WithAffixes( state, Cite( withoutNames ).Segments ) );
         }
+
+        private static List<CslSegment> WithAffixes( CslCiteState state, List<CslSegment> segments ) =>
+            CslOutput.IsEmpty( segments ) ? segments : [ .. CslOutput.RichText( state.Cite.Prefix ?? "" ), .. segments, .. CslOutput.RichText( state.Cite.Suffix ?? "" ) ];
 
         private ImmutableArray<CslBibliographyEntry> RenderBibliography( List<string> order )
         {

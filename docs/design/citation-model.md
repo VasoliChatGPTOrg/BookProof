@@ -157,17 +157,30 @@ the other script as its transliteration), and Latin base letters followed by oth
 languages. Output is a safe XHTML phrasing fragment and plain text; data text is escaped, and only the CSL JSON
 formatting tags (`<i>`, `<b>`, `<sup>`, `<sub>`, small caps and nocase spans) become formatting.
 
-Supported: in-text and note styles; macros, choose (type, variable, is-numeric, is-uncertain-date, locator and
-position conditions), groups with suppression, text, number (numeric, ordinal, long-ordinal, roman), label, names
-(et al., et-al-use-last, and/delimiter rules, name order, particles and their demotion, initials, name-part
+Supported: in-text and note styles; macros, choose (type, variable, is-numeric, is-uncertain-date, locator, position
+and disambiguate conditions), groups with suppression, text, number (numeric, ordinal, long-ordinal, roman), label,
+names (et al., et-al-use-last, and/delimiter rules, name order, particles and their demotion, initials, name-part
 formatting, substitute, count), localized and style dates with ranges and seasons, affixes, formatting, quotes, text
 case, strip-periods and display; citation and bibliography sorting, citation numbers in bibliography order, positions
-in reading order (first, subsequent, ibid, ibid with locator, near note, first reference note number), year-suffix
-disambiguation, citation-number collapsing and the bibliography layout options. Not supported, and reported as
-findings when a style uses them: name and given-name disambiguation, the `disambiguate` condition, year and
-year-suffix collapsing, subsequent-author-substitute, the page range formats other than `expanded`, et-al-subsequent
-options and any element or attribute outside CSL 1.0.2. A dependent style is refused with its parent's ID, so the
-style settings (#392) can resolve it.
+in reading order (first, subsequent, ibid, ibid with locator, near note, first reference note number), cite grouping,
+citation-number and year collapsing, the page range formats (expanded, minimal, minimal-two, chicago-15/chicago and
+chicago-16) and the bibliography layout options.
+
+Disambiguation (`Processing/CslDisambiguation`) follows the order of CSL 1.0.2: hidden names are added one at a time
+(`disambiguate-add-names`), given names are expanded by the `givenname-disambiguation-rule` (by-cite only in ambiguous
+cites; all-names, primary-name and their initials variants everywhere, before the other methods), elements under
+`disambiguate="true"` render for the cites that remain ambiguous, and year suffixes go to the rest in bibliography
+order. As in the reference implementation, a cite's ambiguity is decided on its subsequent form without locator or
+affixes, a cite that no added name tells apart keeps the names of the last step that split its group, and the
+disambiguate condition and year suffix also apply to the bibliography entry. `CslLimits.MaximumDisambiguationRenders`
+bounds the renderings. The bundled APA 7, Chicago 18 and IEEE styles use nothing the processor reports.
+
+Not supported, and reported as findings when a style uses them: year-suffix and year-suffix-ranged collapsing,
+subsequent-author-substitute, the et-al-subsequent options and any element or attribute outside CSL 1.0.2. The
+processor does not generate the citation-label variable, renders the disambiguate condition all at once rather than one
+element at a time, and keeps page numbers with letter prefixes and roman ranges in the format they are written in. The cases of
+the official CSL test suite that the Core tests transcribe are named in `CoreSuite.CslDisambiguation.cs`. A dependent
+style is refused with its parent's ID, so the style settings (#392) can resolve it.
 
 Inputs are bounded by `CslLimits`: style and locale size, element count and depth, macro chain depth, rendering steps
 per citation or entry, item and cite counts, and CSL JSON size and depth. Styles and locales are read without a DTD,

@@ -97,6 +97,7 @@ internal sealed partial class GuiSuite : IDisposable
         DialogGridPlacementChecks();
         TextNormalizationChecks();
         OcrHeuristicReviewChecks();
+        StructureReviewChecks();
         CssRuleEditorChecks();
         HtmlRuleEditorChecks();
         PrintSettingsInspector();

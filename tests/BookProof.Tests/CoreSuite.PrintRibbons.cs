@@ -74,6 +74,12 @@ internal sealed partial class CoreSuite
                 Check( PrintRibbons.Find( "print-normalize-text" ) is { Action: PrintRibbonAction.Review, Issue: 451, Category: PrintSettingCategory.TextNormalization, Key: null }
                        && PrintRibbons.Find( "print-heuristics" ) is { Action: PrintRibbonAction.Review, Issue: 452, Category: PrintSettingCategory.Heuristics, Key: null },
                     "Normalize book text or Heuristic processing does not open its review" );
+                // Issue #453 (matched-element preview/count; validate invalid XPath): Detect chapters and Page break rules open the
+                // structure review, starting from the chapter and break expressions whose status their tooltips keep stating;
+                // both revealed their inspector settings until the review existed (5d4d26fc, #442).
+                Check( PrintRibbons.Find( "print-detect-chapters" ) is { Action: PrintRibbonAction.Review, Issue: 453, Key: "chapterXpath", SettingCategory: PrintSettingCategory.StructureDetection }
+                       && PrintRibbons.Find( "print-page-break-rules" ) is { Action: PrintRibbonAction.Review, Issue: 453, Key: "breakXpath", SettingCategory: PrintSettingCategory.StructureDetection },
+                    "Detect chapters or Page break rules does not open the structure review" );
                 // Issue #442 (no fake effects; separate linked issues for missing operations): with the preview, PDF export,
                 // preflight and every rule editor built, exactly four commands still wait, each for the part that is really
                 // missing and the open issue that owns it: a printer (#418), the before and after comparison of two prints, which

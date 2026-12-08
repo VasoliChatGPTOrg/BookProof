@@ -8,7 +8,9 @@ namespace Vipl.BookProof.App.Dialogs.Transforms;
 /// their acceptance, and the comparison of the selected change in its source (#454). Nothing changes while the dialog is
 /// open: a dry run reads copies, Cancel keeps nothing, and only the explicit Apply returns the accepted changes of a dry
 /// run that is current for what the dialog shows, which the owner writes as one undoable step after checking its sources
-/// again. A kind of review states how its dry run runs, when it is current and how its changes read.
+/// again. A kind of review states how its dry run runs, when it is current and how its changes read. A review of matches
+/// rather than changes, such as structure detection (#453), lists what its preview selects in the source, offers no decision
+/// and returns the options it previewed.
 /// </summary>
 internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDisposable
     where TSelection : class, ITransformSelection<TSelection>
@@ -79,6 +81,12 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     /// <summary>What the review says once what the dialog shows no longer matches the kept dry run.</summary>
     protected virtual string PreviewStale => UiText.TransformDryRunStale;
 
+    /// <summary>
+    /// Whether the preview proposes changes that are accepted one by one and compared before and after. A review that lists
+    /// matches instead shows each in its source alone, and Apply takes the options of any current preview.
+    /// </summary>
+    protected virtual bool ReviewsChanges => true;
+
     /// <summary>Whether the kept preview is the preview of what the dialog shows; an edit makes it stale.</summary>
     protected abstract bool PreviewCurrent { get; }
 
@@ -105,6 +113,32 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     /// <summary>The rules as the editor leaves them and the accepted changes of their current dry run.</summary>
     protected abstract object Choice();
 
+    /// <summary>
+    /// Lays out a review whose options lead: the title and help above, the options with the places the preview reports below
+    /// them under <paramref name="notesHeading"/> on the left, and the review on the right.
+    /// </summary>
+    protected void ComposeOptionsReview( string title, string help, string notesHeading, Control notes, params Control[] fields )
+    {
+        Title = title;
+        var options = new Grid
+        {
+            RowDefinitions = new( "Auto,Auto,*" ),
+            Classes = { StudioClasses.TransformRulesPanel }
+        };
+        options.Children.Add( FormFields( fields ) );
+        Place( options, Text( notesHeading, StudioClasses.Muted ), 1 );
+        Place( options, notes, 2 );
+        var body = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*" ),
+            Classes = { StudioClasses.TransformRulesBody }
+        };
+        body.Children.Add( options );
+        Place( body, Review(), 0, 1 );
+        Content = PreviewForm( [ DialogTitle( title ), WrappedText( help ) ], ApplyButton, body );
+        ShowReview();
+    }
+
     /// <summary>The review column: the dry run and its status, the decisions, the changes and the comparison of the selected one.</summary>
     protected Grid Review()
     {
@@ -113,7 +147,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         Register( "TransformChanges", _changes, UiText.TransformChanges );
         Register( "TransformAcceptedCount", _acceptedCount );
         Register( "TransformCompareNote", _compareNote );
-        Register( "TransformCompareBefore", _before, UiText.TransformCompareBefore );
+        Register( "TransformCompareBefore", _before, ReviewsChanges ? UiText.TransformCompareBefore : UiText.TransformCompareSource );
         Register( "TransformCompareAfter", _after, UiText.TransformCompareAfter );
         _changes.ItemsSource = _changeRows;
         _changes.SelectionChanged += ( _, _ ) =>
@@ -135,15 +169,22 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
             Classes = { StudioClasses.TransformReview }
         };
         review.Children.Add( top );
-        Place( review, Wrap( _accept, _reject, _acceptAll, _rejectAll, _acceptedCount ), 1 );
+        if ( ReviewsChanges )
+        {
+            Place( review, Wrap( _accept, _reject, _acceptAll, _rejectAll, _acceptedCount ), 1 );
+        }
+
         Place( review, _changes, 2 );
         Place( review, _compareNote, 3 );
         Place( review, Comparison(), 4 );
         return review;
     }
 
-    private Grid Comparison()
+    private Control Comparison()
     {
+        if ( !ReviewsChanges )
+            return Labeled( UiText.TransformCompareSource, CompareSurface( _before ) );
+
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
@@ -246,11 +287,11 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
             : Summary );
         _status.Classes.Set( StudioClasses.FileError, _refusal is not null );
         var reviewing = current && !_work.IsRunning;
-        _acceptedCount.Text = reviewing ? UiText.Format( UiText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
+        _acceptedCount.Text = reviewing && ReviewsChanges ? UiText.Format( UiText.TransformAcceptedCount, Selection!.Accepted.Count, count ) : "";
         var chosen = reviewing && _changes.SelectedItem is ViewChoice<int>;
         _accept.IsEnabled = _reject.IsEnabled = chosen;
         _acceptAll.IsEnabled = _rejectAll.IsEnabled = reviewing && count > 0;
-        ApplyButton.IsEnabled = reviewing && Selection!.Accepted.Count > 0;
+        ApplyButton.IsEnabled = reviewing && ( !ReviewsChanges || Selection!.Accepted.Count > 0 );
     }
 
     /// <summary>Accepts or rejects the selected change; the changes it reads, or that read it, follow it, and their rows say so.</summary>
@@ -296,7 +337,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         var comparison = Comparison( row.Value );
         var note = CompareNote( row.Value, comparison );
         _compareNote.Text = note;
-        Show( _before, comparison.BeforeChange, comparison.Before, StudioClasses.TransformRemoved );
+        Show( _before, comparison.BeforeChange, comparison.Before, ReviewsChanges ? StudioClasses.TransformRemoved : StudioClasses.TransformKept );
         Show( _after, comparison.AfterChange, comparison.After, comparison.Accepted ? StudioClasses.TransformAdded : StudioClasses.TransformKept );
         ShowReview();
     }

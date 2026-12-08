@@ -26,6 +26,9 @@ internal sealed record CslNameOptions( string? And,
 /// </summary>
 internal static class CslNames
 {
+    /// <summary>The names of one name variable of the item, which identifies a name's position for given-name disambiguation.</summary>
+    private readonly record struct CslNameList( string Variable, ImmutableArray<CslName> Names );
+
     private const string DefaultDelimiter = ", ";
     private const string DefaultDemotion = "display-and-sort";
     private const string Ellipsis = "… ";
@@ -53,12 +56,13 @@ internal static class CslNames
             if ( scope.Suppressed.Contains( variable ) || !scope.Item.Names.TryGetValue( variable, out var list ) || list.IsEmpty )
                 continue;
             scope.Rendered( variable );
+            var shown = Shown( evaluator, list.Length, options, scope );
             if ( options.Form == "count" )
             {
-                count += Shown( list.Length, options, scope ).Shown;
+                count += shown.Shown;
                 continue;
             }
-            var rendered = NameList( evaluator, list, options, nameElement, etAl, scope );
+            var rendered = NameList( evaluator, new( variable, list ), shown, options, nameElement, etAl, scope );
             if ( label is not null && LabelFor( evaluator, label, variable, list.Length, scope ) is { IsEmpty: false } text )
             {
                 rendered = labelFirst ? [ .. text.Segments, .. rendered ] : [ .. rendered, .. text.Segments ];
@@ -70,8 +74,9 @@ internal static class CslNames
         var segments = options.Form == "count"
             ? count > 0 ? [ new CslSegment( count.ToString( CultureInfo.InvariantCulture ) ) ] : []
             : CslOutput.Join( parts, delimiter );
+        var substituted = inheritedFrom is not null;
         if ( !CslOutput.IsEmpty( segments ) )
-            return Finish( evaluator, names, CslResult.Of( segments, called: true, hasContent: true ), scope );
+            return Finish( evaluator, names, CslResult.Of( segments, called: true, hasContent: true ), scope, substituted );
         if ( names.Child( Elements.Substitute ) is not { } substitute )
             return CslResult.Empty( called: true );
 
@@ -86,16 +91,24 @@ internal static class CslNames
                 continue;
             scope.Suppressed.UnionWith( captured );
             outer?.UnionWith( captured );
-            return Finish( evaluator, names, CslResult.Of( result.Segments, called: true, hasContent: true ), scope );
+            return Finish( evaluator, names, CslResult.Of( result.Segments, called: true, hasContent: true ), scope, substituted );
         }
         return CslResult.Empty( called: true );
     }
 
-    /// <summary>A cite that suppresses its author renders nothing for its first names; otherwise the names element decorates its output.</summary>
-    private static CslResult Finish( CslEvaluator evaluator, CslElement names, CslResult result, CslScope scope )
+    /// <summary>
+    /// The names element decorates its output, and the scope records the first names a cite renders, which cite grouping compares.
+    /// A cite that suppresses its author then renders nothing for them. A names element inside a substitute only decorates: the
+    /// names element it substitutes for records and suppresses the result.
+    /// </summary>
+    private static CslResult Finish( CslEvaluator evaluator, CslElement names, CslResult result, CslScope scope, bool substituted )
     {
+        var decorated = evaluator.Decorate( names, result, scope );
+        if ( substituted )
+            return decorated;
+        scope.FirstNames ??= CslOutput.PlainText( decorated.Segments );
         if ( !scope.SuppressAuthorPending )
-            return evaluator.Decorate( names, result, scope );
+            return decorated;
         scope.SuppressAuthorPending = false;
         return CslResult.Empty( called: true );
     }
@@ -125,19 +138,29 @@ internal static class CslNames
             name?[ attribute ] ?? context[ contextAttribute ?? attribute ] ?? root[ contextAttribute ?? attribute ];
     }
 
-    /// <summary>How many names an et-al rule shows, and whether it truncates; a sort key's names-min and names-use-first replace the rule.</summary>
-    private static ( int Shown, bool Truncated ) Shown( int total, CslNameOptions options, CslScope scope )
+    /// <summary>
+    /// How many names an et-al rule shows, and whether it truncates. A sort key's names-min and names-use-first replace the rule,
+    /// and a cite that disambiguation gave more names shows at least that many.
+    /// </summary>
+    private static ( int Shown, bool Truncated ) Shown( CslEvaluator evaluator, int total, CslNameOptions options, CslScope scope )
     {
         var minimum = scope.SortKey?.Integer( "names-min" ) ?? options.EtAlMin;
         var useFirst = Math.Max( 1, scope.SortKey?.Integer( "names-use-first" ) ?? options.EtAlUseFirst );
+        if ( IsCitation( scope ) && evaluator.Disambiguation?.AddedNames( scope.Item.Id ) is > 0 and var added )
+        {
+            useFirst = Math.Max( useFirst, added );
+        }
         var truncated = minimum > 0 && total >= minimum && useFirst < total;
         return ( truncated ? useFirst : total, truncated );
     }
 
-    private static List<CslSegment> NameList( CslEvaluator evaluator, ImmutableArray<CslName> names, CslNameOptions options, CslElement? nameElement,
-        CslElement? etAl, CslScope scope )
+    /// <summary>Whether the scope renders a cite, as opposed to a bibliography entry or a sort key, which disambiguation leaves as styled.</summary>
+    private static bool IsCitation( CslScope scope ) => scope.Cite is not null && scope.SortKey is null;
+
+    private static List<CslSegment> NameList( CslEvaluator evaluator, CslNameList names, ( int Shown, bool Truncated ) rule, CslNameOptions options,
+        CslElement? nameElement, CslElement? etAl, CslScope scope )
     {
-        var ( shown, truncated ) = Shown( names.Length, options, scope );
+        var ( shown, truncated ) = rule;
 
         var output = new List<CslSegment>();
         for ( var index = 0; index < shown; index ++ )
@@ -156,15 +179,15 @@ internal static class CslNames
                     output.Add( new( options.Delimiter ) );
                 }
             }
-            output.AddRange( Name( evaluator, names[ index ], options, nameElement, Inverted( index ), scope ) );
+            output.AddRange( Name( evaluator, names, index, options, nameElement, Inverted( index ), scope ) );
         }
 
         if ( truncated )
         {
-            if ( options.EtAlUseLast && names.Length >= shown + 2 )
+            if ( options.EtAlUseLast && names.Names.Length >= shown + 2 )
             {
                 output.Add( new( options.Delimiter + Ellipsis ) );
-                output.AddRange( Name( evaluator, names[ ^ 1 ], options, nameElement, Inverted( names.Length - 1 ), scope ) );
+                output.AddRange( Name( evaluator, names, names.Names.Length - 1, options, nameElement, Inverted( names.Names.Length - 1 ), scope ) );
             }
             else if ( evaluator.Locale.Term( etAl?[ "term" ] ?? Elements.EtAl ) is { Length: > 0 } term )
             {
@@ -198,12 +221,18 @@ internal static class CslNames
 
     /// <summary>
     /// One name in display or sort order. Non-romanesque names, such as Chinese or Japanese ones, render family then given name
-    /// without a space; a literal name renders as written.
+    /// without a space; a literal name renders as written. In a cite, given-name disambiguation may show more of the given name
+    /// than the style's form and initials do.
     /// </summary>
-    private static List<CslSegment> Name( CslEvaluator evaluator, CslName name, CslNameOptions options, CslElement? nameElement, bool inverted, CslScope scope )
+    private static List<CslSegment> Name( CslEvaluator evaluator, CslNameList names, int index, CslNameOptions styled, CslElement? nameElement,
+        bool inverted, CslScope scope )
     {
+        var name = names.Names[ index ];
         if ( !string.IsNullOrWhiteSpace( name.Literal ) )
             return CslOutput.RichText( name.Literal );
+        var options = IsCitation( scope ) && evaluator.Disambiguation is { } disambiguation
+            ? disambiguation.Expand( styled, disambiguation.Detail( scope.Item.Id, new( names.Variable, index ), name ) )
+            : styled;
         var family = name.Family ?? "";
         var given = name.Given ?? "";
         if ( options is { Initialize: true, InitializeWith: { } initializeWith } )

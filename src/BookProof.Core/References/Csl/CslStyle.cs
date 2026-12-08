@@ -31,6 +31,7 @@ public sealed class CslStyle
         CitationFormat = info?.ChildrenNamed( "category" ).Select( category => category[ "citation-format" ] ).FirstOrDefault( format => format is not null );
         Locales = [ .. root.ChildrenNamed( Elements.Locale ) ];
         RendersYearSuffix = root.DescendantsAndSelf().Any( element => element.Name == Elements.Text && element[ "variable" ] == YearSuffix );
+        UsesDisambiguateCondition = root.DescendantsAndSelf().Any( element => element.Name is Elements.If or Elements.ElseIf && element[ "disambiguate" ] == "true" );
         BibliographyLayout = bibliography is null ? null : new( bibliography.IsTrue( "hanging-indent" ), bibliography[ "second-field-align" ],
             bibliography.Integer( "line-spacing" ) ?? 1, bibliography.Integer( "entry-spacing" ) ?? 1 );
     }
@@ -63,6 +64,9 @@ public sealed class CslStyle
 
     /// <summary>Whether the style places the year suffix itself; otherwise it follows the first rendered year.</summary>
     internal bool RendersYearSuffix { get; }
+
+    /// <summary>Whether a condition of the style tests disambiguate="true", which only an otherwise ambiguous cite passes.</summary>
+    internal bool UsesDisambiguateCondition { get; }
 
     public static CslStyle Parse( ReadOnlyMemory<byte> utf8, CancellationToken ct = default ) =>
         Parse( CslXml.Decode( utf8, CslLimits.MaximumStyleCharacters, StyleTooLarge, ErrorText.CslStyleMalformed ), ct );
@@ -163,7 +167,7 @@ public sealed class CslStyle
                 findings.Add( CslFindingKind.UnsupportedAttribute, subject, element.Line );
             }
             else if ( attribute == "form" && SupportedForms.TryGetValue( element.Name, out var forms ) && !forms.Contains( value ) ||
-                attribute != "form" && SupportedValues.TryGetValue( attribute, out var values ) && !values.Contains( value ) )
+                attribute != "form" && SupportedValues.TryGetValue( attribute, out var values ) && !Supported( attribute, value, values ) )
             {
                 findings.Add( CslFindingKind.UnsupportedValue, subject + "=" + value, element.Line );
             }
@@ -174,4 +178,10 @@ public sealed class CslStyle
             Validate( child, findings, ct );
         }
     }
+
+    /// <summary>Whether the processor renders the value; a list-valued attribute such as position="ibid ibid-with-locator" checks each value.</summary>
+    private static bool Supported( string attribute, string value, FrozenSet<string> values ) =>
+        ListValuedAttributes.Contains( attribute )
+            ? value.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).All( values.Contains )
+            : values.Contains( value );
 }

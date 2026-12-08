@@ -35,3 +35,88 @@ Remaining actions:
 - Local tooling/verification limits above remain applicable. The historical handoff retains the exact verification commands, conflict list and worktree SHAs.
 
 New entries only below this checkpoint.
+
+## 2026-12-08 — #453 Structure detection review (`8ca1f4ae`)
+
+State: pushed to main and verified locally; partly implemented. Do **not** close #453: no CI run covers it, the design
+is not approved, and the print engine does not apply the result yet.
+
+- **Ribbon:** *Detect chapters* and *Page break rules* (`print-detect-chapters`, `print-page-break-rules`) open a review
+  through `PrintRibbonAction.Review` (`ReviewsFrom`). They keep their setting keys, so the "not applied (#453)"
+  tooltip stays.
+- **Core** (`Preparation/Structure/StructureReview.cs`):
+  - `StructureReviewOptions` reads and writes chapterXpath, chapterMark, breakXpath, startXpath, removeFirstImage and
+    tocLevel1–3. It writes only the values that differ.
+  - `StructureReview.Preview` lists numbered entries in reading order, each anchored at document, line:column, element
+    and fragment: chapter starts with their exact mark, page breaks, the reading start, the removed image and the
+    contents entries per level.
+  - Invalid XPath and over-limit levels are refused with localized reasons.
+  - `EditingSession.PreviewStructureAsync` reads the staged Revision with its valid drafts.
+- **App** (`Dialogs/Preparation/StructureDetectionDialog.cs`) is built on the shared `TransformReviewDialog`, which
+  gains a settings-only mode (`ReviewsChanges = false`).
+  - *Store settings* writes the profile as one inspector Undo step and never changes the book.
+  - An invalid draft is kept and refuses the preview, and the Original is never changed.
+  - The 24 new texts are in English and sr-Latn.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 615/615, including 3 new checks in `CoreSuite.StructureReview.cs`.
+  - Single-view: 6/6.
+  - GUI subsets: structure 8/8, page break 1/1, heuristics 3/3, normalization 7/7, rule editor 5/5, dry run 4/4, print
+    ribbon 2/2, print setting 6/6.
+  - Format 0; clones exit 0.
+  - `tests/ci`: only the main failure from the #600 publication files.
+- **Captures:**
+  - The four `structure-detection-*` captures render alone with 0 clipped and 0 unnamed controls.
+  - In the full run, 16 of 17 approved baselines differ by 0.16–0.23 %. The difference is the validation warning
+    count in the status bar of the ribbon and compare captures, a part this change does not touch. It was not
+    re-measured on the base commit, so this is likely, not proven, to come from main.
+- **Open:**
+  - The print engine does not apply `OutputStructure` yet (#417).
+  - "Page break after" has no profile setting.
+  - fakeMargins and altFromMetadata have no Core.
+  - EXSLT `re:test`, SVG cover images, a per-document time limit and EPUB 2 named entities are not supported.
+  - The GUI does not cover a document that cannot be read; only Core does.
+
+## 2026-12-08 — #391 CSL disambiguation, year collapsing and page ranges (`4d029ace`)
+
+State: pushed to main and verified locally. Do **not** close #391 yet: no CI run covers it, and the options listed under "Still unsupported" remain.
+
+- **Before:** the bundled styles reported these options as unsupported:
+  - APA 7 and both Chicago styles: `disambiguate-add-names`, `disambiguate-add-givenname`, `givenname-disambiguation-rule`;
+  - APA and Chicago author-date: `collapse="year"`;
+  - both Chicago styles: `page-range-format="chicago-16"`, `disambiguate="true"`, and `position="ibid ibid-with-locator"`.
+- **Now:** all bundled styles (APA 7, Chicago notes and author-date, IEEE, the BookProof default) report zero findings.
+  - **Disambiguation** follows the CSL 1.0.2 order, in `Processing/CslDisambiguation.cs`: add names, then add given
+    names (all five rules), then the `disambiguate` condition, then year suffixes in bibliography order. It also
+    applies to the bibliography.
+  - **Grouping** (`Processing/CslCiteGrouping.cs`): `cite-group-delimiter` and `collapse="year"`.
+  - **Page ranges** (`CslPageRange.cs`): expanded, minimal, minimal-two, chicago/chicago-15 and chicago-16.
+  - A space-separated `position` list is validated value by value.
+  - Bug fix: with author suppression, an editor standing in for the author no longer falls through to the title.
+- **New limit:** `CslLimits.MaximumDisambiguationRenders` = 250 000. Data beyond it is refused with
+  `ErrorText.CslDisambiguationBudgetExceeded`, in English and sr-Latn.
+- **Still unsupported, reported as findings:** `collapse="year-suffix"` and `"year-suffix-ranged"`,
+  `subsequent-author-substitute`, and the `et-al-subsequent-*` options.
+- **Documented gaps** in `docs/design/citation-model.md`:
+  - `citation-label` is not generated;
+  - the `disambiguate` condition is not switched on one element at a time;
+  - letter-prefixed and roman page ranges are left as written.
+- **Deliberate differences from citeproc-js:**
+  - Without a `cite-group-delimiter`, cites in a group are joined with ", ". The spec and APA require this.
+  - Year suffixes follow bibliography order, as the spec says.
+- **Owner decision:** the official CSL test suite (commit `6eefc5b0`) states no licence. Its transcribed cases are
+  noted in THIRD-PARTY-NOTICES.
+- **Rendered output:** no existing expected string changed. The APA and Chicago styles now render what they ask for,
+  for example:
+  - `(A. Jovanović, 2021; M. Jovanović, 2021)`
+  - `(Nikolić, 2020b, 2020a, p. 12)`
+  - `Zbornik 3: 1496–504`
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 620/620, including 8 new checks in `CoreSuite.CslDisambiguation.cs` built from about 25 transcribed
+    official cases.
+  - The citation (11) and bibliography (4) GUI checks pass; format 0; clones exit 0.
+  - Official human-readable suite cases: 551 → 600 of 845, with no regressions.
+  - `tests/ci`: 1 failure that main already had. `test_style_classes_have_one_typed_owner…` flags
+    `StudioWindow.PublicationPanel.cs` and `StudioWindow.PublishingRibbon.cs`, from the #600 commits. This change
+    touches neither file.

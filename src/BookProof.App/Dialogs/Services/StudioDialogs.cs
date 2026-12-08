@@ -61,6 +61,12 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         return await dialog.ShowDialog<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner );
     }
 
+    public async Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request )
+    {
+        using var dialog = new StructureDetectionDialog( request );
+        return await dialog.ShowDialog<StructureReviewOptions?>( owner );
+    }
+
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )

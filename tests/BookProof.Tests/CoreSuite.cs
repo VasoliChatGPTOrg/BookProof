@@ -49,6 +49,7 @@ internal sealed partial class CoreSuite
         await ZoteroWebProviderChecks();
         await ReferenceImportChecks();
         await CslProcessorChecks();
+        await CslDisambiguationChecks();
         await CitationStyleChecks();
         await BibliographyChecks();
         await CitationRefreshChecks();
@@ -125,6 +126,7 @@ internal sealed partial class CoreSuite
         await TypographyFindingChecks();
         await OcrHeuristicChecks();
         await OcrHeuristicReviewChecks();
+        await StructureReviewChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await FootnoteComparison();

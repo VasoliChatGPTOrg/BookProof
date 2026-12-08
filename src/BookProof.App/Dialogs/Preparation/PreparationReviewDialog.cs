@@ -71,27 +71,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     /// Lays the dialog out once the kind's own fields exist: its options above the places left as written on the left, and
     /// the review on the right.
     /// </summary>
-    protected void Compose( string title, string help, params Control[] fields )
-    {
-        Title = title;
-        var options = new Grid
-        {
-            RowDefinitions = new( "Auto,Auto,*" ),
-            Classes = { StudioClasses.TransformRulesPanel }
-        };
-        options.Children.Add( FormFields( fields ) );
-        Place( options, Text( UiText.PreparationNotes, StudioClasses.Muted ), 1 );
-        Place( options, _notes, 2 );
-        var body = new Grid
-        {
-            ColumnDefinitions = new( "Auto,*" ),
-            Classes = { StudioClasses.TransformRulesBody }
-        };
-        body.Children.Add( options );
-        Place( body, Review(), 0, 1 );
-        Content = PreviewForm( [ DialogTitle( title ), WrappedText( help ) ], ApplyButton, body );
-        ShowReview();
-    }
+    protected void Compose( string title, string help, params Control[] fields ) => ComposeOptionsReview( title, help, UiText.PreparationNotes, _notes, fields );
 
     /// <summary>Marks the kept preview stale, or current again, once an option changed; its places left as written follow it.</summary>
     protected void OptionsChanged()

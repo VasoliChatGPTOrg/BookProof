@@ -58,6 +58,32 @@ internal static class CslVocabulary
     internal const string FirstReferenceNoteNumber = "first-reference-note-number";
     internal const string Page = "page";
 
+    /// <summary>The citation collapse value that suppresses repeated names in a cite group, keeping each cite's year.</summary>
+    internal const string YearCollapse = "year";
+
+    /// <summary>The givenname-disambiguation-rule that expands names only in ambiguous cites; the default rule.</summary>
+    internal const string ByCiteRule = "by-cite";
+
+    /// <summary>The rules that expand only the first name of each name list.</summary>
+    internal static readonly FrozenSet<string> PrimaryNameRules = FrozenSet.Create( StringComparer.Ordinal, "primary-name", "primary-name-with-initials" );
+
+    /// <summary>The rules that expand given names to initials at most.</summary>
+    internal static readonly FrozenSet<string> InitialsOnlyRules = FrozenSet.Create( StringComparer.Ordinal, "all-names-with-initials", "primary-name-with-initials" );
+
+    /// <summary>The page-range-format values, whose rules the CSL 1.0.2 appendix on page ranges states.</summary>
+    internal static class PageRangeFormats
+    {
+        internal const string Expanded = "expanded";
+        internal const string Minimal = "minimal";
+        internal const string MinimalTwo = "minimal-two";
+
+        /// <summary>The CSL 1.0.1 name of the Chicago 15th edition rules, kept as an alias in CSL 1.0.2.</summary>
+        internal const string Chicago = "chicago";
+
+        internal const string Chicago15 = "chicago-15";
+        internal const string Chicago16 = "chicago-16";
+    }
+
     private static readonly string[] Affixes = [ "prefix", "suffix" ];
     private static readonly string[] Formatting = [ "font-style", "font-variant", "font-weight", "text-decoration", "vertical-align" ];
 
@@ -67,6 +93,9 @@ internal static class CslVocabulary
         "and", "delimiter-precedes-et-al", "delimiter-precedes-last", "et-al-min", "et-al-use-first", "et-al-use-last", "initialize",
         "initialize-with", "name-as-sort-order", "sort-separator"
     ];
+
+    /// <summary>Enumerated attributes whose value is a space-separated list; each listed value is checked on its own.</summary>
+    internal static readonly FrozenSet<string> ListValuedAttributes = FrozenSet.Create( StringComparer.Ordinal, "position" );
 
     private static readonly string[] Conditions = [ "type", "variable", "is-numeric", "is-uncertain-date", "locator", "position", "disambiguate", "match" ];
 
@@ -82,8 +111,8 @@ internal static class CslVocabulary
         [ Elements.Single ] = [],
         [ Elements.Multiple ] = [],
         [ Elements.Macro ] = [ "name" ],
-        [ Elements.Citation ] = [ "disambiguate-add-year-suffix", "disambiguate-add-names", "disambiguate-add-givenname", "collapse", "cite-group-delimiter",
-            "year-suffix-delimiter", "after-collapse-delimiter", "near-note-distance", "name-form", "name-delimiter", "names-delimiter",
+        [ Elements.Citation ] = [ "disambiguate-add-year-suffix", "disambiguate-add-names", "disambiguate-add-givenname", "collapse", "givenname-disambiguation-rule",
+            "cite-group-delimiter", "year-suffix-delimiter", "after-collapse-delimiter", "near-note-distance", "name-form", "name-delimiter", "names-delimiter",
             .. InheritableNameOptions ],
         [ Elements.Bibliography ] = [ "hanging-indent", "second-field-align", "line-spacing", "entry-spacing", "name-form", "name-delimiter",
             "names-delimiter", .. InheritableNameOptions ],
@@ -124,21 +153,26 @@ internal static class CslVocabulary
         [ "demote-non-dropping-particle" ] = [ "never", "sort-only", "display-and-sort" ],
         [ "initialize-with-hyphen" ] = [ "true", "false" ],
         [ "initialize" ] = [ "true", "false" ],
-        [ "page-range-format" ] = [ "expanded" ],
+        [ "page-range-format" ] =
+        [
+            PageRangeFormats.Expanded, PageRangeFormats.Minimal, PageRangeFormats.MinimalTwo, PageRangeFormats.Chicago, PageRangeFormats.Chicago15,
+            PageRangeFormats.Chicago16
+        ],
         [ "and" ] = [ "text", "symbol" ],
         [ "delimiter-precedes-et-al" ] = [ "contextual", "after-inverted-name", "always", "never" ],
         [ "delimiter-precedes-last" ] = [ "contextual", "after-inverted-name", "always", "never" ],
         [ "name-as-sort-order" ] = [ "first", "all" ],
         [ "disambiguate-add-year-suffix" ] = [ "true", "false" ],
-        [ "disambiguate-add-names" ] = [ "false" ],
-        [ "disambiguate-add-givenname" ] = [ "false" ],
-        [ "collapse" ] = [ CitationNumber ],
+        [ "disambiguate-add-names" ] = [ "true", "false" ],
+        [ "disambiguate-add-givenname" ] = [ "true", "false" ],
+        [ "givenname-disambiguation-rule" ] = [ "all-names", "all-names-with-initials", .. PrimaryNameRules, ByCiteRule ],
+        [ "collapse" ] = [ CitationNumber, YearCollapse ],
         [ "hanging-indent" ] = [ "true", "false" ],
         [ "second-field-align" ] = [ "flush", "margin" ],
         [ "sort" ] = [ "ascending", "descending" ],
         [ "match" ] = [ "all", "any", "none" ],
         [ "position" ] = [ "first", "subsequent", "ibid", "ibid-with-locator", "near-note" ],
-        [ "disambiguate" ] = [ "false" ],
+        [ "disambiguate" ] = [ "true" ],
         [ "punctuation-in-quote" ] = [ "true", "false" ],
         [ "limit-day-ordinals-to-day-1" ] = [ "true", "false" ]
     } );

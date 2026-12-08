@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
         CaptureTransformRules();
         CaptureTextNormalization();
         CaptureOcrHeuristics();
+        CaptureStructureReview();
         CapturePrintProfileFindings();
         CaptureProofingFindings();
         CaptureCitationStyle();
@@ -175,11 +176,18 @@ internal sealed partial class GuiSuite
     private void CaptureOcrHeuristics() => Test( "The OCR heuristics review renders a preview of four rules with a rejected join and a compared heading in each application theme",
         () => CaptureReviewDialog<OcrHeuristicsDialog>( OpenHeuristicBooks(), "print-heuristics", "ocr-heuristics", PreviewFixtureHeuristics, rejected: 2, selected: 3 ) );
 
+    // Issue #453 (actual screenshots per #399): the structure detection review is rendered in every application theme after a
+    // preview of chapters with a rule and page break, a scene break, the reading start, the first image and two contents levels
+    // over Latin and Cyrillic headings, with the scene break shown in its source, so a person can review the settings, the
+    // anchored matches and the source.
+    private void CaptureStructureReview() => Test( "The structure detection review renders a preview of anchored matches with a page break shown in its source in each application theme",
+        () => CaptureReviewDialog<StructureDetectionDialog>( OpenStructureBooks(), "print-detect-chapters", "structure-detection", EnterFixtureStructure, rejected: null, selected: 4 ) );
+
     /// <summary>
     /// Renders a review dialog of the Print workspace in each application theme once <paramref name="preview"/> has run its
-    /// preview, with one change rejected and another selected for the compare, and closes the studio.
+    /// preview, with one change rejected when the review decides changes and another selected for the compare, and closes the studio.
     /// </summary>
-    private void CaptureReviewDialog<TDialog>( StudioWindow studio, string command, string name, Action<TDialog> preview, int rejected, int selected )
+    private void CaptureReviewDialog<TDialog>( StudioWindow studio, string command, string name, Action<TDialog> preview, int? rejected, int selected )
         where TDialog : Window
     {
         var report = _captureReport ?? throw new InvalidOperationException( "Review dialog captures need a capture report." );
@@ -189,8 +197,12 @@ internal sealed partial class GuiSuite
             var ( dialog, operation ) = OpenTextDialog<TDialog>( studio, command );
             preview( dialog );
             var changes = Find<ListBox>( dialog, "TransformChanges" );
-            changes.SelectedIndex = rejected;
-            ClickNamed( dialog, "TransformReject" );
+            if ( rejected is { } decided )
+            {
+                changes.SelectedIndex = decided;
+                ClickNamed( dialog, "TransformReject" );
+            }
+
             changes.SelectedIndex = selected;
             CaptureAndCancel( report, dialog, operation, name + "-" + theme, theme );
         }

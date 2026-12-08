@@ -1892,6 +1892,9 @@ POSLE
   <data name="CslRenderBudgetExceeded" xml:space="preserve">
     <value>Stilu citiranja treba više od {0} koraka prikaza za jedan citat ili unos.</value>
   </data>
+  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
+    <value>Razlikovanje citata zahteva više od {0} prikaza citata.</value>
+  </data>
   <data name="CslFindingUnsupportedElement" xml:space="preserve">
     <value>Red {1}: element stila „{0}“ nije podržan i ništa ne prikazuje.</value>
   </data>
