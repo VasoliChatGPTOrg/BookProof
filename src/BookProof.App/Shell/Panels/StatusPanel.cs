@@ -44,8 +44,8 @@ internal sealed class StatusPanel
             Classes = { StudioClasses.StatusAction }
         } );
         SaveState = RegisterControl( names, "StudioStatusSaveState", Text( "", StudioClasses.StatusSave ) );
-        Drafts = RegisterControl( names, "StudioStatusDrafts", Segment( "status-drafts" ) );
-        Issues = RegisterControl( names, "StudioStatusIssues", Segment( "status-issues" ) );
+        Drafts = RegisterControl( names, "StudioStatusDrafts", Segment( StudioClasses.StatusDrafts ) );
+        Issues = RegisterControl( names, "StudioStatusIssues", Segment( StudioClasses.StatusIssues ) );
         ShowDrafts( 0 );
         ShowIssues( 0 );
         // Save state, drafts, issues and validation are separate segments; the transient message takes the rest.

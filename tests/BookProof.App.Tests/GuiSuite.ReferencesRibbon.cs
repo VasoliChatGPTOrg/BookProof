@@ -167,6 +167,10 @@ internal sealed partial class GuiSuite
         }
     } );
 
+    // Since 03b27e89 (Refs #354, V8.2 status bar design): save state, drafts, issues and validation are separate segments,
+    // save and drafts in the accent colour and issues in the warning colour, at the status text size. The colour and size
+    // check guards the regression of 6455617e (TD-30, #529), where the drafts and issues labels lost their theme classes
+    // and the approved baselines of build 817 caught it.
     private void StatusSegments() => Test( "The status bar shows save state, drafts, issues and validation as separate segments and steps the zoom",
         () =>
     {
@@ -177,6 +181,11 @@ internal sealed partial class GuiSuite
 
         Check( save.Text == studio.SaveLabel.Text && Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 0 ) && Shown( issues ) == UiText.Format( UiText.StatusIssueCount, 0 ),
             "The segments do not start from the saved book: " + save.Text + ", " + Shown( drafts ) + ", " + Shown( issues ) );
+        var accent = SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Accent" )! );
+        Check( SolidColor( Caption( drafts ).Foreground ) == accent && SolidColor( save.Foreground ) == accent
+               && SolidColor( Caption( issues ).Foreground ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Warning" )! )
+               && Caption( drafts ).FontSize.Equals( save.FontSize ) && Caption( issues ).FontSize.Equals( save.FontSize ),
+            "The drafts and issues segments lost the status colours or size of the design" );
         Control[] order = [ save, drafts, issues, Find<Button>( studio, "StudioValidationStatus" ) ];
         var positions = order.Select( segment => segment.TranslatePoint( default, studio )!.Value.X ).ToArray();
         Check( positions.SequenceEqual( positions.Order() ) && positions.Distinct().Count() == order.Length, "The segments are not in the designed order" );
@@ -212,7 +221,9 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
         return;
 
-        string Shown( Button segment ) => ( ( TextBlock ) segment.Content! ).Text!;
+        string Shown( Button segment ) => Caption( segment ).Text!;
+
+        TextBlock Caption( Button segment ) => ( TextBlock ) segment.Content!;
 
         TextBlock Label( string name ) => header.GetVisualDescendants().OfType<TextBlock>().Single( label => label.Name == "StudioRevisionSource" + name );
         double Left( string name ) => Label( name ).TranslatePoint( default, studio )!.Value.X;

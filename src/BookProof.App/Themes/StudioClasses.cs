@@ -316,6 +316,8 @@ internal static class StudioClasses
     internal const string Status = "studio-status";
     internal const string StatusAction = "studio-status-action";
     internal const string StatusDocument = "studio-status-document";
+    internal const string StatusDrafts = "studio-status-drafts";
+    internal const string StatusIssues = "studio-status-issues";
     internal const string StatusLanguage = "studio-status-language";
     internal const string StatusMessages = "studio-status-messages";
     internal const string StatusProgress = "studio-status-progress";
