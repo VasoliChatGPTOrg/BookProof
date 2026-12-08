@@ -69,7 +69,9 @@ contains the SHA before closing anything.
   file/line/rule triples). Core: 73 at start → 53 after `bdb3b703`
   (ProofingDictionaryFile, StyleLibrary, BookDesignFile, BookPalette,
   BookDesignOrigin) → 41 after `35d2d455` (BookThemeStore, DirectStylesheet,
-  BookStyles). Pattern: a private nested `JsonSerializerContext` in the owning
+  BookStyles) → 34 after the CustomWorkspaceFile commit (context declares
+  `UseStringEnumConverter = true` in place of `new JsonStringEnumConverter()`;
+  Core 612/612, 34 workspace GUI checks pass). Pattern: a private nested `JsonSerializerContext` in the owning
   type with the old options on `[JsonSourceGenerationOptions]`; data read
   under the SavedEntries policy gets a second "Saved…Json" context with
   `RespectNullableAnnotations` and `RespectRequiredConstructorParameters`,
@@ -79,7 +81,7 @@ contains the SHA before closing anything.
   and `element.Deserialize<T>( options )`), `ValidationProfile.JsonOptions`
   (its own converters, reused by `ReviewProject.Archive` and
   `ValidationReport`), `ReviewProject.Manifest/Recovery` (`ProjectReadOptions`),
-  `RecoverySession` and `CustomWorkspaceFile` (`JsonStringEnumConverter`).
+  and `RecoverySession`.
   Plan: one context for the project manifest graph that declares the enum
   converter and the entry converters as `JsonConverter` attributes or
   `Converters` on the context, then App (18 sites, incl. the string-path
