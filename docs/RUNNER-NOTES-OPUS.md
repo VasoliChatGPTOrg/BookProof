@@ -36,6 +36,45 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #595 Printed index with the final page labels (see `git log --grep "#595"`, local `3333c9ac`)
+
+State: pushed to main and verified locally. Do **not** close #595: no CI run covers it, the look needs approval, and
+the open points below remain.
+
+- **Source:** the book's semantic index through `SourceIndex.Read`, now shared by *Insert index* and print: marked
+  `epub:type="index-term"` occurrences and the `index`/`index-entry`/`index-locator` markup. The print reads it on its
+  worker thread through `FootnoteCatalog.Capture( BookSnapshot )`.
+- **Page labels:** `LabelGeneratedPagesAsync` is one convergence loop for the contents (#589) and the index, at most 3
+  extra rounds. Labels that never settle give `IndexPageLabelsUnsettled`.
+- **Findings:**
+  - a locator to an unmarked term or a repeated locator;
+  - duplicate terms, which are merged;
+  - no index section;
+  - no marked terms.
+- **Collation:** `PrintIndexCollation` groups terms by script (no letter first, then the index language's script, in
+  a Serbian index the other Serbian script, then the rest). Each group is sorted with its own ICU collation (Serbian
+  Latin c č ć d dž đ … lj … nj).
+- **Placement:** the printed list replaces the book's list inside a copy of its index section, keeping its heading.
+  Without a section, it goes into an extra document after the last one, without a heading, and that is reported.
+- **Entry format:** `Term, 1, 2`, with one link per page to the first occurrence there. Entries without locators
+  print as text.
+- **Fixes:**
+  - The page of an occurrence is found character by character, because block-level runs gave the wrong page.
+  - The #589 fallback links no longer take `index-locator` links.
+- **Settings:** V17 has only `printIndex`, whose not-applied mark is removed.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 660/660. The 3 new checks read from the PDF the text, the page labels (arabic and Roman), the links and
+    their destinations, and the byte-identical book; 30 front entries converge.
+  - GUI: print 23, index 3. Single-view build 0 warnings.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - No captures.
+  - No heading for an index without a section of its own (needs a decision).
+  - No letter group headings, sub-entries, "see" cross-references or `doc-index` role.
+  - The index is not in the PDF outline.
+  - Locators outside the spine count as unresolved.
+
 ## 2026-12-08 — #574 Browser document workflow (see `git log --grep "#574"`, local `c36c99b2`)
 
 State: pushed to main. Every acceptance item is met, with existing CI evidence: browser job
