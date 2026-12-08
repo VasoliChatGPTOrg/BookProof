@@ -34,7 +34,10 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         TextWrapping = TextWrapping.Wrap,
         Classes = { StudioClasses.FileError }
     };
-    private readonly Button _remove, _moveUp, _moveDown;
+    private readonly Button _remove, _moveUp, _moveDown, _dryRunSelected;
+
+    /// <summary>The rule a per-rule dry run runs alone (#585), or null when the dry run runs every rule.</summary>
+    private string? _soloRuleId;
     private Control _editor = new Panel();
     private string? _selectedId;
     private readonly bool _forStage;
@@ -92,6 +95,11 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         _remove = ActionButton( "TransformRuleRemove", UiText.TransformRuleRemove, RemoveSelected );
         _moveUp = ActionButton( "TransformRuleMoveUp", UiText.TransformRuleMoveUp, () => MoveSelected( - 1 ) );
         _moveDown = ActionButton( "TransformRuleMoveDown", UiText.TransformRuleMoveDown, () => MoveSelected( 1 ) );
+        _dryRunSelected = ActionButton( "TransformRuleDryRunSelected", UiText.TransformDryRunSelectedRule, () =>
+        {
+            _soloRuleId = _selectedId;
+            StartDryRun();
+        } );
         _files = files;
         Register( "TransformRuleFileStatus", _fileStatus );
         if ( files is not null )
@@ -104,7 +112,26 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     /// <summary>The import or export in progress, if any; a test waits for it.</summary>
     internal Task FileTask { get; private set; } = Task.CompletedTask;
 
-    protected override Task<TSelection> PreviewAsync( CancellationToken ct ) => _preview( Rules, ct );
+    protected override Task<TSelection> PreviewAsync( CancellationToken ct ) => _preview( PreviewedRules, ct );
+
+    protected override void DryRunRequested() => _soloRuleId = null;
+
+    protected override string? SummaryNote => SoloRule is { } rule ? UiText.Format( UiText.TransformDryRunSelectedOnly, Head( rule ).Name ) : null;
+
+    /// <summary>The rule a per-rule dry run runs alone while it is still listed.</summary>
+    private TRule? SoloRule => _soloRuleId is { } id ? Rules.FirstOrDefault( rule => Head( rule ).Id == id ) : null;
+
+    /// <summary>
+    /// The rules the dry run runs: every rule, or for a per-rule dry run the same rules with every other one off, so the rule
+    /// reads the text the rules before it leave unchanged. Apply then writes only that rule's accepted changes; the rules kept
+    /// are those shown.
+    /// </summary>
+    protected ImmutableArray<TRule> PreviewedRules => SoloRule is { } solo
+        ? [ .. Rules.Select( rule => ReferenceEquals( rule, solo ) ? rule : WithHead( rule, Head( rule ) with
+        {
+            Enabled = false
+        } ) ) ]
+        : Rules;
 
     protected override bool RequiresAcceptedChanges => !_forStage;
 
@@ -190,7 +217,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
             Children =
             {
                 Text( UiText.TransformRuleList, StudioClasses.Muted ),
-                Wrap( [ ActionButton( "TransformRuleAdd", UiText.TransformRuleAdd, AddRule ), _remove, _moveUp, _moveDown, .. new[] { _import, _export }.OfType<Button>() ] ),
+                Wrap( [ ActionButton( "TransformRuleAdd", UiText.TransformRuleAdd, AddRule ), _remove, _moveUp, _moveDown, _dryRunSelected, .. new[] { _import, _export }.OfType<Button>() ] ),
                 _fileStatus
             }
         } );
@@ -388,6 +415,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         _moveUp.IsEnabled = position > 0;
         _moveDown.IsEnabled = position >= 0 && position < Rules.Length - 1;
         _export?.IsEnabled = !Rules.IsEmpty;
+        _dryRunSelected.IsEnabled = position >= 0 && Head( Rules[ position ] ).Enabled;
         _problem.Text = Rules.IsEmpty ? UiText.TransformRuleNone
             : _fieldError ?? ( _selectedId is not null ? problems.GetValueOrDefault( _selectedId ) : null ) ?? "";
         _problem.IsVisible = _problem.Text.Length > 0;

@@ -11665,4 +11665,13 @@ Predlog: {4}</value>
   <data name="TransformRulesNotExported" xml:space="preserve">
     <value>Pravila nisu izvezena: {0}</value>
   </data>
+  <data name="TransformDryRunSelectedRule" xml:space="preserve">
+    <value>Probno pokreni izabrano pravilo</value>
+  </data>
+  <data name="TransformDryRunSelectedOnly" xml:space="preserve">
+    <value>Pokrenuto je samo „{0}“; Apply upisuje samo njegove prihvaćene promene.</value>
+  </data>
+  <data name="TransformDryRunNote" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
 </root>

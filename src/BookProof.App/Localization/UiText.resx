@@ -11665,4 +11665,13 @@ Suggestion: {4}</value>
   <data name="TransformRulesNotExported" xml:space="preserve">
     <value>The rules were not exported: {0}</value>
   </data>
+  <data name="TransformDryRunSelectedRule" xml:space="preserve">
+    <value>Dry run selected rule</value>
+  </data>
+  <data name="TransformDryRunSelectedOnly" xml:space="preserve">
+    <value>Only “{0}” ran; Apply writes its accepted changes alone.</value>
+  </data>
+  <data name="TransformDryRunNote" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
 </root>

@@ -49,7 +49,7 @@ internal sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Ht
 
     private HtmlTransformPreview Preview => Selection!.Preview;
 
-    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( Rules );
+    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( PreviewedRules );
 
     protected override string Summary => ElementSummary( UiText.HtmlRulesDryRunSummary, Preview, finding => finding.Blocked );
 

@@ -68,7 +68,7 @@ internal sealed class TransformRulesDialog : OrderedRulesDialog<TextTransformRul
 
     protected override Control FirstField => _pattern;
 
-    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( Rules );
+    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( PreviewedRules );
 
     protected override string Summary => UiText.Format( UiText.TransformDryRunSummary, Preview.Findings.Length, Preview.TotalMatches, Preview.Resources.Length, Preview.EmptyMatches );
 

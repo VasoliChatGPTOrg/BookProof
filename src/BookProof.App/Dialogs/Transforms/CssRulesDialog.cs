@@ -53,7 +53,7 @@ internal sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssT
 
     protected override Control FirstField => _selector;
 
-    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( Rules );
+    protected override bool PreviewCurrent => Preview.Rules.Rules.SequenceEqual( PreviewedRules );
 
     protected override string Summary => ElementSummary( UiText.CssRulesDryRunSummary, Preview, finding => finding.Overridden );
 

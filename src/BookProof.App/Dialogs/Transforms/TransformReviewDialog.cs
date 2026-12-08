@@ -93,6 +93,9 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     /// <summary>Whether the kept preview is the preview of what the dialog shows; an edit makes it stale.</summary>
     protected abstract bool PreviewCurrent { get; }
 
+    /// <summary>What the review adds to the summary about how the kept preview ran, or null.</summary>
+    protected virtual string? SummaryNote => null;
+
     /// <summary>What the kept preview found, in one sentence.</summary>
     protected abstract string Summary { get; }
 
@@ -145,7 +148,11 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     /// <summary>The review column: the dry run and its status, the decisions, the changes and the comparison of the selected one.</summary>
     protected Grid Review()
     {
-        var dryRun = ActionButton( "TransformDryRun", PreviewLabel, () => Events.Start( () => PreviewTask = DryRunAsync() ) );
+        var dryRun = ActionButton( "TransformDryRun", PreviewLabel, () =>
+        {
+            DryRunRequested();
+            StartDryRun();
+        } );
         Register( "TransformStatus", _status );
         Register( "TransformChanges", _changes, UiText.TransformChanges );
         Register( "TransformAcceptedCount", _acceptedCount );
@@ -212,6 +219,14 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         TextWrapping = TextWrapping.Wrap,
         FontFamily = Mono
     };
+
+    /// <summary>Prepares what the dry run button runs: what the dialog shows, as a whole.</summary>
+    protected virtual void DryRunRequested()
+    {
+    }
+
+    /// <summary>Starts a dry run of what <see cref="PreviewAsync"/> runs now.</summary>
+    protected void StartDryRun() => Events.Start( () => PreviewTask = DryRunAsync() );
 
     /// <summary>Runs the rules over copies of the Revision; a refusal is shown with its reason and the book is never changed.</summary>
     private async Task DryRunAsync()
@@ -287,6 +302,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         _status.Text = _work.IsRunning ? PreviewRunning
             : _refusal ?? ( Selection is null ? PreviewRequired
             : !current ? PreviewStale
+            : SummaryNote is { } note ? UiText.Format( UiText.TransformDryRunNote, Summary, note )
             : Summary );
         _status.Classes.Set( StudioClasses.FileError, _refusal is not null );
         var reviewing = current && !_work.IsRunning;
