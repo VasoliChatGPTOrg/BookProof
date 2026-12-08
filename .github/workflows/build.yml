@@ -468,6 +468,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: python scripts/publish_release.py preview
       - uses: actions/upload-artifact@v7
         # A release API refusal must still leave a verified Windows download on the run.

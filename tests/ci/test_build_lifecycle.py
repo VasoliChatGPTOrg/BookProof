@@ -135,7 +135,7 @@ class ReleaseTests(unittest.TestCase):
         draft = dict(id=42, draft=True, assets=[])
         with patch('publish_release.prepare', return_value=draft) as prepare_build, patch('publish_release.upload') as upload_build:
             api.request.return_value = dict(assets=[asset])
-            result = publish_preview(api, '1.2.3.4', 'abc', 'checks', Path('downloads'))
+            result = publish_preview(api, '1.2.3.4', 'abc', 'checks', Path('downloads'), 'main')
             prepare_build.assert_called_once_with(api, 'windows-test-1.2.3.4', '1.2.3.4', 'abc', 'checks')
             upload_build.assert_called_once_with(api, draft, Path('downloads'), [asset['name']])
             self.assertEqual(url, result)
@@ -143,6 +143,24 @@ class ReleaseTests(unittest.TestCase):
             self.assertTrue(metadata['prerelease'])
             self.assertEqual('false', metadata['make_latest'])
             self.assertIn('checks', metadata['body'])
+
+    # Issue #628: builds 809 and 820 got HTTP 403 "Resource not accessible by integration" creating the preview
+    # release because main had changed build.yml after the built commit; a workflow token cannot tag such a commit.
+    # The preview must name the drift and create nothing, so the verified executable falls back to a run artifact.
+    def test_manual_preview_refuses_a_commit_whose_workflows_main_has_since_changed(self):
+        api = Mock()
+        api.request.return_value = dict(files=[dict(filename='.github/workflows/build.yml'), dict(filename='src/App.cs')])
+        with patch('publish_release.prepare') as prepare_build, patch('publish_release.upload') as upload_build:
+            with self.assertRaises(ValueError) as refused:
+                publish_preview(api, '1.2.3.4', 'abc', 'checks', Path('downloads'), 'main')
+        api.request.assert_called_once_with('compare/abc...main')
+        prepare_build.assert_not_called()
+        upload_build.assert_not_called()
+        self.assertIn('.github/workflows/build.yml', str(refused.exception))
+        self.assertNotIn('src/App.cs', str(refused.exception))
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        preview = workflow.split('- name: Publish Windows x64 download for manual testing', 1)[1].split('- uses:', 1)[0]
+        self.assertIn('DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}', preview)
 
     def test_failed_packaging_discards_only_an_unpublished_draft(self):
         api = Mock()

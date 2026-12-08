@@ -75,7 +75,25 @@ def publish(api, release, version):
     return release['html_url']
 
 
-def publish_preview(api, version, sha, run_url, directory):
+WORKFLOW_DIRECTORY = '.github/workflows/'
+
+
+def changed_workflows(api, sha, branch):
+    """Lists the workflow files that differ between the built commit and the tip of the default branch.
+
+    GitHub refuses a repository token that creates a release tag on a commit whose workflow files differ from the
+    default branch (HTTP 403 "Resource not accessible by integration"): the tag would publish other workflows, which
+    needs the workflows permission a workflow token never has. Builds 809 and 820 (#628) met this after a newer
+    workflow change reached main while they ran.
+    """
+    comparison = api.request(f"compare/{sha}...{quote(branch, safe='')}")
+    return sorted(item['filename'] for item in comparison.get('files', []) if item['filename'].startswith(WORKFLOW_DIRECTORY))
+
+
+def publish_preview(api, version, sha, run_url, directory, branch):
+    if workflows := changed_workflows(api, sha, branch):
+        raise ValueError(f'{branch} changed {", ".join(workflows)} after {sha} was built; a workflow token cannot tag this commit, '
+                         'so the verified executable stays on the run as an artifact')
     tag = f'windows-test-{version}'
     release = prepare(api, tag, version, sha, run_url)
     upload(api, release, directory, asset_names(version, 'win-x64'))
@@ -101,7 +119,7 @@ def main():
     if args.action in ('prepare', 'preview'):
         url = f"https://github.com/{api.repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
         if args.action == 'preview':
-            download = publish_preview(api, version, os.environ['GITHUB_SHA'], url, args.directory)
+            download = publish_preview(api, version, os.environ['GITHUB_SHA'], url, args.directory, os.environ['DEFAULT_BRANCH'])
             with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as summary:
                 print(f'[Download Windows x64 for manual testing]({download})', file=summary)
             return
