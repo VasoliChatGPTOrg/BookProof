@@ -13,6 +13,7 @@ public static class CssProperties
     public const string FontStyle = "font-style";
     public const string FontVariant = "font-variant";
     public const string FontVariantCaps = "font-variant-caps";
+    public const string Font = "font";
     public const string LineHeight = "line-height";
     public const string TextAlign = "text-align";
     public const string TextIndent = "text-indent";
@@ -268,8 +269,11 @@ public static class CssVocabulary
     /// <summary>The keyword that takes the parent element's value.</summary>
     public const string Inherit = "inherit";
 
+    /// <summary>The CSS-wide keyword that gives a property its initial value instead of an inherited or stated one.</summary>
+    public const string Initial = "initial";
+
     /// <summary>Keywords every property accepts.</summary>
-    public static ImmutableArray<string> GlobalKeywords { get; } = [ Inherit, "initial", "unset" ];
+    public static ImmutableArray<string> GlobalKeywords { get; } = [ Inherit, Initial, "unset" ];
 
     public static ImmutableArray<string> AtRules { get; } =
         [ CssRules.CharsetRule, CssRules.FontFaceRule, CssRules.ImportRule, "@media", CssRules.NamespaceRule, "@page", "@supports" ];

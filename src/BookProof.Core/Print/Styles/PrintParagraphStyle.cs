@@ -41,7 +41,8 @@ public enum PrintLineHeightRule
 /// <item>Line height: an exact height above zero wins, in points. Otherwise the leading factor applies, raised to the
 /// minimum (a percentage of the font size) where it is lower. A leading the book states is raised only when the profile
 /// states the minimum itself; the default minimum never changes a book. The override covers the body and the paragraph
-/// element; an element with a line height of its own in the book keeps it, so the author's block structure is not lost.</item>
+/// element; an element with a line height of its own in the book keeps it, so the author's block structure is not lost,
+/// unless it is below a minimum the profile states: <see cref="PrintLineHeightFloor"/> raises it in the book's CSS (#587).</item>
 /// <item>Alignment, indent and spacing overrides cover the paragraph element only. Units are those of the settings: a
 /// unitless factor, points, CSS pixels and em.</item>
 /// <item>The spacing modes exclude each other: without paragraph spacing both margins are zero; with a blank line the
@@ -54,11 +55,34 @@ public enum PrintLineHeightRule
 /// </summary>
 public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, string? LineHeight, PrintParagraphSpacing Spacing, bool SpacingModesConflict, string Css )
 {
-    private const string LeadingKey = "leading", MinimumLeadingKey = "minLeading", ExactLineKey = "exactLine", AlignKey = "align", IndentKey = "indent";
+    private const string LeadingKey = "leading", MinimumLeadingKey = PrintLineHeightFloor.SettingKey, ExactLineKey = "exactLine", AlignKey = "align", IndentKey = "indent";
     private const string SpaceBeforeKey = "spaceBefore", SpaceAfterKey = "spaceAfter", NoSpacingKey = "noParaSpace", BlankLineKey = "blankLine", BlankLineSizeKey = "blankLineSize";
 
-    /// <summary>The minimum leading is a percentage of the font size; the leading is a factor of it.</summary>
-    private const decimal PercentPerFactor = 100;
+    /// <summary>
+    /// Issue #587 (effective computed preview): the line height of the body text as the inspector shows it, in points for
+    /// <see cref="PrintLineHeightRule.Exact"/> and as a factor of the font size otherwise, the book's own included.
+    /// </summary>
+    public decimal LineHeightAmount { get; private init; }
+
+    /// <summary>Issue #587 (effective computed preview): the size of the blank line in em, which applies while <see cref="Spacing"/> is a blank line.</summary>
+    public decimal BlankLineSize { get; private init; }
+
+    /// <summary>The setting that switches on a spacing mode other than the stated space, or null for the stated space.</summary>
+    public string? SpacingModeKey => Spacing switch
+    {
+        PrintParagraphSpacing.None => NoSpacingKey,
+        PrintParagraphSpacing.BlankLine => BlankLineKey,
+        _ => null
+    };
+
+    /// <summary>The settings whose effect on the body text's line height the inspector shows.</summary>
+    public static ImmutableArray<string> LineHeightKeys { get; } = [ LeadingKey, MinimumLeadingKey, ExactLineKey ];
+
+    /// <summary>The settings that choose the spacing mode, with the size of the blank line; the others of <see cref="SpacingKeys"/> are the stated space.</summary>
+    public static ImmutableArray<string> SpacingModeKeys { get; } = [ NoSpacingKey, BlankLineKey, BlankLineSizeKey ];
+
+    /// <summary>The settings whose effect on the space between paragraphs the inspector shows.</summary>
+    public static ImmutableArray<string> SpacingKeys { get; } = [ SpaceBeforeKey, SpaceAfterKey, .. SpacingModeKeys ];
 
     private const string PointUnit = "pt", PixelUnit = "px", EmUnit = "em", Zero = "0";
 
@@ -72,7 +96,7 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
         ArgumentNullException.ThrowIfNull( profile );
         ArgumentNullException.ThrowIfNull( author );
         var rules = new List<string>();
-        var ( rule, lineHeight ) = LineHeightOf( profile, author, rules );
+        var ( rule, lineHeight, amount ) = LineHeightOf( profile, author, rules );
         Inherited( profile, author, AlignKey, CssProperties.TextAlign, value => value.Text, rules );
         Inherited( profile, author, IndentKey, CssProperties.TextIndent, value => Number( value.Number ) + PixelUnit, rules );
 
@@ -91,35 +115,42 @@ public sealed record PrintParagraphStyle( PrintLineHeightRule LineHeightRule, st
             rules.Add( PrintUserCss.Rule( PrintUserCss.Paragraph, CssProperties.MarginBottom, after, true ) );
         }
 
-        return new( rule, lineHeight, spacing, none && blankLine, string.Join( " ", rules ) );
+        return new( rule, lineHeight, spacing, none && blankLine, string.Join( " ", rules ) )
+        {
+            LineHeightAmount = amount,
+            BlankLineSize = PrintProfiles.Value( profile, BlankLineSizeKey ).Number
+        };
     }
 
-    /// <summary>Decides the line height by the exact, minimum and normal settings and adds its rule; the book's own applies where no rule is added.</summary>
-    private static ( PrintLineHeightRule Rule, string? LineHeight ) LineHeightOf( PrintProfile profile, PrintAuthorStyle author, List<string> rules )
+    /// <summary>
+    /// Decides the line height by the exact, minimum and normal settings and adds its rule; the book's own applies where no
+    /// rule is added. The amount is in points for an exact line height and a factor of the font size otherwise.
+    /// </summary>
+    private static ( PrintLineHeightRule Rule, string? LineHeight, decimal Amount ) LineHeightOf( PrintProfile profile, PrintAuthorStyle author, List<string> rules )
     {
         var exact = PrintProfiles.Value( profile, ExactLineKey ).Number;
         if ( exact > 0 )
-            return Override( PrintLineHeightRule.Exact, Number( exact ) + PointUnit, rules );
+            return Override( PrintLineHeightRule.Exact, exact, Number( exact ) + PointUnit, rules );
 
         var leading = PrintUserCss.Resolve( profile, author, LeadingKey );
-        var minimum = PrintProfiles.Value( profile, MinimumLeadingKey ).Number / PercentPerFactor;
+        var minimum = PrintLineHeightFloor.Minimum( profile );
         var raised = leading.Value.Number < minimum;
+        var normal = Math.Max( leading.Value.Number, minimum );
         if ( leading.Origin == PrintSettingOrigin.Profile )
-            return Override( raised ? PrintLineHeightRule.Minimum : PrintLineHeightRule.Normal, Number( Math.Max( leading.Value.Number, minimum ) ), rules );
+            return Override( raised ? PrintLineHeightRule.Minimum : PrintLineHeightRule.Normal, normal, Number( normal ), rules );
         if ( raised && PrintProfiles.States( profile, MinimumLeadingKey ) )
-            return Override( PrintLineHeightRule.Minimum, Number( minimum ), rules );
+            return Override( PrintLineHeightRule.Minimum, minimum, Number( minimum ), rules );
         if ( leading.Origin == PrintSettingOrigin.Document )
-            return ( PrintLineHeightRule.Book, null );
+            return ( PrintLineHeightRule.Book, null, leading.Value.Number );
 
-        var normal = Number( Math.Max( leading.Value.Number, minimum ) );
-        rules.Add( PrintUserCss.Rule( PrintUserCss.Root, CssProperties.LineHeight, normal, false ) );
-        return ( raised ? PrintLineHeightRule.Minimum : PrintLineHeightRule.Normal, normal );
+        rules.Add( PrintUserCss.Rule( PrintUserCss.Root, CssProperties.LineHeight, Number( normal ), false ) );
+        return ( raised ? PrintLineHeightRule.Minimum : PrintLineHeightRule.Normal, Number( normal ), normal );
     }
 
-    private static ( PrintLineHeightRule Rule, string? LineHeight ) Override( PrintLineHeightRule rule, string lineHeight, List<string> rules )
+    private static ( PrintLineHeightRule Rule, string? LineHeight, decimal Amount ) Override( PrintLineHeightRule rule, decimal amount, string lineHeight, List<string> rules )
     {
         rules.Add( PrintUserCss.Rule( PrintUserCss.BodyText, CssProperties.LineHeight, lineHeight, true ) );
-        return ( rule, lineHeight );
+        return ( rule, lineHeight, amount );
     }
 
     /// <summary>

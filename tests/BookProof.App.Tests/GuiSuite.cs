@@ -106,6 +106,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintSettingEffects();
         PrintSettingDependencies();
         PrintSettingDiagnostics();
+        PrintSettingComputedPreview();
         PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
         StylesheetCompletion();

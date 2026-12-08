@@ -40,6 +40,18 @@ public sealed record PrintSettingStatus( PrintSettingDefinition Definition, Reso
     /// <summary>Issue #443 (diagnostics at the field): the parts of the stated value the print takes no part of, each as the print reports it.</summary>
     public ImmutableArray<string> Problems { get; init; } = [];
 
+    /// <summary>
+    /// Issue #587 (effective computed preview): the paragraph style the print lays the body text out with, for a setting of
+    /// the line height or of the space between paragraphs; null for any other setting.
+    /// </summary>
+    public PrintParagraphStyle? Paragraph { get; init; }
+
+    /// <summary>
+    /// Issue #587 (effective computed preview; review of the <c>sourceCss</c> default): what the profile's style policy does
+    /// to the book's own styles, for the settings whose effect on them the inspector shows; null for any other setting.
+    /// </summary>
+    public PrintStyleReview? BookStyles { get; init; }
+
     /// <summary>Whether the profile states the setting at all, whatever the value.</summary>
     public bool Stated => ProfileValue is not null;
 
@@ -83,7 +95,11 @@ public static class PrintSettingStatuses
         {
             Conflict = definition.Excludes is { } excluded && IsOn( profile, definition, author ) && IsOn( profile, Toggle( excluded )!, author ) ? Toggle( excluded ) : null,
             WaitingFor = WaitingFor( profile, definition, author ),
-            Problems = ProblemsOf( profile, definition )
+            Problems = ProblemsOf( profile, definition ),
+            Paragraph = PrintParagraphStyle.LineHeightKeys.Contains( definition.Key ) || PrintParagraphStyle.SpacingKeys.Contains( definition.Key )
+                ? PrintParagraphStyle.Read( profile, author )
+                : null,
+            BookStyles = PrintStylePolicy.ReviewKeys.Contains( definition.Key ) ? PrintStylePolicy.Read( profile ).Review( author ) : null
         };
     }
 

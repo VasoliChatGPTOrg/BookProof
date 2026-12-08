@@ -20,14 +20,16 @@ internal sealed class PrintSettingsPanel
     /// <summary>
     /// What a setting's row shows: its editor, the line that says where the value comes from, and its reset. The row
     /// remembers the value its editor shows, so that an editor reporting that value back states nothing. The problems line
-    /// lists what the print takes no part of in the stated value, and is hidden while there is none.
+    /// lists what the print takes no part of in the stated value, and is hidden while there is none. Issue #587: the computed
+    /// line says what the print makes of the value together with the other settings and the book, hidden while it has nothing to add.
     /// </summary>
-    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, TextBlock problems, Button reset, PrintSettingValue shown )
+    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, TextBlock problems, TextBlock computed, Button reset, PrintSettingValue shown )
     {
         public PrintSettingDefinition Definition { get; } = definition;
         public Control Editor { get; } = editor;
         public TextBlock State { get; } = state;
         public TextBlock Problems { get; } = problems;
+        public TextBlock Computed { get; } = computed;
         public Button Reset { get; } = reset;
         public PrintSettingValue Shown { get; set; } = shown;
     }
@@ -189,6 +191,9 @@ internal sealed class PrintSettingsPanel
 
     /// <summary>What a listed field's problems line shows, or null while it shows none.</summary>
     internal string? ProblemsOf( string key ) => _rows.GetValueOrDefault( key )?.Problems is { IsVisible: true } problems ? problems.Text : null;
+
+    /// <summary>Issue #587: what a listed field's computed line shows, or null while it shows none.</summary>
+    internal string? ComputedOf( string key ) => _rows.GetValueOrDefault( key )?.Computed is { IsVisible: true } computed ? computed.Text : null;
 
     internal Button? ResetOf( string key ) => _rows.GetValueOrDefault( key )?.Reset;
 
@@ -530,7 +535,10 @@ internal sealed class PrintSettingsPanel
         var problems = WrappedText( "" );
         problems.Name = "PrintSettingProblems_" + definition.Key;
         problems.Classes.Add( StudioClasses.FileError );
-        var row = new Row( definition, editor, Text( "", StudioClasses.Muted ), problems, reset, shown )
+        var computed = WrappedText( "" );
+        computed.Name = "PrintSettingComputed_" + definition.Key;
+        computed.Classes.Add( StudioClasses.Muted );
+        var row = new Row( definition, editor, Text( "", StudioClasses.Muted ), problems, computed, reset, shown )
         {
             State =
             {
@@ -556,6 +564,7 @@ internal sealed class PrintSettingsPanel
 
         field.Children.Add( line );
         field.Children.Add( row.State );
+        field.Children.Add( row.Computed );
         field.Children.Add( row.Problems );
         if ( PrintSettingText.Help( definition ) is not { } help )
             return field;
@@ -651,17 +660,20 @@ internal sealed class PrintSettingsPanel
 
     /// <summary>
     /// Says where the row's value comes from, resolved with the book's CSS, and gives the same words to assistive
-    /// technology as the editor's status, followed by what the print takes no part of in the value. The reset is offered while
-    /// the profile states the setting or holds a refused value for it.
+    /// technology as the editor's status, followed by what the print makes of the value (#587) and what it takes no part of
+    /// in it. The reset is offered while the profile states the setting or holds a refused value for it.
     /// </summary>
     private void ShowState( Row row )
     {
         var status = StatusOf( row.Definition.Key );
         row.State.Classes.Set( StudioClasses.FileError, false );
         row.State.Text = PrintSettingText.Status( status );
+        string[] computed = [ .. PrintSettingText.Computed( status ) ];
+        row.Computed.Text = string.Join( Environment.NewLine, computed );
+        row.Computed.IsVisible = computed.Length > 0;
         row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
         row.Problems.IsVisible = !status.Problems.IsEmpty;
-        AutomationProperties.SetItemStatus( row.Editor, status.Problems.Aggregate( row.State.Text, ( text, problem ) => UiText.Format( UiText.TwoPartDetail, text, problem ) ) );
+        AutomationProperties.SetItemStatus( row.Editor, computed.Concat( status.Problems ).Aggregate( row.State.Text, ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) ) );
         row.Reset.IsEnabled = status.Resettable;
     }
 }

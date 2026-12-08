@@ -35,6 +35,8 @@ internal sealed partial class GuiSuite
         CaptureOcrHeuristics();
         CaptureStructureReview();
         CapturePrintProfileFindings();
+        CapturePrintParagraphPreview();
+        CapturePrintSpacingPreview();
         CaptureProofingFindings();
         CaptureCitationStyle();
         CaptureBibliography();
@@ -120,6 +122,28 @@ internal sealed partial class GuiSuite
             findings.Root.BringIntoView();
             Check( findings.List.IsEffectivelyVisible, "The print profile findings must be visible in the capture" );
         } );
+
+    // Issue #587 (effective computed preview; GUI captures): the paragraph fields with a stated minimum line height and a
+    // blank line between paragraphs, each with the line that says what the print makes of it, rendered for review in every theme.
+    private void CapturePrintParagraphPreview() => CapturePrintInspector( "The print inspector's paragraph fields with their computed line height and spacing render in each application theme",
+        "print-paragraph-preview",
+        PreparePrintParagraphPreview,
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false ) );
+
+    /// <summary>Opens the paragraph settings and states a minimum line height and a blank line between paragraphs, as one inspector change.</summary>
+    private static void PreparePrintParagraphPreview( StudioWindow studio )
+    {
+        Execute( studio, "print-paragraph-settings" );
+        var profile = PrintProfiles.Edit( PrintProfiles.Edit( studio.PrintSettings.Profile, "minLeading", PrintSettingValue.Of( 160m ) ), "blankLine", PrintSettingValue.Of( true ) );
+        studio.PrintSettings.Change( profile, UiText.PrintProfileImport );
+    }
+
+    // Issue #587 (effective computed preview; GUI captures): the spacing fields of the same profile, where the blank line
+    // says the space it puts between paragraphs and the stated space after says that the print does not use it meanwhile.
+    private void CapturePrintSpacingPreview() => CapturePrintInspector( "The print inspector's paragraph spacing fields with the blank line's computed effect render in each application theme",
+        "print-spacing-preview",
+        PreparePrintParagraphPreview,
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "blankLineSize", false ) );
 
     /// <summary>
     /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>

@@ -385,7 +385,7 @@ fields and commands edit the inspector's profile in one undoable step each…" (
 and size steps through the history with undo and redo, inspector edits shown in the field). `CoreSuite.PrintInspector`
 checks the registry marks against the engine mappings, the spacing-mode exclusion and dependencies, and the field
 problems; `GuiSuite.PrintSettings` "…say which settings the print does not apply yet…", "…switches off the excluded
-spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons.
+spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons. `CoreSuite.PrintLineHeights` checks the minimum for the book's own line heights (on the page and in the PDF), escaped names, colour shorthands and the computed status; `GuiSuite.PrintSettingPreview` "…shows the print's computed line height…" checks the computed lines through the inspector and ribbon fields.
 
 ### Print settings inspector
 
@@ -415,7 +415,15 @@ a profile file stating both reports the conflict at both fields. `appliesWhen` n
 while its toggle is on (the blank line size, the heuristic options), and a field whose value another field decides,
 such as the paper of a device-sized document, shows its new value at once with the focus kept. The print-only CSS and
 the further property names list what the print takes no part of under their fields, as they are typed
-([#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450)).
+([#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450)). Below its status, each line-height and paragraph-spacing field shows
+what the print computes from all of them: the body text's line height and whether the book, the leading, the minimum or
+the exact height decides it, the space between paragraphs, and that a spacing mode replaces the stated space before and
+after. A stated minimum line height also raises the book's own lower line heights of every element and class, in their
+unit and with their importance (`PrintLineHeightFloor`, applied to the print's copies of the stylesheets and kept style
+attributes); its field counts the line heights it raises and those it cannot compare (absolute lengths, `normal`,
+functions, the `font` shorthand). The colour filter counts the shorthands that keep their colour, the inline styles toggle
+the style attributes its default leaves out, and filters match escaped property names as the engine reads them; the book is
+never edited ([#587](https://github.com/VasoliChatGPTOrg/BookProof/issues/587)).
 
 Ribbon commands bound to a setting in `PrintRibbons` edit it in a compact field, reveal and focus it, open its
 category, or store a toggle or choice and show it checked. `print-profile-save` keeps the profile with the person's presets

@@ -10398,6 +10398,42 @@ Predlog: {4}</value>
   <data name="PrintSettingStateWaitsFor" xml:space="preserve">
     <value>Deluje samo dok je „{0}“ uključeno</value>
   </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>U štampi: razmak redova tačno {0} pt</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>U štampi: prored {0} × veličina slova, podignut na najmanji</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>U štampi: prored {0} × veličina slova</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>U štampi: prored same knjige, {0} × veličina slova</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Proredi iz pravila i stilova same knjige podignuti na najmanji: {0}; knjiga ih zadržava</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Proredi knjige koji se ne porede sa najmanjim, jer nisu zadati u odnosu na veličinu slova: {0}</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Štampa ga ne koristi dok je „{0}“ uključeno</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>U štampi: bez razmaka između pasusa</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>U štampi: prazan red od {0} em između pasusa</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>U štampi: razmak pre i posle svakog pasusa</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Skraćene deklaracije knjige koje zadržavaju boju, jer ih štampa ne rastavlja: {0}</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Atributi style iz knjige koje štampa izostavlja: {0}; knjiga ih zadržava</value>
+  </data>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>Iz CSS-a knjige ({1}): {0}</value>
   </data>

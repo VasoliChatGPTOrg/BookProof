@@ -10398,6 +10398,42 @@ Suggestion: {4}</value>
   <data name="PrintSettingStateWaitsFor" xml:space="preserve">
     <value>Takes effect only while {0} is on</value>
   </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>In the print: lines exactly {0} pt apart</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size, raised to the minimum</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>In the print: the book's own line height, {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Line heights of the book's own rules and styles raised to the minimum: {0}; the book keeps them</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Line heights of the book not compared with the minimum, because they are not relative to the font size: {0}</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Not used in the print while {0} is on</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>In the print: no space between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>In the print: a blank line of {0} em between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>In the print: the space before and after each paragraph</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Shorthand declarations of the book that keep their colour, because the print does not split them: {0}</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Style attributes of the book that the print leaves out: {0}; the book keeps them</value>
+  </data>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>From the book's CSS ({1}): {0}</value>
   </data>

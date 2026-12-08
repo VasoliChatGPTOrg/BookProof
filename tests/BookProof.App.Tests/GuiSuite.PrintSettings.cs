@@ -233,11 +233,12 @@ internal sealed partial class GuiSuite
 
     /// <summary>
     /// Opens <see cref="PrintStyledBook"/> as the revision with a draft typed into its first chapter, and tells whether the books
-    /// and that draft are still as they were opened.
+    /// and that draft are still as they were opened. Issue #587 (computed preview of the book's style attributes) gave it the
+    /// styled chapter's body as a parameter.
     /// </summary>
-    private ( StudioWindow Studio, Func<bool> Untouched ) OpenPrintStyledBook( string stylesheet = PrintBookCss )
+    private ( StudioWindow Studio, Func<bool> Untouched ) OpenPrintStyledBook( string stylesheet = PrintBookCss, string body = PrintStyledBody )
     {
-        var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook( stylesheet ) );
+        var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook( stylesheet, body ) );
         var draft = DraftBefore( studio, "<p", " " );
         return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
     }
@@ -265,13 +266,16 @@ internal sealed partial class GuiSuite
         Pump( studio.ImportPrintProfileAsync() );
     }
 
+    /// <summary>The body of the styled chapter unless a test gives another.</summary>
+    private const string PrintStyledBody = "<p>Styled</p>";
+
     /// <summary>A navigation revision with a chapter that links a stylesheet, <see cref="PrintBookCss"/> unless another is given.</summary>
-    private Book PrintStyledBook( string stylesheet = PrintBookCss )
+    private Book PrintStyledBook( string stylesheet = PrintBookCss, string body = PrintStyledBody )
     {
         var book = NavigationBook();
         AddManifestResource( book, "print-css", "print.css", "text/css", stylesheet );
         AddSpineDocument( book, "styled", "styled.xhtml",
-            "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styled</title><link rel='stylesheet' href='print.css'/></head><body><p>Styled</p></body></html>" );
+            "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styled</title><link rel='stylesheet' href='print.css'/></head><body>" + body + "</body></html>" );
         return Completed( Book.LoadBytesAsync( book.Name, Completed( book.ExportBytesAsync() ) ) );
     }
 

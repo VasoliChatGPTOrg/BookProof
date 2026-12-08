@@ -1,4 +1,6 @@
 using System.Collections.Frozen;
+using System.Globalization;
+using System.Text;
 
 namespace Vipl.BookProof.Core;
 
@@ -57,6 +59,56 @@ internal sealed class CssSource
         var source = new CssSource( declarations );
         source.Block( - 1, false, false );
         return source;
+    }
+
+    /// <summary>
+    /// Issue #587 (escaped properties): a property name as a CSS parser reads it, with its escapes decoded, so that a
+    /// filter or the line-height minimum treats <c>m\61rgin</c> as the <c>margin</c> the print engine sees. A hexadecimal
+    /// escape takes up to six digits and one white space after them; a code point that is zero, a surrogate or beyond
+    /// Unicode reads as the replacement character; a backslash before any other character stands for that character.
+    /// </summary>
+    internal static string PropertyName( string written )
+    {
+        ArgumentNullException.ThrowIfNull( written );
+        var trimmed = written.Trim();
+        if ( !trimmed.Contains( EscapeMark ) )
+            return trimmed;
+        var name = new StringBuilder( trimmed.Length );
+        for ( var index = 0; index < trimmed.Length; index ++ )
+        {
+            if ( trimmed[ index ] != EscapeMark || index + 1 >= trimmed.Length )
+            {
+                name.Append( trimmed[ index ] );
+                continue;
+            }
+
+            index = Unescape( trimmed, index + 1, name ) - 1;
+        }
+
+        return name.ToString();
+    }
+
+    /// <summary>The longest hexadecimal escape, in digits.</summary>
+    private const int MaximumEscapeDigits = 6;
+
+    /// <summary>Appends the character of the escape whose text starts at <paramref name="start"/>, after the backslash, and returns the offset after it.</summary>
+    private static int Unescape( string text, int start, StringBuilder into )
+    {
+        var end = start;
+        while ( end < text.Length && end - start < MaximumEscapeDigits && char.IsAsciiHexDigit( text[ end ] ) )
+        {
+            end ++;
+        }
+
+        if ( end == start )
+        {
+            into.Append( text[ start ] );
+            return start + 1;
+        }
+
+        var code = int.Parse( text.AsSpan( start, end - start ), NumberStyles.HexNumber, CultureInfo.InvariantCulture );
+        into.Append( code == 0 || code > 0x10FFFF || code is >= 0xD800 and <= 0xDFFF ? "�" : char.ConvertFromUtf32( code ) );
+        return end < text.Length && char.IsWhiteSpace( text[ end ] ) ? end + 1 : end;
     }
 
     /// <summary>The line of an offset, from 1.</summary>
