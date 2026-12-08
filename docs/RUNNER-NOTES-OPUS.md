@@ -36,6 +36,46 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #394 Note-style citations in linked footnotes (`62dfec8e`)
+
+State: pushed to main and verified locally; partly implemented. Do **not** close #394: no CI run covers it, and the
+issue's provider and propagation items remain.
+
+- **Markup** follows the existing *Insert footnote* convention, with `CitationNotes` as its one owner:
+  - at the caret, an `a epub:type="noteref" role="doc-noteref"`;
+  - in the same document, an `aside epub:type="footnote" role="doc-footnote"` holding the citation span and a
+    backlink.
+- **Add** (#388) in a note style writes the reference and the note as one Undo step.
+  - A profile that does not allow the markup is refused (`ActiveProfileDisallowsCitationNote`).
+  - An invalid draft is kept, and the Original is refused.
+- **Refresh:**
+  - re-renders citations inside their notes and renumbers the references;
+  - moves inline generated citations into new notes when the style becomes a note style, and back when it becomes an
+    in-text style, with an exact round trip;
+  - keeps a note edited by hand as written, reports it, and still renumbers its reference.
+  - The new change kinds are NoteNumber, MovedIntoNote, MovedIntoText and NoteEdited.
+- **Decisions:**
+  - The note carries no `data-bookproof-generated` marker. The library's generated occurrence and the structure
+    identify it, so the published EPUB stays plain.
+  - The label is the citation's position in reading order (the CSL note number), so hand-written footnotes are not
+    counted.
+  - A new note goes before the next generated note, otherwise at the end of the body. Notes an author moved are not
+    reordered.
+  - A caret inside a footnote gets an inline citation.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 635/635, including 5 new checks in `CoreSuite.CitationNotes.cs`.
+  - GUI: citation 15, bibliography 4, refresh 17, including 2 new checks in `GuiSuite.CitationNotes.cs`.
+  - Single-view 6/6; format 0; clones exit 0; `tests/ci` 121 OK.
+  - The bundled Chicago 18 style gives a repeated work its short form instead of *ibid*. *Ibid* is covered by the
+    Core note-style fixture.
+- **Open:**
+  - Re-reading and comparing provider metadata, and offline or partial provider failures.
+  - Propagation across workspaces, and invalidation of print snapshots.
+  - *Bibliography → Settings*.
+  - Endnotes in another document.
+  - Captures and CI evidence.
+
 ## 2026-12-08 — #603 Platform credential storage for the Zotero Web API key (see `git log --grep "#603"`)
 
 State: pushed to main and verified locally. Do **not** close #603: no CI run covers it, and the Windows and macOS
@@ -120,7 +160,7 @@ remain.
   - GUI: citation 13/0, bibliography 4/0.
   - Format 0; clones exit 0; `tests/ci` 121 OK.
 - **Open:**
-  - Note styles are still inserted at the caret, not into a generated footnote (#394).
+  - Note styles: delivered by #394 in `62dfec8e` (entry above).
   - Without a saved locale, the bibliography uses the style default while citations follow the inherited language.
   - The dialog does not explain that the style's sort can reorder a cluster.
   - The library snapshot has no page, volume or publisher fields.
