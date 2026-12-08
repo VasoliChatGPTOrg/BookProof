@@ -33,6 +33,7 @@ internal sealed partial class GuiSuite
                && locations.Contains( "\n" + UiText.Format( UiText.AutomationLineAdded, 1, "" ), StringComparison.Ordinal )
                && locations.Contains( "<section id='s1'><h2 id='t'>Title</h2><p id='a'>Alpha</p><p id='b'>Beta</p></section>", StringComparison.Ordinal ),
             "The editor did not show the line the move takes from and the line it inserts at: " + locations );
+        SaveCapture( dialog, "move-elements.png" );
         InvokeTextDialogButton( dialog, UiText.Apply, operation );
         Settle( studio );
         var status = studio.GlobalStatus.Text;

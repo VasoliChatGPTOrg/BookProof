@@ -20,10 +20,11 @@ internal sealed class MoveElementsDialog : StudioDialog
     private readonly ComboBox _position;
     private readonly ListBox _findings;
     private readonly TextBlock _summary;
+    // Lines wrap, so the moved markup reads in full even where a whole document is one line.
     private readonly SelectableTextBlock _locations = new()
     {
         FontFamily = Mono,
-        TextWrapping = TextWrapping.NoWrap
+        TextWrapping = TextWrapping.Wrap
     };
     private readonly Button _apply;
     private HtmlMovePreview? _preview;
@@ -76,8 +77,7 @@ internal sealed class MoveElementsDialog : StudioDialog
                 {
                     _findings, At( new ScrollViewer
                     {
-                        Content = _locations,
-                        HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
+                        Content = _locations
                     }, 1 )
                 }
             },

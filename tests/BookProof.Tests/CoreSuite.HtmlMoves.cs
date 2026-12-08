@@ -65,6 +65,42 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #601 (preview all changes to references, identifiers and citation/annotation/reading anchors; duplicate IDs;
+        // failure atomicity): a reader's annotation on moved text is found again at its new place, a move keeps duplicate ids as
+        // they were without making new ones, and a refusal in one document leaves every document of the plan unwritten.
+        await Test( "A move keeps annotations findable at the moved text, creates no duplicate id, and a refusal in one document writes no document",
+            () =>
+            {
+                var source = HtmlChapter( MoveChapter );
+                var annotation = ReadingAnnotations.Create( AnnotationKind.Highlight,
+                    "yellow",
+                    BookSide.Revision,
+                    "a.xhtml",
+                    source,
+                    source.IndexOf( "Beta", StringComparison.Ordinal ),
+                    source.IndexOf( "Beta", StringComparison.Ordinal ) + "Beta".Length,
+                    null,
+                    null );
+                var after = HtmlMovePipeline.Preview( new( "Notes first", "aside p", "section#s1", HtmlMovePosition.FirstChild ), [ new( "a.xhtml", source ) ] ).Changes.Single().After;
+                var place = ReadingAnnotations.Resolve( annotation, after );
+                Check( place.State != BookmarkState.Missing && after.Substring( place.Offset, place.Length ) == "Beta" && place.Offset < after.IndexOf( "Title", StringComparison.Ordinal ),
+                    "The annotation was not found again at the moved text" );
+
+                var duplicated = HtmlChapter( "<section id='s1'></section><p id='d'>One</p><p id='d'>Two</p>" );
+                var moved = HtmlMovePipeline.Preview( new( "First twin", "p:first-of-type", "section#s1", HtmlMovePosition.LastChild ), [ new( "a.xhtml", duplicated ) ] );
+                Check( moved.Findings.Single().MovedIds.SequenceEqual( [ "d" ] ) && CountOf( moved.Changes.Single().After, "id='d'" ) == CountOf( duplicated, "id='d'" ),
+                    "A move changed how many elements share an id" );
+
+                var refused = HtmlMovePipeline.Preview( new( "Asides in", "aside", "section", HtmlMovePosition.LastChild ),
+                    [ new( "a.xhtml", source ), new( "b.xhtml", HtmlChapter( "<section>One</section><section>Two</section><aside>Note</aside>" ) ) ] );
+                Check( !refused.CanApply && refused.Findings.Any( finding => finding.Refusal == HtmlMoveRefusal.AmbiguousDestination )
+                       && refused.Findings.Any( finding => finding.Refusal == HtmlMoveRefusal.None ),
+                    "A plan with one refusing document could still be written" );
+                return Task.CompletedTask;
+
+                static int CountOf( string text, string value ) => ( text.Length - text.Replace( value, "", StringComparison.Ordinal ).Length ) / value.Length;
+            } );
+
         // Issue #601 (one transaction/Undo, stale-plan guard, cancellation; references outside the scope preserved; save/reopen):
         // the session plan changes nothing, the apply is one undoable step, a link from another document to a moved id still
         // resolves, a refused, stale, foreign or cancelled plan writes nothing, and the moved structure survives an export.
