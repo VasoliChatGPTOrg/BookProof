@@ -580,11 +580,9 @@ internal sealed partial class GuiSuite
             Pump( studio.SaveProjectToAsync( saved ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- save failure stays open -->" );
             studio.Session.UpdateDraft( sibling, "<invalid" );
-            studio.Answers.CloseDocument = _ => Task.FromResult( ConfirmationChoice.Save );
-            Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
+            CloseRevisionTabAnswering( studio, "book.xhtml", ConfirmationChoice.Save );
             Check( buffer.Modified && studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) && sibling.Draft == "<invalid" );
-            studio.Answers.CloseDocument = _ => Task.FromResult( ConfirmationChoice.Discard );
-            Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
+            CloseRevisionTabAnswering( studio, "book.xhtml", ConfirmationChoice.Discard );
             Check( !buffer.Modified && sibling is { Modified: true, Draft: "<invalid" } && book.Resources.ContainsKey( "book.xhtml" ) && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "book.xhtml" ) );
             sibling.Discard();
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );

@@ -1,0 +1,72 @@
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    // Issue #584 (follow-up to #577/#422 pinned tabs): closing a pinned tab with a draft still asks about the draft, and only a
+    // confirmed close drops the pin; a removed resource drops its pin (a renamed one keeps it, owner decision recorded on #584);
+    // a pin belongs to one side and path
+    // and survives a comparison, whose header shows the books instead of document tabs. The book never changes except by the confirmed removal.
+    private void PinnedTabAcceptance() => Test( "A pinned tab with a draft asks before it closes, a removed resource drops its pin, and a pin belongs to its side and survives a comparison",
+        () =>
+    {
+        var studio = OpenTwoDocumentTabs();
+        Execute( studio, "pin-document-tab" );
+        Check( studio.State.IsPinned( BookSide.Revision, "second.xhtml" ), "The active tab was not pinned" );
+
+        // Closing directly asks about the draft: Cancel keeps the tab, its pin and the draft; Discard closes it and its pin.
+        var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pinned draft -->" );
+        var draft = buffer.Draft;
+        var prompts = 0;
+        studio.Answers.CloseDocument = _ =>
+        {
+            prompts ++;
+            return Task.FromResult( ConfirmationChoice.Cancel );
+        };
+        Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "second.xhtml" ) ) );
+        Check( prompts == 1 && studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && buffer.Draft == draft && studio.GlobalStatus.Text == UiText.CloseDocumentCanceled,
+            "Cancelling the close of a pinned tab with a draft did not keep the tab, the pin and the draft" );
+        CloseRevisionTabAnswering( studio, "second.xhtml", ConfirmationChoice.Discard );
+        Check( !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && !buffer.Modified
+            && !studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).Contains( "second.xhtml" ),
+            "Discarding did not close the pinned tab and drop its pin" );
+
+        // A removed resource takes its pin with it.
+        studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
+        SelectRevisionFile( Find<TreeView>( studio, "StudioBookTree" ), "book.xhtml" );
+        Execute( studio, "file-add-document", "pin-document-tab" );
+        Check( studio.State.IsPinned( BookSide.Revision, "appendix.xhtml" ), "The added document was not pinned" );
+        SelectRevisionFile( Find<TreeView>( studio, "StudioBookTree" ), "appendix.xhtml" );
+        Execute( studio, "file-remove" );
+        Check( !studio.Session.Project.After!.Resources.ContainsKey( "appendix.xhtml" ) && !studio.State.IsPinned( BookSide.Revision, "appendix.xhtml" ),
+            "Removing a pinned resource kept its pin: " + studio.GlobalStatus.Text );
+        studio.CloseTestSession();
+
+        // With both books open a pin belongs to its side: the Original's document of the same path stays unpinned, and the pin
+        // survives a comparison, whose header shows the books instead of document tabs, and the return to editing.
+        var compare = OpenBooks( NavigationBook(), NavigationBook(), "edit" );
+        Execute( compare, "mode-edit" );
+        compare.ActivateBookSource( BookSide.Revision, "second.xhtml" );
+        Settle( compare );
+        Execute( compare, "pin-document-tab" );
+        compare.ActivateBookSource( BookSide.Original, "second.xhtml" );
+        Settle( compare );
+        Check( compare.State.IsPinned( BookSide.Revision, "second.xhtml" ) && !compare.State.IsPinned( BookSide.Original, "second.xhtml" ),
+            "A pin reached the other side's document of the same path" );
+        Execute( compare, "mode-compare" );
+        Check( compare.CommandUnavailable( "pin-document-tab" ) is not null, "Comparison offers pinning although its tabs are the books" );
+        Execute( compare, "mode-edit" );
+        Check( compare.State.IsPinned( BookSide.Revision, "second.xhtml" ) && !compare.State.IsPinned( BookSide.Original, "second.xhtml" ), "The pin did not survive a comparison" );
+        compare.CloseTestSession();
+    } );
+
+    /// <summary>
+    /// Shared by the docked close (#353) and pinned tab (#584) tests: closes a Revision document tab, answering its draft prompt
+    /// with <paramref name="choice"/>.
+    /// </summary>
+    private static void CloseRevisionTabAnswering( StudioWindow studio, string path, ConfirmationChoice choice )
+    {
+        studio.Answers.CloseDocument = _ => Task.FromResult( choice );
+        Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, path ) ) );
+    }
+}

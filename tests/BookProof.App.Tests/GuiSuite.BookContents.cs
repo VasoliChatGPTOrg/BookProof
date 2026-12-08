@@ -420,7 +420,9 @@ internal sealed partial class GuiSuite
         Check( !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ) && !Tab( "second.xhtml" ).Classes.Contains( "studio-pinned" ), "The command did not release the pin" );
         Execute( studio, "pin-document-tab" );
 
-        // A pin follows a renamed resource and goes with a closed one.
+        // A pin follows a renamed resource and goes with a closed one. #422 (#577) asked a renamed resource to drop its pin;
+        // the owner decided on #584 (2026-12-08) that it keeps it, as renaming does not change the document.
+        // GuiSuite.PinnedTabAcceptance.cs checks the removed resource, the draft prompt and the sides.
         studio.State.RenameResource( BookSide.Revision, "second.xhtml", "renamed.xhtml" );
         Check( studio.State.IsPinned( BookSide.Revision, "renamed.xhtml" ) && !studio.State.IsPinned( BookSide.Revision, "second.xhtml" ), "The pin did not follow the renamed resource" );
         studio.State.RenameResource( BookSide.Revision, "renamed.xhtml", "second.xhtml" );
