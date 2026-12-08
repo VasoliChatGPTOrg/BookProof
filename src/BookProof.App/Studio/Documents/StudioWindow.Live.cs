@@ -614,6 +614,7 @@ public sealed partial class StudioWindow
     {
         _syncScroll.StopAll();
         _sourceEdits.Cancel();
+        _sourceCompletion.Cancel();
         _pendingViewportReads.Clear();
         Views.Clear();
     }

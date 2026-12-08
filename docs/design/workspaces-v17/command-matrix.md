@@ -47,7 +47,7 @@ None.
 | `insert-caption` | Insert | `StudioWindow.TableEditing.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `list-of-figures` | RibbonReferences | `StudioWindow.TableEditing.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
 | `insert-index` | RibbonReferences | `StudioWindow.Footnotes.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
-| `import-references` | RibbonReferences | `StudioWindow.Actions.cs` | — | `GuiSuite.ReferenceImport.cs`<br>`GuiSuite.RibbonCaptures.cs` | ribbon-v8.2 |
+| `import-references` | RibbonReferences | `StudioWindow.Actions.cs` | — | `GuiSuite.ReferenceImport.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TypingCompletion.cs` | ribbon-v8.2 |
 | `add-citation` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs` | ribbon-v8.2 |
 | `link-citation` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
 | `unlink-citations` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |

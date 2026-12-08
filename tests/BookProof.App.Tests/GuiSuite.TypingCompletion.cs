@@ -1,3 +1,5 @@
+using Vipl.BookProof.App.Dialogs.References;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -92,6 +94,43 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
         }
+    } );
+
+    // TD-80 (proposed in #527, docs/design/ARCHITECTURE-AUDIT-527.md): typing completion took its ticket from the one
+    // cancellation slot of the source-changing command workflows, so a keystroke in Code during a workflow's worker phase
+    // cancelled that workflow without any status. Completion now has its own slot, and the command keeps running to its end.
+    private void TypingCompletionDuringCommandWorkflow() => Test( "Typing completion in Code during a reference import's file read leaves the import running to its preview",
+        () =>
+    {
+        var ( studio, _, editor ) = OpenNavigationCode();
+        var path = Path.Combine( TempDirectory, "typing-during-import.bib" );
+        File.WriteAllText( path, "@book{citanka, title={Čitanka}, author={Žić, Ana}, year=2024}" );
+        var citations = studio.Session.Project.Citations;
+        var reading = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        CancellationToken? worker = null;
+        studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( path );
+        studio.Files.ReadResource = async ( file, ct ) =>
+        {
+            worker = ct;
+            await reading.Task;
+            return [ .. await File.ReadAllBytesAsync( file, ct ) ];
+        };
+        var importing = studio.ExecuteAsync( "import-references" );
+        WaitForUi( () => worker is not null || importing.IsCompleted );
+        Check( worker is not null, "The import did not reach its file read: " + studio.GlobalStatus.Text );
+
+        // Opening a tag in Code offers completion while the import's worker waits for its file.
+        editor.CaretOffset = editor.Text.LastIndexOf( "</body>", StringComparison.Ordinal );
+        TypedCompletion( studio, editor, "<" ).Close();
+        Check( worker is { IsCancellationRequested: false } && !importing.IsCompleted, "Typing completion cancelled the import's worker phase" );
+
+        reading.SetResult();
+        WaitForUi( () => studio.OwnedWindows.OfType<ReferenceImportDialog>().Any() || importing.IsCompleted );
+        var preview = studio.OwnedWindows.OfType<ReferenceImportDialog>().SingleOrDefault()
+            ?? throw new CheckFailedException( "The import ended without its preview after typing completion: " + studio.GlobalStatus.Text );
+        InvokeTextDialogButton( preview, UiText.Cancel, importing );
+        Check( ReferenceEquals( citations, studio.Session.Project.Citations ), "Cancelling the import preview changed the project library" );
+        studio.CloseTestSession();
     } );
 
     /// <summary>Opens <paramref name="path"/> of the Revision in its source editor, focused and with completion available.</summary>

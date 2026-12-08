@@ -136,5 +136,20 @@ class ArchitectureTests(unittest.TestCase):
         self.assertIn('studio-file-error', members['styled'].values())
 
 
+    def test_source_command_workflows_have_one_owner_and_completion_its_own_slot(self):
+        # TD-80 (proposed in #527, docs/design/ARCHITECTURE-AUDIT-527.md): typing completion took its ticket from the slot
+        # of the source-changing command workflows, so a keystroke cancelled a command's worker phase. The commands share
+        # one SourceCommandWorkflows (newest wins); completion and other background work keep their own LatestOperation.
+        studio = ROOT / 'src/BookProof.App/Studio'
+        sources = {source: source.read_text(encoding='utf-8') for source in studio.rglob('*.cs')}
+        owners = [f'{source.relative_to(ROOT)}: {match.group(0)}' for source, text in sources.items()
+                  for match in re.finditer(r'\bSourceCommandWorkflows\s+_\w+\s*=', text)]
+        self.assertEqual(['src/BookProof.App/Studio/Editing/StudioWindow.SourceEditing.cs: SourceCommandWorkflows _sourceEdits ='], owners)
+        editing = sources[studio / 'Editing/StudioWindow.SourceEditing.cs']
+        completion = [line.strip() for line in editing.splitlines()
+                      if '_sourceEdits' in line and ('Completion' in line or 'CompleteSource' in line)]
+        self.assertEqual([], completion, 'Completion must not supersede source-changing command workflows')
+        self.assertIn('_sourceCompletion.RunAsync( async work =>', editing)
+
 if __name__ == '__main__':
     unittest.main()
