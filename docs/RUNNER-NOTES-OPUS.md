@@ -36,6 +36,46 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #606 Versioned reference schemes and stable textual coordinates (see `git log --grep "#606"`, local `db528c9d`)
+
+State: pushed to main and verified locally (Core slice, no UI). Do **not** close #606: no CI run covers it, and six
+design decisions in `docs/design/reference-coordinates.md` need the owner's review.
+
+- **Model** (`Core/References/Coordinates/`, `ReviewProject.References` = `ReferenceSystemLibrary`):
+  `ReferenceWork` (optional identifiers such as a CTS URN, stored only, never looked up), `ReferenceSource` (an
+  edition, optionally a citation-library `BibliographicKey`), `ReferenceScheme` (`Id` + `Revision`; tied to one
+  edition such as Kant A 1781 / B 1787 or source page labels, or edition-less and canonical for the work), levels
+  typed `Number` / `Enumeration` / `Text` with prefixes, structured `ReferenceLabel`, point or range
+  `ReferenceLocator`.
+- **Labels:** `Parse`, `Format`, `Compare`, `Contains` handle Kant A/B, Stephanus, Bekker, Bible (Јн 1:14), source page
+  labels and a user-defined Aquinas scheme without special code, including abbreviated ranges (A51–53, 514a–c,
+  1094a1–5, Јн 1:14–2:3); labels are NFC-normalized.
+- **Coordinates:** `ReferenceCoordinate` reuses the #383 `CitationAnchor` for start and optional end (a point marker
+  runs to the next coordinate of the same scheme); no anchor means `Unplaced`; `Alternatives` keeps uncertain readings
+  (an OCR marker read as A51 or A57). `Resolve(book)` reports Resolved, Unplaced, Missing, TextChanged, Ambiguous and
+  the Duplicate / Uncertain flags without changing the book; `Find(locator)` returns all matches.
+- **Editing:** `EditingSession.ChangeReferences` follows `ChangeCitations` (stale snapshot, pending draft in an
+  anchored document and unresolvable anchors refused; one Undo step keeping drafts; identical change records
+  nothing). Rename and split relocate anchors through `CitationAnchors.Relocation`, now shared with citations
+  (`Relocate` and `ValidateCitations` unchanged); a manual merge is found by unique element ID; replacing the revision
+  keeps the library but marks every coordinate unplaced.
+- **Persistence:** new `references.json` archive entry, format 1, written by a source-generated
+  `JsonSerializerContext` (no new reflection JSON), deterministic bytes, written only when non-empty; older projects
+  open with an empty library; newer version, malformed JSON, unknown or duplicate members and invalid libraries fail
+  with localized messages (6 new `ErrorText` strings, en and sr-Latn); older builds keep the entry as an unconsumed
+  attachment. Nothing goes into the exported EPUB yet.
+- **Owner decisions** (`reference-coordinates.md`, linked from `citation-model.md` and `PROJECT-FORMAT.md`): a separate
+  library rather than citation library v2; a separate archive entry rather than a manifest member (independent of
+  TD-75's manifest work); #383 anchors rather than XHTML markup or EPUB CFI (requires an element ID, which #607's
+  capture would add); declared levels and prefixes rather than free strings or regex; point markers by default,
+  invalid libraries refused whole; project-only data for now, with the EPUB representation left to #608.
+- **New tests:** `CoreSuite.ReferenceCoordinates` (8 checks with #606 provenance); the split/rename check was shown to
+  fail with relocation turned off. No existing test changed.
+- **Local evidence (on `89757356`):** Release build 0 warnings; Core 706/706; GUI undo 102/102 (before the final
+  rebase); format 0; clones exit 0; `tests/ci` 123 OK.
+- **Open:** no command or UI; #607 (capture and provenance), #608 (navigation, extents, export) and #609 (edition
+  correspondences) should build on this model.
+
 ## 2026-12-08 — #597 Grids, custom signatures, right-bound imposition, bleed, fold marks and printer calibration (see `git log --grep "#597"`, local `89ed246b`)
 
 State: pushed to main and verified locally. Do **not** close #597: no CI run covers it, nothing was checked on a real
