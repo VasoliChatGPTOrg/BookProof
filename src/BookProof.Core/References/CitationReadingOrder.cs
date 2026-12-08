@@ -19,7 +19,7 @@ internal sealed record ReadingOrderCitation( int Index, CitationOccurrence Occur
 /// bibliography (#393) and Refresh (#394). Reading order is the spine: a citation counts when its anchor resolves in a spine
 /// document (<see cref="CitationAnchors.Resolve"/> looks only there), ordered by the document's spine position, then by where its
 /// anchored text starts in that document's text, so a citation inside the element of another reads before that one's text when it
-/// comes first. A citation whose anchor does not
+/// comes first. A citation in a note is read where the text refers to that note (#394). A citation whose anchor does not
 /// resolve in the spine — its text removed or edited, its ID ambiguous, or its document outside the spine — is left out of every
 /// command alike and counted in <see cref="LeftOut"/>, so each command can tell the reader. Add citation refuses a caret outside
 /// the spine for the same reason.
@@ -99,7 +99,8 @@ public sealed class CitationReadingOrder
     /// <summary>
     /// Splits the citations around a caret in the document at <paramref name="path"/>, whose edited source and elements are given:
     /// a citation in an earlier spine document, or in an anchor element that ends before the caret, comes before it; a citation whose
-    /// anchor element encloses the caret comes before it when its text starts before the caret, and is returned as enclosing.
+    /// anchor element encloses the caret comes before it when its text starts before the caret, and is returned as enclosing. A
+    /// citation in a note is placed where its note reference is (<see cref="CitationNotes.ReadAt"/>).
     /// A citation of this document whose anchor element is not in the edited source is left out.
     /// </summary>
     internal CitationPlacementOrder Place( Book revision, string path, string source, SourceElement[] elements, int caret, CancellationToken ct )
@@ -128,7 +129,7 @@ public sealed class CitationReadingOrder
             }
             else
             {
-                precedes = element.OpenEnd <= caret;
+                precedes = CitationNotes.ReadAt( elements, element ).OpenEnd <= caret;
             }
             ( precedes ? before : after ).Add( citation.Occurrence );
         }
@@ -150,20 +151,57 @@ public sealed class CitationReadingOrder
             return starts[ id ] + start;
 
         starts = new( StringComparer.Ordinal );
+        var references = new Dictionary<string, List<int>>( StringComparer.Ordinal );
+        List<IElement> notes = [];
         var offset = 0;
         foreach ( var node in revision.FindDocument( path )!.Dom.Descendants() )
         {
             switch ( node )
             {
-                case IElement { Id: { Length: > 0 } elementId }:
-                    starts.TryAdd( elementId, offset );
+                case IElement element:
+                    if ( element.Id is { Length: > 0 } elementId )
+                    {
+                        starts.TryAdd( elementId, offset );
+                    }
+                    if ( Semantics.IsNoteRef( element ) && element.GetAttribute( MarkupAttributes.Href ) is { } href && href.StartsWith( '#' ) )
+                    {
+                        var target = Uri.UnescapeDataString( href[ 1 .. ] );
+                        if ( !references.TryGetValue( target, out var offsets ) )
+                        {
+                            offsets = [];
+                            references[ target ] = offsets;
+                        }
+                        offsets.Add( offset );
+                    }
+                    else if ( Semantics.IsNote( element ) && element.Id is { Length: > 0 } )
+                    {
+                        notes.Add( element );
+                    }
                     break;
                 case IText text:
                     offset += text.Data.Length;
                     break;
             }
         }
+        ReadNotesAtReferences( starts, references, notes );
         textStarts[ path ] = starts;
         return starts[ id ] + start;
+    }
+
+    /// <summary>
+    /// A note is read where the text refers to it (#394): every element with an ID inside a note that exactly one reference of the same
+    /// document links to starts at that reference, as <see cref="CitationNotes.ReadAt"/> places it in a source.
+    /// </summary>
+    private static void ReadNotesAtReferences( Dictionary<string, int> starts, Dictionary<string, List<int>> references, List<IElement> notes )
+    {
+        foreach ( var note in notes )
+        {
+            if ( !references.TryGetValue( note.Id!, out var offsets ) || offsets is not [ var reference ] )
+                continue;
+            foreach ( var inner in note.Descendants<IElement>().Where( element => element.Id is { Length: > 0 } ) )
+            {
+                starts[ inner.Id! ] = reference;
+            }
+        }
     }
 }

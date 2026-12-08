@@ -7365,6 +7365,15 @@ Predlog: {4}</value>
   <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
     <value>Jezik bibliografije · {0}#{1}</value>
   </data>
+  <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
+    <value>Broj fusnote citata {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoNoteLocation" xml:space="preserve">
+    <value>Citat {0} prelazi u fusnotu · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoTextLocation" xml:space="preserve">
+    <value>Citat {0} prelazi iz fusnote u tekst · {1}#{2}</value>
+  </data>
   <data name="RefreshCitationsBefore" xml:space="preserve">
     <value>Pre: {0}</value>
   </data>
@@ -7394,6 +7403,9 @@ Predlog: {4}</value>
   </data>
   <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
     <value>Generisana bibliografija u {0}#{1} sadrži i nešto osim generisanih stavki, pa ostaje kako je napisana.</value>
+  </data>
+  <data name="RefreshCitationsKeptNote" xml:space="preserve">
+    <value>Fusnota generisanog citata u {0}#{1} sadrži i nešto osim citata „{2}”, pa ostaje kako je napisana; stil u tekstu daje „{3}”.</value>
   </data>
   <data name="RefreshCitationsApply" xml:space="preserve">
     <value>Primeni osvežavanje</value>

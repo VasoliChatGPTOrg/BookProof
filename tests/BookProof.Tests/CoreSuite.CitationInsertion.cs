@@ -55,6 +55,11 @@ internal sealed partial class CoreSuite
         return ( result, preview );
     }
 
+    /// <summary>Whether the occurrence is the chapter's first generated citation, anchored on its element with the text and resolved there.</summary>
+    private static bool IsFirstGeneratedCitation( EditingSession session, CitationOccurrence occurrence, string text ) =>
+        occurrence is { Ownership: CitationOwnership.Generated } && occurrence.Anchor == new CitationAnchor( InsertionChapter, "bookproof-citation-1", text ) &&
+        CitationAnchors.Resolve( session.Project.After!, occurrence.Anchor ).Status == CitationAnchorStatus.Resolved;
+
     private static string GeneratedSpan( string id, CitationPreview preview ) => $"<span id=\"{id}\">{preview.Xhtml}</span>";
 
     private static BibliographicKey[] RecordKeys( EditingSession session ) => [ .. session.Project.Citations.Items.Select( record => record.Key ) ];
@@ -111,9 +116,7 @@ internal sealed partial class CoreSuite
                     Findings = inserted.Findings
                 } && revised == source.Insert( caret, span ) && result == new SourceStructureResult( revised, caret + span.Length, caret + span.Length ),
                     "The citation was not inserted at the caret as previewed: " + revised );
-                Check( occurrence is { Ownership: CitationOwnership.Generated } && occurrence.Items.SequenceEqual( items ) && occurrence.Id != Guid.Empty
-                       && occurrence.Anchor == new CitationAnchor( InsertionChapter, "bookproof-citation-1", preview.Text )
-                       && CitationAnchors.Resolve( session.Project.After!, occurrence.Anchor ).Status == CitationAnchorStatus.Resolved
+                Check( IsFirstGeneratedCitation( session, occurrence, preview.Text ) && occurrence.Items.SequenceEqual( items ) && occurrence.Id != Guid.Empty
                        && session.Project.Citations.Items.SequenceEqual( library.Items ) && session.HistoryCount == history + 1,
                     "The generated citation was not recorded with its identity, records and anchor in one step" );
                 Check( originalPreserved() && Revised( "appendix.xhtml" ).Contains( "<p>Appendix</p>", StringComparison.Ordinal ),

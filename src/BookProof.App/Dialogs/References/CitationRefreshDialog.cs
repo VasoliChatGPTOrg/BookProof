@@ -59,6 +59,9 @@ internal sealed class CitationRefreshDialog : StudioDialog
     {
         CitationRefreshTarget.Citation => UiText.Format( UiText.RefreshCitationsCitationLocation, change.Position, change.Path, change.ElementId ),
         CitationRefreshTarget.BibliographyEntry => UiText.Format( UiText.RefreshCitationsEntryLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.NoteNumber => UiText.Format( UiText.RefreshCitationsNoteNumberLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.MovedIntoNote => UiText.Format( UiText.RefreshCitationsIntoNoteLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.MovedIntoText => UiText.Format( UiText.RefreshCitationsIntoTextLocation, change.Position, change.Path, change.ElementId ),
         _ => UiText.Format( UiText.RefreshCitationsLanguageLocation, change.Path, change.ElementId )
     };
 
@@ -70,6 +73,7 @@ internal sealed class CitationRefreshDialog : StudioDialog
         CitationRefreshKeptReason.ManualEdit => UiText.Format( UiText.RefreshCitationsKeptEdited, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
         CitationRefreshKeptReason.InsideLinkedText => UiText.Format( UiText.RefreshCitationsKeptInsideLinked, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
         CitationRefreshKeptReason.RendersEmpty => UiText.Format( UiText.RefreshCitationsKeptEmpty, kept.Path, kept.ElementId ),
+        CitationRefreshKeptReason.NoteEdited => UiText.Format( UiText.RefreshCitationsKeptNote, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
         _ => UiText.Format( UiText.RefreshCitationsKeptBibliography, kept.Path, kept.ElementId )
     };
 

@@ -7365,6 +7365,15 @@ Suggestion: {4}</value>
   <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
     <value>Bibliography language · {0}#{1}</value>
   </data>
+  <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
+    <value>Note number of citation {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoNoteLocation" xml:space="preserve">
+    <value>Citation {0} moves into a footnote · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoTextLocation" xml:space="preserve">
+    <value>Citation {0} moves from its footnote into the text · {1}#{2}</value>
+  </data>
   <data name="RefreshCitationsBefore" xml:space="preserve">
     <value>Before: {0}</value>
   </data>
@@ -7394,6 +7403,9 @@ Suggestion: {4}</value>
   </data>
   <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
     <value>The generated bibliography at {0}#{1} holds content besides its generated entries and stays as written.</value>
+  </data>
+  <data name="RefreshCitationsKeptNote" xml:space="preserve">
+    <value>The footnote of the generated citation at {0}#{1} holds more than the citation “{2}” and stays as written; the style renders “{3}” in the text.</value>
   </data>
   <data name="RefreshCitationsApply" xml:space="preserve">
     <value>Apply refresh</value>

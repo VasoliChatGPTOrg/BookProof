@@ -112,7 +112,9 @@ document's spine position, then by where its anchored text starts in that docume
 of another reads before that citation's text when it comes first. A citation whose
 anchor does not resolve in the spine (its text removed or edited, its ID ambiguous, or its document outside the spine) is left
 out of every command alike and counted, and each dialog says how many were left out. Add citation refuses a caret in a document
-outside the spine, since its citation would be neither numbered nor listed. In a note style each citation counts as its own
+outside the spine, since its citation would be neither numbered nor listed. A citation in a note is read where the text refers to
+that note (#394): an element inside a note with an ID that exactly one note reference of the same document links to is placed at
+that reference, both in `CitationReadingOrder` and in Add citation's placement (`CitationNotes.ReadAt`). In a note style each citation counts as its own
 note, numbered from 1 in reading order, in the Add citation preview as in every other rendering.
 
 ## Adding a citation
@@ -138,8 +140,49 @@ not re-rendered when a new one changes their numbering or position; that is Refr
 
 `CitationStyles.Choice` resolves the project style setting (#392): the bundled BookProof author-date style
 (`References/Csl/Styles/bookproof-author-date.csl`) for a library without a style, the chosen bundled or imported style
-otherwise, and a refusal for a saved style this BookProof cannot resolve instead of rendering with the wrong one. Note styles render their citation at the caret like an in-text style; placing it
-in a generated footnote is not implemented.
+otherwise, and a refusal for a saved style this BookProof cannot resolve instead of rendering with the wrong one. In a note style
+the citation goes into a footnote (see *Citations in a note style*).
+
+## Citations in a note style
+
+When the project style is a note style (Chicago notes and bibliography, or an imported `class="note"` style), a generated citation
+lives in a footnote that the text links to (#394). `CitationNotes` is the one owner of that markup, which follows the notes Insert
+footnote writes (`SourceFootnotes`), so the book holds only ordinary EPUB 3 note markup:
+
+- at the citation's place, a note reference `<a id="bookproof-ref-N" href="#bookproof-note-N" epub:type="noteref"
+  role="doc-noteref">` whose label is the citation's note number;
+- in the same document, an `<aside id="bookproof-note-N" epub:type="footnote" role="doc-footnote">` holding one paragraph with
+  the citation's `<span id="bookproof-citation-N">` and a backlink (`epub:type="backlink"`, `role="doc-backlink"`, `↩`).
+
+Decisions:
+
+- **Marking.** The note carries no `data-bookproof-generated` marker. It is generated because the library records the span it
+  holds as a `Generated` occurrence, exactly as for a citation in the text; the structure (the span's parent paragraph, its parent
+  footnote with an ID and exactly one reference outside it in the same document) identifies the note. This keeps the published book
+  free of BookProof vocabulary and needs no validation exception, unlike the generated bibliography's section marker.
+- **Numbering.** The label is the citation's position in reading order, which is the CSL note number the processor renders positions
+  such as ibid with; every citation of a note style counts as its own note, as the reading order already specified, so a linked
+  citation in the text also takes a number. Footnotes written by hand are not counted.
+- **Placement.** A new note goes before the footnote of the first generated note citation that follows it in its document, so the
+  notes stay in reading order, otherwise at the end of the body. Refresh renumbers labels but does not reorder footnotes that an author
+  moved.
+- **In a note.** A caret already inside a footnote or endnote receives the citation in the text of that note, without a new note;
+  Refresh leaves such a citation in place.
+- **Language.** The citation renders in the language of its note reference's place, which is the caret's, in Add citation and in
+  Refresh alike.
+
+Add citation (#388) writes the reference and the footnote in the same Undo step as the occurrence, after checking that the profile
+allows `a`, `aside`, `p` and `span` with `id`, `href`, `epub:type`, `role` and `xmlns:epub` (otherwise it is refused with
+`ActiveProfileDisallowsCitationNote`) and that no validation finding is introduced. The anchor of a linked citation whose element
+encloses the caret moves by the label's length. A refresh right after an add plans nothing for the added note.
+
+Refresh (#394) in a note style rewrites a generated footnote's span when its rendering changed, renumbers each generated note's
+reference whose label is not its position (also for a note whose citation was edited by hand, which keeps its text and is reported,
+but not for a reference inside linked citation text), and moves a generated citation in the text into a new footnote. In an in-text
+style it moves a generated note's citation back to the place of its reference and removes the footnote, restoring the markup Add
+citation writes in that style; a footnote holding anything besides the citation and its backlinks is kept and reported. The preview
+lists these changes as *Note number*, *moves into a footnote* and *moves from its footnote into the text*. A plan that moves citations into
+footnotes is refused, with the same reason as Add citation, under a profile that does not allow their markup.
 
 ## Export contract
 
@@ -262,6 +305,8 @@ citations, and the bibliography renders in the saved locale or the style's defau
 - keeps linked printed or OCR text as written and reports it when the style renders it differently;
 - keeps a generated citation whose text no longer equals the text it was generated with (the author edited it), one inside the
   text of a linked citation and one the style renders empty, and reports each with the text the style renders;
+- in a note style renumbers note references and moves generated citations into footnotes, and in an in-text style moves them out
+  (see *Citations in a note style*);
 - replaces the entries of the generated bibliography with the rendering's, in the style's order and with the IDs generation
   derives from their records, and its `lang`/`xml:lang` with the rendering's language. The section, its heading and its ID stay.
   A section whose generated structure changed or that holds content besides its entries is kept and reported.

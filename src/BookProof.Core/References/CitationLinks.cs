@@ -55,17 +55,31 @@ public static partial class CitationLinks
     }
 
     /// <summary>The first citation element ID that no spine document of the book and no element of the edited source uses.</summary>
-    internal static string NewElementId( Book revision, IEnumerable<SourceElement> source )
+    internal static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
+
+    /// <summary>
+    /// Gives new element IDs from a stem: the first numbered ID that no spine document of the book, no element of the edited source and no
+    /// ID given before uses.
+    /// </summary>
+    internal static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source )
     {
         var ids = revision.Documents
             .SelectMany( document => document.Dom.All.Select( element => element.Id ) )
             .Concat( source.Select( element => element.Id ) )
             .OfType<string>()
             .ToHashSet( StringComparer.Ordinal );
-        return Enumerable.Range( 1, int.MaxValue )
-            .Select( number => LinkIdStem + "-" + number.ToString( CultureInfo.InvariantCulture ) )
-            .First( candidate => !ids.Contains( candidate ) );
+        return stem =>
+        {
+            var id = Enumerable.Range( 1, int.MaxValue )
+                .Select( number => stem + "-" + number.ToString( CultureInfo.InvariantCulture ) )
+                .First( candidate => !ids.Contains( candidate ) );
+            ids.Add( id );
+            return id;
+        };
     }
+
+    /// <summary>Gives new citation element IDs, as <see cref="ElementIds"/> does.</summary>
+    internal static string NewElementId( Func<string, string> ids ) => ids( LinkIdStem );
 
     /// <summary>The source with the target block given its new ID; the visible text and every other byte stay as they were.</summary>
     internal static string GiveId( string source, CitationLinkTarget target, CancellationToken ct = default )

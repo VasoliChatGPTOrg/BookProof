@@ -2027,6 +2027,9 @@ POSLE
   <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
     <value>Aktivni profil validacije ne dozvoljava element span i atribut ID koji su potrebni citatu.</value>
   </data>
+  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava oznake fusnote koje su potrebne citatu u stilu sa fusnotama: elemente a, aside, p i span sa atributima id, href, epub:type, role i xmlns:epub.</value>
+  </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Ponovljen ID</value>
   </data>

@@ -17,6 +17,12 @@ public sealed record CitationPreview( string Xhtml, string Text, ImmutableArray<
 internal sealed record CitationInsertionPlan( string Source, SourceStructureResult Result, CitationLibrary Library );
 
 /// <summary>
+/// The footnote a citation in a note style goes into (#394): the IDs of its note reference and note, and where in the source, before the
+/// edit, the note is inserted.
+/// </summary>
+internal sealed record CitationNoteInsertion( string ReferenceId, string NoteId, int Offset );
+
+/// <summary>
 /// A citation whose anchor element encloses the caret, with the caret and selection as offsets in that element's DOM text; inserting
 /// before its text shifts its anchor.
 /// </summary>
@@ -46,6 +52,7 @@ public sealed class CitationInsertionContext
     private readonly int _anchor;
     private readonly int _caret;
     private readonly string _newId;
+    private readonly CitationNoteInsertion? _note;
 
     internal CitationInsertionContext( CitationLibrary library,
         CitationStyleChoice choice,
@@ -58,6 +65,7 @@ public sealed class CitationInsertionContext
         CitationPlacementOrder placed,
         ImmutableArray<EnclosingCitation> enclosing,
         string newId,
+        CitationNoteInsertion? note,
         int leftOut )
     {
         _library = library;
@@ -69,6 +77,7 @@ public sealed class CitationInsertionContext
         _after = placed.After;
         _enclosing = enclosing;
         _newId = newId;
+        _note = note;
         Path = path;
         Language = language;
         ReplaceRefusal = replaceRefusal;
@@ -98,12 +107,20 @@ public sealed class CitationInsertionContext
     /// <summary>The cluster as it renders at this position; an empty or unknown cluster is refused.</summary>
     public CitationPreview Preview( ImmutableArray<CitationItem> items, CancellationToken ct = default ) => Render( Guid.Empty, items, ct );
 
-    /// <summary>The source with the rendered citation and the library with its occurrence and every enclosing anchor it shifts.</summary>
+    /// <summary>
+    /// The source with the rendered citation and the library with its occurrence and every enclosing anchor it shifts. In a note style the
+    /// caret receives a note reference numbered as the citation's note and the citation goes into a new footnote (#394), unless the caret
+    /// is already in the text of a note.
+    /// </summary>
     internal CitationInsertionPlan Apply( CitationPlacement placement, ImmutableArray<CitationItem> items, ValidationProfile profile, CancellationToken ct )
     {
         if ( !profile.AllowedElements.Contains( HtmlTags.Span ) || !profile.AllowedAttributes.Contains( MarkupAttributes.Id ) )
         {
             throw new InvalidDataException( ErrorText.ActiveProfileDisallowsCitation );
+        }
+        if ( _note is not null && !CitationNotes.Allows( profile ) )
+        {
+            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsCitationNote );
         }
         var replace = placement == CitationPlacement.ReplaceSelection;
         if ( replace && ReplaceRefusal is not null )
@@ -113,14 +130,21 @@ public sealed class CitationInsertionContext
 
         var id = Guid.NewGuid();
         var rendered = Render( id, items, ct );
-        var markup = $"<{HtmlTags.Span} {MarkupAttributes.Id}=\"{_newId}\">{rendered.Xhtml}</{HtmlTags.Span}>";
-        var text = CitationLinks.Visible( markup, 0, markup.Length );
+        var inline = CitationNotes.InlineMarkup( _newId, rendered.Xhtml );
+        var text = CitationLinks.Visible( inline, 0, inline.Length );
+        var markup = _note is null ? inline : CitationNotes.ReferenceMarkup( _note.ReferenceId, _note.NoteId, CitationNotes.Label( _before.Length + 1 ) );
+        var shown = CitationLinks.Visible( markup, 0, markup.Length );
         var ( start, end ) = ( Math.Min( _anchor, _caret ), Math.Max( _anchor, _caret ) );
         var at = replace ? start : _caret;
-        var updated = SourceText.ApplyEdits( _source, [ ( at, replace ? end - start : 0, markup ) ], ct );
+        var removedSource = replace ? end - start : 0;
+        var updated = SourceText.ApplyEdits( _source, [ ( at, removedSource, markup ) ], ct );
         var result = replace || _anchor == _caret ? new SourceStructureResult( updated, at + markup.Length, at + markup.Length )
             : _caret < _anchor ? new( updated, _anchor + markup.Length, _caret + markup.Length )
             : new SourceStructureResult( updated, _anchor, _caret );
+        if ( _note is not null )
+        {
+            result = WithNote( result, _note.Offset < at ? _note.Offset : _note.Offset + markup.Length - removedSource, rendered.Xhtml, ct );
+        }
 
         var occurrences = _library.Occurrences.ToBuilder();
         foreach ( var enclosing in _enclosing )
@@ -132,15 +156,24 @@ public sealed class CitationInsertionContext
             {
                 Anchor = enclosing.Occurrence.Anchor with
                 {
-                    Start = enclosing.Occurrence.Anchor.Start + text.Length - removed
+                    Start = enclosing.Occurrence.Anchor.Start + shown.Length - removed
                 }
             };
         }
         occurrences.Add( new( id, CitationOwnership.Generated, new( Path, _newId, text ), items ) );
-        return new( updated, result, _library with
+        return new( result.Text, result, _library with
         {
             Occurrences = occurrences.ToImmutable()
         } );
+    }
+
+    /// <summary>The edited source with the citation's footnote inserted at <paramref name="offset"/>, and the selection moved past it when it follows.</summary>
+    private SourceStructureResult WithNote( SourceStructureResult result, int offset, string xhtml, CancellationToken ct )
+    {
+        var note = CitationNotes.NoteMarkup( _note!.NoteId, _note.ReferenceId, _newId, xhtml );
+        return new( SourceText.ApplyEdits( result.Text, [ ( offset, 0, note ) ], ct ), Shift( result.Anchor ), Shift( result.Active ) );
+
+        int Shift( int position ) => position > offset ? position + note.Length : position;
     }
 
     private CitationPreview Render( Guid id, ImmutableArray<CitationItem> items, CancellationToken ct )
@@ -209,11 +242,29 @@ public static class CitationInsertion
 
         var language = choice.LanguageIn( parent, revision );
         var refusal = start == end ? null : ReplaceRefusal( source, elements, start, end, enclosing );
-        var newId = CitationLinks.NewElementId( revision, elements );
-        return new( library, choice, path, source, anchor, active, language, refusal, placed, enclosing, newId, order.LeftOut );
+        var ids = CitationLinks.ElementIds( revision, elements );
+        var newId = CitationLinks.NewElementId( ids );
+        var note = choice.Option.Style.IsNoteStyle && !CitationNotes.InNote( elements, active ) ? NoteInsertion( path, elements, placed, ids ) : null;
+        return new( library, choice, path, source, anchor, active, language, refusal, placed, enclosing, newId, note, order.LeftOut );
 
         int TextOffset( AnchoredCitation entry, int offset ) =>
             CitationLinks.Visible( source, entry.ContentStart, Math.Clamp( offset, entry.ContentStart, entry.ContentEnd ) ).Length;
+    }
+
+    /// <summary>
+    /// The footnote of a citation in a note style (#394), placed before the note of the first generated note citation after the caret in
+    /// this document, so the notes stay in reading order, or else at the end of the body.
+    /// </summary>
+    private static CitationNoteInsertion NoteInsertion( string path, SourceElement[] elements, CitationPlacementOrder placed, Func<string, string> ids )
+    {
+        var following = placed.After
+            .Where( occurrence => occurrence.Ownership == CitationOwnership.Generated && occurrence.Anchor.Path == path )
+            .Select( occurrence => elements.FirstOrDefault( element => element.Id == occurrence.Anchor.ElementId ) )
+            .OfType<SourceElement>()
+            .Select( element => CitationNotes.Of( elements, element ) )
+            .FirstOrDefault( note => note is not null );
+        var ( referenceId, noteId ) = CitationNotes.NewIds( ids );
+        return new( referenceId, noteId, CitationNotes.Insertion( elements, following ) );
     }
 
     /// <summary>The innermost body element whose content holds the range, when it accepts phrasing content.</summary>

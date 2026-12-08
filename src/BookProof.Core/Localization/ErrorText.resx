@@ -2027,6 +2027,9 @@ AFTER
   <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
     <value>The active validation profile does not allow the span element and ID attribute a citation needs.</value>
   </data>
+  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
+    <value>The active validation profile does not allow the note markup a citation in a note style needs: the a, aside, p and span elements with the id, href, epub:type, role and xmlns:epub attributes.</value>
+  </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Duplicate ID</value>
   </data>

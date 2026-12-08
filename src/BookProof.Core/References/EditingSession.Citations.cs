@@ -95,7 +95,8 @@ public sealed partial class EditingSession
 
     /// <summary>
     /// Why a previewed refresh cannot be applied now, or null when it can: the revision, the library or a document changed since the
-    /// preview, a draft is invalid, or a document the refresh rewrites has a pending draft.
+    /// preview, a draft is invalid, a document the refresh rewrites has a pending draft, or the profile does not allow the footnotes the
+    /// refresh moves citations into.
     /// </summary>
     public string? CitationRefreshRefusal( CitationRefreshPlan plan )
     {
@@ -108,6 +109,8 @@ public sealed partial class EditingSession
             return ErrorText.CitationRefreshOutOfDate;
         if ( DraftPolicy.RevisionChangeBlocked( Buffers ) is { } blocked )
             return blocked;
+        if ( plan.Changes.Any( change => change.Target == CitationRefreshTarget.MovedIntoNote ) && !CitationNotes.Allows( Project.Profile ) )
+            return ErrorText.ActiveProfileDisallowsCitationNote;
         return plan.Paths.FirstOrDefault( path => FindBuffer( BookSide.Revision, path )?.Modified == true ) is { } drafted
             ? ErrorText.Format( ErrorText.CitationRefreshDraftPending, drafted )
             : null;

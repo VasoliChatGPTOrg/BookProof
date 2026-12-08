@@ -237,6 +237,7 @@ internal sealed partial class GuiSuite : IDisposable
         CitationStyleChecks();
         BibliographyChecks();
         CitationRefreshChecks();
+        CitationNoteChecks();
         AccessibilityAuditChecks();
         SourceLintChecks();
         ReadingAnnotationChecks();

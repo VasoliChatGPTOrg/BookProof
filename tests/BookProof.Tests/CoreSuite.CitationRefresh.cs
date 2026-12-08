@@ -175,6 +175,8 @@ internal sealed partial class CoreSuite
 
         // Issue #394 (recompute generated citations in reading order using CSL; numbering changes) with the #391 position support: in a
         // note style a citation added between two citations of one work turns the second from ibid into a short subsequent form.
+        // Since the citations of a note style are footnotes, the refresh also renumbers that footnote's reference, which
+        // CitationNoteChecks specifies; this test keeps to the rendering (d695052c).
         await Test( "Refresh turns an ibid citation into its subsequent form when another citation is added between it and its predecessor in a note style",
             async () =>
             {
@@ -185,7 +187,7 @@ internal sealed partial class CoreSuite
                 await CiteAfter( session, buffer, "Two", keys[ 2 ] );
 
                 var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
-                var change = plan.Changes.Single();
+                var change = plan.Changes.Single( change => change.Target == CitationRefreshTarget.Citation );
                 Check( ibid.Text == "Ibid." && change is { Path: RefreshLater, Position: 3, Before: "Ibid." } && change.After.StartsWith( "Petrović", StringComparison.Ordinal ) &&
                        plan.Kept.IsEmpty,
                     "The ibid citation was not previewed in its subsequent form: " + change );
