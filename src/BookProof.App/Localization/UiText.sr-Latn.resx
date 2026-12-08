@@ -12130,4 +12130,13 @@ Predlog: {4}</value>
   <data name="MoveLocations" xml:space="preserve">
     <value>Redovi iz kojih premeštanje uzima i u koje umeće</value>
   </data>
+  <data name="AutomationStageScope" xml:space="preserve">
+    <value>Dokumenti na kojima se izabrana faza izvršava (bez izbora: svi dokumenti sadržaja)</value>
+  </data>
+  <data name="AutomationStageEveryDocument" xml:space="preserve">
+    <value>Faza {0} se izvršava na svim dokumentima sadržaja.</value>
+  </data>
+  <data name="AutomationStageScoped" xml:space="preserve">
+    <value>Faza {0} se izvršava na izabranim dokumentima: {1}.</value>
+  </data>
 </root>

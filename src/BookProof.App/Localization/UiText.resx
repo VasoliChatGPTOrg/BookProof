@@ -12130,4 +12130,13 @@ Suggestion: {4}</value>
   <data name="MoveLocations" xml:space="preserve">
     <value>Lines the move takes from and inserts at</value>
   </data>
+  <data name="AutomationStageScope" xml:space="preserve">
+    <value>Documents the chosen stage runs on (none chosen: every content document)</value>
+  </data>
+  <data name="AutomationStageEveryDocument" xml:space="preserve">
+    <value>Stage {0} runs on every content document.</value>
+  </data>
+  <data name="AutomationStageScoped" xml:space="preserve">
+    <value>Stage {0} runs on {1} chosen documents.</value>
+  </data>
 </root>

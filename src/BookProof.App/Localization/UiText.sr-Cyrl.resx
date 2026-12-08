@@ -12131,4 +12131,13 @@ ID: {1}
   <data name="MoveLocations" xml:space="preserve">
     <value>Редови из којих премештање узима и у које умеће</value>
   </data>
+  <data name="AutomationStageScope" xml:space="preserve">
+    <value>Документи на којима се изабрана фаза извршава (без избора: сви документи садржаја)</value>
+  </data>
+  <data name="AutomationStageEveryDocument" xml:space="preserve">
+    <value>Фаза {0} се извршава на свим документима садржаја.</value>
+  </data>
+  <data name="AutomationStageScoped" xml:space="preserve">
+    <value>Фаза {0} се извршава на изабраним документима: {1}.</value>
+  </data>
 </root>

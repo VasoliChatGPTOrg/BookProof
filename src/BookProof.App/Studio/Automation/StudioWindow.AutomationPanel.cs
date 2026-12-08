@@ -20,6 +20,11 @@ public sealed partial class StudioWindow
 
     private ListBox? _automationStages;
     private ListBox? _automationResults;
+    private ListBox? _automationScope;
+    private TextBlock? _automationScopeHeading;
+
+    /// <summary>Entered while the panel shows the chosen stage's scope, so showing it is not read back as an edit.</summary>
+    private readonly SuppressionScope _showingAutomationScope = new();
     private ListBox? _automationFiles;
     private TextBlock? _automationState;
     private SelectableTextBlock? _automationComparison;
@@ -88,6 +93,13 @@ public sealed partial class StudioWindow
             PanelButton( "StudioAutomationToggle", UiText.AutomationToggleStage, ToggleChosenAutomationStage ),
             PanelButton( "StudioAutomationRemove", UiText.AutomationRemoveStage, RemoveChosenAutomationStage )
         ];
+        _automationScope = RegisterControl( _names, "StudioAutomationScope", new ListBox
+        {
+            SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle
+        } );
+        Describe( _automationScope, UiText.AutomationStageScope );
+        _automationScope.SelectionChanged += ( _, _ ) => ScopeChosenAutomationStage();
+        _automationScopeHeading = Heading( UiText.AutomationStageScope );
         _automationState = RegisterControl( _names, "StudioAutomationState", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -115,6 +127,8 @@ public sealed partial class StudioWindow
                 Heading( UiText.AutomationStages ),
                 _automationStages,
                 Wrap( _automationStageButtons ),
+                _automationScopeHeading,
+                _automationScope,
                 Wrap( Cmd( AutomationDryRunCommand, UiText.AutomationDryRun, "skip" ), _automationCancel, Cmd( AutomationApplyCommand, UiText.AutomationApply, "apply-next" ) ),
                 _automationState,
                 Heading( UiText.AutomationResultsHeading ),
@@ -166,6 +180,7 @@ public sealed partial class StudioWindow
         }
 
         _automationCancel!.IsEnabled = running;
+        ShowAutomationScope( selected >= 0 ? stages[ selected ] : null );
         var preview = ShownAutomationPreview;
         var results = preview?.Stages.Select( stage => new ViewChoice<int>( stage.Number, AutomationResultRow( stage ) ) ).ToArray() ?? [];
         if ( !results.SequenceEqual( _automationResults.Items.OfType<ViewChoice<int>>() ) )
@@ -313,6 +328,49 @@ public sealed partial class StudioWindow
         if ( index < 0 || index + step < 0 || index + step >= AutomationPlan.Stages.Length )
             return;
         ChangeAutomationPlan( AutomationPlan.Moved( index, index + step ), index + step, UiText.Format( UiText.AutomationStageMoved, AutomationPlan.Stages[ index ].Name, index + step + 1 ) );
+    }
+
+    /// <summary>
+    /// Lists the content documents the chosen stage may be limited to (#598), its scope chosen; none chosen means every content
+    /// document. The list is hidden while no stage is chosen.
+    /// </summary>
+    private void ShowAutomationScope( AutomationStage? stage )
+    {
+        _automationScope!.IsVisible = _automationScopeHeading!.IsVisible = stage is not null;
+        if ( stage is null )
+            return;
+        using ( _showingAutomationScope.Enter() )
+        {
+            string[] documents = [ .. Session.Project.After?.Documents.Select( document => document.Path ) ?? [] ];
+            if ( !documents.SequenceEqual( _automationScope.Items.OfType<string>() ) )
+            {
+                _automationScope.ItemsSource = documents;
+            }
+
+            _automationScope.SelectedItems!.Clear();
+            foreach ( var path in stage.Scope.Where( documents.Contains ) )
+            {
+                _automationScope.SelectedItems.Add( path );
+            }
+        }
+    }
+
+    /// <summary>Limits the chosen stage to the documents chosen in its scope list, or to every content document when none is chosen.</summary>
+    private void ScopeChosenAutomationStage()
+    {
+        var index = _automationStages?.SelectedIndex ?? - 1;
+        if ( _showingAutomationScope.Suppressed || index < 0 )
+            return;
+        ImmutableArray<string> scope = [ .. _automationScope!.SelectedItems!.OfType<string>().Order( StringComparer.Ordinal ) ];
+        var stage = AutomationPlan.Stages[ index ];
+        if ( stage.Scope.SequenceEqual( scope ) )
+            return;
+        ChangeAutomationPlan( AutomationPlan.With( index, current => current with
+        {
+            Scope = scope
+        } ),
+            index,
+            scope.IsEmpty ? UiText.Format( UiText.AutomationStageEveryDocument, stage.Name ) : UiText.Format( UiText.AutomationStageScoped, stage.Name, scope.Length ) );
     }
 
     private void ToggleChosenAutomationStage()

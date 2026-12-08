@@ -27,8 +27,8 @@ internal sealed partial class GuiSuite
         // Each stage is edited in its kind's rule editor; keeping its rules applies nothing.
         Execute( studio, "panel-automation" );
         Settle( studio );
-        AddTextStage( "Alpha", "Gamma" );
-        AddTextStage( "Gamma", "Delta" );
+        AddAutomationTextStage( studio, "Alpha", "Gamma" );
+        AddAutomationTextStage( studio, "Gamma", "Delta" );
         string[] names = [ UiText.Format( UiText.NumberedName, UiText.AutomationKindText, 1 ), UiText.Format( UiText.NumberedName, UiText.AutomationKindText, 2 ) ];
         Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
@@ -93,21 +93,6 @@ internal sealed partial class GuiSuite
         Directory.Delete( directory, true );
         return;
 
-        void AddTextStage( string pattern, string replacement )
-        {
-            var count = studio.AutomationPlan.Stages.Length;
-            ClickNamed( studio, "StudioAutomationAddText" );
-            WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
-            var dialog = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
-            EnterTransformRule( dialog, pattern, pattern, replacement );
-            RunTransformDryRun( dialog );
-            var keep = Find<Button>( dialog, "TransformApply" );
-            Check( Equals( keep.Content, UiText.AutomationStageKeepRules ) && keep.IsEnabled, "The stage editor does not offer to keep its rules after a dry run" );
-            keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => studio.AutomationPlan.Stages.Length == count + 1 );
-            Settle( studio );
-        }
-
         static string[] Rows( ListBox list ) => [ .. list.Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
     } );
 
@@ -149,4 +134,45 @@ internal sealed partial class GuiSuite
         Settle( studio );
         return studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( expected, StringComparison.Ordinal ) && studio.Session.HistoryCount == 1;
     }
+
+    /// <summary>Adds a text stage of one literal rule through the panel's stage editor, keeping its rules after a dry run.</summary>
+    private static void AddAutomationTextStage( StudioWindow studio, string pattern, string replacement )
+    {
+        var count = studio.AutomationPlan.Stages.Length;
+        ClickNamed( studio, "StudioAutomationAddText" );
+        WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
+        var dialog = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
+        EnterTransformRule( dialog, pattern, pattern, replacement );
+        RunTransformDryRun( dialog );
+        var keep = Find<Button>( dialog, "TransformApply" );
+        Check( Equals( keep.Content, UiText.AutomationStageKeepRules ) && keep.IsEnabled, "The stage editor does not offer to keep its rules after a dry run" );
+        keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        WaitForUi( () => studio.AutomationPlan.Stages.Length == count + 1 );
+        Settle( studio );
+    }
+
+    // Issue #598 (scoped batch; per-stage scope in the native stage list): the chosen stage's scope list limits it to the chosen
+    // content documents, so its dry run changes only them; clearing the choice runs it on every content document again.
+    private void AutomationStageScope() => Test( "A stage limited to chosen documents in the panel changes only them, and clearing the choice runs it on every document",
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "workspace-automation", "panel-automation" );
+        Settle( studio );
+        AddAutomationTextStage( studio, "Paragraph", "Passage" );
+        var scope = Find<ListBox>( studio, "StudioAutomationScope" );
+        Check( scope.IsVisible && scope.Items.OfType<string>().Contains( "second.xhtml" ) && scope.SelectedItems!.Count == 0,
+            "The chosen stage does not list the content documents it may be limited to" );
+        scope.SelectedItems!.Add( "second.xhtml" );
+        Settle( studio );
+        Check( studio.AutomationPlan.Stages.Single().Scope.SequenceEqual( [ "second.xhtml" ] ), "Choosing a document did not limit the stage" );
+        Execute( studio, "automation-dry-run" );
+        Settle( studio );
+        Check( studio.ShownAutomationPreview?.Files.Select( file => file.Path ).SequenceEqual( [ "second.xhtml" ] ) == true,
+            "The limited stage changed other documents" );
+        scope.SelectedItems!.Clear();
+        Settle( studio );
+        Check( studio.AutomationPlan.Stages.Single().Scope.IsEmpty && studio.ShownAutomationPreview is null, "Clearing the choice did not run the stage on every document again" );
+        studio.CloseTestSession();
+    } );
 }
