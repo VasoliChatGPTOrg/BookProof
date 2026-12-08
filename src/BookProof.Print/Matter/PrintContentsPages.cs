@@ -31,10 +31,31 @@ internal static class PrintContentsPages
     /// The page stands in an element of its own behind the entry's link, so the layout reads the label and the page as two
     /// texts rather than one word across the leader.
     /// </summary>
-    internal const string Style = "." + PageClass + " h1 { break-after: avoid } ." + EntryClass + " { text-indent: 0; text-align: left; margin-top: 0; margin-bottom: 0.2em; hyphens: none } ."
-        + EntryClass + " a { color: inherit; text-decoration: none } ." + PageNumberClass + "::before { content: leader(dotted) \" \" target-counter(attr(" + TargetAttribute + "), page) } ."
-        + PageNumberClass + "[" + PageLabelAttribute + "]::before { content: leader(dotted) \" \" attr(" + PageLabelAttribute + ") } ."
-        + PageNumberClass + "[" + PageLabelAttribute + "=\"\"]::before { content: none }";
+    internal static readonly string Style = "." + PageClass + " h1 { break-after: avoid } ." + EntryClass + " { text-indent: 0; text-align: left; margin-top: 0; margin-bottom: 0.2em; hyphens: none } ."
+        + EntryClass + " a { color: inherit; text-decoration: none } " + PageNumberStyle( PageNumberClass, "leader(dotted) \" \" " );
+
+    /// <summary>
+    /// The rules of a page element of the given class: the engine's page number of the place the element names, after
+    /// <paramref name="lead"/>, or the label the element states, and nothing where that is empty (#589, #595).
+    /// </summary>
+    internal static string PageNumberStyle( string pageClass, string lead ) =>
+        "." + pageClass + "::before { content: " + lead + "target-counter(attr(" + TargetAttribute + "), page) } ."
+        + pageClass + "[" + PageLabelAttribute + "]::before { content: " + lead + "attr(" + PageLabelAttribute + ") } ."
+        + pageClass + "[" + PageLabelAttribute + "=\"\"]::before { content: none }";
+
+    /// <summary>The page element of an entry that leads to <paramref name="elementId"/>: its page number, or <paramref name="pageLabel"/> where one is given.</summary>
+    internal static IElement PageNumber( IDocument flow, string pageClass, string elementId, string? pageLabel )
+    {
+        var pageNumber = flow.CreateElement( HtmlTags.Span );
+        pageNumber.ClassName = pageClass;
+        pageNumber.SetAttribute( TargetAttribute, "#" + elementId );
+        if ( pageLabel is not null )
+        {
+            pageNumber.SetAttribute( PageLabelAttribute, pageLabel );
+        }
+
+        return pageNumber;
+    }
 
     /// <summary>The entries with the flow elements they lead to.</summary>
     internal static ImmutableArray<PrintContentsTarget> Resolve( PrintContents contents, PrintAnchors anchors, IReadOnlyDictionary<string, string> sectionIds ) => [ .. contents.Entries
@@ -72,16 +93,8 @@ internal static class PrintContentsPages
             var link = flow.CreateElement( HtmlTags.Anchor );
             link.SetAttribute( MarkupAttributes.Href, "#" + elementId );
             link.TextContent = target.Label;
-            var pageNumber = flow.CreateElement( HtmlTags.Span );
-            pageNumber.ClassName = PageNumberClass;
-            pageNumber.SetAttribute( TargetAttribute, "#" + elementId );
-            if ( index < pageLabels.Length )
-            {
-                pageNumber.SetAttribute( PageLabelAttribute, pageLabels[ index ] );
-            }
-
             line.AppendChild( link );
-            line.AppendChild( pageNumber );
+            line.AppendChild( PageNumber( flow, PageNumberClass, elementId, index < pageLabels.Length ? pageLabels[ index ] : null ) );
             page.AppendChild( line );
         }
 

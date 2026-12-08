@@ -51,7 +51,8 @@ internal sealed partial class CoreSuite
         // Issue #443 (engine-not-applied status; no fake effect): a field the print does not apply must say so and name the
         // issue that builds it, and a field it applies must not. The registry's marks are checked against the keys the
         // existing engine mappings read, less those they read only to report as not applied, so a mark cannot drift from
-        // what a print does when a mapping gains or loses a setting.
+        // what a print does when a mapping gains or loses a setting. Issue #595 (printIndex applied, no fake effect): the
+        // printed index reads printIndex, so the setting is applied and its notice is gone.
         await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
             () =>
             {
@@ -67,6 +68,7 @@ internal sealed partial class CoreSuite
                     PrintFrontMatter.SettingKeys,
                     PrintOutputMetadata.SettingKeys,
                     PrintContentsSettings.SettingKeys,
+                    PrintIndex.SettingKeys,
                     PrintNotePlacements.SettingKeys,
                     PrintRunningSettings.SettingKeys,
                     PrintPdfSettings.SettingKeys,

@@ -203,6 +203,7 @@ internal sealed partial class CoreSuite
         // Roman front matter the printed contents name each entry by the label of its final page, behind leader dots, and
         // each line is a link to the page and place its entry leads to; the layout model, the PDF page labels and the
         // links state the same pages. Contents long enough to move every chapter still name the labels of the final pages.
+        // Issue #595 moved the unchanged link assertion into CheckPrintLinks, which the printed index check shares.
         await Test( "Printed contents name the final page labels of a Roman-numbered front matter behind leader dots, and each line links to its entry's page",
             async () =>
             {
@@ -215,10 +216,7 @@ internal sealed partial class CoreSuite
                     "The printed contents do not name the final page labels: " + PrintPageTexts( layout )[ 0 ] + " / " + Labelled( layout ) );
                 Check( System.Text.RegularExpressions.Regex.IsMatch( pdf.GetText( 0 ).Text, @"Uvod\.{5,} ?1\n" ),
                     "The printed contents have no leader dots between an entry and its page: " + pdf.GetText( 0 ).Text );
-                var links = pdf.GetLinks( 0 );
-                Check( links.Count == layout.Contents.Length && links.Zip( layout.Contents ).All( pair => pair.First is { Uri: null, Destination: { } destination } && destination.PageIndex == pair.Second.PageIndex
-                           && destination.TopPoints <= pair.Second.TopPoints + PrintMeasureTolerance ),
-                    "The lines of the printed contents do not link to the pages of their entries: " + string.Join( ", ", links.Select( link => link.Destination?.PageIndex ) ) );
+                CheckPrintLinks( pdf, 0, layout.Contents, "The lines of the printed contents do not link to the pages of their entries" );
                 Check( layout.Findings.IsEmpty && PrintLeftBook( book, before ), "Labelled contents were reported as a problem, or changed the book" );
 
                 var started = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "end" ), ( "tocTitle", "" ), ( "numberStart", 7m ) ) );
@@ -246,6 +244,18 @@ internal sealed partial class CoreSuite
 
         static string Outline( PrintOutput output ) => string.Join( " | ",
             PdfPageSource.Open( [ .. output.Pdf ] ).GetOutline().Select( entry => $"{entry.Level} {entry.Title} {entry.PageIndex}" ) );
+    }
+
+    /// <summary>
+    /// Checks that the links of a PDF page are, in order, internal links to the pages of the given places, each at or above
+    /// its place. Shared by the printed contents (#589) and the printed index (#595), whose pages are #461's internal links.
+    /// </summary>
+    private static void CheckPrintLinks( PdfPageSource pdf, int pageIndex, IReadOnlyCollection<PrintContentsLine> places, string failure )
+    {
+        var links = pdf.GetLinks( pageIndex );
+        Check( links.Count == places.Count && links.Zip( places ).All( pair => pair.First is { Uri: null, Destination: { } destination } && destination.PageIndex == pair.Second.PageIndex
+                   && destination.TopPoints <= pair.Second.TopPoints + PrintMeasureTolerance ),
+            failure + ": " + string.Join( ", ", links.Select( link => link.Destination?.PageIndex ) ) );
     }
 
     /// <summary>An EPUB whose spine holds one document for each body, <c>prva</c>, <c>druga</c>, <c>treca</c> and so on by position, and a navigation document with the given body outside the spine.</summary>

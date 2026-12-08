@@ -104,7 +104,7 @@
   {"key": "tocPlacement", "category": "ContentsAndIndex", "kind": "Choice", "default": "none", "choices": ["none", "beginning", "end"]},
   {"key": "tocTitle", "category": "ContentsAndIndex", "kind": "Text", "default": "Contents"},
   {"key": "pdfOutline", "category": "ContentsAndIndex", "kind": "Toggle", "default": true},
-  {"key": "printIndex", "category": "ContentsAndIndex", "kind": "Toggle", "default": false, "notApplied": 595},
+  {"key": "printIndex", "category": "ContentsAndIndex", "kind": "Toggle", "default": false},
   {"key": "header", "category": "RunningMatter", "kind": "Choice", "default": "book-title", "choices": ["none", "book-title", "chapter-title", "custom"]},
   {"key": "footer", "category": "RunningMatter", "kind": "Choice", "default": "page-number", "choices": ["none", "page-number", "custom"]},
   {"key": "headerText", "category": "RunningMatter", "kind": "Text", "default": "{title} · {section}"},

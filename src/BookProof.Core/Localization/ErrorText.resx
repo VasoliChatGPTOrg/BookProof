@@ -2261,6 +2261,27 @@ AFTER
   <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
     <value>The page labels of the printed contents did not settle: the pages some entries name may differ from the pages they lead to.</value>
   </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>The index entry "{0}" points to {1}, where the book marks no index term; the printed index leaves that page out.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>The index entry "{0}" points again to {1}, which an earlier locator already names; the printed index names that page once.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>The index lists the term "{0}" in {1} entries; the printed index joins their pages under one entry.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>The printed index is switched on, but the book marks no index term; no index is printed.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>The book has no index section; the printed index stands behind the last document, without a heading.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>The index entry "{0}" names a place that is not in the printed book; it has no page there.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed index did not settle: the pages some entries name may differ from the pages of their terms.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
   </data>

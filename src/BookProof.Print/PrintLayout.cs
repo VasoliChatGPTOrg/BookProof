@@ -88,6 +88,18 @@ public enum PrintFindingKind
     /// <summary>The page labels the printed contents show still moved the pages they name after the last layout allowed for them (#589).</summary>
     ContentsPageLabelsUnsettled,
 
+    /// <summary>A locator of the book's index, or an occurrence it names, leads to no marked term of the printed book; the printed index names no page for it (#595).</summary>
+    IndexEntryUnresolved,
+
+    /// <summary>The book's index lists a term in several entries, or an occurrence under several locators; the printed index names it once (#595).</summary>
+    IndexEntryDuplicated,
+
+    /// <summary>The printed index has no index section to stand in, so it stands behind the last document, or the book marks no index term to list (#595).</summary>
+    IndexNotPlaced,
+
+    /// <summary>The page labels the printed index shows still moved the pages they name after the last layout allowed for them (#595).</summary>
+    IndexPageLabelsUnsettled,
+
     /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
     PdfSettingNotApplied,
 
@@ -115,6 +127,16 @@ public sealed record PrintContentsLine( string Label, int Level, int? PageIndex,
 }
 
 /// <summary>
+/// One entry of the printed index with where its occurrences landed (#595): its term and, for each occurrence in reading
+/// order, the page it is on with that page's final label. <see cref="PageLabels"/> are the labels the entry prints,
+/// each once.
+/// </summary>
+public sealed record PrintIndexLine( string Term, ImmutableArray<PrintContentsLine> Occurrences )
+{
+    public ImmutableArray<string> PageLabels => [ .. Occurrences.Select( occurrence => occurrence.PageLabel ).Where( label => label.Length > 0 ).Distinct( StringComparer.Ordinal ) ];
+}
+
+/// <summary>
 /// The immutable page layout of a book revision: its pages and what the layout could not print as the book states it.
 /// The PDF of the same layout is <see cref="PrintOutput.Pdf"/>.
 /// </summary>
@@ -124,6 +146,9 @@ public sealed record PrintLayout( ImmutableArray<PrintPage> Pages, ImmutableArra
 
     /// <summary>The contents of the output in reading order (#458): what its printed contents list and its PDF outline holds.</summary>
     public ImmutableArray<PrintContentsLine> Contents { get; init; } = [];
+
+    /// <summary>The entries of the printed index in their printed order (#595); empty where the output prints none.</summary>
+    public ImmutableArray<PrintIndexLine> Index { get; init; } = [];
 }
 
 /// <summary>A print layout and the PDF drawn from it.</summary>

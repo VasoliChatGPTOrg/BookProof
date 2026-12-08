@@ -2261,6 +2261,27 @@ POSLE
   <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
     <value>Oznake strana u odštampanom sadržaju se nisu ustalile: strane koje neke stavke navode mogu se razlikovati od strana do kojih vode.</value>
   </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ upućuje na {1}, gde knjiga ne označava nijedan pojam indeksa; štampani indeks izostavlja tu stranu.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ ponovo upućuje na {1}, koje već navodi jedan raniji lokator; štampani indeks tu stranu navodi jednom.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>Indeks navodi pojam „{0}“ više puta (broj odrednica: {1}); štampani indeks spaja njihove strane u jednu odrednicu.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>Štampani indeks je uključen, ali knjiga ne označava nijedan pojam indeksa; indeks se ne štampa.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>Knjiga nema odeljak indeksa; štampani indeks stoji iza poslednjeg dokumenta, bez naslova.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ navodi mesto koje nije u odštampanoj knjizi; tamo nema stranu.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>Oznake strana u štampanom indeksu se nisu ustalile: strane koje neke odrednice navode mogu se razlikovati od strana njihovih pojmova.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>
   </data>

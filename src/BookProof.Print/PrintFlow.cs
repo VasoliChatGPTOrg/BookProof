@@ -33,6 +33,7 @@ internal sealed class PrintFlow
 
     private const string GeneratedIdPrefix = "bookproof-print-";
     private const string DocumentIdPrefix = "bookproof-document-";
+    private const string IndexIdPrefix = "bookproof-print-index-";
     private const string XmlnsPrefix = "xmlns:";
     private const string FragmentStart = "#";
 
@@ -46,6 +47,7 @@ internal sealed class PrintFlow
     private PrintFlow( string xhtml, Uri baseUri, ImmutableArray<string> stylesheets, PrintAnchors anchors, ImmutableArray<PrintFinding> findings, FlowContents contents )
     {
         Contents = contents.Targets;
+        Index = contents.Index;
         ElementOrder = contents.ElementOrder;
         Xhtml = xhtml;
         BaseUri = baseUri;
@@ -68,19 +70,36 @@ internal sealed class PrintFlow
     /// <summary>The entries of the contents with the flow elements they lead to (#458).</summary>
     internal ImmutableArray<PrintContentsTarget> Contents { get; }
 
+    /// <summary>The entries of the printed index with the flow elements of their occurrences (#595); empty where nothing is indexed.</summary>
+    internal PrintIndexFlow Index { get; }
+
     /// <summary>The position of every element ID in the flow, which orders the lines of the layout by where their elements stand.</summary>
     internal IReadOnlyDictionary<string, int> ElementOrder { get; }
 
     /// <summary>
-    /// What a print adds to the documents of the book: front matter, where the footnotes go and the contents, with the
-    /// page label each entry of the printed contents shows where the labels are not the engine's page numbers (#589).
+    /// What a print adds to the documents of the book: front matter, where the footnotes go, the contents and the printed
+    /// index, with the page label each entry of the printed contents shows where the labels are not the engine's page
+    /// numbers (#589) and the label of each occurrence the printed index names once the layout has given them (#595).
     /// </summary>
     internal sealed record Additions( PrintFrontMatter Matter, PrintNotePlacement Notes, PrintContents Contents, PrintContentsSettings ContentsSettings )
     {
-        public ImmutableArray<string> ContentsPageLabels { get; init; } = [];
+        public PrintIndex Index { get; init; } = PrintIndex.None;
+
+        public PrintPageLabels PageLabels { get; init; } = PrintPageLabels.Engine;
     }
 
-    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, IReadOnlyDictionary<string, int> ElementOrder );
+    /// <summary>
+    /// The page labels the generated pages print: one for each entry of the printed contents and one for each
+    /// occurrence the printed index names, in their order; empty, they print the engine's page numbers.
+    /// </summary>
+    internal sealed record PrintPageLabels( ImmutableArray<string> Contents, ImmutableArray<string> Index )
+    {
+        public static PrintPageLabels Engine { get; } = new( [], [] );
+
+        public bool SameAs( PrintPageLabels other ) => Contents.SequenceEqual( other.Contents ) && Index.SequenceEqual( other.Index );
+    }
+
+    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder );
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
@@ -175,6 +194,8 @@ internal sealed class PrintFlow
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
         var head = new PrintFlowHead( flow, book, styles );
         var anchors = new PrintAnchors();
+        var indexHolder = additions.Index.Entries.IsEmpty ? null : ids.Next( IndexIdPrefix );
+        var indexPlaced = false;
         List<INode> endOfBook = [];
         foreach ( var document in documents )
         {
@@ -191,6 +212,11 @@ internal sealed class PrintFlow
             }
 
             RewriteReferences( document, sectionIds );
+            if ( indexHolder is not null && document.Path == additions.Index.SectionPath && !indexPlaced )
+            {
+                indexPlaced = PrintIndexPages.MakeRoom( document.Dom, indexHolder );
+            }
+
             INode[] moved = notes is PrintNotePlacement.EndOfChapter or PrintNotePlacement.EndOfBook ? [ .. PrintFootnotes.Collect( document.Dom ).Select( note => flow.Import( note ) ) ] : [];
             foreach ( var child in document.Dom.Body?.ChildNodes.ToArray() ?? [] )
             {
@@ -215,6 +241,7 @@ internal sealed class PrintFlow
             flow.Body!.AppendChild( last );
         }
 
+        var index = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
         var targets = PrintContentsPages.Resolve( additions.Contents, anchors, sectionIds );
         findings.AddRange( additions.Contents.Problems.Select( problem => new PrintFinding( PrintFindingKind.ContentsSettingNotValid, problem ) ) );
         findings.AddRange( targets.Where( target => target.ElementId is null )
@@ -224,7 +251,32 @@ internal sealed class PrintFlow
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, order ) );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order ) );
+    }
+
+    /// <summary>
+    /// Fills the printed index (#595) into the holder made in the book's index section or, where the book has none, into
+    /// a document of its own behind the last one, and returns its entries with the flow elements of their occurrences.
+    /// </summary>
+    private static PrintIndexFlow AddIndex( IDocument flow, Additions additions, PrintAnchors anchors, string? holderId, PrintIds ids,
+        ImmutableArray<PrintFinding>.Builder findings )
+    {
+        if ( additions.Index.Entries.IsEmpty || flow.Body!.ChildElementCount == 0 )
+            return PrintIndexFlow.None;
+
+        var targets = PrintIndexPages.Resolve( additions.Index, anchors, findings );
+        var holder = holderId is null ? null : flow.GetElementById( holderId );
+        if ( holder is null )
+        {
+            var document = flow.CreateElement( DocumentElement );
+            document.Id = ids.Next( DocumentIdPrefix );
+            holder = PrintIndexPages.Holder( flow, ids.Next( IndexIdPrefix ) );
+            document.AppendChild( holder );
+            flow.Body.AppendChild( document );
+        }
+
+        PrintIndexPages.Fill( holder, targets, additions.PageLabels.Index );
+        return PrintIndexPages.Map( flow, targets );
     }
 
     /// <summary>
@@ -249,7 +301,7 @@ internal sealed class PrintFlow
         if ( contents.Placement == PrintContentsPlacement.None || targets.IsEmpty )
             return;
 
-        var page = PrintContentsPages.Page( flow, contents.Title, targets, additions.ContentsPageLabels, ids.Next( DocumentIdPrefix ) );
+        var page = PrintContentsPages.Page( flow, contents.Title, targets, additions.PageLabels.Contents, ids.Next( DocumentIdPrefix ) );
         if ( contents.Placement == PrintContentsPlacement.Beginning )
         {
             body.InsertBefore( page, first );

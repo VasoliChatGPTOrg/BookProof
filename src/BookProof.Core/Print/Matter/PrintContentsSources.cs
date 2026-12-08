@@ -72,7 +72,8 @@ internal static partial class PrintContentsSources
 
     /// <summary>
     /// The links of the content documents in reading order (#589) that lead to a content document of the book, labelled
-    /// with their text; note references and back links, links without text and links that leave the book give none.
+    /// with their text; note references and back links, the locators of the book's index (#595), links without text and
+    /// links that leave the book give none.
     /// </summary>
     internal static IEnumerable<PrintContentsEntry> Links( BookSnapshot book, ImmutableArray<StructureSource> sources, CancellationToken ct )
     {
@@ -86,7 +87,7 @@ internal static partial class PrintContentsSources
             {
                 var types = link.GetAttribute( MarkupAttributes.EpubType );
                 var role = link.GetAttribute( MarkupAttributes.Role );
-                if ( NoteSemantics.IsReference( types, role ) || NoteSemantics.IsBacklink( types, role ) )
+                if ( NoteSemantics.IsReference( types, role ) || NoteSemantics.IsBacklink( types, role ) || NoteSemantics.HasType( types, NoteSemantics.IndexLocator ) )
                     continue;
 
                 if ( Entry( Excerpt( link.TextContent ), 1, source.Path, link.GetAttribute( MarkupAttributes.Href ) ?? "" ) is { } entry && documents.Contains( entry.Path ) )

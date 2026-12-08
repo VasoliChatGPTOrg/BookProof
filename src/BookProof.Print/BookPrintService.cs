@@ -42,7 +42,17 @@ public static class BookPrintService
         {
             PdfOutline = contents.PdfOutline || running.UsesSections
         }, cancellationToken );
-        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), entries, contents );
+        var index = PrintIndex.Read( book, profile, cancellationToken );
+        findings.AddRange( index.Problems.Select( problem => new PrintFinding( problem.Kind switch
+        {
+            PrintIndexProblemKind.Unresolved => PrintFindingKind.IndexEntryUnresolved,
+            PrintIndexProblemKind.Duplicated => PrintFindingKind.IndexEntryDuplicated,
+            _ => PrintFindingKind.IndexNotPlaced
+        }, problem.Message ) ) );
+        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), entries, contents )
+        {
+            Index = index
+        };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var fonts = PrintFontStyle.Read( profile, author );
@@ -85,13 +95,22 @@ public static class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style, PrintFootnotes.CollectedStyle,
-                PrintContentsPages.Style )
+            UserStyleSheet = string.Join( " ",
+                page.Css,
+                fonts.Css,
+                paragraphs.Css,
+                breaks.Css,
+                PrintFlow.Style,
+                PrintFlow.TitlePageStyle,
+                PrintFootnotes.Style,
+                PrintFootnotes.CollectedStyle,
+                PrintContentsPages.Style,
+                PrintIndexPages.Style )
         };
         page.Apply( options );
 
         var context = new BookRenderContext( book, flow.BaseUri, styles, fonts.GenericFonts );
-        var laidOut = await LabelContentsPagesAsync( new( book, styles, additions, running, context, options ), flow, findings, cancellationToken );
+        var laidOut = await LabelGeneratedPagesAsync( new( book, styles, additions, running, context, options ), flow, findings, cancellationToken );
         flow = laidOut.Flow;
         using var document = laidOut.Document;
         var pages = Pages( document, flow.Anchors, cancellationToken );
@@ -102,9 +121,14 @@ public static class BookPrintService
         {
             Running = runningPages[ index ]
         } ) ];
-        var listed = laidOut.Listed.Select( line => line with
+        var listed = Labelled( laidOut.Listed, runningPages );
+        var indexed = Labelled( laidOut.Indexed, runningPages );
+        var position = 0;
+        var indexLines = flow.Index.Entries.Select( target =>
         {
-            PageLabel = line.PageIndex is { } index ? runningPages[ index ].Label : ""
+            var occurrences = indexed.Slice( position, target.ElementIds.Length );
+            position += target.ElementIds.Length;
+            return new PrintIndexLine( target.Term, occurrences );
         } ).ToImmutableArray();
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
@@ -113,41 +137,51 @@ public static class BookPrintService
         findings.AddRange( FontFindings( fonts, context ) );
         return new( new( pages, findings.ToImmutable() )
         {
-            Contents = listed
+            Contents = listed,
+            Index = indexLines
         }, pdf );
     }
+
+    /// <summary>The located lines with the final label of the page each landed on.</summary>
+    private static ImmutableArray<PrintContentsLine> Labelled( ImmutableArray<PrintContentsLine> lines, ImmutableArray<PrintRunningPage> pages ) => [ .. lines.Select( line => line with
+    {
+        PageLabel = line.PageIndex is { } index ? pages[ index ].Label : ""
+    } ) ];
 
     /// <summary>What a layout of the flow is made with, so that the flow can be built and laid out again with other page labels in its contents.</summary>
     private sealed record LayoutInput( BookSnapshot Book, PrintStyles Styles, PrintFlow.Additions Additions, PrintRunningSettings Running, BookRenderContext Context, HtmlDocumentOptions Options );
 
-    /// <summary>A laid-out flow with where each entry of its contents landed.</summary>
-    private sealed record LaidOutFlow( PrintFlow Flow, HtmlDocument Document, ImmutableArray<PrintContentsLine> Listed );
+    /// <summary>A laid-out flow with where each entry of its contents and each occurrence its printed index names landed.</summary>
+    private sealed record LaidOutFlow( PrintFlow Flow, HtmlDocument Document, ImmutableArray<PrintContentsLine> Listed, ImmutableArray<PrintContentsLine> Indexed );
 
     /// <summary>
-    /// The most times the flow is built and laid out again with the page labels its printed contents show (#589). Each
-    /// round prints the labels of the pages the previous one found; the labels are mostly as wide as the numbers they
-    /// replace, so a second round normally confirms the first.
+    /// The most times the flow is built and laid out again with the page labels its printed contents (#589) and printed
+    /// index (#595) show. Each round prints the labels of the pages the previous one found; the labels are mostly as wide
+    /// as the numbers they replace, so a second round normally confirms the first.
     /// </summary>
     private const int MaximumPageLabelRounds = 3;
 
     /// <summary>
-    /// Lays the flow out and, where its printed contents must show page labels that are not the engine's page numbers
-    /// (#589), builds and lays it out again with the label of each entry's final page until the labels stand, at most
-    /// <see cref="MaximumPageLabelRounds"/> more times; labels that still move are a finding. Only the last layout is kept.
+    /// Lays the flow out and, where its generated pages must show the final page labels, builds and lays it out again
+    /// with the label of each final page until the labels stand, at most <see cref="MaximumPageLabelRounds"/> more times;
+    /// labels that still move are a finding. The printed contents need labels where they are not the engine's page numbers
+    /// (#589); the printed index always does (#595), because it names each page of an entry once. Only the last layout is kept.
     /// </summary>
-    private static async Task<LaidOutFlow> LabelContentsPagesAsync( LayoutInput input, PrintFlow flow, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    private static async Task<LaidOutFlow> LabelGeneratedPagesAsync( LayoutInput input, PrintFlow flow, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
     {
         var laidOut = await LayOutAsync( input, flow, cancellationToken );
-        if ( !input.Running.NumbersDifferFromPages || input.Additions.ContentsSettings.Placement == PrintContentsPlacement.None || flow.Contents.IsEmpty )
+        var contentsLabelled = input.Running.NumbersDifferFromPages && input.Additions.ContentsSettings.Placement != PrintContentsPlacement.None && !flow.Contents.IsEmpty;
+        if ( !contentsLabelled && flow.Index.Entries.IsEmpty )
             return laidOut;
 
-        ImmutableArray<string> printed = [];
+        var printed = PrintFlow.PrintPageLabels.Engine;
+        var labels = printed;
         try
         {
             for ( var round = 0; round <= MaximumPageLabelRounds; round ++ )
             {
-                var labels = laidOut.Listed.Select( line => line.PageIndex is { } index ? PrintRunningMatter.Label( input.Running, index ) : "" ).ToImmutableArray();
-                if ( labels.SequenceEqual( printed ) )
+                labels = new( contentsLabelled ? Labels( laidOut.Listed ) : [], Labels( laidOut.Indexed ) );
+                if ( labels.SameAs( printed ) )
                     return laidOut;
 
                 if ( round == MaximumPageLabelRounds )
@@ -156,7 +190,7 @@ public static class BookPrintService
                 printed = labels;
                 var relabelled = PrintFlow.Build( input.Book, input.Styles, input.Additions with
                 {
-                    ContentsPageLabels = labels
+                    PageLabels = labels
                 }, cancellationToken );
                 laidOut.Document.Dispose();
                 laidOut = await LayOutAsync( input, relabelled, cancellationToken );
@@ -168,8 +202,19 @@ public static class BookPrintService
             throw;
         }
 
-        findings.Add( new( PrintFindingKind.ContentsPageLabelsUnsettled, ErrorText.PrintContentsPageLabelsUnsettled ) );
+        if ( !labels.Contents.SequenceEqual( printed.Contents ) )
+        {
+            findings.Add( new( PrintFindingKind.ContentsPageLabelsUnsettled, ErrorText.PrintContentsPageLabelsUnsettled ) );
+        }
+
+        if ( !labels.Index.SequenceEqual( printed.Index ) )
+        {
+            findings.Add( new( PrintFindingKind.IndexPageLabelsUnsettled, ErrorText.PrintIndexPageLabelsUnsettled ) );
+        }
+
         return laidOut;
+
+        ImmutableArray<string> Labels( ImmutableArray<PrintContentsLine> lines ) => [ .. lines.Select( line => line.PageIndex is { } index ? PrintRunningMatter.Label( input.Running, index ) : "" ) ];
     }
 
     private static async Task<LaidOutFlow> LayOutAsync( LayoutInput input, PrintFlow flow, CancellationToken cancellationToken )
@@ -184,7 +229,8 @@ public static class BookPrintService
                 await document.LayoutAsync( measuring );
             }
 
-            return new( flow, document, PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder ) );
+            return new( flow, document, PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder ),
+                PrintIndexPages.Locate( document, flow.Index ) );
         }
         catch
         {

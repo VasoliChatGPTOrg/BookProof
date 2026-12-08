@@ -1,6 +1,6 @@
 namespace Vipl.BookProof.Core.Markup;
 
-/// <summary>EPUB and accessibility vocabulary shared by inspection and source note editing.</summary>
+/// <summary>EPUB and accessibility vocabulary of notes and of the index, shared by inspection, source note and index editing and print (#595).</summary>
 public static class NoteSemantics
 {
     public const string Footnote = "footnote";
@@ -12,6 +12,12 @@ public static class NoteSemantics
     public const string ReferenceRole = "doc-noteref";
     public const string BacklinkRole = "doc-backlink";
     public const string BacklinkLabel = "↩";
+    public const string Index = "index";
+    public const string IndexTerm = "index-term";
+    public const string IndexEntry = "index-entry";
+    public const string IndexEntryList = "index-entry-list";
+    public const string IndexLocator = "index-locator";
+    public const string IndexGroup = "index-group";
     private const string FootnoteCollection = "footnotes";
     private const string EndnoteCollection = "endnotes";
     private const string RearnoteCollection = "rearnotes";

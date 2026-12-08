@@ -25,7 +25,23 @@ public sealed class FootnoteCatalog
             .Where( captured.ContainsKey ) ];
     }
 
+    /// <summary>The readable content documents of a snapshot's reading order, which are both its spine and its reading order (#595).</summary>
+    private FootnoteCatalog( BookSnapshot book )
+    {
+        Sources = book.ReadingOrder
+            .Select( path => ( Path: path, Text: PrintContentsSources.Decoded( book, path ) ) )
+            .Where( document => document.Text is not null )
+            .ToImmutableDictionary( document => document.Path, document => document.Text!, StringComparer.Ordinal );
+        Paths = Sources.Keys.ToImmutableHashSet( StringComparer.Ordinal );
+        var captured = Sources;
+        Spine = [ .. book.ReadingOrder.Where( captured.ContainsKey ) ];
+        ReadingOrder = Spine;
+    }
+
     public static FootnoteCatalog Capture( EditingSession session ) => new( session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst ), session.CaptureRevisionSources() );
+
+    /// <summary>The printed documents of an immutable snapshot, read on any thread without touching the book (#595).</summary>
+    internal static FootnoteCatalog Capture( BookSnapshot book ) => new( book );
 
     internal static FootnoteCatalog Capture( Book book ) => new( book, book.AllDocuments.ToImmutableDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal ) );
 }

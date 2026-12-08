@@ -426,6 +426,31 @@ internal sealed partial class GuiSuite
         ClosePrintSession( studio, untouched, "The contents fallback settings" );
     } );
 
+    // Issue #595 ("Implement printIndex"; settings in the print profile and the inspector; native controls per #399) with
+    // #443's not-applied notice: the print applies the printed index now, so its inspector field shows the inherited value
+    // without the notice, and the ribbon's print index toggle stores it in the project's profile as one undoable step whose
+    // status and tooltip say nothing of a waiting issue. Only the project's profile changes, never the book.
+    private void PrintIndexSetting() => Test( "The print index command stores the printed index as an applied setting in one undoable step, without a not-applied notice",
+        () =>
+    {
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-toc-detection" );
+        var label = PrintSettingText.Label( PrintSettingRegistry.Find( "printIndex" )! );
+        Check( PrintSettingRegistry.Find( "printIndex" ) is { NotAppliedIssue: null } && panel.Editor( "printIndex" ) is CheckBox { IsChecked: false }
+               && panel.StateOf( "printIndex" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ),
+            "The printed index field is not shown as an applied setting: " + panel.StateOf( "printIndex" ) );
+
+        Execute( studio, "print-index" );
+        Dispatcher.UIThread.RunJobs();
+        var title = PrintRibbonCommands.Create().Single( command => command.Id == "print-index" ).Title;
+        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, label, UiText.PrintSettingOn ) && panel.Profile.Values[ "printIndex" ].Flag
+               && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked == true )
+               && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( UiText.TwoPartDetail, title, UiText.CommandStateOn ) ),
+            "The print index command did not store an applied setting: " + studio.GlobalStatus.Text );
+        Check( panel.UndoChange() && panel.Profile.Values.IsEmpty && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked != true ),
+            "Undo did not take back the printed index" );
+        ClosePrintSession( studio, untouched, "The printed index setting" );
+    } );
+
     // Issue #443 (engine-not-applied status; no fake effect; field/command consistency) and #442 (tooltips; no fake
     // effects): a setting the print does not apply yet says so with the issue that builds it in its inspector field, in the
     // tooltip of the ribbon command that states or reveals it and in the status after the command stores it, and the
@@ -589,7 +614,7 @@ internal sealed partial class GuiSuite
         return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
     }
 
-    // Shared by the print setting dependency, diagnostics and contents fallback (#589) tests: one owner for opening the unstyled print session,
+    // Shared by the print setting dependency, diagnostics, contents fallback (#589) and printed index (#595) tests: one owner for opening the unstyled print session,
     // taking its inspector, entering the Print workspace and running the command that reveals the tested fields,
     // required by the duplicate-code gate (scripts/check_clones.py);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
