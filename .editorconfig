@@ -143,6 +143,11 @@ dotnet_diagnostic.SYSLIB1045.severity = none
 [src/BookProof.Core/**.cs]
 resharper_check_namespace_highlighting = none
 
+# Asynchronous archive I/O (TD-42, #542): an async EPUB or project path awaits the asynchronous ZIP and stream calls
+# instead of blocking the thread it runs on, which on the single-threaded browser head is the thread that paints.
+[src/BookProof.Core/**.cs]
+dotnet_diagnostic.CA1849.severity = warning
+
 # The Serbian catalogs hold every entry of the English ones (tests/ci/test_localization.py); brand names, file names,
 # formats and symbols stay the same in both, so an identical value is not an untranslated one (TD-46).
 [*.resx]

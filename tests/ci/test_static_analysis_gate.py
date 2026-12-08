@@ -105,5 +105,15 @@ class WorkflowGateTests(unittest.TestCase):
         self.assertNotIn('  workflow_dispatch:', qodana)
 
 
+class AnalyzerPolicyTests(unittest.TestCase):
+    # #542 (TD-42), closing verification "CA1849 enabled for BookProof.Core and clean": an async archive, dictionary
+    # or provider path must await its ZIP and stream calls, because on the single-threaded browser head a blocking
+    # call holds the thread that paints. The build treats warnings as errors, so the entry keeps Core clean.
+    def test_core_reports_blocking_calls_in_asynchronous_code(self):
+        editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
+        core = editorconfig.split('[src/BookProof.Core/**.cs]')[1:]
+        self.assertTrue(any('dotnet_diagnostic.CA1849.severity = warning' in section.split('\n[')[0] for section in core))
+
+
 if __name__ == '__main__':
     unittest.main()
