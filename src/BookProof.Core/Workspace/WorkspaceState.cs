@@ -228,6 +228,18 @@ public sealed partial class WorkspaceState
     /// <summary>The project's print profile as a profile file, or null while the project states no print setting.</summary>
     public string? PrintProfile { get; set; }
 
+    /// <summary>The project's text transform rules as a rules file (#585), or null while it keeps none.</summary>
+    public string? TextTransformRules { get; set; }
+
+    /// <summary>The project's CSS transform rules as a rules file (#585), or null while it keeps none.</summary>
+    public string? CssTransformRules { get; set; }
+
+    /// <summary>The project's HTML transform rules as a rules file (#585), or null while it keeps none.</summary>
+    public string? HtmlTransformRules { get; set; }
+
+    /// <summary>The project's automation plan as a plan file (#598), or null while it keeps none.</summary>
+    public string? AutomationPlan { get; set; }
+
     /// <summary>The project's bookmarks in the order they were added; they follow renamed resources.</summary>
     [ JsonConverter( typeof( SavedEntryList<BookBookmark> ) ) ]
     public List<BookBookmark> Bookmarks { get; init; } = [];

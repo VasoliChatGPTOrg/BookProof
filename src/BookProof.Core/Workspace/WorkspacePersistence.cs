@@ -83,6 +83,10 @@ public sealed partial class WorkspaceState
         DisabledProofingRules = ProofingRuleSetting.Restore( saved?.DisabledProofingRules ),
         ProjectDictionary = ProofingTerm.Restore( saved?.ProjectDictionary ),
         PrintProfile = PrintProfileFile.Restore( saved?.PrintProfile ) is { } printProfile ? PrintProfileFile.Serialize( printProfile ) : null,
+        TextTransformRules = Readable( saved?.TextTransformRules, text => TransformRuleFile.Serialize( TransformRuleFile.Parse( text ) ) ),
+        CssTransformRules = Readable( saved?.CssTransformRules, text => CssTransformRuleFile.Serialize( CssTransformRuleFile.Parse( text ) ) ),
+        HtmlTransformRules = Readable( saved?.HtmlTransformRules, text => HtmlTransformRuleFile.Serialize( HtmlTransformRuleFile.Parse( text ) ) ),
+        AutomationPlan = Readable( saved?.AutomationPlan, text => AutomationPlanFile.Serialize( AutomationPlanFile.Parse( text ) ) ),
         Bookmarks = BookBookmarks.Restore( saved?.Bookmarks ),
         Annotations = ReadingAnnotations.Restore( saved?.Annotations is { IsDefault: false } annotations ? annotations : null ),
         Ink = ReadingInk.Restore( saved?.Ink is { IsDefault: false } ink ? ink : null ),
@@ -256,6 +260,21 @@ public sealed partial class WorkspaceState
             return [ .. Enumerable.Repeat( 1d / count, count ) ];
         var total = values.Sum();
         return [ .. values.Select( v => v / total ) ];
+    }
+
+    /// <summary>A saved file kept with the project as the stable text it reads back to, or null when it is missing or unusable.</summary>
+    private static string? Readable( string? saved, Func<string, string> reread )
+    {
+        if ( saved is null )
+            return null;
+        try
+        {
+            return reread( saved );
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
     }
 
     private static List<string> Fingerprints( IEnumerable<string>? saved ) => [ .. ( saved ?? [] ).Where( fingerprint => !string.IsNullOrEmpty( fingerprint ) ).Distinct( StringComparer.Ordinal ) ];

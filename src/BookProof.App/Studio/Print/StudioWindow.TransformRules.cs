@@ -9,16 +9,39 @@ public sealed partial class StudioWindow
     private const string MoveElementsCommand = "print-move-elements";
 
     /// <summary>
-    /// The text transform rules of this window. The editor starts from them and updates them when the user confirms
-    /// a review for the current revision, even if a changed draft prevents applying it. They are not persisted yet.
+    /// The project's text transform rules (#585). The editor starts from them and keeps them when the user confirms a review
+    /// for the current revision, even if a changed draft prevents applying it. They are saved with the project as a rules file.
     /// </summary>
-    internal TransformRuleSet TransformRules { get; private set; } = TransformRuleSet.Empty;
+    internal TransformRuleSet TransformRules
+    {
+        get => State.TextTransformRules is { } text ? TransformRuleFile.Parse( text ) : TransformRuleSet.Empty;
+        private set => State.TextTransformRules = KeepRulesFile( State.TextTransformRules, value.Rules.IsEmpty ? null : TransformRuleFile.Serialize( value ) );
+    }
 
-    /// <summary>The CSS transform rules of this window, kept like the text rules and not persisted yet.</summary>
-    internal CssTransformRuleSet CssTransformRules { get; private set; } = CssTransformRuleSet.Empty;
+    /// <summary>The project's CSS transform rules, kept and saved like the text rules.</summary>
+    internal CssTransformRuleSet CssTransformRules
+    {
+        get => State.CssTransformRules is { } text ? CssTransformRuleFile.Parse( text ) : CssTransformRuleSet.Empty;
+        private set => State.CssTransformRules = KeepRulesFile( State.CssTransformRules, value.Rules.IsEmpty ? null : CssTransformRuleFile.Serialize( value ) );
+    }
 
-    /// <summary>The HTML transform rules of this window, kept like the text rules and not persisted yet.</summary>
-    internal HtmlTransformRuleSet HtmlTransformRules { get; private set; } = HtmlTransformRuleSet.Empty;
+    /// <summary>The project's HTML transform rules, kept and saved like the text rules.</summary>
+    internal HtmlTransformRuleSet HtmlTransformRules
+    {
+        get => State.HtmlTransformRules is { } text ? HtmlTransformRuleFile.Parse( text ) : HtmlTransformRuleSet.Empty;
+        private set => State.HtmlTransformRules = KeepRulesFile( State.HtmlTransformRules, value.Rules.IsEmpty ? null : HtmlTransformRuleFile.Serialize( value ) );
+    }
+
+    /// <summary>The file text to keep with the project; the project becomes unsaved only when the text changes.</summary>
+    private string? KeepRulesFile( string? kept, string? next )
+    {
+        if ( kept != next )
+        {
+            Session.Touch();
+        }
+
+        return next;
+    }
 
     /// <summary>The rules files every rule editor imports and exports (#585), through the window's pickers and storage.</summary>
     private RuleFiles RuleFiles => new( OpenRulesFileAsync, SaveRulesFileAsync );

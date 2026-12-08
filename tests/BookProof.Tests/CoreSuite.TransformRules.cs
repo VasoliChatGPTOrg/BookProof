@@ -308,6 +308,35 @@ internal sealed partial class CoreSuite
                 } ] );
             } );
 
+        // Issue #585 (project persistence of the rule editors' rules) and #598 (plan persistence): a project's workspace state
+        // keeps its text, CSS and HTML rules and its automation plan as their files' stable text, and drops a file that is no
+        // longer readable rather than failing to open the project.
+        await Test( "A project's workspace state keeps its rules files and automation plan and drops one that can no longer be read",
+            () =>
+            {
+                var text = TransformRuleFile.Serialize( new TransformRuleSet( [ TextTransformRule.Create( "Dashes", TextMatchKind.Literal, "--", "—" ) ] ) );
+                var css = CssTransformRuleFile.Serialize( new CssTransformRuleSet( [ CssRule( "p.note", "text-align: right" ) ] ) );
+                var plan = AutomationPlanFile.Serialize( AutomationHeadingPlan() );
+                var restored = WorkspaceState.Restore( new()
+                {
+                    TextTransformRules = text,
+                    CssTransformRules = css,
+                    AutomationPlan = plan
+                }, null, null, false );
+                Check( restored.TextTransformRules == text && restored.CssTransformRules == css && restored.HtmlTransformRules is null && restored.AutomationPlan == plan,
+                    "The rules files or the plan did not come back with the workspace state" );
+                var damaged = WorkspaceState.Restore( new()
+                {
+                    TextTransformRules = "{",
+                    CssTransformRules = text,
+                    HtmlTransformRules = "{\"format\":\"something-else\"}",
+                    AutomationPlan = text
+                }, null, null, false );
+                Check( damaged is { TextTransformRules: null, CssTransformRules: null, HtmlTransformRules: null, AutomationPlan: null },
+                    "A damaged file or one of another kind was kept" );
+                return Task.CompletedTask;
+            } );
+
         // Issue #585 (import/export buttons reusing the bounded rule file codecs): the rule editors export through one writer
         // for every kind of rules file, which writes the .bprules file atomically and never over a protected input or under
         // another extension.

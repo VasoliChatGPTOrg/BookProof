@@ -12,7 +12,7 @@ internal sealed partial class GuiSuite
     // Stages are added in their kind's rule editor, whose primary button keeps the rules without applying anything; the dry
     // run chains the stages and shows what each did and the exact changed lines; Apply writes only the chosen stages as one
     // undoable step; reordering or turning a stage off asks for a new dry run; a plan file exported and imported again
-    // restores the plan.
+    // restores the plan, and the plan is saved with the project.
     private void AutomationWorkspace() => Test( "The Automation workspace edits a staged plan in the rule editors, dry runs it with exact changed lines, applies chosen stages as one undoable step and exports and imports the plan",
         () =>
     {
@@ -81,9 +81,18 @@ internal sealed partial class GuiSuite
         Execute( studio, "automation-import" );
         Check( AutomationPlanFile.Serialize( studio.AutomationPlan ) == exported && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationImported, 2, "plan.bpautomation" ),
             "The imported plan is not the exported one: " + studio.GlobalStatus.Text );
-        Directory.Delete( directory, true );
-        Check( Preserved( studio.Session.Project.After!, revision ), "Editing, exporting or importing the plan changed the book" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Dirty, "Editing, exporting or importing the plan changed the book, or the project was not marked unsaved" );
+
+        // The plan is saved with the project and comes back with it (#598 plan persistence, #585 project persistence).
+        var project = Path.Combine( directory, "plan-project" + ReviewProject.FileExtension );
+        Pump( studio.SaveProjectToAsync( project ) );
         studio.CloseTestSession();
+        var reopened = OpenStudio( "edit" );
+        Pump( reopened.LoadProjectLiveAsync( project ) );
+        Check( AutomationPlanFile.Serialize( reopened.AutomationPlan ) == exported && reopened.State.AutomationPlan is not null,
+            "The plan did not come back with the saved project" );
+        reopened.CloseTestSession();
+        Directory.Delete( directory, true );
         return;
 
         void AddTextStage( string pattern, string replacement )

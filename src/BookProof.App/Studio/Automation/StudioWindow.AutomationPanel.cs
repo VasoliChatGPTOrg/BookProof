@@ -7,7 +7,7 @@ namespace Vipl.BookProof.App;
 /// The Automation panel of the Automation workspace (#598, the UI of the #469 plan): the ordered stages of the window's plan,
 /// each one set of text, CSS or HTML rules edited in its own rule editor; a dry run over copies of the Revision with its
 /// progress and Cancel; what each stage did, the documents the plan changes and each one's exact line comparison; and Apply
-/// of the chosen stages as one undoable step through the session's guarded automation path. The plan is kept by the window
+/// of the chosen stages as one undoable step through the session's guarded automation path. The plan is saved with the project
 /// and exported or imported as a plan file; nothing changes the book before Apply.
 /// </summary>
 public sealed partial class StudioWindow
@@ -28,11 +28,31 @@ public sealed partial class StudioWindow
     private SelectableTextBlock? _automationComparison;
     private Button[] _automationStageButtons = [];
     private Button? _automationCancel;
+
     /// <summary>Cancels the dry run in progress; null while none runs. The run owns its token source.</summary>
     private Action? _cancelAutomationRun;
+    private ( string? Text, AutomationPlan Plan )? _readAutomationPlan;
 
-    /// <summary>The window's automation plan; it is not persisted with the project and travels as a plan file.</summary>
-    internal AutomationPlan AutomationPlan { get; private set; } = new( [] );
+    /// <summary>The project's automation plan; it is saved with the project and travels as a plan file.</summary>
+    internal AutomationPlan AutomationPlan
+    {
+        get
+        {
+            // The same plan is returned while its file text is unchanged, so a dry run can tell whether its plan is still the plan.
+            var text = State.AutomationPlan;
+            if ( _readAutomationPlan is not { } read || read.Text != text )
+            {
+                _readAutomationPlan = read = ( text, text is null ? new( [] ) : AutomationPlanFile.Parse( text ) );
+            }
+
+            return read.Plan;
+        }
+        private set
+        {
+            State.AutomationPlan = KeepRulesFile( State.AutomationPlan, value.Stages.IsEmpty ? null : AutomationPlanFile.Serialize( value ) );
+            _readAutomationPlan = ( State.AutomationPlan, value );
+        }
+    }
 
     /// <summary>The dry run of the current plan, or null before one and once the plan changed.</summary>
     internal AutomationPreview? ShownAutomationPreview { get; private set; }
