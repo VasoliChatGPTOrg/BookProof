@@ -127,8 +127,8 @@ internal sealed class PrintSettingsPanel
             Render();
         };
         Category.SelectionChanged += ( _, _ ) => Render();
-        ResetCategory.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, ShownCategory ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Category( ShownCategory ) ) );
-        ResetGroup.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, ShownGroup ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Group( ShownGroup ) ) );
+        ResetCategory.Click += ( _, _ ) => Change( PrintProfiles.Reset( Profile, ShownCategory ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Category( ShownCategory ) ) );
+        ResetGroup.Click += ( _, _ ) => Change( PrintProfiles.Reset( Profile, ShownGroup ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Group( ShownGroup ) ) );
         Undo.Click += ( _, _ ) => UndoChange();
         Redo.Click += ( _, _ ) => RedoChange();
         // The search takes the whole width of a narrow inspector; the filters and the history sit on the line below it.
@@ -180,7 +180,11 @@ internal sealed class PrintSettingsPanel
     /// <summary>The last change of the profile that undo would return, whose profile before it the print can be compared with (#591).</summary>
     internal PrintProfileChange? LastChange => _history.NextUndo;
 
-    /// <summary>Raised with the profile after each edit, reset, undo or redo the inspector made.</summary>
+    /// <summary>
+    /// Raised once with the profile after each committed change: a field's edit or reset, a category or group reset, a
+    /// <see cref="Change"/> from a command or ribbon field, undo and redo. <see cref="Show"/> shows the project's own profile
+    /// and raises nothing.
+    /// </summary>
     internal event Action<PrintProfile>? Edited;
 
     private string ListedQuery => Search.Text?.Trim() ?? "";
@@ -238,14 +242,21 @@ internal sealed class PrintSettingsPanel
     }
 
     /// <summary>
-    /// Shows a profile a command or a ribbon field changed, as one step that undo returns. Changes with the merge key of the
-    /// last step, such as the values a ribbon field reports while a person types, extend it; a field's key is its setting's.
+    /// Takes a profile a command, a ribbon field or the inspector itself changed as one step that undo returns, shows it and
+    /// reports it through <see cref="Edited"/>, the one notification of every committed change (TD-78, #625). Changes with
+    /// the merge key of the last step, such as the values a ribbon field reports while a person types, extend it; a field's
+    /// key is its setting's. A profile equal to the shown one is no step and reports nothing.
     /// </summary>
     internal void Change( PrintProfile profile, string description, string? mergeKey = null )
     {
+        if ( profile == Profile )
+        {
+            Render();
+            return;
+        }
+
         _history.Record( Profile, profile, description, mergeKey );
-        Profile = profile;
-        Render();
+        Step( profile );
     }
 
     /// <summary>Resolves the fields again with what the book's CSS states; without an open book they inherit from the device and the defaults.</summary>
@@ -374,13 +385,6 @@ internal sealed class PrintSettingsPanel
         Render();
         Edited?.Invoke( profile );
         return true;
-    }
-
-    /// <summary>Takes an edit the inspector made as one undoable step, shows it and reports it.</summary>
-    private void Commit( PrintProfile edited, string description )
-    {
-        _history.Record( Profile, edited, description );
-        Step( edited );
     }
 
     /// <summary>
@@ -554,7 +558,7 @@ internal sealed class PrintSettingsPanel
             Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
         Describe( reset, UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
-        reset.Click += ( _, _ ) => Commit( PrintProfiles.Reset( Profile, definition.Key ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
+        reset.Click += ( _, _ ) => Change( PrintProfiles.Reset( Profile, definition.Key ), UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Label( definition ) ) );
         var problems = WrappedText( "" );
         problems.Name = "PrintSettingProblems_" + definition.Key;
         problems.Classes.Add( StudioClasses.FileError );

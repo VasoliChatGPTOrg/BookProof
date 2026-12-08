@@ -194,10 +194,13 @@ internal sealed partial class GuiSuite
         "print-page-map",
         studio =>
         {
-            // Typed into the field, as a person edits it, so the inspector's edit reaches the project profile and the preview.
+            // TD-78 (#625): a committed inspector change reaches the project profile and the preview, so the map is stated as the
+            // field's own edit, with its undo step, instead of being typed into the field to reach them.
             Execute( studio, "print-page-numbering" );
-            ( ( TextBox ) studio.PrintSettings.Editor( "pageMap" )! ).Text = "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}";
-            Dispatcher.UIThread.RunJobs();
+            var map = PrintSettingRegistry.Find( "pageMap" )!;
+            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, map.Key, PrintSettingValue.Of( "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}" ) ),
+                UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( map ) ),
+                map.Key );
         },
         studio =>
         {

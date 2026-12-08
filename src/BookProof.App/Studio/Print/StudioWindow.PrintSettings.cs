@@ -94,7 +94,10 @@ public sealed partial class StudioWindow
         ShowPrintRibbonState();
     }
 
-    /// <summary>Keeps an edited profile with the project. Only the project's state changes: no book, draft or output is touched.</summary>
+    /// <summary>
+    /// Keeps a profile the inspector reported as changed with the project, which lays the preview out again. Only the
+    /// project's state changes: no book, draft or output is touched.
+    /// </summary>
     private void KeepPrintProfile( PrintProfile profile )
     {
         State.PrintProfile = _shownPrintProfile = PrintProfileFile.Serialize( profile );
@@ -104,13 +107,10 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Takes a profile a command or a ribbon field changed into the project as one step that the inspector's undo returns.
-    /// Successive values of one ribbon field share the merge key the inspector's own field uses, so they form one step.
+    /// Successive values of one ribbon field share the merge key the inspector's own field uses, so they form one step. The
+    /// inspector reports the committed change, which <see cref="KeepPrintProfile"/> keeps once (TD-78, #625).
     /// </summary>
-    internal void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null )
-    {
-        PrintSettings.Change( profile, description, mergeKey );
-        KeepPrintProfile( profile );
-    }
+    internal void ChangePrintProfile( PrintProfile profile, string description, string? mergeKey = null ) => PrintSettings.Change( profile, description, mergeKey );
 
     /// <summary>Shows the profile in the print ribbons: the toggles and choices checked, and each field's resolved value.</summary>
     private void ShowPrintRibbonState()
