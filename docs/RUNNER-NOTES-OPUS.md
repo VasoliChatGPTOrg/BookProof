@@ -36,6 +36,45 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — TD-75 (#621) Core and App JSON metadata generated, trim/single-file/AOT analyzers enabled (see `git log --grep "TD-75"`, local `777f6ae3`)
+
+State: pushed to main and verified locally. Do **not** close #621: test-project sites and the browser/mobile heads
+remain, and no CI run covers it.
+
+- **Diagnostics (trim + AOT + single-file analyzers, unique file/line/rule):** Core 34 → 0, App 18 → 0, Print 0,
+  SingleView (net11.0) 0, tools/BookProof.CodeMetrics 2 → 0.
+- **Analyzer policy:** a new `Directory.Build.targets` enables the three analyzers for every net11.0 project under
+  `src/` and `tools/` and marks the libraries trimmable (in targets because the target framework is unknown when
+  `Directory.Build.props` is read). No `[UnconditionalSuppressMessage]`, `NoWarn` or IL severity overrides.
+- **Core:** a generated `ProjectJson` context backs `ValidationProfile.JsonOptions` with the same options (profile,
+  workspace settings, project manifest — `ReviewProject.ProjectManifest` is now internal — and every saved-entry type
+  including #623's `DocumentSplitView`); `SavedEntries` converters read and write through `GetTypeInfo<T>()`,
+  `ForEntries<T>` takes generated options, the reflection-only `Default` is removed; `RecoverySession` has a nested
+  context for `drafts.json` and `version.json`.
+- **App:** a `PreferenceJson` context for every preference type (11 stores, `CustomWorkspaceStore`,
+  `LocalReferenceLibrary`, `PrintProfileStore`); PDF verification signature, distribution report and preview book use
+  named records with nested contexts; the tree header's string-path binding became `GetObservable( BoundsProperty )`.
+  CodeMetrics output is a `Measurement` record with a snake_case context.
+- **Compatibility:** the project manifest was byte-identical (10224 bytes) on origin/main and the new code. New Core
+  test "Generated project workspace profile and recovery JSON matches the reflection serializer" (TD-75 provenance)
+  compares bytes with the reflection serializer and fails if a new entry list lacks metadata; new CI test in
+  `test_static_analysis_gate.py`. Existing tests changed only in call mechanics (`NavigationAndValidation`,
+  `PreferenceStores`, `ProofingDictionaries`), assertions unchanged.
+- **Local evidence (on `421f4527`):** Release, SingleView tests and CodeMetrics builds 0 warnings; Core 707/707; GUI
+  preference 15, workspace 39, recovery 2, dictionar 10, layout 21, recent 2, verification 3, zotero 8, appearance 5,
+  split 32; full GUI 748/749 before the last rebases, the one failure being the #590 resource regression below; format
+  0; clones exit 0; `tests/ci` 124 OK.
+- **Remaining sites:** tests/BookProof.Tests 52 (reflection JSON, `Assembly.Location` in `CoreSuite.Generators.cs`),
+  tests/BookProof.App.Tests 8, tests/BookProof.SingleView.Tests 4 (linked `GuiCaptureReport.cs`); browser, Android and
+  iOS heads not measured (no workloads here).
+
+## 2026-12-08 — Regression fix: page map help braces (#590, local `d747c58a`)
+
+The #590 `PrintSettingPageMapHelp` named `{section}` and other tokens literally, so the GUI check "UI resources
+translate Serbian, fall back to neutral English and keep every format template valid" failed on main (found by the
+TD-75 full GUI run). The tokens are escaped and setting help is read through `UiText.Format`; no other setting help
+contains a brace. Evidence: build 0 warnings; that check 1/1, GUI page 45, print 31; format 0; `tests/ci` OK.
+
 ## 2026-12-08 — #606 Versioned reference schemes and stable textual coordinates (see `git log --grep "#606"`, local `db528c9d`)
 
 State: pushed to main and verified locally (Core slice, no UI). Do **not** close #606: no CI run covers it, and six
