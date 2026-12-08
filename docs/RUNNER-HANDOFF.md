@@ -8,6 +8,25 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Current state
 
+### 8 December VasoliClaude session (reading, tabs, publishing, moves)
+
+Closed with green test jobs: #441, #604, #619 (build 808), #584, #578 (build 811), #617 once (reopened by
+another session). Pending closure, each implemented and passing the full local GUI suite:
+
+- **#579 floating document** (`7ea2b835`) and **#583 view ownership** (`d66fbab7`, `7ea2b835`): build 813 on
+  `9419d7ed` ran Linux GUI 714/714 but the job failed on the TD-30 style-class check (fixed in `aa2e0587`) and
+  `test-macos` on #617. Close both on the first run whose Linux `test` job is green and contains `aa2e0587`.
+- **#600 Publishing** (`9419d7ed` ribbon, `ef789b21` panel, `aa2e0587` style classes): stays open for
+  target-specific output profiles and the save/export/reopen walk-through with capture approval.
+- **#601 element moves** (`aa2e0587` Core, `24f75dee` editor): stays open for scoped automation (#598) and a
+  side-by-side view of both locations.
+- **#434 reading flow**: columns, clean screen and theme canvas are on main; open only for touch/orientation
+  device evidence (#573, #575). Right-to-left was split into #618.
+
+Lessons: placing a command in a second ribbon gives it a second control, so tests that take
+`Commands[ id ].Single()` must name their ribbon (`CommandControls`); run `scripts/check_clones.py` and
+`tests/ci` before every push (style classes go through `StudioClasses`).
+
 ### 8 December task log (for transcription into issues)
 
 The owner asked for this log so another runner can copy each entry into its
