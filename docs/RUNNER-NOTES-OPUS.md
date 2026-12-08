@@ -36,6 +36,14 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+### TD-80 (proposed in #527) — one owner for source-changing command workflows — Opus runner
+
+- Commit: b0ff9ccf on main. There is no GitHub issue for TD-80 yet; the other account should transcribe TD-79…TD-87 from `docs/design/ARCHITECTURE-AUDIT-527.md`.
+- Policy: source-changing **command** workflows keep "one at a time, newest wins" through the new owner `Infrastructure/SourceCommandWorkflows.cs` (only `RunAsync`, `Cancel` and `Dispose`). Typing completion and manual `source-complete` are editor help, not a workflow, and run on their own `_sourceCompletion` `LatestOperation` (registered for disposal). `CleanupLiveViews` cancels both. Style optimization's Cancel now ends only the command workflow.
+- Behavior changes: manual completion no longer cancels a running command, and a command no longer cancels a pending completion. Rare edge case: a completion triggered just before a modal command dialog opens can appear behind that dialog. This was judged acceptable; the owner can decide otherwise.
+- Tests: a new GUI test, "Typing completion in Code during a reference import's file read leaves the import running to its preview" (`GuiSuite.TypingCompletion.cs`, new hook `ScriptedStorage.ReadResource`). It fails on the old code. A new tests/ci check, `test_source_command_workflows_have_one_owner_and_completion_its_own_slot`. The command matrix also gained the missing `GuiSuite.PrintProfileNotification.cs` row (main's `--check` had already been failing).
+- Verification: the agent, on top of 83ee8ef1, ran build 0 warnings, Core 725, GUI completion 3, style 45, citation 15, proofing 20, ligature 2, zotero 8, tests/ci 135 and the matrix check. The push landed on top of #618 (bccf2a98), so after the push the runner ran build 0 warnings, Core 727, GUI completion 3, right-to-left 1, matrix OK and clones OK. tests/ci failed once and passed on a rerun; the intermittent failure is being investigated.
+
 ### #521 — Serbian Cyrillic interface locale (sr-Cyrl) — Opus runner
 
 - Commit: b6ace09d on main. Only the sr-Cyrl slice of #521; the other languages in the issue are not done. Issue stays open.
