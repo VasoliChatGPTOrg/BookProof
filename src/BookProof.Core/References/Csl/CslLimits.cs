@@ -28,6 +28,13 @@ public static class CslLimits
     /// </summary>
     public const int MaximumRenderSteps = 200_000;
 
+    /// <summary>
+    /// The most cites disambiguation may render while it adds names, expands given names and tests the disambiguate condition for
+    /// one rendering request. Each step renders only the cites it changes, so realistic bibliographies stay far below this bound;
+    /// it refuses data whose many identical cites with long name lists would multiply the work.
+    /// </summary>
+    public const int MaximumDisambiguationRenders = 250_000;
+
     /// <summary>The most bibliographic items one rendering request may hold.</summary>
     public const int MaximumItems = 10_000;
 

@@ -366,14 +366,15 @@ internal sealed partial class CoreSuite
 
         // Issue #391 (report unsupported CSL instead of dropping output silently; document processor limitations): each element,
         // attribute and value outside the supported vocabulary is a finding with its style line, while the supported parts of the
-        // same layout still render.
+        // same layout still render. Given-name disambiguation, year collapsing and the Chicago page ranges are supported now, so
+        // the style asks for year-suffix-ranged collapsing, which the processor still reports.
         await Test( "CSL reports unsupported style elements, attributes and values with their lines and renders the rest",
             () =>
             {
                 var style = CslStyle.Parse( """
                                             <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" page-range-format="chicago">
                                               <info><title>Unsupported</title></info>
-                                              <citation disambiguate-add-givenname="true" collapse="year">
+                                              <citation disambiguate-add-givenname="true" collapse="year-suffix-ranged">
                                                 <layout delimiter="; ">
                                                   <text variable="title" vertical-align="sup" text-case="reverse"/>
                                                   <intext/>
@@ -384,14 +385,12 @@ internal sealed partial class CoreSuite
                                             </style>
                                             """ );
                 SameTexts( style.Findings.Select( finding => $"{finding.Kind} {finding.Subject} {finding.Line}" ),
-                    "UnsupportedValue style/@page-range-format=chicago 1",
-                    "UnsupportedValue citation/@collapse=year 3",
-                    "UnsupportedValue citation/@disambiguate-add-givenname=true 3",
+                    "UnsupportedValue citation/@collapse=year-suffix-ranged 3",
                     "UnsupportedValue text/@text-case=reverse 5",
                     "UnsupportedElement intext 6",
                     "UnsupportedAttribute name/@et-al-subsequent-min 7",
                     "UnsupportedAttribute bibliography/@subsequent-author-substitute 10" );
-                SameText( style.Findings[ 4 ].Message, ErrorText.Format( ErrorText.CslFindingUnsupportedElement, "intext", 6 ) );
+                SameText( style.Findings[ 2 ].Message, ErrorText.Format( ErrorText.CslFindingUnsupportedElement, "intext", 6 ) );
                 var rendering = RenderCsl( style, [ CslClusterOf( "c", new CslCite( "nikolic2020a" ) ) ] );
                 Check( rendering.Findings.Take( style.Findings.Length ).SequenceEqual( style.Findings ) );
                 SameText( rendering.Citations[ 0 ].Xhtml, "<sup>Tipografija</sup>Nada Nikolić" );

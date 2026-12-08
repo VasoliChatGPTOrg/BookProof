@@ -1892,6 +1892,9 @@ AFTER
   <data name="CslRenderBudgetExceeded" xml:space="preserve">
     <value>The citation style needs more than {0} rendering steps for one citation or entry.</value>
   </data>
+  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
+    <value>Disambiguating the citations needs more than {0} citation renderings.</value>
+  </data>
   <data name="CslFindingUnsupportedElement" xml:space="preserve">
     <value>Line {1}: the style element “{0}” is not supported and renders nothing.</value>
   </data>

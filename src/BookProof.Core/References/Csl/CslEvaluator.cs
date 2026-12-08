@@ -38,6 +38,10 @@ internal sealed class CslScope( CslItemData item, CslCiteState? cite, CslElement
     internal bool SuppressAuthorPending { get; set; } = cite?.Cite.SuppressAuthor ?? false;
 
     internal bool YearSuffixPlaced { get; set; }
+
+    /// <summary>The plain text of the first names element the rendering decorated, with its substitute; cite grouping compares it.</summary>
+    internal string? FirstNames { get; set; }
+
     internal int QuoteDepth { get; set; }
     internal int MacroDepth { get; set; }
 
@@ -102,6 +106,9 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
 
     /// <summary>Year suffixes by item ID, assigned to items whose first citations would otherwise render alike.</summary>
     internal IReadOnlyDictionary<string, string> YearSuffixes { get; set; } = new Dictionary<string, string>();
+
+    /// <summary>The names, given names and disambiguate conditions that disambiguation chose; null when the style asks for none.</summary>
+    internal CslDisambiguation? Disambiguation { get; set; }
 
     /// <summary>A CSL "numeric" value: numbers with optional letter affixes, separated by hyphens, commas or ampersands.</summary>
     [ GeneratedRegex( @"^\s*[\p{L}]*\d+[\p{L}]*(?:\s*(?:[-–‐,&]|and)\s*[\p{L}]*\d+[\p{L}]*)*\s*$", RegexOptions.CultureInvariant ) ]
@@ -250,18 +257,8 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
     private string PageRange( string value )
     {
         var delimiter = Locale.Term( "page-range-delimiter" ) is { Length: > 0 } term ? term : EnDash;
-        var expanded = Style.Root[ "page-range-format" ] == "expanded";
-        return NumberRange().Replace( value,
-            match =>
-        {
-            var first = match.Groups[ 1 ].Value;
-            var last = match.Groups[ 2 ].Value;
-            if ( expanded && last.Length < first.Length )
-            {
-                last = first[ .. ^ last.Length ] + last;
-            }
-            return first + delimiter + last;
-        } );
+        var format = Style.Root[ "page-range-format" ];
+        return NumberRange().Replace( value, match => match.Groups[ 1 ].Value + delimiter + CslPageRange.Last( match.Groups[ 1 ].Value, match.Groups[ 2 ].Value, format ) );
     }
 
     private bool HasVariable( string name, CslScope scope ) => Variable( name, scope ) is not null ||
@@ -365,7 +362,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             .. branch.List( "is-uncertain-date" ).Select( variable => scope.Item.Dates.GetValueOrDefault( variable )?.Circa ?? false ),
             .. branch.List( "locator" ).Select( label => scope.Cite?.Cite.Locator is not null && LocatorLabel( scope ) == LocatorTerm( label ) ),
             .. branch.List( "position" ).Select( position => IsAt( position, scope ) ),
-            .. branch.List( "disambiguate" ).Select( _ => false )
+            .. branch.List( "disambiguate" ).Select( value => value == "true" && ( Disambiguation?.Condition( scope.Item.Id ) ?? false ) )
         ];
         if ( results.Count == 0 )
             return false;
