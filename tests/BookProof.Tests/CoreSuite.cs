@@ -14,6 +14,7 @@ internal sealed partial class CoreSuite
     {
         await WorkspaceAndSource();
         await ValidationStateChecks();
+        await FindingsRegistryChecks();
         await MarkupAndErrors();
         await Generators();
         await Projections();

@@ -13,6 +13,8 @@ internal sealed class ProblemsPanel : ToolPanel
     private readonly TextBlock _counts;
     private readonly Action _listed;
     private InspectionRow[] _rows = [];
+    private ImmutableArray<ValidationFinding> _findings = [];
+    private FindingCounts _findingCounts;
     private ValidationCheck _check = new();
     private bool _hasRevision;
     private bool _stale;
@@ -199,10 +201,8 @@ internal sealed class ProblemsPanel : ToolPanel
     /// </summary>
     internal InspectionRow? Step( int direction )
     {
-        if ( _rows.Length == 0 )
+        if ( FindingNavigation.Step( _rows.Length, _list.SelectedIndex, direction, _ => true ) is not { } next )
             return null;
-        var index = _list.SelectedIndex;
-        var next = index < 0 ? direction < 0 ? _rows.Length - 1 : 0 : ( index + direction + _rows.Length ) % _rows.Length;
         _list.SelectedIndex = next;
         _list.ScrollIntoView( next );
         return _rows[ next ];
@@ -220,8 +220,14 @@ internal sealed class ProblemsPanel : ToolPanel
         Render();
     }
 
-    internal void Show( ValidationCheck check, bool hasRevision )
+    /// <summary>
+    /// Lists the findings of the registry's validation result, or none without one, with the committed check that says
+    /// whether validation failed or is still pending.
+    /// </summary>
+    internal void Show( FindingsSnapshot? results, ValidationCheck check, bool hasRevision )
     {
+        _findings = results is null ? [] : [ .. results.Findings.OfType<ValidationFinding>() ];
+        _findingCounts = results?.Counts ?? default;
         _check = check;
         _hasRevision = hasRevision;
         Render();
@@ -234,9 +240,10 @@ internal sealed class ProblemsPanel : ToolPanel
         var family = Category;
         _rows =
         [
-            .. _check.Issues
-                .Where( row => ( level is null || row.Level == level ) && ( family is null || row.Family == family ) )
-                .OrderBy( row => row.Level )
+            .. _findings
+                .Where( finding => ( level is null || finding.Severity == level ) && ( family is null || finding.Row.Family == family ) )
+                .OrderBy( finding => finding.Severity )
+                .Select( finding => finding.Row )
         ];
         using ( _setting.Enter() )
         {
@@ -244,7 +251,7 @@ internal sealed class ProblemsPanel : ToolPanel
             _list.ItemsSource = _rows;
             _list.SelectedItem = _rows.FirstOrDefault( row => row == selected );
             _open.IsEnabled = _list.SelectedItem is InspectionRow { Source: not null };
-            _counts.Text = ValidationStatusText.ProblemCounts( _check, _hasRevision );
+            _counts.Text = ValidationStatusText.ProblemCounts( _check, _findingCounts, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );
         }
 

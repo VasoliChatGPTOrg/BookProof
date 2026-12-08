@@ -18,8 +18,7 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
     }
 
-    private string? ProofingReplacementUnavailable() => IgnoreProofingUnavailable() ??
-        ( _activeProofingIssue?.Suggestion is null ? UiText.NoProofingReplacement : null );
+    private string? ProofingReplacementUnavailable() => ProofingActionUnavailable( FindingAction.Correct );
 
     private Task ReplaceProofingIssueAsync() => _sourceEdits.RunAsync( async work =>
     {
@@ -117,27 +116,34 @@ public sealed partial class StudioWindow
             Sources = [ .. request.Sources.Select( source => Map( source, byPath.GetValueOrDefault( source.Path ) ) ) ]
         };
         var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var remaining = queue.Findings.Where( finding => !byPath.ContainsKey( finding.Path ) ).ToArray();
+        var remaining = queue.Open.Where( finding => !byPath.ContainsKey( finding.Path ) ).ToArray();
         var replacedSources = updated.Sources.Where( source => byPath.ContainsKey( source.Path ) ).ToArray();
         var providers = new ProofingProviders( queue.Providers?.Lexicons );
-        var recounted = await Task.Run( () => replacedSources
-            .SelectMany( source =>
-                    source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, providers, ct ), finding => finding.Range ) )
-            .Concat( remaining )
-            .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
-            ct );
-        if ( !CurrentProofingQueueRequest( updated ) )
-            return;
+        // The recount is a registry run of its own; when it is cancelled or outdated it publishes nothing.
+        var run = _findings.Begin( FindingSource.Proofing, ProofingInput( updated ) );
+        try
+        {
+            var recounted = await Task.Run( () => replacedSources
+                .SelectMany( source =>
+                        source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, providers, ct ), finding => finding.Range ) )
+                .Concat( remaining )
+                .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
+                ct );
+            if ( !CurrentProofingQueueRequest( updated ) )
+                return;
 
-        // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
-        ImmutableArray<ResolvedProofingFinding> resolved = [ .. queue.Resolved
-            .Concat( findings.Select( finding => new ResolvedProofingFinding( finding, ProofingFindingStatus.Accepted ) ) )
-            .Select( entry => entry with
-            {
-                Finding = MapRange( entry.Finding, byPath.GetValueOrDefault( entry.Finding.Path ) )
-            } ) ];
-        SetProofingResults( updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
-            resolved: resolved );
+            // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.
+            var resolved = queue.Resolved
+                .Concat( findings.Select( finding => ( Diagnostic: finding, Resolution: FindingResolution.Accepted ) ) )
+                .Select( entry => ( MapRange( entry.Diagnostic, byPath.GetValueOrDefault( entry.Diagnostic.Path ) ), entry.Resolution ) )
+                .ToArray();
+            SetProofingResults( run, updated, queue.Settings, updated.Sources.SelectMany( source => recounted[ source.Path ] ).ToArray(), providers: queue.Providers,
+                resolved: resolved );
+        }
+        finally
+        {
+            _findings.Cancel( run );
+        }
         await RefreshLiveAsync( false );
         GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
         return;

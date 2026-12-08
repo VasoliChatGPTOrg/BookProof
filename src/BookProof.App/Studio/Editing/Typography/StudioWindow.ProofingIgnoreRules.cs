@@ -25,15 +25,12 @@ public sealed partial class StudioWindow
         }
         State.ProofingIgnoreRules.Add( rule );
         request.Session.Touch();
-        var remaining = FilterByIgnoreRules( queue.Findings );
-        _proofingQueue = queue.Resolve( queue.Findings.Where( finding => !remaining.Contains( finding ) ), ProofingFindingStatus.Ignored ) with
+        var open = queue.Open;
+        var remaining = FilterByIgnoreRules( open );
+        ResolveProofingFindings( queue, open.Where( finding => !remaining.Contains( finding ) ), FindingResolution.Ignored, request with
         {
-            Request = request with
-            {
-                Version = request.Session.ChangeVersion
-            },
-            Findings = remaining
-        };
+            Version = request.Session.ChangeVersion
+        } );
         _activeProofingIssue = null;
         GlobalStatus.Text = UiText.ProofingIgnoreRuleSaved;
         UpdateContentCommands();

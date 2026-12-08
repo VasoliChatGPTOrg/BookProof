@@ -69,7 +69,10 @@ internal static class ValidationStatusText
         return state.HasRevision ? detail + UiText.InternalValidationSuffix : detail;
     }
 
-    internal static string ProblemCounts( ValidationCheck check, bool hasRevision )
+    /// <param name="check">The committed validation, which says whether it failed or is still pending.</param>
+    /// <param name="counts">The counts of the registry's validation result that the Problems panel lists.</param>
+    /// <param name="hasRevision">Whether a revision is open.</param>
+    internal static string ProblemCounts( ValidationCheck check, FindingCounts counts, bool hasRevision )
     {
         if ( check.Failure is not null )
             return UiText.ValidationFailedSummary;
@@ -77,6 +80,6 @@ internal static class ValidationStatusText
             return UiText.NoRevisionValidatedCounts;
         return check.Version < 0
             ? UiText.ValidationPending
-            : UiText.Format( UiText.ValidationProblemCounts, check.Counts.Errors, check.Counts.Warnings, check.Counts.Suggestions );
+            : UiText.Format( UiText.ValidationProblemCounts, counts.Errors, counts.Warnings, counts.Suggestions );
     }
 }

@@ -4,14 +4,8 @@ using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
-/// <summary>Where a listed finding stands: still to correct, accepted (its suggestion applied) or ignored.</summary>
-internal enum ProofingFindingStatus
-{
-    Unresolved, Accepted, Ignored
-}
-
-/// <summary>One row of the findings table.</summary>
-internal sealed record ProofingFindingRow( ProofingDiagnostic Finding, ProofingFindingStatus Status );
+/// <summary>One row of the findings table: a finding of the registry's proofing result and where it stands.</summary>
+internal sealed record ProofingFindingRow( ProofingDiagnostic Finding, FindingResolution Status );
 
 internal sealed class ProofingIssuesPanel
 {
@@ -114,7 +108,7 @@ internal sealed class ProofingIssuesPanel
             Findings.SelectedIndex = selected;
             _count.Text = counter;
             _detail.Text = selected >= 0 ? Detail( rows[ selected ], chosen ) : UiText.ProofingSuggestionsEmpty;
-            var offered = selected >= 0 && rows[ selected ].Status == ProofingFindingStatus.Unresolved ? rows[ selected ].Finding.Replacements : [];
+            var offered = selected >= 0 && rows[ selected ].Status == FindingResolution.Open ? rows[ selected ].Finding.Replacements : [];
             if ( _suggestions.ItemsSource is not string[] listed || !listed.SequenceEqual( offered ) )
             {
                 _suggestions.ItemsSource = offered.ToArray();
@@ -138,10 +132,10 @@ internal sealed class ProofingIssuesPanel
         row.Finding.Evidence,
         UiText.Format( UiText.ProofingFindingLocation, row.Finding.Path, row.Finding.Range.Offset ) );
 
-    private static string Caption( ProofingFindingStatus status ) => status switch
+    private static string Caption( FindingResolution status ) => status switch
     {
-        ProofingFindingStatus.Accepted => UiText.ProofingStatusAccepted,
-        ProofingFindingStatus.Ignored => UiText.ProofingStatusIgnored,
+        FindingResolution.Accepted => UiText.ProofingStatusAccepted,
+        FindingResolution.Ignored => UiText.ProofingStatusIgnored,
         _ => UiText.RibbonUnresolved
     };
 

@@ -1,0 +1,134 @@
+using Vipl.BookProof.App.Shell.Panels;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    private void FindingsRegistryChecks()
+    {
+        // Issue #602 (Review table, Validation ribbon, navigation/counters consume the same results; shared counts and
+        // navigation; invalid draft): the Problems table lists exactly the registry's validation findings, its counts, the
+        // ribbon's severity counter and its category counter all count that one result, and Next problem steps through it.
+        // A new run replaces the result for every consumer at once, and an invalid draft stays as it was typed.
+        Test( "Validation problems the Validation ribbon its counters and problem navigation read one registry result and keep an invalid draft",
+            () =>
+        {
+            var ( studio, _ ) = ShowInspectingStudio();
+            var book = LoadSecondChapterProblems( studio, "<p id='shared'>One</p><p id='shared' class='a'>Two</p>" );
+            var bytes = Snapshot( book );
+            Execute( studio, "workspace-structure", "validation" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            var first = CheckValidationConsumers( studio, list );
+
+            Execute( studio, "problem-next" );
+            Pump( studio.ProblemNavigationTask );
+            var expected = first.Findings.OfType<ValidationFinding>().OrderBy( finding => finding.Severity ).First().Row;
+            Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem did not step to the registry's first listed finding" );
+
+            var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+            studio.Session.UpdateDraft( buffer, "<html" );
+            Execute( studio, "validation" );
+            var second = CheckValidationConsumers( studio, list );
+            Check( second.Run.Number > first.Run.Number && second.Findings.All( finding => finding.Id.Run == second.Run.Number ),
+                "A new validation run did not replace the registry result" );
+            Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Publishing validation findings changed the invalid draft or the book" );
+            studio.CloseTestSession();
+        } );
+
+        // Issue #602 (stale and cancelled runs; no stale overwrite): a validation run cancelled from the ribbon is recorded as
+        // cancelled, and the registry, the table and the counters keep the last completed result, even after the cancelled
+        // run's worker finishes late.
+        Test( "A cancelled validation run never replaces the registry result the Problems table and counters show",
+            () =>
+        {
+            using var gate = new ValidationGate();
+            var studio = ShowValidationStudio( gate.Analysis );
+            var book = LoadSecondChapterProblems( studio, "<p id='late'>One</p><p id='late'>Two</p>" );
+            Execute( studio, "validation" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            var completed = CheckValidationConsumers( studio, list );
+            var validation = gate.StartOutdatedValidation( studio );
+            try
+            {
+                WaitForUi( () => gate.Entered.IsSet );
+                Check( studio.Findings.RunState( studio.Session, FindingSource.Validation ) == FindingsRunState.Running );
+                // The running validation holds the command router, so Cancel is clicked as a person would.
+                studio.Commands[ "validation-cancel" ].OfType<Button>().First().RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
+            }
+            finally
+            {
+                gate.Release.Set();
+            }
+            Pump( validation );
+            Check( studio.Findings.RunState( studio.Session, FindingSource.Validation ) == FindingsRunState.Cancelled
+                && ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Validation ), completed ),
+                "The cancelled run replaced the registry result" );
+            Check( list.Items.OfType<InspectionRow>().All( row => completed.Findings.OfType<ValidationFinding>().Any( finding => ReferenceEquals( finding.Row, row ) ) ),
+                "The Problems table lists findings of the cancelled run" );
+            Check( Find<TextBlock>( studio, "StudioValidationCounter" ).Text == UiText.ValidationStale, "The cancelled run was counted as current" );
+            Check( book.GetDocumentSource( "second.xhtml" ).Contains( "id='late'", StringComparison.Ordinal ) );
+            studio.CloseTestSession();
+        } );
+
+        // Issue #602 (correction commands and accessibility consume the same results; no-reference review): the proofing table
+        // lists the registry's proofing result of the revision alone, an ignore records its resolution in that result, and the
+        // accessibility audit offers exactly the findings it published, counted from there.
+        Test( "Proofing corrections and the accessibility audit read and resolve the registry results of the revision alone",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
+            var ( studio, _, findings ) = OpenProofingIssues( source );
+            var proofing = studio.Findings.Current( studio.Session, FindingSource.Proofing );
+            Check( proofing is { Input.Revision: not null } && studio.Session.Project.Before is null && ProofingRows().SequenceEqual( proofing.Open.OfType<ProofingFinding>().Select( finding => finding.Diagnostic ) ),
+                "The proofing table does not list the registry's result of the revision" );
+            findings.SelectedIndex = 0;
+            Execute( studio, "ignore-once" );
+            var resolved = studio.Findings.Current( studio.Session, FindingSource.Proofing )!;
+            Check( resolved.Run == proofing!.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
+                && findings.ItemCount == 2 && studio.Findings.Counts( studio.Session, FindingSource.Proofing ).Suggestions == 1,
+                "Ignoring a finding did not record its resolution in the registry result" );
+            findings.SelectedIndex = 0;
+            Check( studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved, "The resolved registry finding was still offered for correction" );
+            studio.CloseTestSession();
+
+            var audit = OpenRevisionSource( AuditedSource );
+            IReadOnlyList<AccessibilityFinding>? offered = null;
+            audit.DialogAnswers.AccessibilityFindings = listed =>
+            {
+                offered = listed;
+                return Task.FromResult<AccessibilityFinding?>( null );
+            };
+            Execute( audit, "accessibility-audit" );
+            var published = audit.Findings.Current( audit.Session, FindingSource.Accessibility );
+            Check( published is not null && offered is not null && offered.SequenceEqual( published.Findings.OfType<AccessibilityAuditFinding>().Select( finding => finding.Audit ) )
+                && audit.GlobalStatus.Text == UiText.Format( UiText.AccessibilityAuditSummary, published.Counts.Errors, published.Counts.Warnings ),
+                "The audit did not offer and count the findings it published" );
+            audit.CloseTestSession();
+            return;
+
+            IEnumerable<ProofingDiagnostic> ProofingRows() => findings.Items.OfType<ViewChoice<ProofingFindingRow>>().Select( row => row.Value.Finding );
+        } );
+    }
+
+    /// <summary>
+    /// Checks that the Problems table, its counts and the Validation ribbon's severity and category counters show the
+    /// registry's current validation result of the session, and returns that result.
+    /// </summary>
+    private static FindingsSnapshot CheckValidationConsumers( StudioWindow studio, ListBox list )
+    {
+        var results = studio.Findings.Current( studio.Session, FindingSource.Validation ) ?? throw new CheckFailedException( "No validation result was published" );
+        var rows = results.Findings.OfType<ValidationFinding>().Select( finding => finding.Row ).ToArray();
+        var counts = results.Counts;
+        var families = string.Join( " · ", RuleFamilyCount.For( rows.Select( row => row.Family ) ).Select( count => UiText.Format( UiText.ValidationFamilyCount, count.Family, count.Count ) ) );
+        Check( counts.Errors > 0 && list.ItemCount == rows.Length && list.Items.OfType<InspectionRow>().All( row => rows.Any( listed => ReferenceEquals( listed, row ) ) ),
+            "The Problems table does not list the registry's validation findings" );
+        Check( Find<TextBlock>( studio, "StudioProblemCounts" ).Text == UiText.Format( UiText.ValidationProblemCounts, counts.Errors, counts.Warnings, counts.Suggestions ),
+            "The Problems counts do not count the registry result" );
+        Check( Find<TextBlock>( studio, "StudioValidationCategoryCounter" ).Text == families, "The category counter does not count the registry result" );
+        var counter = Find<TextBlock>( studio, "StudioValidationCounter" ).Text;
+        Check( counter == UiText.Format( UiText.ValidationCounts, counts.Errors, counts.Warnings ) || counter == UiText.ValidationDraftsUnvalidated,
+            "The ribbon counter does not count the registry result: " + counter );
+        return results;
+    }
+}
