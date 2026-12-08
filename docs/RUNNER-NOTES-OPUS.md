@@ -36,6 +36,25 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #628 Manual-test release 403 explained and named (local `4f36cbc1`)
+
+State: pushed to main; `tests/ci` 127 OK. Do **not** close #628 until a matching run shows either a published preview
+or the named refusal with the fallback artifact.
+
+- **Evidence:** job 147428269188 (build 820) had `GITHUB_TOKEN` Contents: write; the only ruleset is "prevent delete
+  main" (branch). Builds 809 and 820 failed; 807–819, 828 and 829 published `windows-test-*`. In both failures main
+  received a `build.yml` change after the built commit and before the preview step (809: `d40f4969` built, `3439e01a`
+  at 00:52Z, preview 01:30Z; 820: `cf78955c` built, `b5a0cdc5` at 10:00Z, preview 11:45Z). No success had that drift.
+  Conclusion: GitHub refuses a workflow token that would tag a commit whose workflow files differ from the default
+  branch (that needs the `workflows` permission, which a workflow token never has).
+- **Change:** `publish_release.py preview` compares the built commit with `DEFAULT_BRANCH` first and, when workflow
+  files differ, stops before creating anything with a message naming branch, files and commit. The step still fails,
+  so the existing fallback keeps the verified executable as a run artifact and nothing looks published.
+- **Tests:** new `test_manual_preview_refuses_a_commit_whose_workflows_main_has_since_changed` (#628 provenance); the
+  existing preview test only passes the branch argument (assertions unchanged).
+- **Owner decision:** publishing such builds needs a token with the `workflows` permission (a secret), or accepting
+  the artifact fallback for them.
+
 ## 2026-12-08 — #609 Compare editions by canonical references and confirmed correspondences (see `git log --grep "#609"`, local `cc615f44`)
 
 State: pushed to main and verified locally. Do **not** close #609: no CI run covers it, the captures await a person's
