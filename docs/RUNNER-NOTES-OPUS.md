@@ -36,6 +36,45 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #592 Installed-font selection and license-aware embedding (see `git log --grep "#592"`, local `c29f906c`)
+
+State: pushed to main and verified locally. Do **not** close #592: no CI run covers it, the capture awaits a
+person's approval, and three behavior decisions need the owner.
+
+- **Installed-font selector:** `font`, `serif`, `sans` and `mono` accept any one-line family name (up to 256
+  characters) besides their listed choices (`"openChoices": true` in `PrintSettings.json`). The Print inspector lists
+  the fixed choices, then every family the engine finds installed; the single-view heads list none.
+- **Field warnings:** the font, generic-family and `embedFamily` fields say when a stated family is not installed or
+  its license forbids embedding, in the print finding's wording.
+- **License rights:** `FontEmbeddingRights` reads OS/2 `fsType` from TTF/OTF, the first face of a collection, WOFF
+  and WOFF2; with several usage bits the least restrictive counts; unreadable rights are unknown, never granted. The
+  engine always embeds outline subsets, so a font must permit embedding, subsetting and outlines.
+  - A refusing book font is not given to the engine; the text falls back and a finding names the file and reason.
+  - A book font with unreadable rights is used, with a finding that the rights are unconfirmed.
+  - A refusing installed font is reported only; the engine cannot leave it out of the PDF.
+  - `PrintLayout.Fonts` lists every face used with its rights.
+- **Generic remapping:** a profile's serif/sans/mono family that is not installed is mapped once the book's own
+  `@font-face` font of that family loads.
+- **Font sizes:** the absolute size in the `font` shorthand is now rescaled like `font-size`; legacy `<font size>`
+  (1–7, ±N), which the engine ignores, prints at the HTML Standard size and follows rescaling; the book's own CSS
+  still wins.
+- **Test change with provenance:** `CoreSuite.PrintFonts` now expects `font: 12pt serif` → `font: 1.2rem serif` (5
+  rescaled sizes, not 4). This reverses the #447 decision "the font shorthand is not rescaled" (Fable notes
+  `2b6cf278`) under #592's "font-size mapping including unsupported shorthand/legacy cases". Helpers moved to shared
+  members with unchanged assertions.
+- **New tests:** `CoreSuite.PrintFontRights` (6 checks: fsType for TTF/WOFF/WOFF2, open choice and warnings, generic
+  remapping with a portable font, Latin/Cyrillic fallback, searchable text layer, profile reset, `0x0002`/`0x0100`/
+  `0x0200` refused and `0x0006`/`0x0008` used, no OS/2 table reported, shorthand and legacy sizes) using SIL OFL fonts
+  from the PeachPDF submodule; `GuiSuite.PrintFonts` (installed families offered, chosen, missing warned, reset).
+- **Local evidence (rebased on #588 `7ce6d4f9`):** Release build 0 warnings; Core 680/680; GUI font 12, print 28,
+  column 10, hyphen 4; format 0; clones exit 0; `tests/ci` OK.
+- **Owner decisions:** restricted book fonts are replaced by a fallback (print changes); restricted installed fonts
+  are only reported; books with `<font size>` now print at different sizes even without font settings; capture
+  `print-font-families-{light,dark,graphite,warmlight}` awaits approval.
+- **Open:** no engine switch for whole-font embedding or omitting an installed font (`embedAll`/`subsetFonts` off is
+  only reported); no portable test of a refusing installed font; WOFF2 collections read as unknown; the Typography
+  ribbon font field lists only fixed choices.
+
 ## 2026-12-08 — #588 Print columns and hyphenation coverage (see `git log --grep "#588"`, local `c8231e5c`)
 
 State: pushed to main and verified locally. Do **not** close #588: no CI run covers it, and no captures were made.
