@@ -7,16 +7,16 @@ internal sealed record ValidationPresentation( string Detail, string Summary, st
 
 internal static class ValidationStatusText
 {
-    internal static ValidationPresentation Describe( ValidationState state, DraftReview? preview = null )
+    internal static ValidationPresentation Describe( ValidationState state, FindingCounts committedCounts, DraftReview? preview = null )
     {
         var summary = state.Phase switch
         {
             ValidationPhase.NoRevision => UiText.OpenARevisionToValidateIt,
             ValidationPhase.Failed => UiText.ValidationFailedSummary,
             ValidationPhase.Pending => UiText.ValidationPending,
-            ValidationPhase.Drafts => UiText.Format( UiText.ValidationDraftSummary, Counts( state.Check ) ),
+            ValidationPhase.Drafts => UiText.Format( UiText.ValidationDraftSummary, Counts( committedCounts ) ),
             ValidationPhase.Stale => UiText.ValidationStaleSummary,
-            _ => Counts( state.Check )
+            _ => Counts( committedCounts )
         };
         var global = state.Phase switch
         {
@@ -27,7 +27,7 @@ internal static class ValidationStatusText
             ValidationPhase.Stale => UiText.ValidationStale,
             _ => summary
         };
-        var detail = Detail( state );
+        var detail = Detail( state, committedCounts );
         if ( state.Phase != ValidationPhase.Drafts || preview is null )
             return new( detail, summary, global, state.IsStale );
         summary = DraftSummary( preview );
@@ -44,9 +44,9 @@ internal static class ValidationStatusText
             : UiText.Format( UiText.DraftValidationSummary, preview.Validation.Counts.Errors, preview.Validation.Counts.Warnings );
     }
 
-    private static string Counts( ValidationCheck check ) => UiText.Format( UiText.ValidationCounts, check.Counts.Errors, check.Counts.Warnings );
+    private static string Counts( FindingCounts counts ) => UiText.Format( UiText.ValidationCounts, counts.Errors, counts.Warnings );
 
-    private static string Detail( ValidationState state )
+    private static string Detail( ValidationState state, FindingCounts committedCounts )
     {
         var detail = state.Phase switch
         {
@@ -56,8 +56,8 @@ internal static class ValidationStatusText
             _ => UiText.Format( UiText.ValidationCommittedDetail,
                 state.Check.AuditsOriginal ? UiText.CommittedRevisionAudit : UiText.CommittedRevision,
                 state.Check.Version,
-                state.Check.Counts.Errors,
-                state.Check.Counts.Warnings )
+                committedCounts.Errors,
+                committedCounts.Warnings )
         };
         detail += state.Phase switch
         {

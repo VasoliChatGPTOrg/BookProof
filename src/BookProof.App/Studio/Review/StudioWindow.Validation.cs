@@ -20,7 +20,8 @@ public sealed partial class StudioWindow
     {
         UpdateSourceDiagnostics();
         var state = _analysis.StateFor( Session );
-        var status = ValidationStatusText.Describe( state, CurrentDraftReview );
+        var counts = CurrentFindings( FindingSource.Validation )?.Counts ?? default;
+        var status = ValidationStatusText.Describe( state, counts, CurrentDraftReview );
         ApplyValidationLabel( _validation.Scope, status.Detail, status.Stale );
         ApplyValidationLabel( _validation.Summary, status.Summary, status.Stale );
         ApplyValidationLabel( _status.ValidationText, status.Global, status.Stale );
