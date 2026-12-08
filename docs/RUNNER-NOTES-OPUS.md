@@ -36,6 +36,43 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #527 Architecture audit: command independence and agent context locality (local `f19cc2de`)
+
+State: report pushed (`docs/design/ARCHITECTURE-AUDIT-527.md`, linked from `docs/ARCHITECTURE-REVIEW.md`); no source
+change. **Transcribe the proposed TD issues below** into #611 (one finding per issue; the report has evidence,
+representative-change cost, remedy and verification for each). The audit was done at `1ff5c2d8` from source and git
+history only; nothing was built or run.
+
+- **Key measurements:** 351 catalog commands, one definition and registration each; `StudioWindow` is 47.8 % of App
+  nonblank C# lines with about 108 mutable fields; 170 of 171 partials form one strongly connected component; 68 % of
+  605 Studio commits since October also touched a shared hub file. Thematic break reaches 10 files at depth 2, print
+  font step 4, citation refresh 22 (33 at depth 3); a session-scoped feature edits 4–5 hub files with no detection of
+  a missed one.
+- **Proposed TD issues:**
+  - TD-79 (P1, small): the open `focus-` prefix registration (`WorkspaceLayout.cs:281,886`) makes the router report a
+    handler for every `focus-*` ID, defeating startup verification and the matrix; seven catalog `focus-*` IDs have no
+    explicit registration and `FocusToolAsync` ignores unknown panes.
+  - TD-80 (P1): one shared cancellation slot `_sourceEdits` (36 call sites in 23 partials plus 33 through
+    `RunContentDialogAsync`), also used by typing completion and cancelled by rebuild cleanup and the style-optimization
+    Cancel button — a keystroke may cancel a background citation or ligature workflow (inferred, not reproduced).
+  - TD-81 (P1): session lifecycle reset/refresh in `FileOperations.cs:23–88` is a hand-kept list writing other
+    features' private fields; only disposal is tool-checked (CA2213); TD-78 #625 was a defect of this kind.
+  - TD-82 (P2): `UpdateContentCommands` lists 63 literal IDs plus 8 lists from other partials; 47 more per-family
+    availability loops; nothing detects a placed command missing from them.
+  - TD-83 (P2): `ActivateBookSource` lives in the PDF partial; 10 direct active-document writes in 8 partials set only
+    part of its state.
+  - TD-84 (P2, small): the dispatcher repeats the PDF-focus refusal for 8 view commands with a different, untested
+    message (`Actions.cs:315`).
+  - TD-85 (P3): misplaced shared helpers (`CommandRefused` in the palette partial, `RevisionUnavailable` in the layout
+    partial, 15 References/Zotero/audit registrations inline in the shell).
+  - TD-86 (P3): 85 `RefreshLiveAsync` calls whose `captureLocations` flag decides reading-position preservation, with
+    no named contract.
+  - TD-87 (P3): GUI tests wait on 27 feature-specific task hooks (205 awaits); TD-76 #622 and TD-77 #624 were fixed one
+    hook at a time.
+- **Cross-references, not duplicates:** TD-28 #581 (umbrella), TD-29, TD-34, TD-38, TD-19, TD-24, TD-72, TD-78.
+- **Not assessed:** runtime confirmation (TD-80 unverified); field counts are regex estimates; SingleView, mobile,
+  browser and Print heads not inventoried per command.
+
 ## 2026-12-08 — #572 PDF scans in the WebAssembly build (local `6ec0262c`)
 
 State: pushed to main and verified locally in Chromium. Do **not** close #572: Firefox and WebKit are unverified for
