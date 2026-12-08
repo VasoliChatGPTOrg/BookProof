@@ -122,7 +122,8 @@ public sealed partial class StudioWindow : Window
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, StyleGallery( BookStyles.Defaults ) );
         _validation = new( _names );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
-        _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands );
+        _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
+            finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
         Shell = new Grid
         {
             RowDefinitions = StudioLayout.Rows( "Shell.Rows" )

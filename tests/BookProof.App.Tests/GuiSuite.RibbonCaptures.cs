@@ -41,12 +41,37 @@ internal sealed partial class GuiSuite
         CapturePrintCoverPreview();
         CapturePrintComparison();
         CaptureProofingFindings();
+        CaptureAccessibilityProblems();
         CaptureCitationStyle();
         CaptureBibliography();
         CaptureBibliographySettings();
         CaptureCitationRefresh();
         _captureReport.Save();
         return _failed == 0 ? 0 : 1;
+    }
+
+    // Issue #602: show native audit and validation rows together across the supported dock widths and themes.
+    private void CaptureAccessibilityProblems() => Test( "The shared Problems table renders accessibility and validation rows across themes and widths",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Problems captures need a capture report." );
+        var studio = OpenAccessibilityProblems();
+        CapturePanelAtWidths( report, studio, "accessibility-problems", studio.UpdateLayout );
+        studio.CloseTestSession();
+    } );
+
+    private static void CapturePanelAtWidths( GuiCaptureReport report, StudioWindow studio, string name, Action prepare )
+    {
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                Dispatcher.UIThread.RunJobs();
+                prepare();
+                report.Add( studio, name + "-" + theme + "-" + size, "panel", theme );
+            }
+        }
     }
 
     private void CaptureReferenceImport() => Test( "The reference import preview renders at the documented workspace widths and themes",
@@ -170,17 +195,11 @@ internal sealed partial class GuiSuite
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-print", "print-compare" );
         SelectRibbonPage( studio, StudioRibbonTab.Typesetting );
-        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        CapturePanelAtWidths( report, studio, "print-compare", () =>
         {
-            foreach ( var ( size, width ) in CaptureWidths )
-            {
-                ResizeStudio( studio, width );
-                Dispatcher.UIThread.RunJobs();
-                SettlePrintPreview( studio );
-                Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
-                report.Add( studio, "print-compare-" + theme + "-" + size, "panel", theme );
-            }
-        }
+            SettlePrintPreview( studio );
+            Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
+        } );
 
         ResizeStudio( studio, 1440 );
         Execute( studio, "theme-light", "print-view-facing" );

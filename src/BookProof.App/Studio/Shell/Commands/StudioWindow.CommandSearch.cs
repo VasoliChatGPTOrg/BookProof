@@ -243,6 +243,9 @@ public sealed partial class StudioWindow
             case PdfAlignmentPane:
                 EnsurePdfAlignmentSpace();
                 break;
+            case ValidationPane when _problems.HasAccessibilityFindings:
+                EnsureBottomToolSpace( pane, "Panel.AuditProblemsMinimumHeight" );
+                break;
         }
 
         GlobalStatus.Text = UiText.Format( UiText.Opened, ToolTitle( pane ) );

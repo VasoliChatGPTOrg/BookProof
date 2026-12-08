@@ -19,6 +19,19 @@ internal static partial class UiText
 
     internal static string Caption( BookSide side ) => side == BookSide.Original ? Original : Revision;
 
+    internal static string Caption( AccessibilityRule rule ) => rule switch
+    {
+        AccessibilityRule.MissingBookLanguage => AccessibilityMissingBookLanguage,
+        AccessibilityRule.MissingDocumentLanguage => AccessibilityMissingDocumentLanguage,
+        AccessibilityRule.ImageWithoutAlternative => AccessibilityImageWithoutAlternative,
+        AccessibilityRule.SvgWithoutName => AccessibilitySvgWithoutName,
+        AccessibilityRule.EmptyHeading => AccessibilityEmptyHeading,
+        AccessibilityRule.SkippedHeadingLevel => AccessibilitySkippedHeadingLevel,
+        AccessibilityRule.DuplicateHeading => AccessibilityDuplicateHeading,
+        AccessibilityRule.LinkWithoutText => AccessibilityLinkWithoutText,
+        _ => AccessibilityTableWithoutHeaders
+    };
+
     private static string Caption( EditorView view ) => view switch
     {
         EditorView.Code => Code,

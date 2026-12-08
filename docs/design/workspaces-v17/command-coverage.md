@@ -146,12 +146,17 @@ Validation group of its EPUB ribbon. Every control is the registered command, so
 validation result, Problems list, severity and category filters and report. Each kind of check stays a separate command with its own
 result; none of them stands in for another.
 
+The Problems table also lists the latest accessibility audit from the same registry (#602). The severity filter applies
+to both sources. A validation category or the Previous and Next commands scope navigation to validation problems.
+Audit rows have a separate count and show when their input is stale. Open source selects the audited range while its
+result and draft are current.
+
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Checks / Validate EPUB (internal checks of the committed revision) | `validation` | A revision is open | `StudioWindow.Review`, `Core/Review/ReviewAnalysis` | Implemented |
 | Checks / Cancel (the running validation; the last completed result stays with its own state; the same command is placed in Edit's EPUB ribbon Validation group) | `validation-cancel` | A validation is running | `StudioWindow.ValidationRibbon`, `Status/WorkProgress` | Implemented, #470 |
 | Checks / Validate source (syntax of the active source) | `validate-active-source` | A source is active | `StudioWindow.RibbonCommands` | Implemented, [#409](https://github.com/VasoliChatGPTOrg/BookProof/issues/409) |
-| Checks / Accessibility audit | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit` | Implemented, [#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468) |
+| Checks / Accessibility audit | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit`, `Review/ProblemsPanel` | Findings appear in both the audit dialog and Problems ([#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468), [#602](https://github.com/VasoliChatGPTOrg/BookProof/issues/602)) |
 | Checks / EPUBCheck | `validation-epubcheck` | Never: EPUBCheck is not included, and the command says so instead of reporting a result | `StudioWindow.ValidationRibbon` | Explicitly unavailable, [#151](https://github.com/VasoliChatGPTOrg/BookProof/issues/151) |
 | Checks / Preflight | `print-preflight` | A revision is open | `Core/Print/PrintRibbons`, `StudioWindow.PrintOutput`, `Print/PrintPreflightReport` | Implemented: lists what the current print holds and what could not be printed as stated, [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Findings / Problems | `focus-validation` | Always | `StudioWindow` docking | Implemented |
