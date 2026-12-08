@@ -36,6 +36,37 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #588 Print columns and hyphenation coverage (see `git log --grep "#588"`, local `c8231e5c`)
+
+State: pushed to main and verified locally. Do **not** close #588: no CI run covers it, and no captures were made.
+
+- **Columns reach the print** with no PeachPDF change. The engine already fragments columns across pages.
+  `PrintColumnStyle` writes the user CSS on `bookproof-document[data-bookproof-document]` (`PrintFlow.BookDocuments`):
+  - a stated count sets `columns` and the resolved gap (profile, then book, then 3.175 mm); generated title page,
+    contents, collected notes and an index without its own section stay in one column;
+  - a count of 1 gives no multi-column layout;
+  - a stated gap alone replaces the gap of the book's own columns;
+  - neither stated: the book's CSS decides.
+- `PrintAuthorStyle` reads the count from the `columns` shorthand (`CssProperties.Columns`). `notApplied: 588` is
+  removed from `columns` and `columnGap`; `command-coverage.md` is updated.
+- **New finding `HyphenationPatternsMissing`** (`PrintHyphenationLanguages`): only with hyphenation on. The engine
+  lists no supported languages, so each `lang` in the print text is probed on up to 64 of its own words of 8+ letters
+  and reported when none breaks (Hungarian is the tested case). A language without long words is not judged.
+- **Evidence in tests:** `CoreSuite.PrintColumns` (CSS cases, side-by-side 2 and 3 columns, gap offset, letter order,
+  kept paragraphs finish, contents stays single-column, 80-row data table crosses columns and pages whole);
+  `CoreSuite.PrintBreaks` (hyphenation through `<em>` and a link across a page in 1 and 2 columns keeps every
+  `StructureAnchor` and rebuilds the source text; PDF letters match the layout; the Hungarian finding);
+  GUI `PrintColumnSettings` (preview PDF byte-identical to `BookPrintService.RenderAsync`, applied ribbon fields,
+  undo) and `PrintHyphenationPatternFinding`.
+- **Local evidence (rebased on #593 `b1732f01`):** Release and single-view builds 0 warnings; Core 674/674; GUI
+  print 27, column 10, hyphen 4; format 0; clones exit 0; `tests/ci` 121 OK.
+- **Engine limits (fork unchanged):** `widows` does not apply at a column boundary; a bottom-of-page footnote called in
+  a right column was once printed on the next page (no finding or test yet); hyphenation patterns are missing for
+  Hungarian and Vietnamese among others; the book's own body columns did not reach the generated contents page.
+- **Open:** no captures (design not approved); no `column-span: all` option for headings; the footnote-in-columns
+  placement needs a finding or a fork fix; the language probe is a heuristic; per-table linearization stays the
+  `role=presentation|none` attribute.
+
 ## 2026-12-08 — #593 Replacement cover and PDF output metadata (see `git log --grep "#593"`, local `a93e969c`)
 
 State: pushed to main and verified locally. Do **not** close #593: no CI run covers it, and the cover preview capture
