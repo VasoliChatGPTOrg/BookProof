@@ -36,6 +36,51 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #591 Print preview comparison, sharp zoom and pane widths (see `git log --grep "#591"`, local `cd8d9b68`)
+
+State: pushed to main and verified locally; partly implemented. Do **not** close #591: no CI run covers it, the
+margin guides from the engine geometry are missing, and the new captures need the owner's approval.
+
+- ***Before/After*** (`print-compare`) is now a real Preview command.
+  - It compares the Original's print under the same profile with the Revision's. Without an Original, it uses the
+    Revision with the profile before its last change.
+  - Both prints come from the same `PrintEngine` as the export.
+  - Pages are compared by laid-out text, character for character.
+  - Both halves share one scale and step together. The status line says "N of M pages differ".
+  - With nothing to compare, the command is disabled with a reason.
+  - Code: `Print/Preview/PrintPreviewComparison.cs`, `StudioWindow.PrintPreview.cs`, `PrintPreviewPanel.cs`.
+- **Sharp zoom:** beyond the preview resolution, a page is re-rasterized at a doubling DPI. It is capped by
+  `Print:MaximumZoomDpi` (440) and 16 MP per image, with its own bounded cache (`PrintPreviewImages.cs`). Fit returns
+  to the ordinary images, and Ctrl+wheel zooms.
+- **Pane widths:** the Print workspace keeps its own Revision and preview column weights, saved with the project.
+  Invalid values fall back to an even split.
+- **Sheet that cannot be imposed:** the message gives the size needed and the printable area in millimetres (for
+  example 296 × 210 needed against 291 × 204), using the same `PrintSheetFit` arithmetic that decides the problem.
+- **GUI test through the ribbon covers:**
+  - the Before PDF equal to a direct engine render of the Original;
+  - export equal to the preview PDF, with the books unchanged;
+  - facing spreads and a page only one print has;
+  - a 480 px width and calibrated 125 % actual size;
+  - stale and cancelled work never shown;
+  - leaving the workspace stops the work;
+  - the earlier-profile basis.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 654/654.
+  - GUI: print 21, preview 62, compare 18.
+  - Single-view 6/6 (before the final rebase).
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+  - Captures: 185, with 17/17 baselines matching.
+- **Captures for the owner to review:** `print-compare-{light,dark,graphite,warmlight}-{narrow,normal,wide}` and
+  `print-compare-facing-light-normal`.
+- **Open:**
+  - Margin guides from the engine's real page geometry. `PageBandGeometry` is internal to the PeachPDF fork, so this
+    needs a fork change.
+  - Changed pages are reported only in the status line, not marked on the pages.
+  - The default profile cannot impose its own A5 pages on A4 landscape with a 3 mm margin.
+  - The pane widths are not part of the layout presets.
+  - In one capture, the window status bar still says "Preparing…" after the preview has finished.
+
 ## 2026-12-08 — #587 Paragraph and CSS inspector feedback (see `git log --grep "#587"`, local `bcd5abab`)
 
 State: pushed to main and verified locally. Do **not** close #587: no CI run covers it, the design is not approved,
