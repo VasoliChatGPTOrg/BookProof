@@ -70,6 +70,46 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    // Issue #600 (verify save/export/reopen through the existing export; no second export engine): after validation the
+    // Publication panel's Export writes the committed revision through the existing export command, and the exported book
+    // reopens with the same title, creator, language, chapters and cover the panel showed; the project reopens with the panel's
+    // readiness unchanged.
+    private void PublicationRoundTrip() => Test( "Export from the Publication panel writes the committed revision, which reopens with the readiness the panel showed",
+        () =>
+    {
+        var studio = OpenRevision( Sample( "revision.epub" ) );
+        Execute( studio, "validation", "workspace-publishing", "panel-publication" );
+        Settle( studio );
+        var shown = studio.ShownPublicationReadiness!;
+        var directory = Directory.CreateTempSubdirectory( "bookproof-publication-" ).FullName;
+        var path = Path.Combine( directory, "published.epub" );
+        studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
+        var export = Find<Button>( studio, "StudioPublicationExport" );
+        Check( export.IsEnabled, "The panel does not offer Export for a validated revision: " + studio.CommandUnavailable( "export" ) );
+        export.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        // The export writes through a temporary file and moves it into place, so the file appears only once it is whole.
+        WaitForUi( () => File.Exists( path ), () => studio.GlobalStatus.Text ?? "" );
+        Settle( studio );
+
+        // The exported file opens in a new window as any EPUB would, which reads its readiness the same way.
+        var reopenedStudio = OpenRevision( Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult() );
+        var reopened = reopenedStudio.Session.Project.After!;
+        var again = reopenedStudio.ReadPublicationReadiness();
+        reopenedStudio.CloseTestSession();
+        PublicationCheckKind[] kept = [ PublicationCheckKind.Title, PublicationCheckKind.Creator, PublicationCheckKind.Language, PublicationCheckKind.Cover ];
+        Check( kept.All( kind => again.Checks.Single( check => check.Kind == kind ).Value == shown.Checks.Single( check => check.Kind == kind ).Value )
+               && reopened.Documents.Count == studio.Session.Project.After!.Documents.Count,
+            "The exported book did not reopen with what the panel showed" );
+
+        ReopenProject( studio, "publication-round-trip.bookproof" );
+        Execute( studio, "workspace-publishing", "panel-publication" );
+        Settle( studio );
+        Check( Find<TextBlock>( studio, "StudioPublicationTitle" ).Text == shown.Checks.Single( check => check.Kind == PublicationCheckKind.Title ).Value,
+            "The reopened project's panel does not show the same title" );
+        studio.CloseTestSession();
+        Directory.Delete( directory, true );
+    } );
+
     /// <summary>
     /// Issues #600 (Publishing) and #598 (Automation), V17 workspace ribbons placed without breaking their geometry: the workspace
     /// command opens the workspace on its own ribbon beside exactly the other given tabs, and that ribbon places every given
