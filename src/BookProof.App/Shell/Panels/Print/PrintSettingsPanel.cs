@@ -39,6 +39,7 @@ internal sealed class PrintSettingsPanel
     private readonly Dictionary<string, PrintFileField> _fileFields = new( StringComparer.Ordinal );
     private readonly PaperFavorites _paperFavorites;
     private readonly Func<Task<string?>>? _pickImage;
+    private readonly Lazy<PrintFontCatalog> _fonts;
     private readonly PrintProfileHistory _history = new();
     private string _listedQuery = "";
     private readonly StackPanel _fields;
@@ -52,10 +53,15 @@ internal sealed class PrintSettingsPanel
     /// <param name="names">The window's name scope the inspector's controls are registered in.</param>
     /// <param name="paperFavorites">The person's favorite paper formats.</param>
     /// <param name="pickImage">Asks for an image file for a file setting (#593), or returns null when the person cancels; without it, a path is typed.</param>
-    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null )
+    /// <param name="fonts">
+    /// The font families the print can use on this system (#592), asked for when a font field is first shown; without it,
+    /// the font fields offer their listed choices and report no missing or restricted family.
+    /// </param>
+    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null, Func<PrintFontCatalog>? fonts = null )
     {
         _paperFavorites = paperFavorites;
         _pickImage = pickImage;
+        _fonts = new( fonts ?? ( () => PrintFontCatalog.Empty ) );
         Profile = PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
         Search = RegisterControl( names, "StudioPrintSettingsSearch", new TextBox
         {
@@ -210,7 +216,11 @@ internal sealed class PrintSettingsPanel
     internal Button? ResetOf( string key ) => _rows.GetValueOrDefault( key )?.Reset;
 
     /// <summary>Where a setting's effective value comes from, with the book's CSS the inspector was last given.</summary>
-    internal PrintSettingStatus StatusOf( string key ) => PrintSettingStatuses.Of( Profile, PrintSettingRegistry.Find( key )!, _bookStyle );
+    internal PrintSettingStatus StatusOf( string key )
+    {
+        var definition = PrintSettingRegistry.Find( key )!;
+        return PrintSettingStatuses.Of( Profile, definition, _bookStyle, PrintFontStyle.NamesFamily( definition ) ? _fonts.Value : null );
+    }
 
     /// <summary>
     /// Shows another project's profile, or the same one after the window changed its view of it, keeping the search and the
@@ -617,7 +627,7 @@ internal sealed class PrintSettingsPanel
                 };
                 return number;
             case PrintSettingKind.Choice:
-                return ChoiceBox( definition, definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) ), value );
+                return ChoiceBox( definition, ChoicesOf( definition, value ), value );
             case PrintSettingKind.Device:
                 var input = definition.Key == DeviceProfileCatalog.InputSettingKey;
                 var devices = input ? DeviceProfileCatalog.Inputs : DeviceProfileCatalog.Outputs;
@@ -654,6 +664,22 @@ internal sealed class PrintSettingsPanel
 
         text.TextChanged += ( _, _ ) => State( definition, PrintSettingValue.Of( text.Text ?? "" ) );
         return text;
+    }
+
+    /// <summary>
+    /// The choices a choice field offers: its listed choices and, for an open choice of font families (#592), every family the
+    /// print finds installed, then the stated value where nothing lists it, so the field always shows what the profile states.
+    /// </summary>
+    private IEnumerable<ViewChoice<string>> ChoicesOf( PrintSettingDefinition definition, PrintSettingValue value )
+    {
+        var listed = definition.Choices.Select( choice => new ViewChoice<string>( choice, PrintSettingText.Choice( definition, choice ) ) );
+        if ( !definition.OpenChoices )
+            return listed;
+        var installed = PrintFontStyle.NamesFamily( definition ) ? _fonts.Value.Families : [];
+        return listed
+            .Concat( installed.Select( family => new ViewChoice<string>( family, family ) ) )
+            .Append( new( value.Text, value.Text ) )
+            .DistinctBy( choice => choice.Value, StringComparer.Ordinal );
     }
 
     private ComboBox ChoiceBox( PrintSettingDefinition definition, IEnumerable<ViewChoice<string>> options, PrintSettingValue value )

@@ -267,14 +267,20 @@ jobs:
       # one project at a time: the parallel solution build raced on the same file (run 809).
       - name: Build the solution for the inspection
         run: dotnet build BookProof.slnx -c Debug -m:1
-      # ReSharper's caches (symbols, references and analysis data) carry over from the latest run, as Qodana's do.
-      # They are saved even when the inspection fails or times out, so a slow run still speeds up the next one.
+      # Reuse caches for the same project graph and shared symbol declarations. Build 819 produced hundreds of
+      # unresolved StudioClasses references even though the Debug build compiled them. Do not reuse the old cache
+      # namespace or carry symbol caches across changes to these inputs.
+      - name: Identify the inspection cache inputs
+        id: inspect-cache
+        env:
+          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/GlobalUsings.cs', 'src/BookProof.App/Themes/StudioClasses.cs') }}
+        run: echo "prefix=inspectcode-2026.3.0.2-v2-$INPUT_HASH-" >> "$GITHUB_OUTPUT"
       - name: Restore the inspection caches
         uses: actions/cache/restore@v5
         with:
           path: ${{ runner.temp }}/inspectcode-caches
-          key: inspectcode-2026.3.0.2-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: inspectcode-2026.3.0.2-
+          key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.inspect-cache.outputs.prefix }}
       - name: Inspect entire solution at hint severity or higher
         id: inspect
         timeout-minutes: 150
@@ -286,7 +292,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/inspectcode-caches
-          key: inspectcode-2026.3.0.2-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
       - name: Retain InspectCode report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

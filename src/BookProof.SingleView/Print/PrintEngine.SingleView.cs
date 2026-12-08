@@ -5,6 +5,9 @@ internal static class PrintEngine
 {
     internal static bool IsSupported => false;
 
+    /// <summary>Without a print engine no installed family is known; the font fields offer their listed choices (#592).</summary>
+    internal static PrintFontCatalog InstalledFonts => PrintFontCatalog.Empty;
+
     internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) =>
         throw new PlatformNotSupportedException( UiText.PrintPreviewNeedsDesktop );
 }

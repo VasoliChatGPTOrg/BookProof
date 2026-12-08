@@ -19,6 +19,9 @@ public sealed record PrintFontScale( decimal SourceBasePoints, ImmutableArray<de
     private const string PointUnit = "pt", RootEmUnit = "rem";
     private const decimal MicrometersPerPoint = 25_400m / 72;
 
+    /// <summary>The characters that start a quoted family, a list of families or a function, all of which follow the size.</summary>
+    private static readonly char[] FamilyOrFunctionStart = [ '"', '\'', ',', '(' ];
+
     /// <summary>The place of <c>medium</c> among the keywords: the entry of the scale that stands for the base size.</summary>
     private const int MediumIndex = 3;
 
@@ -49,6 +52,50 @@ public sealed record PrintFontScale( decimal SourceBasePoints, ImmutableArray<de
         var factor = keyword >= 0 ? KeywordPoints[ keyword ] / KeywordPoints[ MediumIndex ] : Points( text ) / SourceBasePoints;
         return factor is > 0 ? factor.Value.ToString( "0.####", CultureInfo.InvariantCulture ) + RootEmUnit : null;
     }
+
+    /// <summary>
+    /// The <c>font</c> shorthand with its size rescaled as <see cref="Rescale"/> rescales a <c>font-size</c> (#592); null
+    /// where the shorthand states no absolute size, such as a relative size or a system font keyword, so it stays as written.
+    /// The size is the first part of the value that is a size, after the style, variant, weight and stretch keywords and
+    /// before the family; a line height after it (<c>12pt/1.4</c>) is kept.
+    /// </summary>
+    public string? RescaleShorthand( string value )
+    {
+        ArgumentNullException.ThrowIfNull( value );
+        var position = 0;
+        while ( position < value.Length )
+        {
+            while ( position < value.Length && char.IsWhiteSpace( value[ position ] ) )
+            {
+                position ++;
+            }
+
+            var end = position;
+            while ( end < value.Length && !char.IsWhiteSpace( value[ end ] ) )
+            {
+                end ++;
+            }
+
+            if ( end == position )
+                return null;
+            var part = value[ position .. end ];
+            if ( part.IndexOfAny( FamilyOrFunctionStart ) >= 0 )
+                return null;
+            var sizeLength = part.IndexOf( '/', StringComparison.Ordinal ) is var slash and >= 0 ? slash : part.Length;
+            var size = part[ .. sizeLength ];
+            if ( Rescale( size ) is { } rescaled )
+                return string.Concat( value.AsSpan( 0, position ), rescaled, value.AsSpan( position + sizeLength ) );
+            if ( IsSize( size ) )
+                return null;
+            position = end;
+        }
+
+        return null;
+    }
+
+    /// <summary>Whether a part of a <c>font</c> shorthand is a size that stays as written: a length, a percentage or a relative keyword.</summary>
+    private static bool IsSize( string part ) => part.Length > 0 && ( char.IsAsciiDigit( part[ 0 ] ) || part[ 0 ] is '.' or '+' or '-' ) && !part.All( char.IsAsciiDigit )
+        || part.Equals( "smaller", StringComparison.OrdinalIgnoreCase ) || part.Equals( "larger", StringComparison.OrdinalIgnoreCase );
 
     /// <summary>An absolute length in points: exactly where it converts, else from the nearest micrometer.</summary>
     private static decimal? Points( string length ) => CssLengths.ToExact( length, PointUnit ) ?? ( CssLengths.ToMicrometers( length ) is { } micrometers ? micrometers / MicrometersPerPoint : null );

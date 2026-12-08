@@ -2249,6 +2249,24 @@ AFTER
   <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
     <value>The profile switches font embedding or subsetting off. The PDF still embeds subsets of the fonts it uses.</value>
   </data>
+  <data name="PrintFontLicenseForbidsEmbedding" xml:space="preserve">
+    <value>The license of the font “{0}” does not permit embedding (OS/2 fsType {1}).</value>
+  </data>
+  <data name="PrintFontLicenseForbidsSubsetting" xml:space="preserve">
+    <value>The license of the font “{0}” permits embedding only of the whole font (OS/2 fsType {1}), and the PDF embeds fonts only as subsets.</value>
+  </data>
+  <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
+    <value>The license of the font “{0}” permits embedding bitmaps only (OS/2 fsType {1}), and the PDF embeds outlines.</value>
+  </data>
+  <data name="PrintBookFontRightsUnknown" xml:space="preserve">
+    <value>The font file “{0}” of the book states no embedding rights BookProof can read. The print uses it without confirming that its license permits embedding.</value>
+  </data>
+  <data name="PrintBookFontNotEmbedded" xml:space="preserve">
+    <value>{0} The print does not use this font file of the book and sets its text in a fallback font.</value>
+  </data>
+  <data name="PrintInstalledFontAgainstLicense" xml:space="preserve">
+    <value>{0} The print sets text in this installed font, and the engine cannot leave a font it draws with out of the PDF. Choose another font before distributing the PDF.</value>
+  </data>
   <data name="PrintOutputLanguageNotValid" xml:space="preserve">
     <value>The output language of the profile is not a language tag such as “sr-Latn”. The book’s language is used.</value>
   </data>

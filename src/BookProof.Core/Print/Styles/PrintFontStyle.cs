@@ -27,16 +27,35 @@ public readonly record struct PrintGenericFont( string Keyword, string Family, b
 public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, ImmutableArray<PrintGenericFont> GenericFonts, ImmutableArray<string> StatedFamilies, bool DecomposesLigatures,
     bool SizeScaleNotValid, bool EmbeddingNotAdjustable )
 {
+    /// <summary>
+    /// Issue #592 (font-size mapping of legacy cases): the sizes of HTML's legacy <c>font</c> element, whose <c>size</c>
+    /// attribute the engine does not read. Each size from 1 to 7, and each relative size from <c>+0</c> to <c>+6</c> and
+    /// <c>-0</c> to <c>-6</c> taken from 3, is the absolute-size keyword the HTML Standard maps it to, rescaled where the
+    /// profile rescales the book. They are normal declarations without specificity (<c>:where</c>), so any rule of the book
+    /// for the element wins, as over a presentational hint.
+    /// </summary>
+    public string LegacySizeCss { get; init; } = "";
+
     private const string FontKey = "font", SizeKey = "size", PreserveSizeKey = "preserveSize", SizeScaleKey = "sizeMap", FallbackKey = "fallback", MonoSizeKey = "monoSize";
     private const string EmbedFamilyKey = "embedFamily", EmbedAllKey = "embedAll", SubsetKey = "subsetFonts", UnicodeLigaturesKey = "keepLigatures", ShapingLigaturesKey = "fontLigatures";
 
     private const string PointUnit = "pt", Everything = "*", FontVariantLigatures = "font-variant-ligatures", NoLigatures = "none";
+
+    /// <summary>The legacy sizes from 1 to 7 start at <c>x-small</c>, the second keyword, and 3 is <c>medium</c>.</summary>
+    private const int LegacySizeKeywordOffset = 1, LegacyMediumSize = 3, LegacyLargestSize = 7;
 
     /// <summary>The elements whose text is set in the monospace size.</summary>
     private const string MonospaceElements = "pre, code, kbd, samp, tt";
 
     /// <summary>The generic family keywords the profile maps, each with the setting that names its family.</summary>
     private static readonly ImmutableArray<( string Key, string Keyword )> GenericKeys = [ ( "serif", "serif" ), ( "sans", "sans-serif" ), ( "mono", "monospace" ) ];
+
+    /// <summary>Whether a setting names one font family: the body font, a family of a generic keyword or the family to embed (#592).</summary>
+    public static bool NamesFamily( PrintSettingDefinition definition )
+    {
+        ArgumentNullException.ThrowIfNull( definition );
+        return definition.Key is FontKey or EmbedFamilyKey || GenericKeys.Any( generic => generic.Key == definition.Key );
+    }
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } =
@@ -111,7 +130,36 @@ public sealed record PrintFontStyle( string Css, PrintFontScale? Scale, Immutabl
             [ .. statedFamilies.Where( family => !IsGeneric( family ) ).Distinct( StringComparer.OrdinalIgnoreCase ) ],
             !PrintProfiles.Value( profile, UnicodeLigaturesKey ).Flag,
             scaleSizes is null,
-            !PrintProfiles.Value( profile, EmbedAllKey ).Flag || !PrintProfiles.Value( profile, SubsetKey ).Flag );
+            !PrintProfiles.Value( profile, EmbedAllKey ).Flag || !PrintProfiles.Value( profile, SubsetKey ).Flag )
+        {
+            LegacySizeCss = LegacySizes( scale )
+        };
+    }
+
+    /// <summary>The rules that size the legacy <c>font</c> element by its <c>size</c> attribute, one rule for each size it can stand for.</summary>
+    private static string LegacySizes( PrintFontScale? scale )
+    {
+        var written = Enumerable.Range( 1, LegacyLargestSize )
+            .Select( size => ( Value: size.ToString( CultureInfo.InvariantCulture ), Size: size ) )
+            .Concat( Enumerable.Range( 0, LegacyLargestSize )
+                .SelectMany( step => new[]
+                {
+                    ( Value: "+" + step.ToString( CultureInfo.InvariantCulture ), Size: Math.Min( LegacyMediumSize + step, LegacyLargestSize ) ),
+                    ( Value: "-" + step.ToString( CultureInfo.InvariantCulture ), Size: Math.Max( LegacyMediumSize - step, 1 ) )
+                } ) );
+        return string.Join( " ",
+            written
+                .GroupBy( entry => entry.Size )
+                .OrderBy( group => group.Key )
+                .Select( group => LegacySizeRule( group.Key, group.Select( entry => entry.Value ), scale ) ) );
+    }
+
+    /// <summary>The rule for the attribute values that stand for one legacy size, without specificity so the book's rules win.</summary>
+    private static string LegacySizeRule( int size, IEnumerable<string> values, PrintFontScale? scale )
+    {
+        var keyword = PrintFontScale.Keywords[ size - 1 + LegacySizeKeywordOffset ];
+        var selectors = ":where(" + string.Join( ", ", values.Select( value => $"font[size=\"{value}\"]" ) ) + ")";
+        return PrintUserCss.Rule( selectors, CssProperties.FontSize, scale?.Rescale( keyword ) ?? keyword, false );
     }
 
     /// <summary>The text with the letters of each Unicode ligature character in its place.</summary>

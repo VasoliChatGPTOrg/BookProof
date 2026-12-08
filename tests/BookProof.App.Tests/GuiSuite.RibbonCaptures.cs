@@ -37,6 +37,7 @@ internal sealed partial class GuiSuite
         CapturePrintProfileFindings();
         CapturePrintParagraphPreview();
         CapturePrintSpacingPreview();
+        CapturePrintFontFamilies();
         CapturePrintCoverPreview();
         CapturePrintComparison();
         CaptureProofingFindings();
@@ -146,6 +147,17 @@ internal sealed partial class GuiSuite
         "print-spacing-preview",
         PreparePrintParagraphPreview,
         studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "blankLineSize", false ) );
+
+    // Issue #592 ("installed font enumeration/selector"; "native GUI/captures"): the font fields with a stated body font that
+    // is not installed, so the field shows the print's warning beneath it, rendered for review in every theme.
+    private void CapturePrintFontFamilies() => CapturePrintInspector( "The print inspector's font fields with a stated family that is not installed render in each application theme",
+        "print-font-families",
+        studio =>
+        {
+            Execute( studio, "print-font-options" );
+            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), UiText.PrintProfileImport );
+        },
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Fonts, "font", false ) );
 
     // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
     // the print of a synthetic Original beside the print of its longer, reworded Revision, at one page in every theme and

@@ -96,6 +96,7 @@ public static class BookPrintService
             UserStyleSheet = string.Join( " ",
                 page.Css,
                 fonts.Css,
+                fonts.LegacySizeCss,
                 paragraphs.Css,
                 breaks.Css,
                 columns.Css,
@@ -136,11 +137,41 @@ public static class BookPrintService
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
+        var used = context.UsedFonts();
+        findings.AddRange( LicenseFindings( context, used ) );
         return new( new( pages, findings.ToImmutable() )
         {
             Contents = listed,
-            Index = indexLines
+            Index = indexLines,
+            Fonts = used
         }, pdf );
+    }
+
+    /// <summary>
+    /// What the licenses of the fonts say against the PDF's subset embedding (#592): a font file of the book that was left out
+    /// for it, one whose rights cannot be read, and an installed face the print set text in although its license forbids it.
+    /// </summary>
+    private static IEnumerable<PrintFinding> LicenseFindings( BookRenderContext context, ImmutableArray<PrintFontUse> used )
+    {
+        foreach ( var ( path, rights ) in context.BookFonts )
+        {
+            if ( rights is not { } stated )
+            {
+                yield return new( PrintFindingKind.FontEmbeddingRightsUnknown, ErrorText.Format( ErrorText.PrintBookFontRightsUnknown, path ) );
+            }
+            else if ( !stated.PermitsPdfSubsetEmbedding )
+            {
+                yield return new( PrintFindingKind.FontLicenseForbidsEmbedding, ErrorText.Format( ErrorText.PrintBookFontNotEmbedded, PrintFontCatalog.RightsMessage( path, stated ) ) );
+            }
+        }
+
+        foreach ( var font in used )
+        {
+            if ( font.Rights is { PermitsPdfSubsetEmbedding: false } rights )
+            {
+                yield return new( PrintFindingKind.FontLicenseForbidsEmbedding, ErrorText.Format( ErrorText.PrintInstalledFontAgainstLicense, PrintFontCatalog.RightsMessage( font.Face, rights ) ) );
+            }
+        }
     }
 
     /// <summary>The located lines with the final label of the page each landed on.</summary>

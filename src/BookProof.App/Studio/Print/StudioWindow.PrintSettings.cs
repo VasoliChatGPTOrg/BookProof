@@ -18,7 +18,10 @@ public sealed partial class StudioWindow
 
     private PrintSettingsPanel BuildPrintSettings()
     {
-        var panel = new PrintSettingsPanel( _names, _runtime.PaperFavorites, () => Storage.PickAsync( StorageProvider, UiText.PrintCoverFilePick, [ .. ImageAsset.FilePatterns ] ) );
+        var panel = new PrintSettingsPanel( _names,
+            _runtime.PaperFavorites,
+            () => Storage.PickAsync( StorageProvider, UiText.PrintCoverFilePick, [ .. ImageAsset.FilePatterns ] ),
+            () => PrintEngine.InstalledFonts );
         panel.Edited += KeepPrintProfile;
         return panel;
     }
