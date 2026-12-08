@@ -309,6 +309,7 @@
       <x:Double x:Key="Studio.Layout.PdfContinuous.PageGap">12</x:Double>
       <x:String x:Key="Studio.Layout.PrintPreview.Columns">112,*</x:String>
       <x:Double x:Key="Studio.Layout.PrintPreview.UnitGap">12</x:Double>
+      <x:Double x:Key="Studio.Layout.PrintPreview.CompareGap">24</x:Double>
       <x:Double x:Key="Studio.Layout.PrintPreview.FitInset">16</x:Double>
       <x:Double x:Key="Studio.Layout.PrintPreview.ThumbnailHeight">96</x:Double>
       <Thickness x:Key="Studio.Layout.PrintPreview.StatusInset">8,4</Thickness>

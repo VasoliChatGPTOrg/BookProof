@@ -265,6 +265,14 @@ public sealed partial class WorkspaceState
         _ => null
     }, count );
 
+    /// <summary>
+    /// The widths of the Revision and the print preview beside it in the Print workspace (#591), kept apart from the two
+    /// book sides of Compare, so that resizing one workspace leaves the other as it was.
+    /// </summary>
+    public List<double> PrintPreviewPaneWeights { get; set; } = [ 1, 1 ];
+
+    public IReadOnlyList<double> PrintPreviewWeights() => NormalizePaneWeights( PrintPreviewPaneWeights, 2 );
+
     public WorkspaceDockingState? Docking { get; set; }
     public WorkspaceToolLayout? ToolLayout { get; set; }
     public Dictionary<WorkspaceLayoutKind, WorkspaceLayoutPreset> LayoutPresets { get; set; } = [];

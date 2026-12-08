@@ -365,7 +365,7 @@ public sealed partial class StudioWindow
     }
 
     private void RegisterPrintPreviewCommand( string id, PrintPreviewCommand preview ) =>
-        _commandRouter.Register( id, () => RunPrintPreviewCommand( preview ), PrintPreviewUnavailable );
+        _commandRouter.Register( id, () => RunPrintPreviewCommand( preview ), preview == PrintPreviewCommand.Compare ? PrintCompareUnavailable : PrintPreviewUnavailable );
 
     private void RegisterPrintOutputCommand( string id, PrintOutputCommand output ) =>
         _commandRouter.Register( id, () => RunPrintOutputCommandAsync( output ), PrintPreviewUnavailable );

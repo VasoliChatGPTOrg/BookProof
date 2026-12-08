@@ -3,6 +3,8 @@ namespace Vipl.BookProof.App.Print;
 /// <summary>The words for what a print cannot do as stated; the preview and the preflight say the same.</summary>
 internal static class PrintProblemText
 {
+    private const decimal MicrometersPerMillimetre = 1000;
+
     internal static string Of( PrintGuideProblem problem ) => problem switch
     {
         PrintGuideProblem.TextAreaIsEmpty => UiText.PrintPreviewNoTextArea,
@@ -10,13 +12,33 @@ internal static class PrintProblemText
         _ => UiText.PrintPreviewPageOutsidePrintable
     };
 
-    internal static string Of( PrintImpositionProblem problem ) => problem switch
-    {
-        PrintImpositionProblem.FoldedSheetsNeedBothSides => UiText.PrintPreviewFoldedNeedBothSides,
-        _ => UiText.PrintPreviewPagesDoNotFitSheet
-    };
+    /// <summary>
+    /// What a problem of the sheets of a print means. Pages that do not fit say what they need and what the sheet offers
+    /// (#591), so the remedy can be read from the numbers instead of guessed.
+    /// </summary>
+    internal static string Of( PrintImpositionProblem problem, PrintArtifacts print ) => Of( problem, print, UiText.PrintPreviewPagesDoNotFitSheet );
 
-    internal static string Of( PrintImpositionPlan sheets ) => string.Join( " ", sheets.Problems.Select( Of ) );
+    /// <summary>Every problem of the sheets of a print, as the sheet view and a refused export say them.</summary>
+    internal static string Of( PrintArtifacts print ) => string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print ) ) );
+
+    /// <summary>
+    /// The problems of the sheets as a note beside the pages, which are not what is looked at there (#591): the numbers
+    /// stay, the remedies are left to the sheet view.
+    /// </summary>
+    internal static string SheetNote( PrintArtifacts print ) =>
+        string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print, UiText.PrintPreviewSheetsDoNotFit ) ) );
+
+    private static string Of( PrintImpositionProblem problem, PrintArtifacts print, string doesNotFit )
+    {
+        if ( problem == PrintImpositionProblem.FoldedSheetsNeedBothSides )
+            return UiText.PrintPreviewFoldedNeedBothSides;
+
+        var fit = PrintSheetFit.Of( print.Sheets.Settings, print.PageWidthMicrometers, print.PageHeightMicrometers );
+        return UiText.Format( doesNotFit, Millimetres( fit.NeededWidth ), Millimetres( fit.NeededHeight ), Millimetres( fit.PrintableWidth ), Millimetres( fit.PrintableHeight ) );
+    }
+
+    /// <summary>A length in whole millimetres; half a millimetre is too little to decide a choice of sheet.</summary>
+    private static decimal Millimetres( long micrometers ) => Math.Round( micrometers / MicrometersPerMillimetre, MidpointRounding.AwayFromZero );
 }
 
 /// <summary>How much a preflight item matters: it is only said, it deserves a look, or the output cannot be written with it.</summary>
@@ -74,7 +96,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, string Profil
 
         // Sheets that cannot be imposed stop the output of sheets; the pages of the book can still be written.
         var sheetSeverity = surface == PrintPreviewSurface.Sheets ? PrintPreflightSeverity.Blocking : PrintPreflightSeverity.Note;
-        items.AddRange( print.Sheets.Problems.Select( problem => new PrintPreflightItem( sheetSeverity, PrintProblemText.Of( problem ) ) ) );
+        items.AddRange( print.Sheets.Problems.Select( problem => new PrintPreflightItem( sheetSeverity, PrintProblemText.Of( problem, print ) ) ) );
         if ( print.PageCount > 0 )
         {
             items.AddRange( PrintPreviewGuides.ForPage( profile, 0, print.PageWidthMicrometers, print.PageHeightMicrometers ).Problems

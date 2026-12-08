@@ -37,6 +37,7 @@ internal sealed partial class GuiSuite
         CapturePrintProfileFindings();
         CapturePrintParagraphPreview();
         CapturePrintSpacingPreview();
+        CapturePrintComparison();
         CaptureProofingFindings();
         CaptureCitationStyle();
         CaptureBibliography();
@@ -144,6 +145,41 @@ internal sealed partial class GuiSuite
         "print-spacing-preview",
         PreparePrintParagraphPreview,
         studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "blankLineSize", false ) );
+
+    // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
+    // the print of a synthetic Original beside the print of its longer, reworded Revision, at one page in every theme and
+    // every capture width, and as facing spreads of the first changed page, so a person can review the comparison.
+    private void CapturePrintComparison() => Test( "Before and after renders the print of the Original beside the print of the Revision in each application theme and width",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Print comparison captures need a capture report." );
+        var studio = OpenBooks( PrintComparisonBook( 20 ), PrintComparisonBook( 30, revisedFrom: 10 ) );
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "workspace-print", "print-compare" );
+        SelectRibbonPage( studio, StudioRibbonTab.Typesetting );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                Dispatcher.UIThread.RunJobs();
+                SettlePrintPreview( studio );
+                Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
+                report.Add( studio, "print-compare-" + theme + "-" + size, "panel", theme );
+            }
+        }
+
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "theme-light", "print-view-facing" );
+        while ( studio.PrintPreview.View.Page < studio.PrintPreview.Before!.Pages.ChangedPages[ 0 ] )
+        {
+            Execute( studio, "print-next-page" );
+        }
+
+        SettlePrintPreview( studio );
+        report.Add( studio, "print-compare-facing-light-normal", "panel", "light" );
+        studio.CloseTestSession();
+    } );
 
     /// <summary>
     /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>

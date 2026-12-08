@@ -35,6 +35,12 @@ public sealed record PrintPreviewView( PrintPreviewArrangement Arrangement, Prin
     /// <summary>One page of the book, shown whole with its guides, from the first page.</summary>
     public static PrintPreviewView Default { get; } = new( PrintPreviewArrangement.Single, PrintPreviewSurface.Pages, PrintPreviewZoom.FitPage, PrintPreviewScale.ActualSizePercent, true, 0, 0 );
 
+    /// <summary>
+    /// Whether the print it is compared with stands beside the print (#591): the same units of both, at one scale and from
+    /// one place, so that a change shows as the difference between the two.
+    /// </summary>
+    public bool Compare { get; init; }
+
     /// <summary>The unit the view stands on in its own surface.</summary>
     public int Unit => Surface == PrintPreviewSurface.Sheets ? Side : Page;
 }
@@ -94,6 +100,48 @@ public static class PrintPreviewScale
         return Clamp( ( decimal ) Math.Floor( fit * 1000 ) / 10 );
     }
 
+    /// <summary>
+    /// The most pixels one image of a unit may have, whatever the zoom asks for: 16 million pixels are 64 MiB of decoded
+    /// image, about an A4 page at 400 dots per inch.
+    /// </summary>
+    public const long MaximumRasterPixels = 16_000_000;
+
+    private const double PointsPerInch = 72;
+
     /// <summary>Device-independent pixels one point takes at a percentage of actual size.</summary>
     public static double PixelsPerPointAt( decimal percent, double calibration = 1 ) => PixelsPerPoint * calibration * ( double ) percent / 100;
+
+    /// <summary>
+    /// The resolution a unit's image is rendered at so that a zoomed unit stays sharp (#591). Up to the preview's own
+    /// resolution every scale shares the images that are already made; beyond it the resolution doubles until it serves
+    /// the screen, so that zooming step by step renders again only now and then, but never past the maximum resolution
+    /// or <see cref="MaximumRasterPixels"/> for the unit.
+    /// </summary>
+    /// <param name="pixelsPerPoint">Device-independent pixels one point takes on the screen.</param>
+    /// <param name="renderScaling">Physical pixels of the screen in one device-independent pixel.</param>
+    /// <param name="previewDpi">The resolution of the preview's ordinary images and thumbnails.</param>
+    /// <param name="maximumDpi">The highest resolution a unit is rendered at.</param>
+    /// <param name="unitWidthPoints">The width of the unit.</param>
+    /// <param name="unitHeightPoints">The height of the unit.</param>
+    public static int RasterDpi( double pixelsPerPoint, double renderScaling, int previewDpi, int maximumDpi, double unitWidthPoints, double unitHeightPoints )
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero( previewDpi );
+        var needed = pixelsPerPoint * renderScaling * PointsPerInch;
+        if ( !double.IsFinite( needed ) || needed <= previewDpi || maximumDpi <= previewDpi )
+            return previewDpi;
+
+        var dpi = previewDpi;
+        while ( dpi < needed && dpi < maximumDpi )
+        {
+            dpi = Math.Min( dpi * 2, maximumDpi );
+        }
+
+        var unitSquareInches = unitWidthPoints * unitHeightPoints / ( PointsPerInch * PointsPerInch );
+        if ( unitSquareInches > 0 )
+        {
+            dpi = Math.Min( dpi, ( int ) Math.Floor( Math.Sqrt( MaximumRasterPixels / unitSquareInches ) ) );
+        }
+
+        return Math.Max( dpi, previewDpi );
+    }
 }

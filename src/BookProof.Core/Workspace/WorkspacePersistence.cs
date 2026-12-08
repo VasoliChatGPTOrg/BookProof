@@ -96,6 +96,7 @@ public sealed partial class WorkspaceState
         EditingArrangement = saved is not null && Enum.IsDefined( saved.EditingArrangement ) ? saved.EditingArrangement : EditingArrangement.Editing,
         TwoWayPaneWeights = NormalizePaneWeights( saved?.TwoWayPaneWeights, 2 ),
         ThreeWayPaneWeights = NormalizePaneWeights( saved?.ThreeWayPaneWeights, 3 ),
+        PrintPreviewPaneWeights = NormalizePaneWeights( saved?.PrintPreviewPaneWeights, 2 ),
         Docking = saved?.Docking is null ? null : WorkspaceDockingState.Normalize( saved.Docking ),
         ToolLayout = saved?.ToolLayout is null ? null : WorkspaceToolLayout.Normalize( saved.ToolLayout ),
         LayoutPresets = WorkspaceLayouts.NormalizePresets( saved?.LayoutPresets ),

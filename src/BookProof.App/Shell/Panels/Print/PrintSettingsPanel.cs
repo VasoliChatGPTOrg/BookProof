@@ -165,6 +165,9 @@ internal sealed class PrintSettingsPanel
     /// <summary>The profile as edited so far.</summary>
     internal PrintProfile Profile { get; private set; }
 
+    /// <summary>The last change of the profile that undo would return, whose profile before it the print can be compared with (#591).</summary>
+    internal PrintProfileChange? LastChange => _history.NextUndo;
+
     /// <summary>Raised with the profile after each edit, reset, undo or redo the inspector made.</summary>
     internal event Action<PrintProfile>? Edited;
 

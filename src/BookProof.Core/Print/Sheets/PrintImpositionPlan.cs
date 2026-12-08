@@ -17,6 +17,29 @@ public enum PrintImpositionProblem
 /// </summary>
 public sealed record PrintSheetSide( int Sheet, bool Back, ImmutableArray<int?> Pages, bool Rotated, long CreepMicrometers );
 
+/// <summary>
+/// What the pages beside each other need of a sheet and what its printable area offers (#591), in micrometres: the pages
+/// across at their own size with the bleed around the block, against the sheet less its hard margins. A sheet that does
+/// not fit them is a problem, never a reason to scale them.
+/// </summary>
+public readonly record struct PrintSheetFit( int PagesAcross, long NeededWidth, long NeededHeight, long PrintableWidth, long PrintableHeight )
+{
+    public bool Fits => NeededWidth <= PrintableWidth && NeededHeight <= PrintableHeight;
+
+    /// <param name="settings">The sheet and binding settings.</param>
+    /// <param name="pageWidthMicrometers">The width of a page.</param>
+    /// <param name="pageHeightMicrometers">The height of a page.</param>
+    public static PrintSheetFit Of( PrintImpositionSettings settings, long pageWidthMicrometers, long pageHeightMicrometers )
+    {
+        ArgumentNullException.ThrowIfNull( settings );
+        return new( settings.PagesAcross,
+            settings.PagesAcross * pageWidthMicrometers + 2 * settings.BleedMicrometers,
+            pageHeightMicrometers + 2 * settings.BleedMicrometers,
+            settings.SheetWidthMicrometers - 2 * settings.HardMarginMicrometers,
+            settings.SheetHeightMicrometers - 2 * settings.HardMarginMicrometers );
+    }
+}
+
 /// <summary>Where a page stands on its side of a sheet: its top-left corner from the top-left corner of the sheet, before the side is turned.</summary>
 public readonly record struct PrintPagePlace( long LeftMicrometers, long TopMicrometers );
 
@@ -66,9 +89,7 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
         }
 
         var problems = ImmutableArray.CreateBuilder<PrintImpositionProblem>();
-        var printableWidth = settings.SheetWidthMicrometers - 2 * settings.HardMarginMicrometers;
-        var printableHeight = settings.SheetHeightMicrometers - 2 * settings.HardMarginMicrometers;
-        if ( settings.PagesAcross * pageWidthMicrometers + 2 * settings.BleedMicrometers > printableWidth || pageHeightMicrometers + 2 * settings.BleedMicrometers > printableHeight )
+        if ( !PrintSheetFit.Of( settings, pageWidthMicrometers, pageHeightMicrometers ).Fits )
         {
             problems.Add( PrintImpositionProblem.PagesDoNotFitSheet );
         }

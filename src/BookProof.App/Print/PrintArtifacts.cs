@@ -2,8 +2,9 @@ namespace Vipl.BookProof.App.Print;
 
 /// <summary>
 /// One print of a revision with a profile (#446): the PDF of its pages, the PDF of its sheets, the plan those sheets were
-/// written from and what the layout found. The preview shows these same immutable artifacts an output writes, so it has
-/// no pagination of its own. The sheets PDF is empty where the plan names a problem.
+/// written from, what the layout found and the text laid out on each page, by which two prints are compared (#591). The
+/// preview shows these same immutable artifacts an output writes, so it has no pagination of its own. The sheets PDF is
+/// empty where the plan names a problem.
 /// </summary>
 internal sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     ImmutableArray<byte> SheetsPdf,
@@ -11,7 +12,8 @@ internal sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     double PageWidthPoints,
     double PageHeightPoints,
     PrintImpositionPlan Sheets,
-    ImmutableArray<string> Findings )
+    ImmutableArray<string> Findings,
+    ImmutableArray<string> PageTexts )
 {
     internal const double MicrometersPerPoint = 25_400.0 / 72;
 
@@ -30,3 +32,9 @@ internal sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     internal Size UnitSize( PrintPreviewSurface surface ) =>
         surface == PrintPreviewSurface.Sheets ? new( SheetWidthPoints, SheetHeightPoints ) : new( PageWidthPoints, PageHeightPoints );
 }
+
+/// <summary>
+/// The print the preview compares its print with (#591): the print of the Original with the same profile, or of the
+/// Revision with the profile before its last change; the profile it was laid out with, what it is, and the pages that differ.
+/// </summary>
+internal sealed record PrintComparisonPrint( PrintArtifacts Artifacts, PrintProfile Profile, PrintComparisonBasis Basis, string Caption, PrintComparison Pages );

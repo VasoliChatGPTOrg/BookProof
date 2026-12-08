@@ -9078,9 +9078,6 @@ Suggestion: {4}</value>
   <data name="PrintCommandNeedsPrinter" xml:space="preserve">
     <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
   </data>
-  <data name="PrintCommandNeedsComparison" xml:space="preserve">
-    <value>{0} is not available yet: it needs the comparison of prints, which does not exist yet (issue #{1}).</value>
-  </data>
   <data name="PrintCommandNeedsPreparation" xml:space="preserve">
     <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
   </data>
@@ -10731,6 +10728,42 @@ Suggestion: {4}</value>
   <data name="PrintPreviewFailed" xml:space="preserve">
     <value>The print preview could not be made: {0}</value>
   </data>
+  <data name="PrintCompareAfter" xml:space="preserve">
+    <value>After: Revision</value>
+  </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Before: Original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Before: profile before “{0}”</value>
+  </data>
+  <data name="PrintCompareBeforeUnit" xml:space="preserve">
+    <value>Before: {0}</value>
+  </data>
+  <data name="PrintCompareNoUnit" xml:space="preserve">
+    <value>Not in this print</value>
+  </data>
+  <data name="PrintCompareSame" xml:space="preserve">
+    <value>no page differs</value>
+  </data>
+  <data name="PrintCompareDiffers" xml:space="preserve">
+    <value>{0} of {1} pages differ</value>
+  </data>
+  <data name="PrintCompareShownDiffer" xml:space="preserve">
+    <value>the pages shown differ</value>
+  </data>
+  <data name="PrintCompareShownSame" xml:space="preserve">
+    <value>the pages shown are the same</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>{0} needs the Original, or a print setting changed in this project, to compare the print with.</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>The print to compare with could not be made: {0}</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>There is nothing to compare the print with: the project has no Original and no earlier profile.</value>
+  </data>
   <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
     <value>Printing needs the desktop application; this build has no print engine.</value>
   </data>
@@ -10759,7 +10792,10 @@ Suggestion: {4}</value>
     <value>A page with its bleed reaches outside the printable area of the sheet.</value>
   </data>
   <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
-    <value>The pages do not fit the printable area of the sheet at their own size, so its sides cannot be shown; nothing is scaled.</value>
+    <value>The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewSheetsDoNotFit" xml:space="preserve">
+    <value>Sheet sides cannot be shown: the pages of one side need {0} × {1} mm with their bleed, but the sheet prints {2} × {3} mm.</value>
   </data>
   <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
     <value>Folded sheets need both sides, but the profile prints one side only.</value>
