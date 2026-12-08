@@ -9867,11 +9867,35 @@ Predlog: {4}</value>
   <data name="PrintSettingCoverAspect" xml:space="preserve">
     <value>Zadrži odnos stranica korica</value>
   </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Uklapa zamensku sliku u površinu teksta uz njene proporcije; isključeno, slika ispunjava površinu. Sopstvena strana s koricama štampa se kako je knjiga oblikuje.</value>
+  </data>
   <data name="PrintSettingPreferSourceCover" xml:space="preserve">
     <value>Daj prednost izvornoj slici korica</value>
   </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>Uključeno, zamenska slika se štampa samo za knjigu bez sopstvene strane s koricama; isključeno, ona zamenjuje stranu s koricama knjige.</value>
+  </data>
   <data name="PrintSettingCoverFile" xml:space="preserve">
     <value>Zamenska slika korica</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>PNG, JPEG, GIF ili WebP datoteka na ovom računaru, koja se koristi samo u štampi: profil čuva njenu putanju, a slika se ne kopira ni u projekat ni u EPUB. Korice knjige u radnom prostoru Objavljivanje menjaju sopstvene korice knjige.</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Pregledaj…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Izaberite datoteku za {0}</value>
+  </data>
+  <data name="PrintCoverFilePick" xml:space="preserve">
+    <value>Izaberite zamensku sliku korica</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Pregled zamenskih korica</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
   </data>
   <data name="PrintSettingMetaPage" xml:space="preserve">
     <value>Umetni stranu sa metapodacima</value>
@@ -9910,7 +9934,7 @@ Predlog: {4}</value>
     <value>Zamena jezika</value>
   </data>
   <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje metapodatke knjige. Navodi jezik PDF-a i generisane naslovne strane; tekst knjige se slaže i deli na slogove na njenom sopstvenom jeziku.</value>
   </data>
   <data name="PrintSettingMetaISBN" xml:space="preserve">
     <value>Zamena ISBN-a</value>
@@ -9940,7 +9964,7 @@ Predlog: {4}</value>
     <value>Zamena datuma izdanja</value>
   </data>
   <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje metapodatke knjige. Datum kao što je 2026-05-01, 2026-05 ili 2026, koji PDF navodi kao datum nastanka.</value>
   </data>
   <data name="PrintSettingMetaProducer" xml:space="preserve">
     <value>Zamena proizvođača</value>
@@ -9958,7 +9982,7 @@ Predlog: {4}</value>
     <value>Zamena ocene</value>
   </data>
   <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje Calibre ocenu knjige. Zvezdice od 0 do 5, na primer 4.5.</value>
   </data>
   <data name="PrintSettingTocMode" xml:space="preserve">
     <value>Izvor sadržaja</value>

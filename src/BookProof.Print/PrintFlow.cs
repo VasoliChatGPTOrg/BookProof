@@ -25,11 +25,21 @@ internal sealed class PrintFlow
     /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
     internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
 
-    private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author";
+    private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author", TitlePageLabelClass = "bookproof-title-label";
+    private const string CoverFilledClass = "bookproof-cover-filled", LabelSeparator = ": ", BackgroundImage = "background-image: url(\"", BackgroundImageEnd = "\")";
 
-    /// <summary>The generated title page: centred, the title a little down the page, the author under it and the details below, small enough for the smallest paper.</summary>
+    /// <summary>The class of the replacement cover page, which <see cref="PrintPageStyle"/> sizes to the text area of its own named page (#593).</summary>
+    internal const string CoverPageClass = "bookproof-cover-page";
+
+    /// <summary>
+    /// The generated front matter. The title page: centred, the title a little down the page, the author under it and the
+    /// details below, small enough for the smallest paper. The replacement cover (#593): one page whose image takes the
+    /// whole text area, which the page style gives the cover page as its height, as the page's background fitted with its
+    /// proportions or stretched to fill it, which the engine paints exactly as sized.
+    /// </summary>
     internal const string TitlePageStyle = "." + TitlePageClass + " { text-align: center } ." + TitlePageClass + " h1 { margin-top: 10%; break-after: avoid } ."
-        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 }";
+        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 } ." + TitlePageLabelClass + " { font-style: italic } ."
+        + CoverPageClass + " { overflow: hidden; background-repeat: no-repeat; background-position: center; background-size: contain } ." + CoverFilledClass + " { background-size: 100% 100% }";
 
     private const string GeneratedIdPrefix = "bookproof-print-";
     private const string DocumentIdPrefix = "bookproof-document-";
@@ -90,6 +100,9 @@ internal sealed class PrintFlow
         public PrintIndex Index { get; init; } = PrintIndex.None;
 
         public PrintPageLabels PageLabels { get; init; } = PrintPageLabels.Engine;
+
+        /// <summary>The replacement cover image the profile names, read for this print, or null where none is named or it cannot be read (#593).</summary>
+        public PrintReplacementCover? ReplacementCover { get; init; }
     }
 
     /// <summary>
@@ -118,14 +131,22 @@ internal sealed class PrintFlow
         var documents = Parse( book, findings, cancellationToken );
         try
         {
-            // The book's cover page is left out only where something else is left to print (#457).
+            // The book's cover page is left out only where something else is left to print (#457); the replacement image takes its place (#593).
             var hasCover = documents.Count > 1 && PrintFrontMatter.IsCoverPage( documents[ 0 ].Dom );
-            var printed = hasCover && matter.OmitsSourceCover ? documents[ 1 .. ] : documents;
-            var omitted = hasCover && matter.OmitsSourceCover ? documents[ 0 ].Path : null;
+            var cover = matter.Arrange( hasCover, additions.ReplacementCover is not null );
+            if ( cover.ReplacementUnused is { } unused )
+            {
+                findings.Add( new( PrintFindingKind.ReplacementCoverNotUsed, PrintFrontMatter.Message( unused ) ) );
+            }
+
+            var omitsSource = hasCover && !cover.PrintsSourceCover;
+            var printed = omitsSource ? documents[ 1 .. ] : documents;
+            var omitted = omitsSource ? documents[ 0 ].Path : null;
             return Compose( book,
                 printed,
                 styles,
-                new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ),
+                new( matter.TitlePage, hasCover && cover.PrintsSourceCover, matter.TitlePageLanguage, cover.PrintsReplacement ? additions.ReplacementCover : null,
+                    matter.PreservesCoverAspect ),
                 additions with
                 {
                     // An entry that leads to the cover page the output leaves out has nothing to lead to and is no finding.
@@ -296,7 +317,12 @@ internal sealed class PrintFlow
         var first = body.Children[ front ];
         if ( !titlePage.Lines.IsEmpty )
         {
-            body.InsertBefore( TitlePage( flow, titlePage.Lines, ids.Next( DocumentIdPrefix ) ), first );
+            body.InsertBefore( TitlePage( flow, titlePage, ids.Next( DocumentIdPrefix ) ), first );
+        }
+
+        if ( titlePage.Cover is { } cover )
+        {
+            body.InsertBefore( CoverPage( flow, cover, titlePage.PreservesCoverAspect, ids.Next( DocumentIdPrefix ) ), body.FirstElementChild );
         }
 
         if ( contents.Placement == PrintContentsPlacement.None || targets.IsEmpty )
@@ -313,25 +339,55 @@ internal sealed class PrintFlow
         }
     }
 
-    /// <summary>The generated title page as a document of the flow: a heading for the title and one paragraph for each further line (#457).</summary>
-    private static IElement TitlePage( IDocument flow, ImmutableArray<PrintTitleLine> lines, string id )
+    /// <summary>
+    /// The generated title page as a document of the flow: a heading for the title and one paragraph for each further line
+    /// (#457), a detail after its label where it has one, in the language of the output (#593).
+    /// </summary>
+    private static IElement TitlePage( IDocument flow, TitlePagePlace place, string id )
     {
         var page = flow.CreateElement( DocumentElement );
         page.Id = id;
         page.ClassName = TitlePageClass;
-        foreach ( var line in lines )
+        if ( place.Language.Length > 0 )
+        {
+            page.SetAttribute( MarkupAttributes.Lang, place.Language );
+            page.SetAttribute( MarkupAttributes.XmlLang, place.Language );
+        }
+
+        foreach ( var line in place.Lines )
         {
             var element = flow.CreateElement( line.Kind == PrintTitleLineKind.Title ? HtmlTags.Heading1 : HtmlTags.Paragraph );
             element.ClassName = line.Kind == PrintTitleLineKind.Author ? TitlePageAuthorClass : "";
-            element.TextContent = line.Text;
+            if ( line.Label.Length > 0 )
+            {
+                var label = flow.CreateElement( HtmlTags.Span );
+                label.ClassName = TitlePageLabelClass;
+                label.TextContent = line.Label + LabelSeparator;
+                element.AppendChild( label );
+            }
+
+            element.AppendChild( flow.CreateTextNode( line.Text ) );
             page.AppendChild( element );
         }
 
         return page;
     }
 
-    /// <summary>The lines of the generated title page and whether it stands after the first document, the book's cover page, or before everything.</summary>
-    private readonly record struct TitlePagePlace( ImmutableArray<PrintTitleLine> Lines, bool AfterFirstDocument );
+    /// <summary>The replacement cover as the first document of the flow: one image over the whole text area (#593).</summary>
+    private static IElement CoverPage( IDocument flow, PrintReplacementCover cover, bool preservesAspect, string id )
+    {
+        var page = flow.CreateElement( DocumentElement );
+        page.Id = id;
+        page.ClassName = preservesAspect ? CoverPageClass : CoverPageClass + " " + CoverFilledClass;
+        page.SetAttribute( MarkupAttributes.Style, BackgroundImage + cover.DataAddress + BackgroundImageEnd );
+        return page;
+    }
+
+    /// <summary>
+    /// The generated front matter: the lines of the title page, whether it stands after the first document, the book's
+    /// cover page, or before everything, the language it is written in, and the replacement cover that opens the print.
+    /// </summary>
+    private readonly record struct TitlePagePlace( ImmutableArray<PrintTitleLine> Lines, bool AfterFirstDocument, string Language, PrintReplacementCover? Cover, bool PreservesCoverAspect );
 
     /// <summary>Declares on the flow's root the namespace prefixes a document declares on its own, so that its attributes stay well formed.</summary>
     private static void DeclareNamespaces( IElement? source, IElement root )

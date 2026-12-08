@@ -76,8 +76,17 @@ public enum PrintFindingKind
     /// <summary>The language the profile states for the output is no language tag; the book's language is used.</summary>
     OutputLanguageNotValid,
 
-    /// <summary>The profile names a replacement cover image, which a print does not read: it takes nothing from outside the book.</summary>
+    /// <summary>The output metadata states a publication date or a rating that is none (#593); the PDF does not state it.</summary>
+    OutputMetadataNotValid,
+
+    /// <summary>Output metadata fields the PDF has no place for: without a publication date, or outside the schemas PDF/A declares (#593).</summary>
+    OutputMetadataNotWritten,
+
+    /// <summary>The profile's replacement cover image is printed only in place of a cover, which the cover mode or the book's own preferred cover leaves no room for (#593).</summary>
     ReplacementCoverNotUsed,
+
+    /// <summary>The profile's replacement cover image cannot be read or is no image (#593); the book's own cover is printed.</summary>
+    ReplacementCoverNotReadable,
 
     /// <summary>A contents setting of the profile cannot be used as stated; the message names it.</summary>
     ContentsSettingNotValid,

@@ -67,6 +67,8 @@ internal sealed partial class CoreSuite
         // are read back from the written file as the level it claims; a format that needs tagging is written without a
         // claim and reported; the same profile gives the same bytes. The claim is the engine's: no independent validator
         // runs here, see docs/RUNNER-NOTES-FABLE.md.
+        // Issue #593 ("sort/rating fields where applicable or explicit unsupported diagnostics"), changing this #461 check of cc62d49a:
+        // the book's series has no place in the schemas PDF/A declares, so a PDF/A print reports exactly that finding.
         await Test( "A print writes uncompressed page contents on request and the PDF/A level the profile states, and reports each PDF setting it did not apply",
             async () =>
             {
@@ -82,7 +84,8 @@ internal sealed partial class CoreSuite
                 foreach ( var ( stated, level ) in formats )
                 {
                     var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) );
-                    Check( Opened( output ).GetConformance().PdfA == level && output.Layout.Findings.IsEmpty && Links( output ) == Links( compressed )
+                    string[] findings = level == PdfAConformance.None ? [] : [ ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, "metaSeries, metaSeriesIndex" ) ];
+                    Check( Opened( output ).GetConformance().PdfA == level && output.Layout.Findings.Select( finding => finding.Message ).SequenceEqual( findings ) && Links( output ) == Links( compressed )
                            && output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ) ).Pdf ),
                         $"The format {stated} was not written as {level}, or not the same twice: {Opened( output ).GetConformance().PdfA}" );
                 }

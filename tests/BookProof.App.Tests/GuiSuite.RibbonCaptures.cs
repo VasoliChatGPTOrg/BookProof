@@ -37,6 +37,7 @@ internal sealed partial class GuiSuite
         CapturePrintProfileFindings();
         CapturePrintParagraphPreview();
         CapturePrintSpacingPreview();
+        CapturePrintCoverPreview();
         CapturePrintComparison();
         CaptureProofingFindings();
         CaptureCitationStyle();

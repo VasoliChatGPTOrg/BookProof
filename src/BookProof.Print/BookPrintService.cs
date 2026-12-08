@@ -51,7 +51,8 @@ public static class BookPrintService
         }, problem.Message ) ) );
         var additions = new PrintFlow.Additions( matter, PrintNoteSettings.Read( profile ), entries, contents )
         {
-            Index = index
+            Index = index,
+            ReplacementCover = PrintMatterOutput.LoadCover( matter, findings )
         };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
@@ -72,18 +73,8 @@ public static class BookPrintService
             findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
         }
 
-        // The text is laid out and hyphenated in the book's own language; a language override names the output only.
+        // The text is laid out and hyphenated in the book's own language; a language override names the output and its generated title page only.
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
-        if ( output.LanguageNotValid )
-        {
-            findings.Add( new( PrintFindingKind.OutputLanguageNotValid, ErrorText.PrintOutputLanguageNotValid ) );
-        }
-
-        if ( matter.ReplacementCoverNotUsed )
-        {
-            findings.Add( new( PrintFindingKind.ReplacementCoverNotUsed, ErrorText.PrintReplacementCoverNotUsed ) );
-        }
-
         if ( breaks.Hyphenates && string.IsNullOrWhiteSpace( language ) )
         {
             findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage ) );
@@ -115,6 +106,7 @@ public static class BookPrintService
         using var document = laidOut.Document;
         var pages = Pages( document, flow.Anchors, cancellationToken );
         var pdfSettings = PrintPdfSettings.Read( profile );
+        findings.AddRange( PrintMatterOutput.MetadataFindings( output, pdfSettings ) );
         using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, laidOut.Listed, context, fonts.Css, language ), pages.Length, findings );
         var runningPages = layer.Pages;
         pages = [ .. pages.Select( ( laidOutPage, index ) => laidOutPage with
@@ -280,9 +272,6 @@ public static class BookPrintService
     /// <summary>What a PDF is written with: its document information, its PDF settings, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, and whether each page states its label.</summary>
     private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels );
 
-    /// <summary>The creation date of a PDF/A file whose book states no publication date: a PDF/A file must state one, and the clock would make every print differ.</summary>
-    private static readonly DateTimeOffset UndatedCreation = DateTimeOffset.UnixEpoch;
-
     private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PdfContent content, CancellationToken cancellationToken )
     {
         var ( metadata, settings, outline, running, writesPageLabels ) = content;
@@ -302,8 +291,10 @@ public static class BookPrintService
         if ( settings.Format != PrintPdfFormat.Pdf )
         {
             options.Conformance = settings.Format == PrintPdfFormat.PdfA2U ? PdfAConformance.PdfA2U : PdfAConformance.PdfA2B;
-            options.CreationDate = DateTimeOffset.TryParse( metadata.PublicationDate, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var published ) ? published : UndatedCreation;
         }
+
+        // The publication date dates the PDF, and the fields the document information has no place for go to its XMP metadata (#593).
+        PrintMatterOutput.Describe( options, metadata, settings );
 
         if ( metadata.Producer.Length > 0 )
         {

@@ -9867,11 +9867,35 @@ Suggestion: {4}</value>
   <data name="PrintSettingCoverAspect" xml:space="preserve">
     <value>Preserve cover aspect ratio</value>
   </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Fits the replacement image into the text area with its proportions; off, the image fills the area. The book’s own cover page prints as the book styles it.</value>
+  </data>
   <data name="PrintSettingPreferSourceCover" xml:space="preserve">
     <value>Prefer source cover image</value>
   </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>On, the replacement image is printed only for a book without a cover page of its own; off, it takes the place of the book’s cover page.</value>
+  </data>
   <data name="PrintSettingCoverFile" xml:space="preserve">
     <value>Replacement cover image</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>A PNG, JPEG, GIF or WebP file on this computer, used only in the print: the profile keeps its path, and the image is copied neither into the project nor into the EPUB. Book cover in the Publishing workspace changes the book’s own cover.</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Choose a file for {0}</value>
+  </data>
+  <data name="PrintCoverFilePick" xml:space="preserve">
+    <value>Choose a replacement cover image</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Replacement cover preview</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
   </data>
   <data name="PrintSettingMetaPage" xml:space="preserve">
     <value>Insert metadata page</value>
@@ -9910,7 +9934,7 @@ Suggestion: {4}</value>
     <value>Language override</value>
   </data>
   <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s metadata. Names the language of the PDF and of the generated title page; the book’s text is laid out and hyphenated in its own language.</value>
   </data>
   <data name="PrintSettingMetaISBN" xml:space="preserve">
     <value>ISBN override</value>
@@ -9940,7 +9964,7 @@ Suggestion: {4}</value>
     <value>Publication date override</value>
   </data>
   <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s metadata. A date such as 2026-05-01, 2026-05 or 2026, which the PDF states as its creation date.</value>
   </data>
   <data name="PrintSettingMetaProducer" xml:space="preserve">
     <value>Producer override</value>
@@ -9958,7 +9982,7 @@ Suggestion: {4}</value>
     <value>Rating override</value>
   </data>
   <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s Calibre rating. Stars from 0 to 5, such as 4.5.</value>
   </data>
   <data name="PrintSettingTocMode" xml:space="preserve">
     <value>TOC source</value>

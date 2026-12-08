@@ -36,7 +36,9 @@ internal sealed class PrintSettingsPanel
 
     private readonly Dictionary<string, Row> _rows = new( StringComparer.Ordinal );
     private readonly Dictionary<string, PaperPicker> _paperPickers = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, PrintFileField> _fileFields = new( StringComparer.Ordinal );
     private readonly PaperFavorites _paperFavorites;
+    private readonly Func<Task<string?>>? _pickImage;
     private readonly PrintProfileHistory _history = new();
     private string _listedQuery = "";
     private readonly StackPanel _fields;
@@ -47,9 +49,13 @@ internal sealed class PrintSettingsPanel
     /// <summary>The setting whose unit the paper pickers show and take custom dimensions in.</summary>
     private const string UnitKey = "unit";
 
-    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites )
+    /// <param name="names">The window's name scope the inspector's controls are registered in.</param>
+    /// <param name="paperFavorites">The person's favorite paper formats.</param>
+    /// <param name="pickImage">Asks for an image file for a file setting (#593), or returns null when the person cancels; without it, a path is typed.</param>
+    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null )
     {
         _paperFavorites = paperFavorites;
+        _pickImage = pickImage;
         Profile = PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
         Search = RegisterControl( names, "StudioPrintSettingsSearch", new TextBox
         {
@@ -190,6 +196,9 @@ internal sealed class PrintSettingsPanel
 
     internal PaperPicker? PaperPickerOf( string key ) => _paperPickers.GetValueOrDefault( key );
 
+    /// <summary>Issue #593: the editor of a listed file setting, with its Browse button and image preview.</summary>
+    internal PrintFileField? FileFieldOf( string key ) => _fileFields.GetValueOrDefault( key );
+
     internal string? StateOf( string key ) => _rows.GetValueOrDefault( key )?.State.Text;
 
     /// <summary>What a listed field's problems line shows, or null while it shows none.</summary>
@@ -262,7 +271,7 @@ internal sealed class PrintSettingsPanel
         editor.BringIntoView();
         if ( focus )
         {
-            ( PaperPickerOf( key )?.Formats ?? editor ).Focus();
+            ( PaperPickerOf( key )?.Formats ?? FileFieldOf( key )?.Path ?? editor ).Focus();
         }
     }
 
@@ -329,7 +338,7 @@ internal sealed class PrintSettingsPanel
                 break;
             case { Key: Key.Enter } when _rows.Values.FirstOrDefault() is { } first:
                 first.Editor.BringIntoView();
-                ( PaperPickerOf( first.Definition.Key )?.Formats ?? first.Editor ).Focus( NavigationMethod.Tab );
+                ( PaperPickerOf( first.Definition.Key )?.Formats ?? FileFieldOf( first.Definition.Key )?.Path ?? first.Editor ).Focus( NavigationMethod.Tab );
                 e.Handled = true;
                 break;
         }
@@ -426,6 +435,7 @@ internal sealed class PrintSettingsPanel
             var rulesListed = narrowed ? RulesMatch( query ) : ShownCategory == PrintSettingCategory.TransformRules;
             _rows.Clear();
             _paperPickers.Clear();
+            _fileFields.Clear();
             _fields.Children.Clear();
             PrintSettingGroup? heading = null;
             foreach ( var category in Enum.GetValues<PrintSettingCategory>() )
@@ -617,10 +627,14 @@ internal sealed class PrintSettingsPanel
                 var paper = new PaperPicker( value.Text, unit, _paperFavorites, stated => State( definition, stated ) );
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
+            case PrintSettingKind.File:
+                var file = new PrintFileField( definition, value.Text, _pickImage, stated => State( definition, stated ) );
+                Describe( file.Path, PrintSettingText.LabelWithUnit( definition ), PrintSettingText.Help( definition ) );
+                _fileFields[ definition.Key ] = file;
+                return file.Root;
             case PrintSettingKind.Text:
             case PrintSettingKind.LongText:
             case PrintSettingKind.Margins:
-            case PrintSettingKind.File:
             default:
                 break;
         }

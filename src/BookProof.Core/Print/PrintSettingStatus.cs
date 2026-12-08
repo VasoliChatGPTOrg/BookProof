@@ -115,13 +115,25 @@ public static class PrintSettingStatuses
         return null;
     }
 
-    /// <summary>What the print reports about the stated value of a setting whose text it reads in parts: print-only CSS and further property names.</summary>
-    private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition ) => definition.Key switch
+    /// <summary>
+    /// What the print reports about the stated value of a setting whose text it reads in parts: print-only CSS and further
+    /// property names; and, issue #593 (file/type validation), a replacement cover file it cannot read and an output date
+    /// or rating it cannot state in the PDF.
+    /// </summary>
+    private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition )
     {
-        PrintExtraCss.SettingKey => [ .. PrintExtraCss.Read( profile ).Problems.Select( problem => problem.Message ) ],
-        PrintStylePolicy.OtherPropertiesKey => [ .. PrintStylePolicy.Read( profile ).UnusablePropertyMessages ],
-        _ => []
-    };
+        var stated = profile.Values.TryGetValue( definition.Key, out var value ) ? value.Text.Trim() : "";
+        return definition.Key switch
+        {
+            PrintExtraCss.SettingKey => [ .. PrintExtraCss.Read( profile ).Problems.Select( problem => problem.Message ) ],
+            PrintStylePolicy.OtherPropertiesKey => [ .. PrintStylePolicy.Read( profile ).UnusablePropertyMessages ],
+            PrintFrontMatter.CoverFileKey when stated.Length > 0 && PrintReplacementCover.Inspect( stated ) is { } problem => [ PrintReplacementCover.Message( problem, stated ) ],
+            PrintOutputMetadata.DateKey when stated.Length > 0 && PrintPublicationDate.Parse( stated ) is null => [ ErrorText.Format( ErrorText.PrintPublicationDateNotValid, stated ) ],
+            PrintOutputMetadata.RatingKey when stated.Length > 0 && !PrintOutputMetadata.IsRating( stated ) =>
+                [ ErrorText.Format( ErrorText.PrintRatingNotValid, stated, PrintOutputMetadata.MaximumRating ) ],
+            _ => []
+        };
+    }
 
     private static bool IsOn( PrintProfile profile, PrintSettingDefinition toggle, PrintAuthorStyle author ) =>
         PrintSettingResolver.Resolve( profile, toggle, author, PrintPageSizes.DeviceOffer( profile, toggle ) ).Value.Flag;

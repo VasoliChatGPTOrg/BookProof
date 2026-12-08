@@ -53,6 +53,8 @@ internal sealed partial class CoreSuite
         // existing engine mappings read, less those they read only to report as not applied, so a mark cannot drift from
         // what a print does when a mapping gains or loses a setting. Issue #595 (printIndex applied, no fake effect): the
         // printed index reads printIndex, so the setting is applied and its notice is gone.
+        // Issue #593 (coverFile, coverAspect, preferSourceCover, sort and rating fields), changing this check of 7a2514ab:
+        // the front matter applies every cover setting it reads, so it no longer lists keys read only to report them.
         await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
             () =>
             {
@@ -76,7 +78,7 @@ internal sealed partial class CoreSuite
                 ];
                 var applied = mappings
                     .SelectMany( keys => keys )
-                    .Except( [ .. PrintPdfSettings.UnappliedKeys, .. PrintRunningSettings.UnappliedKeys, .. PrintFrontMatter.UnappliedKeys ], StringComparer.Ordinal )
+                    .Except( [ .. PrintPdfSettings.UnappliedKeys, .. PrintRunningSettings.UnappliedKeys ], StringComparer.Ordinal )
                     .ToHashSet( StringComparer.Ordinal );
 
                 // A toggle that hands an applied setting to the book or the device takes effect through the resolver.

@@ -1,0 +1,156 @@
+using Avalonia.Automation;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Vipl.BookProof.App.Print;
+
+namespace Vipl.BookProof.App.Tests;
+
+internal sealed partial class GuiSuite
+{
+    /// <summary>The pixel size of the replacement cover the cover tests draw: a portrait image unlike any page of the print.</summary>
+    private static readonly PixelSize PrintCoverPixels = new( 240, 360 );
+
+    /// <summary>Draws a portrait replacement cover with a title and saves it as a PNG file in a folder with a Cyrillic and a Latin accented name.</summary>
+    private string WritePrintCoverImage()
+    {
+        var folder = Path.Combine( TempDirectory, "Корице ž" );
+        Directory.CreateDirectory( folder );
+        var path = Path.Combine( folder, "нова корица.png" );
+        var cover = new Border
+        {
+            Width = PrintCoverPixels.Width,
+            Height = PrintCoverPixels.Height,
+            Background = new LinearGradientBrush
+            {
+                StartPoint = new( 0, 0, RelativeUnit.Relative ),
+                EndPoint = new( 0, 1, RelativeUnit.Relative ),
+                GradientStops =
+                {
+                    new( Colors.SteelBlue, 0 ), new( Colors.MidnightBlue, 1 )
+                }
+            },
+            Child = new TextBlock
+            {
+                Text = "Нова корица",
+                Foreground = Brushes.White,
+                FontSize = 24,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            }
+        };
+        cover.Measure( new Size( PrintCoverPixels.Width, PrintCoverPixels.Height ) );
+        cover.Arrange( new Rect( 0, 0, PrintCoverPixels.Width, PrintCoverPixels.Height ) );
+        using var bitmap = new RenderTargetBitmap( PrintCoverPixels, new Vector( 96, 96 ) );
+        bitmap.Render( cover );
+        bitmap.Save( path, PngBitmapEncoderOptions.Default );
+        return path;
+    }
+
+    // Issue #593 (replacement cover with file and type validation, cover preview and the changed pagination, reset/Cancel
+    // round trip, a missing cover): the Book Matter ribbon reveals the cover fields in the inspector; Browse states the
+    // picked image, whose preview shows its size and type, and the print gains the cover page; a cancelled picker changes
+    // nothing; a typed missing path names its problem, shows no preview and prints the book without the replacement;
+    // the cover mode chosen on the ribbon that prints no replacement says so; the field reset and undo are single steps;
+    // the book and its draft stay as they were.
+    private void PrintCoverInspector() => Test( "The print cover field picks a replacement cover with its preview, adds the cover page to the print, refuses a missing file and resets and undoes as one step",
+        () =>
+    {
+        var studio = OpenPrintBook( 4 );
+        var revision = Snapshot( studio.Session.Project.After! );
+        var panel = studio.PrintSettings;
+        Execute( studio, "workspace-print" );
+        SelectRibbonPage( studio, StudioRibbonTab.BookMatter );
+        Execute( studio, "print-cover" );
+        Dispatcher.UIThread.RunJobs();
+        var field = panel.FileFieldOf( "coverFile" ) ?? throw new InvalidOperationException( "The cover command did not show the cover file field" );
+        Check( panel.ShownCategory == PrintSettingCategory.CoverAndMetadata && field.Browse.IsEnabled && !field.Preview.IsVisible && field.Path.Text == "",
+            "The cover command did not reveal an empty cover file field with its Browse button: " + panel.ShownCategory );
+        var plain = SettledPrint( studio );
+
+        // A cancelled picker states nothing.
+        var before = panel.Profile;
+        studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( null );
+        Press( field.Browse );
+        Dispatcher.UIThread.RunJobs();
+        Check( panel.Profile == before && field.Path.Text == "" && !field.Preview.IsVisible, "A cancelled cover picker changed the profile or the field" );
+
+        // Browse asks for an image and states the picked file; the preview shows it and the print gains the cover page.
+        var image = WritePrintCoverImage();
+        string[] offered = [];
+        studio.Files.Pick = ( _, patterns ) =>
+        {
+            offered = [ .. patterns ];
+            return Task.FromResult<string?>( image );
+        };
+        Press( field.Browse );
+        Dispatcher.UIThread.RunJobs();
+        field = panel.FileFieldOf( "coverFile" )!;
+        Check( offered.Contains( "*.png" ) && offered.Contains( "*.jpg" ) && PrintProfiles.Value( panel.Profile, "coverFile" ).Text == image && field.Path.Text == image,
+            "Browse did not offer image files or state the picked one: " + string.Join( ", ", offered ) );
+        Check( field.Preview.IsVisible && field.Preview.Source is Bitmap { PixelSize: var shown } && shown == PrintCoverPixels
+            && field.Details.Text == UiText.Format( UiText.PrintCoverPreviewDetails, PrintCoverPixels.Width, PrintCoverPixels.Height, "image/png" )
+            && panel.ProblemsOf( "coverFile" ) is null
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( "coverFile" )! ) ) ),
+            "The picked cover is not previewed with its size and type: " + field.Details.Text );
+        var covered = SettledPrint( studio );
+        Check( covered.PageCount == plain.PageCount + 1 && covered.Findings.IsEmpty, $"The replacement cover did not add one page to the print: {plain.PageCount} and {covered.PageCount} pages" );
+
+        // A cover mode chosen on the ribbon that prints no cover says that the named image is not used.
+        SetPrintField( studio, "print-cover-mode", PrintSettingValue.Of( "omit" ) );
+        var omitted = SettledPrint( studio );
+        Check( omitted.PageCount == plain.PageCount && omitted.Findings.Contains( PrintFrontMatter.Message( PrintReplacementCoverUnused.CoverOmitted ) ),
+            "The omitted cover still printed the replacement or did not say so: " + string.Join( " | ", omitted.Findings ) );
+        Check( panel.UndoChange() && PrintProfiles.Value( panel.Profile, "coverMode" ).Text == "source-existing" && SettledPrint( studio ).PageCount == covered.PageCount,
+            "Undo did not return the cover mode that prints the replacement" );
+
+        // A typed path to a missing file names the problem, shows no preview and prints without the replacement.
+        var missing = Path.Combine( Path.GetDirectoryName( image )!, "нема.png" );
+        panel.FileFieldOf( "coverFile" )!.Path.Text = missing;
+        Dispatcher.UIThread.RunJobs();
+        field = panel.FileFieldOf( "coverFile" )!;
+        var missingPrint = SettledPrint( studio );
+        Check( panel.ProblemsOf( "coverFile" ) is { } problem && problem.Contains( PrintReplacementCover.Message( PrintCoverFileProblem.Missing, missing ), StringComparison.Ordinal )
+            && !field.Preview.IsVisible && !field.Details.IsVisible,
+            "A missing cover file is not reported in the inspector: " + panel.ProblemsOf( "coverFile" ) );
+        Check( missingPrint.PageCount == plain.PageCount && missingPrint.Findings.Contains( PrintReplacementCover.Message( PrintCoverFileProblem.Missing, missing ) ),
+            "The print with a missing cover file did not fall back or did not say why: " + string.Join( " | ", missingPrint.Findings ) );
+
+        // The field reset clears the file as one step, and undo returns it.
+        var named = panel.Profile;
+        Press( panel.ResetOf( "coverFile" )! );
+        Dispatcher.UIThread.RunJobs();
+        Check( !PrintProfiles.States( panel.Profile, "coverFile" ) && panel.FileFieldOf( "coverFile" )!.Path.Text == "" && !panel.FileFieldOf( "coverFile" )!.Preview.IsVisible,
+            "The field reset did not clear the cover file" );
+        Check( panel.UndoChange() && panel.Profile == named && panel.FileFieldOf( "coverFile" )!.Path.Text == missing, "Undo did not return the reset cover file" );
+
+        Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && File.Exists( image ),
+            "Picking, previewing or printing the replacement cover changed the book, a draft or the image" );
+        studio.CloseTestSession();
+
+        static void Press( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
+    } );
+
+    /// <summary>Waits for the print of the newest profile and returns it.</summary>
+    private static PrintArtifacts SettledPrint( StudioWindow studio )
+    {
+        Dispatcher.UIThread.RunJobs();
+        Pump( () => studio.PrintPreviewTask );
+        return studio.PrintPreview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + studio.PrintPreview.Message );
+    }
+
+    // Issue #593 (cover preview captures for owner review): the cover fields of the inspector with a picked replacement
+    // cover and its preview are rendered in each application theme beside the print, which opens with that cover.
+    private void CapturePrintCoverPreview() => CapturePrintInspector( "The print inspector's cover fields with a replacement cover and its preview render in each application theme",
+        "print-cover-preview",
+        studio =>
+        {
+            Execute( studio, "print-cover" );
+            StatePrint( studio, ( "coverFile", PrintSettingValue.Of( WritePrintCoverImage() ) ) );
+        },
+        studio =>
+        {
+            studio.PrintSettings.Reveal( PrintSettingCategory.CoverAndMetadata, "coverFile", false );
+            Check( studio.PrintSettings.FileFieldOf( "coverFile" )!.Preview.IsVisible, "The cover preview must be visible in the capture" );
+        } );
+}
