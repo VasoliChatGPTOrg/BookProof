@@ -36,6 +36,29 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #574 Browser document workflow (see `git log --grep "#574"`, local `c36c99b2`)
+
+State: pushed to main. Every acceptance item is met, with existing CI evidence: browser job
+[147251366415](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47995387436/job/147251366415) of build 818
+at `801019ed` passed the document workflow in Chromium, Firefox and WebKit. #574 can close after the next browser job
+that contains this commit passes as well, because the new assertion first runs there.
+
+- **The old failure** "The exported chapter is missing the committed browser edit" no longer occurs. It was a test
+  bug:
+  - The script typed with Playwright `keyboard.insertText` after `Control+End`.
+  - Avalonia 12.2.1's browser host takes text only from `keydown`/`compositionend`, so the `beforeinput`/`input` pair
+    was dropped.
+  - `b4007c9f` had already switched to typed keys.
+- **New check:** the test now asserts that the typed edit repainted the Code editor before export ("The typed browser
+  edit did not reach the Code editor"), so a lost input has its own message.
+- **docs/PLATFORMS.md** records the cause and the build 818 Chromium memory: 10 to 11 MiB V8 heap; locally 8 to
+  11 MiB for the 10.5 MB uncompressed large fixture, with export in 2.6 to 3.2 s.
+- **Local evidence:**
+  - The published site, `smoke.mjs`: Chromium passed; Firefox and WebKit are not installed and reported SKIP.
+  - Release build: 0 warnings; format 0; clones exit 0; `tests/ci` OK.
+- **Possible follow-up for Avalonia:** text that arrives only as `beforeinput`/`input` (some soft keyboards and
+  dictation) is ignored by the browser host. Typing with a real touch keyboard has not been verified.
+
 ## 2026-12-08 — TD-76 (#622) Review selected changes fails under load: cause found and fixed (test-only)
 
 State: pushed to main (see `git log --grep "#622"`, local `d848807a`). This can close with a passing CI test job on a
