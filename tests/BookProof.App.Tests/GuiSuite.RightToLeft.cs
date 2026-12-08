@@ -43,6 +43,32 @@ internal sealed partial class GuiSuite
             "The columns were not ordered by page progression: " + string.Join( ", ", rtl.Concat( ltr ) ) );
     } );
 
+    // Issue #618 (caret mapping stays exact; Code view, selections and annotations keep working on right-to-left text): a
+    // selection made in a right-to-left Design block maps to exactly its characters in the source, so Bold wraps just that word,
+    // the Code view shows the same draft, and Undo restores every byte.
+    private void RightToLeftDesignSelection() => Test( "A selection in a right-to-left Design block maps to exactly its characters, so Bold wraps just that word and Undo restores the book",
+        () =>
+    {
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml' lang='ar' dir='rtl'><head><title>RTL</title></head><body><p id='ar'>مرحبا بالعالم الكبير</p></body></html>" );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "view-design" );
+        Settle( studio );
+        var start = "مرحبا ".Length;
+        SelectDesignText( studio, "ar", start, start + "بالعالم".Length );
+        Execute( studio, "bold" );
+        Settle( studio );
+        var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
+        Check( System.Text.RegularExpressions.Regex.IsMatch( draft, "مرحبا <(b|strong)>بالعالم</(b|strong)> الكبير" ),
+            "Bold did not wrap exactly the selected right-to-left word: " + draft );
+        Execute( studio, "view-code" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == draft, "Code view does not show the formatted draft" );
+        Execute( studio, "undo" );
+        Execute( studio, "apply-selected-drafts" );
+        Settle( studio );
+        Check( Preserved( studio.Session.Project.After!, revision ), "Undo did not restore every byte" );
+        studio.CloseTestSession();
+    } );
+
     /// <summary>The Revision's Design text blocks in reading order, as the Design view shows them.</summary>
     private static DesignTextBlock[] RevisionDesignBlocks( StudioWindow studio ) =>
         [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
