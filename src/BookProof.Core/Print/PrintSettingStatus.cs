@@ -84,7 +84,11 @@ public sealed record PrintSettingStatus( PrintSettingDefinition Definition, Reso
 /// <summary>Resolves the inspector's status of each setting from the profile, the book's CSS and the output device.</summary>
 public static class PrintSettingStatuses
 {
-    public static PrintSettingStatus Of( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author )
+    /// <param name="profile">The profile whose setting is shown.</param>
+    /// <param name="definition">The setting.</param>
+    /// <param name="author">What the book's CSS states.</param>
+    /// <param name="fonts">The font families of this system, for the problems of a stated font family (#592); null to report none.</param>
+    public static PrintSettingStatus Of( PrintProfile profile, PrintSettingDefinition definition, PrintAuthorStyle author, PrintFontCatalog? fonts = null )
     {
         var device = PrintPageSizes.DeviceOffer( profile, definition );
         var effective = PrintSettingResolver.Resolve( profile, definition, author, device );
@@ -95,7 +99,7 @@ public static class PrintSettingStatuses
         {
             Conflict = definition.Excludes is { } excluded && IsOn( profile, definition, author ) && IsOn( profile, Toggle( excluded )!, author ) ? Toggle( excluded ) : null,
             WaitingFor = WaitingFor( profile, definition, author ),
-            Problems = ProblemsOf( profile, definition ),
+            Problems = ProblemsOf( profile, definition, fonts ),
             Paragraph = PrintParagraphStyle.LineHeightKeys.Contains( definition.Key ) || PrintParagraphStyle.SpacingKeys.Contains( definition.Key )
                 ? PrintParagraphStyle.Read( profile, author )
                 : null,
@@ -118,9 +122,10 @@ public static class PrintSettingStatuses
     /// <summary>
     /// What the print reports about the stated value of a setting whose text it reads in parts: print-only CSS and further
     /// property names; and, issue #593 (file/type validation), a replacement cover file it cannot read and an output date
-    /// or rating it cannot state in the PDF.
+    /// or rating it cannot state in the PDF; issue #592 (missing font warning, license-aware embedding), a stated font
+    /// family that is not installed or whose license does not permit the PDF's subset embedding.
     /// </summary>
-    private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition )
+    private static ImmutableArray<string> ProblemsOf( PrintProfile profile, PrintSettingDefinition definition, PrintFontCatalog? fonts )
     {
         var stated = profile.Values.TryGetValue( definition.Key, out var value ) ? value.Text.Trim() : "";
         return definition.Key switch
@@ -131,6 +136,7 @@ public static class PrintSettingStatuses
             PrintOutputMetadata.DateKey when stated.Length > 0 && PrintPublicationDate.Parse( stated ) is null => [ ErrorText.Format( ErrorText.PrintPublicationDateNotValid, stated ) ],
             PrintOutputMetadata.RatingKey when stated.Length > 0 && !PrintOutputMetadata.IsRating( stated ) =>
                 [ ErrorText.Format( ErrorText.PrintRatingNotValid, stated, PrintOutputMetadata.MaximumRating ) ],
+            _ when fonts is not null && stated.Length > 0 && PrintFontStyle.NamesFamily( definition ) => fonts.Problems( stated ),
             _ => []
         };
     }

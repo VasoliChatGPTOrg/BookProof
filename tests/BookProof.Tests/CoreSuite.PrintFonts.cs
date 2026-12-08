@@ -51,17 +51,16 @@ internal sealed partial class CoreSuite
                     ( "-4pt", null ),
                     ( "12", null )
                 ];
-                foreach ( var ( written, rescaled ) in cases )
-                {
-                    Check( scale.Rescale( written ) == rescaled, $"The size {written} was not rescaled to {rescaled ?? "itself"}: {scale.Rescale( written )}" );
-                }
+                CheckRescaled( scale.Rescale, "size", cases );
 
                 return Task.CompletedTask;
             } );
 
         // Issue #447 ("relative-size mapping vs source preservation"; #450 "byte identity"): with a scale the policy rewrites
-        // only the values of absolute font-size declarations and keeps every other character, the importance included; the
-        // font shorthand, descriptors of @font-face and relative sizes stay, and without a scale nothing is rewritten.
+        // only the values of absolute font-size declarations and keeps every other character, the importance included;
+        // descriptors of @font-face and relative sizes stay, and without a scale nothing is rewritten. Issue #592 ("font-size
+        // mapping including unsupported shorthand ... cases") supersedes the #447 decision to keep the font shorthand as
+        // written: its absolute size is now rescaled like a font-size declaration, so it counts as a fifth rescaled size.
         await Test( "A stylesheet and a style attribute have only their absolute font sizes rewritten when the profile rescales, with every other character kept",
             () =>
             {
@@ -71,8 +70,8 @@ internal sealed partial class CoreSuite
                 var rewritten = scaled.Stylesheet( css );
                 Check( rewritten is
                 {
-                    Rescaled: 4, Removed: 0, Expanded: 0, Changed: true, Text: "@font-face { font-family: K; font-size: 12pt }\nbody { font-size: 1rem }\nh1 { FONT-SIZE : 2rem !important ; color: red }\n"
-                    + "p.rel { font-size: 1.5em; font: 12pt serif }\nsmall { font-size:0.8182rem }\n@media print { td { font-size: 0.75rem} }"
+                    Rescaled: 5, Removed: 0, Expanded: 0, Changed: true, Text: "@font-face { font-family: K; font-size: 12pt }\nbody { font-size: 1rem }\nh1 { FONT-SIZE : 2rem !important ; color: red }\n"
+                    + "p.rel { font-size: 1.5em; font: 1.2rem serif }\nsmall { font-size:0.8182rem }\n@media print { td { font-size: 0.75rem} }"
                 }, "The absolute font sizes were not the only values rewritten: " + rewritten.Text );
                 Check( scaled.InlineStyle( "font-size: 15pt; margin: 0" ) is { Rescaled: 1, Text: "font-size: 1.5rem; margin: 0" } && scaled.InlineStyle( "font-size: 110%" ) is { Changed: false },
                     "A style attribute did not follow the scale" );
@@ -218,12 +217,27 @@ internal sealed partial class CoreSuite
         // the book's absolute sizes; unstated, the book's sizes stand, and a book without sizes gets the default.
         static string TwoLines( string name, string attributes = "" ) => $"<p{attributes}>{name}1<br/>{name}2</p>";
 
-        static double SizeOf( PrintLayout layout, string name )
-        {
-            var runs = layout.Pages.SelectMany( page => page.TextRuns ).ToArray();
-            return ( runs.First( run => run.Text.Contains( name + "2", StringComparison.Ordinal ) ).Baseline - runs.First( run => run.Text.Contains( name + "1", StringComparison.Ordinal ) ).Baseline ) / 2;
-        }
+        static double SizeOf( PrintLayout layout, string name ) => PrintFontSizeOf( layout, name );
 
         static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintLinesOnA6( source, ( "leading", 2 ), values );
+    }
+
+    /// <summary>
+    /// Issue #447 ("test ... relative sizes"), shared with #592's legacy and shorthand sizes: with a leading of two the distance
+    /// between the lines <c>name1</c> and <c>name2</c> is twice their font size, so the size on the page can be measured.
+    /// </summary>
+    private static double PrintFontSizeOf( PrintLayout layout, string name )
+    {
+        var runs = layout.Pages.SelectMany( page => page.TextRuns ).ToArray();
+        return ( runs.First( run => run.Text.Contains( name + "2", StringComparison.Ordinal ) ).Baseline - runs.First( run => run.Text.Contains( name + "1", StringComparison.Ordinal ) ).Baseline ) / 2;
+    }
+
+    /// <summary>Checks that each written value is rescaled to its expected text, or stays as written where none is expected (#447, #592).</summary>
+    private static void CheckRescaled( Func<string, string?> rescale, string what, IEnumerable<( string Written, string? Rescaled )> cases )
+    {
+        foreach ( var ( written, rescaled ) in cases )
+        {
+            Check( rescale( written ) == rescaled, $"The {what} {written} was not rescaled to {rescaled ?? "itself"}: {rescale( written )}" );
+        }
     }
 }

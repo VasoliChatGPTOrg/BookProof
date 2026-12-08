@@ -309,6 +309,14 @@ public sealed partial class PrintStylePolicy
             return ( true, size );
         }
 
+        // Issue #592 (font-size mapping of the shorthand): the size in a font shorthand follows the base size as well.
+        if ( name == CssProperties.Font && FontScale?.RescaleShorthand( value ) is { } shorthand )
+        {
+            counts.Rescaled ++;
+            counts.NotRaised += LineHeightFloor is not null && value.Contains( '/' ) ? 1 : 0;
+            return ( true, shorthand );
+        }
+
         if ( LineHeightFloor is null || name != CssProperties.LineHeight )
             return ( false, null );
         var ( comparison, raised ) = LineHeightFloor.Compare( value );

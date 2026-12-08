@@ -112,6 +112,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintHyphenationPatternFinding();
         PrintSettingDependencies();
         PrintSettingDiagnostics();
+        PrintInstalledFontSelector();
         PrintSettingComputedPreview();
         PrintCoverInspector();
         PrintProfileFindingsAndParagraphCss();

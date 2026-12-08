@@ -51,7 +51,8 @@ public static class PrintSettingRegistry
             row.TryGetProperty( "notApplied", out var issue ) ? issue.GetInt32() : null,
             Flag( row, "interfaceOnly" ),
             Text( row, "excludes" ),
-            Text( row, "appliesWhen" ) );
+            Text( row, "appliesWhen" ),
+            Flag( row, "openChoices" ) );
     }
 
     private static string? Text( JsonElement row, string property ) => row.TryGetProperty( property, out var value ) ? value.GetString() : null;

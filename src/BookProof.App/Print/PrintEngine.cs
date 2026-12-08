@@ -8,6 +8,9 @@ internal static class PrintEngine
     /// <summary>Whether this platform can lay out and write a print.</summary>
     internal static bool IsSupported => true;
 
+    /// <summary>The font families the print engine finds installed, with their embedding rights (#592).</summary>
+    internal static PrintFontCatalog InstalledFonts => PrintFonts.Installed;
+
     /// <summary>Lays out the pages and imposes the sheets of a snapshot with a profile, off the caller's thread; the snapshot and profile are only read.</summary>
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
     internal static async Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )

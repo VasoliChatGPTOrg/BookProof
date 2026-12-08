@@ -76,6 +76,16 @@ public enum PrintFindingKind
     /// <summary>The profile switches font embedding or subsetting off, which the engine cannot do: a PDF always embeds subsets of its fonts.</summary>
     FontEmbeddingNotAdjustable,
 
+    /// <summary>
+    /// The license of a font the print would embed does not permit embedding, subsetting or outlines (#592). A font file of the
+    /// book is left out and its text falls back; an installed font the print sets text in is reported, because the engine
+    /// cannot leave a font it draws with out of the PDF.
+    /// </summary>
+    FontLicenseForbidsEmbedding,
+
+    /// <summary>A font file of the book states no embedding rights this reader can read (#592); the print uses it without confirming them.</summary>
+    FontEmbeddingRightsUnknown,
+
     /// <summary>The language the profile states for the output is no language tag; the book's language is used.</summary>
     OutputLanguageNotValid,
 
@@ -170,7 +180,16 @@ public sealed record PrintLayout( ImmutableArray<PrintPage> Pages, ImmutableArra
 
     /// <summary>The entries of the printed index in their printed order (#595); empty where the output prints none.</summary>
     public ImmutableArray<PrintIndexLine> Index { get; init; } = [];
+
+    /// <summary>The faces the print sets text in (#592), each with the embedding rights its license states, in the order of their names.</summary>
+    public ImmutableArray<PrintFontUse> Fonts { get; init; } = [];
 }
+
+/// <summary>
+/// A face the print sets text in (#592): its family, its full name and the embedding rights its license states, which are
+/// null where the engine does not hand out the font's data or the font states none. The PDF embeds a subset of each face it draws with.
+/// </summary>
+public sealed record PrintFontUse( string Family, string Face, FontEmbeddingRights? Rights );
 
 /// <summary>A print layout and the PDF drawn from it.</summary>
 public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf );

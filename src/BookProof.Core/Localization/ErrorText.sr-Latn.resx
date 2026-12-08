@@ -2249,6 +2249,24 @@ POSLE
   <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
     <value>Profil isključuje ugrađivanje ili podskupove fontova. PDF i dalje ugrađuje podskupove fontova koje koristi.</value>
   </data>
+  <data name="PrintFontLicenseForbidsEmbedding" xml:space="preserve">
+    <value>Licenca fonta „{0}“ ne dozvoljava ugrađivanje (OS/2 fsType {1}).</value>
+  </data>
+  <data name="PrintFontLicenseForbidsSubsetting" xml:space="preserve">
+    <value>Licenca fonta „{0}“ dozvoljava ugrađivanje samo celog fonta (OS/2 fsType {1}), a PDF ugrađuje fontove samo kao podskupove.</value>
+  </data>
+  <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
+    <value>Licenca fonta „{0}“ dozvoljava ugrađivanje samo bitmapa (OS/2 fsType {1}), a PDF ugrađuje konture.</value>
+  </data>
+  <data name="PrintBookFontRightsUnknown" xml:space="preserve">
+    <value>Datoteka fonta „{0}“ iz knjige ne navodi prava ugrađivanja koja BookProof može da pročita. Štampa je koristi bez potvrde da licenca dozvoljava ugrađivanje.</value>
+  </data>
+  <data name="PrintBookFontNotEmbedded" xml:space="preserve">
+    <value>{0} Štampa ne koristi ovu datoteku fonta iz knjige i njen tekst slaže zamenskim fontom.</value>
+  </data>
+  <data name="PrintInstalledFontAgainstLicense" xml:space="preserve">
+    <value>{0} Štampa slaže tekst ovim instaliranim fontom, a mašina ne može da izostavi iz PDF-a font kojim crta. Izaberite drugi font pre nego što PDF podelite.</value>
+  </data>
   <data name="PrintOutputLanguageNotValid" xml:space="preserve">
     <value>Izlazni jezik u profilu nije jezička oznaka kao što je „sr-Latn“. Koristi se jezik knjige.</value>
   </data>
