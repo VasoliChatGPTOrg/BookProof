@@ -635,12 +635,15 @@ internal sealed partial class GuiSuite : IDisposable
         }
     }
 
+    /// <summary>How long a test waits for a UI task or state before it fails instead of hanging.</summary>
+    private static readonly TimeSpan UiWaitTimeout = TimeSpan.FromSeconds( 20 );
+
     private static void Pump( Task task ) => Pump( () => task );
 
     private static void Pump( Func<Task> currentTask )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while ( watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
+        while ( watch.Elapsed < UiWaitTimeout )
         {
             Dispatcher.UIThread.RunJobs();
             var task = currentTask();
@@ -669,7 +672,7 @@ internal sealed partial class GuiSuite : IDisposable
     private static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        while ( !ready() && watch.Elapsed < TimeSpan.FromSeconds( 20 ) )
+        while ( !ready() && watch.Elapsed < UiWaitTimeout )
         {
             Dispatcher.UIThread.RunJobs();
             Thread.Sleep( 1 );

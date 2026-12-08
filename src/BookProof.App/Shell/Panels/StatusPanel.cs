@@ -141,9 +141,9 @@ internal sealed class StatusPanel
 
     internal void ShowIssues( int count ) => ( ( TextBlock ) Issues.Content! ).Text = UiText.Format( UiText.StatusIssueCount, count );
 
-    private static Button Segment( string kind ) => new()
+    private static Button Segment( string styleClass ) => new()
     {
-        Content = Text( "", kind ),
+        Content = Text( "", styleClass ),
         Classes = { StudioClasses.StatusAction }
     };
 
