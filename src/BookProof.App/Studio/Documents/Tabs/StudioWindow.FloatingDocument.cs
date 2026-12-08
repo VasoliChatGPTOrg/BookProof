@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         CloseFloatingDocumentWindow();
         List<Action> release = [];
         var view = SecondCodeView( buffer, release.Add );
-        var header = Row( Glyph( "document" ), Text( buffer.Path, "strong" ), IconCommand( RedockCommand, UiText.RedockDocument, "dock" ) );
+        var header = Row( Glyph( "document" ), Text( buffer.Path, StudioClasses.Strong ), IconCommand( RedockCommand, UiText.RedockDocument, "dock" ) );
         var chrome = new Border
         {
             Child = header,

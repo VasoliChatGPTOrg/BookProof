@@ -115,6 +115,12 @@ class ArchitectureTests(unittest.TestCase):
         literal = re.compile(r'"studio-[a-z0-9-]*"|Classes\s*(?:\.(?:Add|Set|Remove|Contains)\(\s*|=\s*\{\s*)"[^"]*"')
         stray = [f'{source.relative_to(ROOT)}: {match.group(0)}' for source, text in code.items() for match in literal.finditer(text)]
         self.assertEqual([], stray, 'Apply style classes through StudioClasses')
+        # Text and ChromeText once completed a role with studio-; a bare role such as "strong" left behind by that change
+        # names no selector, so the floating document title lost its weight and the status counts their color (TD-30).
+        role = re.compile(r'(?<![.\w])(?:Chrome)?Text\(\s*[^()]*?,\s*"[^"]*"\s*\)')
+        bare = [f'{source.relative_to(ROOT)}: {match.group(0)}' for source, text in code.items()
+                if 'BookProof.App' in source.parts for match in role.finditer(text)]
+        self.assertEqual([], bare, 'Pass the full StudioClasses member to Text and ChromeText')
         everything = ''.join(code.values())
         for group, prefix in (('styled', 'StudioClasses.'), ('markers', 'StudioClasses.Markers.'), ('prefixes', 'StudioClasses.Prefixes.')):
             unused = [member for member in members[group] if not re.search(re.escape(prefix + member) + r'\b', everything)]
