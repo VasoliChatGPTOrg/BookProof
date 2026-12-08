@@ -12,10 +12,9 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
     internal ProofingIgnoreDialog( string[] rows )
     {
         Title = UiText.RibbonManageIgnoreList;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var list = Register( "ProofingIgnoreList", new ListBox
         {
-            Classes = { "studio-style-usage-uses" },
             ItemsSource = rows,
             SelectedIndex = rows.Length == 0 ? - 1 : 0
         }, Title );
@@ -29,7 +28,7 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
             reveal,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { list, Row( remove, all ) }
             } );
         return;

@@ -15,7 +15,7 @@ internal sealed class ProofingDictionariesPanel
         _personal = Section( "StudioPersonalDictionaryTerms", UiText.RibbonPersonalDictionary );
         Content = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 _project.Title, _project.Entries, _personal.Title, _personal.Entries

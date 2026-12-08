@@ -5,10 +5,9 @@ internal class FindingNavigationDialog<T> : StudioDialog
     protected FindingNavigationDialog( string title, string scope, string help, ViewChoice<T>[] findings )
     {
         Title = title;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var list = new ListBox
         {
-            Classes = { "studio-style-usage-uses" },
             ItemsSource = findings,
             SelectedIndex = findings.Length > 0 ? 0 : - 1
         };

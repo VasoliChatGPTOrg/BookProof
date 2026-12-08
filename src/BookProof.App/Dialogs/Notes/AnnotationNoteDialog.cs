@@ -9,7 +9,7 @@ internal sealed class AnnotationNoteDialog : StudioDialog
     internal AnnotationNoteDialog( string excerpt, string? note, string color )
     {
         Title = UiText.RibbonAnnotationNote;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var text = TextField( "AnnotationNoteText", note ?? "", UiText.AnnotationNoteText );
         text.AcceptsReturn = true;
         text.TextWrapping = TextWrapping.Wrap;

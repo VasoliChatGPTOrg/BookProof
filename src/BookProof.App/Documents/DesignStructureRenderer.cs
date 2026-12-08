@@ -64,7 +64,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         var isNote = Semantics.IsNote( element );
         if ( element.LocalName == HtmlTags.Blockquote || isNote )
         {
-            yield return Frame( Content( element ), isNote ? "studio-design-note" : "studio-design-quote" );
+            yield return Frame( Content( element ), isNote ? StudioClasses.DesignNote : StudioClasses.DesignQuote );
             yield break;
         }
         foreach ( var part in Content( element ) )
@@ -113,7 +113,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             var row = new Grid
             {
                 ColumnDefinitions = new( "Auto,*" ),
-                Classes = { "studio-design-list-item", DocumentFlowPanel.BoundaryClass }
+                Classes = { StudioClasses.DesignListItem, StudioClasses.Markers.DesignBlockBoundary }
             };
             row.Children.Add( Text( ordered ? ordinals[ index ].ToString( CultureInfo.InvariantCulture ) + "." : ListBullet ) );
             var content = Stack( Content( item ) );
@@ -135,7 +135,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             .ToDictionary( group => group.Key, group => group.Last().End );
         var grid = new Grid
         {
-            Classes = { "studio-design-table", DocumentFlowPanel.BoundaryClass }
+            Classes = { StudioClasses.Markers.DesignTable, StudioClasses.Markers.DesignBlockBoundary }
         };
         var takenUntil = new List<int>();
         for ( var row = 0; row < rows.Length; row ++ )
@@ -167,7 +167,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
                 takenUntil[ slot ] = index + height;
             }
 
-            var frame = Frame( Content( cell ), "studio-design-table-cell" );
+            var frame = Frame( Content( cell ), StudioClasses.DesignTableCell );
             Grid.SetRow( frame, index );
             Grid.SetColumn( frame, column );
             Grid.SetRowSpan( frame, height );
@@ -192,7 +192,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         var image = new Image
         {
             Stretch = Stretch.Uniform,
-            Classes = { "studio-design-image" }
+            Classes = { StudioClasses.DesignImage }
         };
         AutomationProperties.SetName( image, alt ?? UiText.DesignBookImage );
         AutomationProperties.SetHelpText( image, element.GetAttribute( MarkupAttributes.Title ) ?? "" );
@@ -205,7 +205,7 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
             Content = image,
             Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id ),
             HorizontalAlignment = ImageAlignment( element ),
-            Classes = { "studio-design-image-target" }
+            Classes = { StudioClasses.DesignImageTarget }
         };
         AutomationProperties.SetName( host, alt ?? UiText.DesignBookImage );
         ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? UiText.EditImageHelp );
@@ -299,25 +299,25 @@ internal sealed class DesignStructureRenderer( RenderedDesignDocument document, 
         {
             Content = UiText.OpenElementInCode,
             Tag = location,
-            Classes = { "studio-design-code-link" }
+            Classes = { StudioClasses.DesignCodeLink }
         };
         AutomationProperties.SetHelpText( action, message );
         action.Click += ( _, _ ) => openCode( element );
-        return Frame( [ Text( message ), action ], "studio-design-fallback" );
+        return Frame( [ Text( message ), action ], StudioClasses.DesignFallback );
     }
 
     private Border Frame( IEnumerable<Control> content, string role ) => new()
     {
         BorderBrush = text.Edge,
         Child = Stack( content ),
-        Classes = { role, DocumentFlowPanel.BoundaryClass }
+        Classes = { role, StudioClasses.Markers.DesignBlockBoundary }
     };
 
     private static StackPanel Stack( IEnumerable<Control> content )
     {
         var panel = new StackPanel
         {
-            Classes = { "studio-design-structure-content" }
+            Classes = { StudioClasses.DesignStructureContent }
         };
         panel.Children.AddRange( content );
         return panel;

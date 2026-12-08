@@ -33,8 +33,7 @@ public sealed partial class StudioWindow
     /// <summary>The Styles panel's live list of the book's styles, with the commands its rows registered.</summary>
     internal StackPanel StylesPanelList { get; } = new()
     {
-        Name = "StudioStylesPanelList",
-        Classes = { "studio-styles-panel-list" }
+        Name = "StudioStylesPanelList"
     };
 
     private List<( string Id, Control Control )> _stylesPanelCommands = [];
@@ -75,10 +74,10 @@ public sealed partial class StudioWindow
             commands.Add( ( command, button ) );
             button.Content = Row( StyleSpecimenText( style ), Text( name ) );
             button.ContextMenu = StyleContextMenu( style, commands );
-            button.Classes.Set( "selected", _selectedStyleId == style.Id );
+            button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
-            var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), "muted" );
+            var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), StudioClasses.Muted );
             Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
             StylesPanelList.Children.Add( Row( button, count ) );
         }
@@ -101,7 +100,7 @@ public sealed partial class StudioWindow
         var cards = new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Classes = { "studio-style-gallery" }
+            Classes = { StudioClasses.StyleGallery }
         };
         foreach ( var style in styles )
         {
@@ -110,9 +109,9 @@ public sealed partial class StudioWindow
             commands.Add( ( command, button ) );
             button.ContextMenu = StyleContextMenu( style, commands );
             button.Content = StyleCardContent( style );
-            button.Classes.Remove( "studio-command" );
-            button.Classes.Add( "studio-style-card" );
-            button.Classes.Set( "selected", _selectedStyleId == style.Id );
+            button.Classes.Remove( StudioClasses.Command );
+            button.Classes.Add( StudioClasses.StyleCard );
+            button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
             PreviewOn( button, () => PreviewStyle( style ) );
             cards.Children.Add( button );
@@ -123,14 +122,14 @@ public sealed partial class StudioWindow
     /// <summary>The specimen above the style's name, as every gallery card shows it.</summary>
     private static StackPanel StyleCardContent( NamedStyle style ) => new()
     {
-        Classes = { "studio-style-card-content" },
+        Classes = { StudioClasses.StyleCardContent },
         Children =
         {
             StyleSpecimenText( style ),
             new TextBlock
             {
                 Text = BookStyles.DisplayName( style ),
-                Classes = { "studio-style-card-name" }
+                Classes = { StudioClasses.StyleCardName }
             }
         }
     };
@@ -321,7 +320,7 @@ public sealed partial class StudioWindow
         var selectedCommand = SelectStyleCommand( styleId );
         foreach ( var ( id, control ) in StyleSelectionControls() )
         {
-            control.Classes.Set( "selected", id == selectedCommand );
+            control.Classes.Set( StudioClasses.Selected, id == selectedCommand );
         }
     }
 

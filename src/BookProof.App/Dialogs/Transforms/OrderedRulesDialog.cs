@@ -18,19 +18,19 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
     private readonly Func<ImmutableArray<TRule>, CancellationToken, Task<TSelection>> _preview;
     private readonly ListBox _ruleList = new()
     {
-        Classes = { "studio-transform-rule-list" }
+        Classes = { StudioClasses.TransformRuleList }
     };
     private readonly CheckBox _enabled;
     private readonly ComboBox _scope;
     private readonly ListBox _documents = new()
     {
         SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle,
-        Classes = { "studio-transform-documents" }
+        Classes = { StudioClasses.TransformDocuments }
     };
     private readonly TextBlock _problem = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-file-error" }
+        Classes = { StudioClasses.FileError }
     };
     private readonly Button _remove, _moveUp, _moveDown;
     private Control _editor = new Panel();
@@ -55,7 +55,7 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         Rules = rules;
         _preview = preview;
         _documentPaths = documents;
-        Classes.Add( "studio-transform-rules-dialog" );
+        Classes.Add( StudioClasses.TransformRulesDialog );
         _enabled = Toggle( "TransformRuleEnabled", UiText.TransformRuleEnabled );
         NameField = TextField( "TransformRuleName", "", UiText.TransformRuleName );
         NameField.MaxLength = TransformRuleSet.MaximumNameLength;
@@ -139,30 +139,30 @@ internal abstract class OrderedRulesDialog<TRule, TSelection> : TransformReviewD
         var rules = new Grid
         {
             RowDefinitions = new( "Auto,*,2*" ),
-            Classes = { "studio-transform-rules-panel" }
+            Classes = { StudioClasses.TransformRulesPanel }
         };
         rules.Children.Add( new StackPanel
         {
-            Classes = { "studio-field-label" },
+            Classes = { StudioClasses.FieldLabel },
             Children =
             {
-                Text( UiText.TransformRuleList, "muted" ), Wrap( ActionButton( "TransformRuleAdd", UiText.TransformRuleAdd, AddRule ), _remove, _moveUp, _moveDown )
+                Text( UiText.TransformRuleList, StudioClasses.Muted ), Wrap( ActionButton( "TransformRuleAdd", UiText.TransformRuleAdd, AddRule ), _remove, _moveUp, _moveDown )
             }
         } );
         Place( rules, _ruleList, 1 );
         Place( rules, new ScrollViewer
         {
-            Classes = { "studio-transform-rule-editor" },
+            Classes = { StudioClasses.TransformRuleEditor },
             Content = new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { _editor, _problem }
             }
         }, 2 );
         var body = new Grid
         {
             ColumnDefinitions = new( "Auto,*" ),
-            Classes = { "studio-transform-rules-body" }
+            Classes = { StudioClasses.TransformRulesBody }
         };
         body.Children.Add( rules );
         Place( body, Review(), 0, 1 );

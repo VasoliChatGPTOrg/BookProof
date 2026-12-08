@@ -5,7 +5,7 @@ internal sealed class TextTransformDialog : StudioDialog
     internal TextTransformDialog( string title, IReadOnlyList<ViewChoice<SourceCleanupPreview>> previews, bool selectOccurrences = false )
     {
         Title = title;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var choice = new ComboBox
         {
             ItemsSource = previews,
@@ -29,7 +29,7 @@ internal sealed class TextTransformDialog : StudioDialog
         }
         Content = ScrollingForm( [ DialogTitle( title ) ], apply, new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children = { choice, summary, changes }
         } );
         choice.SelectionChanged += ( _, _ ) => Refresh();

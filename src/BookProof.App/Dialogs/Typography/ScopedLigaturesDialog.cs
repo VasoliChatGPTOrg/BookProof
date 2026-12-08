@@ -7,7 +7,7 @@ internal sealed class ScopedLigaturesDialog : StudioDialog
     internal ScopedLigaturesDialog( string scope, IReadOnlyDictionary<string, SourceCleanupPreview> previews )
     {
         Title = UiText.RibbonCleanUpLigaturesInScope;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var findings = previews.SelectMany( file => file.Value.Changes.Select( change => new ViewChoice<Occurrence>( new( file.Key, change ),
             UiText.Format( UiText.TwoPartDetail, file.Key, UiText.Format( UiText.CleanupChangeRow, change.Start, change.Description, change.Before, change.After ) ) ) ) ).ToArray();
         var choices = new ListBox

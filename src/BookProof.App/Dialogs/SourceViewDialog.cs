@@ -20,7 +20,7 @@ internal sealed class SourceViewDialog : StudioDialog
 
     internal SourceViewDialog( SourceViewChoice current )
     {
-        Classes.Add( "studio-source-view-dialog" );
+        Classes.Add( StudioClasses.SourceViewDialog );
         Title = UiText.CodeAndSplitPreferences2;
         var font = Field( "SourceFontSize", new NumericUpDown
         {
@@ -85,7 +85,7 @@ internal sealed class SourceViewDialog : StudioDialog
         {
             Content = UiText.ApplyView,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         } );
         apply.Click += ( _, _ ) =>
         {
@@ -105,7 +105,7 @@ internal sealed class SourceViewDialog : StudioDialog
         };
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 new TextBlock

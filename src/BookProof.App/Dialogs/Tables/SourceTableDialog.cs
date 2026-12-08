@@ -18,7 +18,7 @@ internal sealed class SourceTableDialog : StudioDialog
 
     internal SourceTableDialog( SourceTableTarget target, TableOperation initial )
     {
-        Classes.Add( "studio-source-table-dialog" );
+        Classes.Add( StudioClasses.SourceTableDialog );
         Title = UiText.InsertOrEditTable;
         SizeToContent = SizeToContent.Height;
         var choices = TableEditingCommands.Actions.Where( action => target.Existing ? action.Operation is not ( TableOperation.Insert or TableOperation.MergeCells ) : action.Operation == TableOperation.Insert ).ToArray();
@@ -50,7 +50,7 @@ internal sealed class SourceTableDialog : StudioDialog
         {
             Content = UiText.ApplyToDrafts,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         apply.Click += ( _, _ ) => Apply();
         Content = ScrollingForm( [

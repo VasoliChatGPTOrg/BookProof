@@ -248,7 +248,7 @@ public sealed partial class StudioWindow
 
     private StackPanel EmptyWorkspace() => new()
     {
-        Classes = { "studio-empty-workspace" },
+        Classes = { StudioClasses.EmptyWorkspace },
         HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
         Children =
@@ -356,7 +356,7 @@ public sealed partial class StudioWindow
             ShowLineNumbers = true,
             FontFamily = Mono,
             FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
-            Classes = { "studio-code-surface" },
+            Classes = { StudioClasses.CodeSurface },
             WordWrap = false
         };
         ApplySourceTheme( source, syntax );
@@ -492,7 +492,7 @@ public sealed partial class StudioWindow
             return LiveCodeSurface( buffers[ 0 ] );
         var stack = new StackPanel
         {
-            Classes = { "studio-resource-stack" }
+            Classes = { StudioClasses.ResourceStack }
         };
         foreach ( var buffer in buffers )
         {
@@ -525,7 +525,7 @@ public sealed partial class StudioWindow
         var validity = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-preview-state" }
+            Classes = { StudioClasses.PreviewState }
         };
         var design = new Grid
         {

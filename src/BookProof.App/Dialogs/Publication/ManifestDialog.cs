@@ -15,13 +15,12 @@ internal sealed class ManifestDialog : StudioDialog
     {
         _items = [ .. form.Items ];
         Title = UiText.RibbonManifest;
-        Classes.Add( "studio-manifest-dialog" );
         _summary = Register( "ManifestSummary", WrappedText( string.Empty ) );
         _apply = Register( "ManifestApply", PrimaryButton( UiText.ApplyManifest, () => _items.ToImmutableArray() ) );
         _problems = [ .. _items.Select( ( _, index ) => Register( "ManifestProblem-" + index, WrappedText( string.Empty ) ) ) ];
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         for ( var index = 0; index < _items.Length; index ++ )
         {
@@ -42,7 +41,7 @@ internal sealed class ManifestDialog : StudioDialog
             {
                 Id = text
             } ),
-            Text( item.Href, "muted" ),
+            Text( item.Href, StudioClasses.Muted ),
             Field( "ManifestMediaType", item.MediaType, UiText.ManifestMediaType, ( entry, text ) => entry with
             {
                 MediaType = text

@@ -57,8 +57,7 @@ public sealed partial class StudioWindow
             }
         } );
         var close = IconCommand( CloseSplitCommand, UiText.CloseSecondView, "close" );
-        var header = Row( Glyph( "split" ), Text( UiText.SecondView, "muted" ), close );
-        header.Classes.Add( "studio-split-view-header" );
+        var header = Row( Glyph( "split" ), Text( UiText.SecondView, StudioClasses.Muted ), close );
         var secondPane = new DockPanel
         {
             LastChildFill = true
@@ -70,7 +69,7 @@ public sealed partial class StudioWindow
         var right = split.Orientation == DocumentSplitOrientation.Right;
         var grid = new Grid
         {
-            Classes = { "studio-document-split" }
+            Classes = { StudioClasses.Markers.DocumentSplit }
         };
         if ( right )
         {
@@ -83,8 +82,7 @@ public sealed partial class StudioWindow
 
         var splitter = new GridSplitter
         {
-            ResizeDirection = right ? GridResizeDirection.Columns : GridResizeDirection.Rows,
-            Classes = { "studio-document-split-divider" }
+            ResizeDirection = right ? GridResizeDirection.Columns : GridResizeDirection.Rows
         };
         AutomationProperties.SetName( splitter, UiText.SecondView );
         foreach ( var ( control, index ) in new[]
@@ -125,7 +123,7 @@ public sealed partial class StudioWindow
             FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
             WordWrap = false,
             Tag = new DocumentLocation( buffer.Side, buffer.Path ),
-            Classes = { "studio-code-surface", "studio-second-view" }
+            Classes = { StudioClasses.CodeSurface }
         };
         ApplySourceTheme( view, syntax );
         ApplyCodeGuides( view );

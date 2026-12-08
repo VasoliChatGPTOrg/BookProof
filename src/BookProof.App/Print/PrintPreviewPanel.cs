@@ -29,9 +29,9 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
     };
 
-    private readonly TextBlock _status = Text( "", "muted" );
-    private readonly TextBlock _problems = Text( "", "print-preview-problems" );
-    private readonly TextBlock _message = Text( "", "muted" );
+    private readonly TextBlock _status = Text( "", StudioClasses.Muted );
+    private readonly TextBlock _problems = Text( "", StudioClasses.PrintPreviewProblems );
+    private readonly TextBlock _message = Text( "", StudioClasses.Muted );
     private readonly List<Task> _loads = [];
     private PrintProfile? _profile;
     private ImmutableArray<byte> _bound;
@@ -43,10 +43,9 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
     {
         _options = options;
         _images = new( options.Cache );
-        Classes.Add( "studio-print-preview" );
+        Classes.Add( StudioClasses.PrintPreview );
         _thumbnails = new()
         {
-            Classes = { "studio-print-preview-thumbnails" },
             // A recycled container is built once without its item.
             ItemTemplate = new FuncDataTemplate<Thumbnail?>( ( thumbnail, _ ) => thumbnail is null ? new StackPanel() : ThumbnailRow( thumbnail ) )
         };
@@ -60,7 +59,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         };
         _viewport = new()
         {
-            Classes = { "studio-print-preview-viewport" },
+            Classes = { StudioClasses.PrintPreviewViewport },
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
             Content = _stage
@@ -72,7 +71,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
 
         var footer = new StackPanel
         {
-            Classes = { "studio-print-preview-status" },
+            Classes = { StudioClasses.PrintPreviewStatus },
             Children = { _status, _problems }
         };
         var grid = new Grid
@@ -400,13 +399,13 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
     {
         var image = new Image
         {
-            Classes = { "studio-print-preview-thumbnail" }
+            Classes = { StudioClasses.PrintPreviewThumbnail }
         };
         var row = new StackPanel
         {
             Children =
             {
-                image, Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), "muted" )
+                image, Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), StudioClasses.Muted )
             }
         };
         bool attached;

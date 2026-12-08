@@ -7,8 +7,7 @@ public sealed partial class StudioWindow
     /// <summary>The History panel's live view of the same snapshot the History dialog shows.</summary>
     internal StackPanel HistoryPanel { get; } = new()
     {
-        Name = "StudioHistoryPanel",
-        Classes = { "studio-history-panel" }
+        Name = "StudioHistoryPanel"
     };
 
     private readonly TextBlock _historySummary = Text( string.Empty );
@@ -16,7 +15,7 @@ public sealed partial class StudioWindow
     private readonly TextBlock _historyRedoTarget = Text( string.Empty );
     private readonly ListBox _historyDrafts = new()
     {
-        Classes = { "studio-history-drafts" }
+        Classes = { StudioClasses.HistoryDrafts }
     };
 
     private StackPanel HistoryPanelContent()

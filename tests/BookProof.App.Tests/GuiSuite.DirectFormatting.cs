@@ -1,3 +1,5 @@
+using Avalonia.Media;
+using Vipl.BookProof.App.Themes;
 using System.Xml.Linq;
 using CultureInfo = System.Globalization.CultureInfo;
 
@@ -109,6 +111,40 @@ internal sealed partial class GuiSuite
             finally
             {
                 CultureInfo.CurrentUICulture = previous;
+            }
+        } );
+
+        // TD-30 (#529): the paragraph dialog applied "studio-error", which no theme declares, so a refused CSS value showed
+        // in the ordinary foreground. Its message now carries the declared error class and the danger color in every theme.
+        Test( "The paragraph formatting error carries the error role in the light dark and system themes",
+            () =>
+        {
+            var previous = Application.Current!.RequestedThemeVariant;
+            var studio = OpenStudio( "edit" );
+            try
+            {
+                foreach ( var theme in new[] { "theme-light", "theme-dark", "theme-system" } )
+                {
+                    Execute( studio, theme );
+                    var dialog = Track( new ParagraphFormattingDialog( new( 2, [ new( CssProperties.LineHeight, UiText.LineSpacing, "1.5", false ) ] ) ) );
+                    dialog.Show();
+                    Dispatcher.UIThread.RunJobs();
+                    Find<CheckBox>( dialog, "ParagraphUse_line_height" ).IsChecked = true;
+                    Find<TextBox>( dialog, "ParagraphValue_line_height" ).Text = "invalid";
+                    Dispatcher.UIThread.RunJobs();
+                    var error = Find<TextBlock>( dialog, "ParagraphFormattingError" );
+                    var danger = dialog.FindResource( dialog.ActualThemeVariant, "Studio.Danger" ) as ISolidColorBrush;
+                    var ordinary = dialog.FindResource( dialog.ActualThemeVariant, "Studio.Foreground" ) as ISolidColorBrush;
+                    Check( !string.IsNullOrEmpty( error.Text ) && error.Classes.Contains( StudioClasses.FileError ), $"The refused value lost its error class in {theme}" );
+                    Check( danger is not null && ordinary is not null && danger.Color != ordinary.Color && error.Foreground is ISolidColorBrush shown && shown.Color == danger.Color,
+                        $"The refused value is not drawn in the danger color in {theme}: {error.Foreground}" );
+                    dialog.Close();
+                }
+            }
+            finally
+            {
+                Application.Current.RequestedThemeVariant = previous;
+                studio.CloseTestSession();
             }
         } );
 

@@ -6,7 +6,7 @@ internal sealed class ImageAlignmentDialog : StudioDialog
     {
         Title = UiText.RibbonImageAlignment;
         Name = "StudioImageAlignmentDialog";
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var placement = ChoiceField( "ImageAlignment", [ new( "left", UiText.AlignLeft ), new( "center", UiText.AlignCenter ),
             new( "right", UiText.AlignRight ) ], "center", UiText.Alignment );

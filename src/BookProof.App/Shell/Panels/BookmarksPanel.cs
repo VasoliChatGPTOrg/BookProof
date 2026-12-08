@@ -35,7 +35,7 @@ internal sealed class BookmarksPanel
         _filter.WhenTextChanges( () => ShowRows( null ) );
         var content = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children = { _progress, _filter, _list }
         };
         content.Children.AddRange( actions );

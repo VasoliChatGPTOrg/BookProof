@@ -234,7 +234,7 @@ public sealed partial class StudioWindow
                 IsEnabled = false,
                 Classes =
                 {
-                    "studio-command-surface", "studio-command", "studio-ribbon-small", "studio-unresolved-command"
+                    StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.RibbonSmall, StudioClasses.Markers.UnresolvedCommand
                 }
             };
             Describe( missing, UiText.Format( UiText.UnresolvedWorkspaceCommand, id ) );

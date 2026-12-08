@@ -383,7 +383,7 @@ public sealed partial class StudioWindow
                 return;
             var point = e.GetPosition( DocumentTabs );
             dragging |= ExceedsDragThreshold( origin, point );
-            tab.Classes.Set( "studio-tab-dragging", dragging );
+            tab.Classes.Set( StudioClasses.TabDragging, dragging );
         };
         handle.PointerReleased += ( _, e ) => Events.Start( async () =>
         {
@@ -412,7 +412,7 @@ public sealed partial class StudioWindow
         {
             start = null;
             dragging = false;
-            tab.Classes.Remove( "studio-tab-dragging" );
+            tab.Classes.Remove( StudioClasses.TabDragging );
         }
     }
 

@@ -115,7 +115,7 @@ public sealed partial class StudioWindow : Window
         Height = Options.Window.Height;
         MinWidth = Options.Window.MinimumWidth;
         MinHeight = Options.Window.MinimumHeight;
-        Classes.Add( "studio" );
+        Classes.Add( StudioClasses.Studio );
         ConfigureRibbonTitleBar();
         _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
         _document = new( _names );
@@ -132,14 +132,14 @@ public sealed partial class StudioWindow : Window
         Body = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns" ),
-            Classes = { "studio-workspace-body" }
+            Classes = { StudioClasses.WorkspaceBody }
         };
         _navigatorPanelWidth = Body.ColumnDefinitions[ 0 ].Width;
         _inspectorPanelWidth = Body.ColumnDefinitions[ 4 ].Width;
         LeftHost = Named( "StudioLeft", new ContentControl
         {
             Content = BuildNavigation(),
-            Classes = { "studio-side-panel" }
+            Classes = { StudioClasses.SidePanel }
         } );
         _correction = BuildCorrection();
         _pdfAlignment = new( _names,
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow : Window
         InspectorHost = Named( "StudioInspector", new ContentControl
         {
             Content = _inspector.Root,
-            Classes = { "studio-side-panel" }
+            Classes = { StudioClasses.SidePanel }
         } );
         Place( Body, LeftHost, 0 );
         Place( Body, Splitter(), 0, 1 );
@@ -323,7 +323,7 @@ public sealed partial class StudioWindow : Window
                 new Grid
             {
                 ColumnDefinitions = new( "*,Auto" ),
-                Classes = { "studio-inspector-font" },
+                Classes = { StudioClasses.InspectorFont },
                 Children =
                 {
                     FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
@@ -382,12 +382,12 @@ public sealed partial class StudioWindow : Window
     {
         var text = new StackPanel
         {
-            Classes = { "studio-preview-text" }
+            Classes = { StudioClasses.PreviewText }
         };
         text.Children.Add( new TextBlock
         {
             Text = Preview.Heading,
-            Classes = { "studio-preview-heading" },
+            Classes = { StudioClasses.PreviewHeading },
             FontWeight = FontWeight.Bold,
             HorizontalAlignment = HorizontalAlignment.Center,
             FontFamily = Serif
@@ -395,7 +395,7 @@ public sealed partial class StudioWindow : Window
         text.Children.Add( new TextBlock
         {
             Text = Preview.Subtitle,
-            Classes = { "studio-preview-subtitle" },
+            Classes = { StudioClasses.PreviewSubtitle },
             FontStyle = FontStyle.Italic,
             HorizontalAlignment = HorizontalAlignment.Center,
             FontFamily = Serif
@@ -412,7 +412,7 @@ public sealed partial class StudioWindow : Window
         {
             Content = new Border
             {
-                Classes = { "studio-paper", "studio-preview-paper" },
+                Classes = { StudioClasses.Paper, StudioClasses.PreviewPaper },
                 Child = text
             }
         };
@@ -420,12 +420,12 @@ public sealed partial class StudioWindow : Window
 
     private static void AddNextChapterPreview( StackPanel text )
     {
-        text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), "muted" ) );
+        text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), StudioClasses.Muted ) );
         text.Children.Add( new TextBlock
         {
             Text = Preview.NextHeading,
             FontFamily = Serif,
-            Classes = { "studio-preview-heading" },
+            Classes = { StudioClasses.PreviewHeading },
             FontWeight = FontWeight.Bold
         } );
         foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
@@ -438,7 +438,7 @@ public sealed partial class StudioWindow : Window
     {
         Text = paragraph,
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-preview-paragraph" },
+        Classes = { StudioClasses.PreviewParagraph },
         FontFamily = Serif
     };
 
@@ -449,7 +449,7 @@ public sealed partial class StudioWindow : Window
         AcceptsReturn = true,
         AcceptsTab = true,
         FontFamily = Mono,
-        Classes = { "studio-preview-code" },
+        Classes = { StudioClasses.PreviewCode },
         TextWrapping = TextWrapping.NoWrap
     };
 
@@ -464,7 +464,7 @@ public sealed partial class StudioWindow : Window
                 Choice( UiText.PDFZoom, UiText.FitWidth, "100%", "150%" ) ),
             At( new Border
             {
-                Classes = { "studio-scan", "studio-preview-scan" },
+                Classes = { StudioClasses.Scan, StudioClasses.PreviewScan },
                 Child = Paper( false, false )
             }, 1 )
         }
@@ -475,7 +475,7 @@ public sealed partial class StudioWindow : Window
     private Button EditorModeButton( string id, string label )
     {
         var button = Cmd( id, label );
-        button.Classes.Add( "studio-editor-mode" );
+        button.Classes.Add( StudioClasses.EditorMode );
         return button;
     }
 
@@ -484,13 +484,13 @@ public sealed partial class StudioWindow : Window
         var button = checkable ? new ToggleButton() : new Button();
         button.Tag = id;
         button.VerticalAlignment = VerticalAlignment.Center;
-        button.Classes.Add( "studio-command-surface" );
-        button.Classes.Add( primary ? "studio-primary" : "studio-command" );
+        button.Classes.Add( StudioClasses.CommandSurface );
+        button.Classes.Add( primary ? StudioClasses.Primary : StudioClasses.Command );
         var tone = StudioCommandCatalog.ToneOf( id ) switch
         {
-            CommandTone.Accent => "studio-accent-command",
-            CommandTone.Success => "studio-success-command",
-            CommandTone.Danger => "studio-danger-command",
+            CommandTone.Accent => StudioClasses.AccentCommand,
+            CommandTone.Success => StudioClasses.SuccessCommand,
+            CommandTone.Danger => StudioClasses.DangerCommand,
             _ => null
         };
         if ( tone is not null )

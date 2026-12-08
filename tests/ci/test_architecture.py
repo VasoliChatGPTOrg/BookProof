@@ -1,6 +1,7 @@
 """Keep the domain core independent of the desktop UI and native rendering stack."""
 import json
 from pathlib import Path
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -90,6 +91,43 @@ class ArchitectureTests(unittest.TestCase):
             files = ET.parse(ROOT / 'src' / project / f'{project}.csproj').findall('.//AdditionalFiles')
             self.assertIn((f'Localization/{catalog}.resx', f'Vipl.{project}.Localization', access),
                           [(item.attrib['Include'], item.attrib.get('CatalogNamespace'), item.attrib.get('CatalogAccess')) for item in files])
+
+    def test_style_classes_have_one_typed_owner_and_each_name_keeps_its_purpose(self):
+        # TD-30 (#529): ParagraphFormattingDialog applied "studio-error", which no theme declares, so its validation
+        # message lost the error role, and 26 other names styled and identified nothing. Code applies classes only through
+        # StudioClasses; each member there has a theme selector, each marker a reader, each prefix completed selectors.
+        owner = ROOT / 'src/BookProof.App/Themes/StudioClasses.cs'
+        declared = owner.read_text(encoding='utf-8')
+        groups = {'styled': declared.split('internal static class Markers')[0],
+                  'markers': declared.split('internal static class Markers')[1].split('internal static class Prefixes')[0],
+                  'prefixes': declared.split('internal static class Prefixes')[1]}
+        members = {group: dict(re.findall(r'internal const string (\w+) = "([^"]+)";', text)) for group, text in groups.items()}
+        selectors = set()
+        for theme in (ROOT / 'src').rglob('*.axaml'):
+            if not {'obj', 'bin'} & set(theme.parts):
+                selectors |= set(re.findall(r'\.([a-z][a-z0-9-]*)', theme.read_text(encoding='utf-8')))
+        code = {}
+        for source in (ROOT / 'src').rglob('*.cs'):
+            if source != owner and not {'obj', 'bin'} & set(source.parts):
+                code[source] = source.read_text(encoding='utf-8')
+        tests = ''.join(source.read_text(encoding='utf-8') for source in (ROOT / 'tests').rglob('*.cs')
+                        if not {'obj', 'bin'} & set(source.parts))
+        literal = re.compile(r'"studio-[a-z0-9-]*"|Classes\s*(?:\.(?:Add|Set|Remove|Contains)\(\s*|=\s*\{\s*)"[^"]*"')
+        stray = [f'{source.relative_to(ROOT)}: {match.group(0)}' for source, text in code.items() for match in literal.finditer(text)]
+        self.assertEqual([], stray, 'Apply style classes through StudioClasses')
+        everything = ''.join(code.values())
+        for group, prefix in (('styled', 'StudioClasses.'), ('markers', 'StudioClasses.Markers.'), ('prefixes', 'StudioClasses.Prefixes.')):
+            unused = [member for member in members[group] if not re.search(re.escape(prefix + member) + r'\b', everything)]
+            self.assertEqual([], unused, f'StudioClasses {group} members that no code applies')
+        self.assertEqual([], [name for name in members['styled'].values() if name not in selectors], 'Classes without a theme selector')
+        self.assertEqual([], [name for name in members['markers'].values() if name in selectors], 'Markers that a theme styles')
+        unread = [member for member, name in members['markers'].items()
+                  if f'"{name}"' not in tests and f'Markers.{member}' not in tests
+                  and not re.search(r'Classes\.Contains\(\s*StudioClasses\.Markers\.' + member + r'\b', everything)]
+        self.assertEqual([], unread, 'Markers that neither a GUI test nor application behavior reads')
+        self.assertEqual([], [name for name in members['prefixes'].values() if not any(selector.startswith(name) for selector in selectors)],
+                         'Prefixes without completed selectors')
+        self.assertIn('studio-file-error', members['styled'].values())
 
 
 if __name__ == '__main__':

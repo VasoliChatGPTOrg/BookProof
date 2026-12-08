@@ -28,11 +28,10 @@ internal sealed class TableOfContentsDialog : StudioDialog
     {
         _request = request;
         _entries = [ .. request.Current.Entries ];
-        Classes.Add( "studio-contents-dialog" );
+        Classes.Add( StudioClasses.ContentsDialog );
         Title = UiText.TableOfContents;
         _list = Register( "ContentsEntries", new ListBox
         {
-            Classes = { "studio-contents-entries" }
         }, UiText.TableOfContents );
         _label = TextField( "ContentsLabel", "", UiText.ContentsEntryLabel );
         _target = Register( "ContentsTarget", new AutoCompleteBox
@@ -44,13 +43,13 @@ internal sealed class TableOfContentsDialog : StudioDialog
         _problem = Register( "ContentsProblem", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         } );
         _apply = new Button
         {
             Content = UiText.ApplyTableOfContents,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         _apply.Click += ( _, _ ) => Close( Candidate() );
         _list.SelectionChanged += ( _, _ ) => ShowSelected();
@@ -85,7 +84,7 @@ internal sealed class TableOfContentsDialog : StudioDialog
             _apply,
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
+                Classes = { StudioClasses.DialogDetailList },
                 Children =
                 {
                     Docked( _problem, Dock.Bottom ),
@@ -198,12 +197,12 @@ internal sealed class TableOfContentsDialog : StudioDialog
             Children =
             {
                 Text( row.Entry.Label.Length > 0 ? row.Entry.Label : UiText.ContentsEntryWithoutLabel ),
-                Text( row.BeforePreviousInSpine ? UiText.Format( UiText.ContentsRowBeforePrevious, details ) : details, "muted" )
+                Text( row.BeforePreviousInSpine ? UiText.Format( UiText.ContentsRowBeforePrevious, details ) : details, StudioClasses.Muted )
             }
         };
         if ( row.Problem is { } problem )
         {
-            view.Children.Add( Text( problem, row.Blocking ? "danger" : "muted" ) );
+            view.Children.Add( Text( problem, row.Blocking ? StudioClasses.FileError : StudioClasses.Muted ) );
         }
 
         AutomationProperties.SetName( view, UiText.Format( UiText.ContentsRowAccessibleName, row.Entry.Label, row.Entry.Depth + 1, details, row.Problem ?? "" ) );

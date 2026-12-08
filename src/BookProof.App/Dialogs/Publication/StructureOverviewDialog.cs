@@ -30,13 +30,13 @@ internal sealed class StructureOverviewDialog : StudioDialog
     {
         _request = request;
         Title = UiText.StructureOverviewCommandTitle;
-        Classes.Add( "studio-structure-overview-dialog" );
+        Classes.Add( StudioClasses.StructureOverviewDialog );
         var structure = request.Structure;
         var body = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "StructureOverview.Columns" ),
             RowDefinitions = new( "Auto,*" ),
-            Classes = { "studio-structure-overview" }
+            Classes = { StudioClasses.StructureOverview }
         };
         AddList( body, 0, StructureNodeKind.Contents, "StructureOverviewContents", UiText.StructureOverviewContents );
         AddList( body, 1, StructureNodeKind.Spine, "StructureOverviewSpine", UiText.StructureOverviewSpine );
@@ -85,7 +85,7 @@ internal sealed class StructureOverviewDialog : StudioDialog
                 [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
             },
             title );
-        var heading = Text( title, "strong" );
+        var heading = Text( title, StudioClasses.Strong );
         Grid.SetColumn( heading, column );
         Grid.SetColumn( list, column );
         Grid.SetRow( list, 1 );

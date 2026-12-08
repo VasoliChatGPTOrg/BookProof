@@ -20,7 +20,7 @@ internal abstract class RenameDialog : StudioDialog
             rename,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { Text( label ), name }
             } );
         return;
@@ -40,7 +40,7 @@ internal sealed class RenameStyleDialog : RenameDialog
             UiText.Format( UiText.RenameStyleHelp, style.Selector ),
             new( "RenameStyleName", "RenameStyleConfirm" ) )
     {
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
     }
 }
 
@@ -51,6 +51,6 @@ internal sealed class RenameBookDesignDialog : RenameDialog
         : base( UiText.Format( UiText.RenameBookDesignTitle, design.Name ), design.Name, BookThemes.MaximumNameLength,
             UiText.BookDesignName, UiText.RenameBookDesignAction, UiText.RenameBookDesignHelp, new( "RenameBookDesignName", "RenameBookDesignConfirm" ) )
     {
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
     }
 }

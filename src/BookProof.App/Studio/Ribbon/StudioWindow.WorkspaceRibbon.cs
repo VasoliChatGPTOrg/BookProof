@@ -228,7 +228,7 @@ public sealed partial class StudioWindow
         var panel = new Flyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight,
-            FlyoutPresenterClasses = { "studio-gallery-flyout" }
+            FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
         };
         panel.Opening += ( _, _ ) => panel.Content = LayoutPickerPanel( panel );
         panel.Closed += ( _, _ ) => panel.Content = null;
@@ -236,7 +236,7 @@ public sealed partial class StudioWindow
         {
             Content = Row( Glyph( "layout" ), _layoutName, Glyph( "chevron-down" ) ),
             Flyout = panel,
-            Classes = { "studio-outline", "studio-layout-picker" }
+            Classes = { StudioClasses.Outline, StudioClasses.Markers.LayoutPicker }
         };
         Describe( picker, UiText.RibbonLayoutPreset );
         ShowActiveLayoutName();
@@ -268,8 +268,8 @@ public sealed partial class StudioWindow
                     }, 0, 2 )
                     }
                 } );
-            row.Classes.Add( "studio-layout-choice" );
-            row.Classes.Set( "selected", current );
+            row.Classes.Add( StudioClasses.LayoutChoice );
+            row.Classes.Set( StudioClasses.Selected, current );
             layouts.Children.Add( row );
         }
 
@@ -277,7 +277,7 @@ public sealed partial class StudioWindow
         foreach ( var saved in SavedLayouts() )
         {
             var row = GalleryListAction( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
-            row.Classes.AddRange( [ "studio-layout-choice", "studio-saved-layout" ] );
+            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.SavedLayout ] );
             row.IsEnabled = WorkspaceLayoutUnavailable( LayoutCommand( saved.Kind ) ) is null;
             ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, saved.Name, LayoutTitle( saved.Kind ) ) );
             layouts.Children.Add( row );
@@ -298,32 +298,32 @@ public sealed partial class StudioWindow
         };
         return new StackPanel
         {
-            Classes = { "studio-layout-panel" },
+            Classes = { StudioClasses.LayoutPanel },
             Children =
             {
                 new StackPanel
                 {
-                    Classes = { "studio-gallery-header" },
+                    Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( UiText.Workspaces, "strong" ),
-                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, WorkspaceTitle( State.ActiveWorkspace ) ), "muted" )
+                        Text( UiText.Workspaces, StudioClasses.Strong ),
+                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, WorkspaceTitle( State.ActiveWorkspace ) ), StudioClasses.Muted )
                     }
                 },
                 WorkspaceChoices( flyout ),
                 new StackPanel
                 {
-                    Classes = { "studio-gallery-header" },
+                    Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( UiText.WorkspaceLayouts, "strong" ),
-                        Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), "muted" )
+                        Text( UiText.WorkspaceLayouts, StudioClasses.Strong ),
+                        Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), StudioClasses.Muted )
                     }
                 },
                 layouts,
                 new Border
                 {
-                    Classes = { "studio-gallery-footer" },
+                    Classes = { StudioClasses.GalleryFooter },
                     Child = actions
                 }
             }
@@ -362,12 +362,12 @@ public sealed partial class StudioWindow
         return new Border
         {
             Child = drawing,
-            Classes = { "studio-layout-schematic" }
+            Classes = { StudioClasses.LayoutSchematic }
         };
 
         static Border Block( string kind ) => new()
         {
-            Classes = { "studio-layout-schematic-" + kind }
+            Classes = { StudioClasses.Prefixes.LayoutSchematic + kind }
         };
 
         void Place( string kind, string width )

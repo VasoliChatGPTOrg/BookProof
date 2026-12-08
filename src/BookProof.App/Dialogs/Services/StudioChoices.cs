@@ -4,13 +4,13 @@ namespace Vipl.BookProof.App.Dialogs;
 internal sealed class StudioChoices : IStudioChoices
 {
     public Task<ConfirmationChoice> UnsavedProjectAsync( Window owner ) =>
-        new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject,
+        new ConfirmationDialog( "StudioUnsavedDialog", StudioClasses.ConfirmChangesDialog, UiText.UnsavedProject,
             UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
             ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
 
     public Task<ConfirmationChoice> CloseDocumentAsync( Window owner, DocumentLocation location ) =>
         new ConfirmationDialog( "StudioCloseDocumentDialog",
-            "studio-close-document-dialog",
+            StudioClasses.CloseDocumentDialog,
             UiText.CloseDocument,
             UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, SideCaption( location.Side ), location.Path ),
             ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
@@ -18,16 +18,16 @@ internal sealed class StudioChoices : IStudioChoices
             fixedHeight: true ).ShowDialog<ConfirmationChoice>( owner );
 
     public Task<ConfirmationChoice> ReplacePdfAsync( Window owner ) =>
-        new ConfirmationDialog( "StudioReplacePdfDialog", "studio-replace-pdf-dialog", UiText.ReplaceSourcePDF,
+        new ConfirmationDialog( "StudioReplacePdfDialog", StudioClasses.ReplacePdfDialog, UiText.ReplaceSourcePDF,
             UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
             ( UiText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ).ShowDialog<ConfirmationChoice>( owner );
 
     public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence ) =>
-        new ConfirmationDialog( "StudioRemoveSourceDialog", "studio-confirm-changes-dialog", UiText.Format( UiText.RemoveSourceTitle, source ), consequence,
+        new ConfirmationDialog( "StudioRemoveSourceDialog", StudioClasses.ConfirmChangesDialog, UiText.Format( UiText.RemoveSourceTitle, source ), consequence,
             ( UiText.RibbonRemoveSource, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
 
     public Task<ConfirmationChoice> WorkspaceCollisionAsync( Window owner, string name ) =>
-        new ConfirmationDialog( "StudioWorkspaceCollisionDialog", "studio-confirm-changes-dialog", UiText.ImportWorkspaceCommand,
+        new ConfirmationDialog( "StudioWorkspaceCollisionDialog", StudioClasses.ConfirmChangesDialog, UiText.ImportWorkspaceCommand,
             UiText.Format( UiText.WorkspaceCollisionQuestion, name ),
             ( UiText.ReplaceWorkspace, ConfirmationChoice.Replace ), ( UiText.KeepBothWorkspaces, ConfirmationChoice.Save ) ).ShowDialog<ConfirmationChoice>( owner );
 }

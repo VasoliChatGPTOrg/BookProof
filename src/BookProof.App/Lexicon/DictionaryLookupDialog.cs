@@ -83,7 +83,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
     {
         _request = request;
         Title = UiText.DictionaryLookupCommandTitle;
-        Classes.Add( "studio-dictionary-lookup-dialog" );
+        Classes.Add( StudioClasses.DictionaryLookupDialog );
         _word = TextField( "DictionaryLookupWord", request.Word, UiText.DictionaryLookupWord );
         _language = TextField( "DictionaryLookupLanguage", request.Language ?? "", UiText.Language );
         var find = ActionButton( "DictionaryLookupFind", UiText.DictionaryLookupFind, LookUp );
@@ -91,7 +91,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         var query = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "DictionaryLookup.QueryColumns" ),
-            Classes = { "studio-dictionary-lookup" }
+            Classes = { StudioClasses.DictionaryLookup }
         };
         Place( query, _word, 0, 0 );
         Place( query, _language, 0, 1 );
@@ -104,7 +104,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
             .Select( dictionary => new DialogOption<string>( dictionary.Info.Source, DictionaryLookupText.Row( dictionary.Info ) ) )
             .Concat( request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source, missing.Reason ) ) ) )
             .ToArray();
-        var body = HeadedPanes( "DictionaryLookup.Columns", "studio-dictionary-lookup", ( UiText.DictionaryLookupResults, _results ), ( UiText.DictionaryLookupDictionaries, _dictionaries ) );
+        var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( UiText.DictionaryLookupResults, _results ), ( UiText.DictionaryLookupDictionaries, _dictionaries ) );
 
         var close = ActionButton( "DictionaryLookupClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;

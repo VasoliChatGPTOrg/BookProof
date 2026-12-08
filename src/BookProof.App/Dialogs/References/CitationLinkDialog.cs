@@ -9,7 +9,7 @@ internal sealed class CitationLinkDialog : CitationDialog
     internal CitationLinkDialog( CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
     {
         Title = UiText.RibbonLinkExistingCitation;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var rows = records.Select( record => new ViewChoice<BibliographicItem>( record, CitationRecordText.Describe( record ) ) ).ToArray();
         var filter = TextField( "CitationLinkFilter", "", UiText.CitationLinkFilter );
         var list = Register( "CitationLinkRecords", new ListBox

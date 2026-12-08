@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             var mark = new Border
             {
                 Child = Glyph( "accept", "selected" ),
-                Classes = { "studio-gallery-check" }
+                Classes = { StudioClasses.GalleryCheck }
             };
             // Each tile is drawn with its own palette: a small window with its title bar, a panel, the page and the accent.
             var scope = new ThemeVariantScope
@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
                 }
             };
             button.Content = Column( scope, Text( label ) );
-            button.Classes.AddRange( [ "studio-style-card", "studio-theme-tile" ] );
+            button.Classes.AddRange( [ StudioClasses.StyleCard, StudioClasses.ThemeTile ] );
             button.Click += ( _, _ ) => flyout.Hide();
             marks.Add( ( preference, button, mark ) );
             tiles.Children.Add( button );
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             {
                 var chosen = preference == StudioAppearance.Current;
                 mark.IsVisible = chosen;
-                tile.Classes.Set( "selected", chosen );
+                tile.Classes.Set( StudioClasses.Selected, chosen );
             }
         }
     }
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         };
         var window = new Border
         {
-            Classes = { "studio-theme-miniature" },
+            Classes = { StudioClasses.ThemeMiniature },
             Child = new Grid
             {
                 RowDefinitions = new( "Auto,Auto,*" ),
@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         {
             var part = new Border
             {
-                Classes = { "studio-theme-miniature-" + kind }
+                Classes = { StudioClasses.Prefixes.ThemeMiniature + kind }
             };
             part.Bind( Border.BackgroundProperty, part.GetResourceObservable( brush ) );
             return part;
@@ -145,13 +145,16 @@ public sealed partial class StudioWindow
         var value = ChromeText( current() );
         var trigger = new Button
         {
-            Content = Row( ChromeText( label, "muted" ), new Border
+            Content = Row( ChromeText( label, StudioClasses.Muted ), new Border
             {
                 Child = Row( value, Glyph( "chevron-down" ) ),
-                Classes = { "studio-choice-value" }
+                Classes = { StudioClasses.ChoiceValue }
             } ),
             Flyout = flyout,
-            Classes = { "studio-command", "studio-ribbon-small", "studio-choice-trigger" }
+            Classes =
+            {
+                StudioClasses.Command, StudioClasses.RibbonSmall, StudioClasses.Markers.ChoiceTrigger
+            }
         };
         Describe( trigger, label );
         _choiceValueUpdates.Add( () => value.Text = current() );
@@ -165,7 +168,7 @@ public sealed partial class StudioWindow
         {
             Content = Row( Glyph( icon ), ChromeText( label ), Glyph( "chevron-down" ) ),
             Flyout = flyout,
-            Classes = { "studio-command", "studio-ribbon-small" }
+            Classes = { StudioClasses.Command, StudioClasses.RibbonSmall }
         };
         Describe( trigger, label );
         return trigger;

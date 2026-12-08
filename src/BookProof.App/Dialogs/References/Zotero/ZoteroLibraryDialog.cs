@@ -37,7 +37,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         _libraries = libraries;
         _inProject = inProject;
         Title = UiText.RibbonZoteroLibrary;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var named = libraries.Select( library => library.Source ).Distinct().Count() > 1;
         DialogOption<int>[] scopes = [ .. libraries.Select( ( library, index ) =>
             new DialogOption<int>( index, named ? UiText.Format( UiText.ZoteroLibrarySourceName, library.Library.Name, library.Source ) : library.Library.Name ) ) ];

@@ -44,14 +44,14 @@ internal sealed class ChangesPanel : ToolPanel
                         new( ChangeFilter.Reviewed, UiText.ReviewedChangesFilter ),
                         new( ChangeFilter.Skipped, UiText.SkippedChangesFilter ),
                         new( ChangeFilter.Restored, UiText.RestoredChangesFilter ) ) ),
-                _reviewed = Named( "StudioReviewedCount", Text( mockup ? UiText.Label8Reviewed : "", "muted" ) ) ),
+                _reviewed = Named( "StudioReviewedCount", Text( mockup ? UiText.Label8Reviewed : "", StudioClasses.Muted ) ) ),
             2 );
         Results = Named( "StudioChanges", new ListBox
         {
             SelectedIndex = 0,
             // Ctrl and Shift extend the selection for a selected-changes batch; a plain click or navigation selects one change.
             SelectionMode = SelectionMode.Multiple,
-            Classes = { "studio-changes" }
+            Classes = { StudioClasses.Changes }
         } );
         if ( excerpts is not null )
         {
@@ -81,15 +81,15 @@ internal sealed class ChangesPanel : ToolPanel
         Place( this, _overview, 3 );
         Results.SelectionChanged += ( _, _ ) => UpdateOverviewSelection();
         Place( this, Results, 4 );
-        _progressText = Named( "StudioReviewProgressLabel", Text( mockup ? UiText.Label8Of24Reviewed : "", "muted" ) );
+        _progressText = Named( "StudioReviewProgressLabel", Text( mockup ? UiText.Label8Of24Reviewed : "", StudioClasses.Muted ) );
         _progress = Named( "StudioReviewProgress", new ProgressBar
         {
             Value = mockup ? 33 : 0,
-            Classes = { "studio-review-progress" }
+            Classes = { StudioClasses.ReviewProgress }
         } );
         Place( this, new StackPanel
         {
-            Classes = { "studio-review-progress-panel" },
+            Classes = { StudioClasses.ReviewProgressPanel },
             Children = { _progressText, _progress }
         }, 5 );
     }
@@ -109,16 +109,16 @@ internal sealed class ChangesPanel : ToolPanel
             Results.Items.Add( Row( _glyph( icon ),
                 new StackPanel
                 {
-                    Classes = { "studio-change-preview" },
+                    Classes = { StudioClasses.ChangePreview },
                     Children =
                     {
-                        Text( title, "strong" ),
-                        Text( "Predgovor.xhtml · ¶3 · p. 7", "muted" ),
+                        Text( title, StudioClasses.Strong ),
+                        Text( "Predgovor.xhtml · ¶3 · p. 7", StudioClasses.Muted ),
                         new TextBlock
                     {
                         Text = excerpt,
                         TextWrapping = TextWrapping.Wrap,
-                        Classes = { "studio-change-preview-excerpt" }
+                        Classes = { StudioClasses.ChangePreviewExcerpt }
                     }
                     }
                 } ) );
@@ -142,7 +142,7 @@ internal sealed class ChangesPanel : ToolPanel
         var groupLabel = ChangeFile( change );
         var row = new StackPanel
         {
-            Classes = { "studio-change-row" }
+            Classes = { StudioClasses.ChangeRow }
         };
         if ( _changeGroupHeaders.TryGetValue( change, out var heading ) )
         {
@@ -151,7 +151,7 @@ internal sealed class ChangesPanel : ToolPanel
                 Text = heading,
                 FontWeight = FontWeight.SemiBold,
                 TextWrapping = TextWrapping.Wrap,
-                Classes = { "studio-change-group" }
+                Classes = { StudioClasses.Markers.ChangeGroup }
             } );
         }
 
@@ -172,29 +172,27 @@ internal sealed class ChangesPanel : ToolPanel
         var state = reviewed ? UiText.ChangeReviewedState : skipped ? UiText.ChangeSkippedState : UiText.ChangePendingState;
         var border = new Border
         {
-            Classes = { "studio-change-card" },
+            Classes = { StudioClasses.ChangeCard },
             Child = Row( _glyph( icon ),
                 new StackPanel
                 {
-                    Classes = { "studio-change-row" },
+                    Classes = { StudioClasses.ChangeRow },
                     Children =
                     {
-                        Text( title, "strong" ),
+                        Text( title, StudioClasses.Strong ),
                         TypeLabel( AssessmentOf( change ) ),
                         LocationLabel( change ),
                         new TextBlock
                     {
                         Text = text,
                         TextWrapping = TextWrapping.Wrap,
-                        Classes = { "studio-change-excerpt" },
+                        Classes = { StudioClasses.ChangeExcerpt },
                         TextTrimming = TextTrimming.CharacterEllipsis
                     },
                         ReviewState( reviewed, state )
                     }
                 } )
         };
-        border.Classes.Set( "reviewed", reviewed );
-        border.Classes.Set( "skipped", skipped );
         var accessibleTitle = UiText.Format( UiText.TwoPartDetail, title, ChangeTypeText.Caption( AssessmentOf( change ).Aspect ) );
         AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, accessibleTitle, state, text ) );
         ToolTip.SetTip( border, groupLabel );
@@ -206,8 +204,8 @@ internal sealed class ChangesPanel : ToolPanel
 
     private TextBlock LocationLabel( TextChange change )
     {
-        var label = Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), "muted" );
-        label.Classes.Add( "studio-change-location" );
+        var label = Text( ChangeDescriptions.Location( _comparison, change, change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision ), StudioClasses.Muted );
+        label.Classes.Add( StudioClasses.Markers.ChangeLocation );
         return label;
     }
 
@@ -216,8 +214,8 @@ internal sealed class ChangesPanel : ToolPanel
 
     private static TextBlock TypeLabel( ChangeAssessment assessment )
     {
-        var label = Text( ChangeTypeText.Caption( assessment.Aspect ), "muted" );
-        label.Classes.Add( "studio-change-type" );
+        var label = Text( ChangeTypeText.Caption( assessment.Aspect ), StudioClasses.Muted );
+        label.Classes.Add( StudioClasses.Markers.ChangeType );
         Describe( label, label.Text, ChangeTypeText.Evidence( assessment.Evidence ) );
         return label;
     }
@@ -225,9 +223,9 @@ internal sealed class ChangesPanel : ToolPanel
     /// <summary>The review state as text, with the Reviewed icon once reviewed, so the state never depends on color alone.</summary>
     private StackPanel ReviewState( bool reviewed, string state )
     {
-        var label = Text( state, "muted" );
+        var label = Text( state, StudioClasses.Muted );
         var row = reviewed ? Row( _glyph( "reviewed" ), label ) : Row( label );
-        row.Classes.Add( "studio-change-review-state" );
+        row.Classes.Add( StudioClasses.Markers.ChangeReviewState );
         return row;
     }
 

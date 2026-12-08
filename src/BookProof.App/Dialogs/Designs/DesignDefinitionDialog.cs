@@ -49,8 +49,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     {
         _initial = initial;
         Title = create ? UiText.RibbonNewTheme : UiText.RibbonEditTheme;
-        Classes.Add( "studio-book-themes-dialog" );
-        Classes.Add( "studio-design-definition-dialog" );
+        Classes.Add( StudioClasses.BookThemesDialog );
         _values = initial.Styles.ToDictionary( style => style.Id, style => style.Properties.ToDictionary( StringComparer.Ordinal ), StringComparer.Ordinal );
         _name = TextField( "DesignName", initial.Name, UiText.BookThemeName );
         _name.IsReadOnly = !create;
@@ -59,36 +58,36 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             ItemsSource = Roles( initial ),
             SelectedIndex = 0,
-            Classes = { "studio-design-roles" }
+            Classes = { StudioClasses.DesignRoles }
         }, UiText.DesignRoles );
         _form = new Avalonia.Controls.Primitives.UniformGrid
         {
             Columns = RoleFormColumns,
-            Classes = { "studio-design-role-form" }
+            Classes = { StudioClasses.DesignRoleForm }
         };
         _css = Register( "DesignRoleCss", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = Mono,
-            Classes = { "studio-design-role-css" }
+            Classes = { StudioClasses.DesignRoleCss }
         }, UiText.GeneratedCSS );
         _error = Register( "DesignError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Classes = { "studio-file-error" }
+            Classes = { StudioClasses.FileError }
         } );
         _save = PrimaryButton( UiText.Save, Candidate );
         var editor = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "DesignDefinition.Columns" ),
-            Classes = { "studio-design-definition" },
+            Classes = { StudioClasses.DesignDefinition },
             Children = { _roles }
         };
         Place( editor, _form, 0, 1 );
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 Text( UiText.BookThemeName ), _name, WrappedText( UiText.DesignRolesHelp ), editor, _error, _preview, Text( UiText.GeneratedCSS ), _css
@@ -181,7 +180,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         var candidate = Candidate();
         foreach ( var ( property, field ) in _fields.Where( entry => Current.Fields.Any( owned => owned.Property == entry.Key ) ) )
         {
-            field.Classes.Set( "studio-field-invalid", _values[ Current.StyleId ].TryGetValue( property, out var value ) && !Holds( candidate, Current.StyleId, property, value ) );
+            field.Classes.Set( StudioClasses.FieldInvalid, _values[ Current.StyleId ].TryGetValue( property, out var value ) && !Holds( candidate, Current.StyleId, property, value ) );
         }
 
         try
@@ -237,7 +236,6 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     {
         var page = new StackPanel
         {
-            Classes = { "studio-design-page" }
         };
         var body = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId ) ?? theme.Styles[ 0 ];
         foreach ( var ( tag, text ) in new[]
@@ -263,12 +261,12 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             Child = page,
             Background = StylePresentation.Brush( body.Properties.GetValueOrDefault( CssProperties.BackgroundColor ) ) ?? Brushes.White,
-            Classes = { "studio-design-paper" }
+            Classes = { StudioClasses.Markers.DesignPaper }
         };
         return small ? new Viewbox
         {
             Child = paper,
-            Classes = { "studio-design-sample" }
+            Classes = { StudioClasses.DesignSample }
         } : paper;
     }
 }

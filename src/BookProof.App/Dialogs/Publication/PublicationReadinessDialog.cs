@@ -77,7 +77,7 @@ internal sealed class PublicationReadinessDialog : StudioDialog
 {
     internal PublicationReadinessDialog( PublicationReadiness readiness )
     {
-        Classes.Add( "studio-publication-readiness-dialog" );
+        Classes.Add( StudioClasses.PublicationReadinessDialog );
         Title = UiText.PublicationReadinessCommandTitle;
         var checks = Register( "PublicationReadinessChecks",
             new ListBox
@@ -103,7 +103,7 @@ internal sealed class PublicationReadinessDialog : StudioDialog
             ],
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
+                Classes = { StudioClasses.DialogDetailList },
                 Children = { checks }
             },
             close,

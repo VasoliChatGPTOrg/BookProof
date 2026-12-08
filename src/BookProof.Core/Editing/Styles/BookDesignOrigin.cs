@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
@@ -7,7 +8,7 @@ namespace Vipl.BookProof.Core;
 /// palette stylesheet. It is stored in the book, so it survives saving the project, and restoring it changes only stylesheets and their
 /// links, never the text.
 /// </summary>
-public static class BookDesignOrigin
+public static partial class BookDesignOrigin
 {
     private const string SnapshotFormat = "BookProof design origin v1";
     private const string Stem = "Styles/bookproof-design-origin";
@@ -36,7 +37,7 @@ public static class BookDesignOrigin
             palette,
             palette is null ? null : Convert.ToBase64String( book.Resources[ palette ].AsSpan() ) );
         var path = BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( snapshot ) ];
+        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( snapshot, OriginJson.Default.Snapshot ) ];
         BookAssets.Register( book, path, EpubFormat.Json, ManifestIdStem );
     }
 
@@ -80,7 +81,7 @@ public static class BookDesignOrigin
         {
             try
             {
-                if ( JsonSerializer.Deserialize<Snapshot>( bytes.AsSpan() ) is { Format: SnapshotFormat, ManagedPath: { } managedPath, LinkedDocuments.IsDefault: false } snapshot )
+                if ( JsonSerializer.Deserialize( bytes.AsSpan(), OriginJson.Default.Snapshot ) is { Format: SnapshotFormat, ManagedPath: { } managedPath, LinkedDocuments.IsDefault: false } snapshot )
                     return ( path, managedPath, snapshot );
             }
             catch ( Exception error ) when ( error is JsonException or FormatException )
@@ -91,4 +92,7 @@ public static class BookDesignOrigin
 
         return null;
     }
+
+    [ JsonSerializable( typeof( Snapshot ) ) ]
+    private sealed partial class OriginJson : JsonSerializerContext;
 }

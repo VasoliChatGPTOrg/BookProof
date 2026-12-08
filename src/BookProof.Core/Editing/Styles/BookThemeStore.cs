@@ -1,8 +1,9 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.Core;
 
-internal static class BookThemeStore
+internal static partial class BookThemeStore
 {
     private const string CatalogFormat = "BookProof book themes v1";
     private const string Stem = "Styles/bookproof-themes";
@@ -16,7 +17,7 @@ internal static class BookThemeStore
         {
             try
             {
-                var data = JsonSerializer.Deserialize<Catalog>( bytes.AsSpan(), SavedEntries.Default );
+                var data = JsonSerializer.Deserialize( bytes.AsSpan(), SavedThemeJson.Default.Catalog );
                 if ( data is null || data.Format != CatalogFormat || data.Themes.IsDefault || SavedEntries.HasNullEntry( data.Themes ) )
                 {
                     throw new JsonException();
@@ -61,7 +62,15 @@ internal static class BookThemeStore
     {
         path ??= BookAssets.AvailablePath( book, Stem, EpubFormat.JsonExtension );
         var data = new Catalog( CatalogFormat, [ .. themes.OrderBy( theme => theme.Id, StringComparer.Ordinal ) ] );
-        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( data ) ];
+        book.Resources[ path ] = [ .. JsonSerializer.SerializeToUtf8Bytes( data, ThemeJson.Default.Catalog ) ];
         BookAssets.Register( book, path, EpubFormat.Json, "bookproof-themes" );
     }
+
+    [ JsonSerializable( typeof( Catalog ) ) ]
+    private sealed partial class ThemeJson : JsonSerializerContext;
+
+    /// <summary>Reads saved data under the <see cref="SavedEntries"/> policy: annotations and required parameters hold.</summary>
+    [ JsonSourceGenerationOptions( RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true ) ]
+    [ JsonSerializable( typeof( Catalog ) ) ]
+    private sealed partial class SavedThemeJson : JsonSerializerContext;
 }

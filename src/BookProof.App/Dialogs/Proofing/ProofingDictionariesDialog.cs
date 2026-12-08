@@ -10,7 +10,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
     internal ProofingDictionariesDialog( IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
         Title = UiText.RibbonManageDictionaries;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var lists = new[] { project.ToList(), personal.ToList() };
         var scope = ChoiceField( "DictionaryScope", [ new( 0, UiText.RibbonProjectDictionary ), new( 1, UiText.RibbonPersonalDictionary ) ], 0, UiText.ProofingDictionaryScope );
         var entries = Register( "DictionaryEntries", new ListBox
@@ -36,7 +36,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             PrimaryButton( UiText.Apply, () => new ProofingDictionariesEdit( [ .. lists[ 0 ] ], [ .. lists[ 1 ] ] ) ),
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     scope, entries, Text( UiText.Language ), language,

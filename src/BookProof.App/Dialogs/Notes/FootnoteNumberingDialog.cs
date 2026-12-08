@@ -9,7 +9,6 @@ internal sealed class FootnoteNumberingDialog : StudioDialog
     internal FootnoteNumberingDialog( Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview )
     {
         Title = UiText.RibbonRenumberFootnotes;
-        Classes.Add( "studio-footnote-numbering-dialog" );
         var excluded = new HashSet<string>( StringComparer.Ordinal );
         var summary = Register( "FootnoteNumberingSummary", WrappedText( string.Empty ) );
         var apply = PrimaryButton( UiText.RenumberFootnotesAction, () => excluded.ToImmutableHashSet( StringComparer.Ordinal ) );
@@ -42,7 +41,7 @@ internal sealed class FootnoteNumberingDialog : StudioDialog
         Refresh();
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         fields.Children.AddRange( rows );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.FootnoteNumberingHelp ), summary ], apply, fields );

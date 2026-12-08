@@ -26,7 +26,7 @@ internal sealed class PrintProfileFindings
             "StudioPrintSettingsFindingsList",
             new ListBox
             {
-                Classes = { "studio-print-settings-findings-list" },
+                Classes = { StudioClasses.PrintSettingsFindingsList },
                 ItemTemplate = new FuncDataTemplate<ViewChoice<PrintProfileFinding>?>( ( row, _ ) => Line( row?.Caption ?? "" ) )
             } );
         List.SelectionChanged += ( _, _ ) =>
@@ -45,10 +45,10 @@ internal sealed class PrintProfileFindings
             }
         };
         var explained = WrappedText( UiText.PrintSettingsFindingsExplained );
-        explained.Classes.Add( "studio-muted" );
+        explained.Classes.Add( StudioClasses.Muted );
         Root = RegisterControl( names, "StudioPrintSettingsFindings", new StackPanel
         {
-            Classes = { "studio-print-settings-findings" },
+            Classes = { StudioClasses.PrintSettingsFindings },
             Children = { _heading, explained, List },
             IsVisible = false
         } );

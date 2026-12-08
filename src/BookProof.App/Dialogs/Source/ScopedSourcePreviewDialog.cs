@@ -5,7 +5,7 @@ internal sealed class ScopedSourcePreviewDialog : StudioDialog
     internal ScopedSourcePreviewDialog( string title, string scope, IReadOnlyList<SourceFileTransformation> files, string? report = null )
     {
         Title = title;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var affected = new ListBox
         {
             ItemsSource = files.Select( file => UiText.Format( UiText.SourceScopeEditsInFile, file.Path, file.Stages.Sum( stage => stage.Changes.Count ) ) ).ToArray(),

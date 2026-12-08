@@ -8,7 +8,7 @@ internal sealed class AnchorDialog : StudioDialog
     internal AnchorDialog( string path, ImmutableHashSet<string> usedIds, string suggested )
     {
         Title = UiText.RibbonAnchor;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var name = TextField( "AnchorId", suggested, UiText.AnchorId );
         var status = Register( "AnchorStatus", WrappedText( "" ) );
@@ -21,7 +21,7 @@ internal sealed class AnchorDialog : StudioDialog
             insert,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { Text( UiText.AnchorId ), name, status }
             } );
         return;

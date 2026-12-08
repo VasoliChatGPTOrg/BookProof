@@ -14,7 +14,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
     internal ComparisonDetailsDialog( ComparisonDetails report )
     {
         _report = report;
-        Classes.Add( "studio-comparison-details-dialog" );
+        Classes.Add( StudioClasses.ComparisonDetailsDialog );
         Title = UiText.ChangeTypes;
         _filter = ChoiceField( "ChangeAspectFilter",
             [ new( null, UiText.AllChangeTypes ), .. Enum.GetValues<ChangeAspect>().Select( aspect => new DialogOption<ChangeAspect?>( aspect, ChangeTypeText.Caption( aspect ) ) ) ],
@@ -44,7 +44,7 @@ internal sealed class ComparisonDetailsDialog : StudioDialog
             ],
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
+                Classes = { StudioClasses.DialogDetailList },
                 Children = { Docked( _position, Dock.Bottom ), _rows }
             },
             close,

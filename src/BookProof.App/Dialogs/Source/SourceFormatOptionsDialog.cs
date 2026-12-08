@@ -5,7 +5,7 @@ internal sealed class SourceFormatOptionsDialog : StudioDialog
     internal SourceFormatOptionsDialog( SourceLineFormat current )
     {
         Title = UiText.SourceFormattingOptions;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var width = Register( "SourceFormatWidth", new NumericUpDown
         {
             Minimum = SourceLineFormat.MinimumWidth,
@@ -34,7 +34,7 @@ internal sealed class SourceFormatOptionsDialog : StudioDialog
                     ( int ) ( indentation.Value ?? current.Indentation ), tabs.IsChecked == true, reflow.IsChecked == true ).Normalize() ),
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     Text( UiText.SourceFormattingWidth ), width, Text( UiText.IndentationSizeInColumns ), indentation, tabs, reflow

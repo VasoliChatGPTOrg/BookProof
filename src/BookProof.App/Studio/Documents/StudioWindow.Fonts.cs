@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     private ComboBox FontFamilyChoice( string name )
     {
         var choice = CharacterChoice( name, UiText.Font, _fontFamilyControls, item => item is FontChoice font ? FontFamilyCommandPrefix + font.Family : null );
-        choice.Classes.Add( "studio-font-family-choice" );
+        choice.Classes.Add( StudioClasses.FontFamilyChoice );
         return choice;
     }
 
@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
     private ComboBox FontSizeChoice( string name )
     {
         var choice = CharacterChoice( name, UiText.FontSize, _fontSizeControls, item => item is string size ? FontSizeCommandPrefix + size : null );
-        choice.Classes.Add( "studio-font-size-choice" );
+        choice.Classes.Add( StudioClasses.FontSizeChoice );
         return choice;
     }
 
@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
     {
         var box = new ComboBox
         {
-            Classes = { "studio-choice" }
+            Classes = { StudioClasses.Choice }
         };
         Avalonia.Automation.AutomationProperties.SetName( box, label );
         box.SelectionChanged += ( _, _ ) =>

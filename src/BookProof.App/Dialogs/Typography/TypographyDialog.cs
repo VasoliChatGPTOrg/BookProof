@@ -10,7 +10,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     private readonly CheckBox _smart, _bind, _normalize, _remove;
     private readonly ListBox _changes = new()
     {
-        Classes = { "studio-typography-changes" }
+        Classes = { StudioClasses.TypographyChanges }
     };
     private readonly TextBlock _summary = new()
     {
@@ -19,14 +19,14 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     private readonly TextBlock _error = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        Classes = { "studio-file-error" }
+        Classes = { StudioClasses.FileError }
     };
     private readonly Button _apply = new()
     {
         Content = UiText.ApplyTypographyCorrections,
         IsDefault = true,
         IsEnabled = false,
-        Classes = { "studio-primary" }
+        Classes = { StudioClasses.Primary }
     };
     private readonly LatestOperation _work = new();
     private TypographyPreview? _result;
@@ -36,7 +36,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     internal TypographyDialog( TypographyDialogRequest request )
     {
         _request = request;
-        Classes.Add( "studio-typography-dialog" );
+        Classes.Add( StudioClasses.TypographyDialog );
         Title = UiText.TypographyCorrections;
         var options = request.Options;
         _scope = ChoiceField( "TypographyScope",
@@ -60,7 +60,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         var substitutionLines = options.Substitutions.Select( rule => rule.From + " " + SourceTypography.SubstitutionSeparator + " " + rule.To );
         _substitutions = TextField( "TypographySubstitutions", string.Join( Environment.NewLine, substitutionLines ), UiText.OcrSubstitutions );
         _substitutions.AcceptsReturn = true;
-        _substitutions.Classes.Add( "studio-typography-rules" );
+        _substitutions.Classes.Add( StudioClasses.TypographyRules );
         _smart = Toggle( "TypographySmartQuotes", UiText.ReplaceStraightQuotes, options.SmartQuotes );
         _bind = Toggle( "TypographyBindWords", UiText.BindNonbreakingWords, options.BindWords );
         _normalize = Toggle( "TypographyNormalize", UiText.NormalizeDiacritics, options.NormalizeDiacritics );

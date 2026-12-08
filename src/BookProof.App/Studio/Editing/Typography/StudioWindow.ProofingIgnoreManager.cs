@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
             return;
         var all = choice.Action == ProofingIgnoreAction.RemoveAll;
         var title = all ? UiText.RemoveAllProofingIgnores : UiText.RemoveProofingIgnore;
-        var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", "studio-confirm-changes-dialog", title,
+        var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
             all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
             ( title, ConfirmationChoice.Discard ) );
         if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !isCurrent() )

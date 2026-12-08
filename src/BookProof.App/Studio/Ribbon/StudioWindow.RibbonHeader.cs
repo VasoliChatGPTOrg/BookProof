@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
             {
                 Content = glyph,
                 Width = StudioLayout.Number( "Ribbon.CaptionWidth" ),
-                Classes = { "studio-command" }
+                Classes = { StudioClasses.Command }
             };
             Describe( button, label );
             WindowDecorationProperties.SetElementRole( button, role );

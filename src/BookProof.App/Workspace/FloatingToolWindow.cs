@@ -11,11 +11,11 @@ internal sealed class FloatingToolWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         // A tool window belongs to the workspace that owns it: it stays with that window instead of adding its own taskbar entry.
         ShowInTaskbar = false;
-        Classes.AddRange( [ "studio", "studio-floating-tool-window" ] );
+        Classes.AddRange( [ "studio", StudioClasses.FloatingToolWindow ] );
         var chrome = new Border
         {
             Child = header,
-            Classes = { "studio-source", "studio-floating-tool-header" }
+            Classes = { StudioClasses.Source, StudioClasses.FloatingToolHeader }
         };
         DockPanel.SetDock( chrome, Dock.Top );
         _panel.Children.Add( chrome );

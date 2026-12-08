@@ -10,7 +10,7 @@ internal sealed class ReferenceImportDialog : StudioDialog
     internal ReferenceImportDialog( string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
     {
         Title = UiText.ImportBibliographicLibrary;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var localOption = new DialogOption<ReferenceImportScope?>( ReferenceImportScope.Local, UiText.ReferenceImportLocal );
         var choose = new DialogOption<ReferenceImportScope?>( null, UiText.ReferenceImportChooseDestination );
         var destination = ChoiceField<ReferenceImportScope?>( "ReferenceImportDestination", project is null ? [ choose, localOption ] :
@@ -21,7 +21,7 @@ internal sealed class ReferenceImportDialog : StudioDialog
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( filename ) ], import,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { destination, summary, titles }
             } );
         destination.SelectionChanged += ( _, _ ) => Update();

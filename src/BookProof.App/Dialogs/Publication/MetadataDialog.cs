@@ -11,7 +11,7 @@ internal sealed class MetadataDialog : StudioDialog
 
     internal MetadataDialog( MetadataForm current )
     {
-        Classes.Add( "studio-metadata-dialog" );
+        Classes.Add( StudioClasses.MetadataDialog );
         Title = UiText.BookMetadata;
         _title = TextField( "MetadataTitle", current.Title, UiText.MetadataTitle );
         _creator = TextField( "MetadataCreator", current.Creator, UiText.MetadataAuthor );
@@ -20,7 +20,7 @@ internal sealed class MetadataDialog : StudioDialog
         _others = [ .. current.Others.Select( entry => ( entry, entry.Editable ? TextField( "Metadata" + entry.Position, entry.Value, entry.Name ) : null ) ) ];
         var others = new StackPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
         foreach ( var ( entry, field ) in _others )
         {
@@ -33,7 +33,7 @@ internal sealed class MetadataDialog : StudioDialog
             Labeled( UiText.MetadataTitle, _title ),
             Pair( UiText.MetadataAuthor, _creator, UiText.MetadataLanguage, _language ),
             Labeled( UiText.MetadataIdentifier, _identifier ),
-            Text( UiText.OtherMetadata, "muted" ) ],
+            Text( UiText.OtherMetadata, StudioClasses.Muted ) ],
             PrimaryButton( UiText.ApplyMetadata, Candidate ),
             others );
     }

@@ -31,7 +31,7 @@ internal sealed partial class DesignParagraphTextBox : TextBox
     internal DesignParagraphTextBox( IElement element, SelectableTextBlock display, bool uniformTypography )
     {
         _uniformTypography = uniformTypography;
-        Classes.Add( "studio-design-paragraph" );
+        Classes.Add( StudioClasses.DesignParagraph );
         IsUndoEnabled = false;
         ClearSelectionOnLostFocus = false;
         Text = DesignDocument.EditingText( element );

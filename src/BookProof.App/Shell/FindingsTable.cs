@@ -23,13 +23,13 @@ internal static class FindingsTable
     private const string DescriptionSeparator = " · ";
 
     /// <summary>The style class of each column's cells, in column order; the layout gives each its width.</summary>
-    private static readonly string[] ColumnClasses = [ "studio-findings-severity", "studio-findings-category", "studio-findings-status" ];
+    private static readonly string[] ColumnClasses = [ StudioClasses.FindingsSeverity, StudioClasses.FindingsCategory, StudioClasses.FindingsStatus ];
 
-    internal static FindingsColumns Header() => Columns( "studio-findings-header",
+    internal static FindingsColumns Header() => Columns( StudioClasses.FindingsHeader,
         null,
-        Text( UiText.FindingsColumnSeverity, "strong" ),
-        Text( UiText.FindingsColumnCategory, "strong" ),
-        Text( UiText.FindingsColumnStatus, "strong" ) );
+        Text( UiText.FindingsColumnSeverity, StudioClasses.Strong ),
+        Text( UiText.FindingsColumnCategory, StudioClasses.Strong ),
+        Text( UiText.FindingsColumnStatus, StudioClasses.Strong ) );
 
     internal static string Caption( FindingLevel severity ) => severity switch
     {
@@ -52,17 +52,17 @@ internal static class FindingsTable
         };
         var severity = Caption( row.Severity );
         var summary = string.Join( DescriptionSeparator, severity, row.Category, row.Status );
-        var compact = Text( summary, "strong" );
+        var compact = Text( summary, StudioClasses.Strong );
         compact.TextTrimming = TextTrimming.CharacterEllipsis;
         ToolTip.SetTip( compact, summary );
         var panel = new StackPanel
         {
-            Classes = { "studio-findings-row" },
+            Classes = { StudioClasses.FindingsRow },
             Children =
             {
-                Columns( "studio-findings-columns",
+                Columns( StudioClasses.Markers.FindingsColumns,
                     new TrimmingRow( compact, glyph( icon, tone ), compact ),
-                    StudioControls.Row( glyph( icon, tone ), Text( severity, "strong" ) ),
+                    StudioControls.Row( glyph( icon, tone ), Text( severity, StudioClasses.Strong ) ),
                     Text( row.Category ),
                     Text( row.Status ) ),
                 WrappedText( row.Finding )
@@ -73,7 +73,7 @@ internal static class FindingsTable
             panel.Children.Add( WrappedText( row.Detail ) );
         }
         var location = WrappedText( row.Location );
-        location.Classes.Add( "studio-muted" );
+        location.Classes.Add( StudioClasses.Muted );
         panel.Children.Add( location );
         panel.Children.AddRange( more );
         string[] parts = [ severity, row.Category, row.Status, row.Finding, row.Detail, row.Location ];

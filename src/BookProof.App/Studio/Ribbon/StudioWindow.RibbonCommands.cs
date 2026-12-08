@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private readonly Dictionary<string, RibbonGap> _ribbonGaps = RibbonGaps.Create().ToDictionary( gap => gap.Id, StringComparer.Ordinal );
 
-    private readonly TextBlock _changePosition = Text( string.Empty, "muted" );
+    private readonly TextBlock _changePosition = Text( string.Empty, StudioClasses.Muted );
 
     private void RegisterRibbonChoices()
     {

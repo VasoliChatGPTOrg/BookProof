@@ -7,7 +7,7 @@ internal sealed class ProofingTermDialog : StudioDialog
     internal ProofingTermDialog( string scope, string currentTerm, string currentLanguage )
     {
         Title = scope;
-        Classes.Add( "studio-ribbon-notice" );
+        Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var term = TextField( "ProofingNewTerm", currentTerm, UiText.ProofingDictionaryTerm );
         var language = TextField( "ProofingTermLanguage", currentLanguage, UiText.Language );
@@ -17,7 +17,7 @@ internal sealed class ProofingTermDialog : StudioDialog
             apply,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     Text( UiText.ProofingDictionaryTerm ), term, Text( UiText.Language ), language, validation

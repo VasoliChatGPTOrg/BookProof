@@ -13,7 +13,7 @@ internal sealed class CitationInsertDialog : CitationDialog
     internal CitationInsertDialog( CitationInsertionContext context )
     {
         Title = UiText.RibbonAddCitation;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         List<CitationItem> items = [];
         DialogOption<CitationPlacement>[] placements = context.ReplaceRefusal is null
             ? [ new( CitationPlacement.AtCaret, UiText.CitationKeepSelection ), new( CitationPlacement.ReplaceSelection, UiText.CitationReplaceSelection ) ]
@@ -43,7 +43,7 @@ internal sealed class CitationInsertDialog : CitationDialog
             new TextBlock
                 {
                     Text = UiText.CitationPreview,
-                    Classes = { "studio-property-section" }
+                    Classes = { StudioClasses.PropertySection }
                 },
             preview ],
             insert,

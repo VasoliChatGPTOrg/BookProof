@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
         var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
         var actions = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         switch ( pane )
         {

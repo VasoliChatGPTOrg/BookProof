@@ -9,7 +9,7 @@ internal sealed class StyleImportDialog : StudioDialog
     internal StyleImportDialog( ImmutableArray<StyleImportEntry> entries )
     {
         Title = UiText.RibbonImportStyleLibrary;
-        Classes.Add( "studio-style-merge-dialog" );
+        Classes.Add( StudioClasses.StyleMergeDialog );
         var choices = entries.Select( ( entry, index ) => ChoiceField( "StyleImport-" + index,
             [ .. entry.Actions.Select( action => new DialogOption<StyleImportAction>( action, ActionName( action ) ) ) ],
             entry.DefaultAction,
@@ -18,7 +18,7 @@ internal sealed class StyleImportDialog : StudioDialog
         Register( "StyleImportConfirm", import );
         var rows = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         foreach ( var ( entry, choice ) in entries.Zip( choices ) )
         {

@@ -14,7 +14,7 @@ internal class StudioDialog : Window
     internal StudioDialog()
     {
         NameScope.SetNameScope( this, _names );
-        Classes.Add( "studio" );
+        Classes.Add( StudioClasses.Studio );
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         // A dialog that owns background work implements IDisposable; closing is where it is released.
         Closed += ( _, _ ) => ( this as IDisposable )?.Dispose();
@@ -51,7 +51,7 @@ internal class StudioDialog : Window
     protected static TextBlock DialogTitle( string text, bool large = false ) => new()
     {
         Text = text,
-        Classes = { large ? "studio-dialog-title-large" : "studio-dialog-title" }
+        Classes = { large ? StudioClasses.DialogTitleLarge : StudioClasses.DialogTitle }
     };
 
     protected Button CancelButton()
@@ -86,7 +86,7 @@ internal class StudioDialog : Window
         {
             Content = label,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         button.Click += ( _, _ ) => Close( result() );
         return button;
@@ -99,7 +99,7 @@ internal class StudioDialog : Window
     protected DockPanel ScrollingForm( IEnumerable<Control> heading, Button primary, Control fields, params Button[] secondary ) =>
         DialogShell( heading, new ScrollViewer
         {
-            Classes = { "studio-dialog-scroll" },
+            Classes = { StudioClasses.DialogScroll },
             Content = fields
         }, [ .. secondary, CancelButton(), primary ] );
 
@@ -120,7 +120,7 @@ internal class StudioDialog : Window
 
     private static Border PreviewBody( Control preview ) => new()
     {
-        Classes = { "studio-dialog-preview" },
+        Classes = { StudioClasses.DialogPreview },
         Child = preview
     };
 
@@ -128,15 +128,15 @@ internal class StudioDialog : Window
     {
         var top = new StackPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
         top.Children.AddRange( heading );
         var actions = Row( buttons );
-        actions.Classes.Add( "studio-dialog-actions" );
-        actions.Classes.Add( "studio-dialog-shell-actions" );
+        actions.Classes.Add( StudioClasses.DialogActions );
+        actions.Classes.Add( StudioClasses.DialogShellActions );
         var shell = new DockPanel
         {
-            Classes = { "studio-dialog-panel" }
+            Classes = { StudioClasses.DialogPanel }
         };
         shell.Children.Add( Docked( actions, Dock.Bottom ) );
         // A dialog whose fields name themselves has no heading section and no gap for one.
@@ -155,7 +155,7 @@ internal class StudioDialog : Window
     {
         var form = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         form.Children.AddRange( fields );
         return form;
@@ -184,7 +184,7 @@ internal class StudioDialog : Window
         };
         for ( var column = 0; column < panes.Length; column ++ )
         {
-            Place( grid, Text( panes[ column ].Heading, "strong" ), 0, column );
+            Place( grid, Text( panes[ column ].Heading, StudioClasses.Strong ), 0, column );
             Place( grid, panes[ column ].Pane, 1, column );
         }
 
@@ -214,7 +214,7 @@ internal class StudioDialog : Window
         var row = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-dialog-pair" }
+            Classes = { StudioClasses.DialogPair }
         };
 
         row.Children.Add( Label( left, leftControl ) );
@@ -226,7 +226,7 @@ internal class StudioDialog : Window
             NameField( field, text );
             return new StackPanel
             {
-                Classes = { "studio-dialog-pair-field" },
+                Classes = { StudioClasses.DialogPairField },
                 Children =
                 {
                     new TextBlock

@@ -12,7 +12,7 @@ internal sealed class CitationRefreshDialog : StudioDialog
     internal CitationRefreshDialog( CitationRefreshPlan plan )
     {
         Title = UiText.RefreshCitationsTitle;
-        Classes.Add( "studio-citation-refresh-dialog" );
+        Classes.Add( StudioClasses.CitationRefreshDialog );
         var documents = plan.Paths.Count();
         var summary = plan.Changes.IsEmpty ? UiText.RefreshCitationsUpToDate : UiText.Format( UiText.RefreshCitationsSummary, plan.Changes.Length, documents );
         if ( plan.LeftOut > 0 )
@@ -22,7 +22,7 @@ internal sealed class CitationRefreshDialog : StudioDialog
 
         var changes = Register( "CitationRefreshChanges", new ListBox
         {
-            Classes = { "studio-citation-refresh-list" },
+            Classes = { StudioClasses.CitationRefreshList },
             ItemsSource = plan.Changes.Select( ChangeItem ).ToArray()
         }, UiText.RefreshCitationsChanges );
         var kept = plan.Kept.IsEmpty ? UiText.RefreshCitationsNothingKept : string.Join( Environment.NewLine, plan.Kept.Select( entry => "• " + KeptText( entry ) ) );
@@ -76,6 +76,6 @@ internal sealed class CitationRefreshDialog : StudioDialog
     private static TextBlock SectionTitle( string text ) => new()
     {
         Text = text,
-        Classes = { "studio-dialog-title" }
+        Classes = { StudioClasses.DialogTitle }
     };
 }

@@ -21,7 +21,7 @@ internal sealed class LinkedSplitLayout : IDisposable
 
     internal Grid Grid { get; } = new()
     {
-        Classes = { "studio-linked-split" }
+        Classes = { StudioClasses.Markers.LinkedSplit }
     };
 
     internal LinkedSplitLayout( bool stacked, double ratio, Control firstPane, Control lastPane, Action<double> ratioChanged )
@@ -85,7 +85,7 @@ internal sealed class LinkedSplitLayout : IDisposable
             Focusable = true,
             KeyboardIncrement = KeyboardResizeStep,
             DragIncrement = 1,
-            Classes = { "studio-linked-divider" }
+            Classes = { StudioClasses.LinkedDivider }
         };
         AutomationProperties.SetName( divider, UiText.ResizeCodeAndDesignPanes );
         Explain( divider, _stacked ? UiText.ResizeStackedPanesHelp : UiText.ResizeSideBySidePanesHelp );

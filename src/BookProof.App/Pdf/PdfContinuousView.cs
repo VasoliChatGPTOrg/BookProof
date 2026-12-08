@@ -52,12 +52,12 @@ internal sealed class PdfContinuousView : IDisposable
         {
             Spacing = gap,
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-            Classes = { "studio-pdf-continuous" }
+            Classes = { StudioClasses.Markers.PdfContinuous }
         };
         _slots = [ .. _images.Select( image => new Border
         {
             Child = image,
-            Classes = { "studio-pdf-continuous-page" }
+            Classes = { StudioClasses.PdfContinuousPage }
         } ) ];
         column.Children.AddRange( _slots );
 

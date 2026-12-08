@@ -5,11 +5,10 @@ internal sealed class RepeatedTextDialog : StudioDialog
     internal RepeatedTextDialog( IReadOnlyList<RepeatedTextFinding> findings, string scope )
     {
         Title = UiText.RibbonRepeatedText;
-        Classes.Add( "studio-style-usage-dialog" );
+        Classes.Add( StudioClasses.StyleUsageDialog );
         var remaining = findings.ToList();
         var list = new ListBox
         {
-            Classes = { "studio-style-usage-uses" }
         };
         Describe( list, UiText.StyleUsageLocations );
         var summary = Text( "" );
@@ -26,7 +25,7 @@ internal sealed class RepeatedTextDialog : StudioDialog
             go,
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children = { summary, list, Row( first, dismiss ) }
             } );
         list.SelectionChanged += ( _, _ ) => UpdateActions();

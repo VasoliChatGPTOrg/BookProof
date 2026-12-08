@@ -22,12 +22,11 @@ internal sealed class StyleInventoryDialog : StudioDialog
     {
         _request = request;
         Title = UiText.StyleInventoryTitle;
-        Classes.Add( "studio-style-inventory-dialog" );
+        Classes.Add( StudioClasses.StyleInventoryDialog );
         _classes = Register( "StyleInventoryClasses",
             new ListBox
             {
-                ItemsSource = request.Classes.Select( entry => new DialogOption<StyleClassEntry>( entry, Row( entry ) ) ).ToArray(),
-                Classes = { "studio-style-inventory-classes" }
+                ItemsSource = request.Classes.Select( entry => new DialogOption<StyleClassEntry>( entry, Row( entry ) ) ).ToArray()
             },
             UiText.StyleInventoryClasses );
         _rules = Register( "StyleInventoryRules", new ListBox(), UiText.StyleInventoryRules );
@@ -56,7 +55,7 @@ internal sealed class StyleInventoryDialog : StudioDialog
         var details = new Grid
         {
             RowDefinitions = new( "*,Auto,*" ),
-            Classes = { "studio-style-inventory-details" },
+            Classes = { StudioClasses.StyleInventoryDetails },
             Children = { _rules, _note, _effect }
         };
         Grid.SetRow( _note, 1 );
@@ -64,7 +63,7 @@ internal sealed class StyleInventoryDialog : StudioDialog
         var body = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "StyleInventory.Columns" ),
-            Classes = { "studio-style-inventory" },
+            Classes = { StudioClasses.StyleInventory },
             Children = { _classes, details }
         };
         Grid.SetColumn( details, 1 );

@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
         var chrome = new Border
         {
             Child = header,
-            Classes = { "studio-source", "studio-floating-tool-header" }
+            Classes = { StudioClasses.Source, StudioClasses.FloatingToolHeader }
         };
         var panel = new DockPanel();
         DockPanel.SetDock( chrome, Dock.Top );
@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
             ShowInTaskbar = false,
             Tag = new DocumentLocation( buffer.Side, buffer.Path ),
             Content = panel,
-            Classes = { "studio", "studio-floating-document-window" }
+            Classes = { StudioClasses.Studio }
         };
         FloatingWindowPlacement.Place( window, this, State.FloatingDocument?.Bounds, FloatingWindowPlacement.WorkAreas( this ) );
         window.Closing += ( _, _ ) =>

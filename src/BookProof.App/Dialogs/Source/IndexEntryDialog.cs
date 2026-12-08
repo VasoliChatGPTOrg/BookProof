@@ -6,7 +6,7 @@ internal sealed class IndexEntryDialog : StudioDialog
     internal IndexEntryDialog( SourceIndexTarget target )
     {
         Title = UiText.RibbonIndexEntry;
-        Classes.Add( "studio-rename-style-dialog" );
+        Classes.Add( StudioClasses.RenameStyleDialog );
         SizeToContent = SizeToContent.Height;
         var term = TextField( "IndexEntryTerm", target.Term, UiText.IndexTerm );
         var add = Register( "IndexEntryAdd", PrimaryButton( UiText.AddIndexEntry, () => term.Text?.Trim() ) );

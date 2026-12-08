@@ -25,7 +25,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
     {
         _storage = storage;
         _canSet = request.CanSet;
-        Classes.Add( "studio-source-image-dialog" );
+        Classes.Add( StudioClasses.SourceImageDialog );
         Title = UiText.InsertOrEditImage;
         SizeToContent = SizeToContent.Height;
         _resources = Register( "ImageResource", new ComboBox
@@ -42,7 +42,7 @@ internal sealed class SourceImageDialog : StudioDialog, IDisposable
         {
             Content = UiText.ApplyImage,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         _apply.Click += ( _, _ ) => Apply();
         _import = Register( "ImageImport", new Button

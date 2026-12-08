@@ -15,7 +15,7 @@ internal sealed class BookThemesDialog : StudioDialog
     internal BookThemesDialog( BookThemeRequest request )
     {
         Title = UiText.BookThemes;
-        Classes.Add( "studio-book-themes-dialog" );
+        Classes.Add( StudioClasses.BookThemesDialog );
         _themes = Register( "BookThemeChoice", new ComboBox
         {
             ItemsSource = request.Themes,
@@ -28,7 +28,7 @@ internal sealed class BookThemesDialog : StudioDialog
         {
             IsReadOnly = true,
             AcceptsReturn = true,
-            Classes = { "studio-style-editor-css-preview" }
+            Classes = { StudioClasses.StyleEditorCssPreview }
         }, UiText.Preview );
         _summary = Register( "BookThemeSummary", new TextBlock
         {
@@ -45,7 +45,7 @@ internal sealed class BookThemesDialog : StudioDialog
             () => Close( new BookThemeChange( BookThemeOperation.Delete, ( BookTheme ) _themes.SelectedItem! ) ) );
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 Text( UiText.AvailableBookThemes ), _themes, _summary,

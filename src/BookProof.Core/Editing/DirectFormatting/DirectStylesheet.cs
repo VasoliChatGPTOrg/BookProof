@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
@@ -208,7 +209,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
             DirectStyleCatalog parsed;
             try
             {
-                parsed = JsonSerializer.Deserialize<DirectStyleCatalog>( css[ Header.Length .. end ], SavedEntries.Default ) ?? throw new JsonException();
+                parsed = JsonSerializer.Deserialize( css[ Header.Length .. end ], SavedCatalogJson.Default.DirectStyleCatalog ) ?? throw new JsonException();
             }
             catch ( JsonException error )
             {
@@ -261,7 +262,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
         {
             Styles = [ .. value.Styles.OrderBy( style => style.ClassName, StringComparer.Ordinal ) ]
         };
-        var metadata = JsonSerializer.Serialize( ordered ).Replace( "/", "\\u002F" );
+        var metadata = JsonSerializer.Serialize( ordered, CatalogJson.Default.DirectStyleCatalog ).Replace( "/", "\\u002F" );
         return Header + metadata + "\n*/\n\n" + string.Join( "\n\n", ordered.Styles.Select( style => style.Css ) ) + "\n";
     }
 
@@ -279,4 +280,12 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
 
         return prefix;
     }
+
+    [ JsonSerializable( typeof( DirectStyleCatalog ) ) ]
+    private sealed partial class CatalogJson : JsonSerializerContext;
+
+    /// <summary>Reads saved data under the <see cref="SavedEntries"/> policy: annotations and required parameters hold.</summary>
+    [ JsonSourceGenerationOptions( RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true ) ]
+    [ JsonSerializable( typeof( DirectStyleCatalog ) ) ]
+    private sealed partial class SavedCatalogJson : JsonSerializerContext;
 }

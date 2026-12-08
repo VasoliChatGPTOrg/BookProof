@@ -27,7 +27,7 @@ internal sealed class StatusAnnouncer : IDisposable
     {
         Region = new TextBlock
         {
-            Classes = { "studio-live-announcement" },
+            Classes = { StudioClasses.LiveAnnouncement },
             IsHitTestVisible = false
         };
         AutomationProperties.SetLiveSetting( Region, AutomationLiveSetting.Polite );

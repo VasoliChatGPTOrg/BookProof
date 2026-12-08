@@ -4,7 +4,7 @@ internal sealed class PdfRegionDialog : StudioDialog
 {
     internal PdfRegionDialog( PdfReferenceRegion current, int pages )
     {
-        Classes.Add( "studio-pdf-region-dialog" );
+        Classes.Add( StudioClasses.PdfRegionDialog );
         Title = UiText.PDFReferenceRegion;
         var fields = new Dictionary<string, NumericUpDown>();
         var form = FormFields();
@@ -28,7 +28,7 @@ internal sealed class PdfRegionDialog : StudioDialog
             form.Children.Add( Row( new TextBlock
             {
                 Text = UiText.Format( UiText.RegionPercentLabel, label ),
-                Classes = { "studio-pdf-region-label" }
+                Classes = { StudioClasses.PdfRegionLabel }
             }, field ) );
         }
         var error = new TextBlock
@@ -40,7 +40,7 @@ internal sealed class PdfRegionDialog : StudioDialog
         {
             Content = UiText.SetReferenceRectangle,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         Register( "RegionApply", apply );
 

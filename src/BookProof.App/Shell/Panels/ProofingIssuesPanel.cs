@@ -20,7 +20,7 @@ internal sealed class ProofingIssuesPanel
     private readonly TextBlock _basis;
     private readonly TextBlock _detail;
     private readonly ListBox _suggestions;
-    private readonly TextBlock _suggestionsCaption = Text( UiText.ProofingSuggestionChoices, "muted" );
+    private readonly TextBlock _suggestionsCaption = Text( UiText.ProofingSuggestionChoices, StudioClasses.Muted );
     private readonly SuppressionScope _refreshing = new();
     private readonly Func<ProofingDiagnostic, ProofingFindingContext?> _context;
 
@@ -50,16 +50,15 @@ internal sealed class ProofingIssuesPanel
             "StudioProofingIssues",
             new ListBox
             {
-                Classes = { "studio-style-usage-uses" },
                 MaxHeight = StudioLayout.Number( "ProofingIssuesPanel.FindingsHeight" ),
                 // A row of the shared findings table: its severity, kind and status line up as columns, and its evidence and
                 // place wrap in the narrow dock.
                 ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => row is null ? new TextBlock() : FindingsTable.Row( TableRow( row.Value ), Glyph ) )
             } );
         Describe( Findings, UiText.RibbonProofingIssuesPanel );
-        _count = Text( "", "muted" );
+        _count = Text( "", StudioClasses.Muted );
         _basis = RegisterControl( names, "StudioProofingIssueBasis", WrappedText( "" ) );
-        _basis.Classes.Add( "muted" );
+        _basis.Classes.Add( StudioClasses.Muted );
         _detail = RegisterControl( names, "StudioProofingIssueDetail", WrappedText( "" ) );
         Findings.SelectionChanged += ( _, _ ) =>
         {
@@ -71,7 +70,6 @@ internal sealed class ProofingIssuesPanel
         // The replacements the selected finding offers; the chosen one is what Replace and Replace all apply.
         _suggestions = RegisterControl( names, "StudioProofingSuggestions", new ListBox
         {
-            Classes = { "studio-style-usage-uses" },
             IsVisible = false
         } );
         Describe( _suggestions, UiText.ProofingSuggestionChoices, UiText.ProofingSuggestionChoicesHelp );
@@ -84,7 +82,7 @@ internal sealed class ProofingIssuesPanel
         };
         Content = new StackPanel
         {
-            Classes = { "studio-dialog-form" },
+            Classes = { StudioClasses.DialogForm },
             Children =
             {
                 _count, _basis, _search, FindingsTable.Header(), Findings, _detail, _suggestionsCaption, _suggestions, reveal

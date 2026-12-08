@@ -9,7 +9,6 @@ internal sealed class BookCoverDialog : StudioDialog
     internal BookCoverDialog( BookCoverState state )
     {
         Title = UiText.RibbonBookCover;
-        Classes.Add( "studio-book-cover-dialog" );
         var options = state.Candidates.Select( path => new DialogOption<string>( path, path ) ).ToArray();
         var images = ChoiceField( "BookCoverImage", options, state.Path ?? state.Candidates.FirstOrDefault() ?? "", UiText.BookCoverImage );
         var apply = PrimaryButton( UiText.UseAsCover, () => images.SelectedItem is DialogOption<string> option ? new BookCoverChoice( option.Value, false ) : null );

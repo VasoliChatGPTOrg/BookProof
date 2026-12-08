@@ -12,7 +12,7 @@ internal sealed class BibliographyDialog : StudioDialog
     internal BibliographyDialog( GeneratedBibliography preview, string style, string path, int citations )
     {
         Title = UiText.RibbonBibliography;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var heading = TextField( "BibliographyHeading", preview.Heading, UiText.BibliographyHeading );
         var summary = UiText.Format( UiText.BibliographySummary, preview.Entries.Length, citations );
         if ( preview.Unresolved > 0 )
@@ -33,7 +33,7 @@ internal sealed class BibliographyDialog : StudioDialog
         var entriesTitle = new TextBlock
         {
             Text = UiText.BibliographyEntries,
-            Classes = { "studio-dialog-title" }
+            Classes = { StudioClasses.DialogTitle }
         };
         var fields = FormFields( headingLabel,
             heading,

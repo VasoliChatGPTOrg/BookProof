@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
             {
                 Text = UiText.Format( UiText.LastValidDesignPreview, buffer.Path ),
                 TextWrapping = TextWrapping.Wrap,
-                Classes = { "studio-muted" }
+                Classes = { StudioClasses.Muted }
             } );
         }
         if ( Session.BookFor( buffer.Side ) is { } book && State.ScopeFor( buffer.Side, book ) == BookViewScope.EntireEpub )
@@ -166,7 +166,7 @@ public sealed partial class StudioWindow
             {
                 block = Build();
             }
-            block.Classes.Add( DocumentFlowPanel.BoundaryClass );
+            block.Classes.Add( StudioClasses.Markers.DesignBlockBoundary );
             document.Blocks.Add( index, block );
             presented.Add( element, block );
             continue;

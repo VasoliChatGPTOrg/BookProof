@@ -2,7 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string ValidationStaleClass = "studio-validation-stale";
     private readonly ReviewAnalysis _analysis;
 
     private string ValidationProfileKey() => Session.Project.Profile.ToJson();
@@ -35,6 +34,6 @@ public sealed partial class StudioWindow
     {
         label.Text = text;
         Describe( label, text );
-        label.Classes.Set( ValidationStaleClass, stale );
+        label.Classes.Set( StudioClasses.ValidationStale, stale );
     }
 }

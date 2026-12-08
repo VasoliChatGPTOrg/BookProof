@@ -5,7 +5,7 @@ internal sealed class ProofingSettingsDialog : StudioDialog
     internal ProofingSettingsDialog( ProofingSettings current )
     {
         Title = UiText.RibbonProofingOptions;
-        Classes.Add( "studio-presentation-dialog" );
+        Classes.Add( StudioClasses.PresentationDialog );
         var scope = ChoiceField( "ProofingDefaultScope",
             [ new( ProofingScopeKind.Book, UiText.RibbonEntireBook ), new( ProofingScopeKind.Section, UiText.RibbonCurrentSection ),
                 new( ProofingScopeKind.Selection, UiText.OptimizationSelection ) ],
@@ -22,7 +22,7 @@ internal sealed class ProofingSettingsDialog : StudioDialog
             PrimaryButton( UiText.Apply, Selected ),
             new StackPanel
             {
-                Classes = { "studio-dialog-form" },
+                Classes = { StudioClasses.DialogForm },
                 Children =
                 {
                     Text( UiText.ProofingDefaultScope ),

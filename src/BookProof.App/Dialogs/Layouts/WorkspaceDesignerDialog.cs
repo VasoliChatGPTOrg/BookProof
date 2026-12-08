@@ -47,7 +47,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _request = request;
         _workspace = request.Workspace;
         Title = UiText.CustomizeRibbonTitle;
-        Classes.Add( "studio-workspace-designer-dialog" );
+        Classes.Add( StudioClasses.WorkspaceDesignerDialog );
         CanResize = true;
         _name = TextField( "WorkspaceDesignerName", _workspace.Name, UiText.WorkspaceName );
         _name.MaxLength = CustomWorkspaces.MaximumNameLength;
@@ -57,7 +57,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         }, UiText.WorkspaceOpensWith );
         var builtIn = new WrapPanel
         {
-            Classes = { "studio-workspace-designer-tabs" }
+            Classes = { StudioClasses.WorkspaceDesignerTabs }
         };
         foreach ( var ( tab, title ) in request.BuiltIn )
         {
@@ -81,7 +81,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _search.PlaceholderText = UiText.SearchCommands;
         _catalog = Register( "WorkspaceDesignerCatalog", new ListBox(), UiText.CommandCatalog );
         _error = Register( "WorkspaceDesignerError", WrappedText( "" ) );
-        _error.Classes.Add( "studio-error" );
+        _error.Classes.Add( StudioClasses.FileError );
 
         var addTab = ActionButton( "WorkspaceDesignerAddTab", UiText.AddRibbonTab, () => Edit( () => Selecting( CustomRibbonEditing.AddTab( _workspace, UiText.NewRibbonTabName ) ) ) );
         _addGroup = ActionButton( "WorkspaceDesignerAddGroup", UiText.AddRibbonGroup,
@@ -118,7 +118,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
         _preview = Register( "WorkspaceDesignerPreview", new Border
         {
-            Classes = { "studio-workspace-designer-preview" },
+            Classes = { StudioClasses.WorkspaceDesignerPreview },
             IsHitTestVisible = false,
             IsVisible = request.Preview is not null
         }, UiText.WorkspaceRibbonPreview );
@@ -139,10 +139,10 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
         var own = new DockPanel
         {
-            Classes = { "studio-workspace-designer-column" },
+            Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( Text( UiText.WorkspaceOwnTabs, "strong" ), Dock.Top ),
+                Docked( Text( UiText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
                 Docked( Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
                 Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Dock.Bottom ),
                 Docked( Row( addTab, _addGroup ), Dock.Bottom ),
@@ -151,10 +151,10 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         };
         var commands = new DockPanel
         {
-            Classes = { "studio-workspace-designer-column" },
+            Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( Text( UiText.CommandCatalog, "strong" ), Dock.Top ),
+                Docked( Text( UiText.CommandCatalog, StudioClasses.Strong ), Dock.Top ),
                 Docked( _search, Dock.Top ),
                 Docked( Row( _addCommand ), Dock.Bottom ),
                 _catalog
@@ -163,7 +163,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         var columns = new Grid
         {
             ColumnDefinitions = new( "*,*" ),
-            Classes = { "studio-dialog-pair" },
+            Classes = { StudioClasses.DialogPair },
             Children = { own }
         };
         Place( columns, commands, 0, 1 );

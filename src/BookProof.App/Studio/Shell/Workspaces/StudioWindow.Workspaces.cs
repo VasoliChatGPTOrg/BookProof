@@ -51,15 +51,14 @@ public sealed partial class StudioWindow
     {
         var grid = new UniformGrid
         {
-            Columns = WorkspaceChoiceColumns,
-            Classes = { "studio-workspace-choices" }
+            Columns = WorkspaceChoiceColumns
         };
         foreach ( var ( kind, command, icon ) in WorkspaceCommands )
         {
             var row = GalleryListAction( command, WorkspaceTitle( kind ), icon, flyout );
             row.Name = "StudioWorkspace" + kind;
-            row.Classes.AddRange( [ "studio-layout-choice", "studio-workspace-choice" ] );
-            row.Classes.Set( "selected", kind == State.ActiveWorkspace );
+            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
+            row.Classes.Set( StudioClasses.Selected, kind == State.ActiveWorkspace );
             grid.Children.Add( row );
         }
 
@@ -67,8 +66,8 @@ public sealed partial class StudioWindow
         foreach ( var kept in KeptWorkspaces() )
         {
             var row = GalleryListAction( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
-            row.Classes.AddRange( [ "studio-layout-choice", "studio-workspace-choice", "studio-custom-workspace" ] );
-            row.Classes.Set( "selected", kept.Id == _customWorkspace?.Id );
+            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice, StudioClasses.Markers.CustomWorkspace ] );
+            row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
             row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
             ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, WorkspaceTitle( kept.Base ) ) );
             grid.Children.Add( row );

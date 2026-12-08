@@ -140,7 +140,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( "pdf-continuous" ) ?? [] )
         {
-            control.Classes.Set( "selected", State.PdfView.Continuous );
+            control.Classes.Set( StudioClasses.Selected, State.PdfView.Continuous );
             if ( control is MenuItem item )
             {
                 item.IsChecked = State.PdfView.Continuous;

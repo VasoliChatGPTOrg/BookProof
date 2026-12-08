@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         return layout.Grid;
     }
 
-    private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( "studio-source-columns" ) && grid.ColumnDefinitions.Count > 1 ? grid : null;
+    private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( StudioClasses.Markers.SourceColumns ) && grid.ColumnDefinitions.Count > 1 ? grid : null;
 
     private void UpdateSourceColumnCommands()
     {

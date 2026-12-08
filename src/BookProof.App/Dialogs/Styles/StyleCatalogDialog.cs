@@ -40,7 +40,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
     {
         var fields = new StackPanel
         {
-            Classes = { "studio-dialog-form" }
+            Classes = { StudioClasses.DialogForm }
         };
         fields.Children.AddRange( boxes );
         return fields;

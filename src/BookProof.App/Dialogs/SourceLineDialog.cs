@@ -6,7 +6,7 @@ internal sealed class SourceLineDialog : StudioDialog
 {
     internal SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
     {
-        Classes.Add( "studio-source-line-dialog" );
+        Classes.Add( StudioClasses.SourceLineDialog );
         Title = UiText.GoToSourceLine;
         var line = new NumericUpDown
         {
@@ -38,7 +38,7 @@ internal sealed class SourceLineDialog : StudioDialog
             Name = "SourceGoConfirm",
             Content = UiText.GoToLine,
             IsDefault = true,
-            Classes = { "studio-primary" }
+            Classes = { StudioClasses.Primary }
         };
         Register( go.Name!, go );
         go.Click += ( _, _ ) =>

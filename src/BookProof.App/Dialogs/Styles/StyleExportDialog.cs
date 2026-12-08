@@ -9,7 +9,7 @@ internal sealed class StyleExportDialog : StyleCatalogDialog
     internal StyleExportDialog( IReadOnlyList<NamedStyle> styles )
     {
         Title = UiText.RibbonExportStyleLibrary;
-        Classes.Add( "studio-unused-styles-dialog" );
+        Classes.Add( StudioClasses.UnusedStylesDialog );
         var export = PrimaryButton( UiText.StyleLibraryExportAction, () => CheckedStyles( _choices ?? [] ) is { IsEmpty: false } ids ? ids : null );
         Register( "StyleExportConfirm", export );
         _choices = StyleCheckList( styles, BookStyles.IsUserStyle, "StyleExport-", export );

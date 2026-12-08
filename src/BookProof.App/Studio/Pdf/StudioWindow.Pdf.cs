@@ -102,14 +102,14 @@ public sealed partial class StudioWindow
         var toolbar = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            Classes = { "studio-pdf-toolbar", "studio-pdf-actions" }
+            Classes = { StudioClasses.PdfToolbar, StudioClasses.PdfActions }
         };
         var pageInput = _livePdfPageInput = new NumericUpDown
         {
             Minimum = 1,
             Maximum = Math.Max( 1, _scan.PageCount ),
             Value = Session.Project.PdfPage,
-            Classes = { "studio-pdf-page-input" },
+            Classes = { StudioClasses.PdfPageInput },
             ShowButtonSpinner = false
         };
         Avalonia.Automation.AutomationProperties.SetName( _livePdfPageInput, UiText.PDFPage );
@@ -120,12 +120,12 @@ public sealed partial class StudioWindow
                 await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true );
             }
         } );
-        _livePdfZoomLabel = Text( UiText.FitWidth, "muted" );
+        _livePdfZoomLabel = Text( UiText.FitWidth, StudioClasses.Muted );
         foreach ( var control in new Control[]
         {
             PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
             _livePdfPageInput,
-            Text( UiText.Format( UiText.PdfPageCount, _scan.PageCount ), "muted" ),
+            Text( UiText.Format( UiText.PdfPageCount, _scan.PageCount ), StudioClasses.Muted ),
             PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
             PdfIconButton( "pdf-fit", UiText.FitWidth, "fit-width" ),
             PdfIconButton( "pdf-fit-page", UiText.FitPDFPage, "pages" ),
@@ -149,7 +149,7 @@ public sealed partial class StudioWindow
             Stretch = Stretch.Uniform,
             VerticalAlignment = VerticalAlignment.Top,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Classes = { "studio-pdf-image" },
+            Classes = { StudioClasses.PdfImage },
             IsVisible = _scan is { Rendering: false, RenderError: null }
         };
         image.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
@@ -196,7 +196,7 @@ public sealed partial class StudioWindow
         _livePdfRetry.HorizontalAlignment = HorizontalAlignment.Left;
         return new StackPanel
         {
-            Classes = { "studio-pdf-render-status" },
+            Classes = { StudioClasses.PdfRenderStatus },
             VerticalAlignment = VerticalAlignment.Top,
             Children = { _livePdfRenderStatus, _livePdfRetry }
         };
@@ -225,7 +225,7 @@ public sealed partial class StudioWindow
         };
     }
 
-    private Button PdfIconButton( string id, string label, string icon ) => IconCommand( id, label, icon, "studio-pdf-icon-command" );
+    private Button PdfIconButton( string id, string label, string icon ) => IconCommand( id, label, icon, StudioClasses.PdfIconCommand );
 
     internal void ActivatePdfSource()
     {

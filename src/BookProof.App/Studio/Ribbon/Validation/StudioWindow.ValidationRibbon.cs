@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     private static string[] ValidationRibbonCommands => [ .. ProblemFilterCommands.Keys, .. ValidationCategoryCommands.Ids, EpubCheckCommand, CancelValidationCommand ];
 
     /// <summary>The validation state of the committed revision as the Validation ribbon counts it.</summary>
-    private readonly TextBlock _validationCounter = Text( "", "muted" );
+    private readonly TextBlock _validationCounter = Text( "", StudioClasses.Muted );
 
     /// <summary>
     /// How many findings of each rule family the same validation lists, beside the severity counter. It wraps to two lines,
@@ -66,8 +66,8 @@ public sealed partial class StudioWindow
 
     private static TextBlock FamilyCounter()
     {
-        var counter = Text( "", "muted" );
-        counter.Classes.Add( "studio-validation-family-counter" );
+        var counter = Text( "", StudioClasses.Muted );
+        counter.Classes.Add( StudioClasses.ValidationFamilyCounter );
         return counter;
     }
 
@@ -123,7 +123,7 @@ public sealed partial class StudioWindow
         var text = string.Join( FamilyCountSeparator, counts.Select( count => UiText.Format( UiText.ValidationFamilyCount, count.Family, count.Count ) ) );
         _validationFamilyCounter.Text = text;
         _validationFamilyCounter.IsVisible = text.Length > 0;
-        _validationFamilyCounter.Classes.Set( ValidationStaleClass, stale );
+        _validationFamilyCounter.Classes.Set( StudioClasses.ValidationStale, stale );
         Describe( _validationFamilyCounter, UiText.Format( UiText.ValidationFamilyCountsName, text ) );
     }
 }

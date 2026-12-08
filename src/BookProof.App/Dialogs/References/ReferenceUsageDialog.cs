@@ -63,13 +63,13 @@ internal sealed class ReferenceUsageDialog : StudioDialog
     internal ReferenceUsageDialog( ReferenceUsage usage )
     {
         Title = UiText.ReferenceUsageCommandTitle;
-        Classes.Add( "studio-reference-usage-dialog" );
+        Classes.Add( StudioClasses.ReferenceUsageDialog );
         _sources = WrappedList( "ReferenceUsageSources", UiText.ReferenceUsageSources );
         _locations = WrappedList( "ReferenceUsageLocations", UiText.ReferenceUsageLocations );
         _usage = usage;
         _filter = TextField( "ReferenceUsageFilter", "", UiText.ReferenceUsageFilter );
         _filter.PlaceholderText = UiText.ReferenceUsageFilter;
-        var body = HeadedPanes( "ReferenceUsage.Columns", "studio-reference-usage", ( UiText.ReferenceUsageSources, _sources ), ( UiText.ReferenceUsageLocations, _locations ) );
+        var body = HeadedPanes( "ReferenceUsage.Columns", StudioClasses.ReferenceUsage, ( UiText.ReferenceUsageSources, _sources ), ( UiText.ReferenceUsageLocations, _locations ) );
         _note = Register( "ReferenceUsageNote", WrappedText( "" ) );
         _details = Register( "ReferenceUsageDetails", WrappedText( "" ) );
         _goTo = ActionButton( "ReferenceUsageGoTo", UiText.ReferenceUsageGoTo, () => Close( Chosen ) );

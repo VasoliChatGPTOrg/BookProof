@@ -7,7 +7,7 @@ internal sealed class PrintPreflightDialog : StudioDialog
 {
     internal PrintPreflightDialog( PrintPreflightReport report )
     {
-        Classes.Add( "studio-print-preflight-dialog" );
+        Classes.Add( StudioClasses.PrintPreflightDialog );
         Title = UiText.PrintPreflightTitle;
         var items = Register( "PrintPreflightItems",
             new ListBox
@@ -28,7 +28,7 @@ internal sealed class PrintPreflightDialog : StudioDialog
             ],
             new DockPanel
             {
-                Classes = { "studio-dialog-detail-list" },
+                Classes = { StudioClasses.DialogDetailList },
                 Children = { items }
             },
             close,
