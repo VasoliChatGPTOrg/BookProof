@@ -27,7 +27,8 @@ public sealed partial class StudioWindow
             CompareRibbonTab(),
             ViewRibbonTab(),
             ReadingRibbonTab(),
-            AnnotationsRibbonTab() ];
+            AnnotationsRibbonTab(),
+            PublishingRibbonTab() ];
         foreach ( var tab in tabs )
         {
             Ribbon.Items.Add( tab );

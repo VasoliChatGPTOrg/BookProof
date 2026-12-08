@@ -11125,4 +11125,22 @@ Predlog: {4}</value>
   <data name="RedockDocument" xml:space="preserve">
     <value>Vrati u okno</value>
   </data>
+  <data name="RibbonPublishing" xml:space="preserve">
+    <value>Objavljivanje</value>
+  </data>
+  <data name="RibbonPublication" xml:space="preserve">
+    <value>Publikacija</value>
+  </data>
+  <data name="RibbonPreflight" xml:space="preserve">
+    <value>Provera pre izdavanja</value>
+  </data>
+  <data name="EpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RibbonPrintAndPdf" xml:space="preserve">
+    <value>Štampa / PDF</value>
+  </data>
+  <data name="RibbonExportGroup" xml:space="preserve">
+    <value>Izvoz</value>
+  </data>
 </root>

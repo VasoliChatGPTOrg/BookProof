@@ -11125,4 +11125,22 @@ Suggestion: {4}</value>
   <data name="RedockDocument" xml:space="preserve">
     <value>Redock</value>
   </data>
+  <data name="RibbonPublishing" xml:space="preserve">
+    <value>Publishing</value>
+  </data>
+  <data name="RibbonPublication" xml:space="preserve">
+    <value>Publication</value>
+  </data>
+  <data name="RibbonPreflight" xml:space="preserve">
+    <value>Preflight</value>
+  </data>
+  <data name="EpubCheck" xml:space="preserve">
+    <value>EPUBCheck</value>
+  </data>
+  <data name="RibbonPrintAndPdf" xml:space="preserve">
+    <value>Print / PDF</value>
+  </data>
+  <data name="RibbonExportGroup" xml:space="preserve">
+    <value>Export</value>
+  </data>
 </root>
