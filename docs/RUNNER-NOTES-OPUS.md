@@ -36,6 +36,17 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #617 and #626 CI evidence from builds 828 and 829 (no code change)
+
+- **#617 (macOS header overlap at 980 DIP, dark):** "Long titles and resource paths remain bounded accessible and
+  nonoverlapping across themes widths and three sources" **passed** in `test-macos` of build 828 (job 147430709612,
+  `25661617`) and build 829 (job 147489922178, `89757356`), and in Linux `test` of both. It has not recurred since
+  build 795; the owner can close #617 on that evidence or keep it open for one more matching macOS run.
+- **#626 (composite format regression):** builds 828 and 829 fail only "UI resources translate Serbian … keep every
+  format template valid" (offset 189) on Linux and macOS (751 passed, 1 failed in both). Root cause and fix are in
+  `d747c58a` (escaped page map help tokens). No CI run has covered `d747c58a` or later yet, because this runner's
+  pushes start no workflow runs; #626 needs a run on a descendant of `d747c58a` before it can close.
+
 ## 2026-12-08 — #628 Manual-test release 403 explained and named (local `4f36cbc1`)
 
 State: pushed to main; `tests/ci` 127 OK. Do **not** close #628 until a matching run shows either a published preview
