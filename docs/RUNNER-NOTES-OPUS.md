@@ -36,6 +36,46 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #388 Add citation in the saved project style and locale (`9ee961db`)
+
+State: pushed to main and verified locally. Do **not** close #388: no CI run covers it, and the open points below
+remain.
+
+- **Defects found:**
+  - *Add citation* ignored the project locale that #392 saves. It used the language inherited at the caret, so a
+    saved sr-Latn-RS or sr-Cyrl-RS still produced English or inherited terms.
+  - Add and Refresh disagreed. In a `lang="sr-Latn"` paragraph without a saved locale, Add wrote "str. 12" and the
+    next refresh rewrote it to "p. 12".
+- **Fix:**
+  - Style and locale come from the library through `CitationStyles.Choice`; the unused `CitationStyles.For` is
+    removed.
+  - `CitationStyleChoice.LanguageAt` is the one language rule: the saved locale, then the language inherited at the
+    citation, then the book's, then the style default, then en-US.
+  - Add renders its new cluster through `CitationScope.Of`, among the book's citations in reading order, so records,
+    numbering and disambiguation (#391) match Refresh exactly.
+  - Refresh renders each citation in its own language, once per distinct language with all citations as context.
+  - The generated bibliography keeps the saved locale or the style default, so #393 is unchanged.
+- **Tests (each with an `Issue #388` comment):**
+  - Core: Add in a saved sr-Latn-RS or sr-Cyrl-RS project gives "str. 12" or "стр. 12", the preview equals the
+    inserted text, and Refresh then plans nothing.
+  - Core: a refresh right after an add plans no change for the added citation, also when the add makes a "2020a"
+    year suffix necessary. Only the earlier citations change, to "2020b".
+  - GUI: sr-Cyrl-RS is saved through the native Citation style dialog. Add then previews and inserts
+    "(Kant, 1793, стр. 12)", and Refresh reports up to date with Apply disabled.
+  - GUI: Add in the References workspace inserts at the caret kept from Edit, and one Undo removes the text and the
+    record.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 628/628; single-view 6/6.
+  - GUI: citation 13/0, bibliography 4/0.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - Note styles are still inserted at the caret, not into a generated footnote (#394).
+  - Without a saved locale, the bibliography uses the style default while citations follow the inherited language.
+  - The dialog does not explain that the style's sort can reorder a cluster.
+  - The library snapshot has no page, volume or publisher fields.
+  - The custom and Compare workspaces were not verified on their own.
+
 ## 2026-12-08 — #453 Structure detection review (`8ca1f4ae`)
 
 State: pushed to main and verified locally; partly implemented. Do **not** close #453: no CI run covers it, the design
