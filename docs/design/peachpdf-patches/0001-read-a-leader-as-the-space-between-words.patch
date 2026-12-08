@@ -1,0 +1,120 @@
+From dd3cd830e9387d07de2cfca5768fcb3224ca8828 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 07:00:10 +0000
+Subject: [PATCH] Read a leader as the space between the words it separates
+
+The text runs skipped a leader() box without a trace, so the words on
+either side of it ran together: a table of contents line written as
+`content: leader(dotted) " " target-counter(attr(href), page)` was
+reported as "Chapter2" although the page shows "Chapter ...... 2". The
+whitespace in the content after the leader starts a new content segment,
+which records no separator before its first word.
+
+A text word that follows a leader on its line is now separated from the
+text before it by one space in the run, as a word separator would be.
+Painting, layout and the leader fill are unchanged.
+
+Tests: TextGeometryTests.ALeaderBetweenTwoWords_ReadsAsTheSpaceThatSeparatesThem
+(new) reads "One 7" for a link whose ::after holds a dotted leader and a
+number. PeachBrackets.Tests: 5254 passed (net10.0 and net11.0); the
+Leader, TextRun and TargetCounter engine tests: 120 passed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ZYaeiFji7TyFkAwuAoMnB
+---
+ .../Html/Core/Text/TextRunCollector.cs        | 25 ++++++++++++++-----
+ .../PeachBrackets.Tests/TextGeometryTests.cs  |  9 +++++++
+ 2 files changed, 28 insertions(+), 6 deletions(-)
+
+diff --git a/src/engine/PeachBrackets/Html/Core/Text/TextRunCollector.cs b/src/engine/PeachBrackets/Html/Core/Text/TextRunCollector.cs
+index 257e05bc..673c0f63 100644
+--- a/src/engine/PeachBrackets/Html/Core/Text/TextRunCollector.cs
++++ b/src/engine/PeachBrackets/Html/Core/Text/TextRunCollector.cs
+@@ -8,6 +8,7 @@ using PeachDrawing.Text.Shaping;
+ using PeachDrawing.Text.Unicode;
+ using System;
+ using System.Collections.Generic;
++using System.Linq;
+ using System.Text;
+ 
+ namespace PeachBrackets.Html.TextGeometry
+@@ -188,7 +189,7 @@ namespace PeachBrackets.Html.TextGeometry
+             Dictionary<CssBox, int> blockIds, Dictionary<CssBox, string?> linkCache, ref int lineIds, List<TextRun> runs)
+         {
+             // Logical order is the line's own; a word without a line is on its own.
+-            IEnumerable<CssRect> ordered = group.Line is { } line ? OrderedWords(line, group) : group.Order;
++            IEnumerable<(CssRect Word, bool AfterLeader)> ordered = group.Line is { } line ? OrderedWords(line, group) : group.Order.Select(word => (word, false));
+ 
+             var lineId = lineIds++;
+             var followsForcedBreak = group.Line?.FollowsForcedBreak ?? false;
+@@ -224,17 +225,20 @@ namespace PeachBrackets.Html.TextGeometry
+                 current = new RunBuilder { Rtl = lineRtl };
+             }
+ 
+-            foreach (var word in ordered)
++            foreach (var (word, afterLeader) in ordered)
+             {
+                 var (rect, box) = group.Entries[word];
+                 var geometry = Measure(word, box, rect, frame);
+                 var link = LinkOf(container, word.OwnerBox, linkCache);
+-                var wantsSeparator = word.PrecededByWordSeparator && current.Any;
++
++                // A leader stands between the words on either side of it as a gap does, so it reads as the space that separates them.
++                var separated = word.PrecededByWordSeparator || afterLeader;
++                var wantsSeparator = separated && current.Any;
+ 
+                 if (current.Any && !string.Equals(link, current.Link, StringComparison.Ordinal))
+                 {
+                     // The space between a link and what follows it ends the run it follows.
+-                    if (word.PrecededByWordSeparator && !current.EndsWithWhitespace && !char.IsWhiteSpace(geometry.Text[0]))
++                    if (separated && !current.EndsWithWhitespace && !char.IsWhiteSpace(geometry.Text[0]))
+                         current.AddSeparator(geometry.Starts[0]);
+ 
+                     Flush();
+@@ -256,12 +260,21 @@ namespace PeachBrackets.Html.TextGeometry
+             Flush();
+         }
+ 
+-        private static IEnumerable<CssRect> OrderedWords(CssLineBox line, LineGroup group)
++        /// <summary>The text words of a line in its own order, each with whether a leader stands between it and the text word before it.</summary>
++        private static IEnumerable<(CssRect Word, bool AfterLeader)> OrderedWords(CssLineBox line, LineGroup group)
+         {
++            var afterLeader = false;
+             foreach (var word in line.Words)
+             {
+                 if (group.Entries.ContainsKey(word))
+-                    yield return word;
++                {
++                    yield return (word, afterLeader);
++                    afterLeader = false;
++                }
++                else if (word is CssRectLeader)
++                {
++                    afterLeader = true;
++                }
+             }
+         }
+ 
+diff --git a/src/tests/PeachBrackets.Tests/TextGeometryTests.cs b/src/tests/PeachBrackets.Tests/TextGeometryTests.cs
+index 5c0e0ec0..a3b7a8aa 100644
+--- a/src/tests/PeachBrackets.Tests/TextGeometryTests.cs
++++ b/src/tests/PeachBrackets.Tests/TextGeometryTests.cs
+@@ -34,6 +34,15 @@ public class TextGeometryTests
+         Assert.Equal(LunchText, document.GetText(Start(document), End(document)));
+     }
+ 
++    [Fact]
++    public async Task ALeaderBetweenTwoWords_ReadsAsTheSpaceThatSeparatesThem()
++    {
++        var document = (await TestDocument.LoadAsync(TestDocument.Wrap("<p><a href=#x>One</a></p><p id=x>Two</p>", "<style>a::after { content: leader(dotted) ' ' '7' }</style>"), Narrow())).Document;
++
++        Assert.Equal("One 7", document.TextRuns[0].Text);
++        Assert.Equal("Two", document.TextRuns[^1].Text);
++    }
++
+     [Fact]
+     public async Task CharacterOffsets_CoverEveryIndex_AndNoBoundaryFallsInsideASurrogatePair()
+     {
+-- 
+2.43.0
+

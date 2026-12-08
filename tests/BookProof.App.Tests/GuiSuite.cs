@@ -105,6 +105,7 @@ internal sealed partial class GuiSuite : IDisposable
         PaperAndDevicePickers();
         PrintSettingStatusAndHistory();
         PrintSettingEffects();
+        PrintContentsFallbackSettings();
         PrintSettingDependencies();
         PrintSettingDiagnostics();
         PrintSettingComputedPreview();

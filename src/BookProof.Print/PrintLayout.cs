@@ -85,6 +85,9 @@ public enum PrintFindingKind
     /// <summary>An entry of the contents leads to no place in the printed book; it is listed without a page and left out of the PDF outline.</summary>
     ContentsEntryLeadsNowhere,
 
+    /// <summary>The page labels the printed contents show still moved the pages they name after the last layout allowed for them (#589).</summary>
+    ContentsPageLabelsUnsettled,
+
     /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
     PdfSettingNotApplied,
 
@@ -104,9 +107,12 @@ public sealed record PrintFinding( PrintFindingKind Kind, string Message, string
 /// <summary>
 /// One entry of the contents of the output with where it landed: its label, its level from 1, the zero-based index of the
 /// page it leads to and how far below the top edge of that page its place is, in points. An entry that leads nowhere has
-/// no page.
+/// no page. <see cref="PageLabel"/> is the label of that page in the final numbering, which the printed contents show (#589).
 /// </summary>
-public sealed record PrintContentsLine( string Label, int Level, int? PageIndex, double TopPoints );
+public sealed record PrintContentsLine( string Label, int Level, int? PageIndex, double TopPoints )
+{
+    public string PageLabel { get; init; } = "";
+}
 
 /// <summary>
 /// The immutable page layout of a book revision: its pages and what the layout could not print as the book states it.

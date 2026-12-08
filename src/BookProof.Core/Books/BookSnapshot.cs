@@ -29,6 +29,9 @@ public sealed class BookSnapshot
     /// <summary>The book path of the EPUB navigation document, or null for a book without one.</summary>
     public string? NavigationPath { get; }
 
+    /// <summary>The book path of the EPUB 2 NCX the package names, or null for a book without one (#589).</summary>
+    public string? NcxPath { get; }
+
     /// <summary>The package metadata of the revision.</summary>
     public ImmutableArray<MetadataItem> Metadata { get; }
 
@@ -50,6 +53,7 @@ public sealed class BookSnapshot
         _resources = resources;
         Metadata = book.Metadata;
         NavigationPath = TableOfContents.NavigationPath( book );
+        NcxPath = TableOfContents.NcxPath( book );
         _warnings = [ .. book.ImportWarnings ];
         _classReferences = book.CaptureClassReferences( resources, ct );
     }

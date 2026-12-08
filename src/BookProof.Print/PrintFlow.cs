@@ -71,8 +71,14 @@ internal sealed class PrintFlow
     /// <summary>The position of every element ID in the flow, which orders the lines of the layout by where their elements stand.</summary>
     internal IReadOnlyDictionary<string, int> ElementOrder { get; }
 
-    /// <summary>What a print adds to the documents of the book: front matter, where the footnotes go and the contents.</summary>
-    internal sealed record Additions( PrintFrontMatter Matter, PrintNotePlacement Notes, PrintContents Contents, PrintContentsSettings ContentsSettings );
+    /// <summary>
+    /// What a print adds to the documents of the book: front matter, where the footnotes go and the contents, with the
+    /// page label each entry of the printed contents shows where the labels are not the engine's page numbers (#589).
+    /// </summary>
+    internal sealed record Additions( PrintFrontMatter Matter, PrintNotePlacement Notes, PrintContents Contents, PrintContentsSettings ContentsSettings )
+    {
+        public ImmutableArray<string> ContentsPageLabels { get; init; } = [];
+    }
 
     private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, IReadOnlyDictionary<string, int> ElementOrder );
 
@@ -213,7 +219,7 @@ internal sealed class PrintFlow
         findings.AddRange( additions.Contents.Problems.Select( problem => new PrintFinding( PrintFindingKind.ContentsSettingNotValid, problem ) ) );
         findings.AddRange( targets.Where( target => target.ElementId is null )
             .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
-        AddGeneratedPages( flow, titlePage, additions.ContentsSettings, targets, ids );
+        AddGeneratedPages( flow, titlePage, additions, targets, ids );
 
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
@@ -226,8 +232,9 @@ internal sealed class PrintFlow
     /// book's cover page where that is printed (#457), the contents behind the title page or behind the last document
     /// (#458). A book without a document to print gets none of them.
     /// </summary>
-    private static void AddGeneratedPages( IDocument flow, TitlePagePlace titlePage, PrintContentsSettings contents, ImmutableArray<PrintContentsTarget> targets, PrintIds ids )
+    private static void AddGeneratedPages( IDocument flow, TitlePagePlace titlePage, Additions additions, ImmutableArray<PrintContentsTarget> targets, PrintIds ids )
     {
+        var contents = additions.ContentsSettings;
         var body = flow.Body!;
         var front = titlePage.AfterFirstDocument ? 1 : 0;
         if ( body.ChildElementCount <= front )
@@ -242,7 +249,7 @@ internal sealed class PrintFlow
         if ( contents.Placement == PrintContentsPlacement.None || targets.IsEmpty )
             return;
 
-        var page = PrintContentsPages.Page( flow, contents.Title, targets, ids.Next( DocumentIdPrefix ) );
+        var page = PrintContentsPages.Page( flow, contents.Title, targets, additions.ContentsPageLabels, ids.Next( DocumentIdPrefix ) );
         if ( contents.Placement == PrintContentsPlacement.Beginning )
         {
             body.InsertBefore( page, first );

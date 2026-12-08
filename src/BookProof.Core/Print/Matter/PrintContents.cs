@@ -16,6 +16,9 @@ public sealed record PrintContentsEntry( string Label, int Level, string Path, s
 /// <item>An entry is at most one level deeper than the entry before it, and the first is at level 1, so that the
 /// entries always nest.</item>
 /// <item>Entries with the same label stay separate entries; each leads to its own place.</item>
+/// <item>The book's own contents are those of its navigation document or, without entries there, of its NCX (#589).</item>
+/// <item>Generated entries fewer than the profile's threshold are followed by the links of the documents (#589),
+/// bounded and with the duplicate policy of <see cref="PrintContentsLinks"/>.</item>
 /// <item>When the chosen source gives no entry, the detected chapter starts are listed at level 1 where the profile
 /// allows it.</item>
 /// <item>A label made from the text of an element is its excerpt, at most
@@ -44,72 +47,47 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
         {
             PrintContentsSource.Headings => Selected( sources.Value, HeadingXPaths, problems, ct ),
             PrintContentsSource.XPathRules => Selected( sources.Value, settings.LevelXPaths, problems, ct ),
-            _ => Navigation( book )
+            _ => BookNavigation( book )
         };
+        var generated = settings.Source != PrintContentsSource.ExistingNavigation || entries.Count == 0;
         if ( entries.Count == 0 && settings.ListsDetectedChapters )
         {
             entries = Selected( sources.Value, [ settings.ChapterXPath ], problems, ct );
         }
 
+        if ( generated && settings.Links.AreAddedTo( entries.Count ) )
+        {
+            entries.AddRange( FallbackLinks( entries, PrintContentsSources.Links( book, sources.Value, ct ), settings.Links ) );
+        }
+
         return new( Nested( Filtered( entries, settings.Filter, problems ) ), problems.ToImmutable() );
     }
 
-    private static ImmutableArray<StructureSource> Sources( BookSnapshot book )
-    {
-        var sources = ImmutableArray.CreateBuilder<StructureSource>();
-        foreach ( var path in book.ReadingOrder )
-        {
-            try
-            {
-                if ( book.TryGetResource( path, out var bytes ) )
-                {
-                    sources.Add( new( path, Book.Decode( bytes ) ) );
-                }
-            }
-            catch ( System.Text.DecoderFallbackException )
-            {
-                // The layout reports a document it cannot read; the contents have nothing to list from it.
-            }
-        }
+    /// <summary>The book's own contents: those of its EPUB 3 navigation document, or of its EPUB 2 NCX where the navigation document gives none (#589).</summary>
+    private static List<PrintContentsEntry> BookNavigation( BookSnapshot book ) => PrintContentsSources.Navigation( book ) is { Count: > 0 } navigation ? navigation : PrintContentsSources.Ncx( book );
 
-        return sources.ToImmutable();
+    /// <summary>
+    /// The links added behind generated entries (#589), in reading order and at most as many as the profile allows: a
+    /// link to a place already listed is left out, and so is a link whose label is already listed unless the profile
+    /// allows equal labels for distinct places. Entries the source gave are never merged or dropped.
+    /// </summary>
+    private static IEnumerable<PrintContentsEntry> FallbackLinks( List<PrintContentsEntry> entries, IEnumerable<PrintContentsEntry> links, PrintContentsLinks policy )
+    {
+        var places = entries.Select( entry => ( entry.Path, entry.Fragment ) ).ToHashSet();
+        var labels = entries.Select( entry => entry.Label ).ToHashSet( StringComparer.Ordinal );
+        return links
+            .Where( link => places.Add( ( link.Path, link.Fragment ) ) && ( labels.Add( link.Label ) || policy.AllowsDuplicateLabels ) )
+            .Take( policy.MaxLinks )
+            .ToArray();
     }
 
-    /// <summary>The entries of the book's navigation document that lead somewhere, with their targets as book paths.</summary>
-    private static List<PrintContentsEntry> Navigation( BookSnapshot book )
-    {
-        List<PrintContentsEntry> entries = [];
-        if ( book.NavigationPath is not { } navigation || !book.TryGetResource( navigation, out var bytes ) )
-            return entries;
-
-        string source;
-        try
-        {
-            source = Book.Decode( bytes );
-        }
-        catch ( System.Text.DecoderFallbackException )
-        {
-            return entries;
-        }
-
-        foreach ( var entry in TableOfContents.ReadEntries( source ).Where( entry => entry.Label.Length != 0 && entry.Href.Length != 0 && !Book.IsRemote( entry.Href ) ) )
-        {
-            string path;
-            try
-            {
-                path = Book.ResolvePath( navigation, entry.Href );
-            }
-            catch ( InvalidDataException )
-            {
-                continue;
-            }
-
-            var fragment = entry.Href.Split( '#', 2 ) is [ _, { Length: > 0 } stated ] ? stated : null;
-            entries.Add( new( entry.Label, entry.Depth + 1, path, fragment ) );
-        }
-
-        return entries;
-    }
+    /// <summary>The content documents in reading order; the layout reports a document it cannot read, and the contents have nothing to list from it.</summary>
+    private static ImmutableArray<StructureSource> Sources( BookSnapshot book ) =>
+    [
+        .. book.ReadingOrder
+            .Select( path => PrintContentsSources.Decoded( book, path ) is { } text ? new StructureSource( path, text ) : null )
+            .OfType<StructureSource>()
+    ];
 
     /// <summary>The elements the expressions select, one level for each expression, in reading order; an element several select takes its first level.</summary>
     private static List<PrintContentsEntry> Selected( ImmutableArray<StructureSource> sources, ImmutableArray<string> levelXPaths, ImmutableArray<string>.Builder problems, CancellationToken ct )

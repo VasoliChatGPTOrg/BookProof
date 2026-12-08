@@ -2258,6 +2258,9 @@ AFTER
   <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
     <value>The contents entry "{0}" leads to no place in the printed book; it has no page.</value>
   </data>
+  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed contents did not settle: the pages some entries name may differ from the pages they lead to.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
   </data>

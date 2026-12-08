@@ -91,23 +91,21 @@ public static class BookPrintService
         page.Apply( options );
 
         var context = new BookRenderContext( book, flow.BaseUri, styles, fonts.GenericFonts );
-        cancellationToken.ThrowIfCancellationRequested();
-        using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options );
-        cancellationToken.ThrowIfCancellationRequested();
-        using ( var measuring = PdfCanvas.CreateMeasuring( context, document.ContentArea ) )
-        {
-            await document.LayoutAsync( measuring );
-        }
-
+        var laidOut = await LabelContentsPagesAsync( new( book, styles, additions, running, context, options ), flow, findings, cancellationToken );
+        flow = laidOut.Flow;
+        using var document = laidOut.Document;
         var pages = Pages( document, flow.Anchors, cancellationToken );
-        var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
         var pdfSettings = PrintPdfSettings.Read( profile );
-        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, listed, context, fonts.Css, language ), pages.Length, findings );
+        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, laidOut.Listed, context, fonts.Css, language ), pages.Length, findings );
         var runningPages = layer.Pages;
-        pages = [ .. pages.Select( ( laidOut, index ) => laidOut with
+        pages = [ .. pages.Select( ( laidOutPage, index ) => laidOutPage with
         {
             Running = runningPages[ index ]
         } ) ];
+        var listed = laidOut.Listed.Select( line => line with
+        {
+            PageLabel = line.PageIndex is { } index ? runningPages[ index ].Label : ""
+        } ).ToImmutableArray();
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         findings.AddRange( EngineFindings( document, context, pages ) );
@@ -117,6 +115,82 @@ public static class BookPrintService
         {
             Contents = listed
         }, pdf );
+    }
+
+    /// <summary>What a layout of the flow is made with, so that the flow can be built and laid out again with other page labels in its contents.</summary>
+    private sealed record LayoutInput( BookSnapshot Book, PrintStyles Styles, PrintFlow.Additions Additions, PrintRunningSettings Running, BookRenderContext Context, HtmlDocumentOptions Options );
+
+    /// <summary>A laid-out flow with where each entry of its contents landed.</summary>
+    private sealed record LaidOutFlow( PrintFlow Flow, HtmlDocument Document, ImmutableArray<PrintContentsLine> Listed );
+
+    /// <summary>
+    /// The most times the flow is built and laid out again with the page labels its printed contents show (#589). Each
+    /// round prints the labels of the pages the previous one found; the labels are mostly as wide as the numbers they
+    /// replace, so a second round normally confirms the first.
+    /// </summary>
+    private const int MaximumPageLabelRounds = 3;
+
+    /// <summary>
+    /// Lays the flow out and, where its printed contents must show page labels that are not the engine's page numbers
+    /// (#589), builds and lays it out again with the label of each entry's final page until the labels stand, at most
+    /// <see cref="MaximumPageLabelRounds"/> more times; labels that still move are a finding. Only the last layout is kept.
+    /// </summary>
+    private static async Task<LaidOutFlow> LabelContentsPagesAsync( LayoutInput input, PrintFlow flow, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    {
+        var laidOut = await LayOutAsync( input, flow, cancellationToken );
+        if ( !input.Running.NumbersDifferFromPages || input.Additions.ContentsSettings.Placement == PrintContentsPlacement.None || flow.Contents.IsEmpty )
+            return laidOut;
+
+        ImmutableArray<string> printed = [];
+        try
+        {
+            for ( var round = 0; round <= MaximumPageLabelRounds; round ++ )
+            {
+                var labels = laidOut.Listed.Select( line => line.PageIndex is { } index ? PrintRunningMatter.Label( input.Running, index ) : "" ).ToImmutableArray();
+                if ( labels.SequenceEqual( printed ) )
+                    return laidOut;
+
+                if ( round == MaximumPageLabelRounds )
+                    break;
+
+                printed = labels;
+                var relabelled = PrintFlow.Build( input.Book, input.Styles, input.Additions with
+                {
+                    ContentsPageLabels = labels
+                }, cancellationToken );
+                laidOut.Document.Dispose();
+                laidOut = await LayOutAsync( input, relabelled, cancellationToken );
+            }
+        }
+        catch
+        {
+            laidOut.Document.Dispose();
+            throw;
+        }
+
+        findings.Add( new( PrintFindingKind.ContentsPageLabelsUnsettled, ErrorText.PrintContentsPageLabelsUnsettled ) );
+        return laidOut;
+    }
+
+    private static async Task<LaidOutFlow> LayOutAsync( LayoutInput input, PrintFlow flow, CancellationToken cancellationToken )
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var document = await HtmlDocument.LoadAsync( flow.Xhtml, input.Context, input.Options );
+        try
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            using ( var measuring = PdfCanvas.CreateMeasuring( input.Context, document.ContentArea ) )
+            {
+                await document.LayoutAsync( measuring );
+            }
+
+            return new( flow, document, PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder ) );
+        }
+        catch
+        {
+            document.Dispose();
+            throw;
+        }
     }
 
     /// <summary>What the font settings ask for that this print could not do: families that are not installed, an unreadable size scale, embedding switched off.</summary>

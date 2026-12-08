@@ -133,6 +133,105 @@ internal sealed partial class CoreSuite
                     ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Bez dokumenta" ) ) ] ),
                     "The entries that lead nowhere were not the findings of the layout: " + string.Join( "; ", layout.Findings.Select( finding => finding.Message ) ) );
             } );
+
+        // Issue #589 ("EPUB2 NCX source"; "Preserve distinct repeated titles and resolved anchors, canonical nav
+        // untouched"): an EPUB 2 book lists the navigation points of its NCX, nested as the NCX nests them, with labels
+        // as their text reads and equal labels kept apart; a point without a label or with a target outside the book gives
+        // no entry while its children still do; a navigation document with entries wins over the NCX, one without them
+        // leaves the NCX to give them, and an NCX that cannot be read gives none, so the detected chapters stand in.
+        await Test( "The contents of an EPUB 2 book come from its NCX, nested and with equal labels kept apart, unless a navigation document with entries gives them",
+            async () =>
+            {
+                const string ncx = "<?xml version='1.0' encoding='utf-8'?><!DOCTYPE ncx PUBLIC '-//NISO//DTD ncx 2005-1//EN' 'http://www.daisy.org/z3986/2005/ncx-2005-1.dtd'>"
+                    + "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/' version='2005-1'><head/><docTitle><text>Knjiga</text></docTitle><navMap>"
+                    + "<navPoint id='n1' playOrder='1'><navLabel><text>Uvod</text></navLabel><content src='prva.xhtml'/>"
+                    + "<navPoint id='n2' playOrder='2'><navLabel><text>  Prvi\n   deo </text></navLabel><content src='prva.xhtml#deo'/>"
+                    + "<navPoint id='n3' playOrder='3'><navLabel><text>Tačka</text></navLabel><content src='prva.xhtml#tacka'/></navPoint></navPoint></navPoint>"
+                    + "<navPoint id='n4' playOrder='4'><navLabel><text></text></navLabel><content src='druga.xhtml'/>"
+                    + "<navPoint id='n5' playOrder='5'><navLabel><text>Unutra</text></navLabel><content src='druga.xhtml'/></navPoint></navPoint>"
+                    + "<navPoint id='n6' playOrder='6'><navLabel><text>Spolja</text></navLabel><content src='https://example.com/knjiga'/></navPoint>"
+                    + "<navPoint id='n7' playOrder='7'><navLabel><text>Uvod</text></navLabel><content src='treca.xhtml#kraj'/></navPoint></navMap></ncx>";
+                var epub2 = await PrintNcxBook( ncx, null, bodies );
+                var listed = ListedEntries( Read( epub2 ) );
+                Check( listed == "1 Uvod > prva.xhtml# | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 2 Unutra > druga.xhtml# | 1 Uvod > treca.xhtml#kraj",
+                    "The NCX was not read as nested entries with equal labels kept apart: " + listed );
+                Check( ListedEntries( Read( await PrintNcxBook( ncx, nav, bodies ) ) ) == ListedEntries( Read( book ) )
+                       && ListedEntries( Read( await PrintNcxBook( ncx, "<nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>", bodies ) ) ) == listed,
+                    "A navigation document with entries did not win over the NCX, or one without them did not leave the NCX to give them" );
+                Check( ListedEntries( Read( await PrintNcxBook( "<ncx><navMap>", null, bodies ) ) ) == ListedEntries( Read( await PrintContentsBook( null, bodies ) ) ),
+                    "An NCX that cannot be read did not leave the detected chapters to stand in" );
+
+                var before = ResourceBytes( epub2 );
+                var printed = await PrintOnA6( epub2, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ) ) );
+                Check( PrintPageTexts( printed.Layout )[ 0 ] == "Sadržaj Uvod 2 Prvi deo 2 Tačka 2 Unutra 3 Uvod 4" && printed.Layout.Findings.IsEmpty && PrintLeftBook( epub2, before ),
+                    "The contents printed from the NCX do not name their final pages, or printing changed the book or its NCX: " + PrintPageTexts( printed.Layout )[ 0 ] );
+            } );
+
+        // Issue #589 ("bounded fallback links (tocMaxLinks/tocThreshold)", "tocDuplicate policy"; mockup fields
+        // tocMaxLinks, tocThreshold, tocDuplicate): generated entries fewer than the threshold are followed by the links
+        // of the documents in reading order, at most the stated count; a link to a place already listed, a note
+        // reference, a web link, a link without text and one that leaves the reading order give none; a link whose label
+        // is listed is added only when equal labels for distinct places are allowed; the book's own navigation never gets
+        // links, and the filter applies to them as to any entry.
+        await Test( "Generated contents below the threshold are followed by a bounded number of the documents' links, with equal labels only where the profile allows them",
+            async () =>
+            {
+                string[] linked =
+                [
+                    "<h1 id='p'>Početak</h1><p>Vidi <a href='druga.xhtml#d'>Drugo poglavlje</a>, <a href='#p'>Početak</a>, <a href='treca.xhtml'>Kraj</a>, <a href='druga.xhtml#e'>Kraj</a>"
+                    + "<a epub:type='noteref' href='druga.xhtml#n1'>1</a>, <a href='https://example.com/'>Veb</a>, <a href='druga.xhtml#d'>Isto mesto</a>, <a href='nav.xhtml'>Navigacija</a>, <a href='#p'> </a>.</p>",
+                    "<h2 id='d'>Drugo poglavlje</h2><p id='e'>Tekst.</p><aside epub:type='footnote' id='n1'><p>Napomena.</p></aside>",
+                    "<p>Kraj.</p>"
+                ];
+                var source = await PrintContentsBook( "<nav epub:type='toc'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>", linked );
+                const string generated = "1 Početak > prva.xhtml#p | 2 Drugo poglavlje > druga.xhtml#d";
+                var headings = ( "tocMode", ( object ) "generate-from-headings" );
+                Check( ListedEntries( Read( source, headings ) ) == generated + " | 1 Kraj > treca.xhtml#",
+                    "The links of the documents were not added below the threshold as stated: " + ListedEntries( Read( source, headings ) ) );
+                Check( ListedEntries( Read( source, headings, ( "tocDuplicate", true ) ) ) == generated + " | 1 Kraj > treca.xhtml# | 1 Kraj > druga.xhtml#e"
+                       && ListedEntries( Read( source, headings, ( "tocDuplicate", true ), ( "tocMaxLinks", 1m ) ) ) == generated + " | 1 Kraj > treca.xhtml#",
+                    "Equal labels for distinct places were not added where allowed, or more links than the limit were: " + ListedEntries( Read( source, headings, ( "tocDuplicate", true ) ) ) );
+                Check( ListedEntries( Read( source, headings, ( "tocThreshold", 2m ) ) ) == generated && ListedEntries( Read( source, headings, ( "tocMaxLinks", 0m ) ) ) == generated
+                       && ListedEntries( Read( source, headings, ( "tocFilter", "^Kraj$" ) ) ) == generated,
+                    "Links were added at the threshold, with no links allowed, or past the filter" );
+                Check( ListedEntries( Read( source, ( "tocThreshold", 100m ) ) ) == "1 Početak > prva.xhtml#",
+                    "The book's own navigation got links added: " + ListedEntries( Read( source, ( "tocThreshold", 100m ) ) ) );
+            } );
+
+        // Issue #589 ("actual final logical page labels, not physical page numbers for nondefault numbering", "leader
+        // dots", "Verify internal clickable destinations with #461 link implementation, pagination convergence"): with
+        // Roman front matter the printed contents name each entry by the label of its final page, behind leader dots, and
+        // each line is a link to the page and place its entry leads to; the layout model, the PDF page labels and the
+        // links state the same pages. Contents long enough to move every chapter still name the labels of the final pages.
+        await Test( "Printed contents name the final page labels of a Roman-numbered front matter behind leader dots, and each line links to its entry's page",
+            async () =>
+            {
+                var before = ResourceBytes( book );
+                var roman = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ), ( "skipNumber", 1m ), ( "frontRoman", true ) ) );
+                var layout = roman.Layout;
+                var pdf = PdfPageSource.Open( [ .. roman.Pdf ] );
+                Check( PrintPageTexts( layout )[ 0 ] == "Sadržaj Uvod 1 Prvi deo 1 Tačka 1 Uvod 2 Трећа глава 3" && Labelled( layout ) == "1 1 | 1 1 | 1 1 | 2 2 | 3 3"
+                       && pdf.GetPageLabels().SequenceEqual( [ "i", "1", "2", "3" ] ),
+                    "The printed contents do not name the final page labels: " + PrintPageTexts( layout )[ 0 ] + " / " + Labelled( layout ) );
+                Check( System.Text.RegularExpressions.Regex.IsMatch( pdf.GetText( 0 ).Text, @"Uvod\.{5,} ?1\n" ),
+                    "The printed contents have no leader dots between an entry and its page: " + pdf.GetText( 0 ).Text );
+                var links = pdf.GetLinks( 0 );
+                Check( links.Count == layout.Contents.Length && links.Zip( layout.Contents ).All( pair => pair.First is { Uri: null, Destination: { } destination } && destination.PageIndex == pair.Second.PageIndex
+                           && destination.TopPoints <= pair.Second.TopPoints + PrintMeasureTolerance ),
+                    "The lines of the printed contents do not link to the pages of their entries: " + string.Join( ", ", links.Select( link => link.Destination?.PageIndex ) ) );
+                Check( layout.Findings.IsEmpty && PrintLeftBook( book, before ), "Labelled contents were reported as a problem, or changed the book" );
+
+                var started = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "end" ), ( "tocTitle", "" ), ( "numberStart", 7m ) ) );
+                Check( PrintPageTexts( started.Layout )[ 3 ] == "Uvod 7 Prvi deo 7 Tačka 7 Uvod 8 Трећа глава 9", "Contents at the end do not name a numbering that starts late: " + PrintPageTexts( started.Layout )[ 3 ] );
+
+                var many = string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<h2 id='g{number}'>Glava {number}</h2><p>Tekst {number}.</p>" ) );
+                var entries = "<nav epub:type='toc'><ol>" + string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<li><a href='prva.xhtml#g{number}'>Glava {number}</a></li>" ) ) + "</ol></nav>";
+                var moved = ( await PrintOnA6( await PrintContentsBook( entries, many ), PrintProfileStating( ( "tocPlacement", "beginning" ), ( "skipNumber", 3m ), ( "frontRoman", true ) ) ) ).Layout;
+                var front = string.Join( " ", PrintPageTexts( moved ).Take( moved.Contents[ 0 ].PageIndex ?? 0 ) ) + " ";
+                Check( moved.Contents.All( line => line.PageIndex is { } page && line.PageLabel == moved.Pages[ page ].Running.Label && line.PageLabel.Length > 0
+                           && front.Contains( $"{line.Label} {line.PageLabel} ", StringComparison.Ordinal ) ) && moved.Findings.IsEmpty,
+                    "Contents that move the chapters do not name the labels of their final pages: " + front );
+            } );
         return;
 
         static string ListedEntries( PrintContents contents ) => string.Join( " | ",
@@ -141,6 +240,8 @@ internal sealed partial class CoreSuite
         static PrintContents Read( Book source, params ( string Key, object Value )[] settings ) =>
             PrintContents.Read( BookSnapshot.Capture( source ), PrintContentsSettings.Read( PrintProfileStating( settings ) ) );
 
+        static string Labelled( PrintLayout layout ) => string.Join( " | ", layout.Contents.Select( line => $"{line.PageIndex} {line.PageLabel}" ) );
+
         static string Lines( PrintLayout layout ) => string.Join( " | ", layout.Contents.Select( line => $"{line.Level} {line.Label} {line.PageIndex}" ) );
 
         static string Outline( PrintOutput output ) => string.Join( " | ",
@@ -148,20 +249,35 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>An EPUB whose spine holds one document for each body, <c>prva</c>, <c>druga</c>, <c>treca</c> and so on by position, and a navigation document with the given body outside the spine.</summary>
-    private static async Task<Book> PrintContentsBook( string? navigation, params string[] bodies )
+    private static Task<Book> PrintContentsBook( string? navigation, params string[] bodies ) => PrintContentsEpub( navigation, null, bodies );
+
+    /// <summary>
+    /// The book of <see cref="PrintContentsBook"/> with an NCX <c>toc.ncx</c> of the given source named by its spine
+    /// (#589): an EPUB 2 package without a navigation document, an EPUB 3 package beside one.
+    /// </summary>
+    private static Task<Book> PrintNcxBook( string ncx, string? navigation, params string[] bodies ) => PrintContentsEpub( navigation, ncx, bodies );
+
+    private static async Task<Book> PrintContentsEpub( string? navigation, string? ncx, string[] bodies )
     {
         string[] names = [ "prva", "druga", "treca", "cetvrta", "peta" ];
 
         var used = names.Take( bodies.Length ).ToArray();
-        var package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>" + PrintMatterMetadata + "</metadata><manifest>"
+        var version = ncx is not null && navigation is null ? "2.0" : "3.0";
+        var package = $"<package xmlns='http://www.idpf.org/2007/opf' version='{version}' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>" + PrintMatterMetadata + "</metadata><manifest>"
             + string.Concat( used.Select( name => $"<item id='{name}' href='{name}.xhtml' media-type='application/xhtml+xml'/>" ) )
             + ( navigation is null ? "" : "<item id='nav' href='nav.xhtml' media-type='application/xhtml+xml' properties='nav'/>" )
-            + "</manifest><spine>" + string.Concat( used.Select( name => $"<itemref idref='{name}'/>" ) ) + "</spine></package>";
+            + ( ncx is null ? "" : "<item id='ncx' href='toc.ncx' media-type='application/x-dtbncx+xml'/>" )
+            + "</manifest>" + ( ncx is null ? "<spine>" : "<spine toc='ncx'>" ) + string.Concat( used.Select( name => $"<itemref idref='{name}'/>" ) ) + "</spine></package>";
         var files = used.Select( ( name, index ) => ( Path: $"OEBPS/{name}.xhtml", Text: Document( bodies[ index ] ) ) ).ToDictionary( file => file.Path, file => file.Text );
         files[ "OEBPS/content.opf" ] = package;
         if ( navigation is not null )
         {
             files[ "OEBPS/nav.xhtml" ] = Document( navigation );
+        }
+
+        if ( ncx is not null )
+        {
+            files[ "OEBPS/toc.ncx" ] = ncx;
         }
 
         return await Book.LoadBytesAsync( "knjiga.epub", await EpubBytes( "OEBPS/content.opf", files ) );

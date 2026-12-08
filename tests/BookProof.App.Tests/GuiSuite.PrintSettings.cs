@@ -407,6 +407,25 @@ internal sealed partial class GuiSuite
         void Click( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
     } );
 
+    // Issue #589 ("bounded fallback links (tocMaxLinks/tocThreshold)", "tocDuplicate policy"; native controls per
+    // #399): the print applies the fallback-link and duplicate-label settings now, so the contents detection command of
+    // the ribbon reveals their inspector fields with their inherited values and without the notice that the print does
+    // not apply them, which #443 shows for settings that still wait for their issue. Only the project's profile changes.
+    private void PrintContentsFallbackSettings() => Test( "The print toc detection command reveals the contents fallback-link and duplicate-label settings as applied, without a not-applied notice",
+        () =>
+    {
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-toc-detection" );
+        foreach ( var key in new[] { "tocDuplicate", "tocMaxLinks", "tocThreshold" } )
+        {
+            var definition = PrintSettingRegistry.Find( key )!;
+            Check( definition.NotAppliedIssue is null && panel.Editor( key ) is { } editor && AutomationProperties.GetItemStatus( editor ) == panel.StateOf( key )
+                   && panel.StateOf( key ) == UiText.Format( UiText.PrintSettingStateInherited, PrintSettingText.Value( definition, definition.Default ) ),
+                $"The contents setting {key} is not shown as applied: {panel.StateOf( key )}" );
+        }
+
+        ClosePrintSession( studio, untouched, "The contents fallback settings" );
+    } );
+
     // Issue #443 (engine-not-applied status; no fake effect; field/command consistency) and #442 (tooltips; no fake
     // effects): a setting the print does not apply yet says so with the issue that builds it in its inspector field, in the
     // tooltip of the ribbon command that states or reveals it and in the status after the command stores it, and the
@@ -570,7 +589,7 @@ internal sealed partial class GuiSuite
         return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
     }
 
-    // Shared by the print setting dependency and diagnostics tests: one owner for opening the unstyled print session,
+    // Shared by the print setting dependency, diagnostics and contents fallback (#589) tests: one owner for opening the unstyled print session,
     // taking its inspector, entering the Print workspace and running the command that reveals the tested fields,
     // required by the duplicate-code gate (scripts/check_clones.py);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
