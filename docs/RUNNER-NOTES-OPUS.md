@@ -36,6 +36,53 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #602 Unified versioned findings registry (see `git log --grep "#602"`, local `c92ec572`)
+
+State: pushed to main and verified locally with the **full** GUI suite. Do **not** close #602: no CI run covers it,
+and the open points below remain.
+
+- **Core** (`Review/Findings/`):
+  - `Finding`: a typed identity (source, run, position), source and scope, severity, the source's own category, a
+    stable anchor (side, path, offset, length) and a status (open, accepted, ignored). There are three kinds:
+    validation, proofing and accessibility.
+  - `FindingsSnapshot`: immutable results that record their input (session, revision, draft version) and their
+    lifecycle (running, completed, failed, cancelled, superseded).
+  - `FindingsRegistry`: one current result per source and per session. It accepts a result only from the latest
+    run, if that run was not cancelled and did not read an older draft.
+  - `FindingCapability`: corrections and ignores only from the editable Revision, each refusal with its reason, and
+    one shared navigation helper.
+- **Consumers** (`Studio/Review/Findings/StudioWindow.Findings.cs`):
+  - The Problems table, the counters, the ribbon's category counter and previous/next read the published validation
+    result.
+  - The proofing queue keeps only its settings. Ignore once, ignore all and accepted suggestions are new versions of
+    the result.
+  - Manual and live proofing and the recheck after a replacement are registry runs.
+  - The correction commands ask the registry.
+  - The accessibility audit publishes its result.
+- **Local evidence:**
+  - Release build of the solution: 0 warnings.
+  - Core 639/639; single-view 6/6.
+  - **Full GUI suite: 731/731.**
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Captures:** 16 of 17 approved baselines differ, the same way on the base `d4659acf`, pixel for pixel. See the
+  findings below.
+- **Open:**
+  - The ribbon's severity text still formats from the validation result object; its numbers are equal by
+    construction and checked against the registry.
+  - The accessibility findings appear only in their own dialog, not in the shared Review table.
+  - Behaviour change: a newer live-proofing pass now supersedes an older manual run that is still in flight.
+
+### Findings for TD issues (found while verifying #602)
+
+- **Stale baselines on main.** In 16 of the 17 approved Linux baselines (application-menu, compare-two-way, the
+  light-normal ribbons and the ribbon-home variants), "0 drafts" and "0 issues" in the status bar now render in larger
+  dark text instead of the blue/brown style. The change is identical on `d4659acf`, so it entered main before #602.
+  Either the style change was intended and the baselines need re-approval by a person, or the status-bar classes
+  regressed. Look at the recent style-class work (TD-30, `6455617e`/`08cfc413`).
+- **Print preview capture race.** `CaptureTab` in `GuiSuite.RibbonCaptures.cs` runs only pending UI jobs before the
+  picture and never waits for the asynchronous print preview. 14 of the 15 light Print ribbon captures show
+  "Preparing the print preview…", and one capture flips depending on timing.
+
 ## 2026-12-08 — #392 Bibliography settings (see `git log --grep "#392"`, local `c94a2e70`)
 
 State: pushed to main and verified locally. Do **not** close #392: no CI run covers it, and the dialog's design needs
