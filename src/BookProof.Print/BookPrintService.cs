@@ -68,6 +68,7 @@ public static class BookPrintService
         var page = PrintPageStyle.Resolve( profile, author, findings );
         var paragraphs = PrintParagraphStyle.Read( profile, author );
         var breaks = PrintBreakStyle.Read( profile, author );
+        var columns = PrintColumnStyle.Read( profile, author, PrintFlow.BookDocuments );
         if ( paragraphs.SpacingModesConflict )
         {
             findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
@@ -78,6 +79,12 @@ public static class BookPrintService
         if ( breaks.Hyphenates && string.IsNullOrWhiteSpace( language ) )
         {
             findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage ) );
+        }
+
+        if ( breaks.Hyphenates )
+        {
+            findings.AddRange( PrintHyphenationLanguages.WithoutPatterns( flow.Xhtml, cancellationToken )
+                .Select( tag => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing, ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, tag ) ) ) );
         }
 
         var options = new HtmlDocumentOptions
@@ -91,6 +98,7 @@ public static class BookPrintService
                 fonts.Css,
                 paragraphs.Css,
                 breaks.Css,
+                columns.Css,
                 PrintFlow.Style,
                 PrintFlow.TitlePageStyle,
                 PrintFootnotes.Style,

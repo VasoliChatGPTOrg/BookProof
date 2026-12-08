@@ -37,7 +37,7 @@ public readonly record struct AuthorPrintValue( PrintSettingValue Value, PrintAu
 /// <c>p</c>; a selector list counts for each of these it names. Issue #444 (author CSS in the precedence): the paragraph
 /// element is read because the registry lets the document supply paragraph settings, and the paragraph spacing exists only
 /// there. The font, size and columns come from the body, or the root element where the body states nothing or
-/// <c>inherit</c>. The paragraph settings that CSS inherits (leading, alignment, indent, hyphenation, widows and orphans)
+/// <c>inherit</c>; the columns are read from <c>column-count</c> and from the count of the <c>columns</c> shorthand. The paragraph settings that CSS inherits (leading, alignment, indent, hyphenation, widows and orphans)
 /// come from <c>p</c>, then the body, then the root element, each taken where the nearer element states nothing or
 /// <c>inherit</c>. The space before and after a paragraph, which CSS does not inherit, come from the <c>margin-top</c> and
 /// <c>margin-bottom</c> of <c>p</c> only. For one element an important declaration wins, then the more specific selector,
@@ -99,7 +99,7 @@ public sealed class PrintAuthorStyle
         new( "hyphenation", static ( _, value ) => Hyphenation( value ), [ CssProperties.Hyphens, CssProperties.EpubHyphens, CssProperties.WebkitHyphens ], ParagraphFirst ),
         new( "widows", static ( _, value ) => WholeNumber( value ), [ CssProperties.Widows ], ParagraphFirst ),
         new( "orphans", static ( _, value ) => WholeNumber( value ), [ CssProperties.Orphans ], ParagraphFirst ),
-        new( "columns", static ( _, value ) => WholeNumber( value ), [ CssProperties.ColumnCount ], BodyFirst ),
+        new( "columns", static ( _, value ) => ColumnCount( value ), [ CssProperties.ColumnCount, CssProperties.Columns ], BodyFirst ),
         new( "columnGap", Length, [ CssProperties.ColumnGap ], BodyFirst )
     ];
 
@@ -344,6 +344,13 @@ public sealed class PrintAuthorStyle
 
     private static PrintSettingValue? WholeNumber( string value ) =>
         int.TryParse( value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var count ) ? PrintSettingValue.Of( count ) : null;
+
+    /// <summary>
+    /// Issue #588 (columns): the count of <c>column-count</c>, or the one count of the <c>columns</c> shorthand, which may
+    /// stand beside a width in either order; a width alone or <c>auto</c> states no count.
+    /// </summary>
+    private static PrintSettingValue? ColumnCount( string value ) =>
+        value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Select( WholeNumber ).OfType<PrintSettingValue>().ToArray() is [ var count ] ? count : null;
 
     /// <summary>Automatic hyphenation for <c>auto</c>; none for <c>none</c> and for <c>manual</c>, which breaks only where the text marks it.</summary>
     private static PrintSettingValue? Hyphenation( string value ) =>

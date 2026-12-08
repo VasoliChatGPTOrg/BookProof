@@ -22,6 +22,12 @@ internal sealed class PrintFlow
     /// <summary>The attribute that names the book path of the document an element came from.</summary>
     private const string DocumentPathAttribute = "data-bookproof-document";
 
+    /// <summary>
+    /// Issue #588 (columns): the elements the documents of the book become, which carry their book path; the pages the print
+    /// generates (title page, contents, collected notes and an index of its own) carry none.
+    /// </summary>
+    internal const string BookDocuments = DocumentElement + "[" + DocumentPathAttribute + "]";
+
     /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
     internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
 

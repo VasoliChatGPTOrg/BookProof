@@ -55,6 +55,8 @@ internal sealed partial class CoreSuite
         // printed index reads printIndex, so the setting is applied and its notice is gone.
         // Issue #593 (coverFile, coverAspect, preferSourceCover, sort and rating fields), changing this check of 7a2514ab:
         // the front matter applies every cover setting it reads, so it no longer lists keys read only to report them.
+        // Issue #588 (columns/columnGap engine mapping): the column style reads columns and columnGap, so both are applied
+        // and their notices are gone.
         await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
             () =>
             {
@@ -67,6 +69,7 @@ internal sealed partial class CoreSuite
                     PrintFontStyle.SettingKeys,
                     PrintParagraphStyle.SettingKeys,
                     PrintBreakStyle.SettingKeys,
+                    PrintColumnStyle.SettingKeys,
                     PrintFrontMatter.SettingKeys,
                     PrintOutputMetadata.SettingKeys,
                     PrintContentsSettings.SettingKeys,

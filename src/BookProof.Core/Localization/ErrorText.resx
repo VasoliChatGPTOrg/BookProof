@@ -2237,6 +2237,9 @@ AFTER
   <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
     <value>Hyphenation is on, but the book states no language. Words are hyphenated only where the text itself holds soft hyphens.</value>
   </data>
+  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
+    <value>Hyphenation is on, but the print has no hyphenation patterns for the language {0}. Its words are hyphenated only where the text itself holds soft hyphens.</value>
+  </data>
   <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
     <value>The font family “{0}” is not installed and the book does not provide it. The print uses a fallback font.</value>
   </data>

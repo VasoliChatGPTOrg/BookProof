@@ -108,6 +108,8 @@ internal sealed partial class GuiSuite : IDisposable
         PrintContentsFallbackSettings();
         PrintIndexSetting();
         PrintFootnoteSettings();
+        PrintColumnSettings();
+        PrintHyphenationPatternFinding();
         PrintSettingDependencies();
         PrintSettingDiagnostics();
         PrintSettingComputedPreview();

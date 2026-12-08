@@ -103,6 +103,7 @@ internal sealed partial class CoreSuite
         await PrintParagraphChecks();
         await PrintLineHeightChecks();
         await PrintBreakChecks();
+        await PrintColumnChecks();
         await PrintFontChecks();
         await PrintMatterChecks();
         await PrintCoverChecks();

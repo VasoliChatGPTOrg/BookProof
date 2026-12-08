@@ -70,6 +70,7 @@ public static class CssProperties
     public const string CounterIncrement = "counter-increment";
     public const string Content = "content";
     public const string Src = "src";
+    public const string Columns = "columns";
     public const string ColumnCount = "column-count";
     public const string ColumnGap = "column-gap";
 }
