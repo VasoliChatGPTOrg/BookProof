@@ -17,7 +17,10 @@ public static class AutomationPlanFile
     private const string FormatMember = "format", VersionMember = "version", StagesMember = "stages", NameMember = "name", KindMember = "kind", EnabledMember = "enabled",
         ScopeMember = "scope", RulesMember = "rules";
 
-    private const string TextKind = "text";
+    private const string TextKind = "text", MoveKind = "move";
+
+    /// <summary>The members of a move stage's rules object (#601): the source and destination selectors and the position.</summary>
+    private const string MoveSourceMember = "source", MoveDestinationMember = "destination", MovePositionMember = "position";
 
     /// <exception cref="InvalidDataException">A rule of a stage cannot be stated in a rules file.</exception>
     public static string Serialize( AutomationPlan plan )
@@ -86,6 +89,16 @@ public static class AutomationPlanFile
 
         writer.WriteEndArray();
         writer.WritePropertyName( RulesMember );
+        if ( stage.MoveRule is { } move )
+        {
+            writer.WriteStartObject();
+            writer.WriteString( MoveSourceMember, move.Source );
+            writer.WriteString( MoveDestinationMember, move.Destination );
+            writer.WriteString( MovePositionMember, move.Position.ToString() );
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+            return;
+        }
 
         // The rules are written through the writer rather than pasted in, so the whole file has one indentation.
         using var rules = JsonDocument.Parse( stage.Kind switch
@@ -102,8 +115,17 @@ public static class AutomationPlanFile
     {
         AutomationStageKind.Css => CssTransformRuleFile.RuleKind,
         AutomationStageKind.Html => HtmlTransformRuleFile.RuleKind,
+        AutomationStageKind.Move => MoveKind,
         _ => TextKind
     };
+
+    /// <summary>The move a move stage's rules object states; selectors are checked when the stage runs, like a rule's.</summary>
+    private static HtmlMoveRule MoveOf( string name, JsonElement rules ) =>
+        rules.TryGetProperty( MoveSourceMember, out var source ) && source.GetString() is { Length: > 0 } from
+        && rules.TryGetProperty( MoveDestinationMember, out var destination ) && destination.GetString() is { Length: > 0 } to
+        && rules.TryGetProperty( MovePositionMember, out var position ) && Enum.TryParse<HtmlMovePosition>( position.GetString(), false, out var place ) && Enum.IsDefined( place )
+            ? new( name, from, to, place )
+            : throw new InvalidDataException( ErrorText.TheAutomationPlanFileCannotBeRead );
 
     /// <summary>The stage entries of a file of this format and version, refusing a foreign, newer or overlong plan before any stage is read.</summary>
     private static JsonElement[] Stages( JsonElement root )
@@ -140,6 +162,7 @@ public static class AutomationPlanFile
             TextKind => AutomationStage.Of( title, TransformRuleFile.Parse( source ) ),
             CssTransformRuleFile.RuleKind => AutomationStage.Of( title, CssTransformRuleFile.Parse( source ) ),
             HtmlTransformRuleFile.RuleKind => AutomationStage.Of( title, HtmlTransformRuleFile.Parse( source ) ),
+            MoveKind => AutomationStage.Of( title, MoveOf( title, rules ) ),
             _ => throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedTransformRuleKind, kindName ) )
         };
         return stage with

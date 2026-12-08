@@ -158,6 +158,15 @@ public static class AutomationPipeline
                     .. HtmlTransformPipeline.NavigationSources( resources ) ];
                 var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, references, null, ct );
                 return ( elements.Findings.Length, elements.AcceptAll( ct ) );
+            case AutomationStageKind.Move:
+                // A move that a document refuses stops the plan there, naming the stage and the document (#601, #598).
+                var moves = HtmlMovePipeline.Run( stage.MoveRule!, sources, null, ct );
+                if ( moves.Findings.FirstOrDefault( finding => finding.Refusal != HtmlMoveRefusal.None ) is { } refused )
+                {
+                    throw new BookOperationRefusedException( ErrorText.Format( ErrorText.AutomationMoveStageRefused, stage.Name, refused.Path ) );
+                }
+
+                return ( moves.Findings.Sum( finding => finding.Moved.Length ), moves.Changes );
             case AutomationStageKind.Text:
                 var text = TransformPipeline.Run( stage.TextRules!, sources, null, ct );
                 return ( text.Findings.Length, text.AcceptAll( ct ) );

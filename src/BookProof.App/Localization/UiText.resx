@@ -12121,4 +12121,10 @@ Suggestion: {4}</value>
   <data name="EditionComparisonShown" xml:space="preserve">
     <value>Showing {0} in {1}.</value>
   </data>
+  <data name="AutomationAddMoveStage" xml:space="preserve">
+    <value>Add move stage</value>
+  </data>
+  <data name="AutomationKindMove" xml:space="preserve">
+    <value>Move</value>
+  </data>
 </root>

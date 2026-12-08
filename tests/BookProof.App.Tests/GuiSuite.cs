@@ -273,6 +273,7 @@ internal sealed partial class GuiSuite : IDisposable
         PublishingRibbon();
         PublicationPanel();
         AutomationWorkspace();
+        AutomationMoveStage();
         RuleFileImportExport();
         RuleDryRunSelected();
         RuleKindTabsSwitch();

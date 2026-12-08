@@ -1,7 +1,12 @@
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>What the move editor starts from: the dry run of a move over copies of the Revision, which changes nothing.</summary>
-internal sealed record MoveElementsRequest( Func<HtmlMoveRule, CancellationToken, Task<HtmlMovePreview>> Preview );
+/// <param name="Initial">The move the fields start from, or null for empty fields.</param>
+/// <param name="ForStage">
+/// The move belongs to an automation stage (#598): the primary button keeps it once a dry run read its selectors, even when the
+/// Revision as it stands refuses it, since earlier stages may create its destination; nothing is applied.
+/// </param>
+internal sealed record MoveElementsRequest( Func<HtmlMoveRule, CancellationToken, Task<HtmlMovePreview>> Preview, HtmlMoveRule? Initial = null, bool ForStage = false );
 
 /// <summary>
 /// Moves elements within documents (#601): a source selector, a destination selector and a position, then a dry run that lists
@@ -34,8 +39,15 @@ internal sealed class MoveElementsDialog : StudioDialog
         _position = ChoiceField( "MovePosition", positions, HtmlMovePosition.LastChild, UiText.MovePosition );
         _findings = WrappedList( "MoveFindings", UiText.MovePreview );
         _summary = Register( "MoveSummary", WrappedText( UiText.MoveNotPreviewed ) );
-        _apply = PrimaryButton( UiText.Apply, () => _preview );
+        _apply = PrimaryButton( request.ForStage ? UiText.AutomationStageKeepRules : UiText.Apply, () => _preview );
         _apply.IsEnabled = false;
+        if ( request.Initial is { } initial )
+        {
+            _source.Text = initial.Source;
+            _destination.Text = initial.Destination;
+            _position.SelectedItem = positions.Single( option => option.Value == initial.Position );
+        }
+
         _source.TextChanged += ( _, _ ) => Invalidate();
         _destination.TextChanged += ( _, _ ) => Invalidate();
         _position.SelectionChanged += ( _, _ ) => Invalidate();
@@ -69,7 +81,7 @@ internal sealed class MoveElementsDialog : StudioDialog
             _summary.Text = preview.Findings.IsEmpty ? UiText.MoveNothingChosen
                 : preview.CanApply ? UiText.Format( UiText.MoveReady, preview.Findings.Sum( finding => finding.Moved.Length ), preview.Changes.Length )
                 : UiText.MoveRefused;
-            _apply.IsEnabled = preview.CanApply;
+            _apply.IsEnabled = preview.CanApply || _request.ForStage;
         }
         catch ( BookOperationRefusedException refused )
         {

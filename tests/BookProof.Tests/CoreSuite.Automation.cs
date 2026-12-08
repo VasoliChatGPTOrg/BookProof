@@ -177,6 +177,37 @@ internal sealed partial class CoreSuite
                     "The changed source did not compare by its lines" );
             } );
 
+        // Issues #598 (structural operations as stages) and #601 (scoped automation of the move): a move stage runs on what the
+        // stages before it wrote, a move that a document refuses stops the plan naming the stage and the document, and a plan file
+        // states the move's selectors and position, reads them back and refuses a move it cannot read.
+        await Test( "A move stage moves what earlier stages wrote, a refused move stops the plan, and the plan file keeps the move",
+            () =>
+            {
+                TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<section id='s'><h2>Title</h2></section><aside><p class='note'>Alpha</p></aside>" ) ) ];
+                var move = new HtmlMoveRule( "Notes in", "aside p", "section#s", HtmlMovePosition.LastChild );
+                var plan = new AutomationPlan( [ AutomationStage.Of( "Rename", new TransformRuleSet( [ TextTransformRule.Create( "Alpha", TextMatchKind.Literal, "Alpha", "Gamma" ) ] ) ),
+                    AutomationStage.Of( "Notes in", move ) ] );
+                var preview = AutomationPipeline.Preview( plan, book );
+                Check( preview.Refusal is null && preview.Stages[ 1 ] is { Kind: AutomationStageKind.Move, Ran: true, Changes: 1 }
+                       && BodyOf( preview.Files.Single().After ).Contains( "<section id='s'><h2>Title</h2><p class='note'>Gamma</p></section><aside></aside>", StringComparison.Ordinal ),
+                    "The move stage did not move what the earlier stage wrote: " + BodyOf( preview.Files.Single().After ) );
+
+                var refused = AutomationPipeline.Preview( new( [ AutomationStage.Of( "Into a paragraph", move with
+                {
+                    Destination = "h2, p"
+                } ) ] ), book );
+                Check( refused.Refusal == ErrorText.Format( ErrorText.AutomationMoveStageRefused, "Into a paragraph", "a.xhtml" ) && refused.Files.IsEmpty,
+                    "A refused move did not stop the plan: " + refused.Refusal );
+
+                var json = AutomationPlanFile.Serialize( plan );
+                var read = AutomationPlanFile.Parse( json );
+                Check( AutomationPlanFile.Serialize( read ) == json && read.Stages[ 1 ].MoveRule is { Source: "aside p", Destination: "section#s", Position: HtmlMovePosition.LastChild },
+                    "The plan file did not keep the move" );
+                Check( Refusal( () => AutomationPlanFile.Parse( json.Replace( "\"LastChild\"", "\"Sideways\"", StringComparison.Ordinal ) ) ) == ErrorText.TheAutomationPlanFileCannotBeRead,
+                    "A move with an unknown position was read" );
+                return Task.CompletedTask;
+            } );
+
         // Issue #469 (large books; progress/cancel): a plan runs over a book of several hundred chapters, changes every
         // one of them through all its stages, and stops between stages when canceled.
         await Test( "An automation plan runs over a book of four hundred chapters and stops between stages when canceled",

@@ -12122,4 +12122,10 @@ ID: {1}
   <data name="EditionComparisonShown" xml:space="preserve">
     <value>Приказује се {0} у: {1}.</value>
   </data>
+  <data name="AutomationAddMoveStage" xml:space="preserve">
+    <value>Додај фазу премештања</value>
+  </data>
+  <data name="AutomationKindMove" xml:space="preserve">
+    <value>Премештање</value>
+  </data>
 </root>

@@ -2634,4 +2634,7 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="ReferenceCorrespondenceExists" xml:space="preserve">
     <value>This correspondence is already recorded.</value>
   </data>
+  <data name="AutomationMoveStageRefused" xml:space="preserve">
+    <value>The move of stage “{0}” is refused in {1}; check its selectors and position.</value>
+  </data>
 </root>

@@ -84,6 +84,7 @@ public sealed partial class StudioWindow
             PanelButton( "StudioAutomationAddText", UiText.AutomationAddTextStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Text ) ),
             PanelButton( "StudioAutomationAddCss", UiText.AutomationAddCssStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Css ) ),
             PanelButton( "StudioAutomationAddHtml", UiText.AutomationAddHtmlStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Html ) ),
+            PanelButton( "StudioAutomationAddMove", UiText.AutomationAddMoveStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Move ) ),
             PanelButton( "StudioAutomationEdit", UiText.AutomationEditStage, () => _ = EditChosenAutomationStageAsync() ),
             PanelButton( "StudioAutomationUp", UiText.TransformRuleMoveUp, () => MoveChosenAutomationStage( - 1 ) ),
             PanelButton( "StudioAutomationDown", UiText.TransformRuleMoveDown, () => MoveChosenAutomationStage( 1 ) ),
@@ -161,7 +162,7 @@ public sealed partial class StudioWindow
         var selected = _automationStages.SelectedIndex;
         var running = _cancelAutomationRun is not null;
         var room = stages.Length < AutomationPlan.MaximumStages;
-        bool[] enabled = [ room, room, room, selected >= 0, selected > 0, selected >= 0 && selected < stages.Length - 1, selected >= 0, selected >= 0 ];
+        bool[] enabled = [ room, room, room, room, selected >= 0, selected > 0, selected >= 0 && selected < stages.Length - 1, selected >= 0, selected >= 0 ];
         foreach ( var ( button, on ) in _automationStageButtons.Zip( enabled ) )
         {
             button.IsEnabled = on && !running;
@@ -210,6 +211,7 @@ public sealed partial class StudioWindow
             {
                 AutomationStageKind.Css => stage.CssRules!.Rules.Length,
                 AutomationStageKind.Html => stage.HtmlRules!.Rules.Length,
+                AutomationStageKind.Move => 1,
                 _ => stage.TextRules!.Rules.Length
             } ) );
 
@@ -224,6 +226,7 @@ public sealed partial class StudioWindow
     {
         AutomationStageKind.Css => UiText.AutomationKindCss,
         AutomationStageKind.Html => UiText.AutomationKindHtml,
+        AutomationStageKind.Move => UiText.AutomationKindMove,
         _ => UiText.AutomationKindText
     };
 
@@ -288,6 +291,12 @@ public sealed partial class StudioWindow
             AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles,
                 !session.Project.Profile.AllowInlineStyles ) ) is { } css
                 ? AutomationStage.Of( name, css.Rules )
+                : null,
+            AutomationStageKind.Move => await Dialogs.MoveElementsAsync( this, new( session.PreviewHtmlMoveAsync, stage?.MoveRule, true ) ) is { } move
+                ? AutomationStage.Of( name, move.Rule with
+                {
+                    Name = name
+                } )
                 : null,
             AutomationStageKind.Html => await Dialogs.HtmlRulesAsync( this, new( stage?.HtmlRules ?? HtmlTransformRuleSet.Empty, documents, session.PreviewHtmlTransformsAsync, true, RuleFiles ) ) is { } html
                 ? AutomationStage.Of( name, html.Rules )

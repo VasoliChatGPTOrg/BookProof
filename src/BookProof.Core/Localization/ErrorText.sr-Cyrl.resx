@@ -2635,4 +2635,7 @@
   <data name="ReferenceCorrespondenceExists" xml:space="preserve">
     <value>Ова кореспонденција је већ забележена.</value>
   </data>
+  <data name="AutomationMoveStageRefused" xml:space="preserve">
+    <value>Премештање фазе „{0}“ одбијено је у {1}; проверите њене селекторе и положај.</value>
+  </data>
 </root>

@@ -12121,4 +12121,10 @@ Predlog: {4}</value>
   <data name="EditionComparisonShown" xml:space="preserve">
     <value>Prikazuje se {0} u: {1}.</value>
   </data>
+  <data name="AutomationAddMoveStage" xml:space="preserve">
+    <value>Dodaj fazu premeštanja</value>
+  </data>
+  <data name="AutomationKindMove" xml:space="preserve">
+    <value>Premeštanje</value>
+  </data>
 </root>

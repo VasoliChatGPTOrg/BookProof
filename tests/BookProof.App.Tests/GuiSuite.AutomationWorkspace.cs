@@ -49,9 +49,7 @@ internal sealed partial class GuiSuite
         // Apply writes only the chosen stage as one undoable step.
         results.Selection.Deselect( 1 );
         Check( studio.CommandUnavailable( "automation-apply" ) is null, "Apply is not offered for a chosen stage" );
-        Execute( studio, "automation-apply" );
-        Settle( studio );
-        Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<p>Gamma one</p>", StringComparison.Ordinal ) && studio.Session.HistoryCount == 1
+        Check( AppliesPlanAsOneStep( studio, "<p>Gamma one</p>" )
             && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationApplied, 1, 1 ) && studio.ShownAutomationPreview is null,
             "Apply did not write only the chosen stage as one step: " + studio.GlobalStatus.Text );
         Execute( studio, "undo" );
@@ -112,4 +110,43 @@ internal sealed partial class GuiSuite
 
         static string[] Rows( ListBox list ) => [ .. list.Items.OfType<ViewChoice<int>>().Select( row => row.Caption ) ];
     } );
+
+    // Issues #598 (structural operations as stages; per-stage editors) and #601 (scoped automation of the move): Add move stage
+    // opens the move editor in stage mode, whose Use in stage keeps the move without applying it; the plan's dry run moves the
+    // elements and Apply writes them as one undoable step.
+    private void AutomationMoveStage() => Test( "A move stage is edited in the move editor, kept without applying, and the plan moves the elements as one undoable step",
+        () =>
+    {
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Move</title></head><body><section id='s'><h2>Title</h2></section><aside><p id='a'>Alpha</p></aside></body></html>" );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "workspace-automation", "panel-automation" );
+        Settle( studio );
+        ClickNamed( studio, "StudioAutomationAddMove" );
+        WaitForUi( () => studio.OwnedWindows.OfType<MoveElementsDialog>().Any() );
+        var dialog = studio.OwnedWindows.OfType<MoveElementsDialog>().Single();
+        Find<TextBox>( dialog, "MoveSource" ).Text = "aside p";
+        Find<TextBox>( dialog, "MoveDestination" ).Text = "section#s";
+        Pump( dialog.PreviewAsync() );
+        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.AutomationStageKeepRules ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        WaitForUi( () => studio.AutomationPlan.Stages.Length == 1 );
+        Check( studio.AutomationPlan.Stages.Single() is { Kind: AutomationStageKind.Move, MoveRule: { Source: "aside p", Destination: "section#s" } }
+               && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
+            "The move editor did not keep the move as a stage, or it changed the book" );
+
+        Execute( studio, "automation-dry-run" );
+        Settle( studio );
+        Check( AppliesPlanAsOneStep( studio, "<section id='s'><h2>Title</h2><p id='a'>Alpha</p></section><aside></aside>" ),
+            "The plan did not move the elements as one step: " + studio.GlobalStatus.Text );
+        Execute( studio, "undo" );
+        Check( Preserved( studio.Session.Project.After!, revision ), "Undo did not restore the book" );
+        studio.CloseTestSession();
+    } );
+
+    /// <summary>Applies the shown dry run and says whether the book now holds <paramref name="expected"/> after one history step.</summary>
+    private static bool AppliesPlanAsOneStep( StudioWindow studio, string expected )
+    {
+        Execute( studio, "automation-apply" );
+        Settle( studio );
+        return studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( expected, StringComparison.Ordinal ) && studio.Session.HistoryCount == 1;
+    }
 }

@@ -3,7 +3,10 @@ namespace Vipl.BookProof.Core;
 /// <summary>The kind of rules a stage of an automation plan runs.</summary>
 public enum AutomationStageKind
 {
-    Text, Css, Html
+    Text, Css, Html,
+
+    /// <summary>A move of elements within each document (#601), as a structural stage of a plan (#598).</summary>
+    Move
 }
 
 /// <summary>
@@ -32,6 +35,9 @@ public sealed record AutomationStage
     /// <summary>The rules of a <see cref="AutomationStageKind.Css"/> stage.</summary>
     public CssTransformRuleSet? CssRules { get; private init; }
 
+    /// <summary>The move of a <see cref="AutomationStageKind.Move"/> stage.</summary>
+    public HtmlMoveRule? MoveRule { get; private init; }
+
     /// <summary>The rules of a <see cref="AutomationStageKind.Html"/> stage.</summary>
     public HtmlTransformRuleSet? HtmlRules { get; private init; }
 
@@ -43,6 +49,11 @@ public sealed record AutomationStage
     public static AutomationStage Of( string name, CssTransformRuleSet rules ) => new( name, AutomationStageKind.Css )
     {
         CssRules = rules ?? throw new ArgumentNullException( nameof( rules ) )
+    };
+
+    public static AutomationStage Of( string name, HtmlMoveRule move ) => new( name, AutomationStageKind.Move )
+    {
+        MoveRule = move ?? throw new ArgumentNullException( nameof( move ) )
     };
 
     public static AutomationStage Of( string name, HtmlTransformRuleSet rules ) => new( name, AutomationStageKind.Html )
