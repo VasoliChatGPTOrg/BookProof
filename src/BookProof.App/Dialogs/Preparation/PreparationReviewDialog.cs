@@ -64,7 +64,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     protected override string PreviewStale => UiText.PreparationPreviewStale;
 
     protected override async Task<PreparationSelection<TOptions, TFinding>> PreviewAsync( CancellationToken ct ) =>
-        PreparationSelection<TOptions, TFinding>.All( await _preview( Options, ct ) );
+        PreparationSelection.All( await _preview( Options, ct ) );
 
     protected override void PreviewEnded() => ShowPreviewDetails();
 

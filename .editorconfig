@@ -134,6 +134,12 @@ dotnet_diagnostic.CA1862.severity = warning
 dotnet_diagnostic.CA1859.severity = none
 dotnet_diagnostic.CA1863.severity = none
 
+# The single-view window stands in for Avalonia's Window on the browser, Android and iOS heads. The shared StudioWindow
+# code sets desktop-only window properties in object initializers, so they stay write-only instance members that accept
+# and ignore the value; static members could not be set there (TD-39).
+[src/BookProof.SingleView/SingleViewWindow.cs]
+dotnet_diagnostic.CA1822.severity = none
+
 # The generators target netstandard2.0, which has no GeneratedRegexAttribute (TD-57).
 [src/BookProof.Generators/**.cs]
 dotnet_diagnostic.SYSLIB1045.severity = none
@@ -142,6 +148,11 @@ dotnet_diagnostic.SYSLIB1045.severity = none
 # folders are not namespace providers; the App's module namespaces follow its folders and stay checked (TD-46).
 [src/BookProof.Core/**.cs]
 resharper_check_namespace_highlighting = none
+
+# Asynchronous archive I/O (TD-42, #542): an async EPUB or project path awaits the asynchronous ZIP and stream calls
+# instead of blocking the thread it runs on, which on the single-threaded browser head is the thread that paints.
+[src/BookProof.Core/**.cs]
+dotnet_diagnostic.CA1849.severity = warning
 
 # The Serbian catalogs hold every entry of the English ones (tests/ci/test_localization.py); brand names, file names,
 # formats and symbols stay the same in both, so an identical value is not an untranslated one (TD-46).

@@ -184,19 +184,11 @@ internal class StudioDialog : Window
         };
         for ( var column = 0; column < panes.Length; column ++ )
         {
-            Place( grid, Text( panes[ column ].Heading, "strong" ), column );
-            Place( grid, panes[ column ].Pane, column, 1 );
+            Place( grid, Text( panes[ column ].Heading, "strong" ), 0, column );
+            Place( grid, panes[ column ].Pane, 1, column );
         }
 
         return grid;
-    }
-
-    /// <summary>Adds a control to a cell of a dialog's grid.</summary>
-    protected static void Place( Grid grid, Control control, int column, int row = 0 )
-    {
-        Grid.SetColumn( control, column );
-        Grid.SetRow( control, row );
-        grid.Children.Add( control );
     }
 
     /// <summary>A named button that runs <paramref name="action"/> inside the dialog.</summary>
@@ -226,7 +218,7 @@ internal class StudioDialog : Window
         };
 
         row.Children.Add( Label( left, leftControl ) );
-        StudioControls.Place( row, Label( right, rightControl ), 0, 1 );
+        Place( row, Label( right, rightControl ), 0, 1 );
         return row;
 
         Control Label( string text, Control field )

@@ -75,7 +75,7 @@ internal sealed partial class CoreSuite
             "The split word was not one change, or the foreign word was not listed with its reason" );
         Check( drafted.Unchanged, "The preview changed a book, a draft or the history" );
 
-        var selection = PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>.All( preview ).Reject( 2 );
+        var selection = PreparationSelection.All( preview ).Reject( 2 );
         var comparison = selection.Compare( 3, 4 );
         Check( comparison.Before.Substring( comparison.BeforeChange.Offset, comparison.BeforeChange.Length ) == "Шекспир</i>ова"
             && comparison.After.Substring( comparison.AfterChange.Offset, comparison.AfterChange.Length ) == "Šekspir</i>ova" && !selection.Compare( 2, 0 ).Accepted,

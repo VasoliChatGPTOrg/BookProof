@@ -163,7 +163,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
                 throw TooLarge( path );
             }
 
-            inflated.Write( buffer, 0, read );
+            await inflated.WriteAsync( buffer.AsMemory( 0, read ), cancellationToken ).ConfigureAwait( false );
         }
 
         return inflated.ToArray();

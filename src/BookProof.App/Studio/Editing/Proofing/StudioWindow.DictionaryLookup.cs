@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
     private async Task<string> OpenOnlineLookupAsync( string word, string? language )
     {
         return OnlineLexicalLookup.Address( word, language ) is { } address
-            ? UiText.Format( await ExternalLinks.OpenAsync( TopLevel.GetTopLevel( this )!, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host )
+            ? UiText.Format( await ExternalLinks.OpenAsync( this, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host )
             : UiText.DictionaryLookupNoWord;
     }
 

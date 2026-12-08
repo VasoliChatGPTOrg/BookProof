@@ -40,7 +40,7 @@ public sealed partial class Book
             while ( ( read = await stream.ReadAsync( buffer.AsMemory(), ct ).ConfigureAwait( false ) ) > 0 )
             {
                 CheckInputSize( content.Length + read );
-                content.Write( buffer, 0, read );
+                await content.WriteAsync( buffer.AsMemory( 0, read ), ct ).ConfigureAwait( false );
             }
         }
         finally

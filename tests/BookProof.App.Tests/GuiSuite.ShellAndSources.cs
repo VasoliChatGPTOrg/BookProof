@@ -2,6 +2,9 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    /// <summary>The most dispatcher and layout passes the header gets to stop moving after a theme or width change (#617).</summary>
+    private const int HeaderSettlePasses = 10;
+
     private void ShellAndSources()
     {
         Test( "Input leases preserve originally disabled controls and overlapping load or write locks",
@@ -140,11 +143,10 @@ internal sealed partial class GuiSuite
                     Pump( studio.ExecuteAsync( theme ) );
                     studio.Width = width;
                     studio.Height = 800;
-                    Dispatcher.UIThread.RunJobs();
-                    studio.UpdateLayout();
                     var search = studio.Commands[ "search-everywhere" ].OfType<Button>().Single();
+                    SettleHeader( search );
                     Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width > 20 && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && Bounds( studio.ProjectLabel ).Right <= Bounds( studio.SaveLabel ).X + .1 && Bounds( studio.SaveLabel ).Right <= Bounds( search ).X + .1 && Bounds( search ).Right <= studio.Bounds.Width,
-                        $"Title/search overlap at {theme} {width}" );
+                        $"Title/search overlap at {theme} {width}: window {studio.Bounds}, title {Bounds( studio.ProjectLabel )}, save {Bounds( studio.SaveLabel )}, search {Bounds( search )}" );
                     Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );
                     var ribbonTabs = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( Bounds ).ToArray();
                     Check( ribbonTabs.All( header => header.Y < Bounds( search ).Bottom && header.Bottom > Bounds( search ).Y ) && ribbonTabs.Max( header => header.Right ) <= Bounds( studio.ProjectLabel ).X + .1,
@@ -206,6 +208,23 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
             return;
             Rect Bounds( Control control ) => new( control.TranslatePoint( default, studio )!.Value, control.Bounds.Size );
+
+            // Issue #617: on macOS a theme switch combined with a narrower window sometimes needed more than one dispatcher
+            // pass before the header measured its new text, so the check read the previous width's geometry. Layout passes
+            // repeat until the header stops moving; the assertion itself is unchanged.
+            void SettleHeader( Button search )
+            {
+                ( Rect, Rect, Rect, Rect ) previous = default;
+                for ( var pass = 0; pass < HeaderSettlePasses; pass ++ )
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    studio.UpdateLayout();
+                    var current = ( studio.Bounds, Bounds( studio.ProjectLabel ), Bounds( studio.SaveLabel ), Bounds( search ) );
+                    if ( pass > 0 && current == previous )
+                        return;
+                    previous = current;
+                }
+            }
         } );
         Test( "Compact ribbon collapses and expands",
             () =>

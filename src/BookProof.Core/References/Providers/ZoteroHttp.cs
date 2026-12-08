@@ -78,7 +78,7 @@ internal static class ZoteroHttp
                     throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ErrorText.ReferenceProviderInvalidResponse );
                 }
 
-                buffer.Write( chunk, 0, read );
+                await buffer.WriteAsync( chunk.AsMemory( 0, read ), limit.Token ).ConfigureAwait( false );
             }
 
             return buffer.ToArray();

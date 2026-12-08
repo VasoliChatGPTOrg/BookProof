@@ -105,5 +105,25 @@ class WorkflowGateTests(unittest.TestCase):
         self.assertNotIn('  workflow_dispatch:', qodana)
 
 
+class AnalyzerPolicyTests(unittest.TestCase):
+    # #542 (TD-42), closing verification "CA1849 enabled for BookProof.Core and clean": an async archive, dictionary
+    # or provider path must await its ZIP and stream calls, because on the single-threaded browser head a blocking
+    # call holds the thread that paints. The build treats warnings as errors, so the entry keeps Core clean.
+    # #539 (TD-39): Directory.Build.props owns the analyzer policy like the language and nullable policy. The SDK's
+    # Recommended set runs in every first-party project with warnings as errors; tests turn off only the Performance
+    # category (TD-47); the trim and AOT analyzers wait for TD-75 (#620), named beside the setting.
+    def test_shared_build_properties_own_the_recommended_analyzer_policy(self):
+        props = (ROOT / 'Directory.Build.props').read_text(encoding='utf-8')
+        self.assertIn('<AnalysisMode>Recommended</AnalysisMode>', props)
+        self.assertIn('<TreatWarningsAsErrors>true</TreatWarningsAsErrors>', props)
+        self.assertRegex(props, r"<AnalysisModePerformance Condition=\"[^\"]*/tests/[^\"]*\">None</AnalysisModePerformance>")
+        self.assertIn('#620', props)
+
+    def test_core_reports_blocking_calls_in_asynchronous_code(self):
+        editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
+        core = editorconfig.split('[src/BookProof.Core/**.cs]')[1:]
+        self.assertTrue(any('dotnet_diagnostic.CA1849.severity = warning' in section.split('\n[')[0] for section in core))
+
+
 if __name__ == '__main__':
     unittest.main()

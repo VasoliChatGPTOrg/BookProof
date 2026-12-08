@@ -85,7 +85,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             Classes = { "studio-design-definition" },
             Children = { _roles }
         };
-        StudioControls.Place( editor, _form, 0, 1 );
+        Place( editor, _form, 0, 1 );
         var fields = new StackPanel
         {
             Classes = { "studio-dialog-form" },

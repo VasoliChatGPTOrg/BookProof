@@ -4,7 +4,11 @@ namespace Vipl.BookProof.Core;
 
 public sealed record DraftReview( long Version, Comparison? Comparison, ValidationCheck Validation );
 
-public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null )
+/// <summary>
+/// Compares and validates the current drafts on one worker at a time. It owns that worker's semaphore and is disposed by
+/// its owner, the application's service provider, after the last window closed.
+/// </summary>
+public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRow>>? inspect = null ) : IDisposable
 {
     private static readonly CompareOptions PrintedPageOptions = new();
 
@@ -250,5 +254,18 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     {
         var findings = Inspector.InspectIssues( project.After!, project.Profile, cancellationToken );
         return project.Before is null ? findings : findings.Concat( Inspector.CompareSemantics( project.Before, project.After!, cancellationToken ).Where( row => row.Severity != InformationSeverity ) );
+    }
+
+    /// <summary>
+    /// Disposes the worker semaphore when no analysis holds it. Work still running when the owner closes keeps it until it
+    /// releases it in its finally block; the semaphore then holds no system handle, because this class never reads its
+    /// AvailableWaitHandle, and later calls stop at their cancelled token before they wait.
+    /// </summary>
+    public void Dispose()
+    {
+        if ( _worker.Wait( 0 ) )
+        {
+            _worker.Dispose();
+        }
     }
 }

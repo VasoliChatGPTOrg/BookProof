@@ -81,6 +81,21 @@ at HINT level; what is not wanted is configured off with a reason, not left to h
   crash-probe findings in `qodana.yaml` only with their exact IDs and reasons.
   Qodana's sanity check still reports 36 compiler errors in the print sources
   (PeachPDF references), not counted in the gate.
+- **Build 809 (`d40f4969`).** InspectCode failed in 19 s: the parallel Debug
+  solution build raced on `BookProof.Generators.deps.json`; `3439e01a` builds
+  it with `-m:1` like every other job. Build 811 is the first run with it.
+- **Task by task (owner request of 2026-12-08).** Closed with CI evidence from
+  build 808 (`9e9a1aad`): #582, #612, #613, #614, #615 (test job: 707 GUI checks,
+  17 captures, CI policy) and #537 (browser job: large export in all three
+  engines). #616 (TD-74): the cause is not capture order. #467 hoisted the
+  dictionary dialog's column-first `Place` into `StudioDialog`, where it hid the
+  global row-first `StudioControls.Place` in every dialog, so eight dialogs and
+  the palette rows drew their parts over each other; the fix removes it, with
+  GUI checks that fail on the old code. #610: SingleView regression check added.
+  #542 (TD-42): the ZIP calls were already asynchronous; CA1849 is now enforced
+  in Core and its three `MemoryStream.Write` sites await `WriteAsync`. TD-58 to
+  TD-63 and #543 close once a CI InspectCode run reports zero; TD-59 and TD-63
+  rules are now in AGENTS.md and the C# skill. #539 (TD-39) is being measured.
 - **Next.** Start a CI run on main; fix anything InspectCode or Qodana names,
   then continue the open TD issues in #611. All work is on main.
 

@@ -156,7 +156,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             Content = form,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
         } );
-        StudioControls.Place( content, new ScrollViewer
+        Place( content, new ScrollViewer
         {
             Content = details,
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
@@ -217,7 +217,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         };
         var buttons = Row( helpers );
         buttons.Classes.Add( "studio-style-editor-helpers" );
-        StudioControls.Place( row, buttons, 0, 1 );
+        Place( row, buttons, 0, 1 );
         return row;
     }
 

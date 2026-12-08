@@ -166,7 +166,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Classes = { "studio-dialog-pair" },
             Children = { own }
         };
-        StudioControls.Place( columns, commands, 0, 1 );
+        Place( columns, commands, 0, 1 );
         Content = PreviewForm( [ DialogTitle( Title ), Pair( UiText.WorkspaceName, _name, UiText.WorkspaceOpensWith, _initial ), builtIn, _preview, _error ], _save, columns );
         ShowCatalog();
         ShowDesign();
