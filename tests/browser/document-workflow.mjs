@@ -117,7 +117,13 @@ async function editChapter(page, engine, shots) {
     const undone = await page.screenshot({ clip: SOURCE_SURFACE, path: join(shots, `${engine}-document-undo.png`) });
     assert.ok(!edited.equals(undone), 'Undo did not change the rendered editor');
     await placeParagraphCaret(page);
+    // Issue #574, restored from #404 (edit text, undo, export and reopen): builds 716 and 719 inserted the edit with
+    // keyboard.insertText after </html> and exported the chapter without it. Avalonia's browser host takes text from
+    // keydown and compositionend only, so a bare beforeinput/input pair never reaches the editor. This check keeps
+    // such lost input apart from an export that loses a committed edit.
     await page.keyboard.type(EDIT);
+    const committed = await page.screenshot({ clip: SOURCE_SURFACE, path: join(shots, `${engine}-document-edit.png`) });
+    assert.ok(!committed.equals(undone), 'The typed browser edit did not reach the Code editor');
 }
 
 async function checkSystemTheme(page, engine, shots) {

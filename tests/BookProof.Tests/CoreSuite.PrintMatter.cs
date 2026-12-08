@@ -62,6 +62,10 @@ internal sealed partial class CoreSuite
         // page or an inserted metadata page holds the title and author, the metadata page also publisher, language, ISBN,
         // series and description): the cover mode and the metadata page decide whether the book's cover page is printed
         // and the lines of the title page; a cover page is a document that shows one image and no text.
+        // Issue #593 ("title page order/labels"; "output-language vs layout semantics"), changing the #457 test of 7281397d:
+        // the details carry labels in the output language where the application has them (here Serbian Latin, English for an
+        // English override) and none in another language, the publication date joins them, and the cover settings are read
+        // as values the print arranges instead of a single "not used" flag.
         await Test( "The cover mode and the metadata page decide whether the book's cover page is printed and which lines the generated title page holds",
             () =>
             {
@@ -69,20 +73,28 @@ internal sealed partial class CoreSuite
                 PrintTitleLine[] title = [ new( PrintTitleLineKind.Title, "Štampa i „korice“" ), new( PrintTitleLineKind.Author, "Петар Петровић, Ana Anić" ) ];
                 PrintTitleLine[] details = [ .. new[]
                 {
-                    "Издавач д.о.о.", "sr-Latn", "ISBN 9788652100001", "Edicija, 3", "Opis — knjige."
-                }.Select( text => new PrintTitleLine( PrintTitleLineKind.Detail, text ) ) ];
+                    ( "Издавач д.о.о.", "Izdavač" ), ( "sr-Latn", "Jezik" ), ( "9788652100001", "ISBN" ), ( "Edicija, 3", "Edicija" ), ( "2026-05-01", "Datum izdanja" ), ( "Opis — knjige.", "Opis" )
+                }.Select( line => new PrintTitleLine( PrintTitleLineKind.Detail, line.Item1, line.Item2 ) ) ];
 
-                Check( Matter() is { OmitsSourceCover: false, TitlePage.IsEmpty: true, ReplacementCoverNotUsed: false } && Matter( ( "coverMode", "source-existing" ) ) == PrintFrontMatter.None with
-                {
-                    TitlePage = Matter().TitlePage
-                },
+                Check( Matter() is { CoverMode: PrintCoverMode.Source, CoverFile: "", PrefersSourceCover: true, PreservesCoverAspect: true, TitlePage.IsEmpty: true, TitlePageLanguage: "sr-Latn" }
+                       && Matter( ( "coverMode", "source-existing" ) ) == Matter() && Matter().Arrange( true, false ) == new PrintCoverArrangement( true, false, null )
+                       && PrintFrontMatter.None is { CoverMode: PrintCoverMode.Source, CoverFile: "", TitlePage.IsEmpty: true },
                     "A profile that states nothing does not print the book as it is" );
-                Check( Matter( ( "coverMode", "omit" ) ) is { OmitsSourceCover: true, TitlePage.IsEmpty: true }, "Omitting the cover generated a page" );
-                Check( Matter( ( "coverMode", "generated-title-page" ) ) is { OmitsSourceCover: true } generated && generated.TitlePage.SequenceEqual( title ), "A generated title page is not the title and the author in place of the cover" );
-                Check( Matter( ( "metaPage", true ) ) is { OmitsSourceCover: false } page && page.TitlePage.SequenceEqual( [ .. title, .. details ] ), "A metadata page does not add the details the output metadata holds" );
-                Check( Matter( ( "coverMode", "omit" ), ( "metaPage", true ), ( "coverFile", @"C:\\slike\\korice.png" ) ) is { OmitsSourceCover: true, ReplacementCoverNotUsed: true } both
-                       && both.TitlePage.SequenceEqual( [ .. title, .. details ] ),
+                Check( Matter( ( "coverMode", "omit" ) ) is { CoverMode: PrintCoverMode.Omit, TitlePage.IsEmpty: true } omit && omit.Arrange( true, false ) == new PrintCoverArrangement( false, false, null ),
+                    "Omitting the cover generated a page" );
+                Check( Matter( ( "coverMode", "generated-title-page" ) ) is { CoverMode: PrintCoverMode.GeneratedTitlePage } generated && generated.TitlePage.SequenceEqual( title )
+                       && generated.Arrange( true, false ).PrintsSourceCover is false,
+                    "A generated title page is not the title and the author in place of the cover" );
+                Check( Matter( ( "metaPage", true ) ) is { CoverMode: PrintCoverMode.Source } page && page.TitlePage.SequenceEqual( [ .. title, .. details ] ), "A metadata page does not add the details the output metadata holds" );
+                Check( Matter( ( "coverMode", "omit" ), ( "metaPage", true ), ( "coverFile", @"C:\\slike\\korice.png" ) ) is { CoverMode: PrintCoverMode.Omit, CoverFile: @"C:\\slike\\korice.png" } both
+                       && both.Arrange( true, false ) == new PrintCoverArrangement( false, false, PrintReplacementCoverUnused.CoverOmitted ) && both.TitlePage.SequenceEqual( [ .. title, .. details ] ),
                     "A named replacement cover was not reported, or the metadata page was lost with the cover omitted" );
+
+                var english = Details( "en-GB" ).Select( line => line.Label );
+                var german = Details( "de" );
+                Check( english.SequenceEqual( [ "Publisher", "Language", "ISBN", "Series", "Publication date", "Description" ] )
+                       && german.All( line => line.Label.Length == 0 ) && german[ 2 ].Text == "ISBN 9788652100001",
+                    "The metadata page is not labelled in the output language, or is labelled in a language the page is not in" );
 
                 var bare = PrintFrontMatter.Read( PrintProfileStating( ( "metaPage", true ) ), PrintOutputMetadata.Read( PrintProfileStating(), [], "bez-naslova.epub" ) );
                 Check( bare.TitlePage.SequenceEqual( [ new( PrintTitleLineKind.Title, "bez-naslova.epub" ) ] ), "A book without metadata got empty lines on its title page" );
@@ -105,6 +117,13 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
 
                 PrintFrontMatter Matter( params ( string Key, object Value )[] values ) => PrintFrontMatter.Read( PrintProfileStating( values ), output );
+
+                PrintTitleLine[] Details( string language )
+                {
+                    var profile = PrintProfileStating( ( "metaPage", true ), ( "metaLanguage", language ) );
+                    var stated = PrintOutputMetadata.Read( profile, BookSnapshot.Capture( withCover ).Metadata, "knjiga.epub" );
+                    return [ .. PrintFrontMatter.Read( profile, stated ).TitlePage.Where( line => line.Kind == PrintTitleLineKind.Detail ) ];
+                }
             } );
 
         await Test( "A print shows the book's cover page, a generated title page or neither as the profile says, puts the metadata page after the cover and carries the output metadata into the PDF",
@@ -123,7 +142,8 @@ internal sealed partial class CoreSuite
 
                 var detailed = PageTexts( ( await Print( withCover, ( "metaPage", true ), ( "metaTitle", "Наслов за штампу" ) ) ).Layout );
                 Check( detailed.Length == source.Length + 1 && detailed[ 0 ].Length == 0 && detailed[ 2 .. ].SequenceEqual( source[ 1 .. ] )
-                       && detailed[ 1 ].StartsWith( "Наслов за штампу Петар Петровић, Ana Anić Издавач д.о.о. sr-Latn ISBN 9788652100001 Edicija, 3 Opis", StringComparison.Ordinal ),
+                       && detailed[ 1 ].StartsWith( "Наслов за штампу Петар Петровић, Ana Anić Izdavač: Издавач д.о.о. Jezik: sr-Latn ISBN: 9788652100001 Edicija: Edicija, 3 Datum izdanja: 2026-05-01 Opis:",
+                           StringComparison.Ordinal ),
                     "The metadata page does not follow the cover page with the output metadata: " + string.Join( " | ", detailed ) );
 
                 var coverless = await PrintMatterBook( PrintMatterMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
@@ -133,10 +153,13 @@ internal sealed partial class CoreSuite
                 Check( titled.Length == plain.Length + 1 && titled[ 0 ].StartsWith( "Štampa i „korice“", StringComparison.Ordinal ) && titled[ 1 .. ].SequenceEqual( plain ),
                     "A book without a cover page did not get its generated title page before the text" );
 
+                // Issue #593 ("file/type validation"), changing this #457 check of 7281397d: a replacement cover named by a relative
+                // path is now read and refused as such, where #457 reported every named file as not used.
                 var limited = await Print( withCover, ( "coverFile", "korice.png" ), ( "metaLanguage", "nije jezik!" ) );
-                Check( limited.Layout.Findings.Where( finding => finding.Kind is PrintFindingKind.OutputLanguageNotValid or PrintFindingKind.ReplacementCoverNotUsed ).Select( finding => finding.Message )
-                        .SequenceEqual( [ ErrorText.PrintOutputLanguageNotValid, ErrorText.PrintReplacementCoverNotUsed ] ) && PageTexts( limited.Layout ).SequenceEqual( source ),
-                    "A replacement cover and an unreadable output language were not findings that leave the print as it is" );
+                Check( limited.Layout.Findings.Where( finding => finding.Kind is PrintFindingKind.OutputLanguageNotValid or PrintFindingKind.ReplacementCoverNotReadable ).Select( finding => finding.Message )
+                        .SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.NotAbsolute, "korice.png" ), ErrorText.PrintOutputLanguageNotValid ] )
+                       && PageTexts( limited.Layout ).SequenceEqual( source ),
+                    "A relative replacement cover and an unreadable output language were not findings that leave the print as it is" );
 
                 var inherited = await Print( withCover );
                 var overridden = await Print( withCover, ( "metaTitle", "Output Title 457" ), ( "metaAuthor", "Output Author 457" ), ( "metaTags", "output-tag-457" ) );

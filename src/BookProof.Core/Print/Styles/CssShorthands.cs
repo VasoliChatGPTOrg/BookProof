@@ -50,6 +50,16 @@ internal static class CssShorthands
     internal static bool IsKnown( string property ) => property.ToLowerInvariant() is var name && ( FourSided.ContainsKey( name ) || Lines.ContainsKey( name ) );
 
     /// <summary>
+    /// Issue #587 (unsupported shorthand): the shorthands that may set a colour among their parts. Only the box shorthands of
+    /// <see cref="Lines"/> can be written as longhands; the others keep their colour under the colour filter.
+    /// </summary>
+    private static readonly FrozenSet<string> ColorShorthands = FrozenSet.Create( StringComparer.Ordinal,
+        [ .. Lines.Keys, "background", "text-decoration", "column-rule", "text-emphasis", "border-block", "border-inline", "border-block-start", "border-block-end", "border-inline-start", "border-inline-end" ] );
+
+    /// <summary>Whether a property, in lower case, is a shorthand that may set a colour among its parts.</summary>
+    internal static bool HoldsColor( string property ) => ColorShorthands.Contains( property );
+
+    /// <summary>
     /// The longhands a shorthand declaration sets, in the order CSS lists them, or null when the property is not a
     /// known shorthand or its value cannot be split with certainty.
     /// </summary>

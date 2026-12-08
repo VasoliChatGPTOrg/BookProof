@@ -1,0 +1,79 @@
+using Avalonia.Media.Imaging;
+
+namespace Vipl.BookProof.App.Shell.Panels;
+
+/// <summary>
+/// The editor of a file setting, the replacement cover image (#593): the path as the profile writes it across the field, a Browse
+/// button below it that asks for an image file, and a preview of the image the print will use with its size and type. The preview shows
+/// only an image the print can read, so a missing or refused file shows none and the field's problems line says why.
+/// A picker that is cancelled states nothing.
+/// </summary>
+internal sealed class PrintFileField
+{
+    private readonly Func<Task<string?>>? _pick;
+    private Bitmap? _shown;
+
+    internal PrintFileField( PrintSettingDefinition definition, string value, Func<Task<string?>>? pick, Action<PrintSettingValue> state )
+    {
+        _pick = pick;
+        Path = new()
+        {
+            Text = value,
+            MaxLength = PrintSettingDefinition.MaximumTextLength
+        };
+        Browse = new()
+        {
+            Content = UiText.PrintSettingBrowseFile,
+            Classes = { StudioClasses.CommandSurface, StudioClasses.Command },
+            IsEnabled = pick is not null
+        };
+        Describe( Browse, UiText.Format( UiText.PrintSettingBrowseFileNamed, PrintSettingText.Label( definition ) ) );
+        Preview = new()
+        {
+            Name = "PrintSettingPreview_" + definition.Key,
+            Classes = { StudioClasses.PrintCoverPreview }
+        };
+        Describe( Preview, UiText.PrintCoverPreview );
+        Details = Text( "", StudioClasses.Muted );
+        Root = new()
+        {
+            Classes = { StudioClasses.PrintSetting },
+            Children = { Path, Browse, Preview, Details }
+        };
+        ShowPreview( value );
+        Path.TextChanged += ( _, _ ) =>
+        {
+            ShowPreview( Path.Text ?? "" );
+            state( PrintSettingValue.Of( Path.Text ?? "" ) );
+        };
+        Browse.Click += async ( _, _ ) => await BrowseAsync();
+    }
+
+    internal StackPanel Root { get; }
+    internal TextBox Path { get; }
+    internal Button Browse { get; }
+    internal Image Preview { get; }
+    internal TextBlock Details { get; }
+
+    /// <summary>Asks for an image file and states its path; a cancelled picker leaves the field and the profile as they were.</summary>
+    internal async Task BrowseAsync()
+    {
+        if ( _pick is null || await _pick() is not { } picked )
+            return;
+        Path.Text = picked;
+    }
+
+    /// <summary>Shows the image at the path as the print would read it, or nothing where the print could not.</summary>
+    private void ShowPreview( string path )
+    {
+        var trimmed = path.Trim();
+        var cover = trimmed.Length == 0 ? null : PrintReplacementCover.Load( trimmed, out _ );
+        var image = cover is null ? null : DesignImages.Decode( cover.Bytes );
+        Preview.Source = image;
+        _shown?.Dispose();
+        _shown = image;
+        Preview.IsVisible = image is not null;
+        Details.IsVisible = image is not null;
+        Details.Text = image is null || cover is null ? "" : UiText.Format( UiText.PrintCoverPreviewDetails, image.PixelSize.Width, image.PixelSize.Height, cover.MediaType );
+    }
+}

@@ -90,6 +90,77 @@ internal static class PrintSettingText
         ? UiText.Format( UiText.PrintSettingStoredNotApplied, Label( definition ), Value( definition, value ), issue )
         : UiText.Format( UiText.PrintSettingStored, Label( definition ), Value( definition, value ) );
 
+    /// <summary>
+    /// Issue #587 (effective computed preview): what the print does with the setting's value together with the others,
+    /// one sentence per line: the line height of the body text and how it was decided, the space between paragraphs, the
+    /// stated space a spacing mode replaces, and what the style policy does to the book's own styles: at the minimum line
+    /// height the line heights it raises and those it cannot compare, at the colour filter the shorthands that keep their
+    /// colour, at the inline styles toggle the style attributes the print leaves out. Empty for a setting whose own status
+    /// says everything.
+    /// </summary>
+    internal static IEnumerable<string> Computed( PrintSettingStatus status )
+    {
+        var key = status.Definition.Key;
+        if ( status.Paragraph is { } paragraph )
+        {
+            if ( PrintParagraphStyle.LineHeightKeys.Contains( key ) )
+            {
+                yield return LineHeight( paragraph );
+            }
+            else if ( Spacing( paragraph, key ) is { } spacing )
+            {
+                yield return spacing;
+            }
+        }
+
+        if ( status.BookStyles is not { } styles )
+        {
+            yield break;
+        }
+        ( int Count, string Text )[] counted = key switch
+        {
+            PrintLineHeightFloor.SettingKey => [ ( styles.Raised, UiText.PrintSettingComputedRaised ), ( styles.NotRaised, UiText.PrintSettingComputedNotRaised ) ],
+            PrintStylePolicy.ColorFilterKey => [ ( styles.NotFiltered, UiText.PrintSettingComputedNotFiltered ) ],
+            _ => [ ( styles.StyleAttributesLeftOut, UiText.PrintSettingComputedStyleAttributesLeftOut ) ]
+        };
+        foreach ( var ( count, text ) in counted.Where( entry => entry.Count > 0 ) )
+        {
+            yield return UiText.Format( text, count );
+        }
+    }
+
+    /// <summary>The line height of the body text in the print and which setting decided it.</summary>
+    private static string LineHeight( PrintParagraphStyle paragraph )
+    {
+        var amount = paragraph.LineHeightAmount.ToString( CultureInfo.CurrentCulture );
+        return paragraph.LineHeightRule switch
+        {
+            PrintLineHeightRule.Exact => UiText.Format( UiText.PrintSettingComputedExactLine, amount ),
+            PrintLineHeightRule.Minimum => UiText.Format( UiText.PrintSettingComputedMinimumLine, amount ),
+            PrintLineHeightRule.Book => UiText.Format( UiText.PrintSettingComputedBookLine, amount ),
+            _ => UiText.Format( UiText.PrintSettingComputedNormalLine, amount )
+        };
+    }
+
+    /// <summary>
+    /// The space between paragraphs in the print, at a spacing mode or the blank line size; at the space before or after, that
+    /// a spacing mode replaces it, or nothing while it applies.
+    /// </summary>
+    private static string? Spacing( PrintParagraphStyle paragraph, string key )
+    {
+        if ( PrintParagraphStyle.SpacingModeKeys.Contains( key ) )
+        {
+            return paragraph.Spacing switch
+            {
+                PrintParagraphSpacing.None => UiText.PrintSettingComputedNoSpacing,
+                PrintParagraphSpacing.BlankLine => UiText.Format( UiText.PrintSettingComputedBlankLine, paragraph.BlankLineSize.ToString( CultureInfo.CurrentCulture ) ),
+                _ => UiText.PrintSettingComputedStatedSpacing
+            };
+        }
+
+        return paragraph.SpacingModeKey is { } mode && PrintSettingRegistry.Find( mode ) is { } toggle ? UiText.Format( UiText.PrintSettingComputedUnusedWhile, Label( toggle ) ) : null;
+    }
+
     private static IEnumerable<string> Notes( PrintSettingStatus status )
     {
         if ( status.Conflict is { } conflict )

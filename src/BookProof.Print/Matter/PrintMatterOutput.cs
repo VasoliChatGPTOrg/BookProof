@@ -1,0 +1,70 @@
+using PeachDrawing.PDF;
+
+namespace Vipl.BookProof.Print;
+
+/// <summary>
+/// What the cover and metadata settings of a profile bring to one print (#457, #593): the replacement cover image read for
+/// it, the findings about the cover and the output metadata, and the document information and XMP metadata of its PDF.
+/// </summary>
+internal static class PrintMatterOutput
+{
+    /// <summary>
+    /// Reads the replacement cover image where the cover mode prints one, or reports why it cannot be read; a mode that
+    /// prints no cover reads no file. The book's own cover is printed where the image cannot be read.
+    /// </summary>
+    internal static PrintReplacementCover? LoadCover( PrintFrontMatter matter, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        if ( matter.CoverMode != PrintCoverMode.Source || matter.CoverFile.Length == 0 )
+            return null;
+        var cover = PrintReplacementCover.Load( matter.CoverFile, out var problem );
+        if ( problem is { } reason )
+        {
+            findings.Add( new( PrintFindingKind.ReplacementCoverNotReadable, PrintReplacementCover.Message( reason, matter.CoverFile ) ) );
+        }
+
+        return cover;
+    }
+
+    /// <summary>What the output metadata states that the PDF cannot carry: a language, date or rating it cannot read, and fields it has no place for.</summary>
+    internal static IEnumerable<PrintFinding> MetadataFindings( PrintOutputMetadata metadata, PrintPdfSettings settings )
+    {
+        if ( metadata.LanguageNotValid )
+        {
+            yield return new( PrintFindingKind.OutputLanguageNotValid, ErrorText.PrintOutputLanguageNotValid );
+        }
+
+        if ( metadata.PublicationDateNotValid )
+        {
+            yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( ErrorText.PrintPublicationDateNotValid, metadata.PublicationDate ) );
+        }
+
+        if ( metadata.RatingNotValid )
+        {
+            yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( ErrorText.PrintRatingNotValid, metadata.Rating, PrintOutputMetadata.MaximumRating ) );
+        }
+
+        var pdf = PrintPdfMetadata.Map( metadata, IsPdfA( settings ) );
+        if ( !pdf.NotWrittenUndated.IsEmpty )
+        {
+            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNeedsPublicationDate, string.Join( ", ", pdf.NotWrittenUndated ) ) );
+        }
+
+        if ( !pdf.NotWrittenInPdfA.IsEmpty )
+        {
+            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, string.Join( ", ", pdf.NotWrittenInPdfA ) ) );
+        }
+    }
+
+    /// <summary>States the creation date and the XMP metadata of the output in the options of its PDF; the same output always gives the same values.</summary>
+    internal static void Describe( PdfComposerOptions options, PrintOutputMetadata metadata, PrintPdfSettings settings )
+    {
+        var pdf = PrintPdfMetadata.Map( metadata, IsPdfA( settings ) );
+        options.CreationDate = pdf.CreationDate;
+        if ( pdf.Xmp is { } xmp )
+        {
+            options.CustomXmpProperties.Add( xmp );
+        }
+    }
+
+    private static bool IsPdfA( PrintPdfSettings settings ) => settings.Format != PrintPdfFormat.Pdf;
+}

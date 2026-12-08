@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
 
     private PrintSettingsPanel BuildPrintSettings()
     {
-        var panel = new PrintSettingsPanel( _names, _runtime.PaperFavorites );
+        var panel = new PrintSettingsPanel( _names, _runtime.PaperFavorites, () => Storage.PickAsync( StorageProvider, UiText.PrintCoverFilePick, [ .. ImageAsset.FilePatterns ] ) );
         panel.Edited += KeepPrintProfile;
         return panel;
     }
@@ -365,7 +365,7 @@ public sealed partial class StudioWindow
     }
 
     private void RegisterPrintPreviewCommand( string id, PrintPreviewCommand preview ) =>
-        _commandRouter.Register( id, () => RunPrintPreviewCommand( preview ), PrintPreviewUnavailable );
+        _commandRouter.Register( id, () => RunPrintPreviewCommand( preview ), preview == PrintPreviewCommand.Compare ? PrintCompareUnavailable : PrintPreviewUnavailable );
 
     private void RegisterPrintOutputCommand( string id, PrintOutputCommand output ) =>
         _commandRouter.Register( id, () => RunPrintOutputCommandAsync( output ), PrintPreviewUnavailable );

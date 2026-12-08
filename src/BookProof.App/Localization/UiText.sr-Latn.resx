@@ -9078,9 +9078,6 @@ Predlog: {4}</value>
   <data name="PrintCommandNeedsPrinter" xml:space="preserve">
     <value>„{0}“ još nije dostupno: potrebno je slanje na štampač, koje još ne postoji (GitHub prijava #{1}). „Izvezi PDF“ upisuje istu štampu u datoteku.</value>
   </data>
-  <data name="PrintCommandNeedsComparison" xml:space="preserve">
-    <value>„{0}“ još nije dostupno: potrebno je poređenje štampe, koje još ne postoji (GitHub prijava #{1}).</value>
-  </data>
   <data name="PrintCommandNeedsPreparation" xml:space="preserve">
     <value>„{0}“ još nije dostupno: štampa još ne primenjuje podešavanja pripreme i pravila transformacije, pa nema izmena pripreme koje bi se prikazale (GitHub prijava #{1}). Uređivači pravila za tekst, CSS i HTML prikazuju izmene svojih pravila pre primene.</value>
   </data>
@@ -9870,11 +9867,35 @@ Predlog: {4}</value>
   <data name="PrintSettingCoverAspect" xml:space="preserve">
     <value>Zadrži odnos stranica korica</value>
   </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Uklapa zamensku sliku u površinu teksta uz njene proporcije; isključeno, slika ispunjava površinu. Sopstvena strana s koricama štampa se kako je knjiga oblikuje.</value>
+  </data>
   <data name="PrintSettingPreferSourceCover" xml:space="preserve">
     <value>Daj prednost izvornoj slici korica</value>
   </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>Uključeno, zamenska slika se štampa samo za knjigu bez sopstvene strane s koricama; isključeno, ona zamenjuje stranu s koricama knjige.</value>
+  </data>
   <data name="PrintSettingCoverFile" xml:space="preserve">
     <value>Zamenska slika korica</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>PNG, JPEG, GIF ili WebP datoteka na ovom računaru, koja se koristi samo u štampi: profil čuva njenu putanju, a slika se ne kopira ni u projekat ni u EPUB. Korice knjige u radnom prostoru Objavljivanje menjaju sopstvene korice knjige.</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Pregledaj…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Izaberite datoteku za {0}</value>
+  </data>
+  <data name="PrintCoverFilePick" xml:space="preserve">
+    <value>Izaberite zamensku sliku korica</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Pregled zamenskih korica</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
   </data>
   <data name="PrintSettingMetaPage" xml:space="preserve">
     <value>Umetni stranu sa metapodacima</value>
@@ -9913,7 +9934,7 @@ Predlog: {4}</value>
     <value>Zamena jezika</value>
   </data>
   <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje metapodatke knjige. Navodi jezik PDF-a i generisane naslovne strane; tekst knjige se slaže i deli na slogove na njenom sopstvenom jeziku.</value>
   </data>
   <data name="PrintSettingMetaISBN" xml:space="preserve">
     <value>Zamena ISBN-a</value>
@@ -9943,7 +9964,7 @@ Predlog: {4}</value>
     <value>Zamena datuma izdanja</value>
   </data>
   <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje metapodatke knjige. Datum kao što je 2026-05-01, 2026-05 ili 2026, koji PDF navodi kao datum nastanka.</value>
   </data>
   <data name="PrintSettingMetaProducer" xml:space="preserve">
     <value>Zamena proizvođača</value>
@@ -9961,7 +9982,7 @@ Predlog: {4}</value>
     <value>Zamena ocene</value>
   </data>
   <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
-    <value>Prazno nasleđuje metapodatke knjige.</value>
+    <value>Prazno nasleđuje Calibre ocenu knjige. Zvezdice od 0 do 5, na primer 4.5.</value>
   </data>
   <data name="PrintSettingTocMode" xml:space="preserve">
     <value>Izvor sadržaja</value>
@@ -10031,6 +10052,12 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Fusnote</value>
+  </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Numerisanje fusnota</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Naslov napomena</value>
   </data>
   <data name="PrintSettingHeaderOffset" xml:space="preserve">
     <value>Rastojanje zaglavlja</value>
@@ -10151,6 +10178,15 @@ Predlog: {4}</value>
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>Kraj poglavlja</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Neprekidno</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Iznova u svakom poglavlju</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>Kao u knjizi</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Nametni XPath pravila</value>
@@ -10397,6 +10433,42 @@ Predlog: {4}</value>
   </data>
   <data name="PrintSettingStateWaitsFor" xml:space="preserve">
     <value>Deluje samo dok je „{0}“ uključeno</value>
+  </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>U štampi: razmak redova tačno {0} pt</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>U štampi: prored {0} × veličina slova, podignut na najmanji</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>U štampi: prored {0} × veličina slova</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>U štampi: prored same knjige, {0} × veličina slova</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Proredi iz pravila i stilova same knjige podignuti na najmanji: {0}; knjiga ih zadržava</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Proredi knjige koji se ne porede sa najmanjim, jer nisu zadati u odnosu na veličinu slova: {0}</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Štampa ga ne koristi dok je „{0}“ uključeno</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>U štampi: bez razmaka između pasusa</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>U štampi: prazan red od {0} em između pasusa</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>U štampi: razmak pre i posle svakog pasusa</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Skraćene deklaracije knjige koje zadržavaju boju, jer ih štampa ne rastavlja: {0}</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Atributi style iz knjige koje štampa izostavlja: {0}; knjiga ih zadržava</value>
   </data>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>Iz CSS-a knjige ({1}): {0}</value>
@@ -10695,6 +10767,42 @@ Predlog: {4}</value>
   <data name="PrintPreviewFailed" xml:space="preserve">
     <value>Pregled štampe nije mogao da se napravi: {0}</value>
   </data>
+  <data name="PrintCompareAfter" xml:space="preserve">
+    <value>Posle: revizija</value>
+  </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Pre: original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Pre: profil pre izmene „{0}“</value>
+  </data>
+  <data name="PrintCompareBeforeUnit" xml:space="preserve">
+    <value>Pre: {0}</value>
+  </data>
+  <data name="PrintCompareNoUnit" xml:space="preserve">
+    <value>Nema u ovoj štampi</value>
+  </data>
+  <data name="PrintCompareSame" xml:space="preserve">
+    <value>nijedna strana se ne razlikuje</value>
+  </data>
+  <data name="PrintCompareDiffers" xml:space="preserve">
+    <value>razlikuje se {0} od {1} strana</value>
+  </data>
+  <data name="PrintCompareShownDiffer" xml:space="preserve">
+    <value>prikazane strane se razlikuju</value>
+  </data>
+  <data name="PrintCompareShownSame" xml:space="preserve">
+    <value>prikazane strane su iste</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>„{0}“ traži original ili izmenjeno podešavanje štampe u ovom projektu, sa kojim bi se štampa uporedila.</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>Štampa za poređenje nije mogla da se napravi: {0}</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>Nema sa čim da se štampa uporedi: projekat nema original ni raniji profil.</value>
+  </data>
   <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
     <value>Za štampu je potrebna desktop aplikacija; ovo izdanje nema mehanizam štampe.</value>
   </data>
@@ -10723,7 +10831,10 @@ Predlog: {4}</value>
     <value>Strana sa napustom izlazi izvan površine tabaka koja može da se štampa.</value>
   </data>
   <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
-    <value>Strane u svojoj veličini ne staju na površinu tabaka koja može da se štampa, pa njegove strane ne mogu da se prikažu; ništa se ne skalira.</value>
+    <value>Tabak ne može da primi ove strane u njihovoj veličini: strane jedne strane tabaka sa napustom traže {0} × {1} mm, a površina tabaka koja može da se štampa ima {2} × {3} mm. Izaberite veći tabak, manje strana po strani tabaka, manje margine štampača ili manji napust; ništa se ne skalira.</value>
+  </data>
+  <data name="PrintPreviewSheetsDoNotFit" xml:space="preserve">
+    <value>Strane tabaka ne mogu da se prikažu: strane jedne strane tabaka sa napustom traže {0} × {1} mm, a tabak štampa {2} × {3} mm.</value>
   </data>
   <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
     <value>Presavijeni tabaci traže obe strane, a profil štampa samo jednu.</value>

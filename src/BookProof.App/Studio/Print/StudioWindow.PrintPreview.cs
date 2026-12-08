@@ -1,7 +1,8 @@
 namespace Vipl.BookProof.App;
 
 // The print preview of the Print workspace (#446): a pane beside the revision that shows the print of the revision with
-// its drafts and the project's profile, laid out again in the background once either changed.
+// its drafts and the project's profile, laid out again in the background once either changed. Before and after (#591)
+// lays out the print it is compared with too, by the same engine, and shows both at one scale.
 public sealed partial class StudioWindow
 {
     private readonly LatestOperation _printPreviewRefresh = new();
@@ -9,6 +10,20 @@ public sealed partial class StudioWindow
 
     /// <summary>The revision, its resources, documents and drafts, and the profile the shown or awaited print was asked for.</summary>
     private ( EditingSession? Session, Book? Book, long Resources, long Documents, int Drafts, string? Profile ) _printPreviewSource;
+
+    /// <summary>What the print compared with was asked for from, while the view compares.</summary>
+    private PrintBeforeSource? _printBeforeSource;
+
+    /// <summary>The last print laid out of the revision and of what it is compared with, kept while their sources stay the same so that neither is laid out twice.</summary>
+    private ( ( EditingSession? Session, Book? Book, long Resources, long Documents, int Drafts, string? Profile ) Source, PrintArtifacts Print )? _laidOutPrint;
+
+    private ( PrintBeforeSource Source, PrintArtifacts Print )? _laidOutBefore;
+
+    /// <summary>What the print compared with depends on: what it is, the book it prints with its versions and drafts, and the profile it is laid out with.</summary>
+    private readonly record struct PrintBeforeSource( EditingSession Session, PrintComparisonBasis Basis, Book Book, long Resources, long Documents, int Drafts, string Profile );
+
+    /// <summary>The print compared with as asked for now: its source, the profile it is laid out with and what its caption calls it.</summary>
+    private readonly record struct PrintBeforeRequest( PrintBeforeSource Source, PrintProfile Profile, string Caption );
 
     internal PrintPreviewPanel PrintPreview => _printPreview ??= BuildPrintPreview();
 
@@ -57,6 +72,7 @@ public sealed partial class StudioWindow
         {
             _printPreviewRefresh.Cancel();
             _printPreviewSource = default;
+            _printBeforeSource = null;
             return;
         }
 
@@ -68,11 +84,14 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var source = PrintSourceStamp();
-        if ( source == _printPreviewSource )
+        var before = PrintPreview.View.Compare ? PrintBeforeAsked() : null;
+        if ( source == _printPreviewSource && before?.Source == _printBeforeSource )
             return;
 
         _printPreviewSource = source;
+        _printBeforeSource = before?.Source;
         var profile = PrintSettings.Profile;
+        var compare = PrintPreview.View.Compare;
         PrintPreview.ShowStale();
         PrintPreviewTask = _printPreviewRefresh.RunAsync( async work =>
         {
@@ -80,8 +99,9 @@ public sealed partial class StudioWindow
             PrintArtifacts artifacts;
             try
             {
-                var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
-                artifacts = await PrintEngine.RenderAsync( snapshot, profile, work.Token );
+                artifacts = _laidOutPrint is { } laidOut && laidOut.Source == source
+                    ? laidOut.Print
+                    : await PrintEngine.RenderAsync( await session.CaptureRevisionWithDraftsAsync( work.Token ), profile, work.Token );
             }
             catch ( Exception error ) when ( error is not OperationCanceledException )
             {
@@ -93,10 +113,71 @@ public sealed partial class StudioWindow
                 return;
             }
 
+            _laidOutPrint = ( source, artifacts );
+            var ( compared, note ) = before is { } asked ? await PrintBeforeAsync( session, asked, artifacts, work.Token ) : ( null, compare ? UiText.PrintCompareNoBasis : null );
             if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, session ) )
                 return;
-            PrintPreview.Show( artifacts, profile );
+            PrintPreview.Show( artifacts, profile, compared, note );
         } );
+    }
+
+    /// <summary>
+    /// The print compared with, laid out by the same engine as the print itself, or why it could not be made. The Original
+    /// and the earlier profile are only read.
+    /// </summary>
+    private async Task<( PrintComparisonPrint? Print, string? Note )> PrintBeforeAsync( EditingSession session, PrintBeforeRequest asked, PrintArtifacts after, CancellationToken cancellationToken )
+    {
+        try
+        {
+            PrintArtifacts print;
+            if ( _laidOutBefore is { } laidOut && laidOut.Source == asked.Source )
+            {
+                print = laidOut.Print;
+            }
+            else
+            {
+                var book = asked.Source.Basis == PrintComparisonBasis.Original
+                    ? session.CaptureOriginal( cancellationToken ) ?? throw new BookOperationRefusedException( UiText.PrintCompareNoBasis )
+                    : await session.CaptureRevisionWithDraftsAsync( cancellationToken );
+                print = await PrintEngine.RenderAsync( book, asked.Profile, cancellationToken );
+                _laidOutBefore = ( asked.Source, print );
+            }
+
+            return ( new( print, asked.Profile, asked.Source.Basis, asked.Caption, PrintComparison.Create( print.PageTexts, after.PageTexts ) ), null );
+        }
+        catch ( Exception error ) when ( error is not OperationCanceledException )
+        {
+            return ( null, UiText.Format( UiText.PrintCompareFailed, error.Message ) );
+        }
+    }
+
+    /// <summary>
+    /// What the print of the revision can be compared with now: the Original with the same profile, or else the revision
+    /// with the profile before its last change; null when the project has neither.
+    /// </summary>
+    private PrintBeforeRequest? PrintBeforeAsked()
+    {
+        var session = Session;
+        if ( session.Project.After is null )
+            return null;
+
+        var earlier = PrintSettings.LastChange;
+        switch ( PrintComparison.BasisFor( session.Project.Before is not null, earlier is not null ) )
+        {
+            case PrintComparisonBasis.Original:
+                var original = session.Project.Before!;
+                return new( new( session, PrintComparisonBasis.Original, original, original.Resources.Revision, original.AllDocuments.Sum( document => document.Revision ), 0,
+                    PrintProfileFile.Serialize( PrintSettings.Profile ) ),
+                    PrintSettings.Profile,
+                    UiText.PrintCompareBeforeOriginal );
+            case PrintComparisonBasis.EarlierProfile:
+                var ( _, book, resources, documents, drafts, _ ) = PrintSourceStamp();
+                return new( new( session, PrintComparisonBasis.EarlierProfile, book!, resources, documents, drafts, PrintProfileFile.Serialize( earlier!.Before ) ),
+                    earlier.Before,
+                    UiText.Format( UiText.PrintCompareBeforeProfile, earlier.Description ) );
+            default:
+                return null;
+        }
     }
 
     /// <summary>What a print of the revision depends on, as it stands now: the book, its resources, documents and drafts, and the profile.</summary>
@@ -146,8 +227,18 @@ public sealed partial class StudioWindow
             {
                 Surface = PrintPreviewSurface.Sheets
             },
+            PrintPreviewCommand.Compare => view with
+            {
+                Compare = !view.Compare
+            },
             _ => plan.Step( view, command == PrintPreviewCommand.Next )
         } );
+        if ( command == PrintPreviewCommand.Compare )
+        {
+            // Comparing needs the print compared with; it is laid out in the background like the print itself.
+            QueuePrintPreview();
+        }
+
         GlobalStatus.Text = PrintPreview.Message ?? PrintPreview.StatusText;
     }
 
@@ -165,11 +256,16 @@ public sealed partial class StudioWindow
             PrintPreviewCommand.Guides => view.Guides,
             PrintPreviewCommand.Pages => view.Surface == PrintPreviewSurface.Pages,
             PrintPreviewCommand.Sheets => view.Surface == PrintPreviewSurface.Sheets,
+            PrintPreviewCommand.Compare => view.Compare,
             _ => false
         };
     }
 
     private string? PrintPreviewUnavailable() => RevisionUnavailable() ?? ( PrintEngine.IsSupported ? null : UiText.PrintPreviewNeedsDesktop );
+
+    /// <summary>Why Before and after cannot start comparing: the preview cannot be shown, or there is nothing to compare with. Comparing can always be stopped.</summary>
+    private string? PrintCompareUnavailable() => PrintPreviewUnavailable()
+        ?? ( PrintPreview.View.Compare || PrintBeforeAsked() is not null ? null : UiText.Format( UiText.PrintCompareNeedsBasis, UiText.PrintCommandCompare ) );
 
     /// <summary>Shows the view of the preview in the commands that state it.</summary>
     private void ShowPrintPreviewState()
@@ -177,6 +273,23 @@ public sealed partial class StudioWindow
         foreach ( var command in _printCommands.Values.Where( command => command is { Checkable: true, Binding.Preview: not null } ) )
         {
             ShowCommandToggle( command.Id, PrintPreviewCommandState( command.Binding.Preview!.Value ) );
+        }
+
+        ShowPrintCompareAvailability();
+    }
+
+    /// <summary>Enables Before and after while there is something to compare with; otherwise its tooltip says what it needs.</summary>
+    private void ShowPrintCompareAvailability()
+    {
+        var reason = CommandUnavailable( "print-compare" );
+        foreach ( var control in Commands.GetValueOrDefault( "print-compare" ) ?? [] )
+        {
+            control.IsEnabled = reason is null;
+            if ( reason is not null )
+            {
+                ToolTip.SetTip( control, reason );
+                ToolTip.SetShowOnDisabled( control, true );
+            }
         }
     }
 }

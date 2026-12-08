@@ -81,15 +81,17 @@ internal sealed partial class CoreSuite
                        && PrintRibbons.Find( "print-page-break-rules" ) is { Action: PrintRibbonAction.Review, Issue: 453, Key: "breakXpath", SettingCategory: PrintSettingCategory.StructureDetection },
                     "Detect chapters or Page break rules does not open the structure review" );
                 // Issue #442 (no fake effects; separate linked issues for missing operations): with the preview, PDF export,
-                // preflight and every rule editor built, exactly four commands still wait, each for the part that is really
-                // missing and the open issue that owns it: a printer (#418), the before and after comparison of two prints, which
-                // #446 handed to #591, and a print that applies the preparation, without which there are no preparation changes
-                // to compare or inspect (#454).
-                Check( waiting.Order( StringComparer.Ordinal ).SequenceEqual( [ "print-compare", "print-compare-changes", "print-document", "print-inspect-changes" ], StringComparer.Ordinal )
-                       && PrintRibbons.Find( "print-compare" ) is { Prerequisite: PrintRibbonPrerequisite.Comparison, Issue: 591 }
+                // preflight and every rule editor built, exactly three commands still wait, each for the part that is really
+                // missing and the open issue that owns it: a printer (#418) and a print that applies the preparation, without
+                // which there are no preparation changes to compare or inspect (#454). 7a2514ab listed the before and after
+                // comparison of two prints (#591) as a fourth.
+                // Issue #591 ("Implement before/after print comparison"): Before and after compares two prints in the preview
+                // since that comparison exists, so it is a preview command owned by #591 and no longer waits.
+                Check( waiting.Order( StringComparer.Ordinal ).SequenceEqual( [ "print-compare-changes", "print-document", "print-inspect-changes" ], StringComparer.Ordinal )
+                       && PrintRibbons.Find( "print-compare" ) is { Action: PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Compare, Prerequisite: PrintRibbonPrerequisite.None, Issue: 591, Checkable: true }
                        && new[] { "print-compare-changes", "print-inspect-changes" }.All( id => PrintRibbons.Find( id ) is { Prerequisite: PrintRibbonPrerequisite.Preparation, Issue: 454 } ),
-                    "The waiting print commands are not exactly the printer, the print comparison and the preparation review, each with its owning issue: " + string.Join( ", ", waiting ) );
-                Check( new[] { "print-document", "print-compare", "print-compare-changes" }
+                    "The waiting print commands are not exactly the printer and the preparation review, each with its owning issue, or Before and after does not compare: " + string.Join( ", ", waiting ) );
+                Check( new[] { "print-document", "print-compare-changes" }
                            .All( waiting.Contains )
                        // Issues #418 (PDF export) and #461 (preflight and its report): since the print engine is reachable from
                        // the workspace, Export PDF, Preflight and Conversion report work on the print and no longer wait;
@@ -101,9 +103,10 @@ internal sealed partial class CoreSuite
                        && PrintRibbons.Commands.Count( command => command.Output is not null ) == Enum.GetValues<PrintOutputCommand>().Length
                        // Issue #446 (print preview controls): since the preview exists, its arrangement, surface, scale, guide and
                        // step commands change the view of the preview and no longer wait; 5d4d26fc (#442) listed print-view-single
-                       // and print-fit-page as waiting until then. Before and after (print-compare) still waits for its comparison.
+                       // and print-fit-page as waiting until then. Issue #591 (before/after print comparison): Before and after
+                       // (print-compare) is the one preview command #591 owns; 3f59a5c0 (#446) left it waiting.
                        && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Preview ).Select( command => command.Preview ).Order().SequenceEqual( Enum.GetValues<PrintPreviewCommand>().Cast<PrintPreviewCommand?>() )
-                       && PrintRibbons.Commands.Where( command => command.Preview is not null ).All( command => command is { Action: PrintRibbonAction.Preview, Issue: 446, Key: null } )
+                       && PrintRibbons.Commands.Where( command => command.Preview is not null ).All( command => command is { Action: PrintRibbonAction.Preview, Key: null } && command.Issue == ( command.Preview == PrintPreviewCommand.Compare ? 591 : 446 ) )
                        && PrintRibbons.Find( "print-next-page" ) is { Checkable: false } && PrintRibbons.Find( "print-margin-guides" ) is { Checkable: true }
                        && PrintRibbons.Commands.Where( command => command.Action == PrintRibbonAction.Edit ).Select( command => command.Key ).Order( StringComparer.Ordinal ).SequenceEqual(
                            [ "binding",

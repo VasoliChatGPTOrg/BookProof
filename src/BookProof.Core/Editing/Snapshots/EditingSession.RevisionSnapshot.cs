@@ -24,4 +24,10 @@ public sealed partial class EditingSession
             },
             ct );
     }
+
+    /// <summary>
+    /// The Original as an immutable snapshot for work that only produces output, such as the before print of a print
+    /// comparison (#591); null where the project has no Original. The Original is only read.
+    /// </summary>
+    public BookSnapshot? CaptureOriginal( CancellationToken ct = default ) => Project.Before is { } before ? BookSnapshot.Capture( before, ct ) : null;
 }

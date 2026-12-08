@@ -22,17 +22,34 @@ internal sealed class PrintFlow
     /// <summary>The attribute that names the book path of the document an element came from.</summary>
     private const string DocumentPathAttribute = "data-bookproof-document";
 
+    /// <summary>
+    /// Issue #588 (columns): the elements the documents of the book become, which carry their book path; the pages the print
+    /// generates (title page, contents, collected notes and an index of its own) carry none.
+    /// </summary>
+    internal const string BookDocuments = DocumentElement + "[" + DocumentPathAttribute + "]";
+
     /// <summary>The style of the flow: every document is a block, and every document after the first starts a new page.</summary>
     internal const string Style = DocumentElement + " { display: block } " + DocumentElement + " + " + DocumentElement + " { break-before: page }";
 
-    private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author";
+    private const string TitlePageClass = "bookproof-title-page", TitlePageAuthorClass = "bookproof-title-author", TitlePageLabelClass = "bookproof-title-label";
+    private const string CoverFilledClass = "bookproof-cover-filled", LabelSeparator = ": ", BackgroundImage = "background-image: url(\"", BackgroundImageEnd = "\")";
 
-    /// <summary>The generated title page: centred, the title a little down the page, the author under it and the details below, small enough for the smallest paper.</summary>
+    /// <summary>The class of the replacement cover page, which <see cref="PrintPageStyle"/> sizes to the text area of its own named page (#593).</summary>
+    internal const string CoverPageClass = "bookproof-cover-page";
+
+    /// <summary>
+    /// The generated front matter. The title page: centred, the title a little down the page, the author under it and the
+    /// details below, small enough for the smallest paper. The replacement cover (#593): one page whose image takes the
+    /// whole text area, which the page style gives the cover page as its height, as the page's background fitted with its
+    /// proportions or stretched to fill it, which the engine paints exactly as sized.
+    /// </summary>
     internal const string TitlePageStyle = "." + TitlePageClass + " { text-align: center } ." + TitlePageClass + " h1 { margin-top: 10%; break-after: avoid } ."
-        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 }";
+        + TitlePageAuthorClass + " { font-size: 1.2em; margin-bottom: 1.5em } ." + TitlePageClass + " p { text-indent: 0 } ." + TitlePageLabelClass + " { font-style: italic } ."
+        + CoverPageClass + " { overflow: hidden; background-repeat: no-repeat; background-position: center; background-size: contain } ." + CoverFilledClass + " { background-size: 100% 100% }";
 
     private const string GeneratedIdPrefix = "bookproof-print-";
     private const string DocumentIdPrefix = "bookproof-document-";
+    private const string IndexIdPrefix = "bookproof-print-index-";
     private const string XmlnsPrefix = "xmlns:";
     private const string FragmentStart = "#";
 
@@ -46,6 +63,8 @@ internal sealed class PrintFlow
     private PrintFlow( string xhtml, Uri baseUri, ImmutableArray<string> stylesheets, PrintAnchors anchors, ImmutableArray<PrintFinding> findings, FlowContents contents )
     {
         Contents = contents.Targets;
+        Index = contents.Index;
+        Footnotes = contents.Footnotes;
         ElementOrder = contents.ElementOrder;
         Xhtml = xhtml;
         BaseUri = baseUri;
@@ -68,13 +87,42 @@ internal sealed class PrintFlow
     /// <summary>The entries of the contents with the flow elements they lead to (#458).</summary>
     internal ImmutableArray<PrintContentsTarget> Contents { get; }
 
+    /// <summary>The entries of the printed index with the flow elements of their occurrences (#595); empty where nothing is indexed.</summary>
+    internal PrintIndexFlow Index { get; }
+
+    /// <summary>The footnotes the flow sets at the foot of a page, whose text the PDF must hold (#594).</summary>
+    internal ImmutableArray<PrintPlacedFootnote> Footnotes { get; }
+
     /// <summary>The position of every element ID in the flow, which orders the lines of the layout by where their elements stand.</summary>
     internal IReadOnlyDictionary<string, int> ElementOrder { get; }
 
-    /// <summary>What a print adds to the documents of the book: front matter, where the footnotes go and the contents.</summary>
-    internal sealed record Additions( PrintFrontMatter Matter, PrintNotePlacement Notes, PrintContents Contents, PrintContentsSettings ContentsSettings );
+    /// <summary>
+    /// What a print adds to the documents of the book: front matter, where the footnotes go, the contents and the printed
+    /// index, with the page label each entry of the printed contents shows where the labels are not the engine's page
+    /// numbers (#589) and the label of each occurrence the printed index names once the layout has given them (#595).
+    /// </summary>
+    internal sealed record Additions( PrintFrontMatter Matter, PrintNoteSettings Notes, PrintContents Contents, PrintContentsSettings ContentsSettings )
+    {
+        public PrintIndex Index { get; init; } = PrintIndex.None;
 
-    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, IReadOnlyDictionary<string, int> ElementOrder );
+        public PrintPageLabels PageLabels { get; init; } = PrintPageLabels.Engine;
+
+        /// <summary>The replacement cover image the profile names, read for this print, or null where none is named or it cannot be read (#593).</summary>
+        public PrintReplacementCover? ReplacementCover { get; init; }
+    }
+
+    /// <summary>
+    /// The page labels the generated pages print: one for each entry of the printed contents and one for each
+    /// occurrence the printed index names, in their order; empty, they print the engine's page numbers.
+    /// </summary>
+    internal sealed record PrintPageLabels( ImmutableArray<string> Contents, ImmutableArray<string> Index )
+    {
+        public static PrintPageLabels Engine { get; } = new( [], [] );
+
+        public bool SameAs( PrintPageLabels other ) => Contents.SequenceEqual( other.Contents ) && Index.SequenceEqual( other.Index );
+    }
+
+    private readonly record struct FlowContents( ImmutableArray<PrintContentsTarget> Targets, PrintIndexFlow Index, IReadOnlyDictionary<string, int> ElementOrder, ImmutableArray<PrintPlacedFootnote> Footnotes );
 
     internal ImmutableArray<PrintFinding> Findings { get; }
 
@@ -89,14 +137,22 @@ internal sealed class PrintFlow
         var documents = Parse( book, findings, cancellationToken );
         try
         {
-            // The book's cover page is left out only where something else is left to print (#457).
+            // The book's cover page is left out only where something else is left to print (#457); the replacement image takes its place (#593).
             var hasCover = documents.Count > 1 && PrintFrontMatter.IsCoverPage( documents[ 0 ].Dom );
-            var printed = hasCover && matter.OmitsSourceCover ? documents[ 1 .. ] : documents;
-            var omitted = hasCover && matter.OmitsSourceCover ? documents[ 0 ].Path : null;
+            var cover = matter.Arrange( hasCover, additions.ReplacementCover is not null );
+            if ( cover.ReplacementUnused is { } unused )
+            {
+                findings.Add( new( PrintFindingKind.ReplacementCoverNotUsed, PrintFrontMatter.Message( unused ) ) );
+            }
+
+            var omitsSource = hasCover && !cover.PrintsSourceCover;
+            var printed = omitsSource ? documents[ 1 .. ] : documents;
+            var omitted = omitsSource ? documents[ 0 ].Path : null;
             return Compose( book,
                 printed,
                 styles,
-                new( matter.TitlePage, hasCover && !matter.OmitsSourceCover ),
+                new( matter.TitlePage, hasCover && cover.PrintsSourceCover, matter.TitlePageLanguage, cover.PrintsReplacement ? additions.ReplacementCover : null,
+                    matter.PreservesCoverAspect ),
                 additions with
                 {
                     // An entry that leads to the cover page the output leaves out has nothing to lead to and is no finding.
@@ -153,7 +209,6 @@ internal sealed class PrintFlow
     private static PrintFlow Compose( BookSnapshot book, List<SourceDocument> documents, PrintStyles styles, TitlePagePlace titlePage, Additions additions,
         ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
     {
-        var notes = additions.Notes;
         var flow = new HtmlParser().ParseDocument( "<html><head></head><body></body></html>" );
         var root = flow.DocumentElement;
         root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
@@ -167,9 +222,12 @@ internal sealed class PrintFlow
 
         var ids = new PrintIds( documents.SelectMany( document => document.Dom.All ).Select( element => element.Id ).OfType<string>().Where( id => id.Length > 0 ) );
         var sectionIds = documents.ToDictionary( document => document.Path, _ => ids.Next( DocumentIdPrefix ), StringComparer.Ordinal );
+        var repeated = new PrintRepeatedIds( documents.Select( document => ( document.Path, ( IElement? ) document.Dom.Body ) ), ids );
         var head = new PrintFlowHead( flow, book, styles );
         var anchors = new PrintAnchors();
-        List<INode> endOfBook = [];
+        var indexHolder = additions.Index.Entries.IsEmpty ? null : ids.Next( IndexIdPrefix );
+        var indexPlaced = false;
+        var notes = new PrintFootnotes( flow, additions.Notes );
         foreach ( var document in documents )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -178,47 +236,75 @@ internal sealed class PrintFlow
             styles.ApplyToText( document.Dom );
             head.Add( document, findings );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
-            AnchorElements( document, section.Id!, ids, anchors );
-            if ( notes is PrintNotePlacement.Unstated or PrintNotePlacement.BottomOfPage )
+            AnchorElements( document, section.Id!, ids, repeated, anchors );
+            RewriteReferences( document, sectionIds, repeated );
+            notes.Prepare( document.Dom, document.Path );
+            if ( indexHolder is not null && document.Path == additions.Index.SectionPath && !indexPlaced )
             {
-                PrintFootnotes.Place( document.Dom );
+                indexPlaced = PrintIndexPages.MakeRoom( document.Dom, indexHolder );
             }
 
-            RewriteReferences( document, sectionIds );
-            INode[] moved = notes is PrintNotePlacement.EndOfChapter or PrintNotePlacement.EndOfBook ? [ .. PrintFootnotes.Collect( document.Dom ).Select( note => flow.Import( note ) ) ] : [];
+            var collected = notes.Collect( document.Dom );
             foreach ( var child in document.Dom.Body?.ChildNodes.ToArray() ?? [] )
             {
                 section.AppendChild( flow.Import( child ) );
             }
 
-            if ( notes == PrintNotePlacement.EndOfChapter && moved.Length > 0 )
+            if ( collected is not null )
             {
-                section.AppendChild( PrintFootnotes.Collected( flow, moved ) );
+                section.AppendChild( collected );
             }
 
-            endOfBook.AddRange( notes == PrintNotePlacement.EndOfBook ? moved : [] );
             flow.Body!.AppendChild( section );
         }
 
-        if ( endOfBook.Count > 0 )
+        if ( notes.CollectedBehindBook() is { } bookNotes )
         {
             // The notes of the whole book are a document of their own behind the last one, so they start on a new page.
             var last = flow.CreateElement( DocumentElement );
             last.Id = ids.Next( DocumentIdPrefix );
-            last.AppendChild( PrintFootnotes.Collected( flow, endOfBook ) );
+            last.AppendChild( bookNotes );
             flow.Body!.AppendChild( last );
         }
 
+        findings.AddRange( PrintFootnotes.Problems( flow, DocumentPathAttribute, repeated ) );
+
+        var index = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
         var targets = PrintContentsPages.Resolve( additions.Contents, anchors, sectionIds );
         findings.AddRange( additions.Contents.Problems.Select( problem => new PrintFinding( PrintFindingKind.ContentsSettingNotValid, problem ) ) );
         findings.AddRange( targets.Where( target => target.ElementId is null )
             .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
-        AddGeneratedPages( flow, titlePage, additions.ContentsSettings, targets, ids );
+        AddGeneratedPages( flow, titlePage, additions, targets, ids );
 
         head.AddPrintOnly( styles.PrintOnlyCss );
         var baseUri = documents is [ var first, .. ] ? BookRenderContext.ResourceUri( first.Path ) : new Uri( EpubFormat.DocumentBase );
         var order = flow.Body!.QuerySelectorAll( "[id]" ).Select( ( element, index ) => ( element.Id!, index ) ).ToDictionary( item => item.Item1, item => item.index, StringComparer.Ordinal );
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, order ) );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order, notes.Placed ) );
+    }
+
+    /// <summary>
+    /// Fills the printed index (#595) into the holder made in the book's index section or, where the book has none, into
+    /// a document of its own behind the last one, and returns its entries with the flow elements of their occurrences.
+    /// </summary>
+    private static PrintIndexFlow AddIndex( IDocument flow, Additions additions, PrintAnchors anchors, string? holderId, PrintIds ids,
+        ImmutableArray<PrintFinding>.Builder findings )
+    {
+        if ( additions.Index.Entries.IsEmpty || flow.Body!.ChildElementCount == 0 )
+            return PrintIndexFlow.None;
+
+        var targets = PrintIndexPages.Resolve( additions.Index, anchors, findings );
+        var holder = holderId is null ? null : flow.GetElementById( holderId );
+        if ( holder is null )
+        {
+            var document = flow.CreateElement( DocumentElement );
+            document.Id = ids.Next( DocumentIdPrefix );
+            holder = PrintIndexPages.Holder( flow, ids.Next( IndexIdPrefix ) );
+            document.AppendChild( holder );
+            flow.Body.AppendChild( document );
+        }
+
+        PrintIndexPages.Fill( holder, targets, additions.PageLabels.Index );
+        return PrintIndexPages.Map( flow, targets );
     }
 
     /// <summary>
@@ -226,8 +312,9 @@ internal sealed class PrintFlow
     /// book's cover page where that is printed (#457), the contents behind the title page or behind the last document
     /// (#458). A book without a document to print gets none of them.
     /// </summary>
-    private static void AddGeneratedPages( IDocument flow, TitlePagePlace titlePage, PrintContentsSettings contents, ImmutableArray<PrintContentsTarget> targets, PrintIds ids )
+    private static void AddGeneratedPages( IDocument flow, TitlePagePlace titlePage, Additions additions, ImmutableArray<PrintContentsTarget> targets, PrintIds ids )
     {
+        var contents = additions.ContentsSettings;
         var body = flow.Body!;
         var front = titlePage.AfterFirstDocument ? 1 : 0;
         if ( body.ChildElementCount <= front )
@@ -236,13 +323,18 @@ internal sealed class PrintFlow
         var first = body.Children[ front ];
         if ( !titlePage.Lines.IsEmpty )
         {
-            body.InsertBefore( TitlePage( flow, titlePage.Lines, ids.Next( DocumentIdPrefix ) ), first );
+            body.InsertBefore( TitlePage( flow, titlePage, ids.Next( DocumentIdPrefix ) ), first );
+        }
+
+        if ( titlePage.Cover is { } cover )
+        {
+            body.InsertBefore( CoverPage( flow, cover, titlePage.PreservesCoverAspect, ids.Next( DocumentIdPrefix ) ), body.FirstElementChild );
         }
 
         if ( contents.Placement == PrintContentsPlacement.None || targets.IsEmpty )
             return;
 
-        var page = PrintContentsPages.Page( flow, contents.Title, targets, ids.Next( DocumentIdPrefix ) );
+        var page = PrintContentsPages.Page( flow, contents.Title, targets, additions.PageLabels.Contents, ids.Next( DocumentIdPrefix ) );
         if ( contents.Placement == PrintContentsPlacement.Beginning )
         {
             body.InsertBefore( page, first );
@@ -253,25 +345,55 @@ internal sealed class PrintFlow
         }
     }
 
-    /// <summary>The generated title page as a document of the flow: a heading for the title and one paragraph for each further line (#457).</summary>
-    private static IElement TitlePage( IDocument flow, ImmutableArray<PrintTitleLine> lines, string id )
+    /// <summary>
+    /// The generated title page as a document of the flow: a heading for the title and one paragraph for each further line
+    /// (#457), a detail after its label where it has one, in the language of the output (#593).
+    /// </summary>
+    private static IElement TitlePage( IDocument flow, TitlePagePlace place, string id )
     {
         var page = flow.CreateElement( DocumentElement );
         page.Id = id;
         page.ClassName = TitlePageClass;
-        foreach ( var line in lines )
+        if ( place.Language.Length > 0 )
+        {
+            page.SetAttribute( MarkupAttributes.Lang, place.Language );
+            page.SetAttribute( MarkupAttributes.XmlLang, place.Language );
+        }
+
+        foreach ( var line in place.Lines )
         {
             var element = flow.CreateElement( line.Kind == PrintTitleLineKind.Title ? HtmlTags.Heading1 : HtmlTags.Paragraph );
             element.ClassName = line.Kind == PrintTitleLineKind.Author ? TitlePageAuthorClass : "";
-            element.TextContent = line.Text;
+            if ( line.Label.Length > 0 )
+            {
+                var label = flow.CreateElement( HtmlTags.Span );
+                label.ClassName = TitlePageLabelClass;
+                label.TextContent = line.Label + LabelSeparator;
+                element.AppendChild( label );
+            }
+
+            element.AppendChild( flow.CreateTextNode( line.Text ) );
             page.AppendChild( element );
         }
 
         return page;
     }
 
-    /// <summary>The lines of the generated title page and whether it stands after the first document, the book's cover page, or before everything.</summary>
-    private readonly record struct TitlePagePlace( ImmutableArray<PrintTitleLine> Lines, bool AfterFirstDocument );
+    /// <summary>The replacement cover as the first document of the flow: one image over the whole text area (#593).</summary>
+    private static IElement CoverPage( IDocument flow, PrintReplacementCover cover, bool preservesAspect, string id )
+    {
+        var page = flow.CreateElement( DocumentElement );
+        page.Id = id;
+        page.ClassName = preservesAspect ? CoverPageClass : CoverPageClass + " " + CoverFilledClass;
+        page.SetAttribute( MarkupAttributes.Style, BackgroundImage + cover.DataAddress + BackgroundImageEnd );
+        return page;
+    }
+
+    /// <summary>
+    /// The generated front matter: the lines of the title page, whether it stands after the first document, the book's
+    /// cover page, or before everything, the language it is written in, and the replacement cover that opens the print.
+    /// </summary>
+    private readonly record struct TitlePagePlace( ImmutableArray<PrintTitleLine> Lines, bool AfterFirstDocument, string Language, PrintReplacementCover? Cover, bool PreservesCoverAspect );
 
     /// <summary>Declares on the flow's root the namespace prefixes a document declares on its own, so that its attributes stay well formed.</summary>
     private static void DeclareNamespaces( IElement? source, IElement root )
@@ -323,9 +445,10 @@ internal sealed class PrintFlow
 
     /// <summary>
     /// Gives every element of the body that the source contains an ID and records where it stands in its document. The body
-    /// itself is anchored by the document's element, which takes its place.
+    /// itself is anchored by the document's element, which takes its place. An ID the flow already uses is replaced by the
+    /// flow ID <paramref name="repeated"/> gives it (#594); its source anchor keeps the author's ID.
     /// </summary>
-    private static void AnchorElements( SourceDocument document, string sectionId, PrintIds ids, PrintAnchors anchors )
+    private static void AnchorElements( SourceDocument document, string sectionId, PrintIds ids, PrintRepeatedIds repeated, PrintAnchors anchors )
     {
         var root = document.Dom.DocumentElement;
         var body = document.Dom.Body;
@@ -356,6 +479,11 @@ internal sealed class PrintFlow
             {
                 element.Id = ids.Next( GeneratedIdPrefix );
             }
+            else if ( repeated.Of( element ) is { } flowId )
+            {
+                element.Id = flowId;
+            }
+
             anchors.Add( element.Id, document.Index, anchor );
         }
     }
@@ -387,15 +515,16 @@ internal sealed class PrintFlow
 
     /// <summary>
     /// Points links between the documents into the flow and makes every other reference to a resource of the book an
-    /// absolute address. Fragments, data, remote and unresolvable references stay as they are.
+    /// absolute address. A fragment names the flow ID of a repeated ID (#594); other fragments, data, remote and
+    /// unresolvable references stay as they are.
     /// </summary>
-    private static void RewriteReferences( SourceDocument document, Dictionary<string, string> sectionIds )
+    private static void RewriteReferences( SourceDocument document, Dictionary<string, string> sectionIds, PrintRepeatedIds repeated )
     {
         foreach ( var element in document.Dom.Body?.Descendants<IElement>() ?? [] )
         {
             foreach ( var attribute in element.Attributes.Where( attribute => HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.LocalName ) ).ToArray() )
             {
-                if ( Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds ) is { } rewritten )
+                if ( Reference( document.Path, attribute.Value, element.LocalName == HtmlTags.Anchor, sectionIds, repeated ) is { } rewritten )
                 {
                     attribute.Value = rewritten;
                 }
@@ -403,9 +532,15 @@ internal sealed class PrintFlow
         }
     }
 
-    private static string? Reference( string documentPath, string value, bool link, Dictionary<string, string> sectionIds )
+    private static string? Reference( string documentPath, string value, bool link, Dictionary<string, string> sectionIds, PrintRepeatedIds repeated )
     {
-        if ( value.Length == 0 || value.StartsWith( FragmentStart, StringComparison.Ordinal ) || value.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) || Book.IsRemote( value ) )
+        if ( value.StartsWith( FragmentStart, StringComparison.Ordinal ) )
+        {
+            var id = Uri.UnescapeDataString( value[ 1 .. ] );
+            return repeated.Target( documentPath, id ) is var target && target != id ? FragmentStart + target : null;
+        }
+
+        if ( value.Length == 0 || value.StartsWith( "data:", StringComparison.OrdinalIgnoreCase ) || Book.IsRemote( value ) )
             return null;
 
         if ( ResolvePath( documentPath, value ) is not { } path )
@@ -413,7 +548,7 @@ internal sealed class PrintFlow
 
         var fragment = value.Split( FragmentStart, 2 ) is [ _, { Length: > 0 } stated ] ? stated : null;
         if ( link && sectionIds.TryGetValue( path, out var sectionId ) )
-            return FragmentStart + ( fragment ?? sectionId );
+            return FragmentStart + ( fragment is null ? sectionId : repeated.Target( path, Uri.UnescapeDataString( fragment ) ) );
         var address = BookRenderContext.ResourceUri( path ).AbsoluteUri;
         return fragment is null ? address : address + FragmentStart + fragment;
     }

@@ -14,21 +14,59 @@ internal sealed record PrintContentsTarget( string Label, int Level, string? Ele
 /// </summary>
 internal static class PrintContentsPages
 {
-    private const string PageClass = "bookproof-contents", EntryClass = "bookproof-contents-entry";
+    private const string PageClass = "bookproof-contents", EntryClass = "bookproof-contents-entry", PageNumberClass = "bookproof-contents-page";
+
+    /// <summary>The attribute of an entry's page element that names the place the entry leads to, which its page number is counted for.</summary>
+    private const string TargetAttribute = "data-bookproof-target";
+
+    /// <summary>The attribute that holds the page label an entry prints where the labels are not the page numbers (#589).</summary>
+    private const string PageLabelAttribute = "data-bookproof-page";
 
     /// <summary>How far an entry is indented for each level below the first, in ems.</summary>
     private const double LevelIndentEms = 1.5;
 
-    /// <summary>The style of the printed contents: one line for each entry, its page at the right edge.</summary>
-    internal const string Style = "." + PageClass + " h1 { break-after: avoid } ." + EntryClass + " { text-indent: 0; text-align: left; margin-top: 0; margin-bottom: 0.2em; hyphens: none } ."
-        + EntryClass + " a { color: inherit; text-decoration: none } ." + EntryClass + " a::after { content: target-counter(attr(href), page); float: right }";
+    /// <summary>
+    /// The style of the printed contents: one line for each entry, leader dots to its page at the right edge (#589). The
+    /// page is the engine's own page number of the place, or the label the entry states, and nothing where that is empty.
+    /// The page stands in an element of its own behind the entry's link, so the layout reads the label and the page as two
+    /// texts rather than one word across the leader.
+    /// </summary>
+    internal static readonly string Style = "." + PageClass + " h1 { break-after: avoid } ." + EntryClass + " { text-indent: 0; text-align: left; margin-top: 0; margin-bottom: 0.2em; hyphens: none } ."
+        + EntryClass + " a { color: inherit; text-decoration: none } " + PageNumberStyle( PageNumberClass, "leader(dotted) \" \" " );
+
+    /// <summary>
+    /// The rules of a page element of the given class: the engine's page number of the place the element names, after
+    /// <paramref name="lead"/>, or the label the element states, and nothing where that is empty (#589, #595).
+    /// </summary>
+    internal static string PageNumberStyle( string pageClass, string lead ) =>
+        "." + pageClass + "::before { content: " + lead + "target-counter(attr(" + TargetAttribute + "), page) } ."
+        + pageClass + "[" + PageLabelAttribute + "]::before { content: " + lead + "attr(" + PageLabelAttribute + ") } ."
+        + pageClass + "[" + PageLabelAttribute + "=\"\"]::before { content: none }";
+
+    /// <summary>The page element of an entry that leads to <paramref name="elementId"/>: its page number, or <paramref name="pageLabel"/> where one is given.</summary>
+    internal static IElement PageNumber( IDocument flow, string pageClass, string elementId, string? pageLabel )
+    {
+        var pageNumber = flow.CreateElement( HtmlTags.Span );
+        pageNumber.ClassName = pageClass;
+        pageNumber.SetAttribute( TargetAttribute, "#" + elementId );
+        if ( pageLabel is not null )
+        {
+            pageNumber.SetAttribute( PageLabelAttribute, pageLabel );
+        }
+
+        return pageNumber;
+    }
 
     /// <summary>The entries with the flow elements they lead to.</summary>
     internal static ImmutableArray<PrintContentsTarget> Resolve( PrintContents contents, PrintAnchors anchors, IReadOnlyDictionary<string, string> sectionIds ) => [ .. contents.Entries
         .Select( entry => new PrintContentsTarget( entry.Label, entry.Level, entry.Fragment is null ? sectionIds.GetValueOrDefault( entry.Path ) : anchors.Find( entry.Path, entry.Fragment ) ) ) ];
 
-    /// <summary>The printed contents as a document of the flow: a heading with the title, where the profile gives one, and a line for each entry.</summary>
-    internal static IElement Page( IDocument flow, string title, ImmutableArray<PrintContentsTarget> targets, string id )
+    /// <summary>
+    /// The printed contents as a document of the flow: a heading with the title, where the profile gives one, and a line
+    /// for each entry. <paramref name="pageLabels"/> holds the label each entry prints, in the order of the entries; empty,
+    /// the entries print the engine's page numbers.
+    /// </summary>
+    internal static IElement Page( IDocument flow, string title, ImmutableArray<PrintContentsTarget> targets, ImmutableArray<string> pageLabels, string id )
     {
         var page = flow.CreateElement( PrintFlow.DocumentElement );
         page.Id = id;
@@ -40,21 +78,23 @@ internal static class PrintContentsPages
             page.AppendChild( heading );
         }
 
-        foreach ( var target in targets )
+        foreach ( var ( target, index ) in targets.Select( ( target, index ) => ( target, index ) ) )
         {
             var line = flow.CreateElement( HtmlTags.Paragraph );
             line.ClassName = EntryClass;
             line.SetAttribute( MarkupAttributes.Style, string.Create( CultureInfo.InvariantCulture, $"margin-left: {( target.Level - 1 ) * LevelIndentEms}em" ) );
-            INode label = flow.CreateTextNode( target.Label );
-            if ( target.ElementId is { } elementId )
+            if ( target.ElementId is not { } elementId )
             {
-                var link = flow.CreateElement( HtmlTags.Anchor );
-                link.SetAttribute( MarkupAttributes.Href, "#" + elementId );
-                link.AppendChild( label );
-                label = link;
+                line.AppendChild( flow.CreateTextNode( target.Label ) );
+                page.AppendChild( line );
+                continue;
             }
 
-            line.AppendChild( label );
+            var link = flow.CreateElement( HtmlTags.Anchor );
+            link.SetAttribute( MarkupAttributes.Href, "#" + elementId );
+            link.TextContent = target.Label;
+            line.AppendChild( link );
+            line.AppendChild( PageNumber( flow, PageNumberClass, elementId, index < pageLabels.Length ? pageLabels[ index ] : null ) );
             page.AppendChild( line );
         }
 

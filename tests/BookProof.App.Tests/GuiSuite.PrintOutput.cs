@@ -64,7 +64,9 @@ internal sealed partial class GuiSuite
         Pump( studio.ExportPrintPdfToAsync( pdf ) );
         var unfolded = preview.Artifacts!;
         Check( !unfolded.Sheets.Problems.IsEmpty && unfolded.SheetsPdf.IsEmpty && File.ReadAllBytes( pdf ).SequenceEqual( kept )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, PrintProblemText.Of( unfolded.Sheets ) ),
+            // Issue #591 (review the unimposable-sheet message): the refusal states the sizes of that same print, so the
+            // problem text is taken from the print rather than from its plan alone, as f9d4f884 (#418) did.
+            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, PrintProblemText.Of( unfolded ) ),
             "Sheets that cannot be imposed were exported, or the refusal replaced the earlier file: " + studio.GlobalStatus.Text );
 
         // Preflight reports that same print: blocking for the sheets it shows, a note once the pages are shown again.

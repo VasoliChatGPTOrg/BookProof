@@ -20,21 +20,25 @@ internal sealed class PrintSettingsPanel
     /// <summary>
     /// What a setting's row shows: its editor, the line that says where the value comes from, and its reset. The row
     /// remembers the value its editor shows, so that an editor reporting that value back states nothing. The problems line
-    /// lists what the print takes no part of in the stated value, and is hidden while there is none.
+    /// lists what the print takes no part of in the stated value, and is hidden while there is none. Issue #587: the computed
+    /// line says what the print makes of the value together with the other settings and the book, hidden while it has nothing to add.
     /// </summary>
-    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, TextBlock problems, Button reset, PrintSettingValue shown )
+    private sealed class Row( PrintSettingDefinition definition, Control editor, TextBlock state, TextBlock problems, TextBlock computed, Button reset, PrintSettingValue shown )
     {
         public PrintSettingDefinition Definition { get; } = definition;
         public Control Editor { get; } = editor;
         public TextBlock State { get; } = state;
         public TextBlock Problems { get; } = problems;
+        public TextBlock Computed { get; } = computed;
         public Button Reset { get; } = reset;
         public PrintSettingValue Shown { get; set; } = shown;
     }
 
     private readonly Dictionary<string, Row> _rows = new( StringComparer.Ordinal );
     private readonly Dictionary<string, PaperPicker> _paperPickers = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, PrintFileField> _fileFields = new( StringComparer.Ordinal );
     private readonly PaperFavorites _paperFavorites;
+    private readonly Func<Task<string?>>? _pickImage;
     private readonly PrintProfileHistory _history = new();
     private string _listedQuery = "";
     private readonly StackPanel _fields;
@@ -45,9 +49,13 @@ internal sealed class PrintSettingsPanel
     /// <summary>The setting whose unit the paper pickers show and take custom dimensions in.</summary>
     private const string UnitKey = "unit";
 
-    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites )
+    /// <param name="names">The window's name scope the inspector's controls are registered in.</param>
+    /// <param name="paperFavorites">The person's favorite paper formats.</param>
+    /// <param name="pickImage">Asks for an image file for a file setting (#593), or returns null when the person cancels; without it, a path is typed.</param>
+    internal PrintSettingsPanel( INameScope names, PaperFavorites paperFavorites, Func<Task<string?>>? pickImage = null )
     {
         _paperFavorites = paperFavorites;
+        _pickImage = pickImage;
         Profile = PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
         Search = RegisterControl( names, "StudioPrintSettingsSearch", new TextBox
         {
@@ -163,6 +171,9 @@ internal sealed class PrintSettingsPanel
     /// <summary>The profile as edited so far.</summary>
     internal PrintProfile Profile { get; private set; }
 
+    /// <summary>The last change of the profile that undo would return, whose profile before it the print can be compared with (#591).</summary>
+    internal PrintProfileChange? LastChange => _history.NextUndo;
+
     /// <summary>Raised with the profile after each edit, reset, undo or redo the inspector made.</summary>
     internal event Action<PrintProfile>? Edited;
 
@@ -185,10 +196,16 @@ internal sealed class PrintSettingsPanel
 
     internal PaperPicker? PaperPickerOf( string key ) => _paperPickers.GetValueOrDefault( key );
 
+    /// <summary>Issue #593: the editor of a listed file setting, with its Browse button and image preview.</summary>
+    internal PrintFileField? FileFieldOf( string key ) => _fileFields.GetValueOrDefault( key );
+
     internal string? StateOf( string key ) => _rows.GetValueOrDefault( key )?.State.Text;
 
     /// <summary>What a listed field's problems line shows, or null while it shows none.</summary>
     internal string? ProblemsOf( string key ) => _rows.GetValueOrDefault( key )?.Problems is { IsVisible: true } problems ? problems.Text : null;
+
+    /// <summary>Issue #587: what a listed field's computed line shows, or null while it shows none.</summary>
+    internal string? ComputedOf( string key ) => _rows.GetValueOrDefault( key )?.Computed is { IsVisible: true } computed ? computed.Text : null;
 
     internal Button? ResetOf( string key ) => _rows.GetValueOrDefault( key )?.Reset;
 
@@ -254,7 +271,7 @@ internal sealed class PrintSettingsPanel
         editor.BringIntoView();
         if ( focus )
         {
-            ( PaperPickerOf( key )?.Formats ?? editor ).Focus();
+            ( PaperPickerOf( key )?.Formats ?? FileFieldOf( key )?.Path ?? editor ).Focus();
         }
     }
 
@@ -321,7 +338,7 @@ internal sealed class PrintSettingsPanel
                 break;
             case { Key: Key.Enter } when _rows.Values.FirstOrDefault() is { } first:
                 first.Editor.BringIntoView();
-                ( PaperPickerOf( first.Definition.Key )?.Formats ?? first.Editor ).Focus( NavigationMethod.Tab );
+                ( PaperPickerOf( first.Definition.Key )?.Formats ?? FileFieldOf( first.Definition.Key )?.Path ?? first.Editor ).Focus( NavigationMethod.Tab );
                 e.Handled = true;
                 break;
         }
@@ -418,6 +435,7 @@ internal sealed class PrintSettingsPanel
             var rulesListed = narrowed ? RulesMatch( query ) : ShownCategory == PrintSettingCategory.TransformRules;
             _rows.Clear();
             _paperPickers.Clear();
+            _fileFields.Clear();
             _fields.Children.Clear();
             PrintSettingGroup? heading = null;
             foreach ( var category in Enum.GetValues<PrintSettingCategory>() )
@@ -530,7 +548,10 @@ internal sealed class PrintSettingsPanel
         var problems = WrappedText( "" );
         problems.Name = "PrintSettingProblems_" + definition.Key;
         problems.Classes.Add( StudioClasses.FileError );
-        var row = new Row( definition, editor, Text( "", StudioClasses.Muted ), problems, reset, shown )
+        var computed = WrappedText( "" );
+        computed.Name = "PrintSettingComputed_" + definition.Key;
+        computed.Classes.Add( StudioClasses.Muted );
+        var row = new Row( definition, editor, Text( "", StudioClasses.Muted ), problems, computed, reset, shown )
         {
             State =
             {
@@ -556,6 +577,7 @@ internal sealed class PrintSettingsPanel
 
         field.Children.Add( line );
         field.Children.Add( row.State );
+        field.Children.Add( row.Computed );
         field.Children.Add( row.Problems );
         if ( PrintSettingText.Help( definition ) is not { } help )
             return field;
@@ -605,10 +627,14 @@ internal sealed class PrintSettingsPanel
                 var paper = new PaperPicker( value.Text, unit, _paperFavorites, stated => State( definition, stated ) );
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
+            case PrintSettingKind.File:
+                var file = new PrintFileField( definition, value.Text, _pickImage, stated => State( definition, stated ) );
+                Describe( file.Path, PrintSettingText.LabelWithUnit( definition ), PrintSettingText.Help( definition ) );
+                _fileFields[ definition.Key ] = file;
+                return file.Root;
             case PrintSettingKind.Text:
             case PrintSettingKind.LongText:
             case PrintSettingKind.Margins:
-            case PrintSettingKind.File:
             default:
                 break;
         }
@@ -651,17 +677,20 @@ internal sealed class PrintSettingsPanel
 
     /// <summary>
     /// Says where the row's value comes from, resolved with the book's CSS, and gives the same words to assistive
-    /// technology as the editor's status, followed by what the print takes no part of in the value. The reset is offered while
-    /// the profile states the setting or holds a refused value for it.
+    /// technology as the editor's status, followed by what the print makes of the value (#587) and what it takes no part of
+    /// in it. The reset is offered while the profile states the setting or holds a refused value for it.
     /// </summary>
     private void ShowState( Row row )
     {
         var status = StatusOf( row.Definition.Key );
         row.State.Classes.Set( StudioClasses.FileError, false );
         row.State.Text = PrintSettingText.Status( status );
+        string[] computed = [ .. PrintSettingText.Computed( status ) ];
+        row.Computed.Text = string.Join( Environment.NewLine, computed );
+        row.Computed.IsVisible = computed.Length > 0;
         row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
         row.Problems.IsVisible = !status.Problems.IsEmpty;
-        AutomationProperties.SetItemStatus( row.Editor, status.Problems.Aggregate( row.State.Text, ( text, problem ) => UiText.Format( UiText.TwoPartDetail, text, problem ) ) );
+        AutomationProperties.SetItemStatus( row.Editor, computed.Concat( status.Problems ).Aggregate( row.State.Text, ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) ) );
         row.Reset.IsEnabled = status.Resettable;
     }
 }

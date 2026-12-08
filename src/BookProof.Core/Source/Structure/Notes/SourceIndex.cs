@@ -15,11 +15,11 @@ public sealed record SourceIndexTarget( string IndexPath, string Term, bool Exis
 /// </summary>
 public static partial class SourceIndex
 {
-    private const string IndexType = "index";
-    private const string TermType = "index-term";
-    private const string EntryType = "index-entry";
-    private const string EntryListType = "index-entry-list";
-    private const string LocatorType = "index-locator";
+    private const string IndexType = NoteSemantics.Index;
+    private const string TermType = NoteSemantics.IndexTerm;
+    private const string EntryType = NoteSemantics.IndexEntry;
+    private const string EntryListType = NoteSemantics.IndexEntryList;
+    private const string LocatorType = NoteSemantics.IndexLocator;
     private const string OccurrenceIdStem = "bookproof-index";
     private const string EpubNamespace = $"{MarkupAttributes.XmlnsEpub}=\"{XmlNamespaces.Epub}\"";
 

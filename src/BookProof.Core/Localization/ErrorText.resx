@@ -2237,6 +2237,9 @@ AFTER
   <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
     <value>Hyphenation is on, but the book states no language. Words are hyphenated only where the text itself holds soft hyphens.</value>
   </data>
+  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
+    <value>Hyphenation is on, but the print has no hyphenation patterns for the language {0}. Its words are hyphenated only where the text itself holds soft hyphens.</value>
+  </data>
   <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
     <value>The font family “{0}” is not installed and the book does not provide it. The print uses a fallback font.</value>
   </data>
@@ -2249,14 +2252,98 @@ AFTER
   <data name="PrintOutputLanguageNotValid" xml:space="preserve">
     <value>The output language of the profile is not a language tag such as “sr-Latn”. The book’s language is used.</value>
   </data>
-  <data name="PrintReplacementCoverNotUsed" xml:space="preserve">
-    <value>The profile names a replacement cover image. A print does not read files outside the book, so the image is not used.</value>
+  <data name="PrintCoverFileNotAbsolute" xml:space="preserve">
+    <value>The replacement cover image “{0}” is not named by an absolute path. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileMissing" xml:space="preserve">
+    <value>The replacement cover image “{0}” does not exist. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileTooLarge" xml:space="preserve">
+    <value>The replacement cover image “{0}” is larger than {1} MB. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileNotAnImage" xml:space="preserve">
+    <value>The replacement cover image “{0}” is not a PNG, JPEG, GIF or WebP image. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintCoverFileUnreadable" xml:space="preserve">
+    <value>The replacement cover image “{0}” cannot be read. The print uses the book’s own cover.</value>
+  </data>
+  <data name="PrintReplacementCoverTitlePageGenerated" xml:space="preserve">
+    <value>The profile generates a title page in place of the cover, so the replacement cover image is not printed.</value>
+  </data>
+  <data name="PrintReplacementCoverOmitted" xml:space="preserve">
+    <value>The profile leaves the cover out, so the replacement cover image is not printed.</value>
+  </data>
+  <data name="PrintReplacementCoverSourcePreferred" xml:space="preserve">
+    <value>The book has its own cover page and the profile prefers it, so the replacement cover image is not printed. Switch off “Prefer source cover image” to print the replacement.</value>
+  </data>
+  <data name="PrintPublicationDateNotValid" xml:space="preserve">
+    <value>The publication date “{0}” is not a date such as 2026-05-01. The PDF states no publication date.</value>
+  </data>
+  <data name="PrintRatingNotValid" xml:space="preserve">
+    <value>The rating “{0}” is not a number of stars from 0 to {1}. The PDF states no rating.</value>
+  </data>
+  <data name="PrintMetadataNeedsPublicationDate" xml:space="preserve">
+    <value>A PDF states XMP metadata only with a publication date, so these output fields are not written to the PDF: {0}.</value>
+  </data>
+  <data name="PrintMetadataNotInPdfA" xml:space="preserve">
+    <value>PDF/A allows only the metadata schemas it declares, so these output fields are not written to the PDF: {0}.</value>
+  </data>
+  <data name="PrintTitlePagePublisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="PrintTitlePageLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="PrintTitlePageIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PrintTitlePageSeries" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="PrintTitlePagePublicationDate" xml:space="preserve">
+    <value>Publication date</value>
+  </data>
+  <data name="PrintTitlePageDescription" xml:space="preserve">
+    <value>Description</value>
   </data>
   <data name="PrintContentsFilterNotValid" xml:space="preserve">
     <value>The contents filter "{0}" is not a regular expression that can be used; no entry was left out.</value>
   </data>
   <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
     <value>The contents entry "{0}" leads to no place in the printed book; it has no page.</value>
+  </data>
+  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed contents did not settle: the pages some entries name may differ from the pages they lead to.</value>
+  </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>The index entry "{0}" points to {1}, where the book marks no index term; the printed index leaves that page out.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>The index entry "{0}" points again to {1}, which an earlier locator already names; the printed index names that page once.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>The index lists the term "{0}" in {1} entries; the printed index joins their pages under one entry.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>The printed index is switched on, but the book marks no index term; no index is printed.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>The book has no index section; the printed index stands behind the last document, without a heading.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>The index entry "{0}" names a place that is not in the printed book; it has no page there.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed index did not settle: the pages some entries name may differ from the pages of their terms.</value>
+  </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to no note of the printed book; its link leads nowhere.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to an ID that {2} elements of its document carry; the print links it to the first of them.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>The footnote "{0}" of {1} is taller than the foot of a page, which the print cannot split, so it is missing from the print. Place the footnotes behind the chapter, behind the book or at their source.</value>
   </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>

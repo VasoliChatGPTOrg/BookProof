@@ -20,24 +20,41 @@ public enum PrintContentsPlacement
 }
 
 /// <summary>
+/// The fallback links of the contents (#589): when the generated entries (headings, level expressions or detected
+/// chapters, never the book's own navigation or NCX) number fewer than <paramref name="Threshold"/>, the links of the
+/// content documents are added behind them, at most <paramref name="MaxLinks"/>; zero in either switches them off.
+/// <paramref name="AllowsDuplicateLabels"/> lets a link whose label is already listed be added when it leads elsewhere.
+/// </summary>
+public sealed record PrintContentsLinks( int Threshold, int MaxLinks, bool AllowsDuplicateLabels )
+{
+    /// <summary>Whether links are added to contents with the given count of generated entries.</summary>
+    public bool AreAddedTo( int generatedEntries ) => MaxLinks > 0 && generatedEntries < Threshold;
+}
+
+/// <summary>
 /// The contents settings of a print profile (#458), named after their settings: <c>tocMode</c> chooses the source,
 /// <c>tocLevel1</c> to <c>tocLevel3</c> are the level expressions of <see cref="PrintContentsSource.XPathRules"/>,
 /// <c>tocFilter</c> is a regular expression that leaves out the entries whose label it matches, <c>tocAutoChapters</c>
 /// lists the chapter starts <c>chapterXpath</c> detects when the source gives no entry, <c>tocPlacement</c> and
 /// <c>tocTitle</c> place and name the printed contents, and <c>pdfOutline</c> writes the entries as the outline of the
-/// PDF whether or not the contents are printed.
+/// PDF whether or not the contents are printed. The fallback links of #589 are bounded by <c>tocThreshold</c>, below
+/// which count of generated entries the links of the documents are added, and <c>tocMaxLinks</c>, the most links added;
+/// <c>tocDuplicate</c> lets a link whose label is already listed be added when it leads to another place.
 /// </summary>
 public sealed record PrintContentsSettings( PrintContentsSource Source, ImmutableArray<string> LevelXPaths, string Filter, bool ListsDetectedChapters, string ChapterXPath,
     PrintContentsPlacement Placement, string Title, bool PdfOutline )
 {
     private const string ModeKey = "tocMode", FilterKey = "tocFilter", ChaptersKey = "tocAutoChapters", ChapterXPathKey = "chapterXpath", PlacementKey = "tocPlacement", TitleKey = "tocTitle",
-        OutlineKey = "pdfOutline";
+        OutlineKey = "pdfOutline", DuplicateKey = "tocDuplicate", MaxLinksKey = "tocMaxLinks", ThresholdKey = "tocThreshold";
+
+    /// <summary>The fallback links of the profile (#589): how few generated entries call for them, how many are added at most, and whether a label may repeat.</summary>
+    public PrintContentsLinks Links { get; init; } = new( 0, 0, false );
 
     /// <summary>The settings of the level expressions, from level 1.</summary>
     internal static ImmutableArray<string> LevelKeys { get; } = [ "tocLevel1", "tocLevel2", "tocLevel3" ];
 
     /// <summary>The settings read here, by key.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ ModeKey, .. LevelKeys, FilterKey, ChaptersKey, ChapterXPathKey, PlacementKey, TitleKey, OutlineKey ];
+    public static ImmutableArray<string> SettingKeys { get; } = [ ModeKey, .. LevelKeys, FilterKey, DuplicateKey, ChaptersKey, MaxLinksKey, ThresholdKey, ChapterXPathKey, PlacementKey, TitleKey, OutlineKey ];
 
     /// <summary>Whether the output shows the contents anywhere, as pages or as the outline of the PDF.</summary>
     public bool IsUsed => PdfOutline || Placement != PrintContentsPlacement.None;
@@ -65,8 +82,13 @@ public sealed record PrintContentsSettings( PrintContentsSource Source, Immutabl
             Text( ChapterXPathKey ),
             placement,
             Text( TitleKey ),
-            PrintProfiles.Value( profile, OutlineKey ).Flag );
+            PrintProfiles.Value( profile, OutlineKey ).Flag )
+        {
+            Links = new( Count( ThresholdKey ), Count( MaxLinksKey ), PrintProfiles.Value( profile, DuplicateKey ).Flag )
+        };
 
         string Text( string key ) => PrintProfiles.Value( profile, key ).Text.Trim();
+
+        int Count( string key ) => ( int ) Math.Clamp( decimal.Truncate( PrintProfiles.Value( profile, key ).Number ), 0, int.MaxValue );
     }
 }

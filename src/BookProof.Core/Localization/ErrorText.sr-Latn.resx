@@ -2237,6 +2237,9 @@ POSLE
   <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
     <value>Hifenacija je uključena, ali knjiga ne navodi jezik. Reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
   </data>
+  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
+    <value>Hifenacija je uključena, ali štampa nema obrasce za deljenje reči na jeziku {0}. Njegove reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
+  </data>
   <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
     <value>Familija fonta „{0}“ nije instalirana i knjiga je ne sadrži. Štampa koristi zamenski font.</value>
   </data>
@@ -2249,14 +2252,98 @@ POSLE
   <data name="PrintOutputLanguageNotValid" xml:space="preserve">
     <value>Izlazni jezik u profilu nije jezička oznaka kao što je „sr-Latn“. Koristi se jezik knjige.</value>
   </data>
-  <data name="PrintReplacementCoverNotUsed" xml:space="preserve">
-    <value>Profil navodi zamensku sliku korica. Štampa ne čita datoteke izvan knjige, pa se slika ne koristi.</value>
+  <data name="PrintCoverFileNotAbsolute" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ nije navedena apsolutnom putanjom. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileMissing" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ ne postoji. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileTooLarge" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ je veća od {1} MB. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileNotAnImage" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ nije PNG, JPEG, GIF ni WebP slika. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintCoverFileUnreadable" xml:space="preserve">
+    <value>Zamenska slika korica „{0}“ ne može da se pročita. Štampa koristi korice same knjige.</value>
+  </data>
+  <data name="PrintReplacementCoverTitlePageGenerated" xml:space="preserve">
+    <value>Profil umesto korica pravi naslovnu stranu, pa se zamenska slika korica ne štampa.</value>
+  </data>
+  <data name="PrintReplacementCoverOmitted" xml:space="preserve">
+    <value>Profil izostavlja korice, pa se zamenska slika korica ne štampa.</value>
+  </data>
+  <data name="PrintReplacementCoverSourcePreferred" xml:space="preserve">
+    <value>Knjiga ima sopstvenu stranu s koricama i profil daje prednost njoj, pa se zamenska slika korica ne štampa. Isključite „Daj prednost izvornoj slici korica“ da bi se štampala zamenska.</value>
+  </data>
+  <data name="PrintPublicationDateNotValid" xml:space="preserve">
+    <value>Datum izdanja „{0}“ nije datum kao što je 2026-05-01. PDF ne navodi datum izdanja.</value>
+  </data>
+  <data name="PrintRatingNotValid" xml:space="preserve">
+    <value>Ocena „{0}“ nije broj zvezdica od 0 do {1}. PDF ne navodi ocenu.</value>
+  </data>
+  <data name="PrintMetadataNeedsPublicationDate" xml:space="preserve">
+    <value>PDF navodi XMP metapodatke samo uz datum izdanja, pa se ova izlazna polja ne upisuju u PDF: {0}.</value>
+  </data>
+  <data name="PrintMetadataNotInPdfA" xml:space="preserve">
+    <value>PDF/A dozvoljava samo šeme metapodataka koje deklariše, pa se ova izlazna polja ne upisuju u PDF: {0}.</value>
+  </data>
+  <data name="PrintTitlePagePublisher" xml:space="preserve">
+    <value>Izdavač</value>
+  </data>
+  <data name="PrintTitlePageLanguage" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="PrintTitlePageIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PrintTitlePageSeries" xml:space="preserve">
+    <value>Edicija</value>
+  </data>
+  <data name="PrintTitlePagePublicationDate" xml:space="preserve">
+    <value>Datum izdanja</value>
+  </data>
+  <data name="PrintTitlePageDescription" xml:space="preserve">
+    <value>Opis</value>
   </data>
   <data name="PrintContentsFilterNotValid" xml:space="preserve">
     <value>Filter sadržaja „{0}“ nije upotrebljiv regularni izraz; nijedna stavka nije izostavljena.</value>
   </data>
   <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
     <value>Stavka sadržaja „{0}“ ne vodi ni do jednog mesta u odštampanoj knjizi; nema stranu.</value>
+  </data>
+  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
+    <value>Oznake strana u odštampanom sadržaju se nisu ustalile: strane koje neke stavke navode mogu se razlikovati od strana do kojih vode.</value>
+  </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ upućuje na {1}, gde knjiga ne označava nijedan pojam indeksa; štampani indeks izostavlja tu stranu.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ ponovo upućuje na {1}, koje već navodi jedan raniji lokator; štampani indeks tu stranu navodi jednom.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>Indeks navodi pojam „{0}“ više puta (broj odrednica: {1}); štampani indeks spaja njihove strane u jednu odrednicu.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>Štampani indeks je uključen, ali knjiga ne označava nijedan pojam indeksa; indeks se ne štampa.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>Knjiga nema odeljak indeksa; štampani indeks stoji iza poslednjeg dokumenta, bez naslova.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>Odrednica indeksa „{0}“ navodi mesto koje nije u odštampanoj knjizi; tamo nema stranu.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>Oznake strana u štampanom indeksu se nisu ustalile: strane koje neke odrednice navode mogu se razlikovati od strana njihovih pojmova.</value>
+  </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>Poziv napomene „{0}“ u {1} ne vodi ni do jedne napomene štampane knjige; njegova veza ne vodi nikuda.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>Poziv napomene „{0}“ u {1} vodi do oznake koju nosi više elemenata njegovog dokumenta (broj: {2}); štampa ga povezuje s prvim od njih.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>Fusnota „{0}“ iz {1} viša je od podnožja strane, a štampa ne može da je podeli, pa je nema u štampi. Postavite fusnote iza poglavlja, iza knjige ili na njihovo mesto u tekstu.</value>
   </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>

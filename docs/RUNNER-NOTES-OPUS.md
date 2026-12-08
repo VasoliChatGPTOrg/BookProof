@@ -36,6 +36,327 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — #588 Print columns and hyphenation coverage (see `git log --grep "#588"`, local `c8231e5c`)
+
+State: pushed to main and verified locally. Do **not** close #588: no CI run covers it, and no captures were made.
+
+- **Columns reach the print** with no PeachPDF change. The engine already fragments columns across pages.
+  `PrintColumnStyle` writes the user CSS on `bookproof-document[data-bookproof-document]` (`PrintFlow.BookDocuments`):
+  - a stated count sets `columns` and the resolved gap (profile, then book, then 3.175 mm); generated title page,
+    contents, collected notes and an index without its own section stay in one column;
+  - a count of 1 gives no multi-column layout;
+  - a stated gap alone replaces the gap of the book's own columns;
+  - neither stated: the book's CSS decides.
+- `PrintAuthorStyle` reads the count from the `columns` shorthand (`CssProperties.Columns`). `notApplied: 588` is
+  removed from `columns` and `columnGap`; `command-coverage.md` is updated.
+- **New finding `HyphenationPatternsMissing`** (`PrintHyphenationLanguages`): only with hyphenation on. The engine
+  lists no supported languages, so each `lang` in the print text is probed on up to 64 of its own words of 8+ letters
+  and reported when none breaks (Hungarian is the tested case). A language without long words is not judged.
+- **Evidence in tests:** `CoreSuite.PrintColumns` (CSS cases, side-by-side 2 and 3 columns, gap offset, letter order,
+  kept paragraphs finish, contents stays single-column, 80-row data table crosses columns and pages whole);
+  `CoreSuite.PrintBreaks` (hyphenation through `<em>` and a link across a page in 1 and 2 columns keeps every
+  `StructureAnchor` and rebuilds the source text; PDF letters match the layout; the Hungarian finding);
+  GUI `PrintColumnSettings` (preview PDF byte-identical to `BookPrintService.RenderAsync`, applied ribbon fields,
+  undo) and `PrintHyphenationPatternFinding`.
+- **Local evidence (rebased on #593 `b1732f01`):** Release and single-view builds 0 warnings; Core 674/674; GUI
+  print 27, column 10, hyphen 4; format 0; clones exit 0; `tests/ci` 121 OK.
+- **Engine limits (fork unchanged):** `widows` does not apply at a column boundary; a bottom-of-page footnote called in
+  a right column was once printed on the next page (no finding or test yet); hyphenation patterns are missing for
+  Hungarian and Vietnamese among others; the book's own body columns did not reach the generated contents page.
+- **Open:** no captures (design not approved); no `column-span: all` option for headings; the footnote-in-columns
+  placement needs a finding or a fork fix; the language probe is a heuristic; per-table linearization stays the
+  `role=presentation|none` attribute.
+
+## 2026-12-08 — #593 Replacement cover and PDF output metadata (see `git log --grep "#593"`, local `a93e969c`)
+
+State: pushed to main and verified locally. Do **not** close #593: no CI run covers it, and the cover preview capture
+needs a person's approval.
+
+- **Cover modes:** `coverMode` prints the book's own cover, a generated title page or no cover. In the source mode,
+  `coverFile` names a local PNG, JPEG, GIF or WebP image that replaces the book's cover page (or prints first in a
+  book without one) unless `preferSourceCover` keeps the book's cover. `coverAspect` fits or fills the text area. The
+  cover prints on a named page, so it stays one page.
+- **Ownership decision:** the replacement image is an output asset of the profile. The profile and project keep
+  only its absolute path; it is read at each print and never copied into the project or the canonical EPUB. The
+  Publishing "Book cover" command stays the way to change the book's own cover.
+- **Validation:** path, existence, size (32 MB at most) and image signature are checked before reading. An unusable
+  file is reported under its inspector field and as a print finding, and the book's cover is printed instead. A mode
+  that prints no replacement says the named image is unused.
+- **Inspector:** path box, Browse (image picker) and a preview with pixel size and type; a cancelled picker changes
+  nothing.
+- **PDF metadata:** publication date as creation and XMP dates; publisher, language, ISBN, tags and rights to Dublin
+  Core; rating to `xmp:Rating`; series, series index and sort names to the Calibre XMP schema, inherited from EPUB
+  file-as refinements and Calibre metadata. Fields that cannot be written become findings (all of them in an undated
+  plain PDF, the Calibre fields in PDF/A); an unreadable date or rating is reported in the inspector.
+- **Title page:** details are labelled in the output language where a translation exists (English, Serbian Latin)
+  and the page carries that language. The language override names the output and its title page; layout and
+  hyphenation keep the book's language.
+- **Test changes with provenance:** `CoreSuite.PrintMatter` (#457, 7281397d) now expects the labelled title page;
+  `CoreSuite.PrintPdf` (#461, cc62d49a) expects the PDF/A finding for the Calibre fields; `CoreSuite.PrintInspector`
+  (7a2514ab) no longer lists the cover fields as unapplied. Each follows from the #593 acceptance criteria.
+- **Local evidence (rebased on #594 `0de62303`):**
+  - Release build: 0 warnings.
+  - Core 668/668, including the new `CoreSuite.PrintCover`.
+  - GUI: cover 8, print 25, footnote 12, including the new `GuiSuite.PrintCover`.
+  - Format 0; clones exit 0.
+- **Open:**
+  - The running header can still print on the cover page.
+  - The inspector preview reads the image synchronously.
+  - The Calibre XMP fields are not verified in Calibre itself.
+  - No Cyrillic (sr-Cyrl) title page labels.
+  - The cover preview capture awaits a person's approval.
+
+## 2026-12-08 — #594 Collected notes, endnotes and the footnote placement policy (see `git log --grep "#594"`, local `0de62303`)
+
+State: pushed to main and verified locally. Do **not** close #594: no CI run covers it, and the owner should confirm
+the policy decision.
+
+- **Policy decision** (in `command-coverage.md`, "Footnote placement policy"):
+  - The default is now **bottom-of-page**, as #522 required and tested and as the V17 footnote dialog lists first.
+  - `at-source` applies only when a profile states it; the `Unstated` enum value is removed.
+  - Endnotes, notes nothing calls, and notes called from another document never move.
+  - End-of-chapter and end-of-book notes become an endnote collection (`epub:type="endnotes"`, `doc-endnotes`).
+  - **The owner should confirm this default.**
+- **Headings and backlinks:**
+  - A new `footnoteTitle` setting gives the heading (default "Notes"; empty prints no heading).
+  - End-of-book notes are grouped under each chapter title.
+  - Each moved note gets a numbered doc-backlink to its call.
+- **Numbering:** a new `footnoteNumbering` setting offers as in the book, per chapter or continuous. Only the first
+  run of digits changes; a note called twice keeps one number, and symbol calls keep their symbol. The registry now
+  has 140 settings.
+- **Repeated IDs:** `PrintRepeatedIds` gives a separate print ID to an ID repeated across or within documents and
+  updates the links to it. This also fixes a duplicate-key crash in `ElementOrder`. Source anchors keep the author's
+  IDs.
+- **New findings:**
+  - `NoteReferenceUnresolved`;
+  - `NoteTargetDuplicated`;
+  - `FootnoteNotPrinted`, for a bottom-of-page note taller than the page, which the engine drops. The print now
+    reports it instead of losing it silently.
+- **Engine fix on the BookProof side:** every bottom-of-page footnote used to land on page 1. A zero-size call box
+  (`content: counter(footnote); font-size: 0`) fixes it, and the tests check the note's PDF page against its call's.
+- **Local evidence:**
+  - Release build and single-view build: 0 warnings.
+  - Core 663/663; `CoreSuite.PrintNotes` was rewritten into 6 checks that read the PDF.
+  - GUI: footnote 12, print 24, note 23, including the new `PrintFootnoteSettings`.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - A bottom-of-page note taller than the page needs a PeachPDF patch.
+  - Endnotes are not renumbered.
+  - Footnote text is missing from the layout text runs; only the PDF text is checked.
+  - The "Notes" heading default is not localized.
+  - No captures.
+
+## 2026-12-08 — #595 Printed index with the final page labels (see `git log --grep "#595"`, local `3333c9ac`)
+
+State: pushed to main and verified locally. Do **not** close #595: no CI run covers it, the look needs approval, and
+the open points below remain.
+
+- **Source:** the book's semantic index through `SourceIndex.Read`, now shared by *Insert index* and print: marked
+  `epub:type="index-term"` occurrences and the `index`/`index-entry`/`index-locator` markup. The print reads it on its
+  worker thread through `FootnoteCatalog.Capture( BookSnapshot )`.
+- **Page labels:** `LabelGeneratedPagesAsync` is one convergence loop for the contents (#589) and the index, at most 3
+  extra rounds. Labels that never settle give `IndexPageLabelsUnsettled`.
+- **Findings:**
+  - a locator to an unmarked term or a repeated locator;
+  - duplicate terms, which are merged;
+  - no index section;
+  - no marked terms.
+- **Collation:** `PrintIndexCollation` groups terms by script (no letter first, then the index language's script, in
+  a Serbian index the other Serbian script, then the rest). Each group is sorted with its own ICU collation (Serbian
+  Latin c č ć d dž đ … lj … nj).
+- **Placement:** the printed list replaces the book's list inside a copy of its index section, keeping its heading.
+  Without a section, it goes into an extra document after the last one, without a heading, and that is reported.
+- **Entry format:** `Term, 1, 2`, with one link per page to the first occurrence there. Entries without locators
+  print as text.
+- **Fixes:**
+  - The page of an occurrence is found character by character, because block-level runs gave the wrong page.
+  - The #589 fallback links no longer take `index-locator` links.
+- **Settings:** V17 has only `printIndex`, whose not-applied mark is removed.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 660/660. The 3 new checks read from the PDF the text, the page labels (arabic and Roman), the links and
+    their destinations, and the byte-identical book; 30 front entries converge.
+  - GUI: print 23, index 3. Single-view build 0 warnings.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - No captures.
+  - No heading for an index without a section of its own (needs a decision).
+  - No letter group headings, sub-entries, "see" cross-references or `doc-index` role.
+  - The index is not in the PDF outline.
+  - Locators outside the spine count as unresolved.
+
+## 2026-12-08 — #574 Browser document workflow (see `git log --grep "#574"`, local `c36c99b2`)
+
+State: pushed to main. Every acceptance item is met, with existing CI evidence: browser job
+[147251366415](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47995387436/job/147251366415) of build 818
+at `801019ed` passed the document workflow in Chromium, Firefox and WebKit. #574 can close after the next browser job
+that contains this commit passes as well, because the new assertion first runs there.
+
+- **The old failure** "The exported chapter is missing the committed browser edit" no longer occurs. It was a test
+  bug:
+  - The script typed with Playwright `keyboard.insertText` after `Control+End`.
+  - Avalonia 12.2.1's browser host takes text only from `keydown`/`compositionend`, so the `beforeinput`/`input` pair
+    was dropped.
+  - `b4007c9f` had already switched to typed keys.
+- **New check:** the test now asserts that the typed edit repainted the Code editor before export ("The typed browser
+  edit did not reach the Code editor"), so a lost input has its own message.
+- **docs/PLATFORMS.md** records the cause and the build 818 Chromium memory: 10 to 11 MiB V8 heap; locally 8 to
+  11 MiB for the 10.5 MB uncompressed large fixture, with export in 2.6 to 3.2 s.
+- **Local evidence:**
+  - The published site, `smoke.mjs`: Chromium passed; Firefox and WebKit are not installed and reported SKIP.
+  - Release build: 0 warnings; format 0; clones exit 0; `tests/ci` OK.
+- **Possible follow-up for Avalonia:** text that arrives only as `beforeinput`/`input` (some soft keyboards and
+  dictation) is ignored by the browser host. Typing with a real touch keyboard has not been verified.
+
+## 2026-12-08 — TD-76 (#622) Review selected changes fails under load: cause found and fixed (test-only)
+
+State: pushed to main (see `git log --grep "#622"`, local `d848807a`). This can close with a passing CI test job on a
+SHA that contains it.
+
+- **The check:** "Review selected changes previews exactly the selected visible identities…"
+  (`GuiSuite.SelectedBatch.cs`, from `bd23ca85`, #323).
+- **Reproduced:** 3 concurrent copies × 40 runs at load average about 6 on 4 cores failed **93 of 120**. Every
+  failure was `A changed selection still recorded the batch`. A probe showed `reviewed=0 undo=False`, so the batch
+  was correctly refused, but its status message had been overwritten by "Selected change located…".
+- **Cause, in the test timing:**
+  - The scripted dialog answer changes the selection and returns at once.
+  - That starts change navigation, which waits 35 ms (`ChangeNavigationMilliseconds`) and then writes its own
+    status.
+  - Under load the command outlasts the debounce, so the navigation's status replaces the batch outcome.
+  - A real modal dialog stays open far longer than 35 ms, so the product is not affected. Undo and atomicity were
+    never affected either.
+  - Waiting on `SelectedChangeTask` after `Execute` made the old test fail deterministically, 5 of 5 without load.
+- **Fix:** the scripted answer awaits `studio.SelectedChangeTask`, the navigation its own selection change started,
+  before it returns `true`. The wait is bounded by `Pump`/`UiWaitTimeout`, there is no sleep, and no assertion was
+  weakened.
+- **After the fix:** 120 of 120 passed under the same load, and 30 of 30 after rebasing.
+- **Checks:** Release build 0 warnings; format 0; clones exit 0; `tests/ci` 121 OK. GUI: batch 6, review 82.
+
+## 2026-12-08 — #589 Printed contents from the NCX, fallback links and final page labels (see `git log --grep "#589"`, local `c041c455`)
+
+State: pushed to main and verified locally. Do **not** close #589: no CI run covers it, and there are no captures.
+
+- **NCX source:** the printed contents read the NCX through the spine `toc` attribute or the NCX media type, but
+  only when the navigation document gives no entries (`PrintContentsSources`).
+  - It keeps the NCX's nesting and ignores its DOCTYPE.
+  - An unreadable NCX gives no entries.
+- **Fallback links** (`tocThreshold`, `tocMaxLinks`): only for generated contents, never for the book's nav or NCX.
+  They are added in reading order up to the limit. Note references, back links, web links, links outside the reading
+  order and places already listed are skipped.
+- **`tocDuplicate`:** a link with a label already listed is added only when the setting is on and it leads to a
+  different place.
+- **Settings:** all three now apply, so their `notApplied: 589` marks are removed.
+- **Leader dots:** each line is a #461 link with the label, followed by an unlinked `span.bookproof-contents-page`
+  whose `::before` holds `leader(dotted)` and the page.
+- **Final logical page labels:** for numbering that is not the default (for example roman front matter),
+  `BookPrintService.LabelContentsPagesAsync` lays out again until the labels settle, at most 3 extra rounds.
+  - Labels that never settle give the finding `ContentsPageLabelsUnsettled`, in English and sr.
+  - With the default numbering, the engine's `target-counter` is kept.
+- **The canonical nav and the book bytes** are unchanged.
+- **PeachPDF fork patch waiting for the owner:**
+  `docs/design/peachpdf-patches/0001-read-a-leader-as-the-space-between-words.patch` (local fork commit `dd3cd830`).
+  The engine joins the words on either side of a `leader()` into one text run, so the link text and the page number
+  read as "Uvod2". The runner could not push to the fork, because attaching that repository was denied. The main
+  commit works without the patch through the span form. See that folder's README for `git am` and the submodule
+  bump.
+- **Local evidence:**
+  - Release build and single-view build: 0 warnings.
+  - Core 657/657. The 3 new checks cover the NCX, the fallback links, and roman labels `i,1,2,3` with PDF links to
+    the entry pages and 40 entries that converge.
+  - GUI: print 22, contents 9, toc 5.
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+- **Open:**
+  - No captures.
+  - No test triggers the unsettled-labels finding.
+  - Fallback links are added at level 1 after the generated entries.
+
+## 2026-12-08 — #591 Print preview comparison, sharp zoom and pane widths (see `git log --grep "#591"`, local `cd8d9b68`)
+
+State: pushed to main and verified locally; partly implemented. Do **not** close #591: no CI run covers it, the
+margin guides from the engine geometry are missing, and the new captures need the owner's approval.
+
+- ***Before/After*** (`print-compare`) is now a real Preview command.
+  - It compares the Original's print under the same profile with the Revision's. Without an Original, it uses the
+    Revision with the profile before its last change.
+  - Both prints come from the same `PrintEngine` as the export.
+  - Pages are compared by laid-out text, character for character.
+  - Both halves share one scale and step together. The status line says "N of M pages differ".
+  - With nothing to compare, the command is disabled with a reason.
+  - Code: `Print/Preview/PrintPreviewComparison.cs`, `StudioWindow.PrintPreview.cs`, `PrintPreviewPanel.cs`.
+- **Sharp zoom:** beyond the preview resolution, a page is re-rasterized at a doubling DPI. It is capped by
+  `Print:MaximumZoomDpi` (440) and 16 MP per image, with its own bounded cache (`PrintPreviewImages.cs`). Fit returns
+  to the ordinary images, and Ctrl+wheel zooms.
+- **Pane widths:** the Print workspace keeps its own Revision and preview column weights, saved with the project.
+  Invalid values fall back to an even split.
+- **Sheet that cannot be imposed:** the message gives the size needed and the printable area in millimetres (for
+  example 296 × 210 needed against 291 × 204), using the same `PrintSheetFit` arithmetic that decides the problem.
+- **GUI test through the ribbon covers:**
+  - the Before PDF equal to a direct engine render of the Original;
+  - export equal to the preview PDF, with the books unchanged;
+  - facing spreads and a page only one print has;
+  - a 480 px width and calibrated 125 % actual size;
+  - stale and cancelled work never shown;
+  - leaving the workspace stops the work;
+  - the earlier-profile basis.
+- **Local evidence:**
+  - Release build: 0 warnings.
+  - Core 654/654.
+  - GUI: print 21, preview 62, compare 18.
+  - Single-view 6/6 (before the final rebase).
+  - Format 0; clones exit 0; `tests/ci` 121 OK.
+  - Captures: 185, with 17/17 baselines matching.
+- **Captures for the owner to review:** `print-compare-{light,dark,graphite,warmlight}-{narrow,normal,wide}` and
+  `print-compare-facing-light-normal`.
+- **Open:**
+  - Margin guides from the engine's real page geometry. `PageBandGeometry` is internal to the PeachPDF fork, so this
+    needs a fork change.
+  - Changed pages are reported only in the status line, not marked on the pages.
+  - The default profile cannot impose its own A5 pages on A4 landscape with a 3 mm margin.
+  - The pane widths are not part of the layout presets.
+  - In one capture, the window status bar still says "Preparing…" after the preview has finished.
+
+## 2026-12-08 — #587 Paragraph and CSS inspector feedback (see `git log --grep "#587"`, local `bcd5abab`)
+
+State: pushed to main and verified locally. Do **not** close #587: no CI run covers it, the design is not approved,
+and the open points below remain.
+
+- **Already on main from `7a2514ab`:** the excludes/appliesWhen marks, the spacing-mode exclusion, and problems at the
+  extraCss/otherCss fields.
+- **Computed preview:** each line-height and spacing field states what the print does, from the same
+  `PrintParagraphStyle` the engine uses. The line height says which of the book, the leading, the minimum or the
+  exact height decides it; spacing gives the space, or names the spacing mode that replaces it. Assistive technology
+  reads the same line.
+- **Minimum line height for elements and classes** (`PrintLineHeightFloor`): applied to the print's copies of the
+  stylesheets and style attributes.
+  - A value below the minimum is raised in its own unit and keeps `!important`.
+  - `inherit`, `unset` and higher values are left alone.
+  - Absolute lengths, `normal`, `var()`/`calc()` and the `font` shorthand are counted, not guessed.
+  - The book is never changed.
+- **Engine checks** (`CoreSuite.PrintLineHeights`):
+  - an important class line height beats the style attribute and is raised to 15pt;
+  - important print-only CSS wins at 18pt; a reset gives 10pt;
+  - minLeading -1 and 301 are refused;
+  - equal settings give equal PDF bytes, and the preview shows that PDF.
+- **Escaped property names** are read the way a CSS parser reads them (`m\61rgin` is `margin`).
+- **Colour shorthands** (`background`, `text-decoration`, a `border` that is not expanded) are counted and shown at
+  the colour filter field.
+- **The sourceCss default stays off, as V17 says, but is no longer silent.** The inspector counts what the profile
+  does to the book's own styles, and the book is never edited.
+- **The paragraph controls** are inspector fields, as the V17 reference requires; no ribbon commands were added.
+- **Local evidence:**
+  - Release build and single-view build: 0 warnings.
+  - Core 648/648, including 4 new checks.
+  - GUI: print 19, inspector 28, typograph 10, including `GuiSuite.PrintSettingPreview`.
+  - Format 0; clones exit 0; `tests/ci` OK.
+  - The isolated captures `print-paragraph-preview-*` and `print-spacing-preview-*` show 0 clipped and 0 unnamed
+    controls.
+- **Open:**
+  - Uncompared line heights and colour shorthands are reported only in the inspector, not as print layout findings.
+    That needs `PrintLayout`/`PrintStyles.Findings`, which was left alone during #602.
+  - The counts are per book, not per rule.
+  - Exact line height still applies only to `body, p`.
+  - The label "Exact line height (0 = automatic)" is cut off at the default inspector width, as before this change.
+
 ## 2026-12-08 — Capture findings fixed: floating title class (TD-30, #529) and the print preview capture race
 
 State: pushed to main. The full capture comparison now matches **17/17** approved baselines, and no baseline needs

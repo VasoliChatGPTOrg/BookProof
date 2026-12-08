@@ -21,6 +21,7 @@ internal static class PrintEngine
             pages.IsEmpty ? 0 : pages[ 0 ].WidthPoints,
             pages.IsEmpty ? 0 : pages[ 0 ].HeightPoints,
             imposed.Plan,
-            [ .. output.Layout.Findings.Select( finding => finding.Message ) ] );
+            [ .. output.Layout.Findings.Select( finding => finding.Message ) ],
+            [ .. pages.Select( page => string.Join( '\n', page.TextRuns.Select( run => run.Text ) ) ) ] );
     }
 }

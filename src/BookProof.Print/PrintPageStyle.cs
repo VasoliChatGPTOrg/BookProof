@@ -14,6 +14,12 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     private const string DocumentMarginsKey = "docMargins";
     private const double PointsPerInch = 72;
 
+    /// <summary>The named page of the replacement cover (#593), which always has the profile's margins of a right-hand page.</summary>
+    private const string CoverPageName = "bookproof-cover";
+
+    /// <summary>How much lower than the text area the cover page is, so that rounding never pushes its image onto a second page.</summary>
+    private const double CoverFitAllowancePoints = 1;
+
     internal static PrintPageStyle Resolve( PrintProfile profile, PrintAuthorStyle author, ImmutableArray<PrintFinding>.Builder findings )
     {
         var trim = PrintPageSizes.Trim( profile, author );
@@ -33,14 +39,20 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         return PrintMargins.Default;
     }
 
-    /// <summary>The <c>@page</c> rules of the user stylesheet: the engine numbers pages from one, and its odd pages are the right-hand ones.</summary>
+    /// <summary>
+    /// The <c>@page</c> rules of the user stylesheet: the engine numbers pages from one, and its odd pages are the right-hand
+    /// ones. The replacement cover (#593) is a named page with the profile's right-hand margins whatever the book's
+    /// <c>@page</c> rules state, and is as high as its text area, so that its image takes exactly one page.
+    /// </summary>
     internal string Css
     {
         get
         {
             var importance = DocumentMarginsWin ? "" : " !important";
+            var coverHeight = HeightPoints - Points( OddPage.Top ) - Points( OddPage.Bottom ) - CoverFitAllowancePoints;
             return $"@page {{ size: {Number( WidthPoints )}pt {Number( HeightPoints )}pt !important; {Margins( OddPage, importance )} }} "
-                + $"@page :right {{ {Margins( OddPage, importance )} }} @page :left {{ {Margins( EvenPage, importance )} }}";
+                + $"@page :right {{ {Margins( OddPage, importance )} }} @page :left {{ {Margins( EvenPage, importance )} }} "
+                + $"@page {CoverPageName} {{ {Margins( OddPage, " !important" )} }} .{PrintFlow.CoverPageClass} {{ page: {CoverPageName}; height: {Number( coverHeight )}pt }}";
         }
     }
 

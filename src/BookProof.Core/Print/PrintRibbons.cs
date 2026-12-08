@@ -33,7 +33,7 @@ public enum PrintRibbonAction
     /// </summary>
     Review,
 
-    /// <summary>Changes what the print preview shows, never the profile: its arrangement, surface, scale, guides or place.</summary>
+    /// <summary>Changes what the print preview shows, never the profile: its arrangement, surface, scale, guides, place or before and after comparison.</summary>
     Preview,
 
     /// <summary>Writes or checks the print the preview shows, never the profile or the book: its PDF, its preflight or its report.</summary>
@@ -43,10 +43,10 @@ public enum PrintRibbonAction
     Unavailable
 }
 
-/// <summary>What a print preview command changes in the view of the preview (#446).</summary>
+/// <summary>What a print preview command changes in the view of the preview (#446), including the before and after comparison (#591).</summary>
 public enum PrintPreviewCommand
 {
-    Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets
+    Single, Facing, Multiple, FitPage, ActualSize, Previous, Next, Guides, Pages, Sheets, Compare
 }
 
 /// <summary>What a print output command does with the print (#418, #461).</summary>
@@ -56,12 +56,12 @@ public enum PrintOutputCommand
 }
 
 /// <summary>
-/// What an unavailable print command waits for: sending a print to a printer, comparing two prints, or a print that applies
-/// the preparation settings and transform rules, whose changes could then be compared and inspected.
+/// What an unavailable print command waits for: sending a print to a printer, or a print that applies the preparation
+/// settings and transform rules, whose changes could then be compared and inspected.
 /// </summary>
 public enum PrintRibbonPrerequisite
 {
-    None, Printer, Comparison, Preparation
+    None, Printer, Preparation
 }
 
 /// <summary>How a placed command is drawn: a large command, a labelled small command, an icon or a compact field.</summary>
@@ -182,7 +182,7 @@ public static class PrintRibbons
         Reveal( "print-css", CssIssue, "extraCss" ),
         Toggle( "print-source-styles", CssIssue, "sourceCss" ),
         Reveal( "print-filter-styles", CssIssue, "filterFonts" ),
-        Waits( "print-compare", PrintComparisonIssue, PrintRibbonPrerequisite.Comparison ),
+        new( "print-compare", PrintComparisonIssue, PrintRibbonAction.Preview, Preview: PrintPreviewCommand.Compare ),
         Edit( "print-punctuation", NormalizationIssue, "punctuation" ),
         Edit( "print-transliterate", NormalizationIssue, "transliterate" ),
         Reveal( "print-input-encoding", NormalizationIssue, "encoding" ),

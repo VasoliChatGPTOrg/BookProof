@@ -264,8 +264,8 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Page Layout / Page setup | `print-sections` | Chapter and section breaks | Reveals and focuses the setting in the Print inspector; the print does not apply it yet ([#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453)), as its inspector field, tooltip and status say | [#453](https://github.com/VasoliChatGPTOrg/BookProof/issues/453) |
 | Page Layout / Binding | `print-binding-edge` | Binding edge | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
 | Page Layout / Binding | `print-gutter` | Gutter | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#416](https://github.com/VasoliChatGPTOrg/BookProof/issues/416) |
-| Page Layout / Columns | `print-columns` | Columns | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588)), as its inspector field, tooltip and status say | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
-| Page Layout / Columns | `print-column-gap` | Column gap | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print does not apply it yet ([#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588)), as its inspector field, tooltip and status say | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444) |
+| Page Layout / Columns | `print-columns` | Columns | Compact field: shows the resolved value and edits it in the project print profile. A stated count lays every document of the book out in that many columns, which continue from page to page, and takes the book's own body columns away; the pages the print generates outside the book's documents (title page, contents, collected notes, an index without a section of its own) stay in one column (`PrintColumnStyle`) | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444), [#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588) |
+| Page Layout / Columns | `print-column-gap` | Column gap | Compact field: shows the resolved value with its unit and edits it in the project print profile. It is the gap of the stated columns, or replaces the gap of the book's own body columns where the profile states no count (`PrintColumnStyle`) | [#444](https://github.com/VasoliChatGPTOrg/BookProof/issues/444), [#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588) |
 | Page Layout / Preview | `print-view-single` | Single page | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Page Layout / Preview | `print-view-facing` | Facing pages | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
 | Page Layout / Preview | `print-view-multiple` | Multiple pages | Works on the native print preview of the Revision; unavailable with its reason while there is no print to show | [#446](https://github.com/VasoliChatGPTOrg/BookProof/issues/446) |
@@ -290,7 +290,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Typography / Spacing | `print-line-height` | Print line height | Compact field: shows the resolved value with its unit and edits it in the project print profile. The print engine applies the resolved value: a stated value overrides the book, an unstated one leaves the book its own | [#448](https://github.com/VasoliChatGPTOrg/BookProof/issues/448) |
 | Typography / Spacing | `print-space-before` | Print space before | Compact field: shows the resolved value with its unit and edits it in the project print profile. The print engine applies the resolved value: a stated value overrides the book, an unstated one leaves the book its own | [#448](https://github.com/VasoliChatGPTOrg/BookProof/issues/448) |
 | Typography / Spacing | `print-space-after` | Print space after | Compact field: shows the resolved value with its unit and edits it in the project print profile. The print engine applies the resolved value: a stated value overrides the book, an unstated one leaves the book its own | [#448](https://github.com/VasoliChatGPTOrg/BookProof/issues/448) |
-| Typography / Text flow | `print-hyphenation` | Hyphenation | Stores the toggle in the project print profile; shown checked. The print engine applies it as a break rule of the laid-out page and never changes the text | [#449](https://github.com/VasoliChatGPTOrg/BookProof/issues/449) |
+| Typography / Text flow | `print-hyphenation` | Hyphenation | Stores the toggle in the project print profile; shown checked. The print engine applies it as a break rule of the laid-out page and never changes the text; each language of the text the engine has no hyphenation patterns for is a finding of the print | [#449](https://github.com/VasoliChatGPTOrg/BookProof/issues/449), [#588](https://github.com/VasoliChatGPTOrg/BookProof/issues/588) |
 | Typography / Text flow | `print-keep-with-next` | Keep with next | Stores the toggle in the project print profile; shown checked. The print engine applies it as a break rule of the laid-out page and never changes the text | [#449](https://github.com/VasoliChatGPTOrg/BookProof/issues/449) |
 | Typography / Text flow | `print-keep-together` | Keep together | Stores the toggle in the project print profile; shown checked. The print engine applies it as a break rule of the laid-out page and never changes the text | [#449](https://github.com/VasoliChatGPTOrg/BookProof/issues/449) |
 | Typography / Text flow | `print-break-long-words` | Break long words | Stores the toggle in the project print profile; shown checked. The print engine applies it as a break rule of the laid-out page and never changes the text | [#449](https://github.com/VasoliChatGPTOrg/BookProof/issues/449) |
@@ -299,7 +299,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Typography / CSS and styles | `print-source-styles` | Preserve source styles | Stores the toggle in the project print profile; shown checked. The print keeps or drops style attributes accordingly and never changes the book | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-filter-styles` | Filter styles | Reveals and focuses the setting in the Print inspector; the print lays the book out without the filtered property families and listed properties, optionally after expanding box shorthands | [#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450) |
 | Typography / CSS and styles | `print-css-rules` | CSS transform rules | Opens the ordered CSS rule editor with dry run, the cascade before and after each change and explicit apply | [#455](https://github.com/VasoliChatGPTOrg/BookProof/issues/455) |
-| Typography / Preview | `print-compare` | Before and after | Unavailable: waits for the before and after comparison of prints; the tooltip, search and status name the issue | [#591](https://github.com/VasoliChatGPTOrg/BookProof/issues/591) |
+| Typography / Preview | `print-compare` | Before and after | Toggles the comparison in the native print preview: the print of the Original with the same profile, or, without an Original, the Revision with the profile before its last change, laid out by the same engine and shown before the print of the Revision at one scale and place, with the pages that differ in the status; unavailable with its reason while there is nothing to compare with | [#591](https://github.com/VasoliChatGPTOrg/BookProof/issues/591) |
 | Typography / Preview | `print-inspector` | Print settings inspector | placed again | #443 |
 | Typography / Preview | `print-fit-page` | Fit page | placed again | #446 |
 | Typography / Preview | `print-margin-guides` | Margin guides | placed again | #446 |
@@ -334,12 +334,12 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Book Matter / Contents and index | `print-contents` | Printed contents | Opens the category in the Print inspector | [#458](https://github.com/VasoliChatGPTOrg/BookProof/issues/458) |
 | Book Matter / Contents and index | `print-toc-placement` | Contents placement | Compact field: shows the resolved value with its unit and edits it in the project print profile; the print lists the contents at the beginning or the end with final pages, and writes the PDF outline | [#458](https://github.com/VasoliChatGPTOrg/BookProof/issues/458) |
 | Book Matter / Contents and index | `print-toc-detection` | Contents detection | placed again | #458 |
-| Book Matter / Contents and index | `print-index` | Printed index | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#595](https://github.com/VasoliChatGPTOrg/BookProof/issues/595)), as its inspector field, tooltip and status say | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
+| Book Matter / Contents and index | `print-index` | Printed index | Stores the toggle in the project print profile; shown checked; the print replaces the entry list of the book's index section (or adds one behind the last document) with the terms of the book's semantic index and the final page labels of their occurrences, each a link to its occurrence, and reports unresolved and duplicate entries ([#595](https://github.com/VasoliChatGPTOrg/BookProof/issues/595)) | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
 | Book Matter / Running matter | `print-header` | Running header | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-running-templates` | Header and footer templates | Reveals and focuses the setting in the Print inspector; the print paints the templates with page, pages, title, author and section tokens in the margins | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-footer` | Running footer | Compact field: shows the resolved value with its unit and edits it in the project print profile | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
 | Book Matter / Running matter | `print-page-numbering` | Page numbering | Reveals and focuses the setting in the Print inspector; the print numbers pages by start, skipped pages and Roman front matter, and writes the PDF page labels | [#459](https://github.com/VasoliChatGPTOrg/BookProof/issues/459) |
-| Book Matter / Running matter | `print-footnotes` | Print footnotes | Reveals and focuses the setting in the Print inspector; the print places footnotes at source, at the foot of the page, behind the chapter or behind the book | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
+| Book Matter / Running matter | `print-footnotes` | Print footnotes | Reveals and focuses the setting in the Print inspector; the print places footnotes at the foot of the page by default, at source, behind the chapter or behind the book, numbers them as the book does, per chapter or continuously, and sets collected notes under a heading with backlinks; see [Footnote placement policy](#footnote-placement-policy) ([#594](https://github.com/VasoliChatGPTOrg/BookProof/issues/594)) | [#460](https://github.com/VasoliChatGPTOrg/BookProof/issues/460) |
 | Book Matter / Preview | `print-previous-page` | Previous printed page | placed again | #446 |
 | Book Matter / Preview | `print-next-page` | Next printed page | placed again | #446 |
 | Book Matter / Preview | `print-fit-page` | Fit page | placed again | #446 |
@@ -385,12 +385,12 @@ fields and commands edit the inspector's profile in one undoable step each…" (
 and size steps through the history with undo and redo, inspector edits shown in the field). `CoreSuite.PrintInspector`
 checks the registry marks against the engine mappings, the spacing-mode exclusion and dependencies, and the field
 problems; `GuiSuite.PrintSettings` "…say which settings the print does not apply yet…", "…switches off the excluded
-spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons.
+spacing mode…" and "…lists the print-only CSS and property name problems…" check them in the inspector and the ribbons. `CoreSuite.PrintLineHeights` checks the minimum for the book's own line heights (on the page and in the PDF), escaped names, colour shorthands and the computed status; `GuiSuite.PrintSettingPreview` "…shows the print's computed line height…" checks the computed lines through the inspector and ribbon fields.
 
 ### Print settings inspector
 
-The Inspector's Print tab (`InspectorTab.Print`, `Shell/Panels/Print/PrintSettingsPanel`) lists the 138 settings of the
-Core registry by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
+The Inspector's Print tab (`InspectorTab.Print`, `Shell/Panels/Print/PrintSettingsPanel`) lists the 140 settings of the
+Core registry (the 138 of the V17 reference, the footnote numbering and the notes heading of #594) by the fourteen V17 categories; the tab is offered in the Print workspace ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)). It
 searches labels, help, category names and keys, filters to settings that differ from their default, says for each
 field whether it is inherited, stated or changed, and resets one field or the listed category. It follows the print
 ribbon that is opened (Page Layout: page setup; Typography: fonts, paragraphs, CSS; Preparation: normalization,
@@ -401,7 +401,7 @@ changes, and the panel says that the print of the revision is laid out with thes
 ([#417](https://github.com/VasoliChatGPTOrg/BookProof/issues/417)) except those whose field says otherwise.
 
 Each registry row says what the print does with it ([#443](https://github.com/VasoliChatGPTOrg/BookProof/issues/443)):
-`notApplied` names the issue that builds a setting the print stores but does not apply yet (columns, page offsets, input
+`notApplied` names the issue that builds a setting the print stores but does not apply yet (page offsets, input
 device, text normalization, heuristics, structure detection, cover and metadata, contents detection, the printed index,
 range and copies, the advanced and debugging PDF options, page maps), and `interfaceOnly` marks the measurement unit,
 which changes only how the interface shows lengths. A Core test keeps these marks equal to the settings the engine
@@ -415,7 +415,15 @@ a profile file stating both reports the conflict at both fields. `appliesWhen` n
 while its toggle is on (the blank line size, the heuristic options), and a field whose value another field decides,
 such as the paper of a device-sized document, shows its new value at once with the focus kept. The print-only CSS and
 the further property names list what the print takes no part of under their fields, as they are typed
-([#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450)).
+([#450](https://github.com/VasoliChatGPTOrg/BookProof/issues/450)). Below its status, each line-height and paragraph-spacing field shows
+what the print computes from all of them: the body text's line height and whether the book, the leading, the minimum or
+the exact height decides it, the space between paragraphs, and that a spacing mode replaces the stated space before and
+after. A stated minimum line height also raises the book's own lower line heights of every element and class, in their
+unit and with their importance (`PrintLineHeightFloor`, applied to the print's copies of the stylesheets and kept style
+attributes); its field counts the line heights it raises and those it cannot compare (absolute lengths, `normal`,
+functions, the `font` shorthand). The colour filter counts the shorthands that keep their colour, the inline styles toggle
+the style attributes its default leaves out, and filters match escaped property names as the engine reads them; the book is
+never edited ([#587](https://github.com/VasoliChatGPTOrg/BookProof/issues/587)).
 
 Ribbon commands bound to a setting in `PrintRibbons` edit it in a compact field, reveal and focus it, open its
 category, or store a toggle or choice and show it checked. `print-profile-save` keeps the profile with the person's presets
@@ -444,6 +452,40 @@ three editors keep their rules in the open window.
 Project persistence, rule file import and export in the editor (Core reads and writes both kinds of rules file), and the
 HTML editor (#456) are still separate work.
 
+### Footnote placement policy
+
+Decision of [#594](https://github.com/VasoliChatGPTOrg/BookProof/issues/594), which resolves the conflict #460 left
+open: the registry named `at-source` as the default of `footnotePlacement`, while the print of #522 and its tests set
+the footnotes of a profile that states nothing at the foot of the page of their call. The print keeps the behaviour
+#522 specified: the registry's default is now `bottom-of-page`, an unstated profile reads as that placement, and
+`at-source` applies only where a profile states it. The V17 footnote options list Bottom of page first as well; the
+V17 field list named At source, which only the inspector showed.
+
+- **What moves.** A footnote is a note the book marks as one (`epub:type="footnote"` or `role="doc-footnote"`) that a
+  note reference of its own document calls. Endnotes, uncalled notes and notes in another document stay where the
+  author put them in every placement: an endnote is already where its author collected it. Nothing is moved in the book;
+  the print changes only its copy (`PrintFootnotes`).
+- **At the foot of the page.** The note follows its first call as a `float: footnote` without the engine's numbers; the
+  call keeps an invisible box of no size, so the engine sets the note on the page the call lands on. The engine does not
+  split a note taller than the foot of a page and leaves it out; the print reads its PDF's text and reports each such
+  note (`FootnoteNotPrinted`).
+- **Collected.** Behind the chapter or behind the book the notes leave the text in the order of their first calls and
+  stand in a collection of endnotes (`epub:type="endnotes"`, `role="doc-endnotes"`) under `footnoteTitle` (default
+  "Notes", none when empty); behind the book each chapter's notes follow the title of its first heading. A note without a
+  link back to its call starts with one (`doc-backlink`) that shows the call's label without brackets.
+- **Numbering.** `footnoteNumbering` keeps the book's labels (`source`, default), counts from one in each chapter
+  (`per-chapter`) or on through the book (`continuous`). As `FootnoteNumbering` does for the book, only the first run of
+  digits of a call changes, a note called several times keeps one number, its backlinks to the call show the same number,
+  and a call without digits keeps its symbol.
+- **IDs and links.** Each document keeps its IDs and source anchors. An ID that an earlier document already uses, or
+  that an element of the same document repeats, gets a flow ID of its own, and the links of its document follow
+  (`PrintRepeatedIds`), so calls, notes and backlinks of chapters that number their notes alike lead to their own chapter.
+- **Warnings.** A note reference that leads to nothing in the printed book (`NoteReferenceUnresolved`) and one whose ID
+  several elements of its document carry (`NoteTargetDuplicated`) are findings that name the call and its document.
+
+`CoreSuite.PrintNotes` reads the layout, the PDF's text, links and backlinks; `GuiSuite.PrintSettings` "The print
+footnotes command reveals the footnote placement…" checks the inspector fields.
+
 ## Print profile model
 
 The settings behind the print ribbons and the inspector are one typed model in `Core/Print`
@@ -451,7 +493,7 @@ The settings behind the print ribbons and the inspector are one typed model in `
 
 | Concern | Owner | Status |
 | --- | --- | --- |
-| The 138 settings of the V17 reference in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
+| The 138 settings of the V17 reference, with `footnoteNumbering` and `footnoteTitle` (#594), in 13 categories (the 14th, Transform rules, is the profile's rule list): stable key, kind, default, range and step, choices, unit | `PrintSettingRegistry`, `PrintSettingDefinition` | Implemented |
 | A profile states only what it is told; an explicit zero or empty text is stated, an absent setting inherits; values outside a setting's kind, range, choices or length are refused | `PrintProfile`, `PrintProfiles` | Implemented |
 | Typed groups of the categories, one per print ribbon: page layout, typography, preparation (normalization, heuristics, structure detection, transform rules), book matter (cover and metadata, contents, running matter) and output (sheet, PDF, diagnostics) | `PrintSettingGroup`, `PrintSettingGroups`, `PrintSettingRegistry.In( group )`, `PrintRibbons.Of( group )` | Implemented; the print ribbons are built from it (#442) |
 | Reset of one setting, one category or one group; ordered text, CSS and HTML transform rules | `PrintProfiles.Reset`, `PrintProfiles.WithRules` | Implemented (rules are stored, not yet run: #454–#456) |

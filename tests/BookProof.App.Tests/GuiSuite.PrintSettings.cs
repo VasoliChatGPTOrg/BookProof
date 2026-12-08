@@ -233,11 +233,12 @@ internal sealed partial class GuiSuite
 
     /// <summary>
     /// Opens <see cref="PrintStyledBook"/> as the revision with a draft typed into its first chapter, and tells whether the books
-    /// and that draft are still as they were opened.
+    /// and that draft are still as they were opened. Issue #587 (computed preview of the book's style attributes) gave it the
+    /// styled chapter's body as a parameter.
     /// </summary>
-    private ( StudioWindow Studio, Func<bool> Untouched ) OpenPrintStyledBook( string stylesheet = PrintBookCss )
+    private ( StudioWindow Studio, Func<bool> Untouched ) OpenPrintStyledBook( string stylesheet = PrintBookCss, string body = PrintStyledBody )
     {
-        var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook( stylesheet ) );
+        var ( studio, booksPreserved ) = OpenNavigationBooks( PrintStyledBook( stylesheet, body ) );
         var draft = DraftBefore( studio, "<p", " " );
         return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
     }
@@ -265,13 +266,16 @@ internal sealed partial class GuiSuite
         Pump( studio.ImportPrintProfileAsync() );
     }
 
+    /// <summary>The body of the styled chapter unless a test gives another.</summary>
+    private const string PrintStyledBody = "<p>Styled</p>";
+
     /// <summary>A navigation revision with a chapter that links a stylesheet, <see cref="PrintBookCss"/> unless another is given.</summary>
-    private Book PrintStyledBook( string stylesheet = PrintBookCss )
+    private Book PrintStyledBook( string stylesheet = PrintBookCss, string body = PrintStyledBody )
     {
         var book = NavigationBook();
         AddManifestResource( book, "print-css", "print.css", "text/css", stylesheet );
         AddSpineDocument( book, "styled", "styled.xhtml",
-            "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styled</title><link rel='stylesheet' href='print.css'/></head><body><p>Styled</p></body></html>" );
+            "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styled</title><link rel='stylesheet' href='print.css'/></head><body>" + body + "</body></html>" );
         return Completed( Book.LoadBytesAsync( book.Name, Completed( book.ExportBytesAsync() ) ) );
     }
 
@@ -401,6 +405,85 @@ internal sealed partial class GuiSuite
         string Shown( string key, PrintSettingValue value ) => PrintSettingText.Value( Definition( key ), value );
         string ChangeOf( string key ) => UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( Definition( key ) ) );
         void Click( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
+    } );
+
+    // Issue #589 ("bounded fallback links (tocMaxLinks/tocThreshold)", "tocDuplicate policy"; native controls per
+    // #399): the print applies the fallback-link and duplicate-label settings now, so the contents detection command of
+    // the ribbon reveals their inspector fields with their inherited values and without the notice that the print does
+    // not apply them, which #443 shows for settings that still wait for their issue. Only the project's profile changes.
+    private void PrintContentsFallbackSettings() => Test( "The print toc detection command reveals the contents fallback-link and duplicate-label settings as applied, without a not-applied notice",
+        () =>
+    {
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-toc-detection" );
+        foreach ( var key in new[] { "tocDuplicate", "tocMaxLinks", "tocThreshold" } )
+        {
+            var definition = PrintSettingRegistry.Find( key )!;
+            Check( definition.NotAppliedIssue is null && panel.Editor( key ) is { } editor && AutomationProperties.GetItemStatus( editor ) == panel.StateOf( key )
+                   && panel.StateOf( key ) == UiText.Format( UiText.PrintSettingStateInherited, PrintSettingText.Value( definition, definition.Default ) ),
+                $"The contents setting {key} is not shown as applied: {panel.StateOf( key )}" );
+        }
+
+        ClosePrintSession( studio, untouched, "The contents fallback settings" );
+    } );
+
+    // Issue #595 ("Implement printIndex"; settings in the print profile and the inspector; native controls per #399) with
+    // #443's not-applied notice: the print applies the printed index now, so its inspector field shows the inherited value
+    // without the notice, and the ribbon's print index toggle stores it in the project's profile as one undoable step whose
+    // status and tooltip say nothing of a waiting issue. Only the project's profile changes, never the book.
+    private void PrintIndexSetting() => Test( "The print index command stores the printed index as an applied setting in one undoable step, without a not-applied notice",
+        () =>
+    {
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-toc-detection" );
+        var label = PrintSettingText.Label( PrintSettingRegistry.Find( "printIndex" )! );
+        Check( PrintSettingRegistry.Find( "printIndex" ) is { NotAppliedIssue: null } && panel.Editor( "printIndex" ) is CheckBox { IsChecked: false }
+               && panel.StateOf( "printIndex" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ),
+            "The printed index field is not shown as an applied setting: " + panel.StateOf( "printIndex" ) );
+
+        Execute( studio, "print-index" );
+        Dispatcher.UIThread.RunJobs();
+        var title = PrintRibbonCommands.Create().Single( command => command.Id == "print-index" ).Title;
+        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, label, UiText.PrintSettingOn ) && panel.Profile.Values[ "printIndex" ].Flag
+               && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked == true )
+               && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( UiText.TwoPartDetail, title, UiText.CommandStateOn ) ),
+            "The print index command did not store an applied setting: " + studio.GlobalStatus.Text );
+        Check( panel.UndoChange() && panel.Profile.Values.IsEmpty && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked != true ),
+            "Undo did not take back the printed index" );
+        ClosePrintSession( studio, untouched, "The printed index setting" );
+    } );
+
+    // Issue #594 ("resolve at-source registry vs existing unstated bottom-of-page behavior by explicit spec decision";
+    // "per-chapter numbering"; "collected-note headings"; GUI checks through real inspector events; native controls per
+    // #399): the ribbon's print footnotes command reveals the footnote placement with the decided default, at the foot of
+    // the page, and beside it the numbering and the notes heading, all applied without a not-applied notice. Choosing a
+    // numbering and typing a heading in their inspector controls store them in the project's profile, and undo takes them
+    // back one step at a time. Only the project's profile changes, never the book.
+    private void PrintFootnoteSettings() => Test( "The print footnotes command reveals the footnote placement at the foot of the page by default, and the numbering and notes heading are stored through the inspector and undone",
+        () =>
+    {
+        var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-footnotes" );
+        Check( panel.Editor( "footnotePlacement" ) is ComboBox { SelectedItem: ViewChoice<string> { Value: "bottom-of-page" } } placement && placement.IsKeyboardFocusWithin
+               && panel.StateOf( "footnotePlacement" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintChoiceBottomOfPage ),
+            "The footnote placement is not revealed with the default at the foot of the page: " + panel.StateOf( "footnotePlacement" ) );
+        foreach ( var key in PrintNoteSettings.SettingKeys )
+        {
+            Check( panel.ShownKeys.Contains( key ) && PrintSettingRegistry.Find( key ) is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( PrintSettingRegistry.Find( key )! ) is null,
+                $"The footnote setting {key} is not listed as an applied setting" );
+        }
+
+        var numbering = ( ComboBox ) panel.Editor( "footnoteNumbering" )!;
+        Check( numbering.Items.OfType<ViewChoice<string>>().Select( choice => choice.Caption ).SequenceEqual( [ UiText.PrintChoiceSource, UiText.PrintChoicePerChapter, UiText.PrintChoiceContinuous ] ),
+            "The numbering does not offer the book's labels, per chapter and continuous" );
+        numbering.SelectedItem = numbering.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "per-chapter" );
+        Dispatcher.UIThread.RunJobs();
+        ( ( TextBox ) panel.Editor( "footnoteTitle" )! ).Text = "Napomene";
+        Dispatcher.UIThread.RunJobs();
+        Check( PrintNoteSettings.Read( panel.Profile ) == new PrintNoteSettings( PrintNotePlacement.BottomOfPage, PrintNoteNumbering.PerChapter, "Napomene" )
+               && PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile,
+            "The numbering and the notes heading were not stored in the project's profile" );
+        Check( panel.UndoChange() && PrintNoteSettings.Read( panel.Profile ) is { Numbering: PrintNoteNumbering.PerChapter, Title: "Notes" }
+               && panel.UndoChange() && panel.Profile.Values.IsEmpty,
+            "Undo did not take back the heading and then the numbering" );
+        ClosePrintSession( studio, untouched, "The footnote settings" );
     } );
 
     // Issue #443 (engine-not-applied status; no fake effect; field/command consistency) and #442 (tooltips; no fake
@@ -566,7 +649,7 @@ internal sealed partial class GuiSuite
         return ( studio, () => PrintSessionUntouched( studio, draft, booksPreserved ) );
     }
 
-    // Shared by the print setting dependency and diagnostics tests: one owner for opening the unstyled print session,
+    // Shared by the print setting dependency, diagnostics, contents fallback (#589) and printed index (#595) tests: one owner for opening the unstyled print session,
     // taking its inspector, entering the Print workspace and running the command that reveals the tested fields,
     // required by the duplicate-code gate (scripts/check_clones.py);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.

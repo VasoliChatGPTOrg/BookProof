@@ -234,6 +234,7 @@ internal static class StudioClasses
     internal const string PrintPreviewStatus = "studio-print-preview-status";
     internal const string PrintPreviewThumbnail = "studio-print-preview-thumbnail";
     internal const string PrintPreviewViewport = "studio-print-preview-viewport";
+    internal const string PrintCoverPreview = "studio-print-cover-preview";
     internal const string PrintSetting = "studio-print-setting";
     internal const string PrintSettingLong = "studio-print-setting-long";
     internal const string PrintSettings = "studio-print-settings";

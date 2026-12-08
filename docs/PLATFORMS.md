@@ -172,7 +172,14 @@ In Chromium the 41-chapter fixture measured 56,420 bytes compressed and 10,571,3
 uncompressed. The reported V8 heap was 10 MiB before opening and 11 MiB when the book
 title appeared. Backing storage was 1 MiB at both samples. The values are rounded V8
 counters for the page and its backing storage. Renderer process memory and native allocations
-are outside these counters.
+are outside these counters. [Build 818](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47995387436/job/147251366415)
+at `801019ed` passed the same workflow in all three engines and measured the same 10 and 11 MiB heap
+and 1 MiB backing storage in Chromium.
+
+The test types its edits with key events. Avalonia's browser host (12.2.1) takes text from `keydown`
+and `compositionend`, so Playwright's `insertText`, a bare `beforeinput`/`input` pair, never reaches
+the editor. Builds 716 and 719 inserted their edit that way, after `</html>`, and exported the chapter
+without it; the export itself keeps a typed paragraph edit.
 
 [Build 742](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47129890826/job/144367960432)
 also verified the 41-chapter EPUB download in Chromium, Firefox and WebKit. The smoke test

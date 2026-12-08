@@ -34,8 +34,33 @@ public sealed record PrintStyleText( string Text, int Removed, int Expanded, int
     /// <summary>How many absolute font sizes were rewritten to follow the profile's base size (#447).</summary>
     public int Rescaled { get; init; }
 
-    public bool Changed => Removed + Expanded + Rescaled > 0;
+    /// <summary>Issue #587 (element/class-specific minimum line height): how many line heights below the stated minimum were raised to it.</summary>
+    public int Raised { get; init; }
+
+    /// <summary>
+    /// Issue #587: how many line heights could not be compared with the stated minimum, because they are not stated relative
+    /// to the font size or stand in a <c>font</c> shorthand; they are kept as written.
+    /// </summary>
+    public int NotRaised { get; init; }
+
+    /// <summary>
+    /// Issue #587 (unsupported shorthand): how many shorthand declarations keep a colour the colour filter takes out, because
+    /// the print does not write them as longhands; they are kept as written.
+    /// </summary>
+    public int NotFiltered { get; init; }
+
+    public bool Changed => Removed + Expanded + Rescaled + Raised > 0;
 }
+
+/// <summary>
+/// Issue #587 (effective computed preview): what a style policy does to a book's own styles, counted over its stylesheets
+/// and style attributes exactly as the print rewrites them.
+/// </summary>
+/// <param name="Raised">The line heights raised to the stated minimum.</param>
+/// <param name="NotRaised">The line heights the minimum could not compare, kept as written.</param>
+/// <param name="NotFiltered">The shorthands that keep a colour the colour filter takes out.</param>
+/// <param name="StyleAttributesLeftOut">The style attributes the print leaves out because it does not keep the book's inline styles.</param>
+public sealed record PrintStyleReview( int Raised, int NotRaised, int NotFiltered, int StyleAttributesLeftOut );
 
 /// <summary>
 /// What a print profile does to the book's own styles on the way to the page (#450): whether style attributes are kept,
@@ -49,7 +74,12 @@ public sealed record PrintStyleText( string Text, int Removed, int Expanded, int
 /// its family is no face.</item>
 /// <item>A shorthand is filtered by its own name unless shorthands are expanded: <c>border: 1px solid red</c> keeps its
 /// colour under the colour filter until <c>expandCss</c> writes it as longhands. Only the box shorthands
-/// <see cref="CssShorthands"/> knows are expanded; <c>font</c> and <c>background</c> are not.</item>
+/// <see cref="CssShorthands"/> knows are expanded; <c>font</c> and <c>background</c> are not. Issue #587: a shorthand
+/// that keeps a colour this way is counted in <see cref="PrintStyleText.NotFiltered"/>, so the inspector can say so.</item>
+/// <item>Issue #587 (escaped properties): a property name is matched as a CSS parser reads it, so <c>m\61rgin</c> is the
+/// <c>margin</c> the engine applies and the margin filter takes it out.</item>
+/// <item>Issue #587 (element/class-specific minimum line height): a stated minimum line height raises every line height of
+/// the book's rules and kept style attributes that is below it, as <see cref="PrintLineHeightFloor"/> describes.</item>
 /// </list>
 /// </summary>
 public sealed partial class PrintStylePolicy
@@ -57,17 +87,29 @@ public sealed partial class PrintStylePolicy
     /// <summary>The key of the setting that lists further properties to take out.</summary>
     public const string OtherPropertiesKey = "otherCss";
 
-    private const string KeepInlineKey = "sourceCss", ExpandKey = "expandCss", CustomPropertyPrefix = "--";
+    /// <summary>The key of the toggle that keeps the book's style attributes in the print.</summary>
+    public const string KeepInlineKey = "sourceCss";
+
+    /// <summary>The key of the toggle that takes colours out of the book's styles.</summary>
+    public const string ColorFilterKey = "filterColors";
+
+    private const string ExpandKey = "expandCss", CustomPropertyPrefix = "--";
 
     /// <summary>The toggle of each filter.</summary>
     private static readonly ImmutableArray<( string Key, PrintStyleFilters Filter )> FilterKeys =
     [
         ( "filterFonts", PrintStyleFilters.Fonts ), ( "filterMargins", PrintStyleFilters.Margins ), ( "filterPadding", PrintStyleFilters.Padding ),
-        ( "filterFloats", PrintStyleFilters.Floats ), ( "filterColors", PrintStyleFilters.Colors )
+        ( "filterFloats", PrintStyleFilters.Floats ), ( ColorFilterKey, PrintStyleFilters.Colors )
     ];
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ KeepInlineKey, .. FilterKeys.Select( entry => entry.Key ), OtherPropertiesKey, ExpandKey ];
+
+    /// <summary>
+    /// Issue #587: the settings whose effect on the book's own styles <see cref="Review"/> counts: the minimum line height,
+    /// the colour filter and the book's inline styles.
+    /// </summary>
+    public static ImmutableArray<string> ReviewKeys { get; } = [ PrintLineHeightFloor.SettingKey, ColorFilterKey, KeepInlineKey ];
 
     private readonly ImmutableHashSet<string> _other;
 
@@ -87,13 +129,20 @@ public sealed partial class PrintStylePolicy
         _other = [ .. OtherProperties ];
     }
 
-    /// <summary>A print that keeps style attributes and changes no style.</summary>
     /// <summary>This policy with the book's absolute font sizes following a base size, or as the book states them for null.</summary>
-    public PrintStylePolicy WithFontScale( PrintFontScale? scale ) => new( KeepsInlineStyles, Filters, string.Join( ",", OtherProperties.Concat( UnusableProperties ) ), ExpandsShorthands )
-    {
-        FontScale = scale
-    };
+    public PrintStylePolicy WithFontScale( PrintFontScale? scale ) => With( scale, LineHeightFloor );
 
+    /// <summary>Issue #587: this policy with the book's line heights raised to a minimum, or as the book states them for null.</summary>
+    public PrintStylePolicy WithLineHeightFloor( PrintLineHeightFloor? floor ) => With( FontScale, floor );
+
+    private PrintStylePolicy With( PrintFontScale? scale, PrintLineHeightFloor? floor ) =>
+        new( KeepsInlineStyles, Filters, string.Join( ",", OtherProperties.Concat( UnusableProperties ) ), ExpandsShorthands )
+        {
+            FontScale = scale,
+            LineHeightFloor = floor
+        };
+
+    /// <summary>A print that keeps style attributes and changes no style.</summary>
     public static PrintStylePolicy KeepEverything { get; } = new( true, PrintStyleFilters.None, "", false );
 
     /// <summary>Whether style attributes take part in the print; without them only stylesheets style the text.</summary>
@@ -112,11 +161,14 @@ public sealed partial class PrintStylePolicy
 
     public bool ExpandsShorthands { get; }
 
-    /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
     /// <summary>How the book's absolute font sizes follow the profile's base size (#447); null where they stay as the book states them.</summary>
     public PrintFontScale? FontScale { get; private init; }
 
-    public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null;
+    /// <summary>Issue #587: the minimum the book's own line heights are raised to; null where they stay as the book states them.</summary>
+    public PrintLineHeightFloor? LineHeightFloor { get; private init; }
+
+    /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
+    public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null || LineHeightFloor is not null;
 
     [ GeneratedRegex( "^(?:--[A-Za-z0-9_-]+|-?[A-Za-z_][A-Za-z0-9_-]*)$" ) ]
     private static partial Regex PropertyName();
@@ -126,14 +178,17 @@ public sealed partial class PrintStylePolicy
     {
         ArgumentNullException.ThrowIfNull( profile );
         var filters = FilterKeys.Where( entry => PrintProfiles.Value( profile, entry.Key ).Flag ).Aggregate( PrintStyleFilters.None, ( all, entry ) => all | entry.Filter );
-        return new( PrintProfiles.Value( profile, KeepInlineKey ).Flag, filters, PrintProfiles.Value( profile, OtherPropertiesKey ).Text, PrintProfiles.Value( profile, ExpandKey ).Flag );
+        return new( PrintProfiles.Value( profile, KeepInlineKey ).Flag, filters, PrintProfiles.Value( profile, OtherPropertiesKey ).Text, PrintProfiles.Value( profile, ExpandKey ).Flag )
+        {
+            LineHeightFloor = PrintLineHeightFloor.Read( profile )
+        };
     }
 
-    /// <summary>Whether the policy takes a property out, by its name alone.</summary>
+    /// <summary>Whether the policy takes a property out, by its name alone; an escaped name counts as the name a CSS parser reads (#587).</summary>
     public bool Removes( string property )
     {
         ArgumentNullException.ThrowIfNull( property );
-        var name = Normalized( property.Trim() );
+        var name = Normalized( CssSource.PropertyName( property ) );
         return _other.Contains( name )
             || ( Filters.HasFlag( PrintStyleFilters.Fonts ) && InFamily( name, "font" ) )
             || ( Filters.HasFlag( PrintStyleFilters.Margins ) && InFamily( name, "margin" ) )
@@ -162,6 +217,20 @@ public sealed partial class PrintStylePolicy
         return ChangesDeclarations ? Filter( css, CssSource.Stylesheet( css ) ) : new( css, 0, 0, 0 );
     }
 
+    /// <summary>
+    /// Issue #587 (effective computed preview; preview and PDF parity): what this policy does to the stylesheets and style
+    /// attributes a book's author style read, by the same rewriting the print applies to them.
+    /// </summary>
+    public PrintStyleReview Review( PrintAuthorStyle author )
+    {
+        ArgumentNullException.ThrowIfNull( author );
+        PrintStyleText[] rewritten = [ .. author.Stylesheets.Select( Stylesheet ), .. author.StyleAttributes.Select( InlineStyle ).OfType<PrintStyleText>() ];
+        return new( rewritten.Sum( text => text.Raised ),
+            rewritten.Sum( text => text.NotRaised ),
+            rewritten.Sum( text => text.NotFiltered ),
+            KeepsInlineStyles ? 0 : author.StyleAttributes.Length );
+    }
+
     private static string Normalized( string property ) => property.StartsWith( CustomPropertyPrefix, StringComparison.Ordinal ) ? property : property.ToLowerInvariant();
 
     private static bool InFamily( string name, string family ) => name == family || name.StartsWith( family + "-", StringComparison.Ordinal );
@@ -170,51 +239,114 @@ public sealed partial class PrintStylePolicy
     private PrintStyleText Filter( string text, CssSource source )
     {
         var result = new StringBuilder( text );
-        int removed = 0, expanded = 0, notExpanded = 0, rescaled = 0;
+        var counts = new FilterCounts();
         foreach ( var declaration in source.Declarations.Where( declaration => !declaration.Descriptor ).Reverse() )
         {
             if ( Removes( declaration.Property ) )
             {
-                removed ++;
+                counts.Removed ++;
                 result.Remove( declaration.Start, declaration.End - declaration.Start );
                 continue;
             }
 
+            var name = Normalized( CssSource.PropertyName( declaration.Property ) );
             var ( value, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
-            if ( FontScale is not null && Normalized( declaration.Property ) == CssProperties.FontSize )
+            if ( Rewritten( name, value, counts ) is var ( handled, replacement ) && handled )
             {
-                if ( FontScale.Rescale( value ) is { } size )
+                if ( replacement is not null )
                 {
-                    rescaled ++;
-                    var written = text[ declaration.ValueStart .. declaration.ValueEnd ];
-                    var before = written[ .. ^ written.TrimStart().Length ];
-                    var after = written[ written.TrimEnd().Length .. ];
-                    result.Remove( declaration.ValueStart, written.Length ).Insert( declaration.ValueStart, before + size + Importance( important ) + after );
+                    ReplaceValue( result, text, declaration, replacement + Importance( important ) );
                 }
 
                 continue;
             }
 
-            if ( !ExpandsShorthands || !CssShorthands.IsKnown( declaration.Property ) )
-                continue;
-            if ( CssShorthands.Expand( declaration.Property, value ) is not { } longhands )
+            if ( LineHeightFloor is not null && name == CssProperties.Font && value.Contains( '/' ) )
             {
-                notExpanded ++;
+                counts.NotRaised ++;
+            }
+
+            if ( Filters.HasFlag( PrintStyleFilters.Colors ) && CssShorthands.HoldsColor( name ) && !( ExpandsShorthands && CssShorthands.IsKnown( name ) ) )
+            {
+                counts.NotFiltered ++;
+            }
+
+            if ( !ExpandsShorthands || !CssShorthands.IsKnown( name ) )
+                continue;
+            if ( CssShorthands.Expand( name, value ) is not { } longhands )
+            {
+                counts.NotExpanded ++;
                 continue;
             }
 
-            expanded ++;
+            counts.Expanded ++;
             var kept = longhands.Where( longhand => !Removes( longhand.Property ) ).ToArray();
-            removed += longhands.Length - kept.Length;
+            counts.Removed += longhands.Length - kept.Length;
             var terminated = declaration.End > declaration.ValueEnd;
             var longhandText = string.Join( "; ", kept.Select( longhand => longhand.Property + ": " + longhand.Value + Importance( important ) ) );
             result.Remove( declaration.Start, declaration.End - declaration.Start ).Insert( declaration.Start, longhandText.Length > 0 && terminated ? longhandText + ";" : longhandText );
         }
 
-        return new( result.ToString(), removed, expanded, notExpanded )
+        return new( result.ToString(), counts.Removed, counts.Expanded, counts.NotExpanded )
         {
-            Rescaled = rescaled
+            Rescaled = counts.Rescaled,
+            Raised = counts.Raised,
+            NotRaised = counts.NotRaised,
+            NotFiltered = counts.NotFiltered
         };
+    }
+
+    /// <summary>
+    /// Whether a value-rewriting policy owns the declaration, and the value it writes instead, if any: a font size that
+    /// follows the base size (#447), a line height raised to the minimum (#587). An owned declaration is not expanded.
+    /// </summary>
+    private ( bool Handled, string? Replacement ) Rewritten( string name, string value, FilterCounts counts )
+    {
+        if ( FontScale is not null && name == CssProperties.FontSize )
+        {
+            var size = FontScale.Rescale( value );
+            counts.Rescaled += size is null ? 0 : 1;
+            return ( true, size );
+        }
+
+        if ( LineHeightFloor is null || name != CssProperties.LineHeight )
+            return ( false, null );
+        var ( comparison, raised ) = LineHeightFloor.Compare( value );
+        switch ( comparison )
+        {
+            case PrintLineHeightComparison.Raised:
+                counts.Raised ++;
+                return ( true, raised );
+            case PrintLineHeightComparison.NotCompared:
+                counts.NotRaised ++;
+                break;
+            case PrintLineHeightComparison.Kept:
+            default:
+                break;
+        }
+
+        return ( true, null );
+    }
+
+    /// <summary>Writes a declaration's new value in place of the old one, with the white space around the old value kept.</summary>
+    private static void ReplaceValue( StringBuilder result, string text, CssSourceDeclaration declaration, string replacement )
+    {
+        var written = text[ declaration.ValueStart .. declaration.ValueEnd ];
+        var before = written[ .. ^ written.TrimStart().Length ];
+        var after = written[ written.TrimEnd().Length .. ];
+        result.Remove( declaration.ValueStart, written.Length ).Insert( declaration.ValueStart, before + replacement + after );
+    }
+
+    /// <summary>What one filtering pass counted; it owns the running totals so the rewriting steps can add to them.</summary>
+    private sealed class FilterCounts
+    {
+        public int Removed { get; set; }
+        public int Expanded { get; set; }
+        public int NotExpanded { get; set; }
+        public int Rescaled { get; set; }
+        public int Raised { get; set; }
+        public int NotRaised { get; set; }
+        public int NotFiltered { get; set; }
     }
 
     private static string Importance( bool important ) => important ? " " + Core.InlineStyle.ImportantMark : "";

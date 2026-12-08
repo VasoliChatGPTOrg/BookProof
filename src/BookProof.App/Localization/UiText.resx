@@ -9078,9 +9078,6 @@ Suggestion: {4}</value>
   <data name="PrintCommandNeedsPrinter" xml:space="preserve">
     <value>{0} is not available yet: it needs printing on a printer, which does not exist yet (issue #{1}). Export PDF writes the same print to a file.</value>
   </data>
-  <data name="PrintCommandNeedsComparison" xml:space="preserve">
-    <value>{0} is not available yet: it needs the comparison of prints, which does not exist yet (issue #{1}).</value>
-  </data>
   <data name="PrintCommandNeedsPreparation" xml:space="preserve">
     <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
   </data>
@@ -9870,11 +9867,35 @@ Suggestion: {4}</value>
   <data name="PrintSettingCoverAspect" xml:space="preserve">
     <value>Preserve cover aspect ratio</value>
   </data>
+  <data name="PrintSettingCoverAspectHelp" xml:space="preserve">
+    <value>Fits the replacement image into the text area with its proportions; off, the image fills the area. The book’s own cover page prints as the book styles it.</value>
+  </data>
   <data name="PrintSettingPreferSourceCover" xml:space="preserve">
     <value>Prefer source cover image</value>
   </data>
+  <data name="PrintSettingPreferSourceCoverHelp" xml:space="preserve">
+    <value>On, the replacement image is printed only for a book without a cover page of its own; off, it takes the place of the book’s cover page.</value>
+  </data>
   <data name="PrintSettingCoverFile" xml:space="preserve">
     <value>Replacement cover image</value>
+  </data>
+  <data name="PrintSettingCoverFileHelp" xml:space="preserve">
+    <value>A PNG, JPEG, GIF or WebP file on this computer, used only in the print: the profile keeps its path, and the image is copied neither into the project nor into the EPUB. Book cover in the Publishing workspace changes the book’s own cover.</value>
+  </data>
+  <data name="PrintSettingBrowseFile" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="PrintSettingBrowseFileNamed" xml:space="preserve">
+    <value>Choose a file for {0}</value>
+  </data>
+  <data name="PrintCoverFilePick" xml:space="preserve">
+    <value>Choose a replacement cover image</value>
+  </data>
+  <data name="PrintCoverPreview" xml:space="preserve">
+    <value>Replacement cover preview</value>
+  </data>
+  <data name="PrintCoverPreviewDetails" xml:space="preserve">
+    <value>{0} × {1} px, {2}</value>
   </data>
   <data name="PrintSettingMetaPage" xml:space="preserve">
     <value>Insert metadata page</value>
@@ -9913,7 +9934,7 @@ Suggestion: {4}</value>
     <value>Language override</value>
   </data>
   <data name="PrintSettingMetaLanguageHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s metadata. Names the language of the PDF and of the generated title page; the book’s text is laid out and hyphenated in its own language.</value>
   </data>
   <data name="PrintSettingMetaISBN" xml:space="preserve">
     <value>ISBN override</value>
@@ -9943,7 +9964,7 @@ Suggestion: {4}</value>
     <value>Publication date override</value>
   </data>
   <data name="PrintSettingMetaPublicationDateHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s metadata. A date such as 2026-05-01, 2026-05 or 2026, which the PDF states as its creation date.</value>
   </data>
   <data name="PrintSettingMetaProducer" xml:space="preserve">
     <value>Producer override</value>
@@ -9961,7 +9982,7 @@ Suggestion: {4}</value>
     <value>Rating override</value>
   </data>
   <data name="PrintSettingMetaRatingHelp" xml:space="preserve">
-    <value>Empty inherits the book's metadata.</value>
+    <value>Empty inherits the book’s Calibre rating. Stars from 0 to 5, such as 4.5.</value>
   </data>
   <data name="PrintSettingTocMode" xml:space="preserve">
     <value>TOC source</value>
@@ -10031,6 +10052,12 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingFootnotePlacement" xml:space="preserve">
     <value>Footnotes</value>
+  </data>
+  <data name="PrintSettingFootnoteNumbering" xml:space="preserve">
+    <value>Footnote numbering</value>
+  </data>
+  <data name="PrintSettingFootnoteTitle" xml:space="preserve">
+    <value>Notes heading</value>
   </data>
   <data name="PrintSettingHeaderOffset" xml:space="preserve">
     <value>Header distance</value>
@@ -10151,6 +10178,15 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintChoiceEndOfChapter" xml:space="preserve">
     <value>End of chapter</value>
+  </data>
+  <data name="PrintChoiceContinuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="PrintChoicePerChapter" xml:space="preserve">
+    <value>Restart each chapter</value>
+  </data>
+  <data name="PrintChoiceSource" xml:space="preserve">
+    <value>As in the book</value>
   </data>
   <data name="PrintChoiceForceXpathRules" xml:space="preserve">
     <value>Force XPath rules</value>
@@ -10397,6 +10433,42 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingStateWaitsFor" xml:space="preserve">
     <value>Takes effect only while {0} is on</value>
+  </data>
+  <data name="PrintSettingComputedExactLine" xml:space="preserve">
+    <value>In the print: lines exactly {0} pt apart</value>
+  </data>
+  <data name="PrintSettingComputedMinimumLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size, raised to the minimum</value>
+  </data>
+  <data name="PrintSettingComputedNormalLine" xml:space="preserve">
+    <value>In the print: line height {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedBookLine" xml:space="preserve">
+    <value>In the print: the book's own line height, {0} × the font size</value>
+  </data>
+  <data name="PrintSettingComputedRaised" xml:space="preserve">
+    <value>Line heights of the book's own rules and styles raised to the minimum: {0}; the book keeps them</value>
+  </data>
+  <data name="PrintSettingComputedNotRaised" xml:space="preserve">
+    <value>Line heights of the book not compared with the minimum, because they are not relative to the font size: {0}</value>
+  </data>
+  <data name="PrintSettingComputedUnusedWhile" xml:space="preserve">
+    <value>Not used in the print while {0} is on</value>
+  </data>
+  <data name="PrintSettingComputedNoSpacing" xml:space="preserve">
+    <value>In the print: no space between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedBlankLine" xml:space="preserve">
+    <value>In the print: a blank line of {0} em between paragraphs</value>
+  </data>
+  <data name="PrintSettingComputedStatedSpacing" xml:space="preserve">
+    <value>In the print: the space before and after each paragraph</value>
+  </data>
+  <data name="PrintSettingComputedNotFiltered" xml:space="preserve">
+    <value>Shorthand declarations of the book that keep their colour, because the print does not split them: {0}</value>
+  </data>
+  <data name="PrintSettingComputedStyleAttributesLeftOut" xml:space="preserve">
+    <value>Style attributes of the book that the print leaves out: {0}; the book keeps them</value>
   </data>
   <data name="PrintSettingStateFromBookCss" xml:space="preserve">
     <value>From the book's CSS ({1}): {0}</value>
@@ -10695,6 +10767,42 @@ Suggestion: {4}</value>
   <data name="PrintPreviewFailed" xml:space="preserve">
     <value>The print preview could not be made: {0}</value>
   </data>
+  <data name="PrintCompareAfter" xml:space="preserve">
+    <value>After: Revision</value>
+  </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Before: Original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Before: profile before “{0}”</value>
+  </data>
+  <data name="PrintCompareBeforeUnit" xml:space="preserve">
+    <value>Before: {0}</value>
+  </data>
+  <data name="PrintCompareNoUnit" xml:space="preserve">
+    <value>Not in this print</value>
+  </data>
+  <data name="PrintCompareSame" xml:space="preserve">
+    <value>no page differs</value>
+  </data>
+  <data name="PrintCompareDiffers" xml:space="preserve">
+    <value>{0} of {1} pages differ</value>
+  </data>
+  <data name="PrintCompareShownDiffer" xml:space="preserve">
+    <value>the pages shown differ</value>
+  </data>
+  <data name="PrintCompareShownSame" xml:space="preserve">
+    <value>the pages shown are the same</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>{0} needs the Original, or a print setting changed in this project, to compare the print with.</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>The print to compare with could not be made: {0}</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>There is nothing to compare the print with: the project has no Original and no earlier profile.</value>
+  </data>
   <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
     <value>Printing needs the desktop application; this build has no print engine.</value>
   </data>
@@ -10723,7 +10831,10 @@ Suggestion: {4}</value>
     <value>A page with its bleed reaches outside the printable area of the sheet.</value>
   </data>
   <data name="PrintPreviewPagesDoNotFitSheet" xml:space="preserve">
-    <value>The pages do not fit the printable area of the sheet at their own size, so its sides cannot be shown; nothing is scaled.</value>
+    <value>The sheet cannot carry these pages at their own size: the pages of one side need {0} × {1} mm with their bleed, but the printable area of the sheet is {2} × {3} mm. Choose a larger sheet, fewer pages per side, smaller printer margins or less bleed; nothing is scaled.</value>
+  </data>
+  <data name="PrintPreviewSheetsDoNotFit" xml:space="preserve">
+    <value>Sheet sides cannot be shown: the pages of one side need {0} × {1} mm with their bleed, but the sheet prints {2} × {3} mm.</value>
   </data>
   <data name="PrintPreviewFoldedNeedBothSides" xml:space="preserve">
     <value>Folded sheets need both sides, but the profile prints one side only.</value>

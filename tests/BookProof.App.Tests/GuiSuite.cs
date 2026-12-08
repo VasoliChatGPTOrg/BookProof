@@ -92,6 +92,7 @@ internal sealed partial class GuiSuite : IDisposable
         CleanReadingScreen();
         PrintRibbonFields();
         PrintPreviewChecks();
+        PrintComparisonChecks();
         PrintOutputChecks();
         TransformRuleEditorChecks();
         DialogGridPlacementChecks();
@@ -104,8 +105,15 @@ internal sealed partial class GuiSuite : IDisposable
         PaperAndDevicePickers();
         PrintSettingStatusAndHistory();
         PrintSettingEffects();
+        PrintContentsFallbackSettings();
+        PrintIndexSetting();
+        PrintFootnoteSettings();
+        PrintColumnSettings();
+        PrintHyphenationPatternFinding();
         PrintSettingDependencies();
         PrintSettingDiagnostics();
+        PrintSettingComputedPreview();
+        PrintCoverInspector();
         PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
         StylesheetCompletion();

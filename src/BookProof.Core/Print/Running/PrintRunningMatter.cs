@@ -62,9 +62,16 @@ public static partial class PrintRunningMatter
     public static ImmutableArray<string> Labels( PrintRunningSettings settings, int pageCount )
     {
         ArgumentNullException.ThrowIfNull( settings );
-        return [ .. Enumerable.Range( 0, pageCount ).Select( index => index >= settings.UnnumberedPages
-            ? ( settings.NumberStart + index - settings.UnnumberedPages ).ToString( CultureInfo.InvariantCulture )
-            : settings.RomanFrontMatter ? Roman( index + 1 ) : "" ) ];
+        return [ .. Enumerable.Range( 0, pageCount ).Select( index => Label( settings, index ) ) ];
+    }
+
+    /// <summary>The label of the page at a zero-based physical position, which depends on nothing but the position, so the printed contents can name it before the page count is known (#589).</summary>
+    public static string Label( PrintRunningSettings settings, int pageIndex )
+    {
+        ArgumentNullException.ThrowIfNull( settings );
+        return pageIndex >= settings.UnnumberedPages
+            ? ( settings.NumberStart + pageIndex - settings.UnnumberedPages ).ToString( CultureInfo.InvariantCulture )
+            : settings.RomanFrontMatter ? Roman( pageIndex + 1 ) : "";
     }
 
     /// <summary>What every page carries.</summary>

@@ -66,16 +66,14 @@ internal sealed partial class GuiSuite
         // Issue #456 (Transform rules HTML tab): every rule kind has its editor now, so no rule command waits; Compare changes
         // (waits for the print engine, #454) takes the place of the Preparation-ribbon example of a waiting command.
         // Issue #446 (print preview controls): the preview exists, so Fit page changes its view and no longer waits; Before
-        // and after (print-compare, which waits for the comparison of prints) takes its place as the Preview-group example.
+        // and after took its place as the Preview-group example until #591 built the comparison of prints.
         // Issues #418 and #461 (PDF export, preflight): Export PDF and Preflight work on the print now and no longer wait;
         // Print (print-document, which waits for a printer) takes their place as the Print Output example.
-        // Issue #442 (disabled commands state their missing prerequisite; no fake effects): Before and after waits for the
-        // comparison of prints (#591), and Compare changes and Inspect changes wait for an output-only preparation, which the
-        // print does not apply yet (#454), so each of the four waiting commands says so in search and the status.
-        foreach ( var id in new[]
-        {
-            "print-document", "print-compare", "print-compare-changes", "print-inspect-changes"
-        } )
+        // Issue #442 (disabled commands state their missing prerequisite; no fake effects): Compare changes and Inspect changes
+        // wait for an output-only preparation, which the print does not apply yet (#454), so each waiting command says so in
+        // search and the status. Issue #591 (before/after print comparison): Before and after compares prints now and left
+        // this list, where 7a2514ab kept it waiting for the comparison.
+        foreach ( var id in new[] { "print-document", "print-compare-changes", "print-inspect-changes" } )
         {
             var command = catalog.Single( entry => entry.Id == id );
             Check( studio.SearchCommandsFor( command.Title ).Any( match => match.Id == id && match.Category == UiText.PrintCategory && match.DisabledReason == command.Waiting ), id + " is not found by its title with its reason" );

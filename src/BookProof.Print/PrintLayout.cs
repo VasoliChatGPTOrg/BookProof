@@ -64,6 +64,9 @@ public enum PrintFindingKind
     /// <summary>Hyphenation is on, but the book states no language, so the engine has no patterns to hyphenate by.</summary>
     HyphenationLanguageUnknown,
 
+    /// <summary>Hyphenation is on, but the engine has no hyphenation patterns for a language of the text, so its words are not hyphenated (#588).</summary>
+    HyphenationPatternsMissing,
+
     /// <summary>A font family the profile states is not installed and the book does not bring it; the engine's fallback is used.</summary>
     FontNotAvailable,
 
@@ -76,14 +79,47 @@ public enum PrintFindingKind
     /// <summary>The language the profile states for the output is no language tag; the book's language is used.</summary>
     OutputLanguageNotValid,
 
-    /// <summary>The profile names a replacement cover image, which a print does not read: it takes nothing from outside the book.</summary>
+    /// <summary>The output metadata states a publication date or a rating that is none (#593); the PDF does not state it.</summary>
+    OutputMetadataNotValid,
+
+    /// <summary>Output metadata fields the PDF has no place for: without a publication date, or outside the schemas PDF/A declares (#593).</summary>
+    OutputMetadataNotWritten,
+
+    /// <summary>The profile's replacement cover image is printed only in place of a cover, which the cover mode or the book's own preferred cover leaves no room for (#593).</summary>
     ReplacementCoverNotUsed,
+
+    /// <summary>The profile's replacement cover image cannot be read or is no image (#593); the book's own cover is printed.</summary>
+    ReplacementCoverNotReadable,
 
     /// <summary>A contents setting of the profile cannot be used as stated; the message names it.</summary>
     ContentsSettingNotValid,
 
     /// <summary>An entry of the contents leads to no place in the printed book; it is listed without a page and left out of the PDF outline.</summary>
     ContentsEntryLeadsNowhere,
+
+    /// <summary>The page labels the printed contents show still moved the pages they name after the last layout allowed for them (#589).</summary>
+    ContentsPageLabelsUnsettled,
+
+    /// <summary>A locator of the book's index, or an occurrence it names, leads to no marked term of the printed book; the printed index names no page for it (#595).</summary>
+    IndexEntryUnresolved,
+
+    /// <summary>The book's index lists a term in several entries, or an occurrence under several locators; the printed index names it once (#595).</summary>
+    IndexEntryDuplicated,
+
+    /// <summary>The printed index has no index section to stand in, so it stands behind the last document, or the book marks no index term to list (#595).</summary>
+    IndexNotPlaced,
+
+    /// <summary>The page labels the printed index shows still moved the pages they name after the last layout allowed for them (#595).</summary>
+    IndexPageLabelsUnsettled,
+
+    /// <summary>A note reference leads to no element of the printed book, or out of it; its link leads nowhere (#594).</summary>
+    NoteReferenceUnresolved,
+
+    /// <summary>A note reference leads to an ID that several elements of its document carry; the print links it to the first (#594).</summary>
+    NoteTargetDuplicated,
+
+    /// <summary>A footnote set at the foot of a page is taller than the foot of a page; the engine cannot split it, and it is missing from the print (#594).</summary>
+    FootnoteNotPrinted,
 
     /// <summary>The profile states a PDF or diagnostics setting this version cannot apply; the PDF is written without it.</summary>
     PdfSettingNotApplied,
@@ -104,9 +140,22 @@ public sealed record PrintFinding( PrintFindingKind Kind, string Message, string
 /// <summary>
 /// One entry of the contents of the output with where it landed: its label, its level from 1, the zero-based index of the
 /// page it leads to and how far below the top edge of that page its place is, in points. An entry that leads nowhere has
-/// no page.
+/// no page. <see cref="PageLabel"/> is the label of that page in the final numbering, which the printed contents show (#589).
 /// </summary>
-public sealed record PrintContentsLine( string Label, int Level, int? PageIndex, double TopPoints );
+public sealed record PrintContentsLine( string Label, int Level, int? PageIndex, double TopPoints )
+{
+    public string PageLabel { get; init; } = "";
+}
+
+/// <summary>
+/// One entry of the printed index with where its occurrences landed (#595): its term and, for each occurrence in reading
+/// order, the page it is on with that page's final label. <see cref="PageLabels"/> are the labels the entry prints,
+/// each once.
+/// </summary>
+public sealed record PrintIndexLine( string Term, ImmutableArray<PrintContentsLine> Occurrences )
+{
+    public ImmutableArray<string> PageLabels => [ .. Occurrences.Select( occurrence => occurrence.PageLabel ).Where( label => label.Length > 0 ).Distinct( StringComparer.Ordinal ) ];
+}
 
 /// <summary>
 /// The immutable page layout of a book revision: its pages and what the layout could not print as the book states it.
@@ -118,6 +167,9 @@ public sealed record PrintLayout( ImmutableArray<PrintPage> Pages, ImmutableArra
 
     /// <summary>The contents of the output in reading order (#458): what its printed contents list and its PDF outline holds.</summary>
     public ImmutableArray<PrintContentsLine> Contents { get; init; } = [];
+
+    /// <summary>The entries of the printed index in their printed order (#595); empty where the output prints none.</summary>
+    public ImmutableArray<PrintIndexLine> Index { get; init; } = [];
 }
 
 /// <summary>A print layout and the PDF drawn from it.</summary>

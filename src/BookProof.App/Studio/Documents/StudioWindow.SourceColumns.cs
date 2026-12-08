@@ -12,12 +12,18 @@ public sealed partial class StudioWindow
         string[] names = panes.Count == 3 ? [ UiText.PDF, SideCaption( BookSide.Original ), SideCaption( BookSide.Revision ) ]
             : _printPreviewPaneShown ? [ SideCaption( BookSide.Revision ), UiText.PrintPreviewCaption ]
             : [ SideCaption( BookSide.Original ), SideCaption( BookSide.Revision ) ];
+        // The print preview keeps its own widths (#591): resizing it beside the revision leaves the two book sides of Compare as they were.
+        var printPreview = _printPreviewPaneShown;
         var layout = new SourceColumnLayout( panes,
-            State.SourcePaneWeights( panes.Count ),
+            printPreview ? State.PrintPreviewWeights() : State.SourcePaneWeights( panes.Count ),
             names,
             weights =>
         {
-            if ( panes.Count == 3 )
+            if ( printPreview )
+            {
+                State.PrintPreviewPaneWeights = [ .. weights ];
+            }
+            else if ( panes.Count == 3 )
             {
                 State.ThreeWayPaneWeights = [ .. weights ];
             }

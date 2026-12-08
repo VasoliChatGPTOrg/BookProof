@@ -1,3 +1,4 @@
+using PeachDrawing.Text.Unicode;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 
@@ -61,11 +62,11 @@ internal sealed partial class CoreSuite
             {
                 var before = ResourceBytes( multilingual );
                 var plain = ( await Print( multilingual ) ).Layout;
-                Check( LineEndHyphens( plain ) == 0 && Letters( plain ) == source && plain.Findings.IsEmpty,
-                    $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {Letters( plain ) == source} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
+                Check( LineEndHyphens( plain ) == 0 && PrintLetters( plain ) == source && plain.Findings.IsEmpty,
+                    $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {PrintLetters( plain ) == source} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
 
                 var hyphenated = ( await Print( multilingual, ( "hyphenation", true ) ) ).Layout;
-                Check( Letters( hyphenated ) == source, "Hyphenation changed or lost letters of the source: " + Letters( hyphenated ) );
+                Check( PrintLetters( hyphenated ) == source, "Hyphenation changed or lost letters of the source: " + PrintLetters( hyphenated ) );
                 Check( hyphenated.Findings.IsEmpty && PrintPagesText( hyphenated ) != PrintPagesText( plain ), "Hyphenation did not change the lines or reported a finding" );
                 foreach ( var ( language, body ) in new[]
                          {
@@ -98,7 +99,7 @@ internal sealed partial class CoreSuite
                 var broken = ( await Print( book, ( "longWords", true ) ) ).Layout;
                 Check( RightEdge( whole ) > whole.Pages[ 0 ].WidthPoints && RightEdge( broken ) <= broken.Pages[ 0 ].WidthPoints,
                     $"The long word is not inside the page only with the setting: {RightEdge( whole )} / {RightEdge( broken )}" );
-                Check( Letters( broken ) == "Pre" + word + "posle" && Letters( whole ) == Letters( broken ), "Breaking a long word lost or changed letters: " + Letters( broken ) );
+                Check( PrintLetters( broken ) == "Pre" + word + "posle" && PrintLetters( whole ) == PrintLetters( broken ), "Breaking a long word lost or changed letters: " + PrintLetters( broken ) );
                 return;
                 static double RightEdge( PrintLayout layout ) => layout.Pages.SelectMany( page => page.TextRuns ).Max( run => run.Bounds.Left + run.Bounds.Width );
             } );
@@ -159,18 +160,116 @@ internal sealed partial class CoreSuite
                 Check( !SameRow( linear, "levo", "desno" ) && BaselineOf( linear, "levo" ) < BaselineOf( linear, "desno" ) && BaselineOf( linear, "desno" ) < BaselineOf( linear, "dole" ),
                     "The cells of the layout table do not stand one under the other in reading order" );
                 Check( SameRow( linear, "unutra1", "unutra2" ) && SameRow( linear, "podatak1", "podatak2" ) && SameRow( linear, "zaglavlje1", "zaglavlje2" ), "Linearizing flattened a data table" );
-                Check( Letters( linear ) == Letters( rows ) && linear.Findings.IsEmpty && SameResources( book, before ), "Linearizing changed the text, reported a finding or changed the book" );
+                Check( PrintLetters( linear ) == PrintLetters( rows ) && linear.Findings.IsEmpty && SameResources( book, before ), "Linearizing changed the text, reported a finding or changed the book" );
                 return;
 
                 static double BaselineOf( PrintLayout layout, string word ) => Math.Round( layout.Pages.SelectMany( page => page.TextRuns ).First( run => run.Text.Contains( word, StringComparison.Ordinal ) ).Baseline, 1 );
 
                 static bool SameRow( PrintLayout layout, string left, string right ) => BaselineOf( layout, left ) == BaselineOf( layout, right );
             } );
+
+        // Issue #588 ("multiline hyphenation exact source/anchor coverage", transferred from #449's "exact source text/anchor
+        // coverage"; "preview/PDF identity"): a paragraph hyphenated over many lines, through an emphasis and a link, across a
+        // page and across columns, and a Cyrillic paragraph after it: every line keeps the anchor of its own paragraph, the
+        // lines of each anchor give back the source text of its element exactly once the hyphens of hyphenation are taken
+        // out, and the PDF holds the letters of each laid-out page. The book does not change.
+        await Test( "Lines hyphenated over several lines, pages and columns keep the anchor of their paragraph and give back its exact source text, in the layout and the PDF",
+            async () =>
+            {
+                var repeated = string.Join( " ", Enumerable.Repeat( latin, 5 ) );
+                var anchored = await PrintBodyBook( PrintBreakBase,
+                    "",
+                    $"<p id='dugi'>{latin} <em>kurzivni {latin}</em> tekst <a href='#cir'>povezani {latin}</a>, {repeated}</p><p id='cir' lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic} {cyrillic}</p>" );
+                var before = ResourceBytes( anchored );
+                var dom = anchored.Documents.Single( document => document.Path == PrintStyleChapter ).Dom;
+                foreach ( var ( columns, what ) in new[] { ( 1, "one column" ), ( 2, "two columns" ) } )
+                {
+                    var output = await PrintLinesOnA6( anchored, ( "exactLine", 12 ), [ ( "hyphenation", true ), ( "columns", columns ), ( "columnGap", 4 ), ( "header", "none" ), ( "footer", "none" ) ] );
+                    var layout = output.Layout;
+                    var runs = layout.Pages.SelectMany( page => page.TextRuns ).ToArray();
+                    Check( runs.All( run => run.Source is { Path: PrintStyleChapter, ElementId: "dugi" or "cir" } ) && runs.Where( run => run.Source!.ElementId == "dugi" ).All( run => run.Source!.ElementPath == "/html/body[1]/p[1]" ),
+                        $"A hyphenated line in {what} lost the anchor of its paragraph: " + string.Join( " | ", runs.Where( run => run.Source?.ElementId is not ( "dugi" or "cir" ) ).Select( run => run.Text ) ) );
+                    foreach ( var id in new[] { "dugi", "cir" } )
+                    {
+                        var ( text, hyphens ) = AnchoredText( layout, id );
+                        var source = string.Join( " ", dom.GetElementById( id )!.TextContent.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
+                        Check( text == source && hyphens >= 2, $"The hyphenated lines of #{id} in {what} do not give back its source text ({hyphens} hyphens): {text}" );
+                    }
+
+                    Check( layout.Pages.Count( page => page.TextRuns.Any( run => run.Source!.ElementId == "dugi" ) ) >= 2 && layout.Findings.IsEmpty,
+                        $"The hyphenated paragraph in {what} did not cross a page or reported a finding" );
+                    Check( PdfPageTexts( output ).Select( PrintLettersOf ).SequenceEqual( layout.Pages.Select( page => PrintLettersOf( string.Concat( page.TextRuns.Select( run => run.Text ) ) ) ) ),
+                        $"The PDF in {what} does not hold the letters of each laid-out page" );
+                }
+
+                Check( PrintLeftBook( anchored, before ), "Hyphenating the print changed the book" );
+                return;
+
+                // The lines of one anchor in reading order, a new line where the baseline changes or the text moves back to
+                // the left: a line that ends in a hyphen continues its word on the next, every other line ends a word.
+                static ( string Text, int Hyphens ) AnchoredText( PrintLayout layout, string id )
+                {
+                    var lines = new List<string>();
+                    PrintTextRun? previous = null;
+                    foreach ( var run in layout.Pages.SelectMany( page => page.TextRuns ).Where( run => run.Source?.ElementId == id ) )
+                    {
+                        if ( previous is null || Math.Abs( run.Baseline - previous.Baseline ) > 1 || run.Bounds.Left < previous.Bounds.Left )
+                        {
+                            lines.Add( "" );
+                        }
+
+                        lines[ ^ 1 ] += run.Text;
+                        previous = run;
+                    }
+
+                    var text = new StringBuilder();
+                    var hyphens = 0;
+                    var continues = false;
+                    foreach ( var line in lines.Select( line => line.Trim() ) )
+                    {
+                        if ( text.Length > 0 && !continues )
+                        {
+                            text.Append( ' ' );
+                        }
+
+                        continues = line is [ .., '-' or '‐' ];
+                        hyphens += continues ? 1 : 0;
+                        text.Append( continues ? line[ .. ^ 1 ] : line );
+                    }
+
+                    return ( text.ToString(), hyphens );
+                }
+            } );
+
+        // Issue #588 ("language without patterns diagnostic if possible"): the engine breaks no word of a language it has no
+        // hyphenation patterns for and says nothing, so a print with hyphenation on reports each such language of its text
+        // once, by the tag the text states; a language it hyphenates, a text with no long word to judge and a print
+        // without hyphenation report nothing.
+        await Test( "Hyphenation reports each language of the text that the engine has no hyphenation patterns for, once, and nothing for a language it hyphenates",
+            async () =>
+            {
+                const string hungarian = "Az önkormányzatok egészségügyi intézményei magyarországi kormányzati támogatással működnek.";
+                Check( Hyphenator.FindBreakPoints( "önkormányzatok", "hu" ).Count == 0 && Hyphenator.FindBreakPoints( "nepredvidljivostima", "sr-Latn" ).Count > 0,
+                    "The engine now hyphenates Hungarian or no longer Serbian, so this fixture no longer shows a language without patterns" );
+                var book = await PrintBodyBook( PrintBreakBase, "", $"<p>{hungarian}</p><p>{hungarian}</p>", "hu" );
+                var mixed = await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='hu' xml:lang='hu'>{hungarian}</p><p xml:lang='hu'>{hungarian}</p><p lang='de'>Igen.</p>" );
+                var before = ResourceBytes( mixed );
+                var expected = ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "hu" );
+                foreach ( var ( source, what ) in new[] { ( book, "a Hungarian book" ), ( mixed, "a Serbian book with Hungarian paragraphs" ) } )
+                {
+                    var layout = ( await Print( source, ( "hyphenation", true ) ) ).Layout;
+                    Check( layout.Findings is [ { Kind: PrintFindingKind.HyphenationPatternsMissing } finding ] && finding.Message == expected,
+                        $"The language without patterns in {what} was not reported once: " + string.Join( " | ", layout.Findings.Select( reported => reported.Kind + ": " + reported.Message ) ) );
+                    Check( ( await Print( source ) ).Layout.Findings.IsEmpty, $"A print of {what} without hyphenation reported a finding" );
+                }
+
+                Check( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='en' xml:lang='en'>{english}</p>" ), ( "hyphenation", true ) ) ).Layout.Findings.IsEmpty,
+                    "A language the engine hyphenates was reported as having no patterns" );
+                Check( PrintLeftBook( mixed, before ), "Judging the languages changed the book" );
+            } );
         return;
 
         static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintLinesOnA6( source, ( "exactLine", 12 ), values );
-
-        static string Letters( PrintLayout layout ) => string.Concat( layout.Pages.SelectMany( page => page.TextRuns ).SelectMany( run => run.Text ).Where( char.IsLetterOrDigit ) );
 
         static int LineEndHyphens( PrintLayout layout ) => layout.Pages.Sum( page => page.TextRuns
             .GroupBy( run => Math.Round( run.Baseline, 1 ) )

@@ -9,6 +9,18 @@ internal sealed partial class GuiSuite
     private static void StatePrint( StudioWindow studio, params ( string Key, PrintSettingValue Value )[] settings ) =>
         studio.ChangePrintProfile( settings.Aggregate( studio.PrintSettings.Profile, ( profile, setting ) => PrintProfiles.Set( profile, setting.Key, setting.Value ) ), "test" );
 
+    /// <summary>
+    /// States A6 and at once A4 paper, as two quick edits do, and returns the work of the first, which the second replaces.
+    /// One owner for the stale-print step of the print preview (#446) and of the print comparison (#591).
+    /// </summary>
+    private static Task SupersedePrint( StudioWindow studio )
+    {
+        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) );
+        var superseded = studio.PrintPreviewTask;
+        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A4" ) ) );
+        return superseded;
+    }
+
     private static bool PrintCommandChecked( StudioWindow studio, string id ) => studio.Commands[ id ].OfType<ToggleButton>().All( toggle => toggle.IsChecked == true )
         && studio.Commands[ id ].OfType<ToggleButton>().Any();
 
@@ -121,9 +133,15 @@ internal sealed partial class GuiSuite
         Execute( studio, "print-view-sheet" );
         if ( booklet.Sheets.Problems.Contains( PrintImpositionProblem.PagesDoNotFitSheet ) )
         {
-            Check( booklet.SheetsPdf.IsEmpty && preview.Message == UiText.PrintPreviewPagesDoNotFitSheet && preview.ShownUnits.Count == 0, "Sheets that cannot be printed were shown instead of the warning: " + preview.Message );
+            // Issue #591 ("review default unimposable-sheet message"): the warning states what the two A5 pages need side by
+            // side (296 × 210 mm) and what the A4 sheet within its 3 mm printer margins offers (291 × 204 mm), instead of the
+            // bare statement 3f59a5c0 (#446) checked here; beside the pages the same numbers are a short note without the remedies.
+            Check( booklet.SheetsPdf.IsEmpty && preview.Message == UiText.Format( UiText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ) && preview.ShownUnits.Count == 0,
+                "Sheets that cannot be printed were shown instead of the warning: " + preview.Message );
             Execute( studio, "print-view-logical" );
-            Check( preview.Message is null && preview.ProblemText.Contains( UiText.PrintPreviewPagesDoNotFitSheet, StringComparison.Ordinal ), "The page view does not warn about the sheets" );
+            Check( preview.Message is null && preview.ProblemText.Contains( UiText.Format( UiText.PrintPreviewSheetsDoNotFit, 296, 210, 291, 204 ), StringComparison.Ordinal )
+                && !preview.ProblemText.Contains( UiText.Format( UiText.PrintPreviewPagesDoNotFitSheet, 296, 210, 291, 204 ), StringComparison.Ordinal ),
+                "The page view does not note the sheets with their numbers, or repeats the whole warning" );
             StatePrint( studio, ( "hardMargin", PrintSettingValue.Of( 0m ) ) );
             Pump( () => studio.PrintPreviewTask );
             booklet = preview.Artifacts!;
@@ -157,9 +175,7 @@ internal sealed partial class GuiSuite
         // Two quick changes: only the print of the last one is shown. Leaving the workspace stops the work on a third.
         Execute( studio, "print-view-logical" );
         Execute( studio, "print-view-single" );
-        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) );
-        var superseded = studio.PrintPreviewTask;
-        StatePrint( studio, ( "paper", PrintSettingValue.Of( "A4" ) ) );
+        var superseded = SupersedePrint( studio );
         Pump( superseded );
         Pump( () => studio.PrintPreviewTask );
         var last = preview.Artifacts!;

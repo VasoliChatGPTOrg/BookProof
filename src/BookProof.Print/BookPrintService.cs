@@ -42,7 +42,18 @@ public static class BookPrintService
         {
             PdfOutline = contents.PdfOutline || running.UsesSections
         }, cancellationToken );
-        var additions = new PrintFlow.Additions( matter, PrintNotePlacements.Read( profile ), entries, contents );
+        var index = PrintIndex.Read( book, profile, cancellationToken );
+        findings.AddRange( index.Problems.Select( problem => new PrintFinding( problem.Kind switch
+        {
+            PrintIndexProblemKind.Unresolved => PrintFindingKind.IndexEntryUnresolved,
+            PrintIndexProblemKind.Duplicated => PrintFindingKind.IndexEntryDuplicated,
+            _ => PrintFindingKind.IndexNotPlaced
+        }, problem.Message ) ) );
+        var additions = new PrintFlow.Additions( matter, PrintNoteSettings.Read( profile ), entries, contents )
+        {
+            Index = index,
+            ReplacementCover = PrintMatterOutput.LoadCover( matter, findings )
+        };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
         var author = PrintAuthorStyle.Read( flow.Stylesheets, cancellationToken );
         var fonts = PrintFontStyle.Read( profile, author );
@@ -57,26 +68,23 @@ public static class BookPrintService
         var page = PrintPageStyle.Resolve( profile, author, findings );
         var paragraphs = PrintParagraphStyle.Read( profile, author );
         var breaks = PrintBreakStyle.Read( profile, author );
+        var columns = PrintColumnStyle.Read( profile, author, PrintFlow.BookDocuments );
         if ( paragraphs.SpacingModesConflict )
         {
             findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
         }
 
-        // The text is laid out and hyphenated in the book's own language; a language override names the output only.
+        // The text is laid out and hyphenated in the book's own language; a language override names the output and its generated title page only.
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
-        if ( output.LanguageNotValid )
-        {
-            findings.Add( new( PrintFindingKind.OutputLanguageNotValid, ErrorText.PrintOutputLanguageNotValid ) );
-        }
-
-        if ( matter.ReplacementCoverNotUsed )
-        {
-            findings.Add( new( PrintFindingKind.ReplacementCoverNotUsed, ErrorText.PrintReplacementCoverNotUsed ) );
-        }
-
         if ( breaks.Hyphenates && string.IsNullOrWhiteSpace( language ) )
         {
             findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage ) );
+        }
+
+        if ( breaks.Hyphenates )
+        {
+            findings.AddRange( PrintHyphenationLanguages.WithoutPatterns( flow.Xhtml, cancellationToken )
+                .Select( tag => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing, ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, tag ) ) ) );
         }
 
         var options = new HtmlDocumentOptions
@@ -85,38 +93,151 @@ public static class BookPrintService
             Syntax = DocumentSyntax.Xml,
             RecordTextRuns = true,
             DefaultLanguage = language,
-            UserStyleSheet = string.Join( " ", page.Css, fonts.Css, paragraphs.Css, breaks.Css, PrintFlow.Style, PrintFlow.TitlePageStyle, PrintFootnotes.Style, PrintFootnotes.CollectedStyle,
-                PrintContentsPages.Style )
+            UserStyleSheet = string.Join( " ",
+                page.Css,
+                fonts.Css,
+                paragraphs.Css,
+                breaks.Css,
+                columns.Css,
+                PrintFlow.Style,
+                PrintFlow.TitlePageStyle,
+                PrintFootnotes.Style,
+                PrintFootnotes.CollectedStyle,
+                PrintContentsPages.Style,
+                PrintIndexPages.Style )
         };
         page.Apply( options );
 
         var context = new BookRenderContext( book, flow.BaseUri, styles, fonts.GenericFonts );
-        cancellationToken.ThrowIfCancellationRequested();
-        using var document = await HtmlDocument.LoadAsync( flow.Xhtml, context, options );
-        cancellationToken.ThrowIfCancellationRequested();
-        using ( var measuring = PdfCanvas.CreateMeasuring( context, document.ContentArea ) )
-        {
-            await document.LayoutAsync( measuring );
-        }
-
+        var laidOut = await LabelGeneratedPagesAsync( new( book, styles, additions, running, context, options ), flow, findings, cancellationToken );
+        flow = laidOut.Flow;
+        using var document = laidOut.Document;
         var pages = Pages( document, flow.Anchors, cancellationToken );
-        var listed = PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder );
         var pdfSettings = PrintPdfSettings.Read( profile );
-        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, listed, context, fonts.Css, language ), pages.Length, findings );
+        findings.AddRange( PrintMatterOutput.MetadataFindings( output, pdfSettings ) );
+        using var layer = await PrintRunningLayer.LayOutAsync( new( running, page, output, laidOut.Listed, context, fonts.Css, language ), pages.Length, findings );
         var runningPages = layer.Pages;
-        pages = [ .. pages.Select( ( laidOut, index ) => laidOut with
+        pages = [ .. pages.Select( ( laidOutPage, index ) => laidOutPage with
         {
             Running = runningPages[ index ]
         } ) ];
+        var listed = Labelled( laidOut.Listed, runningPages );
+        var indexed = Labelled( laidOut.Indexed, runningPages );
+        var position = 0;
+        var indexLines = flow.Index.Entries.Select( target =>
+        {
+            var occurrences = indexed.Slice( position, target.ElementIds.Length );
+            position += target.ElementIds.Length;
+            return new PrintIndexLine( target.Term, occurrences );
+        } ).ToImmutableArray();
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
+        findings.AddRange( PrintFootnotes.NotPrinted( flow.Footnotes, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         findings.AddRange( EngineFindings( document, context, pages ) );
         findings.AddRange( styles.Findings() );
         findings.AddRange( FontFindings( fonts, context ) );
         return new( new( pages, findings.ToImmutable() )
         {
-            Contents = listed
+            Contents = listed,
+            Index = indexLines
         }, pdf );
+    }
+
+    /// <summary>The located lines with the final label of the page each landed on.</summary>
+    private static ImmutableArray<PrintContentsLine> Labelled( ImmutableArray<PrintContentsLine> lines, ImmutableArray<PrintRunningPage> pages ) => [ .. lines.Select( line => line with
+    {
+        PageLabel = line.PageIndex is { } index ? pages[ index ].Label : ""
+    } ) ];
+
+    /// <summary>What a layout of the flow is made with, so that the flow can be built and laid out again with other page labels in its contents.</summary>
+    private sealed record LayoutInput( BookSnapshot Book, PrintStyles Styles, PrintFlow.Additions Additions, PrintRunningSettings Running, BookRenderContext Context, HtmlDocumentOptions Options );
+
+    /// <summary>A laid-out flow with where each entry of its contents and each occurrence its printed index names landed.</summary>
+    private sealed record LaidOutFlow( PrintFlow Flow, HtmlDocument Document, ImmutableArray<PrintContentsLine> Listed, ImmutableArray<PrintContentsLine> Indexed );
+
+    /// <summary>
+    /// The most times the flow is built and laid out again with the page labels its printed contents (#589) and printed
+    /// index (#595) show. Each round prints the labels of the pages the previous one found; the labels are mostly as wide
+    /// as the numbers they replace, so a second round normally confirms the first.
+    /// </summary>
+    private const int MaximumPageLabelRounds = 3;
+
+    /// <summary>
+    /// Lays the flow out and, where its generated pages must show the final page labels, builds and lays it out again
+    /// with the label of each final page until the labels stand, at most <see cref="MaximumPageLabelRounds"/> more times;
+    /// labels that still move are a finding. The printed contents need labels where they are not the engine's page numbers
+    /// (#589); the printed index always does (#595), because it names each page of an entry once. Only the last layout is kept.
+    /// </summary>
+    private static async Task<LaidOutFlow> LabelGeneratedPagesAsync( LayoutInput input, PrintFlow flow, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    {
+        var laidOut = await LayOutAsync( input, flow, cancellationToken );
+        var contentsLabelled = input.Running.NumbersDifferFromPages && input.Additions.ContentsSettings.Placement != PrintContentsPlacement.None && !flow.Contents.IsEmpty;
+        if ( !contentsLabelled && flow.Index.Entries.IsEmpty )
+            return laidOut;
+
+        var printed = PrintFlow.PrintPageLabels.Engine;
+        var labels = printed;
+        try
+        {
+            for ( var round = 0; round <= MaximumPageLabelRounds; round ++ )
+            {
+                labels = new( contentsLabelled ? Labels( laidOut.Listed ) : [], Labels( laidOut.Indexed ) );
+                if ( labels.SameAs( printed ) )
+                    return laidOut;
+
+                if ( round == MaximumPageLabelRounds )
+                    break;
+
+                printed = labels;
+                var relabelled = PrintFlow.Build( input.Book, input.Styles, input.Additions with
+                {
+                    PageLabels = labels
+                }, cancellationToken );
+                laidOut.Document.Dispose();
+                laidOut = await LayOutAsync( input, relabelled, cancellationToken );
+            }
+        }
+        catch
+        {
+            laidOut.Document.Dispose();
+            throw;
+        }
+
+        if ( !labels.Contents.SequenceEqual( printed.Contents ) )
+        {
+            findings.Add( new( PrintFindingKind.ContentsPageLabelsUnsettled, ErrorText.PrintContentsPageLabelsUnsettled ) );
+        }
+
+        if ( !labels.Index.SequenceEqual( printed.Index ) )
+        {
+            findings.Add( new( PrintFindingKind.IndexPageLabelsUnsettled, ErrorText.PrintIndexPageLabelsUnsettled ) );
+        }
+
+        return laidOut;
+
+        ImmutableArray<string> Labels( ImmutableArray<PrintContentsLine> lines ) => [ .. lines.Select( line => line.PageIndex is { } index ? PrintRunningMatter.Label( input.Running, index ) : "" ) ];
+    }
+
+    private static async Task<LaidOutFlow> LayOutAsync( LayoutInput input, PrintFlow flow, CancellationToken cancellationToken )
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var document = await HtmlDocument.LoadAsync( flow.Xhtml, input.Context, input.Options );
+        try
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            using ( var measuring = PdfCanvas.CreateMeasuring( input.Context, document.ContentArea ) )
+            {
+                await document.LayoutAsync( measuring );
+            }
+
+            return new( flow, document, PrintContentsPages.Locate( document, flow.Contents, flow.ElementOrder ),
+                PrintIndexPages.Locate( document, flow.Index ) );
+        }
+        catch
+        {
+            document.Dispose();
+            throw;
+        }
     }
 
     /// <summary>What the font settings ask for that this print could not do: families that are not installed, an unreadable size scale, embedding switched off.</summary>
@@ -159,9 +280,6 @@ public static class BookPrintService
     /// <summary>What a PDF is written with: its document information, its PDF settings, the entries of its outline, of which those that lead nowhere are left out, the running matter painted over its pages, and whether each page states its label.</summary>
     private sealed record PdfContent( PrintOutputMetadata Metadata, PrintPdfSettings Settings, ImmutableArray<PrintContentsLine> Outline, PrintRunningLayer Running, bool WritesPageLabels );
 
-    /// <summary>The creation date of a PDF/A file whose book states no publication date: a PDF/A file must state one, and the clock would make every print differ.</summary>
-    private static readonly DateTimeOffset UndatedCreation = DateTimeOffset.UnixEpoch;
-
     private static async Task<ImmutableArray<byte>> WritePdfAsync( HtmlDocument document, BookRenderContext context, PdfContent content, CancellationToken cancellationToken )
     {
         var ( metadata, settings, outline, running, writesPageLabels ) = content;
@@ -181,8 +299,10 @@ public static class BookPrintService
         if ( settings.Format != PrintPdfFormat.Pdf )
         {
             options.Conformance = settings.Format == PrintPdfFormat.PdfA2U ? PdfAConformance.PdfA2U : PdfAConformance.PdfA2B;
-            options.CreationDate = DateTimeOffset.TryParse( metadata.PublicationDate, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var published ) ? published : UndatedCreation;
         }
+
+        // The publication date dates the PDF, and the fields the document information has no place for go to its XMP metadata (#593).
+        PrintMatterOutput.Describe( options, metadata, settings );
 
         if ( metadata.Producer.Length > 0 )
         {

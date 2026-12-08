@@ -35,6 +35,10 @@ internal sealed partial class GuiSuite
         CaptureOcrHeuristics();
         CaptureStructureReview();
         CapturePrintProfileFindings();
+        CapturePrintParagraphPreview();
+        CapturePrintSpacingPreview();
+        CapturePrintCoverPreview();
+        CapturePrintComparison();
         CaptureProofingFindings();
         CaptureCitationStyle();
         CaptureBibliography();
@@ -120,6 +124,63 @@ internal sealed partial class GuiSuite
             findings.Root.BringIntoView();
             Check( findings.List.IsEffectivelyVisible, "The print profile findings must be visible in the capture" );
         } );
+
+    // Issue #587 (effective computed preview; GUI captures): the paragraph fields with a stated minimum line height and a
+    // blank line between paragraphs, each with the line that says what the print makes of it, rendered for review in every theme.
+    private void CapturePrintParagraphPreview() => CapturePrintInspector( "The print inspector's paragraph fields with their computed line height and spacing render in each application theme",
+        "print-paragraph-preview",
+        PreparePrintParagraphPreview,
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "leading", false ) );
+
+    /// <summary>Opens the paragraph settings and states a minimum line height and a blank line between paragraphs, as one inspector change.</summary>
+    private static void PreparePrintParagraphPreview( StudioWindow studio )
+    {
+        Execute( studio, "print-paragraph-settings" );
+        var profile = PrintProfiles.Edit( PrintProfiles.Edit( studio.PrintSettings.Profile, "minLeading", PrintSettingValue.Of( 160m ) ), "blankLine", PrintSettingValue.Of( true ) );
+        studio.PrintSettings.Change( profile, UiText.PrintProfileImport );
+    }
+
+    // Issue #587 (effective computed preview; GUI captures): the spacing fields of the same profile, where the blank line
+    // says the space it puts between paragraphs and the stated space after says that the print does not use it meanwhile.
+    private void CapturePrintSpacingPreview() => CapturePrintInspector( "The print inspector's paragraph spacing fields with the blank line's computed effect render in each application theme",
+        "print-spacing-preview",
+        PreparePrintParagraphPreview,
+        studio => studio.PrintSettings.Reveal( PrintSettingCategory.Paragraphs, "blankLineSize", false ) );
+
+    // Issue #591 ("Record owner visual approval of existing and new captures per #399"): Before and after is rendered with
+    // the print of a synthetic Original beside the print of its longer, reworded Revision, at one page in every theme and
+    // every capture width, and as facing spreads of the first changed page, so a person can review the comparison.
+    private void CapturePrintComparison() => Test( "Before and after renders the print of the Original beside the print of the Revision in each application theme and width",
+        () =>
+    {
+        var report = _captureReport ?? throw new InvalidOperationException( "Print comparison captures need a capture report." );
+        var studio = OpenBooks( PrintComparisonBook( 20 ), PrintComparisonBook( 30, revisedFrom: 10 ) );
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "workspace-print", "print-compare" );
+        SelectRibbonPage( studio, StudioRibbonTab.Typesetting );
+        foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
+        {
+            foreach ( var ( size, width ) in CaptureWidths )
+            {
+                ResizeStudio( studio, width );
+                Dispatcher.UIThread.RunJobs();
+                SettlePrintPreview( studio );
+                Check( studio.PrintPreview.Comparing, "The print comparison did not show both prints before the capture: " + studio.PrintPreview.BeforeNote );
+                report.Add( studio, "print-compare-" + theme + "-" + size, "panel", theme );
+            }
+        }
+
+        ResizeStudio( studio, 1440 );
+        Execute( studio, "theme-light", "print-view-facing" );
+        while ( studio.PrintPreview.View.Page < studio.PrintPreview.Before!.Pages.ChangedPages[ 0 ] )
+        {
+            Execute( studio, "print-next-page" );
+        }
+
+        SettlePrintPreview( studio );
+        report.Add( studio, "print-compare-facing-light-normal", "panel", "light" );
+        studio.CloseTestSession();
+    } );
 
     /// <summary>
     /// Renders the print settings inspector of the demo book in the Print workspace in every theme: <paramref name="prepare"/>
