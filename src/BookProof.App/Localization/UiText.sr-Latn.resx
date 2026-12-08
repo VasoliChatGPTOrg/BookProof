@@ -11086,4 +11086,25 @@ Predlog: {4}</value>
   <data name="CleanReadingHidden" xml:space="preserve">
     <value>Radni prostor je ponovo prikazan.</value>
   </data>
+  <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
+    <value>Izaberite otvoren dokument knjige koji ćete podeliti.</value>
+  </data>
+  <data name="NoDocumentIsSplit" xml:space="preserve">
+    <value>Nijedan dokument nije podeljen.</value>
+  </data>
+  <data name="DocumentSplitShown" xml:space="preserve">
+    <value>{0} je prikazan u drugom prikazu istog nacrta.</value>
+  </data>
+  <data name="DocumentSplitClosed" xml:space="preserve">
+    <value>Drugi prikaz je zatvoren.</value>
+  </data>
+  <data name="CloseSecondView" xml:space="preserve">
+    <value>Zatvori drugi prikaz</value>
+  </data>
+  <data name="SecondView" xml:space="preserve">
+    <value>Drugi prikaz</value>
+  </data>
+  <data name="SecondViewIdentity" xml:space="preserve">
+    <value>Drugi prikaz: {0} {1}, isti nacrt</value>
+  </data>
 </root>

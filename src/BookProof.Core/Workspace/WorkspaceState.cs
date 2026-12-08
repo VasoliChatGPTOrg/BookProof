@@ -285,6 +285,12 @@ public sealed partial class WorkspaceState
 
     /// <summary>Open documents pinned to the start of their strip, per source, in the order they were pinned.</summary>
     public Dictionary<BookSide, List<string>> PinnedDocuments { get; init; } = [];
+
+    /// <summary>
+    /// The open document shown in a second Code view beside or below its first, which shares its draft and history (#578, #583);
+    /// at most one document is split at a time.
+    /// </summary>
+    public DocumentSplitView? DocumentSplit { get; set; }
     public Dictionary<BookSide, string> ActiveResources { get; init; } = [];
     public Dictionary<BookSide, string> ReadingResources { get; init; } = [];
     public Dictionary<BookSide, string> CodeReadingResources { get; init; } = [];
@@ -324,3 +330,12 @@ public sealed partial class WorkspaceState
         RibbonTab = WorkspaceTabs.DefaultRibbon( PreviewMode( screen ) )
     };
 }
+
+/// <summary>Where the second view of a split document stands: to the right of its first view or below it.</summary>
+public enum DocumentSplitOrientation
+{
+    Right, Down
+}
+
+/// <summary>A document shown in two views of the same draft, and where the second view stands.</summary>
+public sealed record DocumentSplitView( BookSide Side, string Path, DocumentSplitOrientation Orientation );

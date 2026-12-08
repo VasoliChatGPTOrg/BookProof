@@ -63,7 +63,8 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | Tab menu / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
 | Tab menu / Reveal in Resources | `focus-book` for that tab | Tab open | `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Pin tab | `pin-document-tab` | Book | `StudioWindow.DocumentTabs` | Implemented, #422 |
-| Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | Book | `RibbonGaps` | Missing, #423 |
+| Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | An open book document in Edit | `StudioWindow.DocumentSplit`, `WorkspaceState.DocumentSplit` | Implemented, [#578](https://github.com/VasoliChatGPTOrg/BookProof/issues/578) (#423): a second Code view of the same draft and history, its own caret and scroll, saved with the workspace; `DocumentSplitViews` (GuiSuite.DocumentSplit.cs). The second view is Code only; one document is split at a time, in the current-HTML scope |
+| Second view header / Close second view | `close-document-split` | A document is split | `StudioWindow.DocumentSplit` | Implemented, #578; closing the document also ends its split |
 | Tab menu / Float | `float-document` | Book | `RibbonGaps` | Missing, #424 |
 
 ## Difference list

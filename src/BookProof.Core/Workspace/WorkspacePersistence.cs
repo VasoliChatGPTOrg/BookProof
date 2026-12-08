@@ -191,7 +191,13 @@ public sealed partial class WorkspaceState
         OpenDocuments[ side ] = saved?.OpenDocuments.GetValueOrDefault( side )?.ToList() ?? [ .. book.Documents.Select( document => document.Path ) ];
         PinnedDocuments[ side ] = saved?.PinnedDocuments.GetValueOrDefault( side )?.OfType<string>().ToList() ?? [];
         ResourceFor( side, book );
-        OpenDocumentPathsFor( side, book );
+        var open = OpenDocumentPathsFor( side, book );
+        // A split survives only for a document that is still open, with an orientation this version knows.
+        if ( saved?.DocumentSplit is { } split && split.Side == side && split.Path is { } splitPath && open.Contains( splitPath, StringComparer.Ordinal )
+            && Enum.IsDefined( split.Orientation ) )
+        {
+            DocumentSplit = split;
+        }
     }
 
     private static DocumentViewState RestoreDocumentView( DocumentViewState view, BookSide side, Book book, string path )

@@ -312,7 +312,7 @@ public sealed partial class StudioWindow
             EditorView.Split => LiveSplit( buffers ),
             _ => LiveDesignDocuments( buffers )
         };
-        var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
+        var pane = SourcePane( BookSourceKind( side ), title, path, WithDocumentSplit( view, buffers ), bookSide: side );
         pane.AddHandler( PointerPressedEvent,
             ( _, _ ) =>
         {
