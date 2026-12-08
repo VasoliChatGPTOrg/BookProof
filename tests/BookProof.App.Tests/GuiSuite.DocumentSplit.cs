@@ -60,9 +60,10 @@ internal sealed partial class GuiSuite
         Grid? Split() => studio.EditorHost.GetVisualDescendants().OfType<Grid>().FirstOrDefault( grid => grid.Classes.Contains( "studio-document-split" ) );
     } );
 
-    // Issue #623 (more than one document can be split at once; preserve split persistence and close behaviour of #578): two
-    // open documents keep their own splits, the pane shows the second view of whichever is shown, Close second view ends only
-    // the shown document's split, and both splits come back with the project.
+    // Issue #623 (more than one document can be split at once, in scopes beyond the current HTML; preserve split persistence and
+    // close behaviour of #578): two open documents keep their own splits, the pane shows the second view of whichever is shown,
+    // Close second view ends only the shown document's split, both splits come back with the project, and the entire-EPUB
+    // scope shows the active document's second view beside the whole book.
     private void SeveralDocumentSplits() => Test( "Two open documents keep their own splits, the pane shows the shown document's split, close ends only its split and both survive reopening",
         () =>
     {
@@ -87,6 +88,14 @@ internal sealed partial class GuiSuite
         Check( studio.State.SplitOf( BookSide.Revision, "book.xhtml" ) is null && studio.State.SplitOf( BookSide.Revision, "second.xhtml" ) is not null
                && studio.SecondDocumentView is null,
             "Closing the second view did not end only the shown document's split" );
+
+        // In the entire-EPUB scope the pane shows every document beside the active document's second view.
+        Execute( studio, "entire-epub" );
+        Show( "second.xhtml" );
+        Check( studio.State.ScopeFor( BookSide.Revision, studio.Session.Project.After! ) == BookViewScope.EntireEpub
+               && studio.SecondDocumentView?.Text == studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft,
+            "The entire-EPUB scope did not show the active document's second view" );
+        SaveCapture( studio, "document-split-entire-epub.png" );
         studio.CloseTestSession();
         return;
 

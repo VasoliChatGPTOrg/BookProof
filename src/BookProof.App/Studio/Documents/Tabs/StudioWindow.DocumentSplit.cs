@@ -48,7 +48,9 @@ public sealed partial class StudioWindow
     /// <summary>The split document's first view beside or above its second view, when the pane shows that one document.</summary>
     private Control WithDocumentSplit( Control first, SourceBuffer[] buffers )
     {
-        if ( State.Mode != WorkMode.Edit || buffers is not [ var buffer ] || State.SplitOf( buffer.Side, buffer.Path ) is not { } split )
+        // In the entire-EPUB scope the pane shows every document; the second view is the active document's (#623).
+        var buffer = buffers is [ var only ] ? only : buffers.FirstOrDefault( candidate => candidate.Side == State.ActiveSide && candidate.Path == State.ActivePath );
+        if ( State.Mode != WorkMode.Edit || buffer is null || State.SplitOf( buffer.Side, buffer.Path ) is not { } split )
             return first;
 
         var second = SecondCodeView( buffer, Views.Register );
