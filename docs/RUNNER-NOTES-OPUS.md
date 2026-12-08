@@ -36,6 +36,30 @@ Remaining actions:
 
 New entries only below this checkpoint.
 
+## 2026-12-08 — TD-76 (#622) Review selected changes fails under load: cause found and fixed (test-only)
+
+State: pushed to main (see `git log --grep "#622"`, local `d848807a`). This can close with a passing CI test job on a
+SHA that contains it.
+
+- **The check:** "Review selected changes previews exactly the selected visible identities…"
+  (`GuiSuite.SelectedBatch.cs`, from `bd23ca85`, #323).
+- **Reproduced:** 3 concurrent copies × 40 runs at load average about 6 on 4 cores failed **93 of 120**. Every
+  failure was `A changed selection still recorded the batch`. A probe showed `reviewed=0 undo=False`, so the batch
+  was correctly refused, but its status message had been overwritten by "Selected change located…".
+- **Cause, in the test timing:**
+  - The scripted dialog answer changes the selection and returns at once.
+  - That starts change navigation, which waits 35 ms (`ChangeNavigationMilliseconds`) and then writes its own
+    status.
+  - Under load the command outlasts the debounce, so the navigation's status replaces the batch outcome.
+  - A real modal dialog stays open far longer than 35 ms, so the product is not affected. Undo and atomicity were
+    never affected either.
+  - Waiting on `SelectedChangeTask` after `Execute` made the old test fail deterministically, 5 of 5 without load.
+- **Fix:** the scripted answer awaits `studio.SelectedChangeTask`, the navigation its own selection change started,
+  before it returns `true`. The wait is bounded by `Pump`/`UiWaitTimeout`, there is no sleep, and no assertion was
+  weakened.
+- **After the fix:** 120 of 120 passed under the same load, and 30 of 30 after rebasing.
+- **Checks:** Release build 0 warnings; format 0; clones exit 0; `tests/ci` 121 OK. GUI: batch 6, review 82.
+
 ## 2026-12-08 — #589 Printed contents from the NCX, fallback links and final page labels (see `git log --grep "#589"`, local `c041c455`)
 
 State: pushed to main and verified locally. Do **not** close #589: no CI run covers it, and there are no captures.
