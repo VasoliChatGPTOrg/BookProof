@@ -284,3 +284,58 @@ Android SDK; `dotnet build src/BookProof.iOS`
 needs macOS with Xcode 27.2, the version the `ios` workload (SDK 27.2) is built for, and a device build
 additionally needs the owner's signing identity. The mobile workflow builds the simulator app on GitHub's
 standard `xcode-27` image with Xcode 27.2 selected, so no Xcode version check is skipped.
+
+## Runtime per platform (#518)
+
+Recorded on 9 December 2026 from the project files, the workflows' publish commands, MSBuild property evaluation
+with SDK 11.0.100 (`dotnet msbuild -getProperty`, Release) and the SDK's own targets. No head sets a runtime property
+by hand; every choice below is the SDK default unless the table names the project setting.
+
+| Head | Runtime | Code generation | Trimming | Packaging |
+|---|---|---|---|---|
+| Desktop (`src/BookProof.App`) | CoreCLR | JIT with tiered compilation; no ReadyToRun or Native AOT | None | `dotnet publish -r <rid> --self-contained true` (build.yml, `scripts/publish.sh`); Windows is one compressed single-file executable that extracts its native libraries, Linux and macOS a folder |
+| Browser (`src/BookProof.Browser`) | Mono WebAssembly (`UseMonoRuntime=true`, `browser-wasm`) | Interpreter; no WebAssembly AOT (`RunAOTCompilation` unset). SIMD and WebAssembly exceptions on, one thread | `TrimMode=full`, any trim warning fails the publish | Static site from `scripts/publish_browser.py`; `dotnet.native.wasm` is relinked with Emscripten because PDFium is linked into it |
+| Android (`src/BookProof.Android`) | CoreCLR (`_AndroidRuntime=CoreCLR`), the .NET 11 Android default | Composite partial ReadyToRun (`PublishReadyToRun=true` because the Release publish is trimmed); the JIT compiles the rest | `TrimMode=partial` (project setting) | APK (`AndroidPackageFormat=apk`), `android-arm64` and `android-x64`, zip alignment 16 KB |
+| iOS (`src/BookProof.iOS`) | CoreCLR, per the .NET 11 documentation: Mono is no longer supported for `net11.0-ios` | Per the same documentation, composite ReadyToRun plus the CoreCLR interpreter, since Apple platforms forbid a JIT. **Unverified** for this app: the build log does not name the runtime or code generation | Simulator build not linked (`MtouchLink=None`, project setting); device build unknown | Unsigned `iossimulator-arm64` app only; no device build |
+
+Consequences:
+
+- **Startup.** The desktop JIT compiles everything at first use; no ReadyToRun image is published. The browser
+  interprets IL, which is the slowest start and steady state of the four and is why work that would leave the UI
+  thread on the desktop holds the page. Android starts from precompiled ReadyToRun code where the profile covers it.
+  No startup time has been measured on any head for this comparison.
+- **Reflection and trim warnings.** The browser is the only fully trimmed head, so it is where reflection that the
+  trimmer cannot see would break; the trim, single-file and AOT analyzers (TD-75) keep it at zero warnings. Android
+  trims only the platform assemblies and the iOS simulator nothing, so reflection-dependent code that works there can
+  still fail in the browser or in a future fully trimmed mobile build. Neither mobile head is covered by those
+  analyzers yet. No head uses Native AOT.
+- **Changing a choice.** WebAssembly AOT, a fully trimmed Android or iOS build, and Native AOT on any head each need
+  their own measured build and run before they replace the defaults above.
+
+## Store submission readiness (#518)
+
+BookProof is not distributed through Google Play or the App Store: the mobile workflow builds a debug-signed APK for
+sideloading and emulator tests and an unsigned iOS simulator app (see the table above). The deployment minima in
+this document (Android 12, iOS and iPadOS 17.0) say where the app runs; the store requirements below say what an
+upload would additionally need. They are readiness notes, not blockers, and nothing here was submitted. Official
+sources were read on 9 December 2026.
+
+### Google Play
+
+| Requirement | Source | BookProof | State |
+|---|---|---|---|
+| New apps and updates target Android 16 (API 36) or higher since 31 August 2026 | [Target API level](https://developer.android.com/google/play/requirements/target-sdk) | `targetSdkVersion` defaults to the platform of `net11.0-android`, API 37 (`TargetPlatformVersion=37.0`); the project sets none | Met, from the build evaluation; the packaged manifest was not inspected |
+| Apps targeting API 35 or higher support 16 KB memory pages on 64-bit devices; updates that do not are refused from 1 February 2027 | [16 KB page sizes](https://developer.android.com/guide/practices/page-sizes) | Every bundled arm64 and x86_64 library has 16 KB (`0x4000`) ELF `LOAD` alignment: SkiaSharp 4.159.0, HarfBuzzSharp 15.0.0.100, PDFium 160.0.8193 and the .NET 11 and Android 37.2.31 runtime libraries, checked with `readelf -lW` in the NuGet and workload packs (the packs' 4 KB `libc`, `libm`, `libdl`, `liblog` and `libz` are link stubs for system libraries, which are not expected in the APK). The SDK zip-aligns to 16 KB (`AndroidZipAlignment=16`) | Met at the library level. The built APK was not checked with `zipalign -c -P 16` or for RELRO alignment, and the app has not run on a 16 KB device or emulator |
+| Apps with native code ship a 64-bit library for every 32-bit ABI | [64-bit support](https://developer.android.com/google/play/requirements/64-bit) | `android-arm64` and `android-x64` only, no 32-bit ABI | Met |
+| New apps are published as an Android App Bundle (since August 2021) | [App Bundle](https://developer.android.com/guide/app-bundle) | APK only (`AndroidPackageFormat=apk`) | Not met; an upload build would set `aab` |
+| Release signing with an upload key | — | Debug-signed only | Not met; needs the owner's key and approval |
+
+### App Store
+
+| Requirement | Source | BookProof | State |
+|---|---|---|---|
+| Uploads are built with Xcode 26 or later and an iOS or iPadOS 26 SDK since 28 April 2026 | [Upcoming requirements](https://developer.apple.com/support/upcoming-requirements/) | Xcode 27.2 and the `ios` workload for SDK 27.2 (mobile.yml) | Met by the toolchain; no upload build exists |
+| iOS and iPadOS uploads target iOS 13 or later since 9 September 2026 | Same page | iOS 17.0 | Met |
+| Required-reason API use, including from third-party SDKs, is declared in a privacy manifest (`PrivacyInfo.xcprivacy`) since 1 May 2024 | Same page; [.NET guidance](https://github.com/dotnet/macios/blob/main/docs/apple-privacy-manifest.md) | The app has no privacy manifest. .NET itself and the bundled native libraries may call such APIs; the PDFium framework in the package carries no manifest | Not met and not assessed |
+| Listed third-party SDKs carry their own privacy manifest and signature | [Third-party SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/) | None of BookProof's native dependencies (SkiaSharp, HarfBuzz, PDFium) or .NET or Avalonia is on the list | Not applicable on 9 December 2026 |
+| A signed arm64 device build with a distribution certificate and provisioning profile | — | Simulator build only; signing needs the owner's identity | Not met; needs the owner's approval |
