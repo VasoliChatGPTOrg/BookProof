@@ -13,6 +13,8 @@ import time
 IOS_RUNTIME = re.compile(r'com\.apple\.CoreSimulator\.SimRuntime\.iOS-(\d+(?:-\d+)*)')
 COMMAND_TIMEOUT_SECONDS = 45
 BOOT_TIMEOUT_SECONDS = 300
+INSTALL_TIMEOUT_SECONDS = 120
+MAX_SETUP_ATTEMPTS = 2
 START_TIMEOUT_SECONDS = 15
 STABILITY_SECONDS = 10
 POLL_SECONDS = 1
@@ -27,8 +29,12 @@ class Simulator:
     booted: bool
 
 
-def simulator_for(inventory, family):
-    """Use the newest available iOS runtime that has a device for the requested family."""
+class SimulatorSetupTimeout(RuntimeError):
+    """CoreSimulator timed out before the application could start."""
+
+
+def simulators_for(inventory, family):
+    """Choose one device per available iOS runtime, newest first."""
     candidates = []
     for runtime, devices in inventory['devices'].items():
         match = IOS_RUNTIME.fullmatch(runtime)
@@ -41,7 +47,10 @@ def simulator_for(inventory, family):
 
     if not candidates:
         raise RuntimeError(f'No available {family} simulator in an installed iOS runtime.')
-    return max(candidates, key=lambda device: (device.runtime, device.booted, device.name, device.identifier))
+    by_runtime = {}
+    for device in sorted(candidates, key=lambda item: (item.runtime, item.booted, item.name, item.identifier), reverse=True):
+        by_runtime.setdefault(device.runtime, device)
+    return list(by_runtime.values())
 
 
 def simctl(*args, timeout=COMMAND_TIMEOUT_SECONDS):
@@ -90,8 +99,11 @@ def smoke(app, bundle, executable, device, output):
     identifier = device.identifier
     (output / 'device.json').write_text(json.dumps(asdict(device), indent=2) + '\n', encoding='utf-8')
     try:
-        simctl('bootstatus', identifier, '-b', timeout=BOOT_TIMEOUT_SECONDS)
-        simctl('install', identifier, str(app))
+        try:
+            simctl('bootstatus', identifier, '-b', timeout=BOOT_TIMEOUT_SECONDS)
+            simctl('install', identifier, str(app), timeout=INSTALL_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired as error:
+            raise SimulatorSetupTimeout(str(error)) from error
         launch = simctl('launch', '--terminate-running-process', identifier, bundle, '--demo')
         (output / 'launch.log').write_text(launch, encoding='utf-8')
         wait_for_application(identifier, bundle, launched_pid(launch, bundle), device.name)
@@ -110,6 +122,19 @@ def smoke(app, bundle, executable, device, output):
                 (output / 'shutdown-error.txt').write_text(str(error) + '\n', encoding='utf-8')
 
 
+def smoke_family(app, bundle, executable, inventory, family, output):
+    devices = simulators_for(inventory, family)[:MAX_SETUP_ATTEMPTS]
+    for index, device in enumerate(devices, start=1):
+        attempt = output / f'attempt-{index}'
+        try:
+            smoke(app, bundle, executable, device, attempt)
+            return device
+        except SimulatorSetupTimeout as error:
+            (attempt / 'failure.txt').write_text(str(error) + '\n', encoding='utf-8')
+            if index == len(devices):
+                raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('app', type=Path)
@@ -125,8 +150,7 @@ def main():
     for family in DEVICE_FAMILIES:
         output = arguments.output / family.lower()
         try:
-            device = simulator_for(inventory, family)
-            smoke(arguments.app, bundle['CFBundleIdentifier'], bundle['CFBundleExecutable'], device, output)
+            device = smoke_family(arguments.app, bundle['CFBundleIdentifier'], bundle['CFBundleExecutable'], inventory, family, output)
             print(f'PASS {device.name} on iOS {".".join(str(part) for part in device.runtime)}')
         except (RuntimeError, subprocess.TimeoutExpired) as error:
             output.mkdir(parents=True, exist_ok=True)

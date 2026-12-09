@@ -10,6 +10,8 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private Button[] _compactingActions = [];
+    private Control? _ribbonIdentity;
+    private Control? _ribbonActions;
 
     private TabControl BuildRibbon()
     {
@@ -36,11 +38,18 @@ public sealed partial class StudioWindow
         }
 
         _contextTabs = [ TableRibbonTab(), ImageRibbonTab(), FootnoteRibbonTab(), LinkRibbonTab(), SourceRibbonTab() ];
+        var identity = HeaderQuickAccess();
+        var actions = RibbonActions();
+        _ribbonIdentity = identity;
+        _ribbonActions = actions;
         ( string Part, Control Content )[] chrome = [
-            ( "PART_RibbonIdentity", HeaderQuickAccess() ),
+            ( "PART_RibbonIdentity", identity ),
             ( "PART_RibbonDocument", _ribbon.DocumentTitle ),
             ( "PART_RibbonOverflow", RibbonOverflow() ),
-            ( "PART_RibbonActions", RibbonActions() ) ];
+            ( "PART_RibbonActions", actions ) ];
+        identity.SizeChanged += RibbonChromeSizeChanged;
+        actions.SizeChanged += RibbonChromeSizeChanged;
+        _ribbon.Save.SizeChanged += RibbonChromeSizeChanged;
         Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
         // An items control remembers its last focused descendant as the place where Tab enters it again; Tab would then skip
         // the ribbon tabs, the window chrome and every command before that one. Tab always enters at the selected ribbon tab.

@@ -1,6 +1,7 @@
 """Check the iOS smoke test mechanics without requiring Xcode."""
 
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -23,11 +24,11 @@ class IosSimulatorSmokeTests(unittest.TestCase):
             ],
             'com.apple.CoreSimulator.SimRuntime.tvOS-27-2': [device('Apple TV', 'tv')],
         }}
-        self.assertEqual(smoke_ios.simulator_for(inventory, 'iPhone').identifier, 'phone')
-        tablet = smoke_ios.simulator_for(inventory, 'iPad')
+        self.assertEqual([device.identifier for device in smoke_ios.simulators_for(inventory, 'iPhone')], ['phone', 'old'])
+        tablet, = smoke_ios.simulators_for(inventory, 'iPad')
         self.assertEqual((tablet.identifier, tablet.runtime), ('tablet', (27, 1)))
         with self.assertRaisesRegex(RuntimeError, 'No available iPad simulator'):
-            smoke_ios.simulator_for({'devices': {}}, 'iPad')
+            smoke_ios.simulators_for({'devices': {}}, 'iPad')
 
     # Issue #575 requires proof that the app started. A running SpringBoard, another process, or a stale
     # service registration must never make a failed launch pass.
@@ -65,7 +66,7 @@ class IosSimulatorSmokeTests(unittest.TestCase):
               patch.object(smoke_ios.time, 'sleep')):
             output = Path(directory)
             smoke_ios.smoke(Path('BookProof.app'), bundle, 'BookProof', device, output)
-            simctl.assert_any_call('install', 'phone', 'BookProof.app')
+            simctl.assert_any_call('install', 'phone', 'BookProof.app', timeout=smoke_ios.INSTALL_TIMEOUT_SECONDS)
             simctl.assert_any_call('launch', '--terminate-running-process', 'phone', bundle, '--demo')
             self.assertTrue((output / 'demo.png').is_file())
             self.assertIn('42', (output / 'launch.log').read_text(encoding='utf-8'))
@@ -92,6 +93,46 @@ class IosSimulatorSmokeTests(unittest.TestCase):
             self.assertTrue((output / 'simulator.log').is_file())
             self.assertFalse((output / 'demo.png').exists())
             self.assertNotIn('shutdown', [call.args[0] for call in simctl.call_args_list])
+
+    # Issue #575, mobile 104: both iOS 27.2 devices timed out during installation and provided no launch evidence.
+    # Retry preparation on a second installed runtime, but never retry an application failure as a setup problem.
+    def test_retries_only_simulator_preparation_timeout_on_a_different_runtime(self):
+        bundle = 'org.bookproof.app'
+        inventory = {'devices': {
+            'com.apple.CoreSimulator.SimRuntime.iOS-27-2': [
+                {'name': 'iPhone 18', 'udid': 'newest', 'isAvailable': True, 'state': 'Shutdown'},
+            ],
+            'com.apple.CoreSimulator.SimRuntime.iOS-27-0': [
+                {'name': 'iPhone 17', 'udid': 'older', 'isAvailable': True, 'state': 'Shutdown'},
+            ],
+        }}
+
+        def run(*args, **options):
+            if args[:2] == ('install', 'newest'):
+                raise subprocess.TimeoutExpired(args, options['timeout'])
+            if args[0] == 'launch':
+                return f'{bundle}: 42\n'
+            if args[:4] == ('spawn', 'older', 'launchctl', 'list'):
+                return f'42\t0\tUIKitApplication:{bundle}[ab12]\n'
+            if args[0] == 'io':
+                Path(args[-1]).write_bytes(b'screenshot fixture')
+            return ''
+
+        with (TemporaryDirectory() as directory, patch.object(smoke_ios, 'simctl', side_effect=run) as simctl,
+              patch.object(smoke_ios.time, 'monotonic', side_effect=[0, 0, smoke_ios.STABILITY_SECONDS]),
+              patch.object(smoke_ios.time, 'sleep')):
+            output = Path(directory)
+            device = smoke_ios.smoke_family(Path('BookProof.app'), bundle, 'BookProof', inventory, 'iPhone', output)
+            self.assertEqual(device.identifier, 'older')
+            self.assertIn('timed out', (output / 'attempt-1' / 'failure.txt').read_text(encoding='utf-8'))
+            self.assertTrue((output / 'attempt-2' / 'demo.png').is_file())
+            simctl.assert_any_call('launch', '--terminate-running-process', 'older', bundle, '--demo')
+
+        with (TemporaryDirectory() as directory,
+              patch.object(smoke_ios, 'smoke', side_effect=RuntimeError('application exited')) as smoke):
+            with self.assertRaisesRegex(RuntimeError, 'application exited'):
+                smoke_ios.smoke_family(Path('BookProof.app'), bundle, 'BookProof', inventory, 'iPhone', Path(directory))
+            self.assertEqual(smoke.call_count, 1)
 
 
 if __name__ == '__main__':

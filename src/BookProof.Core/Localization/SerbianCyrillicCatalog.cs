@@ -37,19 +37,19 @@ public static partial class SerbianCyrillicCatalog
     /// <summary>Units of length and resolution, typographic units and date format letters.</summary>
     private const string KeptUnits = "cm dd dpi em in mm ms pc ppi pt px cicero didot";
 
-    /// <summary>Keys, and the English names of commands, views and settings that the Serbian Latin text quotes.</summary>
-    private const string KeptKeysAndCommandNames = "Advanced Allow Alt Apply Ctrl Down End Enter Esc Escape Export Home Mapping Options Page Profile Redo "
-        + "Reviewed Save Settings Shift Space Tab Undo Up Code Design Split";
+    /// <summary>Keys, the English setting names of Zotero's interface and the project file fields that the Serbian Latin text quotes.</summary>
+    private const string KeptKeysAndCommandNames = "Advanced Allow Alt Ctrl Down End Enter Esc Escape Home Mapping Options Page Profile "
+        + "Reviewed Settings Shift Space Tab Up";
 
     /// <summary>Markup, CSS and EPUB vocabulary, attribute and element names, language subtags, URL schemes and file name parts.</summary>
     private const string KeptMarkupVocabulary = "alt align aria aside at At bib blank bold book bookproofdict bpautomation bpdesign bpprint bprules bpstyles "
-        + "bpworkspace center chapter class color com container content counter css Cyrl doc en endnote epub even example first footer h head header "
-        + "historical href html id important import inline Inline inside label lang Latn left markup media metadata nav none note odd outside p package "
-        + "page pagebreak remove rename replace role section set sh span spine sr src start strong style supports title toc type unset unwrap url view "
+        + "bpworkspace center chapter class color com container content counter css Cyrl doc en epub even example first footer h head header "
+        + "historical href html id important import inline Inline inside label lang Latn left media metadata nav none note odd outside p package "
+        + "page pagebreak remove rename replace role section set sh span spine sr src start strong style supports title toc type unset unwrap url "
         + "weight wrap zip mailto http https tel";
 
     /// <summary>Product, platform and font family names with their Serbian case forms, and English words of other programs' texts.</summary>
-    private const string KeptNames = "Apple applications app Calibre communicate computer Credential Desktop Developer English intent issue Manager "
+    private const string KeptNames = "Apple applications app Calibre communicate computer Credential Developer English intent Manager "
         + "Monospace name output Sans Secret secret Serif Service settings this tool Unicode Zotero Zotera Zoteru Zoterom";
 
     /// <summary>

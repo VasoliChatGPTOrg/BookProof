@@ -349,6 +349,7 @@
       <x:Double x:Key="Studio.Layout.Ribbon.CollapsedGroupWidth">44</x:Double>
       <x:Double x:Key="Studio.Layout.Ribbon.CaptionWidth">34</x:Double>
       <x:Double x:Key="Studio.Layout.Ribbon.HeaderMinimumTitle">64</x:Double>
+      <x:Double x:Key="Studio.Layout.Ribbon.HeaderMinimumTitleText">24</x:Double>
       <x:Double x:Key="Studio.Layout.Ribbon.CommandGap">4</x:Double>
       <Thickness x:Key="Studio.Layout.Ribbon.GroupDivider">0,0,1,0</Thickness>
       <x:Double x:Key="Studio.Layout.Ribbon.GroupGap">4</x:Double>

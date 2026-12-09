@@ -53,7 +53,7 @@ documented exception to the generator instead of editing the generated file.
    `PDF-a` → `PDF-а`, `ID-jevi` → `ID-јеви`, `BookProof-u` → `BookProof-у`:
    - a word with a digit or underscore stays (`h2`, `A51`, `WOFF2`);
    - a listed kept word stays, matched with its case: acronyms, units (`mm`, `pt`, `px`, `ppi`, `dpi`, `MB`, `cicero`),
-     keys and English command names quoted by the Latin text (`Enter`, `Shift`, `Save`, `Code`, `Design`, `Split`), markup, CSS
+     keys (`Enter`, `Shift`), the English setting names of Zotero and the project file fields that the Latin text quotes, markup, CSS
      and EPUB vocabulary (`href`, `span`, `inline`, `spine`, `media type`), and product names with their case forms
      (`Zotero`, `Zoteru`, `Unicode`);
    - a word in capitals converts only when it is a listed Serbian capital word (`NAZIV`, `VREDNOST`, `IZVOR` …); an unlisted
@@ -81,14 +81,14 @@ documented exception to the generator instead of editing the generated file.
 About 270 converted entries were read (two random samples of 100 and the entries that keep Latin words). Doubtful, kept as
 generated and open for a linguistic review:
 
-- `BookProofu` (RenameStyleHelp) has its case ending glued to the product name in the Latin source and stays Latin; the
-  other forms are hyphenated (`BookProof-а`).
-- English command and view names that the Latin catalog quotes stay in Latin (`Save`, `Export`, `Code i Design`,
-  `Design ili Split`), while the views themselves are named in Serbian elsewhere (`Код`, `Дизајн`); the Latin catalog has the
-  same inconsistency.
-- Loanwords spelled in English in the Latin catalog are transliterated letter by letter: `draft` → `драфт`, `tag` → `таг`,
-  `Demo` → `Демо`, `fajl` → `фајл`, `Ref.` → `Реф.`; `markup`, `inline`, `endnote` and `Unicode` stay in Latin (the ribbon's
-  `Unikod…` becomes `Уникод…`).
+- A translation is a translation (owner decision of 2026-12-09 on #521): the Latin catalog names a command, view or workspace
+  by the Serbian caption it carries in the interface (`Sačuvaj`, `Izvezi`, `Primeni`, `Opozovi`, `Kod i Dizajn`,
+  `Dizajn ili Podeljeno`), and ordinary interface words use the catalog's Serbian term (`nacrt`, `oznaka`, `kartica`,
+  `datoteka`, `veza`, `ostava`, `regularni izraz`, `završne napomene`, `Demonstracija`), so no English command name needs a
+  Latin-keep entry. Zotero's own English setting names (`Settings`, `Advanced` and the quoted checkbox) and the project file
+  fields named by an error (`Options`, `Profile`, `Mapping`, `Reviewed`) stay in Latin.
+- `Ref.` becomes `Реф.`; the technical HTML and CSS term `inline` (inline elements, styles and tags) and `Unicode` stay in
+  Latin (the ribbon's `Unikod…` becomes `Уникод…`).
 - `kôd` keeps its circumflex as a combining mark over Cyrillic о (`ко̂д`), which depends on the font for its look.
 - Font family captions `Sans`, `Serif` and `Monospace`, the font preview letters `AaBbCc`, the uniform typography mark `A=A`
   and the page-number prefix examples stay in Latin.

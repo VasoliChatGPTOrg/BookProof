@@ -58,7 +58,10 @@ internal sealed class StatusAnnouncer : IDisposable
             return;
         }
 
-        Speak();
+        if ( operation.IsCurrent )
+        {
+            Speak();
+        }
     }
 
     private void Speak()

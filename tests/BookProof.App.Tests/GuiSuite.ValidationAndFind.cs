@@ -360,6 +360,43 @@ internal sealed partial class GuiSuite
             return;
             TabItem Tab( StudioRibbonTab kind ) => RibbonTab( studio, kind );
         } );
+        // Issue #470 (independent contexts): Structure and Review filter one validation result independently, and Next
+        // follows the active context after returning to a workspace without rerunning validation or editing its source.
+        Test( "Validation workspaces restore their own severity category and search filters for shared results",
+            () =>
+        {
+            var ( studio, analysis ) = ShowInspectingStudio();
+            var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' style='color:red'>Two</p>" );
+            var bytes = Snapshot( book );
+            Execute( studio, "workspace-structure", "validation", "problem-filter-errors", "problem-category-links-ids" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            var severity = Find<ComboBox>( studio, "StudioProblemFilter" );
+            var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
+            var search = Find<TextBox>( studio, "StudioProblemsSearch" );
+            search.Text = "second.xhtml";
+            Dispatcher.UIThread.RunJobs();
+            var runs = analysis.ValidationRuns;
+            Check( list.Items.OfType<InspectionRow>().Any() );
+
+            Execute( studio, "workspace-review" );
+            Check( severity.SelectedIndex == 0 && category.SelectedIndex == 0 && string.IsNullOrEmpty( search.Text )
+                && list.ItemCount == analysis.Validation.Issues.Length, "Review inherited Structure's filters" );
+            Execute( studio, "problem-filter-warnings", "problem-category-css" );
+            search.Text = "no-matching-resource.xhtml";
+            Dispatcher.UIThread.RunJobs();
+            Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed );
+
+            Execute( studio, "workspace-structure", "problem-next" );
+            Pump( studio.ProblemNavigationTask );
+            Check( severity.SelectedIndex == 1 && category.SelectedItem?.ToString() == UiText.Caption( ValidationRuleFamily.LinksAndIds )
+                && search.Text == "second.xhtml" && list.SelectedItem is InspectionRow { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error, Source.Path: "second.xhtml" },
+                "Structure did not restore its filters or navigate to the filtered problem" );
+            Execute( studio, "workspace-review" );
+            Check( severity.SelectedIndex == 2 && category.SelectedItem?.ToString() == UiText.Caption( ValidationRuleFamily.Css )
+                && search.Text == "no-matching-resource.xhtml" && list.ItemCount == 0 && analysis.ValidationRuns == runs && Preserved( book, bytes ),
+                "Review did not restore its filters or switching workspaces changed the validation input" );
+            studio.CloseTestSession();
+        } );
         // Issue #470 (category/severity counters, filter, accessibility): the ribbon counts the shared validation by rule family
         // beside its severity counter, and its category filter drives the Problems panel's category filter, which combines
         // with the severity filter for the list and for previous and next; both are named and work from the keyboard, the

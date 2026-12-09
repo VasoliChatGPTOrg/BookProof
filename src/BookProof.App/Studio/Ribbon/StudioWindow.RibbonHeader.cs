@@ -1,7 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Chrome;
 using Avalonia.Input;
-using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
 
@@ -107,6 +106,28 @@ public sealed partial class StudioWindow
     /// <summary>Whether the tab has a place in the header; the workspace's other tabs open from More tabs.</summary>
     private bool RibbonTabPlaced( TabItem tab ) => _contextTabs.Contains( tab ) || _customTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Tabs.Contains( id );
 
+    private void RibbonChromeSizeChanged( object? sender, SizeChangedEventArgs args )
+    {
+        if ( args.WidthChanged )
+        {
+            FitRibbonHeader();
+        }
+    }
+
+    private double RibbonChromeWidth()
+    {
+        var identity = _ribbonIdentity?.DesiredSize.Width ?? 0;
+        var actions = _ribbonActions?.DesiredSize.Width ?? 0;
+        var fallback = Math.Max( identity, 120 ) + Math.Max( actions, OperatingSystem.IsMacOS() ? 82 : 180 )
+            + StudioLayout.Number( "Ribbon.HeaderMinimumTitle" );
+        var titleMargin = StudioLayout.Metric<Thickness>( "Title.Margin" );
+        var headerMargin = StudioLayout.Metric<Thickness>( "Ribbon.HeaderMargin" );
+        var measured = identity + actions + _ribbon.Save.DesiredSize.Width +
+            titleMargin.Left + titleMargin.Right + headerMargin.Left + headerMargin.Right + StudioLayout.Number( "Title.ColumnGap" )
+            + StudioLayout.Number( "Ribbon.HeaderMinimumTitleText" );
+        return Math.Max( fallback, measured );
+    }
+
     private void FitRibbonHeader()
     {
         if ( _fittingHeader.Suppressed || Ribbon.Items.Count == 0 )
@@ -114,11 +135,7 @@ public sealed partial class StudioWindow
         using ( _fittingHeader.Enter() )
         {
             var available = ClientSize.Width > 0 ? ClientSize.Width : Width;
-            var actionWidth = _compactingActions.FirstOrDefault()?.Parent is Control actions ? actions.Bounds.Width : 0;
-            var leftWidth = _ribbon.Mark.GetVisualAncestors().OfType<Button>().FirstOrDefault()?.Parent is Control quickAccess ? quickAccess.Bounds.Width : 0;
-            var reserved = Math.Max( leftWidth, 120 ) + Math.Max( actionWidth, OperatingSystem.IsMacOS() ? 82 : 180 )
-                + StudioLayout.Number( "Ribbon.HeaderMinimumTitle" );
-            var budget = Math.Max( 0, available - reserved );
+            var budget = Math.Max( 0, available - RibbonChromeWidth() );
             foreach ( var hidden in Ribbon.Items.OfType<TabItem>().Where( tab => !RibbonTabAvailable( tab ) ) )
             {
                 hidden.IsVisible = false;

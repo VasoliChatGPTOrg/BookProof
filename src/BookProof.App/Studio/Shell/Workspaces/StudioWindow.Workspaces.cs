@@ -117,6 +117,7 @@ public sealed partial class StudioWindow
             await OpenDefaultSurfaceAsync( descriptor );
         }
 
+        _problems.SetContext( State, null );
         SelectRibbonTab( WorkspaceCatalog.Ribbon( descriptor, saved?.RibbonTab ) );
         FitRibbonHeader();
         ShowActiveLayoutName();

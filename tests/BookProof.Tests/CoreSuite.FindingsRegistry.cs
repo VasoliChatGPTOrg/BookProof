@@ -160,6 +160,11 @@ internal sealed partial class CoreSuite
                     && registry.Refusal( session, results.Findings[ 1 ], revision, FindingAction.Ignore ) is null );
                 var ignored = results.Resolve( [ correctable.Id ], FindingResolution.Ignored );
                 Check( registry.Revise( results, ignored ) && registry.Refusal( session, ignored.Findings[ 0 ], revision, FindingAction.Ignore ) == FindingRefusal.Resolved );
+                // Issue #602: a caller holding a row from before an ignore must still see the published resolution.
+                Check( registry.Refusal( session, correctable, revision, FindingAction.Correct ) == FindingRefusal.Resolved
+                    && registry.Refusal( session, correctable, revision, FindingAction.Ignore ) == FindingRefusal.Resolved
+                    && registry.Refusal( session, results.Findings[ 1 ], revision, FindingAction.Ignore ) is null,
+                    "The registry offered an action on a resolved finding or blocked a different open finding" );
                 var audited = new InspectionRow( InspectionRow.ChangeCategory, "Page marker removed", "7", "original.xhtml", InspectionRow.WarningSeverity )
                 {
                     Source = new( BookSide.Original, "original.xhtml", "<span/>", 0, 7 )
