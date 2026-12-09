@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Transforms;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;

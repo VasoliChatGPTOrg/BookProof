@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Transforms;
 using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.App.Tests;

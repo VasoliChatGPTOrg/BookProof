@@ -131,7 +131,7 @@ internal sealed class MoveElementsDialog : StudioDialog
     private void ShowLocations()
     {
         var finding = _preview is { } preview && _findings.SelectedIndex is >= 0 and var index && index < preview.Findings.Length ? preview.Findings[ index ] : null;
-        _locations.Text = finding is not null && _preview!.Changes.FirstOrDefault( change => change.Path == finding.Path ) is { } change ? ChangedLines.Of( change ) : "";
+        _locations.Text = finding is not null && _preview!.Changes.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } change ? ChangedLines.Of( change ) : "";
     }
 
     private static string Row( HtmlMoveFinding finding ) => finding.Refusal == HtmlMoveRefusal.None

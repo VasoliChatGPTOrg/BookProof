@@ -167,7 +167,7 @@ internal sealed partial class GuiSuite
         var revision = Snapshot( studio.Session.Project.After! );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
         Execute( studio, "view-code", "float-document" );
-        Check( studio.FloatingDocumentWindow is { IsVisible: true } && studio.FloatingDocumentView is not null && studio.State.FloatingDocument is { Path: "book.xhtml" }
+        Check( studio is { FloatingDocumentWindow.IsVisible: true, FloatingDocumentView: not null, State.FloatingDocument.Path: "book.xhtml" }
             && !studio.Views[ BookSide.Revision ].Editors.ContainsKey( "book.xhtml" ),
             "Float did not move the document into its own window" );
 
@@ -186,7 +186,7 @@ internal sealed partial class GuiSuite
         window.Position = new( 40, 60 );
         Dispatcher.UIThread.RunJobs();
         ReopenProject( studio, "floating-document.bookproof" );
-        Check( studio.FloatingDocumentWindow is { IsVisible: true } floating && studio.State.FloatingDocument is { Path: "book.xhtml", Bounds.HasPosition: true }
+        Check( studio is { FloatingDocumentWindow: { IsVisible: true } floating, State.FloatingDocument: { Path: "book.xhtml", Bounds.HasPosition: true } }
             && Math.Abs( floating.Width - studio.State.FloatingDocument.Bounds.Width ) < 1,
             "The floating document did not reopen in its window with its bounds" );
 

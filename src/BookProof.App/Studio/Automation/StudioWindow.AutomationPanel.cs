@@ -1,6 +1,4 @@
 using Avalonia.Controls.Templates;
-using Vipl.BookProof.App.Dialogs.Transforms;
-
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -28,7 +26,7 @@ public sealed partial class StudioWindow
     private ListBox? _automationFiles;
     private TextBlock? _automationState;
     private SelectableTextBlock? _automationComparison;
-    private Button[] _automationStageButtons = [];
+    private Control[] _automationStageButtons = [];
     private Button? _automationCancel;
 
     /// <summary>Cancels the dry run in progress; null while none runs. The run owns its token source.</summary>
@@ -164,7 +162,7 @@ public sealed partial class StudioWindow
             return;
         var chosen = _automationStages.SelectedIndex;
         var stages = AutomationPlan.Stages;
-        if ( !stages.Select( ( stage, index ) => AutomationStageRow( stage, index ) ).SequenceEqual( _automationStages.Items.OfType<ViewChoice<int>>() ) )
+        if ( !stages.Select( AutomationStageRow ).SequenceEqual( _automationStages.Items.OfType<ViewChoice<int>>() ) )
         {
             _automationStages.ItemsSource = stages.Select( ( stage, index ) => new ViewChoice<int>( index, AutomationStageRow( stage, index ).Caption ) ).ToArray();
             _automationStages.SelectedIndex = Math.Min( chosen, stages.Length - 1 );

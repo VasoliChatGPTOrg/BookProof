@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Transforms;
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -182,9 +180,9 @@ internal sealed partial class GuiSuite
     private void AutomationLargeBook() => Test( "A two-stage plan over two hundred chapters dry runs in the panel, applies as one step and is undone whole",
         () =>
     {
-        const int Chapters = 200;
+        const int chapters = 200;
         var book = Task.Run( () => Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) ).GetAwaiter().GetResult();
-        for ( var number = 1; number <= Chapters; number ++ )
+        for ( var number = 1; number <= chapters; number ++ )
         {
             AddSpineDocument( book, $"large{number}", $"large{number}.xhtml",
                 $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Chapter {number}</title></head><body>\n<p>Alpha of chapter {number}.</p>\n<p>Plain line.</p>\n</body></html>" );
@@ -199,13 +197,13 @@ internal sealed partial class GuiSuite
         Execute( studio, "automation-dry-run" );
         Settle( studio );
         var preview = studio.ShownAutomationPreview;
-        Check( preview is { Refusal: null } && preview.Files.Count( file => file.Path.StartsWith( "large", StringComparison.Ordinal ) ) == Chapters
+        Check( preview is { Refusal: null } && preview.Files.Count( file => file.Path.StartsWith( "large", StringComparison.Ordinal ) ) == chapters
                && preview.Stages.All( stage => stage.Ran ) && Find<ListBox>( studio, "StudioAutomationFiles" ).ItemCount == preview.Files.Length,
             "The dry run did not report every changed chapter: " + studio.GlobalStatus.Text );
 
         Execute( studio, "automation-apply" );
         Settle( studio );
-        Check( studio.Session.HistoryCount == 1 && studio.Session.Project.After!.GetDocumentSource( $"large{Chapters}.xhtml" ).Contains( $"Delta of chapter {Chapters}.", StringComparison.Ordinal ),
+        Check( studio.Session.HistoryCount == 1 && studio.Session.Project.After!.GetDocumentSource( $"large{chapters}.xhtml" ).Contains( $"Delta of chapter {chapters}.", StringComparison.Ordinal ),
             "The plan was not applied to every chapter as one step: " + studio.GlobalStatus.Text );
         UndoRestoresBookAndCloses( studio, revision, "Undo did not restore every chapter" );
     } );

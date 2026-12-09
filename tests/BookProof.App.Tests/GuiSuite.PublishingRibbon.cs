@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
         var epubCheck = CommandControls<Button>( studio, "validation-epubcheck", StudioRibbonTab.Publishing ).Single();
         var export = CommandControls<Button>( studio, "export", StudioRibbonTab.Publishing ).Single();
         Check( !epubCheck.IsEnabled && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable, "EPUBCheck does not wait with its reason" );
-        Check( export.IsEnabled == ( studio.CommandUnavailable( "export" ) is null ) && export.Classes.Contains( "studio-primary" ), "Export does not follow the export rules as the primary action" );
+        Check( export.IsEnabled == studio.CommandUnavailable( "export" ) is null && export.Classes.Contains( "studio-primary" ), "Export does not follow the export rules as the primary action" );
         SaveCapture( studio, "publishing-ribbon.png" );
         Check( Preserved( studio.Session.Project.After!, revision ), "Placing the ribbon changed the book" );
         studio.CloseTestSession();

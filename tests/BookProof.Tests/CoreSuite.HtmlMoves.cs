@@ -52,7 +52,7 @@ internal sealed partial class CoreSuite
                 foreach ( var ( rule, refusal ) in refused )
                 {
                     var preview = HtmlMovePipeline.Preview( rule, [ new( "a.xhtml", source ) ] );
-                    Check( preview.Findings.Single().Refusal == refusal && !preview.CanApply && preview.Changes.IsEmpty,
+                    Check( preview is { CanApply: false, Changes.IsEmpty: true } && preview.Findings.Single().Refusal == refusal,
                         $"{rule.Name} was not refused as {refusal}: {preview.Findings.Single().Refusal}" );
                 }
 
@@ -120,19 +120,19 @@ internal sealed partial class CoreSuite
                 var foreign = await ( await ChapterSession( ( "a.xhtml", "<p>Original</p>" ), ( "a.xhtml", MoveChapter ) ) ).PreviewHtmlMoveAsync( rule );
                 using var cancellation = new CancellationTokenSource();
                 await cancellation.CancelAsync();
-                Check( await TransformRefusal( () => session.ApplyHtmlMoveAsync( refused ) ) == ErrorText.HtmlMoveRefused
-                    && await TransformRefusal( () => session.ApplyHtmlMoveAsync( foreign ) ) == ErrorText.SourceTransformationChanged
+                Check( await TransformRefusal( () => session.ApplyHtmlMoveAsync( refused, CancellationToken.None ) ) == ErrorText.HtmlMoveRefused
+                    && await TransformRefusal( () => session.ApplyHtmlMoveAsync( foreign, CancellationToken.None ) ) == ErrorText.SourceTransformationChanged
                     && await TransformCanceled( () => session.PreviewHtmlMoveAsync( rule, cancellation.Token ) )
                     && SameBooks( session, original, revision ) && !session.CanUndo,
                     "A refused, foreign or cancelled plan wrote something" );
 
-                await session.ApplyHtmlMoveAsync( preview );
+                await session.ApplyHtmlMoveAsync( preview, CancellationToken.None );
                 Check( RevisionHolds( session, "a.xhtml", "<section id='s1'><p id='a'>Alpha</p><p id='b'>Beta <a href='#t'>back</a></p><h2 id='t'>Title</h2></section>" )
                     && RevisionHolds( session, "b.xhtml", "href='a.xhtml#b'" ) && OriginalKeptAfter( session, original, 1 ),
                     "The move was not written as one step that keeps the other document's link and the Original" );
-                var reopened = await Book.LoadBytesAsync( "moved.epub", await session.Project.After!.ExportBytesAsync() );
+                var reopened = await Book.LoadBytesAsync( "moved.epub", await session.Project.After!.ExportBytesAsync( CancellationToken.None ), ct: CancellationToken.None );
                 Check( reopened.GetDocumentSource( "a.xhtml" ).Contains( "<section id='s1'><p id='a'>Alpha</p>", StringComparison.Ordinal ), "The moved structure did not survive an export" );
-                await CheckStaleThenUndone( session, () => session.ApplyHtmlMoveAsync( preview ), revision );
+                await CheckStaleThenUndone( session, () => session.ApplyHtmlMoveAsync( preview, CancellationToken.None ), revision );
             } );
     }
 
