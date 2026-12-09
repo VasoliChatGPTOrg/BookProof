@@ -171,7 +171,7 @@ None.
 | `bookmark-remove` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.TypographyProofing.cs` | ribbon-v7.1, workspaces-v17 |
 | `bookmark-go` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs` | ribbon-v7.1, workspaces-v17 |
 | `bookmark-rename` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.Bookmarks.cs` | workspaces-v17 |
-| `annotate-highlight` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotate-highlight` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.RightToLeft.cs` | workspaces-v17 |
 | `annotate-underline` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotate-note` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `ink-pen` | RibbonAnnotations | `StudioWindow.Ink.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingInk.cs` | workspaces-v17 |

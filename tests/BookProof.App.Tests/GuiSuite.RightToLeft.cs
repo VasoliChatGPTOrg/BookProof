@@ -97,6 +97,44 @@ internal sealed partial class GuiSuite
         CloseFollowingBook( studio );
     } );
 
+    // Issue #618 (find, annotations and comparison keep working on right-to-left text; no source bytes change; tests with an
+    // Arabic or Hebrew sample): Find in the rendered text selects exactly the Arabic phrase, a highlight on an Arabic word is
+    // recorded with that excerpt and drawn in its right-to-left Design block, and comparing two Arabic editions reports the one
+    // changed word with its Arabic before and after text.
+    private void RightToLeftFindAnnotateCompare() => Test( "Find, annotations and comparison work on right-to-left text and change no source byte",
+        () =>
+    {
+        const string before = "<p id='ar'>مرحبا بالعالم الكبير</p><p lang='he'>שלום עולם</p>";
+        var studio = OpenRevisionSource( RightToLeftBook( before ) );
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "view-code" );
+        Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex = 1;
+        RunFind( studio, "بالعالم الكبير", 0 );
+        Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 1, "Find did not report the Arabic phrase once" );
+        Execute( studio, "find-next" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "بالعالم الكبير", "Find did not select exactly the Arabic phrase" );
+
+        AnnotateWord( studio, "بالعالم", "annotate-highlight" );
+        Check( studio.State.Annotations.Single() is { Kind: AnnotationKind.Highlight, Excerpt: "بالعالم" }, "The highlight did not record the Arabic word" );
+        Execute( studio, "view-design" );
+        RenderFrame( studio );
+        var block = RevisionDesignBlocks( studio )[ 0 ];
+        Check( block is { FlowDirection: FlowDirection.RightToLeft, Annotations.Count: 1, AnnotationsDrawn: >= 1 }, "The right-to-left Design block did not draw the highlight" );
+        Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts, "Finding or annotating right-to-left text changed the book" );
+        studio.CloseTestSession();
+
+        var original = Completed( Book.LoadBytesAsync( "ar.xhtml", System.Text.Encoding.UTF8.GetBytes( RightToLeftBook( before ) ) ) );
+        var edition = Sample( "revision.epub" );
+        Pump( edition.ReplaceDocumentSourceAsync( "book.xhtml", RightToLeftBook( before.Replace( "الكبير", "الجميل" ) ) ) );
+        var comparison = OpenComparison( original, edition );
+        var changes = Find<ListBox>( comparison, "StudioChanges" ).Items.OfType<TextChange>().ToArray();
+        Check( changes is [ { BeforeText: var removed, AfterText: var added } ] && removed.Contains( "الكبير" ) && added.Contains( "الجميل" ) && !added.Contains( "الكبير" ),
+            "The comparison did not report the one changed Arabic word: " + string.Join( " | ", changes.Select( change => change.BeforeText + " -> " + change.AfterText ) ) );
+        comparison.CloseTestSession();
+    } );
+
+    private static string RightToLeftBook( string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml' lang='ar' dir='rtl'><head><title>RTL</title></head><body>{body}</body></html>";
+
     /// <summary>The Revision's Design text blocks in reading order, as the Design view shows them.</summary>
     private static DesignTextBlock[] RevisionDesignBlocks( StudioWindow studio ) =>
         [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
