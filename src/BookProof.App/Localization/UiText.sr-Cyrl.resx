@@ -431,7 +431,7 @@
     <value>Поређење</value>
   </data>
   <data name="CompareFootnotesAndEndnotes" xml:space="preserve">
-    <value>Упореди фусноте и endnote</value>
+    <value>Упореди фусноте и завршне напомене</value>
   </data>
   <data name="CompareMainText" xml:space="preserve">
     <value>Упореди главни текст</value>
@@ -584,13 +584,13 @@
     <value> подразумевано</value>
   </data>
   <data name="Demo" xml:space="preserve">
-    <value>Демо</value>
+    <value>Демонстрација</value>
   </data>
   <data name="DemoLoadFailed" xml:space="preserve">
-    <value>Демо није могуће учитати: {0}</value>
+    <value>Демонстрацију није могуће учитати: {0}</value>
   </data>
   <data name="DemoLoadedLocalProcessing" xml:space="preserve">
-    <value>Демо је учитан · локална обрада</value>
+    <value>Демонстрација је учитана · локална обрада</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Дизајн</value>
@@ -686,7 +686,7 @@
     <value>Документи</value>
   </data>
   <data name="DotNetRegex" xml:space="preserve">
-    <value>.NET regex</value>
+    <value>.NET регуларни израз</value>
   </data>
   <data name="Draft" xml:space="preserve">
     <value>Нацрт</value>
@@ -911,7 +911,7 @@
     <value>Опције претраге</value>
   </data>
   <data name="FindOptionsHelp" xml:space="preserve">
-    <value>Дословно поклапање чува тачне Unicode знакове. Цела реч сматра Unicode слова, дијакритике, бројеве и доњу црту знаковима речи. Regex користи .NET UTF-16 поклапање независно од културе, са вишередним сидрима, без имплицитне једноредне тачке и са временским ограничењем од {0} ms. Дијакритици се не уклањају и нормализација се не врши. Измене користе сопствени филтер исечака без разликовања великих и малих слова.</value>
+    <value>Дословно поклапање чува тачне Unicode знакове. Цела реч сматра Unicode слова, дијакритике, бројеве и доњу црту знаковима речи. Регуларни израз користи .NET UTF-16 поклапање независно од културе, са вишередним сидрима, без имплицитне једноредне тачке и са временским ограничењем од {0} ms. Дијакритици се не уклањају и нормализација се не врши. Измене користе сопствени филтер исечака без разликовања великих и малих слова.</value>
   </data>
   <data name="FindRawRepresentation" xml:space="preserve">
     <value>Сирови извор</value>
@@ -1037,7 +1037,7 @@
     <value>Фусноте</value>
   </data>
   <data name="FootnotesAndEndnotes" xml:space="preserve">
-    <value>Фусноте/endnote</value>
+    <value>Фусноте/завршне напомене</value>
   </data>
   <data name="FormatSource" xml:space="preserve">
     <value>Форматирај извор</value>
@@ -1367,7 +1367,7 @@ ID: {1}
     <value>Разликуј велика и мала слова</value>
   </data>
   <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
-    <value>{0} поклапања · {1} датотека · Пре / После · дословни текст замене (без regex замене)
+    <value>{0} поклапања · {1} датотека · Пре / После · дословни текст замене (без замене регуларним изразом)
 Измене остају нацрти извора. Поништавање замене враћа целу групу; Примени нацрте је потврђује.</value>
   </data>
   <data name="MatchingCommands" xml:space="preserve">
@@ -2249,7 +2249,7 @@ ID: {1}
     <value>Група замена је поништена · остали нацрти су задржани</value>
   </data>
   <data name="ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre" xml:space="preserve">
-    <value>Замена је дословни текст. Regex замене захваћених група и контекста нису подржане. Замена исцртаног текста чува inline структуру и избегава уметнути текст; сирови извор мора остати исправан XHTML.</value>
+    <value>Замена је дословни текст. Замене захваћених група и контекста регуларног израза нису подржане. Замена исцртаног текста чува inline структуру и избегава уметнути текст; сирови извор мора остати исправан XHTML.</value>
   </data>
   <data name="ReplacementTools" xml:space="preserve">
     <value>Алати за замену</value>
@@ -3001,7 +3001,7 @@ ID: {1}
     <value>Пребаците PDF на приказ једне стране да бисте поставили или уклонили референтни правоугаоник.</value>
   </data>
   <data name="SmoothSynchronizedScrolling" xml:space="preserve">
-    <value>Глатко синхронизовано скроловање</value>
+    <value>Глатко синхронизовано померање</value>
   </data>
   <data name="SmoothSyncOn" xml:space="preserve">
     <value>Синхронизовани панои клизе до одломка водећег паноа.</value>
@@ -3070,7 +3070,7 @@ ID: {1}
     <value>Знак BookProof-а нема векторску путању.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
-    <value>Знак BookProof-а мора користити свој канонски view box од 24 јединице.</value>
+    <value>Знак BookProof-а мора користити свој канонски viewBox од 24 јединице.</value>
   </data>
   <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
     <value>Преглед чишћења не одговара овом нацрту.</value>
@@ -3583,7 +3583,7 @@ ID: {1}
     <value>Прво изаберите текст за форматирање.</value>
   </data>
   <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
-    <value>Inline форматирање је ажурирано у заједничком нацрту. Опозови је доступно; примените да потврдите.</value>
+    <value>Форматирање текста је ажурирано у заједничком нацрту. Опозови је доступно; примените да потврдите.</value>
   </data>
   <data name="LeftIndent" xml:space="preserve">
     <value>Лево увлачење</value>
@@ -3757,13 +3757,13 @@ ID: {1}
     <value>Текст фусноте</value>
   </data>
   <data name="FootnoteBacklinkLabel" xml:space="preserve">
-    <value>Ознака повратног линка</value>
+    <value>Ознака повратне везе</value>
   </data>
   <data name="ApplyFootnote" xml:space="preserve">
     <value>Примени фусноту</value>
   </data>
   <data name="FootnoteEditingHelp" xml:space="preserve">
-    <value>Креирајте или заједно измените референцу, текст фусноте и узајамне повратне линкове. Важећи нацрти се прво примењују као засебан корак опозивања. Постојеће форматирање и ID ознаке се чувају.</value>
+    <value>Креирајте или заједно измените референцу, текст фусноте и узајамне повратне везе. Важећи нацрти се прво примењују као засебан корак опозивања. Постојеће форматирање и ID ознаке се чувају.</value>
   </data>
   <data name="ProfileDisallowsFootnoteHelp" xml:space="preserve">
     <value>Активни профил валидације не дозвољава елементе или атрибуте потребне за ову фусноту.</value>
@@ -3775,7 +3775,7 @@ ID: {1}
     <value>Контекст фусноте се променио док је уређивач био отворен. Новије измене су сачуване.</value>
   </data>
   <data name="FootnoteUpdated" xml:space="preserve">
-    <value>Референца, текст фусноте и повратни линкови су ажурирани.</value>
+    <value>Референца, текст фусноте и повратне везе су ажурирани.</value>
   </data>
   <data name="InsertOrEditPageMarker" xml:space="preserve">
     <value>Уметни или измени ознаку странице</value>
@@ -3790,7 +3790,7 @@ ID: {1}
     <value>Примени ознаку странице</value>
   </data>
   <data name="PageMarkerEditingHelp" xml:space="preserve">
-    <value>Уметните празну семантичку ознаку без додавања размака или видљивог текста. Измените ознаку штампане странице и јединствени XML ID. Локални XML линкови ка преименованом ID-ју ажурирају се заједно; важећи нацрти чине засебан корак опозивања.</value>
+    <value>Уметните празну семантичку ознаку без додавања размака или видљивог текста. Измените ознаку штампане странице и јединствени XML ID. Локалне XML везе ка преименованом ID-ју ажурирају се заједно; важећи нацрти чине засебан корак опозивања.</value>
   </data>
   <data name="ProfileDisallowsPageMarkerHelp" xml:space="preserve">
     <value>Активни профил не дозвољава елементе или атрибуте потребне за ову ознаку странице.</value>
@@ -3823,7 +3823,7 @@ ID: {1}
     <value>Преглед текста из оставе</value>
   </data>
   <data name="PasteSanitizationHelp" xml:space="preserve">
-    <value>Обичан текст користи стил пасуса. Подржано форматирање чува семантичко истицање и безбедне спољне линкове. Усклађивање са одредиштем задржава тренутни стил текста. Скрипте, догађаји, уграђени објекти, ID-јеви из оставе и увезени CSS се уклањају. Налепите у један пасус; постојеће ознаке страница, линкови фуснота и ID-јеви остају заштићени.</value>
+    <value>Обичан текст користи стил пасуса. Подржано форматирање чува семантичко истицање и безбедне спољне везе. Усклађивање са одредиштем задржава тренутни стил текста. Скрипте, догађаји, уграђени објекти, ID-јеви из оставе и увезени CSS се уклањају. Налепите у један пасус; постојеће ознаке страница, везе фуснота и ID-јеви остају заштићени.</value>
   </data>
   <data name="PasteContextChanged" xml:space="preserve">
     <value>Извор или избор се променио док су опције лепљења биле отворене. Новије измене су сачуване.</value>
@@ -4068,16 +4068,16 @@ ID: {1}
     <value>Отворени извори ревизије</value>
   </data>
   <data name="HistoryDraftRow" xml:space="preserve">
-    <value>{0} · {1} · Поништи: {2} · Понови: {3}</value>
+    <value>{0} · {1} · Опозови: {2} · Понови: {3}</value>
   </data>
   <data name="HistoryValidDraft" xml:space="preserve">
-    <value>драфт без синтаксних грешака</value>
+    <value>нацрт без синтаксних грешака</value>
   </data>
   <data name="HistoryInvalidDraft" xml:space="preserve">
-    <value>драфт са синтаксним грешкама</value>
+    <value>нацрт са синтаксним грешкама</value>
   </data>
   <data name="HistoryCleanSource" xml:space="preserve">
-    <value>без непотврђеног драфта</value>
+    <value>без непотврђеног нацрта</value>
   </data>
   <data name="HistoryStepAvailable" xml:space="preserve">
     <value>доступно</value>
@@ -4086,19 +4086,19 @@ ID: {1}
     <value>недоступно</value>
   </data>
   <data name="HistoryPolicyHelp" xml:space="preserve">
-    <value>Code и Design деле историју драфта за активни извор. Потврђене трансакције ревизије деле једну ограничену Undo/Redo историју исправки, замена и структурних измена. Разрешите све непотврђене драфтове пре враћања потврђене историје.</value>
+    <value>Код и Дизајн деле историју нацрта за активни извор. Потврђене трансакције ревизије деле једну ограничену историју команди Опозови и Понови за исправке, замене и структурне измене. Разрешите све непотврђене нацрте пре враћања потврђене историје.</value>
   </data>
   <data name="HistoryTransactionSummary" xml:space="preserve">
     <value>Трансакције ревизије: {0} за поништавање, {1} за понављање · сачувано {2:0.0} MiB · одбачено {3} старијих стања.</value>
   </data>
   <data name="HistoryDraftTarget" xml:space="preserve">
-    <value>Драфт активног извора: {0}</value>
+    <value>Нацрт активног извора: {0}</value>
   </data>
   <data name="HistoryRevisionTarget" xml:space="preserve">
     <value>Потврђена трансакција ревизије</value>
   </data>
   <data name="HistoryPendingDrafts" xml:space="preserve">
-    <value>Потврђена историја је блокирана неразрешеним драфтовима.</value>
+    <value>Потврђена историја је блокирана неразрешеним нацртима.</value>
   </data>
   <data name="HistoryEmpty" xml:space="preserve">
     <value>Нема доступног корака историје.</value>
@@ -4107,7 +4107,7 @@ ID: {1}
     <value>Историја је промењена док је преглед био отворен. Отворите га поново пре избора корака.</value>
   </data>
   <data name="PendingDrafts" xml:space="preserve">
-    <value>Непотврђени драфтови</value>
+    <value>Непотврђени нацрти</value>
   </data>
   <data name="PendingDraftRow" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
@@ -4119,25 +4119,25 @@ ID: {1}
     <value>синтаксне грешке</value>
   </data>
   <data name="OpenSelectedDraft" xml:space="preserve">
-    <value>Отвори изабрани драфт</value>
+    <value>Отвори изабрани нацрт</value>
   </data>
   <data name="DraftAndProjectStateHelp" xml:space="preserve">
-    <value>Ознака драфта значи да измене извора још нису потврђене. Примена после валидације потврђује све драфтове ревизије, укључујући CSS и неактивне табове. Save чува пројекат; Export записује копију ревизије. Примена драфта не чува пројекат.</value>
+    <value>Ознака нацрта значи да измене извора још нису потврђене. Примена после валидације потврђује све нацрте ревизије, укључујући CSS и неактивне картице. Сачувај чува пројекат; Извези записује копију ревизије. Примена нацрта не чува пројекат.</value>
   </data>
   <data name="PendingDraftSummary" xml:space="preserve">
-    <value>Непотврђених драфтова: {0} · са синтаксним грешкама: {1}</value>
+    <value>Непотврђених нацрта: {0} · са синтаксним грешкама: {1}</value>
   </data>
   <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
-    <value>Нема откривених синтаксних грешака. Овај драфт и даље захтева примену и мора бити дозвољен активним профилом валидације.</value>
+    <value>Нема откривених синтаксних грешака. Овај нацрт и даље захтева примену и мора бити дозвољен активним профилом валидације.</value>
   </data>
   <data name="NoPendingDrafts" xml:space="preserve">
-    <value>Нема непотврђених драфтова. Потврђене измене пројекта и даље могу захтевати чување.</value>
+    <value>Нема непотврђених нацрта. Потврђене измене пројекта и даље могу захтевати чување.</value>
   </data>
   <data name="PendingDraftListChanged" xml:space="preserve">
-    <value>Драфтови су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
+    <value>Нацрти су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
   </data>
   <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
-    <value>Пројекат има {0} непотврђених драфтова, од којих {1} има синтаксне грешке. Отворите Непотврђене драфтове за преглед или навигацију. Примена потврђује измене извора; чување записује пројекат.</value>
+    <value>Пројекат има {0} непотврђених нацрта, од којих {1} има синтаксне грешке. Отворите Непотврђене нацрте за преглед или навигацију. Примена потврђује измене извора; чување записује пројекат.</value>
   </data>
   <data name="BookMetadata" xml:space="preserve">
     <value>Метаподаци књиге</value>
@@ -4555,7 +4555,7 @@ ID: {1}
 {3}</value>
   </data>
   <data name="ChangeTypesHelp" xml:space="preserve">
-    <value>Преглед потврђених налаза само за читање. Могућ изостанак речи захтева проверу. Промене inline форматирања и CSS извора не одређују визуелну грешку. Налази о пасусима занемарују границе датотека. Текст и структура прате изабрани опсег поређења; укључени су и налази о страницама, белешкама и метаподацима. Нацрти на чекању нису укључени.</value>
+    <value>Преглед потврђених налаза само за читање. Могућ изостанак речи захтева проверу. Промене форматирања текста и CSS извора не одређују визуелну грешку. Налази о пасусима занемарују границе датотека. Текст и структура прате изабрани опсег поређења; укључени су и налази о страницама, белешкама и метаподацима. Нацрти на чекању нису укључени.</value>
   </data>
   <data name="ChangeTypesSummary" xml:space="preserve">
     <value>{0} налаза · опсег текста: {1}</value>
@@ -4691,13 +4691,13 @@ ID: {1}
     <value>Језик интерфејса: {0} · отворени радни простор га сада користи · језик књиге је непромењен</value>
   </data>
   <data name="ParagraphAlignmentApplied" xml:space="preserve">
-    <value>Изабрани пасуси су поравнати вишекратном CSS класом · Поништи их враћа</value>
+    <value>Изабрани пасуси су поравнати вишекратном CSS класом · Опозови их враћа</value>
   </data>
   <data name="ParagraphTagChanged" xml:space="preserve">
-    <value>Таг изабраних пасуса је промењен · Поништи га враћа</value>
+    <value>Ознака изабраних пасуса је промењена · Опозови је враћа</value>
   </data>
   <data name="ChangeParagraphTag" xml:space="preserve">
-    <value>Промени таг</value>
+    <value>Промени ознаку</value>
   </data>
   <data name="ChangeLanguage" xml:space="preserve">
     <value>Промени…</value>
@@ -4733,7 +4733,7 @@ ID: {1}
     <value>Претрага…</value>
   </data>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
-    <value>Поређење приказује целе књиге преко граница XHTML фајлова. Пређите у Уређивање за приказ само тренутног HTML ресурса.</value>
+    <value>Поређење приказује целе књиге преко граница XHTML датотека. Пређите у Уређивање за приказ само тренутног HTML ресурса.</value>
   </data>
   <data name="DirectParagraphFormatting" xml:space="preserve">
     <value>Форматирање пасуса</value>
@@ -4757,7 +4757,7 @@ ID: {1}
     <value>Дозволи проверене генерисане класе стилова</value>
   </data>
   <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
-    <value>Дозвољене су класе из неизмењених BookProof CSS фајлова за именоване стилове и директно форматирање. Њихове декларације морају користити CSS својства дозвољена овим профилом. Сам префикс класе не даје одобрење.</value>
+    <value>Дозвољене су класе из неизмењених BookProof CSS датотека за именоване стилове и директно форматирање. Њихове декларације морају користити CSS својства дозвољена овим профилом. Сам префикс класе не даје одобрење.</value>
   </data>
   <data name="UpdateStyleToMatchSelection" xml:space="preserve">
     <value>Ажурирај стил {0} према избору</value>
@@ -4838,7 +4838,7 @@ ID: {1}
     <value>Наслов {0}</value>
   </data>
   <data name="LineSpacingApplied" xml:space="preserve">
-    <value>Проред изабраних пасуса је промењен · Поништи га враћа</value>
+    <value>Проред изабраних пасуса је промењен · Опозови га враћа</value>
   </data>
   <data name="SelectTextToCopyOrCut" xml:space="preserve">
     <value>Изаберите текст у Коду или Дизајну да бисте га копирали или исекли.</value>
@@ -4847,10 +4847,10 @@ ID: {1}
     <value>Отворите пасус за уређивање или користите Код да бисте исекли текст.</value>
   </data>
   <data name="SelectionCut" xml:space="preserve">
-    <value>Изабрани текст је исечен у клипборд.</value>
+    <value>Изабрани текст је исечен у оставу.</value>
   </data>
   <data name="SelectionCopied" xml:space="preserve">
-    <value>Изабрани текст је копиран у клипборд.</value>
+    <value>Изабрани текст је копиран у оставу.</value>
   </data>
   <data name="ManageStyles" xml:space="preserve">
     <value>Управљање стиловима</value>
@@ -4919,7 +4919,7 @@ ID: {1}
     <value>Претражи све</value>
   </data>
   <data name="SearchEverywherePrompt" xml:space="preserve">
-    <value>Претражите текст, команде, наслове, фајлове и измене…</value>
+    <value>Претражите текст, команде, наслове, датотеке и измене…</value>
   </data>
   <data name="SearchEverywhereResults" xml:space="preserve">
     <value>Резултати претраге</value>
@@ -4949,7 +4949,7 @@ ID: {1}
     <value>Структура књиге</value>
   </data>
   <data name="SearchFiles" xml:space="preserve">
-    <value>Фајлови</value>
+    <value>Датотеке</value>
   </data>
   <data name="SearchStructureDetail" xml:space="preserve">
     <value>{0} · {1} · ред {2}</value>
@@ -5027,7 +5027,7 @@ ID: {1}
     <value>Име одобреног стила</value>
   </data>
   <data name="OptimizationAffectedFiles" xml:space="preserve">
-    <value>Обухваћени фајлови</value>
+    <value>Обухваћене датотеке</value>
   </data>
   <data name="OptimizationBefore" xml:space="preserve">
     <value>Пре</value>
@@ -5042,13 +5042,13 @@ ID: {1}
     <value>Изаберите поновљен образац пасуса и одобрите име новог стила. Преглед приказује заједнички CSS и тачне XHTML измене. Увезени CSS остаје сачуван. Примена прави једну повратну трансакцију.</value>
   </data>
   <data name="OptimizationPreviewExplanation" xml:space="preserve">
-    <value>Прегледајте тачне предложене измене извора. Откажи чува ревизију без измена. Примена је целовита; Поништи враћа претходну ревизију.</value>
+    <value>Прегледајте тачне предложене измене извора. Откажи чува ревизију без измена. Примена је целовита; Опозови враћа претходну ревизију.</value>
   </data>
   <data name="OptimizationPreparing" xml:space="preserve">
     <value>Припрема прегледа оптимизације стилова…</value>
   </data>
   <data name="OptimizationApplied" xml:space="preserve">
-    <value>Оптимизација стилова је примењена на {0} фајлова. Доступно је поништавање.</value>
+    <value>Оптимизација стилова је примењена на {0} датотека. Доступно је поништавање.</value>
   </data>
   <data name="OptimizationScope" xml:space="preserve">
     <value>Опсег</value>
@@ -6143,13 +6143,13 @@ ID: {1}
     <value>Није наведено</value>
   </data>
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
-    <value>Пређите на Design или Split да бисте приказали границе блокова.</value>
+    <value>Пређите на Дизајн или Подељено да бисте приказали границе блокова.</value>
   </data>
   <data name="DirectFormattingRanges" xml:space="preserve">
     <value>Опсега са директним форматирањем: {0}</value>
   </data>
   <data name="DirectFormattingRequiresDesign" xml:space="preserve">
-    <value>Пређите на Design или Split да бисте приказали директно форматирање.</value>
+    <value>Пређите на Дизајн или Подељено да бисте приказали директно форматирање.</value>
   </data>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Подвлачи текст форматиран директно, атрибутом style или генерисаном класом форматирања, за разлику од текста који само наслеђује именоване стилове. Ознаке никада не улазе у књигу.</value>
@@ -6158,7 +6158,7 @@ ID: {1}
     <value>Ознаке OCR разлика приказују поређење; пређите на Поређење.</value>
   </data>
   <data name="OcrDifferencesRequireDesign" xml:space="preserve">
-    <value>Пређите на Design или Split да бисте приказали ознаке OCR разлика.</value>
+    <value>Пређите на Дизајн или Подељено да бисте приказали ознаке OCR разлика.</value>
   </data>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Означава текст који се разликује између упоређених књига. Искључивање ознака задржава поређење, његове филтере и изабрану промену; ознаке никада не улазе у књигу.</value>
@@ -6206,7 +6206,7 @@ ID: {1}
     <value>Уклони</value>
   </data>
   <data name="UnusedStylesHelp" xml:space="preserve">
-    <value>Ове корисничке стилове не користи ниједан XHTML, уграђени SVG ни уграђени стилски лист књиге. Уклањају се само означени стилови, у једном кораку који Поништи враћа.</value>
+    <value>Ове корисничке стилове не користи ниједан XHTML, уграђени SVG ни уграђени стилски лист књиге. Уклањају се само означени стилови, у једном кораку који Опозови враћа.</value>
   </data>
   <data name="UnusedStylesUncertain" xml:space="preserve">
     <value>Референце у {0} нису могле да се прочитају и можда и даље користе ове стилове. Задржавају се ако их не означите.</value>
@@ -6215,7 +6215,7 @@ ID: {1}
     <value>Књига нема некоришћених корисничких стилова.</value>
   </data>
   <data name="UnusedStylesRemoved" xml:space="preserve">
-    <value>Уклоњено некоришћених стилова: {0}; Поништи их враћа.</value>
+    <value>Уклоњено некоришћених стилова: {0}; Опозови их враћа.</value>
   </data>
   <data name="StyleInstancesTitle" xml:space="preserve">
     <value>Примери стила {0}</value>
@@ -6224,7 +6224,7 @@ ID: {1}
     <value>Преименуј</value>
   </data>
   <data name="RenameStyleHelp" xml:space="preserve">
-    <value>Ново име мења само приказ стила у BookProofu. Његов селектор {0} и све референце на њега у књизи остају непромењени.</value>
+    <value>Ново име мења само приказ стила у BookProof-у. Његов селектор {0} и све референце на њега у књизи остају непромењени.</value>
   </data>
   <data name="StyleRenamed" xml:space="preserve">
     <value>Стил је преименован у {0}; његов селектор {1} је непромењен.</value>
@@ -6341,7 +6341,7 @@ ID: {1}
     <value>На сваком пронађеном елементу мења се само класа изабраног стила. Остале класе, уграђени стилови и локална подешавања остају, а замена је један корак поништавања.</value>
   </data>
   <data name="StyleReplaced" xml:space="preserve">
-    <value>Замењено референци стила {1} стилом {2}: {0}; Поништи их враћа.</value>
+    <value>Замењено референци стила {1} стилом {2}: {0}; Опозови их враћа.</value>
   </data>
   <data name="ChooseTextOccurrences" xml:space="preserve">
     <value>Изаберите замене које желите да примените</value>
@@ -6368,7 +6368,7 @@ ID: {1}
     <value>Стилови који дефинишу исту ознаку са истим својствима су унапред означени. Наслови, цитати и друге улоге остају одвојени ако их не означите.</value>
   </data>
   <data name="StylesMerged" xml:space="preserve">
-    <value>Спојено стилова у {1}: {0}; премештено референци: {2}, а Поништи их враћа.</value>
+    <value>Спојено стилова у {1}: {0}; премештено референци: {2}, а Опозови их враћа.</value>
   </data>
   <data name="StyleLibraryExportAction" xml:space="preserve">
     <value>Извези</value>
@@ -6407,13 +6407,13 @@ ID: {1}
     <value>{0} — судара се са стилом {1}</value>
   </data>
   <data name="StylesImported" xml:space="preserve">
-    <value>Увезено дефиниција стилова из {1}: {0}; Поништи их уклања.</value>
+    <value>Увезено дефиниција стилова из {1}: {0}; Опозови их уклања.</value>
   </data>
   <data name="ThematicBreakInserted" xml:space="preserve">
-    <value>Тематски прелом је уметнут у нацрт; Поништи га уклања заједно са поделом пасуса.</value>
+    <value>Тематски прелом је уметнут у нацрт; Опозови га уклања заједно са поделом пасуса.</value>
   </data>
   <data name="PageBreakInserted" xml:space="preserve">
-    <value>Изабрани пасуси сада почињу нову страну у читачима са страницама; Поништи уклања прелом.</value>
+    <value>Изабрани пасуси сада почињу нову страну у читачима са страницама; Опозови уклања прелом.</value>
   </data>
   <data name="AnchorId" xml:space="preserve">
     <value>ID сидра</value>
@@ -7058,7 +7058,7 @@ ID: {1}
     <value>Језик {0} · {1} · број уноса {2}</value>
   </data>
   <data name="ProofingDictionaryImportDuplicates" xml:space="preserve">
-    <value>Дупликати у фајлу: {0}. Постојећи уноси: {1}. Нови уноси: {2}.</value>
+    <value>Дупликати у датотеци: {0}. Постојећи уноси: {1}. Нови уноси: {2}.</value>
   </data>
   <data name="ProofingDictionaryImported" xml:space="preserve">
     <value>Број увезених уноса: {0}.</value>
@@ -8303,7 +8303,7 @@ ID: {1}
     <value>Допуњавај током куцања</value>
   </data>
   <data name="CompleteWhileTypingHelp" xml:space="preserve">
-    <value>Нуди XHTML називе, атрибуте, класе, ID-јеве и линкове док куцате ознаку. Ништа се не умеће док не изаберете предлог; {0}+Space увек тражи предлоге.</value>
+    <value>Нуди XHTML називе, атрибуте, класе, ID-јеве и везе док куцате ознаку. Ништа се не умеће док не изаберете предлог; {0}+Space увек тражи предлоге.</value>
   </data>
   <data name="CompletionOfferedWhileTyping" xml:space="preserve">
     <value>Допуњавање се нуди током куцања ознака и атрибута.</value>
@@ -8552,7 +8552,7 @@ ID: {1}
     <value>Веза са Zoterom је прекинута; сачувани цитати су непромењени.</value>
   </data>
   <data name="ZoteroDesktopOnly" xml:space="preserve">
-    <value>Zotero Desktop може да се повеже само у десктоп апликацији.</value>
+    <value>Zotero на рачунару може да се повеже само у апликацији за рачунар.</value>
   </data>
   <data name="ZoteroLibraryScope" xml:space="preserve">
     <value>Библиотека</value>
@@ -8690,7 +8690,7 @@ ID: {1}
     <value>Прво повежите Zotero веб API.</value>
   </data>
   <data name="ZoteroWebDesktopOnly" xml:space="preserve">
-    <value>Zotero веб API може да се повеже само у десктоп апликацији.</value>
+    <value>Zotero веб API може да се повеже само у апликацији за рачунар.</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Анотације</value>
@@ -8786,7 +8786,7 @@ ID: {1}
     <value>Прво отварање на macOS-у: покрените BookProof.sh у Терминалу. Ово издање нема Apple Developer ID потпис и није нотаризовано. macOS може да прикаже преузету непотписану апликацију као оштећену. Покретач проверава све датотеке у пакету апликације, па тражи одобрење пре уклањања забране само са ове апликације BookProof.app. Одобрите само преузимање чијем извору верујете. После одобрења можете уобичајено да отварате BookProof.app.</value>
   </data>
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
-    <value>Преглед рибона за изабрану картицу</value>
+    <value>Преглед траке за изабрану картицу</value>
   </data>
   <data name="PrintCommandProfile" xml:space="preserve">
     <value>Профил штампе</value>
@@ -9089,7 +9089,7 @@ ID: {1}
     <value>Извештај о конверзији</value>
   </data>
   <data name="PrintCommandMarkLinks" xml:space="preserve">
-    <value>Означи PDF линкове</value>
+    <value>Означи PDF везе</value>
   </data>
   <data name="PrintCommandAdvancedPdf" xml:space="preserve">
     <value>Напредна PDF подешавања</value>
@@ -10016,7 +10016,7 @@ ID: {1}
     <value>XPath нивоа 3</value>
   </data>
   <data name="PrintSettingTocFilter" xml:space="preserve">
-    <value>Изузми наслове (regex)</value>
+    <value>Изузми наслове (регуларни израз)</value>
   </data>
   <data name="PrintSettingTocDuplicate" xml:space="preserve">
     <value>Дозволи исте називе са различитим одредиштима</value>
@@ -10025,10 +10025,10 @@ ID: {1}
     <value>Укључи препозната поглавља</value>
   </data>
   <data name="PrintSettingTocMaxLinks" xml:space="preserve">
-    <value>Највише резервних линкова садржаја</value>
+    <value>Највише резервних веза садржаја</value>
   </data>
   <data name="PrintSettingTocThreshold" xml:space="preserve">
-    <value>Праг резервних линкова</value>
+    <value>Праг резервних веза</value>
   </data>
   <data name="PrintSettingTocPlacement" xml:space="preserve">
     <value>Штампани садржај</value>
@@ -10172,7 +10172,7 @@ ID: {1}
     <value>Читљив међурезултат</value>
   </data>
   <data name="PrintSettingDebugLinks" xml:space="preserve">
-    <value>Означи линкове у прегледу</value>
+    <value>Означи везе у прегледу</value>
   </data>
   <data name="PrintSettingDebugStages" xml:space="preserve">
     <value>Задржи међуфазе конверзије</value>
@@ -10613,7 +10613,7 @@ ID: {1}
     <value>{0} · {1:0.###} ppi, без сталног екрана</value>
   </data>
   <data name="PrintSettingsRulesSummary" xml:space="preserve">
-    <value>У профилу је сачувано правила трансформације: {0}. Уређују се командама за правила текста, CSS-а и HTML-а (issue #454–#456).</value>
+    <value>У профилу је сачувано правила трансформације: {0}. Уређују се командама за правила текста, CSS-а и HTML-а (GitHub пријаве #454–#456).</value>
   </data>
   <data name="PrintSettingRevealed" xml:space="preserve">
     <value>{0} је у инспектору подешавања штампе.</value>
@@ -10865,7 +10865,7 @@ ID: {1}
     <value>Нема са чим да се штампа упореди: пројекат нема оригинал ни ранији профил.</value>
   </data>
   <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
-    <value>За штампу је потребна десктоп апликација; ово издање нема механизам штампе.</value>
+    <value>За штампу је потребна апликација за рачунар; ово издање нема механизам штампе.</value>
   </data>
   <data name="PrintPreviewPageOf" xml:space="preserve">
     <value>Страна {0} од {1}</value>
@@ -11736,13 +11736,13 @@ ID: {1}
     <value>Пробно покрени изабрано правило</value>
   </data>
   <data name="TransformDryRunSelectedOnly" xml:space="preserve">
-    <value>Покренуто је само „{0}“; Apply уписује само његове прихваћене промене.</value>
+    <value>Покренуто је само „{0}“; „Примени“ уписује само његове прихваћене промене.</value>
   </data>
   <data name="TransformDryRunNote" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
   <data name="CssRulesInlineStylesRefused" xml:space="preserve">
-    <value>Активни валидациони профил не дозвољава inline стилове, па ће Apply бити одбијен; прво их дозволите у валидационом профилу.</value>
+    <value>Активни валидациони профил не дозвољава inline стилове, па ће команда „Примени“ бити одбијена; прво их дозволите у валидационом профилу.</value>
   </data>
   <data name="PrintSettingPdfImageQuality" xml:space="preserve">
     <value>JPEG квалитет преузоркованих слика</value>
@@ -11991,7 +11991,7 @@ ID: {1}
     <value>Књига нема навигациони документ, па списак страница није уписан.</value>
   </data>
   <data name="ReferenceExportBrowser" xml:space="preserve">
-    <value>Извоз са референцама је доступан у десктоп апликацији.</value>
+    <value>Извоз са референцама је доступан у апликацији за рачунар.</value>
   </data>
   <data name="CanonicalReferencePosition" xml:space="preserve">
     <value>Реф. {0}</value>

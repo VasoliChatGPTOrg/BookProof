@@ -477,7 +477,7 @@ POSLE
     <value>Cilj reference nije resurs u ovoj učitanoj knjizi: {0}</value>
   </data>
   <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
-    <value>Regex zamene zahvaćenih grupa i konteksta nisu podržane u tekstu zamene. Koristite doslovnu zamenu bez $1, ${{name}}, $&amp;, $$ ili srodne sintakse zamene.</value>
+    <value>Zamene zahvaćenih grupa i konteksta regularnog izraza nisu podržane u tekstu zamene. Koristite doslovnu zamenu bez $1, ${{name}}, $&amp;, $$ ili srodne sintakse zamene.</value>
   </data>
   <data name="RemoveClosingTag" xml:space="preserve">
     <value>Ukloni zatvarajuću oznaku</value>
@@ -504,7 +504,7 @@ POSLE
     <value>Pretraga iscrtanog teksta</value>
   </data>
   <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
-    <value>Zamena ne može podeliti Unicode skalar. Prilagodite regex tako da poklapa cele znakove.</value>
+    <value>Zamena ne može podeliti Unicode skalar. Prilagodite regularni izraz tako da poklapa cele znakove.</value>
   </data>
   <data name="TransformRuleIdNotValid" xml:space="preserve">
     <value>Svako pravilo transformacije mora imati sopstveni ID od najviše {0} slova, cifara, crtica ili donjih crta.</value>
@@ -777,7 +777,7 @@ POSLE
     <value>Izaberite podržani tekst XHTML tela bez presecanja oznaka.</value>
   </data>
   <data name="InlineFormattingChange" xml:space="preserve">
-    <value>Uključi ili isključi inline formatiranje</value>
+    <value>Uključi ili isključi formatiranje teksta</value>
   </data>
   <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
     <value>Izbor deli XML referencu znaka. Izaberite ceo znak.</value>
@@ -873,19 +873,19 @@ POSLE
     <value>Tabela mora zadržati najmanje jedan red i jednu kolonu.</value>
   </data>
   <data name="FootnoteTargetRequiresContentId" xml:space="preserve">
-    <value>Link fusnote mora da vodi do jedinstvenog ID-ja u lokalnom XHTML resursu.</value>
+    <value>Veza fusnote mora da vodi do jedinstvenog ID-ja u lokalnom XHTML resursu.</value>
   </data>
   <data name="FootnoteTextRequired" xml:space="preserve">
-    <value>Unesite oznaku reference, tekst fusnote i oznaku povratnog linka.</value>
+    <value>Unesite oznaku reference, tekst fusnote i oznaku povratne veze.</value>
   </data>
   <data name="FootnoteReferenceRequired" xml:space="preserve">
     <value>Ova fusnota nema dolaznu referencu. Prvo dodajte važeću referencu fusnote u prikazu koda.</value>
   </data>
   <data name="FootnoteTargetInvalid" xml:space="preserve">
-    <value>Izaberite važeću referencu fusnote, tekst fusnote ili uzajamni povratni link.</value>
+    <value>Izaberite važeću referencu fusnote, tekst fusnote ili uzajamnu povratnu vezu.</value>
   </data>
   <data name="FootnoteCaretRequired" xml:space="preserve">
-    <value>Postavite kursor unutar teksta pasusa, izvan postojećeg linka, da umetnete fusnotu.</value>
+    <value>Postavite kursor unutar teksta pasusa, izvan postojeće veze, da umetnete fusnotu.</value>
   </data>
   <data name="ActiveProfileDisallowsFootnote" xml:space="preserve">
     <value>Aktivni profil validacije ne dozvoljava ovu strukturu fusnote.</value>
@@ -933,7 +933,7 @@ POSLE
     <value>Aktivni profil validacije ne dozvoljava nalepljenu strukturu.</value>
   </data>
   <data name="PasteRequiresParagraphText" xml:space="preserve">
-    <value>Izaberite tekst u jednom podržanom pasusu. Zadržite postojeće oznake stranica, linkove fusnota i cele elemente sa ID-jem izvan zamenjenog raspona.</value>
+    <value>Izaberite tekst u jednom podržanom pasusu. Zadržite postojeće oznake stranica, veze fusnota i cele elemente sa ID-jem izvan zamenjenog raspona.</value>
   </data>
   <data name="UnknownInlineFormatting" xml:space="preserve">
     <value>Kopirano formatiranje teksta sadrži nepodržanu oznaku.</value>
@@ -1197,7 +1197,7 @@ POSLE
     <value>Sačuvana tema knjige već ima ovaj naziv. Izaberite drugi naziv ili izričito obrišite ranije sačuvani skup.</value>
   </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
-    <value>Preskočeno: izvorni markup, autorski selektori, uslovna pravila ili nepodržan CSS sprečavaju pouzdan dokaz očuvanja izgleda.</value>
+    <value>Preskočeno: izvorne oznake, autorski selektori, uslovna pravila ili nepodržan CSS sprečavaju pouzdan dokaz očuvanja izgleda.</value>
   </data>
   <data name="OptimizationAppearanceChanged" xml:space="preserve">
     <value>Preskočene su izmene za koje nije potvrđeno očuvanje izgleda.</value>
@@ -1659,7 +1659,7 @@ POSLE
     <value>{0} ({1})</value>
   </data>
   <data name="ClipboardHasNoTable" xml:space="preserve">
-    <value>Klipbord ne sadrži tabelu ni tekst razdvojen tabulatorima.</value>
+    <value>Ostava ne sadrži tabelu ni tekst razdvojen tabulatorima.</value>
   </data>
   <data name="ClipboardTableHasSpans" xml:space="preserve">
     <value>Kopirana tabela ima spojene ćelije; kopirajte tabelu bez spajanja redova ili kolona.</value>
@@ -1710,10 +1710,10 @@ POSLE
     <value>Označite jedan termin unutar jednog jezika.</value>
   </data>
   <data name="InvalidProofingDictionaryFile" xml:space="preserve">
-    <value>Izaberite podržani BookProof fajl rečnika.</value>
+    <value>Izaberite podržanu BookProof datoteku rečnika.</value>
   </data>
   <data name="ProofingDictionaryFileSize" xml:space="preserve">
-    <value>Fajl rečnika je prazan ili prelazi ograničenje veličine.</value>
+    <value>Datoteka rečnika je prazna ili prelazi ograničenje veličine.</value>
   </data>
   <data name="ChooseProofingDictionaryFile" xml:space="preserve">
     <value>Izaberite odredište čiji je nastavak .bookproofdict.</value>
