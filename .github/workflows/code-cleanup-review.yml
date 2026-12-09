@@ -1,0 +1,77 @@
+# Broad cleanup is deliberately review-only: changes may affect shared source semantics.
+name: Code cleanup review
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Cleanup engine and scope
+        type: choice
+        options:
+          - jetbrains-full
+          - qodana-cleanup
+          - qodana-apply
+        default: jetbrains-full
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        if: inputs.mode == 'jetbrains-full'
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Install pinned ReSharper command line tools
+        if: inputs.mode == 'jetbrains-full'
+        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      - name: Build and apply full JetBrains cleanup
+        if: inputs.mode == 'jetbrains-full'
+        run: |
+          dotnet build BookProof.slnx -c Debug -m:1
+          "$RUNNER_TEMP/resharper/jb" cleanupcode BookProof.slnx --profile="Built-in: Full Cleanup" --include='src/**/*.cs;tests/**/*.cs' --exclude='**/external/**;**/obj/**;**/bin/**;**/*.g.cs;**/*.generated.cs;**/*.designer.cs' --no-updates
+          python3 scripts/format_code.py --write
+      - name: Qodana safe cleanup
+        if: inputs.mode == 'qodana-cleanup'
+        uses: JetBrains/qodana-action@v2026.3
+        env:
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+        with:
+          args: --cleanup
+          pr-mode: false
+          post-pr-comment: false
+          use-annotations: false
+          upload-result: true
+          push-fixes: 'none'
+      - name: Qodana broad quick fixes
+        if: inputs.mode == 'qodana-apply'
+        uses: JetBrains/qodana-action@v2026.3
+        env:
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+        with:
+          args: --apply-fixes
+          pr-mode: false
+          post-pr-comment: false
+          use-annotations: false
+          upload-result: true
+          push-fixes: 'none'
+      - name: Export review patch (never publish or change the baseline)
+        if: ${{ !cancelled() }}
+        run: |
+          git diff --binary HEAD > "$RUNNER_TEMP/cleanup-review.patch"
+          git diff --stat HEAD >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: cleanup-review-patch
+          path: ${{ runner.temp }}/cleanup-review.patch
+          if-no-files-found: error
