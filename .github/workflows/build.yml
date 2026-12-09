@@ -133,7 +133,10 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: module-cleanup-patches
-          path: .bookproof/module-reports/**/*.patch
+          path: |
+            .bookproof/module-reports/**/*.patch
+            .bookproof/module-reports/**/*.ready
+          include-hidden-files: true
           if-no-files-found: ignore
       - name: Retain per-module inspection reports
         if: ${{ !cancelled() }}
@@ -156,6 +159,39 @@ jobs:
           path: .bookproof/modules/
           include-hidden-files: true
           if-no-files-found: error
+
+  # A module cleanup patch is a new source revision, not a successful build of
+  # the old revision. The writer never executes downloaded patches as scripts.
+  module-fixes:
+    name: Commit verified module cleanup patches
+    needs: [prepare, module-builds]
+    if: ${{ !cancelled() && needs.module-builds.result == 'failure' && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: module-cleanup-patches
+          path: ${{ runner.temp }}/module-cleanup-patches
+      - name: Apply only verified scoped patches
+        run: python3 scripts/publish_module_cleanup.py "$RUNNER_TEMP/module-cleanup-patches"
+      - name: Commit corrections and trigger the new immutable run
+        env:
+          GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+        run: |
+          if git diff --cached --quiet HEAD; then exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::AUTOFIX_TOKEN is required to commit verified corrections."
+            exit 1
+          fi
+          gh auth setup-git
+          current=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
+          test "$current" = "$GITHUB_SHA"
+          git -c user.name="BookProof AutoFix" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Apply verified module source cleanup"
+          git push origin "HEAD:$GITHUB_REF"
 
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
@@ -488,8 +524,22 @@ jobs:
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
   # It publishes from its own build, so it starts with the tests instead of after them (#676); a source that does not
   # compile fails here as in the test jobs.
+  integration-tests:
+    name: Integrated tests gate
+    needs: [test, test-macos]
+    if: ${{ !inputs.full_cleanup_review && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all integrated test suites
+        env:
+          LINUX: ${{ needs.test.result }}
+          MACOS: ${{ needs.test-macos.result }}
+        run: |
+          test "$LINUX" = success
+          test "$MACOS" = success
+
   browser:
-    needs: [prepare, prebuild-quality]
+    needs: [prepare, prebuild-quality, integration-tests]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -691,8 +741,8 @@ jobs:
 
   # Native mobile heads are independent jobs in the same immutable build, not a second workflow.
   android:
-    needs: [prepare, prebuild-quality]
-    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    needs: [prepare, prebuild-quality, integration-tests]
+    if: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -740,8 +790,8 @@ jobs:
           if-no-files-found: ignore
 
   ios:
-    needs: [prepare, prebuild-quality]
-    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    needs: [prepare, prebuild-quality, integration-tests]
+    if: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
     # The .NET 11 iOS workload (SDK 27.2) is built for Xcode 27.2, which the standard Xcode 27 image carries.
     runs-on: xcode-27
     timeout-minutes: 50
@@ -923,7 +973,7 @@ jobs:
 
   quality-gate:
     name: Quality Gate
-    needs: [checks, desktop, prepare-release]
+    needs: [checks, desktop, prepare-release, android, ios]
     if: ${{ !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
@@ -932,10 +982,20 @@ jobs:
           CHECKS: ${{ needs.checks.result }}
           PACKAGES: ${{ needs.desktop.result }}
           DRAFT: ${{ needs.prepare-release.result }}
+          ANDROID: ${{ needs.android.result }}
+          IOS: ${{ needs.ios.result }}
+          EXPECT_MOBILE: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
           EXPECT_DRAFT: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
         run: |
           test "$CHECKS" = success
           test "$PACKAGES" = success
+          if [ "$EXPECT_MOBILE" = true ]; then
+            test "$ANDROID" = success
+            test "$IOS" = success
+          else
+            test "$ANDROID" = skipped
+            test "$IOS" = skipped
+          fi
           if [ "$EXPECT_DRAFT" = true ]; then
             test "$DRAFT" = success
           else

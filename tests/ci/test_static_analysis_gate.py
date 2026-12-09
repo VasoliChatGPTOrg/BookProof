@@ -108,7 +108,8 @@ class WorkflowGateTests(unittest.TestCase):
     def test_platform_builds_wait_for_prebuild_quality(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         self.assertIn('needs: [prepare, module-builds, intermodule-tests, autofix, qodana, inspectcode, codeql]', workflow)
-        self.assertEqual(7, workflow.count('needs: [prepare, prebuild-quality]'))
+        self.assertEqual(4, workflow.count('needs: [prepare, prebuild-quality]'))
+        self.assertEqual(3, workflow.count('needs: [prepare, prebuild-quality, integration-tests]'))
         self.assertIn("needs.prebuild-quality.result == 'success'", workflow)
         self.assertIn('test "$MODULE_RESULT" = skipped', workflow)
         self.assertIn('test "$MODULE_RESULT" = success', workflow)
@@ -116,7 +117,7 @@ class WorkflowGateTests(unittest.TestCase):
     def test_required_checks_and_publication_dependencies(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
         self.assertIn('needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql]', workflow)
-        self.assertIn('needs: [checks, desktop, prepare-release]', workflow)
+        self.assertIn('needs: [checks, desktop, prepare-release, android, ios]', workflow)
         self.assertIn('needs: [prepare, prepare-release, desktop, quality-gate]', workflow)
         self.assertIn('needs: [prepare, quality-gate]', workflow)
         self.assertIn('PACKAGES_RESULT: ${{ needs.quality-gate.result }}', workflow)

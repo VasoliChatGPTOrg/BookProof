@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 from pathlib import Path, PurePosixPath
-import re
 import shlex
 import subprocess
 import tempfile
@@ -44,6 +43,8 @@ def config(root, solution, owner, part):
             entries.append(directory)
             remaining -= candidates
     entries.extend(sorted(remaining))
+    if owner != 'integration':
+        entries.extend(['.github', 'build', 'docs', 'scripts', 'samples'])
     return source + '\n  - name: All\n    paths:\n' + ''.join('      - ' + json.dumps(p) + '\n' for p in entries) if entries else source
 
 
@@ -70,10 +71,14 @@ def main():
     local = ROOT / '.bookproof/modules'
     config_path = local / 'qodana-scope.yaml'
     config_path.write_text(value)
-    run('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
-        '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
-        'jetbrains/qodana-dotnet:2026.3', '--config', str(config_path.relative_to(ROOT)),
-        '--results-dir', '/data/results')
+    try:
+        run('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
+            '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
+            'jetbrains/qodana-dotnet:2026.3', '--config', str(config_path.relative_to(ROOT)),
+            '--results-dir', '/data/results')
+    finally:
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            run('sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(ROOT), str(out))
     run('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json'))
     # Trace only this solution's compile; prior dependencies are NuGet binaries.
     command = shlex.join(['dotnet', 'build', args.solution, '-c', 'Release', '-m:1', '-t:Rebuild'])

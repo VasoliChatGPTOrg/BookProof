@@ -71,12 +71,13 @@ to downstream module fingerprints. The immutable cache is best-effort; eviction 
 rebuild, not a stale reference. The current build's composition lock, exact packages, generated
 MSBuild references and filtered solution are passed to all platform jobs as one verified artifact.
 No platform job rebuilds a registered module from source. The integrated InspectCode gate
-uses the filtered integration solution and the locked binary modules. Qodana and CodeQL
-remain full-source global checks during migration; they gate all platform builds. Scoped
-Qodana/security analysis and periodic whole-source regression are tracked in #670.
+uses the filtered integration solution and the locked binary modules. Qodana and CodeQL use the same scoped source composition and gate platform builds.
+Periodic full-source review remains a separate regression check under #670.
 Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
 registry and graph-aware per-platform/edition impact selection remain follow-up work under
 #663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.
 
 ### Verification order
 Plan changed modules first. Each missing module version goes through mandatory scoped cleanup, its own quality gates (InspectCode, Qodana and CodeQL), candidate compilation and own tests before the package is promoted. Independent modules may run concurrently. Inter-module contract tests are a separate matrix, keyed by declared input fingerprints and exact dependency versions. Only after they pass does mandatory integrated cleanup run. A changed cleanup patch must be committed to a new SHA; PRs/tags/missing credentials fail closed with a patch. Integrated Qodana, InspectCode and CodeQL analyze the filtered solution with exact binary dependencies, not the module source. Existing monolithic Qodana baseline stays in effect with zero registered modules; once modular, local and integrated scopes use zero findings and the periodic full-source review checks global findings without changing the historical baseline. Candidate test compilation is necessary before tests; final deliverables/releases are gated by successful verification.
+
+Module cleanup publishes only a verified scoped patch to a new immutable commit; the old SHA never passes. The integrated test gate precedes browser and mobile packaging. Platform launch smoke tests run on their candidate binaries, and Android/iOS results are required for release builds (main, explicit version tags or manual builds). The desktop's existing diagnostic Windows preview may still be generated after a failed downstream test, but it is not a passing release.

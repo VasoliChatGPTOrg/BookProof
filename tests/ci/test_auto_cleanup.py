@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from auto_cleanup import DIAGNOSTICS, check_changes, eligible
+from auto_cleanup import DIAGNOSTICS, check_changes, eligible, owned_paths
 
 
 class AutoCleanupTests(unittest.TestCase):
@@ -51,6 +51,13 @@ class AutoCleanupTests(unittest.TestCase):
         for name in ('CSUseAutoProperty', 'CSMakeFieldReadonly',
                      'CSMakeAutoPropertyGetOnly', 'CSReorderTypeMembers'):
             self.assertEqual('False', profile.findtext(name))
+
+    def test_source_ownership_excludes_modules_from_integration_cleanup(self):
+        registry = {'modules': [{'id': 'BookProof.Module.A', 'project': 'src/A/A.csproj',
+                                 'tests': [{'project': 'tests/A/Tests.csproj'}]}]}
+        paths = ['src/A/A.cs', 'tests/A/Test.cs', 'src/App/B.cs', 'tests/Integration/Test.cs']
+        self.assertEqual(paths[:2], owned_paths(paths, 'BookProof.Module.A', registry))
+        self.assertEqual(paths[2:], owned_paths(paths, 'integration', registry))
 
     def test_old_sha_cannot_pass_required_checks_after_bot_push(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()

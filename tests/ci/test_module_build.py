@@ -46,6 +46,19 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertLess([m['id'] for m in second['modules']].index('BookProof.Module.A'),
                         [m['id'] for m in second['modules']].index('BookProof.Module.B'))
 
+    def test_contract_fingerprint_depends_only_on_declared_modules(self):
+        modules = [module('A'), module('B'), module('C')]
+        registry = {'schema': 1, 'modules': modules, 'contracts': [
+            {'id': 'AB', 'project': 'tests/Contracts/AB.csproj', 'kind': 'test',
+             'dependencies': ['BookProof.Module.A', 'BookProof.Module.B']}]}
+        files = inputs(modules)
+        files['tests/Contracts/AB.csproj'] = ('100644', 'a')
+        first = plan(registry, files)['contracts'][0]['key']
+        files['src/C/C.csproj'] = ('100644', 'changed')
+        self.assertEqual(first, plan(registry, files)['contracts'][0]['key'])
+        files['src/A/A.csproj'] = ('100644', 'changed')
+        self.assertNotEqual(first, plan(registry, files)['contracts'][0]['key'])
+
     def test_global_input_change_invalidates_all(self):
         modules = [module('A'), module('B')]
         files = inputs(modules)

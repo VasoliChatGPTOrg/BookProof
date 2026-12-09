@@ -79,6 +79,13 @@ def plan(registry, files):
     modules = {}
     projects = set()
     test_projects = set()
+    owned_roots = []
+
+    def claim(project):
+        directory = PurePosixPath(project).parent
+        if any(directory == other or directory in other.parents or other in directory.parents for other in owned_roots):
+            raise ValueError(f'Overlapping project ownership: {directory}')
+        owned_roots.append(directory)
     for m in registry['modules']:
         name = m['id']
         project = safe_path(m['project'])
@@ -87,6 +94,7 @@ def plan(registry, files):
                 or not project.endswith('.csproj') or project not in files
                 or project in projects):
             raise ValueError(f'Invalid or duplicate module: {name}')
+        claim(project)
         projects.add(project)
         tests = m.get('tests', [])
         if not tests:
@@ -96,6 +104,7 @@ def plan(registry, files):
             if (path not in files or test['kind'] not in ('test', 'run')
                     or path in test_projects or path in INTEGRATION_TESTS):
                 raise ValueError(f'Invalid or shared test project for {name}: {test}')
+            claim(path)
             test_projects.add(path)
         for pattern in m.get('inputs', []):
             safe_path(pattern)
@@ -135,10 +144,12 @@ def plan(registry, files):
         project = safe_path(test['project'])
         deps = test['dependencies']
         if (not re.fullmatch(r'[A-Za-z0-9_-]+', name) or name in contract_ids
-                or project not in files or project in test_projects or not deps
+                or project not in files or project in test_projects or project in INTEGRATION_TESTS
+                or not project.endswith('.csproj') or not deps or len(set(d.lower() for d in deps)) != len(deps)
                 or test['kind'] not in ('test', 'run')
                 or any(d.lower() not in result for d in deps)):
             raise ValueError(f'Invalid inter-module contract: {name}')
+        claim(project)
         contract_ids.add(name)
         test_projects.add(project)
         versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
@@ -172,6 +183,9 @@ def write_references(root, composition):
         for consumer in composition['modules']:
             if m['id'].lower() in [d.lower() for d in consumer.get('dependencies', [])]:
                 allowed.append("'$(BookProofBuildingModule)' == '" + consumer['id'] + "'")
+        for contract in composition.get('contracts', []):
+            if m['id'].lower() in [d.lower() for d in contract['dependencies']]:
+                allowed.append("'$(BookProofBuildingModule)' == 'contract." + contract['id'] + "'")
         allowed.append("('$(BookProofBuildingModule)' == '" + m['id'] + "' And '$(BookProofModulePackageTest)' == 'true')")
         ET.SubElement(item, 'BookProofAllowedDependency', Condition=' Or '.join(allowed)).text = 'true'
     ET.SubElement(items, 'PackageReference', Include='@(BookProofModuleReference)')
@@ -306,13 +320,16 @@ def build_one(root, module, jb, report_dir, codeql=None):
     if not destination.is_file() or package_metadata(destination) != (module['id'], module['version']):
         raise RuntimeError(f'Expected exact package {destination.name}')
     inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
-    # Own tests consume the freshly built package; integration tests run later.
+    # Own tests consume the isolated candidate package. Only after they pass
+    # may materialize() promote its exact bytes as a reusable module build.
+    # No second, untested compilation is used for promotion.
     for test in module['tests']:
         project = test['project']
         invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
                '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
         if test['kind'] == 'run':
-            invoke(root, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
+            invoke(root, 'env', 'BookProofBuildingModule=' + module['id'], 'BookProofModulePackageTest=true',
+                   'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
         else:
             invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
                    '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
@@ -335,7 +352,11 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None):
     by_id = {m['id']: m for m in composition['modules']}
     with tempfile.TemporaryDirectory(prefix='bookproof-module-') as tmp:
         checkout = Path(tmp) / 'checkout'
-        invoke(root, 'git', 'worktree', 'add', '--detach', str(checkout), 'HEAD')
+        # A standalone clone has a real .git directory that the Qodana Docker
+        # container can access; worktree .git pointers refer outside the mount.
+        sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        invoke(root, 'git', 'clone', '--local', '--no-hardlinks', '--no-checkout', str(root), str(checkout))
+        invoke(checkout, 'git', 'checkout', '--detach', sha)
         try:
             invoke(checkout, 'git', 'submodule', 'update', '--init', '--recursive')
             write_references(checkout, composition)
@@ -349,7 +370,9 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None):
             shutil.copy2(package, destination)
             return destination
         finally:
-            invoke(root, 'git', 'worktree', 'remove', '--force', str(checkout))
+            # Qodana's container may leave root-owned output in the isolated clone.
+            if os.environ.get('GITHUB_ACTIONS') == 'true':
+                invoke(root, 'sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(checkout))
 
 
 def materialize(root, composition, jb='jb', workers=1, codeql=None):
@@ -437,15 +460,20 @@ def verify(root):
 def run_contract(root, composition, name):
     contract = next(t for t in composition['contracts'] if t['id'] == name)
     receipt = root / '.bookproof/contract-results' / (name + '.json')
-    if receipt.is_file() and json.loads(receipt.read_text()) == {'key': contract['key']}:
-        print(f'Reused verified contract {name}')
-        return
+    if receipt.is_file():
+        try:
+            if json.loads(receipt.read_text()) == {'key': contract['key']}:
+                print(f'Reused verified contract {name}')
+                return
+        except (OSError, ValueError):
+            pass
     project = contract['project']
-    invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1')
+    owner = 'BookProofBuildingModule=contract.' + name
+    invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1', '-p:' + owner)
     if contract['kind'] == 'run':
-        invoke(root, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
+        invoke(root, 'env', owner, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
     else:
-        invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build')
+        invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build', '-p:' + owner)
     receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(json.dumps({'key': contract['key']}))
 
@@ -481,6 +509,8 @@ def main():
                     print(f'{name}={value}', file=out)
         return
     if composition['modules']:
+        if not args.codeql:
+            parser.error('A real module build requires the CodeQL executable')
         materialize(ROOT, composition, args.jb, args.workers, args.codeql)
 
 

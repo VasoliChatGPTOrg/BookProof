@@ -54,10 +54,10 @@ def cleanup(jb, paths, solution=SOLUTION, formatted=None):
     solution_paths = [p for p in paths if p.startswith(('src/', 'tests/'))]
     if solution_paths:
         run(jb, 'cleanupcode', solution, '--profile=BookProof Safe',
-            '--include=' + ';'.join(solution_paths), '--no-updates')
+            '--include=' + ';'.join('**/' + p for p in solution_paths), '--no-updates')
         run('dotnet', 'format', 'style', solution, '--no-restore',
             '--severity', 'info', '--diagnostics', *DIAGNOSTICS,
-            '--include', *solution_paths)
+            '--include', *(str(ROOT / p) for p in solution_paths))
     # This repository-specific formatter owns the final layout/brace policy.
     run(sys.executable, 'scripts/format_code.py', '--write', *(['--files-from', formatted] if formatted else []))
 
