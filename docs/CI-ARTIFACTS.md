@@ -60,7 +60,8 @@ Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" Proj
 Local and global source inspection builds use its project path; integrated CI resolves it
 into an exact-version PackageReference. Direct ProjectReference to a registered module is
 rejected in integrated mode. Module package tests must consume the package through the
-same reference mechanism. The planner builds only unavailable fingerprints, in topological
+same reference mechanism. The shared builder rejects undeclared module dependencies
+and direct, unlocked PackageReference entries to registered packages. The planner builds only unavailable fingerprints, in topological
 order, using a shared build/pack/test implementation. Changed dependency versions propagate
 to downstream module fingerprints. The immutable cache is best-effort; eviction requires a
 rebuild, not a stale reference. The current build's composition lock, exact packages, generated

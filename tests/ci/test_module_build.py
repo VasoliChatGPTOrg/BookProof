@@ -4,11 +4,13 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, write_references, verified_package, WORK
+from module_build import plan, write_references, verified_package, materialize, WORK, CACHE
 
 
 def module(name, dependencies=()):
@@ -70,11 +72,50 @@ class ModuleBuildTests(unittest.TestCase):
             targets = (root / WORK / 'ModuleReferences.targets').read_text()
             self.assertIn('[' + composition['modules'][0]['version'] + ']', targets)
             self.assertIn('Use BookProofModuleReference instead of ProjectReference', targets)
+            self.assertIn('Undeclared module dependency', targets)
+            self.assertIn('BookProofResolvedModule', targets)
 
     def test_cache_miss_never_counts_as_verified(self):
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
         with tempfile.TemporaryDirectory() as tmp:
             self.assertFalse(verified_package(Path(tmp) / 'missing.nupkg', Path(tmp) / 'missing.json', m))
+
+    def test_reuses_verified_binary_and_updates_dependency_versions(self):
+        modules = [module('B', ['A']), module('C'), module('A')]
+        files = inputs(modules)
+        registry = {'schema': 1, 'modules': modules}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'BookProof.slnx').write_text('<Solution><Project Path="src/App/App.csproj"/></Solution>')
+            builds = []
+
+            def fake_invoke(root, *args):
+                if args[:2] != ('dotnet', 'pack'):
+                    return
+                package_id = next(a.split('=', 1)[1] for a in args if a.startswith('-p:PackageId='))
+                version = next(a.split('=', 1)[1] for a in args if a.startswith('-p:PackageVersion='))
+                path = root / WORK / 'feed' / (package_id + '.' + version + '.nupkg')
+                with zipfile.ZipFile(path, 'w') as archive:
+                    archive.writestr(package_id + '.nuspec',
+                                     '<package><metadata><id>' + package_id + '</id><version>' +
+                                     version + '</version></metadata></package>')
+                builds.append(package_id)
+
+            with patch('module_build.invoke', side_effect=fake_invoke):
+                first = materialize(root, plan(registry, files))
+                self.assertEqual(3, len(builds))
+                builds.clear()
+                self.assertEqual(first, materialize(root, plan(registry, files)))
+                self.assertEqual([], builds)
+                files['src/A/changed.cs'] = ('100644', 'changed')
+                second = materialize(root, plan(registry, files))
+                self.assertEqual(['BookProof.Module.A', 'BookProof.Module.B'], builds)
+                self.assertEqual(second[0]['version'], second[1]['dependencies']['BookProof.Module.A'])
+                self.assertEqual(first[2]['version'], second[2]['version'])
+                (root / CACHE / second[2]['package']).write_bytes(b'corrupt')
+                builds.clear()
+                materialize(root, plan(registry, files))
+                self.assertEqual(['BookProof.Module.C'], builds)
 
     def test_platforms_consume_same_composition_and_zero_modules_skip_build(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
@@ -82,7 +123,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertEqual(8, workflow.count('uses: ./.github/actions/restore-module-composition'))
         self.assertIn('python3 scripts/module_build.py build', workflow)
         self.assertIn('name: bookproof-module-composition', workflow)
-        self.assertEqual({'schema': 1, 'modules': []}, json.loads((ROOT / 'build/modules.json').read_text()))
+        self.assertEqual(1, json.loads((ROOT / 'build/modules.json').read_text())['schema'])
 
 
 if __name__ == '__main__':

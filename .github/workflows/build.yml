@@ -154,6 +154,9 @@ jobs:
         if: steps.module-plan.outputs.has_modules == 'true'
         with:
           dotnet-version: '11.0.100'
+      - name: Initialize module source dependencies
+        if: steps.module-plan.outputs.has_modules == 'true'
+        run: git submodule update --init --recursive
       - name: Restore previously built immutable module packages
         if: steps.module-plan.outputs.has_modules == 'true'
         id: module-cache

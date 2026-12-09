@@ -136,14 +136,27 @@ def write_references(root, composition):
     for m in composition['modules']:
         item = ET.SubElement(items, 'BookProofModuleReference', Update=m['id'])
         ET.SubElement(item, 'Version').text = '[' + m['version'] + ']'
+        ET.SubElement(item, 'BookProofResolvedModule').text = 'true'
+        allowed = []
+        for consumer in composition['modules']:
+            if m['id'].lower() in [d.lower() for d in consumer.get('dependencies', [])]:
+                allowed.append("'$(BookProofBuildingModule)' == '" + consumer['id'] + "'")
+        allowed.append("('$(BookProofBuildingModule)' == '" + m['id'] + "' And '$(BookProofModulePackageTest)' == 'true')")
+        ET.SubElement(item, 'BookProofAllowedDependency', Condition=' Or '.join(allowed)).text = 'true'
     ET.SubElement(items, 'PackageReference', Include='@(BookProofModuleReference)')
     guard = ET.SubElement(targets, 'Target', Name='BookProofValidateModuleReferences',
                           BeforeTargets='CollectPackageReferences;PrepareForBuild',
                           Condition="'$(BookProofUsePrebuiltModules)' == 'true'")
-    ET.SubElement(guard, 'Error', Condition="'%(BookProofModuleReference.Version)' == '' And '%(BookProofModuleReference.Identity)' != ''",
+    ET.SubElement(guard, 'Error', Condition="'%(BookProofModuleReference.BookProofResolvedModule)' != 'true' And '%(BookProofModuleReference.Identity)' != ''",
                   Text='Unregistered prebuilt module %(BookProofModuleReference.Identity)')
+    ET.SubElement(guard, 'Error',
+                  Condition="'$(BookProofBuildingModule)' != '' And '%(BookProofModuleReference.Identity)' != '' And '%(BookProofModuleReference.BookProofAllowedDependency)' != 'true'",
+                  Text='Undeclared module dependency: $(BookProofBuildingModule) -> %(BookProofModuleReference.Identity)')
     # Source references bypass the binary composition and are forbidden in integrated mode.
     for m in composition['modules']:
+        ET.SubElement(guard, 'Error',
+                      Condition="'%(PackageReference.Identity)' == '" + m['id'] + "' And '%(PackageReference.BookProofResolvedModule)' != 'true'",
+                      Text='Use the locked BookProofModuleReference for ' + m['id'])
         project = m['project']
         expected = "$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../" + project + "'))"
         ET.SubElement(guard, 'Error', Condition="'%(ProjectReference.FullPath)' == '" + expected + "'",
@@ -182,7 +195,7 @@ def verified_package(path, receipt, module):
         return (value == {'fingerprint': module['fingerprint'], 'sha256': file_sha(path)}
                 and identity[0].lower() == module['id'].lower()
                 and identity[1].lower() == module['version'].lower())
-    except (ValueError, OSError, KeyError, AttributeError, zipfile.BadZipFile, ET.ParseError):
+    except (ValueError, OSError, KeyError, AttributeError, TypeError, zipfile.BadZipFile, ET.ParseError):
         return False
 
 
@@ -211,6 +224,7 @@ def materialize(root, composition):
             # The same toolchain and build/test/pack path is shared by every module.
             # Dependencies already exist in the feed in topological order.
             with_build = ('-c', 'Release', '-m:1',
+                          '-p:BookProofBuildingModule=' + m['id'],
                           '-p:PackageId=' + m['id'], '-p:PackageVersion=' + m['version'],
                           '-p:RepositoryUrl=https://github.com/VasoliChatGPTOrg/BookProof')
             invoke(root, 'dotnet', 'build', m['project'], *with_build)
@@ -221,7 +235,8 @@ def materialize(root, composition):
             # source rebuild; a package is reusable only after tests succeed.
             for test in m['tests']:
                 project = test['project']
-                invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1')
+                invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
+                       '-p:BookProofBuildingModule=' + m['id'], '-p:BookProofModulePackageTest=true')
                 invoke(root, 'dotnet', test['kind'], '--project' if test['kind'] == 'run' else project,
                        *([project] if test['kind'] == 'run' else []), '-c', 'Release', '--no-build')
             shutil.copy2(destination, package)
