@@ -1,0 +1,116 @@
+name: Repair native issue hierarchy
+on:
+  push:
+    branches: ['maintenance/native-subissues-20261209']
+    paths: ['.github/workflows/repair-native-subissues.yml']
+permissions:
+  issues: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Attach verified existing issues without replacing parents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request, urllib.error
+          repo = "VasoliChatGPTOrg/BookProof"
+          assert os.environ["GITHUB_REPOSITORY"].lower() == repo.lower()
+          base = "https://api.github.com/repos/" + repo
+          token = os.environ["GH_TOKEN"]
+          plan = {int(k):v for k,v in json.loads('{"185":[],"187":[398,397,386,383,282,281,280,279,278,277,276,275,274,273],"188":[382,369,368,367,365,364,363,362,358,357,355],"189":[361,360,359,352,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307,306,305,304,303,302,301,300,299,298,297,296,295,294,293,292,291,290,289,288,287,286,285,284,283,234],"191":[521,399,379,356,354,334,333,332,331,330,329,328,327,326,239,235],"200":[570,569,568,566,565,564,557,556,555,554,553,552,551,550,549,548,547,546,545,544,541,540,538,536,535,534,533,532,531,530,528,238,237,236],"399":[642,627,626,572,573,571],"411":[619,567,429,427,421,420,419,418,417,416,415,414,413,412],"429":[623,603,602,601,600,599,598,597,596,595,594,593,592,591,590,589,588,587,586,585,584,583,579,578,471,470,469,468,467,466,465,464,463,462,461,460,459,458,457,456,455,454,453,452,451,450,449,448,447,446,445,444,443,442,441,440,439,438,437,436,435,434,433,432,431,430,396,394,393,392,391,388,387,385,384,378,617],"471":[604],"513":[610,519,518,517,516,515,514,574,575,576],"605":[609,608,607,606],"611":[640,639,638,637,636,635,634,633,632,628,625,624,622,621,616,615,614,613,612,582,581,580,563,562,561,560,559,558,543,542,539,529,527,537],"643":[684,683,682,681,680,679,678,677,676,675,674,673,672,671,670,668,667,666,665,664,663,662,661,660,659,658,657,656,655,654,653,652,651,650,649,648,647,646,645,644]}').items()}
+          historical = [395,390,389,381,380,377,376,375,374,373,372,371,370,366,351,350,349,348,346,345,344,343,341,340,339,338,337,336,335,272,271,270,269,268,267,266,265,264,263,262,261,260,259,258,257,256,255,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,233,232,231,230,220,219,218]
+          headers = {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2026-03-10","User-Agent":"BookProof-native-subissue-maintenance","Content-Type":"application/json"}
+          def api(method, path, data=None, missing=False):
+              for attempt in range(4):
+                  req = urllib.request.Request(base+path, data=json.dumps(data).encode() if data is not None else None, headers=headers, method=method)
+                  try:
+                      with urllib.request.urlopen(req, timeout=40) as res:
+                          raw=res.read()
+                          if method != "GET": time.sleep(1)
+                          return json.loads(raw) if raw else None
+                  except urllib.error.HTTPError as e:
+                      detail=e.read().decode(errors="replace")
+                      if e.code==404 and missing: return None
+                      if e.code in (429,503) or (e.code==403 and e.headers.get("Retry-After")):
+                          if attempt<3:
+                              time.sleep(max(2,int(e.headers.get("Retry-After","10"))))
+                              continue
+                      raise RuntimeError(f"{method} {path}: HTTP {e.code}: {detail[:400]}") from None
+              raise RuntimeError("Retry limit")
+          issues={}
+          for page in range(1,100):
+              rows=api("GET",f"/issues?state=all&per_page=100&page={page}")
+              for i in rows:
+                  if "pull_request" not in i: issues[i["number"]]=i
+              if len(rows)<100: break
+          failures=[]; skipped=[]; added=[]; existing=[]
+          def parent_of(n):
+              return api("GET",f"/issues/{n}/parent",missing=True)
+          def link(p,c):
+              if p not in issues or c not in issues:
+                  failures.append(f"Missing issue #{p} or #{c}"); return
+              if issues[p]["state"]=="closed" and issues[c]["state"]=="open":
+                  skipped.append(f"Open #{c}: historical closed parent #{p}"); return
+              try:
+                  old=parent_of(c)
+                  if old:
+                      if old["number"]==p and old["repository_url"].lower()==base.lower():
+                          existing.append((p,c))
+                      else:
+                          skipped.append(f"#{c} already has parent {old['html_url']}; not moved")
+                      return
+                  api("POST",f"/issues/{p}/sub_issues",{"sub_issue_id":issues[c]["id"],"replace_parent":False})
+                  current=parent_of(c)
+                  if not current or current["number"]!=p or current["repository_url"].lower()!=base.lower():
+                      raise RuntimeError("Parent verification failed")
+                  added.append((p,c)); print(f"Linked #{p} <- #{c}",flush=True)
+              except Exception as e:
+                  failures.append(f"#{p} <- #{c}: {e}")
+          for p, children in plan.items():
+              for c in sorted(children): link(p,c)
+          # GitHub permits 100 direct children. Keep the existing historical baseline
+          # under #185 and add the closed follow-ups under a closed archival subgroup.
+          marker="<!-- native-subissues-archive-185 -->"
+          pending=[]
+          for c in historical:
+              if c not in issues:
+                  failures.append(f"Missing historical #{c}"); continue
+              if issues[c]["state"]!="closed":
+                  skipped.append(f"Open historical #{c}, not attached to a closed epic"); continue
+              try:
+                  old=parent_of(c)
+                  if not old: pending.append(c)
+                  elif old["number"]!=185:
+                      skipped.append(f"Historical #{c} already parented to {old['html_url']}")
+              except Exception as e: failures.append(f"Historical #{c}: {e}")
+          if pending:
+              try:
+                  group=next((i for i in issues.values() if marker in (i.get("body") or "")),None)
+                  if group is None:
+                      group=api("POST","/issues",{"title":"Historical follow-ups · EPUB editing and rendering","body":marker+"\nArchival group under #185 for completed follow-ups beyond GitHub's 100-direct-child limit. Original issue states and baseline relationships are preserved.\n\n"+"\n".join("- [x] #"+str(n) for n in sorted(pending))})
+                      issues[group["number"]]=group
+                  g=group["number"]
+                  link(185,g)
+                  # Verify group belongs to #185 before writing any children.
+                  gp=parent_of(g)
+                  if not gp or gp["number"]!=185: raise RuntimeError("Archive group not attached")
+                  for c in sorted(pending): link(g,c)
+                  if all(parent_of(c) and parent_of(c)["number"]==g for c in pending):
+                      if group["state"]!="closed": api("PATCH",f"/issues/{g}",{"state":"closed","state_reason":"completed"})
+                  else: failures.append("Historical archival group incomplete")
+              except Exception as e: failures.append(f"Archive group: {e}")
+          summary=[]
+          for p in [643,611,605,513,429,411,399,191,200,189,188,187,185]:
+              try:
+                  children=api("GET",f"/issues/{p}/sub_issues?per_page=100")
+                  summary.append(f"#{p}: {len(children)} direct native children, {sum(c['state']=='closed' for c in children)} closed")
+              except Exception as e: failures.append(f"Summary #{p}: {e}")
+          lines=["## Native sub-issue repair",f"Added: {len(added)}; existing correct: {len(existing)}; preserved conflicts: {len(skipped)}; failures: {len(failures)}"]+summary+["","### Preserved existing ownership / skipped"]+skipped+["","### Failures"]+failures
+          print("\n".join(lines),flush=True)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f: f.write("\n".join(lines)+"\n")
+          if failures: sys.exit(1)
+          
+          PY
