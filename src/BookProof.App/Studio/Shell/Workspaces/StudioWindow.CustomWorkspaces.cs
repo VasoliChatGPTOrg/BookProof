@@ -165,6 +165,7 @@ public sealed partial class StudioWindow
         _customDescriptor = null;
         if ( workspace is null )
         {
+            _problems.SetContext( State, null );
             ShowActiveLayoutName();
             return;
         }
@@ -197,6 +198,7 @@ public sealed partial class StudioWindow
             SelectRibbonTab( _customDescriptor.First );
         }
 
+        _problems.SetContext( State, workspace.Id );
         FitRibbonHeader();
         ShowActiveLayoutName();
         UpdateRibbonAvailability();

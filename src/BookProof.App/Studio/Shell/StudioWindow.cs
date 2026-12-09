@@ -128,6 +128,7 @@ public sealed partial class StudioWindow : Window
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
             finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
+        _problems.SetContext( State, null );
         Shell = new Grid
         {
             RowDefinitions = StudioLayout.Rows( "Shell.Rows" )
