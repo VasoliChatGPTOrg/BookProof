@@ -79,6 +79,13 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
                 self.assertIn('logcat.txt', artifacts)
                 self.assertNotIn('workspace.png', artifacts)
 
+    # Issue #575 runs the smoke test on the published APK. Publishing writes an unsigned package and its signed
+    # copy, and mobile 101 and 102 failed with a usage error because a plain *.apk glob passed both to the script.
+    def test_the_workflow_passes_only_the_signed_package(self):
+        workflow = (SCRIPT.parents[1] / '.github' / 'workflows' / 'mobile.yml').read_text(encoding='utf-8')
+        self.assertIn('scripts/smoke_android.sh artifacts/android/*-Signed.apk ', workflow)
+        self.assertNotIn('scripts/smoke_android.sh artifacts/android/*.apk ', workflow)
+
 
 if __name__ == '__main__':
     unittest.main()

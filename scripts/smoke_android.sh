@@ -27,7 +27,9 @@ if adb devices | grep -E "^$ANDROID_SERIAL[[:space:]]" >/dev/null; then
     exit 1
 fi
 
-printf 'no\n' | avdmanager create avd --name "$avd" --package "$image" >"$output/avd.log" 2>&1
+# Answer the custom hardware profile prompt from a here-string: a pipe from printf fails with SIGPIPE under
+# pipefail whenever avdmanager exits without reading its input, which made the smoke test fail intermittently.
+avdmanager create avd --name "$avd" --package "$image" <<<'no' >"$output/avd.log" 2>&1
 emulator -avd "$avd" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
 emulator_pid=$!
 

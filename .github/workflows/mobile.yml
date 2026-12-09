@@ -57,8 +57,10 @@ jobs:
             sudo udevadm control --reload-rules
             sudo udevadm trigger --name-match=kvm
           fi
+      # Publishing leaves both the unsigned package and its signed copy in the output, so name the signed one: the
+      # glob passed both to the script, which refuses more than one package (mobile 101 and 102).
       - name: Launch BookProof on the Android emulator
-        run: bash scripts/smoke_android.sh artifacts/android/*.apk artifacts/android-emulator-smoke
+        run: bash scripts/smoke_android.sh artifacts/android/*-Signed.apk artifacts/android-emulator-smoke
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
