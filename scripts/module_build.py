@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Plan and materialize a single, immutable package composition for platform builds."""
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from fnmatch import fnmatchcase
 import hashlib
 import json
@@ -9,6 +10,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -16,11 +18,17 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'build/modules.json'
 WORK = '.bookproof/modules'
 CACHE = '.bookproof/module-cache'
+REPORTS = '.bookproof/module-reports'
+# Integration suites are not assignable to a module; each module owns separate tests.
+INTEGRATION_TESTS = {'tests/BookProof.Tests/BookProof.Tests.csproj',
+                     'tests/BookProof.App.Tests/BookProof.App.Tests.csproj',
+                     'tests/BookProof.SingleView.Tests/BookProof.SingleView.Tests.csproj'}
 # Changes to the toolchain, shared build policy or module builder invalidate all
 # module inputs. Other shared inputs must be declared by their module owner.
 GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'Directory.Packages.props', 'NuGet.Config', 'nuget.config',
-                 'scripts/module_build.py', '.github/workflows/build.yml')
+                 'scripts/module_build.py', 'scripts/check_sarif.py',
+                 'BookProof.slnx.DotSettings', '.github/workflows/build.yml')
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
 BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 
@@ -68,6 +76,7 @@ def plan(registry, files):
         raise ValueError('Unsupported module registry schema')
     modules = {}
     projects = set()
+    test_projects = set()
     for m in registry['modules']:
         name = m['id']
         project = safe_path(m['project'])
@@ -81,8 +90,11 @@ def plan(registry, files):
         if not tests:
             raise ValueError(f'Module {name} must declare package-level tests')
         for test in tests:
-            if safe_path(test['project']) not in files or test['kind'] not in ('test', 'run'):
-                raise ValueError(f'Invalid test project for {name}: {test}')
+            path = safe_path(test['project'])
+            if (path not in files or test['kind'] not in ('test', 'run')
+                    or path in test_projects or path in INTEGRATION_TESTS):
+                raise ValueError(f'Invalid or shared test project for {name}: {test}')
+            test_projects.add(path)
         for pattern in m.get('inputs', []):
             safe_path(pattern)
         modules[name.lower()] = m
@@ -174,6 +186,9 @@ def write_references(root, composition):
                 else:
                     node.set('Path', '../../' + path)
     write_xml(work / 'BookProof.Integrated.slnx', solution)
+    settings = root / 'BookProof.slnx.DotSettings'
+    if settings.is_file():
+        shutil.copy2(settings, work / 'BookProof.Integrated.slnx.DotSettings')
 
 
 def package_metadata(path):
@@ -203,7 +218,101 @@ def invoke(root, *args):
     subprocess.run(args, cwd=root, check=True)
 
 
-def materialize(root, composition):
+def inspect_projects(root, module, projects, kind, jb, report_dir):
+    """Prepare the analysis model, then fail on any own-source finding."""
+    work = root / WORK
+    solution = work / ('Inspect.' + kind + '.slnx')
+    tree = ET.Element('Solution')
+    for project in projects:
+        ET.SubElement(tree, 'Project', Path='../../' + project)
+    write_xml(solution, tree)
+    settings = root / 'BookProof.slnx.DotSettings'
+    if settings.is_file():
+        shutil.copy2(settings, solution.with_name(solution.name + '.DotSettings'))
+    # InspectCode needs source-generator outputs and resolved references. This
+    # Debug bootstrap never creates a distributable module/package.
+    properties = ['BookProofBuildingModule=' + module['id']]
+    if kind == 'tests':
+        properties.append('BookProofModulePackageTest=true')
+    invoke(root, 'dotnet', 'build', str(solution), '-c', 'Debug', '-m:1',
+           *('-p:' + p for p in properties))
+    report_dir.mkdir(parents=True, exist_ok=True)
+    report = report_dir / (kind + '.sarif')
+    includes = ';'.join('../../' + str(PurePosixPath(p).parent) + '/**' for p in projects)
+    invoke(root, jb, 'inspectcode', str(solution), '--no-build', '--swea',
+           '--severity=HINT', '--include=' + includes,
+           '--exclude=**/external/**;**/bin/**;**/obj/**',
+           '--properties=' + ';'.join(properties),
+           '--caches-home=' + str(work / ('inspect-cache-' + kind)),
+           '--format=Sarif', '--output=' + str(report))
+    invoke(root, 'python3', 'scripts/check_sarif.py', str(report))
+
+
+def package_name(module):
+    return module['id'] + '.' + module['version'] + '.nupkg'
+
+
+def build_one(root, module, jb, report_dir):
+    """One shared sequential pipeline; a failed inspection cannot publish."""
+    feed = root / WORK / 'feed'
+    inspect_projects(root, module, [module['project']], 'source', jb, report_dir)
+    with_build = ('-c', 'Release', '-m:1',
+                  '-p:BookProofBuildingModule=' + module['id'],
+                  '-p:PackageId=' + module['id'], '-p:PackageVersion=' + module['version'],
+                  '-p:RepositoryUrl=https://github.com/VasoliChatGPTOrg/BookProof')
+    invoke(root, 'dotnet', 'build', module['project'], *with_build)
+    invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-o', str(feed), *with_build)
+    destination = feed / package_name(module)
+    if not destination.is_file() or package_metadata(destination) != (module['id'], module['version']):
+        raise RuntimeError(f'Expected exact package {destination.name}')
+    inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir)
+    # Own tests consume the freshly built package; integration tests run later.
+    for test in module['tests']:
+        project = test['project']
+        invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
+               '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
+        if test['kind'] == 'run':
+            invoke(root, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
+        else:
+            invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
+                   '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
+    return destination
+
+
+def dependency_closure(module, by_id):
+    found = set()
+    pending = list(module['resolved_dependencies'])
+    while pending:
+        name = pending.pop()
+        if name not in found:
+            found.add(name)
+            pending.extend(by_id[name]['resolved_dependencies'])
+    return found
+
+
+def build_isolated(root, composition, module, jb, report_dir):
+    """No shared MSBuild obj/bin directories or mutable feeds between workers."""
+    by_id = {m['id']: m for m in composition['modules']}
+    with tempfile.TemporaryDirectory(prefix='bookproof-module-') as tmp:
+        checkout = Path(tmp) / 'checkout'
+        invoke(root, 'git', 'worktree', 'add', '--detach', str(checkout), 'HEAD')
+        try:
+            invoke(checkout, 'git', 'submodule', 'update', '--init', '--recursive')
+            write_references(checkout, composition)
+            local_feed = checkout / WORK / 'feed'
+            local_feed.mkdir(parents=True)
+            for dep in dependency_closure(module, by_id):
+                name = package_name(by_id[dep])
+                shutil.copy2(root / WORK / 'feed' / name, local_feed / name)
+            package = build_one(checkout, module, jb, report_dir)
+            destination = root / WORK / 'feed' / package.name
+            shutil.copy2(package, destination)
+            return destination
+        finally:
+            invoke(root, 'git', 'worktree', 'remove', '--force', str(checkout))
+
+
+def materialize(root, composition, jb='jb', workers=1):
     work = root / WORK
     cache = root / CACHE
     feed = work / 'feed'
@@ -212,42 +321,52 @@ def materialize(root, composition):
         shutil.rmtree(feed)
     feed.mkdir(parents=True)
     write_references(root, composition)
-    locked = []
-    for m in composition['modules']:
-        name = m['id'] + '.' + m['version'] + '.nupkg'
+    pending = {m['id']: m for m in composition['modules']}
+    finished = {}
+    running = {}
+
+    def record(m, destination, reused):
+        name = package_name(m)
         package, receipt = cache / name, cache / (name + '.json')
-        destination = feed / name
-        reused = verified_package(package, receipt, m)
-        if reused:
-            shutil.copy2(package, destination)
-        else:
-            # The same toolchain and build/test/pack path is shared by every module.
-            # Dependencies already exist in the feed in topological order.
-            with_build = ('-c', 'Release', '-m:1',
-                          '-p:BookProofBuildingModule=' + m['id'],
-                          '-p:PackageId=' + m['id'], '-p:PackageVersion=' + m['version'],
-                          '-p:RepositoryUrl=https://github.com/VasoliChatGPTOrg/BookProof')
-            invoke(root, 'dotnet', 'build', m['project'], *with_build)
-            invoke(root, 'dotnet', 'pack', m['project'], '--no-build', '-o', str(feed), *with_build)
-            if not destination.is_file() or package_metadata(destination) != (m['id'], m['version']):
-                raise RuntimeError(f'Expected exact package {name}')
-            # Tests run against the freshly produced package, not an unrelated
-            # source rebuild; a package is reusable only after tests succeed.
-            for test in m['tests']:
-                project = test['project']
-                invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
-                       '-p:BookProofBuildingModule=' + m['id'], '-p:BookProofModulePackageTest=true')
-                invoke(root, 'dotnet', test['kind'], '--project' if test['kind'] == 'run' else project,
-                       *([project] if test['kind'] == 'run' else []), '-c', 'Release', '--no-build')
+        if not reused:
             shutil.copy2(destination, package)
             receipt.write_text(json.dumps({'fingerprint': m['fingerprint'], 'sha256': file_sha(package)}))
-        locked.append({'id': m['id'], 'version': m['version'], 'fingerprint': m['fingerprint'],
-                       'dependencies': m['resolved_dependencies'], 'package': name,
-                       'sha256': file_sha(destination)})
-        print(f"{'Reused' if reused else 'Built and tested'} {m['id']} {m['version']}", flush=True)
+        finished[m['id']] = {'id': m['id'], 'version': m['version'],
+                             'fingerprint': m['fingerprint'],
+                             'dependencies': m['resolved_dependencies'], 'package': name,
+                             'sha256': file_sha(destination)}
+        print(f"{'Reused' if reused else 'Inspected, built and tested'} {m['id']} {m['version']}", flush=True)
+
+    def execute(m):
+        report_dir = root / REPORTS / m['id']
+        if workers == 1:
+            return build_one(root, m, jb, report_dir)
+        return build_isolated(root, composition, m, jb, report_dir)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while pending or running:
+            for key, m in list(pending.items()):
+                if not set(m['resolved_dependencies']).issubset(finished):
+                    continue
+                name = package_name(m)
+                package, receipt = cache / name, cache / (name + '.json')
+                if verified_package(package, receipt, m):
+                    destination = feed / name
+                    shutil.copy2(package, destination)
+                    record(m, destination, True)
+                    del pending[key]
+                elif len(running) < workers:
+                    running[pool.submit(execute, m)] = m
+                    del pending[key]
+            if running:
+                ready, _ = wait(running, return_when=FIRST_COMPLETED)
+                for future in ready:
+                    m = running.pop(future)
+                    record(m, future.result(), False)
+            elif pending and not any(set(m['resolved_dependencies']).issubset(finished) for m in pending.values()):
+                raise RuntimeError('No ready module; invalid dependency graph')
+    locked = [finished[m['id']] for m in composition['modules']]
     (work / 'composition.lock.json').write_text(json.dumps({'schema': 1, 'modules': locked}, indent=2) + '\n')
-    # Keep the cache bounded to the current composition. Older exact-key caches
-    # remain immutable; a missing/evicted entry is rebuilt, never guessed.
     keep = {x['package'] for x in locked}
     keep |= {name + '.json' for name in keep}
     for path in cache.iterdir():
@@ -278,7 +397,11 @@ def verify(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('plan', 'build', 'verify'))
+    parser.add_argument('--jb', default='jb')
+    parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error('--workers must be positive')
     if args.mode == 'verify':
         verify(ROOT)
         return
@@ -294,7 +417,7 @@ def main():
                     print(f'{name}={value}', file=out)
         return
     if composition['modules']:
-        materialize(ROOT, composition)
+        materialize(ROOT, composition, args.jb, args.workers)
 
 
 if __name__ == '__main__':

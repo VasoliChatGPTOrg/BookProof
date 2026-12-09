@@ -138,6 +138,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
+      module_key: ${{ steps.module-plan.outputs.key }}
       has_modules: ${{ steps.module-plan.outputs.has_modules }}
       solution: ${{ steps.module-plan.outputs.solution }}
     steps:
@@ -150,38 +151,6 @@ jobs:
       - name: Plan immutable module composition
         id: module-plan
         run: python3 scripts/module_build.py plan
-      - uses: actions/setup-dotnet@v6
-        if: steps.module-plan.outputs.has_modules == 'true'
-        with:
-          dotnet-version: '11.0.100'
-      - name: Initialize module source dependencies
-        if: steps.module-plan.outputs.has_modules == 'true'
-        run: git submodule update --init --recursive
-      - name: Restore previously built immutable module packages
-        if: steps.module-plan.outputs.has_modules == 'true'
-        id: module-cache
-        uses: actions/cache/restore@v5
-        with:
-          path: .bookproof/module-cache
-          key: bookproof-modules-v1-${{ steps.module-plan.outputs.key }}
-          restore-keys: bookproof-modules-v1-
-      - name: Build only missing module versions and lock integrated references
-        if: steps.module-plan.outputs.has_modules == 'true'
-        run: python3 scripts/module_build.py build
-      - name: Save verified module packages
-        if: steps.module-plan.outputs.has_modules == 'true' && steps.module-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
-        with:
-          path: .bookproof/module-cache
-          key: bookproof-modules-v1-${{ steps.module-plan.outputs.key }}
-      - name: Publish the exact package composition for platform jobs
-        if: steps.module-plan.outputs.has_modules == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: bookproof-module-composition
-          path: .bookproof/modules/
-          include-hidden-files: true
-          if-no-files-found: error
       - name: Record the immutable batch
         env:
           BUILD_VERSION: ${{ steps.version.outputs.version }}
@@ -190,10 +159,88 @@ jobs:
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
 
+  # Zero modules bypass this stage. Independent modules use isolated worktrees;
+  # each module is inspected before its production build and owns its tests.
+  module-builds:
+    name: Module quality, build and package
+    needs: prepare
+    if: needs.prepare.outputs.has_modules == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Restore previously built immutable module packages
+        id: module-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .bookproof/module-cache
+          key: bookproof-modules-v1-${{ needs.prepare.outputs.module_key }}
+          restore-keys: bookproof-modules-v1-
+      - name: Install shared module inspection tools
+        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      - name: Inspect, build and test the ready modules; lock integrated references
+        run: python3 scripts/module_build.py build --jb "$RUNNER_TEMP/resharper/jb" --workers 2
+      - name: Retain per-module inspection reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-inspection-reports
+          path: .bookproof/module-reports/
+          include-hidden-files: true
+          if-no-files-found: ignore
+      - name: Save verified module packages
+        if: steps.module-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/module-cache
+          key: bookproof-modules-v1-${{ needs.prepare.outputs.module_key }}
+      - name: Publish the exact package composition for platform jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: bookproof-module-composition
+          path: .bookproof/modules/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  # Production platform builds may start only after the composition and all
+  # required integrated/global source quality checks succeed.
+  prebuild-quality:
+    name: Pre-build quality gate
+    needs: [prepare, module-builds, qodana, inspectcode, codeql]
+    if: ${{ !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require quality and verified module composition
+        env:
+          MODULES: ${{ needs.prepare.outputs.has_modules }}
+          MODULE_RESULT: ${{ needs.module-builds.result }}
+          QODANA_RESULT: ${{ needs.qodana.result }}
+          INSPECT_RESULT: ${{ needs.inspectcode.result }}
+          CODEQL_RESULT: ${{ needs.codeql.result }}
+        run: |
+          test "$QODANA_RESULT" = success
+          test "$INSPECT_RESULT" = success
+          test "$CODEQL_RESULT" = success
+          if [ "$MODULES" = true ]; then
+            test "$MODULE_RESULT" = success
+          elif [ "$MODULES" = false ]; then
+            test "$MODULE_RESULT" = skipped
+          else
+            exit 1
+          fi
+
   # Issue #676: the Linux checks and the GUI suite run in parallel jobs; the test job below requires all of them, so
   # it stays the single Linux test result that issues cite and that later jobs read.
   linux-checks:
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     outputs:
       compiled: ${{ steps.build.outcome }}
     runs-on: ubuntu-latest
@@ -285,7 +332,7 @@ jobs:
   # (tests/ci/test_gui_shards.py). Each shard builds the GUI test project and what it references, nothing else.
   gui-linux:
     name: GUI tests (Linux ${{ matrix.shard }})
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -332,7 +379,7 @@ jobs:
   # The same Release build and the Core and headless GUI suites on macOS, so every push is checked on the Mac as on Linux:
   # the Cmd shortcut convention, macOS-only chrome and clipboard formats run their real branches here.
   macos-checks:
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     runs-on: macos-15
     timeout-minutes: 90
     steps:
@@ -358,7 +405,7 @@ jobs:
 
   gui-macos:
     name: GUI tests (macOS ${{ matrix.shard }})
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     runs-on: macos-15
     timeout-minutes: 90
     strategy:
@@ -397,7 +444,7 @@ jobs:
   # It publishes from its own build, so it starts with the tests instead of after them (#676); a source that does not
   # compile fails here as in the test jobs.
   browser:
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -464,7 +511,8 @@ jobs:
     secrets: inherit
 
   inspectcode:
-    needs: prepare
+    needs: [prepare, module-builds]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) }}
     name: JetBrains InspectCode (zero warnings)
     runs-on: ubuntu-latest
     # Solution-wide analysis (needed for the unused and accessibility inspections) cannot be split by project: a
@@ -480,6 +528,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Restore verified prebuilt modules for integrated inspection
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       # The runner image also carries older runtimes in its shared .NET directory, and the inspection tool started there
       # fails to load System.Runtime 10. A directory of its own holds only the pinned SDK and the current LTS runtime.
       - uses: actions/setup-dotnet@v6
@@ -495,15 +546,20 @@ jobs:
       # of them wrote BookProof.Generators.deps.json together (runs 791 and 792), so the solution is built first, in the
       # Debug configuration the tool reads, and the inspection reuses that output. Like every other build job it builds
       # one project at a time: the parallel solution build raced on the same file (run 809).
-      - name: Build the solution for the inspection
-        run: dotnet build BookProof.slnx -c Debug -m:1
+      - name: Prepare the compilation model for inspection (not a distributable build)
+        run: |
+          if [ "${{ needs.prepare.outputs.has_modules }}" = true ]; then
+            dotnet build "${{ needs.prepare.outputs.solution }}" -c Debug -m:1
+          else
+            dotnet build BookProof.slnx -c Debug -m:1
+          fi
       # Reuse caches for the same project graph and shared symbol declarations. Build 819 produced hundreds of
       # unresolved StudioClasses references even though the Debug build compiled them. Do not reuse the old cache
       # namespace or carry symbol caches across changes to these inputs.
       - name: Identify the inspection cache inputs
         id: inspect-cache
         env:
-          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs', 'src/BookProof.App/Themes/StudioClasses.cs') }}
+          INPUT_HASH: ${{ hashFiles('BookProof.slnx', 'global.json', 'Directory.Build.props', '.editorconfig', 'BookProof.slnx.DotSettings', 'src/**/*.csproj', 'tests/**/*.csproj', 'src/**/*.csproj.DotSettings', 'src/**/GlobalUsings.cs', 'src/BookProof.App/Themes/StudioClasses.cs', 'build/modules.json', '.bookproof/modules/composition.lock.json') }}
         run: echo "prefix=inspectcode-2026.3.0.2-v2-$INPUT_HASH-" >> "$GITHUB_OUTPUT"
       - name: Restore the inspection caches
         uses: actions/cache/restore@v5
@@ -511,12 +567,12 @@ jobs:
           path: ${{ runner.temp }}/inspectcode-caches
           key: ${{ steps.inspect-cache.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: ${{ steps.inspect-cache.outputs.prefix }}
-      - name: Inspect entire solution at hint severity or higher
+      - name: Inspect integration-owned sources at hint severity or higher
         id: inspect
         timeout-minutes: 150
         run: |
           mkdir -p artifacts/inspectcode "$RUNNER_TEMP/inspectcode-caches"
-          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --caches-home="$RUNNER_TEMP/inspectcode-caches" --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
+          "$RUNNER_TEMP/resharper/jb" inspectcode "${{ needs.prepare.outputs.solution }}" --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --caches-home="$RUNNER_TEMP/inspectcode-caches" --format=Sarif --output=artifacts/inspectcode/inspectcode.sarif
       - name: Save the inspection caches
         if: ${{ always() && steps.inspect.outcome != 'skipped' }}
         uses: actions/cache/save@v5
@@ -582,7 +638,7 @@ jobs:
 
   # Native mobile heads are independent jobs in the same immutable build, not a second workflow.
   android:
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -631,7 +687,7 @@ jobs:
           if-no-files-found: ignore
 
   ios:
-    needs: prepare
+    needs: [prepare, prebuild-quality]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
     # The .NET 11 iOS workload (SDK 27.2) is built for Xcode 27.2, which the standard Xcode 27 image carries.
     runs-on: xcode-27
@@ -676,7 +732,7 @@ jobs:
 
   checks:
     name: Required pre-packaging checks
-    needs: [prepare, test, test-macos, browser, qodana, inspectcode, codeql]
+    needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql]
     if: ${{ !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
@@ -705,10 +761,10 @@ jobs:
         run: python3 scripts/publish_release.py prepare
 
   desktop:
-    needs: [prepare, test, checks, prepare-release]
+    needs: [prepare, prebuild-quality, test, checks, prepare-release]
     # A compiled build with failed checks still supplies one Windows executable for manual testing.
     if: >-
-      ${{ !cancelled() && needs.prepare.result == 'success' && (needs.checks.result == 'success' && needs.prepare-release.result != 'failure' ||
+      ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && (needs.checks.result == 'success' && needs.prepare-release.result != 'failure' ||
            needs.checks.result == 'failure' && needs.test.outputs.compiled == 'success') }}
     permissions:
       contents: write

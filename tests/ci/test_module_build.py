@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, write_references, verified_package, materialize, WORK, CACHE
+from module_build import plan, write_references, verified_package, materialize, build_one, WORK, CACHE
 
 
 def module(name, dependencies=()):
@@ -101,7 +101,7 @@ class ModuleBuildTests(unittest.TestCase):
                                      version + '</version></metadata></package>')
                 builds.append(package_id)
 
-            with patch('module_build.invoke', side_effect=fake_invoke):
+            with patch('module_build.invoke', side_effect=fake_invoke), patch('module_build.inspect_projects'):
                 first = materialize(root, plan(registry, files))
                 self.assertEqual(3, len(builds))
                 builds.clear()
@@ -117,10 +117,28 @@ class ModuleBuildTests(unittest.TestCase):
                 materialize(root, plan(registry, files))
                 self.assertEqual(['BookProof.Module.C'], builds)
 
+    def test_failed_own_source_inspection_prevents_production_build(self):
+        m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch('module_build.inspect_projects', side_effect=RuntimeError('finding')), \
+                    patch('module_build.invoke') as invoke:
+                with self.assertRaisesRegex(RuntimeError, 'finding'):
+                    build_one(Path(tmp), m, 'jb', Path(tmp))
+                invoke.assert_not_called()
+
+    def test_module_test_projects_cannot_be_shared_or_integration_hosts(self):
+        a, b = module('A'), module('B')
+        b['tests'] = a['tests']
+        with self.assertRaises(ValueError):
+            plan({'schema': 1, 'modules': [a, b]}, inputs([a, b]))
+        a['tests'][0]['project'] = 'tests/BookProof.Tests/BookProof.Tests.csproj'
+        with self.assertRaises(ValueError):
+            plan({'schema': 1, 'modules': [a]}, inputs([a]))
+
     def test_platforms_consume_same_composition_and_zero_modules_skip_build(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        self.assertIn("if: steps.module-plan.outputs.has_modules == 'true'", workflow)
-        self.assertEqual(8, workflow.count('uses: ./.github/actions/restore-module-composition'))
+        self.assertIn("if: needs.prepare.outputs.has_modules == 'true'", workflow)
+        self.assertEqual(9, workflow.count('uses: ./.github/actions/restore-module-composition'))
         self.assertIn('python3 scripts/module_build.py build', workflow)
         self.assertIn('name: bookproof-module-composition', workflow)
         self.assertEqual(1, json.loads((ROOT / 'build/modules.json').read_text())['schema'])

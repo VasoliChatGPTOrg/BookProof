@@ -56,8 +56,9 @@ class AutoCleanupTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         self.assertIn("needs.autofix.outputs.pushed != 'true'", workflow)
         self.assertIn("needs.autofix.result == 'success'", workflow)
-        for name in ('qodana', 'inspectcode', 'codeql'):
+        for name in ('qodana', 'codeql'):
             self.assertIn(f'  {name}:\n    needs: prepare', workflow)
+        self.assertIn('  inspectcode:\n    needs: [prepare, module-builds]', workflow)
         self.assertIn('git push origin "HEAD:$GITHUB_REF"', workflow)
         self.assertNotIn('pull_request_target:', workflow)
         self.assertIn('secrets.AUTOFIX_TOKEN', workflow)

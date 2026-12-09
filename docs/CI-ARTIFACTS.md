@@ -49,8 +49,8 @@ and uncheck deletion. A normal manual run applies the policy immediately.
 
 The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
 `build/modules.json` intentionally contains zero modules; no SDK setup, package cache,
-module build or module artifact is needed in that case. Platform jobs start immediately
-after preparation. For registered modules, each entry names its `id` (BookProof.Module.*),
+module build or module artifact is needed in that case. After preparation and the required pre-build
+quality gate, platform jobs start directly. For registered modules, each entry names its `id` (BookProof.Module.*),
 base `version`, `project`, `dependencies` (package IDs), `inputs` (tracked shared paths/globs)
 and `tests` (objects with project and kind: test or run). Include all non-module project
 references, generators, native assets and shared inputs that affect the package in inputs.
@@ -62,11 +62,18 @@ into an exact-version PackageReference. Direct ProjectReference to a registered 
 rejected in integrated mode. Module package tests must consume the package through the
 same reference mechanism. The shared builder rejects undeclared module dependencies
 and direct, unlocked PackageReference entries to registered packages. The planner builds only unavailable fingerprints, in topological
-order, using a shared build/pack/test implementation. Changed dependency versions propagate
+order, using a shared inspect/build/pack/test implementation. Independent ready modules run
+concurrently in isolated worktrees; each module waits only for its declared dependencies.
+Every new package must pass its own source inspection before Release build, and package tests
+have their own inspection before test execution. The Debug bootstrap exists only for analysis;
+failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate
 to downstream module fingerprints. The immutable cache is best-effort; eviction requires a
 rebuild, not a stale reference. The current build's composition lock, exact packages, generated
 MSBuild references and filtered solution are passed to all platform jobs as one verified artifact.
-No platform job rebuilds a registered module from source. Source-wide Qodana/InspectCode/CodeQL
-remain separate full-source checks, not platform package production. A persistent public NuGet
+No platform job rebuilds a registered module from source. The integrated InspectCode gate
+uses the filtered integration solution and the locked binary modules. Qodana and CodeQL
+remain full-source global checks during migration; they gate all platform builds. Scoped
+Qodana/security analysis and periodic whole-source regression are tracked in #670.
+Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
 registry and graph-aware per-platform/edition impact selection remain follow-up work under
 #663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.
