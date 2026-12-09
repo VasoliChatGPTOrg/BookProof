@@ -1,4 +1,0 @@
-[submodule "external/PeachPDF"]
-	path = external/PeachPDF
-	url = https://github.com/VasoliChatGPTOrg/PeachPDF.git
-	branch = bookproof

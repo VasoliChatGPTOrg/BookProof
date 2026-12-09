@@ -1,9 +1,0 @@
-namespace Vipl.BookProof.App.Tests;
-
-/// <summary>
-/// A failed GUI check: a condition that did not hold, a call that a scenario must not make, such as a dialog opened over
-/// protected source, or an operation that completed although it had to be refused. Throwing this type instead of
-/// <see cref="Exception"/> keeps such a failure apart from an exception that the application raises (#512). The Core suite
-/// declares its own, because a project of the solution never compiles another project's sources (#491).
-/// </summary>
-internal sealed class CheckFailedException( string message ) : Exception( message );

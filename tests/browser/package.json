@@ -1,9 +1,0 @@
-{
-  "name": "bookproof-browser-tests",
-  "private": true,
-  "description": "Smoke and document-workflow checks of the published WebAssembly site.",
-  "devDependencies": {
-    "fflate": "0.8.3",
-    "playwright": "1.65.2"
-  }
-}
