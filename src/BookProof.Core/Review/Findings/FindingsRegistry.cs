@@ -107,7 +107,7 @@ public sealed class FindingsRegistry
     public FindingsRunState RunState( EditingSession context, FindingSource source ) => StateOf( context, source ).State;
 
     /// <summary>Whether <paramref name="finding"/> belongs to the published result of its source in <paramref name="context"/>.</summary>
-    public bool IsCurrent( EditingSession context, Finding finding ) => Current( context, finding.Source )?.Run.Number == finding.Id.Run;
+    public bool IsCurrent( EditingSession context, Finding finding ) => PublishedFinding( context, finding.Id ) is not null;
 
     /// <summary>The counts of the open findings of every published result in a context, or of one source.</summary>
     public FindingCounts Counts( EditingSession context, FindingSource? source = null ) => FindingCounts.For(
@@ -121,10 +121,20 @@ public sealed class FindingsRegistry
 
     /// <summary>
     /// Whether a correction or an ignore of <paramref name="finding"/> may start from <paramref name="target"/>: only the
-    /// editable revision of the session that owns the current result accepts one. The first reason that refuses it, or null.
+    /// editable revision of the session that owns the current result accepts one. The latest resolution of the finding
+    /// applies even when the caller holds a row from before it was resolved. Returns the first refusal, or null.
     /// </summary>
     public FindingRefusal? Refusal( EditingSession context, Finding finding, FindingTarget target, FindingAction action ) =>
-        FindingCapability.TargetRefusal( target ) ?? ( IsCurrent( context, finding ) ? FindingCapability.Refusal( finding, target, action ) : FindingRefusal.Stale );
+        PublishedFinding( context, finding.Id ) is { } published ? FindingCapability.Refusal( published, target, action ) :
+            FindingCapability.TargetRefusal( target ) ?? FindingRefusal.Stale;
+
+    private Finding? PublishedFinding( EditingSession context, FindingId id )
+    {
+        if ( Current( context, id.Source ) is not { } result || result.Run.Number != id.Run || id.Ordinal < 0 || id.Ordinal >= result.Findings.Length )
+            return null;
+        var finding = result.Findings[ id.Ordinal ];
+        return finding.Id == id ? finding : null;
+    }
 
     private static bool OlderThanPublished( FindingsSnapshot? published, FindingsInput input ) => published is not null &&
         ReferenceEquals( published.Input.Revision, input.Revision ) && input.DraftVersion < published.Input.DraftVersion;
