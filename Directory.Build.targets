@@ -13,4 +13,15 @@
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
   </PropertyGroup>
+  <!-- A module reference is a source reference in local/source-inspection builds,
+       and an exact PackageReference in integrated CI. Never declare both. -->
+  <ItemGroup Condition="'$(BookProofUsePrebuiltModules)' != 'true'">
+    <ProjectReference Include="@(BookProofModuleReference->'%(Project)')" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory).bookproof/modules/ModuleReferences.targets"
+          Condition="'$(BookProofUsePrebuiltModules)' == 'true' And Exists('$(MSBuildThisFileDirectory).bookproof/modules/ModuleReferences.targets')" />
+  <Target Name="BookProofRequireComposition" BeforeTargets="CollectPackageReferences;PrepareForBuild"
+          Condition="'$(BookProofUsePrebuiltModules)' == 'true' And !Exists('$(MSBuildThisFileDirectory).bookproof/modules/ModuleReferences.targets')">
+    <Error Text="Prebuilt module composition is missing." />
+  </Target>
 </Project>

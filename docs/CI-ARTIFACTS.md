@@ -44,3 +44,28 @@ An invalid ID stops cleanup before it can delete anything.
 
 For a preview, select **Actions → Clean build history and old releases → Run workflow**
 and uncheck deletion. A normal manual run applies the policy immediately.
+
+## Prebuilt modules (MOD-22 / MOD-23)
+
+The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
+`build/modules.json` intentionally contains zero modules; no SDK setup, package cache,
+module build or module artifact is needed in that case. Platform jobs start immediately
+after preparation. For registered modules, each entry names its `id` (BookProof.Module.*),
+base `version`, `project`, `dependencies` (package IDs), `inputs` (tracked shared paths/globs)
+and `tests` (objects with project and kind: test or run). Include all non-module project
+references, generators, native assets and shared inputs that affect the package in inputs.
+Module source and tests stay in the full source solution for global analysis.
+
+Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" Project="../Example/Example.csproj" />`.
+Local and global source inspection builds use its project path; integrated CI resolves it
+into an exact-version PackageReference. Direct ProjectReference to a registered module is
+rejected in integrated mode. Module package tests must consume the package through the
+same reference mechanism. The planner builds only unavailable fingerprints, in topological
+order, using a shared build/pack/test implementation. Changed dependency versions propagate
+to downstream module fingerprints. The immutable cache is best-effort; eviction requires a
+rebuild, not a stale reference. The current build's composition lock, exact packages, generated
+MSBuild references and filtered solution are passed to all platform jobs as one verified artifact.
+No platform job rebuilds a registered module from source. Source-wide Qodana/InspectCode/CodeQL
+remain separate full-source checks, not platform package production. A persistent public NuGet
+registry and graph-aware per-platform/edition impact selection remain follow-up work under
+#663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.

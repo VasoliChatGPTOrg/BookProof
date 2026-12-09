@@ -138,6 +138,8 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
+      has_modules: ${{ steps.module-plan.outputs.has_modules }}
+      solution: ${{ steps.module-plan.outputs.solution }}
     steps:
       - uses: actions/checkout@v7
       - name: Generate major.minor.modification.build
@@ -145,6 +147,38 @@ jobs:
         run: |
           python3 scripts/build_version.py
           PYTHONPATH=scripts python3 -c 'import json; from package import RUNTIMES; print("runtimes=" + json.dumps(RUNTIMES))' >> "$GITHUB_OUTPUT"
+      - name: Plan immutable module composition
+        id: module-plan
+        run: python3 scripts/module_build.py plan
+      - uses: actions/setup-dotnet@v6
+        if: steps.module-plan.outputs.has_modules == 'true'
+        with:
+          dotnet-version: '11.0.100'
+      - name: Restore previously built immutable module packages
+        if: steps.module-plan.outputs.has_modules == 'true'
+        id: module-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .bookproof/module-cache
+          key: bookproof-modules-v1-${{ steps.module-plan.outputs.key }}
+          restore-keys: bookproof-modules-v1-
+      - name: Build only missing module versions and lock integrated references
+        if: steps.module-plan.outputs.has_modules == 'true'
+        run: python3 scripts/module_build.py build
+      - name: Save verified module packages
+        if: steps.module-plan.outputs.has_modules == 'true' && steps.module-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/module-cache
+          key: bookproof-modules-v1-${{ steps.module-plan.outputs.key }}
+      - name: Publish the exact package composition for platform jobs
+        if: steps.module-plan.outputs.has_modules == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: bookproof-module-composition
+          path: .bookproof/modules/
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Record the immutable batch
         env:
           BUILD_VERSION: ${{ steps.version.outputs.version }}
@@ -164,6 +198,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -173,7 +210,7 @@ jobs:
       # captures need the solution build and run whenever it succeeded.
       - name: Build the solution
         id: build
-        run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+        run: dotnet build "${{ needs.prepare.outputs.solution }}" -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       # The single-view projects stay out of the solution, so that each desktop source is inspected once (TD-45).
       - name: Build the single-view checks
         id: single-view-build
@@ -255,6 +292,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -296,13 +336,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             11.0.100
       - name: Build the solution
         id: build
-        run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+        run: dotnet build "${{ needs.prepare.outputs.solution }}" -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Build the single-view checks
         if: ${{ !cancelled() }}
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
@@ -323,6 +366,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -355,6 +401,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -539,6 +588,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -586,6 +638,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
@@ -664,6 +719,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |

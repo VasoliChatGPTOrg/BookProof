@@ -42,7 +42,7 @@ class GuiShardTests(unittest.TestCase):
             with self.subTest(job=aggregate):
                 job = workflow[aggregate]
                 self.assertIn(f'needs: {parts}', job)
-                self.assertIn("if: ${{ !cancelled() }}", job)
+                self.assertIn("if: ${{ !inputs.full_cleanup_review && !cancelled() }}", job)
                 self.assertIn('v["result"] != "success"', job)
         self.assertIn('compiled: ${{ needs.linux-checks.outputs.compiled }}', workflow['test'])
 

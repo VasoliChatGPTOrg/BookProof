@@ -54,4 +54,6 @@
     <InformationalVersion>$(BuildVersion)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory).bookproof/modules/ModuleVersions.props"
+          Condition="Exists('$(MSBuildThisFileDirectory).bookproof/modules/ModuleVersions.props')" />
 </Project>

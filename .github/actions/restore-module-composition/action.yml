@@ -1,0 +1,11 @@
+name: Restore immutable module composition
+description: Download and verify the exact package composition selected for this build
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v7
+      with:
+        name: bookproof-module-composition
+        path: .bookproof/modules
+    - shell: bash
+      run: python3 scripts/module_build.py verify
