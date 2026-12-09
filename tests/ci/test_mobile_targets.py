@@ -39,6 +39,14 @@ def claimed_minimum(platform):
 
 
 class MobileTargetTests(unittest.TestCase):
+    # Issue #575, mobile run 104: Avalonia's AppCompatActivity crashed when the launcher
+    # selected a platform Material theme instead of an AppCompat theme.
+    def test_android_launcher_uses_an_appcompat_theme_without_an_action_bar(self):
+        source = HEADS['android'].with_name('MainActivity.cs').read_text(encoding='utf-8')
+        activity = re.search(r'\[\s*Activity\s*\((.*?)\)\s*\]', source, re.DOTALL)
+        self.assertIsNotNone(activity, 'MainActivity has no activity declaration')
+        self.assertRegex(activity[1], r'Theme\s*=\s*"@style/Theme\.AppCompat\.[^"]*NoActionBar"')
+
     # Issue #518 (validate the new iOS workload): the owner's mobile run 54 failed the iOS simulator build because the
     # head stated 13.6, below the SDK minimum, and nothing outside a macOS runner caught it.
     def test_the_ios_head_targets_at_least_the_sdk_minimum(self):
