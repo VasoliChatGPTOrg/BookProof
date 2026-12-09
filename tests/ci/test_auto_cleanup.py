@@ -1,0 +1,76 @@
+"""Regression tests for deterministic cleanup scope and immutable CI verification."""
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from auto_cleanup import DIAGNOSTICS, check_changes, eligible
+
+
+class AutoCleanupTests(unittest.TestCase):
+    def test_only_first_party_non_generated_csharp_is_eligible(self):
+        for path in ('src/BookProof.Core/Model.cs', 'tests/BookProof.Tests/Test.cs',
+                     'tools/BookProof.CodeMetrics/Program.cs'):
+            self.assertTrue(eligible(path), path)
+        for path in ('external/PeachPDF/A.cs', 'samples/A.cs', 'docs/A.cs',
+                     'src/A/obj/X.cs', 'src/A/bin/X.cs', 'src/A/X.g.cs',
+                     'src/A/X.g.i.cs', 'src/A/X.Generated.cs', 'src/A/X.Designer.cs',
+                     'src/A/GlobalUsings.cs', 'src/A/StudioWindow.CommandMenus.cs',
+                     'src/A.csproj', '.editorconfig', 'BookProof.slnx.DotSettings'):
+            self.assertFalse(eligible(path), path)
+
+    @patch('auto_cleanup.run')
+    @patch('auto_cleanup.git')
+    def test_scope_guard_rejects_non_csharp_and_deleted_files(self, git, run):
+        for diff in (b'M\0.editorconfig\0', b'D\0src/A.cs\0',
+                     b'M\0external/PeachPDF\0', b'A\0src/A.cs\0'):
+            git.return_value = diff
+            with self.assertRaises(RuntimeError):
+                check_changes()
+        run.assert_not_called()
+
+    @patch('auto_cleanup.run')
+    @patch('auto_cleanup.git')
+    def test_scope_guard_returns_patch_for_eligible_modification(self, git, run):
+        git.side_effect = [b'M\0src/A.cs\0', b'patch']
+        self.assertEqual(b'patch', check_changes())
+        run.assert_called_once_with('git', 'diff', '--check', 'HEAD')
+
+    def test_roslyn_allowlist_does_not_auto_fix_naming_or_unused_members(self):
+        self.assertEqual(('IDE0001', 'IDE0002', 'IDE0004', 'IDE0005', 'IDE0047'), DIAGNOSTICS)
+
+    def test_shared_profile_does_not_reorder_or_change_member_shape(self):
+        settings = ET.parse(ROOT / 'BookProof.slnx.DotSettings').getroot()
+        profile = next(ET.fromstring(node.text) for node in settings
+                       if 'BookProof_0020Safe' in node.attrib.get(
+                           '{http://schemas.microsoft.com/winfx/2006/xaml}Key', ''))
+        self.assertEqual('BookProof Safe', profile.attrib['name'])
+        for name in ('CSUseAutoProperty', 'CSMakeFieldReadonly',
+                     'CSMakeAutoPropertyGetOnly', 'CSReorderTypeMembers'):
+            self.assertEqual('False', profile.findtext(name))
+
+    def test_old_sha_cannot_pass_required_checks_after_bot_push(self):
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        self.assertIn("needs.autofix.outputs.pushed != 'true'", workflow)
+        self.assertIn("needs.autofix.result == 'success'", workflow)
+        for name in ('qodana', 'inspectcode', 'codeql'):
+            self.assertIn(f'  {name}:\n    needs: prepare', workflow)
+        self.assertIn('git push origin "HEAD:$GITHUB_REF"', workflow)
+        self.assertNotIn('pull_request_target:', workflow)
+        self.assertIn('secrets.AUTOFIX_TOKEN', workflow)
+
+    def test_broad_cleanup_is_read_only_and_does_not_move_baseline(self):
+        workflow = (ROOT / '.github/workflows/code-cleanup-review.yml').read_text()
+        self.assertIn('contents: read', workflow)
+        self.assertIn('args: --cleanup', workflow)
+        self.assertIn('args: --apply-fixes', workflow)
+        self.assertNotIn('QODANA_BASELINE_TOKEN', workflow)
+        self.assertNotIn('git push', workflow)
+        self.assertEqual(2, workflow.count("push-fixes: 'none'"))
+
+
+if __name__ == '__main__':
+    unittest.main()
