@@ -25,6 +25,22 @@ All handover entries through `4e2968c2` have been transferred into their tracked
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+### Owner decisions on the pending runner points (2026-12-09)
+
+The owner answered in this session. Their words: "ako je prevod onda je prevod. Za sada uradi onako kako mislis da je najbolje za sve ove ostale" ("a translation is a translation; for now, do whatever you think is best with all the rest").
+
+- **#521 Serbian text:** translate it fully. English command and view names quoted inside sr-Latn strings (Save, Export, Code, Design, Split, …) become the Serbian names those commands carry in the Serbian UI. sr-Cyrl is regenerated from sr-Latn, so it follows. In progress.
+- **#628:** option (b). A run whose commit main's workflows have since moved past keeps its verified executable as an artifact; no `workflows`-scoped secret is added. This is the current behaviour.
+- **Defaults that were implemented and are now accepted as they are:**
+  - #594: footnotes go at the bottom of the page by default; `at-source` only when a profile states it.
+  - #596: images default to 300 ppi at JPEG quality 85.
+  - #592: book fonts whose licence forbids embedding are replaced by a fallback; restricted installed fonts are only reported; `<font size>` is honoured.
+  - #590: "blank" means no line of text; running text on blank pages is off by default; `first` is a section start; `section N` counts first-level entries.
+  - #606–#609, #597, #593: the design choices recorded in `docs/design/reference-coordinates.md`, the #597 imposition entry and the #593 ownership entry.
+  - The CSL test-suite cases stay attributed in THIRD-PARTY-NOTICES.
+- **#595, an index without a section of its own:** runner's choice. It gets a heading, by the same rule as the notes heading (`footnoteTitle`). To be implemented; until then it is recorded as open.
+- **Captures listed as awaiting approval** (#587, #592, #593, #595, #596, #597, #607, #608, #609): these are evidence captures, not compared baselines, so they do not block CI. The owner delegated the decision, and the runner does not approve its own visual design. They stay as evidence, and an issue can close on its CI evidence and acceptance criteria. If a later visual review finds a problem, it becomes its own issue.
+
 ### Handover — `runner: opus` issue inventory and CI state (2026-12-09)
 
 **Why 41 issues carry `runner: opus`.** The runner labels an issue when it takes it and never closes one. Its pushes start no workflow, and AGENTS.md closes an issue only with a passing GitHub test job on a SHA that contains the work. Main has been red since build 829, so no delivered issue has had a passing job to close with, and they have accumulated. The list below sorts them. Issue bodies remain the source of acceptance criteria. "Delivered" means the runner verified the work locally; it does not mean CI passed.
