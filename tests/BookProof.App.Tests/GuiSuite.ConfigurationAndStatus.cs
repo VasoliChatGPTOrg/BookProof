@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -10,6 +11,32 @@ internal sealed partial class GuiSuite
 {
     private void ConfigurationAndStatus()
     {
+        // Issues #58 and #669: a newer update owns the full quiet period even when a previous delay has expired and its
+        // continuation is waiting to run. Hold the continuations to exercise that order without racing the UI dispatcher.
+        Test( "An expired announcement cannot publish a newer message before its quiet period ends",
+            () =>
+        {
+            using var announcer = new StatusAnnouncer();
+            var previous = SynchronizationContext.Current;
+            var context = new QueuedAnnouncementContext();
+            try
+            {
+                SynchronizationContext.SetSynchronizationContext( context );
+                announcer.Announce( AnnouncementTopic.Save, UiText.Unsaved );
+                var expired = context.Take();
+                announcer.Announce( AnnouncementTopic.Save, UiText.ProjectSaved );
+                expired();
+                Check( announcer.SpokenCount == 0, "A superseded continuation announced the new message early" );
+
+                var latest = context.Take();
+                latest();
+                Check( announcer.SpokenCount == 1 && announcer.Region.Text == UiText.ProjectSaved );
+            }
+            finally
+            {
+                SynchronizationContext.SetSynchronizationContext( previous );
+            }
+        } );
         Test( "Save, validation and change selection announce once after updates pause while caret, zoom and position status stay silent",
             () =>
         {
@@ -245,5 +272,21 @@ internal sealed partial class GuiSuite
             Check( text.Contains( "Application version: 1.2.3.4" + Environment.NewLine + "Origin: Test origin" + Environment.NewLine + "Process terminating: True", StringComparison.Ordinal ) );
             Check( text.EndsWith( "Exception and inner exceptions:" + Environment.NewLine + error + Environment.NewLine, StringComparison.Ordinal ) );
         } );
+    }
+
+    private sealed class QueuedAnnouncementContext : SynchronizationContext
+    {
+        private readonly ConcurrentQueue<Action> _continuations = new();
+
+        public override void Post( SendOrPostCallback callback, object? state ) => _continuations.Enqueue( () => callback( state ) );
+
+        internal Action Take()
+        {
+            if ( !SpinWait.SpinUntil( () => !_continuations.IsEmpty, UiWaitTimeout ) || !_continuations.TryDequeue( out var continuation ) )
+            {
+                throw new TimeoutException( "The announcement did not resume after the quiet period" );
+            }
+            return continuation;
+        }
     }
 }
