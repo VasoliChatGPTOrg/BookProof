@@ -24,3 +24,23 @@ Issues taken by this runner carry the `runner: opus` label and no assignee. Entr
 All handover entries through `4e2968c2` have been transferred into their tracked GitHub issues. Full verbatim archive: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641). Original snapshot remains in Git history.
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
+
+### Handover — `runner: opus` issue inventory and CI state (2026-12-09)
+
+**Why 41 issues carry `runner: opus`.** The runner labels an issue when it takes it and never closes one. Its pushes start no workflow, and AGENTS.md closes an issue only with a passing GitHub test job on a SHA that contains the work. Main has been red since build 829, so no delivered issue has had a passing job to close with, and they have accumulated. The list below sorts them. Issue bodies remain the source of acceptance criteria. "Delivered" means the runner verified the work locally; it does not mean CI passed.
+
+1. **Delivered: close once main is green and the criteria are checked against the body** (29). #628, #625, #609, #608, #607, #606, #603, #597, #596, #595, #594, #593, #592, #591, #590, #589, #587, #576, #572, #453, #452, #451, #443, #442, #394, #392, #391, #388, #385. Several have open owner decisions or captures awaiting approval, recorded in their archived entries (#641).
+2. **Partial: keep open** (4).
+   - #621 TD-75: src/tools are done. The test-project part is a patch under verification.
+   - #573 touch layout: a patch under verification.
+   - #521: only the sr-Cyrl slice is done; 72 languages remain and need translators.
+   - #417: the evaluation is done; the engine itself continues in the print issues.
+3. **Assigned to VasoliChatGPT: not this runner's work despite the label** (8). #602, #588, #518, #516, #470, #464, #444, #393. The label should be removed from them, or the issues treated as VasoliChatGPT's.
+
+**CI state on main and fixes in progress.**
+- Android smoke: fixed in fdedcbdd. Only the signed APK is passed, and the SIGPIPE flake is gone.
+- GUI captures: approved by the owner. The other session pushed 0b74c619.
+- macOS "Title/search overlap at theme-dark 980": failed in 854 and passed in 855. It looks intermittent; watch it.
+- Windows manual-test publication in 855: the #628 drift check refused the tag because main changed `mobile.yml` during the run. This is intended, and later runs are unaffected.
+- InspectCode: 344 findings, reproduced locally with the pinned 2026.3.0.2. Most were introduced by this runner's print, references, credentials and sr-Cyrl commits. Three parallel fixes, for Core, App/Print and tests/tools, are being verified. Qodana reports the same problems and is expected to fall with them.
+- Patches from the stopped agents (#573, TD-75 tests, TD-79/TD-84): being applied and verified on current main.
