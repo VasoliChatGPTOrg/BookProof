@@ -10045,6 +10045,12 @@ ID: {1}
   <data name="PrintSettingPrintIndex" xml:space="preserve">
     <value>Направи штампани регистар</value>
   </data>
+  <data name="PrintSettingIndexTitle" xml:space="preserve">
+    <value>Наслов индекса</value>
+  </data>
+  <data name="PrintSettingIndexTitleHelp" xml:space="preserve">
+    <value>Наслов штампаног индекса који у књизи нема свој одељак индекса и стоји иза последњег документа. Индекс у одељку књиге задржава наслов тог одељка. Празно поље не штампа наслов.</value>
+  </data>
   <data name="PrintSettingHeader" xml:space="preserve">
     <value>Шаблон заглавља</value>
   </data>

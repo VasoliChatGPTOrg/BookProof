@@ -10044,6 +10044,12 @@ Predlog: {4}</value>
   <data name="PrintSettingPrintIndex" xml:space="preserve">
     <value>Napravi štampani registar</value>
   </data>
+  <data name="PrintSettingIndexTitle" xml:space="preserve">
+    <value>Naslov indeksa</value>
+  </data>
+  <data name="PrintSettingIndexTitleHelp" xml:space="preserve">
+    <value>Naslov štampanog indeksa koji u knjizi nema svoj odeljak indeksa i stoji iza poslednjeg dokumenta. Indeks u odeljku knjige zadržava naslov tog odeljka. Prazno polje ne štampa naslov.</value>
+  </data>
   <data name="PrintSettingHeader" xml:space="preserve">
     <value>Šablon zaglavlja</value>
   </data>

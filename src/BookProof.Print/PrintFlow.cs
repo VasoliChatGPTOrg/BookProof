@@ -274,8 +274,13 @@ internal sealed class PrintFlow
 
         findings.AddRange( PrintFootnotes.Problems( flow, DocumentPathAttribute, repeated ) );
 
-        var index = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
+        var ( index, indexEntry ) = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
         var targets = PrintContentsPages.Resolve( additions.Contents, anchors, sectionIds );
+        if ( indexEntry is not null )
+        {
+            targets = targets.Add( indexEntry );
+        }
+
         findings.AddRange( additions.Contents.Problems.Select( problem => new PrintFinding( PrintFindingKind.ContentsSettingNotValid, problem ) ) );
         findings.AddRange( targets.Where( target => target.ElementId is null )
             .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
@@ -292,27 +297,32 @@ internal sealed class PrintFlow
 
     /// <summary>
     /// Fills the printed index (#595) into the holder made in the book's index section or, where the book has none, into
-    /// a document of its own behind the last one, and returns its entries with the flow elements of their occurrences.
+    /// a document of its own behind the last one under the index heading, and returns its entries with the flow elements
+    /// of their occurrences. A document of its own with a heading is also an entry of the contents, so the PDF outline and
+    /// the printed contents name it as they name the book's own index section where its contents list that.
     /// </summary>
-    private static PrintIndexFlow AddIndex( IDocument flow, Additions additions, PrintAnchors anchors, string? holderId, PrintIds ids,
+    private static ( PrintIndexFlow Index, PrintContentsTarget? Entry ) AddIndex( IDocument flow, Additions additions, PrintAnchors anchors, string? holderId, PrintIds ids,
         ImmutableArray<PrintFinding>.Builder findings )
     {
         if ( additions.Index.Entries.IsEmpty || flow.Body!.ChildElementCount == 0 )
-            return PrintIndexFlow.None;
+            return ( PrintIndexFlow.None, null );
 
         var targets = PrintIndexPages.Resolve( additions.Index, anchors, findings );
         var holder = holderId is null ? null : flow.GetElementById( holderId );
+        PrintContentsTarget? entry = null;
         if ( holder is null )
         {
             var document = flow.CreateElement( DocumentElement );
             document.Id = ids.Next( DocumentIdPrefix );
-            holder = PrintIndexPages.Holder( flow, ids.Next( IndexIdPrefix ) );
-            document.AppendChild( holder );
+            var holderOfItsOwn = ids.Next( IndexIdPrefix );
+            document.AppendChild( PrintIndexPages.Section( flow, additions.Index.Title, holderOfItsOwn ) );
             flow.Body.AppendChild( document );
+            holder = flow.GetElementById( holderOfItsOwn )!;
+            entry = additions.Index.Title.Length > 0 ? new( additions.Index.Title, 1, document.Id ) : null;
         }
 
         PrintIndexPages.Fill( holder, targets, additions.PageLabels.Index );
-        return PrintIndexPages.Map( flow, targets );
+        return ( PrintIndexPages.Map( flow, targets ), entry );
     }
 
     /// <summary>

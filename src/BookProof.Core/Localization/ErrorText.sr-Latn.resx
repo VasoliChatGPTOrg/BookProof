@@ -2364,7 +2364,7 @@ POSLE
     <value>Štampani indeks je uključen, ali knjiga ne označava nijedan pojam indeksa; indeks se ne štampa.</value>
   </data>
   <data name="PrintIndexSectionMissing" xml:space="preserve">
-    <value>Knjiga nema odeljak indeksa; štampani indeks stoji iza poslednjeg dokumenta, bez naslova.</value>
+    <value>Knjiga nema odeljak indeksa; štampani indeks stoji u posebnom dokumentu iza poslednjeg, pod naslovom indeksa iz profila.</value>
   </data>
   <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
     <value>Odrednica indeksa „{0}“ navodi mesto koje nije u odštampanoj knjizi; tamo nema stranu.</value>

@@ -18,6 +18,7 @@ public static class NoteSemantics
     public const string IndexEntryList = "index-entry-list";
     public const string IndexLocator = "index-locator";
     public const string IndexGroup = "index-group";
+    public const string IndexRole = "doc-index";
     private const string FootnoteCollection = "footnotes";
     public const string EndnoteCollection = "endnotes";
     private const string RearnoteCollection = "rearnotes";

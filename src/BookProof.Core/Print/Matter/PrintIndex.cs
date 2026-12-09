@@ -3,8 +3,11 @@ namespace Vipl.BookProof.Core;
 /// <summary>A place an entry of the printed index names the page of: the content document and the ID of the marked index term there.</summary>
 public sealed record PrintIndexLocator( string Path, string Id );
 
-/// <summary>An entry of the printed index (#595): its term and the marked occurrences whose pages it names, in reading order; a hand-written entry without locators names none.</summary>
-public sealed record PrintIndexEntry( string Term, ImmutableArray<PrintIndexLocator> Locators );
+/// <summary>
+/// An entry of the printed index (#595): its term, the letter group it stands in (null for a term without a letter) and the
+/// marked occurrences whose pages it names, in reading order; a hand-written entry without locators names none.
+/// </summary>
+public sealed record PrintIndexEntry( string Term, string? Letter, ImmutableArray<PrintIndexLocator> Locators );
 
 /// <summary>What a reading of the book's index found that the printed index cannot show as the book states it (#595).</summary>
 public enum PrintIndexProblemKind
@@ -28,24 +31,29 @@ public sealed record PrintIndexProblem( PrintIndexProblemKind Kind, string Messa
 /// index document (<c>index</c>, <c>index-entry</c>, <c>index-locator</c>) give the entries. The layout prints each entry
 /// with the final page labels of its occurrences; the book's own locators, numbered 1, 2 and so on, are not printed.
 /// <see cref="SectionPath"/> is the document whose index section the printed index takes the place of, or null where the
-/// book has none and the printed index stands behind the last document.
+/// book has none and the printed index stands behind the last document under <see cref="Title"/> (<c>indexTitle</c>, the
+/// owner's decision of 2026-12-09: the rule of the notes heading, none where it is empty).
 /// <list type="bullet">
 /// <item>Locators stay in reading order; an occurrence no entry points to is an entry of its own text.</item>
 /// <item>Entries with one term, case aside, are joined, and a locator that points to no marked term, or again to an
 /// occurrence already named, is left out; each is one of the <see cref="Problems"/>.</item>
-/// <item>The entries are in the order of <see cref="PrintIndexCollation"/>: each script by the alphabet of its language.</item>
+/// <item>The entries are in the order of <see cref="PrintIndexCollation"/>: each script by the alphabet of its language,
+/// under the first letter of each group of that alphabet.</item>
 /// </list>
 /// </summary>
 public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexEntry> Entries, ImmutableArray<PrintIndexProblem> Problems )
 {
-    private const string PrintIndexKey = "printIndex";
+    private const string PrintIndexKey = "printIndex", TitleKey = "indexTitle";
 
     private const char FragmentStart = '#';
 
     /// <summary>The settings read here, by key.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ PrintIndexKey ];
+    public static ImmutableArray<string> SettingKeys { get; } = [ PrintIndexKey, TitleKey ];
 
     public static PrintIndex None { get; } = new( null, [], [] );
+
+    /// <summary>The heading of a printed index that stands behind the last document; empty for none.</summary>
+    public string Title { get; init; } = "";
 
     /// <summary>The printed index the profile asks for (<c>printIndex</c>), or <see cref="None"/> where it asks for none or the book has no document to print.</summary>
     public static PrintIndex Read( BookSnapshot book, PrintProfile profile, CancellationToken ct = default )
@@ -67,13 +75,9 @@ public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexE
         var bookLanguage = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
         var collation = new PrintIndexCollation( reading.Language ?? bookLanguage );
         var order = reading.Occurrences.Select( ( target, position ) => ( target, position ) ).ToDictionary( item => item.target, item => item.position, StringComparer.Ordinal );
-        var entries = Joined( reading.Entries, collation, problems )
-            .Select( entry => new PrintIndexEntry( entry.Term,
-                [ .. entry.Targets
-                .OrderBy( target => order.GetValueOrDefault( target, int.MaxValue ) )
-                .Select( target => Locator( reading.IndexPath, target ) )
-                .OfType<PrintIndexLocator>() ] ) )
-            .ToImmutableArray();
+        var joined = Joined( reading.Entries, collation, problems ).ToArray();
+        var letters = collation.Letters( joined.Select( entry => entry.Term ) );
+        var entries = joined.Select( ( entry, position ) => new PrintIndexEntry( entry.Term, letters[ position ], Locators( entry.Targets ) ) ).ToImmutableArray();
         if ( entries.IsEmpty )
         {
             problems.Add( new( PrintIndexProblemKind.NotPlaced, ErrorText.PrintIndexHasNoTerms ) );
@@ -83,7 +87,15 @@ public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexE
             problems.Add( new( PrintIndexProblemKind.NotPlaced, ErrorText.PrintIndexSectionMissing ) );
         }
 
-        return new( reading.HasSection ? reading.IndexPath : null, entries, problems.ToImmutable() );
+        return new( reading.HasSection ? reading.IndexPath : null, entries, problems.ToImmutable() )
+        {
+            Title = PrintProfiles.Value( profile, TitleKey ).Text.Trim()
+        };
+
+        ImmutableArray<PrintIndexLocator> Locators( List<string> targets ) => [ .. targets
+            .OrderBy( target => order.GetValueOrDefault( target, int.MaxValue ) )
+            .Select( target => Locator( reading.IndexPath, target ) )
+            .OfType<PrintIndexLocator>() ];
 
         static PrintIndexProblem Problem( PrintIndexProblemKind kind, string format, SourceIndex.DroppedLocator locator ) => new( kind, ErrorText.Format( format, locator.Term, locator.Href ) );
     }

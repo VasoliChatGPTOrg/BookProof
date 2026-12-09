@@ -2364,7 +2364,7 @@ AFTER
     <value>The printed index is switched on, but the book marks no index term; no index is printed.</value>
   </data>
   <data name="PrintIndexSectionMissing" xml:space="preserve">
-    <value>The book has no index section; the printed index stands behind the last document, without a heading.</value>
+    <value>The book has no index section; the printed index stands in a document of its own behind the last one, under the index heading of the profile.</value>
   </data>
   <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
     <value>The index entry "{0}" names a place that is not in the printed book; it has no page there.</value>

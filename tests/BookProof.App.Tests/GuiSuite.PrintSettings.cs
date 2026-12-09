@@ -429,7 +429,10 @@ internal sealed partial class GuiSuite
     // Issue #595 ("Implement printIndex"; settings in the print profile and the inspector; native controls per #399) with
     // #443's not-applied notice: the print applies the printed index now, so its inspector field shows the inherited value
     // without the notice, and the ribbon's print index toggle stores it in the project's profile as one undoable step whose
-    // status and tooltip say nothing of a waiting issue. Only the project's profile changes, never the book.
+    // status and tooltip say nothing of a waiting issue. Only the project's profile changes, never the book. Issue #595 open
+    // point "heading for an index without a section of its own" (owner decision 2026-12-09: the rule of footnoteTitle,
+    // #594): the index heading is listed beside it as an applied text field with its label and help, typing a heading in
+    // its text box stores it in the project's profile and undo takes it back.
     private void PrintIndexSetting() => Test( "The print index command stores the printed index as an applied setting in one undoable step, without a not-applied notice",
         () =>
     {
@@ -448,6 +451,17 @@ internal sealed partial class GuiSuite
             "The print index command did not store an applied setting: " + studio.GlobalStatus.Text );
         Check( panel.UndoChange() && panel.Profile.Values.IsEmpty && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked != true ),
             "Undo did not take back the printed index" );
+
+        var heading = PrintSettingRegistry.Find( "indexTitle" )!;
+        Check( panel.ShownKeys.Contains( "indexTitle" ) && heading is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( heading ) is null
+               && PrintSettingText.Label( heading ) == UiText.PrintSettingIndexTitle && PrintSettingText.Help( heading ) == UiText.PrintSettingIndexTitleHelp
+               && panel.Editor( "indexTitle" ) is TextBox { Text: "Index" },
+            "The index heading is not listed as an applied text field with its default, label and help" );
+        ( ( TextBox ) panel.Editor( "indexTitle" )! ).Text = "Registar";
+        Dispatcher.UIThread.RunJobs();
+        Check( panel.Profile.Values[ "indexTitle" ].Text == "Registar" && PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile,
+            "The index heading was not stored in the project's profile" );
+        Check( panel.UndoChange() && panel.Profile.Values.IsEmpty, "Undo did not take back the index heading" );
         ClosePrintSession( studio, untouched, "The printed index setting" );
     } );
 

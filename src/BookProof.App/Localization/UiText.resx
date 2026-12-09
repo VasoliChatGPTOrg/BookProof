@@ -10044,6 +10044,12 @@ Suggestion: {4}</value>
   <data name="PrintSettingPrintIndex" xml:space="preserve">
     <value>Generate printed index</value>
   </data>
+  <data name="PrintSettingIndexTitle" xml:space="preserve">
+    <value>Index heading</value>
+  </data>
+  <data name="PrintSettingIndexTitleHelp" xml:space="preserve">
+    <value>The heading of a printed index that has no index section of its own in the book and stands behind the last document. An index in the book's section keeps that section's heading. Empty prints no heading.</value>
+  </data>
   <data name="PrintSettingHeader" xml:space="preserve">
     <value>Header preset</value>
   </data>
