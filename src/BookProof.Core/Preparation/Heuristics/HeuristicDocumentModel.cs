@@ -60,6 +60,15 @@ internal sealed class HeuristicDocumentModel
 
     internal int PreviousSibling( int index ) => _previousSiblings[ index ];
 
+    /// <summary>The elements inside a block, in document order.</summary>
+    internal IEnumerable<SourceElement> Descendants( HeuristicTextBlock block )
+    {
+        for ( var index = block.Index + 1; index < Elements.Length && Elements[ index ].Start < block.Element.CloseStart; index ++ )
+        {
+            yield return Elements[ index ];
+        }
+    }
+
     internal HeuristicTextBlock? BlockAt( int index ) => index == None ? null : _blocksByElement.GetValueOrDefault( index );
 
     internal bool TryElementAt( int start, out SourceElement element )

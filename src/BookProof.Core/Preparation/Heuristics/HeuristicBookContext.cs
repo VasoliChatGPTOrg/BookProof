@@ -5,7 +5,8 @@ namespace Vipl.BookProof.Core;
 
 /// <summary>
 /// What the heuristics know about the whole book: which IDs links and ID references target, how often each word and hyphenated
-/// form occurs, and the median block length that line lengths are compared with.
+/// form occurs, the median block length that line lengths are compared with, and how often each plain-text italic marker
+/// forms a pair.
 /// </summary>
 internal sealed class HeuristicBookContext
 {
@@ -15,6 +16,7 @@ internal sealed class HeuristicBookContext
     private readonly HashSet<( string Path, string Id )> _targets = [];
     private readonly Dictionary<string, int> _words = new( StringComparer.Ordinal );
     private readonly Dictionary<string, double> _medians = new( StringComparer.Ordinal );
+    private readonly Dictionary<char, int> _italicMarkers = [];
 
     /// <summary>A base URI or an unreadable document hides where some links point, so every ID counts as a target.</summary>
     private bool _targetsUnknown;
@@ -42,6 +44,10 @@ internal sealed class HeuristicBookContext
             context.AddReferences( paths, document.Path, document.Elements, document.DeclaresBase );
             context.AddWords( document );
             context.AddMedian( document );
+            if ( options.Italicize )
+            {
+                context.AddItalicMarkers( document );
+            }
         }
 
         foreach ( var source in linkSources )
@@ -58,6 +64,17 @@ internal sealed class HeuristicBookContext
 
     /// <summary>How often a word or hyphenated form occurs in the book's text, ignoring case.</summary>
     internal int Occurrences( string word ) => _words.GetValueOrDefault( NormalizeWord( word ) );
+
+    /// <summary>How many marked italic phrases the book writes with this marker.</summary>
+    internal int ItalicMarkerUses( char marker ) => _italicMarkers.GetValueOrDefault( marker );
+
+    private void AddItalicMarkers( HeuristicDocumentModel document )
+    {
+        foreach ( var marker in ItalicPatternHeuristic.Markers( document ) )
+        {
+            _italicMarkers[ marker ] = _italicMarkers.GetValueOrDefault( marker ) + 1;
+        }
+    }
 
     /// <summary>The median length of the document's paragraphs, or of the book's when the document has too few, or none at all.</summary>
     internal double? ReferenceLength( string path ) => _medians.TryGetValue( path, out var median ) ? median : _bookMedian;

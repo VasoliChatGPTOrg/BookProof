@@ -2661,4 +2661,19 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
     <value>The heading it falls under is in another document, which may be numbered on its own.</value>
   </data>
+  <data name="HeuristicItalicize" xml:space="preserve">
+    <value>Set {0} in italics without its markers</value>
+  </data>
+  <data name="HeuristicEvidenceItalicMarkers" xml:space="preserve">
+    <value>The words {0} stand between two plain-text italic markers.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedItalicMarkers" xml:space="preserve">
+    <value>The book marks {1} phrases with {0} this way.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleItalicMarkers" xml:space="preserve">
+    <value>Only this phrase is marked with {0}, which may be a literal character.</value>
+  </data>
+  <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
+    <value>Asterisks also mark notes and ornaments.</value>
+  </data>
 </root>

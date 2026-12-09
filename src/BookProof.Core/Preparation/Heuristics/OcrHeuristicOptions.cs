@@ -22,7 +22,8 @@ public sealed record OcrHeuristicOptions( bool Unwrap = false,
     string SceneBreakClass = OcrHeuristicOptions.DefaultSceneBreakClass,
     bool DetectHeadings = false,
     bool EntityIndent = false,
-    bool RenumberHeadings = false )
+    bool RenumberHeadings = false,
+    bool Italicize = false )
 {
     /// <summary>The print profile's default, just below the median line length.</summary>
     public const double DefaultUnwrapFactor = 0.4;
@@ -42,6 +43,7 @@ public sealed record OcrHeuristicOptions( bool Unwrap = false,
     private const string DetectHeadingsKey = "detectHeadings";
     private const string EntityIndentKey = "entityIndent";
     private const string RenumberHeadingsKey = "renumberHeadings";
+    private const string ItalicizeKey = "italicize";
 
     public static OcrHeuristicOptions Disabled { get; } = new();
 
@@ -54,6 +56,7 @@ public sealed record OcrHeuristicOptions( bool Unwrap = false,
         HeuristicRule.Headings => DetectHeadings,
         HeuristicRule.EntityIndent => EntityIndent,
         HeuristicRule.RenumberHeadings => RenumberHeadings,
+        HeuristicRule.Italicize => Italicize,
         _ => false
     };
 
@@ -76,7 +79,8 @@ public sealed record OcrHeuristicOptions( bool Unwrap = false,
             SceneReplacement: PrintProfiles.Value( profile, SceneReplacementKey ).Text.Trim(),
             DetectHeadings: Flag( DetectHeadingsKey ),
             EntityIndent: Flag( EntityIndentKey ),
-            RenumberHeadings: Flag( RenumberHeadingsKey ) );
+            RenumberHeadings: Flag( RenumberHeadingsKey ),
+            Italicize: Flag( ItalicizeKey ) );
 
         bool Flag( string key ) => PrintProfiles.Value( profile, key ).Flag;
     }

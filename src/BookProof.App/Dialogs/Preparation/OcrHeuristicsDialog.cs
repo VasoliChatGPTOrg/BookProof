@@ -67,6 +67,7 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
             _rules[ HeuristicRule.Headings ],
             _rules[ HeuristicRule.RenumberHeadings ],
             _rules[ HeuristicRule.EntityIndent ],
+            _rules[ HeuristicRule.Italicize ],
             _findings );
         RulesChanged();
     }
@@ -83,7 +84,8 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
         _start.SceneBreakClass,
         Enabled( HeuristicRule.Headings ),
         Enabled( HeuristicRule.EntityIndent ),
-        Enabled( HeuristicRule.RenumberHeadings ) );
+        Enabled( HeuristicRule.RenumberHeadings ),
+        Enabled( HeuristicRule.Italicize ) );
 
     /// <summary>
     /// Says before Apply that the active validation profile will refuse the inline <c>text-indent</c> an entity indent writes
@@ -129,6 +131,7 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
         HeuristicRule.SceneBreaks => UiText.PrintSettingSceneBreaks,
         HeuristicRule.EntityIndent => UiText.PrintSettingEntityIndent,
         HeuristicRule.RenumberHeadings => UiText.PrintSettingRenumberHeadings,
+        HeuristicRule.Italicize => UiText.PrintSettingItalicize,
         _ => UiText.PrintSettingDetectHeadings
     };
 

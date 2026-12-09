@@ -88,6 +88,18 @@ internal sealed class HeuristicTextBlock
         }
     }
 
+    /// <summary>Whether the characters from <paramref name="first"/> to <paramref name="last"/> come from one stretch of source text, with no markup between them.</summary>
+    internal bool Contiguous( int first, int last )
+    {
+        for ( var index = first + 1; index <= last; index ++ )
+        {
+            if ( Origins[ index ].Offset != Origins[ index - 1 ].Offset + Origins[ index - 1 ].Length )
+                return false;
+        }
+
+        return true;
+    }
+
     internal static HeuristicTextBlock Read( HeuristicDocumentModel document, int index, bool runningText, CancellationToken ct )
     {
         var block = new HeuristicTextBlock( document.Elements[ index ], index, runningText );

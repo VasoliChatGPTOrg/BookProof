@@ -10,6 +10,9 @@ internal sealed partial class GuiSuite
         + "<p>* * *</p>\n<p>Ноћ је била тамна, а пут је водио према старом</p>\n<p>селу у којем га нико више није чекао.</p>";
     private const string SecondHeuristicChapter = "<p>CHAPTER 3</p>\n<p>It was a cold morning when the story began.</p>\n<p></p>\n<p>The second paragraph of the morning.</p>";
 
+    // A first chapter whose two paragraphs open with indents typed as non-breaking spaces (#690).
+    private const string IndentedChapter = "<p>&#160;&#160;&#160;&#160;The night was dark.</p>\n<p>&#160;&#160;&#160;&#160;Ноћ је била тамна.</p>";
+
     private void OcrHeuristicReviewChecks()
     {
         // Issue #452 (independently toggle and tune; off by default; each rule reports locations/confidence and before/after, allow
@@ -128,7 +131,7 @@ internal sealed partial class GuiSuite
         Test( "The OCR heuristics review replaces typed paragraph indents with the CSS indent, states a profile that refuses it and applies them once permitted",
             () =>
         {
-            var studio = OpenBooks( IndentHeuristicBook(), IndentHeuristicBook() );
+            var studio = OpenBooks( FirstChapterBook( IndentedChapter ), FirstChapterBook( IndentedChapter ) );
             var ( first, second ) = TransformChapters( studio );
             var refused = TransformBaseline( studio );
             var ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.EntityIndent );
@@ -156,32 +159,47 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private void HeadingLevelReviewCheck()
+    private void HeuristicRuleReviewChecks()
     {
         // Issue #690 (transferred #452 acceptance: headings/levels ... each rule reports before/after, allow acceptance/rejection; no
         // hidden mutation): the review offers Repair sequential heading levels as its own rule, previews a heading that skips a level
         // with the level that closes the gap, and Apply renames it with its ID kept as one step while the Original keeps its bytes.
         Test( "The OCR heuristics review repairs a skipped heading level with its ID kept and applies it as one Undo step",
-            () =>
-        {
-            var studio = OpenBooks( HeadingLevelBook(), HeadingLevelBook() );
-            var ( first, second ) = TransformChapters( studio );
-            var baseline = TransformBaseline( studio );
-            var ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.RenumberHeadings );
-            Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.RenumberHeadings, "book.xhtml", "<h3 id='c1'>Chapter</h3>", "<h2 id='c1'>Chapter</h2>" ) ] )
-                && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.RenumberHeadings, 1 ),
-                "The skipped heading level was not previewed with its repair: " + string.Join( " | ", ChangeRows( dialog ) ) );
-            CheckHeuristicsApplied( studio, dialog, command, baseline, 1, [ ( "<h3 id='c1'>Chapter</h3>", "<h2 id='c1'>Chapter</h2>" ) ] );
-            CheckApplyUndoRedo( studio, first, second, "book.xhtml" );
-            studio.CloseTestSession();
-        } );
+            () => CheckRuleReview( HeuristicRule.RenumberHeadings, "<h1>Part</h1>\n<h3 id='c1'>Chapter</h3>\n<p>The story begins.</p>",
+                ( "<h3 id='c1'>Chapter</h3>", "<h2 id='c1'>Chapter</h2>" ) ) );
+
+        // Issue #690 (transferred #452 acceptance: italic patterns ... each rule reports before/after, allow acceptance/rejection; no
+        // hidden mutation): the review offers Recognize italic patterns as its own rule, previews words between plain-text italic
+        // markers as an italic element without the markers, and Apply writes it as one step while the Original keeps its bytes.
+        Test( "The OCR heuristics review sets words between italic markers in italics and applies it as one Undo step",
+            () => CheckRuleReview( HeuristicRule.Italicize, "<p>It was _very_ late and _truly_ dark.</p>", ( "_very_", "<i>very</i>" ),
+                ( "_truly_", "<i>truly</i>" ) ) );
     }
 
-    /// <summary>The navigation book whose first chapter places a level 3 heading right under a level 1 heading.</summary>
-    private Book HeadingLevelBook()
+    /// <summary>
+    /// Opens the review over a first chapter holding <paramref name="body"/>, previews only <paramref name="rule"/>, checks that it
+    /// proposes exactly <paramref name="changes"/> with high confidence, then applies them and checks the written chapter, one Undo
+    /// and Redo.
+    /// </summary>
+    private void CheckRuleReview( HeuristicRule rule, string body, params ( string Before, string After )[] changes )
+    {
+        var studio = OpenBooks( FirstChapterBook( body ), FirstChapterBook( body ) );
+        var ( first, second ) = TransformChapters( studio );
+        var baseline = TransformBaseline( studio );
+        var ( dialog, command ) = PreviewHeuristic( studio, rule );
+        Check( ChangeRows( dialog ).SequenceEqual( changes.Select( ( change, index ) => HeuristicRow( index + 1, rule, "book.xhtml", change.Before, change.After ) ) )
+            && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( rule, changes.Length ),
+            $"The {rule} proposals were not previewed with their before and after: " + string.Join( " | ", ChangeRows( dialog ) ) );
+        CheckHeuristicsApplied( studio, dialog, command, baseline, 1, changes );
+        CheckApplyUndoRedo( studio, first, second, "book.xhtml" );
+        studio.CloseTestSession();
+    }
+
+    /// <summary>The navigation book whose first chapter holds the given body.</summary>
+    private Book FirstChapterBook( string body )
     {
         var book = NavigationBook();
-        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", TransformRuleSource( "<h1>Part</h1>\n<h3 id='c1'>Chapter</h3>\n<p>The story begins.</p>" ) ) );
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", TransformRuleSource( body ) ) );
         return book;
     }
 
@@ -202,15 +220,6 @@ internal sealed partial class GuiSuite
         Find<CheckBox>( dialog, "Heuristic" + rule ).IsChecked = true;
         RunTransformDryRun( dialog );
         return ( dialog, command );
-    }
-
-    /// <summary>The navigation book whose first chapter opens two paragraphs with indents typed as non-breaking spaces.</summary>
-    private Book IndentHeuristicBook()
-    {
-        var book = NavigationBook();
-        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml",
-            TransformRuleSource( "<p>&#160;&#160;&#160;&#160;The night was dark.</p>\n<p>&#160;&#160;&#160;&#160;Ноћ је била тамна.</p>" ) ) );
-        return book;
     }
 
     private StudioWindow OpenHeuristicBooks() => OpenBooks( HeuristicBook(), HeuristicBook() );
@@ -257,6 +266,7 @@ internal sealed partial class GuiSuite
         HeuristicRule.SceneBreaks => UiText.PrintSettingSceneBreaks,
         HeuristicRule.EntityIndent => UiText.PrintSettingEntityIndent,
         HeuristicRule.RenumberHeadings => UiText.PrintSettingRenumberHeadings,
+        HeuristicRule.Italicize => UiText.PrintSettingItalicize,
         _ => UiText.PrintSettingDetectHeadings
     };
 }

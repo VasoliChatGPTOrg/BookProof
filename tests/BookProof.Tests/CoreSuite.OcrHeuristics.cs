@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     private static readonly OcrHeuristicOptions EveryHeuristic = new( Unwrap: true, Dehyphenate: true, BlankParagraphs: true, SceneBreaks: true, DetectHeadings: true,
-        EntityIndent: true, RenumberHeadings: true );
+        EntityIndent: true, RenumberHeadings: true, Italicize: true );
 
     // Running text that OCR split in English, Serbian Latin and Serbian Cyrillic, beside structures a join must never cross.
     private const string UnwrapBody = "<p>The night was dark and the road ran on toward the old</p>\n<p>village where nobody waited for him any more.</p>\n"
@@ -56,6 +56,12 @@ internal sealed partial class CoreSuite
     // heading in an aside that keeps its level and opens none.
     private const string SkippingHeadings = "<h1>Part One</h1>\n<h3>Chapter 1</h3>\n<p>Text.</p>\n<h5 class='minor'>A section</h5>\n<p>Text.</p>\n"
         + "<h3>Chapter 2</h3>\n<h4>Section 2.1</h4>\n<aside><h6>Sidebar</h6></aside>\n<h6>Deep</h6>";
+
+    // Plain-text italic markers in English, Serbian Latin and Serbian Cyrillic (#690, transferred from #452 italicize), beside
+    // underscores inside a word, a note mark, literal code, a pair split by markup and a bold marker pair.
+    private const string ItalicBody = "<p>She said it was _very_ important and _truly_ urgent.</p>\n<p>Read *The Hobbit* again.</p>\n"
+        + "<p>The variable snake_case_name stays.</p>\n<p>A note mark *1* stays.</p>\n<p>Code <code>_x_</code> stays.</p>\n"
+        + "<p>Split _across <b>markup</b>_ stays.</p>\n<p>Bold **strong** stays.</p>\n<p>Rekla je _reč_, a ćirilica _реч_.</p>";
 
     private async Task OcrHeuristicChecks()
     {
@@ -109,6 +115,12 @@ internal sealed partial class CoreSuite
         // a heading without a skip and a heading outside running text keep their levels.
         await Test( "OCR heading level repair closes skipped levels across the book, keeps attributes and grades a skip across documents lower",
             CheckOcrHeadingLevels );
+        // Issue #690 (transferred #452 acceptance: italic patterns ... use evidence and context rather than unconditional guess; each
+        // rule reports confidence and before/after): words between a pair of underscores or asterisks become italic without the
+        // markers in every script, a single or asterisk pair is graded lower, and markers inside a word, around digits, in code,
+        // across markup or doubled for bold stay as written.
+        await Test( "OCR italic pattern recognition italicizes marked words in every script and leaves word-internal, numeric, literal, split and bold markers",
+            CheckOcrItalicPatterns );
     }
 
     private static Task CheckOcrHeuristicSwitches()
@@ -262,18 +274,20 @@ internal sealed partial class CoreSuite
                 ( "<p style='color: red'>&#x2003;", "<p style='color: red; text-indent: 1em'>", HeuristicConfidence.High ),
                 ( "<p>&#160;&#160;&#160;", "<p style=\"text-indent: 0.75em\">", HeuristicConfidence.Medium ),
                 ( "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">", HeuristicConfidence.Medium ) ] );
-        Check( indents[ 3 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.SingleIndent ] )
-            && indents[ 4 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.RepeatedIndent, HeuristicEvidenceKind.IndentedLines ] )
+        Check( Observed( indents[ 3 ], HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.SingleIndent )
+            && Observed( indents[ 4 ], HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.RepeatedIndent, HeuristicEvidenceKind.IndentedLines )
             && indents[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, "1em" ),
             "The entity indent evidence or description was wrong" );
-
-        var applied = AcceptAll( IndentBody, indents );
-        Check( applied.Contains( "<p style=\"text-indent: 1em\">The first paragraph", StringComparison.Ordinal )
-            && applied.Contains( "<p style=\"text-indent: 0.75em\"><em>Markup</em>", StringComparison.Ordinal )
-            && applied.Contains( "<p>&#160;Only one space", StringComparison.Ordinal ) && applied.Contains( "<p><em>&#160;&#160;</em>The indent", StringComparison.Ordinal )
-            && applied.Contains( "<p style='text-indent: 2em'>&#160;&#160;An author", StringComparison.Ordinal )
-            && applied.Contains( "<br/>&#160;&#160;&#160;&#160;and its", StringComparison.Ordinal ) && applied.Contains( "<h2>&#160;&#160;A heading", StringComparison.Ordinal ),
-            "Accepting the entity indents changed more than the typed indents: " + applied );
+        CheckAcceptedKeeps( IndentBody,
+            indents,
+            "the typed indents",
+            "<p style=\"text-indent: 1em\">The first paragraph",
+            "<p style=\"text-indent: 0.75em\"><em>Markup</em>",
+            "<p>&#160;Only one space",
+            "<p><em>&#160;&#160;</em>The indent",
+            "<p style='text-indent: 2em'>&#160;&#160;An author",
+            "<br/>&#160;&#160;&#160;&#160;and its",
+            "<h2>&#160;&#160;A heading" );
         return Task.CompletedTask;
     }
 
@@ -291,11 +305,38 @@ internal sealed partial class CoreSuite
                 ( "book.xhtml", "<h4>Deep</h4>", 4, HeuristicConfidence.High ),
                 ( "second.xhtml", "<h2 id='c3'>Chapter 3</h2>", 2, HeuristicConfidence.Medium ) ] );
         Check( repairs[ 1 ].Evidence is [ { Kind: HeuristicEvidenceKind.SkippedHeadingLevel, Supports: true, Measure: 5, Threshold: 3 } ]
-            && repairs[ 5 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.SkippedHeadingLevel, HeuristicEvidenceKind.SkipAcrossDocuments ] )
+            && Observed( repairs[ 5 ], HeuristicEvidenceKind.SkippedHeadingLevel, HeuristicEvidenceKind.SkipAcrossDocuments )
             && repairs[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicRenumberHeading, "Chapter 1", 2 ),
             "The heading level evidence or description was wrong" );
         Check( Proposals( "<h2>First</h2>\n<p>Text.</p>\n<h3>Next</h3>\n<h2>Again</h2>\n<h4>Deeper</h4>", Only( HeuristicRule.RenumberHeadings ) ) is [ { After: "<h3>Deeper</h3>" } ],
             "The first heading or a heading without a skip changed its level" );
+        return Task.CompletedTask;
+    }
+
+    private static Task CheckOcrItalicPatterns()
+    {
+        var italics = Proposals( ItalicBody, Only( HeuristicRule.Italicize ) );
+        CheckListed( "italic patterns",
+            italics,
+            italic => ( italic.Subject, italic.Before, italic.After, italic.Confidence ),
+            [ ( "very", "_very_", "<i>very</i>", HeuristicConfidence.High ),
+                ( "truly", "_truly_", "<i>truly</i>", HeuristicConfidence.High ),
+                ( "The Hobbit", "*The Hobbit*", "<i>The Hobbit</i>", HeuristicConfidence.Low ),
+                ( "reč", "_reč_", "<i>reč</i>", HeuristicConfidence.High ),
+                ( "реч", "_реч_", "<i>реч</i>", HeuristicConfidence.High ) ] );
+        Check( italics[ 0 ].Evidence.Select( item => ( item.Kind, item.Measure ) ).SequenceEqual( [ ( HeuristicEvidenceKind.ItalicMarkers, 0d ), ( HeuristicEvidenceKind.RepeatedItalicMarkers, 4d ) ] )
+            && Observed( italics[ 2 ], HeuristicEvidenceKind.ItalicMarkers, HeuristicEvidenceKind.SingleItalicMarkers, HeuristicEvidenceKind.AsteriskMarkers )
+            && italics[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicItalicize, "very" ),
+            "The italic pattern evidence or description was wrong" );
+        CheckAcceptedKeeps( ItalicBody,
+            italics,
+            "the marked words",
+            "it was <i>very</i> important and <i>truly</i> urgent",
+            "snake_case_name",
+            "*1*",
+            "<code>_x_</code>",
+            "_across <b>markup</b>_",
+            "**strong**" );
         return Task.CompletedTask;
     }
 
@@ -388,7 +429,8 @@ internal sealed partial class CoreSuite
         SceneBreaks = rule == HeuristicRule.SceneBreaks,
         DetectHeadings = rule == HeuristicRule.Headings,
         EntityIndent = rule == HeuristicRule.EntityIndent,
-        RenumberHeadings = rule == HeuristicRule.RenumberHeadings
+        RenumberHeadings = rule == HeuristicRule.RenumberHeadings,
+        Italicize = rule == HeuristicRule.Italicize
     };
 
     /// <summary>Content documents in reading order whose bodies hold the given markup, with the EPUB namespace declared.</summary>
@@ -398,6 +440,16 @@ internal sealed partial class CoreSuite
     /// <summary>The proposals for one document, book.xhtml, whose body holds <paramref name="body"/>.</summary>
     private static ImmutableArray<HeuristicProposal> Proposals( string body, OcrHeuristicOptions options ) =>
         OcrHeuristics.Analyze( HeuristicBook( ( "book.xhtml", body ) ), options ).Proposals;
+
+    /// <summary>Whether a proposal rests on exactly these observations, in order.</summary>
+    private static bool Observed( HeuristicProposal proposal, params HeuristicEvidenceKind[] kinds ) => proposal.Evidence.Select( item => item.Kind ).SequenceEqual( kinds );
+
+    /// <summary>Accepts every proposal for <paramref name="body"/> and checks that the result holds each expected stretch.</summary>
+    private static void CheckAcceptedKeeps( string body, ImmutableArray<HeuristicProposal> proposals, string what, params string[] expected )
+    {
+        var applied = AcceptAll( body, proposals );
+        Check( expected.All( stretch => applied.Contains( stretch, StringComparison.Ordinal ) ), $"Accepting changed more than {what}: " + applied );
+    }
 
     /// <summary>Checks that the proposals, each described as <paramref name="describe"/> reads it, are exactly the expected ones in order.</summary>
     private static void CheckListed<T>( string what, IEnumerable<HeuristicProposal> proposals, Func<HeuristicProposal, T> describe, T[] expected )

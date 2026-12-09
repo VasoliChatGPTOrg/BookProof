@@ -123,37 +123,17 @@ internal static class EntityIndentHeuristic
 
         if ( characters == 0 || width < MinimumIndent || end == text.Length || block.Breaks.Any( position => position < end ) )
             return null;
-        if ( !document.OnlySpaceBetween( block.Element.OpenEnd, origins[ 0 ].Offset ) || !Contiguous( origins, end ) )
+        if ( !document.OnlySpaceBetween( block.Element.OpenEnd, origins[ 0 ].Offset ) || !block.Contiguous( 0, end - 1 ) )
             return null;
 
         return new( characters, width, origins[ end - 1 ].Offset + origins[ end - 1 ].Length );
     }
 
-    /// <summary>Whether the first characters come from one stretch of source text, with no markup between them.</summary>
-    private static bool Contiguous( ImmutableArray<SourceTextRange> origins, int count )
-    {
-        for ( var index = 1; index < count; index ++ )
-        {
-            if ( origins[ index ].Offset != origins[ index - 1 ].Offset + origins[ index - 1 ].Length )
-                return false;
-        }
-
-        return true;
-    }
-
     private static bool DeclaresIndent( SourceElement element ) => InlineStyle.Parse( element.Attribute( MarkupAttributes.Style, "" ) )
         .Any( declaration => InlineStyle.SameProperty( declaration.Property, CssProperties.TextIndent ) );
 
-    private static bool HasLineBreak( HeuristicDocumentModel document, HeuristicTextBlock block )
-    {
-        for ( var index = block.Index + 1; index < document.Elements.Length && document.Elements[ index ].Start < block.Element.CloseStart; index ++ )
-        {
-            if ( document.Elements[ index ].Local == HtmlTags.LineBreak )
-                return true;
-        }
-
-        return false;
-    }
+    private static bool HasLineBreak( HeuristicDocumentModel document, HeuristicTextBlock block ) =>
+        document.Descendants( block ).Any( element => element.Local == HtmlTags.LineBreak );
 
     /// <summary>The width as a CSS length, to a hundredth of an em.</summary>
     private static string Em( double width ) => Math.Round( width, 2 ).ToString( "0.##", CultureInfo.InvariantCulture ) + "em";

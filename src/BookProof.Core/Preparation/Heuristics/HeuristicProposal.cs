@@ -3,13 +3,13 @@ namespace Vipl.BookProof.Core;
 /// <summary>An OCR heuristic that can be turned on and tuned on its own; every rule is off unless the options enable it.</summary>
 public enum HeuristicRule
 {
-    Unwrap, Dehyphenate, BlankParagraphs, SceneBreaks, Headings, EntityIndent, RenumberHeadings
+    Unwrap, Dehyphenate, BlankParagraphs, SceneBreaks, Headings, EntityIndent, RenumberHeadings, Italicize
 }
 
 /// <summary>What an accepted proposal does to its source range.</summary>
 public enum HeuristicAction
 {
-    JoinParagraphs, JoinWord, KeepCompoundHyphen, RemoveBlankParagraph, ReplaceSceneBreak, MarkHeading, ReplaceEntityIndent, RenumberHeading
+    JoinParagraphs, JoinWord, KeepCompoundHyphen, RemoveBlankParagraph, ReplaceSceneBreak, MarkHeading, ReplaceEntityIndent, RenumberHeading, Italicize
 }
 
 /// <summary>How strongly the evidence supports a proposal: each piece of opposing or missing evidence lowers it.</summary>
@@ -58,7 +58,11 @@ public enum HeuristicEvidenceKind
     SingleIndent,
     IndentedLines,
     SkippedHeadingLevel,
-    SkipAcrossDocuments
+    SkipAcrossDocuments,
+    ItalicMarkers,
+    RepeatedItalicMarkers,
+    SingleItalicMarkers,
+    AsteriskMarkers
 }
 
 /// <summary>
@@ -108,6 +112,10 @@ public sealed record HeuristicEvidence( HeuristicEvidenceKind Kind, bool Support
         HeuristicEvidenceKind.IndentedLines => ErrorText.HeuristicEvidenceIndentedLines,
         HeuristicEvidenceKind.SkippedHeadingLevel => ErrorText.Format( ErrorText.HeuristicEvidenceSkippedHeadingLevel, Count, ( int ) Threshold ),
         HeuristicEvidenceKind.SkipAcrossDocuments => ErrorText.HeuristicEvidenceSkipAcrossDocuments,
+        HeuristicEvidenceKind.ItalicMarkers => ErrorText.Format( ErrorText.HeuristicEvidenceItalicMarkers, Subject ),
+        HeuristicEvidenceKind.RepeatedItalicMarkers => ErrorText.Format( ErrorText.HeuristicEvidenceRepeatedItalicMarkers, Subject, Count ),
+        HeuristicEvidenceKind.SingleItalicMarkers => ErrorText.Format( ErrorText.HeuristicEvidenceSingleItalicMarkers, Subject ),
+        HeuristicEvidenceKind.AsteriskMarkers => ErrorText.HeuristicEvidenceAsteriskMarkers,
         _ => throw new ArgumentOutOfRangeException( nameof( Kind ) )
     };
 
@@ -152,6 +160,7 @@ public sealed record HeuristicProposal( HeuristicRule Rule,
         HeuristicAction.MarkHeading => ErrorText.Format( ErrorText.HeuristicMarkHeading, Subject, Level ),
         HeuristicAction.ReplaceEntityIndent => ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, Subject ),
         HeuristicAction.RenumberHeading => ErrorText.Format( ErrorText.HeuristicRenumberHeading, Subject, Level ),
+        HeuristicAction.Italicize => ErrorText.Format( ErrorText.HeuristicItalicize, Subject ),
         _ => throw new ArgumentOutOfRangeException( nameof( Action ) )
     };
 

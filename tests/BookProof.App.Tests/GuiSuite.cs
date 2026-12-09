@@ -105,7 +105,7 @@ internal sealed partial class GuiSuite : IDisposable
         TextNormalizationChecks();
         OcrHeuristicReviewChecks();
         EntityIndentReviewCheck();
-        HeadingLevelReviewCheck();
+        HeuristicRuleReviewChecks();
         StructureReviewChecks();
         CssRuleEditorChecks();
         HtmlRuleEditorChecks();

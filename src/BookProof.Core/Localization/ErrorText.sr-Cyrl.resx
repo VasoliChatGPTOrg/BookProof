@@ -2662,4 +2662,19 @@
   <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
     <value>Наслов под којим стоји налази се у другом документу, који може имати сопствену нумерацију.</value>
   </data>
+  <data name="HeuristicItalicize" xml:space="preserve">
+    <value>Постави {0} у курзив без ознака</value>
+  </data>
+  <data name="HeuristicEvidenceItalicMarkers" xml:space="preserve">
+    <value>Речи {0} стоје између две текстуалне ознаке курзива.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedItalicMarkers" xml:space="preserve">
+    <value>Књига овако ознаком {0} обележава {1} израза.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleItalicMarkers" xml:space="preserve">
+    <value>Само је овај израз обележен ознаком {0}, која може бити дословни знак.</value>
+  </data>
+  <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
+    <value>Звездице означавају и напомене и украсе.</value>
+  </data>
 </root>

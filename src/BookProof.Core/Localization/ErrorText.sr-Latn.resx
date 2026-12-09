@@ -2661,4 +2661,19 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
     <value>Naslov pod kojim stoji nalazi se u drugom dokumentu, koji može imati sopstvenu numeraciju.</value>
   </data>
+  <data name="HeuristicItalicize" xml:space="preserve">
+    <value>Postavi {0} u kurziv bez oznaka</value>
+  </data>
+  <data name="HeuristicEvidenceItalicMarkers" xml:space="preserve">
+    <value>Reči {0} stoje između dve tekstualne oznake kurziva.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedItalicMarkers" xml:space="preserve">
+    <value>Knjiga ovako oznakom {0} obeležava {1} izraza.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleItalicMarkers" xml:space="preserve">
+    <value>Samo je ovaj izraz obeležen oznakom {0}, koja može biti doslovni znak.</value>
+  </data>
+  <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
+    <value>Zvezdice označavaju i napomene i ukrase.</value>
+  </data>
 </root>

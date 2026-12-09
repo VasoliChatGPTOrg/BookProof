@@ -158,7 +158,7 @@ internal static class HeuristicMarkup
 
     private static bool IsClass( SourceAttribute attribute ) => attribute is { Local: MarkupAttributes.Class, Namespace.Length: 0 };
 
-    private static string Prefix( SourceElement element ) => element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ];
+    internal static string Prefix( SourceElement element ) => element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ];
 
     private static bool HasText( string source, SourceElement element )
     {
