@@ -238,9 +238,9 @@ def inspect_projects(root, module, projects, kind, jb, report_dir):
            *('-p:' + p for p in properties))
     report_dir.mkdir(parents=True, exist_ok=True)
     report = report_dir / (kind + '.sarif')
-    includes = ';'.join('../../' + str(PurePosixPath(p).parent) + '/**' for p in projects)
+    # The narrow solution, not a report-only file mask, is the inspection scope.
     invoke(root, jb, 'inspectcode', str(solution), '--no-build', '--swea',
-           '--severity=HINT', '--include=' + includes,
+           '--severity=HINT',
            '--exclude=**/external/**;**/bin/**;**/obj/**',
            '--properties=' + ';'.join(properties),
            '--caches-home=' + str(work / ('inspect-cache-' + kind)),

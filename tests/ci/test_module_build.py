@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from threading import Event
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -116,6 +117,36 @@ class ModuleBuildTests(unittest.TestCase):
                 builds.clear()
                 materialize(root, plan(registry, files))
                 self.assertEqual(['BookProof.Module.C'], builds)
+
+    def test_independent_modules_overlap_but_dependent_waits_for_verified_package(self):
+        modules = [module('B', ['A']), module('C'), module('A')]
+        composition = plan({'schema': 1, 'modules': modules}, inputs(modules))
+        a_started, c_started, a_finished = Event(), Event(), Event()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'BookProof.slnx').write_text('<Solution/>')
+
+            def fake_build(root, composition, m, jb, report_dir):
+                if m['id'].endswith('.A'):
+                    a_started.set()
+                    self.assertTrue(c_started.wait(10), 'Independent module C did not start')
+                elif m['id'].endswith('.C'):
+                    c_started.set()
+                    self.assertTrue(a_started.wait(10), 'Independent module A did not start')
+                else:
+                    self.assertTrue(a_finished.is_set(), 'B started before A finished')
+                    self.assertTrue(any((root / WORK / 'feed').glob('BookProof.Module.A.*.nupkg')))
+                    self.assertTrue(any((root / CACHE).glob('BookProof.Module.A.*.nupkg.json')))
+                package = root / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
+                with zipfile.ZipFile(package, 'w') as archive:
+                    archive.writestr(m['id'] + '.nuspec', '<package><metadata><id>' + m['id'] +
+                                     '</id><version>' + m['version'] + '</version></metadata></package>')
+                if m['id'].endswith('.A'):
+                    a_finished.set()
+                return package
+
+            with patch('module_build.build_isolated', side_effect=fake_build):
+                self.assertEqual(3, len(materialize(root, composition, workers=2)))
 
     def test_failed_own_source_inspection_prevents_production_build(self):
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
