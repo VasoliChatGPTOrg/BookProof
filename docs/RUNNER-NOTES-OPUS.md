@@ -25,6 +25,53 @@ All handover entries through `4e2968c2` have been transferred into their tracked
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+### Verification of the VasoliChatGPT-assigned `runner: opus` issues (2026-12-09)
+
+The owner asked the runner to check these issues and to finish what is missing. #602, #588, #470, #464 and #393 carry `active` and were changed today by the other session, so they are left to it. The read-only check below was run against main at 61b6a618.
+
+**CI used:**
+- Build 858: the [`test` job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48369308726/job/148537020509) passed on 5a8bb49f, which contains every commit of these three issues.
+- Build 776 on ec38fbd: [all seven desktop packages passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47552849938). This is the last fully green build.
+- Mobile 104 on 5a8bb49f: [Android exited during startup and iOS timed out in `simctl install`](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48369308188). Fixes followed in b85decb3 and 367336d5.
+- Mobile 109 on 367336d5: [Android 12 AOSP startup PASS](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48377456214/job/148566498537). This is the first native Android startup evidence. iOS was still running at the time of the check.
+
+**#444 conversion profile schema: not ready to close.**
+- Met:
+  - typed, versioned settings (33ef8bb1, 23e55726);
+  - precedence (`PrintSettingResolver`, `CoreSuite.PrintPrecedence`);
+  - view state kept separate;
+  - unknown fields round-trip;
+  - a single registry;
+  - round-trip, reset and preset tests;
+  - GUI tests on a CI-passed SHA.
+- Missing:
+  - a typed profile asset model (an `assets` field exists only as an unknown field, `PrintProfileFile.cs:33`);
+  - profile transform rules (`PrintTransformRule`) are stored but never run on the output copy;
+  - verification of the dependent views (print output and preview).
+- The runner takes the asset model and running the rules next.
+
+**#516 native graphics stack: close after one green desktop packaging run.**
+- Met at build 776: the stack, the aligned PDFium packages, all desktop architectures, browser WASM, rendering tests and the #402 reassessment.
+- Since then, HarfBuzzSharp moved to 15.0.0.100 (ad663c8b). Only build 855's win-x64 package was verified with it.
+- Needed: one build whose seven desktop package jobs pass on a SHA after ad663c8b. Mobile native rendering beyond startup belongs to #518/#575.
+- The stale "HarfBuzzSharp 14" comment is corrected in this push.
+
+**#518 mobile and WASM workloads: cannot close yet.**
+- Met:
+  - workloads;
+  - pinned Xcode, with no `ValidateXcodeVersion`;
+  - documented minima (Android API 31; iOS raised to 17 for PDFium 160);
+  - all heads build;
+  - Android emulator startup (mobile 109);
+  - browser on Chromium, Firefox and WebKit;
+  - honest blocker reporting.
+- Missing:
+  - an iOS simulator startup pass on iPhone and iPad (wait for mobile 109/110);
+  - documentation of the Google Play and App Store submission requirements, separately from the minima;
+  - a recorded runtime choice per platform (CoreCLR/Mono/AOT).
+- Needs the owner: iOS device signing and Android device runs (overlaps #575).
+- The runner takes the two documentation points.
+
 ### Ready to close: CI evidence for the delivered `runner: opus` issues (2026-12-09)
 
 Evidence: the `test` job of main build 858 passed on `5a8bb49f`, which contains every delivery below: [job 148537020509](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48369308726/job/148537020509). The owner's decisions of 2026-12-09, recorded below, settle their pending points. InspectCode and Qodana are still red on main; that repair is tracked separately and is not part of these issues' acceptance criteria.
