@@ -25,7 +25,76 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A correction belongs to a new immutable SHA. Do not publish or validate the
+  # old SHA after a bot push. PRs and tags stay read-only; feature branches can
+  # request a cleanup manually rather than racing parallel agent work.
+  autofix:
+    name: Deterministic source cleanup
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' || github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      pushed: ${{ steps.publish.outputs.pushed }}
+    steps:
+      - name: Check whether automatic commits are enabled
+        id: enabled
+        env:
+          AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+        run: |
+          if [ -n "$AUTOFIX_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Automatic cleanup commits are disabled until AUTOFIX_TOKEN is configured." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v7
+        if: steps.enabled.outputs.enabled == 'true'
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        if: steps.enabled.outputs.enabled == 'true'
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Install pinned ReSharper command line tools
+        if: steps.enabled.outputs.enabled == 'true'
+        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      - name: Apply and verify deterministic cleanup
+        if: steps.enabled.outputs.enabled == 'true'
+        run: python3 scripts/auto_cleanup.py --jb "$RUNNER_TEMP/resharper/jb" --patch "$RUNNER_TEMP/autofix.patch"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.enabled.outputs.enabled == 'true' }}
+        with:
+          name: deterministic-cleanup-patch
+          path: ${{ runner.temp }}/autofix.patch
+          if-no-files-found: ignore
+      - name: Commit corrections and trigger a fresh build
+        id: publish
+        if: steps.enabled.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+        run: |
+          if git diff --quiet HEAD; then
+            echo "No automatic corrections needed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Use a normal fast-forward push, never overwrite another runner's changes.
+          gh auth setup-git
+          current=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "Branch moved during cleanup. Candidate retained; the newer push is responsible for its own build."
+            exit 1
+          fi
+          git add -u
+          git -c user.name="BookProof AutoFix" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Apply deterministic code cleanup"
+          git push origin "HEAD:$GITHUB_REF"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "Corrections pushed; a new build verifies commit $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
+
   prepare:
+    needs: autofix
+    if: ${{ !cancelled() && (needs.autofix.result == 'skipped' || (needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true')) }}
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -295,6 +364,7 @@ jobs:
 
   # Independent runners, all analyzing the same event SHA (owner request, #543).
   qodana:
+    needs: prepare
     uses: ./.github/workflows/qodana.yml
     permissions:
       contents: read
@@ -303,6 +373,7 @@ jobs:
     secrets: inherit
 
   inspectcode:
+    needs: prepare
     name: JetBrains InspectCode (zero warnings)
     runs-on: ubuntu-latest
     # Solution-wide analysis (needed for the unused and accessibility inspections) cannot be split by project: a
@@ -379,6 +450,7 @@ jobs:
         run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
 
   codeql:
+    needs: prepare
     name: CodeQL (zero findings)
     runs-on: ubuntu-latest
     timeout-minutes: 90
