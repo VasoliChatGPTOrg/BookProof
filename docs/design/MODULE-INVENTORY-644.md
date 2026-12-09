@@ -1,0 +1,880 @@
+# Module boundaries and dependency inventory (MOD-01, #644)
+
+This document is the boundary inventory for the modular architecture epic
+[#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643). It maps the
+current projects, functional units, shared state and CI cost, proposes module
+owners with their required and optional edges, names the contracts that cross
+those boundaries and orders the migration. The last part is the architecture
+decision record (ADR) for the boundaries.
+
+It builds on the [#527 audit](ARCHITECTURE-AUDIT-527.md) and on the
+technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does not
+repeat their findings; it measures what they mean for module boundaries. It
+changes no source code, tests or workflows.
+
+## Reviewed state
+
+| Item | Value |
+| --- | --- |
+| Reviewed SHA | `3022b5cc` (main, 9 December 2026). The measurements started at `29c11849` and were repeated after rebasing onto `3022b5cc`, which adds TD-79/TD-84 (`ba74504d`), the TD-75 analyzer change (`de587c3b`) and touch layout (#573). |
+| CI at the reviewed SHA | Not run when measured. Build 868 for `29c11849` (the first run with GUI shards, #676) was still pending behind build 858. The CI baseline below uses builds 855, 856, 858 and 776 and mobile runs 92 and 104. |
+| Technical-debt status on main | TD-80 (#633) at `b0ff9ccf`; TD-79 (#632) and TD-84 (#637) at `ba74504d`. All three issues were still open, waiting for CI evidence. TD-81, TD-82, TD-83, TD-85, TD-86 and TD-87 are not implemented. |
+| Scope | `src/*` (all eight projects), `tests/BookProof.App.Tests`, `tests/BookProof.Tests`, `tests/ci`, `.github/workflows/build.yml` and `mobile.yml`, and GitHub Actions run and job data |
+| Not built or run | No application build and no test suite was run for the inventory. Only `scripts/format_code.py` and `python3 -m unittest discover -s tests/ci` were run, as required for a documentation change. The source numbers come from scripts over the source text at `3022b5cc`. The CI numbers come from the GitHub API. |
+| Not consulted | The FR17-TEST proof of concept that #643 mentions. This session had no read access to that repository. |
+
+### Method
+
+1. **Projects and packages.** Every `ProjectReference` and `PackageReference`
+   in `src/*/*.csproj`, `tests/*/*.csproj` and `tools/*/*.csproj`, plus the
+   conditional `Compile Remove` items of `BookProof.SingleView`, and the two
+   PeachPDF projects that `BookProof.Print` references.
+2. **Functional units.** Each of the 479 C# files in `src/BookProof.App` is
+   assigned to one of 17 inventory units by an ordered list of path rules (the
+   appendix lists them). The rules follow the `Studio/` folder structure and the
+   slices of #643. Where a folder mixes families, a file-name rule wins. For
+   example, `Studio/Editing/Typography/StudioWindow.Proofing*.cs` is assigned to
+   proofing, and `StudioWindow.Typography.cs` to formatting.
+3. **Commands.** `scripts/command_matrix.py` (#471) supplies the 352 literal
+   catalog IDs. A command belongs to the unit of the partial that declares its
+   handler method, as named in the `Register( id, handler, … )` statement.
+   Without such a statement, it belongs to the unit of the file that registers
+   it. With this rule, the References block registered inline in
+   `Shell/Commands/StudioWindow.Actions.cs` counts as references, not shell.
+4. **Coupling.** This step uses the #527 cross-partial heuristic over the 174
+   `partial class StudioWindow` files. A member declared in exactly one partial
+   gets an edge from each other partial that references it unqualified. File
+   edges are aggregated to unit edges, and Tarjan's algorithm finds the
+   strongly connected components. A mutable member is a non-readonly,
+   non-static, non-const field or an auto-property with a setter.
+5. **Change context.** Representative handler closures (depths 1–3) are
+   computed as in #527. Commit spread uses `git log --no-merges --name-only`
+   over files that exist at the reviewed SHA.
+6. **Tokens.** The token counts use a regular-expression lexer over C#, with
+   comments removed. Over all of `src/` it counts 851,496 tokens, while the
+   repository's Roslyn tool (`tools/BookProof.CodeMetrics`) counts 853,913
+   C# syntax tokens: within 0.3%. The per-unit token numbers are that
+   approximation.
+7. **CI.** The run data comes from
+   `gh api repos/VasoliChatGPTOrg/BookProof/actions/runs?branch=main` and each
+   run's `jobs` endpoint. Job time is `completed_at − started_at` and
+   step time is computed the same way. Runner minutes are unweighted wall-clock
+   job minutes. The repository is public, so GitHub-hosted minutes are not
+   billed, and no macOS multiplier is applied.
+
+The scripts were throwaway measurement scripts and are not committed: a
+committed, tested inventory tool belongs to MOD-31 (#675) once the module
+manifests of MOD-02 exist. The appendix gives enough to reproduce every number.
+Like the #527 numbers, these are heuristics. They show where coupling is, not
+exact member counts, and are context rather than targets.
+
+## 1. Current projects and dependency graph
+
+### Projects
+
+| Project | Target | Kind | Project references | Notable packages | Nonblank lines / tokens ≈ |
+| --- | --- | --- | --- | --- | ---: |
+| `BookProof.Generators` | netstandard2.0 | Roslyn source generators (localization accessors, styled properties) | none | Microsoft.CodeAnalysis.CSharp 5.12 (private) | 156 / 1.6k |
+| `BookProof.Core` | net11.0 | Domain: books, markup, source, editing session, review, references, print model, preparation, workspace state | Generators (analyzer only) | AngleSharp, AngleSharp.Css, DiffPlex | 53,627 / 428.6k |
+| `BookProof.Print` | net11.0 | Print engine (layout, PDF writing) | Core; `external/PeachPDF` PeachBrackets and PeachDrawing.PDF (which pull in PeachDrawing, .Core, .Text and PeachPDF.SourceGenerators) | via PeachPDF: MimeKit.Core, PeachImage, System.Security.Cryptography.Pkcs | 2,675 / 19.1k |
+| `BookProof.App` | net11.0 WinExe | Desktop head **and** the whole Studio UI (shell and every feature) | Core, Print, Generators (analyzer) | Avalonia.Desktop, Themes.Fluent, Fonts.Inter, AvaloniaEdit, PDFtoImage, Svg.Skia, SkiaSharp, HarfBuzzSharp, Microsoft.Extensions.* | 53,060 / 399.5k |
+| `BookProof.SingleView` | net11.0; net11.0-browser | Recompiles all `BookProof.App` sources as linked items, minus `Program.cs`, `App.Desktop.cs`, `Startup/DistributionVerification.cs`, `Startup/Credentials/**` and `Print/PrintEngine.cs`, and adds single-view replacements | Core, Generators (analyzer); **not** Print | Same UI packages as App; PDFium per target | 385 / 2.3k |
+| `BookProof.Browser` | net11.0-browser | Browser head, `TrimMode=full` | SingleView | Avalonia.Browser | 18 |
+| `BookProof.Android` | net11.0-android | Android head (arm64, x64), `TrimMode=partial` | SingleView | Avalonia.Android | 25 |
+| `BookProof.iOS` | net11.0-ios | iOS head (simulator only) | SingleView | Avalonia.iOS | 20 |
+| `tests/BookProof.Tests` | net11.0 | Core and Print suite (144 files, 27.7k lines) | Core, Print, Generators | Microsoft.CodeAnalysis.CSharp | — |
+| `tests/BookProof.App.Tests` | net11.0 | Headless GUI suite (209 files, 34.9k lines) | App | Avalonia.Headless | — |
+| `tests/BookProof.SingleView.Tests` | net11.0 | Single-view checks | SingleView (and two linked App test files) | Avalonia.Headless, Avalonia.Skia | — |
+| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics` | net11.0 | Localization catalogs; token and style tool | Core / none | — | — |
+
+`BookProof.slnx` contains Core, App, Generators, Print and the two main test
+projects. The single-view projects are built by path (TD-45).
+`tests/ci/test_architecture.py` already enforces three rules: Core references
+no UI or native rendering package, every generator edge is analyzer-only, and
+no source folder has more than 12 files.
+
+```mermaid
+graph LR
+  Gen[Generators<br/>analyzer] -.-> Core
+  Gen -.-> App
+  Gen -.-> SV[SingleView]
+  Core --> Print
+  Peach[external/PeachPDF] --> Print
+  Core --> App
+  Print --> App
+  Core --> SV
+  AppSrc[App sources<br/>linked items] -.-> SV
+  SV --> Browser
+  SV --> Android
+  SV --> iOS
+```
+
+### Native assets per platform head
+
+| Head | Skia / HarfBuzz | PDFium | Print engine | OS credential store | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Desktop (`BookProof.App`, 7 RIDs) | NativeAssets Linux (+ NoDependencies), Win32, macOS and WebAssembly (listed for Avalonia.Skia) | bblanchon.PDFium Linux, Win32, macOS 160.0.8193 | BookProof.Print + PeachPDF | Windows advapi32 and macOS Security via P/Invoke; Linux `secret-tool` | Windows is a compressed single file. win-x86 pins SkiaSharp 4.151.1 (build 764). |
+| Browser | WebAssembly assets | Sungaila.PDFium.BlazorWebAssembly, relinked into `dotnet.native.wasm` | none (`PrintEngine.SingleView.cs` stub) | none (`UnavailableCredentialStore`) | Fully trimmed, 41.1 MB site (#576). Scans are limited to 256 MiB (#572). |
+| Android | SkiaSharp and HarfBuzz Android | bblanchon.PDFium.Android | none (stub) | none | Partial trimming, ReadyToRun |
+| iOS | SkiaSharp and HarfBuzz iOS | bblanchon.PDFium.iOS (needs iOS 17) | none (stub) | none | Simulator build only |
+
+**Observation.** Today a platform loses a capability in two ways. Either the
+file is substituted at compile time, as for the print engine and the
+credential stores, or 13 `OperatingSystem.IsBrowser()` checks in 8 files decide
+at run time (Zotero, reference import, PDF open, input limits). The UI of a
+missing capability is still compiled in. For example, the Print workspace,
+its ribbons and its 103 commands ship on every single-view head, and the
+preview explains that it needs the desktop. #643 asks the opposite: "omit
+unneeded implementations and native assets rather than hide buttons".
+
+## 2. Current Full behavior
+
+| Surface | Count | Source |
+| --- | ---: | --- |
+| Built-in workspaces | 12 (Edit, Compare, Reading, Print, Structure, Review, Publishing, Styles, References, Accessibility, Automation, Designer), plus user-defined custom workspaces | `Core/Workspace/Surfaces/WorkspaceCatalog.cs` |
+| Ribbon tabs | 26 (`StudioRibbonTab`) | `Core/Workspace/WorkspaceTabs.cs` |
+| Catalog commands, literal | 352 IDs. 83 have no placement, 6 are composed at run time from a prefix, and every one is named by a test | `scripts/command_matrix.py` |
+| Catalog commands from tables | 12 table-editing and 7 validation-category definitions (`TableEditingCommands`, `ValidationCategoryCommands`) | counted in source, not at run time |
+| Print ribbon commands | 103 IDs registered from Core `PrintRibbons.Commands`, outside the catalog | `Core/Print/PrintRibbons.cs`, `Studio/Print/StudioWindow.PrintSettings.cs` |
+| Command prefixes | 21 `RegisterPrefix` families (fonts, styles, colors, layouts, recent files and others) | `rg RegisterPrefix` |
+| Router IDs in total | about 474 (352 + 19 + 103), plus prefix families | derived; **unverified at run time** |
+| GUI checks | 773 top-level checks, partitioned across shards | #676, local shard run |
+| Persisted project parts | `project.json` (manifest 2), books, `source.pdf`, `references.json` (format 2), retained unknown settings and entries, recovery `drafts.json` and `version.json` | `docs/PROJECT-FORMAT.md`, `Core/Review/Persistence` |
+
+A feature's ribbon tab appears in several workspaces:
+
+| Tab | Workspaces that offer it (`*` = optional) |
+| --- | --- |
+| View | all 12 |
+| Epub | Edit, Structure, Publishing, Accessibility, Compare\*, Review\*, Automation\* |
+| Validation | Structure, Review, Publishing, Accessibility, Automation, Compare\*, Print\* |
+| Home | Edit, Compare, Structure\*, Review\*, Styles\*, References\* |
+| Proofing | Edit, Compare, Review, Accessibility, Structure\*, Publishing\* |
+| References | Edit, References, Compare\*, Structure\*, Review\* |
+| Styles / Insert / Design | 4 / 4 / 3 workspaces |
+| Compare, Reading, Annotations, the five print tabs, Publishing, Automation | 1 each |
+
+A workspace is therefore a composition of feature contributions, not an owner
+of features. This is the evidence for the MOD-04 (#647) contribution model and
+against packaging by workspace.
+
+## 3. Inventory of functional units
+
+Each unit is a candidate owner and an inventory bucket. Section 4 groups the
+units into modules and packages. The App columns count only
+`src/BookProof.App`. Core domain code is listed separately, because Core
+stays a vertical contract.
+
+### Size, commands, resources and tests
+
+| Unit | Partials (nonblank lines) | Other App files (lines) | App tokens ≈ | Dialogs / panels | Catalog commands | UiText keys used only here | GUI suites (lines) | Core suites (lines) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `shell` | 30 (5,328) | 72 (6,675) | 89,554 | 6 / 4 | 67 | 654 | 21 (4,632) | 6 (733) |
+| `session` | 9 (2,060) | 11 (517) | 18,886 | 2 / 0 | 14 | 149 | 7 (1,184) | 6 (1,227) |
+| `surfaces` | 19 (3,611) | 44 (4,623) | 62,751 | 11 / 1 | 42 | 269 | 18 (3,634) | 9 (2,713) |
+| `reading` | 6 (1,362) | 6 (435) | 13,677 | 3 / 1 | 27 | 69 | 7 (685) | 3 (280) |
+| `compare` | 16 (2,311) | 14 (1,320) | 27,428 | 3 / 3 | 36 | 268 | 21 (3,366) | 9 (991) |
+| `pdf` | 5 (1,149) | 11 (930) | 13,745 | 1 / 2 | 17 | 100 | 4 (1,381) | 1 (243) |
+| `print` | 5 (916) | 14 (2,190) | 22,045 | 1 / 2 | 0 + 103 print ribbon | 244 | 13 (2,012) | 26 (5,195) |
+| `references` | 13 (990) | 30 (2,994) | 30,764 | 18 / 0 | 18 | 385 | 18 (3,184) | 20 (5,610) |
+| `lexicon` | 1 (60) | 2 (194) | 2,118 | 0 / 0 | 1 | 28 | 1 (164) | 1 (235) |
+| `formatting` | 17 (1,958) | 26 (2,187) | 34,439 | 22 / 0 | 40 | 314 | 16 (2,611) | 15 (2,220) |
+| `richcontent` | 8 (848) | 13 (570) | 11,511 | 12 / 0 | 23 | 121 | 13 (1,661) | 14 (1,376) |
+| `structure` | 9 (1,269) | 8 (616) | 12,920 | 8 / 0 | 18 | 141 | 10 (1,338) | 8 (1,065) |
+| `proofing` | 18 (1,316) | 25 (1,209) | 20,820 | 21 / 2 | 26 | 135 | 11 (1,734) | 1 (84) |
+| `findings` | 6 (384) | 8 (852) | 8,188 | 2 / 2 | 8 | 93 | 6 (1,370) | 5 (1,284) |
+| `automation` | 4 (801) | 13 (1,804) | 18,484 | 11 / 0 | 4 | 238 | 11 (1,753) | 12 (3,443) |
+| `publishing` | 3 (177) | 2 (135) | 2,332 | 2 / 0 | 2 | 41 | 2 (222) | 1 (92) |
+| `navigation` | 5 (818) | 6 (451) | 9,843 | 0 / 2 | 3 | 113 | 4 (1,006) | 1 (541) |
+| **Total** | 174 (25,358) | 305 (27,702) | 399,505 | 123 / 19 | 346 + 6 prefix | 3,362 of 4,038 | 183 (31,937) | 138 (27,332) |
+
+How to read the table:
+
+- **Command counts follow the declaring partial.** They therefore show where
+  handlers live today, not where they belong. Examples:
+  - `validation` is declared with the file and session commands, and
+    `validation-profile` in `Review/StudioWindow.Review.cs`.
+  - `current-html`, `entire-epub` and `focus-find` are handled in the Reading
+    partials.
+  - The file and project commands (`save`, `new-project`, `export`) are in the
+    shell's application-menu partials.
+  - The proofing commands are registered from
+    `Editing/Typography/StudioWindow.Typography.cs` (`RegisterTypographyCommands`).
+
+  This is the largest horizontal edge below (formatting → proofing, 34
+  members). MOD-03 (#646) moves each registration to the family that owns the
+  handler.
+- **UiText keys.** The `UiText` catalog has 4,038 keys. Of these, 3,362 are
+  referenced by exactly one unit, 397 by several, and 279 are not referenced as
+  `UiText.Key` (format templates and generated names). Most text can therefore
+  move with its module (MOD-06, #649). The shared 397 form the contract
+  vocabulary of the shell and the UI.
+- **Test suites are assigned by suite name.** The rules are in the appendix.
+  Six suites are cross-cutting corpora: `BookFixtures`, `KantCorpus`,
+  `KantWorkflows`, `PinnedTabAcceptance`, `LargeBooks` and `LargeWork`. They
+  belong to integration, not to a module.
+
+### Composition of each unit
+
+| Unit | App sources (main folders) | Command families (catalog categories) | Workspaces and tabs | Services and persistence | Core domain it uses (top folders) | Native and platform |
+| --- | --- | --- | --- | --- | --- | --- |
+| `shell` | `Studio/Shell/**`, generic `Studio/Ribbon/*`, `Commands/*`, `Shell/*` (panels host, ribbon strip, themes), `Workspace/DockWorkspace*`, `Startup`, `Status`, `Diagnostics`, `Infrastructure`, `Themes`, `Localization`, dialog seam `Dialogs/Services`, layout dialogs | Workspace (24), Panels (11, including the explicit `focus-*` commands of TD-79), File (8), View, Appearance, interface language, licenses, command search | Hosts all 12 workspaces, the Designer and custom workspaces, the ribbon header, docking and named layouts | `StudioRuntime` composition root, `CommandRouter`, `IStudioDialogs` (82 members), `PreferenceStore`, `NamedLayoutStore`, `CustomWorkspaceStore`, crash reporting; persists layout, docking, ribbon and workspace surfaces in `WorkspaceState` | Workspace, Editing, Source | Windowing (desktop multi-window or single view), clipboard, preference storage, touch and form factor (#573) |
+| `session` | `Studio/Files/*` (except publication), `Documents/StudioWindow.Live.cs`, `DocumentIdentity`, Drafts, History, `SourceSnapshots`, `Files/*` storage | Open, save, close, undo, redo, drafts, history, recovery, report | All | `EditingSession` host, `WorkspaceFiles`, `WorkspaceStorage`, `RecoveryLocation`, file-write lock; `project.json`, recovery files | Editing (transactions), Review/Persistence, Books | Storage pickers, recovery directory; browser input-size limit |
+| `surfaces` | `Studio/Documents/*` (views, tabs, split, floating, guides), `Studio/Editing/*` (source editor, content editing, clipboard, design range and keys), `Documents/*`, `Editing/*` | Source (11), View (11), document tabs and split, paste, language, view preferences | Edit; the document area of every workspace | `DocumentViews` registry, `WorkspaceClipboard`, source editor features; per-document view state | Workspace, Source, Editing, Markup, Rendering | AvaloniaEdit (17 files, including the `DocumentViews` registry), Svg.Skia, SkiaSharp |
+| `reading` | `Documents/StudioWindow.Reading.cs`, `Ribbon/Reading/*`, `Ink`, `Review/Annotations`, `Navigation/Bookmarks`, `Documents/Flow`, `Shell/ReadingPreferences` | RibbonAnnotations (13), RibbonReading (7), ink, bookmarks | Reading (Reading and Annotations tabs) | Persists `Bookmarks`, `Annotations`, `Ink`, `AnnotationDisplay` and the reading positions in `WorkspaceState`; annotation and ink edits go through `EditingSession` for Undo | Workspace (ReadingAnnotations, ReadingInk, BookBookmarks) | `StudioWindow.Reading.cs` references the AvaloniaEdit `TextEditor` |
+| `compare` | `Studio/Review/*` (comparison, decisions, classification, report, uniform comparison), `Navigation/` Sync, Split, linked scrolling and selection, change navigation, `Review/*` panels, `Workspace/Sync*` | Compare (26), Synchronization (8) | Compare (two- and three-way) | `ReviewAnalysis`; persists `CompareOptions`, reviewed fingerprints, sync settings, skipped and restored changes | Review (Comparison, Classification), Navigation, Rendering | none beyond Avalonia |
+| `pdf` | `Studio/Pdf/*`, `Pdf/*` (rasterizer, page cache, text reader), PDF panels | PDF (14), anchors, verification | Compare (three-way); PDF pane in Print and References tools | `PdfRasterizer`, `PdfPageCache`, `LivePdfScan`; persists scan bytes, page mapping, regions, verifications and the PDF viewport | Review (PdfVerification), Navigation (PdfTextAlignment) | PDFium and PDFtoImage (desktop, browser, Android and iOS packages), SkiaSharp |
+| `print` | `Studio/Print/*` (output, preview, settings), `Ribbon/Print/*`, `Print/*`, `Commands/Print`, print panels, `PrintProfileStore` | 103 print ribbon commands (profile, paper, fonts, flow, matter, output) | Print (PageLayout, Typesetting, BookMatter, PrintOutput) | `PrintEngine` (desktop) or stub (single view); persists `PrintProfile` and preview weights; user presets | Print (55 files, 62.5k tokens) | BookProof.Print + PeachPDF, installed fonts; desktop only |
+| `references` | `Studio/References/*`, citation, reference-import and Zotero partials in `Studio/Structure`, `References/*`, `Dialogs/References`, `Dialogs/Coordinates`, `Startup/Credentials` | RibbonReferences (18): citations, bibliography, Zotero, coordinates, locators, edition comparison | References; References tab in 5 workspaces | `ReferenceProviders`, Zotero local and web connections, credential stores; persists `Citations` and the `references.json` entry | References (62 files, 74.7k tokens: CSL, import, providers, coordinates) | HTTP to local and web Zotero, OS credential stores; desktop-only commands |
+| `lexicon` | `Lexicon/*`, `Editing/Proofing/StudioWindow.DictionaryLookup.cs` | `dictionary-lookup` | Edit and Reading (context command) | `LexicalDictionaryLibrary` (StarDict) | Lexicon | StarDict file import; opens an online look-up address |
+| `formatting` | `Documents/Formatting/*`, styles, fonts, paragraph commands, `Editing/Formatting/*`, inline formatting, typography, design gallery, book colors, style and typography dialogs | Font (9), Styles (7), Design (6), Edit (6), Typography (5) | Edit, Styles (Home, Styles and Design tabs) | `DraftStyleOptimizer`, style optimization (background), style galleries; persists `TypographyCorrections` | Editing (Styles, Optimization, DirectFormatting), Source/Typography | none |
+| `richcontent` | Table, image, link, list and footnote editing, page markers, notes panel and navigation; anchor, note, table, image and page dialogs | Insert (8), Paragraph (4), Edit (4), Footnote, Image, Table (12 from a table) | Edit (Insert, Table, Image, Footnote and Link tabs) | — | Source/Structure (tables, notes, pages), Markup | Clipboard tables |
+| `structure` | `Studio/Structure/*` (attributes, contents, CSS cascade, DOM, files, metadata, resources), book contents, explorer, publication-structure dialogs | EPUB (14) | Structure (Epub tab, offered in 7 workspaces) | — | Editing (Contents, Metadata, Files, Resources, Attributes) | none |
+| `proofing` | `Editing/Proofing/*`, `Editing/Typography/Proofing*` and language partials, proofing and language dialogs, installed and personal dictionaries | Review (24): spelling, grammar, OCR, typography checks, live proofing, dictionaries | Review (Proofing tab, offered in 6 workspaces) | Live proofing (background), dictionary files; persists `Proofing`, ignore rules, exclusions, disabled rules and languages, `ProjectDictionary`, autocorrect | Review/Proofing, Source/Typography/Review | Installed spelling dictionaries |
+| `findings` | Validation, problems, findings, accessibility audit, draft review, validation ribbon, findings table | Validation (6), problem navigation and filters | Accessibility, Review (Validation tab, offered in 7 workspaces) | `FindingsRegistry` UI; persists `ValidationProfile`. Export gating calls validation, which stays mandatory in Core | Review (Inspection, Findings, Accessibility) | none (EPUBCheck is external, `docs/EPUBCHECK.md`) |
+| `automation` | Automation panel and ribbon, transform rules, preparation reviews, transform and preparation dialogs | Automation (4: apply, dry run, import, export) and transform-rule actions; the Preparation tab sits in the Print workspace | Automation; Print (Preparation tab) | Rule files; persists `TextTransformRules`, `CssTransformRules`, `HtmlTransformRules`, `AutomationPlan` | Preparation (52 files, 46.8k tokens) | Rule-file storage |
+| `publishing` | Publication and publication panel, publishing ribbon, readiness dialog | `publication-readiness`; `workspace-print` is also registered from the publishing ribbon partial | Publishing | Readiness dashboard | Publishing (`PublicationReadiness`) | none |
+| `navigation` | Find, navigation, locations, position status, source pages, `Search/*` | View (3) plus find and search, owned by shell and surfaces | All | `DocumentSearch`, `SearchEverywhere` | Source/Search, Navigation | none |
+
+### Core domain inventory
+
+`BookProof.Core` uses one namespace, `Vipl.BookProof.Core`, in 459 of its 475 files,
+on purpose (`docs/ARCHITECTURE-REVIEW.md`). Its folders already follow the
+units above. Feature-specific domain code, in tokens:
+
+- References: 74.7k
+- Print: 62.5k
+- Preparation (automation): 46.8k
+- Review/Proofing: 7.8k
+- Lexicon: 3.4k
+- Publishing: 0.8k
+
+The shared document core is Books, Markup, Source, Editing, Rendering,
+Navigation and Workspace.
+
+The transaction owner is one class, `EditingSession`, spread over **43
+partials**. Feature-specific partials sit in Preparation (Automation,
+HtmlMoves, HtmlTransforms, CssTransforms, TextTransforms, PreparationReview),
+References (Citations, References), Workspace (Annotations, Ink) and
+Editing/Review (Review decisions and batches). The session raises one untyped
+`Changed` event (`Editing/EditingSession.cs:17`).
+
+`WorkspaceState` has 89 public settable properties. Besides view state, it
+holds the persisted data of proofing, print, automation and reading. That data
+is the concrete set of extension sections that MOD-07 (#650) must keep
+round-trippable when a module is absent. `ReviewProject` already keeps unknown
+top-level settings and archive entries (`_additionalSettings`,
+`_additionalEntries`) and writes them back unchanged. That is the existing
+mechanism for preserving extension data.
+
+## 4. Coupling measured against the proposed boundaries
+
+### Unit-level graph
+
+The 1,639 file-to-file edges among the 174 partials collapse to 1,266
+cross-unit file edges in 140 directed unit pairs (unit pairs out of 272
+possible).
+
+| Edge class | File edges | Distinct members | Meaning |
+| --- | ---: | ---: | --- |
+| Feature → base (`shell`, `session`, `surfaces`) | 580 | 492 | Vertical: wanted, but today through private members instead of contracts |
+| Base → feature (upward) | 294 | 382 | Accidental hubs. The shell names 229 feature members (registration calls, availability lists, ribbon fields), and the session names 76 (reset and refresh fan-out). |
+| Base ↔ base | 216 | 237 | Shell, session and surfaces are interwoven |
+| Feature → feature (horizontal) | 176 | 207 | Mostly real capability dependencies, plus misplaced registrations |
+
+- **Strongly connected components.**
+  - All 17 units form a single component, the module-level form of the #527
+    finding that 170 of 171 partials form one component.
+  - Without the three base units, the 14 feature units still form one
+    component.
+  - Counting only horizontal edges that name at least 3 members, a component
+    of six remains: compare, formatting, navigation, pdf, reading and
+    structure. The other eight feature units are acyclic at that threshold:
+    automation, findings, lexicon, print, proofing, publishing, references and
+    richcontent.
+- **The largest horizontal edges** carry real or accidental dependencies:
+
+| Edge | File edges | Members | Members named | Classification |
+| --- | ---: | ---: | --- | --- |
+| formatting → proofing | 17 | 34 | The proofing command handlers and availability predicates (`RunProofingAsync`, `ProofingOptionsUnavailable` and others) | Accidental: `RegisterTypographyCommands` registers the proofing family (MOD-03) |
+| compare → pdf | 8 | 12 | `_scan`, `_pdfText`, `PdfFocused`, `ActivateBookSource`, `RenderLivePdfAsync` | Real optional capability (three-way evidence). It needs a PDF document contract (MOD-09, MOD-14). `ActivateBookSource` is the general active-document owner placed in the PDF partial (TD-83). |
+| pdf → compare | 6 | 10 | `CancelSynchronization`, `_syncScroll`, `SetWorkMode`, `UpdateSelectedChangeDetails` | Accidental cycle. Synchronization must become a notification or capability that PDF does not know about. |
+| navigation → compare | 10 | 10 | `GetNavigationMapAsync`, `LinkDesignSelection`, `_syncReading` | Real: the navigation map and linked selection are document services that today live in compare |
+| compare → findings | 7 | 6 | `_analysis`, `_problems`, `CurrentDraftReview` | Shared analysis owner. #681 keeps comparison decisions apart from generic findings. |
+
+- **Shared mutable members.** 43 of 214 mutable members are referenced from
+  another unit, and 18 of them from two or more. The widest are
+  `Session` (15 other units), `State` (`WorkspaceState`, 14),
+  `StyleSelection` (5), `_liveChange`, `_activeText`, `_livePdfContinuous`,
+  `_focusRestoredDocument` and `_actionsAttached` (3 each), and
+  `_livePdfImage`, `_livePdfViewport`, `_pdfText`, `_sourceScope`,
+  `BackgroundStyleTask`, `FindTask`, `ProblemNavigationTask`,
+  `ActiveSourceCompletion`, `ToolDock` and `_liveBaselinePages` (2 each).
+  `Session` and `State` are the intended vertical contracts (#527). The others
+  are what a module boundary must replace with a narrow contract or a
+  notification.
+
+### Representative change context
+
+The member closure of a handler and its availability predicate is measured as
+members / files / units / nonblank lines / tokens ≈. The method is #527's, but
+the extraction differs, so the numbers are not comparable with #527 row by row.
+
+| Change (sample) | Depth 1 | Depth 2 | Depth 3 | Units at depth 2 |
+| --- | --- | --- | --- | --- |
+| `dictionary-lookup` (MOD-10 pilot) | 2/2/2/33/308 | 16/7/5/81/741 | 27/8/5/93/851 | lexicon, pdf, session, shell, surfaces |
+| `insert-thematic-break` (rich content) | 2/2/2/13/64 | 9/5/4/62/474 | 24/10/5/155/1,260 | pdf, richcontent, shell, surfaces |
+| `print-font-grow` (print setting) | 2/2/2/7/88 | 5/3/3/24/212 | 8/4/3/40/306 | print, session, shell |
+| `bookmark-add` (reading) | 2/1/1/15/167 | 9/5/4/30/292 | 15/6/4/161/848 | reading, session, shell, surfaces |
+| `metadata` (EPUB structure) | 2/1/1/49/250 | 7/4/3/65/367 | 13/5/3/98/569 | session, shell, structure |
+| `set-anchor` (PDF evidence) | 2/2/1/44/240 | 9/6/4/89/607 | 22/8/5/148/1,067 | compare, pdf, session, shell |
+| `refresh-citations` (references) | 2/1/1/33/247 | 12/8/5/157/701 | 42/23/13/389/2,546 | pdf, references, session, shell, surfaces |
+
+The dictionary look-up and thematic-break samples reach `pdf` at depth 2. The
+reason is that their availability predicates (`ContentSelectionUnavailable`,
+`ContentEditingUnavailable`) test `PdfFocused`. A text command therefore
+depends on the PDF unit to decide that it does not apply. That is the
+document-capability problem MOD-09 (#652) solves. At depth 3, citation refresh
+reaches 13 of 17 units. Print settings stay within three units: the domain is
+in Core, and the UI binds through a table (`PrintRibbons.Commands`).
+
+### Commit spread and recent feature changes
+
+Commits from 4 December 2026 (after the `Studio/` folder moves) to the
+reviewed SHA, counting only files that exist at the reviewed SHA:
+
+- **Spread.** 132 commits changed App C# files. 63 (48%) stayed within one
+  unit, 26 touched two, 22 three, 7 four and 14 five or more.
+- **Hub files.** 46 (35%) touched a hub file:
+  - `StudioDialogs.cs` 20
+  - `Actions.cs` 18
+  - `IStudioDialogs.cs` 17
+  - `StudioCommandCatalog.cs` 15
+  - `Live.cs` 10
+  - `StudioWindow.cs` 9
+  - `FileOperations.cs` 8
+  - `ContentEditing.cs` 7
+- **Features.** 104 commits touched a feature unit, and 59 (57%) of them also
+  touched `shell`, `session` or `surfaces`.
+
+Seven recent feature commits:
+
+| Commit | Home unit | Files | In home | Other App units | RESX | Core | Tests | Docs |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| `cc615f44` edition comparison (#609) | references | 35 | 5 | shell 4 | 2 | 11 | 8 | 3 |
+| `9db97e3e` canonical locators (#608) | references | 35 | 3 | shell 4, surfaces 2, navigation 1 | 2 | 10 | 8 | 3 |
+| `5d2cdbfe` source coordinates (#607) | references | 31 | 3 | shell 4 | 2 | 9 | 7 | 4 |
+| `c94a2e70` bibliography settings (#392) | references | 30 | 5 | shell 3 | 2 | 10 | 7 | 3 |
+| `3a186129` Automation workspace (#598) | automation | 36 | 7 | shell 6, session 3, surfaces, publishing, print | 2 | 7 | 5 | 2 |
+| `ed84f40d` floating document (#579) | surfaces | 18 | 2 | shell 6, session 1 | 2 | 3 | 2 | 2 |
+| `8d1a2cc7` document split (#578) | surfaces | 14 | 1 | shell 3, session 1 | 2 | 3 | 2 | 2 |
+
+The shell files these commits touch are the same hubs every time: the catalog,
+`Actions.cs` registration, the `IStudioDialogs`/`StudioDialogs` seam,
+`RibbonGaps.cs` and `StudioClasses.cs`. A references feature needs no shell
+behavior; it edits the shell only to register. Feature-owned commands, dialogs
+and resources (MOD-03, MOD-06) turn these into edits inside the module.
+
+## 5. Proposed module owners
+
+### Module versus package
+
+A **module** is the ownership and registration boundary: one cohesive feature
+family or workspace, as #643 decides. A **package** is the delivery unit (one
+project and one NuGet package). The two map one to one by default. A module
+shares a package with another only when both have the same edition and
+platform closure and the same release cadence, and splitting them would buy
+no build or test isolation. This keeps the "no package merely to split files"
+rule enforceable. The table proposes 6 infrastructure modules, 15 feature
+modules and 4 heads. That replaces today's 8 `src` projects, against about
+474 commands, so the result is far from a package per command.
+
+### Modules, edges and platform capabilities
+
+R = required (typed, mandatory, fails composition when absent). O = optional
+(a capability or contribution; absence disables or omits the contribution and
+never breaks the UI).
+
+| Module (proposed package) | From units | Extraction owner | Required | Optional | Provides (contracts and capabilities) | Platform capabilities | Editions |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Core document services** (`BookProof.Core`, existing) | Core shared folders | MOD-07 #650 | Generators (analyzer) | — | `Book`, `EditingSession` transactions and Undo, project format and extension data, validation needed for save and export | none | all |
+| **Module contracts** (new, no Avalonia) | — | MOD-02 #645, MOD-03 #646, MOD-05 #648, MOD-09 #652 | Core | — | Module descriptor, command definitions and handlers, document capabilities, session participants, typed notifications, background-work and idle registration | none | all |
+| **Shared UI** (new) | `shell` (themes, controls, dialog primitives, icons, localization infrastructure) | MOD-06 #649 | Contracts | — | Avalonia controls, `StudioClasses`, `StudioLayout`, dialog base, catalog generator | Avalonia, SkiaSharp, HarfBuzz | all |
+| **Shell** (new) | `shell` minus Shared UI, plus `session` | MOD-04 #647, MOD-05 #648, MOD-08 #651 | Contracts, Shared UI, Core | every feature, only through contributions | Workspace host, ribbon and palette, docking, status, command router, session host (open, save, recovery, history, drafts) | Windowing, storage, clipboard, preferences, crash reports | all |
+| **Book document surfaces** (new) | `surfaces`: read-only rendering, view registry, tabs, selection | MOD-11 #654 | Shell contracts, Core | — | Document view kinds, active document and selection contract, rendered Design surface | Svg.Skia, SkiaSharp | all |
+| **Edit workspace and source editor** (new) | `surfaces`: Code editor, design input, clipboard, content editing | MOD-11 #654 | Surfaces | — | Editable capability for EPUB and XHTML documents, the Edit workspace | AvaloniaEdit | Full |
+| **Reading and annotations** | `reading` | MOD-12 #655 | Surfaces | Lexicon, Navigation | Reader, reading positions, bookmarks, annotations, ink | none | Full, Reading |
+| **Navigation and search providers** | `navigation` | MOD-40 #684 (integration via MOD-11) | Surfaces | Edit (replace), PDF (text provider) | Find providers, navigation map, position status; Search Everywhere stays in the shell | none | Full, Reading |
+| **Lexicon** | `lexicon` | MOD-10 #653 (pilot) | Surfaces (selection) | — | `dictionary-lookup` contribution for Edit and Reading | File import, external links | Full, optional in Reading |
+| **PDF evidence** | `pdf` | MOD-14 #657 | Surfaces | — | PDF document capability, page rendering, text layer, anchors and regions | PDFium per head, PDFtoImage | Full; Reading only if selected (#671) |
+| **Compare / OCR proofing** | `compare` | MOD-13 #656 | Surfaces, Edit | PDF, Findings | Two- and three-way comparison, review decisions, synchronization | none | Full |
+| **Print** (UI package plus the existing `BookProof.Print` engine package) | `print` | MOD-15 #658 | Surfaces; engine package (desktop) | Automation (Preparation tab) | Print workspace, profiles, preview, output | BookProof.Print + PeachPDF, installed fonts; desktop | Full (desktop) |
+| **References** | `references` (without Zotero) | MOD-16 #659 | Edit | PDF (coordinate capture), Navigation | Citations, bibliography, CSL, import, coordinates, locators | none | Full |
+| **Zotero provider** | `references` (Zotero, credential stores) | MOD-16 #659 | References | — | Reference provider (local and web) | HTTP, OS credential store; desktop only | Full (desktop) |
+| **Formatting, typography and styles** | `formatting` | MOD-33 #677, integrated by MOD-17 #660 | Edit | — | Styles, direct formatting, typography, style optimization | none | Full |
+| **Rich content** | `richcontent` | MOD-34 #678, integrated by MOD-17 #660 | Edit | — | Tables, images, links, lists, notes, page markers | Clipboard | Full |
+| **EPUB structure** | `structure` | MOD-35 #679, integrated by MOD-17 #660 | Edit | Findings | Contents, spine, DOM, CSS cascade, resources, metadata | none | Full |
+| **Spelling and live proofing** | `proofing` | MOD-36 #680, integrated by MOD-18 #661 | Edit | Lexicon, Findings | Proofing runs, live proofing, dictionaries, autocorrect | Installed dictionaries | Full |
+| **Findings** (review, validation, accessibility) | `findings` | MOD-37 #681, integrated by MOD-18 #661 | Surfaces | — | Findings registry UI, validation and accessibility commands | none | Full |
+| **Automation and preparation** | `automation` | MOD-38 #682, integrated by MOD-19 #662 | Edit | Print (profile hint), Findings | Rule-based transforms, OCR preparation, automation plan | Rule-file storage | Full |
+| **Publishing** | `publishing` | MOD-39 #683, integrated by MOD-19 #662 | Surfaces | Findings, Print, Structure | Readiness dashboard and export-target checks | none | Full |
+| **Heads**: Desktop, Browser, Android, iOS | today's heads, without linked sources | MOD-08 #651, MOD-28 #672 | Shell plus the edition's static module list | — | Platform adapters (storage, clipboard, credentials, windowing) | Per head, see section 1 | per manifest |
+
+```mermaid
+graph BT
+  Contracts --> Core
+  UI[Shared UI] --> Contracts
+  Shell --> UI
+  Surfaces[Book surfaces] --> Shell
+  Edit --> Surfaces
+  Reading --> Surfaces
+  Navigation --> Surfaces
+  Lexicon --> Surfaces
+  PDF --> Surfaces
+  Findings --> Surfaces
+  Publishing --> Surfaces
+  Compare --> Edit
+  References --> Edit
+  Zotero --> References
+  Formatting --> Edit
+  RichContent[Rich content] --> Edit
+  Structure --> Edit
+  Proofing --> Edit
+  Automation --> Edit
+  Print --> Surfaces
+  Print --> Engine[BookProof.Print]
+  Engine --> Core
+  Compare -. optional .-> PDF
+  References -. optional .-> PDF
+  Reading -. optional .-> Lexicon
+  Proofing -. optional .-> Lexicon
+  Publishing -. optional .-> Print
+```
+
+Only required edges are solid lines. Every optional edge is a capability
+lookup or a contribution, never a type reference from the consumer to the
+provider's implementation. The resulting graph is acyclic. Each of today's
+cycles is removed by a contract, not by a move:
+
+| Cycle today | Removed by |
+| --- | --- |
+| pdf ↔ compare | Synchronization subscribes to PDF navigation notifications (MOD-05) |
+| formatting → proofing | Feature-owned registration (MOD-03) |
+| compare ↔ navigation | Navigation map as a Surfaces service (MOD-11, MOD-40) |
+| shell and session → every feature | Contributions and session participants (MOD-04, MOD-05; TD-81, TD-82) |
+
+### Edition closure (for MOD-27, #671)
+
+- **Reading.** Core, Contracts, Shared UI, Shell, Book surfaces, Reading,
+  Navigation. Lexicon and PDF are optional selections. This closure does not
+  contain AvaloniaEdit, the print engine and PeachPDF, the Zotero network and
+  credential code, or (unless selected) PDFium. Today the reader depends on the
+  Code editor through `DocumentViews` and `StudioWindow.Reading.cs`, so the
+  Surfaces and Edit split in MOD-11 is a prerequisite.
+- **Full.** All modules. Print and Zotero only where the platform supports
+  them. Today these platforms are the desktop RIDs, and nothing decides yet
+  whether that changes (#643).
+
+## 6. Contracts that cross module boundaries
+
+| Contract | Today (evidence) | Proposed contract | Owner | Related debt |
+| --- | --- | --- | --- | --- |
+| **Document session, transactions and Undo** | `Session` is referenced by 15 of 16 other units. `EditingSession` has 43 partials, 57 sites name a `…TransactionAsync` method (39 of them `RevisionTransactionAsync`), and there is one untyped `Changed` event | Keep one `EditingSession` and one transaction and Undo history. Modules add domain operations as Core types or extension members that run inside the session's transaction API, not as further `EditingSession` partials in feature packages. Typed change notifications: document replaced, draft changed, revision committed, project settings changed. | MOD-05 #648, MOD-07 #650 | TD-81, TD-86, TD-78 |
+| **Active document and selection** | `ActivateBookSource` lives in the PDF partial. There are 10 direct writes of `State.ActiveSide`/`ActivePath`, and `PdfFocused` is read by text commands | One active-document owner in Surfaces exposes a typed document (EPUB revision, original, PDF, code resource) with capabilities and the selection. Writes go only through the owner. | MOD-09 #652, MOD-11 #654 | TD-83 |
+| **Command definitions, availability and dispatch** | One 352-entry catalog, `RegisterCommands` (48 calls), and `UpdateContentCommands` (63 literal IDs and 8 foreign lists) | Each module contributes definitions and handlers. The router verifies required handlers and treats absent optional modules as "omit", not as an error. One generic availability refresh. Capability dispatch per document kind. | MOD-03 #646, MOD-09 #652 | TD-79 (done), TD-82, TD-84 (done), TD-85 |
+| **Workspace and UI contributions** | Ribbon tabs are offered in up to 12 workspaces. Ribbon fields and panel slots are fields of `StudioWindow` | Workspace descriptors plus independently registered tabs, groups, panels, status items and settings, with stable placement and ordering keys | MOD-04 #647 | #412, #429, #471 |
+| **Notifications and lifecycle** | `ObserveFileSession` resets 13 per-session states and the refresh lists about 14; the `Closed` handler holds a third list; #527 counted 22 `LatestOperation` owners | Session participants with `Reset`, `OnChanged` and `Dispose`, registered by each module. Typed events, not a bus used as RPC. A completeness check like CA2213. | MOD-05 #648 | TD-80 (done), TD-81, TD-87 |
+| **Background work and idle** | 27 `…Task` test hooks, awaited 205 times (#527) | Registered background-work participants. The host offers `WhenIdleAsync()` for module test hosts. | MOD-05 #648, MOD-24 #667 | TD-87 |
+| **Persistence and extension data** | `WorkspaceState` (89 settable properties) mixes view state with data owned by proofing, print, automation and reading. `ReviewProject` already retains unknown settings and entries | Versioned module sections in `project.json` and module-owned archive entries, following the `references.json` precedent. Sections of an absent module round-trip unchanged (Full → Reading → Full). | MOD-07 #650 | TD-28 #581 |
+| **Dialogs and test seam** | `IStudioDialogs` has 82 members and changed in 17 of 132 recent commits | Each module owns a dialog interface; the shell keeps only generic choices. Scripted test doubles per module. | MOD-06 #649, MOD-24 #667 | #527 "considered and not proposed" (revisited here, because the seam is now a package boundary) |
+| **Localization and resources** | One `UiText` catalog with 4,038 keys; 3,362 used by one unit; Serbian Cyrillic generated from Latin (#521) | A catalog per module with the same generator and the Cyrillic derivation. The shared vocabulary stays in Shared UI. Stable keys. | MOD-06 #649 | #521 |
+| **Platform capabilities** | Compile-time file removal (2 places) and 13 run-time `IsBrowser()` checks | Platform adapters in heads (storage, clipboard, credentials, windowing). Module support is declared per edition and RID in the manifest, and unsupported modules are left out. | MOD-08 #651, MOD-27 #671, MOD-28 #672 | #518, #572, #575, #576 |
+
+## 7. Migration order
+
+The order follows #643: "Start #644 and #663 in parallel. Establish #645 and
+#664, then pilot #653 and impact-aware delivery on existing Core/Print/Generators."
+It is refined by the measured fan-in: units with few dependents move first,
+because they need the fewest contracts.
+
+| Phase | Work | Entry evidence from this inventory |
+| --- | --- | --- |
+| 0 (now) | MOD-01 #644 (this document), MOD-20 #663 packages for Core, Print and Generators, and MOD-32 #676 immediate CI latency | Section 8 gives the baseline. Core, Print and Generators are already separate projects with tested dependency direction. |
+| 1 | MOD-02 #645 contracts and composition root; MOD-21 #664 source and binary dependency modes | The composition root is already single (`StudioRuntime`, #527) |
+| 2 | MOD-03 #646, MOD-05 #648, MOD-09 #652, then MOD-04 #647, MOD-06 #649, MOD-07 #650. Close TD-81, TD-82, TD-83 and TD-85 as their first increments. | 382 upward members and the per-session fan-out make these the shared prerequisites |
+| 3 | **Pilot MOD-10 #653 Lexicon** with MOD-22 #665, MOD-23 #666 and MOD-24 #667 on Core, Print and Generators | Lexicon has fan-in 1 and fan-out 2. At depth 2 it reaches 5 units only through `ContentSelectionUnavailable` and the dialog seam, both of which phase 2 replaces. |
+| 4 | MOD-08 #651 shell and heads; MOD-11 #654 surfaces and Edit split | The Reading edition needs the AvaloniaEdit dependency out of the reader (17 Edit files, `DocumentViews`) |
+| 5 | Leaf features: MOD-14 #657 PDF, MOD-15 #658 Print, MOD-16 #659 References (fan-in 3), MOD-12 #655 Reading, MOD-40 #684 Navigation | PDF before Compare (compare → pdf). Print is already table-driven: the depth-2 closure has 3 units. |
+| 6 | MOD-13 #656 Compare (after MOD-11 and MOD-14); editing families MOD-33 #677, MOD-34 #678, MOD-35 #679 (integrated by MOD-17 #660); MOD-36 #680 and MOD-37 #681 (integrated by MOD-18 #661) | formatting → proofing is resolved by MOD-03 before MOD-33 and MOD-36 |
+| 7 | MOD-38 #682 and MOD-39 #683 (integrated by MOD-19 #662, which also removes the remaining shell fields) | Publishing depends optionally on Print, Findings and Structure, so it moves last |
+| 8 | MOD-25 #668, MOD-26 #670, MOD-27 #671, MOD-28 #672, MOD-29 #673, MOD-30 #674; acceptance MOD-31 #675 | Compared against the section 8 baseline |
+
+Feature work continues during the migration. Each extraction is one
+independently verifiable slice, and existing feature issues keep their
+acceptance criteria (#643).
+
+### Unit to MOD issue mapping
+
+| Inventory unit | Extraction issue | Integration owner |
+| --- | --- | --- |
+| `shell` | MOD-04 #647, MOD-06 #649, MOD-08 #651 (command parts MOD-03 #646) | MOD-31 #675 |
+| `session` | MOD-05 #648, MOD-07 #650 | MOD-31 #675 |
+| `surfaces` | MOD-11 #654 (capabilities MOD-09 #652) | MOD-11 |
+| `reading` | MOD-12 #655 | MOD-12 |
+| `compare` | MOD-13 #656 | MOD-13 |
+| `pdf` | MOD-14 #657 | MOD-14 |
+| `print` | MOD-15 #658 | MOD-15 |
+| `references` (and Zotero) | MOD-16 #659 | MOD-16 |
+| `lexicon` | MOD-10 #653 | MOD-10 |
+| `formatting` | MOD-33 #677 | MOD-17 #660 |
+| `richcontent` | MOD-34 #678 | MOD-17 #660 |
+| `structure` | MOD-35 #679 | MOD-17 #660 |
+| `proofing` | MOD-36 #680 | MOD-18 #661 |
+| `findings` | MOD-37 #681 | MOD-18 #661 |
+| `automation` | MOD-38 #682 | MOD-19 #662 |
+| `publishing` | MOD-39 #683 | MOD-19 #662 |
+| `navigation` | MOD-40 #684 | MOD-11 #654 |
+
+## 8. Baseline metrics
+
+### CI per job (Build desktop apps)
+
+These runs predate the GUI shards of #676. They are the "before" values for
+MOD-31.
+
+| Job | Build 855 `430a8190` (dispatch) | Build 856 `0b74c619` | Build 858 `5a8bb49f` | Build 776 `ec38fbd7` (before Qodana, InspectCode and CodeQL were in the workflow) |
+| --- | ---: | ---: | ---: | ---: |
+| prepare | 0.1 | 0.1 | 0.1 | 0.1 |
+| test (Linux) | 38.1: build 3.5, GUI 29.1, captures 2.3, Core 0.6, CI 0.7 | 41.8: build 3.4, GUI 32.5 | 42.2: build 3.4, GUI 32.9 | 24.3: build 2.5, GUI 18.9 |
+| test-macos | 34.9: build 3.2, GUI 30.1 | 35.9 (GUI failure) | 15.0 (cancelled) | 33.0: GUI 27.9 |
+| browser (after test) | 12.4: publish 3.2, end-to-end 7.3 | 20.0 (cancelled) | 16.6: publish 3.9, smoke 3.0, end-to-end 8.7 | 13.0 |
+| Qodana | 54.0: scan 53.7 | 61.8 (cancelled) | 98.8: scan 98.5 | — |
+| InspectCode | 4.7: build 3.1, inspect 0.6 | 5.5 | still inspecting after 109 min at 19:53 UTC | — |
+| CodeQL | 15.9: instrumented build 11.4, analysis 4.0 | 12.1 | 12.9 | — |
+| desktop | win-x64 only, 4.9 (failed) | not run | not reached | 7 RIDs, 2.6–5.1 each, 25.5 total |
+| **Runner minutes (sum)** | **165.1** | **177.4** | ≥ 185.6 (incomplete) | **96.1** |
+| **Wall time** | **59.1** | 62.2 | ≥ 98.8 | 37.5 |
+
+- **Critical path (855).** prepare → Qodana (54.0) → required checks →
+  desktop (4.9) → quality gate: 59.1 minutes. The second path, test (38.1) →
+  browser (12.4), takes 50.6 minutes. In 858 Qodana alone took 98.8 minutes.
+  The result agrees with #676, which reports build 855 at the same 59-minute
+  critical path.
+- **Duplicate compilation.** One push compiles the application at least five
+  times before packaging: test, test-macos, InspectCode, CodeQL (instrumented)
+  and inside Qodana. The browser publish adds a sixth compilation and the 7
+  desktop RIDs seven more. #676 now runs 3 Linux and 2 macOS GUI shards, and
+  each shard builds again (about 3.5 minutes). Every push runs all GUI checks
+  on both operating systems, whatever changed.
+- **Feedback frequency.** Builds 856 to 867 were all created after build 855.
+  Of those 12 runs, 10 were replaced while pending: they show 0 jobs, so they
+  were coalesced rather than wasted. Build 856 ran and was cancelled after 62
+  minutes, and build 858 was still running 110 minutes after it started.
+  Between build 855 and the measurement, main received no complete build
+  result.
+- **History limit.** The scheduled cleanup workflow (`clean-builds.yml`, every
+  6 hours) deletes old runs. The listing no longer contains builds 777–854, and
+  #527's builds 820 and 829 are gone. Baseline evidence must therefore be kept
+  in issues or marked with the workflow's `keep` input.
+
+### CI per job (mobile)
+
+| Job | Run 92 `b5d81a6c` (success) | Run 104 `5a8bb49f` (failure) |
+| --- | ---: | ---: |
+| android | 7.2: APK build 6.2; queued 12.9 | 7.2: APK 5.0, emulator launch 1.2 (failed) |
+| ios (`xcode-27` runner label) | 15.5: simulator build 14.2; queued 40.9 | 35.4: build 16.1, launch 10.8 (failed) |
+| **Runner minutes** | 22.8 | 42.7 |
+
+The mobile workflow runs on every `src/**` push, whatever changed. A complete
+main push with packaging therefore costs about **186 + 23 ≈ 209 runner
+minutes**: 855's 160 minutes of checks, plus 776's desktop packaging, plus
+mobile run 92. This composite of different runs is an **estimate**. No single
+recent run completed every stage.
+
+### Change-context and size baseline
+
+| Metric | Value at `3022b5cc` |
+| --- | --- |
+| `StudioWindow` partials / nonblank lines | 174 / 25,358 (#527: 171 / 24,997) |
+| App C# tokens ≈ (unit table) | 399.5k. Shell 89.6k, surfaces 62.8k, every feature unit ≤ 34.4k |
+| Cross-unit edges / unit pairs / largest component | 1,266 / 140 / all 17 units |
+| Upward members (shell and session naming feature members) | 382 |
+| Shared mutable members across units | 43 (18 used by two or more other units) |
+| Commits within one unit (since 4 December) | 48% |
+| Feature commits that also touch shell, session or surfaces | 57% |
+| Files a recent feature commit touches | 14–36, of which 1–7 in the home unit |
+
+Targets for MOD-31: a leaf-feature change touches no shell, session or
+surfaces file except through a contract change. It builds and tests only its
+module and its dependents. It reuses the unchanged packages. The comparison
+uses the same commands as this baseline.
+
+## 9. Architecture decision record
+
+### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
+
+- **Context.** About 474 router IDs, 21 prefix families. A typical feature
+  touches 1–7 files in its own unit but 3–12 hub files elsewhere.
+- **Decision.** One module owns its command family, handlers, availability,
+  dialogs, panels, ribbon contributions, resources, persisted section and
+  tests. This follows the #643 decision "A module is a cohesive feature family
+  or workspace, not a command".
+- **Rejected: a package per command or per handler.** That would create
+  hundreds of projects. The handlers are already small and their domain work
+  is in Core (#527). The coupling is in the shared plumbing (registration,
+  availability, session fan-out), which per-command packages would multiply
+  instead of removing. Restore, build and inspection cost grows per project,
+  which works against the CI goal of #643.
+- **Rejected: a package per workspace.** Feature tabs are offered in up to 7
+  workspaces (section 2). Packaging by workspace would duplicate features or
+  force cross-workspace references. Workspaces stay descriptors that compose
+  contributions (MOD-04).
+- **Rejected: a package per current folder.** The `Studio/` folders do not
+  follow the families. `Editing/Typography` holds proofing, and `Structure`
+  holds references and Zotero.
+
+### ADR-2: Modules and packages map one to one, with a documented exception
+
+Section 5 defines this. Small modules (Lexicon about 2.1k tokens, Publishing
+about 2.3k) stay separate when they have a distinct edition or optional
+closure. Lexicon is optional in Reading. Publishing depends optionally on
+three modules. If MOD-39 finds no such reason, Publishing may share a package
+with Findings. The owner decides (open question 1).
+
+### ADR-3: Static composition by default; dynamic loading only as an opt-in desktop profile
+
+- **Decision.** Heads compose modules from an edition manifest at build time
+  (MOD-28). That matches the trimmed browser build (`TrimMode=full`, any trim
+  warning fails), Android trimming, iOS and the single-file desktop default.
+  Independent NuGet delivery (MOD-20) does not require dynamic loading.
+- **Rejected as default: folder or plugin loading** (`AssemblyLoadContext`).
+  It conflicts with full trimming and AOT. It splits type identity for shared
+  contracts, Avalonia and SkiaSharp. It needs native-asset resolution per
+  RID. It adds a trust and signing surface. MOD-30 (#674) evaluates it as a
+  separate opt-in profile.
+
+### ADR-4: One transactional session; feature domain logic out of `EditingSession` partials
+
+- **Decision.** Keep a single `EditingSession`, a single history and Undo, and
+  a single revision transaction (#643: "Keep shared domain transactions,
+  document identity, persistence and Undo atomic"). A feature package must not
+  extend a Core class with a partial; partials cannot cross assemblies. Each
+  of the 43 partials therefore either stays in Core because it is mandatory,
+  or becomes a module-owned domain service that calls the session's public
+  transaction API.
+- **Rejected: an `EditingSession` per module.** It would split Undo and
+  atomicity.
+- **Rejected: an event bus for edits.** It is hidden orchestration, which #643
+  excludes.
+
+### ADR-5: Core stays one mandatory package until MOD-07 proves an optional domain split
+
+- **Decision.** Keep the shared document core in Core. Move a feature domain
+  folder (References/Csl, Print, Preparation, Lexicon, Review/Proofing) into
+  its module's package only when the Reading closure or a measured build cost
+  needs it, and only after its `EditingSession` partials have been converted
+  (ADR-4).
+- **Rejected: splitting Core into 10 domain packages now.** It is speculative
+  and breaks the deliberate single namespace (`docs/ARCHITECTURE-REVIEW.md`).
+
+### ADR-6: An edition is a product composition, not a preset or a fork
+
+- **Decision.** Reading and Full are manifests over the same packages (#643).
+  A platform omits a module's implementation and native assets. Hiding
+  buttons, compiling stubs or adding `IsBrowser()` checks is not enough.
+  Sections of an absent module round-trip unchanged (MOD-07).
+- **Rejected.** Custom workspaces as editions; a forked reader application.
+
+### ADR-7: Commands are semantic; implementations are chosen by document capability
+
+- **Decision.** Definition, placement and handler are separate (#652). Text
+  commands stop testing `PdfFocused` and instead ask whether the active
+  document offers the capability. The dictionary look-up and thematic-break
+  closures show the current cost.
+- **Rejected.** Duplicating IDs per document kind; forcing unrelated
+  operations under one ID.
+
+### ADR-8: The inventory is not a whole-shell rewrite
+
+- **Decision.** Migration is incremental, slice by slice (section 7), with the
+  TD findings as the first steps.
+- **Rejected.** Splitting `StudioWindow` in one change (the #527 audit and
+  TD-28 #581 rejected it). Separate repositories (#643: "Keep one monorepo").
+  Process isolation per feature (unneeded for a desktop editor with one
+  transactional document).
+
+## 10. Relation to existing work
+
+| Existing | Relation |
+| --- | --- |
+| TD-28 #581 | Umbrella for `StudioWindow` size and state. The module extraction is its endpoint, and the TD slices are its first increments. |
+| TD-79 #632, TD-84 #637 | Implemented on main at `ba74504d`. The `focus-*` IDs now have explicit handlers (6 IDs are still composed at run time: annotation margins and two themes). Issues open until CI evidence. |
+| TD-80 #633 | Implemented at `b0ff9ccf` (one owner for source-command workflows). It is the model for the per-module background work of MOD-05. Issue open until CI evidence. |
+| TD-81 #634, TD-87 #640 | Become the session-participant and idle contracts (MOD-05, MOD-24) |
+| TD-82 #635, TD-85 #638 | Become generic availability and feature-owned registration (MOD-03) |
+| TD-83 #636 | Becomes the active-document owner in Surfaces (MOD-09, MOD-11) |
+| TD-86 #639 | Becomes typed post-edit notifications (MOD-05) |
+| #676 MOD-32 (another owner) | Owns immediate CI latency (shards, browser decoupling, Qodana decision under #543). This document records the pre-#676 baseline. It proposes no workflow change. |
+| #663 MOD-20 | Runs in parallel; the package IDs follow section 5 |
+
+## 11. Open questions for the owner
+
+1. **Package granularity.** Should small modules (Lexicon, Publishing,
+   Navigation: under 10k App tokens each) have their own package, or may they
+   share one with a module of identical closure (ADR-2)?
+2. **Reading without AvaloniaEdit.** Is splitting Book surfaces from the Edit
+   workspace and source editor accepted as the MOD-11 boundary? It is the
+   prerequisite for a Reading closure without the Code editor.
+3. **Core split.** Should References, Print, Preparation and Proofing domain
+   code stay in Core until MOD-07 (ADR-5), or move with their modules earlier?
+4. **Localization.** May the single `UiText` catalog be split per module,
+   keeping keys stable and the Serbian Cyrillic generation (#521)?
+5. **Qodana.** Qodana is on the critical path (54–99 minutes). Should it run on
+   every push, or as a protected or scheduled gate? This is owned by
+   #543/#676 and is not decided here.
+6. **Print and Zotero on single-view heads.** Should they be omitted from the
+   browser and mobile compositions instead of compiled as stubs? #643 records
+   no platform decision yet.
+7. **Preparation.** Should OCR heuristics and normalization belong to
+   Automation (proposed) while their ribbon tab stays in the Print workspace as
+   a contribution?
+8. **CI history.** Should baseline runs 855, 856 and 858 be kept, or their
+   numbers recorded in #644, before the cleanup workflow deletes them?
+
+## 12. What could not be assessed
+
+- **Run-time totals.** The command and router totals and the shared-member
+  counts are source heuristics. Nothing was observed in a running
+  application.
+- **Exact unit assignment.** The rule table assigns a few mixed files to one
+  unit. For example, the Typography partial carries proofing registrations,
+  and `ContentEditing.cs` refreshes every family. Moving a file between units
+  changes the edge counts by a few percent, not the components.
+- **Build 858.** It was still in progress when measured: InspectCode had run
+  for more than 109 minutes. Its totals are lower bounds.
+- **Build 868.** The first build with #676 shards was pending, so this
+  document has no "after" values for #676.
+- **iOS runner.** The `xcode-27` label is recorded as reported. Whether it is
+  a standard hosted image was not verified.
+- **FR17-TEST.** The repository was not readable from this session.
+
+## Appendix: reproducing the measurements
+
+```sh
+# Commands (#471 matrix rows) and print ribbon IDs
+python3 scripts/command_matrix.py --check
+sed -n '/Commands { get; } =/,/ById =/p' src/BookProof.Core/Print/PrintRibbons.cs | grep -oE '\( "[a-z0-9-]+"' | sort -u | wc -l
+
+# Projects and packages
+grep -nE 'ProjectReference|PackageReference|Compile (Include|Remove)' src/*/*.csproj tests/*/*.csproj
+
+# Platform branches
+rg -c 'OperatingSystem.IsBrowser\(\)' src/BookProof.App
+
+# Token calibration (Roslyn): application csharp_tokens
+dotnet build tools/BookProof.CodeMetrics -c Release
+dotnet tools/BookProof.CodeMetrics/bin/Release/net11.0/BookProof.CodeMetrics.dll --root . --baseline HEAD
+
+# CI runs and jobs
+gh api 'repos/VasoliChatGPTOrg/BookProof/actions/runs?branch=main&per_page=60'
+gh api 'repos/VasoliChatGPTOrg/BookProof/actions/runs/<id>/jobs?per_page=100'
+
+# Commit spread
+git log --no-merges --since=2026-12-04 --name-only --format=@@%h -- src/BookProof.App
+```
+
+**Unit rules.** The rules apply to paths under `src/BookProof.App`, and the
+first match wins.
+
+- `shell`: `Studio/Shell/**`, the generic `Studio/Ribbon/*` (application menu,
+  contextual, galleries, appearance, commands, controls, header, panels,
+  workspace ribbon), `Commands/*` (except print, table and validation
+  categories), `Dialogs/Services`, `StudioDialog`, `ConfirmationDialog`,
+  `TextChoiceDialog`, `Dialogs/Layouts`, `Dialogs/Recovery`,
+  `Files/CustomWorkspaceStore`, `Files/NamedLayoutStore`, and every other root
+  folder not listed below (`Startup` except credentials, `Status` except
+  validation, `Diagnostics`, `Infrastructure`, `Themes`, `Localization`,
+  `Shell`, `Workspace/Dock*`).
+- `session`: `Studio/Files/*` (except publication),
+  `Documents/StudioWindow.Live` and `DocumentIdentity`, `Editing/Drafts`,
+  `Editing/History`, `DraftHistory`, `SourceSnapshots`, `Files/*`,
+  `Dialogs/Drafts`, `Dialogs/History`.
+- `reading`: `Ribbon/Reading`, `Ink`, `Documents/StudioWindow.Reading`,
+  `Navigation/StudioWindow.Bookmarks`, `Review/StudioWindow.Annotations`,
+  `Documents/Flow`, `Shell/ReadingPreferences`, `BookmarksPanel`,
+  `BookmarkNameDialog`, `AnnotationNoteDialog`, `ReadingSettingsDialog`.
+- `compare`: `Studio/Review/*` (except annotations, find, validation,
+  problems, accessibility audit and draft review), `Review/Decisions`,
+  `Review/Classification`, `Navigation/` ChangeNavigation, LinkedScrolling,
+  LinkedSelection, Sync, Split and `Sources`, `Review/*` (App),
+  `Workspace/Sync*`, `Documents/Comparison`, `CorrectionPanel`,
+  `Dialogs/Comparison`.
+- `pdf`: `Studio/Pdf`, `Pdf/*`, `PdfAlignmentPanel`, `PdfInspectorPanel`,
+  `PdfRegionDialog`.
+- `print`: `Studio/Print/*` (except preparation reviews and transform rules),
+  `Ribbon/Print`, `Print/*`, `Commands/Print`, `Shell/Panels/Print`,
+  `Files/PrintProfileStore`, `Dialogs/Output`.
+- `references`: `Studio/References`, Structure `CitationEditing`,
+  `CitationLinks`, `CitationUnlinking`, `ReferenceImport` and
+  `ZoteroConnection`, `Ribbon/StudioWindow.AuthoringRibbon`, `References/*`,
+  `Startup/Credentials`, `Files/LocalReferenceLibrary`, `Dialogs/References`,
+  `Dialogs/Coordinates`.
+- `lexicon`: `Lexicon/*`, `Editing/Proofing/StudioWindow.DictionaryLookup`.
+- `formatting`: `Documents/Formatting`, `Documents/StudioWindow.` Styles,
+  Fonts, ParagraphCommands and ParagraphFormatting,
+  `Editing/Typography/StudioWindow.Typography`, `Editing/Formatting`,
+  `InlineFormatting`, `Ribbon/` DesignGallery and BookColors,
+  `Documents/Fonts`, `StylePresentation`, `Editing/DraftStyleOptimizer`,
+  `Dialogs/` Designs, Formatting and Styles, `StyleEditorDialog`, and the
+  `TypographyDialog`, `UnicodeInsertionDialog` and `TextTransformDialog`
+  dialogs.
+- `richcontent`: Editing `TableEditing`, `ImageEditing`, `LinkEditing`,
+  `ListEditing`, `Footnotes` and `Pages`, `Navigation/Notes`,
+  `NoteNavigation`, `Commands/TableEditingCommands`, `Dialogs/` Anchors,
+  Notes, Tables, Images and Pages, `SourceLinkDialog`.
+- `structure`: `Studio/Structure/*` (except the references files),
+  `Navigation/Contents`, `Navigation/StudioWindow.Explorer`,
+  `Dialogs/Publication/*` (except readiness and file name).
+- `proofing`: `Editing/Proofing/*` (except dictionary look-up),
+  `Editing/Typography/*` (except Typography),
+  `Configuration/InstalledSpellingDictionaries`,
+  `Configuration/PersonalProofingDictionary`, the proofing panels, and the
+  remaining dialogs in `Dialogs/Typography`, `Proofing` and `Languages`.
+- `findings`: Review `Validation`, `Problems`, `AccessibilityAudit`,
+  `DraftReview` and `Findings`, `Ribbon/Validation`,
+  `Commands/ValidationCategoryCommands`, `Review/ProblemsPanel`,
+  `Status/ValidationStatusText`, `ValidationPanel`, `Shell/FindingsTable`,
+  `Shell/FindingsColumns`, `Dialogs/Validation`.
+- `automation`: `Studio/Automation`, `Ribbon/Automation`,
+  `Print/StudioWindow.PreparationReviews`, `Print/StudioWindow.TransformRules`,
+  `Dialogs/` Transforms and Preparation, `ReplacementPreviewDialog`.
+- `publishing`: `Files/StudioWindow.Publication` and `PublicationPanel`,
+  `Ribbon/Publishing`, `PublicationReadinessDialog`, `FileNameDialog`.
+- `navigation`: `Studio/Navigation/*` (the remaining partials),
+  `Review/StudioWindow.Find`, `Search/*`, `NavigationPanel`.
+- `surfaces`: the remaining `Studio/Documents/*`, `Studio/Editing/*`,
+  `Documents/*` and `Editing/*`, `Dialogs/Clipboard`, `PresentationDialog`,
+  `Dialogs/Source*`.
+
+**Test suite rules.** A suite name (`GuiSuite.X`, `CoreSuite.X`) is matched
+against these keyword groups in order:
+
+| Group | Keywords |
+| --- | --- |
+| print | Print, Paper |
+| references | Citation, Bibliograph, Reference, Zotero, Csl, SourceCoordinates, EditionComparison, CredentialStore |
+| lexicon | Lexical, DictionaryLookup |
+| reading | Reading*, Bookmarks |
+| pdf | Pdf |
+| proofing | Proofing, Autocorrect, LanguageAndSource, Typography findings |
+| findings | Accessibility, Validation, FindingsRegistry, SourceLint |
+| automation | Automation, Transform, Rule, MoveElements, HtmlMoves, OcrHeuristic, TextNormalization, Structure detection and review |
+| publishing | Publication, Publishing |
+| formatting | Style, Typography, Formatting, Fonts, themes and palettes |
+| richcontent | Table, Image, Link, List, Footnote, Breaks, PageMarker, PageList, Index, CrossReferences |
+| structure | Attributes, Contents, CssCascade, DomStructure, Metadata, Resource, Structure |
+| compare | Compar, Change, Review, Sync, Diff, Ocr, Merge |
+| navigation | Find, Search, Navigation, SourcePages, Keyboard |
+| session | Recovery, Persistence, round trips, History, Files |
+| surfaces | Design, Document, Editing, Paste, Source |
+| shell | Workspace, Docking, Layout, Ribbon, Shell, Command, the rest |
