@@ -8,7 +8,7 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 ## Verification for agents
 
-The GitHub **Build desktop apps** workflow is the verification environment. Push,
+The GitHub **Build BookProof** workflow is the verification environment. Push,
 record the SHA, and work on the next independent task while the run is queued or
 executing. Use the Actions test job to confirm compilation, formatting, Core,
 GUI, packaging and CI checks. It passes only when the `linux-checks` job and

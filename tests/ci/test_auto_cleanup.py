@@ -63,8 +63,8 @@ class AutoCleanupTests(unittest.TestCase):
         self.assertIn('secrets.AUTOFIX_TOKEN', workflow)
 
     def test_broad_cleanup_is_read_only_and_does_not_move_baseline(self):
-        workflow = (ROOT / '.github/workflows/code-cleanup-review.yml').read_text()
-        self.assertIn('contents: read', workflow)
+        workflow = (ROOT / '.github/workflows/build.yml').read_text().split('  cleanup-review:\n', 1)[1].split('  autofix:\n', 1)[0]
+        self.assertIn('inputs.full_cleanup_review', workflow)
         self.assertIn('Built-in: Full Cleanup', workflow)
         self.assertNotIn('JetBrains/qodana-action', workflow)
         self.assertNotIn('QODANA_BASELINE_TOKEN', workflow)

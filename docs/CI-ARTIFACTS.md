@@ -1,6 +1,6 @@
 # Desktop builds and releases
 
-GitHub Actions runs the build, Core and headless GUI tests, style and CI checks
+The single Build BookProof workflow runs the desktop/browser and Android/iOS build, Core and headless GUI tests, style and CI checks
 and packaging for Windows x64/ARM64/x86, Linux x64/ARM64 and macOS x64/ARM64.
 All jobs use the same commit. Per branch or tag, the active run finishes and the
 newest pending run picks up accumulated pushes. Use the run's SHA when reporting
@@ -33,11 +33,7 @@ The [runner guide](SELF-HOSTED-RUNNERS.md) lists runner labels.
 
 ## Keep or delete a build
 
-**Clean desktop build history** runs at 00:17, 06:17, 12:17 and 18:17 UTC.
-It retains six newest completed runs of **Build desktop apps**, every active
-run and every marked run. Older unmarked runs are deleted regardless of outcome,
-including their logs and Actions artifacts. Published releases have an
-independent lifetime.
+**Clean build history and old releases** runs every six hours, after the build or periodic quality review completes, and on retention-policy changes. Deletion is the default. For each active standalone workflow it retains the newest main success and a newer failure, if present (or the newest branch results when main has none), all active and explicitly marked runs. Full Cleanup review has its own retention group. Completed runs of removed/callable-only workflows and confirmed orphan artifacts are removed; published automated releases retain the latest three, independently of run history. Explicit version releases and drafts are preserved.
 
 To keep an existing run, copy the numeric ID at the end of its Actions URL.
 In **Settings → Secrets and variables → Actions → Variables**, add that ID to
@@ -46,5 +42,5 @@ commas or spaces. Set the variable before cleanup starts. For a manual build,
 select **Keep this run during scheduled cleanup** to add `[keep]` to its title.
 An invalid ID stops cleanup before it can delete anything.
 
-For a preview, select **Actions → Clean desktop build history → Run workflow**
-and leave deletion unchecked. Select deletion to apply the same policy immediately.
+For a preview, select **Actions → Clean build history and old releases → Run workflow**
+and uncheck deletion. A normal manual run applies the policy immediately.

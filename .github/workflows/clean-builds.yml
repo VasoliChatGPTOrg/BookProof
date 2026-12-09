@@ -2,12 +2,20 @@ name: Clean build history and old releases
 on:
   schedule:
     - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/clean-builds.yml'
+      - 'scripts/clean_build_runs.py'
+  workflow_run:
+    workflows: ['Build BookProof', 'Open code quality review']
+    types: [completed]
   workflow_dispatch:
     inputs:
       apply:
-        description: Delete eligible runs and releases (leave off for a preview)
+        description: Delete eligible history, releases and orphaned artifacts (uncheck for preview)
         type: boolean
-        default: false
+        default: true
 
 # Deleting an old release needs write access to contents; deleting runs needs write access to actions.
 permissions:
@@ -26,8 +34,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Apply run and release retention
+      - name: Apply repository-wide CI retention
         env:
           GH_TOKEN: ${{ github.token }}
           BOOKPROOF_KEEP_RUNS: ${{ vars.BOOKPROOF_KEEP_RUNS }}
-        run: python3 scripts/clean_build_runs.py ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
+        run: python3 scripts/clean_build_runs.py ${{ (github.event_name != 'workflow_dispatch' || inputs.apply) && '--apply' || '' }}

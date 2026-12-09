@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
-from clean_build_runs import candidates, clean, clean_releases, keep_ids, old_releases, retained
+from clean_build_runs import candidates, clean, clean_artifacts, clean_releases, keep_ids, old_releases, retained, standalone_workflows
 from publish_release import asset_names, discard, prepare, publish, publish_preview, release_tag, upload
 from package import RUNTIMES
 from build_github import GitHub
@@ -43,6 +43,33 @@ class RetentionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             keep_ids('3, oops')
 
+    def test_retired_workflows_do_not_keep_completed_runs(self):
+        active = {'.github/workflows/build.yml'}
+        runs = [run(1) | {'path': '.github/workflows/build.yml', 'head_branch': 'main'},
+                run(2) | {'path': '.github/workflows/build.yml', 'head_branch': 'feature'},
+                run(3, workflow=30) | {'path': '.github/workflows/mobile.yml'},
+                run(4, workflow=30, status='in_progress') | {'path': '.github/workflows/mobile.yml'},
+                run(5, workflow=30, title='[keep]') | {'path': '.github/workflows/mobile.yml'}]
+        self.assertEqual({2, 3}, {item['id'] for item in candidates(runs, set(), active)})
+
+    def test_current_workflows_exclude_callable_only_qodana(self):
+        active = standalone_workflows(Path(__file__).resolve().parents[2])
+        self.assertIn('.github/workflows/build.yml', active)
+        self.assertIn('.github/workflows/clean-builds.yml', active)
+        self.assertNotIn('.github/workflows/qodana.yml', active)
+        self.assertNotIn('.github/workflows/mobile.yml', active)
+        self.assertNotIn('.github/workflows/verify-macos.yml', active)
+
+    def test_artifact_cleanup_protects_listed_active_and_kept_runs(self):
+        api = Mock()
+        api.pages.side_effect = [[run(1), run(2, status='in_progress')],
+                                 [{'id': i, 'name': 'artifact', 'workflow_run': {'id': i}}
+                                  for i in range(1, 6)]]
+        api.find.side_effect = [run(4), None]
+        with redirect_stdout(io.StringIO()), patch('clean_build_runs.time.sleep'):
+            clean_artifacts(api, {3}, apply=True)
+        api.request.assert_called_once_with('actions/artifacts/5', 'DELETE')
+
     def test_dry_run_and_reruns_do_not_delete_protected_builds(self):
         api = Mock()
         api.pages.return_value = [run(n) for n in range(1, 7)]
@@ -75,6 +102,8 @@ class RetentionTests(unittest.TestCase):
         workflow = (root / '.github/workflows/clean-builds.yml').read_text(encoding='utf-8')
         self.assertIn('contents: write', workflow)
         self.assertIn('actions: write', workflow)
+        self.assertIn('default: true', workflow)
+        self.assertIn('workflow_run:', workflow)
         self.assertIn("os.environ.get('GITHUB_RUN_ID', '')", (root / 'scripts/clean_build_runs.py').read_text(encoding='utf-8'))
 
 
