@@ -2638,4 +2638,19 @@
   <data name="AutomationMoveStageRefused" xml:space="preserve">
     <value>Премештање фазе „{0}“ одбијено је у {1}; проверите њене селекторе и положај.</value>
   </data>
+  <data name="HeuristicReplaceEntityIndent" xml:space="preserve">
+    <value>Замени откуцану увлаку CSS увлаком {0}</value>
+  </data>
+  <data name="HeuristicEvidenceTypedIndent" xml:space="preserve">
+    <value>Пасус почиње са {0} знакова размака ширине {1}.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedIndent" xml:space="preserve">
+    <value>Документ овако увлачи {1} пасуса за {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleIndent" xml:space="preserve">
+    <value>Само је овај пасус увучен за {0}, што може бити намерно поравнање.</value>
+  </data>
+  <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
+    <value>Пасус садржи преломе редова и може бити стих поравнат размацима.</value>
+  </data>
 </root>

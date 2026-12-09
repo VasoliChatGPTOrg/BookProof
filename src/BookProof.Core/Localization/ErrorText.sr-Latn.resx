@@ -2637,4 +2637,19 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="AutomationMoveStageRefused" xml:space="preserve">
     <value>Premeštanje faze „{0}“ odbijeno je u {1}; proverite njene selektore i položaj.</value>
   </data>
+  <data name="HeuristicReplaceEntityIndent" xml:space="preserve">
+    <value>Zameni otkucanu uvlaku CSS uvlakom {0}</value>
+  </data>
+  <data name="HeuristicEvidenceTypedIndent" xml:space="preserve">
+    <value>Pasus počinje sa {0} znakova razmaka širine {1}.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedIndent" xml:space="preserve">
+    <value>Dokument ovako uvlači {1} pasusa za {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleIndent" xml:space="preserve">
+    <value>Samo je ovaj pasus uvučen za {0}, što može biti namerno poravnanje.</value>
+  </data>
+  <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
+    <value>Pasus sadrži prelome redova i može biti stih poravnat razmacima.</value>
+  </data>
 </root>

@@ -45,7 +45,7 @@ public sealed record OcrHeuristicResult( ImmutableArray<HeuristicProposal> Propo
 /// </summary>
 /// <remarks>
 /// Proposals never overlap. When the ranges of two candidates overlap, the rule earlier in <see cref="Precedence"/> wins (scene
-/// breaks, blank paragraphs, headings, dehyphenation, unwrap: a rule that rewrites a whole block before one that joins at its
+/// breaks, blank paragraphs, headings, dehyphenation, unwrap, entity indents: a rule that rewrites a whole block before one that joins at its
 /// edge); within one rule the earlier offset, then the shorter range wins. The losing candidate is dropped, so any subset of the
 /// reported proposals applies independently and the same input always gives the same proposals.
 /// </remarks>
@@ -53,7 +53,8 @@ public static class OcrHeuristics
 {
     /// <summary>The order in which overlapping candidates win.</summary>
     public static ImmutableArray<HeuristicRule> Precedence { get; } =
-        [ HeuristicRule.SceneBreaks, HeuristicRule.BlankParagraphs, HeuristicRule.Headings, HeuristicRule.Dehyphenate, HeuristicRule.Unwrap ];
+        [ HeuristicRule.SceneBreaks, HeuristicRule.BlankParagraphs, HeuristicRule.Headings, HeuristicRule.Dehyphenate, HeuristicRule.Unwrap,
+            HeuristicRule.EntityIndent ];
 
     /// <exception cref="ArgumentOutOfRangeException">The unwrap factor is outside 0 to 1.</exception>
     /// <exception cref="InvalidDataException">The scene break replacement is too long or holds a control character.</exception>
@@ -135,6 +136,7 @@ public static class OcrHeuristics
             HeuristicRule.BlankParagraphs => BlankParagraphHeuristic.Propose( document, ct ),
             HeuristicRule.SceneBreaks => SceneBreakHeuristic.Propose( document, context, ct ),
             HeuristicRule.Headings => HeadingHeuristic.Propose( document, headings!, ct ),
+            HeuristicRule.EntityIndent => EntityIndentHeuristic.Propose( document, ct ),
             _ => []
         };
 

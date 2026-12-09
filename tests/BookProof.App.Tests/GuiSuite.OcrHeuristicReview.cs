@@ -52,11 +52,11 @@ internal sealed partial class GuiSuite
             Check( AcceptedChanges( dialog ).SequenceEqual( [ 1, 2, 4, 5 ] ) && CompareMarked( dialog, "TransformCompareAfter" ) == "</p>\n<p>",
                 "Rejecting one join did not leave it as written in the compare" );
 
-            CheckReviewApplied( studio,
+            CheckHeuristicsApplied( studio,
                 dialog,
                 command,
                 baseline,
-                UiText.Format( UiText.HeuristicsApplied, 4, 2 ),
+                2,
                 [ ( "the old</p>\n<p>village", "the old village" ), ( "<p>* * *</p>", "<p>⁂</p>" ) ],
                 ( "<p>CHAPTER 3</p>", "<h1>CHAPTER 3</h1>" ),
                 ( "<p></p>\n", "" ) );
@@ -118,6 +118,72 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    private void EntityIndentReviewCheck()
+    {
+        // Issue #690 (transferred #452 acceptance: entity indent ... each rule reports before/after, allow acceptance/rejection; no
+        // hidden mutation; explicitly report unsupported operations): the review offers Replace entity indents with CSS as its own
+        // rule and previews each typed indent with the inline CSS indent that replaces it. Like the CSS rule editor (#455), a
+        // validation profile that forbids inline styles is stated before Apply and refuses it whole without relaxing the profile;
+        // once the profile permits inline styles, Apply writes exactly those openings as one step while the Original keeps its bytes.
+        Test( "The OCR heuristics review replaces typed paragraph indents with the CSS indent, states a profile that refuses it and applies them once permitted",
+            () =>
+        {
+            var studio = OpenBooks( IndentHeuristicBook(), IndentHeuristicBook() );
+            var ( first, second ) = TransformChapters( studio );
+            var refused = TransformBaseline( studio );
+            var ( dialog, command ) = PreviewEntityIndents( studio );
+            Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">" ),
+                HeuristicRow( 2, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">" ) ] )
+                && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.EntityIndent, 2 )
+                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.TransformDryRunNote, UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
+                    UiText.CssRulesInlineStylesRefused ),
+                "The typed indents were not previewed as CSS indents with the profile's refusal stated: " + string.Join( " | ", ChangeRows( dialog ) ) );
+            CheckInlineStylesRefusedThenPermitted( studio, dialog, command, UiText.Format( UiText.HeuristicsApplied, 2, 1 ), () => BooksAndHistoryKept( studio, refused ),
+                "the typed indents" );
+            var baseline = TransformBaseline( studio );
+            ( dialog, command ) = PreviewEntityIndents( studio );
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
+                "A profile that permits inline styles still warns that Apply will be refused" );
+            CheckHeuristicsApplied( studio,
+                dialog,
+                command,
+                baseline,
+                1,
+                [ ( "<p>&#160;&#160;&#160;&#160;The night", "<p style=\"text-indent: 1em\">The night" ),
+                    ( "<p>&#160;&#160;&#160;&#160;Ноћ", "<p style=\"text-indent: 1em\">Ноћ" ) ] );
+            CheckApplyUndoRedo( studio, first, second, "book.xhtml" );
+            studio.CloseTestSession();
+        } );
+    }
+
+    /// <summary>Applies the accepted proposals in the given number of chapters and checks that exactly the given replacements were written as one step.</summary>
+    private static void CheckHeuristicsApplied( StudioWindow studio, Window dialog, Task command, ReviewBaseline baseline, int documents, ( string Before, string After )[] inFirst,
+        params ( string Before, string After )[] inSecond ) => CheckReviewApplied( studio,
+            dialog,
+            command,
+            baseline,
+            UiText.Format( UiText.HeuristicsApplied, inFirst.Length + inSecond.Length, documents ),
+            inFirst,
+            inSecond );
+
+    /// <summary>Opens the OCR heuristics review with only the entity indent rule switched on and previews it.</summary>
+    private ( OcrHeuristicsDialog Dialog, Task Command ) PreviewEntityIndents( StudioWindow studio )
+    {
+        var ( _, dialog, command ) = OpenReview<OcrHeuristicsDialog>( studio, "print-heuristics" );
+        Find<CheckBox>( dialog, "Heuristic" + HeuristicRule.EntityIndent ).IsChecked = true;
+        RunTransformDryRun( dialog );
+        return ( dialog, command );
+    }
+
+    /// <summary>The navigation book whose first chapter opens two paragraphs with indents typed as non-breaking spaces.</summary>
+    private Book IndentHeuristicBook()
+    {
+        var book = NavigationBook();
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml",
+            TransformRuleSource( "<p>&#160;&#160;&#160;&#160;The night was dark.</p>\n<p>&#160;&#160;&#160;&#160;Ноћ је била тамна.</p>" ) ) );
+        return book;
+    }
+
     private StudioWindow OpenHeuristicBooks() => OpenBooks( HeuristicBook(), HeuristicBook() );
 
     /// <summary>The navigation book whose chapters hold OCR damage: split paragraphs, a scene ornament, an unmarked chapter line and a blank paragraph.</summary>
@@ -160,6 +226,7 @@ internal sealed partial class GuiSuite
         HeuristicRule.Unwrap => UiText.PrintSettingUnwrap,
         HeuristicRule.BlankParagraphs => UiText.PrintSettingBlankParas,
         HeuristicRule.SceneBreaks => UiText.PrintSettingSceneBreaks,
+        HeuristicRule.EntityIndent => UiText.PrintSettingEntityIndent,
         _ => UiText.PrintSettingDetectHeadings
     };
 }

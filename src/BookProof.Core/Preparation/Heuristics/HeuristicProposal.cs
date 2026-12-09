@@ -3,13 +3,13 @@ namespace Vipl.BookProof.Core;
 /// <summary>An OCR heuristic that can be turned on and tuned on its own; every rule is off unless the options enable it.</summary>
 public enum HeuristicRule
 {
-    Unwrap, Dehyphenate, BlankParagraphs, SceneBreaks, Headings
+    Unwrap, Dehyphenate, BlankParagraphs, SceneBreaks, Headings, EntityIndent
 }
 
 /// <summary>What an accepted proposal does to its source range.</summary>
 public enum HeuristicAction
 {
-    JoinParagraphs, JoinWord, KeepCompoundHyphen, RemoveBlankParagraph, ReplaceSceneBreak, MarkHeading
+    JoinParagraphs, JoinWord, KeepCompoundHyphen, RemoveBlankParagraph, ReplaceSceneBreak, MarkHeading, ReplaceEntityIndent
 }
 
 /// <summary>How strongly the evidence supports a proposal: each piece of opposing or missing evidence lowers it.</summary>
@@ -52,7 +52,11 @@ public enum HeuristicEvidenceKind
     IsolatedBlock,
     NotIsolated,
     HeadingLevelFromBook,
-    DefaultHeadingLevel
+    DefaultHeadingLevel,
+    TypedIndent,
+    RepeatedIndent,
+    SingleIndent,
+    IndentedLines
 }
 
 /// <summary>
@@ -96,6 +100,10 @@ public sealed record HeuristicEvidence( HeuristicEvidenceKind Kind, bool Support
         HeuristicEvidenceKind.NotIsolated => ErrorText.HeuristicEvidenceNotIsolated,
         HeuristicEvidenceKind.HeadingLevelFromBook => ErrorText.Format( ErrorText.HeuristicEvidenceHeadingLevelFromBook, Count ),
         HeuristicEvidenceKind.DefaultHeadingLevel => ErrorText.Format( ErrorText.HeuristicEvidenceDefaultHeadingLevel, Count ),
+        HeuristicEvidenceKind.TypedIndent => ErrorText.Format( ErrorText.HeuristicEvidenceTypedIndent, Count, Subject ),
+        HeuristicEvidenceKind.RepeatedIndent => ErrorText.Format( ErrorText.HeuristicEvidenceRepeatedIndent, Subject, Count ),
+        HeuristicEvidenceKind.SingleIndent => ErrorText.Format( ErrorText.HeuristicEvidenceSingleIndent, Subject ),
+        HeuristicEvidenceKind.IndentedLines => ErrorText.HeuristicEvidenceIndentedLines,
         _ => throw new ArgumentOutOfRangeException( nameof( Kind ) )
     };
 
@@ -138,6 +146,7 @@ public sealed record HeuristicProposal( HeuristicRule Rule,
         HeuristicAction.RemoveBlankParagraph => ErrorText.HeuristicRemoveBlankParagraph,
         HeuristicAction.ReplaceSceneBreak => ErrorText.Format( ErrorText.HeuristicReplaceSceneBreak, Subject ),
         HeuristicAction.MarkHeading => ErrorText.Format( ErrorText.HeuristicMarkHeading, Subject, Level ),
+        HeuristicAction.ReplaceEntityIndent => ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, Subject ),
         _ => throw new ArgumentOutOfRangeException( nameof( Action ) )
     };
 

@@ -271,6 +271,22 @@ internal sealed partial class GuiSuite
             "Apply was not one step or changed the Original: " + studio.GlobalStatus.Text );
     }
 
+    /// <summary>
+    /// Applies a review whose changes write inline styles under a validation profile that forbids them and checks that Apply was
+    /// refused whole, with <paramref name="kept"/> still holding and a status other than <paramref name="appliedStatus"/>; then
+    /// permits inline styles in the profile explicitly, as the refusal asks.
+    /// </summary>
+    private static void CheckInlineStylesRefusedThenPermitted( StudioWindow studio, Window dialog, Task command, string appliedStatus, Func<bool> kept, string what )
+    {
+        InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+        Check( kept() && !studio.Session.Project.Profile.AllowInlineStyles && studio.GlobalStatus.Text != appliedStatus && studio.GlobalStatus.Text!.Length > 0,
+            $"A profile that forbids inline styles did not refuse the apply whole and keep {what}: " + studio.GlobalStatus.Text );
+        studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
+        {
+            AllowInlineStyles = true
+        } );
+    }
+
     /// <summary>The source with each stretch replaced in turn, as a review that writes those changes leaves it.</summary>
     private static string Replaced( string source, params ReadOnlySpan<( string Before, string After )> replacements )
     {
@@ -328,13 +344,14 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Checks that one Undo restores both chapters as they were before an Apply and that Redo writes the changes again.</summary>
-    private static void CheckApplyUndoRedo( StudioWindow studio, string first, string second )
+    /// <param name="changed">The chapter the applied changes rewrote, which Redo must write again.</param>
+    private static void CheckApplyUndoRedo( StudioWindow studio, string first, string second, string changed = "second.xhtml" )
     {
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == second,
             "One Undo did not restore both chapters" );
         Execute( studio, "redo" );
-        Check( studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) != second, "Redo did not write the changes again" );
+        Check( studio.Session.Project.After!.GetDocumentSource( changed ) != ( changed == "book.xhtml" ? first : second ), "Redo did not write the changes again" );
     }
 
     /// <summary>Edits the first chapter after a preview and checks that Apply is then refused with nothing written and the draft kept.</summary>

@@ -4,7 +4,8 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private static readonly OcrHeuristicOptions EveryHeuristic = new( Unwrap: true, Dehyphenate: true, BlankParagraphs: true, SceneBreaks: true, DetectHeadings: true );
+    private static readonly OcrHeuristicOptions EveryHeuristic = new( Unwrap: true, Dehyphenate: true, BlankParagraphs: true, SceneBreaks: true, DetectHeadings: true,
+        EntityIndent: true );
 
     // Running text that OCR split in English, Serbian Latin and Serbian Cyrillic, beside structures a join must never cross.
     private const string UnwrapBody = "<p>The night was dark and the road ran on toward the old</p>\n<p>village where nobody waited for him any more.</p>\n"
@@ -42,6 +43,14 @@ internal sealed partial class CoreSuite
 
     // A heading candidate whose open ending would also let the unwrap rule join it to the next paragraph.
     private const string PrecedenceBody = "<p>Text that closes.</p>\n<p>CHAPTER 4</p>\n<p>and so the story went on and on.</p>";
+
+    // Indents typed as non-breaking and fixed-width spaces (#690, transferred from #452 entityIndent), beside spaces that glue a word,
+    // sit inside markup, add to a stated indent, align verse lines or open a heading.
+    private const string IndentBody = "<p>&#160;&#160;&#160;&#160;The first paragraph is indented by four spaces.</p>\n"
+        + "<p>\n  &#160; &#160; The second one mixes them with ordinary spaces.</p>\n<p style='color: red'>&#x2003;An em space opens this one.</p>\n"
+        + "<p>&#160;Only one space glues this paragraph.</p>\n<p>&#160;&#160;&#160;<em>Markup</em> follows a narrower indent.</p>\n"
+        + "<p><em>&#160;&#160;</em>The indent is inside markup.</p>\n<p style='text-indent: 2em'>&#160;&#160;An author indent is stated.</p>\n"
+        + "<p>&#160;&#160;&#160;&#160;A verse line<br/>&#160;&#160;&#160;&#160;and its aligned line.</p>\n<h2>&#160;&#160;A heading</h2>";
 
     private async Task OcrHeuristicChecks()
     {
@@ -83,6 +92,12 @@ internal sealed partial class CoreSuite
         // draft as unreadable instead of guessing, treats every ID as a possible link target meanwhile, and changes no draft or book.
         await Test( "OCR heuristics read current revision drafts, report an invalid draft as unreadable and change neither drafts nor the book",
             CheckOcrHeuristicDrafts );
+        // Issue #690 (transferred #452 acceptance: entity indent ... off by default, use evidence and context rather than unconditional
+        // guess; each rule reports confidence and before/after): a typed indent at the start of a running-text paragraph becomes the
+        // CSS text-indent of the same width in the paragraph's own style, repeated indents are graded high and a lone or verse indent
+        // lower, while a single gluing space, an indent inside markup, a stated author indent and a heading are left as written.
+        await Test( "OCR entity indent replaces typed paragraph indents with the CSS text-indent of their width and leaves glue, markup, stated indents and headings",
+            CheckOcrEntityIndent );
     }
 
     private static Task CheckOcrHeuristicSwitches()
@@ -225,6 +240,32 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
+    private static Task CheckOcrEntityIndent()
+    {
+        var indents = Proposals( IndentBody, Only( HeuristicRule.EntityIndent ) );
+        CheckListed( "entity indents",
+            indents,
+            indent => ( indent.Before, indent.After, indent.Confidence ),
+            [ ( "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">", HeuristicConfidence.High ),
+                ( "<p>\n  &#160; &#160; ", "<p style=\"text-indent: 1em\">", HeuristicConfidence.High ),
+                ( "<p style='color: red'>&#x2003;", "<p style='color: red; text-indent: 1em'>", HeuristicConfidence.High ),
+                ( "<p>&#160;&#160;&#160;", "<p style=\"text-indent: 0.75em\">", HeuristicConfidence.Medium ),
+                ( "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">", HeuristicConfidence.Medium ) ] );
+        Check( indents[ 3 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.SingleIndent ] )
+            && indents[ 4 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.RepeatedIndent, HeuristicEvidenceKind.IndentedLines ] )
+            && indents[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, "1em" ),
+            "The entity indent evidence or description was wrong" );
+
+        var applied = AcceptAll( IndentBody, indents );
+        Check( applied.Contains( "<p style=\"text-indent: 1em\">The first paragraph", StringComparison.Ordinal )
+            && applied.Contains( "<p style=\"text-indent: 0.75em\"><em>Markup</em>", StringComparison.Ordinal )
+            && applied.Contains( "<p>&#160;Only one space", StringComparison.Ordinal ) && applied.Contains( "<p><em>&#160;&#160;</em>The indent", StringComparison.Ordinal )
+            && applied.Contains( "<p style='text-indent: 2em'>&#160;&#160;An author", StringComparison.Ordinal )
+            && applied.Contains( "<br/>&#160;&#160;&#160;&#160;and its", StringComparison.Ordinal ) && applied.Contains( "<h2>&#160;&#160;A heading", StringComparison.Ordinal ),
+            "Accepting the entity indents changed more than the typed indents: " + applied );
+        return Task.CompletedTask;
+    }
+
     private static Task CheckOcrHeadings()
     {
         var headings = Proposals( HeadingBody, Only( HeuristicRule.Headings ) );
@@ -312,7 +353,8 @@ internal sealed partial class CoreSuite
         Dehyphenate = rule == HeuristicRule.Dehyphenate,
         BlankParagraphs = rule == HeuristicRule.BlankParagraphs,
         SceneBreaks = rule == HeuristicRule.SceneBreaks,
-        DetectHeadings = rule == HeuristicRule.Headings
+        DetectHeadings = rule == HeuristicRule.Headings,
+        EntityIndent = rule == HeuristicRule.EntityIndent
     };
 
     /// <summary>Content documents in reading order whose bodies hold the given markup, with the EPUB namespace declared.</summary>

@@ -2637,4 +2637,19 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="AutomationMoveStageRefused" xml:space="preserve">
     <value>The move of stage “{0}” is refused in {1}; check its selectors and position.</value>
   </data>
+  <data name="HeuristicReplaceEntityIndent" xml:space="preserve">
+    <value>Replace the typed indent with the CSS indent {0}</value>
+  </data>
+  <data name="HeuristicEvidenceTypedIndent" xml:space="preserve">
+    <value>The paragraph begins with {0} space characters as wide as {1}.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedIndent" xml:space="preserve">
+    <value>The document indents {1} paragraphs by {0} this way.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleIndent" xml:space="preserve">
+    <value>Only this paragraph is indented by {0}, which may be a deliberate alignment.</value>
+  </data>
+  <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
+    <value>The paragraph holds line breaks and may be verse aligned with spaces.</value>
+  </data>
 </root>

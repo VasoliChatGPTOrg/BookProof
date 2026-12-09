@@ -40,15 +40,12 @@ internal sealed partial class GuiSuite
                 "The first change was not compared in its tag with the cascade: " + Find<TextBlock>( dialog, "TransformCompareNote" ).Text );
             RejectSecondChange( studio, dialog, 5, 6, " style=\"text-align: right\"", revision, history );
 
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
-            Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && studio.CssTransformRules.Rules.Length == 1
-                && studio.GlobalStatus.Text != UiText.Format( UiText.CssRulesApplied, 5, 2 ) && studio.GlobalStatus.Text!.Length > 0,
-                "A profile that forbids inline styles did not refuse the apply whole and keep the rules: " + studio.GlobalStatus.Text );
-
-            studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
-            {
-                AllowInlineStyles = true
-            } );
+            CheckInlineStylesRefusedThenPermitted( studio,
+                dialog,
+                command,
+                UiText.Format( UiText.CssRulesApplied, 5, 2 ),
+                () => Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && studio.CssTransformRules.Rules.Length == 1,
+                "the rules" );
             var steps = studio.Session.HistoryCount;
             ( dialog, command ) = OpenTextDialog<CssRulesDialog>( studio, "print-css-rules" );
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Pasusi" ] ) && Find<TextBox>( dialog, "CssRuleOperations" ).Text == "text-align: right; text-indent: 0",
