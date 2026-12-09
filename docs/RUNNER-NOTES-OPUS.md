@@ -25,6 +25,15 @@ All handover entries through `4e2968c2` have been transferred into their tracked
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+### Ready to close: CI evidence for the delivered `runner: opus` issues (2026-12-09)
+
+Evidence: the `test` job of main build 858 passed on `5a8bb49f`, which contains every delivery below: [job 148537020509](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48369308726/job/148537020509). The owner's decisions of 2026-12-09, recorded below, settle their pending points. InspectCode and Qodana are still red on main; that repair is tracked separately and is not part of these issues' acceptance criteria.
+
+- **Close (26):** #625, #609, #608, #607, #606, #603, #597, #596, #594, #593, #592, #591, #590, #589, #587, #576, #572, #453, #452, #451, #443, #442, #394, #392, #391, #388, #385.
+- **#628:** close as well. Build 855 showed the new drift check refusing a tag with the explicit message instead of HTTP 403, and the owner chose option (b).
+- **Keep open:** #595 (the index heading is not implemented yet), #621 (test-project part pending), #573 (pending patch), #521 (other languages), #417 (the engine continues in the print issues).
+- **Not this runner's:** #602, #588, #518, #516, #470, #464, #444, #393 are assigned to VasoliChatGPT. Remove the `runner: opus` label from them.
+
 ### Owner decisions on the pending runner points (2026-12-09)
 
 The owner answered in this session. Their words: "ako je prevod onda je prevod. Za sada uradi onako kako mislis da je najbolje za sve ove ostale" ("a translation is a translation; for now, do whatever you think is best with all the rest").
