@@ -12,7 +12,10 @@ SCRIPT = Path(__file__).resolve().parents[2] / 'scripts' / 'smoke_android.sh'
 ADB = """#!/usr/bin/env bash
 case "$*" in
   'devices') printf 'List of devices attached\n' ;;
-  'shell getprop sys.boot_completed') printf '1\r\n' ;;
+  'shell getprop sys.boot_completed')
+    if [[ $BOOKPROOF_SMOKE_TEST != 'emulator-exited' ]]; then
+      printf '1\r\n'
+    fi ;;
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
   'shell pm path com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
@@ -33,6 +36,24 @@ case "$*" in
 esac
 """
 
+AVDMANAGER = """#!/usr/bin/env bash
+printf '%s\n' "$*"
+if [[ $* == *'--device pixel'* && $* == *"--path $ANDROID_AVD_HOME/bookproof-smoke.avd"* &&
+      $BOOKPROOF_SMOKE_TEST != 'missing-avd' ]]; then
+  touch "$ANDROID_AVD_HOME/bookproof-smoke.ini"
+fi
+"""
+
+EMULATOR = """#!/usr/bin/env bash
+if [[ $1 == '-list-avds' ]]; then
+  if [[ -f $ANDROID_AVD_HOME/bookproof-smoke.ini ]]; then
+    printf 'bookproof-smoke\n'
+  fi
+else
+  printf 'emulator started\n'
+fi
+"""
+
 
 class AndroidEmulatorSmokeTests(unittest.TestCase):
     def run_smoke(self, scenario):
@@ -41,8 +62,8 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
             output = root / 'evidence'
             commands = {
                 'adb': ADB,
-                'avdmanager': '#!/usr/bin/env bash\nprintf "%s\\n" "$*"\n',
-                'emulator': '#!/usr/bin/env bash\nexit 0\n',
+                'avdmanager': AVDMANAGER,
+                'emulator': EMULATOR,
                 'sdkmanager': '#!/usr/bin/env bash\nprintf "%s\\n" "$*"\n',
                 'sleep': '#!/usr/bin/env bash\nexit 0\n',
             }
@@ -63,6 +84,8 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('system-images;android-31;default;x86_64', artifacts['sdk.log'])
         self.assertIn('system-images;android-31;default;x86_64', artifacts['avd.log'])
+        self.assertIn('--device pixel', artifacts['avd.log'])
+        self.assertEqual(artifacts['avd-list.log'].strip(), 'bookproof-smoke')
         self.assertIn('Status: ok', artifacts['launch.log'])
         self.assertIn('org.bookproof.app/.MainActivity', artifacts['activities.txt'])
         self.assertIn('application logs', artifacts['logcat.txt'])
@@ -78,6 +101,17 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertIn('logcat.txt', artifacts)
                 self.assertNotIn('workspace.png', artifacts)
+
+    # Issue #575, mobile run 103: avdmanager stopped at a hardware prompt and the emulator never found an AVD.
+    # An unregistered AVD must fail before launch, and an emulator that exits must fail before an ADB boot timeout.
+    def test_reports_missing_avd_and_exited_emulator_before_install(self):
+        for scenario, message in [('missing-avd', 'cannot find'), ('emulator-exited', 'did not boot')]:
+            with self.subTest(scenario=scenario):
+                result, artifacts = self.run_smoke(scenario)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                self.assertIn('avd-list.log', artifacts)
+                self.assertNotIn('install.log', artifacts)
 
     # Issue #575 runs the smoke test on the published APK. Publishing writes an unsigned package and its signed
     # copy, and mobile 101 and 102 failed with a usage error because a plain *.apk glob passed both to the script.

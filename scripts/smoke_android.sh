@@ -12,6 +12,7 @@ output=$2
 package=org.bookproof.app
 image='system-images;android-31;default;x86_64'
 avd=bookproof-smoke
+hardware_profile=pixel
 port=5554
 boot_timeout=180
 startup_checks=10
@@ -27,9 +28,18 @@ if adb devices | grep -E "^$ANDROID_SERIAL[[:space:]]" >/dev/null; then
     exit 1
 fi
 
-# Answer the custom hardware profile prompt from a here-string: a pipe from printf fails with SIGPIPE under
-# pipefail whenever avdmanager exits without reading its input, which made the smoke test fail intermittently.
-avdmanager create avd --name "$avd" --package "$image" <<<'no' >"$output/avd.log" 2>&1
+ANDROID_AVD_HOME=$(mktemp -d)
+export ANDROID_AVD_HOME
+trap 'rm -rf -- "$ANDROID_AVD_HOME"' EXIT
+
+# Select a hardware profile explicitly so provisioning needs no interactive input.
+avdmanager create avd --name "$avd" --package "$image" --device "$hardware_profile" \
+    --path "$ANDROID_AVD_HOME/$avd.avd" </dev/null >"$output/avd.log" 2>&1
+emulator -list-avds >"$output/avd-list.log" 2>&1
+if ! grep -Fxq "$avd" "$output/avd-list.log"; then
+    printf 'The emulator cannot find %s. See avd.log and avd-list.log.\n' "$avd" >&2
+    exit 1
+fi
 emulator -avd "$avd" -port "$port" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$output/emulator.log" 2>&1 &
 emulator_pid=$!
 
@@ -38,12 +48,12 @@ cleanup() {
     timeout 20 adb emu kill >>"$output/emulator.log" 2>&1 || true
     kill -TERM "$emulator_pid" 2>/dev/null || true
     wait "$emulator_pid" 2>/dev/null || true
+    rm -rf -- "$ANDROID_AVD_HOME"
 }
 trap cleanup EXIT
 
-timeout "$boot_timeout" adb wait-for-device
 deadline=$((SECONDS + boot_timeout))
-until [[ $(timeout 5 adb shell getprop sys.boot_completed | tr -d '\r') == 1 ]]; do
+until [[ $(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') == 1 ]]; do
     if (( SECONDS >= deadline )) || ! kill -0 "$emulator_pid" 2>/dev/null; then
         printf 'The Android emulator did not boot. See emulator.log.\n' >&2
         exit 1
