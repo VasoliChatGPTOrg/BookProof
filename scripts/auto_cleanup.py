@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Run the deterministic first-party C# cleanup; never push or alter inspection policy."""
 import argparse
+import json
+import tempfile
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -34,60 +36,94 @@ def git(*args):
     return subprocess.check_output(('git', *args), cwd=ROOT)
 
 
-def check_changes():
+def check_changes(allowed=None):
     # The only changes eligible for an automatic commit are modifications to
     # tracked, first-party C# files. Never commit data, project or policy files.
     records = git('diff', '--name-status', '--no-renames', '-z', 'HEAD').decode().split('\0')
     changes = list(zip(records[0::2], records[1::2]))
-    forbidden = [(status, path) for status, path in changes if status != 'M' or not eligible(path)]
+    forbidden = [(status, path) for status, path in changes if status != 'M' or (not eligible(path) if allowed is None else path not in allowed)]
     if forbidden:
         raise RuntimeError(f'Cleanup touched excluded paths: {forbidden}')
     run('git', 'diff', '--check', 'HEAD')
     return git('diff', '--binary', 'HEAD')
 
 
-def cleanup(jb, paths):
+def cleanup(jb, paths, solution=SOLUTION, formatted=None):
     # The semantic model is supplied by the normal serial Debug build.
     # Exact tracked paths avoid generated and third-party sources.
     solution_paths = [p for p in paths if p.startswith(('src/', 'tests/'))]
-    run(jb, 'cleanupcode', SOLUTION, '--profile=BookProof Safe',
-        '--include=' + ';'.join(solution_paths), '--no-updates')
-    run('dotnet', 'format', 'style', SOLUTION, '--no-restore',
-        '--severity', 'info', '--diagnostics', *DIAGNOSTICS,
-        '--include', *solution_paths)
+    if solution_paths:
+        run(jb, 'cleanupcode', solution, '--profile=BookProof Safe',
+            '--include=' + ';'.join(solution_paths), '--no-updates')
+        run('dotnet', 'format', 'style', solution, '--no-restore',
+            '--severity', 'info', '--diagnostics', *DIAGNOSTICS,
+            '--include', *solution_paths)
     # This repository-specific formatter owns the final layout/brace policy.
-    run(sys.executable, 'scripts/format_code.py', '--write')
+    run(sys.executable, 'scripts/format_code.py', '--write', *(['--files-from', formatted] if formatted else []))
+
+
+def owned_paths(paths, owner, registry):
+    groups = {}
+    for module in registry['modules']:
+        groups[module['id']] = [str(PurePosixPath(p).parent) for p in
+                               [module['project'], *(t['project'] for t in module['tests'])]]
+    if owner != 'integration' and owner not in groups:
+        raise ValueError(f'Unknown cleanup owner: {owner}')
+    def belongs(path, roots):
+        return any(path.startswith(r + '/') for r in roots)
+    all_roots = [p for roots in groups.values() for p in roots]
+    return [p for p in paths if (not belongs(p, all_roots) if owner == 'integration'
+                                  else belongs(p, groups[owner]))]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jb', required=True)
     parser.add_argument('--patch', type=Path, required=True)
+    parser.add_argument('--solution', default=SOLUTION)
+    parser.add_argument('--owner', default='integration')
+    parser.add_argument('--part', choices=('source', 'tests', 'all'), default='all')
     args = parser.parse_args()
     if git('status', '--porcelain', '--untracked-files=no'):
         raise RuntimeError('Automatic cleanup requires a clean tracked working tree')
-    paths = [p for p in git('ls-files', '-z').decode().split('\0') if eligible(p)]
-    if not paths:
-        raise RuntimeError('No eligible source files found')
+    registry = json.loads((ROOT / 'build/modules.json').read_text())
+    owned = owned_paths(git('ls-files', '-z').decode().split('\0'), args.owner, registry)
+    if args.part != 'all':
+        module = next(m for m in registry['modules'] if m['id'] == args.owner)
+        roots = [str(PurePosixPath(p).parent) + '/' for p in
+                 ([module['project']] if args.part == 'source' else [t['project'] for t in module['tests']])]
+        owned = [p for p in owned if any(p.startswith(r) for r in roots)]
+    paths = [p for p in owned if eligible(p)]
+    # The formatter also owns AXAML layout and syntax-only safe C# files.
+    allowed = {p for p in owned if (eligible(p) or p.endswith('.axaml') and p.startswith('src/'))}
+    formatted = [p for p in sorted(allowed) if not set(PurePosixPath(p).parts).intersection(('Assets', 'bin', 'obj'))]
+    if not allowed:
+        args.patch.write_bytes(b'')
+        return
+    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', delete=False) as file:
+        file.write('\n'.join(formatted))
+        filelist = file.name
     try:
-        run('dotnet', 'build', SOLUTION, '-c', 'Debug', '-m:1')
-        cleanup(args.jb, paths)
-        first = check_changes()
+        run('dotnet', 'build', args.solution, '-c', 'Debug', '-m:1')
+        cleanup(args.jb, paths, args.solution, filelist)
+        first = check_changes(allowed)
         if first:
             # Rebuild before the next semantic pass; a changed generator or
             # linked source must not be analyzed using stale binaries.
-            run('dotnet', 'build', SOLUTION, '-c', 'Debug', '-m:1')
-            cleanup(args.jb, paths)
-            if check_changes() != first:
+            run('dotnet', 'build', args.solution, '-c', 'Debug', '-m:1')
+            cleanup(args.jb, paths, args.solution, filelist)
+            if check_changes(allowed) != first:
                 raise RuntimeError('Cleanup did not reach a fixed point after a second pass')
-            run('dotnet', 'build', SOLUTION, '-c', 'Release', '-m:1')
-            run('dotnet', 'build', 'tests/BookProof.SingleView.Tests', '-c', 'Release', '-m:1')
-            run(sys.executable, 'scripts/format_code.py')
-            if check_changes() != first:
+            run('dotnet', 'build', args.solution, '-c', 'Release', '-m:1')
+            if args.owner == 'integration':
+                run('dotnet', 'build', 'tests/BookProof.SingleView.Tests', '-c', 'Release', '-m:1')
+            run(sys.executable, 'scripts/format_code.py', '--files-from', filelist)
+            if check_changes(allowed) != first:
                 raise RuntimeError('Verification changed the candidate patch')
     finally:
         # Also retain a failed candidate, but CI must never push it.
         args.patch.write_bytes(git('diff', '--binary', 'HEAD'))
+        Path(filelist).unlink(missing_ok=True)
 
 
 if __name__ == '__main__':

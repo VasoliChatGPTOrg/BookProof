@@ -107,7 +107,7 @@ class WorkflowGateTests(unittest.TestCase):
 
     def test_platform_builds_wait_for_prebuild_quality(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
-        self.assertIn('needs: [prepare, module-builds, qodana, inspectcode, codeql]', workflow)
+        self.assertIn('needs: [prepare, module-builds, intermodule-tests, autofix, qodana, inspectcode, codeql]', workflow)
         self.assertEqual(7, workflow.count('needs: [prepare, prebuild-quality]'))
         self.assertIn("needs.prebuild-quality.result == 'success'", workflow)
         self.assertIn('test "$MODULE_RESULT" = skipped', workflow)

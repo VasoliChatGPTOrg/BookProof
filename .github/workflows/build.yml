@@ -64,81 +64,15 @@ jobs:
           path: ${{ runner.temp }}/cleanup-review.patch
           if-no-files-found: error
 
-  # A correction belongs to a new immutable SHA. Do not publish or validate the
-  # old SHA after a bot push. PRs and tags stay read-only; feature branches can
-  # request a cleanup manually rather than racing parallel agent work.
-  autofix:
-    name: Deterministic source cleanup
-    if: ${{ !inputs.full_cleanup_review && ((github.ref == 'refs/heads/main' && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/'))) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    outputs:
-      pushed: ${{ steps.publish.outputs.pushed }}
-    steps:
-      - name: Check whether automatic commits are enabled
-        id: enabled
-        env:
-          AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-        run: |
-          if [ -n "$AUTOFIX_TOKEN" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Automatic cleanup commits are disabled until AUTOFIX_TOKEN is configured." >> "$GITHUB_STEP_SUMMARY"
-          fi
-      - uses: actions/checkout@v7
-        if: steps.enabled.outputs.enabled == 'true'
-        with:
-          submodules: true
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        if: steps.enabled.outputs.enabled == 'true'
-        env:
-          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
-        with:
-          dotnet-version: '11.0.100'
-      - name: Install pinned ReSharper command line tools
-        if: steps.enabled.outputs.enabled == 'true'
-        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
-      - name: Apply and verify deterministic cleanup
-        if: steps.enabled.outputs.enabled == 'true'
-        run: python3 scripts/auto_cleanup.py --jb "$RUNNER_TEMP/resharper/jb" --patch "$RUNNER_TEMP/autofix.patch"
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && steps.enabled.outputs.enabled == 'true' }}
-        with:
-          name: deterministic-cleanup-patch
-          path: ${{ runner.temp }}/autofix.patch
-          if-no-files-found: ignore
-      - name: Commit corrections and trigger a fresh build
-        id: publish
-        if: steps.enabled.outputs.enabled == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-        run: |
-          if git diff --quiet HEAD; then
-            echo "No automatic corrections needed." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          # Use a normal fast-forward push, never overwrite another runner's changes.
-          gh auth setup-git
-          current=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
-          if [ "$current" != "$GITHUB_SHA" ]; then
-            echo "Branch moved during cleanup. Candidate retained; the newer push is responsible for its own build."
-            exit 1
-          fi
-          git add -u
-          git -c user.name="BookProof AutoFix" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Apply deterministic code cleanup"
-          git push origin "HEAD:$GITHUB_REF"
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
-          echo "Corrections pushed; a new build verifies commit $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
-
   prepare:
-    needs: autofix
-    if: ${{ !inputs.full_cleanup_review && !cancelled() && (needs.autofix.result == 'skipped' || (needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true')) }}
+    if: ${{ !inputs.full_cleanup_review }}
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
       runtimes: ${{ steps.version.outputs.runtimes }}
       module_key: ${{ steps.module-plan.outputs.key }}
+      has_contract_tests: ${{ steps.module-plan.outputs.has_contract_tests }}
+      contract_matrix: ${{ steps.module-plan.outputs.contract_matrix }}
       has_modules: ${{ steps.module-plan.outputs.has_modules }}
       solution: ${{ steps.module-plan.outputs.solution }}
     steps:
@@ -162,7 +96,7 @@ jobs:
   # Zero modules bypass this stage. Independent modules use isolated worktrees;
   # each module is inspected before its production build and owns its tests.
   module-builds:
-    name: Module quality, build and package
+    name: Module cleanup, quality, tests and package
     needs: prepare
     if: needs.prepare.outputs.has_modules == 'true'
     runs-on: ubuntu-latest
@@ -186,8 +120,21 @@ jobs:
           restore-keys: bookproof-modules-v1-
       - name: Install shared module inspection tools
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
-      - name: Inspect, build and test the ready modules; lock integrated references
-        run: python3 scripts/module_build.py build --jb "$RUNNER_TEMP/resharper/jb" --workers 2
+      - uses: github/codeql-action/setup-codeql@v4
+        id: module-codeql
+        with:
+          languages: csharp
+      - name: Clean, inspect, test and build the ready modules; lock integrated references
+        env:
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+        run: python3 scripts/module_build.py build --jb "$RUNNER_TEMP/resharper/jb" --codeql "${{ steps.module-codeql.outputs.codeql-path }}" --workers 2
+      - name: Retain verified module cleanup patches
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-cleanup-patches
+          path: .bookproof/module-reports/**/*.patch
+          if-no-files-found: ignore
       - name: Retain per-module inspection reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -210,22 +157,120 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  intermodule-tests:
+    name: Inter-module tests (${{ matrix.contract.id }})
+    needs: [prepare, module-builds]
+    if: needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        contract: ${{ fromJSON(needs.prepare.outputs.contract_matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: ./.github/actions/restore-module-composition
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - name: Restore exact verified contract-test evidence
+        id: contract-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .bookproof/contract-results/${{ matrix.contract.id }}.json
+          key: bookproof-contract-v1-${{ matrix.contract.key }}
+      - name: Verify or run the declared contract against locked packages
+        env:
+          CONTRACT_ID: ${{ matrix.contract.id }}
+        run: python3 scripts/module_build.py contract --contract "$CONTRACT_ID"
+      - name: Save passing contract evidence
+        if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/contract-results/${{ matrix.contract.id }}.json
+          key: bookproof-contract-v1-${{ matrix.contract.key }}
+
+  # Mandatory integrated cleanup after verified module and contract tests.
+  autofix:
+    name: Integrated source cleanup
+    needs: [prepare, module-builds, intermodule-tests]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      pushed: ${{ steps.publish.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Restore verified prebuilt modules
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
+      - uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Install pinned ReSharper command line tools
+        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      - name: Apply and verify deterministic cleanup
+        run: python3 scripts/auto_cleanup.py --jb "$RUNNER_TEMP/resharper/jb" --patch "$RUNNER_TEMP/autofix.patch" --solution '${{ needs.prepare.outputs.solution }}' --owner integration
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: deterministic-cleanup-patch
+          path: ${{ runner.temp }}/autofix.patch
+          if-no-files-found: ignore
+      - name: Commit corrections and trigger a fresh build
+        id: publish
+        env:
+          GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+        run: |
+          if git diff --quiet HEAD; then
+            echo "No automatic corrections needed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] || [[ "$GITHUB_REF" != refs/heads/* ]] || [ -z "$GH_TOKEN" ]; then
+            echo "::error::Source cleanup requires corrections. Apply the retained patch to a branch and rerun."
+            exit 1
+          fi
+          # Use a normal fast-forward push, never overwrite another runner's changes.
+          gh auth setup-git
+          current=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "Branch moved during cleanup. Candidate retained; the newer push is responsible for its own build."
+            exit 1
+          fi
+          git add -u
+          git -c user.name="BookProof AutoFix" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Apply deterministic code cleanup"
+          git push origin "HEAD:$GITHUB_REF"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "Corrections pushed; a new build verifies commit $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
+
   # Production platform builds may start only after the composition and all
   # required integrated/global source quality checks succeed.
   prebuild-quality:
     name: Pre-build quality gate
-    needs: [prepare, module-builds, qodana, inspectcode, codeql]
-    if: ${{ !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' }}
+    needs: [prepare, module-builds, intermodule-tests, autofix, qodana, inspectcode, codeql]
+    if: ${{ !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require quality and verified module composition
         env:
+          CLEANUP_RESULT: ${{ needs.autofix.result }}
+          CONTRACTS: ${{ needs.prepare.outputs.has_contract_tests }}
+          CONTRACT_RESULT: ${{ needs.intermodule-tests.result }}
           MODULES: ${{ needs.prepare.outputs.has_modules }}
           MODULE_RESULT: ${{ needs.module-builds.result }}
           QODANA_RESULT: ${{ needs.qodana.result }}
           INSPECT_RESULT: ${{ needs.inspectcode.result }}
           CODEQL_RESULT: ${{ needs.codeql.result }}
         run: |
+          test "$CLEANUP_RESULT" = success
+          if [ "$CONTRACTS" = true ]; then test "$CONTRACT_RESULT" = success; else test "$CONTRACT_RESULT" = skipped; fi
           test "$QODANA_RESULT" = success
           test "$INSPECT_RESULT" = success
           test "$CODEQL_RESULT" = success
@@ -502,7 +547,11 @@ jobs:
 
   # Independent runners, all analyzing the same event SHA (owner request, #543).
   qodana:
-    needs: prepare
+    needs: [prepare, autofix]
+    if: ${{ needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
+    with:
+      has_modules: ${{ needs.prepare.outputs.has_modules == 'true' }}
+      solution: ${{ needs.prepare.outputs.solution }}
     uses: ./.github/workflows/qodana.yml
     permissions:
       contents: read
@@ -511,8 +560,8 @@ jobs:
     secrets: inherit
 
   inspectcode:
-    needs: [prepare, module-builds]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) }}
+    needs: [prepare, autofix]
+    if: ${{ needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     name: JetBrains InspectCode (zero warnings)
     runs-on: ubuntu-latest
     # Solution-wide analysis (needed for the unused and accessibility inspections) cannot be split by project: a
@@ -597,7 +646,8 @@ jobs:
         run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
 
   codeql:
-    needs: prepare
+    needs: [prepare, autofix]
+    if: ${{ needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     name: CodeQL (zero findings)
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -609,6 +659,9 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
+      - name: Restore verified prebuilt modules for integrated CodeQL
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'
@@ -618,7 +671,7 @@ jobs:
           languages: csharp
           build-mode: manual
       - name: Build under CodeQL instrumentation
-        run: dotnet build BookProof.slnx -c Release -m:1
+        run: dotnet build '${{ needs.prepare.outputs.solution }}' -c Release -m:1 -t:Rebuild
       - name: Analyze C# code
         uses: github/codeql-action/analyze@v4
         with:

@@ -28,7 +28,9 @@ INTEGRATION_TESTS = {'tests/BookProof.Tests/BookProof.Tests.csproj',
 GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'Directory.Packages.props', 'NuGet.Config', 'nuget.config',
                  'scripts/module_build.py', 'scripts/check_sarif.py',
-                 'BookProof.slnx.DotSettings', '.github/workflows/build.yml')
+                 'BookProof.slnx.DotSettings', '.github/workflows/build.yml',
+                 'scripts/auto_cleanup.py', 'scripts/format_code.py', 'tools/BookProof.CodeMetrics',
+                 'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml')
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
 BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 
@@ -126,7 +128,24 @@ def plan(registry, files):
     for key in sorted(modules):
         visit(key)
     entries = list(result.values())
-    return {'schema': 1, 'key': digest(entries), 'modules': entries}
+    contracts = []
+    contract_ids = set()
+    for test in registry.get('contracts', []):
+        name = test['id']
+        project = safe_path(test['project'])
+        deps = test['dependencies']
+        if (not re.fullmatch(r'[A-Za-z0-9_-]+', name) or name in contract_ids
+                or project not in files or project in test_projects or not deps
+                or test['kind'] not in ('test', 'run')
+                or any(d.lower() not in result for d in deps)):
+            raise ValueError(f'Invalid inter-module contract: {name}')
+        contract_ids.add(name)
+        test_projects.add(project)
+        versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
+        scope = [str(PurePosixPath(project).parent), *test.get('inputs', []), *GLOBAL_INPUTS]
+        source = {p: files[p] for p in sorted(files) if any(matches(p, x) for x in scope)}
+        contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions})})
+    return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts}
 
 
 def write_xml(path, element):
@@ -177,6 +196,7 @@ def write_references(root, composition):
     solution = ET.parse(root / 'BookProof.slnx').getroot()
     removed = {m['project'] for m in composition['modules']}
     removed.update(t['project'] for m in composition['modules'] for t in m['tests'])
+    removed.update(t['project'] for t in composition.get('contracts', []))
     for parent in solution.iter():
         for node in list(parent):
             if node.tag == 'Project':
@@ -218,7 +238,7 @@ def invoke(root, *args):
     subprocess.run(args, cwd=root, check=True)
 
 
-def inspect_projects(root, module, projects, kind, jb, report_dir):
+def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
     """Prepare the analysis model, then fail on any own-source finding."""
     work = root / WORK
     solution = work / ('Inspect.' + kind + '.slnx')
@@ -229,6 +249,22 @@ def inspect_projects(root, module, projects, kind, jb, report_dir):
     settings = root / 'BookProof.slnx.DotSettings'
     if settings.is_file():
         shutil.copy2(settings, solution.with_name(solution.name + '.DotSettings'))
+    # A scoped cleanup must reach a fixed point on the immutable checkout before inspection.
+    # Test projects resolve the candidate package; source projects use only prior dependencies.
+    patch = report_dir / (kind + '.patch')
+    report_dir.mkdir(parents=True, exist_ok=True)
+    env_args = ['BookProofBuildingModule=' + module['id']]
+    if kind == 'tests':
+        env_args.append('BookProofModulePackageTest=true')
+    invoke(root, 'env', *env_args, 'python3', 'scripts/auto_cleanup.py', '--jb', jb,
+           '--patch', str(patch), '--solution', str(solution.relative_to(root)),
+           '--owner', module['id'], '--part', kind)
+    if patch.stat().st_size:
+        # Only successfully verified corrections may be committed by a separate
+        # trusted publisher; an analysis of the old SHA cannot pass.
+        patch.with_suffix('.ready').write_text('verified\n')
+        raise RuntimeError(f'Apply verified module cleanup patch: {patch}')
+    patch.unlink()
     # InspectCode needs source-generator outputs and resolved references. This
     # Debug bootstrap never creates a distributable module/package.
     properties = ['BookProofBuildingModule=' + module['id']]
@@ -246,16 +282,20 @@ def inspect_projects(root, module, projects, kind, jb, report_dir):
            '--caches-home=' + str(work / ('inspect-cache-' + kind)),
            '--format=Sarif', '--output=' + str(report))
     invoke(root, 'python3', 'scripts/check_sarif.py', str(report))
+    if codeql:
+        invoke(root, 'env', *env_args, 'python3', 'scripts/scoped_quality.py', 'module',
+               '--solution', str(solution.relative_to(root)), '--owner', module['id'],
+               '--part', kind, '--output', str(report_dir / kind), '--codeql', codeql)
 
 
 def package_name(module):
     return module['id'] + '.' + module['version'] + '.nupkg'
 
 
-def build_one(root, module, jb, report_dir):
+def build_one(root, module, jb, report_dir, codeql=None):
     """One shared sequential pipeline; a failed inspection cannot publish."""
     feed = root / WORK / 'feed'
-    inspect_projects(root, module, [module['project']], 'source', jb, report_dir)
+    inspect_projects(root, module, [module['project']], 'source', jb, report_dir, codeql)
     with_build = ('-c', 'Release', '-m:1',
                   '-p:BookProofBuildingModule=' + module['id'],
                   '-p:PackageId=' + module['id'], '-p:PackageVersion=' + module['version'],
@@ -265,7 +305,7 @@ def build_one(root, module, jb, report_dir):
     destination = feed / package_name(module)
     if not destination.is_file() or package_metadata(destination) != (module['id'], module['version']):
         raise RuntimeError(f'Expected exact package {destination.name}')
-    inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir)
+    inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
     # Own tests consume the freshly built package; integration tests run later.
     for test in module['tests']:
         project = test['project']
@@ -290,7 +330,7 @@ def dependency_closure(module, by_id):
     return found
 
 
-def build_isolated(root, composition, module, jb, report_dir):
+def build_isolated(root, composition, module, jb, report_dir, codeql=None):
     """No shared MSBuild obj/bin directories or mutable feeds between workers."""
     by_id = {m['id']: m for m in composition['modules']}
     with tempfile.TemporaryDirectory(prefix='bookproof-module-') as tmp:
@@ -304,7 +344,7 @@ def build_isolated(root, composition, module, jb, report_dir):
             for dep in dependency_closure(module, by_id):
                 name = package_name(by_id[dep])
                 shutil.copy2(root / WORK / 'feed' / name, local_feed / name)
-            package = build_one(checkout, module, jb, report_dir)
+            package = build_one(checkout, module, jb, report_dir, codeql)
             destination = root / WORK / 'feed' / package.name
             shutil.copy2(package, destination)
             return destination
@@ -312,7 +352,7 @@ def build_isolated(root, composition, module, jb, report_dir):
             invoke(root, 'git', 'worktree', 'remove', '--force', str(checkout))
 
 
-def materialize(root, composition, jb='jb', workers=1):
+def materialize(root, composition, jb='jb', workers=1, codeql=None):
     work = root / WORK
     cache = root / CACHE
     feed = work / 'feed'
@@ -340,8 +380,8 @@ def materialize(root, composition, jb='jb', workers=1):
     def execute(m):
         report_dir = root / REPORTS / m['id']
         if workers == 1:
-            return build_one(root, m, jb, report_dir)
-        return build_isolated(root, composition, m, jb, report_dir)
+            return build_one(root, m, jb, report_dir, codeql)
+        return build_isolated(root, composition, m, jb, report_dir, codeql)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending or running:
@@ -394,10 +434,28 @@ def verify(root):
     write_references(root, expected)
 
 
+def run_contract(root, composition, name):
+    contract = next(t for t in composition['contracts'] if t['id'] == name)
+    receipt = root / '.bookproof/contract-results' / (name + '.json')
+    if receipt.is_file() and json.loads(receipt.read_text()) == {'key': contract['key']}:
+        print(f'Reused verified contract {name}')
+        return
+    project = contract['project']
+    invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1')
+    if contract['kind'] == 'run':
+        invoke(root, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
+    else:
+        invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build')
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    receipt.write_text(json.dumps({'key': contract['key']}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'build', 'verify'))
+    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract'))
     parser.add_argument('--jb', default='jb')
+    parser.add_argument('--codeql')
+    parser.add_argument('--contract')
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     if args.workers < 1:
@@ -406,9 +464,15 @@ def main():
         verify(ROOT)
         return
     composition = plan(json.loads((ROOT / REGISTRY).read_text()), tracked(ROOT))
+    if args.mode == 'contract':
+        verify(ROOT)
+        run_contract(ROOT, composition, args.contract)
+        return
     if args.mode == 'plan':
         outputs = {'has_modules': 'true' if composition['modules'] else 'false',
                    'key': composition['key'],
+                   'has_contract_tests': 'true' if composition['contracts'] else 'false',
+                   'contract_matrix': json.dumps([{'id': t['id'], 'key': t['key']} for t in composition['contracts']]),
                    'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}
         print(f"{len(composition['modules'])} registered modules")
         if os.environ.get('GITHUB_OUTPUT'):
@@ -417,7 +481,7 @@ def main():
                     print(f'{name}={value}', file=out)
         return
     if composition['modules']:
-        materialize(ROOT, composition, args.jb, args.workers)
+        materialize(ROOT, composition, args.jb, args.workers, args.codeql)
 
 
 if __name__ == '__main__':

@@ -23,6 +23,9 @@ internal static class CodeStyle
     {
         var root = Path.GetFullPath( args[ Array.IndexOf( args, "--root" ) + 1 ] );
         var write = args.Contains( "--write" );
+        var filesIndex = Array.IndexOf( args, "--files-from" );
+        var selected = filesIndex < 0 ? null : File.ReadAllLines( args[ filesIndex + 1 ] )
+            .Select( path => Path.GetFullPath( Path.Combine( root, path ) ) ).ToHashSet();
         var assemblies = MefHostServices.DefaultAssemblies.Append( Assembly.Load( "Microsoft.CodeAnalysis.CSharp.Workspaces" ) ).Distinct();
         using var workspace = new AdhocWorkspace( MefHostServices.Create( assemblies ) );
         var project = workspace.AddProject( "Repository style", LanguageNames.CSharp )
@@ -33,7 +36,7 @@ internal static class CodeStyle
         foreach ( var directory in styledFolders.Select( folder => Path.Combine( root, folder ) ).Where( Directory.Exists ) )
         {
             foreach ( var path in Directory.GetFiles( directory, "*.cs", SearchOption.AllDirectories )
-            .Where( path => !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" or "Assets" ) ) )
+            .Where( path => ( selected is null || selected.Contains( path ) ) && !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" or "Assets" ) ) )
             {
                 var original = File.ReadAllText( path );
                 var document = project.AddDocument( Path.GetFileName( path ), SourceText.From( original ), filePath: path );
@@ -80,7 +83,7 @@ internal static class CodeStyle
             }
         }
 
-        foreach ( var path in Directory.GetFiles( Path.Combine( root, "src" ), "*.axaml", SearchOption.AllDirectories ) )
+        foreach ( var path in Directory.GetFiles( Path.Combine( root, "src" ), "*.axaml", SearchOption.AllDirectories ).Where( path => selected is null || selected.Contains( path ) ) )
         {
             var original = File.ReadAllText( path );
             var markup = XDocument.Parse( original );

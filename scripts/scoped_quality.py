@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Run actual narrow solution analyses; never filter the findings after a full scan."""
+import argparse
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shlex
+import subprocess
+import tempfile
+from module_build import ROOT, REGISTRY, tracked
+from auto_cleanup import owned_paths
+
+
+def config(root, solution, owner, part):
+    registry = json.loads((root / REGISTRY).read_text())
+    paths = [p for p in tracked(root) if p.startswith(('src/', 'tests/', 'tools/'))]
+    owned = set(owned_paths(paths, owner, registry))
+    if part != 'all':
+        module = next(m for m in registry['modules'] if m['id'] == owner)
+        roots = [str(PurePosixPath(p).parent) + '/' for p in
+                 ([module['project']] if part == 'source' else [t['project'] for t in module['tests']])]
+        owned = {p for p in owned if any(p.startswith(r) for r in roots)}
+    source = (root / 'qodana.yaml').read_text()
+    source = source.replace('BookProof.slnx', solution)
+    properties = []
+    if owner != 'integration':
+        properties.append('-p:BookProofBuildingModule=' + owner)
+        if part == 'tests':
+            properties.append('-p:BookProofModulePackageTest=true')
+    source = source.replace('-p:ShouldUnsetParentConfigurationAndPlatform=false',
+                            '-p:ShouldUnsetParentConfigurationAndPlatform=false ' + ' '.join(properties))
+    # Retain the existing policy, but exclude non-owned project trees. Collapse
+    # directories only where all tracked files in that tree belong elsewhere.
+    excluded = set(paths) - owned
+    remaining = set(excluded)
+    directories = sorted({str(PurePosixPath(p).parent) for p in excluded},
+                         key=lambda p: (p.count('/'), p))
+    entries = []
+    for directory in directories:
+        prefix = directory + '/'
+        candidates = {p for p in remaining if p.startswith(prefix)}
+        if candidates and not any(p.startswith(prefix) for p in owned):
+            entries.append(directory)
+            remaining -= candidates
+    entries.extend(sorted(remaining))
+    return source + '\n  - name: All\n    paths:\n' + ''.join('      - ' + json.dumps(p) + '\n' for p in entries) if entries else source
+
+
+def run(*args, **kwargs):
+    subprocess.run(args, cwd=ROOT, check=True, **kwargs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=('config', 'module'))
+    parser.add_argument('--solution', required=True)
+    parser.add_argument('--owner', required=True)
+    parser.add_argument('--part', default='all', choices=('all', 'source', 'tests'))
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--codeql')
+    args = parser.parse_args()
+    value = config(ROOT, args.solution, args.owner, args.part)
+    if args.mode == 'config':
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(value)
+        return
+    args.output.mkdir(parents=True, exist_ok=True)
+    out = args.output.resolve()
+    local = ROOT / '.bookproof/modules'
+    config_path = local / 'qodana-scope.yaml'
+    config_path.write_text(value)
+    run('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
+        '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
+        'jetbrains/qodana-dotnet:2026.3', '--config', str(config_path.relative_to(ROOT)),
+        '--results-dir', '/data/results')
+    run('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json'))
+    # Trace only this solution's compile; prior dependencies are NuGet binaries.
+    command = shlex.join(['dotnet', 'build', args.solution, '-c', 'Release', '-m:1', '-t:Rebuild'])
+    with tempfile.TemporaryDirectory(prefix='bookproof-codeql-') as directory:
+        database = str(Path(directory) / 'db')
+        run(args.codeql, 'database', 'create', database, '--language=csharp', '--source-root=' + str(ROOT),
+            '--command=' + command)
+        run(args.codeql, 'database', 'analyze', database, 'codeql/csharp-queries',
+            '--format=sarif-latest', '--output=' + str(out / 'codeql.sarif'), '--threads=2')
+    run('python3', 'scripts/check_sarif.py', str(out / 'codeql.sarif'))
+
+
+if __name__ == '__main__':
+    main()

@@ -9,6 +9,16 @@ name: Qodana
 
 on:
   workflow_call:
+    inputs:
+      has_modules:
+        type: boolean
+        default: false
+      solution:
+        type: string
+        default: BookProof.slnx
+      periodic:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,12 +41,19 @@ jobs:
           fetch-depth: 0
           # BookProof.Print compiles external/PeachPDF.
           submodules: true
+      - name: Restore verified prebuilt modules for integrated Qodana
+        if: inputs.has_modules
+        uses: ./.github/actions/restore-module-composition
+      - name: Generate integrated Qodana scope
+        if: inputs.has_modules
+        run: python3 scripts/scoped_quality.py config --solution '${{ inputs.solution }}' --owner integration --output .bookproof/modules/qodana-scope.yaml
       - name: Qodana Scan
         uses: JetBrains/qodana-action@v2026.3
         env:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
         with:
           # The whole code base is analyzed, not only the files a pull request changes.
+          args: ${{ inputs.has_modules && '--config .bookproof/modules/qodana-scope.yaml' || '' }}
           pr-mode: false
           use-caches: true
           post-pr-comment: true
@@ -46,17 +63,21 @@ jobs:
           push-fixes: 'none'
       - name: Hold the problem count to the falling baseline
         id: baseline
+        if: '!inputs.has_modules'
         env:
           BASELINE: ${{ vars.QODANA_BASELINE }}
           GH_TOKEN: ${{ secrets.QODANA_BASELINE_TOKEN }}
         run: |
           event=pull_request
-          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+          if [ "${{ inputs.periodic }}" != true ] && [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
             event="$GITHUB_EVENT_NAME"
             # Read the live value after taking the writer lock.
             BASELINE=$(gh variable list --repo "$GITHUB_REPOSITORY" --json name,value --jq '.[] | select(.name == "QODANA_BASELINE") | .value')
           fi
           python3 scripts/qodana_ratchet.py --sarif "${{ runner.temp }}/qodana/results/qodana.sarif.json" --baseline "$BASELINE" --event "$event"
+      - name: Require zero integrated Qodana findings (module scopes have independent zero gates)
+        if: inputs.has_modules
+        run: python3 scripts/check_sarif.py "${{ runner.temp }}/qodana/results/qodana.sarif.json"
       # GITHUB_TOKEN cannot write repository variables; QODANA_BASELINE_TOKEN is a token with
       # read and write access to this repository's Actions variables.
       - name: Record the new baseline

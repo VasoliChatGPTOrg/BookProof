@@ -56,15 +56,16 @@ class AutoCleanupTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         self.assertIn("needs.autofix.outputs.pushed != 'true'", workflow)
         self.assertIn("needs.autofix.result == 'success'", workflow)
-        for name in ('qodana', 'codeql'):
-            self.assertIn(f'  {name}:\n    needs: prepare', workflow)
-        self.assertIn('  inspectcode:\n    needs: [prepare, module-builds]', workflow)
+        for name in ('qodana', 'inspectcode', 'codeql'):
+            self.assertIn(f'  {name}:\n    needs: [prepare, autofix]', workflow)
+        self.assertNotIn('steps.enabled.outputs.enabled', workflow)
+        self.assertIn('needs: [prepare, module-builds, intermodule-tests]', workflow)
         self.assertIn('git push origin "HEAD:$GITHUB_REF"', workflow)
         self.assertNotIn('pull_request_target:', workflow)
         self.assertIn('secrets.AUTOFIX_TOKEN', workflow)
 
     def test_broad_cleanup_is_read_only_and_does_not_move_baseline(self):
-        workflow = (ROOT / '.github/workflows/build.yml').read_text().split('  cleanup-review:\n', 1)[1].split('  autofix:\n', 1)[0]
+        workflow = (ROOT / '.github/workflows/build.yml').read_text().split('  cleanup-review:\n', 1)[1].split('  prepare:\n', 1)[0]
         self.assertIn('inputs.full_cleanup_review', workflow)
         self.assertIn('Built-in: Full Cleanup', workflow)
         self.assertNotIn('JetBrains/qodana-action', workflow)

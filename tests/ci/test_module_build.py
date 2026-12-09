@@ -126,7 +126,7 @@ class ModuleBuildTests(unittest.TestCase):
             root = Path(tmp)
             (root / 'BookProof.slnx').write_text('<Solution/>')
 
-            def fake_build(root, composition, m, jb, report_dir):
+            def fake_build(root, composition, m, jb, report_dir, codeql=None):
                 if m['id'].endswith('.A'):
                     a_started.set()
                     self.assertTrue(c_started.wait(10), 'Independent module C did not start')
@@ -169,7 +169,7 @@ class ModuleBuildTests(unittest.TestCase):
     def test_platforms_consume_same_composition_and_zero_modules_skip_build(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         self.assertIn("if: needs.prepare.outputs.has_modules == 'true'", workflow)
-        self.assertEqual(9, workflow.count('uses: ./.github/actions/restore-module-composition'))
+        self.assertGreaterEqual(workflow.count('uses: ./.github/actions/restore-module-composition'), 12)
         self.assertIn('python3 scripts/module_build.py build', workflow)
         self.assertIn('name: bookproof-module-composition', workflow)
         self.assertEqual(1, json.loads((ROOT / 'build/modules.json').read_text())['schema'])

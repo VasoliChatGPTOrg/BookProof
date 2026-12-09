@@ -53,3 +53,41 @@ jobs:
         with:
           name: dependency-report
           path: dependency-report.md
+
+  # Full source coverage is a periodic check, not repeated in every modular integration.
+  global-qodana:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/qodana.yml
+    with:
+      periodic: true
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    secrets: inherit
+
+  global-codeql:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: csharp
+          build-mode: manual
+      - run: dotnet build BookProof.slnx -c Release -m:1 -t:Rebuild
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: codeql-csharp-global
+          output: artifacts/codeql-global
+          upload: always
+      - run: python3 scripts/check_sarif.py artifacts/codeql-global/*.sarif
