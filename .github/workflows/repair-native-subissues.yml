@@ -5,6 +5,9 @@ on:
     paths: ['.github/workflows/repair-native-subissues.yml']
 permissions:
   issues: write
+concurrency:
+  group: native-subissue-repair
+  cancel-in-progress: false
 jobs:
   repair:
     runs-on: ubuntu-latest
@@ -49,10 +52,10 @@ jobs:
           failures=[]; skipped=[]; added=[]; existing=[]
           def parent_of(n):
               return api("GET",f"/issues/{n}/parent",missing=True)
-          def link(p,c):
+          def link(p,c,allow_open_archive=False):
               if p not in issues or c not in issues:
                   failures.append(f"Missing issue #{p} or #{c}"); return
-              if issues[p]["state"]=="closed" and issues[c]["state"]=="open":
+              if issues[p]["state"]=="closed" and issues[c]["state"]=="open" and not allow_open_archive:
                   skipped.append(f"Open #{c}: historical closed parent #{p}"); return
               try:
                   old=parent_of(c)
@@ -93,7 +96,7 @@ jobs:
                       group=api("POST","/issues",{"title":"Historical follow-ups · EPUB editing and rendering","body":marker+"\nArchival group under #185 for completed follow-ups beyond GitHub's 100-direct-child limit. Original issue states and baseline relationships are preserved.\n\n"+"\n".join("- [x] #"+str(n) for n in sorted(pending))})
                       issues[group["number"]]=group
                   g=group["number"]
-                  link(185,g)
+                  link(185,g,allow_open_archive=True)
                   # Verify group belongs to #185 before writing any children.
                   gp=parent_of(g)
                   if not gp or gp["number"]!=185: raise RuntimeError("Archive group not attached")
