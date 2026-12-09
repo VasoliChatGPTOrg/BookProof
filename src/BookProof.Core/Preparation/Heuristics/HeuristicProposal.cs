@@ -3,13 +3,13 @@ namespace Vipl.BookProof.Core;
 /// <summary>An OCR heuristic that can be turned on and tuned on its own; every rule is off unless the options enable it.</summary>
 public enum HeuristicRule
 {
-    Unwrap, Dehyphenate, BlankParagraphs, SceneBreaks, Headings, EntityIndent
+    Unwrap, Dehyphenate, BlankParagraphs, SceneBreaks, Headings, EntityIndent, RenumberHeadings
 }
 
 /// <summary>What an accepted proposal does to its source range.</summary>
 public enum HeuristicAction
 {
-    JoinParagraphs, JoinWord, KeepCompoundHyphen, RemoveBlankParagraph, ReplaceSceneBreak, MarkHeading, ReplaceEntityIndent
+    JoinParagraphs, JoinWord, KeepCompoundHyphen, RemoveBlankParagraph, ReplaceSceneBreak, MarkHeading, ReplaceEntityIndent, RenumberHeading
 }
 
 /// <summary>How strongly the evidence supports a proposal: each piece of opposing or missing evidence lowers it.</summary>
@@ -56,7 +56,9 @@ public enum HeuristicEvidenceKind
     TypedIndent,
     RepeatedIndent,
     SingleIndent,
-    IndentedLines
+    IndentedLines,
+    SkippedHeadingLevel,
+    SkipAcrossDocuments
 }
 
 /// <summary>
@@ -104,6 +106,8 @@ public sealed record HeuristicEvidence( HeuristicEvidenceKind Kind, bool Support
         HeuristicEvidenceKind.RepeatedIndent => ErrorText.Format( ErrorText.HeuristicEvidenceRepeatedIndent, Subject, Count ),
         HeuristicEvidenceKind.SingleIndent => ErrorText.Format( ErrorText.HeuristicEvidenceSingleIndent, Subject ),
         HeuristicEvidenceKind.IndentedLines => ErrorText.HeuristicEvidenceIndentedLines,
+        HeuristicEvidenceKind.SkippedHeadingLevel => ErrorText.Format( ErrorText.HeuristicEvidenceSkippedHeadingLevel, Count, ( int ) Threshold ),
+        HeuristicEvidenceKind.SkipAcrossDocuments => ErrorText.HeuristicEvidenceSkipAcrossDocuments,
         _ => throw new ArgumentOutOfRangeException( nameof( Kind ) )
     };
 
@@ -147,6 +151,7 @@ public sealed record HeuristicProposal( HeuristicRule Rule,
         HeuristicAction.ReplaceSceneBreak => ErrorText.Format( ErrorText.HeuristicReplaceSceneBreak, Subject ),
         HeuristicAction.MarkHeading => ErrorText.Format( ErrorText.HeuristicMarkHeading, Subject, Level ),
         HeuristicAction.ReplaceEntityIndent => ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, Subject ),
+        HeuristicAction.RenumberHeading => ErrorText.Format( ErrorText.HeuristicRenumberHeading, Subject, Level ),
         _ => throw new ArgumentOutOfRangeException( nameof( Action ) )
     };
 

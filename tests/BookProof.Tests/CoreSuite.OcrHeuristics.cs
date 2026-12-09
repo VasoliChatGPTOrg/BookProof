@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     private static readonly OcrHeuristicOptions EveryHeuristic = new( Unwrap: true, Dehyphenate: true, BlankParagraphs: true, SceneBreaks: true, DetectHeadings: true,
-        EntityIndent: true );
+        EntityIndent: true, RenumberHeadings: true );
 
     // Running text that OCR split in English, Serbian Latin and Serbian Cyrillic, beside structures a join must never cross.
     private const string UnwrapBody = "<p>The night was dark and the road ran on toward the old</p>\n<p>village where nobody waited for him any more.</p>\n"
@@ -51,6 +51,11 @@ internal sealed partial class CoreSuite
         + "<p>&#160;Only one space glues this paragraph.</p>\n<p>&#160;&#160;&#160;<em>Markup</em> follows a narrower indent.</p>\n"
         + "<p><em>&#160;&#160;</em>The indent is inside markup.</p>\n<p style='text-indent: 2em'>&#160;&#160;An author indent is stated.</p>\n"
         + "<p>&#160;&#160;&#160;&#160;A verse line<br/>&#160;&#160;&#160;&#160;and its aligned line.</p>\n<h2>&#160;&#160;A heading</h2>";
+
+    // Headings that skip levels inside a document and across documents (#690, transferred from #452 renumberHeadings), beside a
+    // heading in an aside that keeps its level and opens none.
+    private const string SkippingHeadings = "<h1>Part One</h1>\n<h3>Chapter 1</h3>\n<p>Text.</p>\n<h5 class='minor'>A section</h5>\n<p>Text.</p>\n"
+        + "<h3>Chapter 2</h3>\n<h4>Section 2.1</h4>\n<aside><h6>Sidebar</h6></aside>\n<h6>Deep</h6>";
 
     private async Task OcrHeuristicChecks()
     {
@@ -98,6 +103,12 @@ internal sealed partial class CoreSuite
         // lower, while a single gluing space, an indent inside markup, a stated author indent and a heading are left as written.
         await Test( "OCR entity indent replaces typed paragraph indents with the CSS text-indent of their width and leaves glue, markup, stated indents and headings",
             CheckOcrEntityIndent );
+        // Issue #690 (transferred #452 acceptance: headings/levels ... use evidence and context; each rule reports confidence and
+        // before/after): headings that skip a level under the heading they fall under move up to close the gap in reading order across
+        // the book, keeping their IDs, classes and content; a skip that only appears across documents is graded lower; the first heading,
+        // a heading without a skip and a heading outside running text keep their levels.
+        await Test( "OCR heading level repair closes skipped levels across the book, keeps attributes and grades a skip across documents lower",
+            CheckOcrHeadingLevels );
     }
 
     private static Task CheckOcrHeuristicSwitches()
@@ -266,6 +277,28 @@ internal sealed partial class CoreSuite
         return Task.CompletedTask;
     }
 
+    private static Task CheckOcrHeadingLevels()
+    {
+        var input = HeuristicBook( ( "book.xhtml", SkippingHeadings ), ( "second.xhtml", "<h3 id='c3'>Chapter 3</h3>\n<p>Text.</p>" ) );
+        var repairs = OcrHeuristics.Analyze( input, Only( HeuristicRule.RenumberHeadings ) ).Proposals;
+        CheckListed( "heading level repairs",
+            repairs,
+            repair => ( repair.Path, repair.After, repair.Level, repair.Confidence ),
+            [ ( "book.xhtml", "<h2>Chapter 1</h2>", 2, HeuristicConfidence.High ),
+                ( "book.xhtml", "<h3 class='minor'>A section</h3>", 3, HeuristicConfidence.High ),
+                ( "book.xhtml", "<h2>Chapter 2</h2>", 2, HeuristicConfidence.High ),
+                ( "book.xhtml", "<h3>Section 2.1</h3>", 3, HeuristicConfidence.High ),
+                ( "book.xhtml", "<h4>Deep</h4>", 4, HeuristicConfidence.High ),
+                ( "second.xhtml", "<h2 id='c3'>Chapter 3</h2>", 2, HeuristicConfidence.Medium ) ] );
+        Check( repairs[ 1 ].Evidence is [ { Kind: HeuristicEvidenceKind.SkippedHeadingLevel, Supports: true, Measure: 5, Threshold: 3 } ]
+            && repairs[ 5 ].Evidence.Select( item => item.Kind ).SequenceEqual( [ HeuristicEvidenceKind.SkippedHeadingLevel, HeuristicEvidenceKind.SkipAcrossDocuments ] )
+            && repairs[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicRenumberHeading, "Chapter 1", 2 ),
+            "The heading level evidence or description was wrong" );
+        Check( Proposals( "<h2>First</h2>\n<p>Text.</p>\n<h3>Next</h3>\n<h2>Again</h2>\n<h4>Deeper</h4>", Only( HeuristicRule.RenumberHeadings ) ) is [ { After: "<h3>Deeper</h3>" } ],
+            "The first heading or a heading without a skip changed its level" );
+        return Task.CompletedTask;
+    }
+
     private static Task CheckOcrHeadings()
     {
         var headings = Proposals( HeadingBody, Only( HeuristicRule.Headings ) );
@@ -354,7 +387,8 @@ internal sealed partial class CoreSuite
         BlankParagraphs = rule == HeuristicRule.BlankParagraphs,
         SceneBreaks = rule == HeuristicRule.SceneBreaks,
         DetectHeadings = rule == HeuristicRule.Headings,
-        EntityIndent = rule == HeuristicRule.EntityIndent
+        EntityIndent = rule == HeuristicRule.EntityIndent,
+        RenumberHeadings = rule == HeuristicRule.RenumberHeadings
     };
 
     /// <summary>Content documents in reading order whose bodies hold the given markup, with the EPUB namespace declared.</summary>

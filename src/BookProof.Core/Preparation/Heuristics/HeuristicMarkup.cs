@@ -86,6 +86,28 @@ internal static class HeuristicMarkup
         return element.Empty ? opening : opening + source[ element.OpenEnd .. element.CloseStart ] + "</" + name + ">";
     }
 
+    /// <summary>
+    /// A proposal that turns a whole block into a heading of the given level, with its attributes, content and namespace prefix
+    /// unchanged, graded by its evidence.
+    /// </summary>
+    internal static HeuristicProposal HeadingProposal( HeuristicRule rule, HeuristicAction action, HeuristicDocumentModel document, HeuristicTextBlock block, int level,
+        IReadOnlyCollection<HeuristicEvidence> evidence )
+    {
+        var element = block.Element;
+        var source = document.Source;
+        return new( rule,
+            action,
+            document.Path,
+            element.Start,
+            element.End - element.Start,
+            source[ element.Start .. element.End ],
+            Rename( source, element, HtmlGrammar.Headings[ level - 1 ] ),
+            HeuristicEvidence.Grade( evidence ),
+            [ .. evidence ],
+            block.VisibleText,
+            level );
+    }
+
     /// <summary>A thematic break that keeps every attribute of the replaced block except its class, which becomes the given one.</summary>
     internal static string ThematicBreak( string source, SourceElement element, string className )
     {

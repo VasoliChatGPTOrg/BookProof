@@ -131,7 +131,7 @@ internal sealed partial class GuiSuite
             var studio = OpenBooks( IndentHeuristicBook(), IndentHeuristicBook() );
             var ( first, second ) = TransformChapters( studio );
             var refused = TransformBaseline( studio );
-            var ( dialog, command ) = PreviewEntityIndents( studio );
+            var ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.EntityIndent );
             Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">" ),
                 HeuristicRow( 2, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">" ) ] )
                 && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.EntityIndent, 2 )
@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
             CheckInlineStylesRefusedThenPermitted( studio, dialog, command, UiText.Format( UiText.HeuristicsApplied, 2, 1 ), () => BooksAndHistoryKept( studio, refused ),
                 "the typed indents" );
             var baseline = TransformBaseline( studio );
-            ( dialog, command ) = PreviewEntityIndents( studio );
+            ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.EntityIndent );
             Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
                 "A profile that permits inline styles still warns that Apply will be refused" );
             CheckHeuristicsApplied( studio,
@@ -156,6 +156,35 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    private void HeadingLevelReviewCheck()
+    {
+        // Issue #690 (transferred #452 acceptance: headings/levels ... each rule reports before/after, allow acceptance/rejection; no
+        // hidden mutation): the review offers Repair sequential heading levels as its own rule, previews a heading that skips a level
+        // with the level that closes the gap, and Apply renames it with its ID kept as one step while the Original keeps its bytes.
+        Test( "The OCR heuristics review repairs a skipped heading level with its ID kept and applies it as one Undo step",
+            () =>
+        {
+            var studio = OpenBooks( HeadingLevelBook(), HeadingLevelBook() );
+            var ( first, second ) = TransformChapters( studio );
+            var baseline = TransformBaseline( studio );
+            var ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.RenumberHeadings );
+            Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.RenumberHeadings, "book.xhtml", "<h3 id='c1'>Chapter</h3>", "<h2 id='c1'>Chapter</h2>" ) ] )
+                && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.RenumberHeadings, 1 ),
+                "The skipped heading level was not previewed with its repair: " + string.Join( " | ", ChangeRows( dialog ) ) );
+            CheckHeuristicsApplied( studio, dialog, command, baseline, 1, [ ( "<h3 id='c1'>Chapter</h3>", "<h2 id='c1'>Chapter</h2>" ) ] );
+            CheckApplyUndoRedo( studio, first, second, "book.xhtml" );
+            studio.CloseTestSession();
+        } );
+    }
+
+    /// <summary>The navigation book whose first chapter places a level 3 heading right under a level 1 heading.</summary>
+    private Book HeadingLevelBook()
+    {
+        var book = NavigationBook();
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", TransformRuleSource( "<h1>Part</h1>\n<h3 id='c1'>Chapter</h3>\n<p>The story begins.</p>" ) ) );
+        return book;
+    }
+
     /// <summary>Applies the accepted proposals in the given number of chapters and checks that exactly the given replacements were written as one step.</summary>
     private static void CheckHeuristicsApplied( StudioWindow studio, Window dialog, Task command, ReviewBaseline baseline, int documents, ( string Before, string After )[] inFirst,
         params ( string Before, string After )[] inSecond ) => CheckReviewApplied( studio,
@@ -166,11 +195,11 @@ internal sealed partial class GuiSuite
             inFirst,
             inSecond );
 
-    /// <summary>Opens the OCR heuristics review with only the entity indent rule switched on and previews it.</summary>
-    private ( OcrHeuristicsDialog Dialog, Task Command ) PreviewEntityIndents( StudioWindow studio )
+    /// <summary>Opens the OCR heuristics review with only the given rule switched on and previews it.</summary>
+    private ( OcrHeuristicsDialog Dialog, Task Command ) PreviewHeuristic( StudioWindow studio, HeuristicRule rule )
     {
         var ( _, dialog, command ) = OpenReview<OcrHeuristicsDialog>( studio, "print-heuristics" );
-        Find<CheckBox>( dialog, "Heuristic" + HeuristicRule.EntityIndent ).IsChecked = true;
+        Find<CheckBox>( dialog, "Heuristic" + rule ).IsChecked = true;
         RunTransformDryRun( dialog );
         return ( dialog, command );
     }
@@ -227,6 +256,7 @@ internal sealed partial class GuiSuite
         HeuristicRule.BlankParagraphs => UiText.PrintSettingBlankParas,
         HeuristicRule.SceneBreaks => UiText.PrintSettingSceneBreaks,
         HeuristicRule.EntityIndent => UiText.PrintSettingEntityIndent,
+        HeuristicRule.RenumberHeadings => UiText.PrintSettingRenumberHeadings,
         _ => UiText.PrintSettingDetectHeadings
     };
 }

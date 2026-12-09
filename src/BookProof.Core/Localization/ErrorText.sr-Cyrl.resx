@@ -2653,4 +2653,13 @@
   <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
     <value>Пасус садржи преломе редова и може бити стих поравнат размацима.</value>
   </data>
+  <data name="HeuristicRenumberHeading" xml:space="preserve">
+    <value>Учини {0} насловом нивоа {1}</value>
+  </data>
+  <data name="HeuristicEvidenceSkippedHeadingLevel" xml:space="preserve">
+    <value>Наслов нивоа {0} стоји под насловом нивоа {1} и прескаче ниво.</value>
+  </data>
+  <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
+    <value>Наслов под којим стоји налази се у другом документу, који може имати сопствену нумерацију.</value>
+  </data>
 </root>

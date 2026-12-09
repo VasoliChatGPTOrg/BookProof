@@ -2652,4 +2652,13 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
     <value>Pasus sadrži prelome redova i može biti stih poravnat razmacima.</value>
   </data>
+  <data name="HeuristicRenumberHeading" xml:space="preserve">
+    <value>Učini {0} naslovom nivoa {1}</value>
+  </data>
+  <data name="HeuristicEvidenceSkippedHeadingLevel" xml:space="preserve">
+    <value>Naslov nivoa {0} stoji pod naslovom nivoa {1} i preskače nivo.</value>
+  </data>
+  <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
+    <value>Naslov pod kojim stoji nalazi se u drugom dokumentu, koji može imati sopstvenu numeraciju.</value>
+  </data>
 </root>

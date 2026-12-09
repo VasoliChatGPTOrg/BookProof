@@ -136,19 +136,7 @@ internal static partial class HeadingHeuristic
         evidence.Add( new( survey.ExistingLevel( heading.Kind ) is null ? HeuristicEvidenceKind.DefaultHeadingLevel : HeuristicEvidenceKind.HeadingLevelFromBook,
             true, "", level ) );
 
-        var element = block.Element;
-        var source = document.Source;
-        return new( HeuristicRule.Headings,
-            HeuristicAction.MarkHeading,
-            document.Path,
-            element.Start,
-            element.End - element.Start,
-            source[ element.Start .. element.End ],
-            HeuristicMarkup.Rename( source, element, HtmlGrammar.Headings[ level - 1 ] ),
-            HeuristicEvidence.Grade( evidence ),
-            [ .. evidence ],
-            block.VisibleText,
-            level );
+        return HeuristicMarkup.HeadingProposal( HeuristicRule.Headings, HeuristicAction.MarkHeading, document, block, level, evidence );
     }
 
     private static int DefaultLevel( HeadingKind kind, HeadingSurvey survey ) => kind == HeadingKind.Part || !survey.HasParts ? HighestLevel : HighestLevel + 1;

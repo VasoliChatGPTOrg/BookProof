@@ -2652,4 +2652,13 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
     <value>The paragraph holds line breaks and may be verse aligned with spaces.</value>
   </data>
+  <data name="HeuristicRenumberHeading" xml:space="preserve">
+    <value>Make {0} a level {1} heading</value>
+  </data>
+  <data name="HeuristicEvidenceSkippedHeadingLevel" xml:space="preserve">
+    <value>The level {0} heading falls under a level {1} heading and skips a level.</value>
+  </data>
+  <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
+    <value>The heading it falls under is in another document, which may be numbered on its own.</value>
+  </data>
 </root>
