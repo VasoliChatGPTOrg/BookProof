@@ -35,7 +35,7 @@ Never commit per-machine status, licence keys or credentials.
 | Rendering in tests | `Avalonia.Headless` with Skia (`UseHeadlessDrawing = false`) in `tests/BookProof.App.Tests` |
 | Agent instructions | Root `AGENTS.md`; skills in `.agents/skills/` (see [coding skills](CODING-SKILLS.md)) |
 | MCP configuration | `.mcp.json` declares the free Avalonia documentation server |
-| CI | GitHub-hosted `ubuntu-latest` and `windows-latest`; the test job publishes the `gui-captures` artifact |
+| CI | GitHub-hosted `ubuntu-latest` and `windows-latest`; the `linux-checks` job publishes the `gui-captures` artifact |
 
 ## Tools
 
@@ -63,7 +63,7 @@ clipped command and an unlabeled input and accepts scrolled content.
 `tests/BookProof.App.Tests/Baselines/<platform>/`. A pixel differs when a channel moves by more than
 24. A capture matches when at most 0.1% of its pixels differ and no 64 × 64 region contains more
 than 204 differing pixels. Regions overlap by 32 pixels to detect localized changes across their
-boundaries. On a mismatch, the test job publishes the actual, expected and magenta-marked difference
+boundaries. On a mismatch, the `linux-checks` job publishes the actual, expected and magenta-marked difference
 images along with `comparison.json` as the `gui-differences` artifact.
 
 A baseline changes only after a person has reviewed the new capture:

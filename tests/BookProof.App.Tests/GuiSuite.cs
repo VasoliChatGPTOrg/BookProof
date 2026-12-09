@@ -5,6 +5,10 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite : IDisposable
 {
     private int _passed, _failed;
+
+    // Issue #676: CI runs the suite in parallel shards; nested checks run with the top-level check that contains them.
+    private readonly GuiShard _shard = GuiShard.FromEnvironment();
+    private int _topLevelTests, _testDepth;
     private readonly string _repositoryRoot, _tempRoot;
     private GuiCase? _case;
 
@@ -286,7 +290,7 @@ internal sealed partial class GuiSuite : IDisposable
         MoveElementsEditor();
         ReadingInkChecks();
         KantCorpusChecks();
-        Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." );
+        Console.WriteLine( $"\n{_passed} GUI checks passed; {_failed} failed." + _shard.Summary( _topLevelTests ) );
         return _failed == 0 ? 0 : 1;
     }
 
@@ -643,6 +647,9 @@ internal sealed partial class GuiSuite : IDisposable
         var filter = Environment.GetEnvironmentVariable( "BOOKPROOF_TEST_FILTER" );
         if ( !string.IsNullOrWhiteSpace( filter ) && !name.Contains( filter, StringComparison.OrdinalIgnoreCase ) )
             return;
+        if ( _testDepth == 0 && !_shard.Owns( _topLevelTests ++ ) )
+            return;
+        _testDepth ++;
         try
         {
             using ( var scope = new GuiCase( _tempRoot ) )
@@ -660,6 +667,7 @@ internal sealed partial class GuiSuite : IDisposable
         }
         finally
         {
+            _testDepth --;
             _fixtureWindow = null;
             _fixtureProject = null;
             _case = null;

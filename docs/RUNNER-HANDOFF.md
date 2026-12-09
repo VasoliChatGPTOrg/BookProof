@@ -11,9 +11,12 @@ StudioWindow is the only production UI. Commit and push each completed change.
 The GitHub **Build desktop apps** workflow is the verification environment. Push,
 record the SHA, and work on the next independent task while the run is queued or
 executing. Use the Actions test job to confirm compilation, formatting, Core,
-GUI, packaging and CI checks. Each check runs even after an earlier one fails,
+GUI, packaging and CI checks. It passes only when the `linux-checks` job and
+every `GUI tests (Linux n)` shard pass (#676); a failure is in one of those
+jobs. Each check runs even after an earlier one fails,
 so read every failed step of a run before pushing a fix; the .NET suites are
-skipped only when the solution build fails. When GitHub combines pushes,
+skipped only when their build fails. A GUI check runs in exactly one shard;
+`BOOKPROOF_TEST_SHARD=index/count` reproduces a shard locally. When GitHub combines pushes,
 verify the tested SHA contains the change. Read failing logs selectively, push the fix, and track
 the corrected run. Local builds and test suites require an explicit user request.
 The test job also measures application syntax tokens; read that report as a

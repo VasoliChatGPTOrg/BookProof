@@ -45,7 +45,9 @@ jobs:
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
 
-  test:
+  # Issue #676: the Linux checks and the GUI suite run in parallel jobs; the test job below requires all of them, so
+  # it stays the single Linux test result that issues cite and that later jobs read.
+  linux-checks:
     needs: prepare
     outputs:
       compiled: ${{ steps.build.outcome }}
@@ -59,8 +61,8 @@ jobs:
           dotnet-version: |
             11.0.100
       # Every check below runs even when an earlier one fails, so one run reports
-      # all failures; any failed step still fails the job. The two .NET suites
-      # need the solution build and run whenever it succeeded.
+      # all failures; any failed step still fails the job. The Core suite and the
+      # captures need the solution build and run whenever it succeeded.
       - name: Build the solution
         id: build
         run: dotnet build BookProof.slnx -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
@@ -75,18 +77,6 @@ jobs:
       - name: Run Core tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.Tests -c Release --no-build
-      - name: Run GUI tests
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        env:
-          BOOKPROOF_COMPARE_CAPTURE_DIR: artifacts/compare-captures
-        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        continue-on-error: true
-        with:
-          name: compare-typography-captures
-          path: artifacts/compare-captures/*.png
-          if-no-files-found: warn
       # The single-view build that browser, Android and iOS hosts share, at tablet, phone and browser sizes.
       - name: Run single-view tests
         if: ${{ !cancelled() && steps.single-view-build.outcome == 'success' }}
@@ -142,9 +132,55 @@ jobs:
           git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
           python3 scripts/measure_codebase.py --baseline "$SIZE_BASELINE"
 
+  # The headless GUI suite in parallel shards (#676). BOOKPROOF_TEST_SHARD names this job's part as index/count; the
+  # shards of a matrix partition the suite's top-level checks exactly, so the matrix lists 1 to its own job total
+  # (tests/ci/test_gui_shards.py). Each shard builds the GUI test project and what it references, nothing else.
+  gui-linux:
+    name: GUI tests (Linux ${{ matrix.shard }})
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+      - name: Build the GUI tests
+        run: dotnet build tests/BookProof.App.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Run GUI tests
+        env:
+          BOOKPROOF_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+          BOOKPROOF_COMPARE_CAPTURE_DIR: artifacts/compare-captures
+        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: compare-typography-captures-${{ matrix.shard }}
+          path: artifacts/compare-captures/*.png
+          if-no-files-found: ignore
+
+  test:
+    needs: [linux-checks, gui-linux]
+    if: ${{ !cancelled() }}
+    outputs:
+      compiled: ${{ needs.linux-checks.outputs.compiled }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the Linux checks and every GUI shard
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+
   # The same Release build and the Core and headless GUI suites on macOS, so every push is checked on the Mac as on Linux:
   # the Cmd shortcut convention, macOS-only chrome and clipboard formats run their real branches here.
-  test-macos:
+  macos-checks:
     needs: prepare
     runs-on: macos-15
     timeout-minutes: 90
@@ -165,14 +201,46 @@ jobs:
       - name: Run Core tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.Tests -c Release --no-build
+
+  gui-macos:
+    name: GUI tests (macOS ${{ matrix.shard }})
+    needs: prepare
+    runs-on: macos-15
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.100
+      - name: Build the GUI tests
+        run: dotnet build tests/BookProof.App.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
       - name: Run GUI tests
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          BOOKPROOF_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
         run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build
 
+  test-macos:
+    needs: [macos-checks, gui-macos]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the macOS checks and every GUI shard
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
+  # It publishes from its own build, so it starts with the tests instead of after them (#676); a source that does not
+  # compile fails here as in the test jobs.
   browser:
-    needs: [prepare, test]
-    if: ${{ !cancelled() && needs.test.outputs.compiled == 'success' }}
+    needs: prepare
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
