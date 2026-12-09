@@ -142,11 +142,10 @@ public sealed partial class StudioWindow
         choice.Click += ( _, _ ) =>
         {
             choice.IsChecked = view == shown;
-            if ( view != shown && State.ShowSecondView( buffer.Side, buffer.Path, view ) )
-            {
-                Session.Touch();
-                Events.Start( () => RefreshLiveAsync() );
-            }
+            if ( view == shown || !State.ShowSecondView( buffer.Side, buffer.Path, view ) )
+                return;
+            Session.Touch();
+            Events.Start( () => RefreshLiveAsync() );
         };
         return choice;
     }
@@ -174,15 +173,12 @@ public sealed partial class StudioWindow
             }
         };
         AutomationProperties.SetName( view, UiText.Format( UiText.SecondViewIdentity, SideCaption( buffer.Side ), buffer.Path ) );
-        DesignDocument? model = null;
+        var model = new OwnedDesignModel();
         var pending = false;
-        Render();
+        LayOutBlocks();
         buffer.Changed += FollowDraft;
-        releaseWith( () =>
-        {
-            buffer.Changed -= FollowDraft;
-            model?.Dispose();
-        } );
+        releaseWith( () => buffer.Changed -= FollowDraft );
+        releaseWith( model.Release );
         return view;
 
         // Successive edits lay the blocks out once, after the edits of one dispatcher turn.
@@ -194,18 +190,16 @@ public sealed partial class StudioWindow
             Avalonia.Threading.Dispatcher.UIThread.Post( () =>
             {
                 pending = false;
-                Render();
+                LayOutBlocks();
             } );
         }
 
-        void Render()
+        void LayOutBlocks()
         {
-            var previous = model;
-            model = ReadDesignModel( buffer );
-            previous?.Dispose();
+            var shown = model.Replace( ReadDesignModel( buffer ) );
             var zoom = State.ViewFor( buffer.Side, buffer.Path ).Zoom;
             blocks.Children.Clear();
-            foreach ( var element in model.Blocks )
+            foreach ( var element in shown.Blocks )
             {
                 var formatting = DesignDocument.Formatting( element );
                 if ( CssProperties.HidesContent( formatting.GetValueOrDefault( CssProperties.Display ), formatting.GetValueOrDefault( CssProperties.Visibility ) ) )
@@ -217,6 +211,25 @@ public sealed partial class StudioWindow
                 blocks.Children.Add( block );
             }
         }
+    }
+
+    /// <summary>
+    /// Owns the one Design model the second Design view shows (#623): a new model disposes the one before it, and the view's release
+    /// disposes the last.
+    /// </summary>
+    private sealed class OwnedDesignModel
+    {
+        private DesignDocument? _current;
+
+        internal DesignDocument Replace( DesignDocument next )
+        {
+            var previous = _current;
+            _current = next;
+            previous?.Dispose();
+            return next;
+        }
+
+        internal void Release() => _current?.Dispose();
     }
 
     /// <summary>The Design model of a draft as it reads now; the caller owns and disposes it.</summary>
