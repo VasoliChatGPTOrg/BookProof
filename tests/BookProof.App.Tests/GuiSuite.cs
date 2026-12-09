@@ -270,6 +270,7 @@ internal sealed partial class GuiSuite : IDisposable
         RightToLeftDesignBlocks();
         RightToLeftReadingColumns();
         RightToLeftDesignSelection();
+        RightToLeftColumnPosition();
         FloatingDocumentWindow();
         PublishingRibbon();
         PublicationPanel();

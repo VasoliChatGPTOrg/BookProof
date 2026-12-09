@@ -69,6 +69,34 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    // Issue #618 (page-progression-direction="rtl" orders reading columns from the right; the semantic reading position stays
+    // exact across a resize), with the #434 column rules: an Arabic book whose spine progresses from the right starts its columns
+    // at the right, reads each band from right to left without overlap or clipping, and a resize keeps the block read at the top.
+    private void RightToLeftColumnPosition() => Test( "Reading columns of a right-to-left book start at the right, read leftwards without overlap and keep the reader's block across a resize",
+        () =>
+    {
+        var book = Task.Run( () => Book.LoadAsync( Path.Combine( _repositoryRoot, "samples/revision.epub" ) ) ).GetAwaiter().GetResult();
+        var paragraphs = string.Concat( Enumerable.Range( 1, 150 ).Select( number => $"<p>الفقرة {number}: يتابع القارئ هذه الجملة عبر أعمدة الصفحة سطرًا بعد سطر.</p>" ) );
+        Pump( book.ReplaceDocumentSourceAsync( "book.xhtml", $"<html xmlns='http://www.w3.org/1999/xhtml' lang='ar' dir='rtl'><head><title>أعمدة</title></head><body>{paragraphs}</body></html>" ) );
+        EditPackage( book, ( package, ns ) => package.Descendants( ns + "spine" ).Single().SetAttributeValue( "page-progression-direction", "rtl" ) );
+        var studio = OpenRevision( book );
+        var revision = Snapshot( studio.Session.Project.After! );
+        var probe = new ReadingColumnsProbe( studio, rightToLeft: true );
+        probe.Open( 3 );
+        Check( probe.Columns().Length >= 2 && Math.Round( probe.Placed( probe.Blocks()[ 0 ] ).Left ) == probe.Columns().Max(),
+            "The first block does not stand in the rightmost column: " + string.Join( ", ", probe.Columns() ) );
+        probe.CheckLayout();
+        SaveCapture( studio, "reading-columns-right-to-left.png" );
+
+        var anchor = probe.ReadFromBandStart( 20 );
+        ResizeStudio( studio, 640 );
+        probe.Settle();
+        Check( probe.AtTop( anchor ), $"A resize lost the reader's place: offset {probe.Scroll.Offset.Y}, anchor at {probe.Placed( anchor ).Top}" );
+        probe.CheckLayout();
+        Check( Preserved( studio.Session.Project.After!, revision ), "Laying out the columns changed the book" );
+        CloseFollowingBook( studio );
+    } );
+
     /// <summary>The Revision's Design text blocks in reading order, as the Design view shows them.</summary>
     private static DesignTextBlock[] RevisionDesignBlocks( StudioWindow studio ) =>
         [ .. studio.Views[ BookSide.Revision ].DesignBlocks.OrderBy( entry => entry.Key ).Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) ).OfType<DesignTextBlock>() ];
