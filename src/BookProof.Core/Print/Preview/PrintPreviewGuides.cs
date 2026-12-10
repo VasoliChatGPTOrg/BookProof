@@ -35,7 +35,10 @@ public enum PrintGuideProblem
     PageOutsidePrintableArea,
 
     /// <summary>The hard margins leave no printable area on the sheet.</summary>
-    PrintableAreaIsEmpty
+    PrintableAreaIsEmpty,
+
+    /// <summary>The odd/even shift moves the text area past an edge of the trim.</summary>
+    TextAreaOutsideTrim
 }
 
 /// <summary>
@@ -75,8 +78,14 @@ public static class PrintPreviewGuides
             trim.Inset( - bleed, - bleed, - bleed, - bleed ),
             text,
             PrintProfiles.Value( profile, DocumentMarginsKey ).Flag,
-            text.IsEmpty ? [ PrintGuideProblem.TextAreaIsEmpty ] : [] );
+            Problems( text, margins ) );
     }
+
+    private static ImmutableArray<PrintGuideProblem> Problems( PrintBox text, PrintPageMargins margins ) =>
+    [
+        .. text.IsEmpty ? [ PrintGuideProblem.TextAreaIsEmpty ] : Array.Empty<PrintGuideProblem>(),
+        .. margins.Left < 0 || margins.Right < 0 ? [ PrintGuideProblem.TextAreaOutsideTrim ] : Array.Empty<PrintGuideProblem>()
+    ];
 
     /// <param name="plan">The plan of the sheets.</param>
     /// <param name="side">The zero-based side, in printing order.</param>

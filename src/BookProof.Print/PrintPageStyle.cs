@@ -26,9 +26,26 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         var preset = PrintMargins.Preset( profile ) ?? DefaultPreset( profile, findings );
         return new( Points( trim.WidthMicrometers ),
             Points( trim.HeightMicrometers ),
-            PrintMargins.ForPage( preset, profile, true ),
-            PrintMargins.ForPage( preset, profile, false ),
+            WithinTrim( PrintMargins.ForPage( preset, profile, true ), findings ),
+            WithinTrim( PrintMargins.ForPage( preset, profile, false ), findings ),
             PrintProfiles.Value( profile, DocumentMarginsKey ).Flag );
+    }
+
+    /// <summary>
+    /// Issue #416 ("validate positive printable content region, show meaningful warnings, no silent clamping"): an odd/even
+    /// shift wider than a side margin would put text past the trim, so that margin prints as zero and a finding says so.
+    /// </summary>
+    private static PrintPageMargins WithinTrim( PrintPageMargins margins, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        if ( margins is { Left: >= 0, Right: >= 0 } )
+            return margins;
+
+        findings.Add( new( PrintFindingKind.TextAreaOutsideTrim, ErrorText.Format( ErrorText.ThePrintPageShiftPassesTheTrim, Points( - Math.Min( margins.Left, margins.Right ) ) ) ) );
+        return margins with
+        {
+            Left = Math.Max( margins.Left, 0 ),
+            Right = Math.Max( margins.Right, 0 )
+        };
     }
 
     /// <summary>The default margins, with the finding that the profile states a preset nobody knows.</summary>

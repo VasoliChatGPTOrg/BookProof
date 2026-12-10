@@ -13,7 +13,8 @@ public readonly record struct PrintPageMargins( long Top, long Right, long Botto
 
 /// <summary>
 /// The margin presets of the V17 page setup and the margins they give each page. The binding gutter is added to the
-/// inside edge of a mirrored preset and to the bound edge of any other one.
+/// inside edge of a mirrored preset and to the bound edge of any other one. The odd/even shift (#416) then moves the text
+/// area of odd pages right and of even pages left by the same amount, so the margins of a page can come out negative.
 /// </summary>
 public static class PrintMargins
 {
@@ -22,11 +23,12 @@ public static class PrintMargins
 
     private const string GutterKey = "gutter";
     private const string BindingKey = "binding";
+    private const string OddEvenShiftKey = "oddEven";
     private const string RightBinding = "right";
     private const long MicrometersPerMillimeter = 1_000;
 
     /// <summary>The settings read here, by key.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, BindingKey ];
+    public static ImmutableArray<string> SettingKeys { get; } = [ SettingKey, GutterKey, BindingKey, OddEvenShiftKey ];
 
     private static ImmutableArray<PrintMarginPreset> Presets { get; } =
     [
@@ -54,11 +56,13 @@ public static class PrintMargins
 
     /// <summary>
     /// The margins of an odd page (the first page and every second one after it) or of an even page, with the profile's
-    /// gutter and binding edge.
+    /// gutter, binding edge and odd/even shift. Issue #416 (V17 oddEven: "Positive values move odd pages right and even pages
+    /// left"): the shift is added to the left margin of an odd page and taken from its right one, and the reverse on an even page.
     /// </summary>
     public static PrintPageMargins ForPage( PrintMarginPreset preset, PrintProfile profile, bool oddPage )
     {
-        var gutter = ( long ) Math.Round( PrintProfiles.Value( profile, GutterKey ).Number * MicrometersPerMillimeter, MidpointRounding.AwayFromZero );
+        var gutter = Micrometers( profile, GutterKey );
+        var shift = oddPage ? Micrometers( profile, OddEvenShiftKey ) : - Micrometers( profile, OddEvenShiftKey );
         var boundRight = BoundRight( profile );
 
         // A mirrored page has its inside edge at the binding: the left edge of an odd page bound on the left.
@@ -66,7 +70,10 @@ public static class PrintMargins
         var ( left, right ) = swapped ? ( preset.Right, preset.Left ) : ( preset.Left, preset.Right );
         var gutterOnLeft = preset.Mirrored ? oddPage != boundRight : !boundRight;
         return gutterOnLeft
-            ? new( preset.Top, right, preset.Bottom, left + gutter )
-            : new( preset.Top, right + gutter, preset.Bottom, left );
+            ? new( preset.Top, right - shift, preset.Bottom, left + gutter + shift )
+            : new( preset.Top, right + gutter - shift, preset.Bottom, left + shift );
     }
+
+    private static long Micrometers( PrintProfile profile, string key ) =>
+        ( long ) Math.Round( PrintProfiles.Value( profile, key ).Number * MicrometersPerMillimeter, MidpointRounding.AwayFromZero );
 }

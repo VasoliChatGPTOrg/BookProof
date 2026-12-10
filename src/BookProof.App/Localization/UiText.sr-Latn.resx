@@ -12154,4 +12154,7 @@ Predlog: {4}</value>
   <data name="SecondViewDesign" xml:space="preserve">
     <value>Dizajn</value>
   </data>
+  <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
+    <value>Pomeranje neparnih i parnih strana pomera tekst preko ivice stranice.</value>
+  </data>
 </root>

@@ -2676,4 +2676,7 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
     <value>Zvezdice označavaju i napomene i ukrase.</value>
   </data>
+  <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
+    <value>Pomeranje neparnih i parnih strana pomera tekst {0:0.#} pt preko ivice stranice; ta margina se štampa kao nula.</value>
+  </data>
 </root>

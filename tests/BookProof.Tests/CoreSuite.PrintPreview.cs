@@ -163,6 +163,25 @@ internal sealed partial class CoreSuite
                 };
             } );
 
+        // Issue #416 (V17 oddEven "Positive values move odd pages right and even pages left"; "no silent clamping"): the shift moves
+        // the text area of odd pages right and of even pages left by the same amount, keeps its size, and a shift wider than a side
+        // margin is named as a text area outside the trim instead of being clamped.
+        await Test( "Print odd/even shift moves odd pages right and even pages left and names a text area pushed past the trim",
+            () =>
+            {
+                var odd = PrintPreviewGuides.ForPage( PrintProfileStating( ( "oddEven", 2m ) ), 0, PrintA5Width, PrintA5Height );
+                var even = PrintPreviewGuides.ForPage( PrintProfileStating( ( "oddEven", 2m ) ), 1, PrintA5Width, PrintA5Height );
+                Check( odd.Text == new PrintBox( 29_000, 18_000, 105_000, 170_000 ) && even.Text == new PrintBox( 14_000, 18_000, 105_000, 170_000 )
+                    && odd.Problems.IsEmpty && even.Problems.IsEmpty,
+                    "The odd/even shift did not move odd pages right and even pages left: " + odd.Text + " " + even.Text );
+                var back = PrintPreviewGuides.ForPage( PrintProfileStating( ( "oddEven", - 2m ) ), 0, PrintA5Width, PrintA5Height );
+                var past = PrintPreviewGuides.ForPage( PrintProfileStating( ( "margin", "narrow" ), ( "oddEven", 15m ) ), 0, PrintA5Width, PrintA5Height );
+                Check( back.Text == new PrintBox( 25_000, 18_000, 105_000, 170_000 ) && past.Problems.SequenceEqual( [ PrintGuideProblem.TextAreaOutsideTrim ] )
+                    && PrintSettingRegistry.Find( "oddEven" ) is { NotAppliedIssue: null, Printed: true },
+                    "A negative shift did not move odd pages left, or a shift past the trim was not named: " + back.Text );
+                return Task.CompletedTask;
+            } );
+
         // Issue #446 ("trim/media/bleed/hard margins and guides separate, warnings on impossible layout, no clipping";
         // #416 "trim/bleed/safe areas separately", "no silent clamping"): each guide is its own box worked out from the
         // profile and the sheets, mirrored margins follow the page's side, and a layout that cannot be printed is said so.

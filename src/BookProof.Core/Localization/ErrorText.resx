@@ -2676,4 +2676,7 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
     <value>Asterisks also mark notes and ornaments.</value>
   </data>
+  <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
+    <value>The odd/even shift moves the text {0:0.#} pt past the trim; that margin prints as zero.</value>
+  </data>
 </root>

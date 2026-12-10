@@ -12154,4 +12154,7 @@ Suggestion: {4}</value>
   <data name="SecondViewDesign" xml:space="preserve">
     <value>Design</value>
   </data>
+  <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
+    <value>The odd/even shift moves the text area past the edge of the page.</value>
+  </data>
 </root>

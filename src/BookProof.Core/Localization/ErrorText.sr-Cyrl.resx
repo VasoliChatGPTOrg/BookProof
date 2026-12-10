@@ -2677,4 +2677,7 @@
   <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
     <value>Звездице означавају и напомене и украсе.</value>
   </data>
+  <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
+    <value>Померање непарних и парних страна помера текст {0:0.#} pt преко ивице странице; та маргина се штампа као нула.</value>
+  </data>
 </root>

@@ -529,11 +529,12 @@ internal sealed partial class GuiSuite
         Check( new Control[] { panel.ModifiedOnly, panel.KeepCategory, panel.Redo }.All( control => control.Bounds.Width == panel.Undo.Bounds.Width ) && panel.Undo.Bounds.Width > 0,
             "The inspector's toolbar commands differ in width: " + panel.ModifiedOnly.Bounds.Width + " / " + panel.Undo.Bounds.Width );
 
-        // The unit changes only the interface, the gutter reaches the print and the page offsets wait for #416.
+        // The unit changes only the interface, and the gutter and the page offsets reach the print. Issue #416 (V17 oddEven), changing
+        // this check of 7a2514ab: PrintMargins now applies the odd/even shift, so its "waits for #416" notice is gone like the gutter's.
         panel.Reveal( PrintSettingCategory.PageSetup );
         Check( panel.StateOf( "unit" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, "mm" ), UiText.PrintSettingStateInterfaceOnly )
-            && panel.StateOf( "gutter" ) == UiText.Format( UiText.PrintSettingStateInherited, PrintSettingText.Value( PrintSettingRegistry.Find( "gutter" )!, PrintSettingRegistry.Find( "gutter" )!.Default ) )
-            && panel.StateOf( "oddEven" )!.EndsWith( NotApplied( 416 ), StringComparison.Ordinal ),
+            && new[] { "gutter", "oddEven" }.All( key => panel.StateOf( key ) == UiText.Format( UiText.PrintSettingStateInherited,
+                PrintSettingText.Value( PrintSettingRegistry.Find( key )!, PrintSettingRegistry.Find( key )!.Default ) ) ),
             "The unit, the gutter or the page offsets do not say how the print uses them: " + panel.StateOf( "unit" ) );
 
         // The ribbon: a toggle the print does not apply says so beside its state, a field in its status tooltip and a

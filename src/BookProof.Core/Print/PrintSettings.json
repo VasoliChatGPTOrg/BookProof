@@ -7,7 +7,7 @@
   {"key": "columns", "category": "PageSetup", "kind": "Number", "default": 1, "minimum": 1, "maximum": 3, "step": 1, "documentCanSupply": true},
   {"key": "columnGap", "category": "PageSetup", "kind": "Number", "default": 3.175, "minimum": 0, "maximum": 25, "step": 0.25, "unit": "mm", "documentCanSupply": true},
   {"key": "docMargins", "category": "PageSetup", "kind": "Toggle", "default": false, "help": true},
-  {"key": "oddEven", "category": "PageSetup", "kind": "Number", "default": 0, "minimum": -15, "maximum": 15, "step": 0.5, "unit": "mm", "help": true, "notApplied": 416},
+  {"key": "oddEven", "category": "PageSetup", "kind": "Number", "default": 0, "minimum": -15, "maximum": 15, "step": 0.5, "unit": "mm", "help": true},
   {"key": "unit", "category": "PageSetup", "kind": "Choice", "default": "mm", "choices": ["mm", "cm", "in", "pt", "pc", "didot", "cicero", "device-px"], "interfaceOnly": true},
   {"key": "inputProfile", "category": "PageSetup", "kind": "Device", "default": "default", "help": true, "notApplied": 417},
   {"key": "outputProfile", "category": "PageSetup", "kind": "Device", "default": "default"},

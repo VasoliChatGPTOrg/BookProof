@@ -9,6 +9,7 @@ internal static class PrintProblemText
     {
         PrintGuideProblem.TextAreaIsEmpty => UiText.PrintPreviewNoTextArea,
         PrintGuideProblem.PrintableAreaIsEmpty => UiText.PrintPreviewNoPrintableArea,
+        PrintGuideProblem.TextAreaOutsideTrim => UiText.PrintPreviewTextOutsideTrim,
         _ => UiText.PrintPreviewPageOutsidePrintable
     };
 
