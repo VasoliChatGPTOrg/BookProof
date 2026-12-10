@@ -935,7 +935,5 @@ public sealed partial class StudioWindow
 
     private bool HasActiveBookTab => State.Mode == WorkMode.Edit && !PdfFocused && State.ActivePath is not null;
 
-    private string? RevisionUnavailable() => Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null;
-
     private string? SourceColumnsUnavailable() => ActiveSourceColumns is null ? UiText.ShowAtLeastTwoSourceColumnsFirst : null;
 }

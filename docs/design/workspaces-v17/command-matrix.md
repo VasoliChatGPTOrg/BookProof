@@ -47,24 +47,24 @@ None.
 | `insert-caption` | Insert | `StudioWindow.TableEditing.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `list-of-figures` | RibbonReferences | `StudioWindow.TableEditing.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
 | `insert-index` | RibbonReferences | `StudioWindow.Footnotes.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
-| `import-references` | RibbonReferences | `StudioWindow.Actions.cs` | — | `GuiSuite.ReferenceImport.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TypingCompletion.cs` | ribbon-v8.2 |
-| `add-citation` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs` | ribbon-v8.2 |
-| `link-citation` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
-| `unlink-citations` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
-| `edit-citation` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
-| `citation-library` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroConnection.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | ribbon-v8.2 |
-| `zotero-connect` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroConnection.cs` | ribbon-v8.2 |
-| `citation-style` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationStyles.cs` | ribbon-v8.2 |
-| `insert-bibliography` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.Bibliography.cs`<br>`GuiSuite.BibliographySettings.cs` | ribbon-v8.2 |
-| `bibliography-settings` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
-| `refresh-citations` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs`<br>`GuiSuite.CitationRefresh.cs` | ribbon-v8.2 |
+| `import-references` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | — | `GuiSuite.ReferenceImport.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TypingCompletion.cs` | ribbon-v8.2 |
+| `add-citation` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs` | ribbon-v8.2 |
+| `link-citation` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
+| `unlink-citations` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
+| `edit-citation` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationLinks.cs` | ribbon-v8.2 |
+| `citation-library` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroConnection.cs`<br>`GuiSuite.ZoteroWebConnection.cs` | ribbon-v8.2 |
+| `zotero-connect` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroConnection.cs` | ribbon-v8.2 |
+| `citation-style` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationStyles.cs` | ribbon-v8.2 |
+| `insert-bibliography` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.Bibliography.cs`<br>`GuiSuite.BibliographySettings.cs` | ribbon-v8.2 |
+| `bibliography-settings` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
+| `refresh-citations` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CitationNotes.cs`<br>`GuiSuite.CitationRefresh.cs` | ribbon-v8.2 |
 | `reference-usage` | RibbonReferences | `StudioWindow.ReferenceUsage.cs` | — | `GuiSuite.ReferenceUsage.cs` | workspaces-v17 |
 | `source-coordinates` | RibbonReferences | `StudioWindow.SourceCoordinates.cs` | — | `GuiSuite.SourceCoordinates.cs` | workspaces-v17 |
 | `reference-locators` | RibbonReferences | `StudioWindow.ReferenceLocators.cs` | — | `GuiSuite.ReferenceLocators.cs` | workspaces-v17 |
 | `compare-editions` | RibbonReferences | `StudioWindow.EditionComparison.cs` | — | `GuiSuite.EditionComparison.cs` | workspaces-v17 |
-| `zotero-web-connect` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
-| `zotero-web-refresh` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
-| `zotero-web-disconnect` | RibbonReferences | `StudioWindow.Actions.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
+| `zotero-web-connect` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
+| `zotero-web-refresh` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
+| `zotero-web-disconnect` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs` | ribbon-v8.2 |
 | `accessibility-audit` | Validation | `StudioWindow.Actions.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.AccessibilityAudit.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs` | ribbon-v8.2, workspaces-v17 |
 | `apply-selected-drafts` | EPUB | `StudioWindow.PendingDrafts.cs` | `StudioWindow.ContextualRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.PendingChanges.cs`<br>`GuiSuite.RightToLeft.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `image-align` | Image | `StudioWindow.ImageEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.ImageEditing.cs` | ribbon-v7.1 |

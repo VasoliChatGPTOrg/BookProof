@@ -33,23 +33,6 @@ public sealed partial class StudioWindow
             } : match ) ];
     }
 
-    internal string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
-
-    internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
-
-    /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
-    private bool Refused( string? reason )
-    {
-        if ( reason is not null )
-        {
-            GlobalStatus.Text = reason;
-        }
-
-        return reason is not null;
-    }
-
-    private bool CommandRefused( string id ) => Refused( CommandUnavailable( id ) );
-
     private void AttachCommandSearch()
     {
         var doubleShift = new DoubleShiftGesture( TimeSpan.FromMilliseconds( Options.Timing.DoubleShiftMilliseconds ) );
