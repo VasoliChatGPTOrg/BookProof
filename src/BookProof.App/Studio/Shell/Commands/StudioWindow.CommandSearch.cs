@@ -35,6 +35,23 @@ public sealed partial class StudioWindow
 
     internal string? CommandUnavailable( string id ) => _commandRouter.Unavailable( id );
 
+    /// <summary>
+    /// Sets every placed command control's enabled state from the router's availability (TD-82, #635): one walk over the placed
+    /// controls replaces hand-kept lists of command IDs, so a placed command with an availability predicate is never left stale.
+    /// Family refreshes keep only the state that is not availability, such as toggle checks, counters and panels.
+    /// </summary>
+    private void RefreshCommandAvailability()
+    {
+        foreach ( var ( id, controls ) in Commands )
+        {
+            var enabled = CommandUnavailable( id ) is null;
+            foreach ( var control in controls )
+            {
+                control.IsEnabled = enabled;
+            }
+        }
+    }
+
     internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
 
     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>

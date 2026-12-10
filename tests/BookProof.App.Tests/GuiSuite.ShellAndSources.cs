@@ -89,6 +89,21 @@ internal sealed partial class GuiSuite
                 }, source ) == expected );
             }
         } );
+        // TD-82 (#635, audit #527): content command availability comes from one walk over the placed controls instead of hand-kept
+        // ID lists, so after opening books, focusing the PDF and returning to the Revision every placed control is enabled exactly
+        // when the router finds its command available.
+        Test( "Every placed command control is enabled exactly when its command is available, with books open and with the PDF focused",
+            () =>
+        {
+            var studio = OpenBooks( NavigationBook(), NavigationBook() );
+            CheckPlacedAvailability( studio, "with books open" );
+            studio.CloseTestSession();
+            var demo = PdfFocusedDemo();
+            CheckPlacedAvailability( demo, "with the PDF focused" );
+            Execute( demo, "edit" );
+            CheckPlacedAvailability( demo, "back in the Revision" );
+            demo.CloseTestSession();
+        } );
         Test( "Operation tickets reject late publication and old cleanup cannot cancel a newer request",
             () =>
         {
@@ -675,5 +690,15 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             Check( studio.Views[ BookSide.Revision ].Editors[ "test.css" ].SyntaxHighlighting.Name == "CSS" );
         } );
+    }
+
+    /// <summary>Checks that every placed command control's enabled state is its command's availability.</summary>
+    private static void CheckPlacedAvailability( StudioWindow studio, string when )
+    {
+        var stale = studio.Commands
+            .Where( entry => entry.Value.Any( control => control.IsEnabled != ( studio.CommandUnavailable( entry.Key ) is null ) ) )
+            .Select( entry => entry.Key )
+            .ToArray();
+        Check( stale.Length == 0, $"Placed commands whose enabled state is not their availability {when}: " + string.Join( ", ", stale ) );
     }
 }
