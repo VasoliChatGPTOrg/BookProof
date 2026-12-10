@@ -107,6 +107,18 @@ internal sealed partial class GuiSuite
         // Issue #95 (QUALITY-11): a crash report is written to the fallback folder when the application folder is not
         // writable.
         Test( "Crash report falls back when the application folder is not writable", () => CrashReportChecks.Check( "startup", TempDirectory, true ) );
+        // Issue #63 (QUALITY-09: report locations per platform, docs/PLATFORMS.md): a macOS executable inside BookProof.app writes its
+        // reports beside the bundle rather than into the signed bundle, while every other layout and platform writes beside the executable.
+        Test( "Crash reports are placed beside a macOS application bundle and beside the executable elsewhere",
+            () =>
+        {
+            var root = Path.Combine( TempDirectory, "bundle-layout" );
+            var inside = Path.Combine( root, "BookProof.app", "Contents", "MacOS" );
+            var plain = Path.Combine( root, "BookProof", "MacOS" );
+            Check( CrashReporting.ApplicationDirectoryFor( inside, macOS: true ) == root && CrashReporting.ApplicationDirectoryFor( inside, macOS: false ) == inside
+                && CrashReporting.ApplicationDirectoryFor( plain, macOS: true ) == plain,
+                "Crash reports were not placed beside the macOS bundle or beside the executable elsewhere" );
+        } );
 
         Test( "Application assembly no longer contains the legacy GUI",
             () =>

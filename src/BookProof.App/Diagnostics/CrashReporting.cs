@@ -31,12 +31,18 @@ internal static class CrashReporting
 
     internal static string? LastReportPath => Volatile.Read( ref _lastReportPath );
 
-    private static string FindApplicationDirectory()
+    private static string FindApplicationDirectory() => ApplicationDirectoryFor( AppContext.BaseDirectory, OperatingSystem.IsMacOS() );
+
+    /// <summary>
+    /// Where reports go beside the application (#63, docs/PLATFORMS.md): on macOS an executable inside a <c>.app</c> bundle
+    /// writes next to the bundle, never into its signed <c>Contents</c>; every other executable writes next to itself.
+    /// </summary>
+    internal static string ApplicationDirectoryFor( string baseDirectory, bool macOS )
     {
-        var directory = new DirectoryInfo( AppContext.BaseDirectory );
-        if ( OperatingSystem.IsMacOS() && directory is { Name: "MacOS", Parent: { Name: "Contents", Parent: { } bundle } } && bundle.Name.EndsWith( ".app", StringComparison.OrdinalIgnoreCase ) )
-            return bundle.Parent?.FullName ?? AppContext.BaseDirectory;
-        return AppContext.BaseDirectory;
+        var directory = new DirectoryInfo( baseDirectory );
+        if ( macOS && directory is { Name: "MacOS", Parent: { Name: "Contents", Parent: { } bundle } } && bundle.Name.EndsWith( ".app", StringComparison.OrdinalIgnoreCase ) )
+            return bundle.Parent?.FullName ?? baseDirectory;
+        return baseDirectory;
     }
 
     internal static int Run( Action start )
