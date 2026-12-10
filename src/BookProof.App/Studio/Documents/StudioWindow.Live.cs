@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
         PdfFocused = false;
         if ( side == BookSide.Revision )
         {
-            State.ActiveSide = BookSide.Revision;
+            SelectSideForRebuild( BookSide.Revision );
         }
 
         SetWorkMode( State.Mode );
@@ -197,24 +197,6 @@ public sealed partial class StudioWindow
         {
             RestoreLinkedSelection( buffer );
         }
-    }
-
-    /// <summary>Keeps the active side on a loaded book and restores its saved resource and editor.</summary>
-    private void ReconcileActiveDocument( Book? before, Book? after )
-    {
-        var activeBook = Session.BookFor( State.ActiveSide ) ?? after ?? before;
-        if ( activeBook == after )
-        {
-            State.ActiveSide = BookSide.Revision;
-        }
-
-        if ( before is not null && activeBook == before )
-        {
-            State.ActiveSide = BookSide.Original;
-        }
-
-        State.ActivePath = activeBook is null ? null : State.ResourceFor( State.ActiveSide, activeBook );
-        State.Editor = State.ActivePath is null ? EditorView.Design : State.ViewFor( State.ActiveSide, State.ActivePath ).Editor ?? EditorView.Design;
     }
 
     /// <summary>The PDF in three-way Compare, then each book side the mode shows; Edit shows only an open revision.</summary>

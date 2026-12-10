@@ -592,10 +592,8 @@ public sealed partial class StudioWindow
             view.Editor ??= State.ViewFor( side, previousPath ).Editor;
         }
 
-        State.ActiveResources[ side ] = path;
-        if ( State.ActiveSide == side )
+        if ( RememberSideDocument( side, path ) )
         {
-            State.ActivePath = path;
             if ( !PdfFocused )
             {
                 State.Editor = view.Editor ?? EditorView.Design;

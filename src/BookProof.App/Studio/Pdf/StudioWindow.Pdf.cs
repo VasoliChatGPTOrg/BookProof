@@ -247,50 +247,6 @@ public sealed partial class StudioWindow
         UpdateStyleInspector();
     }
 
-    internal void ActivateBookSource( BookSide side, string path )
-    {
-        var book = Session.BookFor( side );
-        if ( book is null )
-            return;
-        if ( PdfFocused || State.ActiveSide != side )
-        {
-            CancelSynchronization();
-        }
-
-        // The reader takes the pane over from a synchronization that is still moving it.
-        if ( Views[ side ].DesignScroll is { } designScroll )
-        {
-            _syncScroll.Stop( designScroll );
-        }
-
-        ClearResourceInspection();
-        if ( !WorkspaceState.IsTextResource( book, path ) )
-        {
-            path = State.ResourceFor( side, book ) ?? book.Documents[ 0 ].Path;
-        }
-
-        if ( book.FindDocument( path ) is null )
-        {
-            State.Scope = BookViewScope.CurrentHtml;
-        }
-
-        if ( side == BookSide.Original && State.Mode == WorkMode.Edit )
-        {
-            SetWorkMode( WorkMode.Compare );
-        }
-
-        PdfFocused = false;
-        State.ActiveSide = side;
-        State.ActivePath = path;
-        State.ActiveResources[ side ] = path;
-        var view = State.ViewFor( side, path );
-        view.Editor = book.FindDocument( path ) is not null ? view.Editor ?? EditorView.Design : EditorView.Code;
-        State.Editor = view.Editor.Value;
-        UpdateDocumentStatus();
-        UpdateEditorContext();
-        UpdateStyleInspector();
-    }
-
     internal Task PdfRenderTask { get; private set; } = Task.CompletedTask;
 
     private Task RenderLivePdfAsync() => PdfRenderTask = RenderLivePdfCoreAsync();

@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
             State.ThreeWay |= hide;
             if ( hide && State.ActiveSide == BookSide.Original )
             {
-                State.ActiveSide = BookSide.Revision;
+                SelectSideForRebuild( BookSide.Revision );
             }
             status = hide ? UiText.OriginalReferenceHiddenStatus : UiText.OriginalReferenceShownStatus;
         }

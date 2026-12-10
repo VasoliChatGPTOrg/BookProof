@@ -45,10 +45,8 @@ public sealed partial class StudioWindow
         ShowPrintInspectorTab();
         if ( mode == WorkMode.Edit && Session.Project.After is { } revision )
         {
-            State.ActiveSide = BookSide.Revision;
             State.PdfFocused = false;
-            State.ActivePath = State.ActiveResources.GetValueOrDefault( BookSide.Revision );
-            State.ActivePath = State.ResourceFor( BookSide.Revision, revision );
+            ResumeRevisionDocument( revision );
         }
         SelectNavigatorTool( WorkspaceTabs.DefaultNavigator( mode ) );
         SelectBottomTool( WorkspaceTabs.DefaultBottom( mode ) );

@@ -67,6 +67,24 @@ internal sealed partial class GuiSuite
             void Select( string path ) => SelectRevisionFile( tree, path );
         } );
 
+        // TD-83 (#636, audit #527): a document added to the Revision becomes the side's remembered document as well as the active
+        // path, so returning to the Revision (Edit mode resumes the remembered document) shows it instead of an earlier one.
+        Test( "An added document is remembered for the Revision, so returning to the Revision shows it",
+            () =>
+        {
+            var ( studio, _, tree ) = OpenNavigationBookTree();
+            SelectRevisionFile( tree, "second.xhtml" );
+            studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "appendix.xhtml", "Appendix" ) );
+            Execute( studio, "file-add-document" );
+            var revision = studio.Session.Project.After!;
+            Check( studio.State.ActivePath == "appendix.xhtml" && studio.State.ActiveResources.GetValueOrDefault( BookSide.Revision ) == "appendix.xhtml",
+                "The added document was not remembered for the Revision: " + studio.State.ActiveResources.GetValueOrDefault( BookSide.Revision ) );
+            Execute( studio, "mode-edit" );
+            Check( studio.State.ActiveSide == BookSide.Revision && studio.State.ActivePath == "appendix.xhtml" && studio.State.ResourceFor( BookSide.Revision, revision ) == "appendix.xhtml",
+                "Returning to the Revision in Edit mode lost the added document: " + studio.State.ActivePath );
+            studio.CloseTestSession();
+        } );
+
         Test( "Find references lists where the Revision names the file selected in Book and changes nothing",
             () =>
         {

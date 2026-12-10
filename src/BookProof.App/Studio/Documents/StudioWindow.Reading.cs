@@ -91,11 +91,7 @@ public sealed partial class StudioWindow
             {
                 if ( !_syncReading.GetValueOrDefault( side ) || Session.BookFor( side ) is not { } book || !WorkspaceState.IsTextResource( book, path ) )
                     continue;
-                State.ActiveResources[ side ] = path;
-                if ( State.ActiveSide == side )
-                {
-                    State.ActivePath = path;
-                }
+                RememberSideDocument( side, path );
             }
         }
 

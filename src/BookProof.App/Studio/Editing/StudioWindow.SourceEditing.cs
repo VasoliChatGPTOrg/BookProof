@@ -521,8 +521,7 @@ public sealed partial class StudioWindow
         {
             if ( FirstRevisionStylesheet is { } css )
             {
-                State.ActiveSide = BookSide.Revision;
-                State.ActivePath = css;
+                SelectDocumentForRebuild( BookSide.Revision, css );
                 State.Scope = BookViewScope.CurrentHtml;
                 State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
                 State.Editor = EditorView.Code;

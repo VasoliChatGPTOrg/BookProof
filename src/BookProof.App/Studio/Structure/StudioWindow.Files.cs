@@ -45,8 +45,7 @@ public sealed partial class StudioWindow
         var caret = Math.Max( input.Range.Anchor, input.Range.Active );
         if ( await RunFileStructureAsync( session => session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
             return;
-        State.ActiveSide = BookSide.Revision;
-        State.ActivePath = created;
+        SelectDocumentForRebuild( BookSide.Revision, created );
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.SectionBreakInserted, path, created );
     } );
@@ -109,8 +108,7 @@ public sealed partial class StudioWindow
             return;
         if ( await RunFileStructureAsync( session => session.AddDocumentAsync( choice.Name, choice.DocumentTitle ?? "", after ) ) is not { } path )
             return;
-        State.ActiveSide = BookSide.Revision;
-        State.ActivePath = path;
+        SelectDocumentForRebuild( BookSide.Revision, path );
         await RefreshLiveAsync();
         GlobalStatus.Text = UiText.Format( UiText.DocumentAdded, path );
     }
