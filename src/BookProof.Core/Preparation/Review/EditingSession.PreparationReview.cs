@@ -47,6 +47,41 @@ public sealed partial class EditingSession
     /// </summary>
     /// <returns>The documents written, with their source before and after.</returns>
     /// <exception cref="BookOperationRefusedException">The preview is out of date or from another session.</exception>
+    /// <summary>
+    /// Writes the accepted proposals of an OCR heuristics review as one undoable step, and gives each accepted entity indent its
+    /// <c>text-indent</c> through direct formatting in the same step (#690). Refused like any preparation when out of date.
+    /// </summary>
+    /// <exception cref="BookOperationRefusedException">The preview is out of date or from another session.</exception>
+    public async Task<ImmutableArray<SourceFileTransformation>> ApplyOcrHeuristicsAsync( PreparationPreview<OcrHeuristicOptions, HeuristicProposal> preview,
+        IEnumerable<int> accepted, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( preview );
+        ArgumentNullException.ThrowIfNull( accepted );
+        if ( !ReferenceEquals( ( ( ITransformPreview ) preview ).Owner, this ) )
+        {
+            throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+        }
+
+        int[] numbers = [ .. accepted ];
+        var files = await Task.Run( () => preview.Accept( numbers, ct ), ct );
+        if ( files.IsEmpty )
+            return [];
+
+        HeuristicProposal[] proposals = [ .. preview.Changes
+            .Where( change => numbers.Contains( change.Number ) )
+            .Select( change => change.Finding ) ];
+        var profile = Project.Profile;
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            var written = await WriteTransformationsAsync( book, files, profile, token ).ConfigureAwait( false );
+            await EntityIndentHeuristic.FormatAsync( written.Book, proposals, profile, token ).ConfigureAwait( false );
+            return written;
+        },
+            ErrorText.SourceTransformationChanged,
+            ct );
+        return files;
+    }
+
     public Task<ImmutableArray<SourceFileTransformation>> ApplyPreparationAsync<TOptions, TFinding>( PreparationPreview<TOptions, TFinding> preview, IEnumerable<int> accepted,
         CancellationToken ct = default )
     {

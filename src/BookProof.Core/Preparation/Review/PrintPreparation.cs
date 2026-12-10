@@ -31,9 +31,13 @@ public static class PrintPreparation
         "detectHeadings", "renumberHeadings", "entityIndent", "italicize"
     ];
 
-    /// <summary>The output copy of <paramref name="book"/> with the profile's preparation steps applied.</summary>
+    /// <summary>
+    /// The output copy of <paramref name="book"/> with the profile's preparation steps applied. Entity indents get their
+    /// <c>text-indent</c> through direct formatting, never an inline style (#690); where that cannot run, the typed indents stay
+    /// as written and a refusal says why.
+    /// </summary>
     /// <exception cref="OperationCanceledException">The token was canceled.</exception>
-    public static PrintPreparationResult Prepare( BookSnapshot book, PrintProfile profile, CancellationToken ct = default )
+    public static async Task<PrintPreparationResult> PrepareAsync( BookSnapshot book, PrintProfile profile, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
@@ -50,19 +54,36 @@ public static class PrintPreparation
             applied += Normalize( sources, kind, language, refusals, ct );
         }
 
-        var leftForReview = 0;
         var options = OcrHeuristicOptions.FromProfile( profile );
-        if ( options.AnyEnabled )
-        {
-            ( var heuristicEdits, leftForReview ) = ApplyHeuristics( book, sources, options, refusals, ct );
-            applied += heuristicEdits;
-        }
+        if ( !options.AnyEnabled )
+            return new( Changed( book, sources, original ), applied, 0, refusals.ToImmutable() );
 
-        var changed = sources
-            .Where( entry => entry.Value != original[ entry.Key ] )
-            .ToDictionary( StringComparer.Ordinal );
-        return new( book.WithDocuments( changed ), applied, leftForReview, refusals.ToImmutable() );
+        var normalized = new Dictionary<string, string>( sources, StringComparer.Ordinal );
+        var heuristics = ApplyHeuristics( book, sources, options, refusals, ct );
+        if ( !heuristics.Applied.Any( proposal => proposal.Action == HeuristicAction.ReplaceEntityIndent ) )
+            return new( Changed( book, sources, original ), applied + heuristics.Applied.Length, heuristics.LeftForReview, refusals.ToImmutable() );
+
+        try
+        {
+            var restored = await Changed( book, sources, original ).RestoreAsync( ct ).ConfigureAwait( false );
+            await EntityIndentHeuristic.FormatAsync( restored, heuristics.Applied, new(), ct ).ConfigureAwait( false );
+            return new( BookSnapshot.Capture( restored, ct ), applied + heuristics.Applied.Length, heuristics.LeftForReview, refusals.ToImmutable() );
+        }
+        catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
+        {
+            // The indents cannot be formatted, so they stay typed: the heuristics run again without them on the normalized text.
+            refusals.Add( ErrorText.Format( ErrorText.PrintPreparationIndentsKept, refused.Message ) );
+            var withoutIndents = ApplyHeuristics( book, normalized, options with
+            {
+                EntityIndent = false
+            }, refusals, ct );
+            return new( Changed( book, normalized, original ), applied + withoutIndents.Applied.Length, withoutIndents.LeftForReview, refusals.ToImmutable() );
+        }
     }
+
+    private static BookSnapshot Changed( BookSnapshot book, Dictionary<string, string> sources, Dictionary<string, string> original ) => book.WithDocuments( sources
+        .Where( entry => entry.Value != original[ entry.Key ] )
+        .ToDictionary( StringComparer.Ordinal ) );
 
     /// <summary>The normalizations the profile names, in the order they run: punctuation first, then the script.</summary>
     private static IEnumerable<TextNormalizationKind> Normalizations( PrintProfile profile )
@@ -114,7 +135,7 @@ public static class PrintPreparation
     }
 
     /// <summary>Applies the proposals strong enough to apply unattended and counts the others.</summary>
-    private static ( int Applied, int LeftForReview ) ApplyHeuristics( BookSnapshot book, Dictionary<string, string> sources, OcrHeuristicOptions options,
+    private static ( ImmutableArray<HeuristicProposal> Applied, int LeftForReview ) ApplyHeuristics( BookSnapshot book, Dictionary<string, string> sources, OcrHeuristicOptions options,
         ImmutableArray<string>.Builder refusals, CancellationToken ct )
     {
         var linkSources = new[] { book.NavigationPath, book.NcxPath }
@@ -130,7 +151,7 @@ public static class PrintPreparation
         catch ( InvalidDataException refused )
         {
             refusals.Add( refused.Message );
-            return ( 0, 0 );
+            return ( [], 0 );
         }
 
         refusals.AddRange( result.UnreadableDocuments.Select( path => ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, path ) ) );
@@ -142,7 +163,7 @@ public static class PrintPreparation
             sources[ group.Key ] = OcrHeuristics.Apply( new( group.Key, sources[ group.Key ] ), group, ct );
         }
 
-        return ( strong.Length, result.Proposals.Length - strong.Length );
+        return ( [ .. strong ], result.Proposals.Length - strong.Length );
     }
 
     private static string Source( BookSnapshot book, string path ) => book.TryGetResource( path, out var bytes ) ? Book.Decode( bytes ) : "";

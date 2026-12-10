@@ -2685,4 +2685,7 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
     <value>The heuristics could not read {0}; it prints as written.</value>
   </data>
+  <data name="PrintPreparationIndentsKept" xml:space="preserve">
+    <value>The typed indents stay as written in the print because their CSS indent could not be set: {0}</value>
+  </data>
 </root>

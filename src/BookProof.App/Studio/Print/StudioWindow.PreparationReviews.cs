@@ -38,9 +38,10 @@ public sealed partial class StudioWindow
     private Task ReviewHeuristicsAsync() => EditRulesAsync( HeuristicsCommand,
         async ( session, _ ) =>
     {
-        var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( PrintSettings.Profile ), session.PreviewOcrHeuristicsAsync,
-            !session.Project.Profile.AllowInlineStyles );
-        return await Dialogs.OcrHeuristicsAsync( this, request ) is { } choice ? PreparationOutcome( session, choice, UiText.HeuristicsApplied ) : null;
+        var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( PrintSettings.Profile ), session.PreviewOcrHeuristicsAsync );
+        return await Dialogs.OcrHeuristicsAsync( this, request ) is { } choice
+            ? new( null, ct => session.ApplyOcrHeuristicsAsync( choice.Preview, choice.Accepted, ct ), choice.Accepted.Count, UiText.HeuristicsApplied )
+            : null;
     } );
 
     /// <summary>

@@ -122,28 +122,6 @@ internal static class HeuristicMarkup
     internal static string ReplaceContent( string source, SourceElement element, string text ) =>
         source[ element.Start .. element.OpenEnd ] + XmlSyntax.EscapeText( text ) + source[ element.CloseStart .. element.End ];
 
-    /// <summary>
-    /// The element's opening tag with one inline style declaration set: added to its style attribute after the declarations it
-    /// keeps, in the attribute's own quotes, or as a new style attribute at the end of the tag.
-    /// </summary>
-    internal static string WithInlineStyle( string source, SourceElement element, string property, string value )
-    {
-        var opening = source[ element.Start .. element.OpenEnd ];
-        var declaration = new InlineDeclaration( property, value, false );
-        if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Style, Namespace.Length: 0 } ) is not { } style )
-        {
-            var close = element.Empty ? opening.Length - 2 : opening.Length - 1;
-            var assignment = " " + MarkupAttributes.Style + "=\"" + XmlSyntax.EscapeQuoted( InlineStyle.Serialize( [ declaration ] ), '"' ) + "\"";
-            return opening[ .. close ] + assignment + opening[ close .. ];
-        }
-
-        List<InlineDeclaration> declarations = [ .. InlineStyle.Parse( style.Value ) ];
-        InlineStyle.Apply( declarations, [], declaration );
-        var quote = source[ style.ValueStart - 1 ];
-        var valueStart = style.ValueStart - element.Start;
-        return opening[ .. valueStart ] + XmlSyntax.EscapeQuoted( InlineStyle.Serialize( declarations ), quote ) + opening[ ( valueStart + style.ValueLength ) .. ];
-    }
-
     /// <summary>Where the white space before an element starts when a tag precedes it, so removing both leaves no empty line.</summary>
     internal static int SpaceBefore( string source, int start )
     {

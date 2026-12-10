@@ -2686,4 +2686,7 @@
   <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
     <value>Хеуристике нису могле да прочитају {0}; штампа се како је написан.</value>
   </data>
+  <data name="PrintPreparationIndentsKept" xml:space="preserve">
+    <value>Откуцане увлаке остају у штампи како су написане јер њихова CSS увлака није могла да се постави: {0}</value>
+  </data>
 </root>

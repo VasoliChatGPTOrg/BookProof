@@ -7,7 +7,13 @@ public sealed partial class EditingSession
         if ( previews.Count == 0 )
             return Task.CompletedTask;
         var profile = Project.Profile;
-        return RevisionTransactionAsync( async ( book, token ) =>
+        return RevisionTransactionAsync( ( book, token ) => WriteTransformationsAsync( book, previews, profile, token ), ErrorText.SourceTransformationChanged, ct );
+    }
+
+    /// <summary>Writes previewed transformations into the staged Revision, refusing any whose document changed since the preview.</summary>
+    private static async Task<RevisionEdit> WriteTransformationsAsync( Book book, IReadOnlyList<SourceFileTransformation> previews, ValidationProfile profile,
+        CancellationToken token )
+    {
         {
             var edited = new List<SourceFileTransformation>();
             foreach ( var preview in previews )
@@ -26,8 +32,6 @@ public sealed partial class EditingSession
             var updated = await book.ApplyTextSourcesAsync( edited.Select( preview => new TextResourceEdit( preview.Path, preview.After ) ), token ).ConfigureAwait( false );
             EditConformance.ThrowIfIntroduced( findings, updated, profile, token );
             return new RevisionEdit( updated, [ .. edited ] );
-        },
-            ErrorText.SourceTransformationChanged,
-            ct );
+        }
     }
 }

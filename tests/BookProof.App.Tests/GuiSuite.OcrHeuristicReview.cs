@@ -124,36 +124,33 @@ internal sealed partial class GuiSuite
     private void EntityIndentReviewCheck()
     {
         // Issue #690 (transferred #452 acceptance: entity indent ... each rule reports before/after, allow acceptance/rejection; no
-        // hidden mutation; explicitly report unsupported operations): the review offers Replace entity indents with CSS as its own
-        // rule and previews each typed indent with the inline CSS indent that replaces it. Like the CSS rule editor (#455), a
-        // validation profile that forbids inline styles is stated before Apply and refuses it whole without relaxing the profile;
-        // once the profile permits inline styles, Apply writes exactly those openings as one step while the Original keeps its bytes.
-        Test( "The OCR heuristics review replaces typed paragraph indents with the CSS indent, states a profile that refuses it and applies them once permitted",
+        // hidden mutation). Owner decision of 2026-12-10 on #690, replacing the inline-style expectation of a8406a3f: the review
+        // previews each typed indent as the removal of its spaces, and Apply gives the paragraphs the same CSS indent through direct
+        // formatting (a generated class in the override stylesheet, linked from the chapter) in one Undo step, never an inline
+        // style, under the default validation profile, while the Original keeps its bytes.
+        Test( "The OCR heuristics review replaces typed paragraph indents with a direct formatting class, not an inline style, in one Undo step",
             () =>
         {
             var studio = OpenBooks( FirstChapterBook( IndentedChapter ), FirstChapterBook( IndentedChapter ) );
             var ( first, second ) = TransformChapters( studio );
-            var refused = TransformBaseline( studio );
-            var ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.EntityIndent );
-            Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">" ),
-                HeuristicRow( 2, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">" ) ] )
-                && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.EntityIndent, 2 )
-                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.TransformDryRunNote, UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
-                    UiText.CssRulesInlineStylesRefused ),
-                "The typed indents were not previewed as CSS indents with the profile's refusal stated: " + string.Join( " | ", ChangeRows( dialog ) ) );
-            CheckInlineStylesRefusedThenPermitted( studio, dialog, command, UiText.Format( UiText.HeuristicsApplied, 2, 1 ), () => BooksAndHistoryKept( studio, refused ),
-                "the typed indents" );
             var baseline = TransformBaseline( studio );
-            ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.EntityIndent );
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
-                "A profile that permits inline styles still warns that Apply will be refused" );
-            CheckHeuristicsApplied( studio,
-                dialog,
-                command,
-                baseline,
-                1,
-                [ ( "<p>&#160;&#160;&#160;&#160;The night", "<p style=\"text-indent: 1em\">The night" ),
-                    ( "<p>&#160;&#160;&#160;&#160;Ноћ", "<p style=\"text-indent: 1em\">Ноћ" ) ] );
+            var ( dialog, command ) = PreviewHeuristic( studio, HeuristicRule.EntityIndent );
+            Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p>" ),
+                HeuristicRow( 2, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p>" ) ] )
+                && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.EntityIndent, 2 )
+                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
+                "The typed indents were not previewed as the removal of their spaces: " + string.Join( " | ", ChangeRows( dialog ) ) );
+
+            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+            var revision = studio.Session.Project.After!;
+            var chapter = revision.GetDocumentSource( "book.xhtml" );
+            var overrides = revision.Resources.Keys.Single( path => path.Contains( "bookproof-overrides", StringComparison.Ordinal ) );
+            Check( !chapter.Contains( "&#160;", StringComparison.Ordinal ) && !chapter.Contains( " style=", StringComparison.Ordinal )
+                && chapter.Split( "<p class=" ).Length == 3 && chapter.Contains( "bookproof-overrides", StringComparison.Ordinal )
+                && Core.Book.Decode( revision.Resources[ overrides ] ).Contains( "text-indent: 1em", StringComparison.Ordinal )
+                && studio.Session.HistoryCount == baseline.History + 1 && Preserved( studio.Session.Project.Before!, baseline.Original )
+                && studio.GlobalStatus.Text == UiText.Format( UiText.HeuristicsApplied, 2, 1 ),
+                "Apply did not give the paragraphs a direct formatting indent in one step: " + chapter );
             CheckApplyUndoRedo( studio, first, second, "book.xhtml" );
             studio.CloseTestSession();
         } );

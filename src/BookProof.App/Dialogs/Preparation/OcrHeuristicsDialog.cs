@@ -2,10 +2,8 @@ namespace Vipl.BookProof.App.Dialogs.Preparation;
 
 /// <summary>What the OCR heuristics review starts from: the heuristics the print profile enables, and the preview.</summary>
 /// <param name="Preview">Runs the heuristics over copies of the Revision and changes nothing; it is refused with the reason when it cannot run.</param>
-/// <param name="InlineStylesRefused">The active validation profile does not permit inline styles, so applying an entity indent is refused.</param>
 internal sealed record OcrHeuristicsRequest( OcrHeuristicOptions Options,
-    Func<OcrHeuristicOptions, CancellationToken, Task<PreparationPreview<OcrHeuristicOptions, HeuristicProposal>>> Preview,
-    bool InlineStylesRefused = false );
+    Func<OcrHeuristicOptions, CancellationToken, Task<PreparationPreview<OcrHeuristicOptions, HeuristicProposal>>> Preview );
 
 /// <summary>
 /// Reviews the opt-in OCR heuristics over the whole Revision (#452): each rule is switched on and tuned on its own, every
@@ -18,7 +16,6 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
     private const decimal UnwrapFactorStep = 0.05m;
 
     private readonly OcrHeuristicOptions _start;
-    private readonly bool _inlineStylesRefused;
     private readonly Dictionary<HeuristicRule, CheckBox> _rules = [];
     private readonly NumericUpDown _unwrapFactor;
     private readonly TextBox _sceneReplacement;
@@ -32,7 +29,6 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
         : base( request.Preview )
     {
         _start = request.Options;
-        _inlineStylesRefused = request.InlineStylesRefused;
         foreach ( var rule in Enum.GetValues<HeuristicRule>() )
         {
             var box = Register( "Heuristic" + rule, new CheckBox
@@ -86,14 +82,6 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
         Enabled( HeuristicRule.EntityIndent ),
         Enabled( HeuristicRule.RenumberHeadings ),
         Enabled( HeuristicRule.Italicize ) );
-
-    /// <summary>
-    /// Says before Apply that the active validation profile will refuse the inline <c>text-indent</c> an entity indent writes
-    /// (#690), as the CSS rule editor does for its style changes; the refusal on Apply stays the authority.
-    /// </summary>
-    protected override string? SummaryNote => _inlineStylesRefused && CurrentPreview is { } preview && preview.Changes.Any( change => change.Finding.Rule == HeuristicRule.EntityIndent )
-        ? base.SummaryNote is { } note ? UiText.Format( UiText.TransformDryRunNote, note, UiText.CssRulesInlineStylesRefused ) : UiText.CssRulesInlineStylesRefused
-        : base.SummaryNote;
 
     protected override string ChangeKind( PreparationChange<HeuristicProposal> change ) =>
         UiText.Format( UiText.HeuristicChangeKind, RuleCaption( change.Finding.Rule ), ConfidenceCaption( change.Finding.Confidence ) );

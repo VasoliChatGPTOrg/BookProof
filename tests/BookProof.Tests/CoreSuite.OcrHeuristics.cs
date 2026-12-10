@@ -45,6 +45,9 @@ internal sealed partial class CoreSuite
     private const string PrecedenceBody = "<p>Text that closes.</p>\n<p>CHAPTER 4</p>\n<p>and so the story went on and on.</p>";
 
     // Indents typed as non-breaking and fixed-width spaces (#690, transferred from #452 entityIndent), beside spaces that glue a word,
+    // sit inside markup, add to a stated indent, align verse lines or open a heading. Owner decision of 2026-12-10 on #690, changing
+    // the expectations of a8406a3f: the proposal removes the spaces and keeps the opening tag; the CSS indent named by its subject is
+    // set through direct formatting on Apply, never as an inline style.
     // sit inside markup, add to a stated indent, align verse lines or open a heading.
     private const string IndentBody = "<p>&#160;&#160;&#160;&#160;The first paragraph is indented by four spaces.</p>\n"
         + "<p>\n  &#160; &#160; The second one mixes them with ordinary spaces.</p>\n<p style='color: red'>&#x2003;An em space opens this one.</p>\n"
@@ -269,20 +272,21 @@ internal sealed partial class CoreSuite
         CheckListed( "entity indents",
             indents,
             indent => ( indent.Before, indent.After, indent.Confidence ),
-            [ ( "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">", HeuristicConfidence.High ),
-                ( "<p>\n  &#160; &#160; ", "<p style=\"text-indent: 1em\">", HeuristicConfidence.High ),
-                ( "<p style='color: red'>&#x2003;", "<p style='color: red; text-indent: 1em'>", HeuristicConfidence.High ),
-                ( "<p>&#160;&#160;&#160;", "<p style=\"text-indent: 0.75em\">", HeuristicConfidence.Medium ),
-                ( "<p>&#160;&#160;&#160;&#160;", "<p style=\"text-indent: 1em\">", HeuristicConfidence.Medium ) ] );
+            [ ( "<p>&#160;&#160;&#160;&#160;", "<p>", HeuristicConfidence.High ),
+                ( "<p>\n  &#160; &#160; ", "<p>", HeuristicConfidence.High ),
+                ( "<p style='color: red'>&#x2003;", "<p style='color: red'>", HeuristicConfidence.High ),
+                ( "<p>&#160;&#160;&#160;", "<p>", HeuristicConfidence.Medium ),
+                ( "<p>&#160;&#160;&#160;&#160;", "<p>", HeuristicConfidence.Medium ) ] );
         Check( Observed( indents[ 3 ], HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.SingleIndent )
             && Observed( indents[ 4 ], HeuristicEvidenceKind.TypedIndent, HeuristicEvidenceKind.RepeatedIndent, HeuristicEvidenceKind.IndentedLines )
-            && indents[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, "1em" ),
+            && indents[ 0 ].Description == ErrorText.Format( ErrorText.HeuristicReplaceEntityIndent, "1em" )
+            && indents.Select( indent => indent.Subject ).SequenceEqual( [ "1em", "1em", "1em", "0.75em", "1em" ] ),
             "The entity indent evidence or description was wrong" );
         CheckAcceptedKeeps( IndentBody,
             indents,
             "the typed indents",
-            "<p style=\"text-indent: 1em\">The first paragraph",
-            "<p style=\"text-indent: 0.75em\"><em>Markup</em>",
+            "<p>The first paragraph",
+            "<p><em>Markup</em>",
             "<p>&#160;Only one space",
             "<p><em>&#160;&#160;</em>The indent",
             "<p style='text-indent: 2em'>&#160;&#160;An author",
