@@ -512,17 +512,24 @@ internal sealed partial class GuiSuite
         ResizeStudio( studio, 1440 );
         Execute( studio, "workspace-print" );
 
-        // The fields: heuristic processing waits for #452, and unwrapping also waits for that toggle. A revealing
+        // The fields: unwrapping waits for the heuristic processing toggle, and fake margins wait for #453. Issue #690 (output-copy
+        // pipeline), changing this check of 7a2514ab: PrintPreparation applies the heuristics to the print, so heuristic processing
+        // lost its "waits for #452" notice and fake margins (#453) now carry the not-applied coverage. A revealing
         // command opens the inspector and the category is then shown directly: since #452 (f60d0313) the print-heuristics
         // command opens the OCR heuristics review dialog instead of revealing its category, which
         // GuiSuite.OcrHeuristicReview.cs covers.
         Execute( studio, "print-input-encoding" );
         panel.Reveal( PrintSettingCategory.Heuristics );
         Dispatcher.UIThread.RunJobs();
-        Check( panel.StateOf( "heuristics" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ), NotApplied( 452 ) )
-            && panel.StateOf( "unwrap" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOn ), UiText.Format( UiText.PrintSettingStateWaitsFor, Label( "heuristics" ) ), NotApplied( 452 ) )
+        Check( panel.StateOf( "heuristics" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff )
+            && panel.StateOf( "unwrap" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOn ), UiText.Format( UiText.PrintSettingStateWaitsFor, Label( "heuristics" ) ) )
             && AutomationProperties.GetItemStatus( panel.Editor( "heuristics" )! ) == panel.StateOf( "heuristics" ),
-            "The heuristic fields do not say that the print does not apply them yet: " + panel.StateOf( "unwrap" ) );
+            "The heuristic fields do not say how the print applies them: " + panel.StateOf( "unwrap" ) );
+        panel.Reveal( PrintSettingCategory.StructureDetection );
+        Dispatcher.UIThread.RunJobs();
+        Check( panel.StateOf( "fakeMargins" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ), NotApplied( 453 ) )
+            && AutomationProperties.GetItemStatus( panel.Editor( "fakeMargins" )! ) == panel.StateOf( "fakeMargins" ),
+            "A structure field does not say that the print does not apply it yet: " + panel.StateOf( "fakeMargins" ) );
 
         // Issue #443 (cosmetic): the inspector's filter and pin toggles are as wide as its Undo and Redo commands.
         studio.UpdateLayout();
@@ -539,25 +546,30 @@ internal sealed partial class GuiSuite
 
         // The ribbon: a toggle the print does not apply says so beside its state, a field in its status tooltip and a
         // revealing command beside its name; an applied toggle keeps its plain tooltip.
-        Check( Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), UiText.CommandStateOff, NotApplied( 452 ) ) )
+        Check( Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), UiText.CommandStateOff, NotApplied( 453 ) ) )
+            && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), UiText.CommandStateOff ) )
             && Equals( Tip( "print-page-break-rules" ), Joined( Title( "print-page-break-rules" ), NotApplied( 453 ) ) )
             && ( ToolTip.GetTip( studio.Commands[ "print-copies" ].OfType<NumericUpDown>().Single() ) as string )!.EndsWith( NotApplied( 418 ), StringComparison.Ordinal )
             && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), UiText.CommandStateOff ) ),
-            "A print command does not say whether the print applies its setting: " + Tip( "print-heuristics-enable" ) );
+            "A print command does not say whether the print applies its setting: " + Tip( "print-fake-margins" ) );
 
         // Running the toggles stores them; the status says which one waits and for which issue, and the inspector names it.
-        Execute( studio, "print-heuristics-enable" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStoredNotApplied, Label( "heuristics" ), UiText.PrintSettingOn, 452 )
-            && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), UiText.CommandStateOn, NotApplied( 452 ) ) )
-            && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( "heuristics" ) ),
-            "Storing heuristic processing did not say that the print does not apply it yet: " + studio.GlobalStatus.Text + " / " + panel.Status.Text );
-        Execute( studio, "print-hyphenation" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, Label( "hyphenation" ), UiText.PrintSettingOn )
-            && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), UiText.CommandStateOn ) )
-            && panel.Status.Text!.EndsWith( UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( "heuristics" ) ), StringComparison.Ordinal ),
-            "Storing hyphenation did not say that the print uses it: " + studio.GlobalStatus.Text );
-        Check( panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ),
-            "Undo did not return the profile before the two toggles" );
+        Execute( studio, "print-fake-margins" );
+        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStoredNotApplied, Label( "fakeMargins" ), UiText.PrintSettingOn, 453 )
+            && Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), UiText.CommandStateOn, NotApplied( 453 ) ) )
+            && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( "fakeMargins" ) ),
+            "Storing fake margins did not say that the print does not apply them yet: " + studio.GlobalStatus.Text + " / " + panel.Status.Text );
+        foreach ( var ( command, key ) in new[] { ( "print-heuristics-enable", "heuristics" ), ( "print-hyphenation", "hyphenation" ) } )
+        {
+            Execute( studio, command );
+            Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, Label( key ), UiText.PrintSettingOn )
+                && Equals( Tip( command ), Joined( Title( command ), UiText.CommandStateOn ) )
+                && panel.Status.Text!.EndsWith( UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( "fakeMargins" ) ), StringComparison.Ordinal ),
+                $"Storing {key} did not say that the print uses it: " + studio.GlobalStatus.Text );
+        }
+
+        Check( panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ),
+            "Undo did not return the profile before the three toggles" );
         ClosePrintSession( studio, untouched, "A print setting's effect notice" );
         return;
         string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );

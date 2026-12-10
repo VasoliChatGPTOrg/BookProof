@@ -57,12 +57,15 @@ internal sealed partial class CoreSuite
         // the front matter applies every cover setting it reads, so it no longer lists keys read only to report them.
         // Issue #588 (columns/columnGap engine mapping): the column style reads columns and columnGap, so both are applied
         // and their notices are gone.
+        // Issue #690 (output-copy pipeline, transferred from #451/#452): PrintPreparation applies punctuation, transliterate and
+        // every heuristic setting to the output copy, so their notices are gone; encoding still waits for #451.
         await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
             () =>
             {
                 ImmutableArray<string>[] mappings =
                 [
                     PrintMargins.SettingKeys,
+                    PrintPreparation.SettingKeys,
                     PrintPageSizes.SettingKeys,
                     PrintStylePolicy.SettingKeys,
                     [ PrintExtraCss.SettingKey ],
@@ -94,7 +97,7 @@ internal sealed partial class CoreSuite
                     "Marked as applied but read by no mapping: " + string.Join( ", ", marked.Except( applied ) ) + "; applied but marked otherwise: " + string.Join( ", ", applied.Except( marked ) ) );
                 Check( PrintSettingRegistry.All.Where( definition => !definition.Printed ).All( definition => definition.NotAppliedIssue is > 0 != definition.InterfaceOnly )
                        && PrintSettingRegistry.All.Where( definition => definition.InterfaceOnly ).Select( definition => definition.Key ).SequenceEqual( [ "unit" ] )
-                       && PrintSettingRegistry.Find( "heuristics" ) is { NotAppliedIssue: 452, Printed: false } && PrintSettingRegistry.Find( "hyphenation" ) is { NotAppliedIssue: null, Printed: true },
+                       && PrintSettingRegistry.Find( "fakeMargins" ) is { NotAppliedIssue: 453, Printed: false } && PrintSettingRegistry.Find( "heuristics" ) is { NotAppliedIssue: null, Printed: true } && PrintSettingRegistry.Find( "hyphenation" ) is { NotAppliedIssue: null, Printed: true },
                     "A setting the print does not apply names no issue, or is marked both as waiting and as changing only the interface" );
                 Check( PrintRibbons.Commands.All( command => command.Setting is not { InterfaceOnly: true } ), "A print ribbon command states a setting that changes only the interface" );
                 return Task.CompletedTask;

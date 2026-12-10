@@ -2679,4 +2679,10 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>Pomeranje neparnih i parnih strana pomera tekst {0:0.#} pt preko ivice stranice; ta margina se štampa kao nula.</value>
   </data>
+  <data name="PrintPreparationLeftForReview" xml:space="preserve">
+    <value>{0} heurističkih predloga nije dovoljno pouzdano da bi se bez pregleda primenilo na štampu; pregledajte ih kroz Heurističku obradu.</value>
+  </data>
+  <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
+    <value>Heuristike nisu mogle da pročitaju {0}; štampa se kako je napisan.</value>
+  </data>
 </root>

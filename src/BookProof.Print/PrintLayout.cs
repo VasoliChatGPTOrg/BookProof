@@ -40,6 +40,12 @@ public enum PrintFindingKind
     /// <summary>The profile names a margin preset this version does not know; the default preset is used.</summary>
     UnknownMarginPreset,
 
+    /// <summary>Heuristic proposals whose evidence is too weak to apply unattended were left for the Heuristics review.</summary>
+    PreparationLeftForReview,
+
+    /// <summary>A normalization or heuristic step of the profile could not run on a document; the document prints as written.</summary>
+    PreparationNotApplied,
+
     /// <summary>The odd/even shift moves the text past an edge of the trim; that margin prints as zero.</summary>
     TextAreaOutsideTrim,
 

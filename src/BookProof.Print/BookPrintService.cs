@@ -31,9 +31,26 @@ public static class BookPrintService
         return Task.Run( () => RenderOnWorkerAsync( book, profile, cancellationToken ), cancellationToken );
     }
 
+    /// <summary>
+    /// The output copy with the profile's normalizations and heuristics applied (#690); proposals left for the review and steps
+    /// that could not run are findings, so nothing is skipped silently.
+    /// </summary>
+    private static BookSnapshot Prepare( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings, CancellationToken cancellationToken )
+    {
+        var prepared = PrintPreparation.Prepare( book, profile, cancellationToken );
+        if ( prepared.LeftForReview > 0 )
+        {
+            findings.Add( new( PrintFindingKind.PreparationLeftForReview, ErrorText.Format( ErrorText.PrintPreparationLeftForReview, prepared.LeftForReview ) ) );
+        }
+
+        findings.AddRange( prepared.Refusals.Select( reason => new PrintFinding( PrintFindingKind.PreparationNotApplied, reason ) ) );
+        return prepared.Book;
+    }
+
     private static async Task<PrintOutput> RenderOnWorkerAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken )
     {
         var findings = ImmutableArray.CreateBuilder<PrintFinding>();
+        book = Prepare( book, profile, findings, cancellationToken );
         var styles = PrintStyles.Read( profile );
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );

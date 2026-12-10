@@ -1,0 +1,149 @@
+namespace Vipl.BookProof.Core;
+
+/// <summary>
+/// What preparing the output copy did: the copy to print, how many edits it holds, how many heuristic proposals were left
+/// for the review because their evidence is not strong enough to apply unattended, and the documents or steps that could not run.
+/// </summary>
+public sealed record PrintPreparationResult( BookSnapshot Book, int Applied, int LeftForReview, ImmutableArray<string> Refusals );
+
+/// <summary>
+/// Applies the preparation steps a print profile enables to the output copy of a book (#690, transferred from #451/#452): the
+/// punctuation style, then the script or ASCII transliteration, then the OCR heuristics. The book, its drafts and the
+/// original stay as they are; only the snapshot handed to the print engine changes.
+/// </summary>
+/// <remarks>
+/// Issue #452 ("use evidence and context rather than unconditional guess; no hidden mutation"): a print runs unattended, so
+/// only heuristic proposals of <see cref="AutomaticConfidence"/> are applied; the others are counted for the Heuristics
+/// review, which shows and applies them one by one. Normalizations convert only what their own rules allow and list the rest.
+/// </remarks>
+public static class PrintPreparation
+{
+    /// <summary>The weakest evidence a heuristic proposal may have to change the output copy without a review.</summary>
+    public const HeuristicConfidence AutomaticConfidence = HeuristicConfidence.High;
+
+    private const string PunctuationKey = "punctuation";
+    private const string TransliterateKey = "transliterate";
+
+    /// <summary>The settings read here, by key.</summary>
+    public static ImmutableArray<string> SettingKeys { get; } =
+    [
+        PunctuationKey, TransliterateKey, "heuristics", "unwrap", "unwrapFactor", "dehyphenate", "blankParas", "sceneBreaks", "sceneReplacement",
+        "detectHeadings", "renumberHeadings", "entityIndent", "italicize"
+    ];
+
+    /// <summary>The output copy of <paramref name="book"/> with the profile's preparation steps applied.</summary>
+    /// <exception cref="OperationCanceledException">The token was canceled.</exception>
+    public static PrintPreparationResult Prepare( BookSnapshot book, PrintProfile profile, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( book );
+        ArgumentNullException.ThrowIfNull( profile );
+        var sources = book.ReadingOrder
+            .Where( path => book.TryGetResource( path, out _ ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToDictionary( path => path, path => Source( book, path ), StringComparer.Ordinal );
+        var original = new Dictionary<string, string>( sources, StringComparer.Ordinal );
+        var refusals = ImmutableArray.CreateBuilder<string>();
+        var applied = 0;
+        var language = TextNormalization.BookLanguage( book.Metadata );
+        foreach ( var kind in Normalizations( profile ) )
+        {
+            applied += Normalize( sources, kind, language, refusals, ct );
+        }
+
+        var leftForReview = 0;
+        var options = OcrHeuristicOptions.FromProfile( profile );
+        if ( options.AnyEnabled )
+        {
+            ( var heuristicEdits, leftForReview ) = ApplyHeuristics( book, sources, options, refusals, ct );
+            applied += heuristicEdits;
+        }
+
+        var changed = sources
+            .Where( entry => entry.Value != original[ entry.Key ] )
+            .ToDictionary( StringComparer.Ordinal );
+        return new( book.WithDocuments( changed ), applied, leftForReview, refusals.ToImmutable() );
+    }
+
+    /// <summary>The normalizations the profile names, in the order they run: punctuation first, then the script.</summary>
+    private static IEnumerable<TextNormalizationKind> Normalizations( PrintProfile profile )
+    {
+        switch ( PrintProfiles.Value( profile, PunctuationKey ).Text )
+        {
+            case "smart-punctuation":
+                yield return TextNormalizationKind.SmartPunctuation;
+                break;
+            case "plain-punctuation":
+                yield return TextNormalizationKind.PlainPunctuation;
+                break;
+        }
+
+        switch ( PrintProfiles.Value( profile, TransliterateKey ).Text )
+        {
+            case "serbian-cyrillic-latin":
+                yield return TextNormalizationKind.CyrillicToLatin;
+                break;
+            case "ascii-lossy":
+                yield return TextNormalizationKind.AsciiFolding;
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Runs one normalization over the output copy. The profile names the conversion for the whole print, so in a Serbian book
+    /// text without a language of its own converts as well; text declared in another language never does.
+    /// </summary>
+    private static int Normalize( Dictionary<string, string> sources, TextNormalizationKind kind, string? language, ImmutableArray<string>.Builder refusals,
+        CancellationToken ct )
+    {
+        try
+        {
+            var preview = TextNormalization.Preview( sources.Select( entry => new TransformSource( entry.Key, entry.Value ) ),
+                new( kind, IncludeUnspecifiedLanguage: TextNormalization.IsSerbian( language ) ), language, ct );
+            foreach ( var file in preview.AcceptAll( ct ) )
+            {
+                sources[ file.Path ] = file.After;
+            }
+
+            return preview.Changes.Length;
+        }
+        catch ( BookOperationRefusedException refused )
+        {
+            refusals.Add( refused.Message );
+            return 0;
+        }
+    }
+
+    /// <summary>Applies the proposals strong enough to apply unattended and counts the others.</summary>
+    private static ( int Applied, int LeftForReview ) ApplyHeuristics( BookSnapshot book, Dictionary<string, string> sources, OcrHeuristicOptions options,
+        ImmutableArray<string>.Builder refusals, CancellationToken ct )
+    {
+        var linkSources = new[] { book.NavigationPath, book.NcxPath }
+            .OfType<string>()
+            .Where( path => !sources.ContainsKey( path ) && book.TryGetResource( path, out _ ) )
+            .Select( path => new HeuristicDocument( path, Source( book, path ) ) );
+        var input = new OcrHeuristicInput( [ .. sources.Select( entry => new HeuristicDocument( entry.Key, entry.Value ) ) ], [ .. linkSources ] );
+        OcrHeuristicResult result;
+        try
+        {
+            result = OcrHeuristics.Analyze( input, options, ct );
+        }
+        catch ( InvalidDataException refused )
+        {
+            refusals.Add( refused.Message );
+            return ( 0, 0 );
+        }
+
+        refusals.AddRange( result.UnreadableDocuments.Select( path => ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, path ) ) );
+        var strong = result.Proposals
+            .Where( proposal => proposal.Confidence >= AutomaticConfidence )
+            .ToArray();
+        foreach ( var group in strong.GroupBy( proposal => proposal.Path, StringComparer.Ordinal ) )
+        {
+            sources[ group.Key ] = OcrHeuristics.Apply( new( group.Key, sources[ group.Key ] ), group, ct );
+        }
+
+        return ( strong.Length, result.Proposals.Length - strong.Length );
+    }
+
+    private static string Source( BookSnapshot book, string path ) => book.TryGetResource( path, out var bytes ) ? Book.Decode( bytes ) : "";
+}

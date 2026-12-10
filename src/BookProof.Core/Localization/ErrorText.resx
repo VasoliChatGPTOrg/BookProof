@@ -2679,4 +2679,10 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>The odd/even shift moves the text {0:0.#} pt past the trim; that margin prints as zero.</value>
   </data>
+  <data name="PrintPreparationLeftForReview" xml:space="preserve">
+    <value>{0} heuristic proposals are not strong enough to apply to the print unattended; review them with Heuristic processing.</value>
+  </data>
+  <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
+    <value>The heuristics could not read {0}; it prints as written.</value>
+  </data>
 </root>

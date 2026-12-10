@@ -2680,4 +2680,10 @@
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>Померање непарних и парних страна помера текст {0:0.#} pt преко ивице странице; та маргина се штампа као нула.</value>
   </data>
+  <data name="PrintPreparationLeftForReview" xml:space="preserve">
+    <value>{0} хеуристичких предлога није довољно поуздано да би се без прегледа применило на штампу; прегледајте их кроз Хеуристичку обраду.</value>
+  </data>
+  <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
+    <value>Хеуристике нису могле да прочитају {0}; штампа се како је написан.</value>
+  </data>
 </root>
