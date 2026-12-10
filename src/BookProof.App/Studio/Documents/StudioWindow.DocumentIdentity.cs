@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
     private StackPanel PaneEditorModes( BookSide side )
     {
         var book = Session.BookFor( side );
-        var path = book is null ? null : State.ResourceFor( side, book );
+        var path = book is null ? null : State.PeekResourceFor( side, book );
         var current = path is null ? EditorView.Design : State.ViewFor( side, path ).Editor ?? EditorView.Design;
         var designable = path is not null && book!.FindDocument( path ) is not null;
         ( EditorView View, string Command, string Label, string Icon )[] modes =

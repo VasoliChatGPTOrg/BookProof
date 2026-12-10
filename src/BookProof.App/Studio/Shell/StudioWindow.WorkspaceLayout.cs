@@ -638,7 +638,7 @@ public sealed partial class StudioWindow
 
     /// <summary>The loaded book of a side, its current resource and that resource's view state.</summary>
     private ( Book Book, string Path, DocumentViewState View )? CurrentSourceView( BookSide side ) =>
-        Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is { } path ? ( book, path, State.ViewFor( side, path ) ) : null;
+        Session.BookFor( side ) is { } book && State.PeekResourceFor( side, book ) is { } path ? ( book, path, State.ViewFor( side, path ) ) : null;
 
     /// <summary>Applies each source's editor and split geometry to its current resource; resources without a document open in Code.</summary>
     private void ApplyLayoutSources( WorkspaceLayoutPreset preset )

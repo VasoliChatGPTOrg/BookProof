@@ -270,7 +270,7 @@ public sealed partial class StudioWindow
             return UiText.TheActivePaneIsOutsideTheVisibleSynchronizationGroup;
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
-            if ( available.HasFlag( PaneFor( side ) ) && Session.BookFor( side ) is { } book && State.ResourceFor( side, book ) is null )
+            if ( available.HasFlag( PaneFor( side ) ) && Session.BookFor( side ) is { } book && State.PeekResourceFor( side, book ) is null )
                 return UiText.OpenADocumentInEachSelectedBookSourceBefore;
         }
 

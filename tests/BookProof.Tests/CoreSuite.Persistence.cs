@@ -348,6 +348,24 @@ internal sealed partial class CoreSuite
                 restored.ActivePath = "missing.xhtml";
                 Check( restored.ResourceFor( BookSide.Revision, after ) == "nav.xhtml" && restored.ActivePath == "nav.xhtml" );
             } );
+        // TD-83/TD-82 (#636/#635): readers such as availability checks resolve a side's resource without remembering it, so
+        // asking which document a side shows never moves the active document; ResourceFor resolves the same one and records it.
+        await Test( "Peeking a side's resource resolves what ResourceFor resolves without changing the active document",
+            async () =>
+            {
+                var after = await Sample( "revision.epub" );
+                var state = new WorkspaceState
+                {
+                    ActiveSide = BookSide.Revision,
+                    ActivePath = "missing.xhtml",
+                    Scope = BookViewScope.CurrentHtml
+                };
+                var peeked = state.PeekResourceFor( BookSide.Revision, after );
+                Check( peeked is not null && state.ActivePath == "missing.xhtml" && !state.ActiveResources.ContainsKey( BookSide.Revision ),
+                    "Peeking changed the active document: " + state.ActivePath );
+                Check( state.ResourceFor( BookSide.Revision, after ) == peeked && state.ActivePath == peeked && state.ActiveResources[ BookSide.Revision ] == peeked,
+                    "ResourceFor did not resolve and record the peeked resource" );
+            } );
         await Test( "Source encoding metadata agrees with decoding declarations and byte-order marks",
             () =>
             {

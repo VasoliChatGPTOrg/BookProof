@@ -133,12 +133,20 @@ public sealed partial class WorkspaceState
     }
 
     /// <summary>Compare reads one book across its spine; an explicitly opened non-content resource keeps its own Code view.</summary>
-    public BookViewScope ScopeFor( BookSide side, Book book ) => Mode == WorkMode.Compare && book.FindDocument( ResourceFor( side, book ) ) is not null
+    public BookViewScope ScopeFor( BookSide side, Book book ) => Mode == WorkMode.Compare && book.FindDocument( PeekResourceFor( side, book ) ) is not null
         ? BookViewScope.EntireEpub : Scope;
 
+    /// <summary>
+    /// The resource a side shows, resolved as <see cref="ResourceFor"/> resolves it but without remembering it, so availability
+    /// checks and other readers never change the active document (TD-83/TD-82, #636/#635).
+    /// </summary>
+    public string? PeekResourceFor( BookSide side, Book book ) => ResolveResource( side, book ).Path;
+
+    /// <summary>The resource a side shows, which becomes the side's remembered resource and, on the active side, the active path.</summary>
     public string? ResourceFor( BookSide side, Book book )
     {
-        if ( OpenDocuments.GetValueOrDefault( side ) is { Count: 0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
+        var ( path, closed ) = ResolveResource( side, book );
+        if ( closed )
         {
             ActiveResources.Remove( side );
             if ( side == ActiveSide )
@@ -148,9 +156,6 @@ public sealed partial class WorkspaceState
 
             return null;
         }
-        var path = side == ActiveSide && Available( ActivePath ) ? ActivePath :
-            ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved :
-            OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents is [ var first, .. ] ? first.Path : null );
         if ( path is null )
             return null;
         ActiveResources[ side ] = path;
@@ -160,6 +165,18 @@ public sealed partial class WorkspaceState
         }
 
         return path;
+    }
+
+    /// <summary>The resource a side shows, or whether every document of the side is closed; nothing is written.</summary>
+    private ( string? Path, bool Closed ) ResolveResource( BookSide side, Book book )
+    {
+        if ( OpenDocuments.GetValueOrDefault( side ) is { Count: 0 } && ( side != ActiveSide || !Available( ActivePath ) ) )
+            return ( null, true );
+
+        var path = side == ActiveSide && Available( ActivePath ) ? ActivePath :
+            ActiveResources.TryGetValue( side, out var saved ) && Available( saved ) ? saved :
+            OpenDocuments.GetValueOrDefault( side )?.FirstOrDefault( Available ) ?? ( Available( ActivePath ) ? ActivePath : book.Documents is [ var first, .. ] ? first.Path : null );
+        return ( path, false );
         bool Available( string? candidate ) => Scope == BookViewScope.EntireEpub ? book.FindDocument( candidate ) is not null : IsTextResource( book, candidate );
     }
 
