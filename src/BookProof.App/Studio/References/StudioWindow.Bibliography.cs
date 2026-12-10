@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         }
 
         var path = await session.PlaceBibliographyAsync( bibliography, placement, work.Token );
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         UpdateContentCommands();
         GlobalStatus.Text = UiText.Format( UiText.BibliographyPlaced, bibliography.Entries.Length, path );
         return;

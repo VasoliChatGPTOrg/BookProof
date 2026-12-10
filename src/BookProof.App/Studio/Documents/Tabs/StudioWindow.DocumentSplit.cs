@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         State.Split( State.ActiveSide, State.ActivePath!, orientation );
         Session.Touch();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.DocumentSplitShown, Path.GetFileName( State.ActivePath! ) );
     }
 
@@ -42,7 +42,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         State.Unsplit( State.ActiveSide, State.ActivePath! );
         Session.Touch();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.DocumentSplitClosed;
     }
 
@@ -145,7 +145,7 @@ public sealed partial class StudioWindow
             if ( view == shown || !State.ShowSecondView( buffer.Side, buffer.Path, view ) )
                 return;
             Session.Touch();
-            Events.Start( () => RefreshLiveAsync() );
+            Events.Start( () => RefreshAfterStructureChangeAsync() );
         };
         return choice;
     }

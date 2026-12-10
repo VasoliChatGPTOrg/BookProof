@@ -469,7 +469,7 @@ public sealed partial class StudioWindow
                 return;
             }
 
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
             GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, chosen.Length, written.Length );
         }
         catch ( BookOperationRefusedException refused )

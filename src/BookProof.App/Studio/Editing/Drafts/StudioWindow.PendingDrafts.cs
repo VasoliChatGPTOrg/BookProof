@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
             return;
         }
         await Session.ApplySelectedDraftsAsync( selected, work.Token );
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
     } );
 
     private async Task ShowPendingDraftsAsync()
@@ -68,6 +68,6 @@ public sealed partial class StudioWindow
     private async Task ApplySourceDraftsAsync()
     {
         await Session.ApplyDraftsAsync();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
     }
 }

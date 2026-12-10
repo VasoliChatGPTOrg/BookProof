@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
             return;
         }
         await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = UiText.Format( UiText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
         return;
 

@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
             await RenderLivePdfAsync();
             if ( !_pdfRetired && bytes == Session.Project.PdfContent )
             {
-                await RefreshLiveAsync( false );
+                await RefreshAfterDraftEditAsync();
             }
         }
         if ( replaced )
@@ -535,7 +535,7 @@ public sealed partial class StudioWindow
         State.OriginalReferenceHidden = false;
         State.PdfView = new();
         Session.RemovePdf();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.PdfSourceRemoved;
     }
 

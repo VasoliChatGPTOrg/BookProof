@@ -364,7 +364,7 @@ public sealed partial class StudioWindow
         {
             Revision = Session.Open( selection.Side, selection.Path ).Revision
         };
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.ParagraphStyleAppliedReusableCSSUndoAvailable;
     }
 

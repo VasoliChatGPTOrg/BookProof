@@ -144,7 +144,7 @@ public sealed partial class StudioWindow
     private async Task ShowAnnotationsAsync( string? select = null )
     {
         _annotationSpans.Clear();
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         foreach ( var editor in SourceAnnotations.Keys )
         {
             editor.TextArea.TextView.InvalidateLayer( SourceAnnotationMarkers.DrawLayer );

@@ -50,7 +50,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.AttributesChanged;
         return;
 

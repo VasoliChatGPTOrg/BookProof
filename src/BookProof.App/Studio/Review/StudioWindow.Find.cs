@@ -336,7 +336,7 @@ public sealed partial class StudioWindow
             return;
         _replacementUndo = Session.ApplyReplacement( plan );
         UpdateReplacementUndo();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.Format( UiText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
     }
@@ -348,7 +348,7 @@ public sealed partial class StudioWindow
         Session.ApplyReplacement( _replacementUndo );
         _replacementUndo = null;
         UpdateReplacementUndo();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.ReplacementBatchUndoneOtherDraftsRetained;
     }

@@ -203,7 +203,7 @@ public sealed partial class StudioWindow
                 validateDestination( book, protectedPaths );
                 await Session.ApplyDraftsAsync();
                 book = Session.Project.After!;
-                await RefreshLiveAsync();
+                await RefreshAfterStructureChangeAsync();
                 var check = _analysis.Validation;
                 if ( check.Failure is not null )
                 {
@@ -267,7 +267,7 @@ public sealed partial class StudioWindow
 
                 if ( _closed )
                     return;
-                await RefreshLiveAsync();
+                await RefreshAfterStructureChangeAsync();
                 SaveLabel.Text = current ? UiText.Saved : UiText.Unsaved;
                 GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
                 Announcer.Announce( AnnouncementTopic.Save, GlobalStatus.Text );
@@ -299,7 +299,7 @@ public sealed partial class StudioWindow
             _fileWrites.RecordFailure( kind, error.Message );
             if ( kind == FileWrite.Project )
             {
-                await RefreshLiveAsync();
+                await RefreshAfterStructureChangeAsync();
             }
             var message = kind switch
             {
@@ -447,7 +447,7 @@ public sealed partial class StudioWindow
 
     /// <summary>Shows the project with its prepared scan, keeping the saved PDF mapping, or refreshes it without a scan.</summary>
     private Task ShowProjectAsync( ReviewProject project, PdfSourceInfo? pdf ) => pdf is null
-        ? RefreshLiveAsync()
+        ? RefreshAfterStructureChangeAsync()
         : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, prepared: pdf );
 
     private void FocusActiveCode()

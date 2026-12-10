@@ -197,7 +197,7 @@ public sealed partial class StudioWindow
     private async Task ChooseReadingAsync( ReadingPreferences reading )
     {
         _runtime.Reading.Choose( reading );
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
     }
 
     private void RegisterColorCommands()

@@ -152,7 +152,7 @@ public sealed partial class StudioWindow
         }
 
         var changed = await session.RenumberFootnotesAsync( excluded );
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.FootnotesRenumbered, changed );
     }
 

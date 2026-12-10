@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
         view.SourceIndentationGuides = choice.Guides;
         view.SourceMatchBrackets = choice.MatchBrackets;
         State.StackedSplits[ side ] = choice.Stacked;
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = UiText.CodeAndSplitViewPreferencesUpdated;
     }
 
@@ -76,7 +76,7 @@ public sealed partial class StudioWindow
             State.ViewFor( side, resource.Path ).Zoom = DocumentViewState.NormalizeZoom( choice.Zoom );
         }
 
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = reset ? UiText.DocumentPaperAndZoomReset : UiText.DocumentViewPreferencesUpdatedEPUBContentUnchanged;
     }
 
@@ -137,7 +137,7 @@ public sealed partial class StudioWindow
                 }
             }
 
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
         }
         UpdateZoomStatus();
     }
@@ -157,21 +157,21 @@ public sealed partial class StudioWindow
             async () =>
         {
             State.Flow = DocumentFlow.Pages;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         },
             () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource
                 : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null ) );
         _commandRouter.Register( "continuous", async () =>
         {
             State.Flow = DocumentFlow.Continuous;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         }, () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
         _commandRouter.Register( [ .. PageBreakCommands.Select( command => command.Id ) ], ShowPageBreaksAsync, _ => BookViewUnavailable() );
         _commandRouter.Register( "ruler",
             async () =>
         {
             State.ShowRuler = !State.ShowRuler;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         },
             () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null ) );
         _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ),
@@ -180,7 +180,7 @@ public sealed partial class StudioWindow
             async () =>
         {
             State.ShowDirectFormatting = !State.ShowDirectFormatting;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         },
             () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.DirectFormattingRequiresDesign : null ) );
         _commandRouter.Register( "show-ocr-diffs",
@@ -188,7 +188,7 @@ public sealed partial class StudioWindow
         {
             // The selected change and the reading positions stay; only the decorations of the compared text change.
             State.ShowOcrDifferences = !State.ShowOcrDifferences;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         },
             () => BookViewUnavailable() ?? ( State.Mode != WorkMode.Compare ? UiText.OcrDifferencesRequireCompare
                 : Views[ State.ActiveSide ].DesignFlow is null ? UiText.OcrDifferencesRequireDesign : null ) );
@@ -212,7 +212,7 @@ public sealed partial class StudioWindow
     private async Task ShowPageBreaksAsync( string command )
     {
         State.PageBreaks = PageBreakCommands.Single( entry => entry.Id == command ).Display;
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
     }
 
     private Book? SelectedSourceBook => PdfFocused ? null : Session.BookFor( State.ActiveSide );

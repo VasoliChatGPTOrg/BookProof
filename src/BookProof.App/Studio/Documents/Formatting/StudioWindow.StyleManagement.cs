@@ -249,7 +249,7 @@ public sealed partial class StudioWindow
                 Revision = Session.Open( selection.Side, selection.Path ).Revision
             };
         }
-        await RefreshLiveAsync( captureLocations );
+        await ( captureLocations ? RefreshAfterStructureChangeAsync() : RefreshAfterDraftEditAsync() );
         GlobalStatus.Text = message;
     }
 }

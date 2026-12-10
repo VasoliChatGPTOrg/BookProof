@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         {
             Revision = Session.Open( context.Selection.Side, context.Selection.Path ).Revision
         };
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.NamedStyleUpdatedFromSelection, preview.Name );
     } );
 
@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
 
         var created = await Session.CreateStyleFromSelectionAsync( seed, choice.Name, choice.Properties, work.Token );
         _selectedStyleId = created.Id;
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.StyleCreatedFromSelection, BookStyles.DisplayName( created ), created.Selector );
     } );
 }

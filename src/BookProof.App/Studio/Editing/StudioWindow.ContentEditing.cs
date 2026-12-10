@@ -302,7 +302,7 @@ public sealed partial class StudioWindow
                 return false;
             Session.UpdateDraft( buffer, result.Text );
             RestoreContentResultSelection( input, result );
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
         }
         return true;
     }
@@ -336,7 +336,7 @@ public sealed partial class StudioWindow
         {
             SetContentSelection( buffer, result );
         }
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         if ( ContentUsesCode && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
         {
             new SourceSelection( result.Anchor, result.Active ).Restore( code, true );

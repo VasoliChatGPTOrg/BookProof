@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
         if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         }
         SelectToolPane( pane );
         // Focusing the book panel by its resources command shows the resources; the contents have their own command.

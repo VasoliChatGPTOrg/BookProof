@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) );
     }
 
@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
     }
 
@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.MetadataChanged;
     }
 }

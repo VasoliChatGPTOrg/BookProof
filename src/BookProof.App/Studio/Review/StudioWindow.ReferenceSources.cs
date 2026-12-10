@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
             status = State.ThreeWay ? UiText.PdfReferenceShownStatus : UiText.PdfReferenceHiddenStatus;
         }
 
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = status;
     }
 

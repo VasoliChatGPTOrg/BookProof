@@ -370,7 +370,7 @@ public sealed partial class StudioWindow
         if ( changed.ToJson() == Session.Project.Profile.ToJson() )
             return;
         Session.ChangeValidationProfile( changed );
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         RenderValidationState();
         UpdateFileCommands();
         GlobalStatus.Text = UiText.ValidationProfileChanged;

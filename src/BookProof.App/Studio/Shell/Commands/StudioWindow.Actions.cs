@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
         AttachPasteShortcuts();
         AttachProjectLifecycle();
         InitializeToolDocking();
-        _ = RefreshLiveAsync();
+        _ = RefreshAfterStructureChangeAsync();
     }
 
     private void AttachDocumentAndReviewEvents()
@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
             if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
                 return;
             ActivateBookSource( location.Side, location.Path );
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         } );
         _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
@@ -391,7 +391,7 @@ public sealed partial class StudioWindow
 
         State.Editor = editor;
         _focusRestoredDocument = true;
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
     }
 
     private Task<string?> PickLiveAsync( string title, string[] patterns )
@@ -433,7 +433,7 @@ public sealed partial class StudioWindow
         await LoadLivePdfAsync( BundledAssets.Sample( "source.pdf" ), "source.pdf", markDirty: false );
         SetWorkMode( WorkMode.Edit );
         Session.MarkSaved();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         SaveLabel.Text = UiText.Demo;
         GlobalStatus.Text = UiText.DemoLoadedLocalProcessing;
     }

@@ -135,6 +135,6 @@ public sealed partial class StudioWindow
         {
             ResetUniformMatches();
         }
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
     }
 }

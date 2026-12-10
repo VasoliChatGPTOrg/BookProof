@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
             if ( State.Editor == EditorView.Design || designFocused )
             {
                 _focusRestoredDocument = designFocused;
-                await RefreshLiveAsync( false );
+                await RefreshAfterDraftEditAsync();
             }
             else
             {
@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
         }
         await Session.StepHistoryAsync( buffer, redo );
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
     }
 
     private void UpdateHistoryCommands()

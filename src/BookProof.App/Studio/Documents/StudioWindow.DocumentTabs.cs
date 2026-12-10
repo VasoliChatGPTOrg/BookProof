@@ -64,7 +64,7 @@ public sealed partial class StudioWindow
         }
 
         ActivateBookSource( location.Side, location.Path );
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
     }
 
     private void AttachDocumentTabActions()
@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
                 StopLiveProofing();
             }
             _focusRestoredDocument = true;
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
             GlobalStatus.Text = UiText.Format( UiText.ClosedEPUBResourceRetained, location.Path );
         }
         catch ( Exception ex )
@@ -235,7 +235,7 @@ public sealed partial class StudioWindow
         ActivateBookSource( location.Side, location.Path );
         State.OpenDocumentPathsFor( location.Side, book );
         _focusRestoredDocument = true;
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
     }
 
     private void AttachDocumentTabOrdering( TabItem tab, DocumentLocation location )
@@ -340,7 +340,7 @@ public sealed partial class StudioWindow
                 return;
         }
         ActivateBookSource( keep.Side, keep.Path );
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
     }
 
     /// <summary>
@@ -353,7 +353,7 @@ public sealed partial class StudioWindow
             return;
         var pinned = State.TogglePinned( book, location );
         Session.Touch();
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = UiText.Format( pinned ? UiText.TabPinned : UiText.TabUnpinned, Path.GetFileName( location.Path ) );
     }
 

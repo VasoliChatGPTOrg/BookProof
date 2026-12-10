@@ -221,7 +221,7 @@ public sealed partial class StudioWindow
                 return;
             }
 
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
             GlobalStatus.Text = UiText.Format( outcome.AppliedStatus, outcome.Accepted, written.Length );
         }
         catch ( BookOperationRefusedException refused )

@@ -77,13 +77,13 @@ public sealed partial class StudioWindow
             async () =>
         {
             State.PresentationFor( State.ActiveSide ).FitToPane = true;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         },
             () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
         _commandRouter.Register( "toggle-page-markers", async () =>
         {
             State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         } );
         _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
         _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
         {
             CaptureWorkspaceReading();
             State.TextPanesSwapped = !State.TextPanesSwapped;
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
         },
             ComparisonContentUnavailable );
         RegisterRibbonChoices();

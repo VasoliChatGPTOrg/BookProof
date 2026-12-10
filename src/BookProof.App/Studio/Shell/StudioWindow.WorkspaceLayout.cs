@@ -241,7 +241,7 @@ public sealed partial class StudioWindow
         if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         }
         CaptureWorkspaceReading();
         switch ( action )
@@ -598,7 +598,7 @@ public sealed partial class StudioWindow
             ApplyLayoutPanels( kind, preset );
             ApplyLayoutSources( preset );
             _focusRestoredDocument = true;
-            await RefreshLiveAsync( false );
+            await RefreshAfterDraftEditAsync();
             ApplyToolLayout( preset.Tools );
             ToolDock?.RestoreProjectSelections( preset.Docking );
             RestoreDockReading();
@@ -817,7 +817,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "paper-theme", async () =>
         {
             State.DarkPaper = !State.DarkPaper;
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
             GlobalStatus.Text = State.DarkPaper ? UiText.DarkDocumentPaper : UiText.LightDocumentPaper;
         } );
     }
@@ -867,7 +867,7 @@ public sealed partial class StudioWindow
         }
 
         SetWorkMode( mode );
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
     }
 
     private void RegisterDocumentTabCommands()

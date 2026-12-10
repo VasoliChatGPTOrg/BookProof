@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.PageListChanged, changed.Length );
     }
 
@@ -172,7 +172,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.TableOfContentsChanged;
     }
 }

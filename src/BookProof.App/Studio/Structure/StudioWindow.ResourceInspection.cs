@@ -150,7 +150,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         if ( _inspectedResource is { } inspected )
         {
             ShowResourceInspection( inspected, false );

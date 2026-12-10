@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         var version = session.ChangeVersion;
         if ( result.ContentChanged )
         {
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         }
         else
         {

@@ -227,7 +227,7 @@ public sealed partial class StudioWindow
                 RibbonTab = StudioRibbonTab.Home
             }
         };
-        await PresentWorkspaceAsync( () => AdoptProject( project, null ), () => RefreshLiveAsync(), UpdateFileCommands );
+        await PresentWorkspaceAsync( () => AdoptProject( project, null ), () => RefreshAfterStructureChangeAsync(), UpdateFileCommands );
     }
 
     private Task ShowProjectPropertiesAsync()

@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
 
         State.FloatingDocument = new( location.Side, location.Path );
         Session.Touch();
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.DocumentFloated, Path.GetFileName( location.Path ) );
     }
 
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
         State.FloatingDocument = null;
         Session.Touch();
         ActivateBookSource( floating.Side, floating.Path );
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.DocumentRedocked, Path.GetFileName( floating.Path ) );
     }
 

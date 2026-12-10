@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task RebuildForFormFactorAsync()
     {
-        await RefreshLiveAsync();
+        await RefreshAfterStructureChangeAsync();
         RefreshRibbonMetrics();
     }
 

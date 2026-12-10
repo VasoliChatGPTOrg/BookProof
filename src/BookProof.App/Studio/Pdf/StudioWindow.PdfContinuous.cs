@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
         CapturePdfReading();
         State.PdfView.Continuous = !State.PdfView.Continuous;
         Session.Touch();
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         if ( !State.PdfView.Continuous )
         {
             await RenderLivePdfAsync();

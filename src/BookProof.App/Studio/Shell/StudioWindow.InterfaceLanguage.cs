@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
                 ObserveFileSession();
             },
             () => project.PdfContent.IsDefault
-                ? RefreshLiveAsync()
+                ? RefreshAfterStructureChangeAsync()
                 : LoadLivePdfContentAsync( project.PdfContent, project.PdfName ?? "source.pdf", preserveMapping: true, markDirty: false, sourcePath: pdfSource ),
             UpdateFileCommands );
         GlobalStatus.Text = UiText.Format( UiText.InterfaceLanguageApplied, language );

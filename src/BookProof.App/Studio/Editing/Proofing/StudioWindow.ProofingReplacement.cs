@@ -144,7 +144,7 @@ public sealed partial class StudioWindow
         {
             Findings.Cancel( run );
         }
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         GlobalStatus.Text = UiText.Format( UiText.ProofingReplacementsApplied, findings.Count );
         return;
 

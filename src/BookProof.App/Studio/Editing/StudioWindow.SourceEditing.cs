@@ -511,7 +511,7 @@ public sealed partial class StudioWindow
         {
             var current = ActiveBuffer;
             current?.Discard();
-            await RefreshLiveAsync();
+            await RefreshAfterStructureChangeAsync();
         },
             () => ActiveBuffer?.Modified == true ? null : UiText.TheActiveResourceHasNoDraftToDiscard );
         _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ), () => HistoryUnavailable( false ) );
@@ -525,7 +525,7 @@ public sealed partial class StudioWindow
                 State.Scope = BookViewScope.CurrentHtml;
                 State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
                 State.Editor = EditorView.Code;
-                await RefreshLiveAsync();
+                await RefreshAfterStructureChangeAsync();
             }
         },
             () => FirstRevisionStylesheet is null ? UiText.ThisRevisionHasNoStylesheetResource : null );

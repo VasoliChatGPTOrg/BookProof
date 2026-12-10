@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
             return;
         }
         await session.ApplySourceTransformationsAsync( changes, work.Token );
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         return;
 
         bool Current() => work.IsCurrent && !_closed && scope == _sourceScope && CurrentContentDialog( context );

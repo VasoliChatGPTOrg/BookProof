@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         }
 
         await Session.RefreshCitationsAsync( plan, work.Token );
-        await RefreshLiveAsync( false );
+        await RefreshAfterDraftEditAsync();
         UpdateContentCommands();
         GlobalStatus.Text = UiText.Format( UiText.RefreshCitationsApplied, plan.Changes.Length, plan.Paths.Count() );
     } );
