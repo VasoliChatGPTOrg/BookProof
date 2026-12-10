@@ -278,6 +278,7 @@ public sealed partial class StudioWindow
         return count < 2 ? UiText.ShowAndLoadAtLeastTwoSelectedSourcesTo : null;
     }
 
+    // Session: reset by CancelSynchronization.
     private readonly LatestOperation _syncWork = new();
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
@@ -286,6 +287,7 @@ public sealed partial class StudioWindow
     private bool _syncWaiting;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
+    // Session: reset by RetireNavigationMap.
     private readonly LatestOperation _navigationMapWork = new();
     private NavigationInput? _navigationBefore, _navigationAfter;
     private PdfTextLayer? _navigationPdf;

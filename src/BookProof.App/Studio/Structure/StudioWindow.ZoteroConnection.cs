@@ -23,6 +23,7 @@ public sealed partial class StudioWindow
         OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : !_runtime.ReferenceProviders.AnyReadable ? UiText.ZoteroConnectFirst : RevisionUnavailable();
 
     /// <summary>The background work of the web API commands; closing the window or a newer request cancels it.</summary>
+    // Session: kept, the Zotero web connection belongs to the application, not to a session.
     private readonly LatestOperation _zoteroWebWork = new();
 
     internal ZoteroWebConnection ZoteroWeb => _runtime.ReferenceProviders.Web;

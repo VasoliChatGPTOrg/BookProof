@@ -9,6 +9,7 @@ public sealed partial class StudioWindow
     private const int UniformPaperInset = 16;
     private static readonly BookSide[] TextComparisonSides = [ BookSide.Original, BookSide.Revision ];
     private bool _uniformWidthQueued;
+    // Session: reset by ResetUniformMatches.
     private readonly LatestOperation _uniformMatchWork = new();
     private Comparison? _uniformMatchSource;
     private IReadOnlyList<( ReadingBlock Original, ReadingBlock Revision )>? _uniformPairs;

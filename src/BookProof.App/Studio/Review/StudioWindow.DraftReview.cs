@@ -2,8 +2,16 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: reset by ResetDraftReviewForSession.
     private readonly LatestOperation _draftReviewRefresh = new();
     private DraftReview? _draftReview;
+
+    /// <summary>Forgets the review of the replaced session's drafts and cancels its refresh (TD-81).</summary>
+    private void ResetDraftReviewForSession()
+    {
+        _draftReviewRefresh.Cancel();
+        _draftReview = null;
+    }
 
     internal Task DraftReviewTask { get; private set; } = Task.CompletedTask;
 

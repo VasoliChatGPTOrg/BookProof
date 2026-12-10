@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: reset by CancelChangeNavigation.
     private readonly LatestOperation _changeWork = new();
     private readonly SuppressionScope _applyingChangeNavigation = new();
     internal Task SelectedChangeTask = Task.CompletedTask;

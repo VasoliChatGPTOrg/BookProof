@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: reset by CancelFind.
     private readonly LatestOperation _findWork = new();
     private readonly DocumentSearch _search;
     private readonly FindPanel _findPanel;
@@ -60,6 +61,16 @@ public sealed partial class StudioWindow
     }
 
     private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, _findPanel.Scope, _findPanel.Rendered, _findPanel.Settings );
+
+    /// <summary>Cancels the replaced session's search and forgets its context and results (TD-81).</summary>
+    private void ResetFindForSession()
+    {
+        CancelFind();
+        _findContext = null;
+        _search.Current = null;
+        _findPanel.ShowResults( [], UiText.SelectASearchTargetAndEnterText );
+        FindTask = Task.CompletedTask;
+    }
 
     private void CancelFind()
     => _findWork.Cancel();

@@ -5,6 +5,7 @@ public sealed partial class StudioWindow
     /// <summary>The loaded scan's text layer once it has been read, used to align its pages with the books by their words.</summary>
     private PdfTextLayer? _pdfText;
 
+    // Session: reset by ForgetPdfText.
     private readonly LatestOperation _pdfTextWork = new();
 
     /// <summary>The read of the loaded scan's text layer that a new or cleared scan replaces.</summary>

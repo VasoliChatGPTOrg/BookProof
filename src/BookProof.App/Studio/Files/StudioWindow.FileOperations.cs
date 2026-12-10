@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: kept, it runs the replacement of the session itself.
     private readonly LatestOperation _inputReplacement = new();
 
     private Task ReplaceInputAsync( Func<LatestOperation.Ticket, Task> replace ) => _closed ? Task.CompletedTask : _inputReplacement.RunAsync( async request =>
@@ -20,6 +21,12 @@ public sealed partial class StudioWindow
 
     private bool FileWriteInProgress => _fileWrites.InProgress;
 
+    /// <summary>
+    /// Makes the current session the observed one and resets every feature's per-session state. TD-81 (#634): this is the one
+    /// list of session resets, together with <see cref="RetireLiveWorkspace"/>, which retires the views a replacement
+    /// rebuilds; each entry is owned by its feature, and tests/ci/test_session_lifecycle.py checks that every
+    /// <c>LatestOperation</c> is either reset from here or states why it is kept.
+    /// </summary>
     private void ObserveFileSession()
     {
         if ( _observedSession is not null )
@@ -28,20 +35,16 @@ public sealed partial class StudioWindow
         }
 
         _observedSession = Session;
-        _runtime.StyleOptimizer.Reset();
         Session.Changed += OnFileSessionChanged;
+        _runtime.StyleOptimizer.Reset();
         _fileWrites.ClearFailures();
         _analysis.Clear();
-        _draftReviewRefresh.Cancel();
+        ResetDraftReviewForSession();
         StopLiveProofing();
-        _draftReview = null;
         CancelSourceWork();
-        CancelFind();
-        _findContext = null;
-        _search.Current = null;
+        ResetFindForSession();
         DisposeSynchronization();
-        _findPanel.ShowResults( [], UiText.SelectASearchTargetAndEnterText );
-        FindTask = Task.CompletedTask;
+        ClearResourceInspection();
     }
 
     private void OnFileSessionChanged( object? sender, EventArgs args )

@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App;
 // of that preflight and its diagnostics. Each reads the revision with its drafts and the project's profile; none changes them.
 public sealed partial class StudioWindow
 {
+    // Session: kept, an export captures its session when it starts and writes only what it captured.
     private readonly LatestOperation _printOutput = new();
 
     /// <summary>

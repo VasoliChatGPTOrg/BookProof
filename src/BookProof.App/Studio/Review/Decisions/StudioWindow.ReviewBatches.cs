@@ -2,6 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: kept, a command run that reads the comparison when it starts.
     private readonly LatestOperation _reviewBatches = new();
 
     private void RegisterReviewBatchCommands()

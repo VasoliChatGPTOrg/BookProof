@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: reset by CancelPositionStatus.
     private readonly LatestOperation _positionWork = new();
     private bool _positionAfterFileWrite;
     internal Task PositionStatusTask = Task.CompletedTask;

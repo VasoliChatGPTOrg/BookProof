@@ -2,6 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: kept, a pending write records the work that is current when its pause ends.
     private readonly LatestOperation _recoveryWork = new();
     private RecoverySession? _recovery;
     private Task _recoveryWrite = Task.CompletedTask;

@@ -6,6 +6,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: reset by CancelSourceWork.
     private readonly LatestOperation _sourceWork = new();
 
     internal Task SourceNavigationTask { get; private set; } = Task.CompletedTask;

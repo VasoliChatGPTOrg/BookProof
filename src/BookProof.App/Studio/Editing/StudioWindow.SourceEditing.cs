@@ -165,6 +165,7 @@ public sealed partial class StudioWindow
     private readonly SourceCommandWorkflows _sourceEdits = new();
 
     /// <summary>Completion by command or while typing; it supersedes only an earlier completion, never a command workflow (TD-80).</summary>
+    // Session: reset by CleanupLiveViews, which retires the editor it completes in.
     private readonly LatestOperation _sourceCompletion = new();
 
     private const string AutomaticCompletionCommand = "source-auto-complete";

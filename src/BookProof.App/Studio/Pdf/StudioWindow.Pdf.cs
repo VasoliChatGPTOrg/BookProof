@@ -15,6 +15,7 @@ public sealed partial class StudioWindow
 
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
+    // Session: reset by ClearLivePdfData.
     private readonly LatestOperation _pdfDisplayOperation = new();
     private bool _pdfRetired;
     private readonly SuppressionScope _restoringPdf = new();

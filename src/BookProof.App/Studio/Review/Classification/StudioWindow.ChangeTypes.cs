@@ -2,6 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _changeTypesWork = new();
 
     private string? ChangeTypesUnavailable() => LiveComparison is null ? UiText.ChangeTypesUnavailable :

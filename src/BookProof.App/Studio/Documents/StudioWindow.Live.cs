@@ -85,6 +85,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, SideCaption( side ) );
     }
 
+    // Session: kept, the replacement shows its workspace through RefreshLiveAsync on this slot, which supersedes an earlier refresh or validation.
     private readonly LatestOperation _reviewRefresh = new();
 
     internal Task RefreshLiveAsync( bool captureLocations = true )

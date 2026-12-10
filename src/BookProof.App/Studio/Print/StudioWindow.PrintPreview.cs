@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App;
 // lays out the print it is compared with too, by the same engine, and shows both at one scale.
 public sealed partial class StudioWindow
 {
+    // Session: kept, the session's Changed refresh queues a new preview on this slot, and a preview is shown only for its own source stamp.
     private readonly LatestOperation _printPreviewRefresh = new();
     private PrintPreviewPanel? _printPreview;
 

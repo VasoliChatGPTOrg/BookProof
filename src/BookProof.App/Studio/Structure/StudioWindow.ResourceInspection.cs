@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    // Session: reset by ClearResourceInspection.
     private readonly LatestOperation _resourcePreviewWork = new();
     private ExplorerResource? _inspectedResource;
     private ( ExplorerResource Resource, ImmutableArray<byte> Bytes )? _previewedResource;
