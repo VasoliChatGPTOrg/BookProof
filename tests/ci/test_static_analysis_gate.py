@@ -119,10 +119,10 @@ class WorkflowGateTests(unittest.TestCase):
 
     def test_platform_builds_wait_for_prebuild_quality(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text(encoding='utf-8')
-        self.assertIn('needs: [prepare, module-builds, core-macos, intermodule-tests, autofix, qodana, inspectcode, codeql]', workflow)
+        self.assertIn('needs: [prepare, module-builds, module-macos, intermodule-tests, autofix, qodana, inspectcode, codeql]', workflow)
         # #667: Core keeps its native test coverage against the locked package.
-        self.assertIn('dotnet run --project tests/BookProof.Core.Tests -c Release', workflow)
-        self.assertIn('test "$CORE_MACOS_RESULT" = success', workflow)
+        self.assertIn('dotnet run --project "$TEST_PROJECT" -c Release', workflow)
+        self.assertIn('test "$NATIVE_RESULT" = success', workflow)
         self.assertEqual(4, workflow.count('needs: [prepare, prebuild-quality]'))
         self.assertEqual(3, workflow.count('needs: [prepare, prebuild-quality, integration-tests]'))
         self.assertIn("needs.prebuild-quality.result == 'success'", workflow)

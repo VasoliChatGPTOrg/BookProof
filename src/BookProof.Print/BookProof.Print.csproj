@@ -3,11 +3,34 @@
     <TargetFramework>net11.0</TargetFramework>
     <Description>Print layout of a book revision: pages, text runs with their sources and the PDF, laid out by the PeachPDF fork.</Description>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'">
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackPeachPdf</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <!-- The PeachPDF fork (external/PeachPDF, a pinned submodule) builds with its own src/Directory.Build.props and
          Directory.Packages.props; external/.editorconfig keeps BookProof's analyzer rules out of its sources. -->
     <ProjectReference Include="../../external/PeachPDF/src/engine/PeachBrackets/PeachBrackets.csproj" />
     <ProjectReference Include="../../external/PeachPDF/src/drawing/PeachDrawing.PDF/PeachDrawing.PDF.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'">
+    <!-- The package carries the pinned fork's managed binaries. Its external NuGet dependencies retain their normal asset selection. -->
+    <ProjectReference Update="../../external/PeachPDF/src/engine/PeachBrackets/PeachBrackets.csproj;../../external/PeachPDF/src/drawing/PeachDrawing.PDF/PeachDrawing.PDF.csproj" PrivateAssets="all" />
+    <PackageReference Include="MimeKit.Core" Version="5.0.0" />
+    <PackageReference Include="PeachImage" Version="0.8.1" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+  </ItemGroup>
+  <Target Name="PackPeachPdf" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="@(ReferenceCopyLocalPaths)"
+          Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' And '%(ReferenceCopyLocalPaths.Extension)' == '.dll' And $([System.String]::Copy('%(ReferenceCopyLocalPaths.Filename)').StartsWith('Peach'))"
+          PackagePath="lib/$(TargetFramework)/" />
+      <TfmSpecificPackageFile Include="@(PeachNotice)" PackagePath="notices/%(PeachNotice.LogicalName)/" />
+    </ItemGroup>
+  </Target>
+  <Import Project="PeachPDF.Notices.props" Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'" />
+  <ItemGroup Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'">
+    <PeachNotice Include="@(EmbeddedResource)" />
+    <EmbeddedResource Remove="@(EmbeddedResource)" />
   </ItemGroup>
 </Project>

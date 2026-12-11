@@ -32,7 +32,7 @@
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
     <!-- The desktop application lays out and writes prints (Print/PrintEngine.cs); the single-view heads compile their own member set without it. -->
-    <ProjectReference Include="../BookProof.Print/BookProof.Print.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Print" ProjectPath="../BookProof.Print/BookProof.Print.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />

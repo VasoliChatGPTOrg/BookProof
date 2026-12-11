@@ -99,7 +99,7 @@ class ModuleBuildTests(unittest.TestCase):
         composition = plan(registry, tracked(ROOT))
         modules = composition['modules']
         self.assertLessEqual({'BookProof.Module.Composition', 'BookProof.Module.Lexicon',
-                              'BookProof.Module.Generators', 'BookProof.Module.Core'}, {m['id'] for m in modules})
+                              'BookProof.Module.Generators', 'BookProof.Module.Core', 'BookProof.Module.Print'}, {m['id'] for m in modules})
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -143,15 +143,40 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_core_checks_only_consume_the_core_package(self):
         # #663 and #667: unit checks must resolve Core from the composition;
-        # print engine scenarios keep their own integration host.
+        # print engine scenarios use the separate Print package host.
         path = ROOT / 'tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj'
         project = ET.parse(path).getroot()
         self.assertEqual(['BookProof.Module.Core'],
                          [item.get('Include') for item in project.iter('BookProofModuleReference')])
         self.assertEqual(['../BookProof.TestFixtures/BookProof.TestFixtures.csproj'],
                          [item.get('Include') for item in project.iter('ProjectReference')])
-        self.assertTrue(any('BookProof.Print.csproj' in item.get('Include', '')
-                            for item in ET.parse(ROOT / 'tests/BookProof.Tests/BookProof.Tests.csproj').iter('ProjectReference')))
+        print_project = ET.parse(ROOT / 'tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj')
+        self.assertEqual({'BookProof.Module.Core', 'BookProof.Module.Print'},
+                         {item.get('Include') for item in print_project.iter('BookProofModuleReference')})
+        integrated = ET.parse(ROOT / 'tests/BookProof.Tests/BookProof.Tests.csproj')
+        self.assertEqual(['BookProof.Module.Core'],
+                         [item.get('Include') for item in integrated.iter('BookProofModuleReference')])
+
+    @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
+    def test_module_package_metadata_does_not_leak_to_project_references(self):
+        # #663: the Print module compiles the pinned PeachPDF fork. Its package
+        # metadata must apply to Print alone when NuGet evaluates both projects.
+        pilot = module('A')
+        composition = plan({'schema': 1, 'modules': [pilot]}, inputs([pilot]))
+        with tempfile.TemporaryDirectory(prefix='module metadata ') as tmp:
+            root = Path(tmp)
+            for name in ('Directory.Build.props', 'Directory.Build.targets', 'global.json'):
+                shutil.copy2(ROOT / name, root / name)
+            (root / 'BookProof.slnx').write_text('<Solution/>')
+            write_references(root, composition)
+            for project, expected in ((pilot['project'], pilot['id']), ('external/Fork/Fork.csproj', 'Fork')):
+                path = root / project
+                path.parent.mkdir(parents=True)
+                path.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>'
+                                '<TargetFramework>net11.0</TargetFramework></PropertyGroup></Project>')
+                result = subprocess.check_output(['dotnet', 'msbuild', str(path), '-getProperty:PackageId',
+                                                  '-p:BookProofBuildingModule=' + pilot['id']], cwd=root, text=True)
+                self.assertEqual(expected, result.strip())
 
     @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
     def test_binary_mode_msbuild_rejects_direct_references_to_registered_modules(self):
@@ -195,8 +220,10 @@ class ModuleBuildTests(unittest.TestCase):
             def fake_invoke(root, *args):
                 if args[:2] != ('dotnet', 'pack'):
                     return
-                package_id = next(a.split('=', 1)[1] for a in args if a.startswith('-p:PackageId='))
-                version = next(a.split('=', 1)[1] for a in args if a.startswith('-p:PackageVersion='))
+                package_id = next(a.split('=', 1)[1] for a in args if a.startswith('-p:BookProofBuildingModule='))
+                props = ET.parse(root / WORK / 'ModuleVersions.props')
+                version = next(group.findtext('PackageVersion') for group in props.iter('PropertyGroup')
+                               if group.findtext('PackageId') == package_id)
                 path = root / WORK / 'feed' / (package_id + '.' + version + '.nupkg')
                 with zipfile.ZipFile(path, 'w') as archive:
                     archive.writestr(package_id + '.nuspec',

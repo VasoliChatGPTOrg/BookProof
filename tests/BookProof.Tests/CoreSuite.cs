@@ -7,26 +7,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
     internal async Task<int> Run()
     {
         await SerbianCatalogChecks();
-        await PrintLayoutChecks();
-        await PrintStyleChecks();
-        await PrintPreparationChecks();
-        await PrintParagraphChecks();
-        await PrintLineHeightChecks();
-        await PrintBreakChecks();
-        await PrintColumnChecks();
-        await PrintFontChecks();
-        await PrintFontRightsChecks();
-        await PrintMatterChecks();
-        await PrintCoverChecks();
-        await PrintNoteChecks();
-        await PrintContentsChecks();
-        await PrintIndexChecks();
-        await PrintPdfChecks();
-        await PrintPdfDiagnosticsChecks();
-        await PrintRunningChecks();
-        await PrintPageMapChecks();
-        await PrintSheetChecks();
-        await PrintImpositionChecks();
 
         return Complete();
     }

@@ -48,7 +48,27 @@
       "tests": [
         {
           "project": "tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj",
-          "kind": "run"
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Print",
+      "version": "1.0.0",
+      "project": "src/BookProof.Print/BookProof.Print.csproj",
+      "dependencies": [
+        "BookProof.Module.Core"
+      ],
+      "inputs": [
+        "external/PeachPDF",
+        "tests/BookProof.TestFixtures"
+      ],
+      "tests": [
+        {
+          "project": "tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj",
+          "kind": "run",
+          "macos": true
         }
       ]
     }

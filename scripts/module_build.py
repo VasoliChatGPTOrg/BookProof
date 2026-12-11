@@ -102,6 +102,7 @@ def plan(registry, files):
         for test in tests:
             path = safe_path(test['project'])
             if (path not in files or test['kind'] not in ('test', 'run')
+                    or 'macos' in test and (not isinstance(test['macos'], bool) or test['kind'] != 'run')
                     or path in test_projects or path in INTEGRATION_TESTS):
                 raise ValueError(f'Invalid or shared test project for {name}: {test}')
             claim(path)
@@ -172,6 +173,15 @@ def write_references(root, composition):
     group = ET.SubElement(props, 'PropertyGroup')
     ET.SubElement(group, 'BookProofUsePrebuiltModules', Condition="'$(BookProofUsePrebuiltModules)' == ''").text = 'true'
     ET.SubElement(group, 'RestoreAdditionalProjectSources').text = '$(RestoreAdditionalProjectSources);$(MSBuildThisFileDirectory)feed'
+    for m in composition['modules']:
+        project = "$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '../../" + m['project'] + "'))"
+        # Global PackageId/PackageVersion also apply to project references during
+        # NuGet graph discovery. Set them only on the project that owns the package.
+        metadata = ET.SubElement(props, 'PropertyGroup',
+                                 Condition="'$(BookProofBuildingModule)' == '" + m['id'] + "' And '$(MSBuildProjectFullPath)' == " + project)
+        ET.SubElement(metadata, 'PackageId').text = m['id']
+        ET.SubElement(metadata, 'PackageVersion').text = m['version']
+        ET.SubElement(metadata, 'RepositoryUrl').text = 'https://github.com/VasoliChatGPTOrg/BookProof'
     write_xml(work / 'ModuleVersions.props', props)
     targets = ET.Element('Project')
     items = ET.SubElement(targets, 'ItemGroup', Condition="'$(BookProofUsePrebuiltModules)' == 'true'")
@@ -316,12 +326,10 @@ def build_one(root, module, jb, report_dir, codeql=None):
     """One shared sequential pipeline; a failed inspection cannot publish."""
     feed = root / WORK / 'feed'
     inspect_projects(root, module, [module['project']], 'source', jb, report_dir, codeql)
-    with_build = ('-c', 'Release', '-m:1',
-                  '-p:BookProofBuildingModule=' + module['id'],
-                  '-p:PackageId=' + module['id'], '-p:PackageVersion=' + module['version'],
-                  '-p:RepositoryUrl=https://github.com/VasoliChatGPTOrg/BookProof')
+    with_build = ('-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + module['id'])
     invoke(root, 'dotnet', 'build', module['project'], *with_build)
-    invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-o', str(feed), *with_build)
+    invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
+           '-o', str(feed), *with_build)
     destination = feed / package_name(module)
     if not destination.is_file() or package_metadata(destination) != (module['id'], module['version']):
         raise RuntimeError(f'Expected exact package {destination.name}')
@@ -505,10 +513,13 @@ def main():
         run_contract(ROOT, composition, args.contract)
         return
     if args.mode == 'plan':
-        core_key = next((m['fingerprint'] for m in composition['modules'] if m['id'] == 'BookProof.Module.Core'), '')
+        macos = [{'module': m['id'], 'project': t['project'],
+                  'key': digest({'module': m['fingerprint'], 'project': t['project']})}
+                 for m in composition['modules'] for t in m['tests'] if t.get('macos')]
         outputs = {'has_modules': 'true' if composition['modules'] else 'false',
                    'key': composition['key'],
-                   'core_module_key': core_key,
+                   'has_macos_module_tests': 'true' if macos else 'false',
+                   'macos_module_matrix': json.dumps(macos),
                    'has_contract_tests': 'true' if composition['contracts'] else 'false',
                    'contract_matrix': json.dumps([{'id': t['id'], 'key': t['key']} for t in composition['contracts']]),
                    'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}

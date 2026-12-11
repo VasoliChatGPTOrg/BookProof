@@ -51,6 +51,17 @@ class ArchitectureTests(unittest.TestCase):
                         self.assertEqual('true', reference.get('SkipGetTargetFrameworkProperties'), path)
         self.assertGreaterEqual(len(references), 4)
 
+    def test_print_package_preserves_the_fork_dependency_versions(self):
+        # #663: bundled fork assemblies must restore the same third-party
+        # dependencies and their runtime assets as the fork's source graph.
+        vendor = ET.parse(ROOT / 'external/PeachPDF/src/Directory.Packages.props')
+        package = ET.parse(ROOT / 'src/BookProof.Print/BookProof.Print.csproj')
+        dependencies = {item.get('Include'): item.get('Version') for item in package.iter('PackageReference')}
+        self.assertEqual({'MimeKit.Core', 'PeachImage', 'System.Security.Cryptography.Pkcs'}, set(dependencies))
+        for name, version in dependencies.items():
+            expected = next(item.get('Version') for item in vendor.iter('PackageVersion') if item.get('Include') == name)
+            self.assertEqual(expected, version, name)
+
     def test_source_folders_group_components_without_collecting_unrelated_files(self):
         maximum_source_files = 12
         for root in (ROOT / 'src').iterdir():
