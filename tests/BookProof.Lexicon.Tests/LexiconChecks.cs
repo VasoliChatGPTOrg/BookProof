@@ -225,12 +225,20 @@ internal static class LexiconChecks
                 Check( await Refuses<OperationCanceledException>( () => reopened.LoadAsync( cancellation.Token ) ),
                     "A cancelled lookup returned its cached dictionary" );
 
+                // Issues #440 and #653: importing the same file by an absolute path alias replaces its language and cache entry.
+                var alias = Path.Combine( folder, ".", Path.GetFileName( path ) );
+                Check( await reopened.AddAsync( alias, "sr", CancellationToken.None ) is { Language: "sr" } &&
+                       reopened.Sources is [ { Language: "sr" } source ] && source.Path == path,
+                    "Re-importing an alias duplicated the saved dictionary" );
+                var updated = await reopened.LoadAsync( CancellationToken.None );
+                Check( updated.Available is [ { Info.Language: "sr" } ], "The store kept serving the old cached language after re-import" );
+
                 store.AcceptsWrites = false;
                 Check( !reopened.Remove( path ) && reopened.Sources.Length == 1 &&
-                    ( await reopened.LoadAsync( CancellationToken.None ) ).Available.SequenceEqual( loaded.Available ),
+                    ( await reopened.LoadAsync( CancellationToken.None ) ).Available.SequenceEqual( updated.Available ),
                     "A refused removal changed the saved list or evicted the open dictionary" );
                 store.AcceptsWrites = true;
-                Check( reopened.Remove( path ) && reopened.Sources.IsEmpty && File.Exists( path ) &&
+                Check( reopened.Remove( alias ) && reopened.Sources.IsEmpty && File.Exists( path ) &&
                     File.Exists( Path.ChangeExtension( path, ".dict" ) ) && File.Exists( Path.ChangeExtension( path, ".idx" ) ),
                     "Removing a source did not forget it or deleted its files" );
             } ) );

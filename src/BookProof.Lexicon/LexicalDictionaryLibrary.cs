@@ -23,6 +23,7 @@ public sealed record LexicalDictionaries( ImmutableArray<ILexicalDictionary> Ava
 /// </summary>
 public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore store, Func<string, string> normalizeLanguage )
 {
+    private static readonly StringComparer PathComparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
     private readonly Dictionary<LexicalDictionarySource, ILexicalDictionary> _loaded = [];
 
     public ImmutableArray<LexicalDictionarySource> Sources => [ .. store.Current ];
@@ -35,10 +36,11 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     {
         var dictionary = await StarDictDictionary.LoadAsync( infoPath, language, normalizeLanguage, cancellationToken );
         cancellationToken.ThrowIfCancellationRequested();
-        var source = new LexicalDictionarySource( infoPath, dictionary.Info.Language );
-        if ( !store.TryWrite( [ .. store.Current.Where( kept => kept.Path != infoPath ), source ] ) )
+        var path = PathKey( infoPath );
+        var source = new LexicalDictionarySource( path, dictionary.Info.Language );
+        if ( !store.TryWrite( [ .. store.Current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ), source ] ) )
             return null;
-        Forget( infoPath );
+        Forget( path );
         _loaded[ source ] = dictionary;
         return dictionary.Info;
     }
@@ -46,9 +48,10 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     /// <summary>Forgets the dictionary read from <paramref name="infoPath"/>; its files are not touched.</summary>
     public bool Remove( string infoPath )
     {
-        if ( !store.TryWrite( [ .. store.Current.Where( kept => kept.Path != infoPath ) ] ) )
+        var path = PathKey( infoPath );
+        if ( !store.TryWrite( [ .. store.Current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ) ] ) )
             return false;
-        Forget( infoPath );
+        Forget( path );
         return true;
     }
 
@@ -79,11 +82,26 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         return new( available.ToImmutable(), unavailable.ToImmutable() );
     }
 
-    private void Forget( string infoPath )
+    private void Forget( string path )
     {
-        foreach ( var source in _loaded.Keys.Where( source => source.Path == infoPath ).ToArray() )
+        foreach ( var source in _loaded.Keys.Where( source => PathComparer.Equals( PathKey( source.Path ), path ) ).ToArray() )
         {
             _loaded.Remove( source );
+        }
+    }
+
+    /// <summary>Normalizes absolute aliases while leaving unavailable legacy paths removable as saved.</summary>
+    private static string PathKey( string path )
+    {
+        if ( !Path.IsPathFullyQualified( path ) )
+            return path;
+        try
+        {
+            return Path.GetFullPath( path );
+        }
+        catch ( Exception error ) when ( error is ArgumentException or NotSupportedException or IOException )
+        {
+            return path;
         }
     }
 }
