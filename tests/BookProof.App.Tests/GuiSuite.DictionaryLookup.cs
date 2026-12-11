@@ -151,6 +151,20 @@ internal sealed partial class GuiSuite
         Check( status.Text == DictionaryUiText.DictionaryLookupNoWord, "An empty word is not stated: " + status.Text );
         Ask( "реч", "sr-Cyrl" );
         Check( Rows() is [ var row ] && row == UiText.Format( DictionaryUiText.DictionaryLookupMatchRow, "reč", "srpski", DictionaryUiText.DictionaryLookupMatchScript, "jedinica jezika" ), "The dialog does not show the article found in the other script" );
+        // #440 and #653: a dictionary that loses its article file after opening the native dialog has a localized failure.
+        var articles = Path.ChangeExtension( english, ".dict" );
+        var moved = articles + ".moved";
+        File.Move( articles, moved );
+        try
+        {
+            Ask( "bank", "en" );
+            Check( Rows().Length == 0 && status.Text?.StartsWith( DictionaryUiText.DictionaryLookupIncomplete, StringComparison.Ordinal ) == true &&
+                   status.Text.Contains( english, StringComparison.Ordinal ), "The missing article file was not reported in the dialog" );
+        }
+        finally
+        {
+            File.Move( moved, articles );
+        }
         Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).SelectedIndex = 0;
         Check( remove.IsEnabled, "A chosen dictionary cannot be removed" );
 

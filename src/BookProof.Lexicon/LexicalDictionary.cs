@@ -46,11 +46,15 @@ public interface ILexicalDictionary
 
 public enum LexicalLookupStatus
 {
-    Found, NotFound, NoDictionary, NoWord
+    Found, NotFound, NoDictionary, NoWord, Incomplete
 }
 
 /// <summary>The word that was looked up, the language it was looked up in, and every article found, best match first.</summary>
-public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Word, string? Language, ImmutableArray<LexicalMatch> Matches );
+public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Word, string? Language, ImmutableArray<LexicalMatch> Matches )
+{
+    /// <summary>Selected dictionaries whose articles could not be read during this lookup.</summary>
+    public ImmutableArray<( LexicalDictionaryInfo Dictionary, string Reason )> Failures { get; init; } = [];
+}
 
 /// <summary>
 /// Looks a word up in the dictionaries of its language. Nothing leaves the process: only the given dictionaries are
@@ -152,25 +156,37 @@ public static class LexicalLookup
         if ( nearest.IsEmpty )
             return new( LexicalLookupStatus.NoDictionary, query, language, [] );
         var matches = ImmutableArray.CreateBuilder<LexicalMatch>();
+        var failures = ImmutableArray.CreateBuilder<( LexicalDictionaryInfo, string )>();
         foreach ( var dictionary in nearest )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var found = dictionary.Find( query, cancellationToken );
-            if ( found.IsEmpty && Primary( dictionary.Info.Language ?? language ) == Serbian && otherSerbianScript( query ) is { } other )
+            try
             {
-                found = [ .. dictionary.Find( other, cancellationToken ).Select( match => match with
+                var found = dictionary.Find( query, cancellationToken );
+                if ( found.IsEmpty && Primary( dictionary.Info.Language ?? language ) == Serbian && otherSerbianScript( query ) is { } other )
                 {
-                    Kind = LexicalMatchKind.Transliterated
-                } ) ];
+                    found = [ .. dictionary.Find( other, cancellationToken ).Select( match => match with
+                    {
+                        Kind = LexicalMatchKind.Transliterated
+                    } ) ];
+                }
+                matches.AddRange( found );
             }
-
-            matches.AddRange( found );
+            catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
+            {
+                failures.Add( ( dictionary.Info, error.Message ) );
+            }
         }
 
         var ordered = matches
             .OrderBy( match => match.Kind )
             .ToImmutableArray();
-        return new( ordered.IsEmpty ? LexicalLookupStatus.NotFound : LexicalLookupStatus.Found, query, language, ordered );
+        var status = ordered.Length > 0 ? LexicalLookupStatus.Found
+            : failures.Count > 0 ? LexicalLookupStatus.Incomplete : LexicalLookupStatus.NotFound;
+        return new( status, query, language, ordered )
+        {
+            Failures = failures.ToImmutable()
+        };
     }
 
     private static bool IsWordCharacter( char character ) => char.IsLetterOrDigit( character ) || char.GetUnicodeCategory( character ) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark;

@@ -21,13 +21,18 @@ internal sealed record DictionaryLookupChoice( DictionaryLookupAction Action, st
 /// <summary>The wording of look-up results, shared by the dialog and its checks.</summary>
 internal static partial class DictionaryLookupText
 {
-    internal static string Status( LexicalLookupResult result ) => result.Status switch
+    internal static string Status( LexicalLookupResult result )
     {
-        LexicalLookupStatus.Found => UiText.Format( DictionaryUiText.DictionaryLookupFound, result.Matches.Length, result.Word ),
-        LexicalLookupStatus.NotFound => UiText.Format( DictionaryUiText.DictionaryLookupNotFound, result.Word ),
-        LexicalLookupStatus.NoDictionary => UiText.Format( DictionaryUiText.DictionaryLookupNoDictionary, result.Language ?? DictionaryUiText.DictionaryLookupNoLanguage ),
-        _ => DictionaryUiText.DictionaryLookupNoWord
-    };
+        var status = result.Status switch
+        {
+            LexicalLookupStatus.Found => UiText.Format( DictionaryUiText.DictionaryLookupFound, result.Matches.Length, result.Word ),
+            LexicalLookupStatus.NotFound => UiText.Format( DictionaryUiText.DictionaryLookupNotFound, result.Word ),
+            LexicalLookupStatus.NoDictionary => UiText.Format( DictionaryUiText.DictionaryLookupNoDictionary, result.Language ?? DictionaryUiText.DictionaryLookupNoLanguage ),
+            LexicalLookupStatus.Incomplete => DictionaryUiText.DictionaryLookupIncomplete,
+            _ => DictionaryUiText.DictionaryLookupNoWord
+        };
+        return string.Join( Environment.NewLine, result.Failures.Select( failure => Row( failure.Dictionary.Source, failure.Reason ) ).Prepend( status ) );
+    }
 
     /// <summary>An article with the dictionary it comes from, so every answer carries its attribution.</summary>
     internal static string Row( LexicalMatch match ) => UiText.Format( DictionaryUiText.DictionaryLookupMatchRow,
@@ -60,7 +65,7 @@ internal static partial class DictionaryLookupText
         }
             .Where( line => !string.IsNullOrWhiteSpace( line ) ) );
 
-    internal static string Row( LexicalDictionarySource source, string reason ) => UiText.Format( DictionaryUiText.DictionaryLookupUnavailableRow, source.Path, reason );
+    internal static string Row( string path, string reason ) => UiText.Format( DictionaryUiText.DictionaryLookupUnavailableRow, path, reason );
 
     [ GeneratedRegex( "<[^>]*>" ) ]
     private static partial Regex Tag();
@@ -103,7 +108,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         _dictionaries = WrappedList( "DictionaryLookupDictionaries", DictionaryUiText.DictionaryLookupDictionaries );
         _dictionaries.ItemsSource = request.Dictionaries.Available
             .Select( dictionary => new DialogOption<string>( dictionary.Info.Source, DictionaryLookupText.Row( dictionary.Info ) ) )
-            .Concat( request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source, missing.Reason ) ) ) )
+            .Concat( request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source.Path, missing.Reason ) ) ) )
             .ToArray();
         var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( DictionaryUiText.DictionaryLookupResults, _results ), ( DictionaryUiText.DictionaryLookupDictionaries, _dictionaries ) );
 

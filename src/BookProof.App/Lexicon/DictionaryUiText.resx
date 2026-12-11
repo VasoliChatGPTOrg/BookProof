@@ -36,6 +36,9 @@
   <data name="DictionaryLookupNotFound" xml:space="preserve">
     <value>No imported dictionary of this language has “{0}”. That does not make the word a mistake.</value>
   </data>
+  <data name="DictionaryLookupIncomplete" xml:space="preserve">
+    <value>The lookup could not check every dictionary.</value>
+  </data>
   <data name="DictionaryLookupNoDictionary" xml:space="preserve">
     <value>No dictionary is imported for this language ({0}). Add a StarDict dictionary to look words up.</value>
   </data>

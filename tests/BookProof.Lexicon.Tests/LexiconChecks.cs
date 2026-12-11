@@ -320,6 +320,31 @@ internal static class LexiconChecks
                 string? At( string fragment, int inside = 1 ) => LexicalLookup.WordAt( sentence, sentence.IndexOf( fragment, StringComparison.Ordinal ) + inside );
                 int In( string fragment ) => markup.IndexOf( fragment, StringComparison.Ordinal );
             } ) );
+        // #440 and #653: a cached dictionary can lose its data file while other providers are still available.
+        await Test( "Article read failures preserve other answers and do not become a missing word",
+            () => InLexiconFolder( async folder =>
+            {
+                var badPath = WriteStarDict( folder, "unreadable", [ ( "bank", Text( "a definition" ) ) ] );
+                var goodPath = WriteStarDict( folder, "available", [ ( "bank", Text( "a financial institution" ) ) ] );
+                var bad = await ReadDictionaryAsync( badPath, "en" );
+                var good = await ReadDictionaryAsync( goodPath, "en" );
+                File.WriteAllBytes( Path.ChangeExtension( badPath, ".dict" ), [] );
+                var partial = Find( [ bad, good ], "bank", "en" );
+                Check( partial is
+                {
+                    Status: LexicalLookupStatus.Found, Matches: [ { Dictionary.Name: "available dictionary" } ],
+                    Failures: [ { Reason: "The StarDict file unreadable.dict is damaged." } ]
+                } && partial.Failures[ 0 ].Dictionary == bad.Info,
+                    "A truncated article hid an answer from another dictionary or appeared as an answer" );
+                File.Delete( Path.ChangeExtension( badPath, ".dict" ) );
+                Check( Find( [ bad ], "bank", "en" ) is
+                {
+                    Status: LexicalLookupStatus.Incomplete, Matches.IsEmpty: true,
+                    Failures: [ { Reason: "The StarDict file unreadable.dict is missing." } ]
+                },
+                    "A removed article file was reported as a complete search without matches" );
+            } ) );
+
         // #653 and #521: moving the backend into a package must ship both Serbian
         // satellite catalogs as well as the neutral dictionary diagnostics.
         await Test( "The dictionary package serves its Serbian Latin and Cyrillic diagnostics",

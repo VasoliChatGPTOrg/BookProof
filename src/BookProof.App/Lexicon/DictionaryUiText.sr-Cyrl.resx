@@ -37,6 +37,9 @@
   <data name="DictionaryLookupNotFound" xml:space="preserve">
     <value>Ниједан увезени речник овог језика нема „{0}”. Реч због тога није грешка.</value>
   </data>
+  <data name="DictionaryLookupIncomplete" xml:space="preserve">
+    <value>Претрага није могла да провери све речнике.</value>
+  </data>
   <data name="DictionaryLookupNoDictionary" xml:space="preserve">
     <value>Ниједан речник није увезен за овај језик ({0}). Додајте StarDict речник да бисте тражили речи.</value>
   </data>
