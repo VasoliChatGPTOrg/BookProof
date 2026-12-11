@@ -65,16 +65,18 @@ public static class PrintFinishing
 
         // Every page as it lies on the sheet, seen from the front, and whether a reader sees it upright.
         var fronts = new List<Cell>[ plan.SheetCount ];
-        var backs = new List<Cell>[ plan.SheetCount ];
+        var backs = new List<Cell>?[ plan.SheetCount ];
         foreach ( var side in plan.Sides )
         {
             var cells = side.Pages.Select( ( page, position ) => new Cell( page, FromFront( Printed( side, position ), side.Back ), side.Back ? side.Rotated == overUpperEdge : !side.Rotated ) );
-            ( ( side.Back ? backs : fronts )[ side.Sheet ] ??= [] ).AddRange( cells );
+            var sideCells = side.Back ? backs[ side.Sheet ] ??= [] : fronts[ side.Sheet ] ??= [];
+            sideCells.AddRange( cells );
         }
 
         var misregistration = Enumerable.Range( 0, plan.SheetCount )
-            .Where( sheet => backs[ sheet ] is not null )
-            .SelectMany( sheet => fronts[ sheet ].Select( front => Distance( front.Box, Behind( front.Box, backs[ sheet ] ).Box ) ) )
+            .SelectMany( sheet => backs[ sheet ] is { } back
+                ? fronts[ sheet ].Select( front => Distance( front.Box, Behind( front.Box, back ).Box ) )
+                : [] )
             .DefaultIfEmpty( 0 )
             .Max();
         var pages = settings.Folds ? Folded( fronts, backs, plan, settings.BoundRight ) : Unfolded( fronts, backs, width, settings.BoundRight );
@@ -106,7 +108,7 @@ public static class PrintFinishing
     private static long Distance( PrintBox one, PrintBox other ) => Math.Max( Math.Abs( one.Left - other.Left ), Math.Abs( one.Top - other.Top ) );
 
     /// <summary>Folded sheets, nested within their signature: the outer halves first, then back out through the inner halves.</summary>
-    private static IEnumerable<PrintFinishedPage> Folded( List<Cell>[] fronts, List<Cell>[] backs, PrintImpositionPlan plan, bool boundRight )
+    private static IEnumerable<PrintFinishedPage> Folded( List<Cell>[] fronts, List<Cell>?[] backs, PrintImpositionPlan plan, bool boundRight )
     {
         var signatures = plan.Sides
             .Select( side => ( side.Signature, side.Sheet ) )
@@ -137,7 +139,7 @@ public static class PrintFinishing
     private static Cell? Half( List<Cell> cells, bool right ) => cells.Count == 0 ? null : right ? cells.MaxBy( cell => cell.Box.Left ) : cells.MinBy( cell => cell.Box.Left );
 
     /// <summary>Unfolded sheets, side by side: the front, then the back as a reader sees it after turning the sheet over its side edge.</summary>
-    private static IEnumerable<PrintFinishedPage> Unfolded( List<Cell>[] fronts, List<Cell>[] backs, long width, bool boundRight )
+    private static IEnumerable<PrintFinishedPage> Unfolded( List<Cell>[] fronts, List<Cell>?[] backs, long width, bool boundRight )
     {
         for ( var sheet = 0; sheet < fronts.Length; sheet ++ )
         {

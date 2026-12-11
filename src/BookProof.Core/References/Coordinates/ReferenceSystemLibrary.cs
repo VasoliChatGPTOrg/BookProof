@@ -63,16 +63,22 @@ public sealed record ReferenceSystemLibrary
             Sources.Any( source => source is not { IsValid: true } || !works.Contains( source.Work ) || !sources.TryAdd( source.Id, source.Work ) ) ||
             Schemes.Any( scheme => scheme is not { IsValid: true } || !works.Contains( scheme.Work ) ||
                 scheme.Source is { } edition && sources.GetValueOrDefault( edition ) != scheme.Work || !schemes.TryAdd( scheme.Id, scheme ) ) ||
-            Coordinates.Any( coordinate => coordinate is null || coordinate.Id == Guid.Empty || !identities.Add( coordinate.Id ) || !Enum.IsDefined( coordinate.Side ) ||
-                !schemes.TryGetValue( coordinate.Scheme, out var scheme ) || !IsPlaced( coordinate ) || !HasReadings( coordinate, scheme ) ||
-                coordinate.Provenance is { } provenance && !provenance.IsValid( sources.ContainsKey ) );
+            Coordinates.Any( InvalidCoordinate );
         HashSet<( ReferenceLocator, ReferenceLocator )> pairs = [];
-        invalid = invalid || Correspondences.Any( correspondence => correspondence is null || !identities.Add( correspondence.Id ) ||
-            !correspondence.IsValid( schemes.GetValueOrDefault, sources.ContainsKey ) || !pairs.Add( correspondence.Pair ) );
+        invalid = invalid || Correspondences.Any( InvalidCorrespondence );
         if ( invalid )
         {
             throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
         }
+
+        return;
+
+        bool InvalidCoordinate( ReferenceCoordinate? coordinate ) => coordinate is null || coordinate.Id == Guid.Empty ||
+            !identities.Add( coordinate.Id ) || !Enum.IsDefined( coordinate.Side ) || !schemes.TryGetValue( coordinate.Scheme, out var scheme ) ||
+            !IsPlaced( coordinate ) || !HasReadings( coordinate, scheme ) || coordinate.Provenance is { } provenance && !provenance.IsValid( sources.ContainsKey );
+
+        bool InvalidCorrespondence( ReferenceCorrespondence? correspondence ) => correspondence is null || !identities.Add( correspondence.Id ) ||
+            !correspondence.IsValid( schemes.GetValueOrDefault, sources.ContainsKey ) || !pairs.Add( correspondence.Pair );
     }
 
     /// <summary>
@@ -177,12 +183,17 @@ public sealed record ReferenceSystemLibrary
 
     private static bool HasReadings( ReferenceCoordinate coordinate, ReferenceScheme scheme )
     {
-        if ( coordinate.Label is null || coordinate.Alternatives.IsDefault || coordinate.Alternatives.Any( label => label is null ) )
+        if ( !HaveLabels( coordinate.Label, coordinate.Alternatives ) )
             return false;
 
         var readings = coordinate.Readings().ToArray();
         return readings.All( scheme.Accepts ) && readings.Distinct().Count() == readings.Length;
     }
+
+    private static bool HaveLabels( ReferenceLabel? label, ImmutableArray<ReferenceLabel> alternatives ) =>
+        !MissingLabel( label ) && !alternatives.IsDefault && !alternatives.Any( MissingLabel );
+
+    private static bool MissingLabel( ReferenceLabel? label ) => label is null;
 
     /// <summary>Whether two locators of one scheme share a label: one starts within the other.</summary>
     internal static bool Overlap( ReferenceScheme scheme, ReferenceLocator left, ReferenceLocator right ) =>

@@ -99,7 +99,8 @@ internal static class ItalicPatternHeuristic
             var phrase = text.AsSpan( open + 1, close - open - 1 );
             if ( phrase.ContainsAny( PhraseBreaks ) || !phrase.ContainsAnyExcept( Digits ) )
                 continue;
-            if ( block.Breaks.Any( position => position > open && position <= close ) || !block.Contiguous( open, close ) )
+            var firstMarker = open;
+            if ( block.Breaks.Any( position => position > firstMarker && position <= close ) || !block.Contiguous( open, close ) )
                 continue;
 
             var start = block.Origins[ open ].Offset;

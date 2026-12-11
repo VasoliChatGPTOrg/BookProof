@@ -20,18 +20,26 @@ public sealed record ReferenceCorrespondence( Guid Id, ReferenceLocator From, Re
     /// <summary>The two locators in the ordinal order of their schemes, so that a correspondence and its reverse are one pair.</summary>
     internal ( ReferenceLocator, ReferenceLocator ) Pair => string.CompareOrdinal( From.Scheme, To.Scheme ) < 0 ? ( From, To ) : ( To, From );
 
-    internal long HistoryBytes => Unsafe.SizeOf<Guid>() + LocatorBytes( From ) + LocatorBytes( To ) + ( Provenance?.HistoryBytes ?? 0 );
+    internal long HistoryBytes => Unsafe.SizeOf<Guid>() + LocatorBytes( From ) + LocatorBytes( To ) + ProvenanceBytes( Provenance );
 
     /// <summary>
     /// A nonempty identity; two locators that their known schemes accept, of different schemes of the same work; and well-formed verified
     /// provenance. A correspondence within one scheme would contradict its labels, and one between works is not an edition mapping.
     /// </summary>
-    internal bool IsValid( Func<string, ReferenceScheme?> schemes, Func<string, bool> knownSource ) => Id != Guid.Empty && From is not null && To is not null &&
-        schemes( From.Scheme ) is { } first && schemes( To.Scheme ) is { } second && first.Id != second.Id && first.Work == second.Work && first.Accepts( From ) &&
-        second.Accepts( To ) && Provenance is { Certainty: ReferenceCertainty.Verified } && Provenance.IsValid( knownSource );
+    internal bool IsValid( Func<string, ReferenceScheme?> schemes, Func<string, bool> knownSource ) => Id != Guid.Empty &&
+        AcceptsLocators( From, To, schemes ) && Provenance is { Certainty: ReferenceCertainty.Verified } && Provenance.IsValid( knownSource );
+
+    // Deserialized input can contain nulls before the library validates it.
+    private static bool AcceptsLocators( ReferenceLocator? from, ReferenceLocator? to, Func<string, ReferenceScheme?> schemes ) =>
+        from is not null && to is not null && schemes( from.Scheme ) is { } first && schemes( to.Scheme ) is { } second &&
+        first.Id != second.Id && first.Work == second.Work && first.Accepts( from ) && second.Accepts( to );
 
     private static long LocatorBytes( ReferenceLocator? locator ) => locator is null ? 0 :
-        CitationLibrary.TextBytes( locator.Scheme ) + ( locator.Start?.HistoryBytes ?? 0 ) + ( locator.End?.HistoryBytes ?? 0 );
+        CitationLibrary.TextBytes( locator.Scheme ) + LabelBytes( locator.Start ) + LabelBytes( locator.End );
+
+    private static long LabelBytes( ReferenceLabel? label ) => label?.HistoryBytes ?? 0;
+
+    private static long ProvenanceBytes( ReferenceProvenance? provenance ) => provenance?.HistoryBytes ?? 0;
 }
 
 /// <summary>
