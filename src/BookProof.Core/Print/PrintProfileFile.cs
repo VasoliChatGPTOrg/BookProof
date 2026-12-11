@@ -154,7 +154,11 @@ public static class PrintProfileFile
     public static PrintProfile Parse( string json )
     {
         VerifyLength( json );
+        return ReadProfile( json );
+    }
 
+    private static PrintProfile ReadProfile( string json )
+    {
         try
         {
             using var parsed = JsonDocument.Parse( json );
@@ -194,14 +198,17 @@ public static class PrintProfileFile
         }
     }
 
-    /// <summary>The profile a stored file holds, or null when there is none or it is no longer a usable profile.</summary>
+    /// <summary>
+    /// Restores the embedded profile of a project or preset, or null when it is unusable. Serialized profile text can grow
+    /// past the standalone file limit when indentation and Unicode escapes are added.
+    /// </summary>
     public static PrintProfile? Restore( string? json )
     {
         if ( string.IsNullOrWhiteSpace( json ) )
             return null;
         try
         {
-            return Parse( json );
+            return ReadProfile( json );
         }
         catch ( InvalidDataException )
         {

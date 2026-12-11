@@ -418,6 +418,27 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (profile persistence): compact Unicode rules from an accepted profile can grow past the file import
+        // limit once the application writes indentation and Unicode escapes into its embedded profile.
+        await Test( "A print profile survives workspace restore when its Unicode escapes exceed the import limit",
+            () =>
+            {
+                var text = new string( 'к', 4096 );
+                var rule = $$"""{ "kind": "text", "match": "{{text}}", "replacement": "{{text}}" }""";
+                var rules = string.Join( ',', Enumerable.Repeat( rule, 50 ) );
+                var imported = PrintProfileFile.Parse( $$"""{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "rules": [{{rules}}] }""" );
+                var stored = PrintProfileFile.Serialize( imported );
+                Check( stored.Length > PrintProfileFile.MaximumCharacters );
+                var workspace = WorkspaceState.Restore( new()
+                {
+                    PrintProfile = stored
+                }, null, null, false );
+                Check( workspace.PrintProfile == stored && PrintProfileFile.Restore( workspace.PrintProfile ) == imported,
+                    "Restoring the workspace lost the imported print profile" );
+                Check( Refusal( () => PrintProfileFile.Parse( stored ) ) == ErrorText.Format( ErrorText.ThePrintProfileFileIsTooLarge, PrintProfileFile.MaximumCharacters ) );
+                return Task.CompletedTask;
+            } );
+
         // Issue #444 (versioned profile validation): malformed version values and incomplete Unicode escapes use the
         // profile-file refusal. An invalid saved profile must not prevent the rest of a workspace from reopening.
         await Test( "Malformed print profile versions and Unicode are refused and the workspace still opens",
