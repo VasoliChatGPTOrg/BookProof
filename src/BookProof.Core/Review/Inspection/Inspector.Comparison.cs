@@ -1,6 +1,6 @@
-using static Vipl.BookProof.Core.InspectionRow;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
+using static Vipl.BookProof.Core.InspectionRow;
 
 namespace Vipl.BookProof.Core;
 

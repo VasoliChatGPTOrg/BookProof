@@ -1,3 +1,5 @@
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 internal sealed record BookThemeRequest( ImmutableArray<BookTheme> Themes, BookTheme Current );
@@ -20,7 +22,7 @@ internal sealed class BookThemesDialog : StudioDialog
         {
             ItemsSource = request.Themes,
             SelectedItem = request.Themes.FirstOrDefault(),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         }, UiText.AvailableBookThemes );
         _name = TextField( "BookThemeName", request.Current.Name, UiText.BookThemeName );
         _name.MaxLength = BookThemes.MaximumNameLength;

@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
@@ -103,7 +104,7 @@ internal sealed class HeuristicBookContext
             var elements = SourceXml.Read( source.Source, ct ).ToArray();
             AddReferences( paths, source.Path, elements, elements.Any( SourceNavigation.DeclaresBase ) );
         }
-        catch ( System.Xml.XmlException )
+        catch ( XmlException )
         {
             _targetsUnknown = true;
         }

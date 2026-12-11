@@ -1,8 +1,9 @@
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
-using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 
@@ -215,7 +216,7 @@ public static partial class StyleInventory
         {
             return Book.Decode( bytes );
         }
-        catch ( System.Text.DecoderFallbackException )
+        catch ( DecoderFallbackException )
         {
             return null;
         }

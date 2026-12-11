@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>
@@ -50,5 +52,5 @@ internal sealed class ScriptedCredentialStore : ICredentialStore
         return Task.CompletedTask;
     }
 
-    private static CredentialStoreException Refusal() => new( Core.Localization.ErrorText.CredentialStoreRefused, - 128 );
+    private static CredentialStoreException Refusal() => new( ErrorText.CredentialStoreRefused, - 128 );
 }

@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -95,7 +97,7 @@ internal sealed partial class CoreSuite
 
         // Ink follows a renamed resource and is restored from the saved project after a restart; invalid saved strokes are dropped.
         session.Workspace.RenameResource( BookSide.Revision, "a.xhtml", "b.xhtml" );
-        var saved = System.Text.Json.JsonSerializer.Deserialize( System.Text.Json.JsonSerializer.Serialize( session.Workspace, WorkspaceJson ), WorkspaceJson );
+        var saved = JsonSerializer.Deserialize( JsonSerializer.Serialize( session.Workspace, WorkspaceJson ), WorkspaceJson );
         var restored = WorkspaceState.Restore( saved, null, book, false );
         Check( restored.Ink.Length == 3 && restored.Ink.All( stroke => stroke.Path == "b.xhtml" ) && restored.Ink[ 0 ].Points.SequenceEqual( underline.Points ) && restored.Ink[ 1 ] is { Tool: InkTool.Marker, Color: "#FFD54F" },
             "Ink did not follow the rename or survive restoring the workspace" );

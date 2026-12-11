@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Vipl.BookProof.Tests;
 
@@ -70,9 +71,9 @@ internal sealed partial class CoreSuite
                 Directory.Delete( folder, true );
                 return;
 
-                string Edited( Action<System.Text.Json.Nodes.JsonObject> change )
+                string Edited( Action<JsonObject> change )
                 {
-                    var node = System.Text.Json.Nodes.JsonNode.Parse( json )!.AsObject();
+                    var node = JsonNode.Parse( json )!.AsObject();
                     change( node );
                     return node.ToJsonString();
                 }

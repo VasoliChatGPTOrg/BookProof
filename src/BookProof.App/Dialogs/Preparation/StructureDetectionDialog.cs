@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 namespace Vipl.BookProof.App.Dialogs.Preparation;
 
 /// <summary>What the structure detection review starts from: the print profile's structure settings, and the preview.</summary>
@@ -52,7 +54,7 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
 
         // Nothing is applied to the book: the button stores the previewed settings in the print profile.
         ApplyButton.Content = UiText.StructureApply;
-        Avalonia.Automation.AutomationProperties.SetName( ApplyButton, UiText.StructureApply );
+        AutomationProperties.SetName( ApplyButton, UiText.StructureApply );
         _chapterXPath = XPathField( "StructureChapterXpath", start.ChapterXpath, UiText.PrintSettingChapterXpath );
         _chapterMark = ChoiceField( "StructureChapterMark",
             [ .. Enum.GetValues<ChapterMark>().Select( mark => new DialogOption<ChapterMark>( mark, MarkCaption( mark ) ) ) ],

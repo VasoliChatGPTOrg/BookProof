@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.Platform;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Shell;
 
@@ -14,7 +15,7 @@ internal static class BrandMark
 
     internal static Border Create()
     {
-        var mark = new Avalonia.Controls.Shapes.Path
+        var mark = new Path
         {
             Data = Geometry,
             Classes = { StudioClasses.BrandMark }

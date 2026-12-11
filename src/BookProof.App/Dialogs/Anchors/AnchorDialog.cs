@@ -1,4 +1,5 @@
 using System.Xml;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -29,8 +30,8 @@ internal sealed class AnchorDialog : StudioDialog
         void Update()
         {
             var id = name.Text?.Trim() ?? "";
-            status.Text = usedIds.Contains( id ) ? Core.Localization.ErrorText.Format( Core.Localization.ErrorText.AnchorIdAlreadyUsed, id )
-                : IsName( id ) ? "" : Core.Localization.ErrorText.AnchorIdInvalid;
+            status.Text = usedIds.Contains( id ) ? ErrorText.Format( ErrorText.AnchorIdAlreadyUsed, id )
+                : IsName( id ) ? "" : ErrorText.AnchorIdInvalid;
             insert.IsEnabled = status.Text.Length == 0;
         }
     }

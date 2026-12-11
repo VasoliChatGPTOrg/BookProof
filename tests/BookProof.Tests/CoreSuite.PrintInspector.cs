@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using static Vipl.BookProof.Core.PrintSettingValue;
 
@@ -150,7 +151,7 @@ internal sealed partial class CoreSuite
                 PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, author );
 
                 PrintProfile Stating( PrintProfile profile, string key, object value ) =>
-                    PrintProfiles.Set( profile, key, value is bool flag ? Of( flag ) : Of( Convert.ToDecimal( value, System.Globalization.CultureInfo.InvariantCulture ) ) );
+                    PrintProfiles.Set( profile, key, value is bool flag ? Of( flag ) : Of( Convert.ToDecimal( value, CultureInfo.InvariantCulture ) ) );
             } );
 
         // Issue #443 (errors at the field) and #450 (inspector diagnostics for print-only CSS and filter names): the fields

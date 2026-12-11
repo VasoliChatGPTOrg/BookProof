@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 
@@ -88,7 +89,7 @@ internal sealed partial class CoreSuite
                 {
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
                     var resources = ErrorText.Resources.GetResourceSet( CultureInfo.CurrentUICulture, true, true )!;
-                    foreach ( System.Collections.DictionaryEntry entry in resources )
+                    foreach ( DictionaryEntry entry in resources )
                     {
                         if ( entry.Value is string text )
                         {

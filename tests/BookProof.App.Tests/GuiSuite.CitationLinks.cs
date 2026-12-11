@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.References;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -18,7 +19,7 @@ internal sealed partial class GuiSuite
         } ) ];
 
     /// <summary>The citation source open in Code with the bracketed citation selected and the project library holding two editions.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Original ) OpenCitationSelection( bool withRecords = true )
+    private ( StudioWindow Studio, TextEditor Code, string Original ) OpenCitationSelection( bool withRecords = true )
     {
         var opened = OpenSourceSelection( CitationLinkSource, "(<em>", "(<em>Kant</em>, 1790)".Length );
         if ( withRecords )

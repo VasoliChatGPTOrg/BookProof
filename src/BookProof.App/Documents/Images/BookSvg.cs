@@ -1,9 +1,9 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-using System.Text.RegularExpressions;
-using SkiaSharp;
 using Avalonia.Media.Imaging;
+using SkiaSharp;
 using Svg.Skia;
 
 namespace Vipl.BookProof.App.Documents.Images;

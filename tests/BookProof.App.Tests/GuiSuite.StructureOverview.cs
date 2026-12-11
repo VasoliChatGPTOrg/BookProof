@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -118,7 +120,7 @@ internal sealed partial class GuiSuite
         Check( spine.SelectedIndex == - 1 && items.SelectedIndex == - 1 && !go.IsEnabled && note.Text == structure.Contents[ 4 ].Problem && contents.SelectedItem!.ToString()!.Contains( note.Text!, StringComparison.Ordinal ),
             "An entry to a missing file does not state its problem, or still links to other nodes" );
         items.SelectedIndex = structure.Manifest.Length - 1;
-        Check( contents.SelectedIndex == - 1 && spine.SelectedIndex == - 1 && !go.IsEnabled && note.Text == Core.Localization.ErrorText.StructureFileNotInManifest, "A file the manifest does not name is not stated" );
+        Check( contents.SelectedIndex == - 1 && spine.SelectedIndex == - 1 && !go.IsEnabled && note.Text == ErrorText.StructureFileNotInManifest, "A file the manifest does not name is not stated" );
         Check( studio.Session.ChangeVersion == version, "The structure overview changed the session" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The structure overview changed the book or the draft" );
         return;

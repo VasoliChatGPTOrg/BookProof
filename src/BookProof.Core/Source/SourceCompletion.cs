@@ -1,8 +1,9 @@
+using System.Net;
 using System.Text.RegularExpressions;
-using AngleSharp.Css.Dom;
-using AngleSharp.Dom;
-using AngleSharp.Css.Parser;
 using System.Xml;
+using AngleSharp.Css.Dom;
+using AngleSharp.Css.Parser;
+using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.Core;
@@ -313,7 +314,7 @@ public static partial class SourceCompletion
         var elements = active.All.ToArray();
         var ( values, detail ) = attribute switch
         {
-            MarkupAttributes.Class => ( ClassValues( catalog, elements, tagStart, System.Net.WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ), cancellationToken ), ErrorText.CompletionClassHelp ),
+            MarkupAttributes.Class => ( ClassValues( catalog, elements, tagStart, WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ), cancellationToken ), ErrorText.CompletionClassHelp ),
             MarkupAttributes.Href or MarkupAttributes.Src => ( PathValues( catalog, path, attribute == MarkupAttributes.Href, elements ), ErrorText.CompletionPathHelp ),
             MarkupAttributes.Id => ( UnusedIds( elements, source[ quoted.ValueStart .. caret ] ), ErrorText.CompletionUnusedIdHelp ),
             _ => ( ElementIds( elements ), ErrorText.CompletionIdHelp )
@@ -459,7 +460,7 @@ public static partial class SourceCompletion
         } : new( inherited, StringComparer.Ordinal );
         foreach ( Match match in NamespaceDeclaration().Matches( tag ) )
         {
-            result[ match.Groups[ "prefix" ].Value ] = System.Net.WebUtility.HtmlDecode( match.Groups[ "value" ].Value );
+            result[ match.Groups[ "prefix" ].Value ] = WebUtility.HtmlDecode( match.Groups[ "value" ].Value );
         }
 
         return result;

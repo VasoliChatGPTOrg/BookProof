@@ -1,6 +1,6 @@
+using System.Xml.Linq;
 using Avalonia.Media;
 using Vipl.BookProof.App.Themes;
-using System.Xml.Linq;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;

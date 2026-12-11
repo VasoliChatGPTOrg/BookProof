@@ -140,7 +140,7 @@ internal sealed partial class CoreSuite
             Check( label == Label( values ) && scheme.Format( label! ) == text, $"{scheme.Name} did not read and write {text}: {label}" );
         }
 
-        foreach ( var ( scheme, text ) in new ( ReferenceScheme, string )[]
+        foreach ( var ( scheme, text ) in new[]
             {
                 ( KantA, "B75" ),
                 ( KantA, "A051" ),

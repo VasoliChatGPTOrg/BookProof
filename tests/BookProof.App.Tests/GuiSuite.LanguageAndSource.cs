@@ -1,3 +1,15 @@
+using System.Globalization;
+using System.Text;
+using System.Text.Json.Nodes;
+using System.Xml.Linq;
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using AvaloniaEdit.Editing;
+using AvaloniaEdit.Folding;
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -15,7 +27,7 @@ internal sealed partial class GuiSuite
         Test( "Code context menu orders history, copy, navigation, folding and transforms and runs commands on the activated surface",
             () =>
         {
-            var editor = new AvaloniaEdit.TextEditor
+            var editor = new TextEditor
             {
                 Text = "a { color: red; }"
             };
@@ -61,10 +73,10 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( other, "<html><broken>" );
             var pending = other.Draft;
             var start = source.IndexOf( "😀", StringComparison.Ordinal );
-            editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, start + 2, start );
+            editor.TextArea.Selection = Selection.Create( editor.TextArea, start + 2, start );
             editor.CaretOffset = start;
             editor.TextArea.Focus();
-            var culture = System.Globalization.CultureInfo.CurrentUICulture;
+            var culture = CultureInfo.CurrentUICulture;
             studio.DialogAnswers.Language = target =>
                     {
                         Check( target is { Name: "span", Id: "s", InheritedLanguage: "en", Document: false } );
@@ -73,7 +85,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "element-language" );
             var changed = source.Replace( "<span id='s'>", "<span id='s' lang=\"sr-Latn\" xml:lang=\"sr-Latn\">" );
             Check( buffer.Draft == changed && editor.SelectedText == "😀" && editor.CaretOffset == editor.SelectionStart && other.Draft == pending && other.Error is not null, "Language edit lost the exact source target, reverse selection or unrelated draft" );
-            Check( book.Resources[ book.PackagePath! ].SequenceEqual( package ) && Preserved( original, bytes ) && ReferenceEquals( culture, System.Globalization.CultureInfo.CurrentUICulture ) );
+            Check( book.Resources[ book.PackagePath! ].SequenceEqual( package ) && Preserved( original, bytes ) && ReferenceEquals( culture, CultureInfo.CurrentUICulture ) );
             Execute( studio, "undo" );
             Check( buffer.Draft == source && other.Draft == pending );
             Execute( studio, "redo" );
@@ -98,8 +110,8 @@ internal sealed partial class GuiSuite
                         return Task.FromResult<LanguageSetting?>( new( LanguageMode.Tag, "sr-CYRL-rs" ) );
                     };
             Execute( studio, "document-language" );
-            var xml = System.Xml.Linq.XDocument.Parse( buffer.Draft );
-            Check( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( System.Xml.Linq.XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
+            var xml = XDocument.Parse( buffer.Draft );
+            Check( xml.Root!.Attribute( "lang" )!.Value == "sr-Cyrl-RS" && xml.Root.Attribute( XNamespace.Xml + "lang" )!.Value == "sr-Cyrl-RS" && other.Draft == otherSource && studio.State is { Scope: BookViewScope.EntireEpub, Editor: EditorView.Design } );
             studio.SelectParagraph( buffer, 0 );
             SourceLanguageTarget? selectedTarget = null;
             studio.DialogAnswers.Language = target =>
@@ -197,7 +209,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && studio.GlobalStatus.Text!.Contains( "profile" ) );
             studio.DialogAnswers.Language = _ => Task.FromResult<LanguageSetting?>( new( LanguageMode.Inherit ) );
             Execute( studio, "element-language" );
-            Check( System.Xml.Linq.XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().All( attribute => attribute.Name.LocalName != "lang" ) );
+            Check( XDocument.Parse( buffer.Draft ).Descendants().Single( node => node.Name.LocalName == "p" ).Attributes().All( attribute => attribute.Name.LocalName != "lang" ) );
             var invoked = false;
             studio.DialogAnswers.Language = _ =>
                     {
@@ -262,8 +274,8 @@ internal sealed partial class GuiSuite
             var presentation = new PresentationDialog( new DocumentPresentation(), 1 );
             presentation.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( Avalonia.Automation.AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( UiText.ViewPreference, UiText.PaperWidth ) );
-            Check( Avalonia.Automation.AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( UiText.ViewPreference, UiText.ReadingZoomPercent ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( UiText.ViewPreference, UiText.PaperWidth ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( UiText.ViewPreference, UiText.ReadingZoomPercent ) );
             presentation.Close();
 
             Check( FindPanel.DescribeSettings( new SourceSearchOptions() ) == "Ignore case · Any text · Literal · Unicode, no normalization" );
@@ -300,7 +312,7 @@ internal sealed partial class GuiSuite
             var region = new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 );
             region.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( Avalonia.Automation.AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( UiText.RegionPercentOfImage, UiText.RegionWidth ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( UiText.RegionPercentOfImage, UiText.RegionWidth ) );
             Check( region.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == UiText.Format( UiText.RegionPercentLabel, UiText.RegionHeight ) ) );
             region.Close();
             owner.CloseTestSession();
@@ -438,10 +450,10 @@ internal sealed partial class GuiSuite
                 if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
-                    frame!.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                    frame!.Save( Path.Combine( captures, "source-options-" + theme + ".png" ), PngBitmapEncoderOptions.Default );
                 }
-                var margin = editor.TextArea.LeftMargins.OfType<AvaloniaEdit.Folding.FoldingMargin>().Single();
-                Check( ( ( Avalonia.Media.ISolidColorBrush ) margin.FoldingMarkerBrush ).Color == ( ( Avalonia.Media.ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Muted" )! ).Color );
+                var margin = editor.TextArea.LeftMargins.OfType<FoldingMargin>().Single();
+                Check( ( ( ISolidColorBrush ) margin.FoldingMarkerBrush ).Color == ( ( ISolidColorBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Muted" )! ).Color );
             }
             Check( buffer.Draft == text && other.Draft == pending && book.GetDocumentSource( "second.xhtml" ) != text && Preserved( original, bytes ) );
             editor.Text = "<html><broken>";
@@ -475,7 +487,7 @@ internal sealed partial class GuiSuite
             var book = seed.Project.After!;
             var path = book.Resources.Keys.Single( path => path.EndsWith( ".css", StringComparison.OrdinalIgnoreCase ) );
             const string css = "@media print {\n  .a[data-x='('] {\n    content: \"{}\";\n    margin:calc((2px + 1px));\n  }\n}\n/* ignored {} */";
-            book.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( css ) ];
+            book.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( css ) ];
             var studio = OpenRevision( book );
             Execute( studio, "stylesheet" );
             studio.DialogAnswers.SourceView = current => Task.FromResult<SourceViewChoice?>( current with
@@ -503,7 +515,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             KeyStroke( studio, Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null );
             Check( editor.Text == expected && studio.Session.HasDrafts );
-            Check( book.Resources[ path ].SequenceEqual( System.Text.Encoding.UTF8.GetBytes( css ) ) );
+            Check( book.Resources[ path ].SequenceEqual( Encoding.UTF8.GetBytes( css ) ) );
             Check( studio.SearchCommandsFor( "source-replace" ).Single().DisabledReason is null );
             Execute( studio, "undo" );
             Check( editor.Text == before && !studio.Session.HasDrafts );
@@ -532,7 +544,7 @@ internal sealed partial class GuiSuite
             var dirty = studio.Session.Dirty;
             editor.CaretOffset = editor.Text.IndexOf( "www", StringComparison.Ordinal ) + 3;
             var caret = editor.CaretOffset;
-            var wrap = studio.Commands[ "source-word-wrap" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().Single();
+            var wrap = studio.Commands[ "source-word-wrap" ].OfType<ToggleButton>().Single();
             Check( wrap is { IsEnabled: true, IsChecked: false } && !editor.WordWrap );
             wrap.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -550,7 +562,7 @@ internal sealed partial class GuiSuite
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
             {
                 Directory.CreateDirectory( captures );
-                dialog.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-preferences.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                dialog.CaptureRenderedFrame()?.Save( Path.Combine( captures, "source-preferences.png" ), PngBitmapEncoderOptions.Default );
             }
             dialog.Height = 420;
             dialog.UpdateLayout();
@@ -664,7 +676,7 @@ internal sealed partial class GuiSuite
                     switch ( field )
                     {
                         case "null-anchor":
-                            node[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
+                            node[ "Mapping" ]![ "Anchors" ] = new JsonArray( ( JsonNode? ) null );
                             break;
                         case "unknown-scope":
                             node[ "Options" ]![ "Scope" ] = 999;

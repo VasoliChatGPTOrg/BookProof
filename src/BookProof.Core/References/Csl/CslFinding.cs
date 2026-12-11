@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.Core;
 
 public enum CslFindingKind
@@ -78,5 +80,5 @@ internal sealed class CslFindingLog
 
     internal ImmutableArray<CslFinding> ToImmutable() => _omitted == 0
         ? [ .. _findings ]
-        : [ .. _findings, new CslFinding( CslFindingKind.FindingsOmitted, _omitted.ToString( System.Globalization.CultureInfo.InvariantCulture ) ) ];
+        : [ .. _findings, new CslFinding( CslFindingKind.FindingsOmitted, _omitted.ToString( CultureInfo.InvariantCulture ) ) ];
 }

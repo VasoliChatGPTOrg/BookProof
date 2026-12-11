@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -99,7 +101,7 @@ internal sealed partial class GuiSuite
         // A request nobody answers is stopped when it is cancelled.
         File.WriteAllText( Path.Combine( directory, "mode" ), "hang" );
         using var cancel = new CancellationTokenSource( TimeSpan.FromMilliseconds( 300 ) );
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         var hanging = store.ReadAsync( key, cancel.Token );
         Pump( hanging.ContinueWith( _ =>
         {

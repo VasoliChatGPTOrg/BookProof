@@ -1,3 +1,10 @@
+using System.Text.Json;
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
+using Avalonia.Input.Platform;
+using Avalonia.Media;
+using AvaloniaEdit.Document;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -52,7 +59,7 @@ internal sealed partial class GuiSuite
             {
                 AllowedClasses = With( profile.AllowedClasses, "profile-changed" )
             } );
-            item.Complete( editor.TextArea, new AvaloniaEdit.Document.SimpleSegment( editor.CaretOffset - 2, 2 ), EventArgs.Empty );
+            item.Complete( editor.TextArea, new SimpleSegment( editor.CaretOffset - 2, 2 ), EventArgs.Empty );
             Check( editor.Text == source && studio.GlobalStatus.Text!.Contains( "context changed" ) );
             studio.ActiveSourceCompletion?.Close();
             editor.Text = baseline[ .. baseline.LastIndexOf( "</body>", StringComparison.Ordinal ) ] + "<st";
@@ -65,7 +72,7 @@ internal sealed partial class GuiSuite
             var offset = editor.CaretOffset - 2;
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "<title>", "<title>New " ) );
             var newer = buffer.Draft;
-            item.Complete( editor.TextArea, new AvaloniaEdit.Document.SimpleSegment( offset, 2 ), EventArgs.Empty );
+            item.Complete( editor.TextArea, new SimpleSegment( offset, 2 ), EventArgs.Empty );
             Check( buffer.Draft == newer && studio.GlobalStatus.Text!.Contains( "context changed" ) );
             studio.ActiveSourceCompletion?.Close();
             editor.Text = "<!-- incomplete";
@@ -471,7 +478,7 @@ internal sealed partial class GuiSuite
             var path = Path.Combine( TempDirectory, "validation-report.json" );
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
             Execute( studio, "report" );
-            using ( var json = System.Text.Json.JsonDocument.Parse( File.ReadAllText( path ) ) )
+            using ( var json = JsonDocument.Parse( File.ReadAllText( path ) ) )
             {
                 var value = json.RootElement;
                 Check( value.GetProperty( "capturedProjectVersion" ).GetInt64() == captured && value.GetProperty( "scope" ).GetString() == "Committed revision + original semantic audit" );
@@ -491,7 +498,7 @@ internal sealed partial class GuiSuite
             var failed = studio.CreateValidationReport();
             Check( !failed.ValidationCompleted && failed.Failure!.Contains( "AllowedElements" ) && studio.Commands[ "report" ].All( control => control.IsEnabled ) );
             Execute( studio, "report" );
-            using ( var json = System.Text.Json.JsonDocument.Parse( File.ReadAllText( path ) ) )
+            using ( var json = JsonDocument.Parse( File.ReadAllText( path ) ) )
             {
                 Check( !json.RootElement.GetProperty( "validationCompleted" ).GetBoolean() );
             }
@@ -568,13 +575,13 @@ internal sealed partial class GuiSuite
             var paragraph = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().First( block => block.Tag is DocumentLocation
             {
                 Side: BookSide.Original
-            } && block.Inlines!.OfType<Run>().Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
+            } && block.Inlines!.OfType<Run>().Any( run => run.TextDecorations == TextDecorations.Strikethrough ) );
             paragraph.Focus();
             paragraph.SelectAll();
             var selected = paragraph.SelectedText;
             paragraph.ContextMenu!.Items.OfType<MenuItem>().Single( item => item.Header as string == "Copy selected text" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
-            var copy = Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync( studio.Clipboard! );
+            var copy = studio.Clipboard!.TryGetTextAsync();
             Pump( copy );
             Check( copy.GetAwaiter().GetResult() == selected && !string.IsNullOrWhiteSpace( selected ) );
             var change = ComparisonEngine.Compare( before, after, studio.Session.Project.Options ).Changes.First();
@@ -585,7 +592,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Error is not null && studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().Where( block => block.Tag is DocumentLocation
             {
                 Side: BookSide.Revision
-            } ).SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).All( run => run.TextDecorations != Avalonia.Media.TextDecorations.Underline && run.TextDecorations != Avalonia.Media.TextDecorations.Strikethrough ) );
+            } ).SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).All( run => run.TextDecorations != TextDecorations.Underline && run.TextDecorations != TextDecorations.Strikethrough ) );
             Check( Preserved( after, revisionBytes ) && Preserved( before, originalBytes ) && studio.Session.Project.Reviewed.Contains( change.Fingerprint ) );
             buffer.Discard();
             Pump( studio.RefreshLiveAsync() );
@@ -603,15 +610,15 @@ internal sealed partial class GuiSuite
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( block => block.Inlines?.OfType<Run>() ?? [] ).ToArray();
-                Check( runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
-                var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( studio.DocumentStatus );
+                Check( runs.Any( run => run.TextDecorations == TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == TextDecorations.Underline ) );
+                var peer = ControlAutomationPeer.CreatePeerForElement( studio.DocumentStatus );
                 Check( peer.GetHelpText().Contains( "struck through" ) && peer.GetHelpText().Contains( "underlined" ) && peer.GetHelpText().Contains( "additional cue" ) );
             }
             Execute( studio, "view-code" );
-            Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "Raw source view" ) );
+            Check( AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "Raw source view" ) );
             var buffer = AppendToDraft( studio, "book.xhtml", "<!-- uncommitted difference test -->" );
             Execute( studio, "view-design" );
-            Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "without committed difference marks" ) && Preserved( book, bytes ) && buffer.Modified );
+            Check( AutomationProperties.GetHelpText( studio.DocumentStatus )!.Contains( "without committed difference marks" ) && Preserved( book, bytes ) && buffer.Modified );
         } );
 
         Test( "Input opening picker cancellation invalid candidates and stale confirmation preserve every current draft and source",

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Workspace;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;

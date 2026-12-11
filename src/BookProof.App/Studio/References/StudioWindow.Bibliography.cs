@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.References;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -63,7 +64,7 @@ public sealed partial class StudioWindow
         var placement = ProjectBibliographySettings.Placement;
         if ( revision.Documents.LastOrDefault( document => revision.CanEditSource( document.Path ) )?.Path is not { } last )
         {
-            GlobalStatus.Text = Core.Localization.ErrorText.BibliographyNeedsEditableDocument;
+            GlobalStatus.Text = ErrorText.BibliographyNeedsEditableDocument;
             return;
         }
 
@@ -103,7 +104,7 @@ public sealed partial class StudioWindow
             return null;
         if ( existing is not null )
         {
-            GlobalStatus.Text = Core.Localization.ErrorText.Format( Core.Localization.ErrorText.BibliographyAlreadyGenerated, existing );
+            GlobalStatus.Text = ErrorText.Format( ErrorText.BibliographyAlreadyGenerated, existing );
             return null;
         }
 

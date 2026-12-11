@@ -143,7 +143,7 @@ internal sealed partial class CoreSuite
 
         var coordinates = imported.Library.Coordinates;
         var ( a19, a341, b33 ) = ( coordinates[ 0 ], coordinates[ 1 ], coordinates[ 2 ] );
-        Check( a19.Anchor == new CitationAnchor( KantChapter, "k1", KantBoth + " ist die Wissenschaft", 0 ) && b33.Anchor == a19.Anchor && b33.Scheme == KantB.Id,
+        Check( a19.Anchor == new CitationAnchor( KantChapter, "k1", KantBoth + " ist die Wissenschaft" ) && b33.Anchor == a19.Anchor && b33.Scheme == KantB.Id,
             "Parallel A and B markers of one passage do not share its anchor: " + a19.Anchor );
         Check( a19.Provenance == new ReferenceProvenance( ReferenceCertainty.Observed )
         {

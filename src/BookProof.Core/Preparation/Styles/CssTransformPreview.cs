@@ -1,4 +1,5 @@
 using System.Text;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>The value the cascade gives a property and where it comes from: the element's style attribute or a stylesheet selector.</summary>

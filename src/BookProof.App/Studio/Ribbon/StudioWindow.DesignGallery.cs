@@ -1,3 +1,6 @@
+using System.Text;
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -17,14 +20,14 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "apply-book-design", () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Apply ), RevisionUnavailable );
         _commandRouter.Register( "delete-book-design",
             () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Delete ),
-            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
+            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( [ "new-book-design", "edit-book-design", "duplicate-book-design" ], EditDesignDefinitionAsync, _ => RevisionUnavailable() );
         _commandRouter.Register( "export-book-design", ExportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "restore-book-design", RestoreOriginalDesignAsync,
-            () => RevisionUnavailable() ?? ( BookDesignOrigin.IsAvailable( Session.Project.After! ) ? null : Core.Localization.ErrorText.TheBookHasNoOriginalDesign ) );
+            () => RevisionUnavailable() ?? ( BookDesignOrigin.IsAvailable( Session.Project.After! ) ? null : ErrorText.TheBookHasNoOriginalDesign ) );
         _commandRouter.Register( "import-book-design", ImportBookDesignAsync, RevisionUnavailable );
         _commandRouter.Register( "rename-book-design", RenameBookDesignAsync,
-            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? Core.Localization.ErrorText.BuiltinBookThemesAreReadOnly : null ) );
+            () => RevisionUnavailable() ?? ( BookThemes.IsPreset( CurrentBookDesign() ) ? ErrorText.BuiltinBookThemesAreReadOnly : null ) );
         _commandRouter.Register( "preview-book-design",
             async () =>
         {
@@ -82,7 +85,7 @@ public sealed partial class StudioWindow
         if ( await PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] ) is not { } path )
             return;
         var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-        var ( design, palette ) = BookDesignFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+        var ( design, palette ) = BookDesignFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
         var import = BookDesignFile.PreviewImport( context.Book, design, palette );
         if ( !await Dialogs.ImportBookDesignAsync( this, import ) || !StyleManagementCurrent( context ) )
             return;

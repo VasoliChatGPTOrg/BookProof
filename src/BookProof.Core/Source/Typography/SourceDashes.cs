@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>The dash and hyphen characters an author can insert explicitly; nothing is normalized implicitly.</summary>
@@ -14,5 +16,5 @@ public static class SourceDashes
     public const string SoftHyphen = "\u00AD";
 
     /// <summary>The Unicode notation of a single character, for example U+2014.</summary>
-    public static string CodePoint( string character ) => "U+" + char.ConvertToUtf32( character, 0 ).ToString( "X4", System.Globalization.CultureInfo.InvariantCulture );
+    public static string CodePoint( string character ) => "U+" + char.ConvertToUtf32( character, 0 ).ToString( "X4", CultureInfo.InvariantCulture );
 }

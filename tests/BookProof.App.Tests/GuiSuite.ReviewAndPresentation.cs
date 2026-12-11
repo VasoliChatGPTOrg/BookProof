@@ -1,4 +1,8 @@
+using System.Text;
+using Avalonia.Automation;
 using Avalonia.LogicalTree;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -12,7 +16,7 @@ internal sealed partial class GuiSuite
         var item = list.ContainerFromItem( list.SelectedItem! ) ?? throw new InvalidOperationException( "The selected change has no row" );
         var state = item.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-change-review-state" ) );
         var card = item.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-change-card" ) );
-        return ( state.Children.OfType<TextBlock>().Single().Text, state.Children.OfType<Viewbox>().Any(), Avalonia.Automation.AutomationProperties.GetName( card ) );
+        return ( state.Children.OfType<TextBlock>().Single().Text, state.Children.OfType<Viewbox>().Any(), AutomationProperties.GetName( card ) );
     }
 
     private void ReviewAndPresentation()
@@ -23,8 +27,8 @@ internal sealed partial class GuiSuite
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines!.OfType<Run>() ).ToArray();
-            Check( runs.Any( r => r.Text?.Contains( "eror" ) == true && r.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) );
-            Check( runs.Any( r => r.Text?.Contains( "error" ) == true && r.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
+            Check( runs.Any( r => r.Text?.Contains( "eror" ) == true && r.TextDecorations == TextDecorations.Strikethrough ) );
+            Check( runs.Any( r => r.Text?.Contains( "error" ) == true && r.TextDecorations == TextDecorations.Underline ) );
             Check( studio.Session.Project.After.GetDocumentSource( "book.xhtml" ) == source && !studio.Session.HasDrafts );
         } );
 
@@ -88,7 +92,7 @@ internal sealed partial class GuiSuite
             {
                 foreach ( var button in studio.Commands[ command ].OfType<Button>() )
                 {
-                    Check( button.GetVisualDescendants().OfType<Viewbox>().Any() && !string.IsNullOrEmpty( Avalonia.Automation.AutomationProperties.GetName( button ) ),
+                    Check( button.GetVisualDescendants().OfType<Viewbox>().Any() && !string.IsNullOrEmpty( AutomationProperties.GetName( button ) ),
                         $"{command} relies on color without an icon and a name" );
                 }
             }
@@ -169,7 +173,7 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.Home, RawInputModifiers.None, PhysicalKey.Home, null );
             studio.UpdateLayout();
             Check( Math.Abs( split.ColumnDefinitions[ 0 ].ActualWidth - split.ColumnDefinitions[ 2 ].ActualWidth ) < 2 && studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .5 );
-            Check( Avalonia.Automation.AutomationProperties.GetHelpText( divider )?.Contains( "Left/Right" ) == true );
+            Check( AutomationProperties.GetHelpText( divider )?.Contains( "Left/Right" ) == true );
         } );
         Test( "Linked Split edits both views in one buffer and restores its divider from the project",
             () =>
@@ -475,7 +479,7 @@ internal sealed partial class GuiSuite
             Check( dialog.Candidate is null && !Find<Button>( dialog, "StyleApply" ).IsEnabled );
             Find<TextBox>( dialog, "Style-color" ).Text = "#33445580";
             Dispatcher.UIThread.RunJobs();
-            Check( ( ( Avalonia.Media.ISolidColorBrush ) Find<TextBlock>( dialog, "StyleVisualPreview" ).Foreground! ).Color == Avalonia.Media.Color.FromArgb( 128, 51, 68, 85 ),
+            Check( ( ( ISolidColorBrush ) Find<TextBlock>( dialog, "StyleVisualPreview" ).Foreground! ).Color == Color.FromArgb( 128, 51, 68, 85 ),
                 "CSS RGBA color preview used native ARGB ordering" );
             Find<TextBox>( dialog, "Style-color" ).Text = "#445566";
             Dispatcher.UIThread.RunJobs();
@@ -494,7 +498,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } homeCaptures )
             {
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( homeCaptures, "home-styles.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                studio.CaptureRenderedFrame()?.Save( Path.Combine( homeCaptures, "home-styles.png" ), PngBitmapEncoderOptions.Default );
             }
         } );
 
@@ -508,7 +512,7 @@ internal sealed partial class GuiSuite
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             var preview = Find<TextBlock>( dialog, "StyleVisualPreview" );
-            Check( preview is { FontWeight: Avalonia.Media.FontWeight.Bold, FontStyle: Avalonia.Media.FontStyle.Italic }, "Editor preview ignored numeric weight or oblique slant" );
+            Check( preview is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Editor preview ignored numeric weight or oblique slant" );
             var tag = Find<ComboBox>( dialog, "StyleTag" );
             Check( tag.SelectedItem?.ToString() == HtmlTags.Paragraph && tag.Items[ 0 ]?.ToString() == UiText.KeepExistingTag );
             Check( tag.Items.Skip( 1 ).Select( item => item?.ToString() ).SequenceEqual( HtmlGrammar.StyleBlocks ), "Tag choices diverged from the validated style blocks" );
@@ -539,7 +543,7 @@ internal sealed partial class GuiSuite
             var cards = registered.Where( gallery.Contains ).ToArray();
             Check( cards.Length == 1 && registered.Count( quick.Contains ) == 1 && registered.Count( panel.Contains ) == 1 && registered.All( card => gallery.Contains( card ) || quick.Contains( card ) || panel.Contains( card ) ),
                 "Replaced gallery or Styles panel controls stayed registered as commands" );
-            Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: Avalonia.Media.FontWeight.Bold, FontStyle: Avalonia.Media.FontStyle.Italic } ),
+            Check( cards.All( card => ( ( StackPanel ) card.Content! ).Children.OfType<TextBlock>().First() is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic } ),
                 "Gallery specimen ignored numeric weight or oblique slant" );
             studio.UpdateLayout();
             var viewport = cards[ 0 ].FindAncestorOfType<ScrollViewer>()!;
@@ -577,7 +581,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft.Contains( "bp-heading-2" ) );
             Check( Find<TextBlock>( studio, "StudioParagraphTag" ).Text == "h2" );
             var styled = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
-            Check( styled is { FontSize: > 18, FontWeight: Avalonia.Media.FontWeight.Bold }, "Design did not render the saved CSS style" );
+            Check( styled is { FontSize: > 18, FontWeight: FontWeight.Bold }, "Design did not render the saved CSS style" );
             SaveLaidOutCapture( studio, "live-home.png" );
             Execute( studio, "view-code" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
@@ -616,11 +620,11 @@ internal sealed partial class GuiSuite
             Execute( studio, "theme-dark" );
             studio.UpdateLayout();
             Check( StudioThemes.IsDark( studio.ActualThemeVariant ) && studio.FindControl<TextBlock>( "StudioAppearanceStatus" ) is null );
-            PaperShows( Avalonia.Media.Colors.White, "#334455", "dark-light-paper.png" );
+            PaperShows( Colors.White, "#334455", "dark-light-paper.png" );
             Execute( studio, "paper-theme" );
             studio.UpdateLayout();
             Check( studio.State.DarkPaper );
-            PaperShows( Avalonia.Media.Color.Parse( "#1F242C" ), "#E4E8EF", "dark-dark-paper.png" );
+            PaperShows( Color.Parse( "#1F242C" ), "#E4E8EF", "dark-dark-paper.png" );
             Execute( studio, "theme-light" );
             Check( studio.State.DarkPaper );
             Execute( studio, "paper-theme" );
@@ -630,10 +634,10 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Before.OriginalContent.SequenceEqual( original ) && studio.Session.Project.PdfContent.SequenceEqual( pdf ) );
             return;
 
-            void PaperShows( Avalonia.Media.Color paper, string text, string capture )
+            void PaperShows( Color paper, string text, string capture )
             {
-                Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper! ).Color == paper );
-                Check( ( ( Avalonia.Media.ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 ).Foreground! ).Color == Avalonia.Media.Color.Parse( text ) );
+                Check( ( ( ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<DocumentFlowPanel>().Single().Paper! ).Color == paper );
+                Check( ( ( ISolidColorBrush ) studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 ).Foreground! ).Color == Color.Parse( text ) );
                 SaveCapture( studio, capture );
             }
         } );
@@ -706,10 +710,10 @@ internal sealed partial class GuiSuite
             var appearance = StudioAppearance.Current;
             StudioAppearance.Show( AppearancePreference.Light );
             Dispatcher.UIThread.RunJobs();
-            var lightInk = ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color;
+            var lightInk = ( ( ISolidColorBrush ) ruler.Ink! ).Color;
             StudioAppearance.Show( AppearancePreference.Dark );
             Dispatcher.UIThread.RunJobs();
-            Check( ( ( Avalonia.Media.ISolidColorBrush ) ruler.Ink! ).Color != lightInk, "Ruler ink must keep responding to Avalonia theme resources." );
+            Check( ( ( ISolidColorBrush ) ruler.Ink! ).Color != lightInk, "Ruler ink must keep responding to Avalonia theme resources." );
             StudioAppearance.Show( appearance );
             Check( studio.State.ShowRuler && buffer.Modified && buffer.Draft == pending && studio.Session.Project.After.GetDocumentSource( buffer.Path ) == committed );
             SaveCapture( studio, "optional-ruler.png" );
@@ -732,7 +736,7 @@ internal sealed partial class GuiSuite
         Test( "Comparison content scope is independent of visible book scope and pending drafts",
             () =>
         {
-            var before = Task.Run( () => Book.LoadBytesAsync( "original.html", System.Text.Encoding.UTF8.GetBytes( Source( "Alpha main.", "Old note." ) ) ) ).GetAwaiter().GetResult();
+            var before = Task.Run( () => Book.LoadBytesAsync( "original.html", Encoding.UTF8.GetBytes( Source( "Alpha main.", "Old note." ) ) ) ).GetAwaiter().GetResult();
             var after = Sample( "revision.epub" );
             Pump( after.ReplaceDocumentSourceAsync( "book.xhtml", Source( "Beta main.", "New note." ) ) );
             var studio = OpenBooks( before, after );
@@ -767,8 +771,8 @@ internal sealed partial class GuiSuite
         Test( "Code status reports actual caret, source type, encoding and pending UTF8 export",
             () =>
         {
-            System.Text.Encoding.RegisterProvider( System.Text.CodePagesEncodingProvider.Instance );
-            var original = Task.Run( () => Book.LoadBytesAsync( "legacy.html", System.Text.Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'/></head><body><p>Legacy source.</p></body></html>" ) ) ).GetAwaiter().GetResult();
+            Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+            var original = Task.Run( () => Book.LoadBytesAsync( "legacy.html", Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'/></head><body><p>Legacy source.</p></body></html>" ) ) ).GetAwaiter().GetResult();
             var studio = OpenStudio();
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Execute( studio, "view-code" );

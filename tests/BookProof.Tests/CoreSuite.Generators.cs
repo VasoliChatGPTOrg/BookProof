@@ -1,9 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
-using Vipl.BookProof.Generators.Localization;
-using Vipl.BookProof.Generators.Styling;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Vipl.BookProof.Generators.Localization;
+using Vipl.BookProof.Generators.Styling;
 using RoslynText = Microsoft.CodeAnalysis.Text.SourceText;
 
 namespace Vipl.BookProof.Tests;

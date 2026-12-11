@@ -1,6 +1,6 @@
-using Avalonia.Automation;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Avalonia.Automation;
 
 namespace Vipl.BookProof.App;
 

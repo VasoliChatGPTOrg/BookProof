@@ -1,3 +1,6 @@
+using System.Text;
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -96,7 +99,7 @@ public sealed partial class StudioWindow
         if ( await PickLiveAsync( UiText.TransformRulesImport, [ FilePatterns.TransformRulesPattern ] ) is not { } path || _closed )
             return null;
         var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-        return ( Path.GetFileName( path ), System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+        return ( Path.GetFileName( path ), Encoding.UTF8.GetString( bytes.AsSpan() ) );
     }
 
     private async Task<string?> SaveRulesFileAsync( string serialized )
@@ -207,7 +210,7 @@ public sealed partial class StudioWindow
             return;
         if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) )
         {
-            GlobalStatus.Text = Core.Localization.ErrorText.SourceTransformationChanged;
+            GlobalStatus.Text = ErrorText.SourceTransformationChanged;
             return;
         }
 

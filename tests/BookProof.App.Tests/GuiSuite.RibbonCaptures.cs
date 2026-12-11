@@ -1,8 +1,10 @@
-using Avalonia.LogicalTree;
-using Vipl.BookProof.App.Shell.Ribbon;
+using System.Runtime.CompilerServices;
 using Avalonia.Automation;
+using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
+using PeachDrawing.PDF;
 using Vipl.BookProof.App.Dialogs.References;
+using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -210,7 +212,7 @@ internal sealed partial class GuiSuite
             Check( studio.PrintSettings.ProblemsOf( "pageMap" ) is not null, "The page map capture must show the statement the print leaves out" );
             Dispatcher.UIThread.RunJobs();
             SettlePrintPreview( studio );
-            Check( studio.PrintPreview.Artifacts is { } shown && PeachDrawing.PDF.PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
+            Check( studio.PrintPreview.Artifacts is { } shown && PdfPageSource.Open( [ .. shown.PagesPdf ] ).GetPageLabels() is [ "i", .. ],
                 "The preview of the page map capture does not show the labels of the map" );
         } );
 
@@ -467,7 +469,7 @@ internal sealed partial class GuiSuite
     /// <summary>The differently named buttons among <paramref name="buttons"/> that draw the same glyph, one entry per glyph.</summary>
     private static IEnumerable<string> SharedGlyphs( IEnumerable<Button> buttons ) => buttons
         .Select( button => ( Name: AutomationProperties.GetName( button ),
-            Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
+            Glyphs: string.Join( "|", button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => RuntimeHelpers.GetHashCode( path.Data ) ) ) ) )
         .Where( entry => entry.Glyphs.Length > 0 )
         .GroupBy( entry => entry.Glyphs )
         .Where( same => same.Select( entry => entry.Name ).Distinct().Count() > 1 )

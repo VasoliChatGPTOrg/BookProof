@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -306,7 +307,7 @@ public sealed partial record PrintPdfInspection( ImmutableArray<PrintPdfPage> Pa
         var level = XmpValue( xmp, "pdfaid:conformance" );
         var accessible = XmpValue( xmp, "pdfuaid:part" );
         return new( part is null ? null : part + level?.ToUpperInvariant(),
-            int.TryParse( accessible, System.Globalization.CultureInfo.InvariantCulture, out var uaPart ) ? uaPart : null,
+            int.TryParse( accessible, CultureInfo.InvariantCulture, out var uaPart ) ? uaPart : null,
             metadata is not null,
             file.Array( PdfFileSyntax.Entry( catalog, "OutputIntents" ) ).Count > 0 );
     }

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
@@ -105,7 +107,7 @@ internal sealed class BibliographySettingsDialog : StudioDialog
         _use.IsEnabled = valid;
         if ( !valid )
         {
-            _preview.Text = Core.Localization.ErrorText.Format( Core.Localization.ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength );
+            _preview.Text = ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength );
             return;
         }
 

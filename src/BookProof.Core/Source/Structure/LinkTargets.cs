@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
@@ -53,7 +54,7 @@ public sealed partial class LinkTargets
                     .Select( group =>
                     ( path == from ? "" : SourceNavigation.Relative( from, path ) ) + "#" + Uri.EscapeDataString( group.Key! ) ) );
             }
-            catch ( System.Xml.XmlException )
+            catch ( XmlException )
             {
                 // Invalid drafts remain intact and do not contribute guessed targets.
             }
@@ -77,7 +78,7 @@ public sealed partial class LinkTargets
             {
                 elements = [ .. SourceXml.Read( source, ct ).Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml } ).OrderBy( element => element.Start ) ];
             }
-            catch ( System.Xml.XmlException )
+            catch ( XmlException )
             {
                 continue;
             }

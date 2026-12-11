@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The book's styles a style dialog chooses from, and the style selected in the window.</summary>
@@ -12,7 +14,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
     /// <summary>The preview line: the drafts that block the change, or the change's summary.</summary>
     protected static string PreviewStatus( ImmutableArray<string> draftConflicts, string summary ) => draftConflicts.IsEmpty
         ? summary
-        : Core.Localization.ErrorText.Format( Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) );
+        : ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) );
 
     /// <summary>One check box per style, named by style ID, that enables <paramref name="action"/> while any box is checked.</summary>
     protected CheckBox[] StyleCheckList( IEnumerable<NamedStyle> styles, Func<NamedStyle, bool> initiallyChecked, string namePrefix, Button action )

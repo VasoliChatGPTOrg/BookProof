@@ -78,7 +78,7 @@ internal static class PrintRunningOverlay
     /// </summary>
     internal static string Alignment( PrintRunningSettings settings, int pageIndex )
     {
-        var rightHand = ( pageIndex % 2 == 0 ) != settings.BoundRight;
+        var rightHand = pageIndex % 2 == 0 != settings.BoundRight;
         return settings.PageMap.Alignment switch
         {
             PrintRunningAlignment.Outside => rightHand ? "right" : "left",

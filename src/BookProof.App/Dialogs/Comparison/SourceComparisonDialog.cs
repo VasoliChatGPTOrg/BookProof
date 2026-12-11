@@ -1,4 +1,6 @@
+using System.Globalization;
 using Avalonia.Controls.Templates;
+using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Dialogs.Comparison;
 
@@ -29,7 +31,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
             new ComboBox
             {
                 ItemsSource = files.Select( file => UiText.Format( UiText.SourceComparisonFileEntry, FileCaption( file ), file.Changes.Length ) ).ToArray(),
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                HorizontalAlignment = HorizontalAlignment.Stretch
             },
             UiText.SourceComparisonFileLabel );
         _sideBySide = Register( "SourceComparisonSideBySide", new RadioButton
@@ -43,9 +45,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
             Content = UiText.InlineView,
             GroupName = "SourceComparisonView"
         } );
-        _rows = Register( "SourceComparisonRows", new ListBox
-        {
-        }, UiText.SourceComparisonTitle );
+        _rows = Register( "SourceComparisonRows", new ListBox(), UiText.SourceComparisonTitle );
         _position = Register( "SourceComparisonPosition", new TextBlock
         {
             Classes = { StudioClasses.Muted }
@@ -153,7 +153,7 @@ internal sealed class SourceComparisonDialog : StudioDialog
 
     private static TextBlock LineNumber( int? line ) => new()
     {
-        Text = line?.ToString( System.Globalization.CultureInfo.CurrentCulture ) ?? "",
+        Text = line?.ToString( CultureInfo.CurrentCulture ) ?? "",
         Classes = { StudioClasses.SourceLineNumber }
     };
 

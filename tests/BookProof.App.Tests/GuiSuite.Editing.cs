@@ -1,4 +1,10 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
+using Avalonia.Automation;
+using Avalonia.Input.Platform;
+using Avalonia.Media;
+using Avalonia.Platform;
+using AvaloniaEdit.Editing;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -419,7 +425,7 @@ internal sealed partial class GuiSuite
             var ( studio, book, editor ) = OpenNavigationCode();
             var source = editor.Text;
             var start = source.IndexOf( "judgement", StringComparison.Ordinal );
-            editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, start + 9, start );
+            editor.TextArea.Selection = Selection.Create( editor.TextArea, start + 9, start );
             editor.CaretOffset = start;
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
@@ -468,7 +474,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = buffer.Draft;
             studio.Session.UpdateDraft( buffer, "<html" );
-            Check( label.Text == "Drafts unvalidated" && Avalonia.Automation.AutomationProperties.GetHelpText( studio.ValidationStatus )!.Contains( "1 invalid" ) );
+            Check( label.Text == "Drafts unvalidated" && AutomationProperties.GetHelpText( studio.ValidationStatus )!.Contains( "1 invalid" ) );
             studio.ValidationStatus.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && buffer.Draft == "<html" && label.Text == "Drafts unvalidated" );
@@ -559,7 +565,7 @@ internal sealed partial class GuiSuite
                     icon.Width = icon.Height = size;
                     var path = ( Avalonia.Controls.Shapes.Path ) icon.Child!;
                     var second = ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( id ).Child!;
-                    Check( path.Data is Avalonia.Media.StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill is null && path.StrokeThickness == 1.75 );
+                    Check( path.Data is StreamGeometry && ReferenceEquals( path.Data, second.Data ) && path.Fill is null && path.StrokeThickness == 1.75 );
                     paths.Add( path );
                     panel.Children.Add( icon );
                 }
@@ -577,12 +583,12 @@ internal sealed partial class GuiSuite
             gallery.UpdateLayout();
             Dispatcher.UIThread.RunJobs();
             var data = paths.Select( p => p.Data ).ToArray();
-            var light = paths.Select( p => ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color ).ToArray();
-            Check( light.All( c => c == Avalonia.Media.Color.Parse( "#263244" ) ) );
+            var light = paths.Select( p => ( ( ISolidColorBrush ) p.Stroke! ).Color ).ToArray();
+            Check( light.All( c => c == Color.Parse( "#263244" ) ) );
             StudioAppearance.Show( AppearancePreference.Dark );
             Dispatcher.UIThread.RunJobs();
             gallery.UpdateLayout();
-            Check( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( Avalonia.Media.ISolidColorBrush ) p.Stroke! ).Color == Avalonia.Media.Color.Parse( "#E4E8EF" ) ).All( v => v ) );
+            Check( paths.Select( ( p, i ) => ReferenceEquals( p.Data, data[ i ] ) && ( ( ISolidColorBrush ) p.Stroke! ).Color == Color.Parse( "#E4E8EF" ) ).All( v => v ) );
             Check( ReferenceEquals( ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "unknown-icon" ).Child! ).Data,
                 ( ( Avalonia.Controls.Shapes.Path ) StudioControls.Glyph( "document" ).Child! ).Data ) );
             gallery.Close();
@@ -593,7 +599,7 @@ internal sealed partial class GuiSuite
         Test( "Semantic icon brushes match the shared light dark tokens and disabled command state",
             () =>
         {
-            using var tokens = System.Text.Json.JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
+            using var tokens = JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
             var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
             var panel = new StackPanel();
             var paths = new Dictionary<string, Avalonia.Controls.Shapes.Path>();
@@ -623,12 +629,12 @@ internal sealed partial class GuiSuite
                 Classes = { "studio" }
             } );
             gallery.Show();
-            ( AppearancePreference Preference, Avalonia.Platform.PlatformColorValues? Platform, string Key )[] themes =
+            ( AppearancePreference Preference, PlatformColorValues? Platform, string Key )[] themes =
             [
                 ( AppearancePreference.Light, null, "light" ),
                 ( AppearancePreference.Dark, null, "dark" ),
-                ( AppearancePreference.Light, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Light ), "high-contrast-light" ),
-                ( AppearancePreference.Dark, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ), "high-contrast-dark" )
+                ( AppearancePreference.Light, HighContrastPlatform( PlatformThemeVariant.Light ), "high-contrast-light" ),
+                ( AppearancePreference.Dark, HighContrastPlatform( PlatformThemeVariant.Dark ), "high-contrast-dark" )
             ];
             foreach ( var ( preference, platform, key ) in themes )
             {
@@ -644,14 +650,14 @@ internal sealed partial class GuiSuite
                         "selected" => "accent",
                         _ => role
                     };
-                    Check( ( ( Avalonia.Media.ISolidColorBrush ) path.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( token ).GetString()! ),
+                    Check( ( ( ISolidColorBrush ) path.Stroke! ).Color == Color.Parse( theme.GetProperty( token ).GetString()! ),
                         key + " " + role );
                 }
                 var disabled = button.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
-                Check( ( ( Avalonia.Media.ISolidColorBrush ) disabled.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( "disabled" ).GetString()! ) );
+                Check( ( ( ISolidColorBrush ) disabled.Stroke! ).Color == Color.Parse( theme.GetProperty( "disabled" ).GetString()! ) );
                 button.IsEnabled = true;
                 Dispatcher.UIThread.RunJobs();
-                Check( ( ( Avalonia.Media.ISolidColorBrush ) disabled.Stroke! ).Color == Avalonia.Media.Color.Parse( theme.GetProperty( "success" ).GetString()! ) );
+                Check( ( ( ISolidColorBrush ) disabled.Stroke! ).Color == Color.Parse( theme.GetProperty( "success" ).GetString()! ) );
                 button.IsEnabled = false;
             }
             gallery.Close();
@@ -710,7 +716,7 @@ internal sealed partial class GuiSuite
                             Check( ClipboardText() == selected );
                             studio.KeyTextInput( "BROKEN" );
                             Dispatcher.UIThread.RunJobs();
-                            Check( display.SelectedText == selected && Avalonia.Automation.AutomationProperties.GetHelpText( display )!.Contains( "Read-only original" ) );
+                            Check( display.SelectedText == selected && AutomationProperties.GetHelpText( display )!.Contains( "Read-only original" ) );
                         }
                         Check( studio.Session.Buffers.Where( b => b.Side == BookSide.Original ).All( b => b is { ReadOnly: true, Modified: false } ) && revision.Draft == pending && Preserved( original, bytes ) );
                     }
@@ -733,7 +739,7 @@ internal sealed partial class GuiSuite
 
             string? ClipboardText()
             {
-                var task = Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync( studio.Clipboard! );
+                var task = studio.Clipboard!.TryGetTextAsync();
                 Pump( task );
                 return task.GetAwaiter().GetResult();
             }

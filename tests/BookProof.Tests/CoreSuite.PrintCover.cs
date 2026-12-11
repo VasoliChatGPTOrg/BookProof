@@ -1,4 +1,3 @@
-using System.Xml.Linq;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;

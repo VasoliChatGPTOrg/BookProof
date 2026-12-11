@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using AvaloniaEdit.Rendering;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
@@ -113,7 +114,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RevealCodeCaret( BookSide side, AvaloniaEdit.TextEditor code )
+    private void RevealCodeCaret( BookSide side, TextEditor code )
     {
         SourceFeatures.GetValueOrDefault( code )?.Reveal( code.SelectionStart, code.SelectionLength );
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );

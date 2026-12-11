@@ -1,7 +1,7 @@
+using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
-using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 

@@ -1,3 +1,4 @@
+using Avalonia.Controls.Primitives;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -33,7 +34,7 @@ public sealed partial class StudioWindow
     {
         var icon = new ContentControl();
         var title = ChromeText( "", StudioClasses.Strong );
-        var pin = new Avalonia.Controls.Primitives.ToggleButton
+        var pin = new ToggleButton
         {
             Content = Glyph( "pin" ),
             Classes =

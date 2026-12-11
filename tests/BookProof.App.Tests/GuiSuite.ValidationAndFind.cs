@@ -1,4 +1,6 @@
+using Avalonia.Automation;
 using Avalonia.LogicalTree;
+using AvaloniaEdit.Editing;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -60,7 +62,7 @@ internal sealed partial class GuiSuite
             find.Query = "word";
             Check( find is { Scope: 0, Rendered: false } && changes > 0 && ( ( Expander ) names.Find( "StudioReplacementTools" )! ).IsExpanded );
             var status = ( TextBlock ) names.Find( "StudioFindStatus" )!;
-            Check( status.Text == "No matches" && Avalonia.Automation.AutomationProperties.GetName( status ) == "No matches" );
+            Check( status.Text == "No matches" && AutomationProperties.GetName( status ) == "No matches" );
             var error = new InspectionRow( "Issues", "Rule", "Error finding", "one.xhtml", "Error" )
             {
                 Source = new( BookSide.Revision, "one.xhtml", "<p>checked</p>" )
@@ -418,11 +420,11 @@ internal sealed partial class GuiSuite
             var expected = string.Join( " · ", families.Select( count => UiText.Format( UiText.ValidationFamilyCount, UiText.Caption( count.Family ), count.Count ) ) );
             Check( families.Select( count => count.Family ).Contains( ValidationRuleFamily.LinksAndIds ) && families.Select( count => count.Family ).Contains( ValidationRuleFamily.Css )
                 && families.Select( count => count.Family ).Contains( ValidationRuleFamily.Markup ) && counter.IsVisible && counter.Text == expected
-                && Avalonia.Automation.AutomationProperties.GetName( counter ) == UiText.Format( UiText.ValidationFamilyCountsName, expected ) && !counter.Classes.Contains( "studio-validation-stale" ),
+                && AutomationProperties.GetName( counter ) == UiText.Format( UiText.ValidationFamilyCountsName, expected ) && !counter.Classes.Contains( "studio-validation-stale" ),
                 "The category counter does not count the current validation by rule family: " + counter.Text );
             var menu = OpenRibbonMenu( validationTab, "problem-category-css" );
             var offered = ( ( MenuFlyout ) menu.Flyout! ).Items.OfType<MenuItem>().Select( item => ( string ) item.Tag! ).ToArray();
-            Check( Avalonia.Automation.AutomationProperties.GetName( menu ) == UiText.RibbonProblemCategory && offered.SequenceEqual( ValidationCategoryCommands.Ids )
+            Check( AutomationProperties.GetName( menu ) == UiText.RibbonProblemCategory && offered.SequenceEqual( ValidationCategoryCommands.Ids )
                 && ValidationCategoryCommands.Commands.Where( command => command.Family is not null ).Select( command => command.Family!.Value ).SequenceEqual( ProblemsPanel.FilteredFamilies ),
                 "The category menu is not named or does not offer one command for each filtered rule family" );
 
@@ -451,7 +453,7 @@ internal sealed partial class GuiSuite
                 "Every severity of the chosen category was not listed again" );
 
             // The panel's category filter is named and moves with the arrow keys like the severity filter.
-            Check( Avalonia.Automation.AutomationProperties.GetName( category ) == UiText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
+            Check( AutomationProperties.GetName( category ) == UiText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
             Execute( studio, ValidationCategoryCommands.All );
             category.Focus();
             category.RaiseEvent( new KeyEventArgs
@@ -496,7 +498,7 @@ internal sealed partial class GuiSuite
                 && studio.Commands[ "validation-cancel" ].All( control => !control.IsEnabled ), "Cancel must wait for a running validation" );
             var placements = studio.Commands[ "validation-cancel" ].ToLookup( control => control.GetLogicalAncestors().OfType<TabItem>().FirstOrDefault()?.Tag );
             var epubCancel = placements[ StudioRibbonTab.Epub ].OfType<Button>().Single();
-            Check( placements[ StudioRibbonTab.Validation ].Any() && Avalonia.Automation.AutomationProperties.GetName( epubCancel ) == UiText.CancelRunningValidation,
+            Check( placements[ StudioRibbonTab.Validation ].Any() && AutomationProperties.GetName( epubCancel ) == UiText.CancelRunningValidation,
                 "Cancel must be one command placed in the Validation ribbon and, with its name, in the EPUB ribbon" );
 
             var validation = gate.StartOutdatedValidation( studio );
@@ -703,7 +705,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             var start = editor.Text.IndexOf( "judgement", StringComparison.Ordinal );
             var end = start + "judgement".Length;
-            editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, end, start );
+            editor.TextArea.Selection = Selection.Create( editor.TextArea, end, start );
             editor.CaretOffset = start;
             Dispatcher.UIThread.RunJobs();
             var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
@@ -748,7 +750,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             var start = editor.Text.IndexOf( "inline anchor", StringComparison.Ordinal );
             var end = start + 6;
-            editor.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( editor.TextArea, end, start );
+            editor.TextArea.Selection = Selection.Create( editor.TextArea, end, start );
             editor.CaretOffset = start;
             editor.ScrollToLine( editor.Document.GetLineByOffset( start ).LineNumber );
             Dispatcher.UIThread.RunJobs();

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>What to do when an added profile has the identity or the name of a kept one.</summary>
@@ -61,7 +63,7 @@ public static class PrintProfileLibrary
     {
         var taken = kept.Select( profile => profile.Name ).ToHashSet( StringComparer.OrdinalIgnoreCase );
         return Enumerable.Range( 2, int.MaxValue - 2 )
-            .Select( number => " " + number.ToString( System.Globalization.CultureInfo.InvariantCulture ) )
+            .Select( number => " " + number.ToString( CultureInfo.InvariantCulture ) )
             .Select( suffix => name[ .. Math.Min( name.Length, PrintProfiles.MaximumNameLength - suffix.Length ) ].TrimEnd() + suffix )
             .First( candidate => !taken.Contains( candidate ) );
     }

@@ -1,3 +1,8 @@
+using System.Collections.Concurrent;
+using System.Text;
+using Avalonia.Automation;
+using Avalonia.Media.Imaging;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -15,7 +20,7 @@ internal sealed partial class GuiSuite
     private void LoadRomanBooks( StudioWindow studio )
     {
         var source = File.ReadAllText( Path.Combine( _repositoryRoot, "samples/original.html" ) ).Replace( "aria-label=\"2\"", "aria-label=\"ii\"" );
-        Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
+        Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "roman.html", Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
     }
 
@@ -61,7 +66,7 @@ internal sealed partial class GuiSuite
             PumpPosition( studio );
             var status = studio.PositionStatus.Text!;
             Check( status.Contains( "EPUB p. 3" ) && status.Contains( "PDF page 2/3" ) && status.Contains( "¶5" ) && status.Contains( "Editor sheet" ), status );
-            Check( Avalonia.Automation.AutomationProperties.GetHelpText( studio.PositionStatus )!.Contains( "book.xhtml" ) );
+            Check( AutomationProperties.GetHelpText( studio.PositionStatus )!.Contains( "book.xhtml" ) );
             Execute( studio, "continuous" );
             PumpPosition( studio );
             Check( !studio.PositionStatus.Text!.Contains( "Editor sheet" ) );
@@ -112,20 +117,20 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenStudio();
             const string source = "<html><head><title>Printed</title></head><body><h1>Printed pages</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Printed text.</p></body></html>";
-            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "printed.html", System.Text.Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
+            Pump( studio.LoadBookAsync( BookSide.Original, Task.Run( () => Book.LoadBytesAsync( "printed.html", Encoding.UTF8.GetBytes( source ) ) ).GetAwaiter().GetResult() ) );
             foreach ( var flow in new[] { "pages", "continuous" } )
             {
                 Pump( studio.ExecuteAsync( flow ) );
                 var tree = Find<TreeView>( studio, "StudioBookTree" );
                 var page = TreeNodes( tree ).Single( n => n.Header is "EPUB page vii" );
-                Check( Avalonia.Automation.AutomationProperties.GetName( page )!.Contains( "EPUB page vii" ) );
+                Check( AutomationProperties.GetName( page )!.Contains( "EPUB page vii" ) );
                 tree.SelectedItem = page;
                 Dispatcher.UIThread.RunJobs();
                 PumpPosition( studio );
                 Check( studio.PositionStatus.Text!.Contains( "EPUB p. vii" ), studio.PositionStatus.Text! );
                 Check( studio.PositionStatus.Text.Contains( "Editor sheet" ) == ( flow == "pages" ) );
             }
-            Check( !studio.Session.HasDrafts && studio.Session.Project.Before!.Resources[ "printed.html" ].SequenceEqual( System.Text.Encoding.UTF8.GetBytes( source ) ) );
+            Check( !studio.Session.HasDrafts && studio.Session.Project.Before!.Resources[ "printed.html" ].SequenceEqual( Encoding.UTF8.GetBytes( source ) ) );
         } );
 
         Test( "Three-source semantic navigation retains independent zoom and distinct paragraph geometry",
@@ -225,7 +230,7 @@ internal sealed partial class GuiSuite
                 Directory.CreateDirectory( captures );
                 Execute( studio, "focus-pdf-alignment" );
                 studio.UpdateLayout();
-                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-anchor-manager.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "pdf-anchor-manager.png" ), PngBitmapEncoderOptions.Default );
             }
             studio.CloseTestSession();
         } );
@@ -317,8 +322,8 @@ internal sealed partial class GuiSuite
         Test( "PDF page cache coalesces workers bounds LRU memory retries errors and cancels retired in-flight requests before native work returns",
             () =>
         {
-            var calls = new System.Collections.Concurrent.ConcurrentDictionary<int, int>();
-            var returned = new System.Collections.Concurrent.ConcurrentDictionary<int, bool>();
+            var calls = new ConcurrentDictionary<int, int>();
+            var returned = new ConcurrentDictionary<int, bool>();
             var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
             using var gate = new ManualResetEventSlim();
             var blockedPage = 1;
@@ -449,10 +454,10 @@ internal sealed partial class GuiSuite
             input.Value = 1;
             Dispatcher.UIThread.RunJobs();
             Pump( studio.PdfRenderTask );
-            Check( image.IsVisible && ( ( Avalonia.Media.Imaging.Bitmap ) image.Source! ).PixelSize.Width == 21 );
+            Check( image.IsVisible && ( ( Bitmap ) image.Source! ).PixelSize.Width == 21 );
             gate.Set();
             Pump( delayed );
-            Check( studio.Session.Project.PdfPage == 1 && ( ( Avalonia.Media.Imaging.Bitmap ) image.Source! ).PixelSize.Width == 21 && code.CaretOffset == 30 );
+            Check( studio.Session.Project.PdfPage == 1 && ( ( Bitmap ) image.Source! ).PixelSize.Width == 21 && code.CaretOffset == 30 );
             input.Value = 2;
             Dispatcher.UIThread.RunJobs();
             try
@@ -465,7 +470,7 @@ internal sealed partial class GuiSuite
             Check( !image.IsVisible && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.IsVisible && t.Text!.Contains( "PDF page 2 could not be rendered" ) ) );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Button>().Single( button => studio.Commands[ "pdf-retry" ].Contains( button ) ).IsVisible );
             Execute( studio, "pdf-retry" );
-            Check( image.IsVisible && ( ( Avalonia.Media.Imaging.Bitmap ) image.Source! ).PixelSize.Width == 22 && attempts == 2 && ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
+            Check( image.IsVisible && ( ( Bitmap ) image.Source! ).PixelSize.Width == 22 && attempts == 2 && ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) );
             studio.CloseTestSession();
         } );
         Test( "Late PDF workers cannot replace a new scan or repopulate a closed workspace",
@@ -511,10 +516,10 @@ internal sealed partial class GuiSuite
             Pump( oldEntered.Task );
             Pump( studio.LoadLivePdfAsync( replacement, "new-scan.pdf" ) );
             var image = studio.EditorHost.GetVisualDescendants().OfType<Image>().Single( i => i.Source is not null );
-            Check( ( ( Avalonia.Media.Imaging.Bitmap ) image.Source! ).PixelSize.Width == 41 && studio.Session.Project.PdfPage == 1 );
+            Check( ( ( Bitmap ) image.Source! ).PixelSize.Width == 41 && studio.Session.Project.PdfPage == 1 );
             oldGate.Set();
             Pump( obsolete );
-            Check( studio.Session.Project.PdfName == "new-scan.pdf" && ( ( Avalonia.Media.Imaging.Bitmap ) image.Source! ).PixelSize.Width == 41 && studio.PdfRenderer.CachedPages == 1 );
+            Check( studio.Session.Project.PdfName == "new-scan.pdf" && ( ( Bitmap ) image.Source! ).PixelSize.Width == 41 && studio.PdfRenderer.CachedPages == 1 );
             input = studio.EditorHost.GetVisualDescendants().OfType<NumericUpDown>().Single();
             input.Value = 2;
             Dispatcher.UIThread.RunJobs();
@@ -559,7 +564,7 @@ internal sealed partial class GuiSuite
             KeyStroke( studio, Key.Home, RawInputModifiers.None, PhysicalKey.Home, null );
             studio.UpdateLayout();
             Check( studio.State.ThreeWayPaneWeights.All( v => Math.Abs( v - 1d / 3 ) < 1e-9 ) && Math.Abs( columns.ColumnDefinitions[ 0 ].ActualWidth - columns.ColumnDefinitions[ 4 ].ActualWidth ) < 2 );
-            Check( Avalonia.Automation.AutomationProperties.GetName( dividers[ 0 ] )!.Contains( "PDF and Original" ) && Avalonia.Automation.AutomationProperties.GetHelpText( dividers[ 1 ] )!.Contains( "Left/Right" ) );
+            Check( AutomationProperties.GetName( dividers[ 0 ] )!.Contains( "PDF and Original" ) && AutomationProperties.GetHelpText( dividers[ 1 ] )!.Contains( "Left/Right" ) );
             Execute( studio, "focus-inspector" );
             studio.UpdateLayout();
             Check( studio.InspectorHost.IsVisible );
@@ -775,8 +780,8 @@ internal sealed partial class GuiSuite
             first.TextArea.Focus();
             KeyStroke( studio, Key.A, CommandKey, PhysicalKey.A, "a" );
             Check( first.SelectionLength == first.Text.Length && second.SelectionLength == 0 );
-            var boundaries = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where( t => Avalonia.Automation.AutomationProperties.GetName( t )?.Contains( "resource boundary:" ) == true ).ToArray();
-            Check( boundaries.Length == 2 && boundaries.All( t => Avalonia.Automation.AutomationProperties.GetHelpText( t )!.Contains( "not available here" ) ) );
+            var boundaries = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Where( t => AutomationProperties.GetName( t )?.Contains( "resource boundary:" ) == true ).ToArray();
+            Check( boundaries.Length == 2 && boundaries.All( t => AutomationProperties.GetHelpText( t )!.Contains( "not available here" ) ) );
             first.Text = "<html";
             Execute( studio, "view-split" );
             Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ) is { Draft: "<html", Error: not null } && studio.Session.Open( BookSide.Revision, "second.xhtml" ).Draft == preserved );

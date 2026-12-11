@@ -1,3 +1,4 @@
+using System.Text;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -38,7 +39,7 @@ internal sealed partial class GuiSuite
         const string revisedOnly = "<p id='inserted'>A longer independent addition. Additional prose occupies several lines before any reliable correspondence.</p>";
         const string firstHalf = "The first fragment stays here.";
         const string secondHalf = "The next fragment becomes a different paragraph.";
-        var original = Completed( Book.LoadBytesAsync( "anchors.html", System.Text.Encoding.UTF8.GetBytes( Xhtml( opening + originalOnly +
+        var original = Completed( Book.LoadBytesAsync( "anchors.html", Encoding.UTF8.GetBytes( Xhtml( opening + originalOnly +
             repeated + "<p id='whole'>" + firstHalf + " " + secondHalf + "</p>" + next + moved + repeated + end ) ) ) );
         var revision = NavigationBook();
         Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml", Xhtml( opening + revisedOnly + repeated +

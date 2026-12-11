@@ -1,4 +1,10 @@
+using System.Diagnostics;
+using System.Text;
+using System.Xml.Linq;
+using Avalonia.Media.Imaging;
 using Microsoft.Extensions.DependencyInjection;
+using SkiaSharp;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -497,7 +503,7 @@ internal sealed partial class GuiSuite : IDisposable
     /// The demo in manual three-way comparison after <paramref name="commands"/>, with the Revision book source active in
     /// <paramref name="view"/>, with that source's buffer and Code editor.
     /// </summary>
-    private ( StudioWindow Studio, SourceBuffer Buffer, AvaloniaEdit.TextEditor Code ) StartupThreeWayRevision( string view, params string[] commands )
+    private ( StudioWindow Studio, SourceBuffer Buffer, TextEditor Code ) StartupThreeWayRevision( string view, params string[] commands )
     {
         var studio = StartupDemo();
         Execute( studio, [ "three-way", "sync-manual", .. commands ] );
@@ -514,7 +520,7 @@ internal sealed partial class GuiSuite : IDisposable
     }
 
     /// <summary>Shows the Revision book source in Code and drafts <paramref name="replacement"/> over its OCR error.</summary>
-    private static ( SourceBuffer Buffer, AvaloniaEdit.TextEditor Code, string Draft ) DraftRevisionCode( StudioWindow studio, string replacement )
+    private static ( SourceBuffer Buffer, TextEditor Code, string Draft ) DraftRevisionCode( StudioWindow studio, string replacement )
     {
         Execute( studio, "view-code" );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -532,24 +538,24 @@ internal sealed partial class GuiSuite : IDisposable
     }
 
     /// <summary>Rewrites the book's package document with <paramref name="edit"/>, which receives the package and its namespace.</summary>
-    private static void EditPackage( Book book, Action<System.Xml.Linq.XDocument, System.Xml.Linq.XNamespace> edit )
+    private static void EditPackage( Book book, Action<XDocument, XNamespace> edit )
     {
         var package = Book.ReadXml( book.Resources[ book.PackagePath! ] );
         edit( package, package.Root!.Name.Namespace );
-        book.Resources[ book.PackagePath! ] = [ .. System.Text.Encoding.UTF8.GetBytes( package.ToString() ) ];
+        book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
     }
 
     /// <summary>Appends a package element with <paramref name="attributes"/> to the package's only <paramref name="parent"/>.</summary>
     private static void AppendPackageElement( Book book, string parent, string name, params ( string Name, string Value )[] attributes ) =>
         EditPackage( book,
             ( package, ns ) => package.Descendants( ns + parent ).Single().Add(
-                new System.Xml.Linq.XElement( ns + name, attributes.Select( attribute => new System.Xml.Linq.XAttribute( attribute.Name, attribute.Value ) ) ) ) );
+                new XElement( ns + name, attributes.Select( attribute => new XAttribute( attribute.Name, attribute.Value ) ) ) ) );
 
     /// <summary>Adds a resource with the text <paramref name="content"/> to the book and its manifest.</summary>
     private static void AddManifestResource( Book book, string id, string href, string mediaType, string content )
     {
         AppendPackageElement( book, "manifest", "item", ( "id", id ), ( "href", href ), ( "media-type", mediaType ) );
-        book.Resources[ href ] = [ .. System.Text.Encoding.UTF8.GetBytes( content ) ];
+        book.Resources[ href ] = [ .. Encoding.UTF8.GetBytes( content ) ];
     }
 
     /// <summary>Adds an XHTML document with <paramref name="source"/> to the book's manifest and the end of its spine.</summary>
@@ -562,7 +568,7 @@ internal sealed partial class GuiSuite : IDisposable
     /// <summary>Replaces the navigation document of the sample and reloads the book from its exported bytes.</summary>
     private static async Task<Book> WithNavigationAsync( Book book, string navigation )
     {
-        book.Resources[ "nav.xhtml" ] = [ .. System.Text.Encoding.UTF8.GetBytes( navigation ) ];
+        book.Resources[ "nav.xhtml" ] = [ .. Encoding.UTF8.GetBytes( navigation ) ];
         return await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync() );
     }
 
@@ -586,7 +592,7 @@ internal sealed partial class GuiSuite : IDisposable
         throw new CheckFailedException( "Position status did not settle after queued view updates." );
     }
 
-    private static ( ScrollViewer Scroll, double Origin, bool Outer ) SourceViewport( AvaloniaEdit.TextEditor editor )
+    private static ( ScrollViewer Scroll, double Origin, bool Outer ) SourceViewport( TextEditor editor )
     {
         var outer = editor.GetVisualAncestors().OfType<ScrollViewer>().FirstOrDefault( viewer => viewer.Content is StackPanel { Classes: var classes } && classes.Contains( "studio-resource-stack" ) );
         if ( outer?.Content is Control content )
@@ -598,13 +604,13 @@ internal sealed partial class GuiSuite : IDisposable
         return ( inner, 0, false );
     }
 
-    private static double SourceScrollY( AvaloniaEdit.TextEditor editor )
+    private static double SourceScrollY( TextEditor editor )
     {
         var ( scroll, origin, outer ) = SourceViewport( editor );
         return scroll.Offset.Y - origin + ( outer ? editor.VerticalOffset : 0 );
     }
 
-    private static void ScrollSource( AvaloniaEdit.TextEditor editor, double y )
+    private static void ScrollSource( TextEditor editor, double y )
     {
         var ( scroll, origin, _ ) = SourceViewport( editor );
         scroll.Offset = new( scroll.Offset.X, origin + y );
@@ -612,29 +618,29 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static byte[] PdfPng( int width )
     {
-        using var bitmap = new SkiaSharp.SKBitmap( width, 40 );
-        using var canvas = new SkiaSharp.SKCanvas( bitmap );
-        canvas.Clear( SkiaSharp.SKColors.White );
-        using var encoded = bitmap.Encode( SkiaSharp.SKEncodedImageFormat.Png, 100 );
+        using var bitmap = new SKBitmap( width, 40 );
+        using var canvas = new SKCanvas( bitmap );
+        canvas.Clear( SKColors.White );
+        using var encoded = bitmap.Encode( SKEncodedImageFormat.Png, 100 );
         return encoded.ToArray();
     }
 
     private static byte[] PdfColorPng()
     {
-        using var bitmap = new SkiaSharp.SKBitmap( 4, 1 );
-        bitmap.SetPixel( 0, 0, SkiaSharp.SKColors.Black );
-        bitmap.SetPixel( 1, 0, SkiaSharp.SKColors.White );
-        bitmap.SetPixel( 2, 0, SkiaSharp.SKColors.Red );
-        bitmap.SetPixel( 3, 0, new SkiaSharp.SKColor( 100, 120, 140 ) );
-        using var data = bitmap.Encode( SkiaSharp.SKEncodedImageFormat.Png, 100 );
+        using var bitmap = new SKBitmap( 4, 1 );
+        bitmap.SetPixel( 0, 0, SKColors.Black );
+        bitmap.SetPixel( 1, 0, SKColors.White );
+        bitmap.SetPixel( 2, 0, SKColors.Red );
+        bitmap.SetPixel( 3, 0, new SKColor( 100, 120, 140 ) );
+        using var data = bitmap.Encode( SKEncodedImageFormat.Png, 100 );
         return data.ToArray();
     }
 
-    private static SkiaSharp.SKColor PdfPixel( Avalonia.Media.Imaging.Bitmap bitmap, int x )
+    private static SKColor PdfPixel( Bitmap bitmap, int x )
     {
         using var stream = new MemoryStream();
-        bitmap.Save( stream, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
-        using var decoded = SkiaSharp.SKBitmap.Decode( stream.ToArray() );
+        bitmap.Save( stream, PngBitmapEncoderOptions.Default );
+        using var decoded = SKBitmap.Decode( stream.ToArray() );
         return decoded.GetPixel( x, 0 );
     }
 
@@ -686,7 +692,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static void Pump( Func<Task> currentTask )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         while ( watch.Elapsed < UiWaitTimeout )
         {
             Dispatcher.UIThread.RunJobs();
@@ -715,7 +721,7 @@ internal sealed partial class GuiSuite : IDisposable
 
     private static void WaitForUi( Func<bool> ready, Func<string>? describeState = null )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         while ( !ready() && watch.Elapsed < UiWaitTimeout )
         {
             Dispatcher.UIThread.RunJobs();

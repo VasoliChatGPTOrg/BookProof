@@ -1,3 +1,5 @@
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App.Dialogs.Coordinates;
 
 /// <summary>
@@ -25,7 +27,7 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
         Classes.Add( StudioClasses.SourceCoordinatesDialog );
         _schemes = Register( "SourceCoordinatesScheme", new ComboBox
         {
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         }, UiText.SourceCoordinatesScheme );
         _coordinates = WrappedList( "SourceCoordinatesList", UiText.SourceCoordinatesList );
         _label = TextField( "SourceCoordinatesLabel", "", UiText.SourceCoordinatesLabel );

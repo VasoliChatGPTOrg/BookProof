@@ -1,8 +1,9 @@
-using Avalonia.Controls.Primitives;
-using Avalonia.Layout;
-using Avalonia.Platform;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Platform;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -233,7 +234,7 @@ public sealed partial class StudioWindow : Window
         var refresh = new MenuItem
         {
             Header = UiText.RefreshOutline,
-            InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.F5 )
+            InputGesture = new KeyGesture( Key.F5 )
         };
         Track( "refresh-outline", refresh );
         tree.ContextMenu = new ContextMenu

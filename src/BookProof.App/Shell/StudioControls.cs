@@ -1,10 +1,12 @@
 global using static Vipl.BookProof.App.Shell.StudioControls;
-
+using System.Collections;
+using System.Globalization;
+using System.Text.Json;
 using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using System.Text.Json;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Shell;
 
@@ -160,7 +162,7 @@ internal static class StudioControls
 
     internal static ComboBox Choice<T>( string label, params ViewChoice<T>[] values ) => ChoiceItems( label, values );
 
-    private static ComboBox ChoiceItems( string label, System.Collections.IEnumerable values )
+    private static ComboBox ChoiceItems( string label, IEnumerable values )
     {
         var box = new ComboBox
         {
@@ -192,7 +194,7 @@ internal static class StudioControls
     }
 
     /// <summary>The caption of a group of property rows.</summary>
-    internal static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ), StudioClasses.PropertySection );
+    internal static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( CultureInfo.CurrentUICulture ), StudioClasses.PropertySection );
 
     internal static Control Labeled( string label, Control control )
     {
@@ -293,7 +295,7 @@ internal static class StudioControls
         }
 
         var icons = Icons.Value;
-        var path = new Avalonia.Controls.Shapes.Path
+        var path = new Path
         {
             Width = icons.Grid,
             Height = icons.Grid,

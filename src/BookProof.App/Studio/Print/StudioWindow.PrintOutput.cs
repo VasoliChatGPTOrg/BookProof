@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace Vipl.BookProof.App;
 
 // The output of the Print workspace (#418, #461, #596): the PDF of the print the preview shows, its preflight, the report
@@ -96,7 +98,7 @@ public sealed partial class StudioWindow
                 await SavePrintReportAsync( null );
                 break;
             default:
-                throw new System.Diagnostics.UnreachableException();
+                throw new UnreachableException();
         }
     }
 

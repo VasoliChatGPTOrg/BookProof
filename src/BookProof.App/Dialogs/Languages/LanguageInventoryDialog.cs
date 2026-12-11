@@ -16,9 +16,7 @@ internal sealed class LanguageInventoryDialog : StudioDialog
             ItemsSource = languages
         };
         Describe( choose, UiText.Language );
-        var locations = new ListBox
-        {
-        };
+        var locations = new ListBox();
         Describe( locations, UiText.StyleUsageLocations );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
         var meta = UiText.Format( UiText.LanguageInventoryPackage, metadata.Count == 0 ? UiText.NotSpecified : string.Join( ", ", metadata ) );

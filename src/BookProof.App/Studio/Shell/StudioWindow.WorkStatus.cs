@@ -1,3 +1,6 @@
+using Avalonia.Automation;
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -20,7 +23,7 @@ public sealed partial class StudioWindow
 
     private readonly StackPanel _workStatusControl = new()
     {
-        Orientation = Avalonia.Layout.Orientation.Horizontal,
+        Orientation = Orientation.Horizontal,
         Classes = { StudioClasses.StatusWork },
         IsVisible = false
     };
@@ -29,7 +32,7 @@ public sealed partial class StudioWindow
     private StackPanel WorkStatus()
     {
         _workCancelControl.Content = UiText.Cancel;
-        Avalonia.Automation.AutomationProperties.SetName( _workCancelControl, UiText.CancelRunningWork );
+        AutomationProperties.SetName( _workCancelControl, UiText.CancelRunningWork );
         _workCancelControl.Click += ( _, _ ) => CancelRunningWork();
         _workStatusControl.Children.AddRange( [ Named( "StudioWorkProgress", _workProgressControl ), Named( "StudioWorkLabel", _workLabelControl ), Named( "StudioWorkCancel", _workCancelControl ) ] );
         Work.Changed += ShowRunningWork;

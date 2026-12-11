@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 
 namespace Vipl.BookProof.App.Tests;
@@ -35,11 +37,11 @@ internal sealed partial class GuiSuite
                 var center = button.TranslatePoint( new Point( button.Bounds.Width / 2, button.Bounds.Height / 2 ), studio )!.Value;
                 var hit = studio.InputHitTest( center ) as Visual;
                 Check( hit is not null && ( ReferenceEquals( hit, button ) || hit.GetVisualAncestors().Contains( button ) ),
-                    $"The divider does not pass the pointer to its {Avalonia.Automation.AutomationProperties.GetName( button )} button at {center} in {studio.Bounds}: "
+                    $"The divider does not pass the pointer to its {AutomationProperties.GetName( button )} button at {center} in {studio.Bounds}: "
                     + string.Join( " < ",
                         ( hit is null ? [] : hit.GetVisualAncestors().Prepend( hit ) ).Take( 6 ).Select( visual => visual.GetType().FullName + string.Concat( visual.Classes.Select( name => "." + name ) ) ) )
                     + " · open popups: " + string.Join( ", ",
-                        studio.GetLogicalDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Where( popup => popup.IsOpen ).Select( popup => ( popup.PlacementTarget ?? popup.Parent as Control )?.GetType().Name + "/" + popup.Child?.GetType().Name ) ) );
+                        studio.GetLogicalDescendants().OfType<Popup>().Where( popup => popup.IsOpen ).Select( popup => ( popup.PlacementTarget ?? popup.Parent as Control )?.GetType().Name + "/" + popup.Child?.GetType().Name ) ) );
             }
 
             var leader = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
@@ -123,7 +125,7 @@ internal sealed partial class GuiSuite
                 $"Sync now did not report its result in both places: {studio.GlobalStatus.Text} · detail {SyncDetail()}" );
             studio.CloseTestSession();
             return;
-            string SyncDetail() => Avalonia.Automation.AutomationProperties.GetHelpText( studio.Commands[ "sync" ].First() ) ?? "";
+            string SyncDetail() => AutomationProperties.GetHelpText( studio.Commands[ "sync" ].First() ) ?? "";
         } );
 
         Test( "Scrolling the other book with the wheel makes it lead locked synchronization",

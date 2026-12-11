@@ -1,4 +1,6 @@
 
+using Avalonia.Interactivity;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -21,7 +23,7 @@ public sealed partial class StudioWindow
             ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
             await ExecuteAsync( redo ? "redo" : "undo" );
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            RoutingStrategies.Tunnel,
             true );
     }
 

@@ -1,8 +1,8 @@
+using System.Globalization;
+using System.Text;
 using AngleSharp.Css;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
-using System.Globalization;
-using System.Text;
 
 namespace Vipl.BookProof.Core;
 

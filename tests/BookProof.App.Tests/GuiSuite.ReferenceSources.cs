@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.LogicalTree;
 
 namespace Vipl.BookProof.App.Tests;
@@ -18,7 +19,7 @@ internal sealed partial class GuiSuite
 
         // The selector is one icon with an accessible name; its two choices are independent check boxes.
         var selector = studio.Ribbon.GetLogicalDescendants().OfType<Button>().First( button => button is { Name: "StudioReferenceSources", IsEffectivelyVisible: true } );
-        Check( Avalonia.Automation.AutomationProperties.GetName( selector ) == UiText.VisibleReferenceSources && !selector.GetLogicalDescendants().OfType<TextBlock>().Any(),
+        Check( AutomationProperties.GetName( selector ) == UiText.VisibleReferenceSources && !selector.GetLogicalDescendants().OfType<TextBlock>().Any(),
             "The reference selector is not an icon with an accessible name" );
 
         Execute( studio, "reference-original" );

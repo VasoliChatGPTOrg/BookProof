@@ -13,9 +13,7 @@ internal sealed class StyleUsageDialog : StudioDialog
                 ItemsSource = usage.Select( entry => new DialogOption<StyleUsageEntry>( entry, UiText.Format( UiText.StyleUsageRow, BookStyles.DisplayName( entry.Style ), entry.Uses.Length ) ) ).ToArray()
             },
             UiText.Styles );
-        var uses = Register( "StyleUsageUses", new ListBox
-        {
-        }, UiText.StyleUsageLocations );
+        var uses = Register( "StyleUsageUses", new ListBox(), UiText.StyleUsageLocations );
         var empty = Text( UiText.StyleUsageNone, StudioClasses.Muted );
         var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( uses.SelectedItem as DialogOption<StyleUse> )?.Value );
         Register( "StyleUsageGoTo", go );

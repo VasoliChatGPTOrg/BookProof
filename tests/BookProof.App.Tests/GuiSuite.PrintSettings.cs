@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.App.Shell.Panels;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -158,7 +159,7 @@ internal sealed partial class GuiSuite
     private void PaperAndDevicePickers() => Test( "The paper pickers search the catalog, list favorites first and take custom sizes in the profile unit, and the device pickers offer each device in its role",
         () =>
     {
-        var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( Shell.Panels.PaperFavorites.SettingsFileName );
+        var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( PaperFavorites.SettingsFileName );
         var panel = studio.PrintSettings;
         Execute( studio, "workspace-print" );
         panel.Reveal( PrintSettingCategory.PageSetup );
@@ -680,7 +681,7 @@ internal sealed partial class GuiSuite
     // taking its inspector, entering the Print workspace and running the command that reveals the tested fields,
     // required by the duplicate-code gate (scripts/check_clones.py);
     // owner request 2026-12-06 to refactor instead of extending the test clone list.
-    private ( StudioWindow Studio, Func<bool> Untouched, Shell.Panels.PrintSettingsPanel Panel ) OpenUnstyledPrintInspector( string revealCommand )
+    private ( StudioWindow Studio, Func<bool> Untouched, PrintSettingsPanel Panel ) OpenUnstyledPrintInspector( string revealCommand )
     {
         var ( studio, untouched ) = OpenUnstyledPrintSession();
         var panel = studio.PrintSettings;

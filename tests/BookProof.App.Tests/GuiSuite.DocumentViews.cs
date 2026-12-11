@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -56,7 +57,7 @@ internal sealed partial class GuiSuite
 
             Control Build( SourceBuffer buffer )
             {
-                var editor = new AvaloniaEdit.TextEditor
+                var editor = new TextEditor
                 {
                     Text = buffer.Draft
                 };
@@ -182,7 +183,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var themeHost = new Border();
-            var editor = new AvaloniaEdit.TextEditor
+            var editor = new TextEditor
             {
                 Text = "<root>\n  <section>\n    <p>Text</p>\n  </section>\n</root>"
             };

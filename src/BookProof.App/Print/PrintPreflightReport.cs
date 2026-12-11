@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Print;
 
 /// <summary>The words for what a print cannot do as stated; the preview and the preflight say the same.</summary>
@@ -153,7 +155,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         // The settings that are not applied are findings above; the stated ones that are, are named once (#596).
         if ( PrintPdfSettings.StatedAndApplied( profile ) is { IsEmpty: false } applied )
         {
-            items.Add( new( PrintPreflightSeverity.Note, Core.Localization.ErrorText.Format( Core.Localization.ErrorText.PrintPdfSettingsApplied, string.Join( ", ", applied ) ) ) );
+            items.Add( new( PrintPreflightSeverity.Note, ErrorText.Format( ErrorText.PrintPdfSettingsApplied, string.Join( ", ", applied ) ) ) );
         }
 
         var ( inspection, checks ) = Inspect( print, profile, surface );
@@ -191,7 +193,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         }
         catch ( InvalidDataException )
         {
-            return ( null, [ new( PrintPdfCheckSeverity.Warning, Core.Localization.ErrorText.ThePrintPdfCannotBeReadBack ) ] );
+            return ( null, [ new( PrintPdfCheckSeverity.Warning, ErrorText.ThePrintPdfCannotBeReadBack ) ] );
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Print;
@@ -13,7 +14,7 @@ internal sealed class PrintIds( IEnumerable<string> authorIds )
         string id;
         do
         {
-            id = prefix + ( _next ++ ).ToString( System.Globalization.CultureInfo.InvariantCulture );
+            id = prefix + ( _next ++ ).ToString( CultureInfo.InvariantCulture );
         }
         while ( !_used.Add( id ) );
         return id;

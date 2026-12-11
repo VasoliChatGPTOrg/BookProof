@@ -1,6 +1,7 @@
-using AngleSharp.Dom;
 using System.Runtime.CompilerServices;
+using AngleSharp.Dom;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
@@ -67,7 +68,7 @@ public sealed partial class StudioWindow
         var scroll = new ScrollViewer
         {
             Content = flow,
-            HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled : Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
+            HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto
         };
         // A reading scheme colors the canvas (#434); without one the theme's own, hit-testable background stays, so the wheel
         // over the margin beside the paper still reaches this pane.
@@ -78,7 +79,7 @@ public sealed partial class StudioWindow
 
         if ( uniform is not null )
         {
-            scroll.VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Visible;
+            scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;
             scroll.AttachedToVisualTree += ( _, _ ) => QueueUniformComparisonWidth();
             scroll.DetachedFromVisualTree += ( _, _ ) => QueueUniformComparisonWidth();
         }

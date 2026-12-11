@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Globalization;
+using System.Reflection;
 
 namespace Vipl.BookProof.Core.Markup;
 
@@ -262,7 +263,7 @@ public static class CssVocabulary
     public static ImmutableArray<string> Properties { get; } =
     [
         .. typeof( CssProperties )
-            .GetFields( System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static )
+            .GetFields( BindingFlags.Public | BindingFlags.Static )
             .Where( field => field.IsLiteral && field.FieldType == typeof( string ) )
             .Select( field => ( string ) field.GetRawConstantValue()! )
     ];

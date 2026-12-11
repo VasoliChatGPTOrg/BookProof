@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -36,7 +37,7 @@ internal sealed partial class GuiSuite
             var labels = studio.Commands[ "accept" ].OfType<Button>().Select( button => button.Content ).OfType<Panel>()
                 .SelectMany( panel => panel.Children.OfType<TextBlock>() );
             Check( labels.Any( label => label.Text == UiText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
-            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => Avalonia.Automation.AutomationProperties.GetHelpText( button ) == UiText.AcceptKeepsTheRevision ) );
+            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => AutomationProperties.GetHelpText( button ) == UiText.AcceptKeepsTheRevision ) );
         } );
 
         Test( "Apply plus Next commits a correction before advancing even when that hunk still differs from Original",

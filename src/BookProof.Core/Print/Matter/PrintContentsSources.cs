@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
@@ -132,7 +133,7 @@ internal static partial class PrintContentsSources
         {
             return book.TryGetResource( path, out var bytes ) ? Book.Decode( bytes ) : null;
         }
-        catch ( System.Text.DecoderFallbackException )
+        catch ( DecoderFallbackException )
         {
             return null;
         }

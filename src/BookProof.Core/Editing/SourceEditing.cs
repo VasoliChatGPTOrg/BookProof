@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Xml;
 using System.Xml.Linq;
 using AngleSharp.Html.Parser;
 
@@ -62,7 +63,7 @@ public sealed partial class Book
                 reload = true;
                 reloadMetadata |= edit.Path == PackagePath || edit.Path == EpubFormat.ContainerPath;
             }
-            catch ( Exception error ) when ( error is System.Xml.XmlException or InvalidDataException )
+            catch ( Exception error ) when ( error is XmlException or InvalidDataException )
             {
                 throw new InvalidDataException( ErrorText.Format( ErrorText.Message, edit.Path, error.Message ), error );
             }

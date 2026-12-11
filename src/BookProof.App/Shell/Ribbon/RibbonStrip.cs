@@ -1,5 +1,6 @@
-using Avalonia.Layout;
 using Avalonia.Automation;
+using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
@@ -230,7 +231,7 @@ internal sealed class RibbonGroup : Border
     /// Issue #573: the touch layouts give the view its own group rows, which a group can read only once it is in the
     /// view.
     /// </summary>
-    protected override void OnAttachedToLogicalTree( Avalonia.LogicalTree.LogicalTreeAttachmentEventArgs e )
+    protected override void OnAttachedToLogicalTree( LogicalTreeAttachmentEventArgs e )
     {
         base.OnAttachedToLogicalTree( e );
         var rows = StudioLayout.Metric<string>( "Ribbon.GroupRows", this );

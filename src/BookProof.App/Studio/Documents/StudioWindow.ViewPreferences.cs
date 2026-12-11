@@ -1,6 +1,6 @@
+using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using System.Globalization;
 
 namespace Vipl.BookProof.App;
 

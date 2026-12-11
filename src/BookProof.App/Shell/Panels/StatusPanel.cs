@@ -180,12 +180,12 @@ internal sealed class StatusPanel
         Grid.SetRow( Work, stacked ? 2 : 0 );
         Grid.SetColumn( Work, stacked ? 0 : 2 );
         Grid.SetColumnSpan( Work, stacked ? 3 : 1 );
-        if ( stacked == ( Zoom.Parent is Grid ) )
+        if ( stacked == Zoom.Parent is Grid )
             return;
         ( ( Panel ) Zoom.Parent! ).Children.Remove( Zoom );
         if ( stacked )
         {
-            Place( Root, Zoom, 3, 0 );
+            Place( Root, Zoom, 3 );
             Grid.SetColumnSpan( Zoom, 3 );
         }
         else

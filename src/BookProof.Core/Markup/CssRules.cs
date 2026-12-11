@@ -1,6 +1,6 @@
-using AngleSharp.Css.Dom;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using AngleSharp.Css.Dom;
 
 namespace Vipl.BookProof.Core.Markup;
 

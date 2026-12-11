@@ -1,4 +1,7 @@
+using System.Text;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -136,7 +139,7 @@ public sealed partial class StudioWindow
                 new ScrollViewer
                 {
                     Content = _automationComparison,
-                    HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
                     MaxHeight = StudioLayout.Number( "Automation.ComparisonHeight" )
                 },
                 Wrap( Cmd( AutomationImportCommand, UiText.AutomationImport, "download" ), Cmd( AutomationExportCommand, UiText.AutomationExport, "upload" ) )
@@ -492,7 +495,7 @@ public sealed partial class StudioWindow
             var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
             if ( _closed )
                 return;
-            var plan = AutomationPlanFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+            var plan = AutomationPlanFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
             ChangeAutomationPlan( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, Path.GetFileName( path ) ) );
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )

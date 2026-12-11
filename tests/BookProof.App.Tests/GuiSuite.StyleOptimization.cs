@@ -1,10 +1,11 @@
 using System.Xml.Linq;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
-    private ( StudioWindow Studio, Book Committed, AvaloniaEdit.TextEditor Editor, string Source ) OptimizationCodeWorkspace()
+    private ( StudioWindow Studio, Book Committed, TextEditor Editor, string Source ) OptimizationCodeWorkspace()
     {
         var studio = OptimizationWorkspace();
         var code = FocusRevisionCode( studio );

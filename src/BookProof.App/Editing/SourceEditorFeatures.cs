@@ -1,9 +1,9 @@
 using Avalonia.Threading;
-using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Folding;
 using AvaloniaEdit.Rendering;
 using Vipl.BookProof.App.Shell.Geometry;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Editing;
 

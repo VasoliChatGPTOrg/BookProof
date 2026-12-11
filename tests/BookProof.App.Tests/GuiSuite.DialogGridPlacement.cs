@@ -1,6 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
-using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Tests;
 

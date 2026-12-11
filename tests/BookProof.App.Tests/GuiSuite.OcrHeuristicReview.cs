@@ -147,7 +147,7 @@ internal sealed partial class GuiSuite
             var overrides = revision.Resources.Keys.Single( path => path.Contains( "bookproof-overrides", StringComparison.Ordinal ) );
             Check( !chapter.Contains( "&#160;", StringComparison.Ordinal ) && !chapter.Contains( " style=", StringComparison.Ordinal )
                 && chapter.Split( "<p class=" ).Length == 3 && chapter.Contains( "bookproof-overrides", StringComparison.Ordinal )
-                && Core.Book.Decode( revision.Resources[ overrides ] ).Contains( "text-indent: 1em", StringComparison.Ordinal )
+                && Book.Decode( revision.Resources[ overrides ] ).Contains( "text-indent: 1em", StringComparison.Ordinal )
                 && studio.Session.HistoryCount == baseline.History + 1 && Preserved( studio.Session.Project.Before!, baseline.Original )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.HeuristicsApplied, 2, 1 ),
                 "Apply did not give the paragraphs a direct formatting indent in one step: " + chapter );

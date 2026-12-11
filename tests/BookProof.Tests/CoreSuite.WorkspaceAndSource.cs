@@ -1,3 +1,8 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Xml;
+using Vipl.BookProof.Core.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.Tests;
@@ -27,7 +32,7 @@ internal sealed partial class CoreSuite
                 Check( WorkspaceTabs.Clamp( ( BottomTool ) 99 ) == BottomTool.PdfAlignment && WorkspaceTabs.Clamp( ( StudioRibbonTab ) ( - 3 ) ) == StudioRibbonTab.File );
                 Check( WorkspaceState.ForPreview( "split" ).RibbonTab == StudioRibbonTab.Home && WorkspaceState.ForPreview( "pdf" ).RibbonTab == StudioRibbonTab.Compare );
 
-                var json = System.Text.Json.JsonSerializer.Serialize( new WorkspaceState
+                var json = JsonSerializer.Serialize( new WorkspaceState
                 {
                     RibbonTab = StudioRibbonTab.Epub,
                     ToolLayout = new()
@@ -39,9 +44,9 @@ internal sealed partial class CoreSuite
                 }, WorkspaceJson );
                 Check( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal ) && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal ) && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal ) && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
                     "Typed tabs changed the persisted numeric workspace format: " + json );
-                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
+                var legacy = JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
                 Check( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
-                var oldReview = System.Text.Json.JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
+                var oldReview = JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
                 Check( WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab == StudioRibbonTab.Compare );
                 Check( WorkspaceLayouts.Normalize( new()
                 {
@@ -536,7 +541,7 @@ internal sealed partial class CoreSuite
                 var comparison = ComparisonEngine.Compare( before, after, options );
                 var change = comparison.Changes.First();
                 var marker = comparison.Before.Pages.First();
-                var region = new PdfReferenceRegion( Convert.ToHexString( System.Security.Cryptography.SHA256.HashData( pdf ) ), 2, .1, .2, .3, .4 );
+                var region = new PdfReferenceRegion( Convert.ToHexString( SHA256.HashData( pdf ) ), 2, .1, .2, .3, .4 );
                 var proof = new PdfVerification( change.Fingerprint,
                     region.SourceHash,
                     2,
@@ -612,7 +617,7 @@ internal sealed partial class CoreSuite
                     await project.SaveAsync( path );
                     await using ( var zip = await ZipFile.OpenReadAsync( path ) )
                     {
-                        using ( var json = await System.Text.Json.JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() ) )
+                        using ( var json = await JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() ) )
                         {
                             Check( json.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && json.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == WorkspaceState.CurrentVersion );
                         }
@@ -657,7 +662,7 @@ internal sealed partial class CoreSuite
                                 switch ( field )
                                 {
                                     case "null-anchor":
-                                        json[ "Mapping" ]![ "Anchors" ] = new System.Text.Json.Nodes.JsonArray( ( System.Text.Json.Nodes.JsonNode? ) null );
+                                        json[ "Mapping" ]![ "Anchors" ] = new JsonArray( ( JsonNode? ) null );
                                         break;
                                     case "unknown-scope":
                                         json[ "Options" ]![ "Scope" ] = 999;
@@ -870,7 +875,7 @@ internal sealed partial class CoreSuite
                 var inherited = SourceLanguage.Preview( preview.After, changed, new( LanguageMode.Inherit ), new() );
                 var inheritedTarget = SourceLanguage.Describe( inherited.After, inherited.MapOffset( preview.MapOffset( offset ) ), inherited.MapOffset( preview.MapOffset( offset ) ) );
                 Check( inheritedTarget.Language is null && inheritedTarget.XmlLanguage is null && inheritedTarget.InheritedLanguage == "de" && inherited.After.Contains( "id='s'" ) && inherited.After.Contains( "<!-- <fake lang='pl'/> -->" ) );
-                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target, FixtureJson.Default.SourceLanguageTarget ) );
+                using var json = JsonDocument.Parse( JsonSerializer.Serialize( target, FixtureJson.Default.SourceLanguageTarget ) );
                 Check( !json.RootElement.TryGetProperty( "Source", out _ ) );
                 return Task.CompletedTask;
             } );
@@ -940,7 +945,7 @@ internal sealed partial class CoreSuite
                 {
                     SourceLayout.Analyze( "<r>\n<p></r>" );
                 }
-                catch ( System.Xml.XmlException )
+                catch ( XmlException )
                 {
                     rejected = true;
                 }
@@ -987,7 +992,7 @@ internal sealed partial class CoreSuite
                 var restored = WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
                 Check( restored is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
                 Check( view.SourceIndentationSize == 999 );
-                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
+                var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
                 var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
                 Check( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
@@ -1215,7 +1220,7 @@ internal sealed partial class CoreSuite
                 try
                 {
                     await project.SaveAsync( path );
-                    await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = System.Text.Json.Nodes.JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ),
+                    await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ),
                         changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) );
                     var loaded = await ReviewProject.LoadAsync( path );
                     Check( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } );
@@ -1223,7 +1228,7 @@ internal sealed partial class CoreSuite
                     loaded = await ReviewProject.LoadAsync( copy );
                     await loaded.SaveAsync( copy );
                     await using var saved = await ZipFile.OpenReadAsync( copy );
-                    using var document = await System.Text.Json.JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync() );
+                    using var document = await JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync() );
                     Check( document.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion && document.RootElement.GetProperty( "FutureOptionalData" ).GetProperty( "nested" )[ 1 ].GetString() == "Unicode čćж" );
                     await using var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync();
                     using var memory = new MemoryStream();
@@ -1311,9 +1316,9 @@ internal sealed partial class CoreSuite
                         Reviewed = [ "kept" ]
                     }.SaveAsync( path );
 
-                    System.Text.Json.Nodes.JsonObject Entry( Action<System.Text.Json.Nodes.JsonObject> change )
+                    JsonObject Entry( Action<JsonObject> change )
                     {
-                        var entry = System.Text.Json.JsonSerializer.SerializeToNode( mark, ValidationProfile.JsonOptions.GetTypeInfo<BookBookmark>() )!.AsObject();
+                        var entry = JsonSerializer.SerializeToNode( mark, ValidationProfile.JsonOptions.GetTypeInfo<BookBookmark>() )!.AsObject();
                         change( entry );
                         return entry;
                     }
@@ -1329,7 +1334,7 @@ internal sealed partial class CoreSuite
                                 workspace.Remove( optional );
                             }
 
-                            workspace[ "Bookmarks" ] = new System.Text.Json.Nodes.JsonArray( Entry( _ =>
+                            workspace[ "Bookmarks" ] = new JsonArray( Entry( _ =>
                                 {
                                 } ),
                                 null,
@@ -1393,7 +1398,7 @@ internal sealed partial class CoreSuite
                 {
                     SourceNavigation.MatchingTag( "<r><b></r>", 3 );
                 }
-                catch ( System.Xml.XmlException )
+                catch ( XmlException )
                 {
                     invalid = true;
                 }
@@ -1520,18 +1525,18 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>Rewrites the workspace of the project saved at <paramref name="path"/> and returns the bytes of the rewritten file.</summary>
-    private static Task<byte[]> RewriteWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> change ) =>
+    private static Task<byte[]> RewriteWorkspace( string path, Action<JsonObject> change ) =>
         RewriteProjectJson( path, node => change( node[ "Workspace" ]!.AsObject() ) );
 
     /// <summary>
     /// Reopens the project saved at <paramref name="path"/> after <paramref name="damage"/> changed its workspace, checking that the
     /// project reports invalid workspace settings and needs a compatibility copy while the damaged file keeps its bytes.
     /// </summary>
-    private static async Task<ReviewProject> ReopenWithInvalidWorkspace( string path, Action<System.Text.Json.Nodes.JsonObject> damage )
+    private static async Task<ReviewProject> ReopenWithInvalidWorkspace( string path, Action<JsonObject> damage )
     {
         var bytes = await RewriteWorkspace( path, damage );
         var loaded = await ReviewProject.LoadAsync( path );
-        Check( loaded.LoadWarnings.Contains( Core.Localization.ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
+        Check( loaded.LoadWarnings.Contains( ErrorText.InvalidWorkspaceSettings ) && loaded.RequiresCompatibilityCopy
             && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( bytes ),
             "Damaged workspace settings were restored instead of reported" );
         return loaded;

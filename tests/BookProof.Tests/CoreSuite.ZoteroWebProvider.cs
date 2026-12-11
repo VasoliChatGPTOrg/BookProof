@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Net;
+using System.Web;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -45,7 +47,7 @@ internal sealed partial class CoreSuite
         {
             if ( key is not ( ValidKey or AllGroupsKey or NoAccessKey ) )
                 return ZoteroAnswer( "Invalid key", status: HttpStatusCode.Forbidden );
-            var query = System.Web.HttpUtility.ParseQueryString( address.Query );
+            var query = HttpUtility.ParseQueryString( address.Query );
             var start = int.Parse( query[ "start" ] ?? "0", CultureInfo.InvariantCulture );
             var limit = int.Parse( query[ "limit" ] ?? "25", CultureInfo.InvariantCulture );
             return address.AbsolutePath switch
@@ -175,7 +177,7 @@ internal sealed partial class CoreSuite
                 Check( await provider.CheckAsync() == new ReferenceProviderState( ReferenceProviderStatus.Connected, "user:7001" ) && provider.AccountName == "reader", "A valid key is not connected to its account" );
 
                 var libraries = await provider.LibrariesAsync();
-                Check( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", Core.Localization.ErrorText.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
+                Check( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", ErrorText.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
                     "The libraries are not the owner's and the one authorized group: " + string.Join( ", ", libraries ) );
                 Check( api.Requests.Count( request => request.Address.AbsolutePath == "/users/7001/groups" ) == 2, "The group listing was not followed to its second page" );
 

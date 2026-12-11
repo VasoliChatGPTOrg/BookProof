@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 
@@ -67,7 +68,7 @@ internal sealed partial class GuiSuite
             }
 
             var studio = OpenStudio( "edit" );
-            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var watch = Stopwatch.StartNew();
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "view-design" );
             studio.ActivateBookSource( BookSide.Revision, "second.xhtml" );

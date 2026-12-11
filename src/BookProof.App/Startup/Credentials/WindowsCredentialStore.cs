@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -48,7 +49,7 @@ internal sealed partial class WindowsCredentialStore : NativeCredentialStore
         var secretBytes = Encoding.Unicode.GetBytes( secret );
         if ( secretBytes.Length > MaximumSecretBytes )
         {
-            throw new CredentialStoreException( Core.Localization.ErrorText.CredentialStoreRefused );
+            throw new CredentialStoreException( ErrorText.CredentialStoreRefused );
         }
 
         var target = Marshal.StringToHGlobalUni( identity.QualifiedName );

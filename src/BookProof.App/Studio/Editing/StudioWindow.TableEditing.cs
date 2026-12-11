@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -43,7 +45,7 @@ public sealed partial class StudioWindow
             return;
         if ( id == "table-caption" && !target.Existing )
         {
-            throw new InvalidDataException( Core.Localization.ErrorText.SelectTableCellFirst );
+            throw new InvalidDataException( ErrorText.SelectTableCellFirst );
         }
         var initial = TableEditingCommands.Actions.Single( action => action.Id == id ).Operation;
         var choice = await Dialogs.TableAsync( this, target, initial );

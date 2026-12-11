@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.App;
 
@@ -96,7 +97,7 @@ public sealed partial class StudioWindow
                 await ExecuteAsync( "application-menu" );
             }
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel );
+            RoutingStrategies.Tunnel );
         _secondaryQuickAccess = [ IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) ];
         return Row( [ trigger, IconCommand( "undo", UiText.Undo, "undo" ), .. _secondaryQuickAccess ] );
     }

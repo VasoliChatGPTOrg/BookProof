@@ -1,5 +1,8 @@
-using Avalonia.LogicalTree;
+using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.LogicalTree;
+using Avalonia.Media;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 
@@ -153,8 +156,8 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
         return;
 
-        Avalonia.Controls.Primitives.ToggleButton Mode( BookSide side, EditorView view ) => studio.GetVisualDescendants()
-            .OfType<Avalonia.Controls.Primitives.ToggleButton>()
+        ToggleButton Mode( BookSide side, EditorView view ) => studio.GetVisualDescendants()
+            .OfType<ToggleButton>()
             .Single( button => button.Name == $"Studio{side}Mode{view}" );
 
         EditorView Shown( BookSide side ) => Enum.GetValues<EditorView>().Single( view => Mode( side, view ).IsChecked == true );
@@ -181,9 +184,9 @@ internal sealed partial class GuiSuite
 
         Check( save.Text == studio.SaveLabel.Text && Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 0 ) && Shown( issues ) == UiText.Format( UiText.StatusIssueCount, 0 ),
             "The segments do not start from the saved book: " + save.Text + ", " + Shown( drafts ) + ", " + Shown( issues ) );
-        var accent = SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Accent" )! );
+        var accent = SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Accent" )! );
         Check( SolidColor( Caption( drafts ).Foreground ) == accent && SolidColor( save.Foreground ) == accent
-               && SolidColor( Caption( issues ).Foreground ) == SolidColor( ( Avalonia.Media.IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Warning" )! )
+               && SolidColor( Caption( issues ).Foreground ) == SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Warning" )! )
                && Caption( drafts ).FontSize.Equals( save.FontSize ) && Caption( issues ).FontSize.Equals( save.FontSize ),
             "The drafts and issues segments lost the status colours or size of the design" );
         Control[] order = [ save, drafts, issues, Find<Button>( studio, "StudioValidationStatus" ) ];
@@ -240,7 +243,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "focus-changes" );
         Check( Title( "Left" ) == UiText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
 
-        var pin = ( Avalonia.Controls.Primitives.ToggleButton ) Action( "Left", UiText.PinPanel );
+        var pin = ( ToggleButton ) Action( "Left", UiText.PinPanel );
         Click( pin );
         Check( dock.IsPinned( "changes" ) && pin.IsChecked == true && studio.State.NavigatorPinned, "Pin did not pin the selected panel" );
         Click( pin );
@@ -282,7 +285,7 @@ internal sealed partial class GuiSuite
         var commands = ( StackPanel ) save.Parent!;
         var captions = commands.Children.OfType<TextBlock>().Select( caption => caption.Text ).ToArray();
         string[] sections = [ UiText.Project, UiText.MenuSaveAndExport, UiText.MenuSources, UiText.MenuApplication, UiText.Workspace ];
-        Check( captions.SequenceEqual( sections.Select( section => section.ToUpper( System.Globalization.CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
+        Check( captions.SequenceEqual( sections.Select( section => section.ToUpper( CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
         var offered = commands.Children.OfType<Button>().Select( row => ( string ) row.Tag! ).ToArray();
         string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare" ];
         Check( expected.SequenceEqual( offered ), "Menu commands: " + string.Join( ", ", offered ) );
@@ -348,7 +351,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
         return;
 
-        Avalonia.Controls.Primitives.ToggleButton Option( string id ) => CommandControls<Avalonia.Controls.Primitives.ToggleButton>( studio, id, StudioRibbonTab.View ).Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
+        ToggleButton Option( string id ) => CommandControls<ToggleButton>( studio, id, StudioRibbonTab.View ).Single( option => option.Classes.Contains( "studio-ribbon-check" ) );
 
         // The appearance choices read like drop-down lists: their label and the value in use.
         string Shown( string label ) => studio.Ribbon.GetVisualDescendants().OfType<Button>()
@@ -430,7 +433,7 @@ internal sealed partial class GuiSuite
             foreach ( var group in collapsed )
             {
                 var caption = group.GetVisualDescendants().OfType<TextBlock>().Single();
-                Check( caption.Text == AutomationProperties.GetName( group ) && caption.TextTrimming == Avalonia.Media.TextTrimming.None && caption.TextLayout.TextLines.All( line => !line.HasCollapsed ),
+                Check( caption.Text == AutomationProperties.GetName( group ) && caption.TextTrimming == TextTrimming.None && caption.TextLayout.TextLines.All( line => !line.HasCollapsed ),
                     "A collapsed group truncates its caption: " + caption.Text );
             }
         } );

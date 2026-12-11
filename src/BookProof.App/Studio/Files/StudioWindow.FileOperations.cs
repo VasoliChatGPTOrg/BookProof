@@ -1,4 +1,7 @@
+using System.Diagnostics;
 using System.Reflection;
+using Avalonia.Automation;
+using Avalonia.Threading;
 
 namespace Vipl.BookProof.App;
 
@@ -51,13 +54,13 @@ public sealed partial class StudioWindow
     {
         if ( _closed )
             return;
-        if ( Avalonia.Threading.Dispatcher.UIThread.CheckAccess() )
+        if ( Dispatcher.UIThread.CheckAccess() )
         {
             Update();
         }
         else
         {
-            Avalonia.Threading.Dispatcher.UIThread.Post( () =>
+            Dispatcher.UIThread.Post( () =>
             {
                 if ( !_closed )
                 {
@@ -132,7 +135,7 @@ public sealed partial class StudioWindow
             : changes.Drafts.Length > 0 ? UiText.Format( UiText.ProjectHasPendingDraftsHelp, changes.Drafts.Length, changes.InvalidDrafts )
             : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp );
         ToolTip.SetTip( SaveLabel, saveHelp );
-        Avalonia.Automation.AutomationProperties.SetHelpText( SaveLabel, saveHelp );
+        AutomationProperties.SetHelpText( SaveLabel, saveHelp );
         UpdateWriteButtons( "save", FileWrite.Project,
             UiText.Save, UiText.Saving, UiText.RetryProjectSave,
             compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );
@@ -180,7 +183,7 @@ public sealed partial class StudioWindow
         if ( !_closeAfterWrite || _closed )
             return;
         _closeAfterWrite = false;
-        Avalonia.Threading.Dispatcher.UIThread.Post( Close );
+        Dispatcher.UIThread.Post( Close );
     }
 
     internal Task ExportRevisionToAsync( string path )
@@ -241,7 +244,7 @@ public sealed partial class StudioWindow
                 throw new BookOperationRefusedException( UiText.WaitForTheStyleLibraryExportToFinish );
             default:
                 // Every file write kind is listed above.
-                throw new System.Diagnostics.UnreachableException();
+                throw new UnreachableException();
         }
 
         Session.Project.ValidateSaveDestination( path );

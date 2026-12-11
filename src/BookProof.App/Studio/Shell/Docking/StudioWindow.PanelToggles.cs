@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Automation;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
@@ -91,7 +92,7 @@ public sealed partial class StudioWindow
         foreach ( var pane in ToggledPanels.Select( panel => panel.Pane ).Concat( AdditionalPanes.Select( panel => panel.Id ) ) )
         {
             var visible = PanelVisible( pane );
-            var action = UiText.Format( UiText.ToolPanelAction, visible ? UiText.Hide : UiText.Show, ToolTitle( pane ).ToLower( System.Globalization.CultureInfo.CurrentUICulture ) );
+            var action = UiText.Format( UiText.ToolPanelAction, visible ? UiText.Hide : UiText.Show, ToolTitle( pane ).ToLower( CultureInfo.CurrentUICulture ) );
             var aliases = PanelCommandAliases.Where( alias => alias.Pane == pane ).Select( alias => alias.Command ).Prepend( TogglePanelPrefix + pane );
             foreach ( var control in aliases.SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
             {

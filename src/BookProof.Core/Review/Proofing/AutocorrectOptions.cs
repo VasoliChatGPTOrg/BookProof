@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security;
+using System.Text;
 
 namespace Vipl.BookProof.Core;
 
@@ -14,7 +15,7 @@ public sealed record AutocorrectOptions( bool Enabled = false, bool PreserveCase
         if ( start < 0 || LanguageTag.NormalizeOrNull( language ) is not { } tag )
             return null;
         var original = text[ start .. caret ];
-        var token = original.Normalize( System.Text.NormalizationForm.FormC );
+        var token = original.Normalize( NormalizationForm.FormC );
         var comparison = PreserveCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         var rule = rules.FirstOrDefault( candidate => candidate.Language.Equals( tag, StringComparison.OrdinalIgnoreCase ) &&
             candidate.Source.Equals( token, comparison ) );
@@ -30,7 +31,7 @@ public sealed record AutocorrectOptions( bool Enabled = false, bool PreserveCase
         var start = TokenStart( source, caret, boundary );
         if ( start < 0 )
             return null;
-        var token = source[ start .. caret ].Normalize( System.Text.NormalizationForm.FormC );
+        var token = source[ start .. caret ].Normalize( NormalizationForm.FormC );
         if ( !rules.Any( rule => rule.Source.Equals( token, PreserveCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal ) ) )
             return null;
         var locale = SourceTypography.LanguageAt( source, caret, caret ) ?? fallback;

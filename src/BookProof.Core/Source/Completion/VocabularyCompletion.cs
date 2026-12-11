@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.RegularExpressions;
 using static Vipl.BookProof.Core.SourceCompletion;
 
@@ -84,7 +85,7 @@ internal static partial class VocabularyCompletion
 
     /// <summary>The IDs of the manifest items in the package source as it is being edited.</summary>
     private static IEnumerable<string> ManifestIds( string source ) => ManifestItemId().Matches( source )
-        .Select( match => System.Net.WebUtility.HtmlDecode( match.Groups[ "id" ].Value ) )
+        .Select( match => WebUtility.HtmlDecode( match.Groups[ "id" ].Value ) )
         .Where( id => id.Length > 0 );
 
     /// <summary>Local names written with the prefix bound to their namespace; none when the namespace is not in scope.</summary>

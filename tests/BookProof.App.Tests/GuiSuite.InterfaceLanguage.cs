@@ -183,7 +183,7 @@ internal sealed partial class GuiSuite
                 var bytes = Snapshot( revision );
                 Execute( translated, "validation", "mode-compare", "next" );
                 var package = revision.Resources.Single( resource => resource.Key.EndsWith( ".opf", StringComparison.Ordinal ) );
-                Check( Preserved( revision, bytes ) && System.Text.Encoding.UTF8.GetString( package.Value.AsSpan() ).Contains( "<dc:language>en</dc:language>", StringComparison.Ordinal ),
+                Check( Preserved( revision, bytes ) && Encoding.UTF8.GetString( package.Value.AsSpan() ).Contains( "<dc:language>en</dc:language>", StringComparison.Ordinal ),
                     "The Serbian interface changed the book's language or bytes" );
                 translated.CloseTestSession();
             }

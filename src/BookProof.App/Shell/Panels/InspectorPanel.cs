@@ -52,9 +52,7 @@ internal sealed class InspectorPanel
         } );
         Tag = RegisterControl( names, "StudioParagraphTag", Text( NoValue ) );
         Structure = RegisterControl( names, "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) );
-        Breadcrumb = RegisterControl( names, "StudioBreadcrumb", new WrapPanel
-        {
-        } );
+        Breadcrumb = RegisterControl( names, "StudioBreadcrumb", new WrapPanel() );
         DomTree = RegisterControl( names, "StudioDomTree", new TreeView
         {
             Classes = { StudioClasses.DomTree }

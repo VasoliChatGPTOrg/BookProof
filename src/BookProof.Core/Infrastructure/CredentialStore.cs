@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core.Localization;
-
 namespace Vipl.BookProof.Core;
 
 /// <summary>Whether a credential store can keep a secret after the application closes, and if not, why.</summary>

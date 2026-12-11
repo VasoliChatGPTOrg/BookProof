@@ -1,3 +1,5 @@
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App.Dialogs.Publication;
 
 /// <summary>The attributes dialog's input: the element at the selection and the attribute names the active profile permits.</summary>
@@ -28,7 +30,7 @@ internal sealed class AttributesDialog : StudioDialog
             {
                 ItemsSource = request.Permitted.Where( name => request.Target.Attributes.All( attribute => attribute.Name != name ) ).Order( StringComparer.Ordinal ).ToArray(),
                 PlaceholderText = UiText.AddAttribute,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                HorizontalAlignment = HorizontalAlignment.Stretch
             },
             UiText.AddAttribute );
         _newValue = TextField( "AttributeNewValue", "", UiText.NewAttributeValue );

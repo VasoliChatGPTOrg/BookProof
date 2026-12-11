@@ -1,3 +1,7 @@
+using System.Globalization;
+using System.Xml;
+using CompareOptions = Vipl.BookProof.Core.CompareOptions;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -203,7 +207,7 @@ internal sealed partial class CoreSuite
                     SourceFormatting.FormatXhtml( "<html" );
                     throw new CheckFailedException( "Formatted invalid source" );
                 }
-                catch ( System.Xml.XmlException )
+                catch ( XmlException )
                 {
                 }
                 return Task.CompletedTask;
@@ -278,7 +282,7 @@ internal sealed partial class CoreSuite
                     SourceCleanup.Preview( "<html", new() );
                     throw new CheckFailedException( "Cleaned malformed source" );
                 }
-                catch ( System.Xml.XmlException )
+                catch ( XmlException )
                 {
                 }
                 return Task.CompletedTask;
@@ -331,7 +335,7 @@ internal sealed partial class CoreSuite
                     catch ( InvalidDataException )
                     {
                     }
-                    catch ( System.Xml.XmlException )
+                    catch ( XmlException )
                     {
                     }
                 }
@@ -467,8 +471,8 @@ internal sealed partial class CoreSuite
                 {
                     var mark = css.IndexOf( '|' );
                     var result = SourceCompletion.Suggest( catalog ?? sheet, css.Replace( "|", "" ), path, mark );
-                    return result is null ? null : [ result.Start.ToString( System.Globalization.CultureInfo.InvariantCulture ),
-                        result.End.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+                    return result is null ? null : [ result.Start.ToString( CultureInfo.InvariantCulture ),
+                        result.End.ToString( CultureInfo.InvariantCulture ),
                         .. result.Entries.Select( entry => entry.Text ) ];
                 }
             } );

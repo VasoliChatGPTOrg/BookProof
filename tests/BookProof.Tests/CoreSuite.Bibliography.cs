@@ -196,7 +196,7 @@ internal sealed partial class CoreSuite
                     <section data-bookproof-generated="bibliography"><p><span style="text-decoration:underline;color:red">Additional declaration</span></p></section>
                     """ );
                 var refused = Inspector.Inspect( authored, new ValidationProfile() ).Where( row => row.Name == InlineStyleFinding ).Select( row => row.Value );
-                SameTexts( refused.ToArray(), [ "font-variant:small-caps", "text-decoration:underline;color:red" ] );
+                SameTexts( refused.ToArray(), "font-variant:small-caps", "text-decoration:underline;color:red" );
             } );
 
         // Issue #393 (preserve authored content): a comment and metadata on a paragraph do not own a generated bibliography.

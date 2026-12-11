@@ -1,3 +1,10 @@
+using System.Xml.Linq;
+using Avalonia.Automation;
+using Avalonia.LogicalTree;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -124,7 +131,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             Check( typeof( StudioWindow ).Assembly.GetType( "Vipl.BookProof.App.MainWindow" ) is null );
-            Check( !Avalonia.Platform.AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
+            Check( !AssetLoader.Exists( new Uri( "avares://BookProof/MainWindow.axaml" ) ) );
             Check( Track( App.CreateMainWindow( [], Scripted ) ) is StudioWindow { Mockup: false } );
         } );
         Test( "Long titles and resource paths remain bounded accessible and nonoverlapping across themes widths and three sources",
@@ -159,16 +166,16 @@ internal sealed partial class GuiSuite
                     SettleHeader( search );
                     Check( studio.ProjectLabel.Text == title && studio.ProjectLabel.Bounds.Width < studio.Bounds.Width - 450 && HeaderFits( search ),
                         $"Title/search overlap at {theme} {width}: window {studio.Bounds}, title {Bounds( studio.ProjectLabel )}, save {Bounds( studio.SaveLabel )}, search {Bounds( search )}" );
-                    Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && Avalonia.Automation.AutomationProperties.GetName( studio.ProjectLabel ) == title );
+                    Check( ToolTip.GetTip( studio.ProjectLabel ) as string == title && AutomationProperties.GetName( studio.ProjectLabel ) == title );
                     var ribbonTabs = studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).Select( Bounds ).ToArray();
                     Check( ribbonTabs.All( header => header.Y < Bounds( search ).Bottom && header.Bottom > Bounds( search ).Y ) && ribbonTabs.Max( header => header.Right ) <= Bounds( studio.ProjectLabel ).X + .1,
                         $"The ribbon tabs left the title and search row at {theme} {width}" );
                     Check( !studio.LeftHost.IsVisible || Math.Abs( Bounds( studio.LeftHost ).Y - Bounds( studio.DocumentTabs ).Y ) < 1,
                         $"An empty strip remained above the side panels at {theme} {width}" );
                     var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation location && location.Path == path );
-                    Check( tab.Bounds.Width <= 230.1 && tab.Header is TextBlock tabLabel && tabLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( tab ) as string == "Revision · " + path && Avalonia.Automation.AutomationProperties.GetName( tab ) == "Revision · " + path );
+                    Check( tab.Bounds.Width <= 230.1 && tab.Header is TextBlock tabLabel && tabLabel.TextTrimming == TextTrimming.CharacterEllipsis && ToolTip.GetTip( tab ) as string == "Revision · " + path && AutomationProperties.GetName( tab ) == "Revision · " + path );
                     studio.GlobalStatus.Text = title + path;
-                    Check( ToolTip.GetTip( studio.GlobalStatus ) as string == title + path && Avalonia.Automation.AutomationProperties.GetName( studio.GlobalStatus ) == title + path );
+                    Check( ToolTip.GetTip( studio.GlobalStatus ) as string == title + path && AutomationProperties.GetName( studio.GlobalStatus ) == title + path );
                     var tree = Find<TreeView>( studio, "StudioBookTree" );
                     if ( tree.IsEffectivelyVisible )
                     {
@@ -187,7 +194,7 @@ internal sealed partial class GuiSuite
                         var headerLabels = node.GetVisualDescendants().OfType<TextBlock>().Where( text => text.Text == node.Header as string ).ToArray();
                         Check( headerLabels.Length == 1, "Long resource header not realized: " + string.Join( " | ", node.GetVisualDescendants().OfType<TextBlock>().Select( text => text.Text ) ) );
                         var label = headerLabels[ 0 ];
-                        Check( label.Bounds.Width <= tree.Bounds.Width && label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( node )!.ToString()!.Contains( path ) );
+                        Check( label.Bounds.Width <= tree.Bounds.Width && label.TextTrimming == TextTrimming.CharacterEllipsis && ToolTip.GetTip( node )!.ToString()!.Contains( path ) );
                     }
                     Check( buffer.Draft == draft && Preserved( book, baseline ) );
                     if ( width == 1480 )
@@ -221,14 +228,14 @@ internal sealed partial class GuiSuite
             Check( labels.Length == 3 && labels.Any( text => text.Text == pdfName ) );
             foreach ( var label in labels )
             {
-                Check( label.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( label ) as string == label.Text && Avalonia.Automation.AutomationProperties.GetName( label ) == label.Text && Bounds( label ).Right <= Bounds( studio.EditorHost ).Right + .1 );
+                Check( label.TextTrimming == TextTrimming.CharacterEllipsis && ToolTip.GetTip( label ) as string == label.Text && AutomationProperties.GetName( label ) == label.Text && Bounds( label ).Right <= Bounds( studio.EditorHost ).Right + .1 );
             }
 
             studio.Views[ BookSide.Original ].Editors[ path ].TextArea.Focus();
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
             var activeTab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is BookSide.Original );
-            Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == Avalonia.Media.TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · original-" + name && activeTab.Bounds.Width <= 230.1 );
+            Check( activeTab.Header is TextBlock activeLabel && activeLabel.TextTrimming == TextTrimming.CharacterEllipsis && ToolTip.GetTip( activeTab ) as string == "Original · original-" + name && activeTab.Bounds.Width <= 230.1 );
             Check( buffer.Draft == draft && Preserved( book, baseline ) );
             return;
             Rect Bounds( Control control ) => new( control.TranslatePoint( default, studio )!.Value, control.Bounds.Size );
@@ -267,7 +274,7 @@ internal sealed partial class GuiSuite
             Execute( FixtureWindow, "collapse-ribbon" );
             Check( !FixtureWindow.Ribbon.Classes.Contains( "collapsed" ) );
             var save = FixtureWindow.Commands[ "save" ].OfType<Button>().First( button => button.IsEffectivelyVisible && button.TranslatePoint( default, FixtureWindow ) is { Y: < 80 } );
-            Check( !string.IsNullOrWhiteSpace( Avalonia.Automation.AutomationProperties.GetName( save ) ) );
+            Check( !string.IsNullOrWhiteSpace( AutomationProperties.GetName( save ) ) );
             Check( Find<Button>( FixtureWindow, "StudioApplicationMenu" ).IsEffectivelyVisible );
         } );
         Test( "Ribbon shortcut and header expansion retain the pending editor context",
@@ -432,7 +439,7 @@ internal sealed partial class GuiSuite
             Check( Find<TextBlock>( preview, "StudioCorrectionCaption" ).Text == UiText.Change1Of24OCRCorrection
                    && Find<TextBox>( preview, "StudioBeforeChange" ).Text is { Length: > 0 } && Find<TextBox>( preview, "StudioAfterChange" ).Text is { Length: > 0 },
                 "The preview did not show its sample change." );
-            var cards = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants( preview ).OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) ).ToArray();
+            var cards = preview.GetLogicalDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-style-card" ) ).ToArray();
             Check( preview.Commands.Values.All( controls => controls.All( control => control.IsEnabled ) ) && cards.All( card => card.IsEnabled ),
                 $"The preview left a placed command unavailable: {cards.Count( card => !card.IsEnabled )} of {cards.Length} gallery cards." );
             Check( Find<TextBlock>( product, "StudioCorrectionCaption" ).Text != UiText.Change1Of24OCRCorrection && Find<TextBox>( product, "StudioBeforeChange" ).Text == "",
@@ -473,7 +480,7 @@ internal sealed partial class GuiSuite
                 if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
                 {
                     Directory.CreateDirectory( captures );
-                    preview.CaptureRenderedFrame()?.Save( Path.Combine( captures, screen + ".png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+                    preview.CaptureRenderedFrame()?.Save( Path.Combine( captures, screen + ".png" ), PngBitmapEncoderOptions.Default );
                 }
                 preview.Close();
             } );
@@ -647,7 +654,7 @@ internal sealed partial class GuiSuite
             Check( !ReferenceEquals( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Document, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Document ) );
             foreach ( var editor in studio.Views.Editors )
             {
-                Check( System.Xml.Linq.XDocument.Parse( editor.Text ).Root?.Name.LocalName == HtmlTags.Html, "A code editor does not hold one XHTML document" );
+                Check( XDocument.Parse( editor.Text ).Root?.Name.LocalName == HtmlTags.Html, "A code editor does not hold one XHTML document" );
             }
 
             Check( !studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].Text.Contains( "Chapter boundary" ) );

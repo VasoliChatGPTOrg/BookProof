@@ -1,5 +1,5 @@
-using Avalonia.Media.TextFormatting;
 using Avalonia.Input;
+using Avalonia.Media.TextFormatting;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Documents.Guides;

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -25,7 +27,7 @@ public sealed partial class StudioWindow
             return;
         if ( endnote && target.Existing )
         {
-            GlobalStatus.Text = Core.Localization.ErrorText.FootnoteCaretRequired;
+            GlobalStatus.Text = ErrorText.FootnoteCaretRequired;
             return;
         }
 
@@ -138,7 +140,7 @@ public sealed partial class StudioWindow
         var catalog = FootnoteCatalog.Capture( session );
         if ( FootnoteNumbering.Preview( catalog, ImmutableHashSet<string>.Empty ).Labels.IsEmpty )
         {
-            GlobalStatus.Text = Core.Localization.ErrorText.NoNumberedFootnotes;
+            GlobalStatus.Text = ErrorText.NoNumberedFootnotes;
             return;
         }
 

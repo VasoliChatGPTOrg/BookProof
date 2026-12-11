@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Outcome of a confirmation prompt; closing the window without a choice yields the default, Cancel.</summary>
@@ -28,7 +30,7 @@ internal sealed class ConfirmationDialog : StudioDialog
         {
             Content = choice.Label
         };
-        Avalonia.Automation.AutomationProperties.SetName( button, choice.Label );
+        AutomationProperties.SetName( button, choice.Label );
         button.Click += ( _, _ ) => Close( choice.Result );
         return button;
     }

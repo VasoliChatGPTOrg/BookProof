@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace Vipl.BookProof.Core;
 
@@ -61,7 +62,7 @@ public static class BookThemes
             : null;
     }
 
-    private static string NormalizedName( string name ) => name.Trim().Normalize( System.Text.NormalizationForm.FormKC ).ToUpperInvariant();
+    private static string NormalizedName( string name ) => name.Trim().Normalize( NormalizationForm.FormKC ).ToUpperInvariant();
 
     private static IEnumerable<string> NormalizedNames( DesignPreset preset ) => new[]
     {

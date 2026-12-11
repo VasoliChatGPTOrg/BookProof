@@ -1,4 +1,6 @@
 
+using Avalonia.Controls.Primitives;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
@@ -39,7 +41,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     private readonly Dictionary<string, TextBox> _fields = [];
     private readonly TextBox _name, _css;
     private readonly ListBox _roles;
-    private readonly Avalonia.Controls.Primitives.UniformGrid _form;
+    private readonly UniformGrid _form;
     private readonly TextBlock _error;
     private readonly ContentControl _preview = new();
     private readonly Button _save;
@@ -60,7 +62,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             SelectedIndex = 0,
             Classes = { StudioClasses.DesignRoles }
         }, UiText.DesignRoles );
-        _form = new Avalonia.Controls.Primitives.UniformGrid
+        _form = new UniformGrid
         {
             Columns = RoleFormColumns,
             Classes = { StudioClasses.DesignRoleForm }
@@ -234,9 +236,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
 
     internal static Control PageSample( BookTheme theme, bool small )
     {
-        var page = new StackPanel
-        {
-        };
+        var page = new StackPanel();
         var body = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId ) ?? theme.Styles[ 0 ];
         foreach ( var ( tag, text ) in new[]
         {

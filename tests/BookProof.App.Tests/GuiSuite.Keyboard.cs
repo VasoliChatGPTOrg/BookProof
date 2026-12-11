@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using SourceTextArea = AvaloniaEdit.Editing.TextArea;
 
 namespace Vipl.BookProof.App.Tests;
@@ -53,7 +54,7 @@ internal sealed partial class GuiSuite
                 .Select( entry => entry.Control )
                 .Distinct()
                 .Take( 60 )
-                .Select( control => TreePath( control ) + "[" + Avalonia.Automation.AutomationProperties.GetName( control ) + "]" );
+                .Select( control => TreePath( control ) + "[" + AutomationProperties.GetName( control ) + "]" );
             Check( ReferenceEquals( Focused(), first ),
                 $"Tab did not return to the first control within {MaximumTabStops} stops; first {StopName( ( Region( ( Control ) first! ), ( Control ) first! ) )}, last stops "
                 + string.Join( " → ", visited.TakeLast( 40 ).Select( StopName ) )

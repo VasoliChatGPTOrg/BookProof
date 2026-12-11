@@ -1,3 +1,7 @@
+using System.Text.Json;
+using System.Xml;
+using AngleSharp.Css.Parser;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -43,7 +47,7 @@ internal sealed partial class CoreSuite
                     {
                         await book.ReplaceDocumentSourceAsync( "book.xhtml", invalid );
                     }
-                    catch ( Exception e ) when ( e is System.Xml.XmlException or InvalidDataException )
+                    catch ( Exception e ) when ( e is XmlException or InvalidDataException )
                     {
                         rejected = true;
                     }
@@ -213,7 +217,7 @@ internal sealed partial class CoreSuite
                 {
                     await session.ReplaceChangeAsync( comparison, comparison.Changes[ 0 ], "\0" );
                 }
-                catch ( Exception e ) when ( e is System.Xml.XmlException or ArgumentException or InvalidDataException )
+                catch ( Exception e ) when ( e is XmlException or ArgumentException or InvalidDataException )
                 {
                     rejected = true;
                 }
@@ -266,7 +270,7 @@ internal sealed partial class CoreSuite
                 const string path = "OPS/Styles/bookproof-1.css";
                 Check( reloaded.Resources.ContainsKey( path ) );
                 var css = Encoding.UTF8.GetString( reloaded.Resources[ path ].AsSpan() );
-                var parsed = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( css );
+                var parsed = new CssParser().ParseStyleSheet( css );
                 Check( parsed.Rules.Count() == 1 && css.Contains( "font-size: 1.1em;" ) && css.Contains( "background-color: #fff3cc;" ) );
                 Check( BookStyles.Catalog( reloaded ).Single( s => s.Id == "body" ).Properties[ "color" ] == "#334455" );
                 var xml = XDocument.Parse( reloaded.GetDocumentSource( "OPS/Text/main.xhtml" ) );
@@ -386,10 +390,10 @@ internal sealed partial class CoreSuite
                     Check( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ) == 1 );
                     Check( !xml.Descendants().Any( e => e.Attribute( "style" ) is not null ) );
                     Check( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text == text,
-                        style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text, FixtureJson.Default.String ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text, FixtureJson.Default.String ) );
+                        style.Id + " changed projection: " + JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text, FixtureJson.Default.String ) + " vs " + JsonSerializer.Serialize( text, FixtureJson.Default.String ) );
                 }
                 var cssPath = session.Project.After!.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
-                var sheet = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ].AsSpan() ) );
+                var sheet = new CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ].AsSpan() ) );
                 Check( sheet.Rules.Count() == 9 );
                 await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 0, buffer.Revision ), "class:keep" );
                 Check( XDocument.Parse( buffer.Draft ).Descendants().Single( e => ( string? ) e.Attribute( "id" ) == "target" ).Name.LocalName == "p" );

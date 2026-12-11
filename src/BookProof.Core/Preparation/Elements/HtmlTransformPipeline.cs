@@ -1,3 +1,4 @@
+using System.Text;
 using System.Xml;
 using Change = Vipl.BookProof.Core.ElementChange<Vipl.BookProof.Core.HtmlTransformFinding, Vipl.BookProof.Core.HtmlTransformPreview.Step>;
 
@@ -55,7 +56,7 @@ public static class HtmlTransformPipeline
         .. resources
             .Where( resource => resource.Key.EndsWith( EpubFormat.NcxExtension, StringComparison.OrdinalIgnoreCase ) )
             .OrderBy( resource => resource.Key, StringComparer.Ordinal )
-            .Select( resource => new TransformSource( resource.Key, System.Text.Encoding.UTF8.GetString( resource.Value.AsSpan() ) ) )
+            .Select( resource => new TransformSource( resource.Key, Encoding.UTF8.GetString( resource.Value.AsSpan() ) ) )
     ];
 
     /// <summary>

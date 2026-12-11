@@ -1,4 +1,9 @@
+using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using Vipl.BookProof.Core.Localization;
+using CompareOptions = Vipl.BookProof.Core.CompareOptions;
 
 namespace Vipl.BookProof.Tests;
 
@@ -132,7 +137,7 @@ internal sealed partial class CoreSuite
                     Check( restored.ViewFor( BookSide.Revision, "book.xhtml" ).Editor == EditorView.Split && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SelectionStart == 20 && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SplitRatio == .62 );
                     Check( project.After.Resources.All( p => loaded.After!.Resources[ p.Key ].SequenceEqual( p.Value ) ), "View persistence changed EPUB resources" );
                     await using var zip = await ZipFile.OpenReadAsync( path );
-                    using var manifest = await System.Text.Json.JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() );
+                    using var manifest = await JsonDocument.ParseAsync( await zip.GetEntry( "project.json" )!.OpenAsync() );
                     Check( manifest.RootElement.GetProperty( "Version" ).GetInt32() == 2 && manifest.RootElement.GetProperty( "Workspace" ).GetProperty( "Version" ).GetInt32() == 1 );
                 }
                 finally
@@ -148,7 +153,7 @@ internal sealed partial class CoreSuite
         await Test( "Generated project workspace profile and recovery JSON matches the reflection serializer",
             async () =>
             {
-                var reflection = new System.Text.Json.JsonSerializerOptions
+                var reflection = new JsonSerializerOptions
                 {
                     WriteIndented = true,
                     PropertyNameCaseInsensitive = true
@@ -178,8 +183,8 @@ internal sealed partial class CoreSuite
                 state.Split( BookSide.Revision, "book.xhtml", DocumentSplitOrientation.Down );
                 // Each saved entry list reads and writes its entries with metadata the generated context must declare.
                 var entryTypes = typeof( WorkspaceState ).GetProperties()
-                    .Select( property => property.GetCustomAttributes( typeof( System.Text.Json.Serialization.JsonConverterAttribute ), false ) )
-                    .SelectMany( attributes => attributes.Cast<System.Text.Json.Serialization.JsonConverterAttribute>() )
+                    .Select( property => property.GetCustomAttributes( typeof( JsonConverterAttribute ), false ) )
+                    .SelectMany( attributes => attributes.Cast<JsonConverterAttribute>() )
                     .Select( attribute => attribute.ConverterType )
                     .Where( converter => converter is { IsGenericType: true } && converter.Name.StartsWith( "SavedEntry", StringComparison.Ordinal ) )
                     .Select( converter => converter!.GetGenericArguments()[ 0 ] )
@@ -187,7 +192,7 @@ internal sealed partial class CoreSuite
                 Check( entryTypes.Length >= 7 && entryTypes.All( type => ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ),
                     "The project context lacks the metadata of a saved entry type: " + string.Join( ", ", entryTypes.Where( type => !ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ) ) );
                 Check( profile.ToJson() == ReflectionReference.Serialize( profile, reflection ), "The generated profile JSON differs from the reflection output" );
-                Check( System.Text.Json.JsonSerializer.Serialize( state, WorkspaceJson ) == ReflectionReference.Serialize( state, reflection ),
+                Check( JsonSerializer.Serialize( state, WorkspaceJson ) == ReflectionReference.Serialize( state, reflection ),
                     "The generated workspace JSON differs from the reflection output" );
                 Check( ValidationProfile.FromJson( profile.ToJson() ).AllowedClasses.SequenceEqual( profile.AllowedClasses ), "The profile name set lost its listed order" );
 
@@ -204,10 +209,10 @@ internal sealed partial class CoreSuite
                     var path = Path.Combine( root, "project.bookproof" );
                     await project.SaveAsync( path );
                     var saved = await ProjectJsonBytes( path );
-                    var manifest = System.Text.Json.Nodes.JsonNode.Parse( saved )!;
-                    Check( System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Workspace" ],
+                    var manifest = JsonNode.Parse( saved )!;
+                    Check( JsonNode.DeepEquals( manifest[ "Workspace" ],
                         ReflectionReference.SerializeToNode( WorkspaceState.Restore( project.Workspace, project.Before, project.After, false ), reflection ) )
-                           && System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Profile" ], ReflectionReference.SerializeToNode( profile, reflection ) ),
+                           && JsonNode.DeepEquals( manifest[ "Profile" ], ReflectionReference.SerializeToNode( profile, reflection ) ),
                         "The saved manifest does not embed the reflection workspace and profile" );
 
                     var loaded = await ReviewProject.LoadAsync( path );
@@ -809,12 +814,12 @@ internal sealed partial class CoreSuite
             {
                 Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == ErrorText.BodyTextStyle );
                 Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( ErrorText.HeadingStyle, 2 ) );
-                var interfaceCulture = System.Globalization.CultureInfo.CurrentUICulture;
+                var interfaceCulture = CultureInfo.CurrentUICulture;
                 try
                 {
-                    System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo( "sr-Latn-RS" );
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
                     var body = BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId );
-                    Check( body.Name == ErrorText.Resources.GetString( nameof( ErrorText.BodyTextStyle ), System.Globalization.CultureInfo.InvariantCulture )
+                    Check( body.Name == ErrorText.Resources.GetString( nameof( ErrorText.BodyTextStyle ), CultureInfo.InvariantCulture )
                            && BookStyles.DisplayName( body ) == ErrorText.BodyTextStyle && BookStyles.DisplayName( body ) != body.Name,
                         "Default style names in the book depend on the interface language or are not shown translated" );
                     var renamed = body with
@@ -825,7 +830,7 @@ internal sealed partial class CoreSuite
                 }
                 finally
                 {
-                    System.Globalization.CultureInfo.CurrentUICulture = interfaceCulture;
+                    CultureInfo.CurrentUICulture = interfaceCulture;
                 }
                 var xml = SourceLayout.Analyze( "<html>\n<body>\n<p>x</p>\n</body>\n</html>" );
                 Check( xml.Pairs.Count > 0 && xml.Pairs.All( pair => pair.Kind == SourceBracketKind.XmlTag ) );

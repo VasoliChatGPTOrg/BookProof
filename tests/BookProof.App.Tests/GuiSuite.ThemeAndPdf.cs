@@ -1,3 +1,12 @@
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Styling;
+using AvaloniaEdit.Highlighting;
+using SkiaSharp;
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -34,9 +43,9 @@ internal sealed partial class GuiSuite
             var draft = buffer.Draft;
             var revision = buffer.Revision;
             var bytes = Snapshot( book );
-            var global = AvaloniaEdit.Highlighting.HighlightingManager.Instance.GetDefinition( "XML" );
+            var global = HighlightingManager.Instance.GetDefinition( "XML" );
             var globalColor = global.GetNamedColor( "AttributeValue" ).Foreground!.GetColor( null );
-            AvaloniaEdit.Highlighting.IHighlightingDefinition? light = null;
+            IHighlightingDefinition? light = null;
             foreach ( var theme in new[] { "theme-light", "theme-dark", "theme-light" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
@@ -74,7 +83,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
             return;
 
-            void CheckPalette( AvaloniaEdit.TextEditor editor )
+            void CheckPalette( TextEditor editor )
             {
                 var background = Color( editor.Background );
                 Check( Color( editor.Foreground ).A == 255 && Contrast( Color( editor.Foreground ), background ) >= 4.5 );
@@ -88,7 +97,7 @@ internal sealed partial class GuiSuite
                 Check( Contrast( Color( editor.Foreground ), Color( editor.SearchResultsBrush ) ) >= 4.5 && Color( editor.TextArea.Caret.CaretBrush ) == Color( editor.TextArea.CaretBrush ) );
                 Check( Contrast( Color( editor.TextArea.TextView.LinkTextForegroundBrush ), background ) >= 4.5, "Native hyperlink overlay bypassed the source palette" );
                 return;
-                Avalonia.Media.Color Color( Avalonia.Media.IBrush? brush ) => ( ( Avalonia.Media.ISolidColorBrush ) brush! ).Color;
+                Color Color( IBrush? brush ) => ( ( ISolidColorBrush ) brush! ).Color;
             }
         } );
         // Introduced by 0517f6db "Theme live source editors and add a bounded accessible source overview" (no issue
@@ -117,7 +126,7 @@ internal sealed partial class GuiSuite
             var map = studio.EditorHost.GetVisualDescendants().OfType<SourceOverview>().Single();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( map is { Tag: DocumentLocation { Side: BookSide.Revision, Path: "book.xhtml" }, Bounds: { Width: 16, Height: <= 320 and > 0 } } );
-            var peer = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( map );
+            var peer = ControlAutomationPeer.CreatePeerForElement( map );
             Check( peer.GetName().Contains( "book.xhtml" ) && peer.GetHelpText().Contains( "source line" ), "Source overview must expose its descriptions through an automation peer" );
             foreach ( var theme in new[] { "theme-dark", "theme-light" } )
             {
@@ -125,7 +134,7 @@ internal sealed partial class GuiSuite
                 studio.UpdateLayout();
                 using var frame = studio.CaptureRenderedFrame();
                 Check( frame is not null && map.SamplesDrawn is > 0 and <= 512 );
-                Check( map is { Surface: Avalonia.Media.ISolidColorBrush, Density: Avalonia.Media.ISolidColorBrush, Accent: Avalonia.Media.ISolidColorBrush, Error: Avalonia.Media.ISolidColorBrush } );
+                Check( map is { Surface: ISolidColorBrush, Density: ISolidColorBrush, Accent: ISolidColorBrush, Error: ISolidColorBrush } );
                 map.RaiseEvent( new KeyEventArgs
                 {
                     RoutedEvent = InputElement.KeyDownEvent,
@@ -143,10 +152,10 @@ internal sealed partial class GuiSuite
                 studio.MouseUp( point, MouseButton.Left );
                 Dispatcher.UIThread.RunJobs();
                 Check( Math.Abs( editor.TextArea.Caret.Line - editor.Document.LineCount / 2 ) <= 2 );
-                var color = ( ( Avalonia.Media.ISolidColorBrush ) map.Density! ).Color;
+                var color = ( ( ISolidColorBrush ) map.Density! ).Color;
                 studio.DocumentHost.IsEnabled = false;
                 studio.UpdateLayout();
-                Check( ( ( Avalonia.Media.ISolidColorBrush ) map.Density! ).Color != color && editor.Opacity < 1 );
+                Check( ( ( ISolidColorBrush ) map.Density! ).Color != color && editor.Opacity < 1 );
                 var caret = editor.CaretOffset;
                 map.RaiseEvent( new KeyEventArgs
                 {
@@ -157,7 +166,7 @@ internal sealed partial class GuiSuite
                 studio.DocumentHost.IsEnabled = true;
             }
             editor.Text += "<broken>";
-            Check( Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "syntax error at line" ) && buffer.Error is not null );
+            Check( AutomationProperties.GetName( map )!.Contains( "syntax error at line" ) && buffer.Error is not null );
             editor.Text = source;
             Check( buffer.Error is null && !buffer.Modified );
             ReopenProject( studio, "source-overview.bookproof" );
@@ -182,21 +191,21 @@ internal sealed partial class GuiSuite
         {
             var studio = StartupDemo();
             Execute( studio, "mode-compare", "sync-manual" );
-            Avalonia.Media.Color? previousBackground = null;
+            Color? previousBackground = null;
             foreach ( var theme in new[] { "theme-light", "theme-dark" } )
             {
                 Pump( studio.ExecuteAsync( theme ) );
                 studio.UpdateLayout();
                 var runs = studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>()
                     .SelectMany( text => text.Inlines?.OfType<Run>() ?? [] )
-                    .Where( run => run.Background is Avalonia.Media.ISolidColorBrush )
+                    .Where( run => run.Background is ISolidColorBrush )
                     .ToArray();
-                Check( runs.Length > 0 && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == Avalonia.Media.TextDecorations.Underline ) );
+                Check( runs.Length > 0 && runs.Any( run => run.TextDecorations == TextDecorations.Strikethrough ) && runs.Any( run => run.TextDecorations == TextDecorations.Underline ) );
                 foreach ( var run in runs )
                 {
-                    Check( run is { Foreground: Avalonia.Media.ISolidColorBrush, Background: Avalonia.Media.ISolidColorBrush } );
-                    var ink = ( ( Avalonia.Media.ISolidColorBrush ) run.Foreground! ).Color;
-                    var paper = ( ( Avalonia.Media.ISolidColorBrush ) run.Background! ).Color;
+                    Check( run is { Foreground: ISolidColorBrush, Background: ISolidColorBrush } );
+                    var ink = ( ( ISolidColorBrush ) run.Foreground! ).Color;
+                    var paper = ( ( ISolidColorBrush ) run.Background! ).Color;
 
                     var a = Light( ink );
                     var b = Light( paper );
@@ -209,16 +218,16 @@ internal sealed partial class GuiSuite
                         return channel <= .04045 ? channel / 12.92 : Math.Pow( ( channel + .055 ) / 1.055, 2.4 );
                     }
 
-                    double Light( Avalonia.Media.Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
+                    double Light( Color color ) => .2126 * Linear( color.R ) + .7152 * Linear( color.G ) + .0722 * Linear( color.B );
                 }
-                var background = ( ( Avalonia.Media.ISolidColorBrush ) runs[ 0 ].Background! ).Color;
+                var background = ( ( ISolidColorBrush ) runs[ 0 ].Background! ).Color;
                 if ( previousBackground is { } old )
                 {
                     Check( old != background, "Diff did not recolor live" );
                 }
 
                 previousBackground = background;
-                Check( Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( row => row.Severity == "Warning" ) && studio.GlobalStatus.Foreground is Avalonia.Media.ISolidColorBrush );
+                Check( Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Any( row => row.Severity == "Warning" ) && studio.GlobalStatus.Foreground is ISolidColorBrush );
             }
             var original = studio.Session.Project.Before!;
             var bytes = Snapshot( original );
@@ -235,7 +244,7 @@ internal sealed partial class GuiSuite
                 RoutedEvent = InputElement.KeyDownEvent,
                 Key = Key.End
             } );
-            Check( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsReadOnly && Avalonia.Automation.AutomationProperties.GetName( map )!.Contains( "read-only" ) && Preserved( original, bytes ) && !studio.Session.HasDrafts );
+            Check( studio.Views[ BookSide.Original ].Editors[ "original.html" ].IsReadOnly && AutomationProperties.GetName( map )!.Contains( "read-only" ) && Preserved( original, bytes ) && !studio.Session.HasDrafts );
         } );
         Test( "Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact",
             () =>
@@ -273,7 +282,7 @@ internal sealed partial class GuiSuite
             Pump( studio.PdfRenderTask );
             Check( studio.Session.Project.PdfPage == 2 && studio.State is { PdfFocused: false, Mode: WorkMode.Edit, ActivePath: "book.xhtml" } && ReferenceEquals( editor, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && buffer.Draft == draft );
             Execute( studio, "pdf-night-colors" );
-            Check( status.Text!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetName( preview )!.Contains( "display only" ) );
+            Check( status.Text!.Contains( "Night colors" ) && AutomationProperties.GetName( preview )!.Contains( "display only" ) );
             Execute( studio, "three-way" );
             var full = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
             Check( expander.IsExpanded && ReferenceEquals( full.Source, preview.Source ) );
@@ -356,7 +365,7 @@ internal sealed partial class GuiSuite
             using var original = PdfDisplayBitmap.Create( png, false );
             using var night = PdfDisplayBitmap.Create( png, true );
             Check( original.PixelSize == night.PixelSize && night.PixelSize == new PixelSize( 4, 1 ) && png.SequenceEqual( copy ) );
-            Check( PdfPixel( original, 0 ) == SkiaSharp.SKColors.Black && PdfPixel( original, 1 ) == SkiaSharp.SKColors.White );
+            Check( PdfPixel( original, 0 ) == SKColors.Black && PdfPixel( original, 1 ) == SKColors.White );
             var paper = PdfPixel( night, 1 );
             var ink = PdfPixel( night, 0 );
             Check( Math.Abs( paper.Red - 27 ) <= 1 && Math.Abs( paper.Green - 36 ) <= 1 && Math.Abs( paper.Blue - 43 ) <= 1,
@@ -409,13 +418,13 @@ internal sealed partial class GuiSuite
             Pump( command );
             Check( studio.State.PdfView.NightColors && calls == 1 && studio.PdfRenderer.CachedBytes == cached && studio.Session.Project.PdfPage == page && studio.State.PdfView.Zoom == zoom );
             Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.IsKeyboardFocusWithin && buffer.Draft == draft && Preserved( book, baseline ) && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
-            Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 && Avalonia.Automation.AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
+            Check( PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 && AutomationProperties.GetName( image )!.Contains( "display only" ) && studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single().IsChecked );
             var item = studio.Commands[ "pdf-night-colors" ].OfType<MenuItem>().Single();
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.PdfRenderTask );
             Check( !studio.State.PdfView.NightColors, $"Menu did not disable night (enabled {item.IsEnabled}, effective {item.IsEffectivelyEnabled}): {studio.GlobalStatus.Text}" );
-            Check( PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ) == SkiaSharp.SKColors.White,
-                $"Menu left night pixel: {PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 )}; {studio.GlobalStatus.Text}" );
+            Check( PdfPixel( ( Bitmap ) image.Source!, 1 ) == SKColors.White,
+                $"Menu left night pixel: {PdfPixel( ( Bitmap ) image.Source!, 1 )}; {studio.GlobalStatus.Text}" );
             Check( calls == 1, $"Appearance requested {calls} native page renders" );
             Check( buffer.Draft == draft, "Menu changed the source draft" );
             Execute( studio, "pdf-night-colors" );
@@ -431,7 +440,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( regionDialogs == 1 && studio.Session.Project.PdfRegions.Count == 1 && studio.State.PdfView.NightColors );
             image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
-            Check( Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Night colors" ) && Avalonia.Automation.AutomationProperties.GetHelpText( image )!.Contains( "Manual reference rectangle" ) );
+            Check( AutomationProperties.GetHelpText( image )!.Contains( "Night colors" ) && AutomationProperties.GetHelpText( image )!.Contains( "Manual reference rectangle" ) );
             Pump( studio.LoadLivePdfAsync( [ .. bytes ], "replacement-scan.pdf" ) );
             Check( !studio.State.PdfView.NightColors && studio.Session.Project.PdfContent.SequenceEqual( bytes ) );
             studio.CloseTestSession();
@@ -469,11 +478,11 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Pump( studio.PdfRenderTask );
             var image = studio.EditorHost.GetVisualDescendants().OfType<PdfReferenceImage>().Single();
-            Check( studio.State.PdfView.NightColors && PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 );
+            Check( studio.State.PdfView.NightColors && PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 );
             gate.Set();
             Pump( old );
             Pump( night );
-            Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.NightColors && PdfPixel( ( Avalonia.Media.Imaging.Bitmap ) image.Source!, 1 ).Red <= 28 );
+            Check( studio.Session.Project.PdfPage == 1 && studio.State.PdfView.NightColors && PdfPixel( ( Bitmap ) image.Source!, 1 ).Red <= 28 );
         } );
 
         // The themed brand mark of 437b68eb. #503 (TD-56: no local function hides a suite member): the contrast checks call
@@ -485,19 +494,19 @@ internal sealed partial class GuiSuite
             var logo = Find<Border>( studio, "StudioBrandMark" );
             var mark = logo.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
             var geometry = mark.Data;
-            var light = default( Avalonia.Media.Color );
-            var dark = default( Avalonia.Media.Color );
+            var light = default( Color );
+            var dark = default( Color );
             foreach ( var theme in new[] { "light", "dark", "light" } )
             {
                 Pump( studio.ExecuteAsync( "theme-" + theme ) );
                 Dispatcher.UIThread.RunJobs();
                 studio.UpdateLayout();
-                var ink = ( Avalonia.Media.ISolidColorBrush ) mark.Fill!;
-                var background = ( Avalonia.Media.ISolidColorBrush ) logo.Background!;
-                var canvas = ( Avalonia.Media.ISolidColorBrush ) studio.Background!;
+                var ink = ( ISolidColorBrush ) mark.Fill!;
+                var background = ( ISolidColorBrush ) logo.Background!;
+                var canvas = ( ISolidColorBrush ) studio.Background!;
                 Check( ink.Opacity == 1 && background.Opacity == 1 && ink.Color.A == 255 && background.Color.A == 255 && Contrast( ink.Color, background.Color ) >= 4.5 && Contrast( background.Color, canvas.Color ) >= 3,
                     $"Brand contrast failed in {theme}" );
-                Check( ReferenceEquals( geometry, mark.Data ) && !mark.Classes.Contains( "studio-icon" ) && mark.Stroke is null && Avalonia.Automation.AutomationProperties.GetAccessibilityView( logo ) == Avalonia.Automation.AccessibilityView.Raw && !logo.GetVisualDescendants().OfType<TextBlock>().Any() );
+                Check( ReferenceEquals( geometry, mark.Data ) && !mark.Classes.Contains( "studio-icon" ) && mark.Stroke is null && AutomationProperties.GetAccessibilityView( logo ) == AccessibilityView.Raw && !logo.GetVisualDescendants().OfType<TextBlock>().Any() );
                 if ( theme == "light" )
                 {
                     light = ink.Color;
@@ -531,12 +540,12 @@ internal sealed partial class GuiSuite
                 Check( !studio.Session.Dirty, "Application appearance marked the book as edited" );
             }
             Execute( studio, "theme-dark" );
-            Check( studio.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark );
+            Check( studio.ActualThemeVariant == ThemeVariant.Dark );
             StudioAppearance.Show( AppearancePreference.Light );
             studio.Appearance.Load();
             Check( StudioAppearance.Current == AppearancePreference.Dark && studio.Appearance.SettingsPath == Path.Combine( TempDirectory, "appearance.json" ) );
             Execute( studio, "theme-system" );
-            Check( Application.Current!.RequestedThemeVariant == Avalonia.Styling.ThemeVariant.Default );
+            Check( Application.Current!.RequestedThemeVariant == ThemeVariant.Default );
             studio.CloseTestSession();
             StudioAppearance.Show( AppearancePreference.Light );
         } );

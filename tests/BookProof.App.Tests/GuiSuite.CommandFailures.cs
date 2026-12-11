@@ -1,3 +1,4 @@
+using System.Xml;
 using Microsoft.Extensions.DependencyInjection;
 using CultureInfo = System.Globalization.CultureInfo;
 
@@ -36,7 +37,7 @@ internal sealed partial class GuiSuite
                         new IOException( "Missing fixture file" ),
                         new InvalidDataException( "Invalid fixture archive" ),
                         new UnauthorizedAccessException( "Fixture access refused" ),
-                        new System.Xml.XmlException( "Invalid fixture XML" ),
+                        new XmlException( "Invalid fixture XML" ),
                         new BookOperationRefusedException( "Stale fixture selection" )
                     } )
                     {

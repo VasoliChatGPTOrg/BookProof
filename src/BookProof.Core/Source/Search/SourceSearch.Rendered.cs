@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
@@ -31,7 +32,7 @@ public static partial class SourceSearch
 
                     valid.Add( document );
                 }
-                catch ( Exception ex ) when ( ex is System.Xml.XmlException or InvalidDataException )
+                catch ( Exception ex ) when ( ex is XmlException or InvalidDataException )
                 {
                     skipped.Add( document.Path + ": " + ex.Message );
                 }

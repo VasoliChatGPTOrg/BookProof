@@ -1,3 +1,4 @@
+using System.Net;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
@@ -213,7 +214,7 @@ public static class SourceNavigation
 
             if ( !attribute.HasValue || caret < attribute.ValueStart || caret > attribute.ValueEnd || !HtmlGrammar.ResourceReferenceAttributes.Contains( attribute.Name.Split( ':' ).Last().ToLowerInvariant() ) )
                 continue;
-            var raw = System.Net.WebUtility.HtmlDecode( source[ attribute.ValueStart .. attribute.ValueEnd ] );
+            var raw = WebUtility.HtmlDecode( source[ attribute.ValueStart .. attribute.ValueEnd ] );
             candidate = new( element.GetAttribute( attribute.Name.ToLowerInvariant() ) ?? element.GetAttribute( attribute.Name ) ?? raw,
                 new( attribute.ValueStart, attribute.ValueEnd - attribute.ValueStart ),
                 attribute.Name );

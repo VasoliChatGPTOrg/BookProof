@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.App.Search;
 
 internal sealed record CapturedSearch( ImmutableArray<SourceSearchInput> Inputs, ImmutableDictionary<BookSide, Book> Books,
@@ -84,7 +86,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
                 RequireXhtml = book.IsEpub && document is not null
             } );
         }
-        catch ( Exception error ) when ( error is ArgumentException or System.Text.DecoderFallbackException or InvalidDataException )
+        catch ( Exception error ) when ( error is ArgumentException or DecoderFallbackException or InvalidDataException )
         {
             _skipped.Add( UiText.Format( UiText.FindSkippedResource, path, error.Message ) );
         }

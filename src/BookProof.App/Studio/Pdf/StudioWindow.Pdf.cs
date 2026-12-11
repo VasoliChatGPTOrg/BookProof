@@ -1,3 +1,6 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 
@@ -113,7 +116,7 @@ public sealed partial class StudioWindow
             Classes = { StudioClasses.PdfPageInput },
             ShowButtonSpinner = false
         };
-        Avalonia.Automation.AutomationProperties.SetName( _livePdfPageInput, UiText.PDFPage );
+        AutomationProperties.SetName( _livePdfPageInput, UiText.PDFPage );
         pageInput.ValueChanged += ( _, _ ) => Events.Start( async () =>
         {
             if ( ReferenceEquals( _livePdfPageInput, pageInput ) )
@@ -177,8 +180,8 @@ public sealed partial class StudioWindow
         var scroll = new ScrollViewer
         {
             Content = image,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
         _livePdfViewport = scroll;
         scroll.SizeChanged += ( _, _ ) => ApplyLivePdfZoom();
@@ -211,12 +214,12 @@ public sealed partial class StudioWindow
         {
             CancelChangeNavigation();
             ActivatePdfSource();
-        }, Avalonia.Interactivity.RoutingStrategies.Bubble, true );
+        }, RoutingStrategies.Bubble, true );
         pane.AddHandler( PointerWheelChangedEvent, ( _, _ ) =>
         {
             CancelChangeNavigation();
             ActivatePdfSource();
-        }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        }, RoutingStrategies.Tunnel, true );
         pane.GotFocus += ( _, _ ) =>
         {
             if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && !_synchronizing.Suppressed )
@@ -360,7 +363,7 @@ public sealed partial class StudioWindow
             return;
         _livePdfRenderStatus.Text = _scan.Rendering ? UiText.Format( UiText.RenderingPDFPage, Session.Project.PdfPage ) : _scan.RenderError;
         _livePdfRenderStatus.IsVisible = _scan.Rendering || _scan.RenderError is not null;
-        Avalonia.Automation.AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
+        AutomationProperties.SetName( _livePdfRenderStatus, _livePdfRenderStatus.Text ?? "" );
     }
 
     private void ApplyLivePdfZoom()

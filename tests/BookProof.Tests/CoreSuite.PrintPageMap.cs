@@ -1,3 +1,4 @@
+using System.Globalization;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
@@ -101,7 +102,7 @@ internal sealed partial class CoreSuite
                 var plain = await PrintOnA6( book, PrintProfileStating( ( "sourceCss", true ) ) );
                 var blank = plain.Layout.Pages.Where( page => page.TextRuns.IsEmpty ).Select( page => page.Index ).ToArray();
                 Check( blank.Length == 1 && blank[ 0 ] % 2 == 1 && plain.Layout.Pages[ blank[ 0 ] ].Running is { Label.Length: > 0, Header: "", Footer: "" }
-                       && plain.Layout.Pages[ blank[ 0 ] + 1 ].Running.Footer == ( blank[ 0 ] + 2 ).ToString( System.Globalization.CultureInfo.InvariantCulture )
+                       && plain.Layout.Pages[ blank[ 0 ] + 1 ].Running.Footer == ( blank[ 0 ] + 2 ).ToString( CultureInfo.InvariantCulture )
                        && RunningPdfPages( plain )[ blank[ 0 ] ].Trim().Length == 0,
                     "The page the right-hand start leaves blank is missing or carries running text: " + RunningCarried( plain.Layout.Pages.Select( page => page.Running ) ) + " in " + string.Join( " || ", RunningPdfPages( plain ) ) );
 
@@ -111,7 +112,7 @@ internal sealed partial class CoreSuite
                 string[] labels = [ "", .. Enumerable.Range( 1, count - 2 ).Select( number => $"Прилог-{number}" ), "IV" ];
                 Check( PdfPageSource.Open( [ .. mapped.Pdf ] ).GetPageLabels().SequenceEqual( labels ) && mapped.Layout.Pages.Select( page => page.Running.Label ).SequenceEqual( labels ),
                     "The PDF page labels are not the labels of the page map: " + string.Join( ", ", PdfPageSource.Open( [ .. mapped.Pdf ] ).GetPageLabels() ) );
-                Check( mapped.Layout.Pages[ blank[ 0 ] ].Running.Footer == ( blank[ 0 ] + 1 ).ToString( System.Globalization.CultureInfo.InvariantCulture )
+                Check( mapped.Layout.Pages[ blank[ 0 ] ].Running.Footer == ( blank[ 0 ] + 1 ).ToString( CultureInfo.InvariantCulture )
                        && mapped.Layout.Pages[ 0 ].Running is { Label: "", Historical: "xii", Footer: "" } && mapped.Layout.Pages[ 1 ].Running is { Label: "Прилог-1", Historical: "xii" }
                        && mapped.Layout.Pages[ ^ 1 ].Running is { Historical: "Стр. 7", Footer: "IV · Стр. 7" }
                        && RunningPdfPages( mapped )[ ^ 1 ].EndsWith( "IV · Стр. 7", StringComparison.Ordinal ) && PrintPagesText( mapped.Layout ) == PrintPagesText( plain.Layout ),
@@ -134,12 +135,12 @@ internal sealed partial class CoreSuite
                 var inside = await PrintOnA6( flowing, PrintProfileStating( ( "pageMap", "align = inside" ) ) );
                 var boundRight = await PrintOnA6( flowing, PrintProfileStating( ( "pageMap", "align = outside" ), ( "binding", "right" ) ) );
                 var width = centered.Layout.Pages[ 0 ].WidthPoints;
-                var ( _, _, centerLeft, centerRight ) = RunningLine( centered, title, 0 );
+                var ( _, _, centerLeft, centerRight ) = RunningLine( centered, title );
                 Check( Math.Abs( centerLeft - ( width - centerRight ) ) < width / 4, $"The default running text is not centered: {centerLeft}–{centerRight} of {width}" );
-                Check( RunningLine( outside, title, 0 ).Left > centerLeft && RunningLine( outside, title, 0 ).Right >= centerRight - PrintMeasureTolerance
-                       && RunningLine( outside, title, 1 ).Left < RunningLine( centered, title, 1 ).Left && RunningLine( inside, title, 0 ).Left < centerLeft
-                       && RunningLine( boundRight, title, 0 ).Left < centerLeft && PrintPagesText( outside.Layout ) == PrintPagesText( centered.Layout ),
-                    $"The running text is not at the outer edge of each page: right-hand {RunningLine( outside, title, 0 )}, left-hand {RunningLine( outside, title, 1 )}, inside {RunningLine( inside, title, 0 )}" );
+                Check( RunningLine( outside, title ).Left > centerLeft && RunningLine( outside, title ).Right >= centerRight - PrintMeasureTolerance
+                       && RunningLine( outside, title, 1 ).Left < RunningLine( centered, title, 1 ).Left && RunningLine( inside, title ).Left < centerLeft
+                       && RunningLine( boundRight, title ).Left < centerLeft && PrintPagesText( outside.Layout ) == PrintPagesText( centered.Layout ),
+                    $"The running text is not at the outer edge of each page: right-hand {RunningLine( outside, title )}, left-hand {RunningLine( outside, title, 1 )}, inside {RunningLine( inside, title )}" );
                 Check( outside.Layout.Findings.IsEmpty && inside.Layout.Findings.IsEmpty, "Mirrored running text was reported as a problem" );
 
                 var wide = await PrintOnA6( flowing, PrintProfileStating( ( "header", "none" ),

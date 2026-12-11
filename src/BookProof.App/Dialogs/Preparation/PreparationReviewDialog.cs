@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 
 namespace Vipl.BookProof.App.Dialogs.Preparation;
 
@@ -19,7 +21,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     private readonly ListBox _notes = new()
     {
         // A kept place states its reason in full, so its row wraps instead of running past the list.
-        ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>( ( row, _ ) => new TextBlock
+        ItemTemplate = new FuncDataTemplate<string>( ( row, _ ) => new TextBlock
         {
             Text = row,
             TextWrapping = TextWrapping.Wrap
@@ -32,7 +34,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
         _preview = preview;
         Classes.Add( StudioClasses.TransformRulesDialog );
         _notes.ItemsSource = _noteRows;
-        ScrollViewer.SetHorizontalScrollBarVisibility( _notes, Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled );
+        ScrollViewer.SetHorizontalScrollBarVisibility( _notes, ScrollBarVisibility.Disabled );
         Register( "PreparationNotes", _notes, UiText.PreparationNotes );
     }
 

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
 /// <summary>What the HTML rule editor starts from: the rules, the content documents a scope may list and the dry run.</summary>
@@ -102,7 +104,7 @@ internal sealed class HtmlRulesDialog : OrderedRulesDialog<HtmlTransformRule, Ht
     {
         var finding = Preview.Findings[ number - 1 ];
         return finding.Blocked
-            ? Core.Localization.ErrorText.Format( Core.Localization.ErrorText.HtmlRuleChangeBreaksLink, number, finding.BrokenTarget, finding.LinkedFrom )
+            ? ErrorText.Format( ErrorText.HtmlRuleChangeBreaksLink, number, finding.BrokenTarget, finding.LinkedFrom )
             : UiText.Format( UiText.TransformCompareChange, number, Preview.Rules.Find( finding.RuleId )!.Name, finding.Path,
                 comparison.Accepted ? UiText.TransformChangeStateAccepted : UiText.TransformChangeStateRejected );
     }

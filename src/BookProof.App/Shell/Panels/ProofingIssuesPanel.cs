@@ -1,5 +1,5 @@
-using Avalonia.Controls.Templates;
 using System.Globalization;
+using Avalonia.Controls.Templates;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;

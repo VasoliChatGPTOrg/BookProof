@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 
@@ -113,7 +114,7 @@ internal static class WorkspaceCapture
 
     private static void Pump( Task task )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         while ( !task.IsCompleted && watch.Elapsed < TimeSpan.FromSeconds( 30 ) )
         {
             Dispatcher.UIThread.RunJobs();

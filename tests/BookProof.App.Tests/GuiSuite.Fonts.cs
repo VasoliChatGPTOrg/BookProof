@@ -1,4 +1,6 @@
 using System.Xml.Linq;
+using Avalonia.Media;
+using Avalonia.Platform;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -15,13 +17,13 @@ internal sealed partial class GuiSuite
         Test( "The ribbon font choice offers the book's, the generic and every installed family, shows the selected paragraph's family, lists an unavailable one as not installed, and Design renders embedded and installed families",
             () =>
         {
-            var installed = Avalonia.Media.FontManager.Current.SystemFonts
+            var installed = FontManager.Current.SystemFonts
                 .Select( family => family.Name )
                 .FirstOrDefault( name => name.Length > 0 && !CssFontFamilies.IsGeneric( name ) && !name.Contains( '\'' ) );
             var book = Sample( "revision.epub" );
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Fonts</title><style>@font-face { font-family: 'Proof Face'; src: url(proof.woff2) } @font-face { font-family: 'Embedded Face'; src: url(fonts/embedded.ttf) } #a { font-family: 'Proof Face', serif } #b { font-family: 'No Such Family', monospace } #c { font-family: '"
                 + ( installed ?? CssFontFamilies.Serif ) + "', serif } #e { font-family: 'Embedded Face', serif }</style></head><body><p id='a'>Alpha</p><p id='b'>Beta</p><p id='c'>Gamma</p><p id='e'>Embedded</p></body></html>";
-            using ( var asset = Avalonia.Platform.AssetLoader.Open( new Uri( "avares://BookProof/Assets/Fonts/DejaVuSansMono.ttf" ) ) )
+            using ( var asset = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Fonts/DejaVuSansMono.ttf" ) ) )
             {
                 using var bytes = new MemoryStream();
                 asset.CopyTo( bytes );
@@ -52,11 +54,11 @@ internal sealed partial class GuiSuite
                 "A family missing on this system did not fall back to the next family in its list" );
             Check( installed is null || Rendered( "c" ).Name == installed, "An installed family was not used to render its paragraph: " + Rendered( "c" ).Name );
             var embedded = Rendered( "e" );
-            Check( embedded.Name == "Embedded Face" && Avalonia.Media.FontManager.Current.TryGetGlyphTypeface( new Avalonia.Media.Typeface( embedded ), out var face ) && face.FamilyName == "DejaVu Sans Mono",
+            Check( embedded.Name == "Embedded Face" && FontManager.Current.TryGetGlyphTypeface( new Typeface( embedded ), out var face ) && face.FamilyName == "DejaVu Sans Mono",
                 "The family the book embeds was not rendered with its own face: " + embedded );
             return;
 
-            Avalonia.Media.FontFamily Rendered( string id ) =>
+            FontFamily Rendered( string id ) =>
                 EditableDesignParagraph.DisplayOf( views.DesignBlocks.Single( item => item.Value.Tag is DocumentLocation location && location.ElementId == id ).Value )!.FontFamily;
         } );
     }

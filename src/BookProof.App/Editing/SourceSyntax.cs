@@ -1,8 +1,8 @@
-using System.Xml.Linq;
 using System.Xml;
-using TextEditor = AvaloniaEdit.TextEditor;
+using System.Xml.Linq;
 using AvaloniaEdit.Highlighting;
 using AvaloniaEdit.Highlighting.Xshd;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Editing;
 

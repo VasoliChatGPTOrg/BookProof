@@ -1,3 +1,6 @@
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -53,7 +56,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _name.MaxLength = CustomWorkspaces.MaximumNameLength;
         _initial = Register( "WorkspaceDesignerInitial", new ComboBox
         {
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         }, UiText.WorkspaceOpensWith );
         var builtIn = new WrapPanel
         {
@@ -122,7 +125,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             IsHitTestVisible = false,
             IsVisible = request.Preview is not null
         }, UiText.WorkspaceRibbonPreview );
-        _structure.AddHandler( PointerPressedEvent, ( _, pressed ) => _dragged = EntryAt( pressed ), Avalonia.Interactivity.RoutingStrategies.Tunnel );
+        _structure.AddHandler( PointerPressedEvent, ( _, pressed ) => _dragged = EntryAt( pressed ), RoutingStrategies.Tunnel );
         _structure.AddHandler( PointerReleasedEvent,
             ( _, released ) =>
             {
@@ -133,7 +136,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
                 _dragged = null;
             },
-            Avalonia.Interactivity.RoutingStrategies.Tunnel );
+            RoutingStrategies.Tunnel );
         _structure.PointerCaptureLost += ( _, _ ) => _dragged = null;
         Closed += ( _, _ ) => ShowPreview( null );
 
@@ -204,8 +207,8 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     private void DropEntry( RibbonEntry from, RibbonEntry onto ) => Edit( () => Selecting( CustomRibbonEditing.Drop( _workspace, from, onto ) ) );
 
     /// <summary>The entry whose row is under the pointer, wherever the press that started the drag was captured.</summary>
-    private RibbonEntry? EntryAt( Avalonia.Input.PointerEventArgs pointer ) =>
-        ( ( Avalonia.Input.InputExtensions.InputHitTest( _structure, pointer.GetPosition( _structure ) ) as Visual )?.FindAncestorOfType<ListBoxItem>( includeSelf: true )?.DataContext as DialogOption<RibbonEntry> )?.Value;
+    private RibbonEntry? EntryAt( PointerEventArgs pointer ) =>
+        ( ( _structure.InputHitTest( pointer.GetPosition( _structure ) ) as Visual )?.FindAncestorOfType<ListBoxItem>( includeSelf: true )?.DataContext as DialogOption<RibbonEntry> )?.Value;
 
     /// <summary>Draws the tab with the ribbon's renderer in place of the drawing shown before, which the ribbon lets go of.</summary>
     private void ShowPreview( CustomRibbonTab? tab )

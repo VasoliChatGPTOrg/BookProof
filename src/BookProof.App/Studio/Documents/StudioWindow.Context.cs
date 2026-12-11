@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
@@ -28,7 +29,7 @@ public sealed partial class StudioWindow
         _proofLanguage.Text = EffectiveLanguage( element ) ?? UiText.NotSpecified;
         _proofSelection.Text = SelectedTextControl() switch
         {
-            AvaloniaEdit.TextEditor editor => editor.SelectedText,
+            TextEditor editor => editor.SelectedText,
             TextBox box => box.SelectedText,
             SelectableTextBlock display => display.SelectedText,
             _ => UiText.NoSelectedText

@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -41,7 +43,7 @@ internal sealed partial class GuiSuite
             Check( !repeatedSave.IsCompleted );
             Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) );
             Check( studio.SaveLabel.Text == "Saving…" && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Check( studio.Commands[ "save" ].All( c => Avalonia.Automation.AutomationProperties.GetName( c ) == "Saving… project" ) );
+            Check( studio.Commands[ "save" ].All( c => AutomationProperties.GetName( c ) == "Saving… project" ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Saved snapshot", "Newer unsaved draft" ) );
             Execute( studio, "mode-compare" );
             Check( studio.State.Mode == WorkMode.Edit );
@@ -76,7 +78,7 @@ internal sealed partial class GuiSuite
             Check( File.ReadAllBytes( path ).SequenceEqual( previous ) && studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated write failure" ) );
             Pump( studio.RefreshLiveAsync() );
             Check( studio.SaveLabel.Text == "Save failed" && studio.Commands[ "save" ].All( c => c.Classes.Contains( "studio-file-error" ) ) );
-            Check( studio.Commands[ "save" ].All( c => Avalonia.Automation.AutomationProperties.GetName( c ) == "Retry save project" ) );
+            Check( studio.Commands[ "save" ].All( c => AutomationProperties.GetName( c ) == "Retry save project" ) );
             studio.Files.SaveProject = null;
             Pump( studio.SaveProjectToAsync( path ) );
             Check( studio.SaveLabel.Text == "✓ Saved" && studio.Commands[ "save" ].All( c => !c.Classes.Contains( "studio-file-error" ) ) && !File.ReadAllBytes( path ).SequenceEqual( previous ) );
@@ -255,7 +257,7 @@ internal sealed partial class GuiSuite
             var valid = buffer.Draft;
             studio.Session.UpdateDraft( buffer, "<html><broken>" );
             Check( studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Check( studio.Commands[ "save" ].All( c => Avalonia.Automation.AutomationProperties.GetHelpText( c )?.Contains( "book.xhtml" ) == true ) );
+            Check( studio.Commands[ "save" ].All( c => AutomationProperties.GetHelpText( c )?.Contains( "book.xhtml" ) == true ) );
             studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<script>void(0)</script></body>" ) );
             Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => c.IsEnabled ) );
             Execute( studio, "apply-drafts" );
@@ -369,7 +371,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var ( buffer, path, exporting, release ) = StartHeldExport( studio, "busy-export.epub" );
             Check( !studio.DocumentHost.IsEnabled && studio.Commands[ "save" ].All( c => !c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ) );
-            Check( studio.Commands[ "export" ].All( c => Avalonia.Automation.AutomationProperties.GetName( c ) == "Exporting…" ) );
+            Check( studio.Commands[ "export" ].All( c => AutomationProperties.GetName( c ) == "Exporting…" ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft.Replace( "Export snapshot", "Late export draft" ) );
             Execute( studio, "mode-compare" );
             Check( studio.State.Mode == WorkMode.Edit );
@@ -444,12 +446,12 @@ internal sealed partial class GuiSuite
             }
             Check( failed && File.ReadAllText( path ) == "Previous exported copy" && studio.DocumentHost.IsEnabled && !studio.Session.Dirty );
             Pump( studio.RefreshLiveAsync() );
-            Check( studio.Commands[ "export" ].All( c => c.IsEnabled && c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Retry export" ) );
-            Check( studio.Commands[ "export" ].All( c => Avalonia.Automation.AutomationProperties.GetHelpText( c )?.Contains( "Export target is unavailable" ) == true ) );
+            Check( studio.Commands[ "export" ].All( c => c.IsEnabled && c.Classes.Contains( "studio-file-error" ) && AutomationProperties.GetName( c ) == "Retry export" ) );
+            Check( studio.Commands[ "export" ].All( c => AutomationProperties.GetHelpText( c )?.Contains( "Export target is unavailable" ) == true ) );
             SaveLaidOutCapture( studio, "file-command-error.png" );
             studio.Files.WriteRevision = null;
             Pump( studio.ExportRevisionToAsync( path ) );
-            Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && Avalonia.Automation.AutomationProperties.GetName( c ) == "Export EPUB" ) );
+            Check( studio.Commands[ "export" ].All( c => !c.Classes.Contains( "studio-file-error" ) && AutomationProperties.GetName( c ) == "Export EPUB" ) );
             Check( !studio.Session.Dirty && File.ReadAllBytes( path ).Take( 2 ).SequenceEqual( [ .. "PK"u8 ] ) );
         } );
 
@@ -472,7 +474,7 @@ internal sealed partial class GuiSuite
                 Check( nodes.Any( n => Equals( n.Tag, "Revision:group:" + group ) ) );
             }
 
-            Check( nodes.Where( n => n.Tag is ExplorerResource { Side: BookSide.Original } or DocumentLocation { Side: BookSide.Original, SourceOffset: null } ).All( n => Avalonia.Automation.AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
+            Check( nodes.Where( n => n.Tag is ExplorerResource { Side: BookSide.Original } or DocumentLocation { Side: BookSide.Original, SourceOffset: null } ).All( n => AutomationProperties.GetName( n )?.Contains( "Read-only" ) == true ) );
             tree.SelectedItem = nodes.Single( n => n.Tag is DocumentLocation { Side: BookSide.Revision, Path: "reader.css", SourceOffset: null } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.State is { ActivePath: "reader.css", Editor: EditorView.Code } && !studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].IsReadOnly && studio.Views[ BookSide.Revision ].Editors[ "reader.css" ].SyntaxHighlighting.Name == "CSS" );

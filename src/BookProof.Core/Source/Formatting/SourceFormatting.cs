@@ -1,4 +1,5 @@
 using System.Text;
+using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
@@ -158,17 +159,17 @@ public static partial class SourceFormatting
         }
         return !ReadEvent( right );
 
-        bool ReadEvent( System.Xml.XmlReader reader )
+        bool ReadEvent( XmlReader reader )
         {
             while ( reader.Read() )
             {
-                if ( !collapsedWhitespace || reader.NodeType != System.Xml.XmlNodeType.Whitespace )
+                if ( !collapsedWhitespace || reader.NodeType != XmlNodeType.Whitespace )
                     return true;
             }
             return false;
         }
 
-        bool EqualValue() => left.Value == right.Value || collapsedWhitespace && left.NodeType == System.Xml.XmlNodeType.Text &&
+        bool EqualValue() => left.Value == right.Value || collapsedWhitespace && left.NodeType == XmlNodeType.Text &&
             CollapseHtmlSpaces( left.Value ) == CollapseHtmlSpaces( right.Value );
     }
 }

@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Globalization;
 using System.IO.Compression;
 
 namespace Vipl.BookProof.Core;
@@ -47,7 +48,7 @@ public readonly record struct FontEmbeddingRights( ushort FsType )
     public bool PermitsPdfSubsetEmbedding => PermitsEmbedding && PermitsSubsetting && PermitsOutlines;
 
     /// <summary>The field as a person reads it in a message.</summary>
-    public override string ToString() => "0x" + FsType.ToString( "X4", System.Globalization.CultureInfo.InvariantCulture );
+    public override string ToString() => "0x" + FsType.ToString( "X4", CultureInfo.InvariantCulture );
 
     /// <summary>Whether the bytes start as a font file this reader knows: TrueType, OpenType, a collection, WOFF or WOFF2.</summary>
     public static bool IsFontData( ReadOnlySpan<byte> data ) => data.Length >= 4 && BinaryPrimitives.ReadUInt32BigEndian( data ) is TrueTypeVersion or OpenTypeTag or AppleTrueTypeTag

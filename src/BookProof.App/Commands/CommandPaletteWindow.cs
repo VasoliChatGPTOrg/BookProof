@@ -86,9 +86,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
 
     private static TabStrip CategoryStrip( SearchCategory selected )
     {
-        var strip = new TabStrip
-        {
-        };
+        var strip = new TabStrip();
         AutomationProperties.SetName( strip, UiText.SearchCategories );
         foreach ( var category in Enum.GetValues<SearchCategory>() )
         {

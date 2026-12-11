@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
+using Avalonia.Automation;
 using Microsoft.Extensions.Options;
 
 namespace Vipl.BookProof.App.Tests;
@@ -43,11 +44,11 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
             var announcer = studio.Announcer;
-            Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( announcer.Region ) == Avalonia.Automation.AutomationLiveSetting.Polite );
+            Check( AutomationProperties.GetLiveSetting( announcer.Region ) == AutomationLiveSetting.Polite );
             Control[] quietStatus = [ studio.GlobalStatus, studio.PositionStatus, studio.SourcePositionStatus, studio.ZoomLabel, studio.DocumentStatus ];
             foreach ( var status in quietStatus )
             {
-                Check( Avalonia.Automation.AutomationProperties.GetLiveSetting( status ) == Avalonia.Automation.AutomationLiveSetting.Off, status.Name + " announces every update" );
+                Check( AutomationProperties.GetLiveSetting( status ) == AutomationLiveSetting.Off, status.Name + " announces every update" );
             }
 
             SettleAnnouncer();

@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.References;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -8,7 +9,7 @@ internal sealed partial class GuiSuite
     private const string CitationInsertCaret = " here";
 
     /// <summary>The insertion source open in the Revision Code editor with the caret before <see cref="CitationInsertCaret"/>.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Original ) OpenCitationInsertion( bool withRecords = true )
+    private ( StudioWindow Studio, TextEditor Code, string Original ) OpenCitationInsertion( bool withRecords = true )
     {
         var opened = OpenSourceAt( CitationInsertSource, CitationInsertCaret, 0 );
         if ( withRecords )

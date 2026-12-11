@@ -1,6 +1,7 @@
-using Avalonia.LogicalTree;
+using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Avalonia.LogicalTree;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -74,7 +75,7 @@ internal sealed partial class GuiSuite
         var original = studio.Session.Project.Before!;
         studio.ActivateBookSource( BookSide.Original, original.Documents[ 0 ].Path );
         Pump( studio.RefreshLiveAsync() );
-        var originalCaption = original.Name.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+        var originalCaption = original.Name.ToUpper( CultureInfo.CurrentUICulture );
         Check( Sides().SequenceEqual( [ BookSide.Original ] ) && caption.Text == originalCaption && Marked()?.Location.Path == studio.State.ActivePath,
             $"The comparison does not list the active source: {caption.Text} · {string.Join( ",", Sides() )}" );
         Check( booksPreserved(), "Reading contents changed a book" );

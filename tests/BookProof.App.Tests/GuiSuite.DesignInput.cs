@@ -1,6 +1,8 @@
 using System.Xml.Linq;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
+using Avalonia.Media;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -120,7 +122,7 @@ internal sealed partial class GuiSuite
             var editor = ( DesignParagraphTextBox ) paragraph.Editor;
             var presenter = editor.GetVisualDescendants().OfType<DesignParagraphPresenter>().Single();
             Check( editor.InlineStyles.Count > 0 && ReferenceEquals( presenter.InlineStyles, editor.InlineStyles ), "The template did not pass inline styles to the presenter" );
-            var underline = Avalonia.Media.TextDecorations.Underline;
+            var underline = TextDecorations.Underline;
             editor.TextDecorations = underline;
             editor.InlineStyles = [];
             studio.UpdateLayout();
@@ -313,7 +315,7 @@ internal sealed partial class GuiSuite
 
         void PressListButton( string command )
         {
-            var button = studio.Commands[ command ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First( item => item.IsEffectivelyVisible );
+            var button = studio.Commands[ command ].OfType<ToggleButton>().First( item => item.IsEffectivelyVisible );
             button.Focus();
             button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.CommandTask );

@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -21,7 +23,7 @@ internal sealed partial class GuiSuite
             {
                 foreach ( var control in studio.Commands[ id ] )
                 {
-                    Check( Avalonia.Automation.AutomationProperties.GetHelpText( control ) == direction && Avalonia.Automation.AutomationProperties.GetName( control )?.EndsWith( direction, StringComparison.Ordinal ) == true
+                    Check( AutomationProperties.GetHelpText( control ) == direction && AutomationProperties.GetName( control )?.EndsWith( direction, StringComparison.Ordinal ) == true
                         && ToolTip.GetTip( control ) as string == direction,
                         $"The {id} control does not state its direction" );
                 }

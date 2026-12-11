@@ -1,3 +1,5 @@
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 internal sealed record StyleOptimizationSettings( StyleOptimizationScope Scope, StyleOptimizationMode Mode );
@@ -69,7 +71,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
             ItemsSource = preview.Suggestions,
             SelectedItem = preview.Suggestions.FirstOrDefault(),
             IsVisible = refactor,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         }, UiText.OptimizationRefactor );
         _name = TextField( "OptimizationName", preview.Suggestions.FirstOrDefault()?.Style.Name ?? "", UiText.OptimizationStyleName );
         _name.MaxLength = BookStyles.MaximumNameLength;
@@ -78,7 +80,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
         _css.IsVisible = refactor;
         _files = Register( "OptimizationFiles", new ComboBox
         {
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         }, UiText.OptimizationAffectedFiles );
         _before = SourceField( "OptimizationBefore", UiText.OptimizationBefore );
         _after = SourceField( "OptimizationAfter", UiText.OptimizationAfter );

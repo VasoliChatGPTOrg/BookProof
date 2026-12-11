@@ -1,3 +1,5 @@
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Vipl.BookProof.App.Shell.Geometry;
 
@@ -51,7 +53,7 @@ internal sealed class PdfContinuousView : IDisposable
         var column = new StackPanel
         {
             Spacing = gap,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Center,
             Classes = { StudioClasses.Markers.PdfContinuous }
         };
         _slots = [ .. _images.Select( image => new Border
@@ -64,8 +66,8 @@ internal sealed class PdfContinuousView : IDisposable
         Viewport = new ScrollViewer
         {
             Content = column,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
         };
         Viewport.ScrollChanged += ( _, _ ) => Update( !_moving.Suppressed );
         SetZoom( 1 );

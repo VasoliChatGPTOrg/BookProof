@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -56,7 +58,7 @@ internal sealed partial class GuiSuite
                 editor.CaretOffset = editor.Text.IndexOf( link, StringComparison.Ordinal ) + 1;
                 Execute( studio, "source-open-reference" );
                 Pump( studio.SourceNavigationTask );
-                Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( Core.Localization.ErrorText.ThisSourceDeclaresABaseURIUseBookTo, StringComparison.Ordinal ) == true,
+                Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( ErrorText.ThisSourceDeclaresABaseURIUseBookTo, StringComparison.Ordinal ) == true,
                     $"Opening {link} under a base URI was not refused: {studio.GlobalStatus.Text}" );
                 var refusal = "";
                 try
@@ -68,7 +70,7 @@ internal sealed partial class GuiSuite
                     refusal = error.Message;
                 }
 
-                Check( refusal == Core.Localization.ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan, $"{link} was not refused as a non-local reference: {refusal}" );
+                Check( refusal == ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan, $"{link} was not refused as a non-local reference: {refusal}" );
             }
 
             ChangeProfile( studio, profile => profile with

@@ -1,3 +1,4 @@
+using System.Xml;
 using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.App.Dialogs.Typography;
@@ -52,7 +53,7 @@ internal sealed partial class TypographyDialog
             _summary.Text = UiText.Format( UiText.TypographyPreviewCount, result.Changes.Length );
             _apply.IsEnabled = result.Before != result.After;
         }
-        catch ( Exception error ) when ( error is InvalidDataException or System.Xml.XmlException )
+        catch ( Exception error ) when ( error is InvalidDataException or XmlException )
         {
             if ( operation.IsCurrent )
             {

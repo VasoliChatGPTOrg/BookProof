@@ -1,3 +1,4 @@
+using System.Text;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
@@ -177,7 +178,7 @@ public sealed partial class StudioWindow
         if ( path is null || !work.IsCurrent )
             return;
         var bytes = await Storage.ReadResourceAsync( path, work.Token );
-        var library = StyleLibrary.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ) );
+        var library = StyleLibrary.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
         var entries = Session.PreviewStyleImport( library );
         var actions = await Dialogs.StyleImportAsync( this, entries );
         if ( actions is not { } chosen || !StyleChoiceCurrent( work, context ) )

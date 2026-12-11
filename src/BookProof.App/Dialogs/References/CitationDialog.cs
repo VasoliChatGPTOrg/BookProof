@@ -1,3 +1,5 @@
+using Avalonia.Layout;
+
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>The shared parts of the citation dialogs: the locator term and value fields and the editor of a cluster's cited records.</summary>
@@ -33,7 +35,7 @@ internal abstract class CitationDialog : StudioDialog
             new ComboBox
             {
                 ItemsSource = records.Select( record => new ViewChoice<BibliographicItem>( record, names[ record.Key ] ) ).ToArray(),
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                HorizontalAlignment = HorizontalAlignment.Stretch
             },
             UiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( owner );

@@ -1,6 +1,10 @@
+using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 
 namespace Vipl.BookProof.App.Print;
@@ -54,8 +58,8 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
     private readonly ScrollViewer _viewport;
     private readonly Grid _stage = new()
     {
-        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+        HorizontalAlignment = HorizontalAlignment.Center,
+        VerticalAlignment = VerticalAlignment.Center
     };
 
     private readonly TextBlock _status = Text( "", StudioClasses.Muted );
@@ -89,15 +93,15 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         _viewport = new()
         {
             Classes = { StudioClasses.PrintPreviewViewport },
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Content = _stage
         };
         _viewport.SizeChanged += ( _, _ ) => ScaleStage();
         // The wheel with Control zooms by the stated steps; without it, the viewport scrolls.
-        _viewport.AddHandler( PointerWheelChangedEvent, ZoomByWheel, Avalonia.Interactivity.RoutingStrategies.Tunnel );
+        _viewport.AddHandler( PointerWheelChangedEvent, ZoomByWheel, RoutingStrategies.Tunnel );
         _message.TextWrapping = _problems.TextWrapping = TextWrapping.Wrap;
-        _message.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        _message.HorizontalAlignment = HorizontalAlignment.Center;
         _message.TextAlignment = TextAlignment.Center;
 
         var footer = new StackPanel
@@ -586,7 +590,7 @@ internal sealed class PrintPreviewPanel : Border, IDisposable
         {
             Children =
             {
-                image, Text( ( thumbnail.Unit + 1 ).ToString( System.Globalization.CultureInfo.CurrentCulture ), StudioClasses.Muted )
+                image, Text( ( thumbnail.Unit + 1 ).ToString( CultureInfo.CurrentCulture ), StudioClasses.Muted )
             }
         };
         bool attached;

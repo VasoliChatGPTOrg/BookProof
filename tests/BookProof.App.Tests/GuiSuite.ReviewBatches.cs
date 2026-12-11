@@ -1,3 +1,4 @@
+using Avalonia.Layout;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -130,7 +131,7 @@ internal sealed partial class GuiSuite
                     Check( Find<TextBlock>( dialog, "ReviewBatchCounts" ).Text == UiText.Format( UiText.ReviewBatchCounts, 2, 2, 0, 2, 0 ), "The native counts did not follow the interface language" );
                     Check( Find<ListBox>( dialog, "ReviewBatchFiles" ).ItemCount == 2, "The preview omitted a file" );
                     var ( actions, buttons ) = ShellActions( dialog );
-                    Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right && buttons[ ^ 1 ].Name == "ReviewBatchAccept" && buttons[ ^ 2 ].IsCancel,
+                    Check( actions.HorizontalAlignment == HorizontalAlignment.Right && buttons[ ^ 1 ].Name == "ReviewBatchAccept" && buttons[ ^ 2 ].IsCancel,
                         "The batch preview does not end with Cancel and its approval at the right" );
                     foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                     {

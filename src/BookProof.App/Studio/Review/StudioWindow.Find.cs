@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.App;
 
@@ -56,7 +57,7 @@ public sealed partial class StudioWindow
             e.Handled = true;
             await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous" : "find-next" );
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            RoutingStrategies.Tunnel,
             true );
     }
 

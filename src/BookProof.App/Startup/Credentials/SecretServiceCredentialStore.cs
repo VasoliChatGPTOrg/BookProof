@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -99,7 +100,7 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
     {
         if ( _tool is null || await AvailabilityAsync( ct ) != CredentialStoreAvailability.Available )
         {
-            throw new CredentialStoreException( Core.Localization.ErrorText.CredentialStoreUnavailable );
+            throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable );
         }
         return await RunAsync( _tool, arguments, input, RequestTimeout, ct );
     }
@@ -132,11 +133,11 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
         Process process;
         try
         {
-            process = Process.Start( start ) ?? throw new CredentialStoreException( Core.Localization.ErrorText.CredentialStoreUnavailable );
+            process = Process.Start( start ) ?? throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable );
         }
         catch ( Win32Exception error )
         {
-            throw new CredentialStoreException( Core.Localization.ErrorText.CredentialStoreUnavailable, innerException: error );
+            throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable, innerException: error );
         }
 
         using ( process )
@@ -159,7 +160,7 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
             catch ( OperationCanceledException ) when ( !ct.IsCancellationRequested )
             {
                 Stop( process );
-                throw new CredentialStoreException( Core.Localization.ErrorText.CredentialStoreTimedOut );
+                throw new CredentialStoreException( ErrorText.CredentialStoreTimedOut );
             }
             catch ( OperationCanceledException )
             {
@@ -169,7 +170,7 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
             catch ( IOException error )
             {
                 Stop( process );
-                throw new CredentialStoreException( Core.Localization.ErrorText.CredentialStoreRefused, innerException: error );
+                throw new CredentialStoreException( ErrorText.CredentialStoreRefused, innerException: error );
             }
         }
     }

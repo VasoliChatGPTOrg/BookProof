@@ -1,4 +1,7 @@
 using System.Globalization;
+using System.Net;
+using System.Text.Json;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -26,7 +29,7 @@ internal sealed partial class CoreSuite
                 buffer.Update( "<html>UNSAVED_SECRET" );
                 var exported = snapshot.Export( "0.3.0.104", 43, true, true, [ buffer ], DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00", CultureInfo.InvariantCulture ) );
                 buffer.Update( "<html>NEWER_SECRET" );
-                using var json = System.Text.Json.JsonDocument.Parse( ValidationReportExport.ToJson( exported ) );
+                using var json = JsonDocument.Parse( ValidationReportExport.ToJson( exported ) );
                 var root = json.RootElement;
                 Check( root.GetProperty( "schemaVersion" ).GetInt32() == 1 && root.GetProperty( "applicationVersion" ).GetString() == "0.3.0.104" && root.GetProperty( "capturedProjectVersion" ).GetInt64() == 42 );
                 Check( root.GetProperty( "scope" ).GetString() == "Committed revision + original semantic audit" && root.GetProperty( "validationCompleted" ).GetBoolean() && !root.GetProperty( "epubCheckRun" ).GetBoolean() && root.GetProperty( "errors" ).GetInt32() == 2 && root.GetProperty( "warnings" ).GetInt32() == 1 );
@@ -39,7 +42,7 @@ internal sealed partial class CoreSuite
                 Check( failed is { ValidationCompleted: false, Failure: "Profile failed", Scope: "Committed revision", Findings.Count: 0 } );
                 var html = ValidationReportExport.ToHtml( exported );
                 Check( html.Contains( "Real &lt;s&gt;content&lt;/s&gt;", StringComparison.Ordinal ) && !html.Contains( "<s>", StringComparison.Ordinal ) );
-                Check( html.Contains( System.Net.WebUtility.HtmlEncode( Core.Localization.ErrorText.ValidationReportStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
+                Check( html.Contains( WebUtility.HtmlEncode( ErrorText.ValidationReportStale ), StringComparison.Ordinal ) && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
                 Check( ValidationReportExport.ToHtml( failed ).Contains( "<tbody></tbody>", StringComparison.Ordinal ) );
                 var findings = exported.Findings.Select( finding => finding with
                 {
@@ -55,8 +58,8 @@ internal sealed partial class CoreSuite
                     ValidationCompleted = true,
                     Failure = null
                 };
-                Check( ValidationReportExport.ToText( empty ).Contains( Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
-                Check( !ValidationReportExport.ToText( failed ).Contains( Core.Localization.ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+                Check( ValidationReportExport.ToText( empty ).Contains( ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+                Check( !ValidationReportExport.ToText( failed ).Contains( ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
             } );
         // Issue #499 (TD-52): validation reports are written through a generated JSON contract instead of reflection. The text
         // and the bytes of a saved report must stay exactly what the reflection serializer wrote, including the embedded
@@ -64,10 +67,10 @@ internal sealed partial class CoreSuite
         await Test( "Generated validation report JSON matches the reflection serializer in text and saved bytes",
             async () =>
             {
-                var reflection = new System.Text.Json.JsonSerializerOptions
+                var reflection = new JsonSerializerOptions
                 {
                     WriteIndented = true,
-                    PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
                 };
                 var book = await Html( "<p id='p'>Text</p>" );
                 var rows = new List<InspectionRow>
@@ -161,7 +164,7 @@ internal sealed partial class CoreSuite
                         Check( await File.ReadAllTextAsync( input ) == "Original input" );
                     }
                     await ValidationReportExport.WriteAsync( report, path, [ input ] );
-                    using var json = System.Text.Json.JsonDocument.Parse( await File.ReadAllTextAsync( path ) );
+                    using var json = JsonDocument.Parse( await File.ReadAllTextAsync( path ) );
                     Check( json.RootElement.GetProperty( "capturedProjectVersion" ).GetInt64() == 7 && !Directory.EnumerateFiles( directory, "*.tmp" ).Any() );
                 }
                 finally
@@ -193,7 +196,7 @@ internal sealed partial class CoreSuite
                     File.Delete( path );
                 }
                 Check( !WorkspaceState.Restore( project.Workspace, null, book, false ).PdfView.NightColors );
-                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}", WorkspaceJson );
+                var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}", WorkspaceJson );
                 Check( !WorkspaceState.Restore( legacy, null, book, true ).PdfView.NightColors );
             } );
     }

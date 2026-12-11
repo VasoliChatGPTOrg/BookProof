@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml;
 using AngleSharp;
 using AngleSharp.Dom;
@@ -517,7 +518,7 @@ internal sealed class PrintFlow
         foreach ( var child in SourceChildren( parent ) )
         {
             var position = positions[ child.LocalName ] = positions.GetValueOrDefault( child.LocalName ) + 1;
-            var path = string.Create( System.Globalization.CultureInfo.InvariantCulture, $"{parentPath}/{child.LocalName}[{position}]" );
+            var path = string.Create( CultureInfo.InvariantCulture, $"{parentPath}/{child.LocalName}[{position}]" );
             yield return ( child, path );
             foreach ( var descendant in Describe( child, path ) )
             {

@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -190,7 +191,7 @@ internal sealed partial class GuiSuite
     /// invalid Code draft (with its error when required) and undoes it. A restricting case then places the caret, optionally
     /// focusing Code, and narrows the validation profile. Returns the draft and the profile before any restriction.
     /// </summary>
-    private ( AvaloniaEdit.TextEditor Code, SourceBuffer Buffer, string Before, ValidationProfile Profile ) RefuseOriginalAndInvalidDraft( StudioWindow studio,
+    private ( TextEditor Code, SourceBuffer Buffer, string Before, ValidationProfile Profile ) RefuseOriginalAndInvalidDraft( StudioWindow studio,
         InvalidDraftCase refusal )
     {
         Execute( studio, refusal.Command );

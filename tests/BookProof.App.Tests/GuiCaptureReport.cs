@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Avalonia.Automation;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media.Imaging;
 
@@ -74,7 +76,7 @@ internal sealed class GuiCaptureReport
             [ "schema" ] = SchemaVersion,
             [ "renderer" ] = "Avalonia.Headless + Skia",
             [ "avalonia" ] = typeof( Control ).Assembly.GetName().Version?.ToString(),
-            [ "culture" ] = System.Globalization.CultureInfo.CurrentUICulture.Name,
+            [ "culture" ] = CultureInfo.CurrentUICulture.Name,
             [ "captures" ] = _captures
         };
         File.WriteAllText( Path.Combine( _directory, ManifestName ), manifest.ToJsonString( Indented ) );
@@ -198,7 +200,7 @@ internal sealed class GuiCaptureReport
                 continue;
             visible = clip;
             clippedBy ??= ancestor.Name ?? ancestor.GetType().Name;
-            scrollable |= ancestor is Avalonia.Controls.Presenters.ScrollContentPresenter || ancestor.FindAncestorOfType<ScrollViewer>() is not null;
+            scrollable |= ancestor is ScrollContentPresenter || ancestor.FindAncestorOfType<ScrollViewer>() is not null;
         }
 
         var inside = visible.Intersect( new Rect( surface.ClientSize ) );

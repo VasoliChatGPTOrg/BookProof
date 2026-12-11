@@ -1,3 +1,6 @@
+using Avalonia.Threading;
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -8,7 +11,7 @@ public sealed partial class StudioWindow
     private readonly SuppressionScope _sourcePanelSyncing = new();
 
     /// <summary>The editor of the source tool, which shows the active text resource's live draft.</summary>
-    internal AvaloniaEdit.TextEditor SourcePanelEditor { get; } = new()
+    internal TextEditor SourcePanelEditor { get; } = new()
     {
         Name = "StudioSourcePanelEditor",
         ShowLineNumbers = true,
@@ -58,7 +61,7 @@ public sealed partial class StudioWindow
         ShowSourcePanelText();
     }
 
-    private void OnSourcePanelBufferChanged( object? sender, EventArgs e ) => Avalonia.Threading.Dispatcher.UIThread.Post( ShowSourcePanelText );
+    private void OnSourcePanelBufferChanged( object? sender, EventArgs e ) => Dispatcher.UIThread.Post( ShowSourcePanelText );
 
     private void ShowSourcePanelText()
     {

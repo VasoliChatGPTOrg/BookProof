@@ -1,5 +1,5 @@
-using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit.Editing;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Editing;
 

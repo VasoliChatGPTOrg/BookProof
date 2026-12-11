@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Xml;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -165,7 +168,7 @@ internal sealed partial class CoreSuite
             await Test( "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",
                 async () =>
                 {
-                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    var watch = Stopwatch.StartNew();
                     var book = await Book.LoadAsync( args[ 0 ] );
                     var inspection = Inspector.Inspect( book, new ValidationProfile() );
                     Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
@@ -252,7 +255,7 @@ internal sealed partial class CoreSuite
         {
             edit();
         }
-        catch ( Exception error ) when ( error is InvalidDataException or System.Xml.XmlException )
+        catch ( Exception error ) when ( error is InvalidDataException or XmlException )
         {
             return;
         }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Security.Cryptography;
 
 namespace Vipl.BookProof.App.Tests;
@@ -43,7 +44,7 @@ internal sealed partial class GuiSuite
 
     private static void PumpCorpus( Func<Task> currentTask )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         while ( !currentTask().IsCompleted && watch.Elapsed < KantCorpusStepLimit )
         {
             Dispatcher.UIThread.RunJobs();
@@ -144,7 +145,7 @@ internal sealed partial class GuiSuite
             // for must keep building, so the EPUB follows soon after the last scroll instead of after a full new mapping.
             var follower = DesignScrollOf( studio, BookSide.Revision );
             var before = follower.Offset.Y;
-            var scrolling = System.Diagnostics.Stopwatch.StartNew();
+            var scrolling = Stopwatch.StartNew();
             for ( var step = 1; step <= KantCorpusScrollSteps; step ++ )
             {
                 var scroll = DesignScrollOf( studio, BookSide.Original );

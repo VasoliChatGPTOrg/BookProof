@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Review;
 
@@ -86,7 +87,7 @@ internal sealed class ProblemsPanel : ToolPanel
         AttachNavigation( navigate, navigateAccessibility );
         Children.Add( new WrapPanel
         {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Orientation = Orientation.Horizontal,
             Classes = { StudioClasses.ProblemsToolbar },
             Children =
             {

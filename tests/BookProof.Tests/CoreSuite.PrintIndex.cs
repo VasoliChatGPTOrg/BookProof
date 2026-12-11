@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
@@ -44,7 +45,7 @@ internal sealed partial class CoreSuite
                 Check( IndexLines( layout ) == "Cveće, vidi Lopta | Čačak 2:3 | Kant 0:1 1:2 1:2 | Lopta 1:2 | Ljubav 0:1" && pdf.GetPageLabels().SequenceEqual( [ "1", "2", "3" ] ),
                     "The layout model does not state the pages of the occurrences: " + IndexLines( layout ) );
                 CheckPrintLinks( pdf, 2, [ .. layout.Index.SelectMany( line => line.Occurrences.DistinctBy( occurrence => occurrence.PageLabel ) ) ], "The pages of the printed index do not link to their occurrences" );
-                Check( System.Text.RegularExpressions.Regex.IsMatch( pdf.GetText( 2 ).Text, @"Kant, 1, 2\n" ), "The PDF text does not name Kant's pages: " + pdf.GetText( 2 ).Text );
+                Check( Regex.IsMatch( pdf.GetText( 2 ).Text, @"Kant, 1, 2\n" ), "The PDF text does not name Kant's pages: " + pdf.GetText( 2 ).Text );
                 Check( FindingKinds( layout ) == "IndexEntryUnresolved IndexEntryDuplicated IndexEntryDuplicated"
                        && layout.Findings.Any( finding => finding.Message == ErrorText.Format( ErrorText.PrintIndexLocatorUnresolved, "Kant", "druga.xhtml#nema" ) )
                        && layout.Findings.Any( finding => finding.Message == ErrorText.Format( ErrorText.PrintIndexLocatorRepeated, "kant", "prva.xhtml#i1" ) )
@@ -57,7 +58,7 @@ internal sealed partial class CoreSuite
                     "The printed index does not name the labels of a Roman front matter: " + PrintPageTexts( roman )[ 2 ] );
 
                 var tagged = await PrintOnA6( book, PrintProfileStating( ( "printIndex", true ), ( "pdfTagged", true ), ( "debugStages", true ) ) );
-                Check( System.Text.RegularExpressions.Regex.IsMatch( tagged.Stages!.PreparedMarkup, "<section[^>]*epub:type=\"index\"[^>]*role=\"doc-index\"|<section[^>]*role=\"doc-index\"[^>]*epub:type=\"index\"" )
+                Check( Regex.IsMatch( tagged.Stages!.PreparedMarkup, "<section[^>]*epub:type=\"index\"[^>]*role=\"doc-index\"|<section[^>]*role=\"doc-index\"[^>]*epub:type=\"index\"" )
                        && PrintPdfInspection.Read( tagged.Pdf.AsSpan() ).Structure.Elements.GetValueOrDefault( "Index" ) == 1,
                     "The printed index section is not a doc-index, or the tagged PDF has no Index element" );
 
@@ -126,7 +127,7 @@ internal sealed partial class CoreSuite
                 Check( PrintPageTexts( sectionless ) is [ "Glava A Zeta.", "Index Z Zeta, 1" ] && sectionless.Findings is [ { Kind: PrintFindingKind.IndexNotPlaced } finding ]
                        && finding.Message == ErrorText.PrintIndexSectionMissing && PrintIndex.Read( BookSnapshot.Capture( sectionlessBook ), PrintProfileStating( ( "printIndex", true ) ) ).Title == "Index",
                     "A book without an index section did not get the printed index under its heading behind its last document: " + string.Join( " | ", PrintPageTexts( sectionless ) ) );
-                Check( System.Text.RegularExpressions.Regex.IsMatch( sectionlessOutput.Stages!.PreparedMarkup, "<section epub:type=\"index\" role=\"doc-index\"><h1>Index</h1>" ),
+                Check( Regex.IsMatch( sectionlessOutput.Stages!.PreparedMarkup, "<section epub:type=\"index\" role=\"doc-index\"><h1>Index</h1>" ),
                     "The index without a section of its own is not a doc-index section under its heading" );
                 Check( string.Join( " | ",
                     PdfPageSource.Open( [ .. sectionlessOutput.Pdf ] ).GetOutline().Select( entry => $"{entry.Level} {entry.Title} {entry.PageIndex}" ) ) == "1 Glava 0 | 1 Index 1",

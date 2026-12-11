@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Primitives.PopupPositioning;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
 
@@ -22,8 +23,8 @@ internal static class RibbonGallery
         var menu = new Flyout
         {
             Placement = PlacementMode.AnchorAndGravity,
-            PlacementAnchor = Avalonia.Controls.Primitives.PopupPositioning.PopupAnchor.TopLeft,
-            PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight,
+            PlacementAnchor = PopupAnchor.TopLeft,
+            PlacementGravity = PopupGravity.BottomRight,
             FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
         };
         var previous = Arrow( UiText.RibbonPreviousGalleryItems, Glyph( "chevron-up" ) );

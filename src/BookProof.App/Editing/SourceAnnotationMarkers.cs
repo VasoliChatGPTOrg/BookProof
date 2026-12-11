@@ -1,5 +1,6 @@
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
+using TextSegment = AvaloniaEdit.Document.TextSegment;
 
 namespace Vipl.BookProof.App.Editing;
 
@@ -24,7 +25,7 @@ internal sealed class SourceAnnotationMarkers( TextEditor editor, Func<IEnumerab
             var place = ReadingAnnotations.Resolve( annotation, text );
             if ( place.State == BookmarkState.Missing || place.Offset + place.Length > text.Length )
                 continue;
-            var segment = new AvaloniaEdit.Document.TextSegment
+            var segment = new TextSegment
             {
                 StartOffset = place.Offset,
                 Length = place.Length

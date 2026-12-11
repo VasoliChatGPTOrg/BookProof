@@ -1,3 +1,4 @@
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 
 namespace Vipl.BookProof.App.Dialogs.Publication;
@@ -82,7 +83,7 @@ internal sealed class StructureOverviewDialog : StudioDialog
                 ItemTemplate = new FuncDataTemplate<DialogOption<StructureNode>?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) ),
 
                 // A stated problem wraps inside its column instead of running out of view.
-                [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+                [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = ScrollBarVisibility.Disabled
             },
             title );
         var heading = Text( title, StudioClasses.Strong );

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 
@@ -153,7 +154,7 @@ internal sealed partial class CoreSuite
                     double[] measured = [ SizeOf( layout, "a" ), SizeOf( layout, "b" ), SizeOf( layout, "c" ), SizeOf( layout, "d" ), SizeOf( layout, "m" ) ];
                     Check( Math.Abs( measured[ 0 ] - body ) < PrintMeasureTolerance && Math.Abs( measured[ 1 ] - big ) < PrintMeasureTolerance && Math.Abs( measured[ 2 ] - relative ) < PrintMeasureTolerance
                            && ( keyword is null || Math.Abs( measured[ 3 ] - keyword.Value ) < PrintMeasureTolerance ) && Math.Abs( measured[ 4 ] - mono ) < PrintMeasureTolerance,
-                        $"The font sizes on the page are not {what}: {string.Join( " ", measured.Select( size => size.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
+                        $"The font sizes on the page are not {what}: {string.Join( " ", measured.Select( size => size.ToString( "0.##", CultureInfo.InvariantCulture ) ) )}" );
                 }
 
                 var inline = await PrintBodyBook( "body { font-size: 10pt }", "", TwoLines( "a" ) + TwoLines( "b", " style='font-size: 20pt'" ) );

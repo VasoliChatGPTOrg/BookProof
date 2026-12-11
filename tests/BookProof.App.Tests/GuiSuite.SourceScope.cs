@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Vipl.BookProof.App.Dialogs.Source;
 
 namespace Vipl.BookProof.App.Tests;
@@ -69,7 +70,7 @@ internal sealed partial class GuiSuite
         var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
         InvokeTextDialogButton( preview, UiText.Apply, formatting );
         var formatted = buffer.Draft;
-        var paragraph = System.Xml.Linq.XDocument.Parse( formatted ).Descendants( System.Xml.Linq.XName.Get( HtmlTags.Paragraph, XmlNamespaces.Xhtml ) ).Single();
+        var paragraph = XDocument.Parse( formatted ).Descendants( XName.Get( HtmlTags.Paragraph, XmlNamespaces.Xhtml ) ).Single();
         Check( paragraph.Attribute( "id" )?.Value == "one" && paragraph.Value.Contains( '\n' ) );
         Check( string.Join( ' ', paragraph.Value.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) ) == prose );
         Check( formatted.Contains( "<pre> A   B </pre>", StringComparison.Ordinal ) &&

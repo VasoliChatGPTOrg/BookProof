@@ -1,4 +1,5 @@
 using Avalonia.LogicalTree;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -101,8 +102,8 @@ internal sealed partial class GuiSuite
         before = File.ReadAllText( store );
 
         Refused( CustomWorkspaceFile.Serialize( desk ).Replace( "\"initialTab\": \"my-tools\"", "\"initialTab\": \"Home\"", StringComparison.Ordinal ),
-            Core.Localization.ErrorText.Format( Core.Localization.ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
-        Refused( "{ not a workspace", Core.Localization.ErrorText.TheWorkspaceFileCannotBeRead );
+            ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
+        Refused( "{ not a workspace", ErrorText.TheWorkspaceFileCannotBeRead );
 
         File.Delete( store );
         studio.CloseTestSession();

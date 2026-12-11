@@ -1,7 +1,6 @@
 using Avalonia.Controls.Templates;
+using Avalonia.Layout;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.App.Dialogs.Publication;
-using Vipl.BookProof.App.Documents.Images;
 
 namespace Vipl.BookProof.App;
 
@@ -41,7 +40,7 @@ public sealed partial class StudioWindow
         _publicationCover = RegisterControl( _names, "StudioPublicationCover", new Image
         {
             MaxHeight = StudioLayout.Number( "Publication.CoverHeight" ),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left
+            HorizontalAlignment = HorizontalAlignment.Left
         } );
         Describe( _publicationCover, UiText.PublicationCheckCover );
         _publicationChecks = RegisterControl( _names,

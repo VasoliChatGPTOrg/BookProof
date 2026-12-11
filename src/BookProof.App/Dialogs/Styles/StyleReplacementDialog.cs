@@ -25,9 +25,7 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
     new DialogOption<string?>( activePath, UiText.Format( UiText.StyleReplacementDocument, activePath ) )
 } ];
         var scope = ChoiceField( "StyleReplacementScope", scopes, null, UiText.OptimizationScope );
-        var matches = Register( "StyleReplacementMatches", new ListBox
-        {
-        }, UiText.StyleReplacementMatches );
+        var matches = Register( "StyleReplacementMatches", new ListBox(), UiText.StyleReplacementMatches );
         var status = Register( "StyleReplacementStatus", WrappedText( "" ) );
         var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
         Register( "StyleReplacementReplace", replace );

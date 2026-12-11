@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Layout;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Workspace;
@@ -266,7 +267,7 @@ public sealed partial class DockWorkspace
         _owner.Closing += ( _, args ) =>
         {
             _shuttingDown = !args.Cancel;
-            Avalonia.Threading.Dispatcher.UIThread.Post( () =>
+            Dispatcher.UIThread.Post( () =>
             {
                 if ( _owner.IsVisible )
                 {

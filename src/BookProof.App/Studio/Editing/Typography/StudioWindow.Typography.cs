@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -85,7 +87,7 @@ public sealed partial class StudioWindow
     {
         string[] names = [ UiText.QuoteEnglishDouble, UiText.QuoteEnglishSingle, UiText.QuoteLowHighSerbian, UiText.QuoteLowHighCentral, UiText.QuoteGuillemets,
             UiText.QuoteReversedGuillemets, UiText.QuoteSingleGuillemets, UiText.QuoteStraightDouble, UiText.QuoteStraightSingle ];
-        return [ .. SourceQuotes.Pairs.Select( ( pair, index ) => new ViewChoice<string>( index.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+        return [ .. SourceQuotes.Pairs.Select( ( pair, index ) => new ViewChoice<string>( index.ToString( CultureInfo.InvariantCulture ),
             UiText.Format( UiText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
     }
 
@@ -99,7 +101,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TypographyContextChanged;
             return;
         }
-        var pair = SourceQuotes.Pairs[ int.Parse( chosen, System.Globalization.CultureInfo.InvariantCulture ) ];
+        var pair = SourceQuotes.Pairs[ int.Parse( chosen, CultureInfo.InvariantCulture ) ];
         var input = context.Selection;
         var range = ContentTextRange( input );
         await TransformContentAsync( input,

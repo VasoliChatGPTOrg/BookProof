@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -15,7 +17,7 @@ internal sealed partial class CoreSuite
 
                 await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( mine, "Renamed" ) ) );
                 var renamed = BookThemes.Catalog( session.Project.After! ).Single( theme => theme.Id == mine.Id );
-                Check( renamed.Name == "Renamed" && System.Text.Json.JsonSerializer.Serialize( renamed.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ) == System.Text.Json.JsonSerializer.Serialize( mine.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ),
+                Check( renamed.Name == "Renamed" && JsonSerializer.Serialize( renamed.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ) == JsonSerializer.Serialize( mine.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ),
                     "Renaming changed the identity or styles" );
 
                 foreach ( var name in new[] { "Classic", "classic", "my design", "Ｍｙ Ｄｅｓｉｇｎ" } )

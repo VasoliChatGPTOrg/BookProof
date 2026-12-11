@@ -1,4 +1,7 @@
+using System.Text;
+using System.Text.RegularExpressions;
 using Avalonia.Media;
+using Vipl.BookProof.App.Documents.Flow;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -35,8 +38,8 @@ internal sealed partial class GuiSuite
     private void RightToLeftReadingColumns() => Test( "Reading columns of a book whose pages progress from the right start at the right and continue leftwards",
         () =>
     {
-        var right = Documents.Flow.ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, true );
-        var left = Documents.Flow.ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, false );
+        var right = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, true );
+        var left = ReadingColumns.Start( 2, 0, 220, 20, 0, 100, 0, false );
         Rect[] rtl = [ right.Place( 60 ), right.Place( 60 ) ];
         Rect[] ltr = [ left.Place( 60 ), left.Place( 60 ) ];
         Check( rtl[ 0 ].X == 120 && rtl[ 1 ] is { X: 0, Y: 0 } && ltr[ 0 ].X == 0 && ltr[ 1 ] is { X: 120, Y: 0 },
@@ -58,7 +61,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "bold" );
         Settle( studio );
         var draft = studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft;
-        Check( System.Text.RegularExpressions.Regex.IsMatch( draft, "مرحبا <(b|strong)>بالعالم</(b|strong)> الكبير" ),
+        Check( Regex.IsMatch( draft, "مرحبا <(b|strong)>بالعالم</(b|strong)> الكبير" ),
             "Bold did not wrap exactly the selected right-to-left word: " + draft );
         Execute( studio, "view-code" );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].Text == draft, "Code view does not show the formatted draft" );
@@ -123,7 +126,7 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts, "Finding or annotating right-to-left text changed the book" );
         studio.CloseTestSession();
 
-        var original = Completed( Book.LoadBytesAsync( "ar.xhtml", System.Text.Encoding.UTF8.GetBytes( RightToLeftBook( before ) ) ) );
+        var original = Completed( Book.LoadBytesAsync( "ar.xhtml", Encoding.UTF8.GetBytes( RightToLeftBook( before ) ) ) );
         var edition = Sample( "revision.epub" );
         Pump( edition.ReplaceDocumentSourceAsync( "book.xhtml", RightToLeftBook( before.Replace( "الكبير", "الجميل" ) ) ) );
         var comparison = OpenComparison( original, edition );

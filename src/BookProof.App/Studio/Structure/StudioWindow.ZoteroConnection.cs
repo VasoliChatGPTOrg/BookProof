@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App;
@@ -48,7 +49,7 @@ public sealed partial class StudioWindow
             : ZoteroWeb.KeyRemembered ? UiText.ZoteroWebKeyRemembered : UiText.ZoteroWebNotConnected;
         foreach ( var control in Commands.GetValueOrDefault( "zotero-web-connect" ) ?? [] )
         {
-            Avalonia.Automation.AutomationProperties.SetHelpText( control, state );
+            AutomationProperties.SetHelpText( control, state );
             ToolTip.SetShowOnDisabled( control, true );
             ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( "zotero-web-connect", UiText.ZoteroWebConnectionTitle ), state ) );
         }

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -180,7 +181,7 @@ public sealed partial class StudioWindow
                         GlobalStatus.Text = UiText.CloseDocumentCanceled;
                         return;
                     default:
-                        throw new System.Diagnostics.UnreachableException();
+                        throw new UnreachableException();
                 }
             }
             if ( session.BookFor( location.Side ) is not { } current || !State.CloseOpenDocument( current, location ) )

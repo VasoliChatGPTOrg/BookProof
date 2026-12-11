@@ -1,6 +1,8 @@
-using Avalonia.Layout;
 using AngleSharp.Dom;
+using Avalonia.Automation;
+using Avalonia.Layout;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -78,7 +80,7 @@ public sealed partial class StudioWindow
             button.IsEnabled = CanApplyNamedStyle();
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
             var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), StudioClasses.Muted );
-            Avalonia.Automation.AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
+            AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
             StylesPanelList.Children.Add( Row( button, count ) );
         }
 
@@ -403,7 +405,7 @@ public sealed partial class StudioWindow
     /// <summary>Lists the elements that carry the selected style's class, not elements that merely look alike, and opens the chosen one.</summary>
     private Task FindStyleInstancesAsync() => OpenStyleUseAsync( usage =>
     {
-        var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( Core.Localization.ErrorText.TheNamedStyleNoLongerExists );
+        var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
         return Dialogs.StyleUsageAsync( this, UiText.Format( UiText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
     } );
 

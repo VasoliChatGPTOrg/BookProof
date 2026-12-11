@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Core;
 
@@ -33,7 +34,7 @@ internal sealed class XhtmlSourceEdit : IDisposable
 
     internal void ReplaceText( XElement element, string value, CancellationToken ct ) => ReplaceText( element, value, null, ct );
 
-    internal void ReplaceText( XElement element, string value, Func<AngleSharp.Dom.IText, bool>? include, CancellationToken ct )
+    internal void ReplaceText( XElement element, string value, Func<IText, bool>? include, CancellationToken ct )
     {
         var opening = Span( element ).Start;
         var target = _model.Document.All.SingleOrDefault( node => node.SourceReference?.Position.Index == opening )

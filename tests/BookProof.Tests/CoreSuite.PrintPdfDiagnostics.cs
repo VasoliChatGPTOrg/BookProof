@@ -240,7 +240,7 @@ internal sealed partial class CoreSuite
             const string content = "q 144 0 0 72 36 700 cm /Im1 Do Q BT /F1 12 Tf 72 650 Td (Hi) Tj ET";
             string[] objects =
             [
-                $"<< /Type /Catalog /Pages 2 0 R /Metadata 6 0 R >>",
+                "<< /Type /Catalog /Pages 2 0 R /Metadata 6 0 R >>",
                 "<< /Type /Pages /Kids [ 3 0 R ] /Count 1 /MediaBox [ 0 0 595.28 841.89 ] >>",
                 "<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> /XObject << /Im1 7 0 R >> >> /Contents 5 0 R >>",
                 "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",

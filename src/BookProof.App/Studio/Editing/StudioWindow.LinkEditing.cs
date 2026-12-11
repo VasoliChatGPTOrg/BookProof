@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -35,7 +37,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         if ( input.Range.Anchor == input.Range.Active )
         {
-            GlobalStatus.Text = Core.Localization.ErrorText.SelectLinkTextOrExistingAnchor;
+            GlobalStatus.Text = ErrorText.SelectLinkTextOrExistingAnchor;
             return;
         }
 

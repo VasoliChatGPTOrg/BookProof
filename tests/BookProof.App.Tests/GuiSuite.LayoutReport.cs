@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
 using Avalonia.Automation;
+using Avalonia.Layout;
+using SkiaSharp;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -39,7 +41,7 @@ internal sealed partial class GuiSuite
                     {
                         new Border
                         {
-                            Width = 80, ClipToBounds = true, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left, Child = clippedCommand
+                            Width = 80, ClipToBounds = true, HorizontalAlignment = HorizontalAlignment.Left, Child = clippedCommand
                         },
                         unnamedInput,
                         labeledInput,
@@ -76,20 +78,20 @@ internal sealed partial class GuiSuite
             using var expected = WhiteFrame( 100, 100 );
             using var noisy = WhiteFrame( 100, 100 );
             noisy.SetPixel( 5, 5, new( 240, 240, 240 ) );
-            noisy.SetPixel( 6, 5, SkiaSharp.SKColors.Black );
+            noisy.SetPixel( 6, 5, SKColors.Black );
             var accepted = GuiBaselineComparison.Compare( "noise", expected, noisy, out var none );
             Check( accepted is { Status: "match", DifferingPixels: 1 } && none is null, "Noise below both tolerances failed the comparison" );
 
             using var moved = WhiteFrame( 100, 100 );
             for ( var x = 20; x < 40; x ++ )
             {
-                moved.SetPixel( x, 50, SkiaSharp.SKColors.Black );
+                moved.SetPixel( x, 50, SKColors.Black );
             }
             var changed = GuiBaselineComparison.Compare( "moved", expected, moved, out var difference );
             using ( difference )
             {
                 Check( changed is { Status: "pixels", DifferingPixels: 20 } && difference is not null, "A changed region matched its baseline" );
-                Check( difference!.GetPixel( 25, 50 ) == new SkiaSharp.SKColor( 255, 0, 255 ) && difference.GetPixel( 60, 50 ) != new SkiaSharp.SKColor( 255, 0, 255 ),
+                Check( difference!.GetPixel( 25, 50 ) == new SKColor( 255, 0, 255 ) && difference.GetPixel( 60, 50 ) != new SKColor( 255, 0, 255 ),
                     "The difference image does not mark exactly the changed pixels" );
             }
 
@@ -109,8 +111,8 @@ internal sealed partial class GuiSuite
             {
                 for ( var x = 0; x < 15; x ++ )
                 {
-                    isolated.SetPixel( x * 32, y * 32, SkiaSharp.SKColors.Black );
-                    clustered.SetPixel( 57 + x, 57 + y, SkiaSharp.SKColors.Black );
+                    isolated.SetPixel( x * 32, y * 32, SKColors.Black );
+                    clustered.SetPixel( 57 + x, 57 + y, SKColors.Black );
                 }
             }
 
@@ -164,10 +166,10 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private static SkiaSharp.SKBitmap WhiteFrame( int width, int height )
+    private static SKBitmap WhiteFrame( int width, int height )
     {
-        var frame = new SkiaSharp.SKBitmap( width, height );
-        frame.Erase( SkiaSharp.SKColors.White );
+        var frame = new SKBitmap( width, height );
+        frame.Erase( SKColors.White );
         return frame;
     }
 }

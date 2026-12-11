@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text.RegularExpressions;
+using Avalonia.Media;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -19,7 +21,7 @@ internal sealed partial class GuiSuite
     {
         var path = Path.Combine( directory, name );
         var expected = KantCorpus.Single( file => file.Name == name ).Sha256;
-        Check( Convert.ToHexStringLower( System.Security.Cryptography.SHA256.HashData( File.ReadAllBytes( path ) ) ) == expected, $"{name} is not the #215 corpus file" );
+        Check( Convert.ToHexStringLower( SHA256.HashData( File.ReadAllBytes( path ) ) ) == expected, $"{name} is not the #215 corpus file" );
         return Task.Run( () => Book.LoadAsync( path ) ).GetAwaiter().GetResult();
     }
 
@@ -93,7 +95,7 @@ internal sealed partial class GuiSuite
             var heading = blocks
                 .Select( block => EditableDesignParagraph.DisplayOf( block.Value )?.FontFamily )
                 .FirstOrDefault( family => family?.Name == KantEmbeddedFamily );
-            Check( heading is not null && Avalonia.Media.FontManager.Current.TryGetGlyphTypeface( new Avalonia.Media.Typeface( heading ), out var face )
+            Check( heading is not null && FontManager.Current.TryGetGlyphTypeface( new Typeface( heading ), out var face )
                 && face.FamilyName == KantEmbeddedFamily,
                 "The headings were not rendered with the face the EPUB embeds" );
 

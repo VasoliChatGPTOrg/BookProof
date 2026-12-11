@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using Microsoft.Extensions.Options;
 
 namespace Vipl.BookProof.App.Editing;
@@ -50,8 +51,8 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
                     return;
                 if ( result is not null )
                 {
-                    var applied = await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync( () => ticket.IsCurrent && apply( result ),
-                        Avalonia.Threading.DispatcherPriority.Background );
+                    var applied = await Dispatcher.UIThread.InvokeAsync( () => ticket.IsCurrent && apply( result ),
+                        DispatcherPriority.Background );
                     if ( !ticket.IsCurrent )
                         return;
                     if ( !applied )

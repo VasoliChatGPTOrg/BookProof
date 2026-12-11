@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
 using static Vipl.BookProof.Core.CslVocabulary;
 
@@ -308,7 +309,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             ( 4, "iv" ),
             ( 1, "i" )
         ];
-        var roman = new System.Text.StringBuilder();
+        var roman = new StringBuilder();
         foreach ( var ( value, numeral ) in numerals )
         {
             while ( number >= value )

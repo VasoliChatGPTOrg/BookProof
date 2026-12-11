@@ -1,12 +1,14 @@
+using Avalonia.Automation;
 using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     // Opens a revision with its two ligature findings, places the caret on the first and shows the proofing issues panel.
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor, ListBox List ) OpenProofingIssues( string source )
+    private ( StudioWindow Studio, TextEditor Editor, ListBox List ) OpenProofingIssues( string source )
     {
         var studio = OpenRevisionSource( source );
         var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
@@ -237,7 +239,7 @@ internal sealed partial class GuiSuite
                 ( ( TextBlock ) row.Cells[ 1 ] ).Text,
                 ( ( TextBlock ) row.Cells[ 2 ] ).Text ];
             var summary = string.Join( " · ", cells );
-            var name = Avalonia.Automation.AutomationProperties.GetName( row.GetVisualParent()! ) ?? "";
+            var name = AutomationProperties.GetName( row.GetVisualParent()! ) ?? "";
             Check( cells.SequenceEqual( expected( item ) ) && name.StartsWith( summary + " · ", StringComparison.Ordinal ),
                 "A findings row does not name its severity, category and status first: " + summary + " / " + name );
             if ( compact )

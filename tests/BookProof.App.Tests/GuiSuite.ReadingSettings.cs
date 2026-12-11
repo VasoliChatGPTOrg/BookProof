@@ -1,6 +1,6 @@
 using System.Globalization;
-using Avalonia.Media;
 using Avalonia.Automation;
+using Avalonia.Media;
 
 namespace Vipl.BookProof.App.Tests;
 

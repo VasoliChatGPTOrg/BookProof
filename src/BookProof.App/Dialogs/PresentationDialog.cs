@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -136,7 +137,7 @@ internal sealed class PresentationDialog : StudioDialog
         root.Children.Add( new ScrollViewer
         {
             Content = form,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         } );
         Place( root, Row( reset, cancel, _apply ), 1 );
         Content = root;

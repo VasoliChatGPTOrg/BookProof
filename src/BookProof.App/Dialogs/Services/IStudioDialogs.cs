@@ -1,3 +1,6 @@
+using Vipl.BookProof.App.Dialogs.Coordinates;
+using Vipl.BookProof.App.Dialogs.References;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Modal editors whose result a source, view, style or PDF command applies after its target is checked again.</summary>
@@ -93,7 +96,7 @@ internal interface IStudioDialogs
     Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings );
 
     /// <summary>The records and placement of a new citation at the described position, or null when cancelled.</summary>
-    Task<References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context );
+    Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context );
 
     Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records );
 
@@ -182,12 +185,12 @@ internal interface IStudioDialogs
     Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage );
 
     /// <summary>Captures and verifies source coordinates through the workbench (#607); the coordinate to show, or null.</summary>
-    Task<Guid?> SourceCoordinatesAsync( Window owner, Coordinates.SourceCoordinateWorkbench workbench );
+    Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench );
 
-    Task<Coordinates.ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, Coordinates.ReferenceLocatorWorkbench workbench );
+    Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench );
 
     /// <summary>Compares editions by canonical references and correspondences (#609); the matches to show, or null.</summary>
-    Task<Coordinates.EditionComparisonChoice?> EditionComparisonAsync( Window owner, Coordinates.EditionComparisonWorkbench workbench );
+    Task<EditionComparisonChoice?> EditionComparisonAsync( Window owner, EditionComparisonWorkbench workbench );
 
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );

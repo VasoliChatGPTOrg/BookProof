@@ -1,6 +1,9 @@
+using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Avalonia.Data;
+using Avalonia.Input;
+using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App;
 
@@ -14,11 +17,11 @@ public sealed partial class StudioWindow
     private static SourcePaneKind BookSourceKind( BookSide side ) =>
         side == BookSide.Original ? SourcePaneKind.Original : SourcePaneKind.Revision;
 
-    private static string PdfSourceCaption => UiText.OriginalPDF.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+    private static string PdfSourceCaption => UiText.OriginalPDF.ToUpper( CultureInfo.CurrentUICulture );
 
-    private static string DesignSourceCaption => UiText.Design.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+    private static string DesignSourceCaption => UiText.Design.ToUpper( CultureInfo.CurrentUICulture );
 
-    private static string SideSourceCaption( BookSide side ) => SideCaption( side ).ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+    private static string SideSourceCaption( BookSide side ) => SideCaption( side ).ToUpper( CultureInfo.CurrentUICulture );
 
     /// <summary>
     /// Code, Split and Design for one textual pane, in that pane's own header. A choice first makes the pane active, so it
@@ -45,7 +48,7 @@ public sealed partial class StudioWindow
 
         foreach ( var ( view, command, label, icon ) in modes )
         {
-            var choice = new Avalonia.Controls.Primitives.ToggleButton
+            var choice = new ToggleButton
             {
                 Name = $"Studio{side}Mode{view}",
                 Content = Glyph( icon ),
@@ -143,7 +146,7 @@ public sealed partial class StudioWindow
                 bookName.Name = $"Studio{side}SourceBook";
                 file.Name = $"Studio{side}SourceFile";
                 roleText.Name = $"Studio{side}SourceRole";
-                Views[ side ].Header = new( heading, bookName, file, roleText, icon.Child as Avalonia.Controls.Shapes.Path );
+                Views[ side ].Header = new( heading, bookName, file, roleText, icon.Child as Path );
                 Views.UpdateHeaders( Session, PdfFocused );
             }
             else
@@ -199,7 +202,7 @@ public sealed partial class StudioWindow
         var location = ( DocumentLocation ) tab.Tag!;
         var draft = buffer?.Modified == true;
         var invalid = draft && buffer?.Error is not null;
-        SetDocumentTabState( tab, Path.GetFileName( location.Path ), readOnly, draft, invalid );
+        SetDocumentTabState( tab, System.IO.Path.GetFileName( location.Path ), readOnly, draft, invalid );
         var pinned = State.IsPinned( location.Side, location.Path );
         tab.Classes.Set( StudioClasses.Pinned, pinned );
         // The tab's menu names the action that is possible now.
@@ -244,7 +247,7 @@ public sealed partial class StudioWindow
 
     private TabItem DocumentTab( DocumentLocation location )
     {
-        var header = ChromeText( Path.GetFileName( location.Path ), StudioClasses.DocumentTabTitle );
+        var header = ChromeText( System.IO.Path.GetFileName( location.Path ), StudioClasses.DocumentTabTitle );
         var tab = new TabItem
         {
             Classes = { StudioClasses.DocumentTab },
@@ -266,7 +269,7 @@ public sealed partial class StudioWindow
 
     private static void AttachOriginalReading( SelectableTextBlock display, SourceBuffer buffer )
     {
-        AutomationProperties.SetHelpText( display, UiText.Format( UiText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, ShortcutConvention.Current.Describe( Avalonia.Input.Key.C, ShortcutKeys.Command ) ) );
+        AutomationProperties.SetHelpText( display, UiText.Format( UiText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, ShortcutConvention.Current.Describe( Key.C, ShortcutKeys.Command ) ) );
         var copy = new MenuItem
         {
             Header = UiText.CopySelectedText

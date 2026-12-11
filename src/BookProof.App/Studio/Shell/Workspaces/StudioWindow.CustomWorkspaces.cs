@@ -1,4 +1,6 @@
+using System.Text;
 using Avalonia.LogicalTree;
+using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App;
 
@@ -79,7 +81,7 @@ public sealed partial class StudioWindow
         try
         {
             var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-            var read = CustomWorkspaceFile.Parse( System.Text.Encoding.UTF8.GetString( bytes.AsSpan() ), KnownCommand );
+            var read = CustomWorkspaceFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ), KnownCommand );
             var kept = KeptWorkspaces();
             var collision = WorkspaceCollision.Replace;
             if ( CustomWorkspaces.Collisions( kept, read.Workspace ).Length > 0 )
@@ -205,9 +207,9 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>One of a workspace's own tabs as a ribbon strip of its groups; the header and the editor's preview draw it alike.</summary>
-    private Shell.Ribbon.RibbonStrip CustomRibbonStrip( CustomRibbonTab ribbon )
+    private RibbonStrip CustomRibbonStrip( CustomRibbonTab ribbon )
     {
-        var strip = new Shell.Ribbon.RibbonStrip();
+        var strip = new RibbonStrip();
         strip.Children.AddRange( ribbon.Groups.Select( ( group, priority ) => Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
         return strip;
     }

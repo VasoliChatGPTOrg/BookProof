@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Xml;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
@@ -378,7 +379,7 @@ internal sealed partial class CoreSuite
             {
                 _ = XDocument.Parse( text );
             }
-            catch ( System.Xml.XmlException error )
+            catch ( XmlException error )
             {
                 return ( error.LineNumber, error.LinePosition );
             }

@@ -1,3 +1,6 @@
+using System.Net;
+using System.Text.RegularExpressions;
+using System.Xml;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
@@ -129,7 +132,7 @@ internal sealed partial class CoreSuite
                     SourceSearch.Find( new[] { slow }, "^(a+)+$", options: new( UseRegex: true ) );
                     throw new CheckFailedException( "Unbounded regex completed" );
                 }
-                catch ( System.Text.RegularExpressions.RegexMatchTimeoutException )
+                catch ( RegexMatchTimeoutException )
                 {
                 }
                 var html = input with
@@ -172,7 +175,7 @@ internal sealed partial class CoreSuite
                     session.PreviewReplacement( Hits(), "<" );
                     throw new CheckFailedException( "Invalid XHTML preview accepted" );
                 }
-                catch ( System.Xml.XmlException )
+                catch ( XmlException )
                 {
                 }
                 Check( a.Draft == body && b.Draft == body );
@@ -271,7 +274,7 @@ internal sealed partial class CoreSuite
                 Check( hit.TextRanges is { Count: 5 }, "Expected individual visible text contributions" );
                 const string replacement = "New <&> 😀";
                 var plan = session.PreviewReplacement( [ hit ], replacement );
-                var expectedBody = "<p id='p' data-keep='x > y'>" + System.Net.WebUtility.HtmlEncode( replacement ) + "<em id='e'><strong></strong></em><span hidden='hidden'>SECRET</span><a id='page12' role='doc-pagebreak' aria-label='12'>12</a><a id='ref' href='#note' epub:type='noteref'>1</a></p>";
+                var expectedBody = "<p id='p' data-keep='x > y'>" + WebUtility.HtmlEncode( replacement ) + "<em id='e'><strong></strong></em><span hidden='hidden'>SECRET</span><a id='page12' role='doc-pagebreak' aria-label='12'>12</a><a id='ref' href='#note' epub:type='noteref'>1</a></p>";
                 Check( plan.Edits.Single().After == source.Replace( body, expectedBody ), "Inline source or skipped content changed" );
                 var undo = session.ApplyReplacement( plan );
                 session.ApplyReplacement( undo );

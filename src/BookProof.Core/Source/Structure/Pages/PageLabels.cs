@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
@@ -78,7 +80,7 @@ public static partial class PageLabels
 
     private static string Roman( int value )
     {
-        var result = new System.Text.StringBuilder();
+        var result = new StringBuilder();
         foreach ( var ( amount, numeral ) in RomanNumerals )
         {
             while ( value >= amount )
@@ -98,7 +100,7 @@ public static partial class PageLabels
         {
             elements = SourceXml.Read( source, ct ).ToArray();
         }
-        catch ( System.Xml.XmlException )
+        catch ( XmlException )
         {
             yield break;
         }

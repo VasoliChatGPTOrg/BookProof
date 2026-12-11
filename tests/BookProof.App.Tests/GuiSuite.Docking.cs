@@ -1,3 +1,6 @@
+using Avalonia.Automation;
+using Avalonia.Automation.Peers;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -30,7 +33,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
             Check( !studio.InspectorHost.IsVisible && !Marked( "inspector" ) && dock.RegionFor( "inspector" ) == DockRegion.Right
-                && Avalonia.Automation.AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( UiText.Show, StringComparison.Ordinal ) == true,
+                && AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( UiText.Show, StringComparison.Ordinal ) == true,
                 "Hiding the Inspector did not unmark its toggle or lost its dock region" );
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
@@ -553,7 +556,7 @@ internal sealed partial class GuiSuite
                 Path: "second.xhtml"
             } );
             var close = tab.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "CloseDocumentButton" );
-            Check( close.IsVisible && Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement( close ).GetName().Contains( "Revision document second.xhtml" ) );
+            Check( close.IsVisible && ControlAutomationPeer.CreatePeerForElement( close ).GetName().Contains( "Revision document second.xhtml" ) );
             close.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
             Check( prompts == 0 && studio.State.ActivePath == "book.xhtml" && buffer.Modified && buffer.Draft == draft && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionStart == 12 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 4 && !studio.State.OpenDocuments[ BookSide.Revision ].Contains( "second.xhtml" ) && Preserved( original, bytes ) );

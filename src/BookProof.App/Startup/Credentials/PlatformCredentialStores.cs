@@ -1,3 +1,5 @@
+using Vipl.BookProof.Core.Localization;
+
 namespace Vipl.BookProof.App.Startup;
 
 /// <summary>
@@ -41,5 +43,5 @@ internal abstract class NativeCredentialStore : ICredentialStore
     protected abstract void Delete( CredentialIdentity identity );
 
     /// <summary>The platform's refusal or failure, named by its code only.</summary>
-    internal static CredentialStoreException Refused( int code ) => new( Core.Localization.ErrorText.CredentialStoreRefused, code );
+    internal static CredentialStoreException Refused( int code ) => new( ErrorText.CredentialStoreRefused, code );
 }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 
@@ -120,7 +121,7 @@ internal sealed partial class CoreSuite
                 {
                     var gaps = PrintParagraphGaps( ( await Print( book, profile ) ).Layout );
                     Check( gaps.Count >= 6 && Math.Abs( gaps[ 0 ] - first ) < PrintMeasureTolerance && Math.Abs( gaps[ ^ 1 ] - second ) < PrintMeasureTolerance,
-                        $"The lines are not apart by {what} ({first}pt, {second}pt): {string.Join( " ", gaps.Select( gap => gap.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
+                        $"The lines are not apart by {what} ({first}pt, {second}pt): {string.Join( " ", gaps.Select( gap => gap.ToString( "0.##", CultureInfo.InvariantCulture ) ) )}" );
                 }
             } );
 
@@ -145,7 +146,7 @@ internal sealed partial class CoreSuite
                 {
                     var gaps = PrintParagraphGaps( ( await Print( book, profile ) ).Layout );
                     Check( gaps.Count( gap => Math.Abs( gap - 12 ) < PrintMeasureTolerance ) == gaps.Count - ( space > 0 ? 1 : 0 ) && Math.Abs( gaps.Max() - 12 - space ) < PrintMeasureTolerance,
-                        $"The paragraphs are not apart by {what} ({space}pt): {string.Join( " ", gaps.Select( gap => gap.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
+                        $"The paragraphs are not apart by {what} ({space}pt): {string.Join( " ", gaps.Select( gap => gap.ToString( "0.##", CultureInfo.InvariantCulture ) ) )}" );
                 }
 
                 var both = await Print( styled, Stating( exact, ( "blankLine", true ), ( "noParaSpace", true ) ) );
@@ -196,7 +197,7 @@ internal sealed partial class CoreSuite
             {
                 bool flag => PrintSettingValue.Of( flag ),
                 string text => PrintSettingValue.Of( text ),
-                _ => PrintSettingValue.Of( Convert.ToDecimal( entry.Value, System.Globalization.CultureInfo.InvariantCulture ) )
+                _ => PrintSettingValue.Of( Convert.ToDecimal( entry.Value, CultureInfo.InvariantCulture ) )
             } ) );
 
     /// <summary>The lines of the two paragraphs on the first page, below the one-line heading: baseline and the left and right edge of the text, in points.</summary>

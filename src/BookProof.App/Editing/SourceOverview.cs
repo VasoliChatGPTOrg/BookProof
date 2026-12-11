@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Threading;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -43,7 +44,7 @@ internal sealed partial class SourceOverview : Control, IDisposable
         _navigate = navigate;
         Focusable = true;
         ClipToBounds = true;
-        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        VerticalAlignment = VerticalAlignment.Top;
         Cursor = new Cursor( StandardCursorType.Hand );
         Tag = new DocumentLocation( buffer.Side, buffer.Path );
         editor.TextChanged += Refresh;

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Globalization;
 using PeachBrackets;
 using PeachDrawing.Core;
 using PeachDrawing.PDF;
@@ -165,7 +166,7 @@ internal sealed class BookRenderContext : PdfRenderContext
     }
 
     /// <summary>Whether the character is drawn as a glyph; spaces, controls and format characters are laid out without one.</summary>
-    private static bool NeedsGlyph( Rune codepoint ) => Rune.GetUnicodeCategory( codepoint ) is not ( System.Globalization.UnicodeCategory.Control
-        or System.Globalization.UnicodeCategory.Format or System.Globalization.UnicodeCategory.SpaceSeparator
-        or System.Globalization.UnicodeCategory.LineSeparator or System.Globalization.UnicodeCategory.ParagraphSeparator );
+    private static bool NeedsGlyph( Rune codepoint ) => Rune.GetUnicodeCategory( codepoint ) is not ( UnicodeCategory.Control
+        or UnicodeCategory.Format or UnicodeCategory.SpaceSeparator
+        or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator );
 }

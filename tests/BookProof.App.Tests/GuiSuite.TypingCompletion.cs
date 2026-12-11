@@ -1,11 +1,14 @@
+using System.Xml.Linq;
+using AvaloniaEdit.CodeCompletion;
 using Vipl.BookProof.App.Dialogs.References;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     /// <summary>Both sides hold the navigation book and the Revision's first document is open in Code.</summary>
-    private ( StudioWindow Studio, Book Revision, AvaloniaEdit.TextEditor Editor ) OpenNavigationCode()
+    private ( StudioWindow Studio, Book Revision, TextEditor Editor ) OpenNavigationCode()
     {
         var ( studio, book ) = OpenEditedNavigationBooks();
         Execute( studio, "view-code" );
@@ -73,7 +76,7 @@ internal sealed partial class GuiSuite
         return;
 
         // What typing leaves behind: the popup once the pause has passed, or nothing.
-        AvaloniaEdit.CodeCompletion.CompletionWindow? Typed( string text )
+        CompletionWindow? Typed( string text )
         {
             foreach ( var character in text )
             {
@@ -134,7 +137,7 @@ internal sealed partial class GuiSuite
     } );
 
     /// <summary>Opens <paramref name="path"/> of the Revision in its source editor, focused and with completion available.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor ) OpenCompletableResource( Book book, string path )
+    private ( StudioWindow Studio, TextEditor Editor ) OpenCompletableResource( Book book, string path )
     {
         var studio = OpenBooks( NavigationBook(), book, "edit" );
         studio.ActivateBookSource( BookSide.Revision, path );
@@ -156,7 +159,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Types <paramref name="text"/> at the caret and returns the completion that typing offered once it settled.</summary>
-    private static AvaloniaEdit.CodeCompletion.CompletionWindow TypedCompletion( StudioWindow studio, AvaloniaEdit.TextEditor editor, string text )
+    private static CompletionWindow TypedCompletion( StudioWindow studio, TextEditor editor, string text )
     {
         editor.TextArea.Focus();
         studio.KeyTextInput( text );
@@ -188,7 +191,7 @@ internal sealed partial class GuiSuite
         editor.Text = committed.Insert( spine, "<itemref idref=/>" );
         editor.CaretOffset = spine + "<itemref idref=".Length;
         var popup = TypedCompletion( studio, editor, "\"" );
-        var manifestIds = System.Xml.Linq.XDocument.Parse( committed ).Descendants().Where( element => element.Name.LocalName == "item" ).Select( element => element.Attribute( "id" )!.Value ).Order( StringComparer.Ordinal );
+        var manifestIds = XDocument.Parse( committed ).Descendants().Where( element => element.Name.LocalName == "item" ).Select( element => element.Attribute( "id" )!.Value ).Order( StringComparer.Ordinal );
         Check( popup.CompletionList.CompletionData.Select( entry => entry.Text ).SequenceEqual( manifestIds ), "The manifest IDs are not offered for idref" );
         popup.Close();
         Check( book.GetResourceSource( packagePath ) == committed, "Completion changed the committed package" );

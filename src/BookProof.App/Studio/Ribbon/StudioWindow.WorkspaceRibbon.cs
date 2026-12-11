@@ -1,3 +1,5 @@
+using System.Globalization;
+using Avalonia.Automation;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
@@ -317,7 +319,7 @@ public sealed partial class StudioWindow
                     Children =
                     {
                         Text( UiText.WorkspaceLayouts, StudioClasses.Strong ),
-                        Text( string.Format( System.Globalization.CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), StudioClasses.Muted )
+                        Text( string.Format( CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), StudioClasses.Muted )
                     }
                 },
                 layouts,
@@ -386,7 +388,7 @@ public sealed partial class StudioWindow
         _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace ) );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
-            Avalonia.Automation.AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, WorkspaceTitle( workspace ), layout ) );
+            AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, WorkspaceTitle( workspace ), layout ) );
         }
     }
 }

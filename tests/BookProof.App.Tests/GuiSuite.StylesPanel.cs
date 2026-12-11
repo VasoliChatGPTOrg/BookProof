@@ -1,5 +1,7 @@
+using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -246,11 +248,11 @@ internal sealed partial class GuiSuite
             var body = BookStyles.DisplayName( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == BookStyles.BodyId ) );
             studio.DialogAnswers.RenameStyle = _ => Task.FromResult<string?>( body.ToUpperInvariant() );
             Execute( studio, "rename-style:" + lead.Id );
-            Check( studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.Format( Core.Localization.ErrorText.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
+            Check( studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, body.ToUpperInvariant() ) )
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A name collision was not refused: " + studio.GlobalStatus.Text );
             Execute( studio, "rename-style:class:prose" );
-            Check( studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.Format( Core.Localization.ErrorText.BookClassStylesCannotBeRenamed, "prose" ) )
+            Check( studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.BookClassStylesCannotBeRenamed, "prose" ) )
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A book class was renamed: " + studio.GlobalStatus.Text );
 
@@ -293,7 +295,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleReplacement = _ => Task.FromResult<StyleReplacementChoice?>( new( "class:prose", lead.Id, "book.xhtml" ) );
             Execute( studio, "replace-style" );
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            var replaced = System.Xml.Linq.XDocument.Parse( source ).Descendants().Where( element => element.Name.LocalName is "p" or "span" ).ToArray();
+            var replaced = XDocument.Parse( source ).Descendants().Where( element => element.Name.LocalName is "p" or "span" ).ToArray();
             Check( Classes( 0 ) == "extra " + lead.ClassName && ( string? ) replaced[ 0 ].Attribute( "style" ) == "color: red" && Classes( 1 ) == "prose" && Classes( 2 ) == lead.ClassName
                    && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleReplaced, 2, "prose", "Lead" ),
                 $"The replacement did not change exactly the matched classes: {source} / {studio.GlobalStatus.Text}" );
@@ -306,7 +308,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleReplacement = _ => Task.FromResult<StyleReplacementChoice?>( new( "class:prose", lead.Id, null ) );
             Execute( studio, "replace-style" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
-                && studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.Format( Core.Localization.ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
+                && studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
                 "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
             return;
             string? Classes( int index ) => ( string? ) replaced[ index ].Attribute( "class" );
@@ -415,7 +417,7 @@ internal sealed partial class GuiSuite
             var undoDepth = studio.Session.HistoryCount;
             File.WriteAllText( path, "{ \"version\": 1, \"styles\": [ { \"id\": \"\" } ] }" );
             Execute( studio, "import-styles" );
-            Check( studio.GlobalStatus.Text!.Contains( Core.Localization.ErrorText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( Core.Localization.ErrorText.Format( Core.Localization.ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
+            Check( studio.GlobalStatus.Text!.Contains( ErrorText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( ErrorText.Format( ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
                 "An invalid library was not refused: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "An invalid library changed the book" );
 

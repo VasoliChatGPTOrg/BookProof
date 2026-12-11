@@ -27,7 +27,7 @@ internal sealed partial class CoreSuite
     private static async Task<PrintOutput> PrintFourNamedPages()
     {
         var lines = Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" );
-        var print = await PrintOnA6( await PrintContentsBook( null, [ "<h1>Glava</h1>" + string.Concat( lines ), "<h1>Kraj</h1><p>Poslednji red.</p>" ] ), PrintProfileStating( PrintNamedFooters ) );
+        var print = await PrintOnA6( await PrintContentsBook( null, "<h1>Glava</h1>" + string.Concat( lines ), "<h1>Kraj</h1><p>Poslednji red.</p>" ), PrintProfileStating( PrintNamedFooters ) );
         Check( print.Layout.PageCount == 4, $"The book for imposition does not have four pages: {print.Layout.PageCount}" );
         return print;
     }

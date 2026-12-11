@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -9,7 +11,7 @@ internal sealed partial class GuiSuite
         {
             var revision = NavigationBook();
             var body = string.Join( "\n", revision.Documents.Select( document => document.Dom.Body!.InnerHtml ) );
-            var original = Completed( Book.LoadBytesAsync( "whole.html", System.Text.Encoding.UTF8.GetBytes( "<html><head><title>Whole book</title></head><body>" + body + "</body></html>" ) ) );
+            var original = Completed( Book.LoadBytesAsync( "whole.html", Encoding.UTF8.GetBytes( "<html><head><title>Whole book</title></head><body>" + body + "</body></html>" ) ) );
             var originalBytes = Snapshot( original );
             var revisionBytes = Snapshot( revision );
             var studio = OpenComparison( original, revision );

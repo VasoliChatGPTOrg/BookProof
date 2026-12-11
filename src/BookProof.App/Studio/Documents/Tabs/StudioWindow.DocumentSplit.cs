@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Avalonia.Threading;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -187,7 +188,7 @@ public sealed partial class StudioWindow
             if ( pending )
                 return;
             pending = true;
-            Avalonia.Threading.Dispatcher.UIThread.Post( () =>
+            Dispatcher.UIThread.Post( () =>
             {
                 pending = false;
                 LayOutBlocks();

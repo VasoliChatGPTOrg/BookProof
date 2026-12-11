@@ -1,3 +1,4 @@
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Vipl.BookProof.Core.Editing.Characters;
 
@@ -154,12 +155,12 @@ internal sealed class StyleEditorDialog : StudioDialog
         content.Children.Add( new ScrollViewer
         {
             Content = form,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         } );
         Place( content, new ScrollViewer
         {
             Content = details,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         }, 0, 2 );
         _error = Register( "StyleError", new TextBlock
         {

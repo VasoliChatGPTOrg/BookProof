@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -97,7 +99,7 @@ internal sealed partial class GuiSuite
                 Id = "renamed-first"
             } : item ) ] );
             Execute( studio, "edit-manifest" );
-            var opf = System.Text.Encoding.UTF8.GetString( [ .. studio.Session.Project.After!.Resources[ package ] ] );
+            var opf = Encoding.UTF8.GetString( [ .. studio.Session.Project.After!.Resources[ package ] ] );
             Check( opf.Contains( "\"renamed-first\"" ) && !opf.Contains( "idref=\"" + first.Id + "\"" ) && studio.GlobalStatus.Text == UiText.Format( UiText.ManifestChanged, 1 ),
                 "The renamed ID or its references were not written: " + studio.GlobalStatus.Text );
             UndoRestoresPackage( studio, package, original, 1 );

@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
+using AngleSharp.Dom;
 using Avalonia.Automation;
 using Avalonia.VisualTree;
+using Path = Avalonia.Controls.Shapes.Path;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Documents;
@@ -112,7 +114,7 @@ internal sealed class BookPaneViews
         .SelectMany( entry => entry.Value.Blocks.Select( block => ( ( entry.Key, block.Key ),
             block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) ) );
 
-    internal IEnumerable<( AngleSharp.Dom.IElement Element, SelectableTextBlock Display )> VisibleDesignText()
+    internal IEnumerable<( IElement Element, SelectableTextBlock Display )> VisibleDesignText()
     {
         foreach ( var ( key, block ) in DesignBlocks )
         {
@@ -286,7 +288,7 @@ internal sealed class BookPaneViews
     }
 }
 
-internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextBlock File, TextBlock Role, Avalonia.Controls.Shapes.Path? Icon )
+internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextBlock File, TextBlock Role, Path? Icon )
 {
     internal void Show( Book book, BookSide side, string path, bool active, SourceBuffer? buffer, bool nameBook )
     {

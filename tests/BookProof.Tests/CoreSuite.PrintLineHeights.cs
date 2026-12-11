@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Print;
 
 namespace Vipl.BookProof.Tests;
@@ -153,7 +154,7 @@ internal sealed partial class CoreSuite
                 {
                     var gaps = PrintParagraphGaps( ( await Print( profile ) ).Layout );
                     Check( gaps.Count >= 3 && gaps.All( measured => Math.Abs( measured - gap ) < PrintMeasureTolerance ),
-                        $"The lines are not apart by {what} ({gap}pt): {string.Join( " ", gaps.Select( measured => measured.ToString( "0.##", System.Globalization.CultureInfo.InvariantCulture ) ) )}" );
+                        $"The lines are not apart by {what} ({gap}pt): {string.Join( " ", gaps.Select( measured => measured.ToString( "0.##", CultureInfo.InvariantCulture ) ) )}" );
                 }
 
                 var raised = await Print( Stating( ( "minLeading", 150 ) ) );

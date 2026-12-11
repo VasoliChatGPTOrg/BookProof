@@ -1,7 +1,11 @@
-using Avalonia.LogicalTree;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
+using Avalonia.Platform;
+using Path = Avalonia.Controls.Shapes.Path;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -86,12 +90,12 @@ internal sealed partial class GuiSuite
             var tipOwner = studio.GetVisualDescendants().OfType<Button>().First( button => button.IsEffectivelyVisible );
             ToolTip.SetTip( tipOwner, tip );
             var states = studio.Ribbon.GetVisualDescendants().OfType<Button>().Where( button => button.IsEffectivelyVisible ).ToArray();
-            ( AppearancePreference Preference, Avalonia.Platform.PlatformColorValues? Platform, ContrastMinimums Minimums )[] themes =
+            ( AppearancePreference Preference, PlatformColorValues? Platform, ContrastMinimums Minimums )[] themes =
             [
                 ( AppearancePreference.Light, null, StandardContrast ),
                 ( AppearancePreference.Dark, null, StandardContrast ),
-                ( AppearancePreference.Light, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Light ), EnhancedContrast ),
-                ( AppearancePreference.Dark, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ), EnhancedContrast )
+                ( AppearancePreference.Light, HighContrastPlatform( PlatformThemeVariant.Light ), EnhancedContrast ),
+                ( AppearancePreference.Dark, HighContrastPlatform( PlatformThemeVariant.Dark ), EnhancedContrast )
             ];
             var failures = new List<string>();
             foreach ( var ( preference, platform, minimums ) in themes )
@@ -138,7 +142,7 @@ internal sealed partial class GuiSuite
 
                 void Surface( string name, Visual root )
                 {
-                    ( root as Avalonia.Layout.Layoutable )?.UpdateLayout();
+                    ( root as Layoutable )?.UpdateLayout();
                     failures.AddRange( ContrastFailures( root, minimums ).Distinct().Select( failure => $"{theme} {name}: {failure}" ) );
                 }
             }
@@ -200,8 +204,8 @@ internal sealed partial class GuiSuite
                         yield return failure;
                     }
                     break;
-                case Avalonia.Controls.Shapes.Path { Stroke: ISolidColorBrush stroke } icon when icon.Classes.Contains( "studio-icon" ) &&
-                    ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure:
+                case Path { Stroke: ISolidColorBrush stroke } icon when icon.Classes.Contains( "studio-icon" ) &&
+                                                                        ContrastFailure( icon, stroke.Color, enabled ? minimums.Graphic : minimums.Disabled, "icon" ) is { } iconFailure:
                     yield return iconFailure;
                     break;
             }
@@ -233,7 +237,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Book pages and source editors show author content or are covered by the source palette checks.</summary>
-    private static bool IsBookContent( Visual visual ) => visual is DocumentFlowPanel or AvaloniaEdit.TextEditor or Image;
+    private static bool IsBookContent( Visual visual ) => visual is DocumentFlowPanel or TextEditor or Image;
 
     private static string? ContrastFailure( Visual visual, Color foreground, double minimum, string content )
     {

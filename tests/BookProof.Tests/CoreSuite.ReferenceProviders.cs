@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 
 namespace Vipl.BookProof.Tests;
@@ -28,7 +29,7 @@ internal sealed partial class CoreSuite
         response.Headers.Add( "Zotero-Server-ID", "desk-1" );
         if ( total is { } count )
         {
-            response.Headers.Add( "Total-Results", count.ToString( System.Globalization.CultureInfo.InvariantCulture ) );
+            response.Headers.Add( "Total-Results", count.ToString( CultureInfo.InvariantCulture ) );
         }
 
         return response;

@@ -1,4 +1,7 @@
+using System.Globalization;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App;
@@ -180,7 +183,7 @@ public sealed partial class StudioWindow
             ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next" : "previous" );
             await ChangeShortcutTask;
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            RoutingStrategies.Tunnel,
             true );
         KeyDown += ( _, e ) => Events.Start( async () =>
         {
@@ -223,7 +226,7 @@ public sealed partial class StudioWindow
                 if ( await ConfirmLiveReplacementAsync() )
                 {
                     _liveClosingApproved = true;
-                    Avalonia.Threading.Dispatcher.UIThread.Post( Close );
+                    Dispatcher.UIThread.Post( Close );
                 }
             }
             catch ( Exception ex )
@@ -260,7 +263,7 @@ public sealed partial class StudioWindow
 
     internal async Task ExecuteAsync( string id )
     {
-        System.Globalization.CultureInfo.CurrentUICulture = _interfaceCulture;
+        CultureInfo.CurrentUICulture = _interfaceCulture;
         try
         {
             await ExecuteCommandAsync( id );

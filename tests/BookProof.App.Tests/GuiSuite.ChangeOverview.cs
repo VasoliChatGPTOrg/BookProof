@@ -1,8 +1,9 @@
-using CultureInfo = System.Globalization.CultureInfo;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Media;
+using Avalonia.Platform;
 using Vipl.BookProof.App.Review.Overview;
+using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -141,7 +142,7 @@ internal sealed partial class GuiSuite
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
                     var studio = ComparisonWorkspace();
                     var map = Find<ChangeOverview>( studio, "StudioChangeOverview" );
-                    foreach ( var platform in new[] { null, HighContrastPlatform( Avalonia.Platform.PlatformThemeVariant.Dark ) } )
+                    foreach ( var platform in new[] { null, HighContrastPlatform( PlatformThemeVariant.Dark ) } )
                     {
                         foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                         {

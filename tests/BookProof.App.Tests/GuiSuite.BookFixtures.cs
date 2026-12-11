@@ -1,7 +1,12 @@
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json.Nodes;
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
+using Avalonia.Media.Imaging;
+using Vipl.BookProof.App.Shell.Ribbon;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -45,13 +50,13 @@ internal sealed partial class GuiSuite
             "view-split" => EditorView.Split,
             _ => EditorView.Design
         };
-        return studio.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ToggleButton>().Single( button => button.Name == $"Studio{studio.State.ActiveSide}Mode{view}" );
+        return studio.GetVisualDescendants().OfType<ToggleButton>().Single( button => button.Name == $"Studio{studio.State.ActiveSide}Mode{view}" );
     }
 
     private static Control OpenRibbonGroup( TabItem tab, string caption )
     {
-        var strip = ( Shell.Ribbon.RibbonStrip ) tab.Content!;
-        var group = strip.Children.OfType<Shell.Ribbon.RibbonGroup>().Single( item => Avalonia.Automation.AutomationProperties.GetName( item ) == caption );
+        var strip = ( RibbonStrip ) tab.Content!;
+        var group = strip.Children.OfType<RibbonGroup>().Single( item => AutomationProperties.GetName( item ) == caption );
         if ( group.Child is not Button { Flyout: Flyout menu } trigger )
         {
             return group.Child!;
@@ -154,7 +159,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The sample revision open in Code, with the editor of its book.xhtml.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Editor ) OpenSampleRevisionCode()
+    private ( StudioWindow Studio, TextEditor Editor ) OpenSampleRevisionCode()
     {
         var studio = OpenRevision( Sample( "revision.epub" ) );
         Execute( studio, "view-code" );
@@ -265,14 +270,14 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Second chapters in locked synchronization with the Revision Code editor that leads them.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Leader ) OpenLockedSecondChapter()
+    private ( StudioWindow Studio, TextEditor Leader ) OpenLockedSecondChapter()
     {
         var studio = OpenSecondChapterCode( "sync-locked" );
         return ( studio, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] );
     }
 
     /// <summary>Shows a book source in a Code view, focuses its editor and puts the caret a few characters into a text.</summary>
-    private static AvaloniaEdit.TextEditor PlaceCodeCaret( StudioWindow studio, BookSide side, string path, string text, int into, string view = "view-code" )
+    private static TextEditor PlaceCodeCaret( StudioWindow studio, BookSide side, string path, string text, int into, string view = "view-code" )
     {
         studio.ActivateBookSource( side, path );
         Execute( studio, view );
@@ -312,7 +317,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Switches to Code and focuses the Revision editor of <paramref name="path"/>.</summary>
-    private static AvaloniaEdit.TextEditor FocusRevisionCode( StudioWindow studio, string path = "book.xhtml" )
+    private static TextEditor FocusRevisionCode( StudioWindow studio, string path = "book.xhtml" )
     {
         Execute( studio, "view-code" );
         var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
@@ -412,7 +417,7 @@ internal sealed partial class GuiSuite
         if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is not { Length: > 0 } captures )
             return;
         Directory.CreateDirectory( captures );
-        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, file ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+        studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, file ), PngBitmapEncoderOptions.Default );
     }
 
     /// <summary>Saves the workspace after a layout pass when a capture directory is configured; otherwise does nothing.</summary>
@@ -426,7 +431,7 @@ internal sealed partial class GuiSuite
         Directory.CreateDirectory( captures );
         window.UpdateLayout();
         using var frame = window.CaptureRenderedFrame();
-        frame?.Save( Path.Combine( captures, file ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+        frame?.Save( Path.Combine( captures, file ), PngBitmapEncoderOptions.Default );
     }
 
     /// <summary>The shared dialog shell's action row and its buttons in reading order.</summary>

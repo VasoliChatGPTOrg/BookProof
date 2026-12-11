@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -38,7 +40,7 @@ public sealed partial class StudioWindow
         {
             Classes = { StudioClasses.Choice }
         };
-        Avalonia.Automation.AutomationProperties.SetName( box, label );
+        AutomationProperties.SetName( box, label );
         box.SelectionChanged += ( _, _ ) =>
         {
             if ( !_showingSelectionCharacters.Suppressed && command( box.SelectedItem ) is { } id )

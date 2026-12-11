@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -56,7 +57,7 @@ internal sealed partial class GuiSuite
         Entry( table, "table-row-below" ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
         Pump( studio.CommandTask );
         Settle( studio );
-        var rows = System.Xml.Linq.XDocument.Parse( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft ).Descendants().Count( element => element.Name.LocalName == "tr" );
+        var rows = XDocument.Parse( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft ).Descendants().Count( element => element.Name.LocalName == "tr" );
         Check( rows == 2, "Row below from the menu did not add a row to the clicked table: " + studio.GlobalStatus.Text );
         studio.CloseTestSession();
         return;

@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.Core;
 
 internal static class OutputFile
@@ -79,7 +81,7 @@ internal static class OutputFile
     /// <summary>Writes UTF-8 text to a destination with the required extension that names none of the protected inputs, checked again before replacing it.</summary>
     internal static Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
         string wrongExtension, string sameAsInput, CancellationToken ct = default )
-        => WriteBytesAsync( destination, extension, System.Text.Encoding.UTF8.GetBytes( text ), protectedPaths, wrongExtension, sameAsInput, ct );
+        => WriteBytesAsync( destination, extension, Encoding.UTF8.GetBytes( text ), protectedPaths, wrongExtension, sameAsInput, ct );
 
     /// <summary>
     /// Writes bytes to a destination with the required extension that names none of the protected inputs, checked again

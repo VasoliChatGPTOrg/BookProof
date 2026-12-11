@@ -1,9 +1,11 @@
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     /// <summary>A revision with one source document open in the code editor, the caret inside the marker and the source as opened.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Original ) OpenSourceAt( string source, string marker, int into )
+    private ( StudioWindow Studio, TextEditor Code, string Original ) OpenSourceAt( string source, string marker, int into )
     {
         var studio = OpenRevisionSource( source );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, into );
@@ -13,7 +15,7 @@ internal sealed partial class GuiSuite
     private const string CrossReferenceSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Refs</title></head><body><h2 id='method'>Method</h2><p>See the method part</p></body></html>";
 
     /// <summary>The source opened in the code editor with <paramref name="length"/> characters selected from the start of <paramref name="text"/>.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Original ) OpenSourceSelection( string source, string text, int length )
+    private ( StudioWindow Studio, TextEditor Code, string Original ) OpenSourceSelection( string source, string text, int length )
     {
         var opened = OpenSourceAt( source, text, 0 );
         opened.Code.Select( opened.Code.Text.IndexOf( text, StringComparison.Ordinal ), length );

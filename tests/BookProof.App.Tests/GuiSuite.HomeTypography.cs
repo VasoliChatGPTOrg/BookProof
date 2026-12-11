@@ -1,4 +1,6 @@
 using System.Xml.Linq;
+using Avalonia.Controls.Primitives;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -7,7 +9,7 @@ internal sealed partial class GuiSuite
     private const string TypographySource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Marks</title></head><body><p>Say <em>hello</em> now</p></body></html>";
 
     /// <summary>The typography fixture in Code view with the caret before "hello".</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Source, int Start ) OpenHelloInCode()
+    private ( StudioWindow Studio, TextEditor Code, string Source, int Start ) OpenHelloInCode()
     {
         var studio = OpenRevisionSource( TypographySource );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "hello", 0 );
@@ -195,7 +197,7 @@ internal sealed partial class GuiSuite
             bool CharactersKept() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).Value == "Say hello now";
 
             bool Shown() => InlineParagraph( studio ).Display.Inlines!.OfType<Run>().Any( run => run.Text == "hello" && run.FontFeatures?.Any( feature => feature.Tag == "smcp" ) == true );
-            Avalonia.Controls.Primitives.ToggleButton State() => studio.Commands[ "small-caps" ].OfType<Avalonia.Controls.Primitives.ToggleButton>().First();
+            ToggleButton State() => studio.Commands[ "small-caps" ].OfType<ToggleButton>().First();
 
             // The size choice shows the stepped size, and the next step continues from it on the same range instead of nesting another one.
             string Paragraph() => XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) ).Descendants().Single( element => element.Name.LocalName == "p" ).ToString( SaveOptions.DisableFormatting );

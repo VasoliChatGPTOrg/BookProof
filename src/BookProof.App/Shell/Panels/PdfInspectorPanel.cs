@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -41,7 +42,7 @@ internal sealed class PdfInspectorPanel
         };
         var controls = new WrapPanel
         {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Orientation = Orientation.Horizontal,
             Classes = { StudioClasses.PdfActions },
             Children = { Previous, Next, open, threeWay }
         };

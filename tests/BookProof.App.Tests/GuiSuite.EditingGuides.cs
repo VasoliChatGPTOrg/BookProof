@@ -1,6 +1,6 @@
 using Avalonia.Automation;
-using Avalonia.Media.Imaging;
 using Avalonia.Input.Platform;
+using Avalonia.Media.Imaging;
 
 namespace Vipl.BookProof.App.Tests;
 

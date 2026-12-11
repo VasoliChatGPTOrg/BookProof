@@ -1,3 +1,11 @@
+using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Vipl.BookProof.App.Dialogs.Proofing;
+using Path = Avalonia.Controls.Shapes.Path;
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -18,7 +26,7 @@ internal sealed partial class GuiSuite
                 var small = studio.GetVisualDescendants()
                     .OfType<Button>()
                     .Where( button => Measured( button ) && ( button.Bounds.Width < target - tolerance || button.Bounds.Height < target - tolerance ) )
-                    .Select( button => $"{button.Name ?? button.GetType().Name} \"{Avalonia.Automation.AutomationProperties.GetName( button )}\" {button.Bounds.Width:0}x{button.Bounds.Height:0}" )
+                    .Select( button => $"{button.Name ?? button.GetType().Name} \"{AutomationProperties.GetName( button )}\" {button.Bounds.Width:0}x{button.Bounds.Height:0}" )
                     .Distinct()
                     .ToArray();
                 Check( small.Length == 0, $"{mode}: {small.Length} targets below {target} px: " + string.Join( "; ", small.Take( 20 ) ) );
@@ -32,7 +40,7 @@ internal sealed partial class GuiSuite
                 .Where( button => button.IsEffectivelyVisible && ( button.Classes.Contains( "studio-status-action" ) || button.Classes.Contains( "studio-editor-mode" ) ) )
                 .SelectMany( button => button.GetVisualDescendants().OfType<TextBlock>().Where( text => text.IsEffectivelyVisible && !string.IsNullOrEmpty( text.Text ) &&
                     ( button.Bounds.Height + tolerance < text.DesiredSize.Height || text.Bounds.Height + tolerance < text.DesiredSize.Height ||
-                        ReferenceEquals( text.TextTrimming, Avalonia.Media.TextTrimming.None ) && text.Bounds.Width + tolerance < text.DesiredSize.Width ) ) )
+                        ReferenceEquals( text.TextTrimming, TextTrimming.None ) && text.Bounds.Width + tolerance < text.DesiredSize.Width ) ) )
                 .Select( text => text.Text )
                 .ToArray();
             Check( clipped.Length == 0, "Status actions clipped larger text: " + string.Join( ", ", clipped ) );
@@ -43,7 +51,7 @@ internal sealed partial class GuiSuite
 
             // Gallery paging arrows are the documented exception: the full-size expand button beside them reaches every card.
             static bool Measured( Button button ) => button is { IsEffectivelyVisible: true, IsEffectivelyEnabled: true, TemplatedParent: not TreeViewItem } && !button.Classes.Contains( "studio-gallery-page" ) &&
-                                                     !button.GetVisualAncestors().Any( ancestor => ancestor is Avalonia.Controls.Primitives.ScrollBar or Slider or AvaloniaEdit.TextEditor or DocumentFlowPanel );
+                                                     !button.GetVisualAncestors().Any( ancestor => ancestor is ScrollBar or Slider or TextEditor or DocumentFlowPanel );
         } );
 
         Test( "Workspace skin controls shell defaults and updates ribbon density in an open window",
@@ -238,7 +246,7 @@ internal sealed partial class GuiSuite
             // Dialogs with their own set of choices use the same shell: every action is in the right-aligned row.
             ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
                 ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
-                ( "proofing run", () => new Dialogs.Proofing.ProofingRunDialog( "chapter.xhtml", 2 ), 1, false ),
+                ( "proofing run", () => new ProofingRunDialog( "chapter.xhtml", 2 ), 1, false ),
                 ( "recovery", () => new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
                 ( "history", () => new HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
                 ( "pending drafts", () => new PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )
@@ -264,7 +272,7 @@ internal sealed partial class GuiSuite
                 dialog.Show( owner );
                 Dispatcher.UIThread.RunJobs();
                 var ( actions, buttons ) = ShellActions( dialog );
-                Check( actions.HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
+                Check( actions.HorizontalAlignment == HorizontalAlignment.Right, dialog.Title + " does not align its actions to the right." );
                 return ( dialog, buttons );
             }
         } );
@@ -293,7 +301,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor.Padding == StudioLayout.Metric<Thickness>( "CodeSurface.Padding", studio ), "The code surface ignored its skin padding" );
-            var glyph = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().First( path => path.Classes.Contains( "studio-icon" ) );
+            var glyph = studio.GetVisualDescendants().OfType<Path>().First( path => path.Classes.Contains( "studio-icon" ) );
             Check( glyph is { Width: 24, StrokeThickness: 1.75 }, "Icon glyphs ignored the icon manifest grid or stroke" );
             var ( palette, row ) = ShowPaletteRow( studio, new CommandMatch( "save", "Save", "File", null, "Unavailable for this test" ) );
             Check( row.Margin == StudioLayout.Metric<Thickness>( "CommandPalette.Row.Margin", palette ) && row.Opacity == StudioLayout.Number( "CommandPalette.Unavailable.Opacity", palette ),

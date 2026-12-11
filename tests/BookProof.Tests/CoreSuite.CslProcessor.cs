@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Tests;
@@ -287,7 +288,7 @@ internal sealed partial class CoreSuite
                 };
 
                 var expected = Snapshot( CslItemsFixture );
-                var reversed = "[" + string.Join( ",", System.Text.Json.JsonElement.Parse( CslItemsFixture ).EnumerateArray().Reverse()
+                var reversed = "[" + string.Join( ",", JsonElement.Parse( CslItemsFixture ).EnumerateArray().Reverse()
                     .Select( item => item.GetRawText() ) ) + "]";
                 var original = CultureInfo.CurrentCulture;
                 try

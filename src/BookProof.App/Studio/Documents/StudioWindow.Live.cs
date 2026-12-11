@@ -1,4 +1,8 @@
+using Avalonia.Automation;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
+using AvaloniaEdit.Rendering;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -247,8 +251,8 @@ public sealed partial class StudioWindow
     private StackPanel EmptyWorkspace() => new()
     {
         Classes = { StudioClasses.EmptyWorkspace },
-        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        VerticalAlignment = VerticalAlignment.Center,
         Children =
         {
             Heading( UiText.EpubEditor ),
@@ -318,14 +322,14 @@ public sealed partial class StudioWindow
             _bookRevealReads.Remove( side );
             ActivateBookSource( side, State.ActiveResources.GetValueOrDefault( side, path ) );
         },
-            Avalonia.Interactivity.RoutingStrategies.Bubble,
+            RoutingStrategies.Bubble,
             true );
         pane.AddHandler( PointerWheelChangedEvent, ( _, _ ) =>
         {
             _bookRevealReads.Remove( side );
             CancelChangeNavigation();
-        }, Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        pane.AddHandler( KeyDownEvent, ( _, _ ) => _bookRevealReads.Remove( side ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        }, RoutingStrategies.Tunnel, true );
+        pane.AddHandler( KeyDownEvent, ( _, _ ) => _bookRevealReads.Remove( side ), RoutingStrategies.Tunnel, true );
         return pane;
     }
 
@@ -362,8 +366,8 @@ public sealed partial class StudioWindow
         AttachSourceFeatures( source, buffer, syntax );
         source.Document.UndoStack.SizeLimit = 0;
         AttachDraftHistory( source, buffer, EditorView.Code );
-        source.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        source.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        source.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), RoutingStrategies.Tunnel, true );
+        source.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ), RoutingStrategies.Tunnel, true );
         AttachTouchZoom( source );
         DescribeCodeInput( source );
         AttachSourceContextMenu( source, buffer, syntax );
@@ -385,9 +389,9 @@ public sealed partial class StudioWindow
     private static void DescribeCodeEditor( NativeCodeEditor source, SourceBuffer buffer )
     {
         var sourceName = UiText.Format( UiText.SourceEditorIdentity, SideCaption( buffer.Side ), buffer.Path, buffer.ReadOnly ? UiText.ReadOnly : UiText.EditableDraft );
-        Avalonia.Automation.AutomationProperties.SetName( source, sourceName );
-        Avalonia.Automation.AutomationProperties.SetName( source.TextArea, sourceName );
-        Avalonia.Automation.AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );
+        AutomationProperties.SetName( source, sourceName );
+        AutomationProperties.SetName( source.TextArea, sourceName );
+        AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );
     }
 
     /// <summary>Focusing a Code surface activates its subview and paragraph; scrolling queues a viewport reading.</summary>
@@ -419,7 +423,7 @@ public sealed partial class StudioWindow
         if ( !caretLineRequest || !source.TextArea.IsKeyboardFocusWithin )
             return;
         var textView = source.TextArea.TextView;
-        var caret = textView.GetVisualPosition( source.TextArea.Caret.Position, AvaloniaEdit.Rendering.VisualYPosition.LineTop ) - textView.ScrollOffset;
+        var caret = textView.GetVisualPosition( source.TextArea.Caret.Position, VisualYPosition.LineTop ) - textView.ScrollOffset;
         textView.BringIntoView( new Rect( caret.X, caret.Y, 1, textView.DefaultLineHeight ) );
     }
 
@@ -504,8 +508,8 @@ public sealed partial class StudioWindow
             Content = stack
         };
         Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
-        scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
-        scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true );
+        scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), RoutingStrategies.Tunnel, true );
+        scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), RoutingStrategies.Tunnel, true );
         AttachTouchZoom( scroll );
         scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
         return scroll;

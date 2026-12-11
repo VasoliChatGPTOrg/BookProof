@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -23,7 +24,7 @@ internal sealed record CslElement( string Name, ImmutableDictionary<string, stri
         this[ attribute ]?.Split( ' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries ) ?? [];
 
     internal int? Integer( string attribute ) =>
-        int.TryParse( this[ attribute ], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var value ) ? value : null;
+        int.TryParse( this[ attribute ], NumberStyles.None, CultureInfo.InvariantCulture, out var value ) ? value : null;
 
     internal IEnumerable<CslElement> DescendantsAndSelf()
     {

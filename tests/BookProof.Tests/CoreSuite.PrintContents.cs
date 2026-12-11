@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
@@ -214,7 +215,7 @@ internal sealed partial class CoreSuite
                 Check( PrintPageTexts( layout )[ 0 ] == "Sadržaj Uvod 1 Prvi deo 1 Tačka 1 Uvod 2 Трећа глава 3" && Labelled( layout ) == "1 1 | 1 1 | 1 1 | 2 2 | 3 3"
                        && pdf.GetPageLabels().SequenceEqual( [ "i", "1", "2", "3" ] ),
                     "The printed contents do not name the final page labels: " + PrintPageTexts( layout )[ 0 ] + " / " + Labelled( layout ) );
-                Check( System.Text.RegularExpressions.Regex.IsMatch( pdf.GetText( 0 ).Text, @"Uvod\.{5,} ?1\n" ),
+                Check( Regex.IsMatch( pdf.GetText( 0 ).Text, @"Uvod\.{5,} ?1\n" ),
                     "The printed contents have no leader dots between an entry and its page: " + pdf.GetText( 0 ).Text );
                 CheckPrintLinks( pdf, 0, layout.Contents, "The lines of the printed contents do not link to the pages of their entries" );
                 Check( layout.Findings.IsEmpty && PrintLeftBook( book, before ), "Labelled contents were reported as a problem, or changed the book" );

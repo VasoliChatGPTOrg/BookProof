@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Threading;
 
 namespace Vipl.BookProof.App.Workspace;
@@ -36,7 +37,7 @@ internal sealed class SyncScrollAnimator
     }
 
     private readonly Dictionary<object, Motion> _motions = [];
-    private readonly System.Diagnostics.Stopwatch _clock = new();
+    private readonly Stopwatch _clock = new();
     private bool _running;
 
     internal bool IsMoving( object follower ) => _motions.ContainsKey( follower );

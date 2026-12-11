@@ -1,9 +1,9 @@
-using static Vipl.BookProof.Core.InspectionRow;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using AngleSharp.Dom;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
+using AngleSharp.Dom;
+using static Vipl.BookProof.Core.InspectionRow;
 
 namespace Vipl.BookProof.Core;
 

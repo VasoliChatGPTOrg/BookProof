@@ -1,6 +1,6 @@
 using Avalonia.Input;
-using Avalonia.Input.GestureRecognizers;
 using Avalonia.Input.TextInput;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
     /// Issue #573: the on-screen keyboard of a touch screen writes markup in Code, so it neither capitalizes nor replaces
     /// words with suggestions.
     /// </summary>
-    private static void DescribeCodeInput( AvaloniaEdit.TextEditor editor )
+    private static void DescribeCodeInput( TextEditor editor )
     {
         TextInputOptions.SetMultiline( editor.TextArea, true );
         TextInputOptions.SetAutoCapitalization( editor.TextArea, false );

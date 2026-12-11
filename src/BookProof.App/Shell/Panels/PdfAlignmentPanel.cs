@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 
@@ -90,7 +91,7 @@ internal sealed class PdfAlignmentPanel
         Place( Root,
             new ScrollViewer
             {
-                HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Content = new StackPanel
                 {
                     Classes = { StudioClasses.PdfAlignmentDetails },

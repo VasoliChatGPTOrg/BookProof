@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -37,7 +38,7 @@ internal sealed class PaperPicker
         Describe( Favorite, UiText.PaperPickerFavorite );
         Formats = new ComboBox
         {
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         };
         Describe( Formats, UiText.PaperPickerFormats );
         CustomWidth = CustomEdge( UiText.PaperPickerCustomWidth );
@@ -96,7 +97,7 @@ internal sealed class PaperPicker
             Increment = CustomSizeIncrement,
             ShowButtonSpinner = false,
             MinWidth = 0,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         };
         Describe( edge, UiText.Format( UiText.LabelWithUnit, name, PaperUnits.Symbol( _unit ) ) );
         return edge;

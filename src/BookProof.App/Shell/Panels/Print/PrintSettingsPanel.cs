@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -78,7 +79,7 @@ internal sealed class PrintSettingsPanel
             {
                 ItemsSource = Enum.GetValues<PrintSettingGroup>().Select( group => new ViewChoice<PrintSettingGroup>( group, PrintSettingText.Group( group ) ) ).ToArray(),
                 SelectedIndex = 0,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                HorizontalAlignment = HorizontalAlignment.Stretch
             } );
         Describe( Group, UiText.PrintSettingsGroupLabel );
         Category = RegisterControl( names,
@@ -87,7 +88,7 @@ internal sealed class PrintSettingsPanel
             {
                 ItemsSource = CategoryChoices( PrintSettingGroup.PageLayout ),
                 SelectedIndex = 0,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                HorizontalAlignment = HorizontalAlignment.Stretch
             } );
         Describe( Category, UiText.PrintSettingsCategoryLabel );
         Status = RegisterControl( names, "StudioPrintSettingsStatus", WrappedText( "" ) );
@@ -620,7 +621,7 @@ internal sealed class PrintSettingsPanel
                     Maximum = definition.Maximum,
                     Increment = definition.Step,
                     Value = value.Number,
-                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+                    HorizontalAlignment = HorizontalAlignment.Stretch
                 };
                 number.ValueChanged += ( _, _ ) =>
                 {
@@ -693,7 +694,7 @@ internal sealed class PrintSettingsPanel
         {
             ItemsSource = choices,
             SelectedItem = choices.FirstOrDefault( option => option.Value == value.Text ),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         };
         choice.SelectionChanged += ( _, _ ) =>
         {

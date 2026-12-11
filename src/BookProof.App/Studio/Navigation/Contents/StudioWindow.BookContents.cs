@@ -1,7 +1,8 @@
+using System.Globalization;
 using Avalonia.Automation;
-using Avalonia.Interactivity;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace Vipl.BookProof.App;
 
@@ -148,7 +149,7 @@ public sealed partial class StudioWindow
     {
         _contentsSide = Session.BookFor( State.ActiveSide ) is not null ? State.ActiveSide : Session.Project.After is not null ? BookSide.Revision : BookSide.Original;
         var book = Session.BookFor( _contentsSide );
-        _contentsBook.Text = book is null ? UiText.NoBookSelected : book.Name.ToUpper( System.Globalization.CultureInfo.CurrentUICulture );
+        _contentsBook.Text = book is null ? UiText.NoBookSelected : book.Name.ToUpper( CultureInfo.CurrentUICulture );
         _contentsEntries = book is null ? [] : BookContents.Read( book, ContentsDocumentSource );
         // Headings stand in for a missing table of contents, and the panel says so.
         _contentsSource.IsVisible = book is not null && !BookContents.Listed( book );

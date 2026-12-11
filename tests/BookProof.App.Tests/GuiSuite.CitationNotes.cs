@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.References;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -15,7 +16,7 @@ internal sealed partial class GuiSuite
         $"<aside xmlns:epub=\"http://www.idpf.org/2007/ops\" id=\"bookproof-note-{number}\" epub:type=\"footnote\" role=\"doc-footnote\"><p><span id=\"bookproof-citation-{citation}\">";
 
     /// <summary>The citation insertion source with Chicago notes as the saved project style.</summary>
-    private ( StudioWindow Studio, AvaloniaEdit.TextEditor Code, string Original ) OpenNoteCitationInsertion()
+    private ( StudioWindow Studio, TextEditor Code, string Original ) OpenNoteCitationInsertion()
     {
         var opened = OpenCitationInsertion();
         var library = opened.Studio.Session.Project.Citations;

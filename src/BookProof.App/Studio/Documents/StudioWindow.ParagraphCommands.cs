@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Avalonia.Automation;
 
 namespace Vipl.BookProof.App;
 
@@ -38,7 +39,7 @@ public sealed partial class StudioWindow
     /// <summary>The Inspector's semantic tag choice, which retags the selected paragraphs once its drop-down closes.</summary>
     private ComboBox ParagraphTagChoice()
     {
-        Avalonia.Automation.AutomationProperties.SetName( _paragraphTagChoice, UiText.ChangeParagraphTag );
+        AutomationProperties.SetName( _paragraphTagChoice, UiText.ChangeParagraphTag );
         _paragraphTagChoice.SelectionChanged += ( _, _ ) =>
         {
             if ( !_showingParagraphTag.Suppressed && _paragraphTagChoice.SelectedItem is string tag )

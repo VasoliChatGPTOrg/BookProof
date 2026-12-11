@@ -1,4 +1,8 @@
+using Avalonia.Controls.Documents;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
+using Avalonia.Input;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -11,7 +15,7 @@ public sealed partial class StudioWindow
     private readonly ComboBox _homeBlock = new()
     {
         ItemsSource = HtmlGrammar.StyleBlocks,
-        ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>( ( tag, _ ) => ChromeText( BlockCaption( tag ) ) ),
+        ItemTemplate = new FuncDataTemplate<string>( ( tag, _ ) => ChromeText( BlockCaption( tag ) ) ),
         Classes = { StudioClasses.Choice, StudioClasses.BlockChoice }
     };
 
@@ -59,7 +63,7 @@ public sealed partial class StudioWindow
         // Escape leaves the candidate without choosing it; a flyout still receives the key and closes.
         button.KeyDown += ( _, e ) =>
         {
-            if ( e.Key == Avalonia.Input.Key.Escape )
+            if ( e.Key == Key.Escape )
             {
                 End();
             }
@@ -168,7 +172,7 @@ public sealed partial class StudioWindow
 
     private static void GallerySection( StackPanel panel, string caption, int columns, IEnumerable<Control> cards )
     {
-        var grid = new Avalonia.Controls.Primitives.UniformGrid
+        var grid = new UniformGrid
         {
             Columns = columns,
             Classes = { StudioClasses.GalleryGrid }
@@ -406,9 +410,9 @@ public sealed partial class StudioWindow
                     PreviewValue( text, TextBlock.ForegroundProperty, ink );
                     if ( element.QuerySelector( HtmlTags.Anchor ) is null || text.Inlines is not { } inlines )
                         continue;
-                    foreach ( var inline in inlines.OfType<Avalonia.Controls.Documents.Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
+                    foreach ( var inline in inlines.OfType<Run>().Where( run => run.TextDecorations == TextDecorations.Underline ) )
                     {
-                        PreviewValue( inline, Avalonia.Controls.Documents.TextElement.ForegroundProperty, brushes[ 4 ] );
+                        PreviewValue( inline, TextElement.ForegroundProperty, brushes[ 4 ] );
                     }
                 }
             } );

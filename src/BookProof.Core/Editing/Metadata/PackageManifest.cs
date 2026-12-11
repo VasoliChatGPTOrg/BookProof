@@ -1,3 +1,4 @@
+using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -155,5 +156,5 @@ public static class PackageManifest
 
     private static XDocument Package( Book book ) => book.PackagePath is null ? throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata ) : PackageDocument.Read( book );
 
-    private static string Text( Book book ) => System.Text.Encoding.UTF8.GetString( [ .. book.Resources[ book.PackagePath! ] ] );
+    private static string Text( Book book ) => Encoding.UTF8.GetString( [ .. book.Resources[ book.PackagePath! ] ] );
 }

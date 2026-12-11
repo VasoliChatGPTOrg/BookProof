@@ -1,8 +1,6 @@
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.Threading;
-using Avalonia.VisualTree;
+using Avalonia.Automation;
 using Vipl.BookProof.App.Print;
+using Vipl.BookProof.App.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -100,7 +98,7 @@ internal sealed partial class GuiSuite
             }
 
             Check( preview.ShownBeforeUnits.Single() is { Image: null, Guides.IsEmpty: true } missing
-                && Avalonia.Automation.AutomationProperties.GetName( missing ) == UiText.Format( UiText.PrintCompareBeforeUnit, UiText.PrintCompareNoUnit )
+                && AutomationProperties.GetName( missing ) == UiText.Format( UiText.PrintCompareBeforeUnit, UiText.PrintCompareNoUnit )
                 && preview.ShownUnits.Single().Unit == print.PageCount - 1 && preview.StatusText.Contains( UiText.PrintCompareShownDiffer, StringComparison.Ordinal ),
                 "A page the Original does not have was not shown as an empty place" );
 
@@ -128,7 +126,7 @@ internal sealed partial class GuiSuite
             }
 
             studio.UpdateLayout();
-            var viewport = preview.GetVisualDescendants().OfType<ScrollViewer>().First( scroll => scroll.Classes.Contains( Themes.StudioClasses.PrintPreviewViewport ) );
+            var viewport = preview.GetVisualDescendants().OfType<ScrollViewer>().First( scroll => scroll.Classes.Contains( StudioClasses.PrintPreviewViewport ) );
             var middle = viewport.TranslatePoint( new Point( viewport.Bounds.Width / 2, viewport.Bounds.Height / 2 ), studio )!.Value;
             while ( preview.ShownPercent < 300 )
             {

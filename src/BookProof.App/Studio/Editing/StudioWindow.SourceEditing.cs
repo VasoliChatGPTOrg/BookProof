@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
@@ -296,7 +297,7 @@ public sealed partial class StudioWindow
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
             await ExecuteAsync( "source-complete" );
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            RoutingStrategies.Tunnel,
             true );
     }
 

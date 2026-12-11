@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Net;
+using System.Web;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -28,7 +30,7 @@ internal sealed class ScriptedZotero : HttpMessageHandler
             Content = new StringContent( State == ReferenceProviderStatus.Disabled ? "Local API is not enabled" : body )
         };
         response.Headers.Add( "Zotero-API-Version", State == ReferenceProviderStatus.Unsupported ? "4" : "3" );
-        response.Headers.Add( "Total-Results", total.ToString( System.Globalization.CultureInfo.InvariantCulture ) );
+        response.Headers.Add( "Total-Results", total.ToString( CultureInfo.InvariantCulture ) );
         return Task.FromResult( response );
     }
 
@@ -49,15 +51,15 @@ internal sealed class ScriptedZotero : HttpMessageHandler
     {
         if ( !address.AbsolutePath.EndsWith( "/items", StringComparison.Ordinal ) )
             return ( address.AbsolutePath.EndsWith( "/collections", StringComparison.Ordinal ) ? """[ { "key": "COLL0001", "data": { "key": "COLL0001", "name": "Philosophy" }, "meta": { "numItems": 2 } } ]""" : "[]", 0 );
-        var query = System.Web.HttpUtility.ParseQueryString( address.Query );
+        var query = HttpUtility.ParseQueryString( address.Query );
         var search = query[ "q" ] ?? "";
         var matching = Records
             .Where( record => record.Title.Contains( search, StringComparison.OrdinalIgnoreCase ) || record.Family.Contains( search, StringComparison.OrdinalIgnoreCase ) )
             .Where( record => !address.AbsolutePath.Contains( "/collections/", StringComparison.Ordinal ) || record.Family == "Kant" )
             .ToArray();
         var page = matching
-            .Skip( int.Parse( query[ "start" ] ?? "0", System.Globalization.CultureInfo.InvariantCulture ) )
-            .Take( int.Parse( query[ "limit" ] ?? "1", System.Globalization.CultureInfo.InvariantCulture ) )
+            .Skip( int.Parse( query[ "start" ] ?? "0", CultureInfo.InvariantCulture ) )
+            .Take( int.Parse( query[ "limit" ] ?? "1", CultureInfo.InvariantCulture ) )
             .Select( record => $$"""
                 { "key": "{{record.Key}}", "version": 7, "library": { "type": "user", "id": 7001 },
                   "data": { "itemType": "book", "title": "{{record.Title}}", "date": "{{record.Date}}", "edition": "{{record.Edition}}", "creators": [ { "creatorType": "author", "lastName": "{{record.Family}}" } ] } }

@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -22,7 +24,7 @@ internal sealed partial class GuiSuite
             var package = Book.Decode( revision.Resources[ path ] ).Replace( "<meta property=\"dcterms:modified\">",
                 "<dc:publisher>Old House</dc:publisher><x:custom xmlns:x=\"urn:example\">Unknown field</x:custom><meta property=\"dcterms:modified\">",
                 StringComparison.Ordinal );
-            revision.Resources[ path ] = [ .. System.Text.Encoding.UTF8.GetBytes( package ) ];
+            revision.Resources[ path ] = [ .. Encoding.UTF8.GetBytes( package ) ];
             Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
 
             var version = studio.Session.ChangeVersion;

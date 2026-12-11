@@ -1,5 +1,4 @@
 using System.Collections.Frozen;
-using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -89,7 +88,7 @@ public static partial class SerbianCyrillicCatalog
     ];
 
     /// <summary>Entries that stay exactly as written: the Latin autonym, so a reader finds Serbian Latin in every interface language.</summary>
-    private static readonly FrozenSet<string> KeptEntries = FrozenSet.Create( StringComparer.Ordinal, [ "SerbianLanguageName" ] );
+    private static readonly FrozenSet<string> KeptEntries = FrozenSet.Create( StringComparer.Ordinal, "SerbianLanguageName" );
 
     /// <summary>A composite format item, or an escaped brace pair with the template variable between them ({{page}}).</summary>
     [ GeneratedRegex( @"\{\{\w*\}\}|\{\{|\}\}|\{\d+(?:,-?\d+)?(?::[^{}]*)?\}", RegexOptions.CultureInvariant ) ]

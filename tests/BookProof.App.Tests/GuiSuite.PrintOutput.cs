@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using Vipl.BookProof.App.Dialogs.Output;
 using Vipl.BookProof.App.Print;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -58,7 +59,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-output.epub" );
         File.Delete( foreign );
         Pump( studio.ExportPrintPdfToAsync( foreign ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, Core.Localization.ErrorText.ChoosePrintPdfDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, ErrorText.ChoosePrintPdfDestination ),
             "A destination that is not a PDF was written or not explained: " + studio.GlobalStatus.Text );
         StatePrint( studio, ( "imposition", PrintSettingValue.Of( "booklet" ) ), ( "duplex", PrintSettingValue.Of( "off" ) ) );
         Execute( studio, "print-view-sheet" );
@@ -163,9 +164,9 @@ internal sealed partial class GuiSuite
         Check( File.Exists( zip ) && shown is { Inspection.Structure.HasStructureTree: true, CanWrite: true } && shown.Print == print
                && File.ReadAllBytes( zip ).SequenceEqual( shown.Diagnostics( false ) ) && redacted.ContainsKey( "stages/prepared.xhtml" ) && redacted.ContainsKey( "inspection.txt" )
                && !redacted.Values.Any( text => text.Contains( "quick brown fox", StringComparison.Ordinal ) || text.Contains( "First 1", StringComparison.Ordinal ) )
-               && shown.Checks.Any( check => check.Message.StartsWith( Core.Localization.ErrorText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
+               && shown.Checks.Any( check => check.Message.StartsWith( ErrorText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
                && shown.Items.Any( item => item.Severity == PrintPreflightSeverity.Note
-                                           && item.Message == Core.Localization.ErrorText.Format( Core.Localization.ErrorText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
+                                           && item.Message == ErrorText.Format( ErrorText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
                && shown.Lines.Count() == shown.Items.Length && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsExported, "print-diagnostics.zip" ),
             "The diagnostics were not saved without the book's text from the preflight of the tagged print: " + studio.GlobalStatus.Text );
 
@@ -176,7 +177,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-diagnostics.txt" );
         File.Delete( foreign );
         Pump( studio.ExportPrintDiagnosticsToAsync( foreign, false ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsNotExported, Core.Localization.ErrorText.ChoosePrintDiagnosticsDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsNotExported, ErrorText.ChoosePrintDiagnosticsDestination ),
             "Diagnostics were written under a foreign extension or not explained: " + studio.GlobalStatus.Text );
 
         // The native dialog leaves the book's text out until the user ticks it, and closes with that choice.

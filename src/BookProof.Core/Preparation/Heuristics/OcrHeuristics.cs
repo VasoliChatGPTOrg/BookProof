@@ -1,3 +1,5 @@
+using System.Xml;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>One document's resource path and its exact source.</summary>
@@ -74,7 +76,7 @@ public static class OcrHeuristics
             {
                 documents.Add( HeuristicDocumentModel.Read( document, ct ) );
             }
-            catch ( System.Xml.XmlException )
+            catch ( XmlException )
             {
                 unreadable.Add( document.Path );
             }

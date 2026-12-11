@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Media;
+using Pointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -13,7 +14,7 @@ internal sealed partial class GuiSuite
         studio.UpdateLayout();
         var revision = Snapshot( studio.Session.Project.After! );
         var pane = studio.Views[ BookSide.Revision ];
-        var pointer = new Avalonia.Input.Pointer( Avalonia.Input.Pointer.GetNextFreeId(), PointerType.Mouse, true );
+        var pointer = new Pointer( Pointer.GetNextFreeId(), PointerType.Mouse, true );
 
         var original = Look();
         var cards = Inline();

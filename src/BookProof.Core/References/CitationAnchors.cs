@@ -1,4 +1,4 @@
-using AngleSharp.Dom;
+using IElement = AngleSharp.Dom.IElement;
 
 namespace Vipl.BookProof.Core;
 

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -66,7 +67,7 @@ internal sealed partial class GuiSuite
             ( studio, leader, follower ) =>
         {
             var start = follower.Offset.Y;
-            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var watch = Stopwatch.StartNew();
             var movedDuringScroll = false;
             WheelOver( studio, leader );
             for ( var step = 1; step <= SmoothSyncScrollSteps; step ++ )
@@ -124,7 +125,7 @@ internal sealed partial class GuiSuite
     /// <summary>Runs animation frames until <paramref name="condition"/> holds; fails after <see cref="SmoothSyncStartTimeout"/>.</summary>
     private static void PumpFramesUntil( Func<bool> condition )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         while ( !condition() )
         {
             if ( watch.Elapsed > SmoothSyncStartTimeout )
@@ -140,7 +141,7 @@ internal sealed partial class GuiSuite
     /// <summary>Runs every animation frame that becomes due within <paramref name="duration"/>.</summary>
     private static void PumpFramesFor( TimeSpan duration )
     {
-        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var watch = Stopwatch.StartNew();
         while ( watch.Elapsed < duration )
         {
             Dispatcher.UIThread.RunJobs();

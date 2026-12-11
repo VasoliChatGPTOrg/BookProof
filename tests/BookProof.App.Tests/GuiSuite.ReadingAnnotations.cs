@@ -1,3 +1,5 @@
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -5,7 +7,7 @@ internal sealed partial class GuiSuite
     private const string AnnotatedSource = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Notes</title></head><body><p>Kant writes about the beautiful and the sublime.</p></body></html>";
 
     /// <summary>Selects a word of the annotated source in Code and runs an annotation command on it.</summary>
-    private static AvaloniaEdit.TextEditor AnnotateWord( StudioWindow studio, string word, string command )
+    private static TextEditor AnnotateWord( StudioWindow studio, string word, string command )
     {
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", word, 0 );
         code.Select( code.Text.IndexOf( word, StringComparison.Ordinal ), word.Length );

@@ -1,3 +1,5 @@
+using TextEditor = AvaloniaEdit.TextEditor;
+
 namespace Vipl.BookProof.App.Editing;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace Vipl.BookProof.App.Editing;
 /// </summary>
 internal static class SourceContextMenu
 {
-    internal static ContextMenu Create( AvaloniaEdit.TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate, Func<string, string?> unavailable, Action<string> execute )
+    internal static ContextMenu Create( TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate, Func<string, string?> unavailable, Action<string> execute )
     {
         var menu = new ContextMenu();
         addHistory( menu );

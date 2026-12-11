@@ -1,5 +1,6 @@
-using AngleSharp.Css.Dom.Events;
 using System.Text.RegularExpressions;
+using AngleSharp.Css.Dom;
+using AngleSharp.Css.Dom.Events;
 using AngleSharp.Css.Parser;
 
 namespace Vipl.BookProof.Core;
@@ -163,23 +164,23 @@ public static class SourceLint
     } );
 
     /// <summary>The property names declared in the style rules of a sheet, its nested rules included.</summary>
-    private static HashSet<string> Names( AngleSharp.Css.Dom.ICssStyleSheet sheet )
+    private static HashSet<string> Names( ICssStyleSheet sheet )
     {
         HashSet<string> names = new( StringComparer.OrdinalIgnoreCase );
 
         Visit( sheet.Rules );
         return names;
 
-        void Visit( AngleSharp.Css.Dom.ICssRuleList rules )
+        void Visit( ICssRuleList rules )
         {
             foreach ( var rule in rules )
             {
                 switch ( rule )
                 {
-                    case AngleSharp.Css.Dom.ICssStyleRule style:
+                    case ICssStyleRule style:
                         names.UnionWith( style.Style.Select( property => property.Name ) );
                         break;
-                    case AngleSharp.Css.Dom.ICssGroupingRule group:
+                    case ICssGroupingRule group:
                         Visit( group.Rules );
                         break;
                 }

@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
@@ -30,7 +31,7 @@ public static partial class TypographyCheck
         {
             elements = [ .. SourceXml.Read( source, ct ) ];
         }
-        catch ( System.Xml.XmlException )
+        catch ( XmlException )
         {
             yield break;
         }

@@ -7,9 +7,7 @@ internal sealed class RepeatedTextDialog : StudioDialog
         Title = UiText.RibbonRepeatedText;
         Classes.Add( StudioClasses.StyleUsageDialog );
         var remaining = findings.ToList();
-        var list = new ListBox
-        {
-        };
+        var list = new ListBox();
         Describe( list, UiText.StyleUsageLocations );
         var summary = Text( "" );
         var first = ActionButton( "RepeatedFirst", UiText.RepeatedTextGoToFirst, () => Close( Selected()?.First ) );

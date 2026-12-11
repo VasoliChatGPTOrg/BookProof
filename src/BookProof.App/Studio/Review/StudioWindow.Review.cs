@@ -1,4 +1,6 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 
 namespace Vipl.BookProof.App;
 
@@ -150,7 +152,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
-        ShowCommandToggle( AutomaticCompletionCommand, !State.ManualCompletionOnly, UiText.Format( UiText.CompleteWhileTypingHelp, ShortcutConvention.Current.Describe( Avalonia.Input.Key.Space, ShortcutKeys.Command ) ) );
+        ShowCommandToggle( AutomaticCompletionCommand, !State.ManualCompletionOnly, UiText.Format( UiText.CompleteWhileTypingHelp, ShortcutConvention.Current.Describe( Key.Space, ShortcutKeys.Command ) ) );
         ShowCommandToggle( SourceWordWrapCommand, State.ActivePath is { } source && State.ViewFor( State.ActiveSide, source ).SourceWordWrap );
         foreach ( var ( id, display ) in PageBreakCommands )
         {
@@ -206,7 +208,7 @@ public sealed partial class StudioWindow
                     item.ToggleType = MenuItemToggleType.CheckBox;
                     item.IsChecked = isChecked == true;
                     break;
-                case Avalonia.Controls.Primitives.ToggleButton toggle:
+                case ToggleButton toggle:
                     toggle.IsChecked = isChecked;
                     break;
             }
@@ -214,7 +216,7 @@ public sealed partial class StudioWindow
             {
                 ToolTip.SetTip( control, tip );
             }
-            else if ( control is Avalonia.Controls.Primitives.ToggleButton && AutomationProperties.GetName( control ) is { Length: > 0 } name )
+            else if ( control is ToggleButton && AutomationProperties.GetName( control ) is { Length: > 0 } name )
             {
                 // A toggle without its own help says what it is, how to reach it and whether it is on.
                 ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( id, name ), isChecked == true ? UiText.CommandStateOn : UiText.CommandStateOff ) );

@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
@@ -67,7 +69,7 @@ internal sealed partial class CoreSuite
                 foreach ( var invalid in new[]
                          {
                              StyleLibrary.Serialize( [ lead ] ).Replace( "\"version\": 1", "\"version\": 2" ),
-                             StyleLibrary.Serialize( [ lead ] ).Replace( lead.ClassName, heading.ClassName ).Replace( "\"styles\": [", "\"styles\": [ " + System.Text.Json.JsonSerializer.Serialize( heading, WebFixtureJson.Default.NamedStyle ) + "," ),
+                             StyleLibrary.Serialize( [ lead ] ).Replace( lead.ClassName, heading.ClassName ).Replace( "\"styles\": [", "\"styles\": [ " + JsonSerializer.Serialize( heading, WebFixtureJson.Default.NamedStyle ) + "," ),
                              "{ not json"
                          } )
                 {

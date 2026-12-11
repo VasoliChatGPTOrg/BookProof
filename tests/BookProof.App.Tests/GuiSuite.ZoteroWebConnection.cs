@@ -3,6 +3,7 @@ using System.Text;
 using Avalonia.Automation;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -131,7 +132,7 @@ internal sealed partial class GuiSuite
             var ( browse, library ) = OpenZoteroLibrary( studio );
             var scope = Find<ComboBox>( library, "ZoteroLibraryScope" );
             string Named( string name, string source ) => UiText.Format( UiText.ZoteroLibrarySourceName, name, source );
-            var own = Core.Localization.ErrorText.ReferenceProviderOwnLibrary;
+            var own = ErrorText.ReferenceProviderOwnLibrary;
             Check( scope.Items.Select( item => item!.ToString() ).SequenceEqual( [ Named( own, UiText.ZoteroDesktopSource ), Named( own, UiText.ZoteroWebSource ), Named( "Seminar", UiText.ZoteroWebSource ) ] ),
                 "The library does not name both sources and the authorized group only: " + string.Join( ", ", scope.Items ) );
             scope.SelectedIndex = 1;

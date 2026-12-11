@@ -1,7 +1,8 @@
-using static Vipl.BookProof.Core.InspectionRow;
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using static Vipl.BookProof.Core.InspectionRow;
 
 namespace Vipl.BookProof.Core;
 
@@ -114,7 +115,7 @@ public static class ValidationReportExport
 
     public static string ToText( ValidationReportDocument report )
     {
-        var output = new System.Text.StringBuilder();
+        var output = new StringBuilder();
         output.AppendLine( ErrorText.ValidationReportTitle );
         output.AppendLine( CultureInfo.InvariantCulture, $"{report.RevisionName} · {report.Scope}" );
         output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) );
@@ -172,8 +173,8 @@ public static class ValidationReportExport
         var path = ValidateDestination( destination, inputs );
         var bytes = Path.GetExtension( path ).ToLowerInvariant() switch
         {
-            HtmlExtension => System.Text.Encoding.UTF8.GetBytes( ToHtml( report ) ),
-            TextExtension => System.Text.Encoding.UTF8.GetBytes( ToText( report ) ),
+            HtmlExtension => Encoding.UTF8.GetBytes( ToHtml( report ) ),
+            TextExtension => Encoding.UTF8.GetBytes( ToText( report ) ),
             _ => JsonSerializer.SerializeToUtf8Bytes( report, ValidationReportJson.Default.ValidationReportDocument )
         };
         await OutputFile.WriteAsync( path, stream => stream.WriteAsync( bytes, ct ).AsTask(),

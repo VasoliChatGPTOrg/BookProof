@@ -1,3 +1,5 @@
+using Avalonia.Input;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -9,10 +11,10 @@ public sealed partial class StudioWindow
     /// </summary>
     private sealed record ContextCommandGroup( string? Caption, Func<bool>? HasTarget, params string[] Commands );
 
-    private static Avalonia.Input.KeyGesture MenuGesture( CommandShortcut shortcut ) => new( shortcut.Key,
-        ( shortcut.Modifiers.HasFlag( ShortcutKeys.Command ) ? ShortcutConvention.Current.CommandKey : Avalonia.Input.KeyModifiers.None )
-        | ( shortcut.Modifiers.HasFlag( ShortcutKeys.Shift ) ? Avalonia.Input.KeyModifiers.Shift : Avalonia.Input.KeyModifiers.None )
-        | ( shortcut.Modifiers.HasFlag( ShortcutKeys.Alt ) ? Avalonia.Input.KeyModifiers.Alt : Avalonia.Input.KeyModifiers.None ) );
+    private static KeyGesture MenuGesture( CommandShortcut shortcut ) => new( shortcut.Key,
+        ( shortcut.Modifiers.HasFlag( ShortcutKeys.Command ) ? ShortcutConvention.Current.CommandKey : KeyModifiers.None )
+        | ( shortcut.Modifiers.HasFlag( ShortcutKeys.Shift ) ? KeyModifiers.Shift : KeyModifiers.None )
+        | ( shortcut.Modifiers.HasFlag( ShortcutKeys.Alt ) ? KeyModifiers.Alt : KeyModifiers.None ) );
 
     private bool AnyAvailable( params string[] commands ) => commands.Any( id => CommandUnavailable( id ) is null );
 

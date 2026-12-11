@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
+using Avalonia.Automation;
 using Avalonia.Controls.Documents;
+using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Dialogs.Transforms;
 
@@ -24,7 +26,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
     private readonly TextBlock _acceptedCount = new()
     {
         TextWrapping = TextWrapping.Wrap,
-        VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+        VerticalAlignment = VerticalAlignment.Center
     };
     private readonly ObservableCollection<ViewChoice<int>> _changeRows = [];
     private readonly ListBox _changes = new()
@@ -376,7 +378,7 @@ internal abstract class TransformReviewDialog<TSelection> : StudioDialog, IDispo
         }
 
         text.Inlines = inlines;
-        Avalonia.Automation.AutomationProperties.SetHelpText( text, source );
+        AutomationProperties.SetHelpText( text, source );
     }
 
     /// <summary>Text with line breaks and tabs drawn as visible marks, so that a change row stays one line and says what it changes.</summary>

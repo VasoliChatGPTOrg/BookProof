@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.Tests;
@@ -39,7 +40,7 @@ internal sealed partial class CoreSuite
                 var bytes = await ( await ChapterBook( LargeChapterBodies( false ) ) ).ExportBytesAsync();
                 var revisedBytes = await ( await ChapterBook( LargeChapterBodies( true ) ) ).ExportBytesAsync();
 
-                var watch = System.Diagnostics.Stopwatch.StartNew();
+                var watch = Stopwatch.StartNew();
                 var original = await Book.LoadBytesAsync( "large-original.epub", bytes );
                 var revision = await Book.LoadBytesAsync( "large-revision.epub", revisedBytes );
                 var load = watch.Elapsed;

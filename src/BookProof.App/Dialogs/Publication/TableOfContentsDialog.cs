@@ -30,9 +30,7 @@ internal sealed class TableOfContentsDialog : StudioDialog
         _entries = [ .. request.Current.Entries ];
         Classes.Add( StudioClasses.ContentsDialog );
         Title = UiText.TableOfContents;
-        _list = Register( "ContentsEntries", new ListBox
-        {
-        }, UiText.TableOfContents );
+        _list = Register( "ContentsEntries", new ListBox(), UiText.TableOfContents );
         _label = TextField( "ContentsLabel", "", UiText.ContentsEntryLabel );
         _target = Register( "ContentsTarget", new AutoCompleteBox
         {

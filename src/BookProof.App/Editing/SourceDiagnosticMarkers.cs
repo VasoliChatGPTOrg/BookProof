@@ -1,9 +1,10 @@
 using Avalonia.Input;
 using Avalonia.Threading;
-using TextEditor = AvaloniaEdit.TextEditor;
 using AvaloniaEdit;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
+using TextEditor = AvaloniaEdit.TextEditor;
+using TextSegment = AvaloniaEdit.Document.TextSegment;
 
 namespace Vipl.BookProof.App.Editing;
 
@@ -121,7 +122,7 @@ internal sealed class SourceDiagnosticMarkers : IBackgroundRenderer, IDisposable
         foreach ( var finding in Current )
         {
             var start = Math.Min( finding.Offset, length );
-            var segment = new AvaloniaEdit.Document.TextSegment
+            var segment = new TextSegment
             {
                 StartOffset = start,
                 Length = Math.Min( finding.Length, length - start )

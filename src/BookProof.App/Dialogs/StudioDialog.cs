@@ -1,4 +1,9 @@
+using System.Runtime.ExceptionServices;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Layout;
+using Avalonia.Threading;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -32,7 +37,7 @@ internal class StudioDialog : Window
         }
 
         // Without a studio owner there is no status line; the dispatcher receives the failure as from an async handler.
-        Avalonia.Threading.Dispatcher.UIThread.Post( () => System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw( error ) );
+        Dispatcher.UIThread.Post( () => ExceptionDispatchInfo.Throw( error ) );
     }
 
     protected T Register<T>( string name, T control, string? label = null ) where T : Control
@@ -75,7 +80,7 @@ internal class StudioDialog : Window
         {
             ItemsSource = options,
             SelectedItem = options.FirstOrDefault( option => EqualityComparer<T>.Default.Equals( option.Value, current ) ) ?? options[ 0 ],
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            HorizontalAlignment = HorizontalAlignment.Stretch
         },
         label );
 
@@ -165,8 +170,8 @@ internal class StudioDialog : Window
     protected ListBox WrappedList( string name, string label ) => Register( name,
         new ListBox
         {
-            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<object?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) ),
-            [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+            ItemTemplate = new FuncDataTemplate<object?>( ( option, _ ) => WrappedText( option?.ToString() ?? "" ) ),
+            [ ScrollViewer.HorizontalScrollBarVisibilityProperty ] = ScrollBarVisibility.Disabled
         },
         label );
 

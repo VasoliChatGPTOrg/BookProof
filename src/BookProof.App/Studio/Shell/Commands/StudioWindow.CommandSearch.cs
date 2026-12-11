@@ -1,3 +1,5 @@
+using Avalonia.Automation;
+using Avalonia.Interactivity;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -22,7 +24,7 @@ public sealed partial class StudioWindow
         var controls = Commands.Where( entry => !known.Contains( entry.Key ) && _commandRouter.HasHandler( entry.Key ) );
         var additional = controls.Select( entry =>
         {
-            var title = entry.Value.Select( control => control is MenuItem { Header: string label } ? label : Avalonia.Automation.AutomationProperties.GetName( control ) )
+            var title = entry.Value.Select( control => control is MenuItem { Header: string label } ? label : AutomationProperties.GetName( control ) )
                 .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
             return title is null ? null : new CommandDefinition( entry.Key, title, UiText.Ribbon );
         } ).OfType<CommandDefinition>();
@@ -45,7 +47,7 @@ public sealed partial class StudioWindow
             e.Handled = true;
             await ExecuteAsync( "command-search" );
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            RoutingStrategies.Tunnel,
             true );
         AddHandler( KeyUpEvent,
             ( _, e ) => Events.Start( async () =>
@@ -55,7 +57,7 @@ public sealed partial class StudioWindow
             e.Handled = true;
             await ExecuteAsync( "search-everywhere" );
         } ),
-            Avalonia.Interactivity.RoutingStrategies.Tunnel,
+            RoutingStrategies.Tunnel,
             true );
     }
 

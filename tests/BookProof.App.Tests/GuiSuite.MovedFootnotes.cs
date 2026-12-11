@@ -1,3 +1,4 @@
+using System.Text;
 using Avalonia.Automation;
 
 namespace Vipl.BookProof.App.Tests;
@@ -9,7 +10,7 @@ internal sealed partial class GuiSuite
     /// <summary>An unmarked HTML Original that keeps a note in its running text and an EPUB Revision that makes it a footnote.</summary>
     private StudioWindow OpenMovedFootnoteBooks()
     {
-        var original = Task.Run( () => Book.LoadBytesAsync( "unmarked.html", System.Text.Encoding.UTF8.GetBytes(
+        var original = Task.Run( () => Book.LoadBytesAsync( "unmarked.html", Encoding.UTF8.GetBytes(
             $"<html><head><title>Notes</title></head><body><p>Kant begins the critique.</p><p>1 {MovedNote}</p><p>He continues with taste.</p></body></html>" ) ) ).GetAwaiter().GetResult();
         var revision = Sample( "revision.epub" );
         Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml",

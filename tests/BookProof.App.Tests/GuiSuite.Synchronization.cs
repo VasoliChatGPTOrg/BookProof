@@ -1,3 +1,8 @@
+using Avalonia.Media.Imaging;
+using AvaloniaEdit;
+using AvaloniaEdit.Editing;
+using AvaloniaEdit.Rendering;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -269,7 +274,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "sync" );
             var button = studio.Commands[ "sync" ].OfType<Button>().Single( b => b.ContextMenu is not null );
             Dispatcher.UIThread.RunJobs();
-            studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "synchronization-options.png" ), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default );
+            studio.CaptureRenderedFrame()?.Save( Path.Combine( captures, "synchronization-options.png" ), PngBitmapEncoderOptions.Default );
             button.ContextMenu!.Close();
         } );
 
@@ -489,7 +494,7 @@ internal sealed partial class GuiSuite
             code.TextArea.Focus();
             var start = code.Text.IndexOf( "inline anchor</span>", StringComparison.Ordinal );
             var end = start + 13;
-            code.TextArea.Selection = AvaloniaEdit.Editing.Selection.Create( code.TextArea, end, start );
+            code.TextArea.Selection = Selection.Create( code.TextArea, end, start );
             code.CaretOffset = start;
             Dispatcher.UIThread.RunJobs();
             studio.UpdateLayout();
@@ -515,7 +520,7 @@ internal sealed partial class GuiSuite
             var outer = code.GetVisualAncestors().OfType<ScrollViewer>().First( s => s.Content is StackPanel );
             Check( outer.Offset.Y > 0, "Design selection did not navigate the whole-book source viewport" );
             var view = code.TextArea.TextView;
-            var caret = view.TranslatePoint( view.GetVisualPosition( code.TextArea.Caret.Position, AvaloniaEdit.Rendering.VisualYPosition.LineMiddle ) - view.ScrollOffset, outer )!.Value;
+            var caret = view.TranslatePoint( view.GetVisualPosition( code.TextArea.Caret.Position, VisualYPosition.LineMiddle ) - view.ScrollOffset, outer )!.Value;
             Check( caret.X >= 0 && caret.X <= outer.Bounds.Width && caret.Y >= 0 && caret.Y <= outer.Bounds.Height, "The mapped source caret is clipped outside its viewport" );
             SaveCapture( studio, "linked-element-selection.png" );
 
@@ -603,7 +608,7 @@ internal sealed partial class GuiSuite
                     $"{flowName}: y={scroll.Offset.Y}, code={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).CodeReading}, design={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).DesignReading}, mode={studio.State.ViewFor( BookSide.Revision, "second.xhtml" ).ActiveSubview}, offset={code.VerticalOffset}/{code.TextArea.TextView.ScrollOffset.Y}, bounds={code.Bounds}, lines={code.Document.LineCount}, same={ReferenceEquals( code, studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ] )}, height={code.TextArea.TextView.DefaultLineHeight}" );
                 Check( code.IsKeyboardFocusWithin && code.CaretOffset == caret && code.SelectionLength == selection && !studio.Session.HasDrafts );
                 ScrollSecondDesignTo( studio, scroll, "Paragraph 25:" );
-                var mapped = code.TextArea.TextView.GetVisualPosition( new AvaloniaEdit.TextViewPosition( code.Document.GetLineByOffset( code.Text.IndexOf( "Paragraph 25:", StringComparison.Ordinal ) ).LineNumber, 1 ), AvaloniaEdit.Rendering.VisualYPosition.LineMiddle ) - code.TextArea.TextView.ScrollOffset;
+                var mapped = code.TextArea.TextView.GetVisualPosition( new TextViewPosition( code.Document.GetLineByOffset( code.Text.IndexOf( "Paragraph 25:", StringComparison.Ordinal ) ).LineNumber, 1 ), VisualYPosition.LineMiddle ) - code.TextArea.TextView.ScrollOffset;
                 Check( code.VerticalOffset > 0 && mapped.Y >= 0 && mapped.Y <= code.TextArea.TextView.Bounds.Height, "The semantic target is outside the source viewport" );
                 Check( code.CaretOffset == caret && code.IsKeyboardFocusWithin && code.SelectionLength == selection );
                 var y = scroll.Offset.Y;

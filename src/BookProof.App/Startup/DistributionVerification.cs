@@ -3,8 +3,10 @@ using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Core.Localization;
+using PDFtoImage;
 using SkiaSharp;
+using Vipl.BookProof.Core.Localization;
+using RenderOptions = PDFtoImage.RenderOptions;
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -31,11 +33,11 @@ internal static partial class DistributionVerification
 
         var pdfBytes = BundledAssets.Sample( "source.pdf" );
         using var countStream = new MemoryStream( pdfBytes );
-        await Console.Error.WriteLineAsync( nameof( PDFtoImage.Conversion.GetPageCount ) );
-        var pages = PDFtoImage.Conversion.GetPageCount( countStream );
+        await Console.Error.WriteLineAsync( nameof( Conversion.GetPageCount ) );
+        var pages = Conversion.GetPageCount( countStream );
         using var pdf = new MemoryStream( pdfBytes );
-        await Console.Error.WriteLineAsync( nameof( PDFtoImage.Conversion.ToImage ) );
-        using var image = PDFtoImage.Conversion.ToImage( pdf, page: 0, options: new PDFtoImage.RenderOptions( Dpi: ProbeDpi ) );
+        await Console.Error.WriteLineAsync( nameof( Conversion.ToImage ) );
+        using var image = Conversion.ToImage( pdf, page: 0, options: new RenderOptions( Dpi: ProbeDpi ) );
         await Console.Error.WriteLineAsync( nameof( SKBitmap.Encode ) );
         using var encoded = image.Encode( SKEncodedImageFormat.Png, LosslessPngQuality );
         await Console.Error.WriteLineAsync( nameof( SKTypeface.FromStream ) );

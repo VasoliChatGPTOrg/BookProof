@@ -1,3 +1,5 @@
+using Vipl.BookProof.App.Dialogs.Coordinates;
+using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Dialogs.Source;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -107,17 +109,17 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => new AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
 
-    public Task<References.CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
-        => new References.CitationInsertDialog( context ).ShowDialog<References.CitationInsertChoice?>( owner );
+    public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
+        => new CitationInsertDialog( context ).ShowDialog<CitationInsertChoice?>( owner );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
-        => new References.CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
+        => new CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => new References.CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
+        => new CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => new References.UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
+        => new UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 
@@ -222,15 +224,15 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => new DictionaryLookupDialog( request ).ShowDialog<DictionaryLookupChoice?>( owner );
 
-    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new References.ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
 
-    public Task<Guid?> SourceCoordinatesAsync( Window owner, Coordinates.SourceCoordinateWorkbench workbench ) => new Coordinates.SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );
+    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => new SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );
 
-    public Task<Coordinates.EditionComparisonChoice?> EditionComparisonAsync( Window owner, Coordinates.EditionComparisonWorkbench workbench ) =>
-        new Coordinates.EditionComparisonDialog( workbench ).ShowDialog<Coordinates.EditionComparisonChoice?>( owner );
+    public Task<EditionComparisonChoice?> EditionComparisonAsync( Window owner, EditionComparisonWorkbench workbench ) =>
+        new EditionComparisonDialog( workbench ).ShowDialog<EditionComparisonChoice?>( owner );
 
-    public Task<Coordinates.ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, Coordinates.ReferenceLocatorWorkbench workbench ) =>
-        new Coordinates.ReferenceLocatorDialog( workbench ).ShowDialog<Coordinates.ReferenceLocatorChoice?>( owner );
+    public Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench ) =>
+        new ReferenceLocatorDialog( workbench ).ShowDialog<ReferenceLocatorChoice?>( owner );
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 

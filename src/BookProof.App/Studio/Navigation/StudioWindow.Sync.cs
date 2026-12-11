@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Input;
 
 namespace Vipl.BookProof.App;
 
@@ -49,7 +50,7 @@ public sealed partial class StudioWindow
 
         items.Add( new Separator() );
         var now = SyncMenuItem( "sync-now", UiText.SyncNow );
-        now.InputGesture = new Avalonia.Input.KeyGesture( Avalonia.Input.Key.J, ShortcutConvention.Current.CommandKey | Avalonia.Input.KeyModifiers.Shift );
+        now.InputGesture = new KeyGesture( Key.J, ShortcutConvention.Current.CommandKey | KeyModifiers.Shift );
         items.Add( now );
         items.Add( SyncMenuItem( "split-scroll-link", UiText.LinkCodeAndDesignScrolling, MenuItemToggleType.CheckBox ) );
         items.Add( SyncMenuItem( "sync-smooth", UiText.SmoothSynchronizedScrolling, MenuItemToggleType.CheckBox ) );

@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Vipl.BookProof.App.Dialogs.Source;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -60,7 +61,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
                 FontFamily = new FontFamily( "monospace" )
             };
             AutomationProperties.SetName( box, name );
-            ScrollViewer.SetHorizontalScrollBarVisibility( box, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto );
+            ScrollViewer.SetHorizontalScrollBarVisibility( box, ScrollBarVisibility.Auto );
             return box;
         }
 

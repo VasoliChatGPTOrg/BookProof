@@ -31,7 +31,7 @@ internal static class ItalicPatternHeuristic
         .ToFrozenSet( StringComparer.Ordinal );
 
     /// <summary>A line break or another marker ends a phrase before its closing marker.</summary>
-    private static readonly SearchValues<char> PhraseBreaks = SearchValues.Create( [ '\n', Underscore, Asterisk ] );
+    private static readonly SearchValues<char> PhraseBreaks = SearchValues.Create( '\n', Underscore, Asterisk );
 
     /// <summary>A pair around digits only is a note mark or a number, not italic words.</summary>
     private static readonly SearchValues<char> Digits = SearchValues.Create( "0123456789" );
