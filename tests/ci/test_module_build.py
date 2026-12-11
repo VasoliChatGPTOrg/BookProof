@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, WORK, CACHE
-from scoped_quality import config
+from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 
 def module(name, dependencies=()):
@@ -116,7 +116,7 @@ class ModuleBuildTests(unittest.TestCase):
                 source_root = json.dumps(str(Path(source_project).parent))
                 self.assertNotIn('../../' + source_project, projects)
                 self.assertIn(source_root, integrated)
-                self.assertNotIn(source_root, source)
+                self.assertNotIn(source_root, source.rsplit('  - name: All\n', 1)[1])
                 self.assertIn(source_root, tests)
                 for test in module['tests']:
                     test_root = json.dumps(str(Path(test['project']).parent))
@@ -124,6 +124,21 @@ class ModuleBuildTests(unittest.TestCase):
                     self.assertIn(test_root, integrated)
                     self.assertIn(test_root, source)
                     self.assertNotIn(test_root, tests)
+
+    def test_qodana_checks_package_api_usage_only_with_downstream_callers(self):
+        # #670, builds 939 and 940: keep global usage rules out of the isolated
+        # producer scope only. The periodic full-source configuration retains them.
+        module_id = 'BookProof.Module.Composition'
+        source = config(ROOT, WORK + '/Inspect.source.slnx', module_id, 'source')
+        tests = config(ROOT, WORK + '/Inspect.tests.slnx', module_id, 'tests')
+        integrated = config(ROOT, WORK + '/BookProof.Integrated.slnx', 'integration', 'all')
+        full = (ROOT / 'qodana.yaml').read_text()
+        for rule in DOWNSTREAM_USAGE_RULES:
+            with self.subTest(rule=rule):
+                exclusion = '  - name: ' + rule
+                self.assertIn(exclusion + '\n    paths:\n      - "src/BookProof.Modules"', source)
+                for other in tests, integrated, full:
+                    self.assertNotIn(exclusion, other)
 
     @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
     def test_binary_mode_msbuild_rejects_direct_references_to_registered_modules(self):

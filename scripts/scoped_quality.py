@@ -11,6 +11,17 @@ from module_build import ROOT, REGISTRY, tracked
 from auto_cleanup import owned_paths
 
 
+# These inspections require downstream callers, which are outside an isolated
+# module's source solution (builds 939/940, #670). Full-source Qodana keeps them.
+DOWNSTREAM_USAGE_RULES = (
+    'ClassNeverInstantiated.Global',
+    'MemberCanBePrivate.Global',
+    'NotAccessedPositionalProperty.Global',
+    'UnusedMember.Global',
+    'UnusedType.Global',
+)
+
+
 def config(root, solution, owner, part):
     registry = json.loads((root / REGISTRY).read_text())
     paths = [p for p in tracked(root) if p.startswith(('src/', 'tests/', 'tools/'))]
@@ -45,6 +56,10 @@ def config(root, solution, owner, part):
     entries.extend(sorted(remaining))
     if owner != 'integration':
         entries.extend(['.github', 'build', 'docs', 'scripts', 'samples'])
+    if part == 'source':
+        project_root = json.dumps(str(PurePosixPath(module['project']).parent))
+        for rule in DOWNSTREAM_USAGE_RULES:
+            source += '\n  - name: ' + rule + '\n    paths:\n      - ' + project_root + '\n'
     return source + '\n  - name: All\n    paths:\n' + ''.join('      - ' + json.dumps(p) + '\n' for p in entries) if entries else source
 
 
