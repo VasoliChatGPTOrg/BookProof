@@ -1,5 +1,6 @@
 """Regression tests for deterministic cleanup scope and immutable CI verification."""
 from pathlib import Path
+import re
 import sys
 import unittest
 from unittest.mock import patch
@@ -102,6 +103,40 @@ class AutoCleanupTests(unittest.TestCase):
         self.assertNotIn('JetBrains/qodana-action', workflow)
         self.assertNotIn('QODANA_BASELINE_TOKEN', workflow)
         self.assertNotIn('git push', workflow)
+
+    def test_required_analyzers_can_run_when_optional_cleanup_ancestors_are_skipped(self):
+        # #696: build 924 skipped all analyzers through the implicit success() check.
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        for name in ('qodana', 'inspectcode', 'codeql'):
+            with self.subTest(job=name):
+                job = workflow.split(f'\n  {name}:\n', 1)[1]
+                self.assertIn(
+                    "    if: ${{ !cancelled() && needs.prepare.result == 'success' && "
+                    "needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}",
+                    job.splitlines()[1],
+                )
+
+    def test_verification_and_publication_check_direct_dependencies_after_optional_skips(self):
+        # #696: a successful gate must let its consumers start even with skipped optional ancestors.
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        for name, gates in (
+            ('linux-checks', ('prebuild-quality',)),
+            ('gui-linux', ('prebuild-quality',)),
+            ('macos-checks', ('prebuild-quality',)),
+            ('gui-macos', ('prebuild-quality',)),
+            ('browser', ('prebuild-quality', 'integration-tests')),
+            ('android', ('prebuild-quality', 'integration-tests')),
+            ('ios', ('prebuild-quality', 'integration-tests')),
+            ('prepare-release', ('checks',)),
+            ('publish-pages', ('quality-gate',)),
+        ):
+            with self.subTest(job=name):
+                condition = re.search(rf'^  {name}:\n(?:    [^\n]*\n)*?    if: (.+)$', workflow, re.MULTILINE)
+                self.assertIsNotNone(condition)
+                expression = condition.group(1)
+                self.assertTrue(expression.startswith('${{ !cancelled() && '), expression)
+                for gate in ('prepare', *gates):
+                    self.assertIn(f"needs.{gate}.result == 'success'", expression)
 
 
 if __name__ == '__main__':

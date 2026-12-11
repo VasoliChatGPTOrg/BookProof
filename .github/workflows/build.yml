@@ -322,6 +322,7 @@ jobs:
   # it stays the single Linux test result that issues cite and that later jobs read.
   linux-checks:
     needs: [prepare, prebuild-quality]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
     outputs:
       compiled: ${{ steps.build.outcome }}
     runs-on: ubuntu-latest
@@ -414,6 +415,7 @@ jobs:
   gui-linux:
     name: GUI tests (Linux ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -461,6 +463,7 @@ jobs:
   # the Cmd shortcut convention, macOS-only chrome and clipboard formats run their real branches here.
   macos-checks:
     needs: [prepare, prebuild-quality]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
     runs-on: macos-15
     timeout-minutes: 90
     steps:
@@ -487,6 +490,7 @@ jobs:
   gui-macos:
     name: GUI tests (macOS ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' }}
     runs-on: macos-15
     timeout-minutes: 90
     strategy:
@@ -540,6 +544,7 @@ jobs:
 
   browser:
     needs: [prepare, prebuild-quality, integration-tests]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && needs.integration-tests.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -596,9 +601,11 @@ jobs:
           if-no-files-found: error
 
   # Independent runners, all analyzing the same event SHA (owner request, #543).
+  # Optional jobs upstream of cleanup may be skipped. Use explicit status guards
+  # so the implicit success() check does not skip the required analyzers (#696).
   qodana:
     needs: [prepare, autofix]
-    if: ${{ needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     with:
       has_modules: ${{ needs.prepare.outputs.has_modules == 'true' }}
       solution: ${{ needs.prepare.outputs.solution }}
@@ -611,7 +618,7 @@ jobs:
 
   inspectcode:
     needs: [prepare, autofix]
-    if: ${{ needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     name: JetBrains InspectCode (zero warnings)
     runs-on: ubuntu-latest
     # Solution-wide analysis (needed for the unused and accessibility inspections) cannot be split by project: a
@@ -697,7 +704,7 @@ jobs:
 
   codeql:
     needs: [prepare, autofix]
-    if: ${{ needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     name: CodeQL (zero findings)
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -742,7 +749,7 @@ jobs:
   # Native mobile heads are independent jobs in the same immutable build, not a second workflow.
   android:
     needs: [prepare, prebuild-quality, integration-tests]
-    if: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && needs.integration-tests.result == 'success' && ((github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -791,7 +798,7 @@ jobs:
 
   ios:
     needs: [prepare, prebuild-quality, integration-tests]
-    if: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prebuild-quality.result == 'success' && needs.integration-tests.result == 'success' && ((github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch') }}
     # The .NET 11 iOS workload (SDK 27.2) is built for Xcode 27.2, which the standard Xcode 27 image carries.
     runs-on: xcode-27
     timeout-minutes: 50
@@ -846,7 +853,7 @@ jobs:
 
   prepare-release:
     needs: [prepare, checks]
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.checks.result == 'success' && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     permissions:
       contents: write
     runs-on: &linux-runner ubuntu-latest
@@ -1004,7 +1011,7 @@ jobs:
 
   publish-pages:
     needs: [prepare, quality-gate]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.quality-gate.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
