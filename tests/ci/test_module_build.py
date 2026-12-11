@@ -108,6 +108,14 @@ class ModuleBuildTests(unittest.TestCase):
             solution = WORK + '/BookProof.Integrated.slnx'
             projects = {p.get('Path') for p in ET.parse(root / solution).iter('Project')}
             self.assertIn('../../src/BookProof.App/BookProof.App.csproj', projects)
+            # #667: the dedicated Core/Print contract runs in its own matrix,
+            # with both binary references allowed and its source absent here.
+            contract = next(t for t in composition['contracts'] if t['id'] == 'core-print')
+            self.assertNotIn('../../' + contract['project'], projects)
+            references = ET.parse(root / WORK / 'ModuleReferences.targets')
+            for dependency in contract['dependencies']:
+                item = references.find(f".//BookProofModuleReference[@Update='{dependency}']")
+                self.assertIn("'contract.core-print'", item.find('BookProofAllowedDependency').get('Condition'))
         integrated = config(ROOT, solution, 'integration', 'all')
         for module in modules:
             with self.subTest(module=module['id']):
