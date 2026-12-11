@@ -160,7 +160,7 @@ public static class BookPrintService
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( PrintFootnotes.NotPrinted( flow.Footnotes, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
-        if ( pdfSettings.Format == PrintPdfFormat.PdfUA1 && !ClaimsAccessibility( output, pdfSettings ) )
+        if ( pdfSettings.Format == PrintPdfFormat.PdfUa1 && !ClaimsAccessibility( output, pdfSettings ) )
         {
             findings.Add( new( PrintFindingKind.PdfAccessibilityNotClaimed, ErrorText.PrintAccessibilityNeedsLanguage ) );
         }
@@ -199,7 +199,7 @@ public static class BookPrintService
     /// requires. Without them the file is still tagged, and the print reports why it does not claim more.
     /// </summary>
     private static bool ClaimsAccessibility( PrintOutputMetadata metadata, PrintPdfSettings settings ) =>
-        settings.Format == PrintPdfFormat.PdfUA1 && metadata.Title.Length > 0 && metadata.Language.Length > 0;
+        settings.Format == PrintPdfFormat.PdfUa1 && metadata.Title.Length > 0 && metadata.Language.Length > 0;
 
     /// <summary>
     /// What the licenses of the fonts say against the PDF's subset embedding (#592): a font file of the book that was left out

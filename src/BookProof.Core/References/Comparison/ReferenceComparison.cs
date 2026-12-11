@@ -118,7 +118,7 @@ public sealed record ReferenceComparison( ReferenceLocator Query, ImmutableArray
         var matches = Equivalents
             .Select( equivalent => equivalent.Matches.First( match => match.Witness == witness ) )
             .ToArray();
-        if ( matches is [ { Status: ReferenceMatchStatus.Exact } own, .. ] && own.Navigable )
+        if ( matches is [ { Status: ReferenceMatchStatus.Exact, Navigable: true } own, .. ] )
             return own;
 
         var candidates = matches

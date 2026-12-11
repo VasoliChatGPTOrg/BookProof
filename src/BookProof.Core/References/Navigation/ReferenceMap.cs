@@ -108,12 +108,10 @@ public sealed class ReferenceMap
             anchor,
             path =>
         {
-            if ( !elements.TryGetValue( path, out var read ) )
-            {
-                read = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ) ];
-                elements[ path ] = read;
-            }
-
+            if ( elements.TryGetValue( path, out var read ) )
+                return read;
+            read = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ) ];
+            elements[ path ] = read;
             return read;
         } );
     }

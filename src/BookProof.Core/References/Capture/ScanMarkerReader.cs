@@ -59,7 +59,7 @@ public static partial class ScanMarkerReader
     [ GeneratedRegex( "­\\s+" ) ]
     private static partial Regex HyphenatedLineBreak();
 
-    [ GeneratedRegex( "[\\p{L}\\p{N}]+" ) ]
+    [ GeneratedRegex( @"[\p{L}\p{N}]+" ) ]
     private static partial Regex Word();
 
     [ GeneratedRegex( "^[ivxlcdm]+$", RegexOptions.IgnoreCase ) ]
@@ -84,7 +84,7 @@ public static partial class ScanMarkerReader
         for ( var index = 0; index < layer.Pages.Length; index ++ )
         {
             ct.ThrowIfCancellationRequested();
-            var page = new ScanPage( index + 1, HyphenatedLineBreak().Replace( layer.Pages[ index ] ?? "", "" ) );
+            var page = ReadPage( index + 1, layer.Pages[ index ] );
             if ( mode == ScanMarkerMode.Inline )
             {
                 markers.AddRange( InlineMarkers( page, scheme ) );
@@ -123,7 +123,7 @@ public static partial class ScanMarkerReader
 
         internal string Text => text;
 
-        internal string[] Lines { get; } = [ .. text.Split( [ "\r\n", "\n", "\r" ], StringSplitOptions.None )
+        private string[] Lines { get; } = [ .. text.Split( [ "\r\n", "\n", "\r" ], StringSplitOptions.None )
             .Select( line => line.Trim() )
             .Where( line => line.Length > 0 ) ];
 
@@ -171,16 +171,13 @@ public static partial class ScanMarkerReader
     /// <summary>The decimal readings of a number written with possible OCR confusions, most likely first.</summary>
     private static List<string> NumberReadings( string written )
     {
-        List<string> readings = [ "" ];
-        foreach ( var character in written )
+        List<string> empty = [ "" ];
+        return written.Aggregate( empty,
+            ( readings, character ) =>
         {
             var options = char.IsAsciiDigit( character ) ? character.ToString() : DigitReadings( character ) ?? "";
-            readings = [ .. readings
-                .SelectMany( reading => options.Select( option => reading + option ) )
-                .Take( MaximumReadings ) ];
-        }
-
-        return readings;
+            return [ .. readings.SelectMany( reading => options.Select( option => reading + option ) ).Take( MaximumReadings ) ];
+        } );
     }
 
     private static IEnumerable<ScanMarker> InlineMarkers( ScanPage page, ReferenceScheme scheme )
@@ -239,13 +236,10 @@ public static partial class ScanMarkerReader
         if ( levels.Count == 0 || position < text.Length && char.IsLetterOrDigit( text[ position ] ) )
             return null;
 
-        List<ReferenceLabel> labels = [ new( [] ) ];
-        foreach ( var values in levels )
-        {
-            labels = [ .. labels
-                .SelectMany( label => values.Select( value => new ReferenceLabel( label.Values.Add( value ) ) ) )
-                .Take( MaximumReadings ) ];
-        }
+        List<ReferenceLabel> empty = [ new( [] ) ];
+        var labels = levels.Aggregate( empty,
+            ( readings, values ) =>
+            [ .. readings.SelectMany( label => values.Select( value => new ReferenceLabel( label.Values.Add( value ) ) ) ).Take( MaximumReadings ) ] );
 
         List<ReferenceLabel> accepted = [ .. labels.Where( scheme.Accepts ).Distinct() ];
         return accepted.Count == 0 ? null : ( accepted, position );
@@ -270,6 +264,7 @@ public static partial class ScanMarkerReader
                     .Where( candidate => text.AsSpan( position ).StartsWith( candidate, StringComparison.Ordinal ) )
                     .MaxBy( candidate => candidate.Length );
                 return value is null ? null : ( [ value ], position + value.Length );
+            case ReferenceLevelKind.Text:
             default:
                 while ( end < text.Length && !char.IsWhiteSpace( text[ end ] ) && ( string.IsNullOrEmpty( nextPrefix ) || !text.AsSpan( end ).StartsWith( nextPrefix, StringComparison.Ordinal ) ) )
                 {
@@ -360,7 +355,7 @@ public static partial class ScanMarkerReader
                 {
                     result.Add( new( scheme.Id, page, label, ReferenceCertainty.Inferred )
                     {
-                        Context = Words( new ScanPage( page, HyphenatedLineBreak().Replace( layer.Pages[ page - 1 ] ?? "", "" ) ).Body() )
+                        Context = Words( ReadPage( page, layer.Pages[ page - 1 ] ).Body() )
                     } );
                 }
             }
@@ -370,6 +365,8 @@ public static partial class ScanMarkerReader
 
         static long? Decimal( ScanMarker marker ) => long.TryParse( marker.Label.Values[ 0 ], NumberStyles.None, CultureInfo.InvariantCulture, out var value ) ? value : null;
     }
+
+    private static ScanPage ReadPage( int number, string? text ) => new( number, HyphenatedLineBreak().Replace( text ?? "", "" ) );
 
     /// <summary>
     /// The first <see cref="ContextWords"/> words of a text, separated by single spaces, after the markers that stand directly before it:

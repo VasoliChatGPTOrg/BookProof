@@ -251,7 +251,7 @@ public sealed partial class PrintStylePolicy
 
             var name = Normalized( CssSource.PropertyName( declaration.Property ) );
             var ( value, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
-            if ( Rewritten( name, value, counts ) is var ( handled, replacement ) && handled )
+            if ( Rewritten( name, value, counts ) is ( true, var replacement ) )
             {
                 if ( replacement is not null )
                 {

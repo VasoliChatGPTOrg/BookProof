@@ -61,7 +61,7 @@ internal static class PrintMatterOutput
         var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
 
         // PDF/UA must state a creation date too (#596); an undated output takes the same fixed date as PDF/A.
-        options.CreationDate = pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUA1 ? PrintPdfMetadata.UndatedCreation : null );
+        options.CreationDate = pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUa1 ? PrintPdfMetadata.UndatedCreation : null );
         if ( pdf.Xmp is { } xmp )
         {
             options.CustomXmpProperties.Add( xmp );

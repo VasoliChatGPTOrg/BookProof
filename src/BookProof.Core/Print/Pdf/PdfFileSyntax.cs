@@ -53,7 +53,7 @@ internal sealed partial class PdfFileSyntax
         {
             throw new InvalidDataException( ErrorText.ThePrintPdfCannotBeReadBack );
         }
-        var file = new PdfFileSyntax( pdf.ToArray() );
+        var file = new PdfFileSyntax( [ .. pdf ] );
         file.IndexObjects();
         file.Catalog = file.FindCatalog();
         return file;
@@ -310,7 +310,7 @@ internal sealed partial class PdfFileSyntax
             }
 
             var start = Math.Min( Position, bytes.Length );
-            var length = dictionary.GetValueOrDefault( "Length" ) is double stated && stated >= 0 && start + stated <= bytes.Length ? ( int ) stated : - 1;
+            var length = dictionary.GetValueOrDefault( "Length" ) is double and >= 0 and var stated && start + stated <= bytes.Length ? ( int ) stated : - 1;
             if ( length < 0 || !EndsStreamAt( start + length ) )
             {
                 var end = bytes.AsSpan( start ).IndexOf( "endstream"u8 );
@@ -339,11 +339,10 @@ internal sealed partial class PdfFileSyntax
 
             for ( Position += data + 2; Position + 2 < bytes.Length; Position ++ )
             {
-                if ( IsSpace( bytes[ Position ] ) && bytes[ Position + 1 ] == 'E' && bytes[ Position + 2 ] == 'I' && ( Position + 3 == bytes.Length || IsSpace( bytes[ Position + 3 ] ) ) )
-                {
-                    Position += 3;
-                    return;
-                }
+                if ( !IsSpace( bytes[ Position ] ) || bytes[ Position + 1 ] != 'E' || bytes[ Position + 2 ] != 'I' || Position + 3 < bytes.Length && !IsSpace( bytes[ Position + 3 ] ) )
+                    continue;
+                Position += 3;
+                return;
             }
 
             Position = bytes.Length;

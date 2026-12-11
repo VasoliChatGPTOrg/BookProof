@@ -177,18 +177,18 @@ public static class PrintPdfPreflight
             }
         }
 
-        var statesAccessible = settings.Format == PrintPdfFormat.PdfUA1;
+        var statesAccessible = settings.Format == PrintPdfFormat.PdfUa1;
         switch ( statesAccessible )
         {
-            case true when claims.PdfUA != UniversalAccessibilityPart:
+            case true when claims.PdfUa != UniversalAccessibilityPart:
                 yield return Warning( ErrorText.PrintPdfAccessibleNotClaimed );
                 break;
-            case false when claims.PdfUA is { } part:
+            case false when claims.PdfUa is { } part:
                 yield return Contradiction( ErrorText.Format( ErrorText.PrintPdfClaimDiffers, Level( "PDF/UA-", null ), "PDF/UA-" + part ) );
                 break;
         }
 
-        if ( claims.PdfUA is { } accessible )
+        if ( claims.PdfUa is { } accessible )
         {
             string?[] missing =
             [
@@ -203,7 +203,7 @@ public static class PrintPdfPreflight
             }
         }
 
-        string?[] claimed = [ claims.PdfA is null ? null : "PDF/A-" + claims.PdfA, claims.PdfUA is null ? null : "PDF/UA-" + claims.PdfUA ];
+        string?[] claimed = [ claims.PdfA is null ? null : "PDF/A-" + claims.PdfA, claims.PdfUa is null ? null : "PDF/UA-" + claims.PdfUa ];
         if ( claimed.Any( claim => claim is not null ) )
         {
             yield return Note( ErrorText.Format( ErrorText.PrintPdfClaimNotValidated, string.Join( ", ", claimed.OfType<string>() ) ) );

@@ -107,7 +107,7 @@ internal sealed class CssSource
         }
 
         var code = int.Parse( text.AsSpan( start, end - start ), NumberStyles.HexNumber, CultureInfo.InvariantCulture );
-        into.Append( code == 0 || code > 0x10FFFF || code is >= 0xD800 and <= 0xDFFF ? "�" : char.ConvertFromUtf32( code ) );
+        into.Append( code is 0 or > 0x10FFFF or >= 0xD800 and <= 0xDFFF ? "�" : char.ConvertFromUtf32( code ) );
         return end < text.Length && char.IsWhiteSpace( text[ end ] ) ? end + 1 : end;
     }
 

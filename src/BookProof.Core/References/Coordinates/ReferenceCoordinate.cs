@@ -66,10 +66,12 @@ public sealed record ReferenceCoordinateState( ReferenceCoordinate Coordinate, R
     internal static ReferenceCoordinateState Place( Book text, ReferenceCoordinate coordinate, bool duplicate )
     {
         if ( coordinate.Anchor is not { } anchor )
+        {
             return new( coordinate, ReferenceCoordinateStatus.Unplaced )
             {
                 Duplicate = duplicate
             };
+        }
 
         var start = CitationAnchors.Resolve( text, anchor );
         var end = coordinate.End is { } last ? CitationAnchors.Resolve( text, last ) : null;

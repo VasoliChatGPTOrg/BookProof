@@ -174,6 +174,7 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
         Detail( metadata.SeriesIndex.Length > 0 && metadata.Series.Length > 0 ? metadata.Series + SeriesSeparator + metadata.SeriesIndex : metadata.Series, nameof( ErrorText.PrintTitlePageSeries ) );
         Detail( metadata.PublicationDate, nameof( ErrorText.PrintTitlePagePublicationDate ) );
         Detail( metadata.Description, nameof( ErrorText.PrintTitlePageDescription ) );
+        return;
 
         void Detail( string text, string label )
         {

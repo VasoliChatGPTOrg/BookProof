@@ -41,17 +41,17 @@ public static partial class ScanMarkerPlacements
     /// <summary>Matching a context is bounded so a pathological text cannot stall capture.</summary>
     private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
 
-    [ GeneratedRegex( "[\\p{L}\\p{N}]+" ) ]
+    [ GeneratedRegex( @"[\p{L}\p{N}]+" ) ]
     private static partial Regex Word();
 
     public static ScanMarkerPlacement Place( Book revision, string context, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( revision );
-        string[] words = [ .. Word().Matches( context ).Take( PlacementWords ).Select( match => match.Value ) ];
+        string[] words = [ .. Word().Matches( context ).Take( PlacementWords ).Select( word => word.Value ) ];
         if ( words.Length < MinimumWords )
             return new( ScanMarkerPlacementStatus.TooFewWords );
 
-        var pattern = new Regex( string.Join( "[^\\p{L}\\p{N}]+", words.Select( Regex.Escape ) ), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout );
+        var pattern = new Regex( string.Join( @"[^\p{L}\p{N}]+", words.Select( Regex.Escape ) ), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, MatchTimeout );
         List<( string Path, IElement Element, Match Match )> found = [];
         var unnamed = 0;
         foreach ( var document in revision.Documents )
@@ -67,7 +67,7 @@ public static partial class ScanMarkerPlacements
             {
                 var matches = pattern.Matches( element.TextContent );
                 inNamed += matches.Count;
-                found.AddRange( matches.Select( match => ( document.Path, element, match ) ) );
+                found.AddRange( matches.Select( occurrence => ( document.Path, element, occurrence ) ) );
             }
 
             // Occurrences outside every named element are places that no anchor can name.

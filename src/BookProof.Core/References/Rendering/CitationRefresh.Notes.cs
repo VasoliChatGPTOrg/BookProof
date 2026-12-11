@@ -29,6 +29,7 @@ public static partial class CitationRefresh
                 rewritten.Add( new( span.Citation, note.Reference, label.Length, span.RenderedText.Length - label.Length ) );
                 target = CitationRefreshTarget.MovedIntoText;
                 break;
+            case Rewrite.InPlace:
             default:
                 document.Edits.Add( ( element.OpenEnd, element.CloseStart - element.OpenEnd, xhtml ) );
                 rewritten.Add( new( span.Citation, element, span.Text.Length, span.RenderedText.Length - span.Text.Length ) );

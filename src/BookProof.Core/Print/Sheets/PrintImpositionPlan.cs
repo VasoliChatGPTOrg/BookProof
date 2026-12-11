@@ -175,7 +175,7 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
             problems.Add( PrintImpositionProblem.OffsetsLeavePrintableArea );
         }
 
-        if ( settings.Folds && settings.Duplex == PrintSheetDuplex.Off )
+        if ( settings is { Folds: true, Duplex: PrintSheetDuplex.Off } )
         {
             problems.Add( PrintImpositionProblem.FoldedSheetsNeedBothSides );
         }

@@ -49,7 +49,7 @@ public sealed record PrintReplacementCover( string Path, string MediaType, Immut
     /// What would keep the file at <paramref name="path"/> from being printed, judged from its size and its first bytes
     /// only, or null when nothing would. The settings inspector asks this on every edit, so it never reads the whole file.
     /// </summary>
-    public static PrintCoverFileProblem? Inspect( string path ) => Open( path, SignatureLength, out _ ) is { } problem ? problem : null;
+    public static PrintCoverFileProblem? Inspect( string path ) => Open( path, SignatureLength, out _ );
 
     /// <summary>Reads the image at <paramref name="path"/> whole, or says why it cannot be printed.</summary>
     public static PrintReplacementCover? Load( string path, out PrintCoverFileProblem? problem )

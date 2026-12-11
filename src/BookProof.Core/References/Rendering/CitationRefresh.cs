@@ -168,7 +168,7 @@ public static partial class CitationRefresh
     /// it is rewritten (null when only its note number changes) and whether its note reference is renumbered.
     /// </summary>
     private sealed record GeneratedSpan( ReadingOrderCitation Citation, int Position, SourceElement Element, CitationNote? Note, string Text,
-        CslRenderedCitation Rendering, Rewrite? Rewrite, bool Renumber )
+        CslRenderedCitation Rendering, Rewrite? RewriteKind, bool Renumber )
     {
         internal CitationAnchor Anchor => Citation.Occurrence.Anchor;
 
@@ -215,7 +215,7 @@ public static partial class CitationRefresh
         foreach ( var span in spans )
         {
             var document = documents[ span.Anchor.Path ];
-            if ( span.Rewrite is { } rewrite )
+            if ( span.RewriteKind is { } rewrite )
             {
                 changes.Add( Rewritten( span, rewrite, document, rewritten, () => NoteInsertion( span, document, order, notes ), ids ) );
                 anchors[ span.Citation.Index ] = span.Anchor with

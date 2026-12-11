@@ -135,7 +135,7 @@ public sealed partial record PrintPageMap( ImmutableArray<PrintPageNumbering> Nu
     public string? Label( int pageIndex ) => Numbering.FirstOrDefault( range => range.Covers( pageIndex + 1 ) )?.Label( pageIndex + 1 );
 
     /// <summary>Whether the map gives a page at a zero-based physical position a decimal number without a prefix, or null where no range covers it.</summary>
-    internal bool? CountsInDecimal( int pageIndex ) => Numbering.FirstOrDefault( range => range.Covers( pageIndex + 1 ) ) is { } range ? range is { Style: PrintLabelStyle.Decimal, Prefix: "" } : null;
+    internal bool? CountsInDecimal( int pageIndex ) => Numbering.FirstOrDefault( candidate => candidate.Covers( pageIndex + 1 ) ) is { } range ? range is { Style: PrintLabelStyle.Decimal, Prefix: "" } : null;
 
     /// <summary>Reads a map; an empty text is <see cref="Empty"/>.</summary>
     public static PrintPageMap Parse( string text )
@@ -148,11 +148,9 @@ public sealed partial record PrintPageMap( ImmutableArray<PrintPageNumbering> Nu
             if ( line.TrimStart().StartsWith( Comment ) )
                 continue;
 
-            foreach ( var statement in line.Split( StatementSeparator ).Select( part => part.Trim() ).Where( part => part.Length > 0 ) )
-            {
-                if ( !reader.Read( statement, lineIndex + 1 ) )
-                    return reader.Map();
-            }
+            if ( line.Split( StatementSeparator, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries )
+                .Any( statement => !reader.Read( statement, lineIndex + 1 ) ) )
+                return reader.Map();
         }
 
         return reader.Map();
@@ -329,14 +327,12 @@ public sealed partial record PrintPageMap( ImmutableArray<PrintPageNumbering> Nu
         /// <summary>The value of a lower-case Roman numeral read additively and subtractively; only a numeral that writes back the same is accepted.</summary>
         private static int RomanValue( string numeral )
         {
-            var total = 0;
-            for ( var index = 0; index < numeral.Length; index ++ )
+            return Enumerable.Range( 0, numeral.Length ).Aggregate( 0,
+                ( total, index ) =>
             {
                 var value = Digit( numeral[ index ] );
-                total += index + 1 < numeral.Length && Digit( numeral[ index + 1 ] ) > value ? - value : value;
-            }
-
-            return total;
+                return total + ( index + 1 < numeral.Length && Digit( numeral[ index + 1 ] ) > value ? - value : value );
+            } );
 
             static int Digit( char letter ) => letter switch
             {

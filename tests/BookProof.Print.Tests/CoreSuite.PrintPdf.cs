@@ -35,7 +35,7 @@ internal sealed partial class CoreSuite
                         is { Format: PrintPdfFormat.PdfA2U, WritesLinks: false, Compresses: false, NotApplied.IsEmpty: true },
                     "The stated format, links and compression were not read" );
                 Check( PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfPretty", true ) ) ) is
-                { Format: PrintPdfFormat.PdfUA1, Tagged: true, IsPdfA: false, IndentsStages: false, NotApplied.IsEmpty: true },
+                { Format: PrintPdfFormat.PdfUa1, Tagged: true, IsPdfA: false, IndentsStages: false, NotApplied.IsEmpty: true },
                     "pdf-ua-1 does not tag the file, or pdfPretty took effect without debugStages" );
 
                 var stated = PrintPdfSettings.Read( PrintProfileStating( ( "pdfTagged", true ),
@@ -108,7 +108,7 @@ internal sealed partial class CoreSuite
                 // tagged and claims PDF/UA-1, and still no PDF/A level; the claim and its tags are checked in
                 // CoreSuite.PrintPdfDiagnostics.cs. Nothing is reported as not applied, and the text is the same.
                 var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfTagged", true ) ) );
-                Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && PrintPdfInspection.Read( accessible.Pdf.AsSpan() ) is { Claims.PdfUA: 1, Structure.HasStructureTree: true }
+                Check( Opened( accessible ).GetConformance().PdfA == PdfAConformance.None && PrintPdfInspection.Read( accessible.Pdf.AsSpan() ) is { Claims.PdfUa: 1, Structure.HasStructureTree: true }
                        && accessible.Layout.Findings.IsEmpty && Opened( accessible ).GetText( 0 ).Text == Opened( compressed ).GetText( 0 ).Text && Links( accessible ) == Links( compressed ),
                     "pdf-ua-1 was not written tagged and claimed, or changed the text: " + string.Join( "; ", accessible.Layout.Findings.Select( finding => finding.Message ) ) );
                 return;

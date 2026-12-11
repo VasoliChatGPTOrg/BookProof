@@ -70,6 +70,7 @@ public sealed record ReferenceLevel( string Name, ReferenceLevelKind Kind, strin
                     }
                 }
                 return longest;
+            case ReferenceLevelKind.Text:
             default:
                 var end = string.IsNullOrEmpty( nextPrefix ) ? - 1 : text.IndexOf( nextPrefix, StringComparison.Ordinal );
                 return end < 0 ? text.Length : end;
@@ -116,13 +117,13 @@ public sealed record ReferenceScheme( string Id, int Revision, string Name, stri
     /// not directly followed by another number, and free text is followed by a prefix it ends at.
     /// </summary>
     internal bool IsValid => IsIdentifier( Id ) && IsIdentifier( Work ) && ( Source is null || IsIdentifier( Source ) ) && Revision >= 1 && IsName( Name ) &&
-        !Levels.IsDefault && Levels.Length is > 0 and <= MaximumLevels && Levels.All( level => level is { IsValid: true } ) &&
+        !Levels.IsDefaultOrEmpty && Levels.Length <= MaximumLevels && Levels.All( level => level is { IsValid: true } ) &&
         Levels.Select( level => level.Name ).Distinct( StringComparer.Ordinal ).Count() == Levels.Length &&
         Levels.Zip( Levels.Skip( 1 ) ).All( pair => pair.Second.Prefix.Length > 0 ||
             pair.First.Kind != ReferenceLevelKind.Text && !( pair.First.Kind == ReferenceLevelKind.Number && pair.Second.Kind == ReferenceLevelKind.Number ) );
 
     /// <summary>Whether the label has between one and all of the levels and each value is one its level accepts.</summary>
-    public bool Accepts( ReferenceLabel label ) => label is { Values.IsDefault: false } && label.Values.Length >= 1 && label.Values.Length <= Levels.Length &&
+    public bool Accepts( ReferenceLabel label ) => label is { Values.IsDefaultOrEmpty: false } && label.Values.Length <= Levels.Length &&
         Enumerable.Range( 0, label.Values.Length ).All( index => label.Values[ index ] is { } value && Levels[ index ].Accepts( value ) );
 
     /// <summary>

@@ -593,10 +593,10 @@ public static partial class BookStyles
     private static string Serialize( List<NamedStyle> styles, bool legacy = false )
     {
         // Escape slashes so user-defined names can never terminate the metadata comment.
-        var metadata = JsonSerializer.Serialize( styles.Select( s => s with
+        var metadata = JsonSerializer.Serialize( [ .. styles.Select( s => s with
         {
             Properties = s.Properties.OrderBy( p => p.Key, StringComparer.Ordinal ).ToDictionary()
-        } ).ToList(),
+        } ) ],
             StyleJson.Default.ListNamedStyle ).Replace( "/", "\\u002F" );
         return ( legacy ? LegacyHeader : Header ) + metadata + "\n*/\n\n" + string.Join( "\n\n", styles.Select( s => legacy ? s.Rule( "." + NamedStyle.CssIdentifier( s.ClassName ) ) : s.Css ) ) + "\n";
     }

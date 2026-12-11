@@ -108,7 +108,7 @@ public readonly record struct FontEmbeddingRights( ushort FsType )
             var stored = data.Slice( offset, compressed );
             if ( compressed >= original )
                 return FromOs2( stored );
-            using var inflated = new ZLibStream( new MemoryStream( stored.ToArray() ), CompressionMode.Decompress );
+            using var inflated = new ZLibStream( new MemoryStream( [ .. stored ] ), CompressionMode.Decompress );
             var table = new byte[ original ];
             inflated.ReadExactly( table );
             return FromOs2( table );

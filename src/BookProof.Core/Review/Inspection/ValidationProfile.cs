@@ -238,7 +238,7 @@ internal sealed class ProfileNameSetConverter : JsonConverter<IReadOnlySet<strin
         => JsonSerializer.Deserialize( ref reader, options.GetTypeInfo<string[]>() ) is { } names ? ValidationProfile.Set( names ) : null;
 
     public override void Write( Utf8JsonWriter writer, IReadOnlySet<string> value, JsonSerializerOptions options )
-        => JsonSerializer.Serialize( writer, value.ToArray(), options.GetTypeInfo<string[]>() );
+        => JsonSerializer.Serialize( writer, [ .. value ], options.GetTypeInfo<string[]>() );
 }
 
 public enum FindingLevel

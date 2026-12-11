@@ -69,8 +69,8 @@ public static class PrintFinishing
         foreach ( var side in plan.Sides )
         {
             var cells = side.Pages.Select( ( page, position ) => new Cell( page, FromFront( Printed( side, position ), side.Back ), side.Back ? side.Rotated == overUpperEdge : !side.Rotated ) );
-            var sideCells = side.Back ? backs[ side.Sheet ] ??= [] : fronts[ side.Sheet ] ??= [];
-            sideCells.AddRange( cells );
+            var sheets = side.Back ? backs : fronts;
+            ( sheets[ side.Sheet ] ??= [] ).AddRange( cells );
         }
 
         var misregistration = Enumerable.Range( 0, plan.SheetCount )

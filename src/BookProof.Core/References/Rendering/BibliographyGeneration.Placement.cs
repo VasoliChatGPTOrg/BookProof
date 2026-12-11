@@ -39,6 +39,7 @@ public static partial class BibliographyGeneration
             case BibliographyPlacement.OwnDocument:
                 var name = FreeDocumentName( book, BookFiles.Folder( last ) );
                 return BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new HashSet<string>( StringComparer.Ordinal ) ) );
+            case BibliographyPlacement.Caret:
             default:
                 throw new ArgumentOutOfRangeException( nameof( placement ), placement, null );
         }

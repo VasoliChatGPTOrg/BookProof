@@ -13,7 +13,7 @@ public enum PrintPdfFormat
     PdfA2U,
 
     /// <summary>PDF/UA-1 (#596): a tagged file whose structure assistive technology reads; claimed only where the book states a language.</summary>
-    PdfUA1
+    PdfUa1
 }
 
 /// <summary>How much the diagnostics of a print hold (<c>verbose</c>, #596).</summary>
@@ -90,13 +90,13 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
         {
             "pdf-a-2b" => PrintPdfFormat.PdfA2B,
             "pdf-a-2u" => PrintPdfFormat.PdfA2U,
-            "pdf-ua-1" => PrintPdfFormat.PdfUA1,
+            "pdf-ua-1" => PrintPdfFormat.PdfUa1,
             _ => PrintPdfFormat.Pdf
         };
         var retainsStages = On( DebugStagesKey );
         return new( format, On( LinksKey ), On( CompressKey ) && !On( UncompressedKey ), On( DebugLinksKey ) ? [ DebugLinksKey ] : [] )
         {
-            Tagged = On( TaggedKey ) || format == PrintPdfFormat.PdfUA1,
+            Tagged = On( TaggedKey ) || format == PrintPdfFormat.PdfUa1,
             ImageResolution = ( int ) PrintProfiles.Value( profile, ImageDpiKey ).Number,
             ImageQuality = ( int ) PrintProfiles.Value( profile, ImageQualityKey ).Number,
             RetainsStages = retainsStages,

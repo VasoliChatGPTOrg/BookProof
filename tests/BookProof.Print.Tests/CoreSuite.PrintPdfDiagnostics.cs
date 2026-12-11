@@ -60,7 +60,7 @@ internal sealed partial class CoreSuite
                     ErrorText.Format( ErrorText.PrintPdfClaimContradicted, "PDF/UA-1", ErrorText.PrintPdfMissingStructureTree ),
                     ErrorText.Format( ErrorText.PrintPdfFontNotEmbedded, "Helvetica" )
                 ];
-                Check( inspection is { Claims: { PdfA: "2B", PdfUA: 1, HasXmpMetadata: true, HasOutputIntent: false }, Fonts: [ { Name: "Helvetica", Embedded: false } ], Images: [ { PixelWidth: 2, PixelHeight: 2 } image ] }
+                Check( inspection is { Claims: { PdfA: "2B", PdfUa: 1, HasXmpMetadata: true, HasOutputIntent: false }, Fonts: [ { Name: "Helvetica", Embedded: false } ], Images: [ { PixelWidth: 2, PixelHeight: 2 } image ] }
                        && Math.Abs( image.WidthPoints - 144 ) < 0.01 && Math.Abs( image.Resolution - 1 ) < 0.01
                        && contradicted.All( message => checks.Any( check => check.Severity == PrintPdfCheckSeverity.Contradiction && check.Message == message ) )
                        && checks.Any( check => check.Message == ErrorText.Format( ErrorText.PrintPdfClaimNotValidated, "PDF/A-2B, PDF/UA-1" ) ),
@@ -87,14 +87,14 @@ internal sealed partial class CoreSuite
                 var accessible = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) );
                 var inspection = PrintPdfInspection.Read( accessible.Pdf.AsSpan() );
                 var checks = PrintPdfPreflight.Read( inspection, PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) ), new( 105_000, 148_000, 0 ) );
-                Check( inspection is { Claims: { PdfUA: 1, PdfA: null }, Structure: { HasStructureTree: true, Marked: true, Language: "sr-Latn", DisplaysTitle: true } }
+                Check( inspection is { Claims: { PdfUa: 1, PdfA: null }, Structure: { HasStructureTree: true, Marked: true, Language: "sr-Latn", DisplaysTitle: true } }
                        && checks.All( check => check.Severity != PrintPdfCheckSeverity.Contradiction ) && checks.Any( check => check.Message == ErrorText.Format( ErrorText.PrintPdfClaimNotValidated, "PDF/UA-1" ) )
                        && accessible.Layout.Findings.IsEmpty && PrintPagesText( accessible.Layout ) == PrintPagesText( plain.Layout ),
                     "PDF/UA-1 was not claimed with its tags and language: " + string.Join( " | ", checks.Select( check => check.Message ) ) );
 
                 var unstated = await PrintOnA6( await PrintBodyBook( "", "", "<h1>Naslov</h1><p>Pasus.</p>", null ), PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) );
                 var unclaimed = PrintPdfInspection.Read( unstated.Pdf.AsSpan() );
-                Check( unclaimed is { Claims.PdfUA: null, Structure.HasStructureTree: true }
+                Check( unclaimed is { Claims.PdfUa: null, Structure.HasStructureTree: true }
                        && unstated.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.PdfAccessibilityNotClaimed, ErrorText.PrintAccessibilityNeedsLanguage ) ] )
                        && PrintPdfPreflight.Read( unclaimed, PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) ), new( 105_000, 148_000, 0 ) )
                            .Any( check => check is { Severity: PrintPdfCheckSeverity.Warning } && check.Message == ErrorText.PrintPdfAccessibleNotClaimed ),

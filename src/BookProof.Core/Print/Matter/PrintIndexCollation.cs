@@ -53,12 +53,11 @@ internal sealed class PrintIndexCollation
         foreach ( var item in listed )
         {
             var script = Of( term( item ) );
-            if ( !_groups.ContainsKey( script ) )
-            {
-                var stated = listed.Where( other => Of( term( other ) ) == script ).Select( language );
-                var culture = GroupCulture( script, stated );
-                _groups[ script ] = new( culture, StringComparer.Create( culture, ignoreCase: true ) );
-            }
+            if ( _groups.ContainsKey( script ) )
+                continue;
+            var stated = listed.Where( other => Of( term( other ) ) == script ).Select( language );
+            var culture = GroupCulture( script, stated );
+            _groups[ script ] = new( culture, StringComparer.Create( culture, ignoreCase: true ) );
         }
 
         return listed

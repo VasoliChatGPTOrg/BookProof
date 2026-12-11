@@ -120,18 +120,17 @@ public static partial class PrintDiagnostics
         List<string> lines =
         [
             $"pages = {inspection.Pages.Length}",
-            $"claims = pdfA:{inspection.Claims.PdfA ?? "none"} pdfUA:{inspection.Claims.PdfUA?.ToString( CultureInfo.InvariantCulture ) ?? "none"} xmp:{inspection.Claims.HasXmpMetadata} outputIntent:{inspection.Claims.HasOutputIntent}",
+            $"claims = pdfA:{inspection.Claims.PdfA ?? "none"} pdfUA:{inspection.Claims.PdfUa?.ToString( CultureInfo.InvariantCulture ) ?? "none"} xmp:{inspection.Claims.HasXmpMetadata} outputIntent:{inspection.Claims.HasOutputIntent}",
             $"structure = tree:{inspection.Structure.HasStructureTree} marked:{inspection.Structure.Marked} elements:{inspection.Structure.ElementCount} language:{inspection.Structure.Language} displaysTitle:{inspection.Structure.DisplaysTitle}",
             .. inspection.Structure.Elements.OrderBy( type => type.Key, StringComparer.Ordinal ).Select( type => $"element {type.Key} = {type.Value}" ),
             .. inspection.Fonts.Select( font => $"font {font.Name} type:{font.Type} embedded:{font.Embedded} subset:{font.Subset}" ),
             $"images = {inspection.Images.Length}"
         ];
-        if ( detail >= PrintDiagnosticsDetail.Detailed )
-        {
-            lines.AddRange( inspection.Pages.Select( page => $"page {page.Index + 1} media:{Box( page.Media )} trim:{Box( page.Trim )} bleed:{Box( page.Bleed )}" ) );
-            lines.AddRange( inspection.Images.Select( image => string.Create( CultureInfo.InvariantCulture,
-                $"image {image.Object} page:{image.PageIndex + 1} pixels:{image.PixelWidth}x{image.PixelHeight} encoding:{image.Encoding} drawn:{image.WidthPoints:0.##}x{image.HeightPoints:0.##}pt ppi:{image.Resolution:0}" ) ) );
-        }
+        if ( detail < PrintDiagnosticsDetail.Detailed )
+            return Lines( [ .. lines ] );
+        lines.AddRange( inspection.Pages.Select( page => $"page {page.Index + 1} media:{Box( page.Media )} trim:{Box( page.Trim )} bleed:{Box( page.Bleed )}" ) );
+        lines.AddRange( inspection.Images.Select( image => string.Create( CultureInfo.InvariantCulture,
+            $"image {image.Object} page:{image.PageIndex + 1} pixels:{image.PixelWidth}x{image.PixelHeight} encoding:{image.Encoding} drawn:{image.WidthPoints:0.##}x{image.HeightPoints:0.##}pt ppi:{image.Resolution:0}" ) ) );
 
         return Lines( [ .. lines ] );
 
@@ -176,7 +175,7 @@ public static partial class PrintDiagnostics
                 case XComment or XProcessingInstruction or XDocumentType:
                     node.Remove();
                     break;
-                case XText text when text.Parent?.Name.LocalName == "style":
+                case XText { Parent.Name.LocalName: "style" } text:
                     text.Value = RedactedCss( text.Value );
                     break;
                 case XText text when !string.IsNullOrWhiteSpace( text.Value ):

@@ -238,7 +238,7 @@ public static partial class SerbianCyrillicCatalog
         private void AppendPassages( string text )
         {
             var position = 0;
-            while ( NextPassage( text, position ) is var ( index, phrase ) && phrase is not null )
+            while ( NextPassage( text, position ) is ( var index, { } phrase ) )
             {
                 AppendTokens( text[ position .. index ] );
                 foreach ( var ( part, kept ) in phrase.Parts )

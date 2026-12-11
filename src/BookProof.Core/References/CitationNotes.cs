@@ -38,7 +38,7 @@ internal static class CitationNotes
             Parent( elements, paragraph ) is not { Local: HtmlTags.Aside, IsNote: true, Id: { Length: > 0 } id } note )
             return null;
 
-        var references = References( elements, id ).Where( reference => !Inside( note, reference ) ).Take( 2 ).ToArray();
+        var references = References( elements, id ).Where( candidate => !Inside( note, candidate ) ).Take( 2 ).ToArray();
         return references is [ { Local: HtmlTags.Anchor } reference ] ? new( reference, note, paragraph ) : null;
     }
 

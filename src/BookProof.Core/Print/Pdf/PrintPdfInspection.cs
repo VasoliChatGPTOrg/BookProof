@@ -44,7 +44,7 @@ public sealed record PrintPdfStructure( bool HasStructureTree, bool Marked, Immu
 /// The conformance a written PDF claims in its XMP metadata (#596): the PDF/A part and level, such as <c>2B</c>, and the
 /// PDF/UA part; null where it claims none. A claim is only what the file says of itself, not a validation.
 /// </summary>
-public sealed record PrintPdfClaims( string? PdfA, int? PdfUA, bool HasXmpMetadata, bool HasOutputIntent );
+public sealed record PrintPdfClaims( string? PdfA, int? PdfUa, bool HasXmpMetadata, bool HasOutputIntent );
 
 /// <summary>
 /// What a written PDF actually holds (#596), read back from its bytes independently of the engine that wrote it: its
@@ -204,7 +204,7 @@ public sealed partial record PrintPdfInspection( ImmutableArray<PrintPdfPage> Pa
                     Math.Sqrt( current.C * current.C + current.D * current.D ) ) );
                 break;
             case "Form" when file.Decoded( drawing ) is { } content:
-                var placed = ( Matrix.From( file.Array( PdfFileSyntax.Entry( dictionary, "Matrix" ) ).Select( file.Resolve ).ToList() ) ?? Matrix.Identity ).Then( current );
+                var placed = ( Matrix.From( [ .. file.Array( PdfFileSyntax.Entry( dictionary, "Matrix" ) ).Select( file.Resolve ) ] ) ?? Matrix.Identity ).Then( current );
                 Draw( file, content, file.Dictionary( PdfFileSyntax.Entry( dictionary, "Resources" ) ) ?? resources, placed, placing, depth + 1 );
                 break;
         }
@@ -284,11 +284,8 @@ public sealed partial record PrintPdfInspection( ImmutableArray<PrintPdfPage> Pa
                 FiguresWithoutAlternativeText ++;
             }
 
-            var header = type == "TH";
-            foreach ( var kid in file.Array( PdfFileSyntax.Entry( element, "K" ) ) )
-            {
-                header |= Visit( kid, depth + 1 );
-            }
+            var header = file.Array( PdfFileSyntax.Entry( element, "K" ) )
+                .Aggregate( type == "TH", ( found, kid ) => Visit( kid, depth + 1 ) || found );
 
             if ( type == "Table" && !header )
             {

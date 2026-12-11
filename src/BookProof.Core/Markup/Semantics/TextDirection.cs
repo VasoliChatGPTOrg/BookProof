@@ -14,7 +14,7 @@ public static class TextDirection
     private const string RightToLeft = "rtl", LeftToRight = "ltr", Automatic = "auto";
 
     /// <summary>The primary language subtags written right to left.</summary>
-    private static readonly HashSet<string> RightToLeftLanguages = new( [ "ar", "arc", "ckb", "dv", "fa", "he", "iw", "ks", "ps", "sd", "syr", "ug", "ur", "yi" ], StringComparer.OrdinalIgnoreCase );
+    private static readonly HashSet<string> RightToLeftLanguages = [ with( StringComparer.OrdinalIgnoreCase ), "ar", "arc", "ckb", "dv", "fa", "he", "iw", "ks", "ps", "sd", "syr", "ug", "ur", "yi" ];
 
     public static bool IsRightToLeft( IElement element )
     {

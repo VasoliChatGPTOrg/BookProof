@@ -47,12 +47,8 @@ public static class PrintPreparation
             .ToDictionary( path => path, path => Source( book, path ), StringComparer.Ordinal );
         var original = new Dictionary<string, string>( sources, StringComparer.Ordinal );
         var refusals = ImmutableArray.CreateBuilder<string>();
-        var applied = 0;
         var language = TextNormalization.BookLanguage( book.Metadata );
-        foreach ( var kind in Normalizations( profile ) )
-        {
-            applied += Normalize( sources, kind, language, refusals, ct );
-        }
+        var applied = Normalizations( profile ).Aggregate( 0, ( count, kind ) => count + Normalize( sources, kind, language, refusals, ct ) );
 
         var options = OcrHeuristicOptions.FromProfile( profile );
         if ( !options.AnyEnabled )

@@ -106,12 +106,9 @@ internal sealed class CslDisambiguation
                 AddNamesAndGivenNames( group );
             }
         }
-        if ( _condition )
+        foreach ( var group in _condition ? AmbiguousGroups() : [] )
         {
-            foreach ( var group in AmbiguousGroups() )
-            {
-                ApplyCondition( group );
-            }
+            ApplyCondition( group );
         }
         return _addYearSuffix ? YearSuffixes() : new Dictionary<string, string>();
     }
@@ -206,11 +203,11 @@ internal sealed class CslDisambiguation
             }
             if ( unresolved.Count == 0 )
                 return;
-            if ( Distinct( group ) > distinct )
-            {
-                distinct = Distinct( group );
-                retained = unresolved.ToDictionary( id => id, State, StringComparer.Ordinal );
-            }
+            var expanded = Distinct( group );
+            if ( expanded <= distinct )
+                continue;
+            distinct = expanded;
+            retained = unresolved.ToDictionary( id => id, State, StringComparer.Ordinal );
         }
         foreach ( var id in unresolved )
         {
