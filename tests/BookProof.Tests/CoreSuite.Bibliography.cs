@@ -165,6 +165,36 @@ internal sealed partial class CoreSuite
                     "Bibliography vocabulary outside a generated bibliography section was approved" );
             } );
 
+        // Issue #393 (valid XHTML under the default profile): imported CSL can format entries with fixed inline
+        // declarations. Applying the generated section must work while authored styles remain subject to validation.
+        await Test( "An imported CSL bibliography keeps its inline formatting under the default profile",
+            async () =>
+            {
+                var ( session, buffer, originalPreserved ) = await CitationInsertionSession( ( InsertionChapter, "<p>Claim.</p>" ) );
+                var style = CslStyleSource( "<text variable='title'/>", """
+                    <bibliography><layout><text variable="title" font-variant="small-caps" text-decoration="underline"/></layout></bibliography>
+                    """ );
+                UseProjectStyle( session, CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( style ) ) );
+                await CiteAfter( session, buffer, "Claim", RecordKeys( session )[ 0 ] );
+                var history = session.HistoryCount;
+                await InsertRefreshBibliography( session, buffer );
+                var revision = session.Project.After!;
+                var source = revision.GetDocumentSource( InsertionChapter );
+                Check( source.Contains( "<span style=\"font-variant:small-caps\">", StringComparison.Ordinal ) &&
+                       source.Contains( "<span style=\"text-decoration:underline\">", StringComparison.Ordinal ) &&
+                       session.HistoryCount == history + 1 && originalPreserved(),
+                    "Applying the bibliography lost its formatting, changed the original or split the undo step" );
+                Check( !Inspector.Inspect( revision, session.Project.Profile ).Any( row => row.Rule == InspectionRule.InlineStyle ),
+                    "The generated CSL formatting is still reported as an inline style" );
+
+                var authored = await Html( """
+                    <p><span style="font-variant:small-caps">Outside the bibliography</span></p>
+                    <section data-bookproof-generated="bibliography"><p><span style="text-decoration:underline;color:red">Additional declaration</span></p></section>
+                    """ );
+                var refused = Inspector.Inspect( authored, new ValidationProfile() ).Where( row => row.Rule == InspectionRule.InlineStyle ).Select( row => row.Value );
+                SameTexts( refused.ToArray(), [ "font-variant:small-caps", "text-decoration:underline;color:red" ] );
+            } );
+
         // Issue #393 (no citations, unresolved record, repeated generation/idempotence; preserve manually authored bibliography;
         // read-only Original refused; original EPUB bytes unchanged): every refusal must leave the book as it was.
         await Test( "Bibliography generation refuses no citations, a style without a bibliography, empty entries, a bad heading or caret and a second generated bibliography",

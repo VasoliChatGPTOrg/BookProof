@@ -151,9 +151,10 @@ public static partial class Inspector
                 Issue( InspectionRule.DuplicateId, e.Id, location, ErrorSeverity );
             }
 
-            if ( e.HasAttribute( MarkupAttributes.Style ) && !profile.AllowInlineStyles )
+            if ( !profile.AllowInlineStyles && e.GetAttribute( MarkupAttributes.Style ) is { } inlineStyle &&
+                !( generatedBibliography && e.LocalName == HtmlTags.Span && CslOutput.WritesInlineStyle( inlineStyle ) ) )
             {
-                Issue( InspectionRule.InlineStyle, e.GetAttribute( MarkupAttributes.Style )!, location );
+                Issue( InspectionRule.InlineStyle, inlineStyle, location );
             }
 
             foreach ( var a in e.Attributes.Where( a => HtmlGrammar.IsEventHandlerAttribute( a.Name ) ) )

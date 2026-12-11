@@ -37,6 +37,10 @@ internal readonly record struct CslSegment( string Text, CslFormat Format = CslF
 internal static class CslOutput
 {
     private const string PeriodsAndTerminals = ".?!";
+    private const string NormalWeightStyle = "font-weight:normal";
+    private const string UprightStyle = "font-style:normal";
+    private const string SmallCapsStyle = "font-variant:small-caps";
+    private const string UnderlineStyle = "text-decoration:underline";
 
     /// <summary>The CSL JSON rich-text tags, as written in the data, and the formatting each applies.</summary>
     private static readonly FrozenDictionary<string, CslFormat> RichTextTags = new Dictionary<string, CslFormat>
@@ -46,7 +50,7 @@ internal static class CslOutput
         [ "<sup>" ] = CslFormat.Superscript,
         [ "<sub>" ] = CslFormat.Subscript,
         [ "<span class=\"nocase\">" ] = CslFormat.NoCase,
-        [ "<span style=\"font-variant:small-caps;\">" ] = CslFormat.SmallCaps,
+        [ "<span style=\"" + SmallCapsStyle + ";\">" ] = CslFormat.SmallCaps,
         [ "<span style=\"font-variant: small-caps;\">" ] = CslFormat.SmallCaps
     }.ToFrozenDictionary( StringComparer.Ordinal );
 
@@ -64,14 +68,17 @@ internal static class CslOutput
     private static readonly ( CslFormat Format, string Open, string Close )[] Markup =
     [
         ( CslFormat.Bold, "<b>", "</b>" ),
-        ( CslFormat.NormalWeight, "<span style=\"font-weight:normal\">", "</span>" ),
+        ( CslFormat.NormalWeight, "<span style=\"" + NormalWeightStyle + "\">", "</span>" ),
         ( CslFormat.Italic, "<i>", "</i>" ),
-        ( CslFormat.Upright, "<span style=\"font-style:normal\">", "</span>" ),
-        ( CslFormat.SmallCaps, "<span style=\"font-variant:small-caps\">", "</span>" ),
-        ( CslFormat.Underline, "<span style=\"text-decoration:underline\">", "</span>" ),
+        ( CslFormat.Upright, "<span style=\"" + UprightStyle + "\">", "</span>" ),
+        ( CslFormat.SmallCaps, "<span style=\"" + SmallCapsStyle + "\">", "</span>" ),
+        ( CslFormat.Underline, "<span style=\"" + UnderlineStyle + "\">", "</span>" ),
         ( CslFormat.Superscript, "<sup>", "</sup>" ),
         ( CslFormat.Subscript, "<sub>", "</sub>" )
     ];
+
+    /// <summary>Whether the value is a complete style attribute produced by the CSL formatter.</summary>
+    internal static bool WritesInlineStyle( string value ) => value is NormalWeightStyle or UprightStyle or SmallCapsStyle or UnderlineStyle;
 
     private static readonly FrozenDictionary<CslDisplay, string> DisplayClasses = new Dictionary<CslDisplay, string>
     {
