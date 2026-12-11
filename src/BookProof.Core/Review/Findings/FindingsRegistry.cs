@@ -86,7 +86,7 @@ public sealed class FindingsRegistry
     public bool Revise( FindingsSnapshot current, FindingsSnapshot revised )
     {
         var state = StateOf( current.Input.Context, current.Source );
-        if ( !ReferenceEquals( state.Published, current ) || !ReferenceEquals( revised.Run, current.Run ) )
+        if ( !ReferenceEquals( state.Published, current ) || !ReferenceEquals( revised.Run, current.Run ) || !current.Input.RevisionIsCurrent )
             return false;
         state.Published = revised;
         Changed?.Invoke( current.Input.Context, current.Source );
@@ -113,8 +113,12 @@ public sealed class FindingsRegistry
     /// <summary>Where the latest run of a source in a context stands.</summary>
     public FindingsRunState RunState( EditingSession context, FindingSource source ) => StateOf( context, source ).State;
 
-    /// <summary>Whether <paramref name="finding"/> belongs to the published result of its source in <paramref name="context"/>.</summary>
+    /// <summary>Whether the finding belongs to a published result of the current committed revision.</summary>
     public bool IsCurrent( EditingSession context, Finding finding ) => PublishedFinding( context, finding.Id ) is not null;
+
+    /// <summary>Whether the context still publishes this result and its committed revision has not changed.</summary>
+    public bool IsCurrent( EditingSession context, FindingsSnapshot snapshot ) =>
+        ReferenceEquals( Current( context, snapshot.Source ), snapshot ) && snapshot.Input.RevisionIsCurrent;
 
     /// <summary>The counts of the open findings of every published result in a context, or of one source.</summary>
     public FindingCounts Counts( EditingSession context, FindingSource? source = null ) => FindingCounts.For(
@@ -137,7 +141,8 @@ public sealed class FindingsRegistry
 
     private Finding? PublishedFinding( EditingSession context, FindingId id )
     {
-        if ( Current( context, id.Source ) is not { } result || result.Run.Number != id.Run || id.Ordinal < 0 || id.Ordinal >= result.Findings.Length )
+        if ( Current( context, id.Source ) is not { } result || result.Run.Number != id.Run ||
+            id.Ordinal < 0 || id.Ordinal >= result.Findings.Length || !result.Input.RevisionIsCurrent )
             return null;
         var finding = result.Findings[ id.Ordinal ];
         return finding.Id == id ? finding : null;

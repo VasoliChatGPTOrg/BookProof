@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
     private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next", "proof-issue-reveal" ];
 
     private ProofingQueue? CurrentProofingQueue => _proofingQueue is { } queue && CurrentProofingQueueRequest( queue.Request ) &&
-        ReferenceEquals( CurrentFindings( FindingSource.Proofing ), queue.Results ) ? queue : null;
+        Findings.IsCurrent( Session, queue.Results ) ? queue : null;
 
     private bool CurrentProofingQueueRequest( ProofingScope request ) => !_closed &&
         ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, Session.Project.After ) && request.Version == Session.ChangeVersion;

@@ -56,8 +56,7 @@ public sealed partial class StudioWindow
         _problems.ShowAccessibility( result, result is not null && !AuditedInputIsCurrent( result.Input ) );
     }
 
-    private bool AuditedInputIsCurrent( FindingsInput input ) => ReferenceEquals( input.Context, Session ) &&
-        ReferenceEquals( input.Revision, Session.Project.After ) && input.DraftVersion == Session.ChangeVersion;
+    private bool AuditedInputIsCurrent( FindingsInput input ) => ReferenceEquals( input.Context, Session ) && input.IsCurrent( FindingSource.Accessibility );
 
     private async Task NavigateAccessibilityFindingAsync( AccessibilityAuditFinding finding )
     {

@@ -22,10 +22,13 @@ public sealed record FindingsInput( EditingSession Context, Book? Revision, long
 
     public static FindingsInput Of( EditingSession session ) => new( session, session.Project.After, session.ChangeVersion );
 
-    internal bool IsCurrent( FindingSource source )
+    internal bool RevisionIsCurrent => RevisionContent.MatchesCurrent( Context.Project.After );
+
+    /// <summary>Whether the inputs used by this type of check still match the editing session.</summary>
+    public bool IsCurrent( FindingSource source )
     {
         var project = Context.Project;
-        return RevisionContent.MatchesCurrent( project.After ) && ( source == FindingSource.Validation
+        return RevisionIsCurrent && ( source == FindingSource.Validation
             ? OriginalContent.MatchesCurrent( project.Before ) && Profile == project.Profile && Options == project.Options
             : DraftVersion == Context.ChangeVersion );
     }

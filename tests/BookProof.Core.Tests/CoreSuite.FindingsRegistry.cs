@@ -213,6 +213,8 @@ internal sealed partial class CoreSuite
                 Check( registry.Refusal( session, outdated.Findings[ 0 ], revision, FindingAction.Correct ) == FindingRefusal.Stale
                     && registry.Refusal( session, results.Findings[ 1 ], revision, FindingAction.Correct ) == FindingRefusal.NotCorrectable
                     && registry.Refusal( session, results.Findings[ 1 ], revision, FindingAction.Ignore ) is null );
+                // Saving a project ignore rule marks the session changed without changing its revision.
+                session.Touch();
                 var ignored = results.Resolve( [ correctable.Id ], FindingResolution.Ignored );
                 Check( registry.Revise( results, ignored ) && registry.Refusal( session, ignored.Findings[ 0 ], revision, FindingAction.Ignore ) == FindingRefusal.Resolved );
                 // Issue #602: a caller holding a row from before an ignore must still see the published resolution.
@@ -229,6 +231,14 @@ internal sealed partial class CoreSuite
                     "A finding anchored in the read-only original was offered for change" );
                 Check( buffer is { Draft: "<html", Error: not null, Modified: true } && session.Project.After!.GetDocumentSource( "book.xhtml" ) == source,
                     "Registering findings changed the invalid draft or the committed revision" );
+
+                // Issue #602: published rows cannot be acted on after an in-place revision change, even before the next scan.
+                session.Project.After!.Resources[ "replacement.txt" ] = [ ( byte ) 'a' ];
+                var open = ignored.Findings[ 1 ];
+                Check( !registry.IsCurrent( session, open ) && registry.Refusal( session, open, revision, FindingAction.Ignore ) == FindingRefusal.Stale &&
+                       !registry.Revise( ignored, ignored.Resolve( [ open.Id ], FindingResolution.Ignored ) ) &&
+                       ReferenceEquals( registry.Current( session, FindingSource.Proofing ), ignored ),
+                    "The registry allowed a finding from the previous revision to be changed" );
             } );
     }
 
