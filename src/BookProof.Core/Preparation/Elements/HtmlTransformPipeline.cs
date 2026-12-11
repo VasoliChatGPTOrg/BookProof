@@ -71,7 +71,10 @@ public static class HtmlTransformPipeline
         .. resources
             .Where( resource => resource.Key == manifestNcxPath || resource.Key.EndsWith( EpubFormat.NcxExtension, StringComparison.OrdinalIgnoreCase ) )
             .OrderBy( resource => resource.Key, StringComparer.Ordinal )
-            .Select( resource => new TransformSource( resource.Key, DecodeNcx( resource.Key, resource.Value ) ) )
+            .Select( resource => new TransformSource( resource.Key, DecodeNcx( resource.Key, resource.Value ) )
+            {
+                IsNcxDocument = true
+            } )
     ];
 
     private static string DecodeNcx( string path, ImmutableArray<byte> bytes )
@@ -80,15 +83,19 @@ public static class HtmlTransformPipeline
         {
             return Book.Decode( bytes );
         }
-        catch ( DecoderFallbackException error )
+        catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, error.Message ), error );
+            throw UnreadableNavigation( path );
         }
     }
 
+    private static BookOperationRefusedException UnreadableNavigation( string path ) =>
+        new( ErrorText.Format( ErrorText.HtmlTransformNavigationCannotBeRead, path ) );
+
     /// <summary>
     /// Adds every element id a link in the sources points to, by document path and id, with the first source that
-    /// links to it. A source that is not well-formed contributes no link here; a document is refused when a rule reads it.
+    /// links to it. Unreadable EPUB navigation refuses the transform because its targets cannot be checked. Other
+    /// malformed references contribute no further links; a document is refused when a rule needs to edit it.
     /// </summary>
     private static void AddLinkTargets( Dictionary<( string Path, string Id ), string> targets, IEnumerable<TransformSource> sources, string[] attributes, CancellationToken ct )
     {
@@ -107,6 +114,10 @@ public static class HtmlTransformPipeline
             }
             catch ( Exception error ) when ( error is XmlException or InvalidDataException )
             {
+                if ( source is { IsNavigationDocument: true } or { IsNcxDocument: true } )
+                {
+                    throw UnreadableNavigation( source.Path );
+                }
             }
         }
     }

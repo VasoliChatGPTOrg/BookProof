@@ -236,6 +236,17 @@ internal sealed partial class CoreSuite
                 Check( BodyOf( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Trim() == "<p id='odeljak'>Odeljak</p><p>Other</p>" &&
                        session.Project.After.Resources[ ncxPath ].SequenceEqual( bytes ),
                     "Applying the selected stage removed the target or rewrote the NCX" );
+
+                // Issue #586: a broken navigation resource cannot safely supply the protected IDs.
+                var staged = session.Project.After!;
+                staged.Resources[ ncxPath ] = [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap>"u8 ];
+                var unchanged = staged.GetDocumentSource( "a.xhtml" );
+                var expected = ErrorText.Format( ErrorText.HtmlTransformNavigationCannotBeRead, ncxPath );
+                var directRefusal = await TransformRefusal( () => session.PreviewHtmlTransformsAsync( rules ) );
+                var refusedPlan = await session.PreviewAutomationAsync( new( [ AutomationStage.Of( "Remove unused ids", rules ) ] ) );
+                Check( directRefusal == expected && refusedPlan.Refusal == expected && refusedPlan.Files.IsEmpty &&
+                       staged.GetDocumentSource( "a.xhtml" ) == unchanged,
+                    "An unreadable NCX did not block the direct transform and automation plan" );
             } );
 
         // Issue #586 (protect the navigation document's structure): broad rules can change a chapter list while the

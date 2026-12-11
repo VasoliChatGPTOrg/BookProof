@@ -7,6 +7,8 @@ namespace Vipl.BookProof.Core;
 public sealed record TransformSource( string Path, string Source )
 {
     internal bool IsNavigationDocument { get; init; }
+
+    internal bool IsNcxDocument { get; init; }
 }
 
 /// <summary>
