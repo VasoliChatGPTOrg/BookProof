@@ -40,7 +40,7 @@ public sealed class AutomationPreview : ITransformPreview
     private AutomationPlan Plan { get; }
 
     internal HtmlTransformNavigation? NavigationFor( int[]? acceptedStages ) =>
-        Plan.Stages.Where( ( stage, index ) => stage.Enabled && stage.Kind == AutomationStageKind.Html && ( acceptedStages is null || acceptedStages.Contains( index + 1 ) ) ).Any()
+        Plan.Stages.Where( ( stage, index ) => stage is { Enabled: true, Kind: AutomationStageKind.Html } && ( acceptedStages is null || acceptedStages.Contains( index + 1 ) ) ).Any()
             ? new( _sources.FirstOrDefault( source => source.IsNavigationDocument ), [ .. HtmlTransformPipeline.NavigationSources( _resources ) ] )
             : null;
 

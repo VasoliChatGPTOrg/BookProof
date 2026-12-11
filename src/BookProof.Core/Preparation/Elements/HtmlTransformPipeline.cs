@@ -48,7 +48,7 @@ public static class HtmlTransformPipeline
         var navigation = sources.FirstOrDefault( source => source.IsNavigationDocument );
         if ( navigation is not null )
         {
-            if ( rules.Rules.Any( rule => rule.Enabled && rule.Scope.Kind == TransformScopeKind.ListedResources && rule.Scope.Includes( navigation.Path ) ) )
+            if ( rules.Rules.Any( rule => rule is { Enabled: true, Scope.Kind: TransformScopeKind.ListedResources } && rule.Scope.Includes( navigation.Path ) ) )
             {
                 throw new BookOperationRefusedException( ErrorText.Format( ErrorText.HtmlTransformNavigationDocumentReadOnly, navigation.Path ) );
             }
