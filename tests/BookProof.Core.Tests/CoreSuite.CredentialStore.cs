@@ -16,7 +16,7 @@ internal sealed partial class CoreSuite
                 Check( identities.Select( identity => identity.QualifiedName ).Distinct( StringComparer.Ordinal ).Count() == identities.Length && identities.Distinct().Count() == identities.Length,
                     "Two identities share a name" );
                 Check( key == new CredentialIdentity( "zotero-web-api", "api-key" ), "Equal identities are not equal" );
-                string[] refused = [ "", "zotero/web", "zotero web", "ključ", new string( 'a', CredentialIdentity.MaximumPartLength + 1 ) ];
+                string[] refused = [ "", "zotero/web", "zotero web", "ključ", new( 'a', CredentialIdentity.MaximumPartLength + 1 ) ];
                 foreach ( var part in refused )
                 {
                     Check( Throws<ArgumentException>( () => _ = new CredentialIdentity( part, "api-key" ) ) && Throws<ArgumentException>( () => _ = new CredentialIdentity( "zotero-web-api", part ) ),
