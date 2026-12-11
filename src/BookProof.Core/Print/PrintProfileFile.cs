@@ -187,8 +187,9 @@ public static class PrintProfileFile
 
             return root.TryGetProperty( RulesField, out var rules ) ? PrintProfiles.WithRules( profile, ReadRules( rules ) ) : profile;
         }
-        catch ( JsonException error )
+        catch ( Exception error ) when ( error is JsonException or InvalidOperationException )
         {
+            // JsonDocument also reports malformed Unicode escapes when a name or string value is decoded.
             throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead, error );
         }
     }

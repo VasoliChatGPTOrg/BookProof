@@ -418,9 +418,9 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
-        // Issue #444 (versioned profile validation): a wrong JSON type must use the same refusal as another damaged
-        // profile. An invalid saved profile must not prevent the rest of a workspace from reopening.
-        await Test( "A malformed print profile version is refused and its workspace still opens",
+        // Issue #444 (versioned profile validation): malformed version values and incomplete Unicode escapes use the
+        // profile-file refusal. An invalid saved profile must not prevent the rest of a workspace from reopening.
+        await Test( "Malformed print profile versions and Unicode are refused and the workspace still opens",
             () =>
             {
                 foreach ( var version in new[]
@@ -429,8 +429,18 @@ internal sealed partial class CoreSuite
                 } )
                 {
                     var json = $$"""{ "format": "bookproof-print-profile", "version": {{version}}, "id": "novel", "name": "Novel" }""";
+                    CheckRefused( json );
+                }
+
+                CheckRefused( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "\uD800" }""" );
+                CheckRefused( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "settings": { "\uD800": true } }""" );
+                CheckRefused( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "settings": { "coverFile": "\uD800" } }""" );
+                return Task.CompletedTask;
+
+                void CheckRefused( string json )
+                {
                     Check( Refusal( () => PrintProfileFile.Parse( json ) ) == ErrorText.ThePrintProfileFileCannotBeRead,
-                        "The malformed version did not get the profile-file refusal: " + version );
+                        "The malformed profile did not get the profile-file refusal: " + json );
                     var workspace = WorkspaceState.Restore( new()
                     {
                         PrintProfile = json,
@@ -438,8 +448,6 @@ internal sealed partial class CoreSuite
                     }, null, null, false );
                     Check( workspace.PrintProfile is null && workspace.RibbonCollapsed, "The malformed profile interfered with restoring the workspace" );
                 }
-
-                return Task.CompletedTask;
             } );
 
         // Issue #444 (profile import and export): individual valid rules can exceed the file limit together. Reject
