@@ -6,22 +6,24 @@ using Vipl.BookProof.Generators.Localization;
 using Vipl.BookProof.Generators.Styling;
 using RoslynText = Microsoft.CodeAnalysis.Text.SourceText;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Generators.Tests;
 
-internal sealed partial class CoreSuite
+internal static class GeneratorChecks
 {
-    private async Task Generators()
+    internal static int Run()
     {
-        await Test( "Catalog accessors are generated in key order only for catalogs with namespace and access metadata",
+        List<Exception> failures = [];
+
+        // 22231631 (#521): generated accessors are stable and reject invalid catalog keys at compile time.
+        Test( "Catalog accessors are generated in key order only for catalogs with namespace and access metadata",
             () =>
             {
                 var output = GenerateCatalog( Catalog( "<data name='Zeta'><value>z</value></data><data name='Alpha'><value>a</value></data>" ) );
                 Check( output.Contains( "namespace Sample.Localization;" ) && output.Contains( "internal static partial class Strings" ) );
                 Check( output.IndexOf( "internal static string Alpha => Get();", StringComparison.Ordinal ) < output.IndexOf( "internal static string Zeta => Get();", StringComparison.Ordinal ) );
                 Check( !output.Contains( "#error" ) && GenerateCatalog( Catalog( "<data name='Alpha'><value>a</value></data>" ), access: null ).Length == 0 );
-                return Task.CompletedTask;
             } );
-        await Test( "Catalog generation turns invalid, duplicate, reserved, non-string and malformed entries into compile errors",
+        Test( "Catalog generation turns invalid, duplicate, reserved, non-string and malformed entries into compile errors",
             () =>
             {
                 var output = GenerateCatalog( Catalog( "<data name='bad key'><value>x</value></data><data name='Get'><value>x</value></data><data name='Same'><value>1</value></data>"
@@ -29,9 +31,9 @@ internal sealed partial class CoreSuite
                 Check( output.Contains( "#error Resource name 'bad key'" ) && output.Contains( "#error Resource name 'Get'" ) && output.Contains( "#error Resource name 'Same'" ) );
                 Check( output.Contains( "#error Resource 'Logo' is not a string" ) && !output.Contains( "bad key =>" ) && !output.Contains( "string Get =>" ) );
                 Check( GenerateCatalog( "<root><data name='Open'>" ).Contains( "#error Strings.resx is not valid XML" ) );
-                return Task.CompletedTask;
             } );
-        await Test( "Styled properties are registered or shared with their declared modifiers, accessors, nullability and default",
+        // eef8f745 and #663: the styled-property generator emits the same registrations from the packaged analyzer.
+        Test( "Styled properties are registered or shared with their declared modifiers, accessors, nullability and default",
             () =>
             {
                 var output = GenerateStyledProperties( """
@@ -53,9 +55,8 @@ internal sealed partial class CoreSuite
                        && output.Contains( $"global::Avalonia.AvaloniaProperty.Register<global::Sample.Owner, {list}>( nameof( Items ), Empty );" ) );
                 Check( output.Contains( "internal partial string? Label" ) && output.Contains( "get => GetValue( LabelProperty );" ) && output.Contains( "private set => SetValue( LabelProperty, value );" ) );
                 Check( output.Contains( "global::Sample.Owner.ItemsProperty.AddOwner<global::Sample.Sharer>();" ) && output.Contains( "init => SetValue( ItemsProperty, value );" ) );
-                return Task.CompletedTask;
             } );
-        await Test( "Styled properties that are implemented, static, nested or defaulted from a field become compile errors",
+        Test( "Styled properties that are implemented, static, nested or defaulted from a field become compile errors",
             () =>
             {
                 var output = GenerateStyledProperties( """
@@ -75,8 +76,40 @@ internal sealed partial class CoreSuite
                 Check( output.Contains( "#error Styled property 'Implemented' must be a partial instance property" ) && output.Contains( "#error Styled property 'Shared' must be a partial instance property" ) );
                 Check( output.Contains( "#error Default 'Fallback' of styled property 'Text' must be a static property or a constant." ) );
                 Check( output.Contains( "#error Styled property 'Nested' must be declared in a non-nested, non-generic class." ) && !output.Contains( "StyledProperty<" ) );
-                return Task.CompletedTask;
             } );
+        // #663: MSBuild must discover the analyzer asset and pass the catalog metadata at compilation time.
+        Test( "MSBuild loads the generator as an analyzer and compiles the generated accessor",
+            () => Check( BuildStrings.Example == "Example" ) );
+        if ( failures.Count > 0 )
+        {
+            Console.Error.WriteLine( new AggregateException( "Generator checks failed.", failures ) );
+            return 1;
+        }
+
+        return 0;
+
+        void Test( string name, Action body )
+        {
+            try
+            {
+                body();
+            }
+            catch ( Exception error )
+            {
+                failures.Add( new InvalidOperationException( name, error ) );
+                return;
+            }
+
+            Console.WriteLine( "PASS " + name );
+        }
+    }
+
+    private static void Check( bool condition )
+    {
+        if ( !condition )
+        {
+            throw new InvalidOperationException( "The generated source differs from the expected source." );
+        }
     }
 
     /// <summary>

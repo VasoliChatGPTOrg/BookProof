@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../../src/BookProof.Generators/BookProof.Generators.csproj"
+        OutputItemType="Analyzer" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true"
+        IncludeAssets="analyzers" GeneratePathProperty="true" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" />
+    <!-- The compiler fixture is an additional file only. The Roslyn SDK otherwise adds the embedded .resx a second time. -->
+    <EmbeddedResource Remove="BuildStrings.resx" />
+    <AdditionalFiles Include="BuildStrings.resx" CatalogNamespace="Vipl.BookProof.Generators.Tests" CatalogAccess="internal" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BookProofUsePrebuiltModules)' == 'true'">
+    <!-- Only this test host calls generator types directly as well as using the compiler analyzer asset. -->
+    <Reference Include="BookProof.Generators" HintPath="$(PkgBookProof_Module_Generators)/analyzers/dotnet/cs/BookProof.Generators.dll" />
+  </ItemGroup>
+</Project>

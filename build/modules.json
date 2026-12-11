@@ -22,6 +22,17 @@
           "kind": "run"
         }
       ]
+    },
+    {
+      "id": "BookProof.Module.Generators",
+      "version": "1.0.0",
+      "project": "src/BookProof.Generators/BookProof.Generators.csproj",
+      "tests": [
+        {
+          "project": "tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj",
+          "kind": "run"
+        }
+      ]
     }
   ],
   "contracts": []

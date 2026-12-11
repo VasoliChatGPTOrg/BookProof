@@ -15,6 +15,14 @@ class ArchitectureTests(unittest.TestCase):
         for reference in project.findall('.//ProjectReference'):
             self.assertTrue(reference.attrib['Include'].endswith('BookProof.Generators.csproj'), reference.attrib['Include'])
             self.assertEqual(('Analyzer', 'false'), (reference.attrib.get('OutputItemType'), reference.attrib.get('ReferenceOutputAssembly')))
+        # #663: the binary composition substitutes the generator as a compiler
+        # analyzer with no runtime or transitive package dependency.
+        module_refs = project.findall('.//BookProofModuleReference')
+        self.assertEqual(['BookProof.Module.Generators'], [reference.get('Include') for reference in module_refs])
+        for reference in module_refs:
+            self.assertTrue(reference.attrib['ProjectPath'].endswith('BookProof.Generators.csproj'))
+            self.assertEqual(('Analyzer', 'false', 'analyzers', 'all'),
+                             tuple(reference.get(key) for key in ('OutputItemType', 'ReferenceOutputAssembly', 'IncludeAssets', 'PrivateAssets')))
         packages = [item.attrib['Include'] for item in project.findall('.//PackageReference')]
         for package in packages:
             self.assertFalse(any(name in package for name in ('Avalonia', 'Skia', 'PDFium', 'PDFtoImage')), package)
@@ -36,8 +44,8 @@ class ArchitectureTests(unittest.TestCase):
             for path in sorted((ROOT / directory).glob('*/*.csproj')):
                 project = ET.parse(path)
                 self.assertTrue(project.findtext('.//TargetFramework') or project.findtext('.//TargetFrameworks'), path)
-                for reference in project.findall('.//ProjectReference'):
-                    if reference.get('Include', '').endswith('BookProof.Generators.csproj'):
+                for reference in (*project.findall('.//ProjectReference'), *project.findall('.//BookProofModuleReference')):
+                    if reference.get('ProjectPath', reference.get('Include', '')).endswith('BookProof.Generators.csproj'):
                         references.append(path)
                         self.assertEqual('TargetFramework=netstandard2.0', reference.get('SetTargetFramework'), path)
                         self.assertEqual('true', reference.get('SkipGetTargetFrameworkProperties'), path)

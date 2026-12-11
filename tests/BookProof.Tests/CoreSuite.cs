@@ -19,7 +19,6 @@ internal sealed partial class CoreSuite
         await ValidationStateChecks();
         await FindingsRegistryChecks();
         await MarkupAndErrors();
-        await Generators();
         await Projections();
         await Editing();
         await ResourceEditing();

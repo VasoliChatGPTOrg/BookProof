@@ -11,6 +11,7 @@
   <Project Path="tests/BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />
   <Project Path="tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj" />
+  <Project Path="tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj" />
   <Project Path="tests/BookProof.Tests/BookProof.Tests.csproj" />
   <Project Path="tests/BookProof.App.Tests/BookProof.App.Tests.csproj" />
 </Solution>
