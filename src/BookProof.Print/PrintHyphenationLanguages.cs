@@ -20,16 +20,19 @@ internal static partial class PrintHyphenationLanguages
     private const int MaximumProbedWordsPerLanguage = 64;
 
     /// <summary>
-    /// The languages of the flow's text, by their tags as the text states them and in the order they first appear, none of
+    /// The languages of the flow's body text, by the tags it states and in the order they first appear, none of
     /// whose long words the engine hyphenates. Text without a language and a language without a long word are not judged.
     /// </summary>
     internal static ImmutableArray<string> WithoutPatterns( string xhtml, CancellationToken cancellationToken )
     {
         using var document = new HtmlParser().ParseDocument( xhtml );
+        if ( document.Body is not { } body )
+            return [];
+
         var probes = new Dictionary<string, LanguageProbe>( StringComparer.OrdinalIgnoreCase );
         var order = new List<string>();
         var pending = new Stack<( INode Node, string? Language )>();
-        pending.Push( ( document.DocumentElement, null ) );
+        pending.Push( ( body, Language( document.DocumentElement ) ) );
         while ( pending.TryPop( out var item ) )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -38,6 +41,9 @@ internal static partial class PrintHyphenationLanguages
                 Probe( text.Data, item.Language, probes, order );
                 continue;
             }
+
+            if ( item.Node is IElement { LocalName: HtmlTags.Style or HtmlTags.Script or HtmlTags.Template } )
+                continue;
 
             var language = item.Node is IElement element ? Language( element ) ?? item.Language : item.Language;
             for ( var child = item.Node.LastChild; child is not null; child = child.PreviousSibling )

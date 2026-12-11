@@ -265,6 +265,15 @@ internal sealed partial class CoreSuite
 
                 Check( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='en' xml:lang='en'>{english}</p>" ), ( "hyphenation", true ) ) ).Layout.Findings.IsEmpty,
                     "A language the engine hyphenates was reported as having no patterns" );
+
+                // Issue #588: CSS identifiers and template content never become words in the print.
+                var shortBook = await PrintBodyBook( "", ".extraordinaryidentifier { color: black }",
+                    "<p>Igen.</p><template><p>önkormányzatok</p></template>", "hu" );
+                var shortPrint = await Print( shortBook, ( "hyphenation", true ) );
+                Check( !shortPrint.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.HyphenationPatternsMissing ),
+                    "Hyphenation judged the language of a short chapter from its non-printing markup" );
+                Check( PdfPageTexts( shortPrint ).Any( page => page.Contains( "Igen.", StringComparison.Ordinal ) ),
+                    "The short chapter did not reach the PDF text layer" );
                 Check( PrintLeftBook( mixed, before ), "Judging the languages changed the book" );
             } );
         return;
