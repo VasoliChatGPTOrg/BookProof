@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="StarDictFileMissing" xml:space="preserve">
+    <value>The StarDict file {0} is missing.</value>
+  </data>
+  <data name="StarDictFileTooLarge" xml:space="preserve">
+    <value>The StarDict file {0} is larger than the supported {1} MB.</value>
+  </data>
+  <data name="StarDictIndexInvalid" xml:space="preserve">
+    <value>The StarDict file {0} is damaged.</value>
+  </data>
+  <data name="StarDictInfoFileExpected" xml:space="preserve">
+    <value>Choose the .ifo file of a StarDict dictionary.</value>
+  </data>
+  <data name="StarDictInfoInvalid" xml:space="preserve">
+    <value>{0} is not a StarDict dictionary information file.</value>
+  </data>
+  <data name="StarDictVersionNotSupported" xml:space="preserve">
+    <value>StarDict version “{0}” is not supported.</value>
+  </data>
+</root>

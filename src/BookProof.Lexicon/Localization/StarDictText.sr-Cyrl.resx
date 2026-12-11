@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from StarDictText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="StarDictFileMissing" xml:space="preserve">
+    <value>Недостаје StarDict датотека {0}.</value>
+  </data>
+  <data name="StarDictFileTooLarge" xml:space="preserve">
+    <value>StarDict датотека {0} је већа од подржаних {1} MB.</value>
+  </data>
+  <data name="StarDictIndexInvalid" xml:space="preserve">
+    <value>StarDict датотека {0} је оштећена.</value>
+  </data>
+  <data name="StarDictInfoFileExpected" xml:space="preserve">
+    <value>Изаберите .ifo датотеку StarDict речника.</value>
+  </data>
+  <data name="StarDictInfoInvalid" xml:space="preserve">
+    <value>{0} није информациона датотека StarDict речника.</value>
+  </data>
+  <data name="StarDictVersionNotSupported" xml:space="preserve">
+    <value>StarDict верзија „{0}“ није подржана.</value>
+  </data>
+</root>

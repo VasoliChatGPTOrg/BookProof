@@ -2454,24 +2454,6 @@
   <data name="StructureSpineItemNotADocument" xml:space="preserve">
     <value>Ставка редоследа читања {0} није читљив XHTML документ.</value>
   </data>
-  <data name="StarDictInfoFileExpected" xml:space="preserve">
-    <value>Изаберите .ifo датотеку StarDict речника.</value>
-  </data>
-  <data name="StarDictInfoInvalid" xml:space="preserve">
-    <value>{0} није информациона датотека StarDict речника.</value>
-  </data>
-  <data name="StarDictVersionNotSupported" xml:space="preserve">
-    <value>StarDict верзија „{0}“ није подржана.</value>
-  </data>
-  <data name="StarDictFileMissing" xml:space="preserve">
-    <value>Недостаје StarDict датотека {0}.</value>
-  </data>
-  <data name="StarDictIndexInvalid" xml:space="preserve">
-    <value>StarDict датотека {0} је оштећена.</value>
-  </data>
-  <data name="StarDictFileTooLarge" xml:space="preserve">
-    <value>StarDict датотека {0} је већа од подржаних {1} MB.</value>
-  </data>
   <data name="DrawOnTextToAddInk" xml:space="preserve">
     <value>Цртајте по пасусу да бисте додали мастило.</value>
   </data>

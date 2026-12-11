@@ -2,8 +2,7 @@ using System.Buffers.Binary;
 using System.Collections.Immutable;
 using System.IO.Compression;
 using System.Text;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.Lexicon;
 
@@ -54,11 +53,11 @@ public sealed class StarDictDictionary : ILexicalDictionary
     }
 
     /// <summary>Loads the dictionary whose information file is <paramref name="infoPath"/>, with the language the user assigns to its headwords.</summary>
-    public static async Task<StarDictDictionary> LoadAsync( string infoPath, string? language, CancellationToken cancellationToken = default )
+    public static async Task<StarDictDictionary> LoadAsync( string infoPath, string? language, Func<string, string> normalizeLanguage, CancellationToken cancellationToken = default )
     {
         if ( !infoPath.EndsWith( InfoExtension, StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.StarDictInfoFileExpected );
+            throw new InvalidDataException( StarDictText.Message( "StarDictInfoFileExpected" ) );
         }
 
         var stem = infoPath[ .. ^ InfoExtension.Length ];
@@ -69,7 +68,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
         var articlesPath = plain ? stem + ArticlesExtension : Existing( stem + CompressedArticlesExtension );
         var inflated = plain ? null : await InflateAsync( articlesPath, cancellationToken ).ConfigureAwait( false );
         var info = new LexicalDictionaryInfo( settings.GetValueOrDefault( NameKey, Path.GetFileNameWithoutExtension( infoPath ) ),
-            string.IsNullOrWhiteSpace( language ) ? null : LanguageTag.Normalize( language ),
+            string.IsNullOrWhiteSpace( language ) ? null : normalizeLanguage( language ),
             articles.Length,
             settings.GetValueOrDefault( AuthorKey, "" ),
             settings.GetValueOrDefault( DescriptionKey, "" ),
@@ -115,14 +114,14 @@ public sealed class StarDictDictionary : ILexicalDictionary
         list.Add( index );
     }
 
-    private static string Existing( string path ) => File.Exists( path ) ? path : throw new FileNotFoundException( ErrorText.Format( ErrorText.StarDictFileMissing, Path.GetFileName( path ) ), path );
+    private static string Existing( string path ) => File.Exists( path ) ? path : throw new FileNotFoundException( StarDictText.Message( "StarDictFileMissing", Path.GetFileName( path ) ), path );
 
     private static Dictionary<string, string> ReadInfo( string path, string text )
     {
         var lines = text.Split( '\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries );
         if ( lines.Length == 0 || lines[ 0 ] != InfoHeader )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.StarDictInfoInvalid, Path.GetFileName( path ) ) );
+            throw new InvalidDataException( StarDictText.Message( "StarDictInfoInvalid", Path.GetFileName( path ) ) );
         }
 
         var settings = lines
@@ -133,7 +132,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
             .ToDictionary( group => group.Key, group => group.First()[ 1 ], StringComparer.Ordinal );
         if ( !settings.TryGetValue( VersionKey, out var version ) || !SupportedVersions.Contains( version ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.StarDictVersionNotSupported, version ?? "" ) );
+            throw new InvalidDataException( StarDictText.Message( "StarDictVersionNotSupported", version ?? "" ) );
         }
 
         return settings;
@@ -149,7 +148,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
         return await File.ReadAllBytesAsync( path, cancellationToken ).ConfigureAwait( false );
     }
 
-    private static InvalidDataException TooLarge( string path ) => new( ErrorText.Format( ErrorText.StarDictFileTooLarge, Path.GetFileName( path ), MaximumMemoryFileBytes / BytesPerMegabyte ) );
+    private static InvalidDataException TooLarge( string path ) => new( StarDictText.Message( "StarDictFileTooLarge", Path.GetFileName( path ), MaximumMemoryFileBytes / BytesPerMegabyte ) );
 
     /// <summary>A .dict.dz file is a gzip file with a random-access table that is not needed to read it whole.</summary>
     private static async Task<byte[]> InflateAsync( string path, CancellationToken cancellationToken )
@@ -182,7 +181,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
             var end = Array.IndexOf( index, ( byte ) 0, position );
             if ( end < 0 || end + 1 + offsetBytes + sizeof( int ) > index.Length )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.StarDictIndexInvalid, Path.GetFileName( path ) ) );
+                throw new InvalidDataException( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
             }
 
             var numbers = index.AsSpan( end + 1 );
@@ -203,7 +202,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
             var end = Array.IndexOf( forms, ( byte ) 0, position );
             if ( end < 0 || end + 1 + sizeof( int ) > forms.Length )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.StarDictIndexInvalid, Path.GetFileName( path ) ) );
+                throw new InvalidDataException( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
             }
 
             var index = BinaryPrimitives.ReadUInt32BigEndian( forms.AsSpan( end + 1 ) );

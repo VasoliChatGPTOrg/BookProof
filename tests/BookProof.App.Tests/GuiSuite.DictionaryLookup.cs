@@ -83,9 +83,13 @@ internal sealed partial class GuiSuite
         var cyrillic = LookUp( "реч", serbian, Add );
         Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && studio.Lexicon.Sources.Any( remembered => remembered.Path == serbian && remembered.Language == "sr" ),
             "The Serbian word did not carry its language to the look-up and its dictionary" );
-        var transliterated = LexicalLookup.Find( cyrillic[ 1 ].Dictionaries.Available, cyrillic[ 1 ].Word, cyrillic[ 1 ].Language );
+        var transliterated = LexicalLookup.Find( cyrillic[ 1 ].Dictionaries.Available, cyrillic[ 1 ].Word, cyrillic[ 1 ].Language, SerbianScript.OtherScript );
         Check( transliterated is { Status: LexicalLookupStatus.Found, Matches: [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "reč", Dictionary.Name: "srpski" } ] },
             "The Cyrillic word was not found in the Latin dictionary of its language" );
+        // #440 / #653: the module uses the application's existing script rules,
+        // including Latin digraphs and uppercase queries.
+        Check( SerbianScript.OtherScript( "љубав" ) == "ljubav" && SerbianScript.OtherScript( "knjiga" ) == "књига"
+            && SerbianScript.OtherScript( "БЕОГРАД" ) == "BEOGRAD", "The application's dictionary script conversion changed" );
 
         // The native dialog lists every article with its dictionary and words the missing states.
         var dialog = new DictionaryLookupDialog( first[ 1 ] with

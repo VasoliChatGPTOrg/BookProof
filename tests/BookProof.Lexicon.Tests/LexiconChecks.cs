@@ -1,11 +1,12 @@
 using System.Buffers.Binary;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Lexicon;
+using System.Globalization;
+using System.IO.Compression;
+using System.Text;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Lexicon.Tests;
 
 // Offline lexical dictionaries: the StarDict reader and the language-aware lookup (#440).
-internal sealed partial class CoreSuite
+internal static class LexiconChecks
 {
     /// <summary>
     /// Writes a StarDict dictionary as the format specifies it: the .ifo file, the .idx index with big-endian offsets
@@ -77,7 +78,7 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>Whether loading a dictionary is refused with <typeparamref name="TError"/> and exactly <paramref name="reason"/>.</summary>
-    private static async Task<bool> Refuses<TError>( Func<Task> load, string reason ) where TError : Exception
+    private static async Task<bool> Refuses<TError>( Func<Task> load, string? reason = null ) where TError : Exception
     {
         try
         {
@@ -85,7 +86,7 @@ internal sealed partial class CoreSuite
         }
         catch ( TError error )
         {
-            return error.Message == reason;
+            return reason is null || error.Message == reason;
         }
 
         return false;
@@ -105,8 +106,10 @@ internal sealed partial class CoreSuite
         }
     }
 
-    private async Task LexicalDictionaryChecks()
+    internal static async Task<int> RunAsync()
     {
+        var failed = 0;
+
         // Issue #440 ("Provider-neutral offline lexical dictionaries distinct from spelling lists; evaluate licensed
         // import format, e.g. StarDict, Unicode words, ... lemma/inflection ..., definitions/POS/translation and
         // attribution, missing/error states"; "Test real dictionary files, missing/ambiguous word ..., cancellation"):
@@ -115,7 +118,7 @@ internal sealed partial class CoreSuite
         await Test( "StarDict dictionaries are read plain and compressed, with narrow and wide offsets, typed parts, homographs and listed forms, and damaged files are refused",
             () => InLexiconFolder( async folder =>
             {
-                var english = await StarDictDictionary.LoadAsync( WriteStarDict( folder,
+                var english = await ReadDictionaryAsync( WriteStarDict( folder,
                     "english",
                     [
                         ( "Bank", Text( "a proper name" ) ),
@@ -141,7 +144,7 @@ internal sealed partial class CoreSuite
                 Check( english.Find( "naïve" ) is [ { Kind: LexicalMatchKind.Exact, Entry.Headword: "naïve" } ], "A decomposed spelling does not find the composed headword" );
 
                 // Typed parts without a type sequence, wide offsets and compressed articles.
-                var typed = await StarDictDictionary.LoadAsync( WriteStarDict( folder,
+                var typed = await ReadDictionaryAsync( WriteStarDict( folder,
                     "typed",
                     [
                         ( "kuća", Joined( Text( "t" ),
@@ -164,29 +167,29 @@ internal sealed partial class CoreSuite
                 Check( typed.Info.Language is null && typed.Find( "kuća" ) is [ { Entry.Parts: [ { Kind: LexicalTextKind.Phonetic, Text: "kûtɕa" }, { Kind: LexicalTextKind.Html, Text: "<b>house</b>, home" }, { Kind: LexicalTextKind.Plain, Text: "noun, feminine" } ] } ]
                                                    && typed.Find( "more" ) is [ { Entry.Parts: [ { Text: "sea" } ] } ],
                     "Typed parts, wide offsets or compressed articles are not read; a binary part is not skipped" );
-                var sequenced = await StarDictDictionary.LoadAsync( WriteStarDict( folder, "sequenced", [ ( "reč", Joined( Text( "rêːtʃ" ), [ 0 ], Text( "word" ) ) ) ], sequence: "tm", version: "3.0.0" ), "sr-Latn" );
+                var sequenced = await ReadDictionaryAsync( WriteStarDict( folder, "sequenced", [ ( "reč", Joined( Text( "rêːtʃ" ), [ 0 ], Text( "word" ) ) ) ], sequence: "tm", version: "3.0.0" ), "sr-Latn" );
                 Check( sequenced.Find( "reč" ) is [ { Entry.Parts: [ { Kind: LexicalTextKind.Phonetic, Text: "rêːtʃ" }, { Kind: LexicalTextKind.Plain, Text: "word" } ] } ],
                     "A type sequence of two parts is not read" );
 
                 using var cancelled = new CancellationTokenSource();
                 await cancelled.CancelAsync();
-                Check( Cancelled( () => english.Find( "bank", cancelled.Token ) ) && await RefusedAsync<OperationCanceledException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.ifo" ), "en", cancelled.Token ) ),
+                Check( await Refuses<OperationCanceledException>( () => Task.FromResult( english.Find( "bank", cancelled.Token ) ) ) && await Refuses<OperationCanceledException>( () => ReadDictionaryAsync( Path.Combine( folder, "english.ifo" ), "en", cancelled.Token ) ),
                     "A cancelled lookup or load was not stopped" );
 
                 // Refusals name what is wrong and nothing is written to the folder.
                 var files = Directory.GetFiles( folder ).Order().ToArray();
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "english.idx" ), "en", CancellationToken.None ), ErrorText.StarDictInfoFileExpected ), "A file that is not an .ifo was accepted" );
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( Path.Combine( folder, "english.idx" ), "en", CancellationToken.None ), "Choose the .ifo file of a StarDict dictionary." ), "A file that is not an .ifo was accepted" );
                 await File.WriteAllTextAsync( Path.Combine( folder, "other.ifo" ), "Some other file\nversion=2.4.2\n", CancellationToken.None );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "other.ifo" ), "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictInfoInvalid, "other.ifo" ) ),
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( Path.Combine( folder, "other.ifo" ), "en", CancellationToken.None ), "other.ifo is not a StarDict dictionary information file." ),
                     "A foreign information file was accepted" );
                 var old = WriteStarDict( folder, "old", [ ( "a", Text( "b" ) ) ], version: "1.0" );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( old, "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictVersionNotSupported, "1.0" ) ), "An unsupported version was accepted" );
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( old, "en", CancellationToken.None ), "StarDict version “1.0” is not supported." ), "An unsupported version was accepted" );
                 var lonely = WriteStarDict( folder, "lonely", [ ( "a", Text( "b" ) ) ] );
                 File.Delete( Path.Combine( folder, "lonely.dict" ) );
-                Check( await Refuses<FileNotFoundException>( () => StarDictDictionary.LoadAsync( lonely, "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictFileMissing, "lonely.dict.dz" ) ), "A dictionary without its articles was accepted" );
+                Check( await Refuses<FileNotFoundException>( () => ReadDictionaryAsync( lonely, "en", CancellationToken.None ), "The StarDict file lonely.dict.dz is missing." ), "A dictionary without its articles was accepted" );
                 var damaged = WriteStarDict( folder, "damaged", [ ( "a", Text( "b" ) ) ] );
                 File.WriteAllBytes( Path.Combine( folder, "damaged.idx" ), "a\0\0\0"u8 );
-                Check( await Refuses<InvalidDataException>( () => StarDictDictionary.LoadAsync( damaged, "en", CancellationToken.None ), ErrorText.Format( ErrorText.StarDictIndexInvalid, "damaged.idx" ) ), "A truncated index was accepted" );
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( damaged, "en", CancellationToken.None ), "The StarDict file damaged.idx is damaged." ), "A truncated index was accepted" );
                 Check( files.All( File.Exists ), "Reading a dictionary removed one of its files" );
             } ) );
 
@@ -217,26 +220,26 @@ internal sealed partial class CoreSuite
                     "The word of a caret or selection in markup is a tag name, or the first selected word is missed" );
 
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
-                var serbian = LexicalLookup.Find( all, "sat", "sr-Latn-RS" );
-                var inEnglish = LexicalLookup.Find( all, "sat", "en-US" );
+                var serbian = Find( all, "sat", "sr-Latn-RS" );
+                var inEnglish = Find( all, "sat", "en-US" );
                 Check( serbian is { Status: LexicalLookupStatus.Found, Word: "sat", Matches: [ { Entry.Parts: [ { Text: "hour; clock" } ] } ] } && inEnglish.Matches is [ { Entry.Parts: [ { Text: "past tense of sit" } ] } ]
-                    && LexicalLookup.Find( all, "sat", null ).Matches.Length == 3 && LexicalLookup.Find( all, "sat", "de" ).Matches is [ { Dictionary.Language: null } ],
+                    && Find( all, "sat", null ).Matches.Length == 3 && Find( all, "sat", "de" ).Matches is [ { Dictionary.Language: null } ],
                     "A word is not looked up in the dictionaries of its language, with the unassigned one as the fallback" );
 
                 // Serbian is read in either script, and a listed form leads to its headword after an exact one would.
-                Check( LexicalLookup.Find( all, "љубав", "sr" ).Matches is [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "ljubav" } ]
-                       && LexicalLookup.Find( all, "knjiga", "sr-Latn" ).Matches is [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "књига", Dictionary.Language: "sr-Cyrl" } ]
-                       && LexicalLookup.Find( all, "БЕОГРАД", "sr-Cyrl" ).Matches is [ { Entry.Headword: "Beograd" } ] && LexicalLookup.Find( all, "sati", "sr" ).Matches is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "sat" } ]
-                       && LexicalLookup.Find( [ english ], "љубав", "en" ).Status == LexicalLookupStatus.NotFound,
+                Check( Find( all, "љубав", "sr" ).Matches is [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "ljubav" } ]
+                       && Find( all, "knjiga", "sr-Latn" ).Matches is [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "књига", Dictionary.Language: "sr-Cyrl" } ]
+                       && Find( all, "БЕОГРАД", "sr-Cyrl" ).Matches is [ { Entry.Headword: "Beograd" } ] && Find( all, "sati", "sr" ).Matches is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "sat" } ]
+                       && Find( [ english ], "љубав", "en" ).Status == LexicalLookupStatus.NotFound,
                     "A Serbian word is not found in the other script, or another language is transliterated" );
 
-                Check( LexicalLookup.Find( all, "zzz", "sr" ) is { Status: LexicalLookupStatus.NotFound, Matches.IsEmpty: true } && LexicalLookup.Find( [ english ], "sat", "sr" ).Status == LexicalLookupStatus.NoDictionary
-                    && LexicalLookup.Find( [], "sat", null ).Status == LexicalLookupStatus.NoDictionary && LexicalLookup.Find( all, " — ", "sr" ).Status == LexicalLookupStatus.NoWord
-                    && LexicalLookup.Find( all, "  sat ", "en" ) is { Status: LexicalLookupStatus.Found, Word: "sat" },
+                Check( Find( all, "zzz", "sr" ) is { Status: LexicalLookupStatus.NotFound, Matches.IsEmpty: true } && Find( [ english ], "sat", "sr" ).Status == LexicalLookupStatus.NoDictionary
+                    && Find( [], "sat", null ).Status == LexicalLookupStatus.NoDictionary && Find( all, " — ", "sr" ).Status == LexicalLookupStatus.NoWord
+                    && Find( all, "  sat ", "en" ) is { Status: LexicalLookupStatus.Found, Word: "sat" },
                     "A missing word, a missing dictionary and a missing word to look up are not told apart" );
                 using var cancelled = new CancellationTokenSource();
                 await cancelled.CancelAsync();
-                Check( Cancelled( () => LexicalLookup.Find( all, "sat", "sr", cancelled.Token ) ), "A cancelled lookup was not stopped" );
+                Check( await Refuses<OperationCanceledException>( () => Task.FromResult( Find( all, "sat", "sr", cancelled.Token ) ) ), "A cancelled lookup was not stopped" );
 
                 // #440 "Optional explicit online lookup": the address carries only the word, in the edition of its language;
                 // an unusable language tag falls back to the default edition and no word gives no address.
@@ -248,15 +251,71 @@ internal sealed partial class CoreSuite
                 return;
 
                 Task<StarDictDictionary> Load( string name, string? language, ( string Headword, byte[] Article )[] entries, ( string Form, int Index )[]? forms = null ) =>
-                    StarDictDictionary.LoadAsync( WriteStarDict( folder, name, entries, forms: forms ), language, CancellationToken.None );
+                    ReadDictionaryAsync( WriteStarDict( folder, name, entries, forms: forms ), language, CancellationToken.None );
 
                 string? At( string fragment, int inside = 1 ) => LexicalLookup.WordAt( sentence, sentence.IndexOf( fragment, StringComparison.Ordinal ) + inside );
                 int In( string fragment ) => markup.IndexOf( fragment, StringComparison.Ordinal );
             } ) );
-        return;
+        // #653 and #521: moving the backend into a package must ship both Serbian
+        // satellite catalogs as well as the neutral dictionary diagnostics.
+        await Test( "The dictionary package serves its Serbian Latin and Cyrillic diagnostics",
+            async () =>
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( "wrong.idx", null ), "Izaberite .ifo datoteku StarDict rečnika." ) );
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( "wrong.idx", null ), "Изаберите .ifo датотеку StarDict речника." ) );
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
+        } );
+        return failed == 0 ? 0 : 1;
+
+        async Task Test( string name, Func<Task> body )
+        {
+            try
+            {
+                await body();
+                Console.WriteLine( "PASS " + name );
+            }
+            catch ( Exception error )
+            {
+                Console.WriteLine( "FAIL " + name + ": " + error );
+                failed ++;
+            }
+        }
 
         static byte[] Text( string text ) => Encoding.UTF8.GetBytes( text );
 
         static byte[] Joined( params byte[][] parts ) => [ .. parts.SelectMany( part => part ) ];
+    }
+
+    private static Task<StarDictDictionary> ReadDictionaryAsync( string path, string? language, CancellationToken cancellationToken = default ) =>
+        StarDictDictionary.LoadAsync( path, language, tag => tag, cancellationToken );
+
+    private static LexicalLookupResult Find( ILexicalDictionary[] dictionaries, string word, string? language, CancellationToken cancellationToken = default ) =>
+        LexicalLookup.Find( dictionaries, word, language, OtherScript, cancellationToken );
+
+    // Only these inputs need a second spelling in the fixture. The application
+    // supplies Core's SerbianScript, exercised together with lookup by the GUI suite.
+    private static string? OtherScript( string word ) => word switch
+    {
+        "љубав" => "ljubav",
+        "knjiga" => "књига",
+        "БЕОГРАД" => "BEOGRAD",
+        _ => null
+    };
+
+    private static void Check( bool condition, string message = "Assertion failed" )
+    {
+        if ( !condition )
+        {
+            throw new InvalidOperationException( message );
+        }
     }
 }

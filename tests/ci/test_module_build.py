@@ -92,13 +92,13 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertIn('Undeclared module dependency', targets)
             self.assertIn('BookProofResolvedModule', targets)
 
-    def test_composition_module_has_separate_owned_and_integrated_analysis(self):
-        # #667 and #670: the real pilot's source and tests are inspected in their
+    def test_registered_modules_have_separate_owned_and_integrated_analysis(self):
+        # #667, #670 and #653: registered source and tests are inspected in each
         # module job and omitted from the integrated solution and Qodana scope.
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         composition = plan(registry, tracked(ROOT))
-        pilot = next(m for m in composition['modules'] if m['id'] == 'BookProof.Module.Composition')
-        owned_projects = [pilot['project'], *(t['project'] for t in pilot['tests'])]
+        modules = composition['modules']
+        self.assertLessEqual({'BookProof.Module.Composition', 'BookProof.Module.Lexicon'}, {m['id'] for m in modules})
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -107,19 +107,23 @@ class ModuleBuildTests(unittest.TestCase):
             solution = WORK + '/BookProof.Integrated.slnx'
             projects = {p.get('Path') for p in ET.parse(root / solution).iter('Project')}
             self.assertIn('../../src/BookProof.App/BookProof.App.csproj', projects)
-            for project in owned_projects:
-                self.assertNotIn('../../' + project, projects)
-
         integrated = config(ROOT, solution, 'integration', 'all')
-        source = config(ROOT, WORK + '/Inspect.source.slnx', pilot['id'], 'source')
-        tests = config(ROOT, WORK + '/Inspect.tests.slnx', pilot['id'], 'tests')
-        source_root, test_root = (json.dumps(str(Path(p).parent)) for p in owned_projects)
-        self.assertIn(source_root, integrated)
-        self.assertIn(test_root, integrated)
-        self.assertNotIn(source_root, source)
-        self.assertIn(test_root, source)
-        self.assertIn(source_root, tests)
-        self.assertNotIn(test_root, tests)
+        for module in modules:
+            with self.subTest(module=module['id']):
+                source = config(ROOT, WORK + '/Inspect.source.slnx', module['id'], 'source')
+                tests = config(ROOT, WORK + '/Inspect.tests.slnx', module['id'], 'tests')
+                source_project = module['project']
+                source_root = json.dumps(str(Path(source_project).parent))
+                self.assertNotIn('../../' + source_project, projects)
+                self.assertIn(source_root, integrated)
+                self.assertNotIn(source_root, source)
+                self.assertIn(source_root, tests)
+                for test in module['tests']:
+                    test_root = json.dumps(str(Path(test['project']).parent))
+                    self.assertNotIn('../../' + test['project'], projects)
+                    self.assertIn(test_root, integrated)
+                    self.assertIn(test_root, source)
+                    self.assertNotIn(test_root, tests)
 
     @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
     def test_binary_mode_msbuild_rejects_direct_references_to_registered_modules(self):

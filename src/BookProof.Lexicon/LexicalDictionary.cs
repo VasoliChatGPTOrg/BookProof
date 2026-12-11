@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Lexicon;
 
@@ -144,7 +143,7 @@ public static class LexicalLookup
         return same.IsEmpty ? [ .. all.Where( dictionary => Primary( dictionary.Info.Language ) is null ) ] : same;
     }
 
-    public static LexicalLookupResult Find( IEnumerable<ILexicalDictionary> dictionaries, string word, string? language, CancellationToken cancellationToken = default )
+    public static LexicalLookupResult Find( IEnumerable<ILexicalDictionary> dictionaries, string word, string? language, Func<string, string?> otherSerbianScript, CancellationToken cancellationToken = default )
     {
         var query = word.Trim().Normalize( NormalizationForm.FormC );
         if ( query.Length == 0 || !query.Any( IsWordCharacter ) )
@@ -157,7 +156,7 @@ public static class LexicalLookup
         {
             cancellationToken.ThrowIfCancellationRequested();
             var found = dictionary.Find( query, cancellationToken );
-            if ( found.IsEmpty && Primary( dictionary.Info.Language ?? language ) == Serbian && SerbianScript.OtherScript( query ) is { } other )
+            if ( found.IsEmpty && Primary( dictionary.Info.Language ?? language ) == Serbian && otherSerbianScript( query ) is { } other )
             {
                 found = [ .. dictionary.Find( other, cancellationToken ).Select( match => match with
                 {

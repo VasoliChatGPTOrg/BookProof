@@ -2453,24 +2453,6 @@ POSLE
   <data name="StructureSpineItemNotADocument" xml:space="preserve">
     <value>Stavka redosleda čitanja {0} nije čitljiv XHTML dokument.</value>
   </data>
-  <data name="StarDictInfoFileExpected" xml:space="preserve">
-    <value>Izaberite .ifo datoteku StarDict rečnika.</value>
-  </data>
-  <data name="StarDictInfoInvalid" xml:space="preserve">
-    <value>{0} nije informaciona datoteka StarDict rečnika.</value>
-  </data>
-  <data name="StarDictVersionNotSupported" xml:space="preserve">
-    <value>StarDict verzija „{0}“ nije podržana.</value>
-  </data>
-  <data name="StarDictFileMissing" xml:space="preserve">
-    <value>Nedostaje StarDict datoteka {0}.</value>
-  </data>
-  <data name="StarDictIndexInvalid" xml:space="preserve">
-    <value>StarDict datoteka {0} je oštećena.</value>
-  </data>
-  <data name="StarDictFileTooLarge" xml:space="preserve">
-    <value>StarDict datoteka {0} je veća od podržanih {1} MB.</value>
-  </data>
   <data name="DrawOnTextToAddInk" xml:space="preserve">
     <value>Crtajte po pasusu da biste dodali mastilo.</value>
   </data>

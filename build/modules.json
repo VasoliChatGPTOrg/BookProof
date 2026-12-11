@@ -11,6 +11,17 @@
           "kind": "run"
         }
       ]
+    },
+    {
+      "id": "BookProof.Module.Lexicon",
+      "version": "1.0.0",
+      "project": "src/BookProof.Lexicon/BookProof.Lexicon.csproj",
+      "tests": [
+        {
+          "project": "tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj",
+          "kind": "run"
+        }
+      ]
     }
   ],
   "contracts": []

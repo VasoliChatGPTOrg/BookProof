@@ -131,7 +131,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
 
     private void LookUp()
     {
-        Result = LexicalLookup.Find( _request.Dictionaries.Available, _word.Text ?? "", Language );
+        Result = LexicalLookup.Find( _request.Dictionaries.Available, _word.Text ?? "", Language, SerbianScript.OtherScript );
         _results.ItemsSource = Result.Matches
             .Select( match => new DialogOption<LexicalMatch>( match, DictionaryLookupText.Row( match ) ) )
             .ToArray();
