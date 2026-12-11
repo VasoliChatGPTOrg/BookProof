@@ -442,6 +442,41 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (profile import and export): individual valid rules can exceed the file limit together. Reject
+        // that export before replacing an existing readable file, using the same size limit as the reader.
+        await Test( "Export refuses an oversized print profile before replacing an existing readable file",
+            async () =>
+            {
+                var profile = PrintProfiles.Create( "novel", "Novel" );
+                var text = new string( 'a', 4096 );
+                var rule = new PrintTransformRule( PrintRuleKind.Text, true, text, text );
+                var large = PrintProfiles.WithRules( profile, [ .. Enumerable.Repeat( rule, PrintProfiles.MaximumRules ) ] );
+                var folder = Directory.CreateTempSubdirectory( "bookproof-profile-limit" );
+                try
+                {
+                    var destination = Path.Combine( folder.FullName, "novel" + PrintProfileFile.FileExtension );
+                    await PrintProfileFile.WriteAsync( profile, destination, [] );
+                    var before = await File.ReadAllBytesAsync( destination );
+                    try
+                    {
+                        await PrintProfileFile.WriteAsync( large, destination, [] );
+                        Check( false, "Export accepted a profile larger than the reader supports" );
+                    }
+                    catch ( InvalidDataException error )
+                    {
+                        Check( error.Message == ErrorText.Format( ErrorText.ThePrintProfileFileIsTooLarge, PrintProfileFile.MaximumCharacters ) );
+                    }
+
+                    var after = await File.ReadAllBytesAsync( destination );
+                    Check( before.SequenceEqual( after ), "The refused export changed the existing profile file" );
+                    Check( PrintProfileFile.Parse( await File.ReadAllTextAsync( destination ) ) == profile );
+                }
+                finally
+                {
+                    folder.Delete( recursive: true );
+                }
+            } );
+
         // Issue #444 (per-profile settings apart from user presets): a project carries its own copy of the profile, so
         // replacing or removing the preset it started from never changes the project, a change to the project's copy never
         // reaches the preset, and both copies keep what a newer application wrote.

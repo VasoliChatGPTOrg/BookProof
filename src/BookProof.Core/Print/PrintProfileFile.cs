@@ -55,7 +55,7 @@ public static class PrintProfileFile
     private const int CurrentVersion = 1;
     public const string FileExtension = ".bpprint";
 
-    /// <summary>The largest file read; a profile with long stylesheets and many rules stays well below it.</summary>
+    /// <summary>The maximum character count accepted when importing or exporting a profile file.</summary>
     public const int MaximumCharacters = 2 * 1024 * 1024;
 
     internal const string SettingsField = "settings", RulesField = "rules";
@@ -153,10 +153,7 @@ public static class PrintProfileFile
     /// <exception cref="InvalidDataException">The file is not a usable print profile.</exception>
     public static PrintProfile Parse( string json )
     {
-        if ( json.Length > MaximumCharacters )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ThePrintProfileFileIsTooLarge, MaximumCharacters ) );
-        }
+        VerifyLength( json );
 
         try
         {
@@ -212,8 +209,20 @@ public static class PrintProfileFile
     }
 
     public static Task WriteAsync( PrintProfile profile, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
-        => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( profile ), protectedPaths,
+    {
+        var json = Serialize( profile );
+        VerifyLength( json );
+        return OutputFile.WriteTextAsync( destination, FileExtension, json, protectedPaths,
             ErrorText.ChoosePrintProfileDestination, ErrorText.ThePrintProfileFileMustUseADifferentPath, ct );
+    }
+
+    private static void VerifyLength( string json )
+    {
+        if ( json.Length > MaximumCharacters )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.ThePrintProfileFileIsTooLarge, MaximumCharacters ) );
+        }
+    }
 
     private static PrintProfile ReadSettings( PrintProfile profile, JsonElement settings )
     {
