@@ -44,15 +44,13 @@ public static class ModuleComposition
             var module = enabled[ id ];
             var required = module.Descriptor.Required.IsDefault ? ImmutableArray<ModuleId>.Empty : module.Descriptor.Required;
             var optional = module.Descriptor.Optional.IsDefault ? ImmutableArray<ModuleId>.Empty : module.Descriptor.Optional;
-            foreach ( var dependency in required )
+            foreach ( var dependency in required.Concat( optional.Where( enabled.ContainsKey ) ).OrderBy( dependency => dependency.Value, StringComparer.Ordinal ) )
             {
                 if ( !enabled.ContainsKey( dependency ) )
                 {
                     throw new InvalidOperationException( $"Module '{id.Value}' requires missing or disabled module '{dependency.Value}'." );
                 }
-            }
-            foreach ( var dependency in required.Concat( optional.Where( enabled.ContainsKey ) ).OrderBy( dependency => dependency.Value, StringComparer.Ordinal ) )
-            {
+
                 Visit( dependency );
             }
 

@@ -66,6 +66,36 @@ jobs:
       checks: write
     secrets: inherit
 
+  global-inspectcode:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Inspect the complete source solution and its public API usage
+        run: |
+          dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+          dotnet build BookProof.slnx -c Debug -m:1
+          mkdir -p artifacts/inspectcode-global
+          "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode-global/inspectcode.sarif
+          python3 scripts/check_sarif.py artifacts/inspectcode-global/inspectcode.sarif
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: inspectcode-global
+          path: artifacts/inspectcode-global/
+          if-no-files-found: error
+
   global-codeql:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

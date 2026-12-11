@@ -48,6 +48,18 @@ class SarifGateTests(unittest.TestCase):
             findings(report)
 
 
+class ModularInspectionTests(unittest.TestCase):
+    # #670, build 938: a package's source-only solution cannot see downstream
+    # callers. Keep local hints strict and check global usage on the whole graph.
+    def test_solution_wide_usage_analysis_has_a_full_source_job(self):
+        builder = (ROOT / 'scripts/module_build.py').read_text()
+        review = (ROOT / '.github/workflows/code-quality-review.yml').read_text()
+        self.assertIn("'--no-build', '--no-swea',\n           '--severity=HINT'", builder)
+        self.assertIn('scripts/check_sarif.py', builder)
+        self.assertIn('inspectcode BookProof.slnx --no-build --swea --severity=HINT', review)
+        self.assertIn('scripts/check_sarif.py artifacts/inspectcode-global/inspectcode.sarif', review)
+
+
 class InspectionRatchetTests(unittest.TestCase):
     """#543, owner request of 2026-12-06: suggestions and hints are counted against a number that cannot grow."""
 

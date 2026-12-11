@@ -288,8 +288,9 @@ def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
            *('-p:' + p for p in properties))
     report_dir.mkdir(parents=True, exist_ok=True)
     report = report_dir / (kind + '.sarif')
-    # The narrow solution, not a report-only file mask, is the inspection scope.
-    invoke(root, jb, 'inspectcode', str(solution), '--no-build', '--swea',
+    # Public API usage needs the downstream projects. The full-source periodic
+    # job enables SWEA on the complete solution; this job checks local findings.
+    invoke(root, jb, 'inspectcode', str(solution), '--no-build', '--no-swea',
            '--severity=HINT',
            '--exclude=**/external/**;**/bin/**;**/obj/**',
            '--properties=' + ';'.join(properties),
