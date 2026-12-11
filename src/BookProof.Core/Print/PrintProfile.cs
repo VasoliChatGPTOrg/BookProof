@@ -86,7 +86,7 @@ public static class PrintProfiles
 
     /// <summary>Whether the profile states the setting or holds a refused value for it, so that a reset would change the profile.</summary>
     public static bool Holds( PrintProfile profile, string key ) => profile.Values.ContainsKey( key ) || profile.RefusedSettings.ContainsKey( key )
-        || key == PrintFrontMatter.CoverFileKey && profile.EmbeddedCover is not null;
+        || key == PrintFrontMatter.CoverFileKey && ( profile.EmbeddedCover is not null || profile.UnknownFields.ContainsKey( PrintProfileFile.EmbeddedCoverField ) );
 
     /// <summary>Whether the profile states a value other than the default; the inspector marks such a setting as changed.</summary>
     public static bool IsModified( PrintProfile profile, string key ) => profile.Values.TryGetValue( key, out var stated ) && stated != Definition( key ).Default
@@ -139,7 +139,8 @@ public static class PrintProfiles
     {
         Values = profile.Values.Remove( key ),
         RefusedSettings = profile.RefusedSettings.Remove( key ),
-        EmbeddedCover = key == PrintFrontMatter.CoverFileKey ? null : profile.EmbeddedCover
+        EmbeddedCover = key == PrintFrontMatter.CoverFileKey ? null : profile.EmbeddedCover,
+        UnknownFields = key == PrintFrontMatter.CoverFileKey ? profile.UnknownFields.Remove( PrintProfileFile.EmbeddedCoverField ) : profile.UnknownFields
     };
 
     /// <summary>Resets every setting of a category, with the refused values the file held for them; resetting the rule category removes the rules.</summary>
@@ -153,12 +154,16 @@ public static class PrintProfiles
             };
         }
 
+        if ( category == PrintSettingCategory.CoverAndMetadata )
+        {
+            profile = Reset( profile, PrintFrontMatter.CoverFileKey );
+        }
+
         string[] keys = [ .. PrintSettingRegistry.In( category ).Select( definition => definition.Key ) ];
         return profile with
         {
             Values = profile.Values.RemoveRange( keys ),
-            RefusedSettings = profile.RefusedSettings.RemoveRange( keys ),
-            EmbeddedCover = category == PrintSettingCategory.CoverAndMetadata ? null : profile.EmbeddedCover
+            RefusedSettings = profile.RefusedSettings.RemoveRange( keys )
         };
     }
 
@@ -173,8 +178,7 @@ public static class PrintProfiles
     public static PrintProfile WithEmbeddedCover( PrintProfile profile, string name, ImmutableArray<byte> bytes ) =>
         Reset( profile, PrintFrontMatter.CoverFileKey ) with
         {
-            EmbeddedCover = PrintProfileCoverAsset.Read( name, bytes ) ?? throw new InvalidDataException( ErrorText.PrintProfileEmbeddedCoverNotValid ),
-            UnknownFields = profile.UnknownFields.Remove( PrintProfileFile.EmbeddedCoverField )
+            EmbeddedCover = PrintProfileCoverAsset.Read( name, bytes ) ?? throw new InvalidDataException( ErrorText.PrintProfileEmbeddedCoverNotValid )
         };
 
     /// <summary>Replaces the ordered rules.</summary>

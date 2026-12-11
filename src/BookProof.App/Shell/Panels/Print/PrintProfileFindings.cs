@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -89,10 +90,13 @@ internal sealed class PrintProfileFindings
     /// What a finding means here, with its place in the file: a refused value names its setting and the value as written,
     /// and says that the field inherits; a field this version does not know is kept unchanged.
     /// </summary>
-    private static string Caption( PrintProfileFinding finding ) => finding.Setting is { } setting
-        ? UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) )
-        : UiText.Format( finding.Kind == PrintProfileFindingKind.UnsupportedSetting ? UiText.PrintSettingsFindingUnsupportedSetting : UiText.PrintSettingsUnsupportedField,
-            finding.Path );
+    private static string Caption( PrintProfileFinding finding ) => finding switch
+    {
+        { Kind: PrintProfileFindingKind.RefusedEmbeddedCover } => ErrorText.PrintProfileEmbeddedCoverNotValid,
+        { Setting: { } setting } => UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) ),
+        { Kind: PrintProfileFindingKind.UnsupportedSetting } => UiText.Format( UiText.PrintSettingsFindingUnsupportedSetting, finding.Path ),
+        _ => UiText.Format( UiText.PrintSettingsUnsupportedField, finding.Path )
+    };
 
     /// <summary>Enter moves the focus from the list to the field of the selected refused value.</summary>
     private void ListKeyDown( object? sender, KeyEventArgs e )

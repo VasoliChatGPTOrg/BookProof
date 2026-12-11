@@ -293,7 +293,7 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
-        // Issue #444 (asset validation): an invalid embedded image inherits the usual cover while its bytes and other settings round-trip.
+        // Issue #444 (asset validation and reset): a refused image inherits the usual cover and round-trips until the cover is reset.
         await Test( "An unusable embedded cover stays in the profile as written without preventing other settings from loading",
             () =>
             {
@@ -303,10 +303,16 @@ internal sealed partial class CoreSuite
                     """;
                 var read = PrintProfileFile.Parse( json );
                 Check( read.EmbeddedCover is null && PrintProfiles.Value( read, "gutter" ) == Of( 6m ) &&
-                       PrintProfileFile.Findings( read ) is [ { Path: "embeddedCover" } refused ] &&
+                       PrintProfileFile.Findings( read ) is [ { Kind: PrintProfileFindingKind.RefusedEmbeddedCover, Path: "embeddedCover", Setting.Key: "coverFile" } refused ] &&
                        refused.WrittenValue == """{"name":"cover.png","data":"not base64"}""",
                     "An invalid embedded cover was applied, hid an unrelated setting, or lost its original data" );
                 Check( PrintProfileFile.Restore( PrintProfileFile.Serialize( read ) ) == read, "Saving the profile lost the refused image" );
+                const string coverKey = "coverFile";
+                var fieldReset = PrintProfiles.Reset( read, coverKey );
+                var categoryReset = PrintProfiles.Reset( read, PrintSettingCategory.CoverAndMetadata );
+                Check( PrintProfiles.Holds( read, coverKey ) && !PrintProfiles.Holds( fieldReset, coverKey ) &&
+                       PrintProfileFile.Findings( fieldReset ).IsEmpty && fieldReset == categoryReset && PrintProfiles.Value( fieldReset, "gutter" ) == Of( 6m ),
+                    "Resetting the cover did not discard its refused asset independently of unrelated settings" );
                 return Task.CompletedTask;
             } );
 

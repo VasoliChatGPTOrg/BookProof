@@ -3,6 +3,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Vipl.BookProof.App.Print;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -149,6 +150,23 @@ internal sealed partial class GuiSuite
                PrintProfileFile.Restore( studio.State.PrintProfile ) == panel.Profile,
             "The menu did not embed the selected file into the project's profile" );
         Check( panel.UndoChange() && panel.Profile == portable, "Embedding the selected cover was not a single undo step" );
+
+        // Issue #444: a refused embedded asset reveals the cover setting and an explicit reset can be undone.
+        ImportPrintProfileFile( studio, "refused-cover.bpprint", """
+            {"format":"bookproof-print-profile","version":1,"id":"refused-cover","name":"Refused cover",
+             "settings":{"gutter":6},"embeddedCover":{"name":"cover.png","data":"not base64"}}
+            """ );
+        var refused = panel.Profile;
+        panel.Reveal( PrintSettingCategory.PageSetup );
+        panel.Findings.List.SelectedIndex = 0;
+        Dispatcher.UIThread.RunJobs();
+        Check( panel.ShownCategory == PrintSettingCategory.CoverAndMetadata && panel.Findings.Captions.SequenceEqual( [ ErrorText.PrintProfileEmbeddedCoverNotValid ] ) &&
+               panel.ResetOf( "coverFile" ) is { IsEnabled: true } && panel.FileFieldOf( "coverFile" ) is { Preview.IsVisible: false },
+            "The refused cover did not report its problem or offer a reset while using the usual cover" );
+        Press( panel.ResetOf( "coverFile" )! );
+        Check( panel.FindingsShown.Count == 0 && PrintProfiles.Value( panel.Profile, "gutter" ).Number == 6m &&
+               panel.UndoChange() && panel.Profile == refused,
+            "Resetting the refused cover lost an unrelated setting or was not undoable" );
 
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && File.Exists( image ),
             "Picking, previewing or printing the replacement cover changed the book, a draft or the image" );

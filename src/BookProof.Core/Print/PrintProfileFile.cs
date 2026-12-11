@@ -19,7 +19,10 @@ public enum PrintProfileFindingKind
     UnknownRuleField,
 
     /// <summary>A field of the file beside its format, version, identity, name, settings and rules.</summary>
-    UnknownFileField
+    UnknownFileField,
+
+    /// <summary>The profile carries an embedded cover value that it cannot use.</summary>
+    RefusedEmbeddedCover
 }
 
 /// <summary>
@@ -38,8 +41,13 @@ public sealed record PrintProfileFinding( PrintProfileFindingKind Kind, string N
         _ => Name
     };
 
-    /// <summary>The registry setting whose field the finding is about, for a refused value; null for a field this version does not know.</summary>
-    public PrintSettingDefinition? Setting => Kind == PrintProfileFindingKind.RefusedValue ? PrintSettingRegistry.Find( Name ) : null;
+    /// <summary>The inspector setting for a refused value or embedded cover; null for a field this version does not know.</summary>
+    public PrintSettingDefinition? Setting => Kind switch
+    {
+        PrintProfileFindingKind.RefusedValue => PrintSettingRegistry.Find( Name ),
+        PrintProfileFindingKind.RefusedEmbeddedCover => PrintSettingRegistry.Find( PrintFrontMatter.CoverFileKey ),
+        _ => null
+    };
 }
 
 /// <summary>
@@ -162,6 +170,10 @@ public static class PrintProfileFile
                 Name = EmbeddedCoverField + "." + field.Name
             } ),
         .. KeptFindings( profile.UnknownFields, PrintProfileFindingKind.UnknownFileField )
+            .Select( field => field.Name == EmbeddedCoverField ? field with
+            {
+                Kind = PrintProfileFindingKind.RefusedEmbeddedCover
+            } : field )
     ];
 
     /// <summary>
