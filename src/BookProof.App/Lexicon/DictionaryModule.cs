@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Lexicon;
@@ -19,9 +20,8 @@ internal sealed class DictionaryModule : IBookProofModule, IStudioCommandModule
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( provider => new LexicalDictionaryLibrary( Path.Combine(
-            Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!,
-            LexicalDictionaryLibrary.SettingsFileName ) ) );
+        services.AddSingleton<ILexicalDictionarySourceStore, DictionaryPreferenceFile>();
+        services.AddSingleton( provider => new LexicalDictionaryLibrary( provider.GetRequiredService<ILexicalDictionarySourceStore>(), LanguageTag.Normalize ) );
         services.AddSingleton<IDictionaryLookupDialogs, DictionaryLookupDialogs>();
         services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();
     }

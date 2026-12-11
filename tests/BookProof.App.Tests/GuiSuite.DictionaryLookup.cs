@@ -49,6 +49,7 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Words</title></head><body><p>The river bank was high. <span lang='sr'>Нова реч</span> stays.</p></body></html>";
         var studio = OpenRevisionSource( source );
         var library = studio.ContentCommands.OfType<DictionaryLookupCommand>().Single().Library;
+        var preferenceFile = new DictionaryPreferenceFile( studio.Appearance );
         var ( buffer, draft, baseline ) = DraftParagraph( studio, "Drafted before the look-up." );
         var version = studio.Session.ChangeVersion;
         var folder = Directory.CreateDirectory( Path.Combine( TempDirectory, "lexicon" ) ).FullName;
@@ -74,7 +75,7 @@ internal sealed partial class GuiSuite
         // Without a dictionary the word and language of the caret are offered; adding one reopens the look-up on the same word.
         var first = LookUp( "bank", english, Add );
         Check( first is [ { Word: "bank", Language: "en", Dictionaries: { Available.IsEmpty: true, Unavailable.IsEmpty: true } }, { Word: "bank", Language: "en", Dictionaries.Available: [ { Info: { Name: "english", Language: "en", WordCount: 3 } } ] } ]
-            && studio.GlobalStatus.Text == UiText.Format( DictionaryUiText.DictionaryLookupAdded, "english", 3 ) && library.Sources is [ { Language: "en" } ] && File.Exists( library.SettingsPath ),
+            && studio.GlobalStatus.Text == UiText.Format( DictionaryUiText.DictionaryLookupAdded, "english", 3 ) && library.Sources is [ { Language: "en" } ] && File.Exists( preferenceFile.SettingsPath ),
             "Adding a dictionary did not remember it and reopen the look-up: " + studio.GlobalStatus.Text );
 
         // A file that is not a dictionary is refused with its reason and is not remembered.
@@ -185,7 +186,7 @@ internal sealed partial class GuiSuite
         // A dictionary whose file is gone is listed as unreadable when the application starts again; removing forgets it and deletes nothing.
         LexicalDictionaries Restarted()
         {
-            var loading = new LexicalDictionaryLibrary( library.SettingsPath ).LoadAsync( CancellationToken.None );
+            var loading = new LexicalDictionaryLibrary( new DictionaryPreferenceFile( studio.Appearance ), LanguageTag.Normalize ).LoadAsync( CancellationToken.None );
             Pump( loading );
             return loading.Result;
         }

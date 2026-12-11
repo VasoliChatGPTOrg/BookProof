@@ -193,6 +193,45 @@ internal static class LexiconChecks
                 Check( files.All( File.Exists ), "Reading a dictionary removed one of its files" );
             } ) );
 
+        // #440 and #653: the packaged library manages saved dictionaries through a source store. A refused write
+        // or cancelled import must leave the saved list and open dictionaries intact, and removal keeps the files.
+        await Test( "The library retains its dictionaries on refusal and cancellation and forgets them without deleting files",
+            () => InLexiconFolder( async folder =>
+            {
+                var path = WriteStarDict( folder, "library", [ ( "bank", Text( "land beside a river" ) ) ] );
+                var store = new MemorySourceStore();
+                var library = new LexicalDictionaryLibrary( store, tag => tag );
+                Check( await library.AddAsync( path, "en", CancellationToken.None ) is null && library.Sources.IsEmpty,
+                    "A refused import changed the sources" );
+
+                store.AcceptsWrites = true;
+                using var cancellation = new CancellationTokenSource();
+                var cancelled = new LexicalDictionaryLibrary( store, tag =>
+                {
+                    cancellation.Cancel();
+                    return tag;
+                } );
+                Check( await Refuses<OperationCanceledException>( () => cancelled.AddAsync( path, "en", cancellation.Token ) ) &&
+                    library.Sources.IsEmpty, "A cancelled import wrote its source" );
+
+                Check( await library.AddAsync( path, "en", CancellationToken.None ) is { Language: "en" } &&
+                    library.Sources is [ { Path: var remembered } ] && remembered == path, "The validated source was not saved" );
+                var reopened = new LexicalDictionaryLibrary( store, tag => tag );
+                var loaded = await reopened.LoadAsync( CancellationToken.None );
+                Check( loaded is { Available: [ var dictionary ], Unavailable.IsEmpty: true } &&
+                    dictionary.Find( "bank" ) is [ { Entry.Parts: [ { Text: "land beside a river" } ] } ],
+                    "A new library did not read the saved dictionary" );
+
+                store.AcceptsWrites = false;
+                Check( !reopened.Remove( path ) && reopened.Sources.Length == 1 &&
+                    ( await reopened.LoadAsync( CancellationToken.None ) ).Available.SequenceEqual( loaded.Available ),
+                    "A refused removal changed the saved list or evicted the open dictionary" );
+                store.AcceptsWrites = true;
+                Check( reopened.Remove( path ) && reopened.Sources.IsEmpty && File.Exists( path ) &&
+                    File.Exists( Path.ChangeExtension( path, ".dict" ) ) && File.Exists( Path.ChangeExtension( path, ".idx" ) ),
+                    "Removing a source did not forget it or deleted its files" );
+            } ) );
+
         // Issue #440 ("Unicode words, nearest lang/xml:lang, lemma/inflection (Serbian Latin/Cyrillic and English),
         // provider selection, ... missing/error states"; "Test ... missing/ambiguous word, language ..."): the lookup
         // takes the word under an offset, asks only the dictionaries of the word's language, reads a Serbian word in
@@ -300,6 +339,20 @@ internal static class LexiconChecks
 
     private static LexicalLookupResult Find( ILexicalDictionary[] dictionaries, string word, string? language, CancellationToken cancellationToken = default ) =>
         LexicalLookup.Find( dictionaries, word, language, OtherScript, cancellationToken );
+
+    private sealed class MemorySourceStore : ILexicalDictionarySourceStore
+    {
+        internal bool AcceptsWrites { get; set; }
+        public IReadOnlyList<LexicalDictionarySource> Current { get; private set; } = [];
+
+        public bool TryWrite( LexicalDictionarySource[] sources )
+        {
+            if ( !AcceptsWrites )
+                return false;
+            Current = sources;
+            return true;
+        }
+    }
 
     // Only these inputs need a second spelling in the fixture. The application
     // supplies Core's SerbianScript, exercised together with lookup by the GUI suite.

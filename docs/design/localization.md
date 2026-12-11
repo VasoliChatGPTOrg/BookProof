@@ -1,8 +1,10 @@
 # Interface localization
 
-BookProof's interface text lives in two resource catalogs with one key schema: `UiText` (src/BookProof.App/Localization)
-and `ErrorText` (src/BookProof.Core/Localization). English is the neutral catalog; every other interface language is a
-satellite catalog next to it (`UiText.sr-Latn.resx`). [#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)
+The shared text catalogs are `UiText` (src/BookProof.App/Localization) and `ErrorText` (src/BookProof.Core/Localization).
+Dictionary Lookup owns `DictionaryUiText` in Studio and `StarDictText` in the Lexicon package
+([#653](https://github.com/VasoliChatGPTOrg/BookProof/issues/653)). Both catalogs are omitted from editions built with
+`-p:BookProofIncludeLexicon=false`. Each catalog has a neutral English resource and satellites for the supported locales.
+[#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)
 centralized the strings, [#212](https://github.com/VasoliChatGPTOrg/BookProof/issues/212) made a language change apply to
 the open workspace at once, and [#521](https://github.com/VasoliChatGPTOrg/BookProof/issues/521) extends the interface to
 further locales. The interface language never changes a book's language, metadata or bytes.
@@ -27,7 +29,7 @@ culture list of their own.
 Serbian has one spelling in two scripts with a one-to-one letter mapping, so the Cyrillic catalogs are a deterministic
 transliteration of the Latin ones rather than a second translation.
 
-**Decision.** The generated `UiText.sr-Cyrl.resx` and `ErrorText.sr-Cyrl.resx` are checked in next to their Latin sources.
+The generated Cyrillic catalogs are checked in next to their Latin sources.
 `SerbianCyrillicCatalog` (src/BookProof.Core/Localization) produces them; the `tools/BookProof.Catalogs` program writes them:
 
     dotnet run --project tools/BookProof.Catalogs -c Release             # rewrite the catalogs that differ
