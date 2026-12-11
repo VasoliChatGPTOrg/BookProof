@@ -235,14 +235,29 @@ def write_references(root, composition):
         shutil.copy2(settings, work / 'BookProof.Integrated.slnx.DotSettings')
 
 
-def package_metadata(path):
+def package_matches(path, module):
     with zipfile.ZipFile(path) as archive:
         names = [n for n in archive.namelist() if n.lower().endswith('.nuspec')]
         if len(names) != 1:
             raise ValueError(f'Invalid NuGet package: {path}')
         root = ET.fromstring(archive.read(names[0]))
-        metadata = root.find('{*}metadata')
-        return metadata.findtext('{*}id'), metadata.findtext('{*}version')
+    metadata = root.find('{*}metadata')
+    if (metadata is None
+            or metadata.findtext('{*}id', '').lower() != module['id'].lower()
+            or metadata.findtext('{*}version', '').lower() != module['version'].lower()):
+        return False
+
+    # Some declared dependencies are compile-time only (for example Generators).
+    # Every inter-module dependency that ships in the manifest must be declared
+    # and must bind exactly to the composition version, in every framework group.
+    locked = {name.lower(): '[' + version.lower() + ']'
+              for name, version in module['resolved_dependencies'].items()}
+    for dependency in metadata.findall('{*}dependencies//{*}dependency'):
+        name = dependency.get('id', '').lower()
+        version = dependency.get('version', '').lower()
+        if name.startswith('bookproof.module.') and locked.get(name) != version:
+            return False
+    return True
 
 
 def verified_package(path, receipt, module):
@@ -250,10 +265,8 @@ def verified_package(path, receipt, module):
         return False
     try:
         value = json.loads(receipt.read_text())
-        identity = package_metadata(path)
         return (value == {'fingerprint': module['fingerprint'], 'sha256': file_sha(path)}
-                and identity[0].lower() == module['id'].lower()
-                and identity[1].lower() == module['version'].lower())
+                and package_matches(path, module))
     except (ValueError, OSError, KeyError, AttributeError, TypeError, zipfile.BadZipFile, ET.ParseError):
         return False
 
@@ -331,7 +344,7 @@ def build_one(root, module, jb, report_dir, codeql=None):
     invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
            '-o', str(feed), *with_build)
     destination = feed / package_name(module)
-    if not destination.is_file() or package_metadata(destination) != (module['id'], module['version']):
+    if not destination.is_file() or not package_matches(destination, module):
         raise RuntimeError(f'Expected exact package {destination.name}')
     inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
     # Own tests consume the isolated candidate package. Only after they pass
@@ -463,9 +476,11 @@ def verify(root):
     if [(m['id'], m['version'], m['fingerprint']) for m in modules] != [
             (m['id'], m['version'], m['fingerprint']) for m in expected['modules']]:
         raise ValueError('Composition does not match this checkout')
-    for m in modules:
-        path = work / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
-        if file_sha(path) != m['sha256'] or package_metadata(path) != (m['id'], m['version']):
+    for m, planned in zip(modules, expected['modules']):
+        name = package_name(planned)
+        path = work / 'feed' / name
+        if (m['package'] != name or m['dependencies'] != planned['resolved_dependencies']
+                or file_sha(path) != m['sha256'] or not package_matches(path, planned)):
             raise ValueError(f'Invalid composition package: {m["id"]}')
     # Regenerate the references from this checkout, rather than trusting
     # downloaded MSBuild XML.

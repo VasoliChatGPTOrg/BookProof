@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, file_sha, WORK, CACHE
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 
@@ -216,6 +216,32 @@ class ModuleBuildTests(unittest.TestCase):
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
         with tempfile.TemporaryDirectory() as tmp:
             self.assertFalse(verified_package(Path(tmp) / 'missing.nupkg', Path(tmp) / 'missing.json', m))
+
+    def test_receipt_and_package_identity_do_not_override_dependency_lock(self):
+        # #663: verified content must restore the exact same declared packages.
+        # A runtime dependency on an undeclared module or a range invalidates
+        # the cache even when its receipt and the package identity match.
+        modules = [module('B', ['A']), module('A')]
+        composition = plan({'schema': 1, 'modules': modules}, inputs(modules))
+        consumer = next(m for m in composition['modules'] if m['id'] == 'BookProof.Module.B')
+        version = consumer['resolved_dependencies']['BookProof.Module.A']
+        with tempfile.TemporaryDirectory() as tmp:
+            package, receipt = Path(tmp) / 'package.nupkg', Path(tmp) / 'package.json'
+            for name, requirement, accepted in (
+                    ('bookproof.module.a', f'[{version}]', True),
+                    ('BookProof.Module.A', version, False),
+                    ('BookProof.Module.A', '[1.0.0]', False),
+                    ('BookProof.Module.Other', f'[{version}]', False),
+                    ('External.Package', '[1.0.0,2.0.0)', True)):
+                with self.subTest(dependency=name, requirement=requirement):
+                    with zipfile.ZipFile(package, 'w') as archive:
+                        archive.writestr('B.nuspec', '<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">'
+                                         f'<metadata><id>{consumer["id"]}</id><version>{consumer["version"]}</version>'
+                                         '<dependencies><group targetFramework="net11.0">'
+                                         f'<dependency id="{name}" version="{requirement}"/>'
+                                         '</group></dependencies></metadata></package>')
+                    receipt.write_text(json.dumps({'fingerprint': consumer['fingerprint'], 'sha256': file_sha(package)}))
+                    self.assertEqual(accepted, verified_package(package, receipt, consumer))
 
     def test_reuses_verified_binary_and_updates_dependency_versions(self):
         modules = [module('B', ['A']), module('C'), module('A')]
