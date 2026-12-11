@@ -65,14 +65,26 @@ public static class HtmlTransformPipeline
         };
     }
 
-    /// <summary>The NCX files of a book, which name places in its content documents without being content themselves.</summary>
-    internal static TransformSource[] NavigationSources( IReadOnlyDictionary<string, ImmutableArray<byte>> resources ) =>
+    /// <summary>Read-only NCX sources, including the manifest's NCX when its path does not use the usual extension.</summary>
+    internal static TransformSource[] NavigationSources( IReadOnlyDictionary<string, ImmutableArray<byte>> resources, string? manifestNcxPath ) =>
     [
         .. resources
-            .Where( resource => resource.Key.EndsWith( EpubFormat.NcxExtension, StringComparison.OrdinalIgnoreCase ) )
+            .Where( resource => resource.Key == manifestNcxPath || resource.Key.EndsWith( EpubFormat.NcxExtension, StringComparison.OrdinalIgnoreCase ) )
             .OrderBy( resource => resource.Key, StringComparer.Ordinal )
-            .Select( resource => new TransformSource( resource.Key, Encoding.UTF8.GetString( resource.Value.AsSpan() ) ) )
+            .Select( resource => new TransformSource( resource.Key, DecodeNcx( resource.Key, resource.Value ) ) )
     ];
+
+    private static string DecodeNcx( string path, ImmutableArray<byte> bytes )
+    {
+        try
+        {
+            return Book.Decode( bytes );
+        }
+        catch ( DecoderFallbackException error )
+        {
+            throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, error.Message ), error );
+        }
+    }
 
     /// <summary>
     /// Adds every element id a link in the sources points to, by document path and id, with the first source that

@@ -7,7 +7,7 @@ internal sealed record HtmlTransformNavigation( TransformSource? Document, Immut
     {
         var path = TableOfContents.NavigationPath( staged );
         if ( path != Document?.Path || ( path is not null && staged.GetDocumentSource( path ) != Document?.Source ) ||
-            !Ncx.SequenceEqual( HtmlTransformPipeline.NavigationSources( staged.Resources ) ) )
+            !Ncx.SequenceEqual( HtmlTransformPipeline.NavigationSources( staged.Resources, TableOfContents.NcxPath( staged ) ) ) )
         {
             throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
         }

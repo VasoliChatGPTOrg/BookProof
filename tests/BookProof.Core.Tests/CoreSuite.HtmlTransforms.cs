@@ -190,6 +190,54 @@ internal sealed partial class CoreSuite
                     "Applying the session preview took away the NCX target or changed the NCX" );
             } );
 
+        // Issue #586: resolve the EPUB 2 package's NCX by its manifest entry and decode its original encoding.
+        // Selecting an automation stage must keep the same read-only navigation input when replaying the stage.
+        await Test( "HTML transforms honor a UTF-16 NCX at the path declared by the EPUB manifest",
+            async () =>
+            {
+                const string ncxPath = "navigation.xml";
+                const string package = """
+                    <package xmlns="http://www.idpf.org/2007/opf" version="2.0">
+                      <metadata/>
+                      <manifest>
+                        <item id="chapter" href="a.xhtml" media-type="application/xhtml+xml"/>
+                        <item id="contents" href="navigation.xml" media-type="application/x-dtbncx+xml"/>
+                      </manifest>
+                      <spine toc="contents"><itemref idref="chapter"/></spine>
+                    </package>
+                    """;
+                const string ncx = """
+                    <?xml version="1.0" encoding="UTF-16"?>
+                    <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><navMap><navPoint id="n1"><content src="a.xhtml#odeljak"/></navPoint></navMap></ncx>
+                    """;
+                var book = await EpubBook( "epub2.epub",
+                    "package.opf",
+                    new Dictionary<string, string>
+                    {
+                        [ "package.opf" ] = package,
+                        [ "a.xhtml" ] = HtmlChapter( "<p id='odeljak'>Odeljak</p><p id='other'>Other</p>" ),
+                        [ ncxPath ] = ncx.Replace( "UTF-16", "UTF-8", StringComparison.Ordinal )
+                    } );
+                ImmutableArray<byte> bytes = [ .. Encoding.Unicode.GetPreamble(), .. Encoding.Unicode.GetBytes( ncx ) ];
+                book.Resources[ ncxPath ] = bytes;
+                var session = new EditingSession( new ReviewProject
+                {
+                    After = book
+                } );
+
+                var rules = new HtmlTransformRuleSet( [ HtmlRule( "p", "unset id" ) ] );
+                var preview = await session.PreviewHtmlTransformsAsync( rules );
+                Check( preview.Findings.Any( finding => finding is { BrokenTarget: "odeljak", LinkedFrom: ncxPath } ),
+                    "The declared UTF-16 NCX did not protect its destination" );
+                var plan = await session.PreviewAutomationAsync( new( [ AutomationStage.Of( "Remove unused ids", rules ) ] ) );
+                Check( plan.Files is [ { } chapter ] && BodyOf( chapter.After ).Trim() == "<p id='odeljak'>Odeljak</p><p>Other</p>",
+                    "Automation did not honor the declared NCX" );
+                await session.ApplyAutomationAsync( plan, [ 1 ] );
+                Check( BodyOf( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Trim() == "<p id='odeljak'>Odeljak</p><p>Other</p>" &&
+                       session.Project.After.Resources[ ncxPath ].SequenceEqual( bytes ),
+                    "Applying the selected stage removed the target or rewrote the NCX" );
+            } );
+
         // Issue #586 (protect the navigation document's structure): broad rules can change a chapter list while the
         // manifest-designated TOC remains a link source only, including during automation and selected-stage replay.
         await Test( "HTML rules preserve the manifest navigation document without skipping chapter lists",

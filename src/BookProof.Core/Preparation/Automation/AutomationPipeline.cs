@@ -21,9 +21,10 @@ public sealed class AutomationPreview : ITransformPreview
 {
     private readonly IReadOnlyList<TransformSource> _sources;
     private readonly IReadOnlyDictionary<string, ImmutableArray<byte>> _resources;
+    private readonly string? _manifestNcxPath;
 
     internal AutomationPreview( EditingSession? owner, AutomationPlan plan, ImmutableArray<AutomationStageResult> stages, ImmutableArray<SourceFileTransformation> files,
-        IReadOnlyList<TransformSource> sources, IReadOnlyDictionary<string, ImmutableArray<byte>> resources )
+        IReadOnlyList<TransformSource> sources, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, string? manifestNcxPath )
     {
         Owner = owner;
         Plan = plan;
@@ -31,6 +32,7 @@ public sealed class AutomationPreview : ITransformPreview
         Files = files;
         _sources = sources;
         _resources = resources;
+        _manifestNcxPath = manifestNcxPath;
     }
 
     private EditingSession? Owner { get; }
@@ -41,7 +43,7 @@ public sealed class AutomationPreview : ITransformPreview
 
     internal HtmlTransformNavigation? NavigationFor( int[]? acceptedStages ) =>
         Plan.Stages.Where( ( stage, index ) => stage is { Enabled: true, Kind: AutomationStageKind.Html } && ( acceptedStages is null || acceptedStages.Contains( index + 1 ) ) ).Any()
-            ? new( _sources.FirstOrDefault( source => source.IsNavigationDocument ), [ .. HtmlTransformPipeline.NavigationSources( _resources ) ] )
+            ? new( _sources.FirstOrDefault( source => source.IsNavigationDocument ), [ .. HtmlTransformPipeline.NavigationSources( _resources, _manifestNcxPath ) ] )
             : null;
 
     public ImmutableArray<AutomationStageResult> Stages { get; }
@@ -67,7 +69,7 @@ public sealed class AutomationPreview : ITransformPreview
         {
             Enabled = stage.Enabled && chosen.Contains( index + 1 )
         } ) ] );
-        return AutomationPipeline.Run( plan, _sources, _resources, Owner, null, ct ).AcceptAll( ct );
+        return AutomationPipeline.Run( plan, _sources, _resources, Owner, null, ct, _manifestNcxPath ).AcceptAll( ct );
     }
 }
 
@@ -90,8 +92,9 @@ public static class AutomationPipeline
     /// <param name="owner">The session whose revision the sources are, or null for loose sources.</param>
     /// <param name="progress">Told each stage before it runs.</param>
     /// <param name="ct">Cancels between stages and inside each stage's own pipeline.</param>
+    /// <param name="manifestNcxPath">The NCX path declared by the EPUB package, if any.</param>
     internal static AutomationPreview Run( AutomationPlan plan, IReadOnlyList<TransformSource> documents, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, EditingSession? owner,
-        IProgress<AutomationProgress>? progress, CancellationToken ct )
+        IProgress<AutomationProgress>? progress, CancellationToken ct, string? manifestNcxPath = null )
     {
         ArgumentNullException.ThrowIfNull( plan );
         var current = documents.ToDictionary( document => document.Path, document => document.Source, StringComparer.Ordinal );
@@ -111,7 +114,7 @@ public static class AutomationPipeline
             progress?.Report( new( index + 1, plan.Stages.Length, stage.Name ) );
             try
             {
-                var ( changes, files ) = RunStage( stage, documents, current, resources, ct );
+                var ( changes, files ) = RunStage( stage, documents, current, resources, manifestNcxPath, ct );
                 foreach ( var file in files )
                 {
                     current[ file.Path ] = file.After;
@@ -135,11 +138,11 @@ public static class AutomationPipeline
         var changed = documents
             .Where( document => current[ document.Path ] != document.Source )
             .Select( document => new SourceFileTransformation( document.Path, document.Source, current[ document.Path ], [ .. written[ document.Path ] ] ) );
-        return new( owner, plan, results.MoveToImmutable(), [ .. changed ], documents, resources );
+        return new( owner, plan, results.MoveToImmutable(), [ .. changed ], documents, resources, manifestNcxPath );
     }
 
     private static ( int Changes, ImmutableArray<SourceFileTransformation> Files ) RunStage( AutomationStage stage, IReadOnlyList<TransformSource> documents, Dictionary<string, string> current,
-        IReadOnlyDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
+        IReadOnlyDictionary<string, ImmutableArray<byte>> resources, string? manifestNcxPath, CancellationToken ct )
     {
         if ( stage.Scope.FirstOrDefault( path => !current.ContainsKey( path ) ) is { } unknown )
         {
@@ -165,7 +168,7 @@ public static class AutomationPipeline
                 TransformSource[] references = [ .. documents
                     .Where( document => sources.All( source => source.Path != document.Path ) )
                     .Select( AsItStands ),
-                    .. HtmlTransformPipeline.NavigationSources( resources ) ];
+                    .. HtmlTransformPipeline.NavigationSources( resources, manifestNcxPath ) ];
                 var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, references, null, ct );
                 return ( elements.Findings.Length, elements.AcceptAll( ct ) );
             case AutomationStageKind.Move:

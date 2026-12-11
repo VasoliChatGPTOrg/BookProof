@@ -12,7 +12,8 @@ public sealed partial class EditingSession
     {
         ArgumentNullException.ThrowIfNull( plan );
         return await PreviewRevisionTransformsAsync( staged => AutomationPipeline.Run( plan, ContentSources( staged, TableOfContents.NavigationPath( staged ) ),
-            staged.Resources.Snapshot(), this, progress, ct ), ct );
+            staged.Resources.Snapshot(), this, progress, ct, TableOfContents.NcxPath( staged ) ),
+            ct );
     }
 
     /// <summary>

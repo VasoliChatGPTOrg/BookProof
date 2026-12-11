@@ -14,7 +14,7 @@ public sealed partial class EditingSession
         return await PreviewRevisionTransformsAsync( staged =>
         {
             var sources = ContentSources( staged, TableOfContents.NavigationPath( staged ) );
-            var ncx = HtmlTransformPipeline.NavigationSources( staged.Resources );
+            var ncx = HtmlTransformPipeline.NavigationSources( staged.Resources, TableOfContents.NcxPath( staged ) );
             return HtmlTransformPipeline.Run( rules, sources, ncx, this, ct );
         },
             ct );
