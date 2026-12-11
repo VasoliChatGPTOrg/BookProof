@@ -152,7 +152,8 @@ internal sealed partial class CoreSuite
                 SameTexts( rendering.Citations.Select( citation => citation.Text ), "[1]", "[1, pp. 12–14], [2]", "[3, Ch. 3], [4]", "[5], [6]" );
                 SameTexts( rendering.Bibliography.Select( entry => entry.ItemId + "=" + entry.CitationNumber ),
                     "petrovic2020=1", "nikolic2020b=2", "nikolic2020a=3", "jovanovic2021=4", "beethoven=5", "pravopis=6" );
-                SameText( rendering.Bibliography[ 0 ].Xhtml, "<span class=\"csl-left-margin\">[1]</span><span class=\"csl-right-inline\">A. M. Petrović and M. Žić, " +
+                // Issue #393: a reader without CSL CSS still separates the number from the entry in XHTML.
+                SameText( rendering.Bibliography[ 0 ].Xhtml, "<span class=\"csl-left-margin\">[1]</span> <span class=\"csl-right-inline\">A. M. Petrović and M. Žić, " +
                                                              "“Čitanje knjiga u digitalnom dobu,” <i>Zbornik Matice srpske</i>, vol. 12, no. 3, pp. 45–67, Mar. 2020, doi: 10.1234/abc.</span>" );
                 SameText( rendering.Bibliography[ 2 ].Text, "[3]N. Nikolić, Tipografija, 2nd ed. Beograd: Clio, 2020." );
                 SameText( rendering.Bibliography[ 3 ].Text,

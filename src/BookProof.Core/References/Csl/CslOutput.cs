@@ -484,6 +484,12 @@ internal static class CslOutput
         while ( index < segments.Count )
         {
             var display = segments[ index ].Display;
+            // In an EPUB without CSL layout CSS the label and the entry still need a word boundary.
+            if ( index > 0 && display == CslDisplay.RightInline && segments[ index - 1 ].Display == CslDisplay.LeftMargin &&
+                !char.IsWhiteSpace( segments[ index - 1 ].Text[ ^ 1 ] ) && !char.IsWhiteSpace( segments[ index ].Text[ 0 ] ) )
+            {
+                output.Append( ' ' );
+            }
             if ( display != CslDisplay.Inline )
             {
                 output.Append( "<span class=\"" ).Append( DisplayClasses[ display ] ).Append( "\">" );

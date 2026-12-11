@@ -132,6 +132,8 @@ internal sealed partial class CoreSuite
                 var ieee = BibliographyGeneration.Prepare( scope, BundledStyle( IeeeStyleId ), "References" );
                 var regenerated = BibliographyGeneration.Insert( source, caret, caret, ieee );
                 SameTexts( EntryIds( regenerated.Text ), [ .. ids.Reverse() ] );
+                // Issue #393: the inserted EPUB text must separate a numeric label from its entry without CSL CSS.
+                Check( regenerated.Text.Contains( "</span> <span class=\"csl-right-inline\">", StringComparison.Ordinal ) );
                 await revision.ReplaceDocumentSourceAsync( "b.xhtml", inserted.Text );
                 var exported = await Book.LoadBytesAsync( "bibliography.epub", await revision.ExportBytesAsync() );
                 Check( exported.GetDocumentSource( "b.xhtml" ).Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal ) && BibliographyGeneration.GeneratedIn( exported ) == "b.xhtml",
