@@ -222,7 +222,8 @@ internal sealed partial class CoreSuite
             {
                 const string name = "Корице.png";
                 var before = ResourceBytes( coverless );
-                var profile = PrintProfiles.WithEmbeddedCover( PrintProfileStating(), name, [ .. Convert.FromBase64String( PrintCoverPng ) ] );
+                var imageBytes = Convert.FromBase64String( PrintCoverPng );
+                var profile = PrintProfiles.WithEmbeddedCover( PrintProfileStating(), name, [ .. imageBytes ] );
                 var restored = PrintProfileFile.Parse( PrintProfileFile.Serialize( profile ) );
                 Check( restored == profile && restored.EmbeddedCover is { Name: name, MediaType: "image/png" }
                        && PrintProfiles.Holds( restored, PrintFrontMatter.CoverFileKey ), "The embedded cover did not round-trip as a typed asset" );
@@ -233,6 +234,13 @@ internal sealed partial class CoreSuite
                 Check( DrawsCover( output ) && !DrawsCover( refused ) &&
                        Messages( refused, PrintFindingKind.ReplacementCoverNotReadable ).SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.Missing, missing ) ] ),
                     "The portable cover did not reach the PDF or an explicit path failed to take precedence" );
+
+                // Issue #444: a truncated image can round-trip by signature but must never replace the book's cover.
+                var truncated = PrintProfiles.WithEmbeddedCover( PrintProfileStating(), name, [ .. imageBytes.AsSpan( 0, 8 ) ] );
+                var fallback = await PrintOnA6( coverless, truncated );
+                Check( !DrawsCover( fallback ) &&
+                       Messages( fallback, PrintFindingKind.ReplacementCoverNotReadable ).SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.Unreadable, name ) ] ),
+                    "Print did not refuse the truncated embedded cover and report its fallback" );
                 var reset = PrintProfiles.Reset( restored, PrintSettingCategory.CoverAndMetadata );
                 Check( reset.EmbeddedCover is null && !PrintProfiles.Holds( reset, PrintFrontMatter.CoverFileKey ) && PrintLeftBook( coverless, before ),
                     "Reset retained the embedded cover, or printing changed the source EPUB" );

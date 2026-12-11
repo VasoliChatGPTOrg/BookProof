@@ -1,4 +1,5 @@
 using PeachDrawing.PDF;
+using PeachImage;
 
 namespace Vipl.BookProof.Print;
 
@@ -17,7 +18,7 @@ internal static class PrintMatterOutput
         if ( matter.CoverMode != PrintCoverMode.Source )
             return null;
         if ( matter.EmbeddedCover is { } embedded )
-            return new( embedded.Name, embedded.MediaType, embedded.Bytes );
+            return ReadEmbeddedCover( embedded, findings );
         if ( matter.CoverFile.Length == 0 )
             return null;
         var cover = PrintReplacementCover.Load( matter.CoverFile, out var problem );
@@ -27,6 +28,24 @@ internal static class PrintMatterOutput
         }
 
         return cover;
+    }
+
+    /// <summary>Checks that the renderer can read the embedded image header before replacing the book's cover.</summary>
+    private static PrintReplacementCover? ReadEmbeddedCover( PrintProfileCoverAsset asset, ImmutableArray<PrintFinding>.Builder findings )
+    {
+        try
+        {
+            using var stream = new MemoryStream( asset.Bytes.ToArray(), writable: false );
+            if ( Image.Identify( stream ) is { Width: > 0, Height: > 0 } )
+                return new( asset.Name, asset.MediaType, asset.Bytes );
+        }
+        catch ( Exception error ) when ( error is ImageFormatException or InvalidDataException or IOException or NotSupportedException or InvalidOperationException or ArgumentException )
+        {
+            // The print flow will keep the original cover for this asset.
+        }
+
+        findings.Add( new( PrintFindingKind.ReplacementCoverNotReadable, PrintReplacementCover.Message( PrintCoverFileProblem.Unreadable, asset.Name ) ) );
+        return null;
     }
 
     /// <summary>What the output metadata states that the PDF cannot carry: a language, date or rating it cannot read, and fields it has no place for.</summary>
