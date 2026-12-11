@@ -103,5 +103,28 @@ internal sealed partial class CoreSuite
                 Check( refusals.Select( finding => finding.Message ).SequenceEqual( expected ), "The unsafe or incompatible rule was silently skipped" );
                 Check( string.Join( " ", PdfPageTexts( output ) ).Contains( "After.", StringComparison.Ordinal ), "A refused rule blocked a later valid rule" );
             } );
+        // Issue #444: an unreadable chapter is reported without blocking the other chapters' output-only rules.
+        await Test( "Print preparation keeps going when a spine document has an unreadable encoding",
+            async () =>
+            {
+                var book = await PrintContentsBook( null, "<p>Unreadable.</p>", "<p>Before.</p>" );
+                var path = book.Documents[ 0 ].Path;
+                var profile = PrintProfiles.WithRules( PrintProfileStating(), [ new( PrintRuleKind.Text, true, "Before", "After" ) ] );
+                ImmutableArray<byte>[] invalidSources =
+                [
+                    [ 0xff ],
+                    [ .. "<?xml version='1.0' encoding='bookproof-unknown'?><html/>"u8 ]
+                ];
+                foreach ( var invalid in invalidSources )
+                {
+                    book.Resources[ path ] = invalid;
+                    var output = await PrintOnA6( book, profile );
+                    Check( output.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.MissingDocument && finding.DocumentPath == path ),
+                        "The unreadable chapter did not appear in print diagnostics" );
+                    Check( PdfPageTexts( output ).Any( page => page.Contains( "After.", StringComparison.Ordinal ) ) &&
+                           book.Resources[ path ].AsSpan().SequenceEqual( invalid.AsSpan() ),
+                        "The unreadable chapter blocked preparation or its original bytes changed" );
+                }
+            } );
     }
 }

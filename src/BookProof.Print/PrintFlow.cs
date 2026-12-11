@@ -201,7 +201,7 @@ internal sealed class PrintFlow
             {
                 source = Book.Decode( bytes );
             }
-            catch ( DecoderFallbackException )
+            catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
             {
                 findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( ErrorText.ThePrintLayoutCannotReadADocument, path ), path ) );
                 continue;

@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>
@@ -40,10 +42,7 @@ public static class PrintPreparation
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
-        var sources = book.ReadingOrder
-            .Where( path => book.TryGetResource( path, out _ ) )
-            .Distinct( StringComparer.Ordinal )
-            .ToDictionary( path => path, path => Source( book, path ), StringComparer.Ordinal );
+        var sources = ReadSources( book, ct );
         var original = new Dictionary<string, string>( sources, StringComparer.Ordinal );
         var refusals = ImmutableArray.CreateBuilder<string>();
         var language = TextNormalization.BookLanguage( book.Metadata );
@@ -75,6 +74,28 @@ public static class PrintPreparation
             }, refusals, ct );
             return new( Changed( book, normalized, original ), applied + withoutIndents.Applied.Length, withoutIndents.LeftForReview, refusals.ToImmutable() );
         }
+    }
+
+    /// <summary>Reads the chapters that can be prepared. The layout reports each unreadable resource at its source path.</summary>
+    private static Dictionary<string, string> ReadSources( BookSnapshot book, CancellationToken ct )
+    {
+        var sources = new Dictionary<string, string>( StringComparer.Ordinal );
+        foreach ( var path in book.ReadingOrder.Distinct( StringComparer.Ordinal ) )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( !book.TryGetResource( path, out var bytes ) )
+                continue;
+            try
+            {
+                sources.Add( path, Book.Decode( bytes ) );
+            }
+            catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
+            {
+                // The original bytes remain in the output snapshot for the layout diagnostic.
+            }
+        }
+
+        return sources;
     }
 
     private static BookSnapshot Changed( BookSnapshot book, Dictionary<string, string> sources, Dictionary<string, string> original ) => book.WithDocuments( sources
