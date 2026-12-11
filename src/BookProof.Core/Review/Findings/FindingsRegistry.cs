@@ -21,7 +21,7 @@ public sealed class FindingsRegistry
     }
 
     private readonly ConditionalWeakTable<EditingSession, Dictionary<FindingSource, SourceState>> _contexts = new();
-    private long _runs;
+    private static long _runs;
 
     /// <summary>Raised on the UI thread after the published result of a source changed.</summary>
     public event Action<EditingSession, FindingSource>? Changed;
@@ -34,7 +34,7 @@ public sealed class FindingsRegistry
         {
             state.State = FindingsRunState.Superseded;
         }
-        var run = new FindingsRun( source, input, ++ _runs );
+        var run = new FindingsRun( source, input, Interlocked.Increment( ref _runs ) );
         state.Latest = run;
         state.State = FindingsRunState.Running;
         return run;

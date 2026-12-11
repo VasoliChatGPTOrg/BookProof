@@ -183,6 +183,23 @@ internal sealed partial class CoreSuite
                 bool Open( int index ) => resolved.Findings[ index ].Resolution == FindingResolution.Open;
             } );
 
+        // Issue #602 (typed identity and context ownership): two registry instances cannot interpret each other's finding IDs.
+        await Test( "Findings from another registry cannot be corrected even when both checked the same session",
+            async () =>
+            {
+                var session = await RegistrySession();
+                var input = FindingsInput.Of( session );
+                var active = new FindingsRegistry();
+                var other = new FindingsRegistry();
+                var issue = new ProofingDiagnostic( "book.xhtml", new( 0, 1 ), "x", Suggestion: new( 0, 1, "x", "y", "spelling" ) );
+                var current = FindingsSnapshot.ForProofing( active.Begin( FindingSource.Proofing, input ), [ issue ], [] );
+                var foreign = FindingsSnapshot.ForProofing( other.Begin( FindingSource.Proofing, input ), [ issue ], [] );
+                Check( active.Publish( current ) && other.Publish( foreign ) );
+                Check( current.Findings[ 0 ].Id != foreign.Findings[ 0 ].Id && !active.IsCurrent( session, foreign.Findings[ 0 ] ) &&
+                       active.Refusal( session, foreign.Findings[ 0 ], new( BookSide.Revision, false ), FindingAction.Correct ) == FindingRefusal.Stale,
+                    "A foreign finding was mistaken for a current finding and could be corrected" );
+            } );
+
         // Issue #602 (corrections target the editable canonical session only; read-only behavior): the read-only original,
         // the PDF, a resolved finding, a finding of an outdated result and a finding that only reports a problem each refuse a
         // correction with their own reason; an ignore needs no suggestion. Issue #602 (invalid drafts are kept): registering
