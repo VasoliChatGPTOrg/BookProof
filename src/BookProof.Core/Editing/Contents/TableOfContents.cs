@@ -125,7 +125,7 @@ public static partial class TableOfContents
     {
         var source = book.GetDocumentSource( navigationPath );
         var list = NavigationLists.Find( source, TocType ).List ?? throw new BookOperationRefusedException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
-        var prefix = list.Name[ .. ( list.Name.Length - list.Local.Length ) ];
+        var prefix = list.Name[ .. ^ list.Local.Length ];
         var item = prefix + HtmlTags.ListItem;
         var anchor = prefix + HtmlTags.Anchor;
         var href = SecurityElement.Escape( SourceNavigation.Relative( navigationPath, documentPath ) );

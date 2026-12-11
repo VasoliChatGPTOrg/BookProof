@@ -41,22 +41,13 @@ internal static class PrintProfileTransforms
                 documents, ct ),
             PrintRuleKind.Html => HtmlTransformPipeline.Preview( new( [ HtmlTransformRule.Create( name, rule.Match, new( HtmlElementOperationKind.Rename, rule.Replacement.Trim() ) ) ] ),
                 documents, ct: ct ),
-            PrintRuleKind.Css => CssTransformPipeline.Preview( new( [ CssRule( rule, name, keepsInline ) ] ), documents, book.Resources, ct ),
+            PrintRuleKind.Css when keepsInline => CssTransformPipeline.Preview( new( [ CssRule( rule, name ) ] ), documents, book.Resources, ct ),
+            PrintRuleKind.Css => throw new BookOperationRefusedException( ErrorText.PrintPreparationCssRuleNeedsInlineStyles ),
             _ => throw new BookOperationRefusedException( ErrorText.ThePrintProfileRulesAreNotValid )
         };
 
-    private static CssTransformRule CssRule( PrintTransformRule rule, string name, bool keepsInline )
-    {
-        if ( !keepsInline )
-        {
-            throw new BookOperationRefusedException( ErrorText.PrintPreparationCssRuleNeedsInlineStyles );
-        }
-
-        if ( CssStyleOperations.Parse( rule.Replacement, out var unreadable ) is not { } operations )
-        {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.CssRuleOperationNotValid, name, unreadable ) );
-        }
-
-        return CssTransformRule.Create( name, rule.Match, operations );
-    }
+    private static CssTransformRule CssRule( PrintTransformRule rule, string name ) =>
+        CssStyleOperations.Parse( rule.Replacement, out var unreadable ) is { } operations
+            ? CssTransformRule.Create( name, rule.Match, operations )
+            : throw new BookOperationRefusedException( ErrorText.Format( ErrorText.CssRuleOperationNotValid, name, unreadable ) );
 }
