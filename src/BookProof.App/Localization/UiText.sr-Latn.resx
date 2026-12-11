@@ -10683,6 +10683,15 @@ Predlog: {4}</value>
   <data name="PrintProfileApplied" xml:space="preserve">
     <value>Projekat koristi sačuvani profil štampe „{0}”.</value>
   </data>
+  <data name="PrintProfileEmbedCover" xml:space="preserve">
+    <value>Ugradi koricu iz datoteke…</value>
+  </data>
+  <data name="PrintProfileCoverAdded" xml:space="preserve">
+    <value>Korica {0} je ugrađena u profil štampe.</value>
+  </data>
+  <data name="PrintProfileCoverNotAdded" xml:space="preserve">
+    <value>Korica nije mogla da se ugradi. {0}</value>
+  </data>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} nije moguće uvesti: {1}</value>
   </data>

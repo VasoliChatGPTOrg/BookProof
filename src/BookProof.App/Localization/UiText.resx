@@ -10683,6 +10683,15 @@ Suggestion: {4}</value>
   <data name="PrintProfileApplied" xml:space="preserve">
     <value>The project uses the kept print profile "{0}".</value>
   </data>
+  <data name="PrintProfileEmbedCover" xml:space="preserve">
+    <value>Embed cover from file…</value>
+  </data>
+  <data name="PrintProfileCoverAdded" xml:space="preserve">
+    <value>Embedded {0} in the print profile.</value>
+  </data>
+  <data name="PrintProfileCoverNotAdded" xml:space="preserve">
+    <value>The cover could not be embedded. {0}</value>
+  </data>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} could not be imported: {1}</value>
   </data>

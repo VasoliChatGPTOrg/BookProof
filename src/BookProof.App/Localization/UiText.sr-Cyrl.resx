@@ -10684,6 +10684,15 @@ ID: {1}
   <data name="PrintProfileApplied" xml:space="preserve">
     <value>Пројекат користи сачувани профил штампе „{0}”.</value>
   </data>
+  <data name="PrintProfileEmbedCover" xml:space="preserve">
+    <value>Угради корицу из датотеке…</value>
+  </data>
+  <data name="PrintProfileCoverAdded" xml:space="preserve">
+    <value>Корица {0} је уграђена у профил штампе.</value>
+  </data>
+  <data name="PrintProfileCoverNotAdded" xml:space="preserve">
+    <value>Корица није могла да се угради. {0}</value>
+  </data>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} није могуће увести: {1}</value>
   </data>

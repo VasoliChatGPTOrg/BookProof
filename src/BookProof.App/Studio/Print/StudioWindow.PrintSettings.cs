@@ -281,12 +281,53 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.PrintProfileExported, profile.Name, Path.GetFileName( path ) );
     }
 
-    /// <summary>What the profile command offers: every kept preset, then importing a profile file.</summary>
+    /// <summary>What the profile command offers: kept presets, profile import and portable cover selection.</summary>
     internal IReadOnlyList<( string Label, Action Run )> PrintProfileChoices() =>
     [
         .. KeptPrintProfiles().Select( preset => ( preset.Name, ( Action ) ( () => UsePrintPreset( preset ) ) ) ),
-        ( UiText.PrintProfileImport, () => _ = ImportPrintProfileAsync() )
+        ( UiText.PrintProfileImport, () => _ = ImportPrintProfileAsync() ),
+        ( UiText.PrintProfileEmbedCover, () => Events.Start( EmbedPrintCoverAsync ) )
     ];
+
+    /// <summary>Copies an explicitly selected image into the current print profile as one undo step.</summary>
+    internal async Task EmbedPrintCoverAsync()
+    {
+        var session = Session;
+        var profile = PrintSettings.Profile;
+        if ( await PickLiveAsync( UiText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] ) is not { } path || !Current() )
+            return;
+
+        try
+        {
+            var image = await Storage.ReadImageAsync( path, CancellationToken.None );
+            if ( !Current() )
+                return;
+
+            var name = Path.GetFileName( path );
+            var updated = PrintProfiles.WithEmbeddedCover( profile, name, image.Bytes );
+            ChangePrintProfile( updated, UiText.PrintProfileEmbedCover );
+            GlobalStatus.Text = UiText.Format( UiText.PrintProfileCoverAdded, name );
+        }
+        catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
+        {
+            if ( Current() )
+            {
+                GlobalStatus.Text = UiText.Format( UiText.PrintProfileCoverNotAdded, refused.Message );
+            }
+        }
+
+        return;
+
+        bool Current()
+        {
+            if ( _closed || !ReferenceEquals( session, Session ) )
+                return false;
+            if ( ReferenceEquals( profile, PrintSettings.Profile ) )
+                return true;
+            GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+            return false;
+        }
+    }
 
     /// <summary>Starts the project on a kept preset. The preset keeps its identity, so keeping it again replaces it.</summary>
     private void UsePrintPreset( PrintProfile preset )

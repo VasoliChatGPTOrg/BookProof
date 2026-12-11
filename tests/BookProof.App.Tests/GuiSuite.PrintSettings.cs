@@ -117,7 +117,7 @@ internal sealed partial class GuiSuite
         // The profile command offers the kept preset and a file import. A preset or an imported file replaces the project's
         // profile whole, with settings this application does not know; a file that is no profile changes nothing.
         var choices = studio.PrintProfileChoices();
-        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, UiText.PrintProfileImport ] ),
+        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, UiText.PrintProfileImport, UiText.PrintProfileEmbedCover ] ),
             "The profile command offers " + string.Join( ", ", choices.Select( choice => choice.Label ) ) );
         choices[ 0 ].Run();
         Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileApplied, before.Name ),
