@@ -1,1 +1,3 @@
-return Vipl.BookProof.Generators.Tests.GeneratorChecks.Run();
+using Vipl.BookProof.Generators.Tests;
+
+return GeneratorChecks.Run();

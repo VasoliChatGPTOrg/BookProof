@@ -1,1 +1,3 @@
-return Vipl.BookProof.Modules.Tests.ModuleChecks.Run();
+using Vipl.BookProof.Modules.Tests;
+
+return ModuleChecks.Run();
