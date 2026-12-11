@@ -42,8 +42,18 @@ public static class ModuleComposition
                 throw new InvalidOperationException( $"Module dependency cycle involving '{id.Value}'." );
             }
             var module = enabled[ id ];
-            var required = module.Descriptor.Required.IsDefault ? ImmutableArray<ModuleId>.Empty : module.Descriptor.Required;
-            var optional = module.Descriptor.Optional.IsDefault ? ImmutableArray<ModuleId>.Empty : module.Descriptor.Optional;
+            var descriptor = module.Descriptor;
+            var required = descriptor.Required.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Required;
+            var optional = descriptor.Optional.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Optional;
+            if ( !DistinctNames( required.Concat( optional ).Select( dependency => dependency.Value ) ) )
+            {
+                throw new InvalidOperationException( $"Module '{id.Value}' has an empty or repeated dependency ID." );
+            }
+            if ( !descriptor.Capabilities.IsDefault && !DistinctNames( descriptor.Capabilities.Select( capability => capability.Value ) ) )
+            {
+                throw new InvalidOperationException( $"Module '{id.Value}' has an empty or repeated capability ID." );
+            }
+
             foreach ( var dependency in required.Concat( optional.Where( enabled.ContainsKey ) ).OrderBy( dependency => dependency.Value, StringComparer.Ordinal ) )
             {
                 if ( !enabled.ContainsKey( dependency ) )
@@ -58,6 +68,12 @@ public static class ModuleComposition
             completed.Add( id );
             ordered.Add( module );
         }
+    }
+
+    private static bool DistinctNames( IEnumerable<string> names )
+    {
+        var seen = new HashSet<string>( StringComparer.Ordinal );
+        return names.All( name => !string.IsNullOrWhiteSpace( name ) && seen.Add( name ) );
     }
 
     /// <summary>Registers modules and starts their DI-owned services. The caller owns the resulting workspace container.</summary>

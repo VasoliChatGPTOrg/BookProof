@@ -64,6 +64,31 @@ internal static class ModuleChecks
                 Check( registrations == 0 );
             } );
 
+        // #645: declarations must be unambiguous before the workspace receives any module registrations.
+        Test( "Enabled module descriptors reject empty or repeated dependency and capability IDs",
+            () =>
+            {
+                ModuleId shell = new( "shell" ), reader = new( "reader" );
+                ModuleCapability lookup = new( "lookup" );
+                var registrations = 0;
+                var host = new TestModule( new( shell ), _ => registrations ++ );
+                ModuleDescriptor[] invalid =
+                [
+                    new( reader, [ shell ], [ shell ] ),
+                    new( reader, Optional: [ new( "" ) ] ),
+                    new( reader, Capabilities: [ default ] ),
+                    new( reader, Capabilities: [ lookup, lookup ] )
+                ];
+                foreach ( var descriptor in invalid )
+                {
+                    var module = new TestModule( descriptor );
+                    Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ host, module ] ) ) &&
+                           registrations == 0, "An invalid enabled descriptor registered a module" );
+                    Check( ModuleComposition.Order( [ host, module ], new HashSet<ModuleId> { reader } ).SequenceEqual( [ host ] ),
+                        "An omitted module's descriptor affected the edition" );
+                }
+            } );
+
         // #645: module services start once in dependency order and are disposed on normal and failed startup.
         Test( "Module startup and disposal are owned by each workspace container",
             () =>
