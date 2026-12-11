@@ -140,6 +140,36 @@ internal sealed partial class CoreSuite
                     "The exported EPUB did not keep the generated bibliography" );
             } );
 
+        // Issue #393 (valid XHTML and stable entry IDs): actual IDs, including character references, are reserved; comments
+        // never reserve IDs. Repeated generation keeps those assignments, and a malformed generated body is not overwritten.
+        await Test( "Bibliography reserves decoded XHTML IDs and keeps its IDs on refresh",
+            async () =>
+            {
+                var ( session, _, _ ) = await BibliographySession();
+                var style = BundledStyle( ApaStyleId );
+                UseProjectStyle( session, style );
+                var book = session.Project.After!;
+                const string path = "b.xhtml";
+                var source = book.GetDocumentSource( path );
+                var bibliography = BibliographyGeneration.Prepare( CitationScope.Collect( session.Project.Citations, book ), style, "Literatura" );
+                var ids = EntryIds( BibliographyGeneration.InsertAtEnd( source, bibliography ).Text );
+                var declared = $"<p id='&#98;{ids[ 0 ][ 1 .. ]}'>Existing anchor</p><!-- id='{ids[ 1 ]}' -->";
+                var bodyEnd = source.IndexOf( "</body>", StringComparison.Ordinal );
+                var inserted = BibliographyGeneration.InsertAtEnd( source.Insert( bodyEnd, declared ), bibliography );
+                var first = ids[ 0 ] + "-2";
+                SameTexts( EntryIds( inserted.Text ), first, ids[ 1 ] );
+                Check( inserted.Text.Contains( declared, StringComparison.Ordinal ), "Generating a bibliography rewrote the existing anchor" );
+                await book.ReplaceDocumentSourceAsync( path, inserted.Text );
+                Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty,
+                    "Refreshing an unchanged bibliography changed its assigned IDs" );
+
+                var duplicate = inserted.Text.Replace( $"id=\"{ids[ 1 ]}\"", $"id=\"{first}\"", StringComparison.Ordinal );
+                await book.ReplaceDocumentSourceAsync( path, duplicate );
+                var refused = CitationRefresh.Prepare( session.Project.Citations, book );
+                Check( refused.Changes.IsEmpty && refused.Kept.Any( item => item.Reason == CitationRefreshKeptReason.BibliographyEdited ),
+                    "Refresh attempted to replace an existing bibliography with duplicate entry IDs" );
+            } );
+
         // Issue #393 (valid XHTML; insert as a validated atomic undoable transaction): BookProof writes the generated section's
         // classes and its generated marker itself, so applying an inserted bibliography under the default validation profile must
         // not be refused as unapproved markup; the same names written by hand outside a generated bibliography stay unapproved.

@@ -36,8 +36,7 @@ public static partial class BibliographyGeneration
             return;
         }
 
-        var ids = new HashSet<string>( IdValue().Matches( document.Source ).Select( match => match.Groups[ 2 ].Value ), StringComparer.Ordinal );
-        ids.ExceptWith( written.Select( entry => entry.Id ) );
+        var ids = UsedIds( document.Elements.Where( element => !RefreshedDocument.Contains( body, element ) ) );
         var paragraphs = EntryParagraphs( entries, ids ).ToArray();
         var entryChanges = EntryChanges( document.Path, written, paragraphs );
         if ( entryChanges.Count > 0 )
@@ -142,11 +141,12 @@ public static partial class BibliographyGeneration
     private static List<WrittenEntry>? WrittenEntries( RefreshedDocument document, SourceElement body )
     {
         List<WrittenEntry> entries = [];
+        var ids = new HashSet<string>( StringComparer.Ordinal );
         var end = body.OpenEnd;
         foreach ( var child in Children( document, body ) )
         {
             if ( child.Local != HtmlTags.Paragraph || !HasClass( child, BibliographySemantics.EntryClass ) || child.Id is not { Length: > 0 } id ||
-                !string.IsNullOrWhiteSpace( document.Source[ end .. child.Start ] ) )
+                !ids.Add( id ) || !string.IsNullOrWhiteSpace( document.Source[ end .. child.Start ] ) )
                 return null;
             entries.Add( new( id, document.Content( child ), document.Text( child ) ) );
             end = child.End;

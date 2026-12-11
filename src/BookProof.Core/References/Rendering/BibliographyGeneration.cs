@@ -1,6 +1,5 @@
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Core;
 
@@ -79,7 +78,7 @@ public static partial class BibliographyGeneration
         {
             throw new InvalidDataException( ErrorText.BibliographyAlreadyInDocument );
         }
-        var ids = new HashSet<string>( IdValue().Matches( source ).Select( match => match.Groups[ 2 ].Value ), StringComparer.Ordinal );
+        var ids = UsedIds( elements );
         return SourceBreaks.InsertBlock( source,
             elements,
             anchor,
@@ -137,6 +136,6 @@ public static partial class BibliographyGeneration
         element is { InBody: true, Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Section } &&
         element.Attribute( MarkupAttributes.DataBookproofGenerated, "" ) == BibliographySemantics.Generated;
 
-    [ GeneratedRegex( @"\sid\s*=\s*([""'])(.*?)\1", RegexOptions.CultureInvariant | RegexOptions.Singleline ) ]
-    private static partial Regex IdValue();
+    private static HashSet<string> UsedIds( IEnumerable<SourceElement> elements ) =>
+        elements.Select( element => element.Id ).OfType<string>().ToHashSet( StringComparer.Ordinal );
 }
