@@ -40,6 +40,19 @@ public sealed class BookSnapshot
     /// <summary>The bytes of the resource at the book path, as the revision holds it.</summary>
     public bool TryGetResource( string path, out ImmutableArray<byte> bytes ) => _resources.TryGetValue( path, out bytes );
 
+    /// <summary>The resource's text, or null if its bytes or declared encoding cannot be read.</summary>
+    internal string? DecodedResource( string path )
+    {
+        try
+        {
+            return TryGetResource( path, out var bytes ) ? Book.Decode( bytes ) : null;
+        }
+        catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
+        {
+            return null;
+        }
+    }
+
     internal bool HasSource( string path, string source ) => _resources.TryGetValue( path, out var bytes ) && Book.Decode( bytes ) == source;
 
     internal IEnumerable<KeyValuePair<string, ImmutableArray<byte>>> StandaloneAssets => _epub ? [] : _resources.Where( entry => entry.Key != _main );

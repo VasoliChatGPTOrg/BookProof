@@ -126,5 +126,28 @@ internal sealed partial class CoreSuite
                         "The unreadable chapter blocked preparation or its original bytes changed" );
                 }
             } );
+
+        // Issues #444 and #690: broken navigation cannot stop preparation or let a heuristic join away a possible anchor.
+        await Test( "Print reports unreadable navigation and preserves possible link targets during preparation",
+            async () =>
+            {
+                const string navigation = "OEBPS/nav.xhtml";
+                const string anchored = "<p id='next'>continues in the next paragraph.</p>";
+                var book = await PrintContentsBook( "<nav epub:type='toc'><ol><li><a href='prva.xhtml'>Chapter</a></li></ol></nav>",
+                    "<p>The line runs on and</p>\n" + anchored + "\n" + PreparedChapter );
+                book.Resources[ navigation ] = [ .. "<?xml version='1.0' encoding='bookproof-unknown'?><html/>"u8 ];
+                var original = ResourceBytes( book );
+                var profile = PrintProfileStating( ( "heuristics", true ), ( "unwrap", true ), ( "sceneBreaks", true ),
+                    ( "sceneReplacement", "⁂" ), ( "tocPlacement", "beginning" ) );
+                var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
+                var warning = ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, navigation );
+                Check( prepared.Refusals.Contains( warning ) && prepared.Book.TryGetResource( book.Documents[ 0 ].Path, out var bytes ) &&
+                       Book.Decode( bytes ).Contains( anchored, StringComparison.Ordinal ) && Book.Decode( bytes ).Contains( "<p>⁂</p>", StringComparison.Ordinal ),
+                    "Unreadable navigation stopped independent preparation or let a heuristic join an anchored paragraph" );
+                var printed = await PrintOnA6( book, profile );
+                Check( printed.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.PreparationNotApplied && finding.Message == warning ) &&
+                       PdfPageTexts( printed ).Any( page => page.Contains( "The story goes on.", StringComparison.Ordinal ) ) && PrintLeftBook( book, original ),
+                    "The PDF or its warning was lost, or the renderer changed the book" );
+            } );
     }
 }

@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
@@ -21,7 +20,7 @@ internal static partial class PrintContentsSources
     /// <summary>The entries of the book's navigation document that lead somewhere, with their targets as book paths.</summary>
     internal static List<PrintContentsEntry> Navigation( BookSnapshot book )
     {
-        if ( book.NavigationPath is not { } navigation || Decoded( book, navigation ) is not { } source )
+        if ( book.NavigationPath is not { } navigation || book.DecodedResource( navigation ) is not { } source )
             return [];
 
         return [ .. TableOfContents.ReadEntries( source )
@@ -35,7 +34,7 @@ internal static partial class PrintContentsSources
     /// </summary>
     internal static List<PrintContentsEntry> Ncx( BookSnapshot book )
     {
-        if ( book.NcxPath is not { } ncx || Decoded( book, ncx ) is not { } source )
+        if ( book.NcxPath is not { } ncx || book.DecodedResource( ncx ) is not { } source )
             return [];
 
         XElement? map;
@@ -124,18 +123,5 @@ internal static partial class PrintContentsSources
     {
         var collapsed = Collapsed( text );
         return collapsed.Length > StructureMatch.ExcerptCharacters ? collapsed[ .. ( StructureMatch.ExcerptCharacters - 1 ) ].TrimEnd() + "…" : collapsed;
-    }
-
-    /// <summary>The text of a resource of the book, or null when the book has no such resource or its bytes cannot be read as text.</summary>
-    internal static string? Decoded( BookSnapshot book, string path )
-    {
-        try
-        {
-            return book.TryGetResource( path, out var bytes ) ? Book.Decode( bytes ) : null;
-        }
-        catch ( DecoderFallbackException )
-        {
-            return null;
-        }
     }
 }

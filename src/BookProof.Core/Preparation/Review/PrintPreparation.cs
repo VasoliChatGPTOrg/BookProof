@@ -42,7 +42,8 @@ public static class PrintPreparation
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
-        var sources = ReadSources( book, ct );
+        var unreadable = ImmutableArray.CreateBuilder<string>();
+        var sources = ReadSources( book, book.ReadingOrder, unreadable, ct );
         var original = new Dictionary<string, string>( sources, StringComparer.Ordinal );
         var refusals = ImmutableArray.CreateBuilder<string>();
         var language = TextNormalization.BookLanguage( book.Metadata );
@@ -53,8 +54,11 @@ public static class PrintPreparation
         if ( !options.AnyEnabled )
             return new( Changed( book, sources, original ), applied, 0, refusals.ToImmutable() );
 
+        var linkPaths = new[] { book.NavigationPath, book.NcxPath }.OfType<string>().Where( path => !book.ReadingOrder.Contains( path ) );
+        var linkSources = Documents( ReadSources( book, linkPaths, unreadable, ct ) );
+        refusals.AddRange( unreadable.Select( path => ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, path ) ) );
         var normalized = new Dictionary<string, string>( sources, StringComparer.Ordinal );
-        var heuristics = ApplyHeuristics( book, sources, options, refusals, ct );
+        var heuristics = ApplyHeuristics( Input( sources ), sources, options, refusals, ct );
         if ( !heuristics.Applied.Any( proposal => proposal.Action == HeuristicAction.ReplaceEntityIndent ) )
             return new( Changed( book, sources, original ), applied + heuristics.Applied.Length, heuristics.LeftForReview, refusals.ToImmutable() );
 
@@ -64,34 +68,39 @@ public static class PrintPreparation
             await EntityIndentHeuristic.FormatAsync( restored, heuristics.Applied, new(), ct ).ConfigureAwait( false );
             return new( BookSnapshot.Capture( restored, ct ), applied + heuristics.Applied.Length, heuristics.LeftForReview, refusals.ToImmutable() );
         }
-        catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
+        catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException or DecoderFallbackException )
         {
             // The indents cannot be formatted, so they stay typed: the heuristics run again without them on the normalized text.
             refusals.Add( ErrorText.Format( ErrorText.PrintPreparationIndentsKept, refused.Message ) );
-            var withoutIndents = ApplyHeuristics( book, normalized, options with
+            var withoutIndents = ApplyHeuristics( Input( normalized ), normalized, options with
             {
                 EntityIndent = false
             }, refusals, ct );
             return new( Changed( book, normalized, original ), applied + withoutIndents.Applied.Length, withoutIndents.LeftForReview, refusals.ToImmutable() );
         }
+
+        OcrHeuristicInput Input( Dictionary<string, string> content ) => new( Documents( content ), linkSources )
+        {
+            HasUnreadableSources = unreadable.Count > 0
+        };
     }
 
-    /// <summary>Reads the chapters that can be prepared. The layout reports each unreadable resource at its source path.</summary>
-    private static Dictionary<string, string> ReadSources( BookSnapshot book, CancellationToken ct )
+    private static ImmutableArray<HeuristicDocument> Documents( Dictionary<string, string> sources ) => [ .. sources.Select( entry => new HeuristicDocument( entry.Key, entry.Value ) ) ];
+
+    /// <summary>Keeps unreadable sources untouched and records where the heuristics could not read links.</summary>
+    private static Dictionary<string, string> ReadSources( BookSnapshot book, IEnumerable<string> paths, ImmutableArray<string>.Builder unreadable, CancellationToken ct )
     {
         var sources = new Dictionary<string, string>( StringComparer.Ordinal );
-        foreach ( var path in book.ReadingOrder.Distinct( StringComparer.Ordinal ) )
+        foreach ( var path in paths.Distinct( StringComparer.Ordinal ) )
         {
             ct.ThrowIfCancellationRequested();
-            if ( !book.TryGetResource( path, out var bytes ) )
-                continue;
-            try
+            if ( book.DecodedResource( path ) is { } source )
             {
-                sources.Add( path, Book.Decode( bytes ) );
+                sources.Add( path, source );
             }
-            catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
+            else
             {
-                // The original bytes remain in the output snapshot for the layout diagnostic.
+                unreadable.Add( path );
             }
         }
 
@@ -152,14 +161,9 @@ public static class PrintPreparation
     }
 
     /// <summary>Applies the proposals strong enough to apply unattended and counts the others.</summary>
-    private static ( ImmutableArray<HeuristicProposal> Applied, int LeftForReview ) ApplyHeuristics( BookSnapshot book, Dictionary<string, string> sources, OcrHeuristicOptions options,
+    private static ( ImmutableArray<HeuristicProposal> Applied, int LeftForReview ) ApplyHeuristics( OcrHeuristicInput input, Dictionary<string, string> sources, OcrHeuristicOptions options,
         ImmutableArray<string>.Builder refusals, CancellationToken ct )
     {
-        var linkSources = new[] { book.NavigationPath, book.NcxPath }
-            .OfType<string>()
-            .Where( path => !sources.ContainsKey( path ) && book.TryGetResource( path, out _ ) )
-            .Select( path => new HeuristicDocument( path, Source( book, path ) ) );
-        var input = new OcrHeuristicInput( [ .. sources.Select( entry => new HeuristicDocument( entry.Key, entry.Value ) ) ], [ .. linkSources ] );
         OcrHeuristicResult result;
         try
         {
@@ -182,6 +186,4 @@ public static class PrintPreparation
 
         return ( [ .. strong ], result.Proposals.Length - strong.Length );
     }
-
-    private static string Source( BookSnapshot book, string path ) => book.TryGetResource( path, out var bytes ) ? Book.Decode( bytes ) : "";
 }

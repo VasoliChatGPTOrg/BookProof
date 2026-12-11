@@ -85,7 +85,7 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
     private static ImmutableArray<StructureSource> Sources( BookSnapshot book ) =>
     [
         .. book.ReadingOrder
-            .Select( path => PrintContentsSources.Decoded( book, path ) is { } text ? new StructureSource( path, text ) : null )
+            .Select( path => book.DecodedResource( path ) is { } text ? new StructureSource( path, text ) : null )
             .OfType<StructureSource>()
     ];
 

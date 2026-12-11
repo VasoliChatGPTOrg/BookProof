@@ -29,7 +29,7 @@ public sealed class FootnoteCatalog
     private FootnoteCatalog( BookSnapshot book )
     {
         Sources = book.ReadingOrder
-            .Select( path => ( Path: path, Text: PrintContentsSources.Decoded( book, path ) ) )
+            .Select( path => ( Path: path, Text: book.DecodedResource( path ) ) )
             .Where( document => document.Text is not null )
             .ToImmutableDictionary( document => document.Path, document => document.Text!, StringComparer.Ordinal );
         Paths = Sources.Keys.ToImmutableHashSet( StringComparer.Ordinal );

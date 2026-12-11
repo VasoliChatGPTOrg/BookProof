@@ -11,6 +11,9 @@ public sealed record HeuristicDocument( string Path, string Source );
 /// </summary>
 public sealed record OcrHeuristicInput( ImmutableArray<HeuristicDocument> Documents, ImmutableArray<HeuristicDocument> LinkSources )
 {
+    /// <summary>Whether a source that may contain links was unreadable before XML analysis.</summary>
+    internal bool HasUnreadableSources { get; init; }
+
     /// <summary>A book's spine documents as they are now, with its other content and XML documents as link sources.</summary>
     public static OcrHeuristicInput Capture( Book book ) => Capture( book, book.GetResourceSource );
 
@@ -82,7 +85,7 @@ public static class OcrHeuristics
             }
         }
 
-        var context = HeuristicBookContext.Collect( options, documents, input.LinkSources, unreadable.Count > 0, ct );
+        var context = HeuristicBookContext.Collect( options, documents, input.LinkSources, input.HasUnreadableSources || unreadable.Count > 0, ct );
         var headings = options.DetectHeadings ? HeadingHeuristic.Survey( documents ) : null;
         var levels = options.RenumberHeadings ? HeadingLevelHeuristic.Plan( documents, ct ) : null;
         var proposals = ImmutableArray.CreateBuilder<HeuristicProposal>();
