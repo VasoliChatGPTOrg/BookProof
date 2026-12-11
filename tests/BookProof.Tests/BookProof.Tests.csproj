@@ -5,10 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
-    <ProjectReference Include="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
     <ProjectReference Include="../../src/BookProof.Print/BookProof.Print.csproj" />
-    <!-- CSL test styles: ieee.csl is the unmodified CSL repository style (CC BY-SA 3.0); see THIRD-PARTY-NOTICES.md. -->
-    <EmbeddedResource Include="Fixtures/Csl/*.csl" LogicalName="BookProof.Tests.Csl.%(Filename)%(Extension)" />
     <!-- Portable test fonts for #592 (embedding rights, generic remapping), SIL Open Font License fonts from the PeachPDF submodule's test assets. -->
     <EmbeddedResource Include="../../external/PeachPDF/assets/fonts/SourceSans3-Regular.ttf;../../external/PeachPDF/assets/fonts/LiberationMono-Regular.woff;../../external/PeachPDF/assets/fonts/Inter-Medium.woff2"
                       LogicalName="BookProof.Tests.Fonts.%(Filename)%(Extension)" />

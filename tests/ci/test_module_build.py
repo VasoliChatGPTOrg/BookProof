@@ -98,7 +98,8 @@ class ModuleBuildTests(unittest.TestCase):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         composition = plan(registry, tracked(ROOT))
         modules = composition['modules']
-        self.assertLessEqual({'BookProof.Module.Composition', 'BookProof.Module.Lexicon'}, {m['id'] for m in modules})
+        self.assertLessEqual({'BookProof.Module.Composition', 'BookProof.Module.Lexicon',
+                              'BookProof.Module.Generators', 'BookProof.Module.Core'}, {m['id'] for m in modules})
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -139,6 +140,18 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertIn(exclusion + '\n    paths:\n      - "src/BookProof.Modules"', source)
                 for other in tests, integrated, full:
                     self.assertNotIn(exclusion, other)
+
+    def test_core_checks_only_consume_the_core_package(self):
+        # #663 and #667: unit checks must resolve Core from the composition;
+        # print engine scenarios keep their own integration host.
+        path = ROOT / 'tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj'
+        project = ET.parse(path).getroot()
+        self.assertEqual(['BookProof.Module.Core'],
+                         [item.get('Include') for item in project.iter('BookProofModuleReference')])
+        self.assertEqual(['../BookProof.TestFixtures/BookProof.TestFixtures.csproj'],
+                         [item.get('Include') for item in project.iter('ProjectReference')])
+        self.assertTrue(any('BookProof.Print.csproj' in item.get('Include', '')
+                            for item in ET.parse(ROOT / 'tests/BookProof.Tests/BookProof.Tests.csproj').iter('ProjectReference')))
 
     @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
     def test_binary_mode_msbuild_rejects_direct_references_to_registered_modules(self):

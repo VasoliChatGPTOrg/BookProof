@@ -190,16 +190,6 @@ internal sealed partial class CoreSuite
     private static bool PrintSettingsAreKnown( ImmutableArray<string> keys ) => keys.All( key => PrintSettingRegistry.Find( key ) is not null );
 
     /// <summary>A profile that states the given settings: a toggle for a flag, a choice or text for a string, a number otherwise.</summary>
-    private static PrintProfile PrintProfileStating( params ( string Key, object Value )[] values ) => values.Aggregate( PrintProfiles.Create( "pasusi", "Pasusi" ),
-        ( profile, entry ) => PrintProfiles.Set( profile,
-            entry.Key,
-            entry.Value switch
-            {
-                bool flag => PrintSettingValue.Of( flag ),
-                string text => PrintSettingValue.Of( text ),
-                _ => PrintSettingValue.Of( Convert.ToDecimal( entry.Value, CultureInfo.InvariantCulture ) )
-            } ) );
-
     /// <summary>The lines of the two paragraphs on the first page, below the one-line heading: baseline and the left and right edge of the text, in points.</summary>
     private static List<( double Baseline, double Left, double Right )> PrintParagraphLines( PrintLayout layout ) =>
     [

@@ -269,6 +269,5 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>The inspector's status of the registry setting with this key, resolved with the book's CSS.</summary>
-    private static PrintSettingStatus SettingStatus( PrintProfile profile, string key, PrintAuthorStyle author ) =>
-        PrintSettingStatuses.Of( profile, PrintSettingRegistry.Find( key )!, author );
+
 }

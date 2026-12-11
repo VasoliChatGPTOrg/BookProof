@@ -505,8 +505,10 @@ def main():
         run_contract(ROOT, composition, args.contract)
         return
     if args.mode == 'plan':
+        core_key = next((m['fingerprint'] for m in composition['modules'] if m['id'] == 'BookProof.Module.Core'), '')
         outputs = {'has_modules': 'true' if composition['modules'] else 'false',
                    'key': composition['key'],
+                   'core_module_key': core_key,
                    'has_contract_tests': 'true' if composition['contracts'] else 'false',
                    'contract_matrix': json.dumps([{'id': t['id'], 'key': t['key']} for t in composition['contracts']]),
                    'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <!-- CSL test styles: ieee.csl is the unmodified CSL repository style (CC BY-SA 3.0); see THIRD-PARTY-NOTICES.md. -->
+    <EmbeddedResource Include="Fixtures/Csl/*.csl" LogicalName="BookProof.Tests.Csl.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

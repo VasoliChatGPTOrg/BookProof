@@ -10,8 +10,10 @@ StudioWindow is the only production UI. Commit and push each completed change.
 
 The GitHub **Build BookProof** workflow is the verification environment. Push,
 record the SHA, and work on the next independent task while the run is queued or
-executing. Use the Actions test job to confirm compilation, formatting, Core,
-GUI, packaging and CI checks. It passes only when the `linux-checks` job and
+executing. Core's own suite runs against the locked package in the module job
+and the separate native macOS job. Use the Actions test job for integrated
+compilation, formatting, print and catalog tests, GUI, packaging and CI checks.
+It passes only when the `linux-checks` job and
 every `GUI tests (Linux n)` shard pass (#676); a failure is in one of those
 jobs. Each check runs even after an earlier one fails,
 so read every failed step of a run before pushing a fix; the .NET suites are

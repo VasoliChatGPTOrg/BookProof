@@ -490,18 +490,4 @@ internal sealed partial class CoreSuite
             .Where( attribute => attribute.Name.LocalName is "id" or "href" or "type" )
             .Select( attribute => attribute.Name.LocalName + "=" + attribute.Value )
     ];
-
-    /// <summary>Whether <paramref name="action"/> throws <typeparamref name="TException"/> or an exception derived from it.</summary>
-    private static bool Throws<TException>( Action action ) where TException : Exception
-    {
-        try
-        {
-            action();
-            return false;
-        }
-        catch ( TException )
-        {
-            return true;
-        }
-    }
 }

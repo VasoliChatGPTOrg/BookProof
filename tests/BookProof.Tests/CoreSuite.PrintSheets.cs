@@ -7,16 +7,6 @@ namespace Vipl.BookProof.Tests;
 // The sheets of a print (#462, extending #419): which page stands where on which side of which sheet.
 internal sealed partial class CoreSuite
 {
-    private const long PrintA5Width = 148_000, PrintA5Height = 210_000;
-
-    /// <summary>The sides of a plan in print order: sheet number, F or B, the pages from the left (one-based, a dash for a blank) and an R where the side is turned.</summary>
-    private static string PrintSides( PrintImpositionPlan plan ) => string.Join( " ",
-        plan.Sides.Select( side =>
-        $"{side.Sheet + 1}{( side.Back ? "B" : "F" )}[{string.Join( ",", side.Pages.Select( page => page is { } index ? ( index + 1 ).ToString( CultureInfo.InvariantCulture ) : "-" ) )}]{( side.Rotated ? "R" : "" )}" ) );
-
-    private static PrintImpositionPlan PrintPlan( int pages, params ( string Key, object Value )[] settings ) =>
-        PrintImpositionPlan.Create( pages, PrintA5Width, PrintA5Height, PrintImpositionSettings.Read( PrintProfileStating( settings ) ) );
-
     /// <summary>The settings that give every page of the imposition book a footer naming it, "Strana" and its number, so that each page can be found on a sheet.</summary>
     private static readonly ( string Key, object Value )[] PrintNamedFooters = [ ( "footer", "custom" ), ( "footerText", "Strana {page}" ), ( "header", "none" ) ];
 

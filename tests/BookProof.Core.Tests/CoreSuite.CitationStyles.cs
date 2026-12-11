@@ -77,11 +77,6 @@ internal sealed partial class CoreSuite
         return memory.ToArray();
     }
 
-    private static Dictionary<string, byte[]> ResourceBytes( Book book ) => book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
-
-    private static bool SameResources( Book book, Dictionary<string, byte[]> bytes ) =>
-        book.Resources.Count == bytes.Count && book.Resources.All( entry => bytes.TryGetValue( entry.Key, out var saved ) && entry.Value.AsSpan().SequenceEqual( saved ) );
-
     private async Task CitationStyleChecks()
     {
         // Issue #392 (choose installed CSL styles; test APA/Chicago note/numeric variants): the bundled styles, including the

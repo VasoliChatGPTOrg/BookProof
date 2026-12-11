@@ -6,30 +6,6 @@ namespace Vipl.BookProof.Tests;
 // manifest a test rewrites. Each awaits the asynchronous archive and entry streams, so no scenario blocks on archive I/O (#512).
 internal sealed partial class CoreSuite
 {
-    /// <summary>
-    /// The bytes of an EPUB that holds its mimetype, a container that names the package document at <paramref name="package"/>
-    /// and then <paramref name="files"/> in their order.
-    /// </summary>
-    private static async Task<byte[]> EpubBytes( string package, IEnumerable<KeyValuePair<string, byte[]>> files )
-    {
-        using var memory = new MemoryStream();
-        await using ( var zip = new ZipArchive( memory, ZipArchiveMode.Create, true ) )
-        {
-            await AddEntry( zip, "mimetype", [ .. "application/epub+zip"u8 ] );
-            await AddEntry( zip, "META-INF/container.xml", Encoding.UTF8.GetBytes( $"<container><rootfiles><rootfile full-path='{package}'/></rootfiles></container>" ) );
-            foreach ( var ( path, content ) in files )
-            {
-                await AddEntry( zip, path, content );
-            }
-        }
-
-        return memory.ToArray();
-    }
-
-    /// <summary>The bytes of an EPUB whose <paramref name="files"/> hold UTF-8 text, for a scenario that keeps the source bytes it opens (#444).</summary>
-    private static Task<byte[]> EpubBytes( string package, IEnumerable<KeyValuePair<string, string>> files ) =>
-        EpubBytes( package, files.Select( file => KeyValuePair.Create( file.Key, Encoding.UTF8.GetBytes( file.Value ) ) ) );
-
     /// <summary>The book <paramref name="name"/> loaded from an EPUB whose <paramref name="files"/> hold UTF-8 text.</summary>
     private static async Task<Book> EpubBook( string name, string package, IEnumerable<KeyValuePair<string, string>> files ) =>
         await Book.LoadBytesAsync( name, await EpubBytes( package, files ) );
@@ -83,13 +59,6 @@ internal sealed partial class CoreSuite
     {
         var ( before, after ) = ( await ArchiveEntries( first ), await ArchiveEntries( second ) );
         return before.Length == after.Length && before.Zip( after ).All( pair => pair.First.Name == pair.Second.Name && pair.First.Content.SequenceEqual( pair.Second.Content ) );
-    }
-
-    /// <summary>Adds an entry that holds <paramref name="content"/>, beside any entry of the same name that the archive holds.</summary>
-    private static async Task AddEntry( ZipArchive zip, string path, byte[] content )
-    {
-        await using var output = await zip.CreateEntry( path ).OpenAsync();
-        await output.WriteAsync( content );
     }
 
     /// <summary>

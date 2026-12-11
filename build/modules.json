@@ -33,6 +33,24 @@
           "kind": "run"
         }
       ]
+    },
+    {
+      "id": "BookProof.Module.Core",
+      "version": "1.0.0",
+      "project": "src/BookProof.Core/BookProof.Core.csproj",
+      "dependencies": [
+        "BookProof.Module.Generators"
+      ],
+      "inputs": [
+        "samples",
+        "tests/BookProof.TestFixtures"
+      ],
+      "tests": [
+        {
+          "project": "tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj",
+          "kind": "run"
+        }
+      ]
     }
   ],
   "contracts": []
