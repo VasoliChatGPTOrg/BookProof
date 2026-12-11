@@ -57,6 +57,9 @@ internal sealed partial class GuiSuite
         var damaged = Path.Combine( folder, "damaged" + StarDictDictionary.InfoExtension );
         File.WriteAllText( damaged, "not a dictionary" );
         Check( studio.SearchCommandsFor( UiText.DictionaryLookupCommandTitle ).Any( match => match is { Id: "dictionary-lookup", DisabledReason: null } ), "The look-up is not a searchable, available command" );
+        // #653: the module's Proofing menu entry uses the same localized definition as search and Reading.
+        Check( Equals( CommandMenuItems( studio, "dictionary-lookup" ).Single().Header, UiText.DictionaryLookupCommandTitle ),
+            "The Proofing dictionaries menu lost its lookup command title" );
 
         List<DictionaryLookupRequest> offered = [];
         Queue<Func<DictionaryLookupRequest, DictionaryLookupChoice?>> answers = [];

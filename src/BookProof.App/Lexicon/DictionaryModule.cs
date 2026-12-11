@@ -10,6 +10,13 @@ internal sealed class DictionaryModule : IBookProofModule, IStudioCommandModule
 
     public IEnumerable<CommandDefinition> Definitions => [ new( DictionaryLookupCommand.CommandId, UiText.DictionaryLookupCommandTitle, UiText.Review, Icon: "dictionary" ) ];
 
+    public IEnumerable<( StudioCommandSurface Surface, string Id )> Placements =>
+    [
+        ( StudioCommandSurface.ReadingDictionaries, DictionaryLookupCommand.CommandId ),
+        ( StudioCommandSurface.ProofingDictionaries, DictionaryLookupCommand.CommandId ),
+        ( StudioCommandSurface.DesignText, DictionaryLookupCommand.CommandId )
+    ];
+
     public void Register( IServiceCollection services )
     {
         services.AddSingleton( provider => new LexicalDictionaryLibrary( Path.Combine(

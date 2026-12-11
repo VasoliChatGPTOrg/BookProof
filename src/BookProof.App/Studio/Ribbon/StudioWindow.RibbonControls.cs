@@ -21,10 +21,16 @@ public sealed partial class StudioWindow
         return new( caption, priority, row );
     }
 
-    private static TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup[] groups )
+    private RibbonGroup? ModuleRibbonGroup( StudioCommandSurface surface, string title, int priority )
+    {
+        var controls = StudioCommandCatalog.On( surface ).Select( command => RibbonSmall( command.Id, command.Title, command.Icon! ) ).ToArray();
+        return controls.Length == 0 ? null : Group( title, priority, controls );
+    }
+
+    private static TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup?[] groups )
     {
         var strip = new RibbonStrip();
-        strip.Children.AddRange( groups );
+        strip.Children.AddRange( groups.OfType<RibbonGroup>() );
         return new TabItem
         {
             Header = title,

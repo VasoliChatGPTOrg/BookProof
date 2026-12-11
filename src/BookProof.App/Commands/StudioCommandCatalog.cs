@@ -7,8 +7,13 @@ namespace Vipl.BookProof.App.Commands;
 internal static class StudioCommandCatalog
 {
     private static readonly ConditionalWeakTable<CultureInfo, CommandDefinition[]> Catalogs = new();
+    private static readonly ILookup<StudioCommandSurface, string> ModulePlacements = FullStudioModules.Modules.OfType<IStudioCommandModule>()
+        .SelectMany( module => module.Placements ).ToLookup( placement => placement.Surface, placement => placement.Id );
 
     internal static CommandDefinition[] Definitions => Catalogs.GetValue( CultureInfo.CurrentUICulture, _ => CreateDefinitions() );
+
+    internal static IEnumerable<CommandDefinition> On( StudioCommandSurface surface ) =>
+        ModulePlacements[ surface ].Select( id => Definitions.Single( definition => definition.Id == id ) );
 
     private static CommandDefinition[] CreateDefinitions() => [
         new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ), Icon: "bold" ),

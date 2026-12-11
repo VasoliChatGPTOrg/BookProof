@@ -6,6 +6,14 @@ namespace Vipl.BookProof.App.Commands;
 internal interface IStudioCommandModule
 {
     IEnumerable<CommandDefinition> Definitions { get; }
+
+    IEnumerable<( StudioCommandSurface Surface, string Id )> Placements { get; }
+}
+
+/// <summary>Places in the studio that can display a feature module's command.</summary>
+internal enum StudioCommandSurface
+{
+    ReadingDictionaries, ProofingDictionaries, DesignText
 }
 
 /// <summary>A workspace service that acts on the content selection captured at invocation.</summary>

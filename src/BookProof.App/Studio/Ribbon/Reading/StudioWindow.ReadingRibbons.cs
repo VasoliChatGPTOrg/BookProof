@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
                 Row( IconCommand( "source-page-previous", UiText.PreviousSourcePage, "previous" ),
                     IconCommand( "source-page-go", UiText.GoToSourcePage, "page-anchor" ),
                     IconCommand( "source-page-next", UiText.NextSourcePage, "next" ) ) ) ),
-        Group( UiText.RibbonDictionaries, 3, RibbonSmall( "dictionary-lookup", UiText.DictionaryLookupCommandTitle, "dictionary" ) ) );
+        ModuleRibbonGroup( StudioCommandSurface.ReadingDictionaries, UiText.RibbonDictionaries, 3 ) );
 
     private TabItem AnnotationsRibbonTab() => RibbonTab( StudioRibbonTab.Annotations,
         UiText.RibbonAnnotations,
