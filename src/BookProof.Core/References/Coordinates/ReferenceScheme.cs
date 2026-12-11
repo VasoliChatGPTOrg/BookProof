@@ -117,7 +117,7 @@ public sealed record ReferenceScheme( string Id, int Revision, string Name, stri
     /// not directly followed by another number, and free text is followed by a prefix it ends at.
     /// </summary>
     internal bool IsValid => IsIdentifier( Id ) && IsIdentifier( Work ) && ( Source is null || IsIdentifier( Source ) ) && Revision >= 1 && IsName( Name ) &&
-        !Levels.IsDefaultOrEmpty && Levels.Length <= MaximumLevels && Levels.All( level => level is { IsValid: true } ) &&
+        ( Levels.IsDefault ? 0 : Levels.Length ) is > 0 and <= MaximumLevels && Levels.All( level => level is { IsValid: true } ) &&
         Levels.Select( level => level.Name ).Distinct( StringComparer.Ordinal ).Count() == Levels.Length &&
         Levels.Zip( Levels.Skip( 1 ) ).All( pair => pair.Second.Prefix.Length > 0 ||
             pair.First.Kind != ReferenceLevelKind.Text && !( pair.First.Kind == ReferenceLevelKind.Number && pair.Second.Kind == ReferenceLevelKind.Number ) );

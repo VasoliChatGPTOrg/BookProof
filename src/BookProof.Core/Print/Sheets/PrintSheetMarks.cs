@@ -27,7 +27,7 @@ public static class PrintSheetMarks
         var ( left, top ) = ( ( settings.SheetWidthMicrometers - blockWidth ) / 2, ( settings.SheetHeightMicrometers - blockHeight ) / 2 );
 
         // The edges the sheet is cut along: each page's edges on a grid, only the block's around folded pages.
-        var cutsAcross = settings.Folds ? new[] { left, left + blockWidth } : Edges( left, settings.PagesAcross, pageWidthMicrometers );
+        var cutsAcross = settings.Folds ? [ left, left + blockWidth ] : Edges( left, settings.PagesAcross, pageWidthMicrometers );
         var cutsDown = Edges( top, settings.PagesDown, pageHeightMicrometers );
         var reach = settings.BleedMicrometers + MarkGapMicrometers;
         List<PrintSheetMark> marks = [];
