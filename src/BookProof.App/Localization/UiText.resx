@@ -6528,6 +6528,9 @@ Revision: {1}</value>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Open both books and let the comparison finish before exporting the review report.</value>
   </data>
+  <data name="ValidationReportSourceChanged" xml:space="preserve">
+    <value>The validation source or result changed while choosing the destination. Export the report again.</value>
+  </data>
   <data name="ReviewReportComparisonChanged" xml:space="preserve">
     <value>The comparison changed while choosing the destination; export the review report again.</value>
   </data>

@@ -557,6 +557,30 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Issue #470: the native validation report picker cannot redirect an export to a replacement revision's result.
+        Test( "A replacement revision during the validation report picker leaves the destination untouched",
+            () =>
+            {
+                var studio = OpenRevision( NavigationBook() );
+                var replacement = NavigationBook();
+                var destination = Path.Combine( TempDirectory, "validation-report-replaced.json" );
+                const string existing = "Previously exported validation report";
+                File.WriteAllText( destination, existing );
+                studio.Files.SavePath = async ( _, _ ) =>
+                {
+                    studio.Session.SetBook( BookSide.Revision, replacement );
+                    await studio.RefreshLiveAsync();
+                    return destination;
+                };
+                Execute( studio, "report" );
+                Check( File.ReadAllText( destination ) == existing && studio.GlobalStatus.Text == UiText.ValidationReportSourceChanged,
+                    "The export wrote a different validation result into the selected file" );
+                studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( destination );
+                Execute( studio, "report" );
+                Check( File.ReadAllText( destination ) != existing, "Retrying the report of the replacement revision failed" );
+                studio.CloseTestSession();
+            } );
+
         // Introduced by f45a6fa5 "Cover Design review mark isolation through copy preview and persistence" (no issue
         // cited): Design difference and review marks stay out of copied XHTML and CSS, the saved project and the EPUB.
         // Issue #503 (TD-56): the project save and the EPUB export go through SaveAndExport, so renaming the temp

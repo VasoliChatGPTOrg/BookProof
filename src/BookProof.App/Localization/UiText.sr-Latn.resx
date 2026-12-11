@@ -6528,6 +6528,9 @@ Revizija: {1}</value>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Otvorite obe knjige i sačekajte da se poređenje završi pre izvoza izveštaja o pregledu.</value>
   </data>
+  <data name="ValidationReportSourceChanged" xml:space="preserve">
+    <value>Izvor ili rezultat provere promenio se tokom izbora odredišta. Ponovo izvezite izveštaj.</value>
+  </data>
   <data name="ReviewReportComparisonChanged" xml:space="preserve">
     <value>Poređenje se promenilo tokom izbora odredišta; ponovo izvezite izveštaj o pregledu.</value>
   </data>

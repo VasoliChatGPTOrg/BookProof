@@ -6529,6 +6529,9 @@ ID: {1}
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Отворите обе књиге и сачекајте да се поређење заврши пре извоза извештаја о прегледу.</value>
   </data>
+  <data name="ValidationReportSourceChanged" xml:space="preserve">
+    <value>Извор или резултат провере променио се током избора одредишта. Поново извезите извештај.</value>
+  </data>
   <data name="ReviewReportComparisonChanged" xml:space="preserve">
     <value>Поређење се променило током избора одредишта; поново извезите извештај о прегледу.</value>
   </data>

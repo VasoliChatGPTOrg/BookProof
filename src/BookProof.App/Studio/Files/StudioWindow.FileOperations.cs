@@ -618,6 +618,9 @@ public sealed partial class StudioWindow
     {
         if ( Refused( ReportUnavailable() ) )
             return;
+        var session = Session;
+        var ( original, revision ) = ( session.Project.Before, session.Project.After );
+        var report = _analysis.Validation.Report;
         var extension = id switch
         {
             "report-html" => ValidationReportExport.HtmlExtension,
@@ -625,10 +628,15 @@ public sealed partial class StudioWindow
             _ => ValidationReportExport.FileExtension
         };
         var path = await SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) );
-        if ( path is not null )
+        if ( path is null || _closed )
+            return;
+        if ( !ReferenceEquals( session, Session ) || !ReferenceEquals( original, session.Project.Before ) ||
+             !ReferenceEquals( revision, session.Project.After ) || !ReferenceEquals( report, _analysis.Validation.Report ) )
         {
-            await ExportValidationReportToAsync( path );
+            GlobalStatus.Text = UiText.ValidationReportSourceChanged;
+            return;
         }
+        await ExportValidationReportToAsync( path );
     }
 
     internal async Task ExportValidationReportToAsync( string path )
