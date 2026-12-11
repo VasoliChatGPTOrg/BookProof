@@ -279,16 +279,18 @@ internal sealed partial class CoreSuite
                     .Single( finding => finding.Kind == PrintFindingKind.HyphenationPatternsMissing );
                 Check( chapterFinding.DocumentPath == chapters.Documents[ 1 ].Path, "The hyphenation diagnostic did not identify the chapter that supplied its sample" );
 
-                // Issue #588: a repeated word without breakpoints must not exhaust the sample for a supported language.
+                // Issue #588: repetitions and case variants without breakpoints cannot exhaust a supported language's sample.
                 const string repeated = "xxxxxxxx";
                 const string breakable = "internationalization";
                 Check( Hyphenator.FindBreakPoints( repeated, "en" ).Count == 0 && Hyphenator.FindBreakPoints( breakable, "en" ).Count > 0,
                     "The hyphenator no longer distinguishes the repeated word from the breakable word in this fixture" );
-                var repetitions = string.Join( ' ', Enumerable.Repeat( repeated, 80 ) );
+                var variants = Enumerable.Range( 0, 80 ).Select( mask => string.Concat( repeated.Select( ( letter, index ) =>
+                    ( mask & ( 1 << index ) ) == 0 ? letter : char.ToUpperInvariant( letter ) ) ) );
+                var repetitions = string.Join( ' ', Enumerable.Repeat( repeated, 80 ).Concat( variants ) );
                 var repeatedBook = await PrintBodyBook( PrintBreakBase, "", $"<p>{repetitions} {breakable}.</p>", "en" );
                 var repeatedPrint = await Print( repeatedBook, ( "hyphenation", true ) );
                 Check( !repeatedPrint.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.HyphenationPatternsMissing ),
-                    "An unbreakable word repeated before a breakable word hid the language's patterns" );
+                    "Repetitions or case variants of an unbreakable word hid the language's patterns" );
 
                 // Issue #588: CSS identifiers and template content never become words in the print.
                 var shortBook = await PrintBodyBook( "", ".extraordinaryidentifier { color: black }",

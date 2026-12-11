@@ -98,7 +98,7 @@ internal static partial class PrintHyphenationLanguages
     /// <summary>The long words tested in one language and whether one of them broke.</summary>
     private sealed class LanguageProbe
     {
-        public HashSet<string> Words { get; } = new( StringComparer.Ordinal );
+        public HashSet<string> Words { get; } = new( StringComparer.OrdinalIgnoreCase );
 
         public string? DocumentPath { get; set; }
 
