@@ -55,6 +55,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     /// <summary>Every remembered dictionary, read now if it was not yet; one that cannot be read is listed with its reason.</summary>
     public async Task<LexicalDictionaries> LoadAsync( CancellationToken cancellationToken )
     {
+        cancellationToken.ThrowIfCancellationRequested();
         var available = ImmutableArray.CreateBuilder<ILexicalDictionary>();
         var unavailable = ImmutableArray.CreateBuilder<( LexicalDictionarySource, string )>();
         foreach ( var source in store.Current )
@@ -74,6 +75,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
             }
         }
 
+        cancellationToken.ThrowIfCancellationRequested();
         return new( available.ToImmutable(), unavailable.ToImmutable() );
     }
 

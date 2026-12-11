@@ -20,10 +20,10 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
             ( LexicalLookup.WordInMarkup( invocation.Source, invocation.Anchor, invocation.Active ) ?? "",
               SourceTypography.LanguageAt( invocation.Source, invocation.Anchor, invocation.Active, work.Token ) ),
             work.Token );
-        while ( work.IsCurrent && invocation.IsOpen() )
+        while ( Current() )
         {
             var dictionaries = await Library.LoadAsync( work.Token );
-            if ( await dialogs.DictionaryLookupAsync( invocation.Owner, new( word, language, dictionaries ) ) is not { } choice || !invocation.IsOpen() )
+            if ( !Current() || await dialogs.DictionaryLookupAsync( invocation.Owner, new( word, language, dictionaries ) ) is not { } choice || !Current() )
                 return;
 
             ( word, language ) = ( choice.Word, choice.Language );
@@ -31,13 +31,16 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
             {
                 DictionaryLookupAction.RemoveDictionary => RemoveDictionary( choice.Path ),
                 DictionaryLookupAction.OpenOnline => await OpenOnlineLookupAsync( invocation.Owner, word, language ),
-                _ => await AddDictionaryAsync( invocation, language, work.Token )
+                _ => await AddDictionaryAsync( invocation, language )
             };
-            if ( status is not null )
+            if ( status is not null && Current() )
             {
                 invocation.PublishStatus( status );
             }
         }
+        return;
+
+        bool Current() => work.IsCurrent && invocation.IsOpen();
     }
 
     /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
@@ -50,13 +53,14 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
         path is not null && Library.Remove( path ) ? UiText.Format( DictionaryUiText.DictionaryLookupRemoved, path ) : DictionaryUiText.DictionaryLookupNotSaved;
 
     /// <summary>Adds the chosen StarDict dictionary for <paramref name="language"/>; null when no file was chosen.</summary>
-    private async Task<string?> AddDictionaryAsync( ContentCommandInvocation invocation, string? language, CancellationToken cancellationToken )
+    private async Task<string?> AddDictionaryAsync( ContentCommandInvocation invocation, string? language )
     {
-        if ( await storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path )
+        if ( await storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path ||
+            !invocation.Work.IsCurrent || !invocation.IsOpen() )
             return null;
         try
         {
-            return await Library.AddAsync( path, language, cancellationToken ) is { } info
+            return await Library.AddAsync( path, language, invocation.Work.Token ) is { } info
                 ? UiText.Format( DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount )
                 : DictionaryUiText.DictionaryLookupNotSaved;
         }

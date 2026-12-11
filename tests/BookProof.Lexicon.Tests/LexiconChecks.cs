@@ -194,7 +194,8 @@ internal static class LexiconChecks
             } ) );
 
         // #440 and #653: the packaged library manages saved dictionaries through a source store. A refused write
-        // or cancelled import must leave the saved list and open dictionaries intact, and removal keeps the files.
+        // or cancelled import must leave the saved list and open dictionaries intact. Warm reads also honor cancellation,
+        // and removal keeps the files.
         await Test( "The library retains its dictionaries on refusal and cancellation and forgets them without deleting files",
             () => InLexiconFolder( async folder =>
             {
@@ -221,6 +222,8 @@ internal static class LexiconChecks
                 Check( loaded is { Available: [ var dictionary ], Unavailable.IsEmpty: true } &&
                     dictionary.Find( "bank" ) is [ { Entry.Parts: [ { Text: "land beside a river" } ] } ],
                     "A new library did not read the saved dictionary" );
+                Check( await Refuses<OperationCanceledException>( () => reopened.LoadAsync( cancellation.Token ) ),
+                    "A cancelled lookup returned its cached dictionary" );
 
                 store.AcceptsWrites = false;
                 Check( !reopened.Remove( path ) && reopened.Sources.Length == 1 &&
