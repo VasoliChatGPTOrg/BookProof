@@ -80,13 +80,11 @@ internal static class GeneratorChecks
         // #663: MSBuild must discover the analyzer asset and pass the catalog metadata at compilation time.
         Test( "MSBuild loads the generator as an analyzer and compiles the generated accessor",
             () => Check( BuildStrings.Example == "Example" ) );
-        if ( failures.Count > 0 )
-        {
-            Console.Error.WriteLine( new AggregateException( "Generator checks failed.", failures ) );
-            return 1;
-        }
+        if ( failures.Count == 0 )
+            return 0;
 
-        return 0;
+        Console.Error.WriteLine( new AggregateException( "Generator checks failed.", failures ) );
+        return 1;
 
         void Test( string name, Action body )
         {

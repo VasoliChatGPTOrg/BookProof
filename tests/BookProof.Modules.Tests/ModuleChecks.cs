@@ -77,8 +77,8 @@ internal static class ModuleChecks
                 }
                 Check( events.SequenceEqual( [ "start shell", "start reader", "dispose reader", "dispose shell" ] ) );
                 events.Clear();
-                var failed = Startup( "failed", shell.Descriptor.Id, fail: true );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ failed, shell ] ) ) );
+                var failingModule = Startup( "failed", shell.Descriptor.Id, fail: true );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ failingModule, shell ] ) ) );
                 Check( events.SequenceEqual( [ "start shell", "start failed", "dispose failed", "dispose shell" ] ) );
 
                 return;
