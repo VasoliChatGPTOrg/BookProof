@@ -207,7 +207,12 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             if ( value is null )
                 return CslResult.Empty( called: true );
             scope.Rendered( variable );
-            var segments = variable is "URL" or "DOI" ? [ new CslSegment( value ) ] : CslOutput.RichText( value );
+            List<CslSegment> segments = variable switch
+            {
+                "URL" => [ new( value, WebLink: BibliographyWebLink( value, scope ) ) ],
+                "DOI" => [ new( value ) ],
+                _ => CslOutput.RichText( value )
+            };
             return Decorate( element, CslResult.Of( segments, called: true, hasContent: true ), scope );
         }
         if ( element[ "macro" ] is { } name )
@@ -227,6 +232,11 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
         var text = element[ "term" ] is { } term ? Locale.Term( term, element[ "form" ] ?? "long", element.IsTrue( "plural" ) ) : element[ "value" ];
         return Decorate( element, CslResult.Of( string.IsNullOrEmpty( text ) ? [] : [ new( text ) ] ), scope );
     }
+
+    /// <summary>Only an explicit web URL rendered in a bibliography can become a clickable link.</summary>
+    private static string? BibliographyWebLink( string value, CslScope scope ) =>
+        scope.Context.Name == Elements.Bibliography && Uri.TryCreate( value, UriKind.Absolute, out var uri ) &&
+        uri.Scheme is "http" or "https" && uri.IsWellFormedOriginalString() ? uri.AbsoluteUri : null;
 
     /// <summary>
     /// A variable's text for this scope: the cite's locator, citation number, year suffix and first note number come from the

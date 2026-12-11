@@ -28,11 +28,12 @@ internal enum CslDisplay
     Inline, Block, LeftMargin, RightInline, Indent
 }
 
-internal readonly record struct CslSegment( string Text, CslFormat Format = CslFormat.None, CslDisplay Display = CslDisplay.Inline );
+internal readonly record struct CslSegment( string Text, CslFormat Format = CslFormat.None, CslDisplay Display = CslDisplay.Inline,
+    string? WebLink = null );
 
 /// <summary>
 /// Builds and serializes rendered text. Text from styles and data is always escaped; the XHTML output contains only the fixed
-/// formatting elements below, so a fragment is safe to place inside a paragraph or list item.
+/// phrasing elements below and validated HTTP(S) bibliography links.
 /// </summary>
 internal static class CslOutput
 {
@@ -458,7 +459,8 @@ internal static class CslOutput
             }
             if ( segment.Text.Length == 0 )
                 continue;
-            if ( finished.Count > 0 && finished[ ^ 1 ].Format == segment.Format && finished[ ^ 1 ].Display == segment.Display )
+            if ( finished.Count > 0 && finished[ ^ 1 ].Format == segment.Format && finished[ ^ 1 ].Display == segment.Display &&
+                finished[ ^ 1 ].WebLink == segment.WebLink )
             {
                 finished[ ^ 1 ] = finished[ ^ 1 ] with
                 {
@@ -497,6 +499,12 @@ internal static class CslOutput
             while ( index < segments.Count && segments[ index ].Display == display )
             {
                 var segment = segments[ index ];
+                if ( segment.WebLink is { } link )
+                {
+                    output.Append( '<' ).Append( HtmlTags.Anchor ).Append( ' ' ).Append( MarkupAttributes.Href ).Append( "=\"" );
+                    Escape( output, link );
+                    output.Append( "\">" );
+                }
                 foreach ( var ( format, open, _ ) in Markup )
                 {
                     if ( segment.Format.HasFlag( format ) )
@@ -511,6 +519,10 @@ internal static class CslOutput
                     {
                         output.Append( Markup[ markup ].Close );
                     }
+                }
+                if ( segment.WebLink is not null )
+                {
+                    output.Append( "</" ).Append( HtmlTags.Anchor ).Append( '>' );
                 }
                 index ++;
             }

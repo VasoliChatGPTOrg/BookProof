@@ -450,6 +450,26 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #393: links from a bibliography's explicit URL field survive XHTML output without absorbing the style's
+        // affixes or turning other URI schemes into links.
+        await Test( "CSL links explicit bibliography web URLs and leaves citation text unchanged",
+            () =>
+            {
+                const string json = """
+                    [{"id":"site","URL":"https://example.org/?a=1&b=2"},{"id":"other","URL":"javascript:alert(1)"}]
+                    """;
+                const string layout = """<text variable="URL" prefix="Available: " suffix="."/>""";
+                var style = CslStyle.Parse( CslStyleSource( layout, $"<bibliography><layout>{layout}</layout></bibliography>" ) );
+                var rendering = RenderCsl( style, [ CslClusterOf( "one", new CslCite( "site" ) ), CslClusterOf( "two", new CslCite( "other" ) ) ], json: json );
+                var entry = rendering.Bibliography.Single( item => item.ItemId == "site" );
+                SameText( entry.Xhtml, "Available: <a href=\"https://example.org/?a=1&amp;b=2\">https://example.org/?a=1&amp;b=2</a>." );
+                SameText( entry.Text, "Available: https://example.org/?a=1&b=2." );
+                SameText( rendering.Bibliography.Single( item => item.ItemId == "other" ).Xhtml, "Available: javascript:alert(1)." );
+                Check( rendering.Citations.All( item => !item.Xhtml.Contains( "<a ", StringComparison.Ordinal ) ),
+                    "A bibliography link was added to citation text" );
+                return Task.CompletedTask;
+            } );
+
         // Issue #391 (process the canonical semantic citation model; separate pure rendering from persistence): the project's
         // offline record snapshots and citation clusters render through the same processor without changing the library.
         await Test( "CSL renders project citation records and clusters from their offline snapshots",
