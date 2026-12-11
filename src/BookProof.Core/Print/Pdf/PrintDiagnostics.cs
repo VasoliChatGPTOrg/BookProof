@@ -164,7 +164,7 @@ public static partial class PrintDiagnostics
     public static string Indented( string markup ) => Parsed( markup )?.ToString() ?? markup;
 
     /// <summary>The prepared markup with its elements and structural attributes, every text and other attribute value replaced by its length, and no comments.</summary>
-    internal static string RedactedMarkup( string markup )
+    private static string RedactedMarkup( string markup )
     {
         if ( Parsed( markup ) is not { } document )
             return Redacted( markup.Length );
@@ -213,7 +213,7 @@ public static partial class PrintDiagnostics
     }
 
     /// <summary>A stylesheet without its comments, strings and addresses, which can hold the book's words and paths; selectors and declarations stay.</summary>
-    internal static string RedactedCss( string css ) => CssAddress().Replace( CssString().Replace( CssComment().Replace( css, "" ), "\"…\"" ), "url(…)" );
+    private static string RedactedCss( string css ) => CssAddress().Replace( CssString().Replace( CssComment().Replace( css, "" ), "\"…\"" ), "url(…)" );
 
     private static string Redacted( int length ) => string.Format( CultureInfo.InvariantCulture, RedactedFormat, length );
 

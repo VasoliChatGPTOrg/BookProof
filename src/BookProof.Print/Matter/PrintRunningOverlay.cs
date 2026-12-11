@@ -76,7 +76,7 @@ internal static class PrintRunningOverlay
     /// The side the running text of a page stands on (#590): centered, or mirrored on facing pages toward the outer edge or
     /// the binding. The first page is a right-hand page unless the book is bound on the right.
     /// </summary>
-    internal static string Alignment( PrintRunningSettings settings, int pageIndex )
+    private static string Alignment( PrintRunningSettings settings, int pageIndex )
     {
         var rightHand = pageIndex % 2 == 0 != settings.BoundRight;
         return settings.PageMap.Alignment switch

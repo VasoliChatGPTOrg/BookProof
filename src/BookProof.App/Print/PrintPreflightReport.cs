@@ -91,10 +91,10 @@ internal sealed record PrintPreflightItem( PrintPreflightSeverity Severity, stri
 internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
 {
     /// <summary>What the written PDF of the surface holds; null where there is none or it cannot be read back.</summary>
-    internal PrintPdfInspection? Inspection { get; init; }
+    internal PrintPdfInspection? Inspection { get; private init; }
 
     /// <summary>The statements about the written PDF, which the items include.</summary>
-    internal ImmutableArray<PrintPdfCheck> Checks { get; init; } = [];
+    internal ImmutableArray<PrintPdfCheck> Checks { get; private init; } = [];
 
     /// <summary>The PDF the output of this surface writes: the pages of the book, or the sides of its sheets.</summary>
     internal ImmutableArray<byte> Pdf => Print.Pdf( Surface );

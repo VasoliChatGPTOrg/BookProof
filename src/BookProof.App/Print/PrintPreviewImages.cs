@@ -15,7 +15,7 @@ internal sealed class PrintPreviewImages( PrintPreviewOptions options ) : IDispo
     private bool _disposed;
 
     /// <summary>The resolution of the ordinary images and thumbnails.</summary>
-    internal int PreviewDpi => options.PreviewDpi;
+    private int PreviewDpi => options.PreviewDpi;
 
     /// <summary>The PDF the images are rendered from.</summary>
     internal ImmutableArray<byte> Bound => _pdf;

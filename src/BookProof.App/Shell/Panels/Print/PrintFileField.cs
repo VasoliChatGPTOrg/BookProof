@@ -56,7 +56,7 @@ internal sealed class PrintFileField
     internal TextBlock Details { get; }
 
     /// <summary>Asks for an image file and states its path; a cancelled picker leaves the field and the profile as they were.</summary>
-    internal async Task BrowseAsync()
+    private async Task BrowseAsync()
     {
         if ( _pick is null || await _pick() is not { } picked )
             return;

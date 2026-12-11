@@ -7,7 +7,7 @@ namespace Vipl.BookProof.App.Dialogs.Transforms;
 internal static class ChangedLines
 {
     /// <summary>The most changed lines shown for one document; the rest are counted.</summary>
-    internal const int Limit = 400;
+    private const int Limit = 400;
 
     internal static string Of( SourceFileTransformation file )
     {

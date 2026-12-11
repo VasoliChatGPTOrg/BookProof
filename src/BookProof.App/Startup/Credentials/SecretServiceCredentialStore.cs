@@ -17,10 +17,10 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
     internal const string ToolName = "secret-tool";
 
     /// <summary>How long the availability check may take; the check reads no secret and shows no prompt.</summary>
-    internal static readonly TimeSpan AvailabilityTimeout = TimeSpan.FromSeconds( 10 );
+    private static readonly TimeSpan AvailabilityTimeout = TimeSpan.FromSeconds( 10 );
 
     /// <summary>How long one request may take, including a prompt in which the user unlocks the keyring.</summary>
-    internal static readonly TimeSpan RequestTimeout = TimeSpan.FromMinutes( 2 );
+    private static readonly TimeSpan RequestTimeout = TimeSpan.FromMinutes( 2 );
 
     /// <summary>The attributes of an item no one stores, looked up only to learn whether the Secret Service answers.</summary>
     private static readonly string[] AvailabilityProbe = [ "lookup", "application", CredentialIdentity.Product, "service", "availability-check", "account", "none" ];

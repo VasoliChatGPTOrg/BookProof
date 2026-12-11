@@ -11,13 +11,13 @@ namespace Vipl.BookProof.App.Tests;
 /// </remarks>
 internal readonly record struct GuiShard( int Index, int Count )
 {
-    internal const string Variable = "BOOKPROOF_TEST_SHARD";
+    private const string Variable = "BOOKPROOF_TEST_SHARD";
 
-    internal static GuiShard Whole { get; } = new( 1, 1 );
+    private static GuiShard Whole { get; } = new( 1, 1 );
 
     internal static GuiShard FromEnvironment() => Parse( Environment.GetEnvironmentVariable( Variable ) );
 
-    internal static GuiShard Parse( string? text )
+    private static GuiShard Parse( string? text )
     {
         if ( string.IsNullOrWhiteSpace( text ) )
             return Whole;

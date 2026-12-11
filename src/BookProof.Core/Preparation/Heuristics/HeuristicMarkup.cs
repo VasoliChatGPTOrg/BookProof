@@ -79,7 +79,7 @@ internal static class HeuristicMarkup
     }
 
     /// <summary>The element under another name, with its attributes, content and namespace prefix unchanged.</summary>
-    internal static string Rename( string source, SourceElement element, string local )
+    private static string Rename( string source, SourceElement element, string local )
     {
         var name = Prefix( element ) + local;
         var opening = "<" + name + source[ ( element.NameStart + element.Name.Length ) .. element.OpenEnd ];

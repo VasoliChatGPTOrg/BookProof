@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
     /// their positions, selections, zoom and modes. A source that changed since the comparison, that is not shown, or whose document has
     /// a pending draft is reported and left as it is.
     /// </summary>
-    internal async Task ShowComparedMatchesAsync( EditionComparisonChoice choice )
+    private async Task ShowComparedMatchesAsync( EditionComparisonChoice choice )
     {
         List<string> shown = [];
         List<string> skipped = [];

@@ -20,7 +20,7 @@ namespace Vipl.BookProof.Core;
 internal static class EntityIndentHeuristic
 {
     /// <summary>Two non-breaking spaces; one alone usually glues words or follows a dash instead of indenting.</summary>
-    internal const double MinimumIndent = 0.5;
+    private const double MinimumIndent = 0.5;
 
     /// <summary>An ordinary space as wide as the body font's word space renders it, in em.</summary>
     private const double WordSpace = 0.25;

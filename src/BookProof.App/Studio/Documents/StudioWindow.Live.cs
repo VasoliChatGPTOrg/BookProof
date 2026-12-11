@@ -97,14 +97,14 @@ public sealed partial class StudioWindow
     /// #639). The reading position of every pane is captured first and restored after the rebuild, as AGENTS.md requires, and
     /// the rebuild cancels a source-changing command workflow that is still running. A newer refresh supersedes this one.
     /// </summary>
-    internal Task RefreshAfterStructureChangeAsync() => RefreshLiveAsync( captureLocations: true );
+    private Task RefreshAfterStructureChangeAsync() => RefreshLiveAsync( captureLocations: true );
 
     /// <summary>
     /// Rebuilds the workspace after an edit the panes already show, such as a draft typed in Code or Design, without
     /// capturing reading positions again, so the position the editing pane holds now is not replaced by an earlier capture
     /// (TD-86, #639). Like any refresh, it cancels a running source-changing command workflow and is superseded by a newer one.
     /// </summary>
-    internal Task RefreshAfterDraftEditAsync() => RefreshLiveAsync( captureLocations: false );
+    private Task RefreshAfterDraftEditAsync() => RefreshLiveAsync( captureLocations: false );
 
     /// <summary>The refresh both intents share; callers name their intent with the members above (tests/ci/test_refresh_intent.py).</summary>
     internal Task RefreshLiveAsync( bool captureLocations = true )

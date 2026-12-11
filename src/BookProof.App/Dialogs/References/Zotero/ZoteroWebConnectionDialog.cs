@@ -86,7 +86,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
     };
 
     /// <summary>What happens to the key on a device that can remember it, or why this one cannot.</summary>
-    internal static string StorageNote( CredentialStoreAvailability storage ) => storage switch
+    private static string StorageNote( CredentialStoreAvailability storage ) => storage switch
     {
         CredentialStoreAvailability.Available => UiText.ZoteroWebStoredNote,
         CredentialStoreAvailability.SecretServiceMissing => UiText.ZoteroWebNoSecretServiceNote,
