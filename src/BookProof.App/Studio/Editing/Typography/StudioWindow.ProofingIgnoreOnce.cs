@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 
     private sealed record SuppressedProofingOccurrence( ProofingDiagnostic Finding, string Context );
 
-    private readonly HashSet<SuppressedProofingOccurrence> _ignoredOccurrences = [];
+    private HashSet<SuppressedProofingOccurrence> _ignoredOccurrences = [];
     private EditingSession? _ignoredOccurrenceSession;
 
     private string? IgnoreProofingUnavailable() => ProofingActionUnavailable( FindingAction.Ignore );
@@ -44,19 +44,16 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
     }
 
-    private ImmutableArray<ProofingDiagnostic> RetainUnsuppressedFindings( ProofingScope request, IReadOnlyList<ProofingDiagnostic> findings )
+    /// <summary>Prepares the visible findings and remaining ignores without changing the last published proofing state.</summary>
+    private ( ImmutableArray<ProofingDiagnostic> Open, HashSet<SuppressedProofingOccurrence> Retained ) PrepareProofingIgnores(
+        ProofingScope request, IReadOnlyList<ProofingDiagnostic> findings )
     {
-        if ( !ReferenceEquals( request.Session, _ignoredOccurrenceSession ) )
-        {
-            _ignoredOccurrences.Clear();
-            _ignoredOccurrenceSession = request.Session;
-        }
-        if ( _ignoredOccurrences.Count == 0 )
-            return [ .. findings ];
+        if ( !ReferenceEquals( request.Session, _ignoredOccurrenceSession ) || _ignoredOccurrences.Count == 0 )
+            return ( [ .. findings ], [] );
         var sources = request.Sources.ToDictionary( source => source.Path, source => source.Text, StringComparer.Ordinal );
-        _ignoredOccurrences.RemoveWhere( item => sources.TryGetValue( item.Finding.Path, out var source ) &&
-            ProofingContext( source, item.Finding.Range ) != item.Context );
-        return [ .. findings.Where( finding => !_ignoredOccurrences.Contains( new( finding, ProofingContext( sources[ finding.Path ], finding.Range )! ) ) ) ];
+        var retained = _ignoredOccurrences.Where( item => !sources.TryGetValue( item.Finding.Path, out var source ) ||
+            ProofingContext( source, item.Finding.Range ) == item.Context ).ToHashSet();
+        return ( [ .. findings.Where( finding => !retained.Contains( new( finding, ProofingContext( sources[ finding.Path ], finding.Range )! ) ) ) ], retained );
     }
 
     private static string? ProofingContext( string source, SourceTextRange range )

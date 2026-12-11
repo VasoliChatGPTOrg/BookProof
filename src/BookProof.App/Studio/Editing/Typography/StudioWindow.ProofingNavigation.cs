@@ -163,11 +163,14 @@ public sealed partial class StudioWindow
     private bool SetProofingResults( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
         ProofingProviders? providers = null, IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )>? resolved = null )
     {
-        var open = FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) );
+        var ( unsuppressed, retainedIgnores ) = PrepareProofingIgnores( request, findings );
+        var open = FilterByIgnoreRules( unsuppressed );
         // An occurrence ignored once returns when its context changed; it is then listed once, as unresolved.
         var results = FindingsSnapshot.ForProofing( run, open, ( resolved ?? [] ).Where( entry => !open.Contains( entry.Diagnostic ) ) );
         if ( !Findings.Publish( results ) )
             return false;
+        _ignoredOccurrences = retainedIgnores;
+        _ignoredOccurrenceSession = request.Session;
         _proofingQueue = new( request, settings, results, live, providers );
         _activeProofingIssue = null;
         UpdateContentCommands();
