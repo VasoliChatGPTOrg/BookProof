@@ -88,6 +88,35 @@ internal sealed partial class CoreSuite
                     && failure.Counts == default && registry.Counts( session ) == default, "A failed run was counted as a result" );
             } );
 
+        // Issue #602 (stale completion): an edit or a replacement book can invalidate a run before another run starts.
+        await Test( "Findings registry refuses a scan of an older draft or a replaced book without a newer run",
+            async () =>
+            {
+                var session = await RegistrySession();
+                var registry = new FindingsRegistry();
+                var input = FindingsInput.Of( session );
+                var proofing = registry.Begin( FindingSource.Proofing, input );
+                var audit = registry.Begin( FindingSource.Accessibility, input );
+                var validation = registry.Begin( FindingSource.Validation, input );
+
+                var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+                session.UpdateDraft( buffer, "<html" );
+                var committed = Validated( validation, "committed" );
+                Check( !registry.Publish( FindingsSnapshot.ForProofing( proofing, [], [] ) ) );
+                Check( !registry.Publish( FindingsSnapshot.ForAccessibility( audit, [] ) ) );
+                Check( registry.RunState( session, FindingSource.Proofing ) == FindingsRunState.Superseded );
+                Check( registry.RunState( session, FindingSource.Accessibility ) == FindingsRunState.Superseded );
+                Check( registry.Publish( committed ), "Editing a draft prevented validation of the committed book" );
+
+                buffer.Discard();
+                var pending = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+                Check( !registry.Publish( Validated( pending, "previous book" ) ) );
+                Check( ReferenceEquals( registry.Current( session, FindingSource.Validation ), committed ) );
+                var current = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                Check( registry.Publish( Validated( current, "current book" ) ) );
+            } );
+
         // Issue #602 (independent contexts and cancellation; shared counts and navigation): each session keeps its own results,
         // cancelling in one leaves the other, and the counts and previous/next that every consumer reads come from one place.
         await Test( "Findings registry keeps independent contexts and gives every consumer the same counts and navigation",

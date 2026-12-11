@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Core;
 /// <summary>
 /// Owns the current findings of every source for each editing session. A run starts with <see cref="Begin"/> and its
 /// immutable result is accepted by <see cref="Publish"/> only while it is still the latest run of its source and context and
-/// its draft version is not older than the published one; a cancelled, late or outdated run leaves the published result in
+/// its book and any drafts it checked are still current; a cancelled, late or outdated run leaves the published result in
 /// place. The Review table, the Validation ribbon, navigation, counters, corrections and the accessibility audit read the
 /// same snapshots from here. Each session is an independent context, held weakly so a closed session takes its results along.
 /// The registry is used on the UI thread; snapshots and runs are immutable, so workers only ever receive or return copies.
@@ -42,13 +42,15 @@ public sealed class FindingsRegistry
 
     /// <summary>
     /// Publishes the result of <paramref name="snapshot"/>'s run when that run is still the latest of its source and context,
-    /// was not cancelled, and does not check an older draft version of the same revision. Returns whether it was published.
+    /// was not cancelled, and checked the current book and draft inputs. Committed validation can finish while a draft
+    /// changes, provided it does not replace a result of a newer version. Returns whether the result was published.
     /// </summary>
     public bool Publish( FindingsSnapshot snapshot )
     {
         var run = snapshot.Run;
         var state = StateOf( run.Input.Context, run.Source );
-        if ( !ReferenceEquals( state.Latest, run ) || state.State != FindingsRunState.Running || OlderThanPublished( state.Published, run.Input ) )
+        if ( !ReferenceEquals( state.Latest, run ) || state.State != FindingsRunState.Running ||
+            ObsoleteInput( run ) || OlderThanPublished( state.Published, run.Input ) )
         {
             if ( ReferenceEquals( state.Latest, run ) && state.State == FindingsRunState.Running )
             {
@@ -135,6 +137,9 @@ public sealed class FindingsRegistry
         var finding = result.Findings[ id.Ordinal ];
         return finding.Id == id ? finding : null;
     }
+
+    private static bool ObsoleteInput( FindingsRun run ) => !ReferenceEquals( run.Input.Revision, run.Input.Context.Project.After ) ||
+        run.Source != FindingSource.Validation && run.Input.DraftVersion != run.Input.Context.ChangeVersion;
 
     private static bool OlderThanPublished( FindingsSnapshot? published, FindingsInput input ) => published is not null &&
         ReferenceEquals( published.Input.Revision, input.Revision ) && input.DraftVersion < published.Input.DraftVersion;
