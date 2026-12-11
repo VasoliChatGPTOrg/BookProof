@@ -63,10 +63,13 @@ public sealed class StarDictDictionary : ILexicalDictionary
         var stem = infoPath[ .. ^ InfoExtension.Length ];
         var settings = ReadInfo( infoPath, await File.ReadAllTextAsync( Existing( infoPath ), Encoding.UTF8, cancellationToken ).ConfigureAwait( false ) );
         var wide = settings.GetValueOrDefault( OffsetBitsKey ) == WideOffsets;
-        var articles = ReadIndex( stem + IndexExtension, await ReadMemoryFileAsync( stem + IndexExtension, cancellationToken ).ConfigureAwait( false ), wide );
+        var indexPath = stem + IndexExtension;
+        var index = await ReadMemoryFileAsync( indexPath, cancellationToken ).ConfigureAwait( false );
         var plain = File.Exists( stem + ArticlesExtension );
         var articlesPath = plain ? stem + ArticlesExtension : Existing( stem + CompressedArticlesExtension );
         var inflated = plain ? null : await InflateAsync( articlesPath, cancellationToken ).ConfigureAwait( false );
+        var articleBytes = inflated?.LongLength ?? new FileInfo( articlesPath ).Length;
+        var articles = ReadIndex( indexPath, index, wide, ( ulong ) articleBytes, cancellationToken );
         var info = new LexicalDictionaryInfo( settings.GetValueOrDefault( NameKey, Path.GetFileNameWithoutExtension( infoPath ) ),
             string.IsNullOrWhiteSpace( language ) ? null : normalizeLanguage( language ),
             articles.Length,
@@ -150,6 +153,8 @@ public sealed class StarDictDictionary : ILexicalDictionary
 
     private static InvalidDataException TooLarge( string path ) => new( StarDictText.Message( "StarDictFileTooLarge", Path.GetFileName( path ), MaximumMemoryFileBytes / BytesPerMegabyte ) );
 
+    private static InvalidDataException DamagedIndex( string path ) => new( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
+
     /// <summary>A .dict.dz file is a gzip file with a random-access table that is not needed to read it whole.</summary>
     private static async Task<byte[]> InflateAsync( string path, CancellationToken cancellationToken )
     {
@@ -172,22 +177,27 @@ public sealed class StarDictDictionary : ILexicalDictionary
     }
 
     /// <summary>Index entries are a UTF-8 headword ending in a zero byte, the article's offset and its length, both big-endian.</summary>
-    private static Article[] ReadIndex( string path, byte[] index, bool wide )
+    private static Article[] ReadIndex( string path, byte[] index, bool wide, ulong articleBytes, CancellationToken cancellationToken )
     {
         var articles = new List<Article>();
         var offsetBytes = wide ? sizeof( long ) : sizeof( int );
         for ( var position = 0; position < index.Length; )
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var end = Array.IndexOf( index, ( byte ) 0, position );
             if ( end < 0 || end + 1 + offsetBytes + sizeof( int ) > index.Length )
             {
-                throw new InvalidDataException( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
+                throw DamagedIndex( path );
             }
 
             var numbers = index.AsSpan( end + 1 );
-            var offset = wide ? ( long ) BinaryPrimitives.ReadUInt64BigEndian( numbers ) : BinaryPrimitives.ReadUInt32BigEndian( numbers );
+            var offset = wide ? BinaryPrimitives.ReadUInt64BigEndian( numbers ) : BinaryPrimitives.ReadUInt32BigEndian( numbers );
             var length = BinaryPrimitives.ReadUInt32BigEndian( numbers[ offsetBytes .. ] );
-            articles.Add( new( Encoding.UTF8.GetString( index, position, end - position ).Normalize( NormalizationForm.FormC ), offset, ( int ) Math.Min( length, MaximumArticleBytes ) ) );
+            if ( offset > articleBytes || length > articleBytes - offset )
+            {
+                throw DamagedIndex( path );
+            }
+            articles.Add( new( Encoding.UTF8.GetString( index, position, end - position ).Normalize( NormalizationForm.FormC ), ( long ) offset, ( int ) Math.Min( length, MaximumArticleBytes ) ) );
             position = end + 1 + offsetBytes + sizeof( int );
         }
 
@@ -202,7 +212,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
             var end = Array.IndexOf( forms, ( byte ) 0, position );
             if ( end < 0 || end + 1 + sizeof( int ) > forms.Length )
             {
-                throw new InvalidDataException( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
+                throw DamagedIndex( path );
             }
 
             var index = BinaryPrimitives.ReadUInt32BigEndian( forms.AsSpan( end + 1 ) );
@@ -218,9 +228,9 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private byte[] ReadArticle( Article article )
     {
         if ( _inflated is not null )
-            return article.Offset + article.Length <= _inflated.Length ? [ .. _inflated.AsSpan( ( int ) article.Offset, article.Length ) ] : [];
+            return [ .. _inflated.AsSpan( ( int ) article.Offset, article.Length ) ];
         using var file = File.OpenRead( _articlesPath );
-        if ( article.Offset + article.Length > file.Length )
+        if ( article.Length > file.Length - article.Offset )
             return [];
         file.Seek( article.Offset, SeekOrigin.Begin );
         var bytes = new byte[ article.Length ];

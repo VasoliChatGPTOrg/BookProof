@@ -222,6 +222,20 @@ internal static class LexiconChecks
                 Check( loaded is { Available: [ var dictionary ], Unavailable.IsEmpty: true } &&
                     dictionary.Find( "bank" ) is [ { Entry.Parts: [ { Text: "land beside a river" } ] } ],
                     "A new library did not read the saved dictionary" );
+
+                // Issues #440 and #653: a well-formed index must still point inside the actual articles before a dictionary is saved.
+                var shortArticles = WriteStarDict( folder, "short", [ ( "a", Text( "long article" ) ) ] );
+                File.WriteAllBytes( Path.ChangeExtension( shortArticles, ".dict" ), [ 0 ] );
+                Check( await Refuses<InvalidDataException>( () => reopened.AddAsync( shortArticles, "en", CancellationToken.None ),
+                    "The StarDict file short.idx is damaged." ), "Import accepted an article past the end of a plain dictionary" );
+                var wideOffset = WriteStarDict( folder, "wide", [ ( "a", Text( "article" ) ) ], wide: true, compressed: true );
+                var wideIndexPath = Path.ChangeExtension( wideOffset, ".idx" );
+                var wideIndex = File.ReadAllBytes( wideIndexPath );
+                BinaryPrimitives.WriteUInt64BigEndian( wideIndex.AsSpan( "a\0"u8.Length ), ulong.MaxValue );
+                File.WriteAllBytes( wideIndexPath, wideIndex );
+                Check( await Refuses<InvalidDataException>( () => reopened.AddAsync( wideOffset, "en", CancellationToken.None ),
+                    "The StarDict file wide.idx is damaged." ) && reopened.Sources.Length == 1,
+                    "An out-of-bounds index was accepted or changed the saved list" );
                 Check( await Refuses<OperationCanceledException>( () => reopened.LoadAsync( cancellation.Token ) ),
                     "A cancelled lookup returned its cached dictionary" );
 
