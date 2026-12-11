@@ -1,5 +1,5 @@
 using System.Net;
-using Vipl.BookProof.Tests.Fixtures;
+using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Tests;
 
