@@ -149,7 +149,7 @@ public static class ReferenceComparisons
         ArgumentNullException.ThrowIfNull( witnesses );
         if ( witnesses.Count is 0 or > MaximumWitnesses || witnesses.Select( witness => witness.Kind ).Distinct().Count() != witnesses.Count )
         {
-            throw new ArgumentException( "Compare one to three different witnesses.", nameof( witnesses ) );
+            throw new ArgumentException( ErrorText.Format( ErrorText.ReferenceComparisonWitnessCount, MaximumWitnesses ), nameof( witnesses ) );
         }
         if ( library.FindScheme( query.Scheme ) is not { } scheme )
         {

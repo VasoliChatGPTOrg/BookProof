@@ -12,12 +12,21 @@ from auto_cleanup import owned_paths
 
 
 # These inspections require downstream callers, which are outside an isolated
-# module's source solution (builds 939/940, #670). Full-source Qodana keeps them.
+# module's source solution (builds 939, 940 and 961, #670). Full-source Qodana keeps them.
 DOWNSTREAM_USAGE_RULES = (
+    'AutoPropertyCanBeMadeGetOnly.Global',
     'ClassNeverInstantiated.Global',
+    'CollectionNeverQueried.Global',
+    'CollectionNeverUpdated.Global',
+    'EventNeverSubscribedTo.Global',
     'MemberCanBePrivate.Global',
+    'MemberCanBeProtected.Global',
     'NotAccessedPositionalProperty.Global',
+    'UnusedAutoPropertyAccessor.Global',
     'UnusedMember.Global',
+    'UnusedMemberInSuper.Global',
+    'UnusedMethodReturnValue.Global',
+    'UnusedParameter.Global',
     'UnusedType.Global',
 )
 

@@ -127,9 +127,9 @@ class ModuleBuildTests(unittest.TestCase):
                     self.assertNotIn(test_root, tests)
 
     def test_qodana_checks_package_api_usage_only_with_downstream_callers(self):
-        # #670, builds 939 and 940: keep global usage rules out of the isolated
+        # #670, builds 939, 940 and 961: keep global usage rules out of the isolated
         # producer scope only. The periodic full-source configuration retains them.
-        module_id = 'BookProof.Module.Composition'
+        module_id = 'BookProof.Module.Core'
         source = config(ROOT, WORK + '/Inspect.source.slnx', module_id, 'source')
         tests = config(ROOT, WORK + '/Inspect.tests.slnx', module_id, 'tests')
         integrated = config(ROOT, WORK + '/BookProof.Integrated.slnx', 'integration', 'all')
@@ -137,9 +137,10 @@ class ModuleBuildTests(unittest.TestCase):
         for rule in DOWNSTREAM_USAGE_RULES:
             with self.subTest(rule=rule):
                 exclusion = '  - name: ' + rule
-                self.assertIn(exclusion + '\n    paths:\n      - "src/BookProof.Modules"', source)
+                self.assertIn(exclusion + '\n    paths:\n      - "src/BookProof.Core"', source)
                 for other in tests, integrated, full:
                     self.assertNotIn(exclusion, other)
+        self.assertNotIn('  - name: LocalizableElement', source)
 
     def test_core_checks_only_consume_the_core_package(self):
         # #663 and #667: unit checks must resolve Core from the composition;

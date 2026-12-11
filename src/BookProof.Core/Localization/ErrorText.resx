@@ -2589,6 +2589,9 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
   </data>
+  <data name="ReferenceComparisonWitnessCount" xml:space="preserve">
+    <value>Compare one to {0} different witnesses.</value>
+  </data>
   <data name="ReferenceSchemeNotFound" xml:space="preserve">
     <value>The reference scheme is no longer defined. Reopen the source coordinates and try again.</value>
   </data>

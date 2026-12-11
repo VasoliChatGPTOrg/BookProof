@@ -2590,6 +2590,9 @@
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>Штампа примењује PDF и дијагностичка подешавања која профил наводи: {0}.</value>
   </data>
+  <data name="ReferenceComparisonWitnessCount" xml:space="preserve">
+    <value>Упоредите од једног до {0} различитих сведока.</value>
+  </data>
   <data name="ReferenceSchemeNotFound" xml:space="preserve">
     <value>Референтна шема више није дефинисана. Поново отворите координате извора и покушајте поново.</value>
   </data>
