@@ -434,7 +434,7 @@ internal sealed class PrintFlow
         section.SetAttribute( DocumentPathAttribute, document.Path );
         var root = document.Dom.DocumentElement;
         var body = document.Dom.Body;
-        if ( ( Stated( MarkupAttributes.Lang ) ?? Stated( MarkupAttributes.XmlLang ) ) is { } language )
+        if ( ( StatedLanguage( body ) ?? StatedLanguage( root ) ) is { } language )
         {
             section.SetAttribute( MarkupAttributes.Lang, language );
             section.SetAttribute( MarkupAttributes.XmlLang, language );
@@ -459,7 +459,10 @@ internal sealed class PrintFlow
                 document.Path ) );
         }
         return section;
-        string? Stated( string name ) => body?.GetAttribute( name ) ?? root.GetAttribute( name );
+
+        static string? StatedLanguage( IElement? element ) =>
+            ( element?.GetAttribute( MarkupAttributes.Lang ) ?? element?.GetAttribute( MarkupAttributes.XmlLang ) )
+            is { Length: > 0 } tag ? tag : null;
     }
 
     /// <summary>

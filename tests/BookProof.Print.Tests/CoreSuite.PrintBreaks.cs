@@ -255,7 +255,14 @@ internal sealed partial class CoreSuite
                 var mixed = await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='hu' xml:lang='hu'>{hungarian}</p><p xml:lang='hu'>{hungarian}</p><p lang='de'>Igen.</p>" );
                 var before = ResourceBytes( mixed );
                 var expected = ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "hu" );
-                foreach ( var ( source, what ) in new[] { ( book, "a Hungarian book" ), ( mixed, "a Serbian book with Hungarian paragraphs" ) } )
+                // Issue #588: the print flow must retain the nearer of the chapter's language declarations.
+                var bodyLanguage = await PrintBodyBook( PrintBreakBase, "", $"<p>{hungarian}</p>",
+                    rootAttributes: " lang='en'", bodyAttributes: " xml:lang='hu'" );
+                foreach ( var ( source, what ) in new[]
+                {
+                    ( book, "a Hungarian book" ), ( mixed, "a Serbian book with Hungarian paragraphs" ),
+                    ( bodyLanguage, "an English chapter with Hungarian body language" )
+                } )
                 {
                     var layout = ( await Print( source, ( "hyphenation", true ) ) ).Layout;
                     Check( layout.Findings is [ { Kind: PrintFindingKind.HyphenationPatternsMissing } finding ] && finding.Message == expected,

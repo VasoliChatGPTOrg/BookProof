@@ -219,14 +219,15 @@ internal sealed partial class CoreSuite
         PrintBodyBook( stylesheet, styleElement, $"<h1>Štampa i stilovi</h1><p{paragraphAttribute}>{PrintLatinParagraph} {PrintLatinParagraph}</p><p>{PrintLatinParagraph}</p>" );
 
     /// <summary>A one-chapter book with a linked stylesheet, a style element and the given body; without a language the package states none.</summary>
-    private static async Task<Book> PrintBodyBook( string stylesheet, string styleElement, string body, string? language = "sr-Latn" )
+    private static async Task<Book> PrintBodyBook( string stylesheet, string styleElement, string body, string? language = "sr-Latn",
+        string rootAttributes = "", string bodyAttributes = "" )
     {
         var stated = language is null ? "" : $"<dc:language>{language}</dc:language>";
         var package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>"
             + $"<dc:identifier id='id'>stilovi</dc:identifier><dc:title>Stilovi</dc:title>{stated}</metadata><manifest>"
             + "<item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/><item id='css' href='knjiga.css' media-type='text/css'/></manifest><spine><itemref idref='glava'/></spine></package>";
-        var chapter = "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'><head><title>Stilovi</title>"
-            + $"<link rel='stylesheet' href='knjiga.css'/><style>{styleElement}</style></head><body>{body}</body></html>";
+        var chapter = $"<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'{rootAttributes}><head><title>Stilovi</title>"
+            + $"<link rel='stylesheet' href='knjiga.css'/><style>{styleElement}</style></head><body{bodyAttributes}>{body}</body></html>";
         return await Book.LoadBytesAsync( "stilovi.epub", await EpubBytes( "OEBPS/content.opf", new Dictionary<string, string>
         {
             [ "OEBPS/content.opf" ] = package,
