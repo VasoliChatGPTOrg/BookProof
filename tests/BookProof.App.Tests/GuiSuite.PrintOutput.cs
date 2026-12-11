@@ -107,6 +107,30 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    // Issue #470 (source and version guards in print preflight): a report prepared for an older profile cannot replace the
+    // user's existing file, and retrying uses the new profile without changing the revision.
+    private void PrintOutputStaleChecks() => Test( "Print preflight refuses a report when the profile changes during layout",
+        () =>
+        {
+            var studio = OpenPrintBook( 8 );
+            var book = studio.Session.Project.After!;
+            var bytes = Snapshot( book );
+            var report = Path.Combine( TempDirectory, "print-stale-report.txt" );
+            const string previous = "Previous print preflight report";
+            File.WriteAllText( report, previous );
+
+            var pending = studio.ExportPrintReportToAsync( report );
+            Check( !pending.IsCompleted, "The report did not wait for background layout" );
+            StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) );
+            Pump( pending );
+            Check( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged,
+                "Preflight accepted the report of the previous profile" );
+
+            Pump( studio.ExportPrintReportToAsync( report ) );
+            Check( File.ReadAllText( report ) != previous && Preserved( book, bytes ) );
+            studio.CloseTestSession();
+        } );
+
     // Issue #596 ("prepared tree/CSS/layout snapshots and downloadable diagnostics with no source-data leakage"; "Preflight
     // actual trim/media/bleed, resources/fonts and applied/unsupported settings"; "Test ... native controls/screenshots";
     // "tagged PDF ... actual tag recorder"): the preflight states what the written PDF holds, read back from it, including

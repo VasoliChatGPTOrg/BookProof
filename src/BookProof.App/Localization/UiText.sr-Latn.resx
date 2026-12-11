@@ -10926,6 +10926,9 @@ Predlog: {4}</value>
   <data name="PrintOutputPreparing" xml:space="preserve">
     <value>Štampa se prelama…</value>
   </data>
+  <data name="PrintOutputSourceChanged" xml:space="preserve">
+    <value>Knjiga, nacrti ili profil štampe su promenjeni. Pokušajte ponovo.</value>
+  </data>
   <data name="PrintPdfExportedPages" xml:space="preserve">
     <value>PDF sa {0} strana izvezen je u {1}.</value>
   </data>

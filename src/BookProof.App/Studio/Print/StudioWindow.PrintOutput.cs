@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// The print of the revision as it stands now: the one the preview shows when that is current, otherwise a new one laid
-    /// out in the background. Null when the work was replaced, the window closed or the session changed meanwhile.
+    /// out in the background. Null when the work was replaced, the window closed or the print inputs changed meanwhile.
     /// </summary>
     private async Task<( PrintArtifacts Print, PrintProfile Profile )?> CurrentPrintAsync()
     {
@@ -23,16 +23,28 @@ public sealed partial class StudioWindow
                 return ( shown, profile );
         }
 
+        if ( _closed || !ReferenceEquals( Session, session ) )
+            return null;
+        if ( source != PrintSourceStamp() )
+        {
+            GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+            return null;
+        }
+
         PrintArtifacts? print = null;
         GlobalStatus.Text = UiText.PrintOutputPreparing;
         await _printOutput.RunAsync( async work =>
         {
             var snapshot = await session.CaptureRevisionWithDraftsAsync( work.Token );
             var rendered = await PrintEngine.RenderAsync( snapshot, profile, work.Token );
-            if ( work.IsCurrent && !_closed && ReferenceEquals( Session, session ) )
+            if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, session ) )
+                return;
+            if ( source != PrintSourceStamp() )
             {
-                print = rendered;
+                GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+                return;
             }
+            print = rendered;
         } );
         return print is null ? null : ( print, profile );
     }
