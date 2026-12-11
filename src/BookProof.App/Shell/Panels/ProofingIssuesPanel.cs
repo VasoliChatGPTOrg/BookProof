@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Avalonia.VisualTree;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;
@@ -65,6 +66,15 @@ internal sealed class ProofingIssuesPanel
         Findings.KeyDown += ( _, args ) =>
         {
             if ( args.Key != Key.Enter || Findings.SelectedItem is null )
+                return;
+            args.Handled = true;
+            revealSelected();
+        };
+        Findings.DoubleTapped += ( _, args ) =>
+        {
+            if ( args.Source is not Visual hit ||
+                hit.FindAncestorOfType<ListBoxItem>( includeSelf: true )?.DataContext is not ViewChoice<ProofingFindingRow> row ||
+                !ReferenceEquals( Findings.SelectedItem, row ) )
                 return;
             args.Handled = true;
             revealSelected();

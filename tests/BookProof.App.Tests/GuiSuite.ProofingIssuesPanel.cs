@@ -68,6 +68,18 @@ internal sealed partial class GuiSuite
         search.Text = "ﬃ";
         Check( list is { ItemCount: 1, SelectedIndex: - 1 } && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
             "The search did not hide the other finding or left the hidden finding active" );
+
+        // Issue #464 (pointer and touch activation): the double-tap gesture on the remaining row opens that exact source range.
+        studio.UpdateLayout();
+        var row = list.ContainerFromIndex( 0 ) ?? throw new CheckFailedException( "The remaining proofing finding has no displayed row" );
+        var point = row.TranslatePoint( new( row.Bounds.Width / 2, row.Bounds.Height / 2 ), studio )!.Value;
+        studio.MouseDown( point, MouseButton.Left );
+        studio.MouseUp( point, MouseButton.Left );
+        studio.MouseDown( point, MouseButton.Left );
+        studio.MouseUp( point, MouseButton.Left );
+        Pump( () => studio.CommandTask );
+        Check( list.SelectedIndex == 0 && editor.SelectedText == "ﬃ", "Double-tap did not reveal the row hit by the pointer" );
+
         Execute( studio, "proof-issue-next" );
         Execute( studio, "proof-issue-next" );
         Check( list.SelectedIndex == 0 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ",
