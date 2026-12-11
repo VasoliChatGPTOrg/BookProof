@@ -4,8 +4,11 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeLexicon)' != 'false'">
     <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
+    <AdditionalFiles Include="$(AppSources)Lexicon/DictionaryUiText.resx" CatalogNamespace="Vipl.BookProof.App.Lexicon" CatalogAccess="internal" />
+    <EmbeddedResource Include="$(AppSources)Lexicon/*.resx" Link="Lexicon/%(Filename)%(Extension)" Condition="'$(AppSources)' != ''" />
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeLexicon)' == 'false'">
     <Compile Remove="$(AppSources)Lexicon/**/*.cs" />
+    <EmbeddedResource Remove="$(AppSources)Lexicon/*.resx" />
   </ItemGroup>
 </Project>

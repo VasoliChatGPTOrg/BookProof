@@ -23,22 +23,22 @@ internal static partial class DictionaryLookupText
 {
     internal static string Status( LexicalLookupResult result ) => result.Status switch
     {
-        LexicalLookupStatus.Found => UiText.Format( UiText.DictionaryLookupFound, result.Matches.Length, result.Word ),
-        LexicalLookupStatus.NotFound => UiText.Format( UiText.DictionaryLookupNotFound, result.Word ),
-        LexicalLookupStatus.NoDictionary => UiText.Format( UiText.DictionaryLookupNoDictionary, result.Language ?? UiText.DictionaryLookupNoLanguage ),
-        _ => UiText.DictionaryLookupNoWord
+        LexicalLookupStatus.Found => UiText.Format( DictionaryUiText.DictionaryLookupFound, result.Matches.Length, result.Word ),
+        LexicalLookupStatus.NotFound => UiText.Format( DictionaryUiText.DictionaryLookupNotFound, result.Word ),
+        LexicalLookupStatus.NoDictionary => UiText.Format( DictionaryUiText.DictionaryLookupNoDictionary, result.Language ?? DictionaryUiText.DictionaryLookupNoLanguage ),
+        _ => DictionaryUiText.DictionaryLookupNoWord
     };
 
     /// <summary>An article with the dictionary it comes from, so every answer carries its attribution.</summary>
-    internal static string Row( LexicalMatch match ) => UiText.Format( UiText.DictionaryLookupMatchRow,
+    internal static string Row( LexicalMatch match ) => UiText.Format( DictionaryUiText.DictionaryLookupMatchRow,
         match.Entry.Headword,
         match.Dictionary.Name,
         match.Kind switch
         {
-            LexicalMatchKind.Exact => UiText.DictionaryLookupMatchExact,
-            LexicalMatchKind.CaseFolded => UiText.DictionaryLookupMatchCase,
-            LexicalMatchKind.Inflected => UiText.DictionaryLookupMatchForm,
-            _ => UiText.DictionaryLookupMatchScript
+            LexicalMatchKind.Exact => DictionaryUiText.DictionaryLookupMatchExact,
+            LexicalMatchKind.CaseFolded => DictionaryUiText.DictionaryLookupMatchCase,
+            LexicalMatchKind.Inflected => DictionaryUiText.DictionaryLookupMatchForm,
+            _ => DictionaryUiText.DictionaryLookupMatchScript
         },
         Article( match.Entry ) );
 
@@ -56,11 +56,11 @@ internal static partial class DictionaryLookupText
     internal static string Row( LexicalDictionaryInfo info ) => string.Join( "\n",
         new[]
         {
-            UiText.Format( UiText.DictionaryLookupDictionaryRow, info.Name, info.Language ?? UiText.DictionaryLookupNoLanguage, info.WordCount ), info.Author, info.Description, info.Source
+            UiText.Format( DictionaryUiText.DictionaryLookupDictionaryRow, info.Name, info.Language ?? DictionaryUiText.DictionaryLookupNoLanguage, info.WordCount ), info.Author, info.Description, info.Source
         }
             .Where( line => !string.IsNullOrWhiteSpace( line ) ) );
 
-    internal static string Row( LexicalDictionarySource source, string reason ) => UiText.Format( UiText.DictionaryLookupUnavailableRow, source.Path, reason );
+    internal static string Row( LexicalDictionarySource source, string reason ) => UiText.Format( DictionaryUiText.DictionaryLookupUnavailableRow, source.Path, reason );
 
     [ GeneratedRegex( "<[^>]*>" ) ]
     private static partial Regex Tag();
@@ -83,11 +83,11 @@ internal sealed class DictionaryLookupDialog : StudioDialog
     internal DictionaryLookupDialog( DictionaryLookupRequest request )
     {
         _request = request;
-        Title = UiText.DictionaryLookupCommandTitle;
+        Title = DictionaryUiText.DictionaryLookupCommandTitle;
         Classes.Add( StudioClasses.DictionaryLookupDialog );
-        _word = TextField( "DictionaryLookupWord", request.Word, UiText.DictionaryLookupWord );
+        _word = TextField( "DictionaryLookupWord", request.Word, DictionaryUiText.DictionaryLookupWord );
         _language = TextField( "DictionaryLookupLanguage", request.Language ?? "", UiText.Language );
-        var find = ActionButton( "DictionaryLookupFind", UiText.DictionaryLookupFind, LookUp );
+        var find = ActionButton( "DictionaryLookupFind", DictionaryUiText.DictionaryLookupFind, LookUp );
         find.IsDefault = true;
         var query = new Grid
         {
@@ -99,27 +99,27 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         Place( query, find, 0, 2 );
         _status = Register( "DictionaryLookupStatus", WrappedText( "" ) );
 
-        _results = WrappedList( "DictionaryLookupResults", UiText.DictionaryLookupResults );
-        _dictionaries = WrappedList( "DictionaryLookupDictionaries", UiText.DictionaryLookupDictionaries );
+        _results = WrappedList( "DictionaryLookupResults", DictionaryUiText.DictionaryLookupResults );
+        _dictionaries = WrappedList( "DictionaryLookupDictionaries", DictionaryUiText.DictionaryLookupDictionaries );
         _dictionaries.ItemsSource = request.Dictionaries.Available
             .Select( dictionary => new DialogOption<string>( dictionary.Info.Source, DictionaryLookupText.Row( dictionary.Info ) ) )
             .Concat( request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source, missing.Reason ) ) ) )
             .ToArray();
-        var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( UiText.DictionaryLookupResults, _results ), ( UiText.DictionaryLookupDictionaries, _dictionaries ) );
+        var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( DictionaryUiText.DictionaryLookupResults, _results ), ( DictionaryUiText.DictionaryLookupDictionaries, _dictionaries ) );
 
         var close = ActionButton( "DictionaryLookupClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
-        var add = ActionButton( "DictionaryLookupAdd", UiText.DictionaryLookupAdd, () => Close( Choice( DictionaryLookupAction.AddDictionary ) ) );
-        var remove = ActionButton( "DictionaryLookupRemove", UiText.DictionaryLookupRemove,
+        var add = ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Choice( DictionaryLookupAction.AddDictionary ) ) );
+        var remove = ActionButton( "DictionaryLookupRemove", DictionaryUiText.DictionaryLookupRemove,
             () => Close( Choice( DictionaryLookupAction.RemoveDictionary, ( _dictionaries.SelectedItem as DialogOption<string> )?.Value ) ) );
         remove.IsEnabled = false;
         // The online page is opened only by this button; typing or looking a word up sends nothing.
-        var online = ActionButton( "DictionaryLookupOnline", UiText.DictionaryLookupOnline, () => Close( Choice( DictionaryLookupAction.OpenOnline ) ) );
-        ToolTip.SetTip( online, UiText.DictionaryLookupOnlineHelp );
+        var online = ActionButton( "DictionaryLookupOnline", DictionaryUiText.DictionaryLookupOnline, () => Close( Choice( DictionaryLookupAction.OpenOnline ) ) );
+        ToolTip.SetTip( online, DictionaryUiText.DictionaryLookupOnlineHelp );
         _word.WhenTextChanges( OfferOnline );
         OfferOnline();
         _dictionaries.SelectionChanged += ( _, _ ) => remove.IsEnabled = _dictionaries.SelectedItem is not null;
-        Content = ChoiceForm( [ DialogTitle( UiText.DictionaryLookupCommandTitle ), WrappedText( UiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove, online );
+        Content = ChoiceForm( [ DialogTitle( DictionaryUiText.DictionaryLookupCommandTitle ), WrappedText( DictionaryUiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove, online );
         LookUp();
         return;
         void OfferOnline() => online.IsEnabled = OnlineLexicalLookup.Address( _word.Text, Language ) is not null;

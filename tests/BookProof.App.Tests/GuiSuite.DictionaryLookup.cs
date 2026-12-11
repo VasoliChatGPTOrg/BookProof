@@ -56,9 +56,9 @@ internal sealed partial class GuiSuite
         var serbian = WriteLexicon( folder, "srpski", ( "reč", "jedinica jezika" ) );
         var damaged = Path.Combine( folder, "damaged" + StarDictDictionary.InfoExtension );
         File.WriteAllText( damaged, "not a dictionary" );
-        Check( studio.SearchCommandsFor( UiText.DictionaryLookupCommandTitle ).Any( match => match is { Id: "dictionary-lookup", DisabledReason: null } ), "The look-up is not a searchable, available command" );
+        Check( studio.SearchCommandsFor( DictionaryUiText.DictionaryLookupCommandTitle ).Any( match => match is { Id: "dictionary-lookup", DisabledReason: null } ), "The look-up is not a searchable, available command" );
         // #653: the module's Proofing menu entry uses the same localized definition as search and Reading.
-        Check( Equals( CommandMenuItems( studio, "dictionary-lookup" ).Single().Header, UiText.DictionaryLookupCommandTitle ),
+        Check( Equals( CommandMenuItems( studio, "dictionary-lookup" ).Single().Header, DictionaryUiText.DictionaryLookupCommandTitle ),
             "The Proofing dictionaries menu lost its lookup command title" );
 
         List<DictionaryLookupRequest> offered = [];
@@ -74,13 +74,13 @@ internal sealed partial class GuiSuite
         // Without a dictionary the word and language of the caret are offered; adding one reopens the look-up on the same word.
         var first = LookUp( "bank", english, Add );
         Check( first is [ { Word: "bank", Language: "en", Dictionaries: { Available.IsEmpty: true, Unavailable.IsEmpty: true } }, { Word: "bank", Language: "en", Dictionaries.Available: [ { Info: { Name: "english", Language: "en", WordCount: 3 } } ] } ]
-            && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupAdded, "english", 3 ) && library.Sources is [ { Language: "en" } ] && File.Exists( library.SettingsPath ),
+            && studio.GlobalStatus.Text == UiText.Format( DictionaryUiText.DictionaryLookupAdded, "english", 3 ) && library.Sources is [ { Language: "en" } ] && File.Exists( library.SettingsPath ),
             "Adding a dictionary did not remember it and reopen the look-up: " + studio.GlobalStatus.Text );
 
         // A file that is not a dictionary is refused with its reason and is not remembered.
         var refused = LookUp( "bank", damaged, Add );
-        Check( refused is [ _, { Dictionaries.Available.Length: 1 } ] && library.Sources.Length == 1 && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.DictionaryLookupRefused, "" ), StringComparison.Ordinal )
-            && studio.GlobalStatus.Text.Length > UiText.Format( UiText.DictionaryLookupRefused, "" ).Length,
+        Check( refused is [ _, { Dictionaries.Available.Length: 1 } ] && library.Sources.Length == 1 && studio.GlobalStatus.Text!.StartsWith( UiText.Format( DictionaryUiText.DictionaryLookupRefused, "" ), StringComparison.Ordinal )
+            && studio.GlobalStatus.Text.Length > UiText.Format( DictionaryUiText.DictionaryLookupRefused, "" ).Length,
             "A damaged dictionary was not refused with a reason: " + studio.GlobalStatus.Text );
 
         // A Serbian word in Cyrillic takes the language of its element and is found in a dictionary written in Latin.
@@ -108,29 +108,29 @@ internal sealed partial class GuiSuite
         var status = Find<TextBlock>( dialog, "DictionaryLookupStatus" );
         var remove = Find<Button>( dialog, "DictionaryLookupRemove" );
 
-        Check( Rows().Length == 3 && Rows()[ 0 ] == UiText.Format( UiText.DictionaryLookupMatchRow, "bank", "english", UiText.DictionaryLookupMatchExact, "an institution that keeps money" )
-                                  && Rows()[ 2 ] == UiText.Format( UiText.DictionaryLookupMatchRow, "Bank", "english", UiText.DictionaryLookupMatchCase, "a proper name" )
-                                  && status.Text == UiText.Format( UiText.DictionaryLookupFound, 3, "bank" ) && !remove.IsEnabled,
+        Check( Rows().Length == 3 && Rows()[ 0 ] == UiText.Format( DictionaryUiText.DictionaryLookupMatchRow, "bank", "english", DictionaryUiText.DictionaryLookupMatchExact, "an institution that keeps money" )
+                                  && Rows()[ 2 ] == UiText.Format( DictionaryUiText.DictionaryLookupMatchRow, "Bank", "english", DictionaryUiText.DictionaryLookupMatchCase, "a proper name" )
+                                  && status.Text == UiText.Format( DictionaryUiText.DictionaryLookupFound, 3, "bank" ) && !remove.IsEnabled,
             "The dialog does not list the homographs with their dictionary, exact spelling first: " + status.Text );
         Check( Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).Items.Select( item => item!.ToString()! ).SequenceEqual( cyrillic[ 1 ].Dictionaries.Available.Select( dictionary => DictionaryLookupText.Row( dictionary.Info ) ) )
             && DictionaryLookupText.Row( cyrillic[ 1 ].Dictionaries.Available[ 0 ].Info ).Contains( "Test Lexicographer", StringComparison.Ordinal ),
             "The imported dictionaries are not listed with their attribution" );
         SaveCapture( dialog, "dictionary-lookup-dialog.png" );
         Ask( "meander", "en" );
-        Check( Rows().Length == 0 && status.Text == UiText.Format( UiText.DictionaryLookupNotFound, "meander" ), "A word the dictionary lacks is not stated: " + status.Text );
+        Check( Rows().Length == 0 && status.Text == UiText.Format( DictionaryUiText.DictionaryLookupNotFound, "meander" ), "A word the dictionary lacks is not stated: " + status.Text );
         Ask( "bank", "fr" );
-        Check( Rows().Length == 0 && status.Text == UiText.Format( UiText.DictionaryLookupNoDictionary, "fr" ), "A language without a dictionary is not stated: " + status.Text );
+        Check( Rows().Length == 0 && status.Text == UiText.Format( DictionaryUiText.DictionaryLookupNoDictionary, "fr" ), "A language without a dictionary is not stated: " + status.Text );
         Ask( " ", null );
-        Check( status.Text == UiText.DictionaryLookupNoWord, "An empty word is not stated: " + status.Text );
+        Check( status.Text == DictionaryUiText.DictionaryLookupNoWord, "An empty word is not stated: " + status.Text );
         Ask( "реч", "sr-Cyrl" );
-        Check( Rows() is [ var row ] && row == UiText.Format( UiText.DictionaryLookupMatchRow, "reč", "srpski", UiText.DictionaryLookupMatchScript, "jedinica jezika" ), "The dialog does not show the article found in the other script" );
+        Check( Rows() is [ var row ] && row == UiText.Format( DictionaryUiText.DictionaryLookupMatchRow, "reč", "srpski", DictionaryUiText.DictionaryLookupMatchScript, "jedinica jezika" ), "The dialog does not show the article found in the other script" );
         Find<ListBox>( dialog, "DictionaryLookupDictionaries" ).SelectedIndex = 0;
         Check( remove.IsEnabled, "A chosen dictionary cannot be removed" );
 
         // #440 "Optional explicit online lookup with no automatic text transmission": the online page is offered only for
         // a word, and looking words up above opened nothing.
         var online = Find<Button>( dialog, "DictionaryLookupOnline" );
-        Check( online.IsEnabled && Equals( ToolTip.GetTip( online ), UiText.DictionaryLookupOnlineHelp ), "The online page is not offered for a word with its privacy note" );
+        Check( online.IsEnabled && Equals( ToolTip.GetTip( online ), DictionaryUiText.DictionaryLookupOnlineHelp ), "The online page is not offered for a word with its privacy note" );
         word.Text = " ";
         Check( !online.IsEnabled, "The online page is offered without a word" );
         Check( studio.Links.Opened.Count == 0, "Looking words up opened an address: " + string.Join( ", ", studio.Links.Opened ) );
@@ -143,16 +143,16 @@ internal sealed partial class GuiSuite
             "A dictionary whose file is gone is not listed with a reason" );
         var removed = LookUp( "bank", null, request => new( DictionaryLookupAction.RemoveDictionary, request.Word, request.Language, english ) );
         Check( removed is [ _, { Dictionaries.Available: [ { Info.Name: "srpski" } ] } ] && library.Sources is [ { Path: var kept } ] && kept == serbian && File.Exists( english )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupRemoved, english ),
+            && studio.GlobalStatus.Text == UiText.Format( DictionaryUiText.DictionaryLookupRemoved, english ),
             "Removing a dictionary did not forget exactly that one and keep its files: " + studio.GlobalStatus.Text );
 
         var sent = LookUp( "реч", null, Online );
         Check( sent is [ { Word: "реч" }, { Word: "реч", Language: "sr" } ] && studio.Links.Opened is [ { AbsoluteUri: "https://sr.wiktionary.org/wiki/%D1%80%D0%B5%D1%87" } ]
-            && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupOnlineOpened, "sr.wiktionary.org" ),
+            && studio.GlobalStatus.Text == UiText.Format( DictionaryUiText.DictionaryLookupOnlineOpened, "sr.wiktionary.org" ),
             "The explicit online look-up did not open the word's page once: " + studio.GlobalStatus.Text );
         studio.Links.Opens = false;
         LookUp( "bank", null, Online );
-        Check( studio.Links.Opened.Count == 2 && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupOnlineFailed, "en.wiktionary.org" ), "A browser that cannot be opened is not stated: " + studio.GlobalStatus.Text );
+        Check( studio.Links.Opened.Count == 2 && studio.GlobalStatus.Text == UiText.Format( DictionaryUiText.DictionaryLookupOnlineFailed, "en.wiktionary.org" ), "A browser that cannot be opened is not stated: " + studio.GlobalStatus.Text );
 
         Check( studio.Session.ChangeVersion == version, "The look-up changed the session" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The look-up changed the book or the draft" );

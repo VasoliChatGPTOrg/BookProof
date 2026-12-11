@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="DictionaryLookupCommandTitle" xml:space="preserve">
+    <value>Potraži reč u rečniku</value>
+  </data>
+  <data name="DictionaryLookupHelp" xml:space="preserve">
+    <value>Traži reč u rečnicima uvezenim za njen jezik. Čitaju se samo te datoteke; reč se šalje na wiktionary.org tek kada pritisnete Otvori u Vikirečniku. Reč koje nema u rečniku nije greška. Rečniku koji dodate dodeljuje se jezik iz polja Jezik.</value>
+  </data>
+  <data name="DictionaryLookupWord" xml:space="preserve">
+    <value>Reč</value>
+  </data>
+  <data name="DictionaryLookupFind" xml:space="preserve">
+    <value>Potraži</value>
+  </data>
+  <data name="DictionaryLookupResults" xml:space="preserve">
+    <value>Odrednice</value>
+  </data>
+  <data name="DictionaryLookupDictionaries" xml:space="preserve">
+    <value>Uvezeni rečnici</value>
+  </data>
+  <data name="DictionaryLookupAdd" xml:space="preserve">
+    <value>Dodaj rečnik…</value>
+  </data>
+  <data name="DictionaryLookupRemove" xml:space="preserve">
+    <value>Ukloni rečnik</value>
+  </data>
+  <data name="DictionaryLookupFound" xml:space="preserve">
+    <value>Pronađeno odrednica za „{1}”: {0}.</value>
+  </data>
+  <data name="DictionaryLookupNotFound" xml:space="preserve">
+    <value>Nijedan uvezeni rečnik ovog jezika nema „{0}”. Reč zbog toga nije greška.</value>
+  </data>
+  <data name="DictionaryLookupNoDictionary" xml:space="preserve">
+    <value>Nijedan rečnik nije uvezen za ovaj jezik ({0}). Dodajte StarDict rečnik da biste tražili reči.</value>
+  </data>
+  <data name="DictionaryLookupNoLanguage" xml:space="preserve">
+    <value>jezik nije zadat</value>
+  </data>
+  <data name="DictionaryLookupNoWord" xml:space="preserve">
+    <value>Upišite reč ili postavite kursor u reč pre otvaranja pretrage.</value>
+  </data>
+  <data name="DictionaryLookupMatchRow" xml:space="preserve">
+    <value>{0} — {1} ({2})
+{3}</value>
+  </data>
+  <data name="DictionaryLookupMatchExact" xml:space="preserve">
+    <value>tačno</value>
+  </data>
+  <data name="DictionaryLookupMatchCase" xml:space="preserve">
+    <value>druga veličina slova</value>
+  </data>
+  <data name="DictionaryLookupMatchForm" xml:space="preserve">
+    <value>oblik reči</value>
+  </data>
+  <data name="DictionaryLookupMatchScript" xml:space="preserve">
+    <value>drugo pismo</value>
+  </data>
+  <data name="DictionaryLookupDictionaryRow" xml:space="preserve">
+    <value>{0} · {1} · odrednica: {2}</value>
+  </data>
+  <data name="DictionaryLookupUnavailableRow" xml:space="preserve">
+    <value>{0} — ne može da se pročita: {1}</value>
+  </data>
+  <data name="DictionaryLookupAdded" xml:space="preserve">
+    <value>Dodat je rečnik „{0}” (odrednica: {1}).</value>
+  </data>
+  <data name="DictionaryLookupRemoved" xml:space="preserve">
+    <value>Rečnik {0} je uklonjen sa spiska; njegove datoteke nisu dirane.</value>
+  </data>
+  <data name="DictionaryLookupNotSaved" xml:space="preserve">
+    <value>Spisak rečnika nije mogao da se sačuva.</value>
+  </data>
+  <data name="DictionaryLookupImportTitle" xml:space="preserve">
+    <value>Uvoz StarDict rečnika (.ifo)</value>
+  </data>
+  <data name="DictionaryLookupRefused" xml:space="preserve">
+    <value>Rečnik nije dodat: {0}</value>
+  </data>
+  <data name="DictionaryLookupOnline" xml:space="preserve">
+    <value>Otvori u Vikirečniku</value>
+  </data>
+  <data name="DictionaryLookupOnlineHelp" xml:space="preserve">
+    <value>Otvara stranicu reči na wiktionary.org u vašem pregledaču. Reč se šalje tek kada pritisnete ovo dugme.</value>
+  </data>
+  <data name="DictionaryLookupOnlineOpened" xml:space="preserve">
+    <value>Stranica reči na {0} je otvorena u pregledaču.</value>
+  </data>
+  <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
+    <value>Pregledač nije mogao da se otvori za {0}; ništa nije poslato.</value>
+  </data>
+</root>

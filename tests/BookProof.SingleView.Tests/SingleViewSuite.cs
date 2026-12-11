@@ -138,7 +138,7 @@ internal sealed partial class SingleViewSuite( string? output )
     }
 
     // #653: an edition compiled with Dictionary Lookup omitted still opens the book in Reading and Edit. Its module
-    // binary, command handler, catalog entry and UI placements must all be absent.
+    // binary, resources, command handler, catalog entry and UI placements must all be absent.
     internal int RunWithoutLexicon()
     {
         Test( "The edition without Lexicon opens the demo in Edit and Reading without Dictionary Lookup",
@@ -146,6 +146,8 @@ internal sealed partial class SingleViewSuite( string? output )
         {
             const string lookup = "dictionary-lookup";
             Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Lexicon.dll" ) ), "The edition ships the Lexicon binary" );
+            Check( !typeof( StudioWindow ).Assembly.GetManifestResourceNames().Contains( "Vipl.BookProof.App.Lexicon.DictionaryUiText.resources", StringComparer.Ordinal ),
+                "The edition embeds the dictionary UI catalog" );
             var ( view, _, studio ) = Open( 1440, 900 );
             try
             {

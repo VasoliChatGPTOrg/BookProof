@@ -11191,82 +11191,6 @@ ID: {1}
   <data name="StructureOverviewContextChanged" xml:space="preserve">
     <value>Књига је промењена док је преглед структуре био отворен; ништа није отворено.</value>
   </data>
-  <data name="DictionaryLookupCommandTitle" xml:space="preserve">
-    <value>Потражи реч у речнику</value>
-  </data>
-  <data name="DictionaryLookupHelp" xml:space="preserve">
-    <value>Тражи реч у речницима увезеним за њен језик. Читају се само те датотеке; реч се шаље на wiktionary.org тек када притиснете Отвори у Викиречнику. Реч које нема у речнику није грешка. Речнику који додате додељује се језик из поља Језик.</value>
-  </data>
-  <data name="DictionaryLookupWord" xml:space="preserve">
-    <value>Реч</value>
-  </data>
-  <data name="DictionaryLookupFind" xml:space="preserve">
-    <value>Потражи</value>
-  </data>
-  <data name="DictionaryLookupResults" xml:space="preserve">
-    <value>Одреднице</value>
-  </data>
-  <data name="DictionaryLookupDictionaries" xml:space="preserve">
-    <value>Увезени речници</value>
-  </data>
-  <data name="DictionaryLookupAdd" xml:space="preserve">
-    <value>Додај речник…</value>
-  </data>
-  <data name="DictionaryLookupRemove" xml:space="preserve">
-    <value>Уклони речник</value>
-  </data>
-  <data name="DictionaryLookupFound" xml:space="preserve">
-    <value>Пронађено одредница за „{1}”: {0}.</value>
-  </data>
-  <data name="DictionaryLookupNotFound" xml:space="preserve">
-    <value>Ниједан увезени речник овог језика нема „{0}”. Реч због тога није грешка.</value>
-  </data>
-  <data name="DictionaryLookupNoDictionary" xml:space="preserve">
-    <value>Ниједан речник није увезен за овај језик ({0}). Додајте StarDict речник да бисте тражили речи.</value>
-  </data>
-  <data name="DictionaryLookupNoLanguage" xml:space="preserve">
-    <value>језик није задат</value>
-  </data>
-  <data name="DictionaryLookupNoWord" xml:space="preserve">
-    <value>Упишите реч или поставите курсор у реч пре отварања претраге.</value>
-  </data>
-  <data name="DictionaryLookupMatchRow" xml:space="preserve">
-    <value>{0} — {1} ({2})
-{3}</value>
-  </data>
-  <data name="DictionaryLookupMatchExact" xml:space="preserve">
-    <value>тачно</value>
-  </data>
-  <data name="DictionaryLookupMatchCase" xml:space="preserve">
-    <value>друга величина слова</value>
-  </data>
-  <data name="DictionaryLookupMatchForm" xml:space="preserve">
-    <value>облик речи</value>
-  </data>
-  <data name="DictionaryLookupMatchScript" xml:space="preserve">
-    <value>друго писмо</value>
-  </data>
-  <data name="DictionaryLookupDictionaryRow" xml:space="preserve">
-    <value>{0} · {1} · одредница: {2}</value>
-  </data>
-  <data name="DictionaryLookupUnavailableRow" xml:space="preserve">
-    <value>{0} — не може да се прочита: {1}</value>
-  </data>
-  <data name="DictionaryLookupAdded" xml:space="preserve">
-    <value>Додат је речник „{0}” (одредница: {1}).</value>
-  </data>
-  <data name="DictionaryLookupRemoved" xml:space="preserve">
-    <value>Речник {0} је уклоњен са списка; његове датотеке нису диране.</value>
-  </data>
-  <data name="DictionaryLookupNotSaved" xml:space="preserve">
-    <value>Списак речника није могао да се сачува.</value>
-  </data>
-  <data name="DictionaryLookupImportTitle" xml:space="preserve">
-    <value>Увоз StarDict речника (.ifo)</value>
-  </data>
-  <data name="DictionaryLookupRefused" xml:space="preserve">
-    <value>Речник није додат: {0}</value>
-  </data>
   <data name="ReferenceUsageCommandTitle" xml:space="preserve">
     <value>Коришћени извори</value>
   </data>
@@ -11353,18 +11277,6 @@ ID: {1}
   </data>
   <data name="ReferenceUsageOrigin" xml:space="preserve">
     <value>Из {0}, библиотека {1}</value>
-  </data>
-  <data name="DictionaryLookupOnline" xml:space="preserve">
-    <value>Отвори у Викиречнику</value>
-  </data>
-  <data name="DictionaryLookupOnlineHelp" xml:space="preserve">
-    <value>Отвара страницу речи на wiktionary.org у вашем прегледачу. Реч се шаље тек када притиснете ово дугме.</value>
-  </data>
-  <data name="DictionaryLookupOnlineOpened" xml:space="preserve">
-    <value>Страница речи на {0} је отворена у прегледачу.</value>
-  </data>
-  <data name="DictionaryLookupOnlineFailed" xml:space="preserve">
-    <value>Прегледач није могао да се отвори за {0}; ништа није послато.</value>
   </data>
   <data name="AnnotationMarginSide" xml:space="preserve">
     <value>Маргине за белешке</value>

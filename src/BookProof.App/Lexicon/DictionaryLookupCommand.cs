@@ -43,26 +43,26 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
     /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
     private async Task<string> OpenOnlineLookupAsync( Window owner, string word, string? language ) =>
         OnlineLexicalLookup.Address( word, language ) is { } address
-            ? UiText.Format( await externalLinks.OpenAsync( owner, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host )
-            : UiText.DictionaryLookupNoWord;
+            ? UiText.Format( await externalLinks.OpenAsync( owner, address ) ? DictionaryUiText.DictionaryLookupOnlineOpened : DictionaryUiText.DictionaryLookupOnlineFailed, address.Host )
+            : DictionaryUiText.DictionaryLookupNoWord;
 
     private string RemoveDictionary( string? path ) =>
-        path is not null && Library.Remove( path ) ? UiText.Format( UiText.DictionaryLookupRemoved, path ) : UiText.DictionaryLookupNotSaved;
+        path is not null && Library.Remove( path ) ? UiText.Format( DictionaryUiText.DictionaryLookupRemoved, path ) : DictionaryUiText.DictionaryLookupNotSaved;
 
     /// <summary>Adds the chosen StarDict dictionary for <paramref name="language"/>; null when no file was chosen.</summary>
     private async Task<string?> AddDictionaryAsync( ContentCommandInvocation invocation, string? language, CancellationToken cancellationToken )
     {
-        if ( await storage.PickAsync( invocation.GetStorageProvider(), UiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path )
+        if ( await storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path )
             return null;
         try
         {
             return await Library.AddAsync( path, language, cancellationToken ) is { } info
-                ? UiText.Format( UiText.DictionaryLookupAdded, info.Name, info.WordCount )
-                : UiText.DictionaryLookupNotSaved;
+                ? UiText.Format( DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount )
+                : DictionaryUiText.DictionaryLookupNotSaved;
         }
         catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
         {
-            return UiText.Format( UiText.DictionaryLookupRefused, error.Message );
+            return UiText.Format( DictionaryUiText.DictionaryLookupRefused, error.Message );
         }
     }
 }

@@ -117,12 +117,13 @@ internal sealed partial class GuiSuite
         // Issue #521 (exact key parity across locales; preserve placeholders and format specifiers; no silent English fallback for
         // supported UI text), as the "UI resources translate Serbian" check does for Latin: every English entry of the interface and
         // error catalogs has its own Serbian Cyrillic text, which is a valid composite format with the English placeholders.
+        // #653 moves Dictionary Lookup text into the feature's catalog, which needs the same checks.
         Test( "Serbian Cyrillic catalogs translate every interface and error entry into a valid format with the English placeholders",
             () =>
         {
             // The catalog culture itself without parents, so a missing satellite assembly cannot pass by falling back to English.
             var cyrillic = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-            foreach ( var resources in new[] { UiText.Resources, CoreErrorText.Resources } )
+            foreach ( var resources in new[] { UiText.Resources, CoreErrorText.Resources, DictionaryUiText.Resources } )
             {
                 var english = resources.GetResourceSet( CultureInfo.InvariantCulture, true, false )!;
                 var translated = resources.GetResourceSet( cyrillic, true, false );
