@@ -56,9 +56,18 @@ public sealed partial class StudioWindow
     {
         if ( Refused( PrintPreviewUnavailable() ) )
             return null;
+        var surface = PrintPreview.View.Surface;
         try
         {
-            return await CurrentPrintAsync() is { } current ? PrintPreflightReport.Create( current.Print, current.Profile, PrintPreview.View.Surface ) : null;
+            if ( await CurrentPrintAsync() is not { } current || _closed )
+                return null;
+            if ( surface != PrintPreview.View.Surface )
+            {
+                GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+                return null;
+            }
+
+            return PrintPreflightReport.Create( current.Print, current.Profile, surface );
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {

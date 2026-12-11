@@ -124,8 +124,8 @@ internal sealed partial class GuiSuite
     } );
 
     // Issue #470 (source and version guards in print preflight): a report prepared for an older profile cannot replace the
-    // user's existing file, and retrying uses the new profile without changing the revision.
-    private void PrintOutputStaleChecks() => Test( "Print preflight refuses a report when the profile changes during layout or before saving",
+    // user's existing file; a change from pages to sheets also requires a retry without changing the revision.
+    private void PrintOutputStaleChecks() => Test( "Print preflight refuses a report when the profile or output surface changes",
         () =>
         {
             var studio = OpenPrintBook( 8 );
@@ -133,17 +133,17 @@ internal sealed partial class GuiSuite
             var bytes = Snapshot( book );
             var report = Path.Combine( TempDirectory, "print-stale-report.txt" );
             const string previous = "Previous print preflight report";
-            File.WriteAllText( report, previous );
-
-            var pending = studio.ExportPrintReportToAsync( report );
-            Check( !pending.IsCompleted, "The report did not wait for background layout" );
-            StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) );
-            Pump( pending );
-            Check( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged,
+            RefusesAfter( () => StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) ),
                 "Preflight accepted the report of the previous profile" );
 
             Pump( studio.ExportPrintReportToAsync( report ) );
             Check( File.ReadAllText( report ) != previous && Preserved( book, bytes ) );
+
+            RefusesAfter( () => ChangeSurface( PrintPreviewSurface.Sheets ),
+                "The report switched to sheets during layout and replaced the destination" );
+            Pump( studio.ExportPrintReportToAsync( report ) );
+            Check( File.ReadAllLines( report ).Contains( UiText.PrintPreflightOutputSheets ), "Retry did not report on the selected sheets" );
+            ChangeSurface( PrintPreviewSurface.Pages );
 
             studio.Files.SavePath = ( _, _ ) => throw new CheckFailedException( "Preflight asked for a destination after the profile changed" );
             studio.DialogAnswers.PrintPreflight = _ =>
@@ -167,6 +167,22 @@ internal sealed partial class GuiSuite
                 "Preflight replaced diagnostics after the profile changed while choosing the destination, or changed the book" );
 
             studio.CloseTestSession();
+            return;
+
+            void RefusesAfter( Action change, string failure )
+            {
+                File.WriteAllText( report, previous );
+                var pending = studio.ExportPrintReportToAsync( report );
+                Check( !pending.IsCompleted, "The report did not wait for background layout" );
+                change();
+                Pump( pending );
+                Check( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, failure );
+            }
+
+            void ChangeSurface( PrintPreviewSurface surface ) => studio.PrintPreview.Change( ( view, _ ) => view with
+            {
+                Surface = surface
+            } );
         } );
 
     // Issue #596 ("prepared tree/CSS/layout snapshots and downloadable diagnostics with no source-data leakage"; "Preflight
