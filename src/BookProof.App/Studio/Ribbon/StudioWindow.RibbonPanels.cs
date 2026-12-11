@@ -42,8 +42,8 @@ public sealed partial class StudioWindow
                 actions.Children.Add( Row( Text( UiText.ToolSourceContext ), _proofContext ) );
                 actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
                 actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
-                _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ), ShowSelectedProofingIssue, SetProofingSearch,
-                    ProofingIssueContext, ChooseProofingReplacement );
+                _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ),
+                    () => StartCommand( "proof-issue-reveal" ), ShowSelectedProofingIssue, SetProofingSearch, ProofingIssueContext, ChooseProofingReplacement );
                 actions.Children.Add( _proofingIssuesPanel.Content );
                 foreach ( var id in new[]
                          {

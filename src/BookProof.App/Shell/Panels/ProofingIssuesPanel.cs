@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
+using Avalonia.Input;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;
@@ -23,7 +24,7 @@ internal sealed class ProofingIssuesPanel
     /// <summary>The list of findings; selecting one makes it the active proofing issue.</summary>
     internal ListBox Findings { get; }
 
-    internal ProofingIssuesPanel( INameScope names, Control reveal, Action<ProofingDiagnostic?> select, Action<string> search,
+    internal ProofingIssuesPanel( INameScope names, Control reveal, Action revealSelected, Action<ProofingDiagnostic?> select, Action<string> search,
         Func<ProofingDiagnostic, ProofingFindingContext?> context, Action<string> choose )
     {
         _context = context;
@@ -60,6 +61,13 @@ internal sealed class ProofingIssuesPanel
             {
                 select( ( Findings.SelectedItem as ViewChoice<ProofingFindingRow> )?.Value.Finding );
             }
+        };
+        Findings.KeyDown += ( _, args ) =>
+        {
+            if ( args.Key != Key.Enter || Findings.SelectedItem is null )
+                return;
+            args.Handled = true;
+            revealSelected();
         };
         // The replacements the selected finding offers; the chosen one is what Replace and Replace all apply.
         _suggestions = RegisterControl( names, "StudioProofingSuggestions", new ListBox

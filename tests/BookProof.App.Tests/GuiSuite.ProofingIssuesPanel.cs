@@ -120,12 +120,21 @@ internal sealed partial class GuiSuite
             && Row( 1 ).StartsWith( UiText.ProofingStatusAccepted, StringComparison.Ordinal ),
             "The accepted finding was not listed with its status: " + Row( 1 ) );
 
-        // The accepted finding's range is its correction in the corrected text.
+        // Issue #464 (keyboard and exact navigation): Enter on an accepted row reveals its correction without editing.
         list.SelectedIndex = 1;
         Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).Contains( "closes with [ffi].", StringComparison.Ordinal ),
             "The accepted finding did not show its correction" );
-        Execute( studio, "proof-issue-reveal" );
-        Check( editor.SelectedText == "ffi", "Going to the accepted finding did not select its correction" );
+        var history = studio.Session.HistoryCount;
+        editor.Select( 0, 0 );
+        var enter = new KeyEventArgs
+        {
+            RoutedEvent = InputElement.KeyDownEvent,
+            Key = Key.Enter
+        };
+        list.RaiseEvent( enter );
+        Pump( () => studio.CommandTask );
+        Check( enter.Handled && editor.SelectedText == "ffi" && studio.Session.HistoryCount == history,
+            "Enter did not reveal the accepted finding's correction without editing" );
         Execute( studio, "proof-issue-next" );
         Check( studio.GlobalStatus.Text == UiText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
 
