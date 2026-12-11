@@ -147,6 +147,39 @@ internal sealed partial class CoreSuite
                 int NotePage( string text ) => Array.FindIndex( pages, page => page.Contains( text, StringComparison.Ordinal ) );
             } );
 
+        // Issue #588 (footnotes in columns): verify that the two calls really land in different columns of the same
+        // page, then read the emitted PDF. Layout text runs omit footnote bodies, so they cannot establish this behavior.
+        await Test( "Footnotes called in both columns appear once on the page of their calls in the PDF",
+            async () =>
+            {
+                var filler = string.Join( "<br/>", Enumerable.Range( 1, 28 ).Select( line => $"Line {line}." ) );
+                var chapter = $$"""
+                    <p>Leftcall<a id="left-call" href="#left-note" epub:type="noteref">1</a>.</p>
+                    <aside id="left-note" epub:type="footnote"><p>Leftnotetext.</p></aside>
+                    <p>{{filler}}</p><p>Rightcall<a id="right-call" href="#right-note" epub:type="noteref">2</a>.</p>
+                    <aside id="right-note" epub:type="footnote"><p>Rightnotetext.</p></aside><p>After both notes.</p>
+                    """;
+                var columns = await PrintMatterBook( PrintMatterMetadata, chapter, "<p>Next chapter.</p>" );
+                var before = ResourceBytes( columns );
+                var output = await PrintOnA6( columns, PrintProfileStating( ( "columns", 2 ), ( "noParaSpace", true ), ( "exactLine", 13 ) ) );
+                var callPage = output.Layout.Pages.Single( page => page.TextRuns.Any( run => run.Text.Contains( "Rightcall", StringComparison.Ordinal ) ) );
+                var left = callPage.TextRuns.Single( run => run.Text.Contains( "Leftcall", StringComparison.Ordinal ) );
+                var right = callPage.TextRuns.Single( run => run.Text.Contains( "Rightcall", StringComparison.Ordinal ) );
+                Check( right.Bounds.Left > left.Bounds.Left + left.Bounds.Width, "The two calls did not occupy separate columns of the same page" );
+
+                var pages = PdfPageTexts( output ).ToArray();
+                Check( PrintedOnceOnCallPage( "Leftnotetext" ) && PrintedOnceOnCallPage( "Rightnotetext" )
+                       && pages[ callPage.Index ].Contains( "After both notes.", StringComparison.Ordinal )
+                       && output.Layout.Findings.All( finding => finding.Kind != PrintFindingKind.FootnoteNotPrinted )
+                       && PrintLeftBook( columns, before ),
+                    "A column footnote moved or disappeared, the surrounding text was lost, or printing changed the book" );
+                return;
+
+                bool PrintedOnceOnCallPage( string note ) => pages[ callPage.Index ].IndexOf( note, StringComparison.Ordinal ) is >= 0 and var offset
+                    && pages[ callPage.Index ].LastIndexOf( note, StringComparison.Ordinal ) == offset
+                    && pages.Count( page => page.Contains( note, StringComparison.Ordinal ) ) == 1;
+            } );
+
         await PrintCollectedNoteChecks();
         return;
 
