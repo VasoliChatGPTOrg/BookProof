@@ -13,7 +13,7 @@ internal sealed class PrintFileField
     private readonly Func<Task<string?>>? _pick;
     private Bitmap? _shown;
 
-    internal PrintFileField( PrintSettingDefinition definition, string value, Func<Task<string?>>? pick, Action<PrintSettingValue> state )
+    internal PrintFileField( PrintSettingDefinition definition, string value, Func<Task<string?>>? pick, Action<PrintSettingValue> state, PrintProfileCoverAsset? embedded )
     {
         _pick = pick;
         Path = new()
@@ -40,7 +40,7 @@ internal sealed class PrintFileField
             Classes = { StudioClasses.PrintSetting },
             Children = { Path, Browse, Preview, Details }
         };
-        ShowPreview( value );
+        ShowPreview( value, embedded );
         Path.TextChanged += ( _, _ ) =>
         {
             ShowPreview( Path.Text ?? "" );
@@ -64,10 +64,11 @@ internal sealed class PrintFileField
     }
 
     /// <summary>Shows the image at the path as the print would read it, or nothing where the print could not.</summary>
-    private void ShowPreview( string path )
+    private void ShowPreview( string path, PrintProfileCoverAsset? embedded = null )
     {
         var trimmed = path.Trim();
-        var cover = trimmed.Length == 0 ? null : PrintReplacementCover.Load( trimmed, out _ );
+        var cover = embedded is not null ? new PrintReplacementCover( embedded.Name, embedded.MediaType, embedded.Bytes )
+            : trimmed.Length == 0 ? null : PrintReplacementCover.Load( trimmed, out _ );
         var image = cover is null ? null : DesignImages.Decode( cover.Bytes );
         Preview.Source = image;
         _shown?.Dispose();

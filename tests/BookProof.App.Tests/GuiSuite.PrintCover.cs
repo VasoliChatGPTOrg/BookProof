@@ -124,6 +124,22 @@ internal sealed partial class GuiSuite
             "The field reset did not clear the cover file" );
         Check( panel.UndoChange() && panel.Profile == named && panel.FileFieldOf( "coverFile" )!.Path.Text == missing, "Undo did not return the reset cover file" );
 
+        // Issue #444: importing a profile shows its embedded cover in the same inspector and print preview.
+        const string embeddedName = "Преносива корица.png";
+        var portable = PrintProfiles.WithEmbeddedCover( panel.Profile, embeddedName, [ .. File.ReadAllBytes( image ) ] );
+        var profileFile = Path.Combine( TempDirectory, "embedded-cover.bpprint" );
+        File.WriteAllText( profileFile, PrintProfileFile.Serialize( portable ) );
+        studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( profileFile );
+        Pump( studio.ImportPrintProfileAsync() );
+        field = panel.FileFieldOf( "coverFile" )!;
+        Check( field.Path.Text == "" && field.Preview.IsVisible && panel.StateOf( "coverFile" ) == UiText.Format( UiText.PrintCoverEmbedded, embeddedName ) &&
+               SettledPrint( studio ).PageCount == covered.PageCount,
+            "Import did not show and print the embedded cover independently of a local file path" );
+        Press( panel.ResetOf( "coverFile" )! );
+        Check( panel.Profile.EmbeddedCover is null && SettledPrint( studio ).PageCount == plain.PageCount && panel.UndoChange(),
+            "The cover field did not reset the portable asset as an undoable edit" );
+        Check( panel.Profile == portable && panel.FileFieldOf( "coverFile" )!.Preview.IsVisible, "Undo did not restore the embedded cover and its preview" );
+
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ) && File.Exists( image ),
             "Picking, previewing or printing the replacement cover changed the book, a draft or the image" );
         studio.CloseTestSession();

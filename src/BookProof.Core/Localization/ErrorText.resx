@@ -2141,6 +2141,9 @@ AFTER
   <data name="ThePrintProfileFileIsTooLarge" xml:space="preserve">
     <value>The print profile file is larger than {0} characters.</value>
   </data>
+  <data name="PrintProfileEmbeddedCoverNotValid" xml:space="preserve">
+    <value>The embedded cover needs a valid file name and a supported image of at most 1 MiB.</value>
+  </data>
   <data name="ThePrintProfileFileCannotBeRead" xml:space="preserve">
     <value>The file is not a BookProof print profile.</value>
   </data>

@@ -9915,6 +9915,9 @@ Predlog: {4}</value>
   <data name="PrintCoverPreview" xml:space="preserve">
     <value>Pregled zamenskih korica</value>
   </data>
+  <data name="PrintCoverEmbedded" xml:space="preserve">
+    <value>Ugrađena korica · {0}</value>
+  </data>
   <data name="PrintCoverPreviewDetails" xml:space="preserve">
     <value>{0} × {1} px, {2}</value>
   </data>

@@ -215,6 +215,29 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (typed profile assets, round-trip, precedence and source untouched): a profile carrying its own image
+        // can be transferred and rendered without the original file, while an explicit path still takes precedence.
+        await Test( "An embedded print-profile cover survives transfer and renders without reading a local cover file",
+            async () =>
+            {
+                const string name = "Корице.png";
+                var before = ResourceBytes( coverless );
+                var profile = PrintProfiles.WithEmbeddedCover( PrintProfileStating(), name, [ .. Convert.FromBase64String( PrintCoverPng ) ] );
+                var restored = PrintProfileFile.Parse( PrintProfileFile.Serialize( profile ) );
+                Check( restored == profile && restored.EmbeddedCover is { Name: name, MediaType: "image/png" }
+                       && PrintProfiles.Holds( restored, PrintFrontMatter.CoverFileKey ), "The embedded cover did not round-trip as a typed asset" );
+
+                var output = await PrintOnA6( coverless, restored );
+                var explicitPath = PrintProfiles.Set( restored, PrintFrontMatter.CoverFileKey, PrintSettingValue.Of( missing ) );
+                var refused = await PrintOnA6( coverless, explicitPath );
+                Check( DrawsCover( output ) && !DrawsCover( refused ) &&
+                       Messages( refused, PrintFindingKind.ReplacementCoverNotReadable ).SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.Missing, missing ) ] ),
+                    "The portable cover did not reach the PDF or an explicit path failed to take precedence" );
+                var reset = PrintProfiles.Reset( restored, PrintSettingCategory.CoverAndMetadata );
+                Check( reset.EmbeddedCover is null && !PrintProfiles.Holds( reset, PrintFrontMatter.CoverFileKey ) && PrintLeftBook( coverless, before ),
+                    "Reset retained the embedded cover, or printing changed the source EPUB" );
+            } );
+
         // Issue #593 ("reset/cancel/profile roundtrip"; "file/type validation"; "test Unicode"): the cover and metadata
         // settings survive a profile file and a category reset returns them to inheriting, and the inspector's own line
         // under a stated file, date and rating gives the reason the print would give, without reading the image whole.

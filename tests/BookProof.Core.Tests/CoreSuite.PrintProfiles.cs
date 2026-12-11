@@ -293,6 +293,23 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (asset validation): an invalid embedded image inherits the usual cover while its bytes and other settings round-trip.
+        await Test( "An unusable embedded cover stays in the profile as written without preventing other settings from loading",
+            () =>
+            {
+                const string json = """
+                    {"format":"bookproof-print-profile","version":1,"id":"novel","name":"Novel",
+                     "settings":{"gutter":6},"embeddedCover":{"name":"cover.png","data":"not base64"}}
+                    """;
+                var read = PrintProfileFile.Parse( json );
+                Check( read.EmbeddedCover is null && PrintProfiles.Value( read, "gutter" ) == Of( 6m ) &&
+                       PrintProfileFile.Findings( read ) is [ { Path: "embeddedCover" } refused ] &&
+                       refused.WrittenValue == """{"name":"cover.png","data":"not base64"}""",
+                    "An invalid embedded cover was applied, hid an unrelated setting, or lost its original data" );
+                Check( PrintProfileFile.Restore( PrintProfileFile.Serialize( read ) ) == read, "Saving the profile lost the refused image" );
+                return Task.CompletedTask;
+            } );
+
         // Issue #444 (saved profiles stay readable): a file in the layout 33ef8bb1 introduced, written before the fields of
         // a newer application were kept beside the settings and in rules, reads as before and is written back byte for byte.
         await Test( "A version 1 print profile file written before kept file and rule fields existed reads the same and is written back unchanged",

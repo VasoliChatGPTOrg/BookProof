@@ -22,12 +22,11 @@ public enum PrintCoverFileProblem
 }
 
 /// <summary>
-/// The replacement cover image a print profile names in <c>coverFile</c> (#593), read for one print.
+/// The replacement cover image provided by a local file (#593) or carried in a print profile (#444).
 /// <para>
-/// Ownership: the image is an output asset of the profile, not a project or book asset. The profile, and with it the
-/// project that carries the profile, keeps only the file's absolute path; the image is read from that file each time a
-/// print is laid out and is copied neither into the project nor into the EPUB. The canonical EPUB is never changed by a
-/// print, and a cover that belongs in the book is set with the Publishing editor's cover command, which is one undoable
+/// Ownership: the image is an output asset of the profile. A local file is read each time the print is laid out; an
+/// embedded image comes from the profile's stored bytes. Both leave the source EPUB as written. The Publishing editor
+/// has its own cover command to change the book's cover as one undoable
 /// edit of the book. A profile that names a file another computer does not have prints that book's own cover and says
 /// why, so a shared profile or project never fails because the image is missing.
 /// </para>

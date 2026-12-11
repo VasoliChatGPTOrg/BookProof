@@ -82,6 +82,9 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
     /// <summary>The language of the output, which the generated title page is written in while the book's documents keep theirs (#593).</summary>
     public string TitlePageLanguage { get; init; } = "";
 
+    /// <summary>The portable cover to use when the profile leaves the local-file path unstated.</summary>
+    public PrintProfileCoverAsset? EmbeddedCover { get; private init; }
+
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ CoverModeKey, CoverAspectKey, PreferSourceCoverKey, CoverFileKey, MetadataPageKey ];
 
@@ -115,7 +118,8 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
             PrintProfiles.Value( profile, CoverAspectKey ).Flag,
             lines.ToImmutable() )
         {
-            TitlePageLanguage = metadata.Language
+            TitlePageLanguage = metadata.Language,
+            EmbeddedCover = profile.EffectiveEmbeddedCover
         };
     }
 
@@ -127,7 +131,7 @@ public sealed record PrintFrontMatter( PrintCoverMode CoverMode, string CoverFil
     /// </summary>
     public PrintCoverArrangement Arrange( bool bookHasCoverPage, bool replacementReadable )
     {
-        var named = CoverFile.Length > 0;
+        var named = CoverFile.Length > 0 || EmbeddedCover is not null;
         return CoverMode switch
         {
             PrintCoverMode.Omit => new( false, false, named ? PrintReplacementCoverUnused.CoverOmitted : null ),

@@ -2141,6 +2141,9 @@ POSLE
   <data name="ThePrintProfileFileIsTooLarge" xml:space="preserve">
     <value>Datoteka profila štampe je veća od {0} znakova.</value>
   </data>
+  <data name="PrintProfileEmbeddedCoverNotValid" xml:space="preserve">
+    <value>Ugrađena korica zahteva ispravno ime datoteke i podržanu sliku veličine do 1 MiB.</value>
+  </data>
   <data name="ThePrintProfileFileCannotBeRead" xml:space="preserve">
     <value>Datoteka nije BookProof profil štampe.</value>
   </data>

@@ -32,6 +32,12 @@ public sealed record PrintTransformRule( PrintRuleKind Kind, bool Enabled, strin
 /// </summary>
 public sealed record PrintProfile( string Id, string Name, ImmutableDictionary<string, PrintSettingValue> Values, ImmutableArray<PrintTransformRule> Rules )
 {
+    /// <summary>The portable replacement image when the profile does not explicitly state a local cover path.</summary>
+    public PrintProfileCoverAsset? EmbeddedCover { get; internal init; }
+
+    /// <summary>The cover the profile supplies after giving precedence to a stated local-file field.</summary>
+    public PrintProfileCoverAsset? EffectiveEmbeddedCover => Values.ContainsKey( PrintFrontMatter.CoverFileKey ) ? null : EmbeddedCover;
+
     /// <summary>The settings the registry does not list, by key, each as the JSON it was written with.</summary>
     public ImmutableDictionary<string, string> UnknownSettings { get; init; } = PrintProfiles.NoUnknownFields;
 
@@ -47,9 +53,10 @@ public sealed record PrintProfile( string Id, string Name, ImmutableDictionary<s
 
     public bool Equals( PrintProfile? other ) => other is not null && Id == other.Id && Name == other.Name && Rules.SequenceEqual( other.Rules )
         && PrintProfiles.SameEntries( Values, other.Values ) && PrintProfiles.SameEntries( UnknownSettings, other.UnknownSettings )
-        && PrintProfiles.SameEntries( UnknownFields, other.UnknownFields ) && PrintProfiles.SameEntries( RefusedSettings, other.RefusedSettings );
+        && PrintProfiles.SameEntries( UnknownFields, other.UnknownFields ) && PrintProfiles.SameEntries( RefusedSettings, other.RefusedSettings )
+        && Equals( EmbeddedCover, other.EmbeddedCover );
 
-    public override int GetHashCode() => HashCode.Combine( Id, Name, Values.Count, Rules.Length, UnknownSettings.Count, UnknownFields.Count, RefusedSettings.Count );
+    public override int GetHashCode() => HashCode.Combine( Id, Name, Values.Count, Rules.Length, UnknownSettings.Count, UnknownFields.Count, RefusedSettings.Count, EmbeddedCover );
 }
 
 /// <summary>
@@ -78,10 +85,12 @@ public static class PrintProfiles
     public static bool States( PrintProfile profile, string key ) => profile.Values.ContainsKey( key );
 
     /// <summary>Whether the profile states the setting or holds a refused value for it, so that a reset would change the profile.</summary>
-    public static bool Holds( PrintProfile profile, string key ) => profile.Values.ContainsKey( key ) || profile.RefusedSettings.ContainsKey( key );
+    public static bool Holds( PrintProfile profile, string key ) => profile.Values.ContainsKey( key ) || profile.RefusedSettings.ContainsKey( key )
+        || key == PrintFrontMatter.CoverFileKey && profile.EmbeddedCover is not null;
 
     /// <summary>Whether the profile states a value other than the default; the inspector marks such a setting as changed.</summary>
-    public static bool IsModified( PrintProfile profile, string key ) => profile.Values.TryGetValue( key, out var stated ) && stated != Definition( key ).Default;
+    public static bool IsModified( PrintProfile profile, string key ) => profile.Values.TryGetValue( key, out var stated ) && stated != Definition( key ).Default
+        || key == PrintFrontMatter.CoverFileKey && profile.EffectiveEmbeddedCover is not null;
 
     public static IEnumerable<string> Modified( PrintProfile profile ) => PrintSettingRegistry.All.Select( definition => definition.Key ).Where( key => IsModified( profile, key ) );
 
@@ -129,7 +138,8 @@ public static class PrintProfiles
     public static PrintProfile Reset( PrintProfile profile, string key ) => profile with
     {
         Values = profile.Values.Remove( key ),
-        RefusedSettings = profile.RefusedSettings.Remove( key )
+        RefusedSettings = profile.RefusedSettings.Remove( key ),
+        EmbeddedCover = key == PrintFrontMatter.CoverFileKey ? null : profile.EmbeddedCover
     };
 
     /// <summary>Resets every setting of a category, with the refused values the file held for them; resetting the rule category removes the rules.</summary>
@@ -147,7 +157,8 @@ public static class PrintProfiles
         return profile with
         {
             Values = profile.Values.RemoveRange( keys ),
-            RefusedSettings = profile.RefusedSettings.RemoveRange( keys )
+            RefusedSettings = profile.RefusedSettings.RemoveRange( keys ),
+            EmbeddedCover = category == PrintSettingCategory.CoverAndMetadata ? null : profile.EmbeddedCover
         };
     }
 
@@ -156,6 +167,15 @@ public static class PrintProfiles
     /// newer application wrote stays, because this application cannot tell which group it belongs to.
     /// </summary>
     public static PrintProfile Reset( PrintProfile profile, PrintSettingGroup group ) => PrintSettingGroups.Categories( group ).Aggregate( profile, Reset );
+
+    /// <summary>Attaches a portable cover and returns to the inherited local-file setting.</summary>
+    /// <exception cref="InvalidDataException">The label or image is not accepted as a profile cover.</exception>
+    public static PrintProfile WithEmbeddedCover( PrintProfile profile, string name, ImmutableArray<byte> bytes ) =>
+        Reset( profile, PrintFrontMatter.CoverFileKey ) with
+        {
+            EmbeddedCover = PrintProfileCoverAsset.Read( name, bytes ) ?? throw new InvalidDataException( ErrorText.PrintProfileEmbeddedCoverNotValid ),
+            UnknownFields = profile.UnknownFields.Remove( PrintProfileFile.EmbeddedCoverField )
+        };
 
     /// <summary>Replaces the ordered rules.</summary>
     /// <exception cref="InvalidDataException">There are too many rules, or one is too long or of an unknown kind.</exception>

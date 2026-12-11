@@ -59,8 +59,11 @@ public static class PrintProfileFile
     public const int MaximumCharacters = 2 * 1024 * 1024;
 
     internal const string SettingsField = "settings", RulesField = "rules";
+    internal const string EmbeddedCoverField = "embeddedCover";
 
     private const string Format = "format", Version = "version", Id = "id", Name = "name";
+    private const string CoverData = "data";
+    private const int MaximumEncodedCoverLength = ( PrintProfileCoverAsset.MaximumBytes + 2 ) / 3 * 4;
     private const string RuleKind = "kind", RuleEnabled = "enabled", RuleMatch = "match", RuleReplacement = "replacement", RuleRegex = "regex";
 
     private static readonly FrozenSet<string> FileFields = new[]
@@ -72,6 +75,8 @@ public static class PrintProfileFile
     {
         RuleKind, RuleEnabled, RuleMatch, RuleReplacement, RuleRegex
     }.ToFrozenSet( StringComparer.Ordinal );
+
+    private static readonly FrozenSet<string> EmbeddedCoverFields = new[] { Name, CoverData }.ToFrozenSet( StringComparer.Ordinal );
 
     private static readonly JsonWriterOptions WriterOptions = new()
     {
@@ -123,6 +128,15 @@ public static class PrintProfileFile
             }
 
             writer.WriteEndArray();
+            if ( profile.EmbeddedCover is { } cover )
+            {
+                writer.WriteStartObject( EmbeddedCoverField );
+                writer.WriteString( Name, cover.Name );
+                writer.WriteBase64String( CoverData, cover.Bytes.AsSpan() );
+                WriteKept( writer, cover.UnknownFields );
+                writer.WriteEndObject();
+            }
+
             WriteKept( writer, profile.UnknownFields );
             writer.WriteEndObject();
         }
@@ -142,6 +156,11 @@ public static class PrintProfileFile
             .Select( definition => new PrintProfileFinding( PrintProfileFindingKind.RefusedValue, definition.Key, profile.RefusedSettings[ definition.Key ] ) ),
         .. KeptFindings( profile.UnknownSettings, PrintProfileFindingKind.UnsupportedSetting ),
         .. profile.Rules.SelectMany( ( rule, index ) => KeptFindings( rule.UnknownFields, PrintProfileFindingKind.UnknownRuleField, index ) ),
+        .. KeptFindings( profile.EmbeddedCover?.UnknownFields ?? PrintProfiles.NoUnknownFields, PrintProfileFindingKind.UnknownFileField )
+            .Select( field => field with
+            {
+                Name = EmbeddedCoverField + "." + field.Name
+            } ),
         .. KeptFindings( profile.UnknownFields, PrintProfileFindingKind.UnknownFileField )
     ];
 
@@ -180,9 +199,12 @@ public static class PrintProfileFile
                 throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead );
             }
 
+            var cover = ReadEmbeddedCover( root );
+            var unknown = Kept( root, FileFields );
             var profile = PrintProfiles.Create( id, PrintProfiles.ValidName( Text( root, Name ) ) ) with
             {
-                UnknownFields = Kept( root, FileFields )
+                EmbeddedCover = cover,
+                UnknownFields = cover is null ? unknown : unknown.Remove( EmbeddedCoverField )
             };
             if ( root.TryGetProperty( SettingsField, out var settings ) )
             {
@@ -195,6 +217,30 @@ public static class PrintProfileFile
         {
             // JsonDocument also reports malformed Unicode escapes when a name or string value is decoded.
             throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead, error );
+        }
+    }
+
+    /// <summary>Invalid or unsupported embedded cover values stay in the file's kept fields without affecting its other settings.</summary>
+    private static PrintProfileCoverAsset? ReadEmbeddedCover( JsonElement root )
+    {
+        if ( !root.TryGetProperty( EmbeddedCoverField, out var cover ) || cover.ValueKind != JsonValueKind.Object ||
+            !cover.TryGetProperty( CoverData, out var data ) || data.ValueKind != JsonValueKind.String ||
+            data.GetRawText().Length > MaximumEncodedCoverLength + 2 )
+            return null;
+
+        try
+        {
+            if ( !data.TryGetBytesFromBase64( out var bytes ) || PrintProfileCoverAsset.Read( Text( cover, Name ), [ .. bytes ] ) is not { } image )
+                return null;
+
+            return image with
+            {
+                UnknownFields = Kept( cover, EmbeddedCoverFields )
+            };
+        }
+        catch ( InvalidOperationException )
+        {
+            return null;
         }
     }
 

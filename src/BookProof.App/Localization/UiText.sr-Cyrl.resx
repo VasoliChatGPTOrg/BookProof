@@ -9916,6 +9916,9 @@ ID: {1}
   <data name="PrintCoverPreview" xml:space="preserve">
     <value>Преглед заменских корица</value>
   </data>
+  <data name="PrintCoverEmbedded" xml:space="preserve">
+    <value>Уграђена корица · {0}</value>
+  </data>
   <data name="PrintCoverPreviewDetails" xml:space="preserve">
     <value>{0} × {1} px, {2}</value>
   </data>

@@ -14,7 +14,11 @@ internal static class PrintMatterOutput
     /// </summary>
     internal static PrintReplacementCover? LoadCover( PrintFrontMatter matter, ImmutableArray<PrintFinding>.Builder findings )
     {
-        if ( matter.CoverMode != PrintCoverMode.Source || matter.CoverFile.Length == 0 )
+        if ( matter.CoverMode != PrintCoverMode.Source )
+            return null;
+        if ( matter.EmbeddedCover is { } embedded )
+            return new( embedded.Name, embedded.MediaType, embedded.Bytes );
+        if ( matter.CoverFile.Length == 0 )
             return null;
         var cover = PrintReplacementCover.Load( matter.CoverFile, out var problem );
         if ( problem is { } reason )

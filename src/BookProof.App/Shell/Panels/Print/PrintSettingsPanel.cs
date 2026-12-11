@@ -643,7 +643,7 @@ internal sealed class PrintSettingsPanel
                 _paperPickers[ definition.Key ] = paper;
                 return paper.Root;
             case PrintSettingKind.File:
-                var file = new PrintFileField( definition, value.Text, _pickImage, stated => State( definition, stated ) );
+                var file = new PrintFileField( definition, value.Text, _pickImage, stated => State( definition, stated ), Profile.EffectiveEmbeddedCover );
                 Describe( file.Path, PrintSettingText.LabelWithUnit( definition ), PrintSettingText.Help( definition ) );
                 _fileFields[ definition.Key ] = file;
                 return file.Root;
@@ -715,13 +715,15 @@ internal sealed class PrintSettingsPanel
     {
         var status = StatusOf( row.Definition.Key );
         row.State.Classes.Set( StudioClasses.FileError, false );
-        row.State.Text = PrintSettingText.Status( status );
+        row.State.Text = row.Definition.Key == PrintFrontMatter.CoverFileKey && Profile.EffectiveEmbeddedCover is { } embedded
+            ? UiText.Format( UiText.PrintCoverEmbedded, embedded.Name )
+            : PrintSettingText.Status( status );
         string[] computed = [ .. PrintSettingText.Computed( status ) ];
         row.Computed.Text = string.Join( Environment.NewLine, computed );
         row.Computed.IsVisible = computed.Length > 0;
         row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
         row.Problems.IsVisible = !status.Problems.IsEmpty;
         AutomationProperties.SetItemStatus( row.Editor, computed.Concat( status.Problems ).Aggregate( row.State.Text, ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) ) );
-        row.Reset.IsEnabled = status.Resettable;
+        row.Reset.IsEnabled = PrintProfiles.Holds( Profile, row.Definition.Key );
     }
 }

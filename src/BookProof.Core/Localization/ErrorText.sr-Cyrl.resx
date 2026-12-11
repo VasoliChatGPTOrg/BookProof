@@ -2142,6 +2142,9 @@
   <data name="ThePrintProfileFileIsTooLarge" xml:space="preserve">
     <value>Датотека профила штампе је већа од {0} знакова.</value>
   </data>
+  <data name="PrintProfileEmbeddedCoverNotValid" xml:space="preserve">
+    <value>Уграђена корица захтева исправно име датотеке и подржану слику величине до 1 MiB.</value>
+  </data>
   <data name="ThePrintProfileFileCannotBeRead" xml:space="preserve">
     <value>Датотека није BookProof профил штампе.</value>
   </data>
