@@ -110,7 +110,7 @@ internal sealed partial class GuiSuite
 
     // Issue #470 (source and version guards in print preflight): a report prepared for an older profile cannot replace the
     // user's existing file, and retrying uses the new profile without changing the revision.
-    private void PrintOutputStaleChecks() => Test( "Print preflight refuses a report when the profile changes during layout",
+    private void PrintOutputStaleChecks() => Test( "Print preflight refuses a report when the profile changes during layout or before saving",
         () =>
         {
             var studio = OpenPrintBook( 8 );
@@ -129,6 +129,28 @@ internal sealed partial class GuiSuite
 
             Pump( studio.ExportPrintReportToAsync( report ) );
             Check( File.ReadAllText( report ) != previous && Preserved( book, bytes ) );
+
+            studio.Files.SavePath = ( _, _ ) => throw new CheckFailedException( "Preflight asked for a destination after the profile changed" );
+            studio.DialogAnswers.PrintPreflight = _ =>
+            {
+                StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ) );
+                return Task.FromResult( new PrintPreflightChoice( PrintPreflightAction.SaveReport ) );
+            };
+            Execute( studio, "print-preflight" );
+            Check( studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, "Preflight accepted a report after its dialog became stale" );
+
+            var diagnostics = Path.Combine( TempDirectory, "print-stale-diagnostics.zip" );
+            File.WriteAllText( diagnostics, previous );
+            studio.DialogAnswers.PrintPreflight = _ => Task.FromResult( new PrintPreflightChoice( PrintPreflightAction.SaveDiagnostics, true ) );
+            studio.Files.SavePath = ( _, _ ) =>
+            {
+                StatePrint( studio, ( "paper", PrintSettingValue.Of( "A6" ) ) );
+                return Task.FromResult<string?>( diagnostics );
+            };
+            Execute( studio, "print-preflight" );
+            Check( File.ReadAllText( diagnostics ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged && Preserved( book, bytes ),
+                "Preflight replaced diagnostics after the profile changed while choosing the destination, or changed the book" );
+
             studio.CloseTestSession();
         } );
 

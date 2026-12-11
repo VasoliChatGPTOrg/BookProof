@@ -79,26 +79,57 @@ public sealed partial class StudioWindow
 
                 break;
             case PrintOutputCommand.Preflight:
-                if ( await PreflightPrintAsync() is not { } report || _closed )
-                    break;
-
-                var choice = await Dialogs.PrintPreflightAsync( this, report );
-                if ( choice.Action == PrintPreflightAction.SaveReport )
-                {
-                    await SavePrintReportAsync( report );
-                }
-                else if ( choice.Action == PrintPreflightAction.SaveDiagnostics && await SaveLivePathAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern ) is { } path
-                                                                             && !_closed )
-                {
-                    await ExportPrintDiagnosticsToAsync( path, choice.IncludesBookText, report );
-                }
-
+                await ShowPrintPreflightAsync();
                 break;
             case PrintOutputCommand.Report:
-                await SavePrintReportAsync( null );
+                if ( await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ) is { } reportPath && !_closed )
+                {
+                    await ExportPrintReportToAsync( reportPath );
+                }
+
                 break;
             default:
                 throw new UnreachableException();
+        }
+    }
+
+    /// <summary>Saves the report the reader reviewed only while the print and surface it describes are still current.</summary>
+    private async Task ShowPrintPreflightAsync()
+    {
+        if ( await PreflightPrintAsync() is not { } report || _closed )
+            return;
+
+        var source = PrintSourceStamp();
+        var choice = await Dialogs.PrintPreflightAsync( this, report );
+        if ( choice.Action == PrintPreflightAction.Close || !Current() )
+            return;
+
+        var diagnostics = choice.Action == PrintPreflightAction.SaveDiagnostics;
+        var path = diagnostics
+            ? await SaveLivePathAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern )
+            : await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern );
+        if ( path is null || !Current() )
+            return;
+
+        if ( diagnostics )
+        {
+            await ExportPrintDiagnosticsToAsync( path, choice.IncludesBookText, report );
+        }
+        else
+        {
+            await ExportPrintReportToAsync( path, report );
+        }
+
+        return;
+
+        bool Current()
+        {
+            if ( _closed )
+                return false;
+            if ( source == PrintSourceStamp() && report.Surface == PrintPreview.View.Surface )
+                return true;
+            GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+            return false;
         }
     }
 
@@ -120,14 +151,6 @@ public sealed partial class StudioWindow
             return;
         var written = UiText.Format( report.Surface == PrintPreviewSurface.Sheets ? UiText.PrintPdfExportedSheets : UiText.PrintPdfExportedPages, report.OutputPages, Path.GetFileName( path ) );
         GlobalStatus.Text = report.Warnings == 0 ? written : written + " " + UiText.Format( UiText.PrintOutputWarnings, report.Warnings );
-    }
-
-    private async Task SavePrintReportAsync( PrintPreflightReport? report )
-    {
-        if ( await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ) is { } path && !_closed )
-        {
-            await ExportPrintReportToAsync( path, report );
-        }
     }
 
     /// <summary>Writes the preflight of the current print as text.</summary>
