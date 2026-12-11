@@ -1,0 +1,91 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Modules;
+
+namespace Vipl.BookProof.Tests;
+
+internal sealed partial class CoreSuite
+{
+    private sealed class TestModule( ModuleDescriptor descriptor, Action<IServiceCollection>? register = null ) : IBookProofModule
+    {
+        public ModuleDescriptor Descriptor => descriptor;
+
+        public void Register( IServiceCollection services ) => register?.Invoke( services );
+    }
+
+    private sealed class TestStartup( string id, List<string> events, bool fail = false ) : IModuleStartup
+    {
+        public void Start()
+        {
+            events.Add( "start " + id );
+            if ( fail )
+            {
+                throw new InvalidOperationException( id );
+            }
+        }
+
+        public void Dispose() => events.Add( "dispose " + id );
+    }
+
+    private async Task ModuleChecks()
+    {
+        // #645: optional modules participate in ordering when present, and the input list is never the load order.
+        await Test( "Module composition deterministically orders required and enabled optional dependencies",
+            () =>
+            {
+                ModuleId dictionary = new( "dictionary" ), workspace = new( "workspace" ), shell = new( "shell" );
+                IBookProofModule[] modules =
+                [
+                    new TestModule( new( workspace, [ shell ], [ dictionary ] ) ),
+                    new TestModule( new( shell, Optional: [ new( "pdf" ) ] ) ),
+                    new TestModule( new( dictionary, [ shell ], Capabilities: [ new( "dictionary-lookup" ) ] ) )
+                ];
+                ModuleId[] all = [ shell, dictionary, workspace ];
+                Check( ModuleComposition.Order( modules ).Select( module => module.Descriptor.Id ).SequenceEqual( all ) );
+                Check( ModuleComposition.Order( modules.Reverse() ).Select( module => module.Descriptor.Id ).SequenceEqual( all ) );
+                Check( ModuleComposition.Order( modules, new HashSet<ModuleId> { dictionary } )
+                    .Select( module => module.Descriptor.Id ).SequenceEqual( [ shell, workspace ] ) );
+                return Task.CompletedTask;
+            } );
+
+        // #645: invalid compositions fail before registering anything, including an optional edge that closes a cycle.
+        await Test( "Module composition refuses duplicate IDs disabled dependencies and cycles before registration",
+            () =>
+            {
+                ModuleId reader = new( "reader" ), shell = new( "shell" );
+                var registrations = 0;
+                var module = new TestModule( new( reader, [ shell ] ), _ => registrations ++ );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, module ] ) ), "A duplicate ID was accepted" );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module ] ) ), "A missing dependency was accepted" );
+                var dependency = new TestModule( new( shell, Optional: [ reader ] ) );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, dependency ], new HashSet<ModuleId> { shell } ) ),
+                    "A disabled required dependency was accepted" );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ module, dependency ] ) ),
+                    "An optional edge closed a cycle without refusing composition" );
+                Check( registrations == 0 );
+                return Task.CompletedTask;
+            } );
+
+        // #645: module services start once in dependency order and are disposed on normal and failed startup.
+        await Test( "Module startup and disposal are owned by each workspace container",
+            () =>
+            {
+                List<string> events = [];
+                var shell = Startup( "shell", null );
+                var reader = Startup( "reader", shell.Descriptor.Id );
+                using ( ModuleComposition.Build( new ServiceCollection(), [ reader, shell ] ) )
+                {
+                    Check( events.SequenceEqual( [ "start shell", "start reader" ] ) );
+                }
+                Check( events.SequenceEqual( [ "start shell", "start reader", "dispose reader", "dispose shell" ] ) );
+                events.Clear();
+                var failed = Startup( "failed", shell.Descriptor.Id, fail: true );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ failed, shell ] ) ) );
+                Check( events.SequenceEqual( [ "start shell", "start failed", "dispose failed", "dispose shell" ] ) );
+                return Task.CompletedTask;
+
+                TestModule Startup( string id, ModuleId? dependency, bool fail = false ) =>
+                    new( new( new( id ), dependency is { } required ? [ required ] : [] ),
+                        services => services.AddSingleton<IModuleStartup>( _ => new TestStartup( id, events, fail ) ) );
+            } );
+    }
+}

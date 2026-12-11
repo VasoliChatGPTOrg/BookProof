@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -127,17 +128,11 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<ReferenceProviders>();
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
-        services.AddSingleton( provider => new LexicalDictionaryLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, LexicalDictionaryLibrary.SettingsFileName ) ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
-        configure?.Invoke( services );
         ServiceProvider? provider = null;
         try
         {
-            provider = services.BuildServiceProvider( new ServiceProviderOptions
-            {
-                ValidateOnBuild = true,
-                ValidateScopes = true
-            } );
+            provider = ModuleComposition.Build( services, FullStudioModules.Modules, configure );
             return new( provider, configuration );
         }
         catch

@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <ProjectReference Include="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <ProjectReference Include="../../src/BookProof.Modules/BookProof.Modules.csproj" />
     <ProjectReference Include="../../src/BookProof.Print/BookProof.Print.csproj" />
     <ProjectReference Include="../../src/BookProof.Generators/BookProof.Generators.csproj" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" />
