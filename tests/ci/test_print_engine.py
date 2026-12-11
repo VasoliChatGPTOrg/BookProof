@@ -50,15 +50,24 @@ class PrintEngineTests(unittest.TestCase):
         for props in ('Directory.Build.props', 'Directory.Packages.props'):
             self.assertTrue((ROOT / SUBMODULE / 'src' / props).exists(), props)
 
-    # Issue #522: BookProof.Print sits between Core and the fork's libraries and knows nothing of a user interface.
+    # #522, #663 and #667: Print depends on the Core module and the pinned fork. Only its package build declares the
+    # NuGet dependencies needed by the fork assemblies it embeds. Neither build references the user interface.
     def test_the_print_project_references_only_core_and_the_fork_libraries(self):
-        references = [item.get('Include') for item in ET.parse(PRINT_PROJECT).getroot().iter('ProjectReference')]
-        self.assertIn('../BookProof.Core/BookProof.Core.csproj', references)
-        for reference in references:
-            with self.subTest(reference=reference):
-                self.assertTrue(reference == '../BookProof.Core/BookProof.Core.csproj' or reference.startswith(f'../../{SUBMODULE}/src/'))
-                self.assertNotIn('Avalonia', reference)
-        self.assertFalse(list(ET.parse(PRINT_PROJECT).getroot().iter('PackageReference')))
+        project = ET.parse(PRINT_PROJECT).getroot()
+        modules = [(item.get('Include'), item.get('ProjectPath')) for item in project.iter('BookProofModuleReference')]
+        self.assertEqual([('BookProof.Module.Core', '../BookProof.Core/BookProof.Core.csproj')], modules)
+        references = [item.get('Include') for item in project.iter('ProjectReference') if 'Include' in item.attrib]
+        self.assertTrue(references)
+        for item in project.iter('ProjectReference'):
+            for reference in (item.get('Include') or item.get('Update', '')).split(';'):
+                with self.subTest(reference=reference):
+                    self.assertTrue(reference.startswith(f'../../{SUBMODULE}/src/'))
+                    self.assertNotIn('Avalonia', reference)
+
+        package_groups = [group for group in project.findall('ItemGroup') if group.findall('PackageReference')]
+        self.assertEqual(["'$(BookProofBuildingModule)' == 'BookProof.Module.Print'"], [group.get('Condition') for group in package_groups])
+        self.assertEqual({'MimeKit.Core', 'PeachImage', 'System.Security.Cryptography.Pkcs'},
+                         {item.get('Include') for item in project.iter('PackageReference')})
 
     # Issue #522: every head shows the fork's licence and notices, and every package carries the same files.
     def test_the_heads_and_packages_ship_the_fork_notices(self):
