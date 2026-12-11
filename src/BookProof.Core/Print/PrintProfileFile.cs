@@ -162,7 +162,8 @@ public static class PrintProfileFile
         {
             using var parsed = JsonDocument.Parse( json );
             var root = parsed.RootElement;
-            if ( root.ValueKind != JsonValueKind.Object || Text( root, Format ) != FormatName || !root.TryGetProperty( Version, out var version ) || !version.TryGetInt32( out var number ) )
+            if ( root.ValueKind != JsonValueKind.Object || Text( root, Format ) != FormatName ||
+                !root.TryGetProperty( Version, out var version ) || version.ValueKind != JsonValueKind.Number || !version.TryGetInt32( out var number ) )
             {
                 throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead );
             }

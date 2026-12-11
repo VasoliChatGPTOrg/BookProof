@@ -418,6 +418,30 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (versioned profile validation): a wrong JSON type must use the same refusal as another damaged
+        // profile. An invalid saved profile must not prevent the rest of a workspace from reopening.
+        await Test( "A malformed print profile version is refused and its workspace still opens",
+            () =>
+            {
+                foreach ( var version in new[]
+                {
+                    "\"1\"", "true", "null", "[]", "{}", "1.5", "2147483648"
+                } )
+                {
+                    var json = $$"""{ "format": "bookproof-print-profile", "version": {{version}}, "id": "novel", "name": "Novel" }""";
+                    Check( Refusal( () => PrintProfileFile.Parse( json ) ) == ErrorText.ThePrintProfileFileCannotBeRead,
+                        "The malformed version did not get the profile-file refusal: " + version );
+                    var workspace = WorkspaceState.Restore( new()
+                    {
+                        PrintProfile = json,
+                        RibbonCollapsed = true
+                    }, null, null, false );
+                    Check( workspace.PrintProfile is null && workspace.RibbonCollapsed, "The malformed profile interfered with restoring the workspace" );
+                }
+
+                return Task.CompletedTask;
+            } );
+
         // Issue #444 (per-profile settings apart from user presets): a project carries its own copy of the profile, so
         // replacing or removing the preset it started from never changes the project, a change to the project's copy never
         // reaches the preset, and both copies keep what a newer application wrote.
