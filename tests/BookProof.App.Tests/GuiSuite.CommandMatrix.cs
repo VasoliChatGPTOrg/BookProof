@@ -78,6 +78,54 @@ internal sealed partial class GuiSuite
             Check( rejection is not null && rejection.Contains( "focus-book", StringComparison.Ordinal ) && !rejection.Contains( "focus-find", StringComparison.Ordinal ),
                 "Startup verification accepted a catalog focus command that only a prefix handles: " + rejection );
         } );
+
+        // #646 and #632: a catalog command without its feature may be disabled only when explicitly declared optional.
+        // An unrelated prefix cannot supply that feature or satisfy verification for another required command.
+        Test( "An optional command reports its absent feature and only its exact handler makes it available",
+            () =>
+        {
+            var required = new CommandDefinition( "feature-required", "Required", "Fixture" );
+            var optional = new CommandDefinition( "feature-optional", "Optional", "Fixture", MissingHandlerReason: "Feature is absent" );
+            var router = new CommandRouter( () => null, () => [ required, optional ] );
+            var prefixCalls = 0;
+            router.RegisterPrefix( "feature-", _ =>
+            {
+                prefixCalls ++;
+                return Task.CompletedTask;
+            } );
+            string? rejection = null;
+            try
+            {
+                router.VerifyCatalog( [ optional.Id ] );
+            }
+            catch ( InvalidOperationException error )
+            {
+                rejection = error.Message;
+            }
+
+            Check( rejection?.Contains( required.Id, StringComparison.Ordinal ) == true &&
+                !rejection.Contains( optional.Id, StringComparison.Ordinal ), "Verification did not distinguish required and optional commands" );
+            router.Register( required.Id, () => Task.CompletedTask );
+            router.VerifyCatalog( [ optional.Id ] );
+            var attempt = router.ExecuteAsync( optional.Id );
+            Pump( attempt );
+            Check( !router.HasHandler( optional.Id ) && router.Unavailable( optional.Id ) == optional.MissingHandlerReason &&
+                router.Search( optional.Id, [] ).Single().DisabledReason == optional.MissingHandlerReason &&
+                attempt.Result == optional.MissingHandlerReason && prefixCalls == 0,
+                "The missing feature was routed or did not explain its absence" );
+
+            var exactCalls = 0;
+            router.Register( optional.Id, () =>
+            {
+                exactCalls ++;
+            } );
+            router.VerifyCatalog( [ optional.Id ] );
+            Pump( router.ExecuteAsync( optional.Id ) );
+            Check( router.HasHandler( optional.Id ) && router.Unavailable( optional.Id ) is null &&
+                router.Search( optional.Id, [] ).Single().DisabledReason is null && exactCalls == 1 && prefixCalls == 0,
+                "The exact handler did not enable and receive the optional command" );
+        } );
+
         Test( "Every catalog focus command has its own handler and shows and selects the panel it names, and an unknown focus identifier has none",
             () =>
         {

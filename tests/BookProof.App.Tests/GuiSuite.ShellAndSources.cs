@@ -32,6 +32,8 @@ internal sealed partial class GuiSuite
             Check( enabled.IsEnabled && !disabled.IsEnabled && !gate.IsLocked );
             second.Dispose();
         } );
+        // #646 and #471: existing shortcut scopes and availability survive registry changes. A rejected registration
+        // cannot install part of a feature's batch before detecting a duplicate.
         Test( "Command registry shares execution availability keyboard aliases and rejects duplicate wiring",
             () =>
         {
@@ -52,7 +54,7 @@ internal sealed partial class GuiSuite
             var duplicate = false;
             try
             {
-                router.Register( [ "action" ], _ =>
+                router.Register( [ "uncommitted", "action" ], _ =>
                 {
                 } );
             }
@@ -60,7 +62,7 @@ internal sealed partial class GuiSuite
             {
                 duplicate = true;
             }
-            Check( duplicate );
+            Check( duplicate && !router.HasHandler( "uncommitted" ), "A rejected batch left a handler registered" );
             blocked = false;
             var localBlock = true;
             router.Register( [ "compare-main" ], _ => Task.CompletedTask, id => localBlock ? id : null );

@@ -8,8 +8,12 @@ internal enum CommandTone
     Neutral, Accent, Success, Danger
 }
 
-/// <summary>A command's identity, catalog text, optional shortcut, emphasis and the icon geometry that represents it.</summary>
-internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null, CommandTone Tone = CommandTone.Neutral, string? Icon = null );
+/// <summary>
+/// A command's identity, presentation and optional shortcut. A localized missing-handler reason allows the command
+/// to be declared by an edition even when the appropriate feature module is absent.
+/// </summary>
+internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null,
+    CommandTone Tone = CommandTone.Neutral, string? Icon = null, string? MissingHandlerReason = null );
 
 internal enum ShortcutScope
 {
@@ -42,18 +46,30 @@ internal sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = Shortc
     public override string ToString() => ShortcutConvention.Current.Describe( Key, Modifiers ) + ( Scope == ShortcutScope.Explorer ? UiText.ShortcutInBookSuffix : "" );
 }
 
-internal sealed class CommandRouter( Func<string?> unavailable )
+internal sealed class CommandRouter
 {
     private const int MaximumResults = 60;
 
     private sealed record Binding( Func<string, Task> Execute, Func<string, string?>? Unavailable );
 
+    private readonly Func<string?> _unavailable;
+    private readonly Func<IReadOnlyList<CommandDefinition>> _definitions;
+    private readonly HashSet<string> _optional;
     private readonly Dictionary<string, Binding> _handlers = new( StringComparer.Ordinal );
     private readonly List<( string Prefix, Binding Binding )> _prefixes = [];
 
     internal bool IsExecuting { get; private set; }
     internal string? CurrentId { get; private set; }
     internal Task LastExecution { get; private set; } = Task.CompletedTask;
+
+    internal CommandRouter( Func<string?> unavailable, Func<IReadOnlyList<CommandDefinition>>? definitions = null )
+    {
+        _unavailable = unavailable;
+        _definitions = definitions ?? ( () => StudioCommandCatalog.Definitions );
+        _optional = _definitions().Where( definition => definition.MissingHandlerReason is not null )
+            .Select( definition => definition.Id )
+            .ToHashSet( StringComparer.Ordinal );
+    }
 
     internal void Register( string id, Action action, Func<string?>? availability = null ) =>
         Register( [ id ], _ => action(), ForEveryId( availability ) );
@@ -69,13 +85,19 @@ internal sealed class CommandRouter( Func<string?> unavailable )
 
     internal void Register( string[] ids, Func<string, Task> action, Func<string, string?>? availability = null )
     {
-        var binding = new Binding( action, availability );
+        var seen = new HashSet<string>( StringComparer.Ordinal );
         foreach ( var id in ids )
         {
-            if ( !_handlers.TryAdd( id, binding ) )
+            if ( _handlers.ContainsKey( id ) || !seen.Add( id ) )
             {
                 throw new InvalidOperationException( UiText.Format( UiText.DuplicateCommand, id ) );
             }
+        }
+
+        var binding = new Binding( action, availability );
+        foreach ( var id in ids )
+        {
+            _handlers.Add( id, binding );
         }
     }
 
@@ -85,18 +107,19 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     private static Func<string, string?>? ForEveryId( Func<string?>? availability ) => availability is null ? null : _ => availability();
 
     private Binding? Resolve( string id ) => _handlers.GetValueOrDefault( id ) ??
-        _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding;
+        ( _optional.Contains( id ) ? null : _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding );
 
     internal bool HasHandler( string id ) => Resolve( id ) is not null;
 
     /// <summary>
     /// Fails fast when two definitions share an ID or a scoped shortcut, when a catalog entry lacks a handler registered
-    /// under its own ID or a placed command control names an ID without a handler, and when a pending placement already
+    /// under its own ID or a placed command control names an ID without a handler. An explicitly optional command may
+    /// be present without its handler. Verification also fails when a pending placement already
     /// has a handler or is no longer placed.
     /// </summary>
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {
-        var definitions = StudioCommandCatalog.Definitions;
+        var definitions = _definitions();
         var repeated = Repeated( definitions.Select( definition => definition.Id ) )
             .Concat( Repeated( definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() ) )
             .ToArray();
@@ -108,10 +131,10 @@ internal sealed class CommandRouter( Func<string?> unavailable )
         // A catalog command needs a handler registered under its own identifier: a prefix binding would also answer for a
         // misspelled or removed identifier (TD-79, proposed in #527). Placements may name run-time prefix identifiers.
         var pending = StudioCommandCatalog.PendingPlacements;
-        var missing = StudioCommandCatalog.Definitions
+        var missing = definitions
             .Select( definition => definition.Id )
-            .Where( id => !_handlers.ContainsKey( id ) )
-            .Concat( placements.Except( pending ).Where( id => !HasHandler( id ) ) )
+            .Where( id => !_optional.Contains( id ) && !_handlers.ContainsKey( id ) )
+            .Concat( placements.Except( pending ).Where( id => !_optional.Contains( id ) && !HasHandler( id ) ) )
             .Distinct( StringComparer.Ordinal )
             .ToArray();
         if ( missing.Length > 0 )
@@ -132,7 +155,16 @@ internal sealed class CommandRouter( Func<string?> unavailable )
         .Where( group => group.Count() > 1 )
         .Select( group => $"{group.Key}" );
 
-    internal string? Unavailable( string id ) => unavailable() ?? Resolve( id )?.Unavailable?.Invoke( id );
+    internal string? Unavailable( string id ) => Unavailable( id, Resolve( id ) );
+
+    private string? Unavailable( string id, Binding? binding )
+    {
+        if ( _unavailable() is { } reason )
+            return reason;
+        if ( binding is not null )
+            return binding.Unavailable?.Invoke( id );
+        return _optional.Contains( id ) ? _definitions().First( definition => definition.Id == id ).MissingHandlerReason : null;
+    }
 
     internal Task<string?> ExecuteAsync( string id )
     {
@@ -146,7 +178,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     private async Task<string?> RunAsync( string id )
     {
         var binding = Resolve( id );
-        if ( ( unavailable() ?? binding?.Unavailable?.Invoke( id ) ) is { } reason )
+        if ( Unavailable( id, binding ) is { } reason )
             return reason;
         if ( binding is null )
             return null;
@@ -167,7 +199,7 @@ internal sealed class CommandRouter( Func<string?> unavailable )
     internal IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra )
     {
         var terms = query.Split( ' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries );
-        return StudioCommandCatalog.Definitions
+        return _definitions()
             .Concat( extra )
             .Where( definition => terms.All( term => ( definition.Title + " " + definition.Category + " " + definition.Id ).Contains( term, StringComparison.OrdinalIgnoreCase ) || Compact( definition.Title + definition.Id ).Contains( Compact( term ), StringComparison.OrdinalIgnoreCase ) ) )
             .OrderByDescending( definition => definition.Title.StartsWith( query, StringComparison.OrdinalIgnoreCase ) )
