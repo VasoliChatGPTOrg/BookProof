@@ -95,7 +95,7 @@ internal static class StudioCommandCatalog
         new( "autocorrect-options", UiText.RibbonAutocorrectOptions, UiText.Review, Icon: "settings" ),
         new( "manage-languages", UiText.RibbonManageLanguages, UiText.Review, Icon: "languages" ),
         new( "manage-dictionaries", UiText.RibbonManageDictionaries, UiText.Review, Icon: "dictionary" ),
-        new( "dictionary-lookup", UiText.DictionaryLookupCommandTitle, UiText.Review, Icon: "dictionary" ),
+        .. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Definitions ),
         new( "import-dictionary", UiText.RibbonImport, UiText.RibbonDictionaries, Icon: "download" ),
         new( "export-dictionary", UiText.RibbonExport, UiText.RibbonDictionaries, Icon: "upload" ),
         new( "add-project-word", UiText.RibbonProjectDictionary, UiText.Review, Icon: "plus" ),

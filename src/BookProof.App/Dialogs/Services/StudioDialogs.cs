@@ -222,8 +222,6 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => new StructureOverviewDialog( request ).ShowDialog<StructureOverviewChoice?>( owner );
 
-    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => new DictionaryLookupDialog( request ).ShowDialog<DictionaryLookupChoice?>( owner );
-
     public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
 
     public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => new SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );

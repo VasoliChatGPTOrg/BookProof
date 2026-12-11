@@ -48,6 +48,7 @@ internal sealed partial class GuiSuite
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Words</title></head><body><p>The river bank was high. <span lang='sr'>Нова реч</span> stays.</p></body></html>";
         var studio = OpenRevisionSource( source );
+        var library = studio.ContentCommands.OfType<DictionaryLookupCommand>().Single().Library;
         var ( buffer, draft, baseline ) = DraftParagraph( studio, "Drafted before the look-up." );
         var version = studio.Session.ChangeVersion;
         var folder = Directory.CreateDirectory( Path.Combine( TempDirectory, "lexicon" ) ).FullName;
@@ -70,18 +71,18 @@ internal sealed partial class GuiSuite
         // Without a dictionary the word and language of the caret are offered; adding one reopens the look-up on the same word.
         var first = LookUp( "bank", english, Add );
         Check( first is [ { Word: "bank", Language: "en", Dictionaries: { Available.IsEmpty: true, Unavailable.IsEmpty: true } }, { Word: "bank", Language: "en", Dictionaries.Available: [ { Info: { Name: "english", Language: "en", WordCount: 3 } } ] } ]
-            && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupAdded, "english", 3 ) && studio.Lexicon.Sources is [ { Language: "en" } ] && File.Exists( studio.Lexicon.SettingsPath ),
+            && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupAdded, "english", 3 ) && library.Sources is [ { Language: "en" } ] && File.Exists( library.SettingsPath ),
             "Adding a dictionary did not remember it and reopen the look-up: " + studio.GlobalStatus.Text );
 
         // A file that is not a dictionary is refused with its reason and is not remembered.
         var refused = LookUp( "bank", damaged, Add );
-        Check( refused is [ _, { Dictionaries.Available.Length: 1 } ] && studio.Lexicon.Sources.Length == 1 && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.DictionaryLookupRefused, "" ), StringComparison.Ordinal )
+        Check( refused is [ _, { Dictionaries.Available.Length: 1 } ] && library.Sources.Length == 1 && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.DictionaryLookupRefused, "" ), StringComparison.Ordinal )
             && studio.GlobalStatus.Text.Length > UiText.Format( UiText.DictionaryLookupRefused, "" ).Length,
             "A damaged dictionary was not refused with a reason: " + studio.GlobalStatus.Text );
 
         // A Serbian word in Cyrillic takes the language of its element and is found in a dictionary written in Latin.
         var cyrillic = LookUp( "реч", serbian, Add );
-        Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && studio.Lexicon.Sources.Any( remembered => remembered.Path == serbian && remembered.Language == "sr" ),
+        Check( cyrillic is [ { Word: "реч", Language: "sr" }, { Dictionaries.Available.Length: 2 } ] && library.Sources.Any( remembered => remembered.Path == serbian && remembered.Language == "sr" ),
             "The Serbian word did not carry its language to the look-up and its dictionary" );
         var transliterated = LexicalLookup.Find( cyrillic[ 1 ].Dictionaries.Available, cyrillic[ 1 ].Word, cyrillic[ 1 ].Language, SerbianScript.OtherScript );
         Check( transliterated is { Status: LexicalLookupStatus.Found, Matches: [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "reč", Dictionary.Name: "srpski" } ] },
@@ -138,7 +139,7 @@ internal sealed partial class GuiSuite
         Check( missing is { Available: [ { Info.Name: "english" } ], Unavailable: [ { Source.Path: var lost, Reason.Length: > 0 } ] } && lost == serbian,
             "A dictionary whose file is gone is not listed with a reason" );
         var removed = LookUp( "bank", null, request => new( DictionaryLookupAction.RemoveDictionary, request.Word, request.Language, english ) );
-        Check( removed is [ _, { Dictionaries.Available: [ { Info.Name: "srpski" } ] } ] && studio.Lexicon.Sources is [ { Path: var kept } ] && kept == serbian && File.Exists( english )
+        Check( removed is [ _, { Dictionaries.Available: [ { Info.Name: "srpski" } ] } ] && library.Sources is [ { Path: var kept } ] && kept == serbian && File.Exists( english )
             && studio.GlobalStatus.Text == UiText.Format( UiText.DictionaryLookupRemoved, english ),
             "Removing a dictionary did not forget exactly that one and keep its files: " + studio.GlobalStatus.Text );
 
@@ -181,7 +182,7 @@ internal sealed partial class GuiSuite
         // A dictionary whose file is gone is listed as unreadable when the application starts again; removing forgets it and deletes nothing.
         LexicalDictionaries Restarted()
         {
-            var loading = new LexicalDictionaryLibrary( studio.Lexicon.SettingsPath ).LoadAsync( CancellationToken.None );
+            var loading = new LexicalDictionaryLibrary( library.SettingsPath ).LoadAsync( CancellationToken.None );
             Pump( loading );
             return loading.Result;
         }

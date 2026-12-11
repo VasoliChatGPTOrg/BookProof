@@ -178,9 +178,6 @@ internal interface IStudioDialogs
     /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
     Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request );
 
-    /// <summary>Looks a word up in the imported dictionaries; a request to add or remove a dictionary, or null when closed.</summary>
-    Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request );
-
     /// <summary>Shows the library's records with the places that cite them; the place to open, or null.</summary>
     Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage );
 

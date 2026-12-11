@@ -33,6 +33,9 @@ internal sealed partial class GuiSuite
         Check( Shown().Order().SequenceEqual( [ StudioRibbonTab.View, StudioRibbonTab.Reading, StudioRibbonTab.Annotations ] )
             && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Reading ),
             "Reading does not open on its Reading ribbon with Annotations and View: " + string.Join( ", ", Shown() ) );
+        // #646: Reading retains its own placement after the dictionary module takes ownership of the command.
+        Check( CommandControls<Button>( studio, "dictionary-lookup", StudioRibbonTab.Reading ).Count() == 1,
+            "Reading lost its dictionary lookup control" );
 
         // The fields choose the reading preferences that the settings dialog then shows, and each shows the value in use.
         Find<ComboBox>( studio, "ReadingFontField" ).SelectedIndex = 1;

@@ -216,6 +216,24 @@ public sealed partial class StudioWindow
             }, 0 );
     }
 
+    internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands;
+
+    private void RegisterContentCommands()
+    {
+        foreach ( var command in ContentCommands )
+        {
+            _commandRouter.Register( command.Id,
+                () => RunContentDialogAsync( command.Id,
+                    ( context, work ) =>
+            {
+                var input = context.Selection;
+                return command.ExecuteAsync( new( this, input.Source.Text, input.Range.Anchor, input.Range.Active, work,
+                    () => !_closed, () => StorageProvider, status => GlobalStatus.Text = status ) );
+            } ),
+                ContentSelectionUnavailable );
+        }
+    }
+
     private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
     {
         if ( CommandRefused( command ) )

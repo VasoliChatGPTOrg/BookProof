@@ -36,7 +36,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ReferenceProviders ReferenceProviders { get; }
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
-    internal LexicalDictionaryLibrary Lexicon { get; }
+    internal ImmutableArray<IStudioContentCommand> ContentCommands { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
     internal DraftStyleOptimizer StyleOptimizer { get; }
@@ -67,7 +67,7 @@ internal sealed class StudioRuntime : IDisposable
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
-        Lexicon = provider.GetRequiredService<LexicalDictionaryLibrary>();
+        ContentCommands = [ .. provider.GetServices<IStudioContentCommand>() ];
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();

@@ -5,9 +5,10 @@ using Vipl.BookProof.App.Print;
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
-internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs
+internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IDictionaryLookupDialogs
 {
     private readonly StudioDialogs _native = new( storage );
+    private readonly DictionaryLookupDialogs _dictionaryLookup = new();
 
     /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
     internal static Task<T?> Unchanged<T>( T offered ) where T : class => Task.FromResult<T?>( offered );
@@ -299,7 +300,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     internal Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>>? DictionaryLookup { get; set; }
 
-    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _native.DictionaryLookupAsync( owner, request );
+    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _dictionaryLookup.DictionaryLookupAsync( owner, request );
 
     internal Func<ReferenceUsage, Task<ReferenceLocation?>>? ReferenceUsage { get; set; }
 

@@ -13,7 +13,9 @@ internal static class ScriptedServices
         services.AddSingleton( new RecoveryLocation( Path.Combine( directory, "recovery" ) ) );
         services.AddSingleton<IWorkspaceStorage, ScriptedStorage>();
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
-        services.AddSingleton<IStudioDialogs, ScriptedDialogs>();
+        services.AddSingleton<ScriptedDialogs>();
+        services.AddSingleton<IStudioDialogs>( provider => provider.GetRequiredService<ScriptedDialogs>() );
+        services.AddSingleton<IDictionaryLookupDialogs>( provider => provider.GetRequiredService<ScriptedDialogs>() );
         services.AddSingleton<IWorkspaceClipboard, ScriptedClipboard>();
         services.AddSingleton<IExternalLinks, ScriptedLinks>();
         services.AddSingleton( new ZoteroConnection( Path.Combine( directory, ZoteroConnection.SettingsFileName ), () => new( new ScriptedZotero() ) ) );

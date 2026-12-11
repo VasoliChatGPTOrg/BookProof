@@ -92,6 +92,8 @@ public sealed partial class StudioWindow : Window
         return JsonSerializer.Deserialize( stream, PreviewJson.Default.PreviewBook ) ?? throw new InvalidDataException( UiText.PreviewBookDataIsMissing );
     }
 
+    internal IExternalLinks ExternalLinks => _runtime.ExternalLinks;
+
     public StudioWindow( string screen = "compare", bool mockup = true, ReviewAnalysis? analysis = null )
         : this( StudioRuntime.Create( analysis ), screen, mockup )
     {

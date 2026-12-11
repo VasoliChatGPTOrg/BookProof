@@ -1,0 +1,21 @@
+using Avalonia.Platform.Storage;
+
+namespace Vipl.BookProof.App.Commands;
+
+/// <summary>Localized command metadata contributed by a module to the product catalog.</summary>
+internal interface IStudioCommandModule
+{
+    IEnumerable<CommandDefinition> Definitions { get; }
+}
+
+/// <summary>A workspace service that acts on the content selection captured at invocation.</summary>
+internal interface IStudioContentCommand
+{
+    string Id { get; }
+
+    Task ExecuteAsync( ContentCommandInvocation invocation );
+}
+
+/// <summary>The source snapshot and dialog lifetime the shell hands to a content command.</summary>
+internal sealed record ContentCommandInvocation( Window Owner, string Source, int Anchor, int Active, LatestOperation.Ticket Work,
+    Func<bool> IsOpen, Func<IStorageProvider> GetStorageProvider, Action<string> PublishStatus );

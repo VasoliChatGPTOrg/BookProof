@@ -4,12 +4,18 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.App.Lexicon;
 
 /// <summary>Registers the workspace's source of imported dictionaries for Edit and Reading.</summary>
-internal sealed class DictionaryModule : IBookProofModule
+internal sealed class DictionaryModule : IBookProofModule, IStudioCommandModule
 {
-    public ModuleDescriptor Descriptor { get; } = new( new( "dictionary" ), Capabilities: [ new( "dictionary-lookup" ) ] );
+    public ModuleDescriptor Descriptor { get; } = new( new( "dictionary" ), Capabilities: [ new( DictionaryLookupCommand.CommandId ) ] );
 
-    public void Register( IServiceCollection services ) =>
+    public IEnumerable<CommandDefinition> Definitions => [ new( DictionaryLookupCommand.CommandId, UiText.DictionaryLookupCommandTitle, UiText.Review, Icon: "dictionary" ) ];
+
+    public void Register( IServiceCollection services )
+    {
         services.AddSingleton( provider => new LexicalDictionaryLibrary( Path.Combine(
             Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!,
             LexicalDictionaryLibrary.SettingsFileName ) ) );
+        services.AddSingleton<IDictionaryLookupDialogs, DictionaryLookupDialogs>();
+        services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();
+    }
 }

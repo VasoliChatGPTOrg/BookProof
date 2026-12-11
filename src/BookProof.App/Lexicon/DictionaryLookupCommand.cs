@@ -1,0 +1,68 @@
+using Vipl.BookProof.Lexicon;
+
+namespace Vipl.BookProof.App.Lexicon;
+
+/// <summary>Looks up the word at the caret or the first selected word in the imported dictionaries of its language (#440).</summary>
+internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library, IDictionaryLookupDialogs dialogs, IWorkspaceStorage storage,
+    IExternalLinks externalLinks ) : IStudioContentCommand
+{
+    internal const string CommandId = "dictionary-lookup";
+    private const string StarDictPattern = "*" + StarDictDictionary.InfoExtension;
+
+    public string Id => CommandId;
+
+    internal LexicalDictionaryLibrary Library { get; } = library;
+
+    public async Task ExecuteAsync( ContentCommandInvocation invocation )
+    {
+        var work = invocation.Work;
+        var ( word, language ) = await Task.Run( () =>
+            ( LexicalLookup.WordInMarkup( invocation.Source, invocation.Anchor, invocation.Active ) ?? "",
+              SourceTypography.LanguageAt( invocation.Source, invocation.Anchor, invocation.Active, work.Token ) ),
+            work.Token );
+        while ( work.IsCurrent && invocation.IsOpen() )
+        {
+            var dictionaries = await Library.LoadAsync( work.Token );
+            if ( await dialogs.DictionaryLookupAsync( invocation.Owner, new( word, language, dictionaries ) ) is not { } choice || !invocation.IsOpen() )
+                return;
+
+            ( word, language ) = ( choice.Word, choice.Language );
+            var status = choice.Action switch
+            {
+                DictionaryLookupAction.RemoveDictionary => RemoveDictionary( choice.Path ),
+                DictionaryLookupAction.OpenOnline => await OpenOnlineLookupAsync( invocation.Owner, word, language ),
+                _ => await AddDictionaryAsync( invocation, language, work.Token )
+            };
+            if ( status is not null )
+            {
+                invocation.PublishStatus( status );
+            }
+        }
+    }
+
+    /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
+    private async Task<string> OpenOnlineLookupAsync( Window owner, string word, string? language ) =>
+        OnlineLexicalLookup.Address( word, language ) is { } address
+            ? UiText.Format( await externalLinks.OpenAsync( owner, address ) ? UiText.DictionaryLookupOnlineOpened : UiText.DictionaryLookupOnlineFailed, address.Host )
+            : UiText.DictionaryLookupNoWord;
+
+    private string RemoveDictionary( string? path ) =>
+        path is not null && Library.Remove( path ) ? UiText.Format( UiText.DictionaryLookupRemoved, path ) : UiText.DictionaryLookupNotSaved;
+
+    /// <summary>Adds the chosen StarDict dictionary for <paramref name="language"/>; null when no file was chosen.</summary>
+    private async Task<string?> AddDictionaryAsync( ContentCommandInvocation invocation, string? language, CancellationToken cancellationToken )
+    {
+        if ( await storage.PickAsync( invocation.GetStorageProvider(), UiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path )
+            return null;
+        try
+        {
+            return await Library.AddAsync( path, language, cancellationToken ) is { } info
+                ? UiText.Format( UiText.DictionaryLookupAdded, info.Name, info.WordCount )
+                : UiText.DictionaryLookupNotSaved;
+        }
+        catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
+        {
+            return UiText.Format( UiText.DictionaryLookupRefused, error.Message );
+        }
+    }
+}
