@@ -112,6 +112,23 @@ internal static class ModuleChecks
                     new( new( new( id ), dependency is { } required ? [ required ] : [] ),
                         services => services.AddSingleton<IModuleStartup>( _ => new TestStartup( id, events, fail ) ) );
             } );
+
+        // #645: retrying one workspace must not inherit registrations from a failed or successful earlier composition.
+        Test( "Workspace composition keeps its module registrations out of the reusable base services",
+            () =>
+            {
+                var services = new ServiceCollection().AddSingleton( "shell" );
+                var module = new TestModule( new( new( "reader" ) ), workspace => workspace.AddSingleton( "reader" ) );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( services, [ module ], workspace =>
+                {
+                    workspace.AddSingleton( "failed override" );
+                    throw new InvalidOperationException( "Workspace setup failed." );
+                } ) ), "The failed workspace was built" );
+                using var retry = ModuleComposition.Build( services, [ module ], workspace => workspace.AddSingleton( "override" ) );
+                using var omitted = ModuleComposition.Build( services, [] );
+                Check( retry.GetServices<string>().SequenceEqual( [ "shell", "reader", "override" ] ) &&
+                       omitted.GetServices<string>().SequenceEqual( [ "shell" ] ), "One workspace's registrations leaked into another" );
+            } );
         return failed == 0 ? 0 : 1;
 
         void Test( string name, Action body )

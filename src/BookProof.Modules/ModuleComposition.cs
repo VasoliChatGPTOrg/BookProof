@@ -76,16 +76,25 @@ public static class ModuleComposition
         return names.All( name => !string.IsNullOrWhiteSpace( name ) && seen.Add( name ) );
     }
 
-    /// <summary>Registers modules and starts their DI-owned services. The caller owns the resulting workspace container.</summary>
+    /// <summary>
+    /// Builds a workspace from the supplied base registrations and starts its DI-owned module services. The base registrations
+    /// can be reused for another workspace or a retry. The caller owns the resulting container.
+    /// </summary>
     public static ServiceProvider Build( IServiceCollection services, IEnumerable<IBookProofModule> modules,
         Action<IServiceCollection>? configure = null, IReadOnlySet<ModuleId>? disabled = null )
     {
-        foreach ( var module in Order( modules, disabled ) )
+        var ordered = Order( modules, disabled );
+        IServiceCollection workspace = new ServiceCollection();
+        foreach ( var service in services )
         {
-            module.Register( services );
+            workspace.Add( service );
         }
-        configure?.Invoke( services );
-        var provider = services.BuildServiceProvider( new ServiceProviderOptions
+        foreach ( var module in ordered )
+        {
+            module.Register( workspace );
+        }
+        configure?.Invoke( workspace );
+        var provider = workspace.BuildServiceProvider( new ServiceProviderOptions
         {
             ValidateOnBuild = true,
             ValidateScopes = true
