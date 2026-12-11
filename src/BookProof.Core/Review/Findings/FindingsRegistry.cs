@@ -50,7 +50,7 @@ public sealed class FindingsRegistry
         var run = snapshot.Run;
         var state = StateOf( run.Input.Context, run.Source );
         if ( !ReferenceEquals( state.Latest, run ) || state.State != FindingsRunState.Running ||
-            ObsoleteInput( run ) || OlderThanPublished( state.Published, run.Input ) )
+            !run.Input.IsCurrent( run.Source ) || OlderThanPublished( state.Published, run.Input ) )
         {
             if ( ReferenceEquals( state.Latest, run ) && state.State == FindingsRunState.Running )
             {
@@ -137,9 +137,6 @@ public sealed class FindingsRegistry
         var finding = result.Findings[ id.Ordinal ];
         return finding.Id == id ? finding : null;
     }
-
-    private static bool ObsoleteInput( FindingsRun run ) => !ReferenceEquals( run.Input.Revision, run.Input.Context.Project.After ) ||
-        run.Source != FindingSource.Validation && run.Input.DraftVersion != run.Input.Context.ChangeVersion;
 
     private static bool OlderThanPublished( FindingsSnapshot? published, FindingsInput input ) => published is not null &&
         ReferenceEquals( published.Input.Revision, input.Revision ) && input.DraftVersion < published.Input.DraftVersion;

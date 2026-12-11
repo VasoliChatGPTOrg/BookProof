@@ -88,8 +88,9 @@ internal sealed partial class CoreSuite
                     && failure.Counts == default && registry.Counts( session ) == default, "A failed run was counted as a result" );
             } );
 
-        // Issue #602 (stale completion): an edit or a replacement book can invalidate a run before another run starts.
-        await Test( "Findings registry refuses a scan of an older draft or a replaced book without a newer run",
+        // Issue #602 (stale completion): edits to the inputs invalidate a run before another run starts. Validation
+        // depends on both committed books and the profile, while uncommitted draft edits do not invalidate it.
+        await Test( "Findings registry refuses a scan of an older draft book or validation profile without a newer run",
             async () =>
             {
                 var session = await RegistrySession();
@@ -113,6 +114,24 @@ internal sealed partial class CoreSuite
                 session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
                 Check( !registry.Publish( Validated( pending, "previous book" ) ) );
                 Check( ReferenceEquals( registry.Current( session, FindingSource.Validation ), committed ) );
+
+                var beforeOriginal = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                session.SetBook( BookSide.Original, await Sample( "original.html" ) );
+                Check( !registry.Publish( Validated( beforeOriginal, "without original" ) ), "Validation published after its original changed" );
+
+                var beforeProfile = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                session.ChangeValidationProfile( session.Project.Profile with
+                {
+                    AllowInlineStyles = !session.Project.Profile.AllowInlineStyles
+                } );
+                Check( !registry.Publish( Validated( beforeProfile, "previous profile" ) ), "Validation published after its profile changed" );
+
+                var beforeResource = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                session.Project.After!.Resources[ "new.txt" ] = [ ( byte ) 'a' ];
+                Check( !registry.Publish( Validated( beforeResource, "previous resources" ) ), "Validation published after an in-place resource change" );
+                Check( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Superseded &&
+                       ReferenceEquals( registry.Current( session, FindingSource.Validation ), committed ),
+                    "An outdated result replaced the last published validation" );
                 var current = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
                 Check( registry.Publish( Validated( current, "current book" ) ) );
             } );

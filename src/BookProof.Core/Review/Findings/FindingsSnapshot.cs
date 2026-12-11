@@ -7,12 +7,28 @@ public enum FindingsRunState
 }
 
 /// <summary>
-/// The input a run checks: the editing session that is its independent context, the committed revision it read and the
-/// session's draft version when the run started. Proofing and accessibility read the revision alone and need no original.
+/// The input a run checks: the editing session, the committed book versions and settings, and the session's draft version.
+/// Proofing and accessibility read the revision and its drafts. Validation reads both committed books.
 /// </summary>
 public sealed record FindingsInput( EditingSession Context, Book? Revision, long DraftVersion )
 {
+    private BookRevision OriginalContent { get; } = BookRevision.Capture( Context.Project.Before );
+
+    private BookRevision RevisionContent { get; } = BookRevision.Capture( Revision );
+
+    private ValidationProfile Profile { get; } = Context.Project.Profile;
+
+    private CompareOptions Options { get; } = Context.Project.Options;
+
     public static FindingsInput Of( EditingSession session ) => new( session, session.Project.After, session.ChangeVersion );
+
+    internal bool IsCurrent( FindingSource source )
+    {
+        var project = Context.Project;
+        return RevisionContent.MatchesCurrent( project.After ) && ( source == FindingSource.Validation
+            ? OriginalContent.MatchesCurrent( project.Before ) && Profile == project.Profile && Options == project.Options
+            : DraftVersion == Context.ChangeVersion );
+    }
 }
 
 /// <summary>
