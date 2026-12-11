@@ -30,7 +30,6 @@
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
     <!-- The desktop application lays out and writes prints (Print/PrintEngine.cs); the single-view heads compile their own member set without it. -->
     <BookProofModuleReference Include="BookProof.Module.Print" ProjectPath="../BookProof.Print/BookProof.Print.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
@@ -63,5 +62,6 @@
   </ItemGroup>
   <ItemGroup><Content Include="../../samples/**" ExcludeFromSingleFile="true" Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><AvaloniaResource Include="Assets/**" /></ItemGroup>
+  <Import Project="Lexicon/LexiconFeature.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

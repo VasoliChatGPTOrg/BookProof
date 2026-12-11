@@ -35,7 +35,6 @@
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="$(AppSources)Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
@@ -73,5 +72,6 @@
          archive built for the .NET 11 one and matches the desktop PDFium (#572). -->
     <PackageReference Include="Sungaila.PDFium.BlazorWebAssembly" Version="$(PdfiumVersion)" />
   </ItemGroup>
+  <Import Project="$(AppSources)Lexicon/LexiconFeature.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

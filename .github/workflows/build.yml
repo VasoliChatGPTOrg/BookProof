@@ -422,6 +422,11 @@ jobs:
       - name: Run single-view tests
         if: ${{ !cancelled() && steps.single-view-build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.SingleView.Tests -c Release --no-build -- --capture artifacts/single-view-captures
+      - name: Verify the edition without Lexicon
+        if: ${{ !cancelled() }}
+        run: |
+          dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 --artifacts-path "$PWD/artifacts/without-lexicon" -p:BookProofIncludeLexicon=false -p:BuildVersion=${{ needs.prepare.outputs.version }}
+          dotnet "$PWD/artifacts/without-lexicon/bin/BookProof.SingleView.Tests/release/BookProof.SingleView.Tests.dll" --without-lexicon
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         continue-on-error: true

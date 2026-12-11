@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup Condition="'$(BookProofIncludeLexicon)' != 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_LEXICON</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BookProofIncludeLexicon)' != 'false'">
+    <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BookProofIncludeLexicon)' == 'false'">
+    <Compile Remove="$(AppSources)Lexicon/**/*.cs" />
+  </ItemGroup>
+</Project>

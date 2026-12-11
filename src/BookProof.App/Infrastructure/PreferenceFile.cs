@@ -53,7 +53,6 @@ internal static class PreferenceFile
 [ JsonSerializable( typeof( ZoteroWebKeyStorage ) ) ]
 [ JsonSerializable( typeof( ReadingPreferences ) ) ]
 [ JsonSerializable( typeof( string[] ) ) ]
-[ JsonSerializable( typeof( LexicalDictionarySource[] ) ) ]
 [ JsonSerializable( typeof( RecentWorkspaceFile[] ) ) ]
 [ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
 [ JsonSerializable( typeof( CustomWorkspace[] ) ) ]

@@ -4,6 +4,7 @@ using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Pdf;
 using Vipl.BookProof.App.Tests;
+using Vipl.BookProof.Core;
 using BookProofApp = Vipl.BookProof.App.App;
 
 namespace Vipl.BookProof.SingleView.Tests;
@@ -133,6 +134,44 @@ internal sealed partial class SingleViewSuite( string? output )
         RunTouchChecks();
         report?.Save();
         Console.WriteLine( _passed + " single-view checks passed; " + _failed + " failed." );
+        return _failed == 0 ? 0 : 1;
+    }
+
+    // #653: an edition compiled with Dictionary Lookup omitted still opens the book in Reading and Edit. Its module
+    // binary, command handler, catalog entry and UI placements must all be absent.
+    internal int RunWithoutLexicon()
+    {
+        Test( "The edition without Lexicon opens the demo in Edit and Reading without Dictionary Lookup",
+            () =>
+        {
+            const string lookup = "dictionary-lookup";
+            Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Lexicon.dll" ) ), "The edition ships the Lexicon binary" );
+            var ( view, _, studio ) = Open( 1440, 900 );
+            try
+            {
+                var revision = studio.Session.Project.After;
+                Check( revision is not null, "The demo book did not open" );
+                foreach ( var ( command, workspace ) in new[]
+                {
+                    ( "workspace-edit", WorkspaceKind.Edit ), ( "workspace-reading", WorkspaceKind.Reading )
+                } )
+                {
+                    var activation = studio.ExecuteAsync( command );
+                    Wait( () => activation );
+                    activation.GetAwaiter().GetResult();
+                    Settle( view );
+                    Check( studio.State.ActiveWorkspace == workspace && ReferenceEquals( studio.Session.Project.After, revision ),
+                        "The book did not stay open in " + workspace );
+                    Check( studio.ContentCommands.All( handler => handler.Id != lookup ) && !studio.Commands.ContainsKey( lookup ) &&
+                        studio.SearchCommandsFor( lookup ).All( result => result.Id != lookup ),
+                        "Dictionary Lookup was exposed in " + workspace );
+                }
+            }
+            finally
+            {
+                view.Close();
+            }
+        } );
         return _failed == 0 ? 0 : 1;
     }
 

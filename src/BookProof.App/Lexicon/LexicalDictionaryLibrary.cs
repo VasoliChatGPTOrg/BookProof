@@ -1,9 +1,13 @@
+using System.Text.Json.Serialization;
 using Vipl.BookProof.Lexicon;
 
 namespace Vipl.BookProof.App.Lexicon;
 
 /// <summary>An imported dictionary: the information file it is read from and the language assigned to its headwords.</summary>
 internal sealed record LexicalDictionarySource( string Path, string? Language );
+
+[ JsonSerializable( typeof( LexicalDictionarySource[] ) ) ]
+internal sealed partial class DictionaryPreferenceJson : JsonSerializerContext;
 
 /// <summary>The dictionaries that could be read and, for each one that could not, why.</summary>
 internal sealed record LexicalDictionaries( ImmutableArray<ILexicalDictionary> Available, ImmutableArray<( LexicalDictionarySource Source, string Reason )> Unavailable );
@@ -17,7 +21,7 @@ internal sealed class LexicalDictionaryLibrary( string path )
 {
     internal const string SettingsFileName = "lexical-dictionaries.json";
 
-    private readonly PreferenceStore<LexicalDictionarySource[]> _store = new( path, [], PreferenceJson.Default.LexicalDictionarySourceArray, normalize: Distinct );
+    private readonly PreferenceStore<LexicalDictionarySource[]> _store = new( path, [], DictionaryPreferenceJson.Default.LexicalDictionarySourceArray, normalize: Distinct );
     private readonly Dictionary<LexicalDictionarySource, ILexicalDictionary> _loaded = [];
 
     internal string SettingsPath => _store.FilePath;
