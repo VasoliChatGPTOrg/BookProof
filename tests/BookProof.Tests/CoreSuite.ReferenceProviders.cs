@@ -1,5 +1,5 @@
-using System.Globalization;
 using System.Net;
+using Vipl.BookProof.Tests.Fixtures;
 
 namespace Vipl.BookProof.Tests;
 
@@ -20,20 +20,7 @@ internal sealed partial class CoreSuite
 
     /// <summary>A Zotero API answer: the body with the headers every response of version 3 carries.</summary>
     private static HttpResponseMessage ZoteroAnswer( string body, int? total = null, HttpStatusCode status = HttpStatusCode.OK, string version = "3" )
-    {
-        var response = new HttpResponseMessage( status )
-        {
-            Content = new StringContent( body )
-        };
-        response.Headers.Add( "Zotero-API-Version", version );
-        response.Headers.Add( "Zotero-Server-ID", "desk-1" );
-        if ( total is { } count )
-        {
-            response.Headers.Add( "Total-Results", count.ToString( CultureInfo.InvariantCulture ) );
-        }
-
-        return response;
-    }
+        => ZoteroTestResponse.Create( body, status, total, version, "desk-1" );
 
     /// <summary>Whether a Zotero API request asked for <paramref name="page"/> of <paramref name="search"/> over bibliographic records only.</summary>
     private static bool AsksForPage( Uri asked, string page, string search ) =>

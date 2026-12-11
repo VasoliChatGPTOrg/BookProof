@@ -236,23 +236,13 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 86,
-    "code": "; var start = source . IndexOf ( L , StringComparison . Ordinal ) ; editor . TextArea . Selection = AvaloniaEdit . Editing . Selection . Create ( editor . TextArea , start + L , start ) ; editor . CaretOffset = start ; var other = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( other , other . Draft + L ) ; var preserved = other . Draft ; studio ."
+    "tokens": 82,
+    "code": "; var start = source . IndexOf ( L , StringComparison . Ordinal ) ; editor . TextArea . Selection = Selection . Create ( editor . TextArea , start + L , start ) ; editor . CaretOffset = start ; var other = studio . Session . Open ( BookSide . Revision , L ) ; studio . Session . UpdateDraft ( other , other . Draft + L ) ; var preserved = other . Draft ; studio ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
     "tokens": 49,
     "code": ", L ) ; Check ( studio . SearchCommandsFor ( L ) . Single ( ) . DisabledReason is not null ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 47,
-    "code": "( ) ; Check ( ( ( Avalonia . Media . ISolidColorBrush ) disabled . Stroke ! ) . Color == Avalonia . Media . Color . Parse ( theme . GetProperty ( L ) . GetString ( ) ! ) ) ; button . IsEnabled ="
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
-    "tokens": 47,
-    "code": "( ) ; Check ( ( ( Avalonia . Media . ISolidColorBrush ) disabled . Stroke ! ) . Color == Avalonia . Media . Color . Parse ( theme . GetProperty ( L ) . GetString ( ) ! ) ) ; button . IsEnabled ="
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Editing.cs",
@@ -296,8 +286,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 87,
-    "code": "&& studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; Check ( studio . Commands [ L ] . All ( c => Avalonia . Automation . AutomationProperties . GetName ( c ) == L ) ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio . State . Mode == WorkMode . Edit ) ;"
+    "tokens": 83,
+    "code": "&& studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; Check ( studio . Commands [ L ] . All ( c => AutomationProperties . GetName ( c ) == L ) ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio . State . Mode == WorkMode . Edit ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -321,8 +311,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 60,
-    "code": ", L ) ; Check ( studio . Commands [ L ] . All ( c => ! c . IsEnabled ) && studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; Check ( studio . Commands [ L ] . All ( c => Avalonia . Automation . AutomationProperties ."
+    "tokens": 56,
+    "code": ", L ) ; Check ( studio . Commands [ L ] . All ( c => ! c . IsEnabled ) && studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; Check ( studio . Commands [ L ] . All ( c => AutomationProperties ."
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -331,8 +321,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
-    "tokens": 103,
-    "code": "studio . Commands [ L ] . All ( c => ! c . IsEnabled ) && studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; Check ( studio . Commands [ L ] . All ( c => Avalonia . Automation . AutomationProperties . GetName ( c ) == L ) ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio . State . Mode == WorkMode . Edit ) ;"
+    "tokens": 99,
+    "code": "studio . Commands [ L ] . All ( c => ! c . IsEnabled ) && studio . Commands [ L ] . All ( c => ! c . IsEnabled ) ) ; Check ( studio . Commands [ L ] . All ( c => AutomationProperties . GetName ( c ) == L ) ) ; studio . Session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L ) ) ; Execute ( studio , L ) ; Check ( studio . State . Mode == WorkMode . Edit ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FileCommands.cs",
@@ -446,8 +436,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 60,
-    "code": ". Inlines ?. OfType < Run > ( ) ?? [ ] ) . ToArray ( ) ; Check ( runs . Any ( run => run . TextDecorations == Avalonia . Media . TextDecorations . Strikethrough ) && runs . Any ( run => run . TextDecorations == Avalonia . Media . TextDecorations . Underline ) ) ; var"
+    "tokens": 52,
+    "code": ". Inlines ?. OfType < Run > ( ) ?? [ ] ) . ToArray ( ) ; Check ( runs . Any ( run => run . TextDecorations == TextDecorations . Strikethrough ) && runs . Any ( run => run . TextDecorations == TextDecorations . Underline ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
@@ -516,8 +506,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
-    "tokens": 60,
-    "code": ". Inlines ?. OfType < Run > ( ) ?? [ ] ) . ToArray ( ) ; Check ( runs . Any ( run => run . TextDecorations == Avalonia . Media . TextDecorations . Strikethrough ) && runs . Any ( run => run . TextDecorations == Avalonia . Media . TextDecorations . Underline ) ) ; var"
+    "tokens": 52,
+    "code": ". Inlines ?. OfType < Run > ( ) ?? [ ] ) . ToArray ( ) ; Check ( runs . Any ( run => run . TextDecorations == TextDecorations . Strikethrough ) && runs . Any ( run => run . TextDecorations == TextDecorations . Underline ) ) ; var"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.IdentityAndLayouts.cs",
@@ -581,8 +571,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 46,
-    "code": "; var start = source . IndexOf ( L , StringComparison . Ordinal ) ; editor . TextArea . Selection = AvaloniaEdit . Editing . Selection . Create ( editor . TextArea , start + L , start ) ; editor . CaretOffset = start ;"
+    "tokens": 42,
+    "code": "; var start = source . IndexOf ( L , StringComparison . Ordinal ) ; editor . TextArea . Selection = Selection . Create ( editor . TextArea , start + L , start ) ; editor . CaretOffset = start ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
@@ -756,8 +746,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 49,
-    "code": "; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
+    "tokens": 45,
+    "code": "; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
@@ -771,8 +761,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",
-    "tokens": 49,
-    "code": "; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , System . Text . Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
+    "tokens": 45,
+    "code": "; Pump ( studio . LoadBookAsync ( BookSide . Original , Task . Run ( ( ) => Book . LoadBytesAsync ( L , Encoding . UTF8 . GetBytes ( source ) ) ) . GetAwaiter ( ) . GetResult ( ) ) ) ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.PdfNavigation.cs",

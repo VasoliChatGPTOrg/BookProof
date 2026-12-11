@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net;
+using Vipl.BookProof.Tests.Fixtures;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -69,19 +70,7 @@ internal sealed class ScriptedZoteroWeb : HttpMessageHandler
         """;
 
     private static HttpResponseMessage Json( string body, HttpStatusCode status = HttpStatusCode.OK, int? total = null )
-    {
-        var response = new HttpResponseMessage( status )
-        {
-            Content = new StringContent( body )
-        };
-        response.Headers.Add( "Zotero-API-Version", "3" );
-        if ( total is { } count )
-        {
-            response.Headers.Add( "Total-Results", count.ToString( CultureInfo.InvariantCulture ) );
-        }
-
-        return response;
-    }
+        => ZoteroTestResponse.Create( body, status, total );
 
     private static HttpResponseMessage Json( string body, int total ) => Json( body, HttpStatusCode.OK, total );
 }
