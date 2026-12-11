@@ -29,6 +29,25 @@ internal sealed partial class CoreSuite
         return BibliographyGeneration.Prepare( CitationScope.Collect( library, session.Project.After! ), CitationStyles.Choice( library ), settings.Heading, settings.HeadingLevel );
     }
 
+    /// <summary>A session with a work explicitly included in a standalone bibliography and no generated citation required.</summary>
+    private static ( EditingSession Session, GeneratedBibliography Bibliography ) StandaloneBibliography( Book book )
+    {
+        var session = new EditingSession( new ReviewProject
+        {
+            After = book
+        } );
+        var records = InsertionRecords();
+        var settings = new BibliographySettings( SettingsHeading, Placement: BibliographyPlacement.OwnDocument )
+        {
+            AdditionalItems = [ records.Items[ 0 ].Key ]
+        };
+        session.ChangeCitations( session.Project.Citations, records with
+        {
+            Bibliography = settings
+        } );
+        return ( session, SettingsBibliography( session, settings ) );
+    }
+
     private async Task BibliographySettingsChecks()
     {
         // Issue #392 (bibliography options as supported; persist project settings as document-owned settings; mutations are validated
@@ -176,22 +195,9 @@ internal sealed partial class CoreSuite
                     <nav xmlns:epub="http://www.idpf.org/2007/ops" epub:type="landmarks"><ol><li><a href="../book.xhtml">Start</a></li></ol></nav>
                     """ );
                 var book = await SpineBook( "contents.epub", [ ( "book.xhtml", HtmlChapter( "<p>Chapter text.</p>" ) ) ], ( navPath, nav, "nav" ) );
-                var session = new EditingSession( new ReviewProject
-                {
-                    After = book
-                } );
-                var records = InsertionRecords();
-                var settings = new BibliographySettings( SettingsHeading, Placement: BibliographyPlacement.OwnDocument )
-                {
-                    AdditionalItems = [ records.Items[ 0 ].Key ]
-                };
-                session.ChangeCitations( session.Project.Citations, records with
-                {
-                    Bibliography = settings
-                } );
-                var bibliography = SettingsBibliography( session, settings );
+                var ( session, bibliography ) = StandaloneBibliography( book );
                 var oldSource = book.GetDocumentSource( navPath );
-                var path = await session.PlaceBibliographyAsync( bibliography, settings.Placement );
+                var path = await session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument );
                 var updated = session.Project.After!;
                 Check( TableOfContents.Read( updated ).Entries is [ { Label: "Chapter" }, { Label: SettingsHeading, Href: "../bibliography.xhtml", Depth: 0 } ] &&
                        updated.Documents[ ^ 1 ].Path == path,
@@ -210,9 +216,50 @@ internal sealed partial class CoreSuite
 
                 var noToc = oldSource.Replace( "epub:type=\"toc\"", "epub:type=\"page-list\"", StringComparison.Ordinal );
                 await restored.ReplaceDocumentSourceAsync( navPath, noToc );
-                await RefreshRefused( () => session.PlaceBibliographyAsync( bibliography, settings.Placement ), ErrorText.TheNavigationDocumentHasNoTableOfContents );
+                await RefreshRefused( () => session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument ), ErrorText.TheNavigationDocumentHasNoTableOfContents );
                 Check( !restored.Resources.ContainsKey( path ) && restored.GetDocumentSource( navPath ) == noToc,
                     "A book without a usable TOC was partly changed" );
+            } );
+
+        // Issue #393 (atomic manifest, spine and navigation updates): older books keep an NCX. The appended entry shares
+        // its ordering with page targets and chooses an unused ID without editing any previous point or list.
+        await Test( "An own-document bibliography appends a legacy NCX point with a unique id and play order",
+            async () =>
+            {
+                const string ncxPath = "front/contents.ncx";
+                const string ncx = """
+                    <n:ncx xmlns:n="http://www.daisy.org/z3986/2005/ncx/">
+                      <n:navMap><n:navPoint id="bookproof-bibliography" playOrder="2"><n:navLabel><n:text>Chapter</n:text></n:navLabel><n:content src="../book.xhtml"/></n:navPoint></n:navMap>
+                      <n:pageList><n:pageTarget id="page" playOrder="11"><n:navLabel><n:text>1</n:text></n:navLabel><n:content src="../book.xhtml#one"/></n:pageTarget></n:pageList>
+                    </n:ncx>
+                    """;
+                var book = await EpubBook( "contents-epub2.epub", "package.opf", new Dictionary<string, string>
+                {
+                    [ "package.opf" ] = """
+                        <package xmlns="http://www.idpf.org/2007/opf" version="2.0">
+                          <metadata/>
+                          <manifest>
+                            <item id="chapter" href="book.xhtml" media-type="application/xhtml+xml"/>
+                            <item id="contents" href="front/contents.ncx" media-type="application/x-dtbncx+xml"/>
+                          </manifest>
+                          <spine toc="contents"><itemref idref="chapter"/></spine>
+                        </package>
+                        """,
+                    [ "book.xhtml" ] = HtmlChapter( "<p id='one'>Chapter.</p>" ),
+                    [ ncxPath ] = ncx
+                } );
+                var ( session, bibliography ) = StandaloneBibliography( book );
+                var path = await session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument );
+                var revised = session.Project.After!;
+                const string addition = """<n:navPoint id="bookproof-bibliography-2" playOrder="12"><n:navLabel><n:text>Izvori &amp; dela</n:text></n:navLabel><n:content src="../bibliography.xhtml"/></n:navPoint>""";
+                var expected = ncx.Replace( "</n:navMap>", addition + "</n:navMap>", StringComparison.Ordinal );
+                Check( revised.GetResourceSource( ncxPath ) == expected && revised.Documents[ ^ 1 ].Path == path,
+                    "NCX placement changed existing entries, reused a point ID, or lost the new spine document" );
+                var exported = await Book.LoadBytesAsync( "legacy-export.epub", await revised.ExportBytesAsync() );
+                Check( exported.GetResourceSource( ncxPath ) == expected && exported.FindDocument( path ) is not null, "The exported EPUB lost the NCX link or new document" );
+                await session.UndoAsync();
+                Check( session.Project.After!.GetResourceSource( ncxPath ) == ncx && !session.Project.After.Resources.ContainsKey( path ),
+                    "Undo did not restore the NCX and remove the bibliography document together" );
             } );
 
         // Issue #392 (bibliography heading settings; preview affected generated content; preserve manually authored text): Refresh

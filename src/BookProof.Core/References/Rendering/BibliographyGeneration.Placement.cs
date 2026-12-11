@@ -20,7 +20,7 @@ public static partial class BibliographyGeneration
     /// Places the bibliography in the staged revision outside a caret (#392): after the last block of the last spine document, or in
     /// a new document added after it whose title is the heading. A book that already holds the generated bibliography, a last spine
     /// document that cannot be edited and a book that cannot take a new document are refused. A new document is also appended
-    /// to an existing EPUB 3 table of contents. Returns the staged book and the path that holds the bibliography.
+    /// to the existing EPUB 3 table of contents or legacy NCX. Returns the staged book and the path that holds the bibliography.
     /// </summary>
     internal static async Task<( Book Book, string Path )> PlaceAsync( Book book, GeneratedBibliography bibliography, BibliographyPlacement placement, CancellationToken ct )
     {
@@ -44,6 +44,10 @@ public static partial class BibliographyGeneration
                 {
                     await TableOfContents.AppendDocumentAsync( book, navigation, path, bibliography.Heading, ct ).ConfigureAwait( false );
                     book = await BookSnapshot.Capture( book, ct ).RestoreAsync( ct ).ConfigureAwait( false );
+                }
+                else if ( TableOfContents.NcxPath( book ) is { } ncx )
+                {
+                    book = await NcxContents.AppendDocumentAsync( book, ncx, path, bibliography.Heading, ct ).ConfigureAwait( false );
                 }
 
                 return ( book, path );
