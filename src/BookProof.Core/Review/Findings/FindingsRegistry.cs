@@ -65,12 +65,17 @@ public sealed class FindingsRegistry
     }
 
     /// <summary>Marks the run cancelled when it is the latest; its result can no longer be published and the last result stays.</summary>
-    public void Cancel( FindingsRun run )
+    public void Cancel( FindingsRun run ) => FinishWithoutResult( run, FindingsRunState.Cancelled );
+
+    /// <summary>Marks a failed run without replacing the last published result.</summary>
+    public void Fail( FindingsRun run ) => FinishWithoutResult( run, FindingsRunState.Failed );
+
+    private void FinishWithoutResult( FindingsRun run, FindingsRunState outcome )
     {
         var state = StateOf( run.Input.Context, run.Source );
         if ( ReferenceEquals( state.Latest, run ) && state.State == FindingsRunState.Running )
         {
-            state.State = FindingsRunState.Cancelled;
+            state.State = outcome;
         }
     }
 

@@ -82,6 +82,13 @@ internal sealed partial class CoreSuite
                 } );
                 Check( !registry.Publish( Validated( outdated, "outdated" ) ) && registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Superseded,
                     "A run over an older draft version replaced the findings of a newer one" );
+                // Some providers fail before finishing a snapshot, so only their run state should change.
+                var interrupted = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                registry.Fail( interrupted );
+                registry.Cancel( interrupted );
+                Check( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Failed &&
+                       !registry.Publish( Validated( interrupted, "late completion after failure" ) ) && ReferenceEquals( registry.Current( session, FindingSource.Validation ), current ) && changes == 1,
+                    "A run that failed before publishing changed the last result or was later marked cancelled" );
                 var failed = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
                 var failure = FindingsSnapshot.ForValidation( failed, new( failure: "Inspector failed" ) );
                 Check( registry.Publish( failure ) && registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Failed

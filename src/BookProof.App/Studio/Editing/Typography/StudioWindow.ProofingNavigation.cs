@@ -160,17 +160,18 @@ public sealed partial class StudioWindow
     /// Publishes the findings of <paramref name="run"/> as the registry's proofing result and makes it the queue. A run that
     /// is no longer the latest, or reads an older draft, publishes nothing and the current queue stays.
     /// </summary>
-    private void SetProofingResults( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
+    private bool SetProofingResults( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
         ProofingProviders? providers = null, IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )>? resolved = null )
     {
         var open = FilterByIgnoreRules( RetainUnsuppressedFindings( request, findings ) );
         // An occurrence ignored once returns when its context changed; it is then listed once, as unresolved.
         var results = FindingsSnapshot.ForProofing( run, open, ( resolved ?? [] ).Where( entry => !open.Contains( entry.Diagnostic ) ) );
         if ( !Findings.Publish( results ) )
-            return;
+            return false;
         _proofingQueue = new( request, settings, results, live, providers );
         _activeProofingIssue = null;
         UpdateContentCommands();
+        return true;
     }
 
     /// <summary>

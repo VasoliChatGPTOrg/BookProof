@@ -1,3 +1,4 @@
+using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
 
 namespace Vipl.BookProof.App.Tests;
@@ -107,6 +108,37 @@ internal sealed partial class GuiSuite
                 "The Problems table lists findings of the cancelled run" );
             Check( Find<TextBlock>( studio, "StudioValidationCounter" ).Text == UiText.ValidationStale, "The cancelled run was counted as current" );
             Check( book.GetDocumentSource( "second.xhtml" ).Contains( "id='late'", StringComparison.Ordinal ) );
+            studio.CloseTestSession();
+        } );
+
+        // Issue #602: when a newer proofing request supersedes a manual check, the old check must leave the last result
+        // available to the panel without presenting it in a dialog as the outcome of the rejected check.
+        Test( "A superseded manual proofing check does not reopen a previous result",
+            () =>
+        {
+            var text = string.Concat( Enumerable.Repeat( "<p>The story continues in this chapter.</p>", 256 ) );
+            var source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p>" + text + "</body></html>";
+            var studio = OpenRevisionSource( source );
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
+            Check( ReadProofingCandidates( studio, "proof-typography" ).Length == 2, "The initial check did not publish the two ligatures" );
+            Execute( studio, "panel-issues" );
+            var list = Find<ListBox>( studio, "StudioProofingIssues" );
+            var session = studio.Session;
+            var shown = studio.Findings.Current( session, FindingSource.Proofing );
+            var scan = studio.ExecuteAsync( "proof-typography" );
+            Check( studio.Findings.RunState( session, FindingSource.Proofing ) == FindingsRunState.Running, "The manual proofing check did not start" );
+            var newer = studio.Findings.Begin( FindingSource.Proofing, FindingsInput.Of( session ) );
+            WaitForUi( () => scan.IsCompleted || studio.OwnedWindows.OfType<ProofingResultsDialog>().Any() );
+            var unexpected = studio.OwnedWindows.OfType<ProofingResultsDialog>().SingleOrDefault();
+            if ( unexpected is not null )
+            {
+                InvokeTextDialogButton( unexpected, UiText.Cancel, scan );
+            }
+            Pump( scan );
+            Check( unexpected is null && ReferenceEquals( studio.Findings.Current( session, FindingSource.Proofing ), shown ) &&
+                   studio.Findings.RunState( session, FindingSource.Proofing ) == FindingsRunState.Running && list.ItemCount == 2,
+                "The superseded check presented the previous result or disturbed the newer check" );
+            studio.Findings.Cancel( newer );
             studio.CloseTestSession();
         } );
 

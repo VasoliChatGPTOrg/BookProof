@@ -27,14 +27,26 @@ public sealed partial class StudioWindow
         var request = CaptureProofingScope();
         var settings = configure( State.Proofing );
         var run = Findings.Begin( FindingSource.Proofing, ProofingInput( request ) );
-        var result = await ScanProofingAsync( request, settings, work.Token );
-        if ( result is null || !work.IsCurrent || !CurrentProofingScope( request ) )
+        try
+        {
+            var result = await ScanProofingAsync( request, settings, work.Token );
+            if ( result is not { } completed || !work.IsCurrent || !CurrentProofingScope( request ) )
+                return;
+
+            if ( SetProofingResults( run, request, settings, completed.Findings, providers: completed.Providers ) )
+            {
+                await ShowProofingIssuesAsync();
+            }
+        }
+        catch ( Exception failure ) when ( failure is not OperationCanceledException )
+        {
+            Findings.Fail( run );
+            throw;
+        }
+        finally
         {
             Findings.Cancel( run );
-            return;
         }
-        SetProofingResults( run, request, settings, result.Value.Findings, providers: result.Value.Providers );
-        await ShowProofingIssuesAsync();
     } );
 
     private async Task<( List<ProofingDiagnostic> Findings, ProofingProviders Providers )?> ScanProofingAsync( ProofingScope request,
