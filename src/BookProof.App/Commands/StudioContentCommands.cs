@@ -16,12 +16,53 @@ internal enum StudioCommandSurface
     ReadingDictionaries, ProofingDictionaries, DesignText
 }
 
+/// <summary>The XHTML sources a content handler supports.</summary>
+[ Flags ]
+internal enum ContentCommandScope
+{
+    ReadOnly = 1,
+    Writable = 2,
+    All = ReadOnly | Writable
+}
+
 /// <summary>A workspace service that acts on the content selection captured at invocation.</summary>
 internal interface IStudioContentCommand
 {
     string Id { get; }
 
+    ContentCommandScope Scope { get; }
+
     Task ExecuteAsync( ContentCommandInvocation invocation );
+}
+
+/// <summary>Resolves one semantic command to at most one handler for each XHTML capability.</summary>
+internal sealed class StudioContentCommandRegistry
+{
+    private readonly Dictionary<( string Id, ContentCommandScope Scope ), IStudioContentCommand> _bindings = [];
+
+    internal StudioContentCommandRegistry( IEnumerable<IStudioContentCommand> handlers )
+    {
+        Handlers = [ .. handlers ];
+        foreach ( var handler in Handlers )
+        {
+            Register( handler, ContentCommandScope.ReadOnly );
+            Register( handler, ContentCommandScope.Writable );
+        }
+    }
+
+    internal ImmutableArray<IStudioContentCommand> Handlers { get; }
+
+    internal string[] Ids => [ .. _bindings.Keys.Select( key => key.Id ).Distinct( StringComparer.Ordinal ) ];
+
+    internal IStudioContentCommand? Resolve( string id, ContentCommandScope scope ) => _bindings.GetValueOrDefault( ( id, scope ) );
+
+    private void Register( IStudioContentCommand handler, ContentCommandScope scope )
+    {
+        if ( handler.Scope.HasFlag( scope ) && !_bindings.TryAdd( ( handler.Id, scope ), handler ) )
+        {
+            throw new InvalidOperationException( UiText.Format( UiText.DuplicateCommand, handler.Id ) );
+        }
+    }
 }
 
 /// <summary>The source snapshot and dialog lifetime the shell hands to a content command.</summary>

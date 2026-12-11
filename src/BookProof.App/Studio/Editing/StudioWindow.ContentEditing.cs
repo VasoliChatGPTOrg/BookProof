@@ -216,23 +216,31 @@ public sealed partial class StudioWindow
             }, 0 );
     }
 
-    internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands;
+    internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands.Handlers;
 
     private void RegisterContentCommands()
     {
-        foreach ( var command in ContentCommands )
+        var commands = _runtime.ContentCommands;
+        _commandRouter.Register( commands.Ids,
+            id => RunContentDialogAsync( id,
+                ( context, work ) =>
         {
-            _commandRouter.Register( command.Id,
-                () => RunContentDialogAsync( command.Id,
-                    ( context, work ) =>
+            var input = context.Selection;
+            if ( commands.Resolve( id, ContentScope( input.Source.Buffer ) ) is not { } command )
             {
-                var input = context.Selection;
-                return command.ExecuteAsync( new( this, input.Source.Text, input.Range.Anchor, input.Range.Active, work,
-                    () => !_closed, () => StorageProvider, status => GlobalStatus.Text = status ) );
-            } ),
-                ContentSelectionUnavailable );
-        }
+                GlobalStatus.Text = UiText.ContentCommandUnavailableForSource;
+                return Task.CompletedTask;
+            }
+
+            return command.ExecuteAsync( new( this, input.Source.Text, input.Range.Anchor, input.Range.Active, work,
+                () => !_closed, () => StorageProvider, status => GlobalStatus.Text = status ) );
+        } ),
+            id => ContentSelectionUnavailable() ??
+            ( commands.Resolve( id, ContentScope( ActiveBuffer! ) ) is null ? UiText.ContentCommandUnavailableForSource : null ) );
     }
+
+    private static ContentCommandScope ContentScope( SourceBuffer buffer ) =>
+        buffer.ReadOnly ? ContentCommandScope.ReadOnly : ContentCommandScope.Writable;
 
     private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
     {

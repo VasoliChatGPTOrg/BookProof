@@ -11,6 +11,8 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
 
     public string Id => CommandId;
 
+    public ContentCommandScope Scope => ContentCommandScope.All;
+
     internal LexicalDictionaryLibrary Library { get; } = library;
 
     public async Task ExecuteAsync( ContentCommandInvocation invocation )

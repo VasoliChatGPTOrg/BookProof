@@ -3855,6 +3855,9 @@ ID: {1}
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Изаберите XHTML пасус у приказу дизајна, кода или подељеном приказу.</value>
   </data>
+  <data name="ContentCommandUnavailableForSource" xml:space="preserve">
+    <value>Ова команда није доступна за изабрани извор.</value>
+  </data>
   <data name="ContentSelectionUnchanged" xml:space="preserve">
     <value>Изабрани садржај није промењен.</value>
   </data>

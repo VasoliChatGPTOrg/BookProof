@@ -2,6 +2,11 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    private sealed record ScopedContentCommand( string Id, ContentCommandScope Scope ) : IStudioContentCommand
+    {
+        public Task ExecuteAsync( ContentCommandInvocation invocation ) => Task.CompletedTask;
+    }
+
     // Issue #471 ("Build auditable coverage matrix ..., all command IDs ... and tests"; "verify no overlap and no
     // hidden-target mutations"): every command of the catalog is offered by the command search under its own title,
     // and a command that states why it cannot run changes neither the session, the book nor a draft when it is
@@ -124,6 +129,36 @@ internal sealed partial class GuiSuite
             Check( router.HasHandler( optional.Id ) && router.Unavailable( optional.Id ) is null &&
                 router.Search( optional.Id, [] ).Single().DisabledReason is null && exactCalls == 1 && prefixCalls == 0,
                 "The exact handler did not enable and receive the optional command" );
+        } );
+
+        // Issues #646 and #652: one command ID can have several disjoint handlers. Missing capabilities have no fallback,
+        // and a handler for both capabilities must not shadow one already registered.
+        Test( "Module commands share an ID across source capabilities and reject ambiguous handlers",
+            () =>
+        {
+            const string id = "test-content";
+            const string limitedId = "test-limited-content";
+            var readable = new ScopedContentCommand( id, ContentCommandScope.ReadOnly );
+            var writable = new ScopedContentCommand( id, ContentCommandScope.Writable );
+            var limited = new ScopedContentCommand( limitedId, ContentCommandScope.Writable );
+            StudioContentCommandRegistry registry = new( [ readable, writable, limited ] );
+            Check( registry.Ids.SequenceEqual( [ id, limitedId ] ) &&
+                   ReferenceEquals( registry.Resolve( id, ContentCommandScope.ReadOnly ), readable ) &&
+                   ReferenceEquals( registry.Resolve( id, ContentCommandScope.Writable ), writable ) &&
+                   registry.Resolve( limitedId, ContentCommandScope.ReadOnly ) is null,
+                "Content dispatch did not select the exact scope for the shared command" );
+
+            string? ambiguity = null;
+            try
+            {
+                _ = new StudioContentCommandRegistry( [ readable, new ScopedContentCommand( id, ContentCommandScope.All ) ] );
+            }
+            catch ( InvalidOperationException error )
+            {
+                ambiguity = error.Message;
+            }
+
+            Check( ambiguity == UiText.Format( UiText.DuplicateCommand, id ), "Ambiguous content commands were accepted" );
         } );
 
         Test( "Every catalog focus command has its own handler and shows and selects the panel it names, and an unknown focus identifier has none",

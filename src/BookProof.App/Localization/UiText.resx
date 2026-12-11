@@ -3854,6 +3854,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Select an XHTML paragraph in Design, Code or Split.</value>
   </data>
+  <data name="ContentCommandUnavailableForSource" xml:space="preserve">
+    <value>This command is unavailable for the selected source.</value>
+  </data>
   <data name="ContentSelectionUnchanged" xml:space="preserve">
     <value>The selected content is unchanged.</value>
   </data>
