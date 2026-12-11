@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Offline dictionaries and language-aware lexical lookup.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
+  </ItemGroup>
+</Project>

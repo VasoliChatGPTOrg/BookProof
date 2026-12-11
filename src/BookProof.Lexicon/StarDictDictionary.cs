@@ -1,8 +1,11 @@
 using System.Buffers.Binary;
+using System.Collections.Immutable;
 using System.IO.Compression;
 using System.Text;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Lexicon;
 
 /// <summary>
 /// Reads a StarDict dictionary (#440): the .ifo information file, the .idx index, the .dict articles (plain, or the

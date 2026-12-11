@@ -1,3 +1,5 @@
+using Vipl.BookProof.Lexicon;
+
 namespace Vipl.BookProof.App.Lexicon;
 
 /// <summary>An imported dictionary: the information file it is read from and the language assigned to its headwords.</summary>

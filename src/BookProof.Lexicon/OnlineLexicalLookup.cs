@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Lexicon;
 
 /// <summary>
 /// The address of a word's page in the online dictionary of its language (#440). Building the address sends nothing;

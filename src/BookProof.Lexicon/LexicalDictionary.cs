@@ -1,7 +1,9 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
+using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Lexicon;
 
 /// <summary>How a part of a dictionary article is written, so a view can show it without guessing.</summary>
 public enum LexicalTextKind

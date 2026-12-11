@@ -12,7 +12,7 @@ namespace Vipl.BookProof.Core;
 /// list decides such words, and a pair right after one of those prefixes that the list does not decide is read as one letter and
 /// reported. Prosodic accents stay on their letters, and ǆ, ǉ and ǌ count as the digraphs they stand for.
 /// </summary>
-internal static class SerbianScript
+public static class SerbianScript
 {
     /// <summary>The Cyrillic letters and their Latin spellings, in the order of the azbuka.</summary>
     private static readonly ( char Cyrillic, string Latin )[] Alphabet =
@@ -120,7 +120,7 @@ internal static class SerbianScript
     /// The whole <paramref name="word"/> in the other script: Latin for a word of Serbian Cyrillic letters, Cyrillic for
     /// one of Serbian Latin letters, or null when it is neither. A hyphenated word is spelled part by part.
     /// </summary>
-    internal static string? OtherScript( string word ) =>
+    public static string? OtherScript( string word ) =>
         ( CyrillicToLatin( word, 0, word.Length ) ?? LatinToCyrillic( word, 0, word.Length, out _ ) ) is { } letters ? Spelled( word, letters ) : null;
 
     /// <summary>
