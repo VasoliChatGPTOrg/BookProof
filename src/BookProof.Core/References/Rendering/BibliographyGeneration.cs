@@ -60,8 +60,9 @@ public static partial class BibliographyGeneration
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>
     public static string? GeneratedIn( Book revision ) =>
-        revision.Documents.FirstOrDefault( document => document.Dom.Body?.QuerySelectorAll( HtmlTags.Section ).Any( section =>
-            section.NamespaceUri == XmlNamespaces.Xhtml && section.GetAttribute( MarkupAttributes.DataBookproofGenerated ) == BibliographySemantics.Generated ) == true )?.Path;
+        revision.Documents.FirstOrDefault( document => document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).Any( section =>
+            BibliographySemantics.IsGeneratedContainer( section.LocalName, section.NamespaceUri, section.GetAttribute( MarkupAttributes.DataBookproofGenerated ),
+                section.GetAttribute( MarkupAttributes.Class ) ) ) == true )?.Path;
 
     internal static bool ContainsGeneratedSection( string source, CancellationToken ct ) =>
         SourceXml.Read( source, ct ).Any( IsGeneratedSection );
@@ -91,20 +92,23 @@ public static partial class BibliographyGeneration
     /// The section markup: the heading, then each entry as a paragraph with an ID derived from its record, so that the same record
     /// keeps its ID when the bibliography is generated again. The entries are the processor's safe XHTML phrasing fragments.
     /// </summary>
-    private static string Markup( GeneratedBibliography bibliography, HashSet<string> ids )
+    private static string Markup( GeneratedBibliography bibliography, HashSet<string> ids, bool legacy = false )
     {
         var language = XmlSyntax.EscapeAttribute( bibliography.Language );
         var heading = BibliographySettings.TagFor( bibliography.HeadingLevel );
+        var container = legacy ? HtmlTags.Div : HtmlTags.Section;
+        var attributes = legacy
+            ? $"{MarkupAttributes.Class}=\"{BibliographySemantics.SectionClass} {BibliographySemantics.LegacyGeneratedClass}\""
+            : $"{MarkupAttributes.Class}=\"{BibliographySemantics.SectionClass}\" {MarkupAttributes.Role}=\"{BibliographySemantics.Role}\" " +
+                $"{MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\" {MarkupAttributes.Lang}=\"{language}\"";
         List<string> lines =
         [
-            $"<{HtmlTags.Section} {MarkupAttributes.Id}=\"{Unique( SectionId, ids )}\" {MarkupAttributes.Class}=\"{BibliographySemantics.SectionClass}\" " +
-                $"{MarkupAttributes.Role}=\"{BibliographySemantics.Role}\" {MarkupAttributes.DataBookproofGenerated}=\"{BibliographySemantics.Generated}\" " +
-                $"{MarkupAttributes.Lang}=\"{language}\" {MarkupAttributes.XmlLang}=\"{language}\">",
+            $"<{container} {MarkupAttributes.Id}=\"{Unique( SectionId, ids )}\" {attributes} {MarkupAttributes.XmlLang}=\"{language}\">",
             $"<{heading}>{XmlSyntax.EscapeText( bibliography.Heading )}</{heading}>",
             $"<{HtmlTags.Div} {MarkupAttributes.Class}=\"{BibliographySemantics.BodyClass}\">",
             .. EntryParagraphs( bibliography.Entries, ids ).Select( entry => entry.Markup ),
             $"</{HtmlTags.Div}>",
-            $"</{HtmlTags.Section}>"
+            $"</{container}>"
         ];
         return string.Join( "\n", lines );
     }
@@ -132,9 +136,9 @@ public static partial class BibliographyGeneration
         return candidate;
     }
 
-    private static bool IsGeneratedSection( SourceElement element ) =>
-        element is { InBody: true, Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Section } &&
-        element.Attribute( MarkupAttributes.DataBookproofGenerated, "" ) == BibliographySemantics.Generated;
+    private static bool IsGeneratedSection( SourceElement element ) => element.InBody &&
+        BibliographySemantics.IsGeneratedContainer( element.Local, element.Namespace, element.Attribute( MarkupAttributes.DataBookproofGenerated, "" ),
+            element.Attribute( MarkupAttributes.Class, "" ) );
 
     private static HashSet<string> UsedIds( IEnumerable<SourceElement> elements ) =>
         elements.Select( element => element.Id ).OfType<string>().ToHashSet( StringComparer.Ordinal );

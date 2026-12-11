@@ -39,7 +39,8 @@ public static partial class BibliographyGeneration
                 return ( book, last );
             case BibliographyPlacement.OwnDocument:
                 var name = FreeDocumentName( book, BookFiles.Folder( last ) );
-                var path = BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new HashSet<string>( StringComparer.Ordinal ) ) );
+                var legacy = PackageDocument.Read( book ).Root?.Attribute( MarkupAttributes.Version )?.Value == "2.0";
+                var path = BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new( StringComparer.Ordinal ), legacy ) );
                 if ( TableOfContents.NavigationPath( book ) is { } navigation )
                 {
                     await TableOfContents.AppendDocumentAsync( book, navigation, path, bibliography.Heading, ct ).ConfigureAwait( false );

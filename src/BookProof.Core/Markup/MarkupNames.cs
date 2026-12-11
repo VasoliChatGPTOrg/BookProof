@@ -149,6 +149,8 @@ public static class BibliographySemantics
     public const string Role = "doc-bibliography";
     public const string Generated = "bibliography";
     public const string SectionClass = "bibliography";
+    public const string LegacyGeneratedClass = "bookproof-generated-bibliography";
+    internal const string GeneratedContainers = HtmlTags.Section + ", " + HtmlTags.Div + "." + LegacyGeneratedClass;
     public const string BodyClass = "csl-bib-body";
     public const string EntryClass = "csl-entry";
     public const string BlockClass = "csl-block";
@@ -161,7 +163,11 @@ public static class BibliographySemantics
     /// classes of its entries. The reader's validation profile did not choose this vocabulary, so validation approves it there.
     /// </summary>
     public static readonly FrozenSet<string> GeneratedClasses = FrozenSet.Create( StringComparer.Ordinal,
-        SectionClass, BodyClass, EntryClass, BlockClass, LeftMarginClass, RightInlineClass, IndentClass );
+        SectionClass, LegacyGeneratedClass, BodyClass, EntryClass, BlockClass, LeftMarginClass, RightInlineClass, IndentClass );
+
+    internal static bool IsGeneratedContainer( string tag, string? namespaceUri, string? marker, string? classes ) =>
+        namespaceUri == XmlNamespaces.Xhtml && ( tag == HtmlTags.Section && marker == Generated ||
+            tag == HtmlTags.Div && classes?.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( LegacyGeneratedClass, StringComparer.Ordinal ) == true );
 }
 
 public static class EpubElements

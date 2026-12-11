@@ -371,10 +371,11 @@ public static partial class Inspector
 
         /// <summary>Whether <paramref name="attribute"/> is the marker of a generated bibliography section.</summary>
         private static bool IsGeneratedBibliographyMarker( IElement element, IAttr attribute )
-            => attribute.Name == MarkupAttributes.DataBookproofGenerated && IsGeneratedBibliographySection( element );
+            => attribute.Name == MarkupAttributes.DataBookproofGenerated && element.LocalName == HtmlTags.Section && IsGeneratedBibliographySection( element );
 
         private static bool IsGeneratedBibliographySection( IElement element )
-            => element.LocalName == HtmlTags.Section && element.GetAttribute( MarkupAttributes.DataBookproofGenerated ) == BibliographySemantics.Generated;
+            => BibliographySemantics.IsGeneratedContainer( element.LocalName, element.NamespaceUri, element.GetAttribute( MarkupAttributes.DataBookproofGenerated ),
+                element.GetAttribute( MarkupAttributes.Class ) );
 
         private static bool InGeneratedBibliography( IElement element )
         {

@@ -223,6 +223,7 @@ internal sealed partial class CoreSuite
 
         // Issue #393 (atomic manifest, spine and navigation updates): older books keep an NCX. The appended entry shares
         // its ordering with page targets and chooses an unused ID without editing any previous point or list.
+        // Its generated XHTML container must use the EPUB 2 vocabulary and remain available to Refresh.
         await Test( "An own-document bibliography appends a legacy NCX point with a unique id and play order",
             async () =>
             {
@@ -257,6 +258,13 @@ internal sealed partial class CoreSuite
                     "NCX placement changed existing entries, reused a point ID, or lost the new spine document" );
                 var exported = await Book.LoadBytesAsync( "legacy-export.epub", await revised.ExportBytesAsync() );
                 Check( exported.GetResourceSource( ncxPath ) == expected && exported.FindDocument( path ) is not null, "The exported EPUB lost the NCX link or new document" );
+                var container = SourceXml.Read( exported.GetDocumentSource( path ) ).Single( element => element.Id == "bibliography" );
+                Check( container is { Local: "div", XmlLanguage: not null, Role: null } &&
+                       container.Attribute( "data-bookproof-generated", "" ) is null && BibliographyGeneration.GeneratedIn( exported ) == path &&
+                       EpubRulesetInspection.Check( exported, EpubRuleset.Epub2 ).All( finding => finding.Path != path ),
+                    "The generated chapter was not recognized as an EPUB 2 bibliography" );
+                var recheck = CitationRefresh.Prepare( session.Project.Citations, exported );
+                Check( recheck.Changes.IsEmpty && recheck.Kept.IsEmpty, "Refresh did not recognize the EPUB 2 bibliography markup" );
                 await session.UndoAsync();
                 Check( session.Project.After!.GetResourceSource( ncxPath ) == ncx && !session.Project.After.Resources.ContainsKey( path ),
                     "Undo did not restore the NCX and remove the bibliography document together" );
