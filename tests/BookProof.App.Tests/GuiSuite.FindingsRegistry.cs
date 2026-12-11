@@ -31,6 +31,12 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
                 "Search did not scope the audit and validation navigation independently" );
             list.SelectedItem = audit;
+            // Issue #464: editing search immediately removes a hidden row from navigation, before a deferred layout pass.
+            search.Text = row.DisplayName;
+            Check( ReferenceEquals( list.Items.Single(), row ) && list.SelectedItem is null && !open.IsEnabled,
+                "An audit row hidden by typing could still be opened before the UI refreshed" );
+            Filter( UiText.RibbonAccessibilityAudit );
+            list.SelectedItem = audit;
             Execute( studio, "problem-filter-suggestions" );
             Check( list.ItemCount == 0 && list.SelectedItem is null && !open.IsEnabled, "A filtered-out result stayed available to open" );
             Execute( studio, "problem-filter-all" );

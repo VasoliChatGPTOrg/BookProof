@@ -97,13 +97,13 @@ internal sealed class ProblemsPanel : ToolPanel
         } );
         Place( this, FindingsTable.Header(), 1 );
         Place( this, _list, 2 );
-        _search.TextChanged += ( _, _ ) =>
+        _search.WhenTextChanges( () =>
         {
             if ( !_setting.Suppressed )
             {
                 Render();
             }
-        };
+        } );
     }
 
     private ComboBox BuildFilter()
