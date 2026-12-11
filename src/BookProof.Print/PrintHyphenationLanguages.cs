@@ -8,15 +8,15 @@ namespace Vipl.BookProof.Print;
 /// <summary>
 /// Issue #588 (a diagnostic for a language without hyphenation patterns): the languages of a print's text that the
 /// engine cannot hyphenate. The engine takes the closest of its pattern sets for the language of each element and breaks
-/// no word where it has none, without saying so. Its hyphenator states no supported languages, so each language is judged
-/// by its own words: one that breaks none of its long words has no patterns. The flow is only read.
+/// no word where it has none, without saying so. The hyphenator does not expose pattern availability, so this diagnostic
+/// infers it from a bounded sample of distinct long words per language. The flow is only read.
 /// </summary>
 internal static partial class PrintHyphenationLanguages
 {
     /// <summary>The shortest word probed: every pattern set breaks almost every word this long, and shorter words often have no break at all.</summary>
     private const int ShortestProbedWord = 8;
 
-    /// <summary>The most words probed for one language before it is judged to have no patterns; the first word that breaks ends its probe.</summary>
+    /// <summary>The most distinct words probed for one language; the first word that breaks ends its probe.</summary>
     private const int MaximumProbedWordsPerLanguage = 64;
 
     /// <summary>
@@ -38,7 +38,7 @@ internal static partial class PrintHyphenationLanguages
             cancellationToken.ThrowIfCancellationRequested();
             if ( item.Node is IText text )
             {
-                Probe( text.Data, item.Language, probes, order );
+                Probe( text.Data, item.Language, probes, order, cancellationToken );
                 continue;
             }
 
@@ -52,7 +52,7 @@ internal static partial class PrintHyphenationLanguages
             }
         }
 
-        return [ .. order.Where( tag => probes[ tag ] is { Probed: > 0, Breaks: false } ) ];
+        return [ .. order.Where( tag => probes[ tag ] is { Words.Count: > 0, Breaks: false } ) ];
     }
 
     /// <summary>The language an element states for itself, by <c>lang</c> or <c>xml:lang</c>; null where it states none.</summary>
@@ -60,7 +60,8 @@ internal static partial class PrintHyphenationLanguages
         ( element.GetAttribute( MarkupAttributes.Lang ) ?? element.GetAttribute( MarkupAttributes.XmlLang ) ) is { Length: > 0 } tag ? tag.Trim() : null;
 
     /// <summary>Asks the engine's hyphenator to break the long words of one text in its language until one breaks or the probe of that language is spent.</summary>
-    private static void Probe( string text, string? language, Dictionary<string, LanguageProbe> probes, List<string> order )
+    private static void Probe( string text, string? language, Dictionary<string, LanguageProbe> probes, List<string> order,
+        CancellationToken cancellationToken )
     {
         if ( string.IsNullOrEmpty( language ) )
             return;
@@ -74,13 +75,17 @@ internal static partial class PrintHyphenationLanguages
 
         foreach ( Match word in Letters().Matches( text ) )
         {
-            if ( probe.Breaks || probe.Probed >= MaximumProbedWordsPerLanguage )
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( probe.Breaks || probe.Words.Count >= MaximumProbedWordsPerLanguage )
                 return;
             if ( word.Length < ShortestProbedWord )
                 continue;
 
-            probe.Probed ++;
-            probe.Breaks = Hyphenator.FindBreakPoints( word.Value, language ).Count > 0;
+            var candidate = word.Value;
+            if ( probe.Words.Add( candidate ) )
+            {
+                probe.Breaks = Hyphenator.FindBreakPoints( candidate, language ).Count > 0;
+            }
         }
     }
 
@@ -88,10 +93,10 @@ internal static partial class PrintHyphenationLanguages
     [ GeneratedRegex( @"\p{L}+" ) ]
     private static partial Regex Letters();
 
-    /// <summary>How many long words of one language were probed, and whether one of them broke.</summary>
+    /// <summary>The long words tested in one language and whether one of them broke.</summary>
     private sealed class LanguageProbe
     {
-        public int Probed { get; set; }
+        public HashSet<string> Words { get; } = new( StringComparer.Ordinal );
 
         public bool Breaks { get; set; }
     }

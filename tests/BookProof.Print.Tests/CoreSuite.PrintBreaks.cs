@@ -273,6 +273,17 @@ internal sealed partial class CoreSuite
                 Check( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='en' xml:lang='en'>{english}</p>" ), ( "hyphenation", true ) ) ).Layout.Findings.IsEmpty,
                     "A language the engine hyphenates was reported as having no patterns" );
 
+                // Issue #588: a repeated word without breakpoints must not exhaust the sample for a supported language.
+                const string repeated = "xxxxxxxx";
+                const string breakable = "internationalization";
+                Check( Hyphenator.FindBreakPoints( repeated, "en" ).Count == 0 && Hyphenator.FindBreakPoints( breakable, "en" ).Count > 0,
+                    "The hyphenator no longer distinguishes the repeated word from the breakable word in this fixture" );
+                var repetitions = string.Join( ' ', Enumerable.Repeat( repeated, 80 ) );
+                var repeatedBook = await PrintBodyBook( PrintBreakBase, "", $"<p>{repetitions} {breakable}.</p>", "en" );
+                var repeatedPrint = await Print( repeatedBook, ( "hyphenation", true ) );
+                Check( !repeatedPrint.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.HyphenationPatternsMissing ),
+                    "An unbreakable word repeated before a breakable word hid the language's patterns" );
+
                 // Issue #588: CSS identifiers and template content never become words in the print.
                 var shortBook = await PrintBodyBook( "", ".extraordinaryidentifier { color: black }",
                     "<p>Igen.</p><template><p>önkormányzatok</p></template>", "hu" );
