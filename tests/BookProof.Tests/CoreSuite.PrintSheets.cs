@@ -1,4 +1,3 @@
-using System.Globalization;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Print;
 
