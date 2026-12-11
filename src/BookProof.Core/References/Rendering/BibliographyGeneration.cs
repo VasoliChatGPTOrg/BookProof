@@ -73,6 +73,13 @@ public static partial class BibliographyGeneration
     /// the generated bibliography are refused. The section and entry IDs do not repeat an ID of the document.
     /// </summary>
     public static SourceStructureResult Insert( string source, int anchor, int active, GeneratedBibliography bibliography, CancellationToken ct = default )
+        => Insert( source, anchor, active, bibliography, false, ct );
+
+    /// <summary>Inserts a bibliography using the revision's EPUB markup at the given caret.</summary>
+    public static SourceStructureResult Insert( Book revision, string source, int anchor, int active, GeneratedBibliography bibliography, CancellationToken ct = default )
+        => Insert( source, anchor, active, bibliography, UsesLegacyMarkup( revision ), ct );
+
+    private static SourceStructureResult Insert( string source, int anchor, int active, GeneratedBibliography bibliography, bool legacy, CancellationToken ct )
     {
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         if ( elements.Any( IsGeneratedSection ) )
@@ -84,15 +91,17 @@ public static partial class BibliographyGeneration
             elements,
             anchor,
             active,
-            prefix => prefix.Length == 0 ? Markup( bibliography, ids ) : throw new InvalidDataException( ErrorText.BibliographyNeedsDefaultNamespace ),
+            prefix => prefix.Length == 0 ? Markup( bibliography, ids, legacy ) : throw new InvalidDataException( ErrorText.BibliographyNeedsDefaultNamespace ),
             new( ErrorText.BibliographyNeedsCaret, ErrorText.BibliographyBelongsBetweenBlocks ) );
     }
+
+    private static bool UsesLegacyMarkup( Book book ) => book.IsEpub && PackageDocument.Read( book ).Root?.Attribute( MarkupAttributes.Version )?.Value == "2.0";
 
     /// <summary>
     /// The section markup: the heading, then each entry as a paragraph with an ID derived from its record, so that the same record
     /// keeps its ID when the bibliography is generated again. The entries are the processor's safe XHTML phrasing fragments.
     /// </summary>
-    private static string Markup( GeneratedBibliography bibliography, HashSet<string> ids, bool legacy = false )
+    private static string Markup( GeneratedBibliography bibliography, HashSet<string> ids, bool legacy )
     {
         var language = XmlSyntax.EscapeAttribute( bibliography.Language );
         var heading = BibliographySettings.TagFor( bibliography.HeadingLevel );

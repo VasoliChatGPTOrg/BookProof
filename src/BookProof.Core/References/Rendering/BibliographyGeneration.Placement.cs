@@ -10,10 +10,13 @@ public static partial class BibliographyGeneration
     /// apply: a document that already holds the generated bibliography and one with a namespace prefix for XHTML.
     /// </summary>
     public static SourceStructureResult InsertAtEnd( string source, GeneratedBibliography bibliography, CancellationToken ct = default )
+        => InsertAtEnd( source, bibliography, false, ct );
+
+    private static SourceStructureResult InsertAtEnd( string source, GeneratedBibliography bibliography, bool legacy, CancellationToken ct )
     {
         var body = SourceXml.Read( source, ct ).FirstOrDefault( element => element is { Local: HtmlTags.Body, Empty: false } )
             ?? throw new InvalidDataException( ErrorText.BibliographyBelongsBetweenBlocks );
-        return Insert( source, body.CloseStart, body.CloseStart, bibliography, ct );
+        return Insert( source, body.CloseStart, body.CloseStart, bibliography, legacy, ct );
     }
 
     /// <summary>
@@ -30,16 +33,16 @@ public static partial class BibliographyGeneration
         }
         var last = book.Documents.LastOrDefault( document => book.CanEditSource( document.Path ) )?.Path
             ?? throw new BookOperationRefusedException( ErrorText.BibliographyNeedsEditableDocument );
+        var legacy = UsesLegacyMarkup( book );
 
         switch ( placement )
         {
             case BibliographyPlacement.EndOfBook:
-                var placed = InsertAtEnd( book.GetDocumentSource( last ), bibliography, ct );
+                var placed = InsertAtEnd( book.GetDocumentSource( last ), bibliography, legacy, ct );
                 await book.ReplaceDocumentSourceAsync( last, placed.Text, ct ).ConfigureAwait( false );
                 return ( book, last );
             case BibliographyPlacement.OwnDocument:
                 var name = FreeDocumentName( book, BookFiles.Folder( last ) );
-                var legacy = PackageDocument.Read( book ).Root?.Attribute( MarkupAttributes.Version )?.Value == "2.0";
                 var path = BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new( StringComparer.Ordinal ), legacy ) );
                 if ( TableOfContents.NavigationPath( book ) is { } navigation )
                 {

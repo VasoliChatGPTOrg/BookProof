@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         }
 
         await TransformContentAsync( context.Selection,
-            ( source, anchor, active, ct ) => BibliographyGeneration.Insert( source, anchor, active, bibliography, ct ),
+            ( source, anchor, active, ct ) => BibliographyGeneration.Insert( context.Selection.Source.Book, source, anchor, active, bibliography, ct ),
             UiText.Format( UiText.BibliographyInserted, bibliography.Entries.Length ),
             Current );
         return;

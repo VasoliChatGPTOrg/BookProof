@@ -268,6 +268,27 @@ internal sealed partial class CoreSuite
                 await session.UndoAsync();
                 Check( session.Project.After!.GetResourceSource( ncxPath ) == ncx && !session.Project.After.Resources.ContainsKey( path ),
                     "Undo did not restore the NCX and remove the bibliography document together" );
+
+                // Issue #393: both placements in an existing EPUB 2 chapter must use the same vocabulary as an own document.
+                await session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.EndOfBook );
+                CheckChapterPlacement();
+                await session.UndoAsync();
+                var chapter = session.Open( BookSide.Revision, "book.xhtml" );
+                var caret = chapter.Draft.IndexOf( "</body>", StringComparison.Ordinal );
+                var inserted = BibliographyGeneration.Insert( session.Project.After!, chapter.Draft, caret, caret, bibliography );
+                session.UpdateDraft( chapter, inserted.Text );
+                await session.ApplyDraftsAsync();
+                CheckChapterPlacement();
+
+                return;
+
+                void CheckChapterPlacement()
+                {
+                    var updated = session.Project.After!;
+                    Check( BibliographyGeneration.GeneratedIn( updated ) == "book.xhtml" && updated.GetResourceSource( ncxPath ) == ncx &&
+                           EpubRulesetInspection.Check( updated, EpubRuleset.Epub2 ).All( finding => finding.Path != "book.xhtml" ),
+                        "In-chapter placement was not an EPUB 2 bibliography or changed the NCX" );
+                }
             } );
 
         // Issue #392 (bibliography heading settings; preview affected generated content; preserve manually authored text): Refresh
