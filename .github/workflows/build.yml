@@ -234,7 +234,7 @@ jobs:
     needs: [prepare, module-builds, intermodule-tests]
     if: ${{ !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     outputs:
       pushed: ${{ steps.publish.outputs.pushed }}
     steps:

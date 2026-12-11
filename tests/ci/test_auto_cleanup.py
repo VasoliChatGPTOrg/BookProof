@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from auto_cleanup import DIAGNOSTICS, check_changes, eligible, owned_paths
+from auto_cleanup import DIAGNOSTICS, MAX_CLEANUP_PASSES, check_changes, converge, eligible, owned_paths
 
 
 class AutoCleanupTests(unittest.TestCase):
@@ -58,6 +58,30 @@ class AutoCleanupTests(unittest.TestCase):
         paths = ['src/A/A.cs', 'tests/A/Test.cs', 'src/App/B.cs', 'tests/Integration/Test.cs']
         self.assertEqual(paths[:2], owned_paths(paths, 'BookProof.Module.A', registry))
         self.assertEqual(paths[2:], owned_paths(paths, 'integration', registry))
+
+    # Issue #695: a second edit is valid if a further semantic pass verifies it.
+    @patch('auto_cleanup.check_changes', side_effect=[b'first', b'second', b'second'])
+    @patch('auto_cleanup.cleanup')
+    @patch('auto_cleanup.run')
+    def test_cleanup_accepts_a_candidate_only_after_an_unchanged_pass(self, run, cleanup, changes):
+        paths = ['src/A/A.cs']
+        allowed = set(paths)
+        self.assertEqual(b'second', converge('jb', paths, 'BookProof.slnx', 'files', allowed))
+        self.assertEqual((3, 3, 3), (run.call_count, cleanup.call_count, changes.call_count))
+        run.assert_called_with('dotnet', 'build', 'BookProof.slnx', '-c', 'Debug', '-m:1')
+        changes.assert_called_with(allowed)
+
+    # Issue #695: a cycle or successive changes throughout the pass budget cannot be promoted.
+    @patch('auto_cleanup.cleanup')
+    @patch('auto_cleanup.run')
+    def test_cleanup_rejects_cycles_and_a_candidate_that_keeps_changing(self, run, cleanup):
+        cases = (([b'first', b'second', b'first'], 'pass 3 returned to the candidate from pass 1'),
+                 ([str(i).encode() for i in range(MAX_CLEANUP_PASSES)], 'did not reach a fixed point'))
+        for snapshots, message in cases:
+            with self.subTest(message=message), patch('auto_cleanup.check_changes', side_effect=snapshots) as changes:
+                with self.assertRaisesRegex(RuntimeError, message):
+                    converge('jb', ['src/A/A.cs'], 'BookProof.slnx', 'files', {'src/A/A.cs'})
+                self.assertEqual(len(snapshots), changes.call_count)
 
     def test_old_sha_cannot_pass_required_checks_after_bot_push(self):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()

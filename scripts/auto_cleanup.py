@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SOLUTION = 'BookProof.slnx'
 DIAGNOSTICS = ('IDE0001', 'IDE0002', 'IDE0004', 'IDE0005', 'IDE0047')
+MAX_CLEANUP_PASSES = 4
 # These linked desktop sources require the explicit TopLevel qualifier for the
 # single-view head, even where the desktop compilation sees it as redundant.
 SHARED_EXCEPTIONS = (
@@ -62,6 +63,24 @@ def cleanup(jb, paths, solution=SOLUTION, formatted=None):
     run(sys.executable, 'scripts/format_code.py', '--write', *(['--files-from', formatted] if formatted else []))
 
 
+def converge(jb, paths, solution, filelist, allowed):
+    previous = b''
+    seen = {previous: 0}
+    for attempt in range(1, MAX_CLEANUP_PASSES + 1):
+        print(f'Deterministic cleanup pass {attempt}/{MAX_CLEANUP_PASSES}', flush=True)
+        # Each semantic pass needs binaries from the candidate it is about to inspect.
+        run('dotnet', 'build', solution, '-c', 'Debug', '-m:1')
+        cleanup(jb, paths, solution, filelist)
+        candidate = check_changes(allowed)
+        if candidate == previous:
+            return candidate
+        if candidate in seen:
+            raise RuntimeError(f'Cleanup cycle: pass {attempt} returned to the candidate from pass {seen[candidate]}')
+        seen[candidate] = attempt
+        previous = candidate
+    raise RuntimeError(f'Cleanup did not reach a fixed point after {MAX_CLEANUP_PASSES} passes')
+
+
 def owned_paths(paths, owner, registry):
     groups = {}
     for module in registry['modules']:
@@ -104,21 +123,13 @@ def main():
         file.write('\n'.join(formatted))
         filelist = file.name
     try:
-        run('dotnet', 'build', args.solution, '-c', 'Debug', '-m:1')
-        cleanup(args.jb, paths, args.solution, filelist)
-        first = check_changes(allowed)
-        if first:
-            # Rebuild before the next semantic pass; a changed generator or
-            # linked source must not be analyzed using stale binaries.
-            run('dotnet', 'build', args.solution, '-c', 'Debug', '-m:1')
-            cleanup(args.jb, paths, args.solution, filelist)
-            if check_changes(allowed) != first:
-                raise RuntimeError('Cleanup did not reach a fixed point after a second pass')
+        candidate = converge(args.jb, paths, args.solution, filelist, allowed)
+        if candidate:
             run('dotnet', 'build', args.solution, '-c', 'Release', '-m:1')
             if args.owner == 'integration':
                 run('dotnet', 'build', 'tests/BookProof.SingleView.Tests', '-c', 'Release', '-m:1')
             run(sys.executable, 'scripts/format_code.py', '--files-from', filelist)
-            if check_changes(allowed) != first:
+            if check_changes(allowed) != candidate:
                 raise RuntimeError('Verification changed the candidate patch')
     finally:
         # Also retain a failed candidate, but CI must never push it.
