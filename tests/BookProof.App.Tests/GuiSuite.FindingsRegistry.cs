@@ -1,3 +1,4 @@
+using Avalonia.Input.Raw;
 using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
 
@@ -198,10 +199,21 @@ internal sealed partial class GuiSuite
             Execute( studio, "problem-filter-all" );
 
             list.SelectedItem = finding;
+            // Issue #464: a double-tap on the table's empty area must not reveal a previously selected finding.
+            studio.UpdateLayout();
+            var navigation = studio.ProblemNavigationTask;
+            Check( !DoubleTap( list ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ),
+                "Double-tapping the empty table opened the selected finding" );
+            var row = list.ContainerFromIndex( list.SelectedIndex ) ?? throw new CheckFailedException( "The selected finding had no row" );
+            DoubleTap( row );
+            Pump( studio.ProblemNavigationTask );
+            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( code.SelectedText == "<img src='a.png'/>", "Double-tapping the finding did not select the exact audited element" );
+
+            code.Select( 0, 0 );
             var open = Find<Button>( studio, "StudioProblemOpenSource" );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.ProblemNavigationTask );
-            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>", "The shared table did not select the exact audited element" );
 
             var book = studio.Session.Project.After!;
@@ -216,6 +228,17 @@ internal sealed partial class GuiSuite
                 "The shared table navigated to a stale accessibility finding" );
             Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Audit navigation applied or lost the invalid draft" );
             studio.CloseTestSession();
+            return;
+
+            bool DoubleTap( Control target )
+            {
+                var pointer = new Pointer( Pointer.GetNextFreeId(), PointerType.Touch, true );
+                var release = new PointerEventArgs( InputElement.PointerReleasedEvent, target, pointer, studio, default, 0,
+                    new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None );
+                TappedEventArgs tap = new( Gestures.DoubleTappedEvent, release );
+                target.RaiseEvent( tap );
+                return tap.Handled;
+            }
         } );
     }
 
