@@ -54,6 +54,7 @@ internal sealed class CommandRouter
 
     private readonly Func<string?> _unavailable;
     private readonly Func<IReadOnlyList<CommandDefinition>> _definitions;
+    private readonly HashSet<string> _catalogIds;
     private readonly HashSet<string> _optional;
     private readonly Dictionary<string, Binding> _handlers = new( StringComparer.Ordinal );
     private readonly List<( string Prefix, Binding Binding )> _prefixes = [];
@@ -66,7 +67,9 @@ internal sealed class CommandRouter
     {
         _unavailable = unavailable;
         _definitions = definitions ?? ( () => StudioCommandCatalog.Definitions );
-        _optional = _definitions().Where( definition => definition.MissingHandlerReason is not null )
+        var catalog = _definitions();
+        _catalogIds = catalog.Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
+        _optional = catalog.Where( definition => definition.MissingHandlerReason is not null )
             .Select( definition => definition.Id )
             .ToHashSet( StringComparer.Ordinal );
     }
@@ -107,7 +110,7 @@ internal sealed class CommandRouter
     private static Func<string, string?>? ForEveryId( Func<string?>? availability ) => availability is null ? null : _ => availability();
 
     private Binding? Resolve( string id ) => _handlers.GetValueOrDefault( id ) ??
-        ( _optional.Contains( id ) ? null : _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding );
+        ( _catalogIds.Contains( id ) ? null : _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding );
 
     internal bool HasHandler( string id ) => Resolve( id ) is not null;
 

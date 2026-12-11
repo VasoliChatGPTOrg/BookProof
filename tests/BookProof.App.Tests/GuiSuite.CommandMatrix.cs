@@ -98,6 +98,10 @@ internal sealed partial class GuiSuite
                 prefixCalls ++;
                 return Task.CompletedTask;
             } );
+            Check( !router.HasHandler( required.Id ) && router.HasHandler( "feature-dynamic" ),
+                "A prefix supplied a missing catalog handler or stopped resolving a dynamic command" );
+            Pump( router.ExecuteAsync( required.Id ) );
+            Check( prefixCalls == 0, "A missing required command executed a dynamic handler" );
             string? rejection = null;
             try
             {
