@@ -117,12 +117,20 @@ public static partial class BibliographyGeneration
     /// Each entry as its paragraph, with an ID derived from its record that no ID in <paramref name="ids"/> repeats; the IDs are
     /// reserved there.
     /// </summary>
-    private static IEnumerable<( string Id, CslBibliographyEntry Entry, string Markup )> EntryParagraphs( IEnumerable<CslBibliographyEntry> entries, HashSet<string> ids )
+    private static IEnumerable<( string Id, CslBibliographyEntry Entry, string Markup )> EntryParagraphs( IEnumerable<CslBibliographyEntry> entries,
+        HashSet<string> ids, ILookup<string, string>? writtenIds = null )
     {
         return entries
-            .Select( entry => ( Entry: entry, Id: Unique( EntryIdPrefix + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( entry.ItemId ) ).AsSpan( 0, EntryIdBytes ) ), ids ) ) )
+            .Select( entry => ( Entry: entry, Id: ReserveEntryId( entry.ItemId, ids, writtenIds ) ) )
             .Select( item => ( item.Id, item.Entry,
                 $"<{HtmlTags.Paragraph} {MarkupAttributes.Id}=\"{item.Id}\" {MarkupAttributes.Class}=\"{BibliographySemantics.EntryClass}\">{item.Entry.Xhtml}</{HtmlTags.Paragraph}>" ) );
+    }
+
+    /// <summary>Retains an assigned entry ID on refresh, including a suffix added for a clash that no longer exists.</summary>
+    private static string ReserveEntryId( string itemId, HashSet<string> ids, ILookup<string, string>? writtenIds )
+    {
+        var stem = EntryIdPrefix + Convert.ToHexStringLower( SHA256.HashData( Encoding.UTF8.GetBytes( itemId ) ).AsSpan( 0, EntryIdBytes ) );
+        return writtenIds?[ stem ].FirstOrDefault( ids.Add ) ?? Unique( stem, ids );
     }
 
     /// <summary>The ID, or the ID with the first free numeric suffix; the result is reserved in <paramref name="ids"/>.</summary>

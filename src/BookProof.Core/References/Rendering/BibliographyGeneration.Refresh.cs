@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Vipl.BookProof.Core;
 
 public static partial class BibliographyGeneration
@@ -37,7 +39,8 @@ public static partial class BibliographyGeneration
         }
 
         var ids = UsedIds( document.Elements.Where( element => !RefreshedDocument.Contains( body, element ) ) );
-        var paragraphs = EntryParagraphs( entries, ids ).ToArray();
+        var writtenIds = written.Select( entry => entry.Id ).ToLookup( EntryIdStem, StringComparer.Ordinal );
+        var paragraphs = EntryParagraphs( entries, ids, writtenIds ).ToArray();
         var entryChanges = EntryChanges( document.Path, written, paragraphs );
         if ( entryChanges.Count > 0 )
         {
@@ -49,6 +52,15 @@ public static partial class BibliographyGeneration
         {
             changes.Add( language );
         }
+    }
+
+    private static string EntryIdStem( string id )
+    {
+        var length = EntryIdPrefix.Length + 2 * EntryIdBytes;
+        return id.Length > length && id[ length ] == '-' &&
+               int.TryParse( id.AsSpan( length + 1 ), NumberStyles.None, CultureInfo.InvariantCulture, out var suffix ) && suffix >= 2
+            ? id[ .. length ]
+            : id;
     }
 
     /// <summary>

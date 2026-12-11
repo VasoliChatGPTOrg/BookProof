@@ -163,6 +163,11 @@ internal sealed partial class CoreSuite
                 Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty,
                     "Refreshing an unchanged bibliography changed its assigned IDs" );
 
+                var linked = inserted.Text.Replace( declared, $"<p><a href='#{first}'>See the entry</a></p>", StringComparison.Ordinal );
+                await book.ReplaceDocumentSourceAsync( path, linked );
+                Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty,
+                    "Removing an old ID collision made refresh change the linked bibliography entry ID" );
+
                 var duplicate = inserted.Text.Replace( $"id=\"{ids[ 1 ]}\"", $"id=\"{first}\"", StringComparison.Ordinal );
                 await book.ReplaceDocumentSourceAsync( path, duplicate );
                 var refused = CitationRefresh.Prepare( session.Project.Citations, book );
