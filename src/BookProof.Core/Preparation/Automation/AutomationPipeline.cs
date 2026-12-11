@@ -39,6 +39,11 @@ public sealed class AutomationPreview : ITransformPreview
 
     private AutomationPlan Plan { get; }
 
+    internal HtmlTransformNavigation? NavigationFor( int[]? acceptedStages ) =>
+        Plan.Stages.Where( ( stage, index ) => stage.Enabled && stage.Kind == AutomationStageKind.Html && ( acceptedStages is null || acceptedStages.Contains( index + 1 ) ) ).Any()
+            ? new( _sources.FirstOrDefault( source => source.IsNavigationDocument ), [ .. HtmlTransformPipeline.NavigationSources( _resources ) ] )
+            : null;
+
     public ImmutableArray<AutomationStageResult> Stages { get; }
 
     /// <summary>The documents the whole plan changes, each with its source before and after.</summary>
@@ -151,6 +156,11 @@ public static class AutomationPipeline
                 var styles = CssTransformPipeline.Run( stage.CssRules!, sources, resources, null, ct );
                 return ( styles.Findings.Length, styles.AcceptAll( ct ) );
             case AutomationStageKind.Html:
+                if ( !stage.Scope.IsEmpty && sources.FirstOrDefault( source => source.IsNavigationDocument ) is { } navigation )
+                {
+                    throw new BookOperationRefusedException( ErrorText.Format( ErrorText.HtmlTransformNavigationDocumentReadOnly, navigation.Path ) );
+                }
+
                 // Documents outside the stage's scope and the book's NCX still point into the documents it changes (#586).
                 TransformSource[] references = [ .. documents
                     .Where( document => sources.All( source => source.Path != document.Path ) )

@@ -533,6 +533,9 @@ AFTER
   <data name="TransformRuleUnsupportedSubstitution" xml:space="preserve">
     <value>The replacement of rule “{0}” uses “{1}”, which it cannot fill in. Use $1 or ${{name}} for a group of the pattern, $0 for the whole match and $$ for a dollar sign.</value>
   </data>
+  <data name="HtmlTransformNavigationDocumentReadOnly" xml:space="preserve">
+    <value>Element transforms cannot change the navigation document {0}.</value>
+  </data>
   <data name="TransformRuleResourceNotContent" xml:space="preserve">
     <value>Rule “{0}” lists {1}, which is not one of the XHTML content documents it can change.</value>
   </data>

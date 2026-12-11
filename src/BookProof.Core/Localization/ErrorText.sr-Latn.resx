@@ -533,6 +533,9 @@ POSLE
   <data name="TransformRuleUnsupportedSubstitution" xml:space="preserve">
     <value>Zamena pravila „{0}“ koristi „{1}“, što ne može da popuni. Koristite $1 ili ${{naziv}} za grupu obrasca, $0 za celo poklapanje i $$ za znak dolara.</value>
   </data>
+  <data name="HtmlTransformNavigationDocumentReadOnly" xml:space="preserve">
+    <value>Promene elemenata ne mogu da menjaju navigacioni dokument {0}.</value>
+  </data>
   <data name="TransformRuleResourceNotContent" xml:space="preserve">
     <value>Pravilo „{0}“ navodi {1}, koji nije među XHTML dokumentima sa sadržajem koje može da menja.</value>
   </data>

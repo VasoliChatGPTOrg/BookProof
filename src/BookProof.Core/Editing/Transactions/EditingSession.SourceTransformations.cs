@@ -2,12 +2,19 @@ namespace Vipl.BookProof.Core;
 
 public sealed partial class EditingSession
 {
-    public Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, CancellationToken ct = default )
+    public Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, CancellationToken ct = default ) =>
+        ApplySourceTransformationsAsync( previews, null, ct );
+
+    private Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, Action<Book>? validateInputs, CancellationToken ct )
     {
         if ( previews.Count == 0 )
             return Task.CompletedTask;
         var profile = Project.Profile;
-        return RevisionTransactionAsync( ( book, token ) => WriteTransformationsAsync( book, previews, profile, token ), ErrorText.SourceTransformationChanged, ct );
+        return RevisionTransactionAsync( ( book, token ) =>
+        {
+            validateInputs?.Invoke( book );
+            return WriteTransformationsAsync( book, previews, profile, token );
+        }, ErrorText.SourceTransformationChanged, ct );
     }
 
     /// <summary>Writes previewed transformations into the staged Revision, refusing any whose document changed since the preview.</summary>

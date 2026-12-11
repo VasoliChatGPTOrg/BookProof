@@ -11,7 +11,8 @@ public sealed partial class EditingSession
     public async Task<AutomationPreview> PreviewAutomationAsync( AutomationPlan plan, IProgress<AutomationProgress>? progress = null, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( plan );
-        return await PreviewRevisionTransformsAsync( staged => AutomationPipeline.Run( plan, ContentSources( staged ), staged.Resources.Snapshot(), this, progress, ct ), ct );
+        return await PreviewRevisionTransformsAsync( staged => AutomationPipeline.Run( plan, ContentSources( staged, TableOfContents.NavigationPath( staged ) ),
+            staged.Resources.Snapshot(), this, progress, ct ), ct );
     }
 
     /// <summary>

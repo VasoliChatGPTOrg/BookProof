@@ -4,14 +4,20 @@ namespace Vipl.BookProof.Core;
 public sealed partial class EditingSession
 {
     /// <summary>
-    /// Runs the enabled rules over copies of every content document of the Revision as it stands with its valid drafts;
+    /// Runs the enabled rules over copies of the Revision's content as it stands with its valid drafts, protecting navigation;
     /// the Revision, its drafts and the history are left as they were.
     /// </summary>
     /// <exception cref="BookOperationRefusedException">No Revision is open, a draft is invalid or conflicts, or a rule cannot run.</exception>
     public async Task<HtmlTransformPreview> PreviewHtmlTransformsAsync( HtmlTransformRuleSet rules, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( rules );
-        return await PreviewRevisionTransformsAsync( staged => HtmlTransformPipeline.Run( rules, ContentSources( staged ), HtmlTransformPipeline.NavigationSources( staged.Resources ), this, ct ), ct );
+        return await PreviewRevisionTransformsAsync( staged =>
+        {
+            var sources = ContentSources( staged, TableOfContents.NavigationPath( staged ) );
+            var ncx = HtmlTransformPipeline.NavigationSources( staged.Resources );
+            return HtmlTransformPipeline.Run( rules, sources, ncx, this, ct );
+        },
+            ct );
     }
 
     /// <summary>

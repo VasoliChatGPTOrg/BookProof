@@ -36,6 +36,8 @@ public sealed class HtmlTransformPreview : ElementTransformPreview<HtmlTransform
     private readonly ImmutableArray<( int Resource, SourceElement Element )> _elements;
     private readonly ImmutableArray<Step> _steps;
 
+    internal HtmlTransformNavigation? Navigation { get; init; }
+
     internal HtmlTransformPreview( EditingSession? owner, HtmlTransformRuleSet rules, ElementTransformResult<HtmlTransformFinding, Step> result,
         ImmutableArray<( int Resource, SourceElement Element )> elements )
         : base( owner, rules, result.Resources, result.Findings, result.Summaries )

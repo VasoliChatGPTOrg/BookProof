@@ -190,6 +190,86 @@ internal sealed partial class CoreSuite
                     "Applying the session preview took away the NCX target or changed the NCX" );
             } );
 
+        // Issue #586 (protect the navigation document's structure): broad rules can change a chapter list while the
+        // manifest-designated TOC remains a link source only, including during automation and selected-stage replay.
+        await Test( "HTML rules preserve the manifest navigation document without skipping chapter lists",
+            async () =>
+            {
+                const string navigationPath = "front/contents.xhtml";
+                var nav = HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='../a.xhtml'>Chapter</a><ol><li><a href='../a.xhtml#target'>Section</a></li></ol></li></ol></nav>" );
+                var revision = await SpineBook( "navigation.epub",
+                    [ ( "a.xhtml", HtmlChapter( "<ol><li>Chapter list</li></ol><p id='target'>Section</p><p id='free'>Other</p>" ) ) ],
+                    ( navigationPath, nav, "nav" ) );
+                var session = new EditingSession( new ReviewProject
+                {
+                    After = revision
+                } );
+                var removeLists = HtmlRule( "ol", "remove" );
+                var rules = new HtmlTransformRuleSet( [ removeLists, HtmlRule( "p", "unset id" ) ] );
+                var preview = await session.PreviewHtmlTransformsAsync( rules );
+                Check( preview.Findings.All( finding => finding.Path == "a.xhtml" ) &&
+                       preview.Findings.Any( finding => finding is { BrokenTarget: "target", LinkedFrom: navigationPath } ),
+                    "The navigation document was edited or its nested link did not protect its target" );
+                var files = preview.AcceptAll();
+                Check( files is [ { Path: "a.xhtml" } chapter ] && BodyOf( chapter.After ).Trim() == "<p id='target'>Section</p><p>Other</p>",
+                    "Broad HTML rules skipped a chapter list or removed the nested link target" );
+
+                var stage = AutomationStage.Of( "Remove lists and ids", rules );
+                var automation = await session.PreviewAutomationAsync( new( [ stage ] ) );
+                Check( automation.Refusal is null && automation.Files.SequenceEqual( files ), "The automation HTML stage did not preserve navigation" );
+                await session.ApplyAutomationAsync( automation, [ 1 ] );
+                Check( session.Project.After!.GetDocumentSource( navigationPath ) == nav && session.Project.After.GetDocumentSource( "a.xhtml" ) == files[ 0 ].After,
+                    "Applying the selected stage changed the navigation document or failed to edit the chapter" );
+
+                var scopedRule = removeLists with
+                {
+                    Scope = TransformScope.Listed( [ navigationPath ] )
+                };
+                var expected = ErrorText.Format( ErrorText.HtmlTransformNavigationDocumentReadOnly, navigationPath );
+                var refusedRule = await TransformRefusal( () => session.PreviewHtmlTransformsAsync( new( [ scopedRule ] ) ) );
+                Check( refusedRule == expected, "An HTML rule that explicitly scoped itself to navigation was not refused" );
+                var scopedStage = stage with
+                {
+                    Scope = [ navigationPath ]
+                };
+                var refusedStage = await session.PreviewAutomationAsync( new( [ scopedStage ] ) );
+                Check( refusedStage.Stages is [ { Refusal: { } reason } ] && reason == expected,
+                    "An HTML stage that explicitly scoped itself to navigation was not refused" );
+            } );
+
+        // Issue #586 (validate stale changes): a TOC edit or a newly added NCX can start pointing to an id that the
+        // old preview was free to remove. Applying either kind of preview must leave the chapter intact.
+        await Test( "HTML transforms refuse to apply after the navigation references change",
+            async () =>
+            {
+                const string navPath = "contents.xhtml";
+                var nav = HtmlChapter( "<nav xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'><ol><li><a href='a.xhtml'>Chapter</a></li></ol></nav>" );
+                var chapter = HtmlChapter( "<p id='first'>First</p><p id='second'>Second</p>" );
+                var revision = await SpineBook( "stale-navigation.epub", [ ( "a.xhtml", chapter ) ], ( navPath, nav, "nav" ) );
+                var session = new EditingSession( new ReviewProject
+                {
+                    After = revision
+                } );
+                var rules = new HtmlTransformRuleSet( [ HtmlRule( "p", "unset id" ) ] );
+                var html = await session.PreviewHtmlTransformsAsync( rules );
+                Check( html.AcceptAll().Length == 1, "The initial HTML preview had no chapter edits" );
+                var editedNav = nav.Replace( "a.xhtml", "a.xhtml#first", StringComparison.Ordinal );
+                await revision.ReplaceDocumentSourceAsync( navPath, editedNav );
+                var staleHtml = await TransformRefusal( () => session.ApplyHtmlTransformsAsync( html ) );
+                Check( staleHtml == ErrorText.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter,
+                    "The old HTML preview applied after the navigation document added a link" );
+
+                var automation = await session.PreviewAutomationAsync( new( [ AutomationStage.Of( "Strip ids", rules ) ] ) );
+                Check( automation.Files is [ { Path: "a.xhtml" } edited ] && BodyOf( edited.After ).Trim() == "<p id='first'>First</p><p>Second</p>",
+                    "The fresh automation preview did not honor the updated navigation link" );
+                revision.Resources[ "toc.ncx" ] =
+                    [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#second'/></navPoint></navMap></ncx>"u8 ];
+                var staleAutomation = await TransformRefusal( () => session.ApplyAutomationAsync( automation, [ 1 ] ) );
+                Check( staleAutomation == ErrorText.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter &&
+                       session.Project.After.GetDocumentSource( navPath ) == editedNav,
+                    "The old automation preview applied after an NCX added a link" );
+            } );
+
         // Issue #456 (test invalid selectors; validate output; no arbitrary scripts): a rule that cannot run is named with its
         // reason and refuses the whole dry run, a malformed document is refused with its path, and accepted changes that
         // would leave a document not well-formed are refused instead of written.

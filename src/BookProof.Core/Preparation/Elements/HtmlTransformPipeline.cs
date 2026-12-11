@@ -45,9 +45,24 @@ public static class HtmlTransformPipeline
         var targets = new Dictionary<( string, string ), string>();
         AddLinkTargets( targets, sources, LinkAttributes, ct );
         AddLinkTargets( targets, references ?? [], [ .. LinkAttributes, NcxTargetAttribute ], ct );
+        var navigation = sources.FirstOrDefault( source => source.IsNavigationDocument );
+        if ( navigation is not null )
+        {
+            if ( rules.Rules.Any( rule => rule.Enabled && rule.Scope.Kind == TransformScopeKind.ListedResources && rule.Scope.Includes( navigation.Path ) ) )
+            {
+                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.HtmlTransformNavigationDocumentReadOnly, navigation.Path ) );
+            }
+
+            sources = sources.Remove( navigation );
+            paths.Remove( navigation.Path );
+        }
+
         var run = new HtmlTransformRun( new( rules.Rules, HtmlTransformRuleSet.Problem, paths ), targets );
         run.Changes.ReadEach( sources, ( document, source ) => run.Read( document, source, ct ), ct );
-        return new( owner, rules, run.Changes.Complete( sources ), run.Elements );
+        return new( owner, rules, run.Changes.Complete( sources ), run.Elements )
+        {
+            Navigation = owner is null ? null : new( navigation, [ .. references ?? [] ] )
+        };
     }
 
     /// <summary>The NCX files of a book, which name places in its content documents without being content themselves.</summary>

@@ -4,7 +4,10 @@ using System.Xml;
 namespace Vipl.BookProof.Core;
 
 /// <summary>A resource a transform pipeline reads: its book-relative path and its current XHTML source.</summary>
-public sealed record TransformSource( string Path, string Source );
+public sealed record TransformSource( string Path, string Source )
+{
+    internal bool IsNavigationDocument { get; init; }
+}
 
 /// <summary>
 /// The changes of one dry run a reviewer accepts, for any kind of rule. A selection can always be applied as it stands,

@@ -27,7 +27,13 @@ public sealed partial class EditingSession
     }
 
     /// <summary>Every content document of a staged book as a transform source.</summary>
-    private static TransformSource[] ContentSources( Book staged ) => [ .. staged.AllDocuments.Select( document => new TransformSource( document.Path, document.Serialize() ) ) ];
+    private static TransformSource[] ContentSources( Book staged, string? navigationPath = null ) =>
+    [
+        .. staged.AllDocuments.Select( document => new TransformSource( document.Path, document.Serialize() )
+        {
+            IsNavigationDocument = document.Path == navigationPath
+        } )
+    ];
 
     /// <summary>Runs a dry run over a private copy of the Revision as it stands with its valid drafts.</summary>
     private async Task<TPreview> PreviewRevisionTransformsAsync<TPreview>( Func<Book, TPreview> run, CancellationToken ct )
@@ -55,7 +61,13 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( files.IsEmpty )
             return [];
-        await ApplySourceTransformationsAsync( files, ct );
+        var navigation = preview switch
+        {
+            HtmlTransformPreview html => html.Navigation,
+            AutomationPreview automation => automation.NavigationFor( numbers ),
+            _ => null
+        };
+        await ApplySourceTransformationsAsync( files, navigation is null ? null : navigation.RequireCurrent, ct );
         return files;
     }
 }
