@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
         switch ( command )
         {
             case PrintOutputCommand.ExportPdf:
-                if ( await SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ) is { } pdf && !_closed )
+                if ( await PickCurrentPrintPathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ) is { } pdf )
                 {
                     await ExportPrintPdfToAsync( pdf );
                 }
@@ -91,7 +91,7 @@ public sealed partial class StudioWindow
                 await ShowPrintPreflightAsync();
                 break;
             case PrintOutputCommand.Report:
-                if ( await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ) is { } reportPath && !_closed )
+                if ( await PickCurrentPrintPathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern ) is { } reportPath )
                 {
                     await ExportPrintReportToAsync( reportPath );
                 }
@@ -102,22 +102,31 @@ public sealed partial class StudioWindow
         }
     }
 
+    private async Task<string?> PickCurrentPrintPathAsync( string name, string pattern )
+    {
+        var current = CapturePrintOutputGuard( PrintPreview.View.Surface );
+        var path = await SaveLivePathAsync( name, pattern );
+        return path is not null && current() ? path : null;
+    }
+
     /// <summary>Saves the report the reader reviewed only while the print and surface it describes are still current.</summary>
     private async Task ShowPrintPreflightAsync()
     {
         if ( await PreflightPrintAsync() is not { } report || _closed )
             return;
 
-        var source = PrintSourceStamp();
+        var current = CapturePrintOutputGuard( report.Surface );
+        if ( !current() )
+            return;
         var choice = await Dialogs.PrintPreflightAsync( this, report );
-        if ( choice.Action == PrintPreflightAction.Close || !Current() )
+        if ( choice.Action == PrintPreflightAction.Close || !current() )
             return;
 
         var diagnostics = choice.Action == PrintPreflightAction.SaveDiagnostics;
         var path = diagnostics
             ? await SaveLivePathAsync( FilePatterns.PrintDiagnosticsFileName, FilePatterns.PrintDiagnosticsPattern )
             : await SaveLivePathAsync( FilePatterns.PrintReportFileName, FilePatterns.PrintReportPattern );
-        if ( path is null || !Current() )
+        if ( path is null || !current() )
             return;
 
         if ( diagnostics )
@@ -128,18 +137,22 @@ public sealed partial class StudioWindow
         {
             await ExportPrintReportToAsync( path, report );
         }
+    }
 
-        return;
+    /// <summary>Checks that a pending output still has the source and surface that opened its dialog.</summary>
+    private Func<bool> CapturePrintOutputGuard( PrintPreviewSurface surface )
+    {
+        var source = PrintSourceStamp();
 
-        bool Current()
+        return () =>
         {
             if ( _closed )
                 return false;
-            if ( source == PrintSourceStamp() && report.Surface == PrintPreview.View.Surface )
+            if ( source == PrintSourceStamp() && surface == PrintPreview.View.Surface )
                 return true;
             GlobalStatus.Text = UiText.PrintOutputSourceChanged;
             return false;
-        }
+        };
     }
 
     /// <summary>

@@ -166,6 +166,12 @@ internal sealed partial class GuiSuite
             Check( File.ReadAllText( diagnostics ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged && Preserved( book, bytes ),
                 "Preflight replaced diagnostics after the profile changed while choosing the destination, or changed the book" );
 
+            // Issue #470: the direct report and PDF commands also keep their original inputs through the destination picker.
+            var pdf = Path.Combine( TempDirectory, "print-stale-output.pdf" );
+            RefusesPickerChange( "print-export-pdf", pdf, () => ChangeSurface( PrintPreviewSurface.Sheets ) );
+            RefusesPickerChange( "print-conversion-report", report, () => StatePrint( studio, ( "paper", PrintSettingValue.Of( "A5" ) ) ) );
+            Check( Preserved( book, bytes ), "Refusing stale exports changed the revision" );
+
             studio.CloseTestSession();
             return;
 
@@ -177,6 +183,19 @@ internal sealed partial class GuiSuite
                 change();
                 Pump( pending );
                 Check( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, failure );
+            }
+
+            void RefusesPickerChange( string command, string destination, Action change )
+            {
+                File.WriteAllText( destination, previous );
+                studio.Files.SavePath = ( _, _ ) =>
+                {
+                    change();
+                    return Task.FromResult<string?>( destination );
+                };
+                Execute( studio, command );
+                Check( File.ReadAllText( destination ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged,
+                    $"{command} replaced its destination after the print changed during the picker" );
             }
 
             void ChangeSurface( PrintPreviewSurface surface ) => studio.PrintPreview.Change( ( view, _ ) => view with
