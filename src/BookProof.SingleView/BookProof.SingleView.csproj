@@ -34,7 +34,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.Core/BookProof.Core.csproj" />
-    <ProjectReference Include="../BookProof.Modules/BookProof.Modules.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <ProjectReference Include="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
     <ProjectReference Include="../BookProof.Generators/BookProof.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="$(AppSources)Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />

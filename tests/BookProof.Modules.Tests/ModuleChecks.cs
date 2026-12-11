@@ -1,9 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Modules;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Modules.Tests;
 
-internal sealed partial class CoreSuite
+internal static class ModuleChecks
 {
     private sealed class TestModule( ModuleDescriptor descriptor, Action<IServiceCollection>? register = null ) : IBookProofModule
     {
@@ -26,10 +25,12 @@ internal sealed partial class CoreSuite
         public void Dispose() => events.Add( "dispose " + id );
     }
 
-    private async Task ModuleChecks()
+    internal static int Run()
     {
+        var failed = 0;
+
         // #645: optional modules participate in ordering when present, and the input list is never the load order.
-        await Test( "Module composition deterministically orders required and enabled optional dependencies",
+        Test( "Module composition deterministically orders required and enabled optional dependencies",
             () =>
             {
                 ModuleId dictionary = new( "dictionary" ), workspace = new( "workspace" ), shell = new( "shell" );
@@ -44,11 +45,10 @@ internal sealed partial class CoreSuite
                 Check( ModuleComposition.Order( modules.Reverse() ).Select( module => module.Descriptor.Id ).SequenceEqual( all ) );
                 Check( ModuleComposition.Order( modules, new HashSet<ModuleId> { dictionary } )
                     .Select( module => module.Descriptor.Id ).SequenceEqual( [ shell, workspace ] ) );
-                return Task.CompletedTask;
             } );
 
         // #645: invalid compositions fail before registering anything, including an optional edge that closes a cycle.
-        await Test( "Module composition refuses duplicate IDs disabled dependencies and cycles before registration",
+        Test( "Module composition refuses duplicate IDs disabled dependencies and cycles before registration",
             () =>
             {
                 ModuleId reader = new( "reader" ), shell = new( "shell" );
@@ -62,11 +62,10 @@ internal sealed partial class CoreSuite
                 Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ module, dependency ] ) ),
                     "An optional edge closed a cycle without refusing composition" );
                 Check( registrations == 0 );
-                return Task.CompletedTask;
             } );
 
         // #645: module services start once in dependency order and are disposed on normal and failed startup.
-        await Test( "Module startup and disposal are owned by each workspace container",
+        Test( "Module startup and disposal are owned by each workspace container",
             () =>
             {
                 List<string> events = [];
@@ -81,11 +80,48 @@ internal sealed partial class CoreSuite
                 var failed = Startup( "failed", shell.Descriptor.Id, fail: true );
                 Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ failed, shell ] ) ) );
                 Check( events.SequenceEqual( [ "start shell", "start failed", "dispose failed", "dispose shell" ] ) );
-                return Task.CompletedTask;
+
+                return;
 
                 TestModule Startup( string id, ModuleId? dependency, bool fail = false ) =>
                     new( new( new( id ), dependency is { } required ? [ required ] : [] ),
                         services => services.AddSingleton<IModuleStartup>( _ => new TestStartup( id, events, fail ) ) );
             } );
+        return failed == 0 ? 0 : 1;
+
+        void Test( string name, Action body )
+        {
+            try
+            {
+                body();
+                Console.WriteLine( "PASS " + name );
+            }
+            catch ( Exception error )
+            {
+                Console.WriteLine( "FAIL " + name + ": " + error );
+                failed ++;
+            }
+        }
+    }
+
+    private static void Check( bool condition, string message = "Assertion failed" )
+    {
+        if ( !condition )
+        {
+            throw new InvalidOperationException( message );
+        }
+    }
+
+    private static bool Throws<TException>( Action action ) where TException : Exception
+    {
+        try
+        {
+            action();
+            return false;
+        }
+        catch ( TException )
+        {
+            return true;
+        }
     }
 }

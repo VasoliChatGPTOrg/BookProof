@@ -1,5 +1,17 @@
 {
   "schema": 1,
-  "modules": [],
+  "modules": [
+    {
+      "id": "BookProof.Module.Composition",
+      "version": "1.0.0",
+      "project": "src/BookProof.Modules/BookProof.Modules.csproj",
+      "tests": [
+        {
+          "project": "tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    }
+  ],
   "contracts": []
 }

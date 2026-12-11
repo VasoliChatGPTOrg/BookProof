@@ -56,7 +56,7 @@ and `tests` (objects with project and kind: test or run). Include all non-module
 references, generators, native assets and shared inputs that affect the package in inputs.
 Module source and tests stay in the full source solution for global analysis.
 
-Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" Project="../Example/Example.csproj" />`.
+Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" ProjectPath="../Example/Example.csproj" />`.
 Local and global source inspection builds use its project path; integrated CI resolves it
 into an exact-version PackageReference. Direct ProjectReference to a registered module is
 rejected in integrated mode. Module package tests must consume the package through the

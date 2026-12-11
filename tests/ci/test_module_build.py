@@ -1,6 +1,8 @@
 """Module orchestration regression tests (MOD-22/23)."""
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 from threading import Event
@@ -11,7 +13,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, write_references, verified_package, materialize, build_one, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_package, materialize, build_one, WORK, CACHE
+from scoped_quality import config
 
 
 def module(name, dependencies=()):
@@ -88,6 +91,60 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertIn('Use BookProofModuleReference instead of ProjectReference', targets)
             self.assertIn('Undeclared module dependency', targets)
             self.assertIn('BookProofResolvedModule', targets)
+
+    def test_composition_module_has_separate_owned_and_integrated_analysis(self):
+        # #667 and #670: the real pilot's source and tests are inspected in their
+        # module job and omitted from the integrated solution and Qodana scope.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        composition = plan(registry, tracked(ROOT))
+        pilot = next(m for m in composition['modules'] if m['id'] == 'BookProof.Module.Composition')
+        owned_projects = [pilot['project'], *(t['project'] for t in pilot['tests'])]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'BookProof.slnx').write_bytes((ROOT / 'BookProof.slnx').read_bytes())
+            write_references(root, composition)
+            solution = WORK + '/BookProof.Integrated.slnx'
+            projects = {p.get('Path') for p in ET.parse(root / solution).iter('Project')}
+            self.assertIn('../../src/BookProof.App/BookProof.App.csproj', projects)
+            for project in owned_projects:
+                self.assertNotIn('../../' + project, projects)
+
+        integrated = config(ROOT, solution, 'integration', 'all')
+        source = config(ROOT, WORK + '/Inspect.source.slnx', pilot['id'], 'source')
+        tests = config(ROOT, WORK + '/Inspect.tests.slnx', pilot['id'], 'tests')
+        source_root, test_root = (json.dumps(str(Path(p).parent)) for p in owned_projects)
+        self.assertIn(source_root, integrated)
+        self.assertIn(test_root, integrated)
+        self.assertNotIn(source_root, source)
+        self.assertIn(test_root, source)
+        self.assertIn(source_root, tests)
+        self.assertNotIn(test_root, tests)
+
+    @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
+    def test_binary_mode_msbuild_rejects_direct_references_to_registered_modules(self):
+        # #664 and #667: in binary mode direct references must fail through the
+        # generated guard, including when the checkout path has spaces.
+        pilot = module('A')
+        composition = plan({'schema': 1, 'modules': [pilot]}, inputs([pilot]))
+        with tempfile.TemporaryDirectory(prefix='module guard ') as tmp:
+            root = Path(tmp)
+            for name in ('Directory.Build.props', 'Directory.Build.targets', 'global.json'):
+                shutil.copy2(ROOT / name, root / name)
+            (root / 'BookProof.slnx').write_text('<Solution/>')
+            write_references(root, composition)
+            consumer = root / 'Consumer.csproj'
+            for reference, message in (
+                ('<ProjectReference Include="src/A/A.csproj" />', 'instead of ProjectReference'),
+                ('<PackageReference Include="BookProof.Module.A" Version="1.0.0" />', 'Use the locked BookProofModuleReference'),
+            ):
+                with self.subTest(reference=reference):
+                    consumer.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0'
+                                        '</TargetFramework></PropertyGroup><ItemGroup>' + reference + '</ItemGroup></Project>')
+                    result = subprocess.run(['dotnet', 'msbuild', str(consumer), '-t:BookProofValidateModuleReferences'],
+                                            cwd=root, capture_output=True, text=True, check=False)
+                    self.assertNotEqual(0, result.returncode)
+                    self.assertIn(message, result.stdout)
 
     def test_cache_miss_never_counts_as_verified(self):
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]

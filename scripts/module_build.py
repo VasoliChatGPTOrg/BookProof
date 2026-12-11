@@ -203,8 +203,8 @@ def write_references(root, composition):
                       Condition="'%(PackageReference.Identity)' == '" + m['id'] + "' And '%(PackageReference.BookProofResolvedModule)' != 'true'",
                       Text='Use the locked BookProofModuleReference for ' + m['id'])
         project = m['project']
-        expected = "$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../" + project + "'))"
-        ET.SubElement(guard, 'Error', Condition="'%(ProjectReference.FullPath)' == '" + expected + "'",
+        expected = "$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '../../" + project + "'))"
+        ET.SubElement(guard, 'Error', Condition="'%(ProjectReference.FullPath)' == " + expected,
                       Text='Use BookProofModuleReference instead of ProjectReference for ' + m['id'])
     write_xml(work / 'ModuleReferences.targets', targets)
     solution = ET.parse(root / 'BookProof.slnx').getroot()

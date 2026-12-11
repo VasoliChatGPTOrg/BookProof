@@ -16,7 +16,7 @@
   <!-- A module reference is a source reference in local/source-inspection builds,
        and an exact PackageReference in integrated CI. Never declare both. -->
   <ItemGroup Condition="'$(BookProofUsePrebuiltModules)' != 'true'">
-    <ProjectReference Include="@(BookProofModuleReference->'%(Project)')" />
+    <ProjectReference Include="@(BookProofModuleReference->'%(ProjectPath)')" />
   </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory).bookproof/modules/ModuleReferences.targets"
           Condition="'$(BookProofUsePrebuiltModules)' == 'true' And Exists('$(MSBuildThisFileDirectory).bookproof/modules/ModuleReferences.targets')" />
