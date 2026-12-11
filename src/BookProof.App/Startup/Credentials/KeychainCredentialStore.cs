@@ -121,20 +121,20 @@ internal sealed partial class KeychainCredentialStore : NativeCredentialStore
         private const string CoreFoundation = "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation";
 
         [ LibraryImport( Security ) ]
-        internal static partial int SecKeychainFindGenericPassword( nint keychain, uint serviceLength, byte[] service, uint accountLength, byte[] account,
+        internal static partial int SecKeychainFindGenericPassword( nint keychain, uint serviceLength, [ In ] byte[] service, uint accountLength, [ In ] byte[] account,
             out uint passwordLength, out nint password, out nint item );
 
         /// <summary>Finds the item without its password, so finding it never asks the user for access to the secret.</summary>
         [ LibraryImport( Security, EntryPoint = "SecKeychainFindGenericPassword" ) ]
-        internal static partial int FindItem( nint keychain, uint serviceLength, byte[] service, uint accountLength, byte[] account,
+        internal static partial int FindItem( nint keychain, uint serviceLength, [ In ] byte[] service, uint accountLength, [ In ] byte[] account,
             nint passwordLength, nint password, out nint item );
 
         [ LibraryImport( Security ) ]
-        internal static partial int SecKeychainAddGenericPassword( nint keychain, uint serviceLength, byte[] service, uint accountLength, byte[] account,
-            uint passwordLength, byte[] password, out nint item );
+        internal static partial int SecKeychainAddGenericPassword( nint keychain, uint serviceLength, [ In ] byte[] service, uint accountLength, [ In ] byte[] account,
+            uint passwordLength, [ In ] byte[] password, out nint item );
 
         [ LibraryImport( Security ) ]
-        internal static partial int SecKeychainItemModifyAttributesAndData( nint item, nint attributes, uint length, byte[] data );
+        internal static partial int SecKeychainItemModifyAttributesAndData( nint item, nint attributes, uint length, [ In ] byte[] data );
 
         [ LibraryImport( Security ) ]
         internal static partial int SecKeychainItemFreeContent( nint attributes, nint data );

@@ -144,7 +144,9 @@ class AnalyzerPolicyTests(unittest.TestCase):
         props = (ROOT / 'Directory.Build.props').read_text(encoding='utf-8')
         self.assertIn('<AnalysisMode>Recommended</AnalysisMode>', props)
         self.assertIn('<TreatWarningsAsErrors>true</TreatWarningsAsErrors>', props)
-        self.assertRegex(props, r"<AnalysisModePerformance Condition=\"[^\"]*/tests/[^\"]*\">None</AnalysisModePerformance>")
+        # #543: put the test-only condition on the MSBuild property group.
+        self.assertRegex(props, r'<PropertyGroup Condition="[^"]*/tests/[^"]*">\s*'
+                                r'<AnalysisModePerformance>None</AnalysisModePerformance>\s*</PropertyGroup>')
         self.assertIn('#620', props)
 
     # TD-75 (#621), acceptance "enable trim, single-file and AOT analyzers ... with narrowly justified exceptions only;

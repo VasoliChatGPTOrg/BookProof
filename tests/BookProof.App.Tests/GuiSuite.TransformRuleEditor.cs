@@ -344,6 +344,9 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Checks that one Undo restores both chapters as they were before an Apply and that Redo writes the changes again.</summary>
+    /// <param name="studio">The workspace where the edits were applied.</param>
+    /// <param name="first">The first chapter's source before Apply.</param>
+    /// <param name="second">The second chapter's source before Apply.</param>
     /// <param name="changed">The chapter the applied changes rewrote, which Redo must write again.</param>
     private static void CheckApplyUndoRedo( StudioWindow studio, string first, string second, string changed = "second.xhtml" )
     {

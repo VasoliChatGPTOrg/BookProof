@@ -145,7 +145,10 @@ internal static class EntityIndentHeuristic
     /// every accepted proposal has been written into <paramref name="book"/>. A paragraph is found again by its opening tag,
     /// which the proposal keeps, moved by the accepted edits before it in the same document.
     /// </summary>
+    /// <param name="book">The book after the accepted edits were applied.</param>
     /// <param name="accepted">Every accepted proposal of the run, in any order; only entity indents are formatted.</param>
+    /// <param name="profile">The validation profile that governs the formatting.</param>
+    /// <param name="ct">Cancels formatting of the accepted edits.</param>
     internal static async Task FormatAsync( Book book, IReadOnlyCollection<HeuristicProposal> accepted, ValidationProfile profile, CancellationToken ct )
     {
         foreach ( var document in accepted.GroupBy( proposal => proposal.Path, StringComparer.Ordinal ) )

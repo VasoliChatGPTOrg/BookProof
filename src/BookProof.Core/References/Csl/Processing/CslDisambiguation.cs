@@ -58,8 +58,11 @@ internal sealed class CslDisambiguation
     private readonly Dictionary<string, int> _textCounts = new( StringComparer.Ordinal );
     private int _renders;
 
+    /// <param name="style">The CSL style whose disambiguation options apply.</param>
+    /// <param name="items">The records indexed by their citation item IDs.</param>
     /// <param name="cited">The cited items in bibliography order, which orders the year suffixes.</param>
     /// <param name="render">The plain text of an item's cite in the form that decides ambiguity, with the current disambiguation.</param>
+    /// <param name="ct">Cancels disambiguation work.</param>
     internal CslDisambiguation( CslStyle style, IReadOnlyDictionary<string, CslItemData> items, ImmutableArray<string> cited, Func<string, string> render,
         CancellationToken ct )
     {

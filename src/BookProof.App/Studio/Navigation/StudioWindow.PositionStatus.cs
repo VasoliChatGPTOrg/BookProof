@@ -165,6 +165,12 @@ public sealed partial class StudioWindow
         SetPositionText( text, detail );
     }
 
+    /// <param name="map">The map that relates the book's source and printed positions.</param>
+    /// <param name="location">The source position whose status is shown.</param>
+    /// <param name="reading">Whether the location comes from the reading view.</param>
+    /// <param name="path">The source path displayed in the position detail.</param>
+    /// <param name="physical">The physical page number, when available.</param>
+    /// <param name="invalidDraft">Whether the source has an invalid draft.</param>
     /// <param name="references">The canonical references at the place (#608), shown apart from the source and print pages; empty unless chosen.</param>
     private void ShowBookPosition( NavigationMap map, DocumentLocation location, bool reading, string path, int physical, bool invalidDraft, ImmutableArray<string> references )
     {

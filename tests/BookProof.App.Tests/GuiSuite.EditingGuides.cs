@@ -74,6 +74,7 @@ internal sealed partial class GuiSuite
             PaintGuideControl( edit );
             Check( overlay is { Presenter: DesignParagraphPresenter, MarksDrawn: >= 5, IsHitTestVisible: false },
                 "The native editor did not draw its noninteractive guide overlay" );
+            SaveCapture( studio, "design-editor-guides.png" );
             var presenter = overlay.Presenter!;
             presenter.PreeditText = "č ";
             PaintGuideControl( edit );

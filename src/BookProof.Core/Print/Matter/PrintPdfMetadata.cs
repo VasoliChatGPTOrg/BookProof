@@ -52,7 +52,7 @@ public sealed record PrintPdfMetadata( DateTimeOffset? CreationDate, XElement? X
         ];
         string[] calibre = [ PrintOutputMetadata.SeriesKey, PrintOutputMetadata.SeriesIndexKey, PrintOutputMetadata.TitleSortKey, PrintOutputMetadata.AuthorSortKey ];
         var stated = xmpOnly.Where( field => field.Stated ).Select( field => field.Key ).ToImmutableArray();
-        if ( metadata.Published is not { } published && !pdfA )
+        if ( metadata.Published is null && !pdfA )
             return new( null, null, stated, [] );
 
         var description = new XElement( Rdf + "Description",
@@ -88,8 +88,8 @@ public sealed record PrintPdfMetadata( DateTimeOffset? CreationDate, XElement? X
 
         void Container( string property, string kind, params string[] values )
         {
-            var items = values.Where( value => value.Length > 0 ).Select( value => new XElement( Rdf + "li", value ) ).ToArray();
-            if ( items.Length > 0 )
+            var items = values.Where( value => value.Length > 0 ).Select( value => new XElement( Rdf + "li", value ) ).ToList();
+            if ( items.Count > 0 )
             {
                 description.Add( new XElement( DublinCore + property, new XElement( Rdf + kind, items ) ) );
             }
