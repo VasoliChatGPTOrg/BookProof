@@ -21,7 +21,7 @@ internal sealed class PrintFlow
     internal const string DocumentElement = "bookproof-document";
 
     /// <summary>The attribute that names the book path of the document an element came from.</summary>
-    private const string DocumentPathAttribute = "data-bookproof-document";
+    internal const string DocumentPathAttribute = "data-bookproof-document";
 
     /// <summary>
     /// Issue #588 (columns): the elements the documents of the book become, which carry their book path; the pages the print

@@ -273,6 +273,12 @@ internal sealed partial class CoreSuite
                 Check( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='en' xml:lang='en'>{english}</p>" ), ( "hyphenation", true ) ) ).Layout.Findings.IsEmpty,
                     "A language the engine hyphenates was reported as having no patterns" );
 
+                // Issue #588: the diagnostic points to the first chapter with a sample, even if the language appears earlier.
+                var chapters = await PrintContentsBook( null, "<p lang='hu'>Igen.</p>", $"<p lang='hu'>{hungarian}</p>", $"<p lang='hu'>{hungarian}</p>" );
+                var chapterFinding = ( await Print( chapters, ( "hyphenation", true ) ) ).Layout.Findings
+                    .Single( finding => finding.Kind == PrintFindingKind.HyphenationPatternsMissing );
+                Check( chapterFinding.DocumentPath == chapters.Documents[ 1 ].Path, "The hyphenation diagnostic did not identify the chapter that supplied its sample" );
+
                 // Issue #588: a repeated word without breakpoints must not exhaust the sample for a supported language.
                 const string repeated = "xxxxxxxx";
                 const string breakable = "internationalization";

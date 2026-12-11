@@ -105,7 +105,8 @@ public static class BookPrintService
         if ( breaks.Hyphenates )
         {
             findings.AddRange( PrintHyphenationLanguages.WithoutPatterns( flow.Xhtml, cancellationToken )
-                .Select( tag => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing, ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, tag ) ) ) );
+                .Select( missing => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing,
+                    ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, missing.Language ), missing.DocumentPath ) ) );
         }
 
         var options = new HtmlDocumentOptions

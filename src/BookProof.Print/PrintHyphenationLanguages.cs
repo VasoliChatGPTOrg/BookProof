@@ -21,9 +21,10 @@ internal static partial class PrintHyphenationLanguages
 
     /// <summary>
     /// The languages of the flow's body text, by the tags it states and in the order they first appear, none of
-    /// whose long words the engine hyphenates. Text without a language and a language without a long word are not judged.
+    /// whose long words the engine hyphenates, with the first source chapter that supplied a sample for each language.
+    /// Text without a language and a language without a long word are not judged.
     /// </summary>
-    internal static ImmutableArray<string> WithoutPatterns( string xhtml, CancellationToken cancellationToken )
+    internal static ImmutableArray<( string Language, string? DocumentPath )> WithoutPatterns( string xhtml, CancellationToken cancellationToken )
     {
         using var document = new HtmlParser().ParseDocument( xhtml );
         if ( document.Body is not { } body )
@@ -38,7 +39,7 @@ internal static partial class PrintHyphenationLanguages
             cancellationToken.ThrowIfCancellationRequested();
             if ( item.Node is IText text )
             {
-                Probe( text.Data, item.Language, probes, order, cancellationToken );
+                Probe( text, item.Language, probes, order, cancellationToken );
                 continue;
             }
 
@@ -52,7 +53,7 @@ internal static partial class PrintHyphenationLanguages
             }
         }
 
-        return [ .. order.Where( tag => probes[ tag ] is { Words.Count: > 0, Breaks: false } ) ];
+        return [ .. order.Where( tag => probes[ tag ] is { Words.Count: > 0, Breaks: false } ).Select( tag => ( tag, probes[ tag ].DocumentPath ) ) ];
     }
 
     /// <summary>The language an element states for itself, by <c>lang</c> or <c>xml:lang</c>; null where it states none.</summary>
@@ -60,7 +61,7 @@ internal static partial class PrintHyphenationLanguages
         ( element.GetAttribute( MarkupAttributes.Lang ) ?? element.GetAttribute( MarkupAttributes.XmlLang ) ) is { Length: > 0 } tag ? tag.Trim() : null;
 
     /// <summary>Asks the engine's hyphenator to break the long words of one text in its language until one breaks or the probe of that language is spent.</summary>
-    private static void Probe( string text, string? language, Dictionary<string, LanguageProbe> probes, List<string> order,
+    private static void Probe( IText text, string? language, Dictionary<string, LanguageProbe> probes, List<string> order,
         CancellationToken cancellationToken )
     {
         if ( string.IsNullOrEmpty( language ) )
@@ -73,7 +74,7 @@ internal static partial class PrintHyphenationLanguages
             order.Add( language );
         }
 
-        foreach ( Match word in Letters().Matches( text ) )
+        foreach ( Match word in Letters().Matches( text.Data ) )
         {
             cancellationToken.ThrowIfCancellationRequested();
             if ( probe.Breaks || probe.Words.Count >= MaximumProbedWordsPerLanguage )
@@ -81,6 +82,7 @@ internal static partial class PrintHyphenationLanguages
             if ( word.Length < ShortestProbedWord )
                 continue;
 
+            probe.DocumentPath ??= text.ParentElement?.Closest( PrintFlow.BookDocuments )?.GetAttribute( PrintFlow.DocumentPathAttribute );
             var candidate = word.Value;
             if ( probe.Words.Add( candidate ) )
             {
@@ -97,6 +99,8 @@ internal static partial class PrintHyphenationLanguages
     private sealed class LanguageProbe
     {
         public HashSet<string> Words { get; } = new( StringComparer.Ordinal );
+
+        public string? DocumentPath { get; set; }
 
         public bool Breaks { get; set; }
     }
