@@ -52,13 +52,22 @@ internal sealed partial class GuiSuite
 
             SettleAnnouncer();
             var settled = announcer.SpokenCount;
+            var changes = Find<ListBox>( studio, "StudioChanges" );
+            var initial = changes.SelectedIndex;
+            Check( initial >= 0 && changes.ItemCount > 1, "The comparison needs two selectable changes" );
+            var next = ( initial + 1 ) % changes.ItemCount;
+            // Issues #58 and #669: model a burst from the native list. The Next command waits for source navigation,
+            // so waiting between selections can leave a genuine quiet period on a busy runner.
             for ( var step = 0; step < 5; step ++ )
             {
-                Execute( studio, "next" );
+                changes.SelectedIndex = step % 2 == 0 ? next : initial;
             }
+
+            Pump( () => studio.SelectedChangeTask );
             SettleAnnouncer();
-            var changes = Find<ListBox>( studio, "StudioChanges" );
-            Check( announcer.SpokenCount == settled + 1 && announcer.Region.Text!.Contains( $"{( ( TextChange ) changes.SelectedItem! ).Number}" ),
+            var caption = Find<TextBlock>( studio, "StudioCorrectionCaption" ).Text;
+            Check( changes.SelectedIndex == next && !string.IsNullOrEmpty( caption ) && announcer.SpokenCount == settled + 1
+                && announcer.Region.Text?.Contains( caption, StringComparison.Ordinal ) == true,
                 $"Change navigation spoke {announcer.SpokenCount - settled} times: {announcer.Region.Text}" );
 
             Execute( studio, "mode-edit", "view-code" );
