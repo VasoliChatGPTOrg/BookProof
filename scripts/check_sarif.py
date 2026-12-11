@@ -53,7 +53,9 @@ def annotations(report, limit=LISTED_FINDINGS):
         line = (location.get('region') or {}).get('startLine')
         message = ' '.join(((result.get('message') or {}).get('text') or '').split())
         place = ''.join([f' file={path}' if path else '', f',line={line}' if path and line else ''])
-        lines.append(f"::error{place}::{result.get('ruleId') or 'finding'}: {message}".rstrip())
+        # GitHub retains the message in the log after reaching its annotation limit.
+        address = f'{path}:{line}: ' if path and line else f'{path}: ' if path else ''
+        lines.append(f"::error{place}::{address}{result.get('ruleId') or 'finding'}: {message}".rstrip())
     return lines
 
 

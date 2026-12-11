@@ -63,8 +63,8 @@ internal sealed class PrintIndexCollation
 
         return listed
             .OrderBy( item => Rank( Of( term( item ) ) ) )
-            .ThenBy( item => term( item ), Comparer<string>.Create( ( left, right ) => _groups[ Of( left ) ].Terms.Compare( left, right ) ) )
-            .ThenBy( item => term( item ), StringComparer.Ordinal );
+            .ThenBy( term, Comparer<string>.Create( ( left, right ) => _groups[ Of( left ) ].Terms.Compare( left, right ) ) )
+            .ThenBy( term, StringComparer.Ordinal );
     }
 
     /// <summary>Whether two terms sorted by <see cref="Sorted{T}"/> are one term of the index.</summary>

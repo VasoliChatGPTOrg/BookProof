@@ -35,7 +35,7 @@ class SarifGateTests(unittest.TestCase):
         report = sarif([{'ruleId': 'UnusedMember.Local', 'message': {'text': 'Unused\n  method'},
                          'locations': [{'physicalLocation': {'artifactLocation': {'uri': 'src/A.cs'}, 'region': {'startLine': 4}}}]},
                         {'ruleId': 'Other'}])
-        self.assertEqual(['::error file=src/A.cs,line=4::UnusedMember.Local: Unused method', '::error::Other:'], annotations(report))
+        self.assertEqual(['::error file=src/A.cs,line=4::src/A.cs:4: UnusedMember.Local: Unused method', '::error::Other:'], annotations(report))
         self.assertEqual(1, len(annotations(report, limit=1)))
 
     def test_missing_or_failed_analysis_is_not_clean(self):

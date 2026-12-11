@@ -52,12 +52,8 @@ public sealed record CitationLibrary
         }
 
         var records = new HashSet<BibliographicKey>();
-        if ( Items.Any( item => item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) ) )
-        {
-            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
-        }
-
-        if ( Bibliography?.AdditionalItems.Any( key => !records.Contains( key ) ) == true )
+        if ( Items.Any( item => item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) ) ||
+            Bibliography?.AdditionalItems.Any( key => !records.Contains( key ) ) == true )
         {
             throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
         }

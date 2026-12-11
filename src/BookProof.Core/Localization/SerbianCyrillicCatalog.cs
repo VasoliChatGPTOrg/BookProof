@@ -297,14 +297,16 @@ public static partial class SerbianCyrillicCatalog
             if ( word.Any( character => char.IsDigit( character ) || character == '_' ) || KeptWords.Contains( word ) )
                 return word;
             var capitals = word.Length > 1 && !word.Any( char.IsLower );
-            if ( capitals && !SerbianCapitalWords.Contains( word ) )
+            switch ( capitals )
             {
-                review.Problems.Add( $"{entry}: the word in capitals {word} is neither a kept word nor a Serbian capital word." );
-                return word;
+                case true when !SerbianCapitalWords.Contains( word ):
+                    review.Problems.Add( $"{entry}: the word in capitals {word} is neither a kept word nor a Serbian capital word." );
+                    return word;
+                case false when word.Skip( 1 ).Any( char.IsUpper ):
+                    return word;
+                default:
+                    return Converted( word ) ?? word;
             }
-            if ( !capitals && word.Skip( 1 ).Any( char.IsUpper ) )
-                return word;
-            return Converted( word ) ?? word;
         }
 
         /// <summary>A Latin word in Cyrillic, or null when it is not one; a digraph the exceptions do not decide is reported.</summary>

@@ -178,13 +178,14 @@ public static class PrintPdfPreflight
         }
 
         var statesAccessible = settings.Format == PrintPdfFormat.PdfUA1;
-        if ( statesAccessible && claims.PdfUA != UniversalAccessibilityPart )
+        switch ( statesAccessible )
         {
-            yield return Warning( ErrorText.PrintPdfAccessibleNotClaimed );
-        }
-        else if ( !statesAccessible && claims.PdfUA is { } part )
-        {
-            yield return Contradiction( ErrorText.Format( ErrorText.PrintPdfClaimDiffers, Level( "PDF/UA-", null ), "PDF/UA-" + part ) );
+            case true when claims.PdfUA != UniversalAccessibilityPart:
+                yield return Warning( ErrorText.PrintPdfAccessibleNotClaimed );
+                break;
+            case false when claims.PdfUA is { } part:
+                yield return Contradiction( ErrorText.Format( ErrorText.PrintPdfClaimDiffers, Level( "PDF/UA-", null ), "PDF/UA-" + part ) );
+                break;
         }
 
         if ( claims.PdfUA is { } accessible )

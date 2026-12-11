@@ -166,11 +166,7 @@ public static class PrintFinishing
     /// Whether every back is printed on its own sheet: right after its front on a duplex printer, or, for manual duplex, in
     /// the order the fronts were printed, since the person feeds the printed stack again as it came out.
     /// </summary>
-    private static bool FedInOrder( PrintImpositionPlan plan )
-    {
-        if ( plan.Settings.Duplex == PrintSheetDuplex.Manual )
-            return plan.Sides.Where( side => !side.Back ).Select( side => side.Sheet ).SequenceEqual( plan.Sides.Where( side => side.Back ).Select( side => side.Sheet ) );
-
-        return plan.Sides.Select( ( side, index ) => !side.Back || ( index > 0 && plan.Sides[ index - 1 ] is { Back: false } front && front.Sheet == side.Sheet ) ).All( fed => fed );
-    }
+    private static bool FedInOrder( PrintImpositionPlan plan ) => plan.Settings.Duplex == PrintSheetDuplex.Manual
+        ? plan.Sides.Where( side => !side.Back ).Select( side => side.Sheet ).SequenceEqual( plan.Sides.Where( side => side.Back ).Select( side => side.Sheet ) )
+        : plan.Sides.Select( ( side, index ) => !side.Back || ( index > 0 && plan.Sides[ index - 1 ] is { Back: false } front && front.Sheet == side.Sheet ) ).All( fed => fed );
 }

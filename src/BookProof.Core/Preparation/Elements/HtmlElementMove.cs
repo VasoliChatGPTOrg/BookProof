@@ -152,7 +152,7 @@ public static class HtmlMovePipeline
     }
 
     private static IEnumerable<SourceElement> Elements( IEnumerable<int> starts, Dictionary<int, SourceElement> byStart ) =>
-        starts.Select( start => byStart.GetValueOrDefault( start ) ).OfType<SourceElement>();
+        starts.Select( byStart.GetValueOrDefault ).OfType<SourceElement>();
 
     /// <summary>The document's frame never moves: html, head and body stay where they are.</summary>
     private static bool IsFrame( SourceElement element ) => element.Local is HtmlTags.Html or HtmlTags.Head or HtmlTags.Body;

@@ -54,7 +54,7 @@ internal static partial class ReferenceSystemFile
         if ( library.SchemaVersion == ReferenceSystemLibrary.CurrentVersion )
             return library;
         if ( laterMembers || library.SchemaVersion == ReferenceSystemLibrary.FirstVersion && !library.Coordinates.IsDefault &&
-            library.Coordinates.Any( coordinate => coordinate?.Provenance is not null ) )
+            library.Coordinates.Any( coordinate => coordinate is { Provenance: not null } ) )
         {
             throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
         }

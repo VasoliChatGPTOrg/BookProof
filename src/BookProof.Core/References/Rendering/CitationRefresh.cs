@@ -361,14 +361,12 @@ public static partial class CitationRefresh
     /// in the text of a note; an in-text style moves one out of its footnote; otherwise it is rewritten where it is when its rendering
     /// changed.
     /// </summary>
-    private static Rewrite? RewriteOf( bool noteStyle, CitationNote? note, RefreshedDocument source, SourceElement element, CslRenderedCitation output )
+    private static Rewrite? RewriteOf( bool noteStyle, CitationNote? note, RefreshedDocument source, SourceElement element, CslRenderedCitation output ) => ( noteStyle, note ) switch
     {
-        if ( noteStyle && note is null && !CitationNotes.InNote( source.Elements, element.Start ) )
-            return Rewrite.IntoNote;
-        if ( !noteStyle && note is not null )
-            return Rewrite.IntoText;
-        return source.Content( element ) != output.Xhtml ? Rewrite.InPlace : null;
-    }
+        ( true, null ) when !CitationNotes.InNote( source.Elements, element.Start ) => Rewrite.IntoNote,
+        ( false, not null ) => Rewrite.IntoText,
+        _ => source.Content( element ) != output.Xhtml ? Rewrite.InPlace : null
+    };
 
     /// <summary>Whether the generated citation's place, its element or its note reference, lies inside the anchored text of another citation in its document.</summary>
     private static bool InsideLinkedText( CitationReadingOrder order, RefreshedDocument document, ReadingOrderCitation generated, SourceElement place, string text ) =>

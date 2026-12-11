@@ -23,10 +23,8 @@ public sealed partial class EditingSession
         {
             throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
         }
-        if ( !preview.CanApply )
-        {
-            throw new BookOperationRefusedException( ErrorText.HtmlMoveRefused );
-        }
-        return ApplySourceTransformationsAsync( preview.Changes, ct );
+        return preview.CanApply
+            ? ApplySourceTransformationsAsync( preview.Changes, ct )
+            : throw new BookOperationRefusedException( ErrorText.HtmlMoveRefused );
     }
 }
