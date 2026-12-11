@@ -75,13 +75,6 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
     }
 
-    private static bool ContainsProofingSearch( ProofingDiagnostic finding, string search ) => search.Length == 0 ||
-        new[]
-        {
-            finding.MatchText, finding.Evidence, finding.Path, finding.Suggestion?.After
-        }
-            .Any( text => text?.Contains( search, StringComparison.OrdinalIgnoreCase ) == true );
-
     /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
     private ProofingFindingContext? ProofingIssueContext( ProofingDiagnostic finding ) =>
         CurrentProofingQueue?.Request.Sources.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } source
@@ -122,12 +115,16 @@ public sealed partial class StudioWindow
         return [ .. queue.Findings
             .Where( finding => filter != ProofingFilter.Unresolved || finding.Resolution == FindingResolution.Open )
             .Select( finding => new ProofingFindingRow( finding.Diagnostic, finding.Resolution ) )
-            .Where( row => Listed( row.Finding ) )
+            .Where( Listed )
             .OrderBy( row => sourceOrder.GetValueOrDefault( row.Finding.Path ) )
             .ThenBy( row => row.Finding.Range.Offset ) ];
 
-        bool Listed( ProofingDiagnostic finding ) => OfFilteredKind( finding ) && ContainsProofingSearch( finding, search ) &&
-            !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding );
+        bool Listed( ProofingFindingRow row )
+        {
+            var finding = row.Finding;
+            return OfFilteredKind( finding ) && ProofingIssuesPanel.Matches( row, search ) &&
+                !State.DisabledProofingRules.Any( rule => rule.Blocks( finding ) ) && !ProofingLanguages.Excludes( State.DisabledProofingLanguages, finding ) && !IsKnownProofingTerm( finding );
+        }
 
         bool OfFilteredKind( ProofingDiagnostic finding ) => filter switch
         {

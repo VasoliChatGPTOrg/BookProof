@@ -122,6 +122,11 @@ internal sealed class ProofingIssuesPanel
     private static ViewChoice<ProofingFindingRow> Row( ProofingFindingRow row ) =>
         new( row, UiText.Format( UiText.ProofingFindingRow, Caption( row.Status ), ProofingResultsDialog.Row( row.Finding ).Caption ) );
 
+    internal static bool Matches( ProofingFindingRow row, string search ) => search.Length == 0 ||
+        FindingsTable.Matches( TableRow( row ), search ) ||
+        row.Finding.MatchText?.Contains( search, StringComparison.OrdinalIgnoreCase ) == true ||
+        row.Finding.Suggestion?.After.Contains( search, StringComparison.OrdinalIgnoreCase ) == true;
+
     /// <summary>
     /// The finding as a row of the shared findings table. Proofing never blocks export and every finding is a proposal for a
     /// person to review against dictionaries and rules, so each one has the suggestion severity.

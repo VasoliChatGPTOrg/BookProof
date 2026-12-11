@@ -54,7 +54,8 @@ internal sealed partial class GuiSuite
     }
 
     // Issue #464: the findings table is searchable, previous and next move within what it shows, and the selected finding
-    // shows its exact range with its context. Searching never changes the book or the editor's position.
+    // shows its exact range with its context. Search also matches the displayed severity, category and source location.
+    // Searching never changes the book or the editor's position.
     private void CheckProofingIssueSearch()
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>\n<p>ﬀ and ﬃ.</p></body></html>";
@@ -75,6 +76,12 @@ internal sealed partial class GuiSuite
             && detail.Contains( UiText.Format( UiText.ProofingIssueLine, 2, offset - source.IndexOf( '\n' ) ), StringComparison.Ordinal ),
             "The selected finding did not show its context, line and column: " + detail );
 
+        search.Text = UiText.SuggestionLabel;
+        Check( list.ItemCount == 2, "The search did not match the displayed severity" );
+        search.Text = UiText.TypographyGroup;
+        Check( list.ItemCount == 2, "The search did not match the displayed category" );
+        search.Text = UiText.Format( UiText.ProofingFindingLocation, "book.xhtml", offset );
+        Check( list.ItemCount == 1, "The search did not match the displayed location" );
         search.Text = "missing";
         Check( list.ItemCount == 0, "A search that matches nothing still listed findings" );
         search.Text = "";
@@ -85,7 +92,7 @@ internal sealed partial class GuiSuite
     // Issue #464 (a status for accepted and ignored findings, which gives the Unresolved filter its meaning): the table keeps
     // a finding that was ignored or accepted, with its status, until the next check, so the reader sees what was decided;
     // corrections refuse it, previous and next skip it, going to an accepted finding shows its correction, and the
-    // Unresolved filter hides both. One Undo restores the book.
+    // Unresolved filter hides both. Search finds either result by its localized status. One Undo restores the book.
     private void CheckProofingFindingStatus()
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>"
@@ -124,6 +131,11 @@ internal sealed partial class GuiSuite
         Check( list.ItemCount == 0, "The Unresolved filter listed resolved findings" );
         Execute( studio, "proof-filter-all" );
         Check( list.ItemCount == 2 );
+        var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
+        search.Text = UiText.ProofingStatusIgnored;
+        Check( list.ItemCount == 1 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal ) );
+        search.Text = UiText.ProofingStatusAccepted;
+        Check( list.ItemCount == 1 && Row( 0 ).StartsWith( UiText.ProofingStatusAccepted, StringComparison.Ordinal ) );
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
