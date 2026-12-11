@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_package, materialize, build_one, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, WORK, CACHE
 from scoped_quality import config
 
 
@@ -176,7 +176,11 @@ class ModuleBuildTests(unittest.TestCase):
                 first = materialize(root, plan(registry, files))
                 self.assertEqual(3, len(builds))
                 builds.clear()
-                self.assertEqual(first, materialize(root, plan(registry, files)))
+                # #670: a warm cache can assemble the same composition without
+                # scanners, but a corrupt entry must require full verification.
+                cached_plan = plan(registry, files)
+                self.assertTrue(all(cached_package(root, m) for m in cached_plan['modules']))
+                self.assertEqual(first, materialize(root, cached_plan, cache_only=True))
                 self.assertEqual([], builds)
                 files['src/A/changed.cs'] = ('100644', 'changed')
                 second = materialize(root, plan(registry, files))
@@ -185,7 +189,12 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertEqual(first[2]['version'], second[2]['version'])
                 (root / CACHE / second[2]['package']).write_bytes(b'corrupt')
                 builds.clear()
-                materialize(root, plan(registry, files))
+                updated_plan = plan(registry, files)
+                self.assertFalse(cached_package(root, updated_plan['modules'][2]))
+                with self.assertRaisesRegex(RuntimeError, 'Verified cached module is missing or invalid'):
+                    materialize(root, updated_plan, cache_only=True)
+                self.assertEqual([], builds)
+                materialize(root, updated_plan)
                 self.assertEqual(['BookProof.Module.C'], builds)
 
     def test_independent_modules_overlap_but_dependent_waits_for_verified_package(self):
@@ -243,6 +252,16 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertIn('python3 scripts/module_build.py build', workflow)
         self.assertIn('name: bookproof-module-composition', workflow)
         self.assertEqual(1, json.loads((ROOT / 'build/modules.json').read_text())['schema'])
+
+    def test_module_job_checks_receipts_before_deciding_whether_to_start_scanners(self):
+        # #670: cache service hits alone do not authorize skipping verification.
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        job = workflow.split('\n  module-builds:\n', 1)[1].split('\n  module-fixes:\n', 1)[0]
+        probe = job.index('python3 scripts/module_build.py cache-status')
+        self.assertLess(probe, job.index('github/codeql-action/setup-codeql@v4'))
+        self.assertIn("if: steps.module-cache-status.outputs.all_verified == 'true'\n"
+                      '        run: python3 scripts/module_build.py build --cache-only', job)
+        self.assertIn('python3 scripts/module_build.py build --jb', job)
 
 
 if __name__ == '__main__':

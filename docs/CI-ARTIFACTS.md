@@ -48,9 +48,8 @@ and uncheck deletion. A normal manual run applies the policy immediately.
 ## Prebuilt modules (MOD-22 / MOD-23)
 
 The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
-`build/modules.json` intentionally contains zero modules; no SDK setup, package cache,
-module build or module artifact is needed in that case. After preparation and the required pre-build
-quality gate, platform jobs start directly. For registered modules, each entry names its `id` (BookProof.Module.*),
+`build/modules.json` includes the composition pilot `BookProof.Module.Composition`.
+An empty registry skips module setup, package cache and module jobs. For registered modules, each entry names its `id` (BookProof.Module.*),
 base `version`, `project`, `dependencies` (package IDs), `inputs` (tracked shared paths/globs)
 and `tests` (objects with project and kind: test or run). Include all non-module project
 references, generators, native assets and shared inputs that affect the package in inputs.
@@ -67,8 +66,9 @@ concurrently in isolated worktrees; each module waits only for its declared depe
 Every new package must pass its own source inspection before Release build, and package tests
 have their own inspection before test execution. The Debug bootstrap exists only for analysis;
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate
-to downstream module fingerprints. The immutable cache is best-effort; eviction requires a
-rebuild, not a stale reference. The current build's composition lock, exact packages, generated
+to downstream module fingerprints. On a full verified cache hit, the module job assembles the
+composition without starting the SDK or inspection tools. Missing or invalid receipts require
+the normal inspection, build and test path. The current build's composition lock, exact packages, generated
 MSBuild references and filtered solution are passed to all platform jobs as one verified artifact.
 No platform job rebuilds a registered module from source. The integrated InspectCode gate
 uses the filtered integration solution and the locked binary modules. Qodana and CodeQL use the same scoped source composition and gate platform builds.

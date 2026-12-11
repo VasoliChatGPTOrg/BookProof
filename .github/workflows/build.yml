@@ -106,11 +106,6 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        env:
-          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
-        with:
-          dotnet-version: '11.0.100'
       - name: Restore previously built immutable module packages
         id: module-cache
         uses: actions/cache/restore@v5
@@ -118,16 +113,31 @@ jobs:
           path: .bookproof/module-cache
           key: bookproof-modules-v1-${{ needs.prepare.outputs.module_key }}
           restore-keys: bookproof-modules-v1-
+      - name: Verify all required cached packages and receipts
+        id: module-cache-status
+        run: python3 scripts/module_build.py cache-status
+      - uses: actions/setup-dotnet@v6
+        if: steps.module-cache-status.outputs.all_verified == 'false'
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
       - name: Install shared module inspection tools
+        if: steps.module-cache-status.outputs.all_verified == 'false'
         run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
       - uses: github/codeql-action/setup-codeql@v4
+        if: steps.module-cache-status.outputs.all_verified == 'false'
         id: module-codeql
         with:
           languages: csharp
       - name: Clean, inspect, test and build the ready modules; lock integrated references
+        if: steps.module-cache-status.outputs.all_verified == 'false'
         env:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
         run: python3 scripts/module_build.py build --jb "$RUNNER_TEMP/resharper/jb" --codeql "${{ steps.module-codeql.outputs.codeql-path }}" --workers 2
+      - name: Lock the composition using verified packages
+        if: steps.module-cache-status.outputs.all_verified == 'true'
+        run: python3 scripts/module_build.py build --cache-only
       - name: Retain verified module cleanup patches
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

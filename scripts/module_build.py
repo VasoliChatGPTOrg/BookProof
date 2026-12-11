@@ -306,6 +306,11 @@ def package_name(module):
     return module['id'] + '.' + module['version'] + '.nupkg'
 
 
+def cached_package(root, module):
+    package = root / CACHE / package_name(module)
+    return verified_package(package, package.with_suffix('.nupkg.json'), module)
+
+
 def build_one(root, module, jb, report_dir, codeql=None):
     """One shared sequential pipeline; a failed inspection cannot publish."""
     feed = root / WORK / 'feed'
@@ -375,7 +380,7 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None):
                 invoke(root, 'sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(checkout))
 
 
-def materialize(root, composition, jb='jb', workers=1, codeql=None):
+def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=False):
     work = root / WORK
     cache = root / CACHE
     feed = work / 'feed'
@@ -412,12 +417,13 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None):
                 if not set(m['resolved_dependencies']).issubset(finished):
                     continue
                 name = package_name(m)
-                package, receipt = cache / name, cache / (name + '.json')
-                if verified_package(package, receipt, m):
+                if cached_package(root, m):
                     destination = feed / name
-                    shutil.copy2(package, destination)
+                    shutil.copy2(cache / name, destination)
                     record(m, destination, True)
                     del pending[key]
+                elif cache_only:
+                    raise RuntimeError(f'Verified cached module is missing or invalid: {name}')
                 elif len(running) < workers:
                     running[pool.submit(execute, m)] = m
                     del pending[key]
@@ -480,11 +486,12 @@ def run_contract(root, composition, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract'))
+    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'cache-status'))
     parser.add_argument('--jb', default='jb')
     parser.add_argument('--codeql')
     parser.add_argument('--contract')
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--cache-only', action='store_true', help='Materialize only verified cached packages')
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('--workers must be positive')
@@ -508,10 +515,18 @@ def main():
                 for name, value in outputs.items():
                     print(f'{name}={value}', file=out)
         return
+    if args.mode == 'cache-status':
+        complete = all(cached_package(ROOT, m) for m in composition['modules'])
+        status = 'true' if complete else 'false'
+        print(f'all_verified={status}')
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                print(f'all_verified={status}', file=out)
+        return
     if composition['modules']:
-        if not args.codeql:
+        if not args.cache_only and not args.codeql:
             parser.error('A real module build requires the CodeQL executable')
-        materialize(ROOT, composition, args.jb, args.workers, args.codeql)
+        materialize(ROOT, composition, args.jb, args.workers, args.codeql, cache_only=args.cache_only)
 
 
 if __name__ == '__main__':
