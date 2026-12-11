@@ -67,12 +67,7 @@ public sealed partial class StudioWindow
     private void SetProofingSearch( string text )
     {
         _proofingSearch = ( State, text );
-        // A finding the filter hides is no longer the one the commands act on.
-        if ( _activeProofingIssue is { } active && !VisibleProofingIssues().Contains( active ) )
-        {
-            _activeProofingIssue = null;
-        }
-        UpdateContentCommands();
+        RefreshFilteredProofingIssues();
     }
 
     /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
@@ -92,7 +87,17 @@ public sealed partial class StudioWindow
             _ => ProofingFilter.All
         };
         _proofingFilter = ( State, filter );
-        UpdateProofingCounter();
+        RefreshFilteredProofingIssues();
+    }
+
+    /// <summary>Selection follows the listed rows, including resolved findings that can still be revealed.</summary>
+    private void RefreshFilteredProofingIssues()
+    {
+        if ( _activeProofingIssue is { } active && !ListedProofingFindings().Any( row => row.Finding == active ) )
+        {
+            _activeProofingIssue = null;
+        }
+        UpdateContentCommands();
     }
 
     /// <summary>The findings the correction commands act on: the listed findings that are still unresolved.</summary>

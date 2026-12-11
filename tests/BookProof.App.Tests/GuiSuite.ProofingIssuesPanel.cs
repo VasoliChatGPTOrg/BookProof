@@ -150,11 +150,18 @@ internal sealed partial class GuiSuite
         Execute( studio, "proof-issue-next" );
         Check( studio.GlobalStatus.Text == UiText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );
 
-        Execute( studio, "proof-filter-unresolved" );
-        Check( list.ItemCount == 0, "The Unresolved filter listed resolved findings" );
-        Execute( studio, "proof-filter-all" );
-        Check( list.ItemCount == 2 );
+        // Issue #464: filtering keeps an accepted row selected while it is visible, and discards the selection when hidden.
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
+        search.Text = UiText.ProofingStatusAccepted;
+        Check( list is { ItemCount: 1, SelectedIndex: 0 } && studio.CommandUnavailable( "proof-issue-reveal" ) is null &&
+               studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved,
+            "Searching for the selected accepted finding cleared it or allowed a correction" );
+        search.Text = "";
+        Execute( studio, "proof-filter-unresolved" );
+        Check( list is { ItemCount: 0, SelectedIndex: - 1 } && studio.CommandUnavailable( "proof-issue-reveal" ) is not null,
+            "The Unresolved filter listed resolved findings or kept their selection actionable" );
+        Execute( studio, "proof-filter-all" );
+        Check( list is { ItemCount: 2, SelectedIndex: - 1 }, "Clearing the filter reactivated a hidden finding" );
         search.Text = UiText.ProofingStatusIgnored;
         Check( list.ItemCount == 1 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal ) );
         search.Text = UiText.ProofingStatusAccepted;
