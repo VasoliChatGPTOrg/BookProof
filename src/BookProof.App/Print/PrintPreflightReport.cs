@@ -159,9 +159,14 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         }
 
         var ( inspection, checks ) = Inspect( print, profile, surface );
+        if ( print.Pdf( surface ).IsDefaultOrEmpty && items.All( item => item.Severity != PrintPreflightSeverity.Blocking ) )
+        {
+            items.Add( new( PrintPreflightSeverity.Blocking, ErrorText.ThePrintHasNothingToWrite ) );
+        }
+
         items.AddRange( checks.Select( check => new PrintPreflightItem( check.Severity switch
         {
-            PrintPdfCheckSeverity.Contradiction => PrintPreflightSeverity.Blocking,
+            PrintPdfCheckSeverity.Contradiction or PrintPdfCheckSeverity.Unreadable => PrintPreflightSeverity.Blocking,
             PrintPdfCheckSeverity.Warning => PrintPreflightSeverity.Warning,
             _ => PrintPreflightSeverity.Note
         }, check.Message ) ) );
@@ -193,7 +198,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         }
         catch ( InvalidDataException )
         {
-            return ( null, [ new( PrintPdfCheckSeverity.Warning, ErrorText.ThePrintPdfCannotBeReadBack ) ] );
+            return ( null, [ new( PrintPdfCheckSeverity.Unreadable, ErrorText.ThePrintPdfCannotBeReadBack ) ] );
         }
     }
 }

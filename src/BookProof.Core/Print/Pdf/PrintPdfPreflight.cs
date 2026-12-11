@@ -1,9 +1,9 @@
 namespace Vipl.BookProof.Core;
 
-/// <summary>How much a check of a written PDF matters: it is only said, it deserves a look, or the file contradicts what it claims.</summary>
+/// <summary>The severity of an inspection result. An unreadable output or a contradicted claim blocks export.</summary>
 public enum PrintPdfCheckSeverity
 {
-    Note, Warning, Contradiction
+    Note, Warning, Contradiction, Unreadable
 }
 
 /// <summary>One statement of the preflight about a written PDF (#596), in the words of the interface.</summary>

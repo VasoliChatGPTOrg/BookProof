@@ -27,6 +27,21 @@ internal sealed partial class GuiSuite
         Pump( () => studio.PrintPreviewTask );
         var print = preview.Artifacts ?? throw new InvalidOperationException( "No print was shown: " + preview.Message );
 
+        // Issue #470 (print preflight must never give a false pass): a render with pages can still lack a readable PDF.
+        var profile = studio.PrintSettings.Profile;
+        var absent = PrintPreflightReport.Create( print with
+        {
+            PagesPdf = []
+        }, profile, PrintPreviewSurface.Pages );
+        var unreadable = PrintPreflightReport.Create( print with
+        {
+            PagesPdf = [ .. "Invalid PDF"u8 ]
+        }, profile, PrintPreviewSurface.Pages );
+        Check( !absent.CanWrite && absent.Items.Contains( new( PrintPreflightSeverity.Blocking, ErrorText.ThePrintHasNothingToWrite ) ),
+            "Preflight allowed export of a render with no PDF" );
+        Check( !unreadable.CanWrite && unreadable.Items.Contains( new( PrintPreflightSeverity.Blocking, ErrorText.ThePrintPdfCannotBeReadBack ) ),
+            "Preflight allowed export of a render whose PDF could not be read" );
+
         // The command asks for a PDF named after the book and writes the shown pages, byte for byte.
         var pdf = Path.Combine( TempDirectory, "print-output.pdf" );
         File.Delete( pdf );
