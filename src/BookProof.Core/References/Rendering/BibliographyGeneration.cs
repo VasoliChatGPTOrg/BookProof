@@ -64,6 +64,9 @@ public static partial class BibliographyGeneration
         revision.Documents.FirstOrDefault( document => document.Dom.Body?.QuerySelectorAll( HtmlTags.Section ).Any( section =>
             section.NamespaceUri == XmlNamespaces.Xhtml && section.GetAttribute( MarkupAttributes.DataBookproofGenerated ) == BibliographySemantics.Generated ) == true )?.Path;
 
+    internal static bool ContainsGeneratedSection( string source, CancellationToken ct ) =>
+        SourceXml.Read( source, ct ).Any( IsGeneratedSection );
+
     /// <summary>
     /// Inserts the bibliography at the caret as one section, between blocks or splitting the paragraph that holds the caret. A
     /// selection, a caret where a section cannot go, a document with a namespace prefix for XHTML and a document that already holds

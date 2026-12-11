@@ -97,6 +97,22 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( CoreErrorText.BibliographyAlreadyInDocument, StringComparison.Ordinal ),
                 "A second bibliography was inserted in the document: " + studio.GlobalStatus.Text );
 
+            // Issue #393 (repeat generation): a pending bibliography prevents creating another one in a different chapter.
+            PlaceCodeCaret( studio, BookSide.Revision, "second.xhtml", "<p id='target-paragraph'>", 0 );
+            var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
+            var otherText = other.Draft;
+            var repeated = studio.ExecuteAsync( "insert-bibliography" );
+            WaitForUi( () => repeated.IsCompleted || studio.OwnedWindows.OfType<BibliographyDialog>().Any() );
+            if ( studio.OwnedWindows.OfType<BibliographyDialog>().SingleOrDefault() is { } duplicate )
+            {
+                InvokeTextDialogButton( duplicate, UiText.Cancel, repeated );
+            }
+            Pump( repeated );
+            Check( studio.GlobalStatus.Text == CoreErrorText.Format( CoreErrorText.BibliographyAlreadyGenerated, "book.xhtml" ) &&
+                   buffer.Draft == inserted && other.Draft == otherText && Preserved( studio.Session.Project.After!, revision ),
+                "The bibliography in the other draft did not prevent a duplicate preview, or the check changed a source" );
+
+            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
             Execute( studio, "undo" );
             Check( buffer.Draft == before, "Undo did not remove the bibliography in one step" );
             studio.CloseTestSession();

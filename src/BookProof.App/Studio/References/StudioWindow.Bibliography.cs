@@ -33,7 +33,8 @@ public sealed partial class StudioWindow
     private Task InsertBibliographyAtCaretAsync() => RunContentDialogAsync( InsertBibliographyCommand,
         async ( context, work ) =>
     {
-        if ( await AskBibliographyAsync( style => UiText.Format( UiText.BibliographyIntro, style, context.Selection.Source.Buffer.Path ), work, Current ) is not { } bibliography )
+        var path = context.Selection.Source.Buffer.Path;
+        if ( await AskBibliographyAsync( style => UiText.Format( UiText.BibliographyIntro, style, path ), work, Current, path ) is not { } bibliography )
             return;
         if ( !Current() )
         {
@@ -92,7 +93,7 @@ public sealed partial class StudioWindow
     /// the heading the reader confirmed, or null when the book already holds one, the reader cancelled or the work is no longer current.
     /// <paramref name="intro"/> describes where it goes for the title of the style.
     /// </summary>
-    private async Task<GeneratedBibliography?> AskBibliographyAsync( Func<string, string> intro, LatestOperation.Ticket work, Func<bool> current )
+    private async Task<GeneratedBibliography?> AskBibliographyAsync( Func<string, string> intro, LatestOperation.Ticket work, Func<bool> current, string? caretDocument = null )
     {
         var library = Session.Project.Citations;
         var revision = Session.Project.After!;
@@ -100,6 +101,9 @@ public sealed partial class StudioWindow
         // The project style comes from the one style seam; a saved style that cannot be resolved refuses with its reason.
         var ( choice, scope, existing ) = await Task.Run( () => ( CitationStyles.Choice( library, work.Token ), CitationScope.Collect( library, revision, work.Token ),
             BibliographyGeneration.GeneratedIn( revision ) ), work.Token );
+        if ( !current() )
+            return null;
+        existing ??= await Session.FindBibliographyInDraftsAsync( caretDocument, work.Token );
         if ( !current() )
             return null;
         if ( existing is not null )

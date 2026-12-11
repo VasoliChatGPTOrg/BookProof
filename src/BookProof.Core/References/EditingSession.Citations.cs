@@ -151,6 +151,21 @@ public sealed partial class EditingSession
             ct ).ConfigureAwait( false );
     }
 
+    /// <summary>Finds a generated bibliography in a valid, pending spine draft. At the caret the insertion checks its own document.</summary>
+    public Task<string?> FindBibliographyInDraftsAsync( string? caretDocument, CancellationToken ct = default )
+    {
+        var revision = Project.After;
+        if ( revision is null )
+            return Task.FromResult<string?>( null );
+
+        var drafts = Buffers
+            .Where( buffer => buffer is { Side: BookSide.Revision, Modified: true, Error: null } && buffer.Path != caretDocument )
+            .Where( buffer => revision.Documents.Any( document => document.Path == buffer.Path ) )
+            .Select( buffer => new TextResourceEdit( buffer.Path, buffer.Draft ) )
+            .ToArray();
+        return Task.Run( () => drafts.FirstOrDefault( draft => BibliographyGeneration.ContainsGeneratedSection( draft.Source, ct ) )?.Path, ct );
+    }
+
     /// <summary>
     /// Places a prepared bibliography at the end of the book or in its own document (#392) as one Undo step, with any valid pending
     /// draft as its own preceding checkpoint; returns the path of the document that holds it. The citation library is not changed, and
