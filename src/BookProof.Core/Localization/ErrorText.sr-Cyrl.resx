@@ -2668,6 +2668,15 @@
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>Померање непарних и парних страна помера текст {0:0.#} pt преко ивице странице; та маргина се штампа као нула.</value>
   </data>
+  <data name="PrintPreparationRuleName" xml:space="preserve">
+    <value>Правило штампе {0}</value>
+  </data>
+  <data name="PrintPreparationRuleNotApplied" xml:space="preserve">
+    <value>Правило штампе {0} није примењено. {1}</value>
+  </data>
+  <data name="PrintPreparationCssRuleNeedsInlineStyles" xml:space="preserve">
+    <value>Правила стилова у профилу штампе захтевају задржавање стилова унутар елемената.</value>
+  </data>
   <data name="PrintPreparationLeftForReview" xml:space="preserve">
     <value>{0} хеуристичких предлога није довољно поуздано да би се без прегледа применило на штампу; прегледајте их кроз Хеуристичку обраду.</value>
   </data>

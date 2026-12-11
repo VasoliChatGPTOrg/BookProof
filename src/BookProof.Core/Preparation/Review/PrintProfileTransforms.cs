@@ -1,0 +1,62 @@
+namespace Vipl.BookProof.Core;
+
+/// <summary>Replays a profile's enabled rules on output chapter sources in file order, reporting each refused rule.</summary>
+internal static class PrintProfileTransforms
+{
+    internal static int Apply( BookSnapshot book, PrintProfile profile, Dictionary<string, string> sources, ImmutableArray<string>.Builder refusals, CancellationToken ct )
+    {
+        var applied = 0;
+        var keepsInline = PrintProfiles.Value( profile, PrintStylePolicy.KeepInlineKey ).Flag;
+        for ( var index = 0; index < profile.Rules.Length; index ++ )
+        {
+            ct.ThrowIfCancellationRequested();
+            var rule = profile.Rules[ index ];
+            if ( !rule.Enabled )
+                continue;
+
+            var name = ErrorText.Format( ErrorText.PrintPreparationRuleName, index + 1 );
+            try
+            {
+                TransformSource[] documents = [ .. sources.Where( source => source.Key != book.NavigationPath ).Select( source => new TransformSource( source.Key, source.Value ) ) ];
+                var preview = Preview( rule, name, documents, book, keepsInline, ct );
+                foreach ( var file in preview.AcceptAll( ct ) )
+                {
+                    sources[ file.Path ] = file.After;
+                    applied += file.Stages.Sum( stage => stage.Changes.Count );
+                }
+            }
+            catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException )
+            {
+                refusals.Add( ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, index + 1, refused.Message ) );
+            }
+        }
+
+        return applied;
+    }
+
+    private static ITransformPreview Preview( PrintTransformRule rule, string name, TransformSource[] documents, BookSnapshot book, bool keepsInline, CancellationToken ct ) =>
+        rule.Kind switch
+        {
+            PrintRuleKind.Text => TransformPipeline.Preview( new( [ TextTransformRule.Create( name, rule.Regex ? TextMatchKind.Regex : TextMatchKind.Literal, rule.Match, rule.Replacement ) ] ),
+                documents, ct ),
+            PrintRuleKind.Html => HtmlTransformPipeline.Preview( new( [ HtmlTransformRule.Create( name, rule.Match, new( HtmlElementOperationKind.Rename, rule.Replacement.Trim() ) ) ] ),
+                documents, ct: ct ),
+            PrintRuleKind.Css => CssTransformPipeline.Preview( new( [ CssRule( rule, name, keepsInline ) ] ), documents, book.Resources, ct ),
+            _ => throw new BookOperationRefusedException( ErrorText.ThePrintProfileRulesAreNotValid )
+        };
+
+    private static CssTransformRule CssRule( PrintTransformRule rule, string name, bool keepsInline )
+    {
+        if ( !keepsInline )
+        {
+            throw new BookOperationRefusedException( ErrorText.PrintPreparationCssRuleNeedsInlineStyles );
+        }
+
+        if ( CssStyleOperations.Parse( rule.Replacement, out var unreadable ) is not { } operations )
+        {
+            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.CssRuleOperationNotValid, name, unreadable ) );
+        }
+
+        return CssTransformRule.Create( name, rule.Match, operations );
+    }
+}

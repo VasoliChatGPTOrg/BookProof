@@ -7,9 +7,8 @@ namespace Vipl.BookProof.Core;
 public sealed record PrintPreparationResult( BookSnapshot Book, int Applied, int LeftForReview, ImmutableArray<string> Refusals );
 
 /// <summary>
-/// Applies the preparation steps a print profile enables to the output copy of a book (#690, transferred from #451/#452): the
-/// punctuation style, then the script or ASCII transliteration, then the OCR heuristics. The book, its drafts and the
-/// original stay as they are; only the snapshot handed to the print engine changes.
+/// Applies ordered profile rules (#444), then punctuation, transliteration and OCR heuristics (#690) to the output copy.
+/// The book, its drafts and the original stay as they are; only the snapshot handed to the print engine changes.
 /// </summary>
 /// <remarks>
 /// Issue #452 ("use evidence and context rather than unconditional guess; no hidden mutation"): a print runs unattended, so
@@ -48,7 +47,8 @@ public static class PrintPreparation
         var original = new Dictionary<string, string>( sources, StringComparer.Ordinal );
         var refusals = ImmutableArray.CreateBuilder<string>();
         var language = TextNormalization.BookLanguage( book.Metadata );
-        var applied = Normalizations( profile ).Aggregate( 0, ( count, kind ) => count + Normalize( sources, kind, language, refusals, ct ) );
+        var transformed = PrintProfileTransforms.Apply( book, profile, sources, refusals, ct );
+        var applied = Normalizations( profile ).Aggregate( transformed, ( count, kind ) => count + Normalize( sources, kind, language, refusals, ct ) );
 
         var options = OcrHeuristicOptions.FromProfile( profile );
         if ( !options.AnyEnabled )

@@ -32,7 +32,7 @@ public static class BookPrintService
     }
 
     /// <summary>
-    /// The output copy with the profile's normalizations and heuristics applied (#690); proposals left for the review and steps
+    /// The output copy with the profile's rules, normalizations and heuristics applied (#444, #690); proposals left for the review and steps
     /// that could not run are findings, so nothing is skipped silently.
     /// </summary>
     private static async Task<BookSnapshot> PrepareAsync( BookSnapshot book, PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings,

@@ -46,5 +46,62 @@ internal sealed partial class CoreSuite
                     && string.Join( " ", PdfPageTexts( output ) ).Contains( "Noć je bila tamna", StringComparison.Ordinal ) && PrintLeftBook( book, before ),
                     "The print did not use the prepared copy, did not report what it left for review, or changed the book" );
             } );
+
+        // Issue #444 (ordered profile rules and output verification): imported rules operate on the same isolated
+        // sources in profile order, so the renamed paragraph receives the CSS and the second text rule reads the first.
+        await Test( "Imported print rules transform chapter text, tags and styles in order without editing the EPUB",
+            async () =>
+            {
+                var book = await PrintBodyBook( "", "", "<p class='target'>Starting phrase</p><h2>Control</h2>" );
+                var before = ResourceBytes( book );
+                var stored = PrintProfiles.WithRules( PrintProfileStating( ( "sourceCss", true ) ),
+                    [
+                        new( PrintRuleKind.Text, true, "Starting", "intermediate" ),
+                        new( PrintRuleKind.Html, true, "p.target", "h2" ),
+                        new( PrintRuleKind.Text, true, @"intermediate (\w+)", "$1 Final", true ),
+                        new( PrintRuleKind.Css, true, "h2.target", "text-align: right" ),
+                        new( PrintRuleKind.Text, false, "Final", "Hidden" )
+                ] );
+                var profile = PrintProfileFile.Parse( PrintProfileFile.Serialize( stored ) );
+                var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
+                Check( prepared.Refusals.IsEmpty && prepared.Applied >= 4,
+                    "The output copy did not apply every enabled imported rule" );
+                Check( prepared.Book.TryGetResource( PrintStyleChapter, out var chapter ) && Book.Decode( chapter ) is var source &&
+                       source.Contains( "<h2 class='target'", StringComparison.Ordinal ) && source.Contains( "text-align: right", StringComparison.Ordinal ) &&
+                       source.Contains( ">phrase Final</h2>", StringComparison.Ordinal ),
+                    "The CSS selector did not see the renamed element or the regex did not see the earlier text change" );
+
+                var output = await PrintOnA6( book, profile );
+                var runs = output.Layout.Pages.SelectMany( page => page.TextRuns ).ToArray();
+                Check( runs.First( run => run.Text.Contains( "Final", StringComparison.Ordinal ) ).Bounds.Left
+                       > runs.First( run => run.Text.Contains( "Control", StringComparison.Ordinal ) ).Bounds.Left + 20,
+                    "The print did not use the profile rule's right alignment" );
+                Check( PdfPageTexts( output ).Any( page => page.Contains( "phrase Final", StringComparison.Ordinal ) ), "The PDF did not use the transformed wording" );
+                Check( PrintLeftBook( book, before ), "The print rules changed a source resource in the book" );
+            } );
+
+        // Issue #444 (field-level refusal): unsafe HTML and CSS incompatible with the profile remain unapplied and
+        // visible in print diagnostics, while a later valid rule can still change the output copy.
+        await Test( "Refused print rules are reported and do not block later compatible rules",
+            async () =>
+            {
+                var book = await PrintBodyBook( "", "", "<p>Before.</p>" );
+                var profile = PrintProfiles.WithRules( PrintProfileStating(),
+                    [
+                        new( PrintRuleKind.Html, true, "p", "script" ),
+                        new( PrintRuleKind.Css, true, "p", "text-align: right" ),
+                        new( PrintRuleKind.Text, true, "Before", "After" )
+                ] );
+                var output = await PrintOnA6( book, profile );
+                var firstName = ErrorText.Format( ErrorText.PrintPreparationRuleName, 1 );
+                string[] expected =
+                [
+                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 1, ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, firstName ) ),
+                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 2, ErrorText.PrintPreparationCssRuleNeedsInlineStyles )
+                ];
+                var refusals = output.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.PreparationNotApplied );
+                Check( refusals.Select( finding => finding.Message ).SequenceEqual( expected ), "The unsafe or incompatible rule was silently skipped" );
+                Check( string.Join( " ", PdfPageTexts( output ) ).Contains( "After.", StringComparison.Ordinal ), "A refused rule blocked a later valid rule" );
+            } );
     }
 }

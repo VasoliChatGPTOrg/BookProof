@@ -20,6 +20,8 @@ public sealed class BookSnapshot
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
 
+    internal IReadOnlyDictionary<string, ImmutableArray<byte>> Resources => _resources;
+
     /// <summary>The book's name, normally its file name.</summary>
     public string Name { get; }
 
