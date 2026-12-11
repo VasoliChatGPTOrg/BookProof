@@ -10928,7 +10928,7 @@ ID: {1}
     <value>Штампа се прелама…</value>
   </data>
   <data name="PrintOutputSourceChanged" xml:space="preserve">
-    <value>Књига, нацрти или профил штампе су промењени. Покушајте поново.</value>
+    <value>Књига, нацрти, профил или приказ штампе су промењени. Покушајте поново.</value>
   </data>
   <data name="PrintPdfExportedPages" xml:space="preserve">
     <value>PDF са {0} страна извезен је у {1}.</value>

@@ -10927,7 +10927,7 @@ Suggestion: {4}</value>
     <value>Laying out the print…</value>
   </data>
   <data name="PrintOutputSourceChanged" xml:space="preserve">
-    <value>The book, drafts or print profile changed. Try again.</value>
+    <value>The book, drafts, print profile or print view changed. Try again.</value>
   </data>
   <data name="PrintPdfExportedPages" xml:space="preserve">
     <value>Exported the PDF of {0} pages to {1}.</value>
