@@ -61,7 +61,8 @@ public static partial class BibliographyGeneration
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>
     public static string? GeneratedIn( Book revision ) =>
-        revision.Documents.FirstOrDefault( document => IsGenerated( revision.GetDocumentSource( document.Path ) ) )?.Path;
+        revision.Documents.FirstOrDefault( document => document.Dom.Body?.QuerySelectorAll( HtmlTags.Section ).Any( section =>
+            section.NamespaceUri == XmlNamespaces.Xhtml && section.GetAttribute( MarkupAttributes.DataBookproofGenerated ) == BibliographySemantics.Generated ) == true )?.Path;
 
     /// <summary>
     /// Inserts the bibliography at the caret as one section, between blocks or splitting the paragraph that holds the caret. A
@@ -70,17 +71,18 @@ public static partial class BibliographyGeneration
     /// </summary>
     public static SourceStructureResult Insert( string source, int anchor, int active, GeneratedBibliography bibliography, CancellationToken ct = default )
     {
-        if ( IsGenerated( source ) )
+        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
+        if ( elements.Any( IsGeneratedSection ) )
         {
             throw new InvalidDataException( ErrorText.BibliographyAlreadyInDocument );
         }
         var ids = new HashSet<string>( IdValue().Matches( source ).Select( match => match.Groups[ 2 ].Value ), StringComparer.Ordinal );
         return SourceBreaks.InsertBlock( source,
+            elements,
             anchor,
             active,
             prefix => prefix.Length == 0 ? Markup( bibliography, ids ) : throw new InvalidDataException( ErrorText.BibliographyNeedsDefaultNamespace ),
-            new( ErrorText.BibliographyNeedsCaret, ErrorText.BibliographyBelongsBetweenBlocks ),
-            ct );
+            new( ErrorText.BibliographyNeedsCaret, ErrorText.BibliographyBelongsBetweenBlocks ) );
     }
 
     /// <summary>
@@ -128,10 +130,9 @@ public static partial class BibliographyGeneration
         return candidate;
     }
 
-    private static bool IsGenerated( string source ) => GeneratedMarker().IsMatch( source );
-
-    [ GeneratedRegex( @"\s" + MarkupAttributes.DataBookproofGenerated + @"\s*=\s*([""'])" + BibliographySemantics.Generated + @"\1", RegexOptions.CultureInvariant ) ]
-    private static partial Regex GeneratedMarker();
+    private static bool IsGeneratedSection( SourceElement element ) =>
+        element is { InBody: true, Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Section } &&
+        element.Attribute( MarkupAttributes.DataBookproofGenerated, "" ) == BibliographySemantics.Generated;
 
     [ GeneratedRegex( @"\sid\s*=\s*([""'])(.*?)\1", RegexOptions.CultureInvariant | RegexOptions.Singleline ) ]
     private static partial Regex IdValue();

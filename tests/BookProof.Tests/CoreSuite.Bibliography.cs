@@ -199,6 +199,28 @@ internal sealed partial class CoreSuite
                 SameTexts( refused.ToArray(), [ "font-variant:small-caps", "text-decoration:underline;color:red" ] );
             } );
 
+        // Issue #393 (preserve authored content): a comment and metadata on a paragraph do not own a generated bibliography.
+        await Test( "Bibliography detection ignores comments and markers on elements other than the generated section",
+            async () =>
+            {
+                var ( session, library, _ ) = await BibliographySession();
+                var book = session.Project.After!;
+                var scope = CitationScope.Collect( library, book );
+                var bibliography = BibliographyGeneration.Prepare( scope, BundledStyle( ApaStyleId ), "Literatura" );
+                const string authored = """
+                    <!-- <section data-bookproof-generated="bibliography">Example marker</section> -->
+                    <p data-bookproof-generated="bibliography">Author's note</p>
+                    """;
+                const string path = "a.xhtml";
+                var source = book.GetDocumentSource( path ).Replace( "</body>", authored + "</body>", StringComparison.Ordinal );
+                await book.ReplaceDocumentSourceAsync( path, source );
+                Check( BibliographyGeneration.GeneratedIn( book ) is null );
+                var inserted = BibliographyGeneration.InsertAtEnd( source, bibliography );
+                Check( inserted.Text.Contains( authored, StringComparison.Ordinal ), "The inserted section changed the authored content" );
+                await book.ReplaceDocumentSourceAsync( path, inserted.Text );
+                Check( BibliographyGeneration.GeneratedIn( book ) == path );
+            } );
+
         // Issue #393 (no citations, unresolved record, repeated generation/idempotence; preserve manually authored bibliography;
         // read-only Original refused; original EPUB bytes unchanged): every refusal must leave the book as it was.
         await Test( "Bibliography generation refuses no citations, a style without a bibliography, empty entries, a bad heading or caret and a second generated bibliography",

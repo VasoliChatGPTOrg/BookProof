@@ -15,8 +15,7 @@ public static partial class BibliographyGeneration
     internal static void PlanRefresh( RefreshedDocument document, CslRendering rendering, BibliographySettings? settings, List<CitationRefreshChange> changes,
         List<CitationRefreshKept> kept )
     {
-        var section = document.Elements.FirstOrDefault( element =>
-            element.Local == HtmlTags.Section && element.Attribute( MarkupAttributes.DataBookproofGenerated, "" ) == BibliographySemantics.Generated );
+        var section = document.Elements.FirstOrDefault( IsGeneratedSection );
         var body = section is null ? null : Children( document, section ).FirstOrDefault( element => element.Local == HtmlTags.Div && HasClass( element, BibliographySemantics.BodyClass ) );
         var sectionId = section?.Id ?? "";
         if ( section is null || body is null || WrittenEntries( document, body ) is not { } written )

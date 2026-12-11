@@ -23,8 +23,10 @@ public static partial class SourceBreaks
     /// prefix of the container, empty for the default XHTML namespace.
     /// </summary>
     internal static SourceStructureResult InsertBlock( string source, int anchor, int active, Func<string, string> markup, BlockPlacement placement, CancellationToken ct )
+        => InsertBlock( source, SourceStructure.ReadRange( source, anchor, active, ct ), anchor, active, markup, placement );
+
+    internal static SourceStructureResult InsertBlock( string source, SourceElement[] elements, int anchor, int active, Func<string, string> markup, BlockPlacement placement )
     {
-        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         if ( anchor != active )
         {
             throw new InvalidDataException( placement.CaretRequired );
