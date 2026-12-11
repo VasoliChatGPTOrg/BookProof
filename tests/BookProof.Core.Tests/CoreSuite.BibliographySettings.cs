@@ -165,6 +165,56 @@ internal sealed partial class CoreSuite
                 Check( session.Project.After!.FindDocument( path ) is null && session.Project.After!.Documents.Count == 2, "Undo did not remove the new document" );
             } );
 
+        // Issue #393 (atomic manifest, spine and navigation updates): a new bibliography document is linked from the EPUB 3
+        // table of contents without rewriting its existing labels or other lists. A table without a TOC list refuses the edit.
+        await Test( "An own-document bibliography appends an EPUB 3 TOC entry and undoes the document and its link together",
+            async () =>
+            {
+                const string navPath = "front/contents.xhtml";
+                var nav = HtmlChapter( """
+                    <nav xmlns:epub="http://www.idpf.org/2007/ops" epub:type="toc"><ol><li id="kept"><a href="../book.xhtml"><em>Chapter</em></a></li></ol></nav>
+                    <nav xmlns:epub="http://www.idpf.org/2007/ops" epub:type="landmarks"><ol><li><a href="../book.xhtml">Start</a></li></ol></nav>
+                    """ );
+                var book = await SpineBook( "contents.epub", [ ( "book.xhtml", HtmlChapter( "<p>Chapter text.</p>" ) ) ], ( navPath, nav, "nav" ) );
+                var session = new EditingSession( new ReviewProject
+                {
+                    After = book
+                } );
+                var records = InsertionRecords();
+                var settings = new BibliographySettings( SettingsHeading, Placement: BibliographyPlacement.OwnDocument )
+                {
+                    AdditionalItems = [ records.Items[ 0 ].Key ]
+                };
+                session.ChangeCitations( session.Project.Citations, records with
+                {
+                    Bibliography = settings
+                } );
+                var bibliography = SettingsBibliography( session, settings );
+                var oldSource = book.GetDocumentSource( navPath );
+                var path = await session.PlaceBibliographyAsync( bibliography, settings.Placement );
+                var updated = session.Project.After!;
+                Check( TableOfContents.Read( updated ).Entries is [ { Label: "Chapter" }, { Label: SettingsHeading, Href: "../bibliography.xhtml", Depth: 0 } ] &&
+                       updated.Documents[ ^ 1 ].Path == path,
+                    "The new document was not linked as the final top-level contents entry" );
+                const string entry = "<li><a href=\"../bibliography.xhtml\">Izvori &amp; dela</a></li>";
+                Check( updated.GetDocumentSource( navPath ).Replace( entry, "", StringComparison.Ordinal ) == oldSource,
+                    "Adding the bibliography link rewrote the previous navigation markup" );
+                var exported = await Book.LoadBytesAsync( "contents-export.epub", await updated.ExportBytesAsync() );
+                Check( exported.Documents[ ^ 1 ].Path == path && TableOfContents.Read( exported ).Entries[ ^ 1 ].Href == "../bibliography.xhtml",
+                    "The exported EPUB did not keep the document and its contents link" );
+
+                await session.UndoAsync();
+                var restored = session.Project.After!;
+                Check( !restored.Resources.ContainsKey( path ) && restored.GetDocumentSource( navPath ) == oldSource,
+                    "Undo did not remove the generated document and its link together" );
+
+                var noToc = oldSource.Replace( "epub:type=\"toc\"", "epub:type=\"page-list\"", StringComparison.Ordinal );
+                await restored.ReplaceDocumentSourceAsync( navPath, noToc );
+                await RefreshRefused( () => session.PlaceBibliographyAsync( bibliography, settings.Placement ), ErrorText.TheNavigationDocumentHasNoTableOfContents );
+                Check( !restored.Resources.ContainsKey( path ) && restored.GetDocumentSource( navPath ) == noToc,
+                    "A book without a usable TOC was partly changed" );
+            } );
+
         // Issue #392 (bibliography heading settings; preview affected generated content; preserve manually authored text): Refresh
         // writes the saved heading text and level into the generated bibliography, changes nothing without saved settings, finds
         // nothing on a second run, and keeps a heading that holds markup the author wrote, reporting it.

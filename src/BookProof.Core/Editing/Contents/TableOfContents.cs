@@ -120,6 +120,19 @@ public static partial class TableOfContents
         return [ .. Parse( source ).Entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ];
     }
 
+    /// <summary>Appends a spine document to the EPUB 3 table of contents without rewriting the existing list or other navigation.</summary>
+    internal static Task AppendDocumentAsync( Book book, string navigationPath, string documentPath, string label, CancellationToken ct )
+    {
+        var source = book.GetDocumentSource( navigationPath );
+        var list = NavigationLists.Find( source, TocType ).List ?? throw new BookOperationRefusedException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
+        var prefix = list.Name[ .. ( list.Name.Length - list.Local.Length ) ];
+        var item = prefix + HtmlTags.ListItem;
+        var anchor = prefix + HtmlTags.Anchor;
+        var href = SecurityElement.Escape( SourceNavigation.Relative( navigationPath, documentPath ) );
+        var entry = $"<{item}><{anchor} {MarkupAttributes.Href}=\"{href}\">{SecurityElement.Escape( label )}</{anchor}></{item}>";
+        return book.ReplaceDocumentSourceAsync( navigationPath, source.Insert( list.CloseStart, entry ), ct );
+    }
+
     /// <summary>Links an entry can use: every spine document, followed by its headings that have an ID, relative to the navigation document.</summary>
     public static ImmutableArray<string> Targets( Book book, string navigationPath ) => [ .. book.Documents.SelectMany( document =>
     {

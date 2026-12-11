@@ -19,9 +19,10 @@ public static partial class BibliographyGeneration
     /// <summary>
     /// Places the bibliography in the staged revision outside a caret (#392): after the last block of the last spine document, or in
     /// a new document added after it whose title is the heading. A book that already holds the generated bibliography, a last spine
-    /// document that cannot be edited and a book that cannot take a new document are refused. Returns the path that holds it.
+    /// document that cannot be edited and a book that cannot take a new document are refused. A new document is also appended
+    /// to an existing EPUB 3 table of contents. Returns the staged book and the path that holds the bibliography.
     /// </summary>
-    internal static async Task<string> PlaceAsync( Book book, GeneratedBibliography bibliography, BibliographyPlacement placement, CancellationToken ct )
+    internal static async Task<( Book Book, string Path )> PlaceAsync( Book book, GeneratedBibliography bibliography, BibliographyPlacement placement, CancellationToken ct )
     {
         if ( GeneratedIn( book ) is { } existing )
         {
@@ -35,10 +36,17 @@ public static partial class BibliographyGeneration
             case BibliographyPlacement.EndOfBook:
                 var placed = InsertAtEnd( book.GetDocumentSource( last ), bibliography, ct );
                 await book.ReplaceDocumentSourceAsync( last, placed.Text, ct ).ConfigureAwait( false );
-                return last;
+                return ( book, last );
             case BibliographyPlacement.OwnDocument:
                 var name = FreeDocumentName( book, BookFiles.Folder( last ) );
-                return BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new HashSet<string>( StringComparer.Ordinal ) ) );
+                var path = BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new HashSet<string>( StringComparer.Ordinal ) ) );
+                if ( TableOfContents.NavigationPath( book ) is { } navigation )
+                {
+                    await TableOfContents.AppendDocumentAsync( book, navigation, path, bibliography.Heading, ct ).ConfigureAwait( false );
+                    book = await BookSnapshot.Capture( book, ct ).RestoreAsync( ct ).ConfigureAwait( false );
+                }
+
+                return ( book, path );
             case BibliographyPlacement.Caret:
             default:
                 throw new ArgumentOutOfRangeException( nameof( placement ), placement, null );

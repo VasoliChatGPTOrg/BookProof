@@ -184,8 +184,10 @@ public sealed partial class EditingSession
         await RevisionTransactionAsync( async ( book, token ) =>
             {
                 var findings = EditConformance.Findings( book, profile, token );
-                path = await BibliographyGeneration.PlaceAsync( book, bibliography, placement, token ).ConfigureAwait( false );
-                EditConformance.ThrowIfIntroduced( findings, book, profile, token );
+                var placed = await BibliographyGeneration.PlaceAsync( book, bibliography, placement, token ).ConfigureAwait( false );
+                path = placed.Path;
+                EditConformance.ThrowIfIntroduced( findings, placed.Book, profile, token );
+                return placed.Book;
             },
             ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
             ct ).ConfigureAwait( false );
