@@ -6,6 +6,7 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     private const string BibliographyHeading = "Literatura <i>&</i>";
+    private const string InlineStyleFinding = "Inline style";
     private const string UnapprovedClassFinding = "Unapproved class";
     private const string UnapprovedAttributeFinding = "Unapproved attribute";
 
@@ -174,7 +175,8 @@ internal sealed partial class CoreSuite
                 var style = CslStyleSource( "<text variable='title'/>", """
                     <bibliography><layout><text variable="title" font-variant="small-caps" text-decoration="underline"/></layout></bibliography>
                     """ );
-                UseProjectStyle( session, CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( style ) ) );
+                var imported = CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( style ) );
+                UseProjectStyle( session, new( imported, null ) );
                 await CiteAfter( session, buffer, "Claim", RecordKeys( session )[ 0 ] );
                 var history = session.HistoryCount;
                 await InsertRefreshBibliography( session, buffer );
@@ -184,14 +186,14 @@ internal sealed partial class CoreSuite
                        source.Contains( "<span style=\"text-decoration:underline\">", StringComparison.Ordinal ) &&
                        session.HistoryCount == history + 1 && originalPreserved(),
                     "Applying the bibliography lost its formatting, changed the original or split the undo step" );
-                Check( !Inspector.Inspect( revision, session.Project.Profile ).Any( row => row.Rule == InspectionRule.InlineStyle ),
+                Check( !Inspector.Inspect( revision, session.Project.Profile ).Any( row => row.Name == InlineStyleFinding ),
                     "The generated CSL formatting is still reported as an inline style" );
 
                 var authored = await Html( """
                     <p><span style="font-variant:small-caps">Outside the bibliography</span></p>
                     <section data-bookproof-generated="bibliography"><p><span style="text-decoration:underline;color:red">Additional declaration</span></p></section>
                     """ );
-                var refused = Inspector.Inspect( authored, new ValidationProfile() ).Where( row => row.Rule == InspectionRule.InlineStyle ).Select( row => row.Value );
+                var refused = Inspector.Inspect( authored, new ValidationProfile() ).Where( row => row.Name == InlineStyleFinding ).Select( row => row.Value );
                 SameTexts( refused.ToArray(), [ "font-variant:small-caps", "text-decoration:underline;color:red" ] );
             } );
 
