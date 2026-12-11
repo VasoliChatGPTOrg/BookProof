@@ -609,6 +609,38 @@ surfaces file except through a contract change. It builds and tests only its
 module and its dependents. It reuses the unchanged packages. The comparison
 uses the same commands as this baseline.
 
+### Modular checkpoint (11 December 2026)
+
+The planner at `df311e4a` registered five packages. The Composition and Lexicon
+packages have independent module suites. Generators supplies Core's analyzer.
+Print consumes the Core package. The new Core/Print contract checks the public
+snapshot, render and PDF inspection path against both locked packages.
+StudioWindow and its native workflow suite remain integration-owned.
+
+The table records changes to fingerprints when substituting one file hash in
+the tracked inputs to `scripts/module_build.py plan`. It measures selection
+and evidence reuse. The same integrated workflow can still run after each of
+these changes.
+
+| Representative changed file | Module versions that change | Contract evidence invalidated |
+| --- | --- | --- |
+| `src/BookProof.Lexicon/LexicalDictionaryLibrary.cs` | Lexicon | None |
+| `src/BookProof.Core/Review/Findings/FindingsRegistry.cs` | Core, Print | Core/Print |
+| `src/BookProof.Print/BookPrintService.cs` | Print | Core/Print |
+| `src/BookProof.App/Studio/Editing/Typography/StudioWindow.ProofingNavigation.cs` | None | None |
+| `Directory.Build.props` | Composition, Generators, Core, Lexicon, Print | Core/Print |
+
+Build 990 at `70a5593d` spent **3m05s** before the first job started, then
+**23m28s** from the first job start to the last job finish. The hosted module
+job took **22m55s** and ended at the Core source inspection gate. The jobs
+with recorded execution total **23m27s** of runner time, summed from their
+reported starts and finishes. This run exercised the module critical path
+through the source gate. End-to-end timing still needs a green modular run
+with integrated tests and packaging. The 37m28s active wall time of green
+build 776 remains useful as a historical reference for the older workflow.
+[Build 990](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48893917447) ·
+[Build 776](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47552849938)
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
