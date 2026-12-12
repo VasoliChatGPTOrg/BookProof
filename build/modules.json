@@ -5,6 +5,7 @@
       "id": "BookProof.Module.Composition",
       "version": "1.0.0",
       "project": "src/BookProof.Modules/BookProof.Modules.csproj",
+      "assets": ["lib/net11.0/BookProof.Modules.dll"],
       "tests": [
         {
           "project": "tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj",
@@ -16,6 +17,7 @@
       "id": "BookProof.Module.Lexicon",
       "version": "1.0.0",
       "project": "src/BookProof.Lexicon/BookProof.Lexicon.csproj",
+      "assets": ["lib/net11.0/BookProof.Lexicon.dll"],
       "tests": [
         {
           "project": "tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj",
@@ -27,6 +29,7 @@
       "id": "BookProof.Module.Generators",
       "version": "1.0.0",
       "project": "src/BookProof.Generators/BookProof.Generators.csproj",
+      "assets": ["analyzers/dotnet/cs/BookProof.Generators.dll"],
       "tests": [
         {
           "project": "tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj",
@@ -38,6 +41,7 @@
       "id": "BookProof.Module.Core",
       "version": "1.0.0",
       "project": "src/BookProof.Core/BookProof.Core.csproj",
+      "assets": ["lib/net11.0/BookProof.Core.dll"],
       "dependencies": [
         "BookProof.Module.Generators"
       ],
@@ -57,6 +61,11 @@
       "id": "BookProof.Module.Print",
       "version": "1.0.0",
       "project": "src/BookProof.Print/BookProof.Print.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.Print.dll",
+        "lib/net11.0/PeachBrackets.dll",
+        "lib/net11.0/PeachDrawing.PDF.dll"
+      ],
       "dependencies": [
         "BookProof.Module.Core"
       ],

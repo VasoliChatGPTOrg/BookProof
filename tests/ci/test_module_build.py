@@ -310,6 +310,29 @@ class ModuleBuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(verified_receipt(Path(tmp) / 'missing.nupkg', Path(tmp) / 'missing.json', m))
 
+    def test_receipt_requires_the_declared_analyzer_asset(self):
+        # #663: a matching package ID and receipt cannot substitute for the installable analyzer.
+        candidate = module('Generators')
+        expected = 'analyzers/dotnet/cs/Generators.dll'
+        candidate['assets'] = [expected]
+        planned = plan({'schema': 1, 'modules': [candidate]}, inputs([candidate]))['modules'][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            package, receipt = Path(tmp) / 'package.nupkg', Path(tmp) / 'package.json'
+            for path, data, accepted in (
+                    (None, b'', False),
+                    ('lib/netstandard2.0/Generators.dll', b'assembly', False),
+                    (expected, b'', False),
+                    (expected, b'assembly', True)):
+                with self.subTest(path=path, size=len(data)):
+                    with zipfile.ZipFile(package, 'w') as archive:
+                        archive.writestr('Generators.nuspec',
+                                         f'<package><metadata><id>{planned["id"]}</id><version>{planned["version"]}</version></metadata></package>')
+                        if path:
+                            archive.writestr(path, data)
+                    receipt.write_text(json.dumps({'fingerprint': planned['fingerprint'], 'sha256': file_sha(package),
+                                                   'source_commit': FIRST_COMMIT}))
+                    self.assertEqual(accepted, verified_receipt(package, receipt, planned) is not None)
+
     def test_receipt_and_package_identity_do_not_override_dependency_lock(self):
         # #663: verified content must restore the exact same declared packages.
         # A runtime dependency on an undeclared module or a range invalidates

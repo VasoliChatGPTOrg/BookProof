@@ -109,6 +109,11 @@ def plan(registry, files):
             raise ValueError(f'Invalid or duplicate module: {name}')
         claim(project)
         projects.add(project)
+        assets = m.get('assets', [])
+        if (not isinstance(assets, list)
+                or any(not isinstance(asset, str) or asset == '.' or safe_path(asset) != asset for asset in assets)
+                or len(assets) != len(set(assets))):
+            raise ValueError(f'Invalid package assets for module {name}')
         tests = m.get('tests', [])
         if not tests:
             raise ValueError(f'Module {name} must declare package-level tests')
@@ -250,9 +255,15 @@ def write_references(root, composition):
 
 def package_matches(path, module):
     with zipfile.ZipFile(path) as archive:
-        names = [n for n in archive.namelist() if n.lower().endswith('.nuspec')]
+        members = archive.infolist()
+        names = [member.filename for member in members if member.filename.lower().endswith('.nuspec')]
         if len(names) != 1:
             raise ValueError(f'Invalid NuGet package: {path}')
+        for asset in module.get('assets', []):
+            entries = [member for member in members if member.filename == asset]
+            if len(entries) != 1 or entries[0].file_size == 0:
+                print(f'{path.name}: expected one nonempty package asset {asset}', flush=True)
+                return False
         root = ET.fromstring(archive.read(names[0]))
     metadata = root.find('{*}metadata')
     if (metadata is None
