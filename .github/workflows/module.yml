@@ -41,7 +41,7 @@ jobs:
         id: cache-key
         run: python3 scripts/module_matrix.py key --module "$MODULE_ID"
       - name: Restore this module's package and receipt
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@v6
         with:
           path: .bookproof/module-cache
           key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -99,7 +99,7 @@ jobs:
           if-no-files-found: error
       - name: Cache the tested package for later runs
         if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@v6
         with:
           path: .bookproof/module-cache
           key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
