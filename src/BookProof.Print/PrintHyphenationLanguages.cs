@@ -19,6 +19,20 @@ internal static partial class PrintHyphenationLanguages
     private const int MaximumProbedWordsPerLanguage = 64;
     private const string UndeterminedLanguage = "und";
 
+    /// <summary>Keeps an explicitly unknown language from inheriting the enclosing language in the print engine.</summary>
+    internal static void PreserveExplicitResets( IDocument document, CancellationToken cancellationToken )
+    {
+        foreach ( var element in document.All )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( Language( element ) == "" )
+            {
+                element.SetAttribute( MarkupAttributes.Lang, UndeterminedLanguage );
+                element.SetAttribute( MarkupAttributes.XmlLang, UndeterminedLanguage );
+            }
+        }
+    }
+
     /// <summary>
     /// The languages of the flow's body text, by the tags it states and in the order they first appear, none of
     /// whose long words the engine hyphenates, with the first source chapter that supplied a sample for each language.
@@ -70,7 +84,7 @@ internal static partial class PrintHyphenationLanguages
 
     /// <summary>The language an element states for itself, by <c>lang</c> or <c>xml:lang</c>; null where it states none.</summary>
     private static string? Language( IElement element ) =>
-        ( element.GetAttribute( MarkupAttributes.Lang ) ?? element.GetAttribute( MarkupAttributes.XmlLang ) ) is { Length: > 0 } tag ? tag.Trim() : null;
+        ( element.GetAttribute( MarkupAttributes.Lang ) ?? element.GetAttribute( MarkupAttributes.XmlLang ) )?.Trim();
 
     /// <summary>Asks the engine's hyphenator to break the long words of one text in its language until one breaks or the probe of that language is spent.</summary>
     private static void Probe( IText text, string language, Dictionary<string, LanguageProbe> probes, List<string> order,

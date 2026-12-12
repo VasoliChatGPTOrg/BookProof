@@ -108,6 +108,19 @@ internal sealed partial class CoreSuite
                         $"The undetermined language tag {tag} was treated as a known language or given inherited patterns" );
                 }
 
+                // Issue #588: empty XHTML declarations reset the inherited language at chapter or paragraph scope.
+                var resetChapter = await PrintBodyBook( narrow, "", $"<p>{english}</p>", "en",
+                    rootAttributes: " lang='en'", bodyAttributes: " xml:lang=''" );
+                var resetParagraph = await PrintBodyBook( narrow, "", $"<p lang=''>{english}</p>", "en" );
+                foreach ( var source in new[] { resetChapter, resetParagraph } )
+                {
+                    var committed = ResourceBytes( source );
+                    var layout = ( await Print( source, ( "hyphenation", true ) ) ).Layout;
+                    Check( layout.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown, DocumentPath: PrintStyleChapter } ] &&
+                        LineEndHyphens( layout ) == 0 && SameResources( source, committed ),
+                        "An explicit language reset inherited hyphenation or changed the source" );
+                }
+
                 Check( SameResources( multilingual, before ) && multilingual.Documents.All( document => !document.Dirty ), "Hyphenation changed the book" );
             } );
 

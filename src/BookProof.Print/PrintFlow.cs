@@ -240,6 +240,7 @@ internal sealed class PrintFlow
             DeclareNamespaces( document.Dom.DocumentElement, root );
             styles.ApplyToStyleAttributes( document.Dom, document.Path );
             styles.ApplyToText( document.Dom );
+            PrintHyphenationLanguages.PreserveExplicitResets( document.Dom, cancellationToken );
             head.Add( document, findings );
             var section = Section( flow, document, sectionIds[ document.Path ], findings );
             AnchorElements( document, section.Id!, ids, repeated, anchors );
