@@ -708,9 +708,6 @@
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Prevucite da pomerite ovu karticu; prevucite izvan radnog prostora da je odvojite.</value>
   </data>
-  <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
-    <value>Definicije komandi ponavljaju ID ili prečicu: {0}</value>
-  </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
@@ -3850,12 +3847,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Izaberite XHTML pasus u prikazu dizajna, koda ili podeljenom prikazu.</value>
-  </data>
-  <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
-    <value>Modul postavlja komandu „{0}“ na „{1}“, ali komanda ili mesto prikaza nisu poznati.</value>
-  </data>
-  <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
-    <value>Moduli postavljaju komandu „{0}“ više puta na „{1}“.</value>
   </data>
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>Ova komanda nije dostupna za izabrani izvor.</value>

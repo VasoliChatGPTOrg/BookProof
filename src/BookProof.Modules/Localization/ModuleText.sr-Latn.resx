@@ -51,4 +51,16 @@
   <data name="CommandPrefixesOverlap" xml:space="preserve">
     <value>Prefiksi komandi „{0}“ i „{1}“ se preklapaju.</value>
   </data>
+  <data name="CommandIdRequired" xml:space="preserve">
+    <value>Komanda mora da ima identifikator.</value>
+  </data>
+  <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
+    <value>Definicije komandi ponavljaju ID ili prečicu: {0}</value>
+  </data>
+  <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
+    <value>Modul postavlja komandu „{0}“ na „{1}“, ali komanda ili mesto prikaza nisu poznati.</value>
+  </data>
+  <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
+    <value>Moduli postavljaju komandu „{0}“ više puta na „{1}“.</value>
+  </data>
 </root>

@@ -51,4 +51,16 @@
   <data name="CommandPrefixesOverlap" xml:space="preserve">
     <value>Command prefixes '{0}' and '{1}' overlap.</value>
   </data>
+  <data name="CommandIdRequired" xml:space="preserve">
+    <value>A command must have an identifier.</value>
+  </data>
+  <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
+    <value>Command definitions repeat an ID or shortcut: {0}</value>
+  </data>
+  <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
+    <value>A module places command "{0}" on "{1}", but the command or the surface is unknown.</value>
+  </data>
+  <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
+    <value>Command "{0}" is placed more than once on "{1}" by modules.</value>
+  </data>
 </root>

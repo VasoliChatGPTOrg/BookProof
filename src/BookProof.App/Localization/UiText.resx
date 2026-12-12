@@ -708,9 +708,6 @@
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Drag to move this tab; drag outside the workspace to float.</value>
   </data>
-  <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
-    <value>Command definitions repeat an ID or shortcut: {0}</value>
-  </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
@@ -3850,12 +3847,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Select an XHTML paragraph in Design, Code or Split.</value>
-  </data>
-  <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
-    <value>A module places command "{0}" on "{1}", but the command or the surface is unknown.</value>
-  </data>
-  <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
-    <value>Command "{0}" is placed more than once on "{1}" by modules.</value>
   </data>
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>This command is unavailable for the selected source.</value>

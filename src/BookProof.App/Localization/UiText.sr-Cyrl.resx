@@ -709,9 +709,6 @@
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Превуците да померите ову картицу; превуците изван радног простора да је одвојите.</value>
   </data>
-  <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
-    <value>Дефиниције команди понављају ID или пречицу: {0}</value>
-  </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
@@ -3851,12 +3848,6 @@ ID: {1}
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Изаберите XHTML пасус у приказу дизајна, кода или подељеном приказу.</value>
-  </data>
-  <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
-    <value>Модул поставља команду „{0}“ на „{1}“, али команда или место приказа нису познати.</value>
-  </data>
-  <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
-    <value>Модули постављају команду „{0}“ више пута на „{1}“.</value>
   </data>
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>Ова команда није доступна за изабрани извор.</value>

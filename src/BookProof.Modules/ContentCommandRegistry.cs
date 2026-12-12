@@ -27,7 +27,7 @@ public sealed class ContentCommandRegistry<THandler> where THandler : class, ICo
 
     public ContentCommandRegistry( IEnumerable<THandler> handlers, IReadOnlyList<ICommandDeclaration> definitions )
     {
-        var knownIds = definitions.Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
+        var knownIds = definitions.Select( definition => CommandCatalog.RequireId( definition.Id ) ).ToHashSet( StringComparer.Ordinal );
         Handlers = [ .. handlers ];
         foreach ( var handler in Handlers )
         {

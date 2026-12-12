@@ -36,7 +36,7 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
         _definitions = definitions;
         foreach ( var definition in Definitions )
         {
-            if ( !_catalogIds.Add( definition.Id ) )
+            if ( !_catalogIds.Add( CommandCatalog.RequireId( definition.Id ) ) )
             {
                 throw ModuleText.Invalid( ModuleText.DuplicateCommand, definition.Id );
             }
@@ -64,6 +64,7 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
         var seen = new HashSet<string>( StringComparer.Ordinal );
         foreach ( var id in ids )
         {
+            CommandCatalog.RequireId( id );
             if ( _handlers.ContainsKey( id ) || !seen.Add( id ) )
             {
                 throw ModuleText.Invalid( ModuleText.DuplicateCommand, id );

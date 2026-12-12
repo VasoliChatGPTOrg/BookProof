@@ -224,6 +224,7 @@ internal sealed partial class GuiSuite
         } );
 
         // Issues #646 and #652: identities, shortcuts and placements are checked before any command surface is rendered.
+        // The same diagnostics now come from Composition. Keep the host's actual shortcut scopes and rendered messages under test.
         Test( "The module command catalog accepts shared placements and refuses conflicting definitions or invalid placements",
             () =>
         {
@@ -243,11 +244,11 @@ internal sealed partial class GuiSuite
 
             ( CommandDefinition[] Definitions, ( StudioCommandSurface Surface, string Id ) Placement, string Expected )[] invalid =
             [
-                ( definitions, reading, UiText.Format( UiText.ModuleCommandPlacementDuplicate, id, reading.Surface ) ),
-                ( definitions, ( design.Surface, unknownId ), UiText.Format( UiText.ModuleCommandPlacementInvalid, unknownId, design.Surface ) ),
-                ( definitions, ( unknownSurface, id ), UiText.Format( UiText.ModuleCommandPlacementInvalid, id, unknownSurface ) ),
-                ( [ .. definitions, new( id, "A different label", "Fixture" ) ], design, UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, id ) ),
-                ( [ lookup, other ], design, UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, shortcut.ToString() ) )
+                ( definitions, reading, UiText.Format( ModuleText.ModuleCommandPlacementDuplicate, id, reading.Surface ) ),
+                ( definitions, ( design.Surface, unknownId ), UiText.Format( ModuleText.ModuleCommandPlacementInvalid, unknownId, design.Surface ) ),
+                ( definitions, ( unknownSurface, id ), UiText.Format( ModuleText.ModuleCommandPlacementInvalid, id, unknownSurface ) ),
+                ( [ .. definitions, new( id, "A different label", "Fixture" ) ], design, UiText.Format( ModuleText.CommandDefinitionsRepeatAnIdOrShortcut, id ) ),
+                ( [ lookup, other ], design, UiText.Format( ModuleText.CommandDefinitionsRepeatAnIdOrShortcut, shortcut.ToString() ) )
             ];
             foreach ( var ( catalog, placement, expected ) in invalid )
             {

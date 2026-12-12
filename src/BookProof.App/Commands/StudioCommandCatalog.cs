@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Commands;
 
@@ -22,19 +23,7 @@ internal static class StudioCommandCatalog
     internal static void VerifyModuleCatalog( IReadOnlyList<CommandDefinition> definitions, IEnumerable<( StudioCommandSurface Surface, string Id )> placements )
     {
         CommandRouter.VerifyDefinitions( definitions );
-        var ids = definitions.Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
-        var seen = new HashSet<( StudioCommandSurface Surface, string Id )>();
-        foreach ( var placement in placements )
-        {
-            if ( !Enum.IsDefined( placement.Surface ) || !ids.Contains( placement.Id ) )
-            {
-                throw new InvalidOperationException( UiText.Format( UiText.ModuleCommandPlacementInvalid, placement.Id, placement.Surface ) );
-            }
-            if ( !seen.Add( placement ) )
-            {
-                throw new InvalidOperationException( UiText.Format( UiText.ModuleCommandPlacementDuplicate, placement.Id, placement.Surface ) );
-            }
-        }
+        CommandCatalog.VerifyPlacements( definitions, placements );
     }
 
     private static CommandDefinition[] CreateDefinitions() => [

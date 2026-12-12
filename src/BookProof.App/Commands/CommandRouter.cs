@@ -60,22 +60,8 @@ internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyLi
     }
 
     /// <summary>Rejects ambiguous identities and shortcuts before looking up any command presentation or handler.</summary>
-    internal static void VerifyDefinitions( IReadOnlyList<CommandDefinition> definitions )
-    {
-        var repeated = Repeated( definitions.Select( definition => definition.Id ) )
-            .Concat( Repeated( definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() ) )
-            .ToArray();
-        if ( repeated.Length > 0 )
-        {
-            throw new InvalidOperationException( UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, string.Join( ", ", repeated ) ) );
-        }
-    }
-
-    /// <summary>Keys that occur more than once; shortcuts compare by key, modifiers and scope.</summary>
-    private static IEnumerable<string> Repeated<TKey>( IEnumerable<TKey> keys ) where TKey : notnull => keys
-        .GroupBy( key => key )
-        .Where( group => group.Count() > 1 )
-        .Select( group => $"{group.Key}" );
+    internal static void VerifyDefinitions( IReadOnlyList<CommandDefinition> definitions ) =>
+        CommandCatalog.VerifyDefinitions( definitions, definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() );
 
     internal IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra ) =>
         CommandSearch.Find( query, Definitions.Concat( extra ) )

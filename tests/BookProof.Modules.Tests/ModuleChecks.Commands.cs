@@ -6,8 +6,48 @@ internal static partial class ModuleChecks
 
     private sealed record Provider( string Id, ContentCommandScope Scope ) : IContentCommandHandler;
 
+    private enum Surface
+    {
+        Reading, Design
+    }
+
     private static void CommandChecks( Action<string, Action> test )
     {
+        // #646: an anonymous command cannot be located by a stable ID. Reject a bad group before installing its first handler.
+        test( "Blank command identifiers never enter the catalog or leave partial bindings",
+            () =>
+            {
+                foreach ( var id in new[] { "", "  " } )
+                {
+                    Check( Throws<InvalidOperationException>( () => _ = new CommandRegistry<Declaration>( () => null, () => [ new( id ) ] ) ) );
+                    CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                    Check( Throws<InvalidOperationException>( () => commands.Register( [ "lookup", id ], _ => Task.CompletedTask ) ) );
+                    Check( !commands.HasHandler( "lookup" ) && !commands.HasHandler( id ) );
+                }
+            } );
+
+        // #646 and #652, originally 74b69095: one command can contribute to multiple workspaces. Scope distinguishes shortcuts.
+        test( "The package checks command identities, scoped shortcuts and unique placements per surface",
+            () =>
+            {
+                Declaration[] items = [ new( "lookup" ), new( "edit" ) ];
+                var source = ( Key: "F8", Scope: "source" );
+                var explorer = source with
+                {
+                    Scope = "explorer"
+                };
+                var reading = ( Surface: Surface.Reading, Id: "lookup" );
+                var design = ( Surface: Surface.Design, Id: "lookup" );
+                CommandCatalog.VerifyDefinitions( items, new[] { source, explorer } );
+                CommandCatalog.VerifyPlacements( items, new[] { reading, design } );
+
+                Check( Throws<InvalidOperationException>( () => CommandCatalog.VerifyDefinitions( items, new[] { source, source } ) ) );
+                Check( Throws<InvalidOperationException>( () => CommandCatalog.VerifyDefinitions( [ items[ 0 ], new Declaration( "lookup" ) ], new[] { source } ) ) );
+                Check( Throws<InvalidOperationException>( () => CommandCatalog.VerifyPlacements( items, new[] { reading, reading } ) ) );
+                Check( Throws<InvalidOperationException>( () => CommandCatalog.VerifyPlacements( items, new[] { ( Surface.Design, "Lookup" ) } ) ) );
+                Check( Throws<InvalidOperationException>( () => CommandCatalog.VerifyPlacements( items, new[] { ( ( Surface ) int.MaxValue, "edit" ) } ) ) );
+            } );
+
         // #646 and #632: a dynamic namespace must have exactly one owner regardless of registration order.
         test( "Overlapping prefixes cannot reroute an action or shadow an exact binding",
             () =>
