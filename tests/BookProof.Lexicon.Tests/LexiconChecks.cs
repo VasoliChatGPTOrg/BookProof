@@ -315,6 +315,18 @@ internal static class LexiconChecks
                 Check( LexicalLookup.LocateInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == ( deseret, deseretSource.IndexOf( '&' ) ) &&
                     LexicalLookup.LocateInMarkup( encoded, numeric, numeric ) == ( "naïve", encoded.IndexOf( "na&", StringComparison.Ordinal ) ) );
 
+                // Issues #440 and #653: CDATA is text, with literal angle brackets and ampersands rather than XML markup or references.
+                const string cdata = "<p>&#160;<![CDATA[růže < květ &amp;]]> na&#239;ve</p>";
+                var literalWord = cdata.IndexOf( "květ", StringComparison.Ordinal );
+                var literalEntity = cdata.IndexOf( "amp", StringComparison.Ordinal );
+                var followingWord = cdata.IndexOf( "na&", StringComparison.Ordinal );
+                var delimiter = cdata.IndexOf( "CDATA", StringComparison.Ordinal );
+                Check( LexicalLookup.LocateInMarkup( cdata, literalWord, literalWord + 2 ) == ( "květ", literalWord ) &&
+                    LexicalLookup.WordInMarkup( cdata, literalEntity, literalEntity ) == "amp" &&
+                    LexicalLookup.LocateInMarkup( cdata, followingWord + 1, followingWord + 1 ) == ( "naïve", followingWord ) &&
+                    LexicalLookup.WordInMarkup( cdata, delimiter, delimiter ) is null,
+                    "Lookup treated CDATA text as markup or decoded a literal reference" );
+
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
                 var serbian = Find( all, "sat", "sr-Latn-RS" );
                 var inEnglish = Find( all, "sat", "en-US" );

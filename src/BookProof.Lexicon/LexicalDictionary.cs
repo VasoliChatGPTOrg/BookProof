@@ -65,6 +65,7 @@ public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Wor
 public static partial class LexicalLookup
 {
     private const string Serbian = "sr";
+    private const string CDataStart = "<![CDATA[", CDataEnd = "]]>";
     private static readonly char[] InnerWordMarks = [ '\'', '’', '-', '‑' ];
 
     /// <summary>
@@ -116,8 +117,8 @@ public static partial class LexicalLookup
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
-        var text = Text( source, start, out var caretInMarkup );
-        var ( decoded, first, last, references ) = DecodeEntities( text, start, end );
+        var text = Text( source, start, out var caretInMarkup, out var literalRuns );
+        var ( decoded, first, last, references ) = DecodeEntities( text, start, end, literalRuns );
 
         if ( start == end )
             return caretInMarkup ? null : ResultAt( first );
@@ -134,14 +135,28 @@ public static partial class LexicalLookup
             : null;
     }
 
-    /// <summary>Blanks tags, comments and processing instructions without shifting source offsets.</summary>
-    private static string Text( string source, int caret, out bool caretInMarkup )
+    /// <summary>Blanks markup without shifting source offsets and records the literal text inside CDATA sections.</summary>
+    private static string Text( string source, int caret, out bool caretInMarkup, out List<Range> literalRuns )
     {
         var text = source.ToCharArray();
         caretInMarkup = false;
+        literalRuns = [];
         var start = source.IndexOf( '<' );
         while ( start >= 0 )
         {
+            if ( source.AsSpan( start ).StartsWith( CDataStart, StringComparison.Ordinal ) &&
+                source.IndexOf( CDataEnd, start + CDataStart.Length, StringComparison.Ordinal ) is >= 0 and var literalEnd )
+            {
+                var literalStart = start + CDataStart.Length;
+                var next = literalEnd + CDataEnd.Length;
+                caretInMarkup |= caret > start && caret < literalStart || caret > literalEnd && caret < next;
+                text.AsSpan( start, CDataStart.Length ).Fill( ' ' );
+                text.AsSpan( literalEnd, CDataEnd.Length ).Fill( ' ' );
+                literalRuns.Add( literalStart .. literalEnd );
+                start = source.IndexOf( '<', next );
+                continue;
+            }
+
             var end = MarkupEnd( source, start );
             caretInMarkup |= caret > start && caret < end;
             text.AsSpan( start, end - start ).Fill( ' ' );
@@ -187,7 +202,8 @@ public static partial class LexicalLookup
     private readonly record struct DecodedReference( int SourceOffset, int TextOffset, int SourceLength, int TextLength );
 
     /// <summary>Maps caret and selection offsets to visible text where a character reference occupies several source characters.</summary>
-    private static ( string Text, int Start, int End, List<DecodedReference> References ) DecodeEntities( string text, int start, int end )
+    private static ( string Text, int Start, int End, List<DecodedReference> References ) DecodeEntities( string text, int start, int end,
+        List<Range> literalRuns )
     {
         if ( !text.Contains( '&' ) )
             return ( text, start, end, [] );
@@ -197,8 +213,16 @@ public static partial class LexicalLookup
         var copied = 0;
         var first = start;
         var last = end;
+        var literal = 0;
         foreach ( Match entity in CharacterReferences().Matches( text ) )
         {
+            while ( literal < literalRuns.Count && literalRuns[ literal ].End.Value <= entity.Index )
+            {
+                literal ++;
+            }
+            if ( literal < literalRuns.Count && literalRuns[ literal ].Start.Value <= entity.Index )
+                continue;
+
             var decoded = WebUtility.HtmlDecode( entity.Value );
             if ( decoded == entity.Value )
                 continue;
