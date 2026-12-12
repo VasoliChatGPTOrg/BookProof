@@ -28,7 +28,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private const int MaximumArticleBytes = 4 * 1024 * 1024;
     private const int BytesPerMegabyte = 1024 * 1024;
 
-    private readonly record struct Article( string Headword, long Offset, int Length );
+    private readonly record struct Article( string Headword, long Offset, uint Length );
 
     private readonly Article[] _articles;
     private readonly Dictionary<string, List<int>> _headwords = new( StringComparer.Ordinal );
@@ -99,7 +99,8 @@ public sealed class StarDictDictionary : ILexicalDictionary
         foreach ( var ( index, kind ) in found )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            matches.Add( new( Info, new( _articles[ index ].Headword, Parts( ReadArticle( _articles[ index ] ) ) ), kind ) );
+            var article = _articles[ index ];
+            matches.Add( new( Info, new( article.Headword, Parts( ReadArticle( article ), article.Length ) ), kind ) );
         }
 
         return matches.ToImmutable();
@@ -197,7 +198,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
             {
                 throw DamagedFile( path );
             }
-            articles.Add( new( Encoding.UTF8.GetString( index, position, end - position ).Normalize( NormalizationForm.FormC ), ( long ) offset, ( int ) Math.Min( length, MaximumArticleBytes ) ) );
+            articles.Add( new( Encoding.UTF8.GetString( index, position, end - position ).Normalize( NormalizationForm.FormC ), ( long ) offset, length ) );
             position = end + 1 + offsetBytes + sizeof( int );
         }
 
@@ -227,15 +228,16 @@ public sealed class StarDictDictionary : ILexicalDictionary
 
     private byte[] ReadArticle( Article article )
     {
+        var length = ( int ) Math.Min( article.Length, MaximumArticleBytes );
         if ( _inflated is not null )
-            return [ .. _inflated.AsSpan( ( int ) article.Offset, article.Length ) ];
+            return [ .. _inflated.AsSpan( ( int ) article.Offset, length ) ];
         using var file = File.OpenRead( Existing( _articlesPath ) );
         if ( article.Length > file.Length - article.Offset )
         {
             throw DamagedFile( _articlesPath );
         }
         file.Seek( article.Offset, SeekOrigin.Begin );
-        var bytes = new byte[ article.Length ];
+        var bytes = new byte[ length ];
         if ( file.ReadAtLeast( bytes, bytes.Length, throwIfEndOfStream: false ) != bytes.Length )
         {
             throw DamagedFile( _articlesPath );
@@ -248,7 +250,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     /// last part has no terminator; otherwise each part starts with its type. Text parts end in a zero byte, binary
     /// parts (upper-case types) start with their big-endian length and are skipped.
     /// </summary>
-    private ImmutableArray<LexicalText> Parts( byte[] article )
+    private ImmutableArray<LexicalText> Parts( byte[] article, uint sourceLength )
     {
         var parts = ImmutableArray.CreateBuilder<LexicalText>();
         var position = 0;
@@ -256,17 +258,33 @@ public sealed class StarDictDictionary : ILexicalDictionary
         {
             var type = _sequence is null ? ( char ) article[ position ++ ] : _sequence[ field ];
             var last = _sequence is not null && field == _sequence.Length - 1;
-            int length;
             if ( char.IsUpper( type ) )
             {
-                length = last ? article.Length - position : ( int ) Math.Min( BinaryPrimitives.ReadUInt32BigEndian( article.AsSpan( position ) ), ( uint ) ( article.Length - position - sizeof( int ) ) );
-                position += ( last ? 0 : sizeof( int ) ) + length;
+                if ( last )
+                    break;
+                if ( sourceLength - position < sizeof( uint ) )
+                {
+                    throw DamagedFile( _articlesPath );
+                }
+                if ( article.Length - position < sizeof( uint ) )
+                    break;
+
+                var binaryLength = BinaryPrimitives.ReadUInt32BigEndian( article.AsSpan( position ) );
+                position += sizeof( uint );
+                if ( binaryLength > sourceLength - position )
+                {
+                    throw DamagedFile( _articlesPath );
+                }
+                if ( binaryLength > article.Length - position )
+                    break;
+
+                position += ( int ) binaryLength;
                 continue;
             }
 
             var end = last ? article.Length : Array.IndexOf( article, ( byte ) 0, position );
             end = end < 0 ? article.Length : end;
-            length = end - position;
+            var length = end - position;
             if ( Kind( type ) is { } kind && length > 0 )
             {
                 parts.Add( new( kind, Encoding.UTF8.GetString( article, position, length ) ) );

@@ -345,6 +345,30 @@ internal static class LexiconChecks
                     "A removed article file was reported as a complete search without matches" );
             } ) );
 
+        // #440 and #653: typed article fields must fit their indexed extent, even when the index itself is valid.
+        await Test( "Damaged StarDict binary fields become localized lookup failures",
+            () => InLexiconFolder( async folder =>
+            {
+                var path = WriteStarDict( folder,
+                    "typed-fields",
+                    [ ( "short", [ ( byte ) 'W', 0, 0 ] ),
+                        ( "overrun", [ ( byte ) 'W', 0, 0, 0, 4, 1 ] ),
+                        ( "valid", [ .. "mordinary\0"u8 ] ) ],
+                    sequence: null );
+                var dictionary = await ReadDictionaryAsync( path, "en" );
+                foreach ( var word in new[] { "short", "overrun" } )
+                {
+                    Check( Find( [ dictionary ], word, "en" ) is
+                    {
+                        Status: LexicalLookupStatus.Incomplete, Matches.IsEmpty: true,
+                        Failures: [ { Reason: "The StarDict file typed-fields.dict is damaged." } ]
+                    },
+                        "A malformed binary field did not report a localized article failure" );
+                }
+                Check( Find( [ dictionary ], "valid", "en" ) is { Matches: [ { Entry.Parts: [ { Text: "ordinary" } ] } ], Failures.IsEmpty: true },
+                    "A damaged article blocked later independent lookups" );
+            } ) );
+
         // #653 and #521: moving the backend into a package must ship both Serbian
         // satellite catalogs as well as the neutral dictionary diagnostics.
         await Test( "The dictionary package serves its Serbian Latin and Cyrillic diagnostics",
