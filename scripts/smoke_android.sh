@@ -61,7 +61,12 @@ until [[ $(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\
     sleep 1
 done
 
-if [[ -n $(adb shell pm path com.google.android.gms 2>/dev/null || true) ]]; then
+# Listing succeeds with an empty result when Play services are absent.
+if ! timeout 10 adb shell cmd package list packages --user 0 com.google.android.gms >"$output/play-services.txt" 2>&1; then
+    printf 'Could not verify whether Google Play services are installed. See play-services.txt.\n' >&2
+    exit 1
+fi
+if grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-services.txt"; then
     printf 'The emulator has Google Play services. Use the AOSP system image.\n' >&2
     exit 1
 fi

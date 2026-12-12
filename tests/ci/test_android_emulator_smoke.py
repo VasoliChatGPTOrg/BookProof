@@ -17,9 +17,14 @@ case "$*" in
       printf '1\r\n'
     fi ;;
   'shell getprop ro.build.fingerprint') printf 'android/aosp_x86_64\n' ;;
-  'shell pm path com.google.android.gms')
+  'shell cmd package list packages --user 0 com.google.android.gms')
     if [[ $BOOKPROOF_SMOKE_TEST == 'google-play' ]]; then
-      printf 'package:/system/GoogleServices.apk\n'
+      printf 'package:com.google.android.gms\r\n'
+    elif [[ $BOOKPROOF_SMOKE_TEST == 'unavailable-package-list' ]]; then
+      printf 'adb: device offline\n' >&2
+      exit 1
+    else
+      printf 'package:com.google.android.gms.test\r\n'
     fi ;;
   install*) printf 'Success\n' ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
@@ -86,6 +91,7 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
         self.assertIn('system-images;android-31;default;x86_64', artifacts['avd.log'])
         self.assertIn('--device pixel', artifacts['avd.log'])
         self.assertEqual(artifacts['avd-list.log'].strip(), 'bookproof-smoke')
+        self.assertIn('package:com.google.android.gms.test', artifacts['play-services.txt'])
         self.assertIn('Status: ok', artifacts['launch.log'])
         self.assertIn('org.bookproof.app/.MainActivity', artifacts['activities.txt'])
         self.assertIn('application logs', artifacts['logcat.txt'])
@@ -101,6 +107,15 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertIn('logcat.txt', artifacts)
                 self.assertNotIn('workspace.png', artifacts)
+
+    # Issue #575: a failed device query is not evidence that the AOSP image has no Play services.
+    def test_stops_before_install_when_play_services_cannot_be_checked(self):
+        result, artifacts = self.run_smoke('unavailable-package-list')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Could not verify whether Google Play services are installed', result.stderr)
+        self.assertIn('adb: device offline', artifacts['play-services.txt'])
+        self.assertIn('logcat.txt', artifacts)
+        self.assertNotIn('install.log', artifacts)
 
     # Issue #575, mobile run 103: avdmanager stopped at a hardware prompt and the emulator never found an AVD.
     # An unregistered AVD must fail before launch, and an emulator that exits must fail before an ADB boot timeout.
