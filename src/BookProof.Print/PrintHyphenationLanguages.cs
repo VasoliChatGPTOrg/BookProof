@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+using System.Text;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using PeachDrawing.Text.Unicode;
@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Print;
 /// The hyphenator does not expose pattern availability, so the diagnostic reports when it finds no breakpoints in a
 /// bounded sample of distinct long words per language. The flow is only read.
 /// </summary>
-internal static partial class PrintHyphenationLanguages
+internal static class PrintHyphenationLanguages
 {
     /// <summary>The shortest word probed: every pattern set breaks almost every word this long, and shorter words often have no break at all.</summary>
     private const int ShortestProbedWord = 8;
@@ -97,29 +97,55 @@ internal static partial class PrintHyphenationLanguages
             order.Add( language );
         }
 
-        foreach ( Match word in Letters().Matches( text.Data ) )
+        if ( probe.Breaks || probe.Words.Count >= MaximumProbedWordsPerLanguage )
+            return;
+
+        foreach ( var candidate in LongWords( text.Data, cancellationToken ) )
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            if ( probe.Breaks || probe.Words.Count >= MaximumProbedWordsPerLanguage )
-                return;
-            if ( word.Length < ShortestProbedWord )
+            if ( !probe.Words.Add( candidate ) )
                 continue;
 
             probe.DocumentPath ??= SourcePath( text );
-            var candidate = word.Value;
-            if ( probe.Words.Add( candidate ) )
-            {
-                probe.Breaks = Hyphenator.FindBreakPoints( candidate, language ).Count > 0;
-            }
+            probe.Breaks = Hyphenator.FindBreakPoints( candidate, language ).Count > 0;
+            if ( probe.Breaks || probe.Words.Count >= MaximumProbedWordsPerLanguage )
+                return;
         }
     }
 
     private static string? SourcePath( IText text ) =>
         text.ParentElement?.Closest( PrintFlow.BookDocuments )?.GetAttribute( PrintFlow.DocumentPathAttribute );
 
-    /// <summary>A run of letters: the hyphenator breaks only words made of letters alone.</summary>
-    [ GeneratedRegex( @"\p{L}+" ) ]
-    private static partial Regex Letters();
+    /// <summary>Yields runs of letters measured in Unicode scalars, keeping UTF-16 offsets for the source slices.</summary>
+    private static IEnumerable<string> LongWords( string text, CancellationToken cancellationToken )
+    {
+        var start = 0;
+        var offset = 0;
+        var letters = 0;
+        foreach ( var rune in text.EnumerateRunes() )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if ( Rune.IsLetter( rune ) )
+            {
+                letters ++;
+            }
+            else
+            {
+                if ( letters >= ShortestProbedWord )
+                {
+                    yield return text[ start .. offset ];
+                }
+                start = offset + rune.Utf16SequenceLength;
+                letters = 0;
+            }
+
+            offset += rune.Utf16SequenceLength;
+        }
+
+        if ( letters >= ShortestProbedWord )
+        {
+            yield return text[ start .. ];
+        }
+    }
 
     /// <summary>The long words tested in one language and whether one of them broke.</summary>
     private sealed class LanguageProbe

@@ -342,6 +342,24 @@ internal sealed partial class CoreSuite
                     "The short chapter did not reach the PDF text layer" );
                 Check( PrintLeftBook( mixed, before ), "Judging the languages changed the book" );
             } );
+        // Issue #588: supplementary letters count as letters, and each counts only once toward the sample threshold.
+        await Test( "Hyphenation diagnostics sample supplementary letters at the same word length as BMP letters",
+            () =>
+            {
+                const string letter = "\U00010400";
+                const string language = "en-Dsrt";
+                var sevenLetters = string.Concat( Enumerable.Repeat( letter, 7 ) );
+                var eightLetters = sevenLetters + letter;
+                Check( Hyphenator.FindBreakPoints( eightLetters, language ).Count == 0,
+                    "The engine now hyphenates the supplementary-letter sample" );
+
+                var flow = $"<html lang='{language}'><body><p>{sevenLetters}🙂{sevenLetters}</p></body></html>";
+                Check( PrintHyphenationLanguages.Inspect( flow, CancellationToken.None ).WithoutBreakpoints.IsEmpty,
+                    "The diagnostic counted UTF-16 code units as letters or joined words across a supplementary symbol" );
+                var longWordFlow = $"<html lang='{language}'><body><p>{eightLetters}</p></body></html>";
+                Check( PrintHyphenationLanguages.Inspect( longWordFlow, CancellationToken.None ).WithoutBreakpoints is [ ( language, null ) ],
+                    "The diagnostic missed a long word written with supplementary letters" );
+            } );
         return;
 
         static Task<PrintOutput> Print( Book source, params ( string Key, object Value )[] values ) => PrintLinesOnA6( source, ( "exactLine", 12 ), values );
