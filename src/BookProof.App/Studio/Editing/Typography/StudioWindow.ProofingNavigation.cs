@@ -258,8 +258,10 @@ public sealed partial class StudioWindow
         {
             SourceOffset = finding.Range.Offset
         } );
+        if ( !CurrentTarget() )
+            return;
         var end = finding.Range.Offset + finding.Range.Length;
-        if ( finding.Category is ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling && !ContentUsesCode && ReferenceEquals( queue, CurrentProofingQueue ) &&
+        if ( finding.Category is ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling && !ContentUsesCode &&
             Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
             SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && SourceLocation( buffer, end ).BlockIndex == block )
         {
@@ -272,7 +274,7 @@ public sealed partial class StudioWindow
             {
                 await SetActiveEditorAsync( EditorView.Code );
             }
-            if ( !ReferenceEquals( queue, CurrentProofingQueue ) || Session.FindBuffer( BookSide.Revision, finding.Path ) is not { } source ||
+            if ( !CurrentTarget() || Session.FindBuffer( BookSide.Revision, finding.Path ) is not { } source ||
                 !Views[ BookSide.Revision ].Editors.TryGetValue( finding.Path, out var editor ) )
                 return;
             editor.TextArea.Focus();
@@ -282,5 +284,8 @@ public sealed partial class StudioWindow
         }
         _activeProofingIssue = finding;
         UpdateContentCommands();
+        return;
+
+        bool CurrentTarget() => ReferenceEquals( queue, CurrentProofingQueue ) && State.ActiveSide == BookSide.Revision && State.ActivePath == finding.Path;
     }
 }

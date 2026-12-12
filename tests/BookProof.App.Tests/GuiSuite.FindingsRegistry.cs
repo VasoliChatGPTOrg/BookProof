@@ -202,6 +202,47 @@ internal sealed partial class GuiSuite
             IEnumerable<ProofingDiagnostic> ProofingRows() => findings.Items.OfType<ViewChoice<ProofingFindingRow>>().Select( row => row.Value.Finding );
         } );
 
+        // Issues #464 and #602: a proofing finding that becomes stale during navigation must not switch Design to Code.
+        Test( "Revealing a proofing finding keeps Design when a draft changes during navigation",
+            () =>
+            {
+                using var gate = new ValidationGate();
+                var studio = ShowValidationStudio( gate.Analysis );
+                var revision = Sample( "revision.epub" );
+                const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>A ﬀ ligature.</p></body></html>";
+                Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
+                Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+                Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+                Execute( studio, "mode-edit" );
+                PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
+                Check( ReadProofingCandidates( studio, "proof-typography" ).Length == 1, "The typography check did not find the ligature" );
+                Execute( studio, "panel-issues", "view-design" );
+                Find<ListBox>( studio, "StudioProofingIssues" ).SelectedIndex = 0;
+                Check( studio.State.Editor == EditorView.Design && studio.CommandUnavailable( "proof-issue-reveal" ) is null,
+                    "The finding could not be revealed from Design" );
+
+                // An original-only resource change makes validation wait without invalidating revision-only proofing.
+                studio.Session.Project.Before!.Resources[ "navigation-refresh.txt" ] = [ ( byte ) 'a' ];
+                gate.Blocked = true;
+                var reveal = studio.ExecuteAsync( "proof-issue-reveal" );
+                var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+                var draft = source.Replace( "ﬀ", "ff", StringComparison.Ordinal );
+                try
+                {
+                    WaitForUi( () => gate.Entered.IsSet || reveal.IsCompleted );
+                    Check( gate.Entered.IsSet && !reveal.IsCompleted, "Navigation did not pause during validation" );
+                    studio.Session.UpdateDraft( buffer, draft );
+                }
+                finally
+                {
+                    gate.Release.Set();
+                    Pump( reveal );
+                }
+                Check( studio.State.Editor == EditorView.Design && buffer.Draft == draft && buffer.Modified,
+                    "An outdated finding switched to Code or changed the newer draft" );
+                studio.CloseTestSession();
+            } );
+
         // Issues #602, #464 and #470: the native Problems table must retain accessibility findings alongside validation,
         // open the exact range, and refuse the same row after the input changes without applying the invalid draft.
         Test( "Problems lists accessibility and validation together and refuses stale audit navigation",
