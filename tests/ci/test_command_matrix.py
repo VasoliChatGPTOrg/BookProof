@@ -64,10 +64,36 @@ class CommandMatrixTests(unittest.TestCase):
         module = directory / 'DictionaryModule.cs'
         handler = directory / 'DictionaryLookupCommand.cs'
         sources = {path: path.read_text(encoding='utf-8') for path in (module, handler)}
-        sources[module] = sources[module].replace('services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();', '')
-        definitions, handlers, _ = command_matrix.module_catalog(sources)
-        self.assertIn(('dictionary-lookup', 'Review'), command_matrix.catalog(definitions))
-        self.assertNotIn('dictionary-lookup', handlers)
+        registration = 'services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();'
+        for replacement in ('', '// ' + registration):
+            with self.subTest(replacement=replacement):
+                edited = {**sources, module: sources[module].replace(registration, replacement)}
+                definitions, handlers, _ = command_matrix.module_catalog(edited)
+                self.assertIn(('dictionary-lookup', 'Review'), command_matrix.catalog(definitions))
+                self.assertNotIn('dictionary-lookup', handlers)
+
+    def test_only_the_command_router_can_register_a_catalog_id(self):
+        # #646/#632: unrelated Register callbacks and action arguments falsely attributed these commands to dialogs.
+        for identifier, path in (('save', 'Files/StudioWindow.FileOperations.cs'),
+                                 ('layout-save', 'Shell/StudioWindow.WorkspaceLayout.cs'),
+                                 ('apply-drafts', 'Editing/StudioWindow.SourceEditing.cs')):
+            with self.subTest(identifier=identifier):
+                row = next(item for item in self.rows if item['id'] == identifier)
+                self.assertTrue(row['registered'])
+                self.assertEqual(['src/BookProof.App/Studio/' + path], row['handlers'])
+
+    def test_registration_uses_only_exact_router_keys(self):
+        # #646/#632: a prefix, callback or spread expression cannot prove an exact command registration.
+        source = '''
+            _commandRouter.RegisterPrefix( "focus-", _ => Open( "focus-book" ) );
+            Views.Register( () => Close( "save" ) );
+            // _commandRouter.Register( "deleted", Undo );
+            _commandRouter.Register( FileCommandRules.Apply, () => Show( "cancel" ) );
+            _commandRouter.Register(
+                [ "accept", "restore", EditCommand, .. actions.Select( x => x.Id ) ], Apply );
+        '''
+        self.assertEqual({'FileCommandRules.Apply', '"accept"', '"restore"', 'EditCommand'},
+                         command_matrix.registration_keys(source))
 
     def test_omitted_feature_cannot_supply_a_handler_or_placement(self):
         # #645/#646: source still exists on disk when the manifest does not import the Lexicon feature.
@@ -75,6 +101,15 @@ class CommandMatrixTests(unittest.TestCase):
         sources = {path: path.read_text(encoding='utf-8') for path in (app / 'Lexicon').glob('*.cs')}
         without_lexicon = app / 'References/ReferencesFeature.targets'
         self.assertEqual(('', {}, {}), command_matrix.module_catalog(sources, without_lexicon))
+
+    def test_literal_review_actions_require_the_matching_loop_key(self):
+        # #646: a table entry proves a handler only when the router receives the ID from that entry.
+        path = ROOT / 'src/BookProof.App/Studio/Review/Decisions/StudioWindow.ReviewActions.cs'
+        source = path.read_text(encoding='utf-8')
+        review = {'"accept"', '"restore"', '"apply-next"'}
+        self.assertTrue(review.issubset(command_matrix.registration_keys(source)))
+        wrong_key = source.replace('_commandRouter.Register( id,', '_commandRouter.Register( other,')
+        self.assertTrue(review.isdisjoint(command_matrix.registration_keys(wrong_key)))
 
     def test_every_row_has_a_category(self):
         self.assertEqual([], [row['id'] for row in self.rows if not row['category']])

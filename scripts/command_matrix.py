@@ -34,7 +34,11 @@ PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
 TABLE_OWNERS = 'src/BookProof.App/Studio/'
 CONSTANT = re.compile(r'const string (\w+) = "([a-z0-9-]+)"')
-REGISTER = re.compile(r'Register(?:Prefix)?\(')
+REGISTER = re.compile(r'^[ \t]*(?:\w+[^;{}\r\n]*\)\s*=>\s*)?_commandRouter\.Register\(\s*'
+                      r'(\[[^\[\]]*\]|[\w.]+|"[a-z0-9-]+")\s*,', re.MULTILINE)
+REGISTER_PAIRS = re.compile(r'^[ \t]*foreach\s*\(\s*var\s*\(\s*(\w+)\s*,\s*\w+\s*\)\s*in\s+new\[\]\s*'
+                            r'\{([^{}]+)\}\s*\)\s*\{\s*_commandRouter\.Register\(\s*\1\s*,', re.MULTILINE)
+COMMAND_KEY = re.compile(r'"[a-z0-9-]+"|\w+(?:\.\w+)*')
 
 
 def files(folders):
@@ -68,7 +72,7 @@ def module_catalog(sources, manifest=COMPOSITION):
         for command in sorted(set(re.findall(r'\b(\w+)\.CommandId\b', text))):
             owner = path.with_name(command + '.cs')
             identifier = dict(CONSTANT.findall(sources[owner]))['CommandId']
-            if f'AddSingleton<IStudioContentCommand, {command}>()' in text:
+            if re.search(rf'^\s*services\.AddSingleton<IStudioContentCommand, {command}>\(\);', text, re.MULTILINE):
                 handlers.setdefault(identifier, []).append(owner)
             text = re.sub(rf'\b{command}\.CommandId\b', f'"{identifier}"', text)
         for surface, identifier in re.findall(r'\( (StudioCommandSurface\.\w+), "([a-z0-9-]+)" \)', text):
@@ -85,10 +89,20 @@ def catalog(module_definitions):
     return DEFINITION.findall(source.replace(MODULE_DEFINITIONS, module_definitions))
 
 
-def registered(statements, names):
-    """Whether the text registers the command with the router under one of its names: the literal or a constant."""
-    return any(name in statement and re.search(r'(?<![\w"])' + re.escape(name) + r'(?![\w"])', statement)
-               for name in names for statement in statements)
+def registration_keys(source):
+    """Only literal and constant keys passed as the first argument can prove direct registration."""
+    keys = set()
+    if '_commandRouter.Register(' not in source:
+        return keys
+    for argument in REGISTER.findall(source):
+        for value in argument.strip('[]').split(','):
+            key = value.strip()
+            if COMMAND_KEY.fullmatch(key):
+                keys.add(key)
+    # A tuple list proves its literal keys only if the loop registers its first field under that same variable.
+    for _, pairs in REGISTER_PAIRS.findall(source):
+        keys.update(re.findall(r'^\s*\(\s*("[a-z0-9-]+")\s*,', pairs, re.MULTILINE))
+    return keys
 
 
 def relative(path):
@@ -100,22 +114,23 @@ def rows():
     tests = {path: path.read_text(encoding='utf-8') for path in files(TESTS)}
     coverage = {path: path.read_text(encoding='utf-8') for path in COVERAGE}
     constants = {}
-    for text in sources.values():
+    registrations = {}
+    for path, text in sources.items():
+        if keys := registration_keys(text):
+            registrations[path] = keys
         for name, value in CONSTANT.findall(text):
-            constants.setdefault(value, set()).add(name)
+            constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
     definitions, module_handlers, surfaces = module_catalog(sources)
-    registrations = {path: [statement for statement in text.split(';') if REGISTER.search(statement)]
-                     for path, text in sources.items() if REGISTER.search(text)}
     placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}
     placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}
     for identifier, category in catalog(definitions):
         literal = f'"{identifier}"'
         # Each typed handler owns its CommandId. A bare CommandId in another class cannot register this one.
-        names = [literal, *sorted(constants.get(identifier, set()) - {'CommandId'})]
+        names = {literal} | (constants.get(identifier, set()) - {'CommandId'})
         naming = [path for path, text in sources.items() if literal in text]
         placements = [path for path, text in placement_sources.items()
                       if literal in text or not placement_surfaces[path].isdisjoint(surfaces.get(identifier, ()))]
-        handlers = [path for path, statements in registrations.items() if registered(statements, names)]
+        handlers = [path for path, keys in registrations.items() if not keys.isdisjoint(names)]
         handlers.extend(module_handlers.get(identifier, ()))
         yield {
             'id': identifier,
