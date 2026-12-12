@@ -137,11 +137,22 @@ internal sealed partial class CoreSuite
                     "The registry still allowed changes to a finding from before the new draft" );
                 Check( registry.IsCurrent( session, committed ), "Editing a draft made committed validation unusable" );
 
+                // Issue #470: comparison presentation does not change either book or the validation profile.
+                var duringComparison = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                var comparison = session.Project.Options;
+                session.ChangeComparisonOptions( comparison with
+                {
+                    IgnoreWhitespace = !comparison.IgnoreWhitespace
+                } );
+                var comparisonResult = Validated( duringComparison, "same committed inputs" );
+                Check( registry.IsCurrent( session, committed ) && registry.Publish( comparisonResult ),
+                    "Changing comparison settings invalidated committed validation" );
+
                 buffer.Discard();
                 var pending = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
                 session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
                 Check( !registry.Publish( Validated( pending, "previous book" ) ) );
-                Check( ReferenceEquals( registry.Current( session, FindingSource.Validation ), committed ) );
+                Check( ReferenceEquals( registry.Current( session, FindingSource.Validation ), comparisonResult ) );
 
                 var beforeOriginal = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
                 session.SetBook( BookSide.Original, await Sample( "original.html" ) );
@@ -158,7 +169,7 @@ internal sealed partial class CoreSuite
                 session.Project.After!.Resources[ "new.txt" ] = [ ( byte ) 'a' ];
                 Check( !registry.Publish( Validated( beforeResource, "previous resources" ) ), "Validation published after an in-place resource change" );
                 Check( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Superseded &&
-                       ReferenceEquals( registry.Current( session, FindingSource.Validation ), committed ),
+                       ReferenceEquals( registry.Current( session, FindingSource.Validation ), comparisonResult ),
                     "An outdated result replaced the last published validation" );
                 var current = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
                 Check( registry.Publish( Validated( current, "current book" ) ) );

@@ -86,6 +86,14 @@ internal sealed partial class GuiSuite
             var list = Find<ListBox>( studio, "StudioProblems" );
             var first = CheckValidationConsumers( studio, list );
 
+            // Issue #470: changing how differences are compared does not stale the committed Validation ranges.
+            var comparison = studio.Session.Project.Options;
+            studio.Session.ChangeComparisonOptions( comparison with
+            {
+                IgnoreWhitespace = !comparison.IgnoreWhitespace
+            } );
+            Check( studio.CommandUnavailable( "problem-next" ) is null,
+                "Changing comparison settings disabled a current Validation range" );
             Execute( studio, "problem-next" );
             Pump( studio.ProblemNavigationTask );
             var expected = first.Findings.OfType<ValidationFinding>().OrderBy( finding => finding.Severity ).First().Row;

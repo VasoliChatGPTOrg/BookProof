@@ -18,8 +18,6 @@ public sealed record FindingsInput( EditingSession Context, Book? Revision, long
 
     private ValidationProfile Profile { get; } = Context.Project.Profile;
 
-    private CompareOptions Options { get; } = Context.Project.Options;
-
     private ImmutableArray<( SourceBuffer Buffer, int Version )> Drafts { get; } = [ .. RevisionDrafts( Context ) ];
 
     public static FindingsInput Of( EditingSession session ) => new( session, session.Project.After, session.ChangeVersion );
@@ -36,7 +34,7 @@ public sealed record FindingsInput( EditingSession Context, Book? Revision, long
     {
         var project = Context.Project;
         return RevisionIsCurrent && ( source == FindingSource.Validation
-            ? OriginalContent.MatchesCurrent( project.Before ) && Profile == project.Profile && Options == project.Options
+            ? OriginalContent.MatchesCurrent( project.Before ) && Profile == project.Profile
             : DraftVersion == Context.ChangeVersion && DraftsAreCurrent );
     }
 
