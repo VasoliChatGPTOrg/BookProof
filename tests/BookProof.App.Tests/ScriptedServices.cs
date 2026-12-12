@@ -15,6 +15,7 @@ internal static class ScriptedServices
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
         services.AddSingleton<ScriptedDialogs>();
         services.AddSingleton<IStudioDialogs>( provider => provider.GetRequiredService<ScriptedDialogs>() );
+        services.AddSingleton<IReferenceDialogs>( provider => provider.GetRequiredService<ScriptedDialogs>() );
         services.AddSingleton<IDictionaryLookupDialogs>( provider => provider.GetRequiredService<ScriptedDialogs>() );
         services.AddSingleton<IWorkspaceClipboard, ScriptedClipboard>();
         services.AddSingleton<IExternalLinks, ScriptedLinks>();

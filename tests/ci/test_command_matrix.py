@@ -35,7 +35,10 @@ class CommandMatrixTests(unittest.TestCase):
 
     def test_every_catalog_definition_is_a_row(self):
         # #471 "all command IDs": the catalog parser must not silently skip a definition written in another shape.
-        definitions = re.findall(r'^\s*new\( "', command_matrix.CATALOG.read_text(encoding='utf-8'), re.MULTILINE)
+        # #659: include feature-owned declarations even if their insertion into the shell catalog goes missing.
+        sources = [command_matrix.CATALOG, *command_matrix.CATALOG_PARTS.values()]
+        definitions = [line for path in sources for line in path.read_text(encoding='utf-8').splitlines()
+                       if re.match(r'^\s*new\( "', line)]
         identifiers = [row['id'] for row in self.rows]
         self.assertEqual(len(definitions), len(identifiers))
         self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')

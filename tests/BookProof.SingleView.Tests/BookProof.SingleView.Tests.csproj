@@ -3,6 +3,9 @@
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(BookProofIncludeReferences)' == 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_WITHOUT_REFERENCES</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BookProof.SingleView/BookProof.SingleView.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />

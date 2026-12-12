@@ -1,15 +1,92 @@
+using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.Core;
+#if !BOOKPROOF_WITHOUT_REFERENCES
 using Vipl.BookProof.References;
+#endif
 
 namespace Vipl.BookProof.SingleView.Tests;
 
 internal sealed partial class SingleViewSuite
 {
-    // MOD-16 (#659): omitting the external provider keeps saved Zotero snapshots and offline imports usable.
-    internal int RunWithoutZotero()
+#if BOOKPROOF_WITHOUT_REFERENCES
+    // MOD-16 (#659): a smaller edition must preserve records, anchors and citation settings across save and reopen.
+    internal int RunWithoutReferences() => TestReferenceEdition( "An edition without reference tools keeps existing project citations", studio =>
     {
-        Test( "An edition without Zotero keeps offline citations and explains unavailable provider commands",
+        Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.References.dll" ) ), "The edition ships the References module" );
+        var project = studio.Session.Project;
+        var item = new BibliographicItem( new( "zotero", "user:123", "BOOK0001" ), new() { Title = "Saved book" }, "7" );
+        var anchor = new CitationAnchor( "book.xhtml", "ref1", "[1]" );
+        var library = project.Citations with
+        {
+            Style = "chicago-author-date",
+            StyleLocale = "sr-Cyrl",
+            Items = [ item ],
+            Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( item.Key, "page", "17" ) ] ) ]
+        };
+        studio.Session.ChangeCitations( project.Citations, library );
+        var history = studio.Session.HistoryCount;
+        foreach ( var command in new[]
+        {
+            "import-references", "add-citation", "link-citation", "unlink-citations", "edit-citation", "citation-library",
+            "citation-style", "insert-bibliography", "bibliography-settings", "refresh-citations", "reference-usage",
+            "source-coordinates", "reference-locators", "compare-editions", "zotero-connect", "zotero-web-connect",
+            "zotero-web-refresh", "zotero-web-disconnect"
+        } )
+        {
+            Check( studio.CommandUnavailable( command ) == UiText.ReferencesNotIncluded, "Missing edition reason for " + command );
+            var execution = studio.ExecuteAsync( command );
+            Wait( () => execution );
+            execution.GetAwaiter().GetResult();
+        }
+        Check( studio.Session.HistoryCount == history && project.Citations == library, "A disabled command changed the project" );
+        var roundTrip = ReopenProjectAsync( project );
+        Wait( () => roundTrip );
+        var reopened = roundTrip.GetAwaiter().GetResult();
+        Check( reopened.Citations == library, "The project lost its citation data" );
+        Check( CitationAnchors.Resolve( reopened.After!, reopened.Citations.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved,
+            "The saved citation no longer identifies its reference in the revision" );
+    } );
+#else
+    // MOD-16 (#659): omitting the external provider keeps saved Zotero snapshots and offline imports usable.
+    internal int RunWithoutZotero() => TestReferenceEdition( "An edition without Zotero keeps offline citations and explains unavailable provider commands",
+        studio =>
+    {
+        foreach ( var id in new[]
+        {
+            "zotero-connect", "zotero-web-connect", "zotero-web-refresh", "zotero-web-disconnect", "citation-library"
+        } )
+        {
+            Check( studio.CommandUnavailable( id ) == UiText.ZoteroNotIncluded, "Missing provider reason for " + id );
+            Check( studio.Commands.TryGetValue( id, out var controls ) && controls.Count > 0 && controls.All( control => !control.IsEnabled ),
+                "The References workspace offers an unavailable provider command: " + id );
+        }
+
+        var project = studio.Session.Project;
+        var metadata = new BibliographicMetadata
+        {
+            Title = "Saved book"
+        };
+        var saved = new BibliographicItem( new( "zotero", "user:123", "BOOK0001" ), metadata, "7" );
+        var library = project.Citations with
+        {
+            Items = project.Citations.Items.Add( saved )
+        };
+        var import = ReferenceImport.Parse( "offline.bib", "file", "@book{second, title={Offline book}}"u8.ToArray() );
+        library = import.Preview( library ).Apply( library );
+        studio.Session.ChangeCitations( project.Citations, library );
+        var roundTrip = ReopenProjectAsync( project );
+        Wait( () => roundTrip );
+        var reopened = roundTrip.GetAwaiter().GetResult().Citations;
+        Check( reopened.HasSameContent( project.Citations ), "The offline library changed after reopening" );
+        Check( reopened.Items.Contains( saved ), "The saved Zotero record was lost" );
+        Check( reopened.Items.Any( item => item.Metadata.Title == "Offline book" ), "The offline import was lost" );
+    } );
+#endif
+
+    private int TestReferenceEdition( string name, Action<StudioWindow> verify )
+    {
+        Test( name,
             () =>
         {
             Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Zotero.dll" ) ), "The edition ships the Zotero provider" );
@@ -20,32 +97,7 @@ internal sealed partial class SingleViewSuite
                 Wait( () => workspace );
                 workspace.GetAwaiter().GetResult();
                 Settle( view );
-                foreach ( var id in new[]
-                {
-                    "zotero-connect", "zotero-web-connect", "zotero-web-refresh", "zotero-web-disconnect", "citation-library"
-                } )
-                {
-                    Check( studio.CommandUnavailable( id ) == UiText.ZoteroNotIncluded, "Missing provider reason for " + id );
-                    Check( studio.Commands.TryGetValue( id, out var controls ) && controls.Count > 0 && controls.All( control => !control.IsEnabled ),
-                        "The References workspace offers an unavailable provider command: " + id );
-                }
-
-                var project = studio.Session.Project;
-                var metadata = new BibliographicMetadata
-                {
-                    Title = "Saved book"
-                };
-                var saved = new BibliographicItem( new( "zotero", "user:123", "BOOK0001" ), metadata, "7" );
-                var library = project.Citations with
-                {
-                    Items = project.Citations.Items.Add( saved )
-                };
-                var import = ReferenceImport.Parse( "offline.bib", "file", "@book{second, title={Offline book}}"u8.ToArray() );
-                library = import.Preview( library ).Apply( library );
-                studio.Session.ChangeCitations( project.Citations, library );
-                var roundTrip = CheckStoredLibraryAsync( project, saved );
-                Wait( () => roundTrip );
-                roundTrip.GetAwaiter().GetResult();
+                verify( studio );
             }
             finally
             {
@@ -55,16 +107,13 @@ internal sealed partial class SingleViewSuite
         return _failed == 0 ? 0 : 1;
     }
 
-    private static async Task CheckStoredLibraryAsync( ReviewProject project, BibliographicItem saved )
+    private static async Task<ReviewProject> ReopenProjectAsync( ReviewProject project )
     {
         var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
         try
         {
             await project.SaveAsync( path );
-            var reopened = await ReviewProject.LoadAsync( path );
-            Check( reopened.Citations.HasSameContent( project.Citations ), "The offline library changed after reopening" );
-            Check( reopened.Citations.Items.Contains( saved ), "The saved Zotero record was lost" );
-            Check( reopened.Citations.Items.Any( item => item.Metadata.Title == "Offline book" ), "The offline import was lost" );
+            return await ReviewProject.LoadAsync( path );
         }
         finally
         {

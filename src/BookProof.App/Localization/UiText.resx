@@ -12120,6 +12120,9 @@ Suggestion: {4}</value>
   <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
     <value>The odd/even shift moves the text area past the edge of the page.</value>
   </data>
+  <data name="ReferencesNotIncluded" xml:space="preserve">
+    <value>This edition does not include reference tools.</value>
+  </data>
   <data name="ZoteroNotIncluded" xml:space="preserve">
     <value>This edition does not include Zotero.</value>
   </data>

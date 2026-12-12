@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        if ( await Dialogs.CitationEditAsync( this, occurrence, library.Items ) is not { Length: > 0 } items || !Current() )
+        if ( await _runtime.ReferenceDialogs.CitationEditAsync( this, occurrence, library.Items ) is not { Length: > 0 } items || !Current() )
             return;
         Session.ChangeCitations( library, CitationEditing.Replace( library, Session.Project.After!, occurrence.Id, [ .. items ] ) );
         UpdateContentCommands();

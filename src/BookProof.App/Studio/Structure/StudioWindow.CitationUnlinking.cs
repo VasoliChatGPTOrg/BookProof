@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
             return;
 
         var initial = scopes.First( scope => !scope.Value.IsEmpty ).Key;
-        if ( await Dialogs.UnlinkCitationsAsync( this, scopes, initial ) is not { } chosen || !Current() )
+        if ( await _runtime.ReferenceDialogs.UnlinkCitationsAsync( this, scopes, initial ) is not { } chosen || !Current() )
             return;
 
         var removed = scopes[ chosen ];

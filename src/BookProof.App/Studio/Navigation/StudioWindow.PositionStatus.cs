@@ -110,7 +110,11 @@ public sealed partial class StudioWindow
                 return;
             }
             var map = await GetNavigationMapAsync( ct );
+#if BOOKPROOF_REFERENCES
             var references = pdfFocused || location is null || path is null ? [] : await CanonicalReferencesAsync( side, path, location, ct );
+#else
+            ImmutableArray<string> references = [];
+#endif
             ct.ThrowIfCancellationRequested();
             if ( pdfFocused != PdfFocused || side != State.ActiveSide || physical != Session.Project.PdfPage )
                 return;

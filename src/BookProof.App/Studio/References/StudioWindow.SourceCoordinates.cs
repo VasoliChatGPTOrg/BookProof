@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
 
         var pdf = session.Project.PdfContent;
         SourceCoordinateWorkbench workbench = new( session, scan, session.Project.PdfName ?? UiText.PDFSource, _pdfText, session.Project.PdfPage );
-        var chosen = await Dialogs.SourceCoordinatesAsync( this, workbench );
+        var chosen = await _runtime.ReferenceDialogs.SourceCoordinatesAsync( this, workbench );
         UpdateContentCommands();
         if ( chosen is not { } id || _closed )
             return;

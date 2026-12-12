@@ -31,7 +31,10 @@ internal sealed class StudioRuntime : IDisposable
     internal CustomWorkspaceStore CustomWorkspaces { get; }
     internal PrintProfileStore PrintProfiles { get; }
     internal PaperFavorites PaperFavorites { get; }
+#if BOOKPROOF_REFERENCES
     internal LocalReferenceLibrary LocalReferences { get; }
+    internal IReferenceDialogs ReferenceDialogs { get; }
+#endif
 #if BOOKPROOF_ZOTERO
     internal ZoteroConnection Zotero { get; }
     internal ReferenceProviders ReferenceProviders { get; }
@@ -64,7 +67,10 @@ internal sealed class StudioRuntime : IDisposable
         CustomWorkspaces = provider.GetRequiredService<CustomWorkspaceStore>();
         PrintProfiles = provider.GetRequiredService<PrintProfileStore>();
         PaperFavorites = provider.GetRequiredService<PaperFavorites>();
+#if BOOKPROOF_REFERENCES
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
+        ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs>();
+#endif
 #if BOOKPROOF_ZOTERO
         Zotero = provider.GetRequiredService<ZoteroConnection>();
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
@@ -124,7 +130,6 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new CustomWorkspaceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "workspaces.json" ) ) );
         services.AddSingleton( provider => new PrintProfileStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PrintProfileStore.SettingsFileName ) ) );
         services.AddSingleton( provider => new PaperFavorites( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PaperFavorites.SettingsFileName ) ) );
-        services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );

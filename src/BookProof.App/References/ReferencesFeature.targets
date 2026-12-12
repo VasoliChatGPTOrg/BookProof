@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup Condition="'$(BookProofIncludeReferences)' != 'false'">
+    <DefineConstants>$(DefineConstants);BOOKPROOF_REFERENCES</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false'">
+    <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../BookProof.References/BookProof.References.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false'">
+    <Compile Remove="$(AppSources)References/ReferencesModule.cs;$(AppSources)References/ReferenceDialogs.cs;$(AppSources)Files/LocalReferenceLibrary.cs" />
+    <Compile Remove="$(AppSources)Dialogs/References/**/*.cs;$(AppSources)Dialogs/Coordinates/**/*.cs" />
+    <Compile Remove="$(AppSources)Studio/References/**/*.cs;$(AppSources)Studio/Structure/StudioWindow.Citation*.cs;$(AppSources)Studio/Structure/StudioWindow.ReferenceImport.cs" />
+  </ItemGroup>
+  <Import Project="ZoteroFeature.targets" />
+</Project>

@@ -5,9 +5,10 @@ using Vipl.BookProof.App.Print;
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
-internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IDictionaryLookupDialogs
+internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IReferenceDialogs, IDictionaryLookupDialogs
 {
     private readonly StudioDialogs _native = new( storage );
+    private readonly ReferenceDialogs _references = new();
     private readonly DictionaryLookupDialogs _dictionaryLookup = new();
 
     /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
@@ -163,16 +164,16 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
         => AccessibilityFindings?.Invoke( findings ) ?? _native.AccessibilityFindingsAsync( owner, findings );
 
     public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
-        => CitationInsert?.Invoke( context ) ?? _native.CitationInsertAsync( owner, context );
+        => CitationInsert?.Invoke( context ) ?? _references.CitationInsertAsync( owner, context );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
-        => CitationLink?.Invoke( target, records ) ?? _native.CitationLinkAsync( owner, target, records );
+        => CitationLink?.Invoke( target, records ) ?? _references.CitationLinkAsync( owner, target, records );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => _native.CitationEditAsync( owner, occurrence, records );
+        => _references.CitationEditAsync( owner, occurrence, records );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => _native.UnlinkCitationsAsync( owner, scopes, initial );
+        => _references.UnlinkCitationsAsync( owner, scopes, initial );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )
         => CrossReference?.Invoke( targets ) ?? _native.CrossReferenceAsync( owner, targets );
@@ -304,21 +305,21 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     internal Func<ReferenceUsage, Task<ReferenceLocation?>>? ReferenceUsage { get; set; }
 
-    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => ReferenceUsage?.Invoke( usage ) ?? _native.ReferenceUsageAsync( owner, usage );
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => ReferenceUsage?.Invoke( usage ) ?? _references.ReferenceUsageAsync( owner, usage );
 
     internal Func<SourceCoordinateWorkbench, Task<Guid?>>? SourceCoordinates { get; set; }
 
-    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => SourceCoordinates?.Invoke( workbench ) ?? _native.SourceCoordinatesAsync( owner, workbench );
+    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => SourceCoordinates?.Invoke( workbench ) ?? _references.SourceCoordinatesAsync( owner, workbench );
 
     internal Func<ReferenceLocatorWorkbench, Task<ReferenceLocatorChoice?>>? ReferenceLocators { get; set; }
 
     public Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench ) =>
-        ReferenceLocators?.Invoke( workbench ) ?? _native.ReferenceLocatorsAsync( owner, workbench );
+        ReferenceLocators?.Invoke( workbench ) ?? _references.ReferenceLocatorsAsync( owner, workbench );
 
     internal Func<EditionComparisonWorkbench, Task<EditionComparisonChoice?>>? EditionComparison { get; set; }
 
     public Task<EditionComparisonChoice?> EditionComparisonAsync( Window owner, EditionComparisonWorkbench workbench ) =>
-        EditionComparison?.Invoke( workbench ) ?? _native.EditionComparisonAsync( owner, workbench );
+        EditionComparison?.Invoke( workbench ) ?? _references.EditionComparisonAsync( owner, workbench );
 
     internal Func<PublicationReadiness, Task<string?>>? PublicationReadiness { get; set; }
 

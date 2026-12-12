@@ -34,7 +34,6 @@
   </ItemGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../BookProof.References/BookProof.References.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="$(AppSources)Localization/UiText.resx" CatalogNamespace="Vipl.BookProof.App.Localization" CatalogAccess="internal" />
@@ -74,6 +73,6 @@
     <PackageReference Include="Sungaila.PDFium.BlazorWebAssembly" Version="$(PdfiumVersion)" />
   </ItemGroup>
   <Import Project="$(AppSources)Lexicon/LexiconFeature.targets" />
-  <Import Project="$(AppSources)References/ZoteroFeature.targets" />
+  <Import Project="$(AppSources)References/ReferencesFeature.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

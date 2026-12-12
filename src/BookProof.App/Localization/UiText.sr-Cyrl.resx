@@ -12121,6 +12121,9 @@ ID: {1}
   <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
     <value>Померање непарних и парних страна помера текст преко ивице странице.</value>
   </data>
+  <data name="ReferencesNotIncluded" xml:space="preserve">
+    <value>Ово издање не укључује алатке за референце.</value>
+  </data>
   <data name="ZoteroNotIncluded" xml:space="preserve">
     <value>Ово издање не укључује Zotero.</value>
   </data>

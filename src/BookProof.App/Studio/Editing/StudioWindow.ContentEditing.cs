@@ -2,6 +2,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    partial void ShowZoteroWebState();
+
     private sealed record ContentSelection( SourceSnapshot Source, SourceSelection Range, DocumentSelection? Design, DocumentLocation? Position );
 
     private sealed record ContentDialogContext( ContentSelection Selection, long Version, ValidationProfile Profile );

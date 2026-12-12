@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
         {
             ShowStatus = ReferenceStatusVisible
         };
-        var choice = await Dialogs.ReferenceLocatorsAsync( this, workbench );
+        var choice = await _runtime.ReferenceDialogs.ReferenceLocatorsAsync( this, workbench );
         if ( _closed )
             return;
         if ( workbench.ShowStatus != ReferenceStatusVisible )

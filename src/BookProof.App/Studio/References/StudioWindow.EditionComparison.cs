@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var scan = session.Project.PdfContent.IsDefaultOrEmpty ? null : _scan.Identity;
-        var choice = await Dialogs.EditionComparisonAsync( this, new( session, scan ) );
+        var choice = await _runtime.ReferenceDialogs.EditionComparisonAsync( this, new( session, scan ) );
         UpdateContentCommands();
         if ( choice is null || _closed )
             return;

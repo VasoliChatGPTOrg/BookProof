@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
     /// Registers the References, citation, bibliography and Zotero commands with their availability (TD-85, #638): the family
     /// registers from its own partial, as every other family does, instead of inline in the shell's command list.
     /// </summary>
-    private void RegisterReferenceCommands()
+    partial void RegisterReferenceCommands()
     {
         _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? UiText.ReferenceImportDesktopOnly : null );
         _commandRouter.Register( "add-citation", AddCitationAsync, CitationRecordsUnavailable );
@@ -25,6 +25,4 @@ public sealed partial class StudioWindow
     }
 
     partial void RegisterZoteroCommands();
-
-    partial void ShowZoteroWebState();
 }

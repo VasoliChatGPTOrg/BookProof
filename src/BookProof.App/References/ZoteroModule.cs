@@ -9,7 +9,7 @@ internal sealed class ZoteroModule : IBookProofModule
     internal const string DesktopSettingsFile = "zotero.json";
     internal const string WebSettingsFile = "zotero-web.json";
 
-    public ModuleDescriptor Descriptor { get; } = new( new( "zotero" ) );
+    public ModuleDescriptor Descriptor { get; } = new( new( "zotero" ), Required: [ ReferencesModule.Id ] );
 
     public void Register( IServiceCollection services )
     {

@@ -13,6 +13,9 @@ internal static class FullStudioModules
 #if BOOKPROOF_LEXICON
         new DictionaryModule(),
 #endif
+#if BOOKPROOF_REFERENCES
+        new ReferencesModule(),
+#endif
 #if BOOKPROOF_ZOTERO
         new ZoteroModule(),
 #endif

@@ -1,11 +1,11 @@
 <Project>
-  <PropertyGroup Condition="'$(BookProofIncludeZotero)' != 'false'">
+  <PropertyGroup Condition="'$(BookProofIncludeReferences)' != 'false' And '$(BookProofIncludeZotero)' != 'false'">
     <DefineConstants>$(DefineConstants);BOOKPROOF_ZOTERO</DefineConstants>
   </PropertyGroup>
-  <ItemGroup Condition="'$(BookProofIncludeZotero)' != 'false'">
+  <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false' And '$(BookProofIncludeZotero)' != 'false'">
     <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(BookProofIncludeZotero)' == 'false'">
+  <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false' Or '$(BookProofIncludeZotero)' == 'false'">
     <Compile Remove="$(AppSources)References/Zotero*.cs;$(AppSources)References/ReferenceProviders.cs" />
     <Compile Remove="$(AppSources)Dialogs/References/Zotero/**/*.cs;$(AppSources)Studio/Structure/StudioWindow.ZoteroConnection.cs" />
   </ItemGroup>

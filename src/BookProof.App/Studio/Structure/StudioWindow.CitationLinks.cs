@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         var library = Session.Project.Citations;
         var ( revision, path, source ) = ( input.Source.Book, input.Source.Buffer.Path, input.Source.Text );
         var target = await Task.Run( () => CitationInsertion.Describe( library, revision, path, source, range.Anchor, range.Active, work.Token ), work.Token );
-        if ( !Current() || await Dialogs.CitationInsertAsync( this, target ) is not { } choice )
+        if ( !Current() || await _runtime.ReferenceDialogs.CitationInsertAsync( this, target ) is not { } choice )
             return;
         if ( !Current() )
         {
@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         var path = input.Source.Buffer.Path;
         var target = await DescribeCitationAsync( input, work, CitationLinks.Describe );
-        if ( !Current() || await Dialogs.CitationLinkAsync( this, target, Session.Project.Citations.Items ) is not { Length: > 0 } items )
+        if ( !Current() || await _runtime.ReferenceDialogs.CitationLinkAsync( this, target, Session.Project.Citations.Items ) is not { Length: > 0 } items )
             return;
         if ( !Current() )
         {

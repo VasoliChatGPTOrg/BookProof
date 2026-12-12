@@ -8,6 +8,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    partial void RegisterReferenceCommands();
+
     private readonly CommandRouter _commandRouter;
 
     private bool CommandExecuting => _commandRouter.IsExecuting;

@@ -37,12 +37,6 @@ internal static class StudioCommandCatalog
         }
     }
 
-#if BOOKPROOF_ZOTERO
-    private static string? ZoteroMissingReason => null;
-#else
-    private static string ZoteroMissingReason => UiText.ZoteroNotIncluded;
-#endif
-
     private static CommandDefinition[] CreateDefinitions() => [
         new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ), Icon: "bold" ),
         new( "italic", UiText.Italic, UiText.Font, new( Key.I, ShortcutKeys.Command ), Icon: "italic" ),
@@ -57,24 +51,7 @@ internal static class StudioCommandCatalog
         new( "insert-caption", UiText.RibbonInsertCaption, UiText.Insert, Icon: "comment" ),
         new( "list-of-figures", UiText.RibbonListOfFigures, UiText.RibbonReferences, Icon: "list" ),
         new( "insert-index", UiText.RibbonInsertIndex, UiText.RibbonReferences, Icon: "book" ),
-        new( "import-references", UiText.ImportBibliographicLibrary, UiText.RibbonReferences, Icon: "open" ),
-        new( "add-citation", UiText.RibbonAddCitation, UiText.RibbonReferences, Icon: "quote" ),
-        new( "link-citation", UiText.RibbonLinkExistingCitation, UiText.RibbonReferences, Icon: "link" ),
-        new( "unlink-citations", UiText.RibbonUnlinkCitations, UiText.RibbonReferences, Icon: "unlink" ),
-        new( "edit-citation", UiText.RibbonEditCitation, UiText.RibbonReferences, Icon: "edit" ),
-        new( "citation-library", UiText.RibbonZoteroLibrary, UiText.RibbonReferences, Icon: "book", MissingHandlerReason: ZoteroMissingReason ),
-        new( "zotero-connect", UiText.ZoteroConnectionTitle, UiText.RibbonReferences, Icon: "sync", MissingHandlerReason: ZoteroMissingReason ),
-        new( "citation-style", UiText.RibbonCitationStyle, UiText.RibbonReferences, Icon: "stylesheet" ),
-        new( "insert-bibliography", UiText.RibbonBibliography, UiText.RibbonReferences, Icon: "report" ),
-        new( "bibliography-settings", UiText.RibbonBibliographySettings, UiText.RibbonReferences, Icon: "settings" ),
-        new( "refresh-citations", UiText.RefreshCitationsTitle, UiText.RibbonReferences, Icon: "refresh" ),
-        new( "reference-usage", UiText.ReferenceUsageCommandTitle, UiText.RibbonReferences, Icon: "book" ),
-        new( "source-coordinates", UiText.SourceCoordinatesTitle, UiText.RibbonReferences, Icon: "page-anchor" ),
-        new( "reference-locators", UiText.ReferenceLocatorsTitle, UiText.RibbonReferences, Icon: "search" ),
-        new( "compare-editions", UiText.EditionComparisonTitle, UiText.RibbonReferences, Icon: "compare" ),
-        new( "zotero-web-connect", UiText.ZoteroWebConnectionTitle, UiText.RibbonReferences, Icon: "globe", MissingHandlerReason: ZoteroMissingReason ),
-        new( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, UiText.RibbonReferences, Icon: "refresh", MissingHandlerReason: ZoteroMissingReason ),
-        new( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, UiText.RibbonReferences, Icon: "close", MissingHandlerReason: ZoteroMissingReason ),
+        .. ReferenceCommands.Definitions,
         new( "accessibility-audit", UiText.RibbonAccessibilityAudit, UiText.Validation, Icon: "eye" ),
         new( "apply-selected-drafts", UiText.RibbonApplySelectedDrafts, UiText.EPUB, Icon: "accept" ),
         new( "image-align", UiText.RibbonImageAlignment, UiText.Image, Icon: "align-center" ),

@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Coordinates;
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Dialogs.Source;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -109,18 +107,6 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => new AccessibilityFindingsDialog( findings ).ShowDialog<AccessibilityFinding?>( owner );
 
-    public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
-        => new CitationInsertDialog( context ).ShowDialog<CitationInsertChoice?>( owner );
-
-    public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
-        => new CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
-
-    public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => new CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
-
-    public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => new UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
-
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 
     public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => new ClipboardTableDialog( table ).ShowDialog<bool?>( owner );
@@ -221,16 +207,6 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => new ComparisonDetailsDialog( report ).ShowDialog<InspectionSource?>( owner );
 
     public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => new StructureOverviewDialog( request ).ShowDialog<StructureOverviewChoice?>( owner );
-
-    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
-
-    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => new SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );
-
-    public Task<EditionComparisonChoice?> EditionComparisonAsync( Window owner, EditionComparisonWorkbench workbench ) =>
-        new EditionComparisonDialog( workbench ).ShowDialog<EditionComparisonChoice?>( owner );
-
-    public Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench ) =>
-        new ReferenceLocatorDialog( workbench ).ShowDialog<ReferenceLocatorChoice?>( owner );
 
     public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
 

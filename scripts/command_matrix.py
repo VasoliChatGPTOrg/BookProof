@@ -18,6 +18,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'src/BookProof.App/Commands/StudioCommandCatalog.cs'
+CATALOG_PARTS = {
+    '.. ReferenceCommands.Definitions,': ROOT / 'src/BookProof.App/References/ReferenceCommands.cs',
+}
 MATRIX = ROOT / 'docs/design/workspaces-v17/command-matrix.md'
 COVERAGE = sorted((ROOT / 'docs/design').glob('*/command-coverage.md'))
 SOURCES = (ROOT / 'src',)
@@ -39,7 +42,10 @@ def files(folders):
 
 def catalog():
     """The identifiers of the catalog in its order, each with the name of its category resource."""
-    return DEFINITION.findall(CATALOG.read_text(encoding='utf-8'))
+    source = CATALOG.read_text(encoding='utf-8')
+    for marker, path in CATALOG_PARTS.items():
+        source = source.replace(marker, path.read_text(encoding='utf-8'))
+    return DEFINITION.findall(source)
 
 
 def registered(text, names):
@@ -53,7 +59,7 @@ def relative(path):
 
 
 def rows():
-    sources = {path: path.read_text(encoding='utf-8') for path in files(SOURCES) if path != CATALOG}
+    sources = {path: path.read_text(encoding='utf-8') for path in files(SOURCES) if path != CATALOG and path not in CATALOG_PARTS.values()}
     tests = {path: path.read_text(encoding='utf-8') for path in files(TESTS)}
     coverage = {path: path.read_text(encoding='utf-8') for path in COVERAGE}
     constants = {}

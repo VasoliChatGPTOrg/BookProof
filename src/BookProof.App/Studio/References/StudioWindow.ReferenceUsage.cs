@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         var session = Session;
         var ( book, library ) = ( session.Project.After!, session.Project.Citations );
         var usage = await Task.Run( () => ReferenceUsage.Read( library, book ) );
-        if ( _closed || await Dialogs.ReferenceUsageAsync( this, usage ) is not { } location || _closed )
+        if ( _closed || await _runtime.ReferenceDialogs.ReferenceUsageAsync( this, usage ) is not { } location || _closed )
             return;
         if ( !location.Found || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !ReferenceEquals( library, session.Project.Citations ) )
         {

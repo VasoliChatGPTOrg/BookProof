@@ -6,6 +6,10 @@ return HeadlessApplication.Run( "bookproof-single-view-",
     _ => args switch
 {
     [ "--without-lexicon" ] => new SingleViewSuite( null ).RunWithoutLexicon(),
+#if BOOKPROOF_WITHOUT_REFERENCES
+    [ "--without-references" ] => new SingleViewSuite( null ).RunWithoutReferences(),
+#else
     [ "--without-zotero" ] => new SingleViewSuite( null ).RunWithoutZotero(),
+#endif
     _ => new SingleViewSuite( args is [ "--capture", var output ] ? output : null ).Run()
 } );

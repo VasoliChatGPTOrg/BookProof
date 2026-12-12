@@ -3,7 +3,6 @@ global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
 global using Vipl.BookProof.Core;
-global using Vipl.BookProof.References;
 global using Vipl.BookProof.App.Documents.Guides;
 global using Vipl.BookProof.App.Configuration;
 global using Vipl.BookProof.App.Localization;
@@ -44,8 +43,11 @@ global using Vipl.BookProof.App.Themes;
 global using Vipl.BookProof.App.Shell.Panels;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.Review;
-#if BOOKPROOF_ZOTERO
 global using Vipl.BookProof.App.References;
+#if BOOKPROOF_REFERENCES
+global using Vipl.BookProof.References;
+#endif
+#if BOOKPROOF_ZOTERO
 global using Vipl.BookProof.Zotero;
 #endif
 global using Vipl.BookProof.App.Review.Classification;
