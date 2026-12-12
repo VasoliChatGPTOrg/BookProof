@@ -8,10 +8,10 @@ namespace Vipl.BookProof.Core;
 /// document of the book, not on the pages the print generates around them:
 /// <list type="bullet">
 /// <item>Where the profile states the count, every document of the book is laid out in that many columns, one column
-/// being an ordinary flow, and the body itself is in none, so that the book's own body columns do not apply around the
+/// being an ordinary flow, and the root and body are in none, so that the book's outer columns do not apply around the
 /// stated ones and the pages the print generates outside the documents stay in one column. The gap between the columns is
-/// the one the profile, the book's body or the default states.</item>
-/// <item>Where the profile states only the gap, it replaces the gap of the book's own body columns.</item>
+/// the one the profile, the book or the default states.</item>
+/// <item>Where the profile states only the gap, it replaces the gap of the book's root or body columns.</item>
 /// <item>Where it states neither, the book's CSS decides, and without it the text is one column.</item>
 /// </list>
 /// Nothing here changes the text: the columns exist only on the laid-out page.
@@ -19,6 +19,7 @@ namespace Vipl.BookProof.Core;
 public sealed record PrintColumnStyle( int Columns, string Css )
 {
     private const string ColumnsKey = "columns", ColumnGapKey = "columnGap";
+    private const string OuterColumns = CssRules.RootPseudoClass + ", " + HtmlTags.Body;
 
     /// <summary>The unit the gap setting is kept in, which is also its CSS unit.</summary>
     private const string GapUnit = "mm";
@@ -41,11 +42,11 @@ public sealed record PrintColumnStyle( int Columns, string Css )
         var gapCss = gap.Value.Number.ToString( CultureInfo.InvariantCulture ) + GapUnit;
         if ( columns.Origin != PrintSettingOrigin.Profile )
         {
-            var bookGap = gap.Origin == PrintSettingOrigin.Profile ? PrintUserCss.Rule( HtmlTags.Body, CssProperties.ColumnGap, gapCss, true ) : "";
+            var bookGap = gap.Origin == PrintSettingOrigin.Profile ? PrintUserCss.Rule( OuterColumns, CssProperties.ColumnGap, gapCss, true ) : "";
             return new( count, bookGap );
         }
 
-        List<string> rules = [ PrintUserCss.Rule( HtmlTags.Body, CssProperties.Columns, CssVocabulary.Auto, true ) ];
+        List<string> rules = [ PrintUserCss.Rule( OuterColumns, CssProperties.Columns, CssVocabulary.Auto, true ) ];
         if ( count <= 1 )
         {
             rules.Add( PrintUserCss.Rule( documents, CssProperties.Columns, CssVocabulary.Auto, true ) );

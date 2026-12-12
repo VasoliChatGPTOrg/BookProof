@@ -25,16 +25,16 @@ internal sealed partial class CoreSuite
                     "A profile that states no columns declared some, or did not take the book's count" );
 
                 var two = PrintColumnStyle.Read( PrintProfileStating( ( "columns", 2 ) ), book, PrintColumnDocuments );
-                Check( two == new PrintColumnStyle( 2, $"body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: 2 !important }} {PrintColumnDocuments} {{ column-gap: 5mm !important }}" ),
+                Check( two == new PrintColumnStyle( 2, $":root, body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: 2 !important }} {PrintColumnDocuments} {{ column-gap: 5mm !important }}" ),
                     "Two stated columns are not on the documents with the book's gap: " + two.Css );
                 var defaultGap = PrintColumnStyle.Read( PrintProfileStating( ( "columns", 3 ), ( "columnGap", 0 ) ), PrintAuthorStyle.None, PrintColumnDocuments ).Css;
                 Check( defaultGap.EndsWith( $"{PrintColumnDocuments} {{ columns: 3 !important }} {PrintColumnDocuments} {{ column-gap: 0mm !important }}", StringComparison.Ordinal )
                        && PrintColumnStyle.Read( PrintProfileStating( ( "columns", 2 ) ), PrintAuthorStyle.None, PrintColumnDocuments ).Css.EndsWith( "column-gap: 3.175mm !important }", StringComparison.Ordinal ),
                     "A stated gap of zero or the default gap is not the gap of the columns: " + defaultGap );
-                Check( PrintColumnStyle.Read( PrintProfileStating( ( "columns", 1 ) ), book, PrintColumnDocuments ).Css == $"body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: auto !important }}",
+                Check( PrintColumnStyle.Read( PrintProfileStating( ( "columns", 1 ) ), book, PrintColumnDocuments ).Css == $":root, body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: auto !important }}",
                     "One stated column did not take every multi-column layout away" );
-                Check( PrintColumnStyle.Read( PrintProfileStating( ( "columnGap", 6.5 ) ), book, PrintColumnDocuments ) == new PrintColumnStyle( 3, "body { column-gap: 6.5mm !important }" ),
-                    "A gap stated alone did not replace the gap of the book's body columns" );
+                Check( PrintColumnStyle.Read( PrintProfileStating( ( "columnGap", 6.5 ) ), book, PrintColumnDocuments ) == new PrintColumnStyle( 3, ":root, body { column-gap: 6.5mm !important }" ),
+                    "A gap stated alone did not replace the gap of the book's outer columns" );
 
                 Check( PrintAuthorStyle.Read( [ "body { columns: 12em 2 }" ] ).Value( "columns" ) == PrintSettingValue.Of( 2 )
                        && PrintAuthorStyle.Read( [ "html { columns: 3 }" ] ).Value( "columns" ) == PrintSettingValue.Of( 3 )
@@ -129,6 +129,20 @@ internal sealed partial class CoreSuite
                 Check( RightEdge( own.Pages[ 0 ] ) > own.Pages[ 0 ].WidthPoints / 2 && RightEdge( stated.Pages[ 0 ] ) == RightEdge( own.Pages[ 0 ] ) && RightEdge( one.Pages[ 0 ] ) == RightEdge( own.Pages[ 0 ] ),
                     $"The contents page is not in one column across the text area: {RightEdge( own.Pages[ 0 ] )} / {RightEdge( stated.Pages[ 0 ] )} / {RightEdge( one.Pages[ 0 ] )}" );
                 Check( PrintLetters( own ) == PrintLetters( stated ) && PrintLetters( stated ) == PrintLetters( one ), "Moving the columns from the body to the documents changed the text" );
+            } );
+
+        // Issue #588: a count set on the document root must not wrap the profile's columns in another column layout.
+        await Test( "Explicit print columns replace author columns on the XHTML root",
+            async () =>
+            {
+                var rootColumns = await PrintBodyBook( PrintBreakBase + " p, h1 { text-indent: 0 } :root { columns: 2 !important; column-gap: 5mm }", "", paragraphs );
+                var one = await Print( rootColumns, ( "columns", 1 ) );
+                var three = await Print( rootColumns, ( "columns", 3 ) );
+                Check( one.Layout.Pages.All( page => ColumnLefts( page ).Length == 1 ) && ColumnLefts( three.Layout.Pages[ 0 ] ).Length == 3,
+                    "Author columns on the root still surrounded the columns stated by the profile" );
+                Check( PrintLetters( one.Layout ) == PrintLetters( three.Layout ) &&
+                    string.Concat( PdfPageTexts( three ).Select( PrintLettersOf ) ) == PrintLetters( three.Layout ),
+                    "Replacing the root columns altered reading order or dropped text from the PDF" );
             } );
 
         // Issue #588 ("explicit selection of layout tables if required, and never flatten data tables"; "no truncation"): in
