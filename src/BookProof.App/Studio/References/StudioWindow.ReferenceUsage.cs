@@ -29,10 +29,11 @@ public sealed partial class StudioWindow
         var anchor = location.Occurrence.Anchor;
         if ( await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) ) is { } cited && !_closed && ReferenceEquals( book, session.Project.After ) )
         {
-            await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, cited.Path )
+            if ( !await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, cited.Path )
             {
                 SourceOffset = cited.Offset
-            }, cited.Length );
+            }, cited.Length ) )
+                return;
         }
         else
         {

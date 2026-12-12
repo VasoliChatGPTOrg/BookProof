@@ -118,11 +118,13 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await RevealSourceRangeAsync( new DocumentLocation( annotation.Side, annotation.Path )
+        if ( await RevealSourceRangeAsync( new DocumentLocation( annotation.Side, annotation.Path )
         {
             SourceOffset = place.Offset
-        }, place.Length );
-        GlobalStatus.Text = place.State == BookmarkState.Ambiguous ? UiText.AnnotationAmbiguous : UiText.Format( UiText.AnnotationOpened, annotation.Excerpt );
+        }, place.Length ) )
+        {
+            GlobalStatus.Text = place.State == BookmarkState.Ambiguous ? UiText.AnnotationAmbiguous : UiText.Format( UiText.AnnotationOpened, annotation.Excerpt );
+        }
     }
 
     private async Task ChangeAnnotationsAsync( ImmutableArray<ReadingAnnotation> expected, ImmutableArray<ReadingAnnotation> updated, string? select, string status )

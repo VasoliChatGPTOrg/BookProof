@@ -79,25 +79,24 @@ public sealed partial class StudioWindow
         bool Current() => !_closed && !FileWriteInProgress && Findings.IsCurrent( Session, finding );
     }
 
-    /// <summary>Opens a source range in Code while the target still owns the active pane.</summary>
-    private async Task RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool>? current = null )
+    /// <summary>Opens a source range in Code and reports whether its unchanged target was still active for selection.</summary>
+    private async Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool>? current = null )
     {
-        var session = Session;
+        var snapshot = CaptureSource( Session.Open( location.Side, location.Path ) );
         await OpenExplorerLocationAsync( location, OwnsTarget );
         if ( !OwnsTarget() )
-            return;
+            return false;
         if ( !ContentUsesCode )
         {
             await SetActiveEditorAsync( EditorView.Code );
         }
 
-        if ( OwnsTarget() && Views[ location.Side ].Editors.TryGetValue( location.Path, out var editor ) && location.SourceOffset is { } offset )
-        {
-            new SourceSelection( offset, Math.Min( offset + length, editor.Text.Length ) ).Restore( editor, true );
-        }
-        return;
+        if ( !OwnsTarget() || !ContentUsesCode || !Views[ location.Side ].Editors.TryGetValue( location.Path, out var editor ) ||
+             location.SourceOffset is not { } offset )
+            return false;
+        new SourceSelection( offset, Math.Min( offset + length, editor.Text.Length ) ).Restore( editor, true );
+        return true;
 
-        bool OwnsTarget() => !_closed && ReferenceEquals( Session, session ) && !PdfFocused &&
-            State.ActiveSide == location.Side && State.ActivePath == location.Path && current?.Invoke() != false;
+        bool OwnsTarget() => OwnsSource( snapshot ) && snapshot.DraftUnchanged && current?.Invoke() != false;
     }
 }

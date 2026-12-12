@@ -72,11 +72,13 @@ public sealed partial class StudioWindow
         }
 
         var length = choice.End is { } end && end.Path == start.Path ? end.Offset - start.Offset : 0;
-        await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, start.Path )
+        if ( await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, start.Path )
         {
             SourceOffset = start.Offset
-        }, length );
-        GlobalStatus.Text = UiText.Format( UiText.ReferenceLocatorShown, choice.Label ?? "", start.Path );
+        }, length ) )
+        {
+            GlobalStatus.Text = UiText.Format( UiText.ReferenceLocatorShown, choice.Label ?? "", start.Path );
+        }
     }
 
     private async Task ExportReferencesAsync( Book book, string scheme, bool pageList )

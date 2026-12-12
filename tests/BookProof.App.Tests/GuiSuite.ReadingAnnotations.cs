@@ -28,6 +28,29 @@ internal sealed partial class GuiSuite
 
     private void ReadingAnnotationChecks()
     {
+        // Issues #438 and #464: the shared range navigator cannot select or announce an obsolete annotation range.
+        Test( "Opening an annotation does not report success after its draft changes during refresh",
+            () =>
+            {
+                using var gate = new ValidationGate();
+                var studio = OpenFindingsNavigationStudio( gate.Analysis, AnnotatedSource );
+                Execute( studio, "mode-edit" );
+                const string word = "sublime";
+                AnnotateWord( studio, word, "annotate-highlight" );
+                Execute( studio, "panel-annotations" );
+                Find<ListBox>( studio, "StudioAnnotations" ).SelectedIndex = 0;
+                var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+                var draft = buffer.Draft.Replace( "Kant writes", "A new passage precedes the annotation. Kant writes", StringComparison.Ordinal );
+
+                studio.Session.Project.Before!.Resources[ "navigation-refresh.txt" ] = [ .. "changed"u8 ];
+                gate.Blocked = true;
+                var opening = studio.ExecuteAsync( "annotation-go" );
+                gate.WhilePaused( opening, () => studio.Session.UpdateDraft( buffer, draft ) );
+                Check( buffer.Draft == draft && buffer.Modified && studio.GlobalStatus.Text != UiText.Format( UiText.AnnotationOpened, word ),
+                    "An outdated annotation reported that it opened or changed the draft" );
+                studio.CloseTestSession();
+            } );
+
         // Issue #438: highlights, underlines and notes are drawn in Code and Design, notes appear in the chosen margin, and the
         // annotations are listed, opened, undone and persisted without changing the book. Issue #501 (TD-54): only the note's Code
         // editor is read, so the highlight's is not kept.
