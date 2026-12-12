@@ -40,7 +40,7 @@ public static class CommandSearch
                  command.Category.Contains( term.Text, StringComparison.OrdinalIgnoreCase ) ||
                  command.Id.Contains( term.Text, StringComparison.OrdinalIgnoreCase ) )
                 continue;
-            if ( !MatchesCompact( command, term.Compact ) )
+            if ( term.Compact.Length == 0 || !MatchesCompact( command, term.Compact ) )
                 return false;
         }
         return true;

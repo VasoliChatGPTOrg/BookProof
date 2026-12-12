@@ -20,6 +20,21 @@ internal static partial class ModuleChecks
                 Check( !CommandSearch.Find( "izmene read", catalog ).Any() );
             } );
 
+        // #646, #471: a symbol-only term has no compact spelling. Treating it as an empty substring
+        // previously returned every command, even when combined with a second search term.
+        test( "The palette matches symbols literally in any field without turning them into wildcards",
+            () =>
+            {
+                Listing title = new( "increase", "A+", "Font" );
+                Listing category = new( "read", "Open", "📚" );
+                Listing identifier = new( "add#note", "Add", "Edit" );
+                Listing[] commands = [ title, category, identifier ];
+                Check( CommandSearch.Find( "+", commands ).Single() == title );
+                Check( CommandSearch.Find( "📚", commands ).Single() == category );
+                Check( CommandSearch.Find( "#", commands ).Single() == identifier );
+                Check( !CommandSearch.Find( "!", commands ).Any() && !CommandSearch.Find( "📚 Font", commands ).Any() );
+            } );
+
         // #646: preserve ranking and stable ties before the palette applies its display limit.
         test( "Palette prefixes rank before category and title while ties preserve contribution order",
             () =>
