@@ -59,7 +59,8 @@ internal static class FindingsTable
         Caption( row.Severity ).Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
         row.Category.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
         row.Status.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
-        row.Finding.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
+        // Finding evidence can distinguish typographic characters such as ﬀ and ﬃ that linguistic search treats alike.
+        row.Finding.Contains( search, StringComparison.OrdinalIgnoreCase ) ||
         row.Location.Contains( search, StringComparison.CurrentCultureIgnoreCase ) ||
         row.Detail.Contains( search, StringComparison.CurrentCultureIgnoreCase );
 

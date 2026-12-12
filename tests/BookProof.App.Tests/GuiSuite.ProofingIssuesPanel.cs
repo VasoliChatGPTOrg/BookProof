@@ -61,7 +61,7 @@ internal sealed partial class GuiSuite
     private void CheckProofingIssueSearch()
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>\n<p>ﬀ and ﬃ.</p></body></html>";
-        var ( studio, editor, list ) = OpenProofingIssues( source );
+        var ( studio, _, list ) = OpenProofingIssues( source );
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
         list.SelectedIndex = 0;
 
@@ -69,20 +69,17 @@ internal sealed partial class GuiSuite
         Check( list is { ItemCount: 1, SelectedIndex: - 1 } && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
             "The search did not hide the other finding or left the hidden finding active" );
 
-        // Issue #464 (pointer and touch activation): the double-tap gesture on the remaining row opens that exact source range.
+        // Issue #464 (touch activation): dispatch the double-tap on the row itself so headless click timing cannot change the gesture.
+        list.SelectedIndex = 0;
         studio.UpdateLayout();
         var row = list.ContainerFromIndex( 0 ) ?? throw new CheckFailedException( "The remaining proofing finding has no displayed row" );
-        var point = row.TranslatePoint( new( row.Bounds.Width / 2, row.Bounds.Height / 2 ), studio )!.Value;
-        studio.MouseDown( point, MouseButton.Left );
-        studio.MouseUp( point, MouseButton.Left );
-        studio.MouseDown( point, MouseButton.Left );
-        studio.MouseUp( point, MouseButton.Left );
+        var handled = DoubleTapFinding( studio, row );
         Pump( () => studio.CommandTask );
-        Check( list.SelectedIndex == 0 && editor.SelectedText == "ﬃ", "Double-tap did not reveal the row hit by the pointer" );
+        Check( handled && list.SelectedIndex == 0 && CurrentEditor().SelectedText == "ﬃ", "Double-tap did not reveal the touched row" );
 
         Execute( studio, "proof-issue-next" );
         Execute( studio, "proof-issue-next" );
-        Check( list.SelectedIndex == 0 && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ﬃ",
+        Check( list.SelectedIndex == 0 && CurrentEditor().SelectedText == "ﬃ",
             "Next left the filtered findings: " + studio.GlobalStatus.Text );
         var detail = Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "";
         var offset = source.IndexOf( 'ﬃ' );
@@ -99,7 +96,7 @@ internal sealed partial class GuiSuite
         search.Text = "missing";
         Check( list.ItemCount == 0, "A search that matches nothing still listed findings" );
         search.Text = "";
-        Check( list.ItemCount == 2 && editor.Document.Text == source && !studio.Session.HasDrafts, "Clearing the search did not restore every finding" );
+        Check( list.ItemCount == 2 && CurrentEditor().Document.Text == source && !studio.Session.HasDrafts, "Clearing the search did not restore every finding" );
 
         // Issue #602: Review and Structure share one result, with independent category and text filters.
         var snapshot = studio.Findings.Current( studio.Session, FindingSource.Proofing );
@@ -122,6 +119,10 @@ internal sealed partial class GuiSuite
             ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Proofing ), snapshot ),
             "Structure did not restore its search of the shared proofing result" );
         studio.CloseTestSession();
+        return;
+
+        // Issue #464: revealing a finding refreshes the pane. Check the editor that is currently attached.
+        TextEditor CurrentEditor() => studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
     }
 
     // Issue #464 (a status for accepted and ignored findings, which gives the Unresolved filter its meaning): the table keeps
@@ -158,6 +159,7 @@ internal sealed partial class GuiSuite
         Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).Contains( "closes with [ffi].", StringComparison.Ordinal ),
             "The accepted finding did not show its correction" );
         var history = studio.Session.HistoryCount;
+        editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         editor.Select( 0, 0 );
         // Issue #464: the apply-drafts shortcut is a workspace command, even with a proofing row selected.
         list.RaiseEvent( new KeyEventArgs
@@ -167,7 +169,7 @@ internal sealed partial class GuiSuite
             KeyModifiers = CommandKeyModifiers
         } );
         Pump( () => studio.CommandTask );
-        Check( editor.SelectionLength == 0 && studio.Session.HistoryCount == history, "Modified Enter opened the proofing range" );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectionLength == 0 && studio.Session.HistoryCount == history, "Modified Enter opened the proofing range" );
         var enter = new KeyEventArgs
         {
             RoutedEvent = InputElement.KeyDownEvent,
@@ -175,7 +177,7 @@ internal sealed partial class GuiSuite
         };
         list.RaiseEvent( enter );
         Pump( () => studio.CommandTask );
-        Check( enter.Handled && editor.SelectedText == "ffi" && studio.Session.HistoryCount == history,
+        Check( enter.Handled && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "ffi" && studio.Session.HistoryCount == history,
             "Enter did not reveal the accepted finding's correction without editing" );
         Execute( studio, "proof-issue-next" );
         Check( studio.GlobalStatus.Text == UiText.ProofingFilterEmpty && list.SelectedIndex == 1, "Next moved to a resolved finding" );

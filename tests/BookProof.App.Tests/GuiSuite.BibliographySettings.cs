@@ -115,7 +115,9 @@ internal sealed partial class GuiSuite
                 var history = session.HistoryCount;
 
                 var ( preview, closing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
-                Check( DialogText( preview, "BibliographySummary" ) == UiText.Format( UiText.BibliographySummary, 1, 1 ),
+                // Issue #393: the deleted anchor remains in the library as one unresolved citation, separate from the preview entries.
+                var summary = UiText.Format( UiText.BibliographySummary, 1, 1 ) + Environment.NewLine + UiText.Format( UiText.CitationsLeftOut, 1 );
+                Check( DialogText( preview, "BibliographySummary" ) == summary,
                     "The preview retained a record whose only citation was removed by a draft" );
                 InvokeTextDialogButton( preview, UiText.Cancel, closing );
                 Check( session.HistoryCount == history && buffer is { Modified: true, Error: null } && citations.Draft == citationDraft &&
