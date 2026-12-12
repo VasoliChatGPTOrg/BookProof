@@ -316,6 +316,28 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (typed profile rules): only a single rule name may select the operation executed on the output copy.
+        await Test( "Print profile rule kinds reject numeric and combined names",
+            () =>
+            {
+                Check( PrintProfileFile.Parse( Profile( " CsS " ) ).Rules is [ { Kind: PrintRuleKind.Css } ] );
+                foreach ( var kind in new[]
+                {
+                    "0", "1", "text, css", "text, html", "future-kind"
+                } )
+                {
+                    var source = Profile( kind );
+                    Check( Refusal( () => PrintProfileFile.Parse( source ) ) == ErrorText.ThePrintProfileRulesAreNotValid &&
+                        PrintProfileFile.Restore( source ) is null, "The profile interpreted an invalid rule kind as an executable rule" );
+                }
+                return Task.CompletedTask;
+
+                static string Profile( string kind ) => $$"""
+                    { "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel",
+                      "rules": [{ "kind": "{{kind}}", "match": "p", "replacement": "margin: 0" }] }
+                    """;
+            } );
+
         // Issue #444 (typed profile rules): malformed flags must not silently enable a rule or change its matching mode.
         await Test( "Print profile rule flags must be booleans when stated",
             () =>

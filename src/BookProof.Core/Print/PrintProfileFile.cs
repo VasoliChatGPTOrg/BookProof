@@ -335,7 +335,8 @@ public static class PrintProfileFile
 
         return [ .. rules.EnumerateArray().Select( rule =>
         {
-            if ( rule.ValueKind != JsonValueKind.Object || !Enum.TryParse<PrintRuleKind>( Text( rule, RuleKind ), true, out var kind ) || !Enum.IsDefined( kind )
+            if ( rule.ValueKind != JsonValueKind.Object || Text( rule, RuleKind )?.Trim() is not { } kindName
+                || !Enum.TryParse<PrintRuleKind>( kindName, true, out var kind ) || !string.Equals( Enum.GetName( kind ), kindName, StringComparison.OrdinalIgnoreCase )
                 || Text( rule, RuleMatch ) is not { } match || Text( rule, RuleReplacement ) is not { } replacement )
             {
                 throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
