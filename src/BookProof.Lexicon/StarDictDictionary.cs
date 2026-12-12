@@ -238,7 +238,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
         }
         file.Seek( article.Offset, SeekOrigin.Begin );
         var bytes = new byte[ length ];
-        if ( file.ReadAtLeast( bytes, bytes.Length, throwIfEndOfStream: false ) != bytes.Length )
+        if ( file.ReadAtLeast( bytes, bytes.Length, throwOnEndOfStream: false ) != bytes.Length )
         {
             throw DamagedFile( _articlesPath );
         }
