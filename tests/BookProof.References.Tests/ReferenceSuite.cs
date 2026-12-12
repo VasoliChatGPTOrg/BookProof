@@ -149,6 +149,9 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await LocalLibraryChecks();
         await ImportPlanChecks();
         await CitationEditingChecks();
+        // #659 and #394: command preview and confirmation are bound to the starting editor and library.
+        await Test( "Citation refresh refuses a switched session a read-only target and cancellation during preview", RefreshContext );
+        await Test( "Offline citation refresh rechecks the library applies once and undoes generated text", RefreshApplication );
         await Test( "A cancelled library search cannot replace the latest offline results", CancelledLibraryRead );
         await CitationStyleChecks();
         await BibliographyChecks();

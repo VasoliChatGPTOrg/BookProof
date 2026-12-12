@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core.Localization;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -22,26 +20,17 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( RefreshCitationsCommand ) )
             return;
-        var ( library, revision ) = ( Session.Project.Citations, Session.Project.After! );
-        var plan = await Task.Run( () => CitationRefresh.Prepare( library, revision, work.Token ), work.Token );
-        if ( !work.IsCurrent )
-            return;
-        if ( Session.CitationRefreshRefusal( plan ) is { } refusal )
+        var refresh = new CitationRefreshWorkflow( () => Session, RefreshCitationsUnavailable,
+            plan => _runtime.ReferenceDialogs.RefreshCitationsAsync( this, plan ) );
+        var result = await refresh.RunAsync( work.Token );
+        if ( result.Applied )
         {
-            GlobalStatus.Text = refusal;
-            return;
+            await RefreshAfterDraftEditAsync();
+            UpdateContentCommands();
         }
-        if ( await _runtime.ReferenceDialogs.RefreshCitationsAsync( this, plan ) != true )
-            return;
-        if ( ( work.IsCurrent ? Session.CitationRefreshRefusal( plan ) : ErrorText.CitationRefreshOutOfDate ) is { } stale )
+        if ( result.Message is { } message )
         {
-            GlobalStatus.Text = stale;
-            return;
+            GlobalStatus.Text = message;
         }
-
-        await Session.RefreshCitationsAsync( plan, work.Token );
-        await RefreshAfterDraftEditAsync();
-        UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.RefreshCitationsApplied, plan.Changes.Length, plan.Paths.Count() );
     } );
 }

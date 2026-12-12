@@ -108,6 +108,28 @@ internal sealed partial class GuiSuite
             demo.CloseTestSession();
         } );
 
+        // #659 and #394: changing the active source after preview must not apply a stale write from the read-only side.
+        Test( "Refresh citations rechecks the active source when the preview is confirmed",
+            () =>
+        {
+            var ( studio, original, bytes ) = OpenRefreshBook();
+            const string path = "book.xhtml";
+            var session = studio.Session;
+            var readOnly = session.Open( BookSide.Original, path );
+            var source = session.Open( BookSide.Revision, path );
+            PlaceCodeCaret( studio, BookSide.Revision, path, "As shown", 1 );
+            var version = session.ChangeVersion;
+            var history = session.HistoryCount;
+            var before = source.Draft;
+            var ( dialog, editing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            studio.ActivateBookSource( BookSide.Original, path );
+            Check( readOnly.ReadOnly && studio.State.ActiveSide == BookSide.Original );
+            InvokeTextDialogButton( dialog, ReferenceUiText.RefreshCitationsApply, editing );
+            Check( session.ChangeVersion == version && session.HistoryCount == history && source.Draft == before && !source.Modified );
+            Check( studio.GlobalStatus.Text == ReferenceUiText.RefreshCitationsRevisionOnly && Preserved( original, bytes ) );
+            studio.CloseTestSession();
+        } );
+
         // Issue #394 (stale-source guard; invalid drafts preserved; queries/preview/cancel leave dirty/history unchanged): a library that
         // changes while the preview is open, and an invalid draft, refuse the refresh with their reason and leave the book as it was.
         Test( "Refresh citations refuses a library that changed while its preview was open and an invalid draft, keeping the draft and the book",
