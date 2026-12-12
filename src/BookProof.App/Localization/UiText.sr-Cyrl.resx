@@ -3858,6 +3858,9 @@ ID: {1}
   <data name="ContentCommandIdRequired" xml:space="preserve">
     <value>Команда за садржај мора да има идентификатор.</value>
   </data>
+  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
+    <value>Команда за садржај „{0}“ мора да има дефиницију у каталогу команди.</value>
+  </data>
   <data name="ContentCommandScopeInvalid" xml:space="preserve">
     <value>Команда за садржај „{0}” мора да наведе подржану могућност извора.</value>
   </data>

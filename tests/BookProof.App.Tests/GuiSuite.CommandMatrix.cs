@@ -145,7 +145,8 @@ internal sealed partial class GuiSuite
             var readable = new ScopedContentCommand( id, ContentCommandScope.ReadOnly );
             var writable = new ScopedContentCommand( id, ContentCommandScope.Writable );
             var limited = new ScopedContentCommand( limitedId, ContentCommandScope.Writable );
-            StudioContentCommandRegistry registry = new( [ readable, writable, limited ] );
+            CommandDefinition[] definitions = [ new( id, "Content", "Fixture" ), new( limitedId, "Limited content", "Fixture" ) ];
+            StudioContentCommandRegistry registry = new( [ readable, writable, limited ], definitions );
             Check( registry.Ids.SequenceEqual( [ id, limitedId ] ) &&
                    ReferenceEquals( registry.Resolve( id, ContentCommandScope.ReadOnly ), readable ) &&
                    ReferenceEquals( registry.Resolve( id, ContentCommandScope.Writable ), writable ) &&
@@ -157,13 +158,16 @@ internal sealed partial class GuiSuite
             Refuses( new( " ", ContentCommandScope.Writable ), UiText.ContentCommandIdRequired );
             Refuses( new( limitedId, 0 ), UiText.Format( UiText.ContentCommandScopeInvalid, limitedId ) );
             Refuses( new( limitedId, ContentCommandScope.Writable | ( ContentCommandScope ) 4 ), UiText.Format( UiText.ContentCommandScopeInvalid, limitedId ) );
+            // Issues #646 and #471: an executable module command needs its exact catalog identity for search and coverage.
+            const string unknownId = "test-content-uncatalogued";
+            Refuses( new( unknownId, ContentCommandScope.ReadOnly ), UiText.Format( UiText.ContentCommandDefinitionRequired, unknownId ) );
             return;
 
             void Refuses( ScopedContentCommand invalid, string reason )
             {
                 try
                 {
-                    _ = new StudioContentCommandRegistry( [ readable, invalid ] );
+                    _ = new StudioContentCommandRegistry( [ readable, invalid ], definitions );
                 }
                 catch ( InvalidOperationException error )
                 {

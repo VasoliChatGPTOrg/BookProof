@@ -40,8 +40,9 @@ internal sealed class StudioContentCommandRegistry
 {
     private readonly Dictionary<( string Id, ContentCommandScope Scope ), IStudioContentCommand> _bindings = [];
 
-    internal StudioContentCommandRegistry( IEnumerable<IStudioContentCommand> handlers )
+    internal StudioContentCommandRegistry( IEnumerable<IStudioContentCommand> handlers, IReadOnlyList<CommandDefinition> definitions )
     {
+        var knownIds = definitions.Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
         Handlers = [ .. handlers ];
         foreach ( var handler in Handlers )
         {
@@ -52,6 +53,10 @@ internal sealed class StudioContentCommandRegistry
             if ( handler.Scope is not ( ContentCommandScope.ReadOnly or ContentCommandScope.Writable or ContentCommandScope.All ) )
             {
                 throw new InvalidOperationException( UiText.Format( UiText.ContentCommandScopeInvalid, handler.Id ) );
+            }
+            if ( !knownIds.Contains( handler.Id ) )
+            {
+                throw new InvalidOperationException( UiText.Format( UiText.ContentCommandDefinitionRequired, handler.Id ) );
             }
             Register( handler, ContentCommandScope.ReadOnly );
             Register( handler, ContentCommandScope.Writable );

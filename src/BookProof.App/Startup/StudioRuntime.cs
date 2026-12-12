@@ -67,7 +67,7 @@ internal sealed class StudioRuntime : IDisposable
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
-        ContentCommands = new( provider.GetServices<IStudioContentCommand>() );
+        ContentCommands = new( provider.GetServices<IStudioContentCommand>(), StudioCommandCatalog.Definitions );
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();

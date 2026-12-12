@@ -3857,6 +3857,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ContentCommandIdRequired" xml:space="preserve">
     <value>A content command must have an identifier.</value>
   </data>
+  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
+    <value>Content command '{0}' must have a definition in the command catalog.</value>
+  </data>
   <data name="ContentCommandScopeInvalid" xml:space="preserve">
     <value>The content command “{0}” must declare a supported source capability.</value>
   </data>

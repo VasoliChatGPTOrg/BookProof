@@ -3857,6 +3857,9 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ContentCommandIdRequired" xml:space="preserve">
     <value>Komanda za sadržaj mora da ima identifikator.</value>
   </data>
+  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
+    <value>Komanda za sadržaj „{0}“ mora da ima definiciju u katalogu komandi.</value>
+  </data>
   <data name="ContentCommandScopeInvalid" xml:space="preserve">
     <value>Komanda za sadržaj „{0}” mora da navede podržanu mogućnost izvora.</value>
   </data>
