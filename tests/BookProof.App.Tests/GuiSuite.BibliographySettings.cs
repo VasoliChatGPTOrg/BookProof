@@ -71,11 +71,14 @@ internal sealed partial class GuiSuite
                 {
                     Execute( studio, command );
                     studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+                    // Issue #393: refresh the contents after staging the source switch, as regular source navigation does.
+                    Pump( studio.RefreshLiveAsync() );
                     Execute( studio, "book-contents" );
                     var list = Find<ListBox>( studio, "StudioContentsList" );
                     var entry = list.Items.OfType<ListBoxItem>().Single( row => row.Tag is ContentsTarget target && target.Label == heading );
                     Check( entry.Tag is ContentsTarget target && target.Location.Path == path && target.Location.Side == BookSide.Revision,
                         "The bibliography contents entry did not point to its revision chapter" );
+                    Check( !ReferenceEquals( list.SelectedItem, entry ), "The contents already marked the bibliography while the source chapter was active" );
                     list.SelectedItem = entry;
                     WaitForUi( () => studio.State.ActivePath == path );
                     Check( studio.State.ActiveWorkspace == workspace && studio.State.ActiveSide == BookSide.Revision && ReferenceEquals( revision, studio.Session.Project.After ),
