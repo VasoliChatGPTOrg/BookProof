@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 internal static class RisImport
 {

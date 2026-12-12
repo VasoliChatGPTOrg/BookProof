@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 internal static class BibTeXImport
 {

@@ -5,5 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../BookProof.References/BookProof.References.csproj" />
   </ItemGroup>
 </Project>

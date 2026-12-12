@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// A page of a library and whether it came from what was read earlier because the provider could not be read;

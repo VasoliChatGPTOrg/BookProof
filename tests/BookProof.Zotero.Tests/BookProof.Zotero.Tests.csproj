@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../../src/BookProof.References/BookProof.References.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../../src/BookProof.Zotero/BookProof.Zotero.csproj" />
   </ItemGroup>
 </Project>

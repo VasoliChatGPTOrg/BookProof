@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using static Vipl.BookProof.Core.JsonFields;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 internal static class CslJsonImport
 {

@@ -1,5 +1,6 @@
 using System.Net;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.References;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Zotero.Tests;

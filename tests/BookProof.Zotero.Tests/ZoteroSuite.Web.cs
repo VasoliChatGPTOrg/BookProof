@@ -4,6 +4,7 @@ using System.Net;
 using System.Text;
 using System.Web;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.References;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Zotero.Tests;

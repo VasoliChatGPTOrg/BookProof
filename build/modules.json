@@ -61,11 +61,26 @@
       ]
     },
     {
+      "id": "BookProof.Module.References",
+      "version": "1.0.0",
+      "project": "src/BookProof.References/BookProof.References.csproj",
+      "assets": ["lib/net11.0/BookProof.References.dll"],
+      "dependencies": ["BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.References.Tests/BookProof.References.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.Zotero",
       "version": "1.0.0",
       "project": "src/BookProof.Zotero/BookProof.Zotero.csproj",
       "assets": ["lib/net11.0/BookProof.Zotero.dll"],
-      "dependencies": ["BookProof.Module.Core"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.References"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {

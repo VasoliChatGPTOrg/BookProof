@@ -264,9 +264,9 @@ class ModuleBuildTests(unittest.TestCase):
                     self.assertIn(test_root, source)
                     self.assertNotIn(test_root, tests)
 
-    def test_zotero_provider_edits_rebuild_only_the_provider_package(self):
-        # MOD-16 (#659): provider implementation and coverage belong to the optional
-        # package. Editing either must leave the offline citation and Print packages reusable.
+    def test_reference_edits_rebuild_only_the_owner_and_its_consumers(self):
+        # MOD-16 (#659): an import or reader change invalidates the optional provider,
+        # while a Zotero-only change keeps offline imports, Core and Print reusable.
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
 
@@ -274,12 +274,20 @@ class ModuleBuildTests(unittest.TestCase):
             return {m['id']: m['version'] for m in plan(registry, source)['modules']}
 
         before = versions(files)
-        for path in ('src/BookProof.Zotero/ZoteroWebProvider.cs',
-                     'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs'):
+        provider = {'BookProof.Module.Zotero'}
+        references = provider | {'BookProof.Module.References'}
+        cases = {
+            'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
+            'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs': provider,
+            'src/BookProof.References/Import/BibTeXImport.cs': references,
+            'src/BookProof.References/Providers/ReferenceLibraryReader.cs': references,
+            'tests/BookProof.References.Tests/ReferenceSuite.cs': references,
+        }
+        for path, expected in cases.items():
             with self.subTest(path=path):
                 mode, _ = files[path]
                 after = versions({**files, path: (mode, 'a' * 40)})
-                self.assertEqual({'BookProof.Module.Zotero'}, {m for m in before if before[m] != after[m]})
+                self.assertEqual(expected, {m for m in before if before[m] != after[m]})
 
     def test_qodana_checks_package_api_usage_only_with_downstream_callers(self):
         # #670, builds 939, 940 and 961: keep global usage rules out of the isolated

@@ -3,6 +3,7 @@ global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
 global using Vipl.BookProof.Core;
+global using Vipl.BookProof.References;
 global using Vipl.BookProof.App.Documents.Guides;
 global using Vipl.BookProof.App.Configuration;
 global using Vipl.BookProof.App.Localization;

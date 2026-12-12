@@ -53,7 +53,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ReadingInkChecks();
         await VocabularyCompletionChecks();
         await CredentialStoreChecks();
-        await ReferenceImportChecks();
+        await CitationEqualityChecks();
         await CslProcessorChecks();
         await CslDisambiguationChecks();
         await CitationStyleChecks();
