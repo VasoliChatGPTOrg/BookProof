@@ -146,24 +146,25 @@ public static class PrintProfiles
     /// <summary>Resets every setting of a category, with the refused values the file held for them; resetting the rule category removes the rules.</summary>
     public static PrintProfile Reset( PrintProfile profile, PrintSettingCategory category )
     {
-        if ( category == PrintSettingCategory.TransformRules )
+        return category switch
         {
-            return profile with
+            PrintSettingCategory.TransformRules => profile with
             {
                 Rules = []
+            },
+            PrintSettingCategory.CoverAndMetadata => ClearSettings( Reset( profile, PrintFrontMatter.CoverFileKey ) ),
+            _ => ClearSettings( profile )
+        };
+
+        PrintProfile ClearSettings( PrintProfile current )
+        {
+            string[] keys = [ .. PrintSettingRegistry.In( category ).Select( definition => definition.Key ) ];
+            return current with
+            {
+                Values = current.Values.RemoveRange( keys ),
+                RefusedSettings = current.RefusedSettings.RemoveRange( keys )
             };
         }
-        if ( category == PrintSettingCategory.CoverAndMetadata )
-        {
-            profile = Reset( profile, PrintFrontMatter.CoverFileKey );
-        }
-
-        string[] keys = [ .. PrintSettingRegistry.In( category ).Select( definition => definition.Key ) ];
-        return profile with
-        {
-            Values = profile.Values.RemoveRange( keys ),
-            RefusedSettings = profile.RefusedSettings.RemoveRange( keys )
-        };
     }
 
     /// <summary>

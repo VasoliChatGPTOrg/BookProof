@@ -306,8 +306,10 @@ public static partial class LexicalLookup
         if ( index < 0 || index >= text.Length )
             return false;
         if ( char.IsLowSurrogate( text[ index ] ) )
+        {
             return index > 0 && char.IsHighSurrogate( text[ index - 1 ] ) &&
                 Rune.TryGetRuneAt( text, index - 1, out var pair ) && IsWordRune( pair );
+        }
         return Rune.TryGetRuneAt( text, index, out var rune ) && IsWordRune( rune );
     }
 
