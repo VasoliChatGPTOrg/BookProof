@@ -363,6 +363,43 @@ class ModuleBuildTests(unittest.TestCase):
                     build_one(Path(tmp), m, 'jb', Path(tmp))
                 invoke.assert_not_called()
 
+    def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
+        # #663 and #667: a failure cannot publish a composition or start its
+        # dependents, but a verified independent package can serve the retry.
+        modules = [module('A'), module('B', ['A']), module('C')]
+        composition = plan({'schema': 1, 'modules': modules}, inputs(modules))
+        built = []
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'BookProof.slnx').write_text('<Solution/>')
+            lock = root / WORK / 'composition.lock.json'
+            lock.parent.mkdir(parents=True)
+            lock.write_text('obsolete composition')
+
+            def fake_build(root, composition, m, jb, report_dir, codeql=None):
+                built.append(m['id'])
+                if m['id'].endswith('.A'):
+                    raise RuntimeError('inspection failed')
+                package = root / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
+                with zipfile.ZipFile(package, 'w') as archive:
+                    archive.writestr(m['id'] + '.nuspec', '<package><metadata><id>' + m['id'] +
+                                     '</id><version>' + m['version'] + '</version></metadata></package>')
+                return package
+
+            with patch('module_build.build_isolated', side_effect=fake_build):
+                with self.assertRaisesRegex(RuntimeError, 'Module verification failed: BookProof.Module.A'):
+                    materialize(root, composition, workers=2)
+            self.assertCountEqual(['BookProof.Module.A', 'BookProof.Module.C'], built)
+            self.assertFalse(lock.exists())
+            self.assertEqual(['BookProof.Module.C'],
+                             [m['id'] for m in composition['modules'] if cached_package(root, m)])
+
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        cache_save = workflow.split('name: Save verified module packages', 1)[1].split('name: Publish the exact package composition', 1)[0]
+        self.assertIn('!cancelled()', cache_save)
+        self.assertIn("hashFiles('.bookproof/module-cache/*.nupkg.json') != ''", cache_save)
+        self.assertIn('bookproof-modules-v1-partial-', cache_save)
+
     def test_module_test_projects_cannot_be_shared_or_integration_hosts(self):
         a, b = module('A'), module('B')
         b['tests'] = a['tests']

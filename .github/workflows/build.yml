@@ -159,11 +159,11 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
       - name: Save verified module packages
-        if: steps.module-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: ${{ !cancelled() && steps.module-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('.bookproof/module-cache/*.nupkg.json') != '' }}
         uses: actions/cache/save@v5
         with:
           path: .bookproof/module-cache
-          key: bookproof-modules-v1-${{ needs.prepare.outputs.module_key }}
+          key: ${{ job.status == 'success' && format('bookproof-modules-v1-{0}', needs.prepare.outputs.module_key) || format('bookproof-modules-v1-partial-{0}-{1}', github.run_id, github.run_attempt) }}
       - name: Publish the exact package composition for platform jobs
         uses: actions/upload-artifact@v7
         with:

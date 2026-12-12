@@ -408,9 +408,12 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
     if feed.exists():
         shutil.rmtree(feed)
     feed.mkdir(parents=True)
+    lock = work / 'composition.lock.json'
+    lock.unlink(missing_ok=True)
     write_references(root, composition)
     pending = {m['id']: m for m in composition['modules']}
     finished = {}
+    failures = {}
     running = {}
 
     def record(m, destination, reused):
@@ -451,11 +454,22 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
                 ready, _ = wait(running, return_when=FIRST_COMPLETED)
                 for future in ready:
                     m = running.pop(future)
-                    record(m, future.result(), False)
+                    try:
+                        package = future.result()
+                    except Exception as error:
+                        failures[m['id']] = error
+                        print(f"Module {m['id']} failed: {error}", flush=True)
+                    else:
+                        record(m, package, False)
             elif pending and not any(set(m['resolved_dependencies']).issubset(finished) for m in pending.values()):
+                if failures:
+                    break
                 raise RuntimeError('No ready module; invalid dependency graph')
+    if failures:
+        failed = sorted(failures)
+        raise RuntimeError(f"Module verification failed: {', '.join(failed)}") from failures[failed[0]]
     locked = [finished[m['id']] for m in composition['modules']]
-    (work / 'composition.lock.json').write_text(json.dumps({'schema': 1, 'modules': locked}, indent=2) + '\n')
+    lock.write_text(json.dumps({'schema': 1, 'modules': locked}, indent=2) + '\n')
     keep = {x['package'] for x in locked}
     keep |= {name + '.json' for name in keep}
     for path in cache.iterdir():
