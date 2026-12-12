@@ -28,7 +28,7 @@ internal sealed partial class CoreSuite
                     "The comparison folded characters that print differently" );
 
                 // A side of a sheet differs where one of its pages does; a blank place differs nowhere.
-                Check( grown.Differs( new PrintSheetSide( 0, false, [ 0, null ], false, 0 ) ) is false && grown.Differs( new PrintSheetSide( 0, true, [ null, 1 ], false, 0 ) ),
+                Check( !grown.Differs( new PrintSheetSide( 0, false, [ 0, null ], false, 0 ) ) && grown.Differs( new PrintSheetSide( 0, true, [ null, 1 ], false, 0 ) ),
                     "A sheet side did not differ exactly where one of its pages differs" );
 
                 Check( PrintComparison.BasisFor( true, true ) == PrintComparisonBasis.Original && PrintComparison.BasisFor( true, false ) == PrintComparisonBasis.Original
@@ -69,7 +69,7 @@ internal sealed partial class CoreSuite
                 // An A3 sheet side at 440 dpi would be 5143 x 7273 pixels; the budget brings it down and the preview's own resolution stays the floor.
                 const double a3Width = 841.89, a3Height = 1190.55;
                 var sheet = Dpi( 800, width: a3Width, height: a3Height );
-                Check( sheet < 440 && sheet > 110 && sheet / 72.0 * a3Width * ( sheet / 72.0 ) * a3Height <= PrintPreviewScale.MaximumRasterPixels, "One image went past the pixel budget: " + sheet );
+                Check( sheet is > 110 and < 440 && sheet / 72.0 * a3Width * ( sheet / 72.0 ) * a3Height <= PrintPreviewScale.MaximumRasterPixels, "One image went past the pixel budget: " + sheet );
                 Check( Dpi( 800, width: 100_000, height: 100_000 ) == 110 && PrintPreviewScale.RasterDpi( double.NaN, 1, 110, 440, 419.53, 595.28 ) == 110 && Dpi( 10, maximum: 100 ) == 110,
                     "A huge unit, an unknown scale or a maximum below the preview's resolution did not fall back to the preview's own images" );
                 return Task.CompletedTask;

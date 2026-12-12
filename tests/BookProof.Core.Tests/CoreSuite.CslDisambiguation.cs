@@ -292,16 +292,6 @@ internal sealed partial class CoreSuite
         await Test( "CSL collapse year names each author once per cite group and cite grouping keeps an author's cites together",
             () =>
             {
-                static CslStyle Collapsing( string options ) => CslSuiteStyle( $"""
-                    <citation collapse="year" {options}>
-                      <layout prefix="(" suffix=")" delimiter=", ">
-                        <group delimiter=" ">
-                          <names variable="author"><name form="short"/></names>
-                          <date variable="issued"><date-part name="year"/></date>
-                        </group>
-                      </layout>
-                    </citation>
-                    """ );
                 const string smith = """
                     [{"id":"ITEM-1","type":"book","title":"Ignore me 1","issued":{"date-parts":[[1900]]},"author":[{"family":"Smith","given":"John"}]},
                      {"id":"ITEM-2","type":"book","title":"Ignore me 2","issued":{"date-parts":[[2000]]},"author":[{"family":"Smith","given":"John"}]},
@@ -367,6 +357,17 @@ internal sealed partial class CoreSuite
                     json: wongGarcia );
                 SameText( located.Citations[ 0 ].Text, "(Wong 1999, 328; 2000, 475; Garcia 1998, 67)" );
                 return Task.CompletedTask;
+
+                static CslStyle Collapsing( string options ) => CslSuiteStyle( $"""
+                    <citation collapse="year" {options}>
+                      <layout prefix="(" suffix=")" delimiter=", ">
+                        <group delimiter=" ">
+                          <names variable="author"><name form="short"/></names>
+                          <date variable="issued"><date-part name="year"/></date>
+                        </group>
+                      </layout>
+                    </citation>
+                    """ );
             } );
 
         // Issue #391 (locators and page numbers; official CSL fixtures): page-range-format follows the CSL appendix, with the

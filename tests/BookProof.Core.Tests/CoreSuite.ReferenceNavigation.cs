@@ -111,32 +111,33 @@ internal sealed partial class CoreSuite
         Check( ReferenceNavigation.Search( book, library, "xyz", KantA.Id ).IsEmpty && ReferenceNavigation.Search( book, library, " " ).IsEmpty,
             "Text that no chosen scheme reads produced a lookup" );
 
-        var range = Only( "A19–20" );
-        Check( range.Status == ReferenceLookupStatus.Found && range.Places.Length == 2 &&
+        var range = FindPrimaryLocator( "A19–20" );
+        Check( range is { Status: ReferenceLookupStatus.Found, Places.Length: 2 } &&
             range.Span == ( new ReferencePlace( 0, LocatorChapterOne, OffsetOf( one, "Erster" ) ), new ReferencePlace( 0, LocatorChapterOne, OffsetOf( one, "Dritter" ) ) ),
             "The abbreviated range A19–20 does not run from A19 to the start of A21" );
-        Check( Only( "A19-A21" ).Span?.End == new ReferencePlace( 1, LocatorChapterTwo, OffsetOf( two, "Vierter" ) ), "A milestone did not run into the next document" );
-        var stephanus = Only( "514a" );
+        Check( FindPrimaryLocator( "A19-A21" ).Span?.End == new ReferencePlace( 1, LocatorChapterTwo, OffsetOf( two, "Vierter" ) ), "A milestone did not run into the next document" );
+        var stephanus = FindPrimaryLocator( "514a" );
         var greek = book.GetDocumentSource( LocatorGreek );
         Check( stephanus.Span?.End == new ReferencePlace( 2, LocatorGreek, OffsetOf( greek, PlatoEnd ) + PlatoEnd.Length ), "Stephanus 514a does not end at its explicit end anchor" );
 
-        Check( Only( "A99" ) is { Status: ReferenceLookupStatus.Missing, Places.IsEmpty: true, Span: null }, "A label without a coordinate was not reported missing" );
-        Check( Only( "B275" ) is { Status: ReferenceLookupStatus.Unresolved, Places.IsEmpty: true, Unresolved: [ { Status: ReferenceCoordinateStatus.Unplaced } ] },
+        Check( FindPrimaryLocator( "A99" ) is { Status: ReferenceLookupStatus.Missing, Places.IsEmpty: true, Span: null }, "A label without a coordinate was not reported missing" );
+        Check( FindPrimaryLocator( "B275" ) is { Status: ReferenceLookupStatus.Unresolved, Places.IsEmpty: true, Unresolved: [ { Status: ReferenceCoordinateStatus.Unplaced } ] },
             "An unplaced label was not reported unresolved" );
-        Check( Only( "B78" ) is { Status: ReferenceLookupStatus.Ambiguous, Places: [ { Coordinate.Label.Values: [ "76" ] } ], Span: null },
+        Check( FindPrimaryLocator( "B78" ) is { Status: ReferenceLookupStatus.Ambiguous, Places: [ { Coordinate.Label.Values: [ "76" ] } ], Span: null },
             "An alternative reading was not reported as ambiguous" );
-        Check( Only( "A53" ) is { Status: ReferenceLookupStatus.Ambiguous, Places.Length: 1, Unresolved.Length: 1 }, "A duplicate label was narrowed to one place" );
-        Check( Only( "A21–60" ) is { Status: ReferenceLookupStatus.Incomplete, Places.Length: 4, Span: null }, "A range with an unplaced end was given an extent" );
-        Check( Only( "A20–53" ).Status == ReferenceLookupStatus.Ambiguous && Only( "A19–51" ).Status == ReferenceLookupStatus.Found,
+        Check( FindPrimaryLocator( "A53" ) is { Status: ReferenceLookupStatus.Ambiguous, Places.Length: 1, Unresolved.Length: 1 }, "A duplicate label was narrowed to one place" );
+        Check( FindPrimaryLocator( "A21–60" ) is { Status: ReferenceLookupStatus.Incomplete, Places.Length: 4, Span: null }, "A range with an unplaced end was given an extent" );
+        Check( FindPrimaryLocator( "A20–53" ).Status == ReferenceLookupStatus.Ambiguous && FindPrimaryLocator( "A19–51" ).Status == ReferenceLookupStatus.Found,
             "Only an ambiguous bound may make a range ambiguous" );
 
         var maps = new[] { KantA, KantB, MeinerPages }.Select( scheme => ReferenceMap.Build( book, library, scheme.Id ) ).ToArray();
-        string[] At( string source, string text ) => [ .. maps.SelectMany( map => map.At( new( 0, LocatorChapterOne, OffsetOf( source, text ) ) ).Select( extent => map.Scheme.Format( extent.Coordinate.Label ) ) ) ];
         Check( At( one, "Zeit" ).SequenceEqual( [ "A20", "B34", "93" ] ) && At( one, "nur in A" ).SequenceEqual( [ "A21", "93" ] ) && At( one, "Transzendentale" ).Length == 0,
             "The coordinates at a place do not follow milestones, explicit ends and the text before the first marker" );
         return;
 
-        ReferenceLookup Only( string text ) => ReferenceNavigation.Search( book, library, text ).First( lookup => lookup.Scheme.Id != MeinerPages.Id );
+        ReferenceLookup FindPrimaryLocator( string text ) => ReferenceNavigation.Search( book, library, text ).First( lookup => lookup.Scheme.Id != MeinerPages.Id );
+
+        string[] At( string source, string text ) => [ .. maps.SelectMany( map => map.At( new( 0, LocatorChapterOne, OffsetOf( source, text ) ) ).Select( extent => map.Scheme.Format( extent.Coordinate.Label ) ) ) ];
 
         static string Describe( IEnumerable<ReferenceLookup> lookups ) => string.Join( "; ", lookups.Select( lookup => $"{lookup.Scheme.Id} {lookup.Status} {lookup.Places.Length}" ) );
     }
@@ -168,12 +169,12 @@ internal sealed partial class CoreSuite
         var heading = Quote( LocatorChapterOne, one, OffsetOf( one, "Ästhetik" ), OffsetOf( one, "Ästhetik" ) + 8, [ KantA.Id ] );
         Check( heading.Citations.IsEmpty && heading.Uncovered.Single() == KantA, "Text before the first coordinate was cited" );
 
-        Refused<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "id='a'" ), OffsetOf( one, "Erster" ), all ), ErrorText.SelectQuotationText );
-        Refused<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "</p>" ), OffsetOf( one, "</p>" ), all ), ErrorText.SelectQuotationText );
-        Refused<InvalidDataException>( () => Quote( LocatorNavigation, book.GetDocumentSource( LocatorNavigation ), 0, 10, all ), ErrorText.SelectQuotationText );
+        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "id='a'" ), OffsetOf( one, "Erster" ), all ), ErrorText.SelectQuotationText );
+        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "</p>" ), OffsetOf( one, "</p>" ), all ), ErrorText.SelectQuotationText );
+        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorNavigation, book.GetDocumentSource( LocatorNavigation ), 0, 10, all ), ErrorText.SelectQuotationText );
         var draft = one.Replace( "Erster", "Erstes", StringComparison.Ordinal );
-        Refused<BookOperationRefusedException>( () => Quote( LocatorChapterOne, draft, OffsetOf( draft, "Erstes" ), OffsetOf( draft, "Raum" ), all ), ErrorText.ReferenceQuotationDraftPending );
-        Refused<BookOperationRefusedException>( () => ReferenceMap.Build( book, library, "unknown" ), ErrorText.ReferenceSchemeUnavailable );
+        CheckQuotationRefusal<BookOperationRefusedException>( () => Quote( LocatorChapterOne, draft, OffsetOf( draft, "Erstes" ), OffsetOf( draft, "Raum" ), all ), ErrorText.ReferenceQuotationDraftPending );
+        CheckQuotationRefusal<BookOperationRefusedException>( () => ReferenceMap.Build( book, library, "unknown" ), ErrorText.ReferenceSchemeUnavailable );
         return;
 
         ReferenceQuotation Quote( string path, string source, int start, int end, string[] schemes ) =>
@@ -181,7 +182,7 @@ internal sealed partial class CoreSuite
 
         static string[] Cited( ReferenceQuotation quotation ) => [ .. quotation.Citations.Select( citation => citation.Text ) ];
 
-        static void Refused<TException>( Action action, string message ) where TException : Exception
+        static void CheckQuotationRefusal<TException>( Action action, string message ) where TException : Exception
         {
             try
             {
@@ -277,7 +278,7 @@ internal sealed partial class CoreSuite
             ( KantA.Id, "A53", false ) ] ),
             "The reopened EPUB does not read the markers back in reading order" );
         var listed = SourcePages.Read( reopened );
-        Check( listed.Origin == SourcePageOrigin.PageList && listed.Unresolved == 0 &&
+        Check( listed is { Origin: SourcePageOrigin.PageList, Unresolved: 0 } &&
             listed.Pages.Select( page => page.Label ).SequenceEqual( [ "A19", "A20", "A21", "A51", "A52" ] ),
             "The page list does not lead to the page-break markers" );
         Check( PageList.Rows( reopened, LocatorNavigation, PageList.Read( reopened ).Entries ).All( row => row.Problem is null ), "The exported page list is not a valid page list" );

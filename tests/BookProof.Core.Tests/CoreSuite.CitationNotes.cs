@@ -101,8 +101,8 @@ internal sealed partial class CoreSuite
                 var ( library, sources, history ) = ( session.Project.Citations, DocumentSources( session.Project.After! ), session.HistoryCount );
 
                 var plan = await ApplyRefresh( session );
-                Check( plan.Changes.Length == 2 && plan.Changes[ 0 ] is { Target: CitationRefreshTarget.Citation, Path: RefreshLater, Position: 3, Before: "Ibid." } &&
-                       plan.Changes[ 0 ].After.StartsWith( "Petrović", StringComparison.Ordinal ) &&
+                Check( plan.Changes is [ { Target: CitationRefreshTarget.Citation, Path: RefreshLater, Position: 3, Before: "Ibid.", After: var after }, _ ] &&
+                       after.StartsWith( "Petrović", StringComparison.Ordinal ) &&
                        plan.Changes[ 1 ] == new CitationRefreshChange( CitationRefreshTarget.NoteNumber, RefreshLater, "bookproof-citation-2", 3, "2", "3" ) &&
                        plan.Paths.SequenceEqual( [ RefreshLater ] ),
                     "The ibid note was not previewed with its subsequent form and new number: " + string.Join( " | ", plan.Changes ) );

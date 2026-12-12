@@ -62,7 +62,7 @@ internal sealed partial class CoreSuite
     {
         var drafted = await WithRevisionDraft( StructureSession(), "ch2.xhtml", "<p class='start'>Later</p>", "<p class='start'>Later</p><h1>Draft</h1>" );
         var preview = await drafted.Session.PreviewStructureAsync( ReviewedStructure );
-        var listed = preview.Entries.Select( entry => $"{entry.Number}:{entry.Role}:{entry.Level}:{entry.Match.Anchor.Path}#{entry.Match.Anchor.Fragment}:{entry.Mark?.Rule}:{entry.Mark?.Break}" );
+        var listed = preview.Entries.Select( entry => $"{entry.Number}:{entry.Role}:{entry.Level}:{entry.Match.Anchor.Path}#{entry.Match.Anchor.Fragment}:{entry.Mark?.Rule}:{entry.Mark?.Break}" ).ToArray();
         Check( listed.SequenceEqual( [
             "1:RemovedImage:0:front.xhtml#/html/body[1]/img[1]::", "2:Chapter:0:ch1.xhtml#c1:True:Page", "3:ContentsLevel:1:ch1.xhtml#c1::",
             "4:PageBreak:0:ch1.xhtml#/html/body[1]/hr[1]:False:Page", "5:Start:0:ch1.xhtml#/html/body[1]/p[1]::", "6:ContentsLevel:2:ch1.xhtml#/html/body[1]/h2[1]::",
@@ -75,15 +75,14 @@ internal sealed partial class CoreSuite
             "The counts of the chapters, breaks and contents levels were wrong" );
 
         // Each anchor names the start tag's line and column in the source the preview read, and the source around it marks that tag.
-        foreach ( var entry in preview.Entries )
+        foreach ( var ( number, _, match, _, _ ) in preview.Entries )
         {
-            var match = entry.Match;
             var source = preview.Sources.Single( candidate => candidate.Path == match.Anchor.Path ).Source;
             var lineStart = source.Split( '\n' ).Take( match.Line - 1 ).Sum( line => line.Length + 1 );
-            var ( around, startTag ) = preview.SourceAround( entry.Number, 12 );
+            var ( around, startTag ) = preview.SourceAround( number, 12 );
             var tag = around.Substring( startTag.Offset, startTag.Length );
             Check( lineStart + match.Column - 1 == match.SourceOffset && tag.StartsWith( "<" + match.Element, StringComparison.Ordinal ) && tag.EndsWith( '>' ),
-                $"Match {entry.Number} was not anchored at its start tag: line {match.Line}, column {match.Column}, tag {tag}" );
+                $"Match {number} was not anchored at its start tag: line {match.Line}, column {match.Column}, tag {tag}" );
         }
 
         Check( drafted.Unchanged, "The preview changed a book, the draft or the history" );

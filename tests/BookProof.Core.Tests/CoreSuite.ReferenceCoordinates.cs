@@ -137,7 +137,7 @@ internal sealed partial class CoreSuite
             } )
         {
             var label = scheme.Parse( text );
-            Check( label == Label( values ) && scheme.Format( label! ) == text, $"{scheme.Name} did not read and write {text}: {label}" );
+            Check( label is not null && label == Label( values ) && scheme.Format( label ) == text, $"{scheme.Name} did not read and write {text}: {label}" );
         }
 
         foreach ( var ( scheme, text ) in new[]
@@ -172,7 +172,7 @@ internal sealed partial class CoreSuite
             } )
         {
             var locator = scheme.ParseLocator( text );
-            Check( locator == new ReferenceLocator( scheme.Id, Label( start ), Label( end ) ) && scheme.Format( locator! ) == text,
+            Check( locator is not null && locator == new ReferenceLocator( scheme.Id, Label( start ), Label( end ) ) && scheme.Format( locator ) == text,
                 $"{scheme.Name} did not read and write the range {text}: {locator}" );
         }
 
@@ -297,7 +297,7 @@ internal sealed partial class CoreSuite
         var unplaced = states.Single( state => state.Status == ReferenceCoordinateStatus.Unplaced );
         Check( unplaced.Coordinate.Label == Label( "275" ) && unplaced.Start is null );
         var stephanus = states.Single( state => state.Coordinate.Scheme == Stephanus.Id );
-        Check( stephanus.Start is { Path: GreekChapter, Start: 0 } && stephanus.End is { Start: PlatoEndOffset } && stephanus.End.Length == PlatoEnd.Length );
+        Check( stephanus.Start is { Path: GreekChapter, Start: 0 } && stephanus.End is { Start: PlatoEndOffset, Length: var length } && length == PlatoEnd.Length );
 
         var k1 = library.Coordinates.Where( coordinate => coordinate.Anchor?.ElementId == "k1" ).Select( coordinate => coordinate.Scheme ).ToArray();
         Check( k1.SequenceEqual( [ KantA.Id, KantB.Id, MeinerPages.Id ] ), "A/B and the source page did not coexist on one passage" );

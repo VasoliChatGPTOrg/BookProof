@@ -263,10 +263,10 @@ internal sealed partial class CoreSuite
 
                     var refusals = new[]
                     {
-                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [], pdf, [] ) ),
-                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], pdf, [ pdf ] ) ),
-                        await OutputRefusal( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], Path.Combine( folder, "book.epub" ), [] ) ),
-                        await OutputRefusal( () => PrintOutputFiles.WriteReportAsync( "report", pdf, [] ) )
+                        await PrintOutputFailure( () => PrintOutputFiles.WritePdfAsync( [], pdf, [] ) ),
+                        await PrintOutputFailure( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], pdf, [ pdf ] ) ),
+                        await PrintOutputFailure( () => PrintOutputFiles.WritePdfAsync( [ 1, 2 ], Path.Combine( folder, "book.epub" ), [] ) ),
+                        await PrintOutputFailure( () => PrintOutputFiles.WriteReportAsync( "report", pdf, [] ) )
                     };
                     Check( refusals.SequenceEqual( [ ErrorText.ThePrintHasNothingToWrite, ErrorText.ThePrintPdfMustUseADifferentPath, ErrorText.ChoosePrintPdfDestination, ErrorText.ChoosePrintReportDestination ] ),
                         "A refused output did not say why: " + string.Join( " | ", refusals ) );
@@ -284,7 +284,7 @@ internal sealed partial class CoreSuite
                 return;
 
                 // A refused write says why: as a refusal of the operation, or as a destination that is not the right kind of file.
-                static async Task<string> OutputRefusal( Func<Task> write )
+                static async Task<string> PrintOutputFailure( Func<Task> write )
                 {
                     try
                     {

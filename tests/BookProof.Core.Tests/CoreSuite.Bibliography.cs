@@ -223,7 +223,7 @@ internal sealed partial class CoreSuite
                        source.Contains( "<span style=\"text-decoration:underline\">", StringComparison.Ordinal ) &&
                        session.HistoryCount == history + 1 && originalPreserved(),
                     "Applying the bibliography lost its formatting, changed the original or split the undo step" );
-                Check( !Inspector.Inspect( revision, session.Project.Profile ).Any( row => row.Name == InlineStyleFinding ),
+                Check( Inspector.Inspect( revision, session.Project.Profile ).All( row => row.Name != InlineStyleFinding ),
                     "The generated CSL formatting is still reported as an inline style" );
 
                 var authored = await Html( """

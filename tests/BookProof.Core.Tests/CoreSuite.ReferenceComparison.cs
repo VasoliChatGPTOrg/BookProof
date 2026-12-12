@@ -84,17 +84,6 @@ internal sealed partial class CoreSuite
     /// </summary>
     private static ReferenceSystemLibrary KantEditionSystems()
     {
-        ReferenceCoordinate Edition( ReferenceScheme scheme, string label, string path, string id, string text, BookSide side, int? page = null, string scan = ComparedScan ) =>
-            Coordinate( scheme, Label( label ), path, id, text ) with
-            {
-                Side = side,
-                Provenance = page is null ? null : new( ReferenceCertainty.Observed )
-                {
-                    Scan = scan,
-                    PdfPage = page
-                }
-            };
-
         return new()
         {
             Works = [ new( "kant-kdrv", "Kritik der reinen Vernunft" ) ],
@@ -134,6 +123,17 @@ internal sealed partial class CoreSuite
                 Corresponding( "B33", "93", MeinerPages )
             ]
         };
+
+        ReferenceCoordinate Edition( ReferenceScheme scheme, string label, string path, string id, string text, BookSide side, int? page = null, string scan = ComparedScan ) =>
+            Coordinate( scheme, Label( label ), path, id, text ) with
+            {
+                Side = side,
+                Provenance = page is null ? null : new( ReferenceCertainty.Observed )
+                {
+                    Scan = scan,
+                    PdfPage = page
+                }
+            };
     }
 
     private async Task ReferenceComparisonChecks()
@@ -210,7 +210,7 @@ internal sealed partial class CoreSuite
         ReferenceWitness[] witnesses = [ ReferenceWitness.Text( BookSide.Revision, revision ), ReferenceWitness.Text( BookSide.Original, original ), ReferenceWitness.OfScan( ComparedScan ) ];
         var second = original.GetDocumentSource( KantSecond );
 
-        var a19 = Compare( KantA, "A19" );
+        var a19 = CompareKantLabel( KantA, "A19" );
         Check( a19.Equivalents.Select( equivalent => ( Format( equivalent.Locator ), equivalent.Partial ) ).SequenceEqual( [ ( "A19", false ), ( "B33", false ), ( "B33–36", true ) ] ),
             "A19 did not lead to exactly its confirmed B locators, or chained through the Meiner page: " + Describe( a19 ) );
         Check( Rows( a19 ).SequenceEqual( [ "A19 Exact Missing Exact", "B33 Exact Exact Missing", "B33–36 Incomplete Exact Incomplete" ] ), "A19 was matched wrongly: " + Describe( a19 ) );
@@ -218,28 +218,28 @@ internal sealed partial class CoreSuite
             a19.Target( witnesses[ 2 ] )?.Pages.SequenceEqual( [ 3 ] ) == true && a19.Equivalents[ 1 ].Correspondence?.Provenance.Evidence == ConcordanceBasis,
             "A19 does not lead to B33 in the B edition and to its scan page with the recorded basis" );
 
-        var a21 = Compare( KantA, "A21" );
+        var a21 = CompareKantLabel( KantA, "A21" );
         Check( a21.OneToMany.SequenceEqual( [ KantB.Id ] ) && a21.Target( witnesses[ 1 ] ) is null &&
             Rows( a21 ).SequenceEqual( [ "A21 Exact Missing Exact", "B35 Missing Exact Missing", "B36 Missing Exact Missing", "B33–36 Incomplete Exact Incomplete" ] ),
             "A passage split into B35 and B36 was not reported one-to-many: " + Describe( a21 ) );
 
-        var a20 = Compare( KantA, "A20" );
+        var a20 = CompareKantLabel( KantA, "A20" );
         Check( Rows( a20 ).SequenceEqual( [ "A20 Exact Missing Exact", "B34 Conflicting Exact Conflicting", "B33–36 Incomplete Exact Incomplete" ] ) &&
             a20.Target( witnesses[ 0 ] ) == a20.Equivalents[ 0 ].Matches[ 0 ],
             "A correspondence the revision and the scan contradict was not reported conflicting: " + Describe( a20 ) );
 
-        var b33 = Compare( KantB, "B33" );
+        var b33 = CompareKantLabel( KantB, "B33" );
         Check( b33.Equivalents.Select( equivalent => Format( equivalent.Locator ) ).SequenceEqual( [ "B33", "A19", "A19–21", "93" ] ),
             "A correspondence was not followed from its other side: " + Describe( b33 ) );
-        Check( Rows( Compare( KantA, "A341" ) ).SequenceEqual( [ "A341 Exact Missing Missing" ] ) && Rows( Compare( KantB, "B274" ) ).SequenceEqual( [ "B274 Missing Exact Missing" ] ),
+        Check( Rows( CompareKantLabel( KantA, "A341" ) ).SequenceEqual( [ "A341 Exact Missing Missing" ] ) && Rows( CompareKantLabel( KantB, "B274" ) ).SequenceEqual( [ "B274 Missing Exact Missing" ] ),
             "A passage only in one edition was matched in the other" );
-        Check( Rows( Compare( KantB, "B35" ) )[ 0 ] == "B35 Missing Exact Missing", "Evidence read on another scan was used" );
-        Check( Rows( Compare( KantB, "B286" ) ).SequenceEqual( [ "B286 Missing Unresolved Ambiguous" ] ), "An uncertain unplaced scan reading was not reported ambiguous" );
+        Check( Rows( CompareKantLabel( KantB, "B35" ) )[ 0 ] == "B35 Missing Exact Missing", "Evidence read on another scan was used" );
+        Check( Rows( CompareKantLabel( KantB, "B286" ) ).SequenceEqual( [ "B286 Missing Unresolved Ambiguous" ] ), "An uncertain unplaced scan reading was not reported ambiguous" );
         Refused( () => ReferenceComparisons.Compare( library, new( "unknown", Label( "1" ) ), witnesses ), ErrorText.ReferenceSchemeNotFound );
         Refused( () => ReferenceComparisons.Compare( library, new( KantB.Id, Label( "x" ) ), witnesses ), ErrorText.ReferenceLabelNotInScheme );
         return;
 
-        ReferenceComparison Compare( ReferenceScheme scheme, string written ) => ReferenceComparisons.Compare( library, Kant( scheme, written ), witnesses );
+        ReferenceComparison CompareKantLabel( ReferenceScheme scheme, string written ) => ReferenceComparisons.Compare( library, Kant( scheme, written ), witnesses );
 
         string Format( ReferenceLocator locator ) => library.FindScheme( locator.Scheme )!.Format( locator );
 
@@ -385,7 +385,8 @@ internal sealed partial class CoreSuite
         try
         {
             var json = await DeterministicReferenceEntry( session, directory, library );
-            Check( ReferenceSystemLibrary.CurrentVersion == 3 && json.Contains( "\"side\": \"Original\"", StringComparison.Ordinal ) &&
+            using var exported = System.Text.Json.JsonDocument.Parse( json );
+            Check( exported.RootElement.GetProperty( "schemaVersion" ).GetInt32() == 3 && json.Contains( "\"side\": \"Original\"", StringComparison.Ordinal ) &&
                 json.Contains( $"\"evidence\": \"{ConcordanceBasis}\"", StringComparison.Ordinal ),
                 "Sides and correspondences were not written in version 3" );
 

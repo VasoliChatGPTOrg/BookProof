@@ -309,8 +309,11 @@ internal sealed partial class CoreSuite
                     """;
                 var read = PrintProfileFile.Parse( json );
                 Check( read.EmbeddedCover is null && PrintProfiles.Value( read, "gutter" ) == Of( 6m ) &&
-                       PrintProfileFile.Findings( read ) is [ { Kind: PrintProfileFindingKind.RefusedEmbeddedCover, Path: "embeddedCover", Setting.Key: "coverFile" } refused ] &&
-                       refused.WrittenValue == """{"name":"cover.png","data":"not base64"}""",
+                       PrintProfileFile.Findings( read ) is [
+                           {
+                               Kind: PrintProfileFindingKind.RefusedEmbeddedCover, Path: "embeddedCover", Setting.Key: "coverFile",
+                               WrittenValue: """{"name":"cover.png","data":"not base64"}"""
+                           } ],
                     "An invalid embedded cover was applied, hid an unrelated setting, or lost its original data" );
                 Check( PrintProfileFile.Restore( PrintProfileFile.Serialize( read ) ) == read, "Saving the profile lost the refused image" );
                 const string coverKey = "coverFile";

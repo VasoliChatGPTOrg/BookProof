@@ -56,7 +56,7 @@ internal sealed partial class CoreSuite
             "The B markers were not read, or the ambiguous one was not ranked between its neighbours" );
 
         var first = a.Markers[ 0 ];
-        Check( first is { Certainty: ReferenceCertainty.Observed, PrintedPage: "12", Offset: 3 } && first.Alternatives.IsEmpty && first.Context.StartsWith( "Die transzendentale Ästhetik", StringComparison.Ordinal ),
+        Check( first is { Certainty: ReferenceCertainty.Observed, PrintedPage: "12", Offset: 3, Alternatives.IsEmpty: true } && first.Context.StartsWith( "Die transzendentale Ästhetik", StringComparison.Ordinal ),
             "A marker lost its printed page, offset or context, or the B marker beside it was taken for context: " + first.Context );
         Check( new ReferenceProvenance( ReferenceCertainty.Observed )
         {
@@ -110,9 +110,9 @@ internal sealed partial class CoreSuite
             ] ),
             "The printed pages are not the observed, inferred and missing ones: " + string.Join( ", ", reading.Markers.Select( marker => $"{marker.PdfPage}:{marker.Label.Values[ 0 ]}:{marker.Certainty}" ) ) );
         var inferred = reading.Markers[ 3 ];
-        Check( inferred is { Evidence: null, PrintedPage: null } && inferred.Context == "Eine Seite ohne gedruckte Zahl", "An inferred label claims evidence that was not read" );
+        Check( inferred is { Evidence: null, PrintedPage: null, Context: "Eine Seite ohne gedruckte Zahl" }, "An inferred label claims evidence that was not read" );
         var conflicting = reading.Markers[ 6 ];
-        Check( conflicting.Evidence == "8 | 9" && conflicting.PrintedPage == "8 | 9" && conflicting.Alternatives.SequenceEqual( [ Label( "9" ) ] ),
+        Check( conflicting is { Evidence: "8 | 9", PrintedPage: "8 | 9" } && conflicting.Alternatives.SequenceEqual( [ Label( "9" ) ] ),
             "A header and footer that print different numbers did not keep both" );
         Check( reading.Markers[ 7 ] is { Evidence: "l0", PrintedPage: "l0" } && reading.Markers[ 2 ].Context == "Die reine Vernunft fragt", "A misread page number or a running head was not read" );
         return Task.CompletedTask;
@@ -130,7 +130,7 @@ internal sealed partial class CoreSuite
         var markers = ScanMarkerReader.Read( KantScan, KantA ).Markers.AddRange( ScanMarkerReader.Read( KantScan, KantB ).Markers );
         var imported = ReferenceCapture.Import( CaptureDefinitions(), revision, markers, scan, "kant-kdrv-meiner" );
         imported.Library.Validate();
-        Check( imported.Markers.Select( result => ( result.Outcome, result.Placement ) ).SequenceEqual(
+        Check( imported.Markers.Select( marker => ( marker.Outcome, marker.Placement ) ).SequenceEqual(
             [
                 ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
                 ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.Placed ),
@@ -139,7 +139,7 @@ internal sealed partial class CoreSuite
                 ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.NotFound ),
                 ( ScanMarkerOutcome.Added, ScanMarkerPlacementStatus.NotFound )
             ] ),
-            "The markers were not added and placed as their contexts allow: " + string.Join( ", ", imported.Markers.Select( result => $"{result.Outcome}/{result.Placement}" ) ) );
+            "The markers were not added and placed as their contexts allow: " + string.Join( ", ", imported.Markers.Select( marker => $"{marker.Outcome}/{marker.Placement}" ) ) );
 
         var coordinates = imported.Library.Coordinates;
         var ( a19, a341, b33 ) = ( coordinates[ 0 ], coordinates[ 1 ], coordinates[ 2 ] );

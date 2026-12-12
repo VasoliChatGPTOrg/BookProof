@@ -267,7 +267,4 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
     }
-
-    /// <summary>The inspector's status of the registry setting with this key, resolved with the book's CSS.</summary>
-
 }

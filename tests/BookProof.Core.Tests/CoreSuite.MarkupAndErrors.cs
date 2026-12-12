@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
                 Check( HtmlGrammar.CanCompleteChild( HtmlTags.TableRow, HtmlTags.TableCell ) && !HtmlGrammar.CanCompleteChild( HtmlTags.TableRow, HtmlTags.Paragraph ) );
                 Check( HtmlGrammar.ResourceReferenceAttributes.SequenceEqual( new[] { "src", "href", "poster", "data" } ) );
                 Check( !HtmlGrammar.CanCompleteChild( HtmlTags.Anchor, HtmlTags.Anchor ) && HtmlGrammar.CanCompleteChild( HtmlTags.Anchor, HtmlTags.Emphasis ) );
-                Check( !HtmlGrammar.Phrasing.Contains( "SPAN" ) && XmlNamespaces.Xhtml == "http://www.w3.org/1999/xhtml" );
+                Check( !HtmlGrammar.Phrasing.Contains( "SPAN" ) && string.Equals( XmlNamespaces.Xhtml, "http://www.w3.org/1999/xhtml", StringComparison.Ordinal ) );
                 try
                 {
                     ( ( IList<string> ) SourceStructure.InlineTags )[ 0 ] = "script";
