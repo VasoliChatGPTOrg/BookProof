@@ -16,6 +16,7 @@
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'">
     <!-- The package carries the pinned fork's managed binaries. Its external NuGet dependencies retain their normal asset selection. -->
+    <PackageReference Include="AngleSharp" Version="1.11.1" />
     <ProjectReference Update="../../external/PeachPDF/src/engine/PeachBrackets/PeachBrackets.csproj;../../external/PeachPDF/src/drawing/PeachDrawing.PDF/PeachDrawing.PDF.csproj" PrivateAssets="all" />
     <PackageReference Include="MimeKit.Core" Version="5.0.0" />
     <PackageReference Include="PeachImage" Version="0.8.1" />

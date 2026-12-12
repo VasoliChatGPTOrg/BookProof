@@ -26,7 +26,7 @@
     <!-- The compiler of the pinned SDK (11.0.100 carries Roslyn 5.12): the generators load into it and the generator
          tests compile with the same version, so neither may reference a newer one. -->
     <RoslynVersion>5.12.0</RoslynVersion>
-    <AngleSharpVersion>1.11.0</AngleSharpVersion>
+    <AngleSharpVersion>1.11.1</AngleSharpVersion>
     <!-- AngleSharp.Css 1.6 requires AngleSharp 1.11 or later. -->
     <AngleSharpCssVersion>1.6.0</AngleSharpCssVersion>
     <DiffPlexVersion>1.9.0</DiffPlexVersion>
