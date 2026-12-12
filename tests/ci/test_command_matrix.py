@@ -174,6 +174,53 @@ class CommandMatrixTests(unittest.TestCase):
         wrong_key = source.replace('_commandRouter.Register( id,', '_commandRouter.Register( other,')
         self.assertTrue(review.isdisjoint(command_matrix.registration_keys(wrong_key)))
 
+    def test_every_catalog_command_has_a_router_registration(self):
+        # #646 and #471: a ribbon or menu that mentions the command cannot serve as its handler.
+        missing = [row['id'] for row in self.rows if not row['registered']]
+        self.assertEqual([], missing)
+
+    def test_local_command_lists_must_reach_the_router_intact(self):
+        # #646 and #632: partial lists, accidental keys and menu references must leave missing IDs visible.
+        studio = ROOT / 'src/BookProof.App/Studio'
+        for path, key, before, after in (
+                ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
+                ('Editing/StudioWindow.ListEditing.cs', 'ordered-list', '.. ListCommandIds', '.. OtherIds'),
+                ('Review/StudioWindow.CompareOptions.cs', 'ignore-whitespace', '.. ComparisonToggleCommands', '.. OtherIds'),
+                ('Ribbon/Validation/StudioWindow.ValidationRibbon.cs', 'problem-filter-errors',
+                 '.. ProblemFilterCommands.Keys', '.. ProblemFilterCommands.Values'),
+                ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
+                ('Navigation/StudioWindow.Sync.cs', 'sync-locked', 'in SyncModes )', 'in SyncModes.Take( 1 ) )'),
+                ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,'),
+                ('Review/Decisions/StudioWindow.ReviewBatches.cs', 'batch-selected', 'Register( id,', 'Register( other,'),
+                ('Structure/StudioWindow.Files.cs', 'file-references', 'Register( FileReferencesCommand,', 'Register( other,')):
+            with self.subTest(key=key):
+                source = (studio / path).read_text(encoding='utf-8')
+                literal = f'"{key}"'
+                self.assertIn(literal, command_matrix.registration_keys(source))
+                self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_theme_projection_registers_only_the_complete_command_column(self):
+        # #646: theme selectors also use these names, but only the host projection supplies all theme handlers.
+        shared = {'StudioThemes.' + name: entry for name, entry in command_matrix.tuple_commands(command_matrix.THEMES.read_text())}
+        host = ROOT / 'src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs'
+        source = host.read_text(encoding='utf-8')
+        for replacement in ('choice.Preference', 'other.Command', 'choice.Command ).Take( 1'):
+            with self.subTest(replacement=replacement):
+                self.assertIn('"theme-graphite"', command_matrix.registration_keys(source, shared))
+                edited = source.replace('choice.Command', replacement)
+                self.assertNotIn('"theme-graphite"', command_matrix.registration_keys(edited, shared))
+
+    def test_annotation_margins_require_the_complete_enum_and_exact_loop_variable(self):
+        # #646 and #632: an arbitrary prefix must not masquerade as a finite list of registered commands.
+        path = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Annotations.cs'
+        source = path.read_text(encoding='utf-8')
+        ids = {f'"annotation-margin-{side}"' for side in ('left', 'right', 'none', 'both')}
+        self.assertTrue(ids.issubset(command_matrix.registration_keys(source)))
+        for wrong in (source.replace('AnnotationMargin>()', 'AnnotationMargin>().Take( 1 )'),
+                      source.replace('margin.ToString()', 'other.ToString()'),
+                      source.replace('_commandRouter.Register(', '// _commandRouter.Register(')):
+            self.assertTrue(ids.isdisjoint(command_matrix.registration_keys(wrong)))
+
     def test_every_row_has_a_category(self):
         self.assertEqual([], [row['id'] for row in self.rows if not row['category']])
 

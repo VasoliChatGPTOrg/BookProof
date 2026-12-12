@@ -8,12 +8,13 @@ The matrix is evidence for issue #471. It is derived from the sources, so it can
 
 A command's identifier is searched as a string literal. A handler is a file that registers the identifier with the
 command router, by the literal or by a constant declared for it, or a content handler registered by a module.
-The projected ID tables count only at their exact router registrations. Other tables list files naming the ID.
+The projected ID tables count only at their exact router registrations. Named tables must pass the full ID collection or register the corresponding tuple field in a loop.
 A placement is a ribbon, menu or workspace file that names the command or consumes the surface contributed by its module.
 A test is a test file that names it. Naming is not proof of behaviour; the matrix says where to look. The application
 itself verifies at startup that every catalog command has a handler (CommandRouter.VerifyCatalog).
 """
 from pathlib import Path
+from typing import NamedTuple
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -45,7 +46,8 @@ WORKSPACE_REGISTRATION = re.compile(
 TABLE_IDS = 'TableEditingCommands.Ids'
 CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
 CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
-TABLE_OWNERS = 'src/BookProof.App/Studio/'
+THEMES = ROOT / 'src/BookProof.App/Shell/StudioThemes.cs'
+ANNOTATIONS = ROOT / 'src/BookProof.Core/Workspace/ReadingAnnotations.cs'
 CONSTANT = re.compile(r'const string (\w+) = "([a-z0-9-]+)"')
 REGISTER = re.compile(r'^[ \t]*(?:\w+[^;{}\r\n]*\)\s*=>\s*)?_commandRouter\.Register\(\s*'
                       r'(\[[^\[\]]*\]|[\w.]+|"[a-z0-9-]+")\s*,', re.MULTILINE)
@@ -134,9 +136,78 @@ def catalog(module_definitions, projections=None):
     return result
 
 
-def registration_keys(source):
+# Only flat, typed data declarations are evidence. Leave expressions we cannot prove to the coverage check.
+TUPLE_TABLE = re.compile(
+    r'^\s*(?:private|internal) static readonly (?:ImmutableArray<)?\(([\w ,]+)\)(?:\[\]|>) (\w+) =\s*\[([^;\[\]]*)\];',
+    re.MULTILINE)
+REGISTER_LOOP = re.compile(
+    r'^\s*foreach \( var \( ([\w ,]+) \) in (\w+) \)\s*\{\s*_commandRouter\.Register\( (\w+),', re.MULTILINE)
+SELECT_IDS = re.compile(r'([\w.]+)\.Select\( (\w+) => \2\.(Id|Command) \)')
+MARGIN_LOOP = re.compile(
+    r'^\s*foreach \( var (\w+) in Enum\.GetValues<AnnotationMargin>\(\) \)\s*\{\s*'
+    r'_commandRouter\.Register\( "annotation-margin-" \+ \1\.ToString\(\)\.ToLowerInvariant\(\),', re.MULTILINE)
+
+
+class CommandTable(NamedTuple):
+    column: str
+    index: int
+    ids: set[str]
+
+
+def tuple_commands(source):
+    """Pair the exact ID field with its position and the literal IDs of its table."""
+    for columns, name, body in TUPLE_TABLE.findall(source):
+        fields = [field.strip() for field in columns.split(',')]
+        values = [[value.strip() for value in row.split(',')] for row in re.findall(r'\(([^()]+)\)', body)]
+        if not values or re.sub(r'\([^()]+\)', '', body).strip(' ,\n\t'):
+            continue
+        for index, field in enumerate(fields):
+            if field not in ('string Command', 'string Id'):
+                continue
+            if all(len(row) == len(fields) and re.fullmatch(r'"[a-z0-9-]+"', row[index]) for row in values):
+                yield name, CommandTable(field.split()[1], index, {row[index] for row in values})
+
+
+def table_keys(source, spreads, shared):
+    """A local table must reach this file's router, using the complete table and the actual ID column."""
+    tables = dict(tuple_commands(source))
+    for variables, table, key in REGISTER_LOOP.findall(source):
+        if table not in tables:
+            continue
+        entry = tables[table]
+        fields = [field.strip() for field in variables.split(',')]
+        if entry.index < len(fields) and fields[entry.index] == key and key != '_':
+            yield from entry.ids
+
+    for name, body in re.findall(r'^\s*private static readonly Dictionary<string, [\w?]+> (\w+) = new\([^;]*?\)\s*\{([^{}]+)\};',
+                                 source, re.MULTILINE):
+        if name + '.Keys' in spreads:
+            yield from re.findall(r'^\s*\[ ("[a-z0-9-]+") \] = ', body, re.MULTILINE)
+
+    for name, body in re.findall(r'^\s*private static readonly ImmutableArray<string> (\w+) = \[([^;\[\]]+)\];',
+                                 source, re.MULTILINE):
+        if name not in spreads:
+            continue
+        constants = dict(CONSTANT.findall(source))
+        for value in body.split(','):
+            key = value.strip()
+            if re.fullmatch(r'"[a-z0-9-]+"', key):
+                yield key
+            elif key in constants:
+                yield f'"{constants[key]}"'
+
+    for spread in spreads:
+        if selected := SELECT_IDS.fullmatch(spread):
+            name, _, column = selected.groups()
+            target = tables.get(name) or shared.get(name)
+            if target and target.column == column:
+                yield from target.ids
+
+
+def registration_keys(source, shared=None):
     """Only literal, constant or complete projected key lists in the first argument prove registration."""
     keys = set()
+    spreads = set()
     if '_commandRouter.Register(' not in source:
         return keys
     for argument in REGISTER.findall(source):
@@ -144,8 +215,18 @@ def registration_keys(source):
             key = value.strip()
             if COMMAND_KEY.fullmatch(key):
                 keys.add(key)
-            elif key.startswith('.. ') and key[3:] in (TABLE_IDS, CATEGORY_IDS):
-                keys.add(key[3:])
+            elif key.startswith('.. '):
+                spreads.add(key[3:])
+    keys.update(spreads.intersection((TABLE_IDS, CATEGORY_IDS)))
+    keys.update(table_keys(source, spreads, shared or {}))
+    if MARGIN_LOOP.search(source):
+        choices = ANNOTATIONS.read_text(encoding='utf-8').split('public enum AnnotationMargin', 1)[1].split('{', 1)[1].split('}', 1)[0]
+        keys.update(f'"annotation-margin-{item.strip().lower()}"' for item in choices.split(',') if item.strip().isidentifier())
+    # A single declaration may contain several constants. Resolve additional names in their own file only.
+    for declaration in re.findall(r'^\s*private const string ([^;]+);', source, re.MULTILINE):
+        for name, literal in re.findall(r',\s*(\w+) = ("[a-z0-9-]+")', declaration):
+            if name in keys:
+                keys.add(literal)
     # A tuple list proves its literal keys only if the loop registers its first field under that same variable.
     for _, pairs in REGISTER_PAIRS.findall(source):
         keys.update(re.findall(r'^\s*\(\s*("[a-z0-9-]+")\s*,', pairs, re.MULTILINE))
@@ -168,8 +249,9 @@ def rows():
     coverage = {path: path.read_text(encoding='utf-8') for path in COVERAGE}
     constants = {}
     registrations = {}
+    shared = {'StudioThemes.' + name: table for name, table in tuple_commands(sources[THEMES])}
     for path, text in sources.items():
-        if keys := registration_keys(text):
+        if keys := registration_keys(text, shared):
             registrations[path] = keys
         for name, value in CONSTANT.findall(text):
             constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
@@ -192,26 +274,15 @@ def rows():
                       or (owner == CATEGORY_IDS and path in category_menus)]
         handlers = [path for path, keys in registrations.items() if not keys.isdisjoint(names)]
         handlers.extend(module_handlers.get(identifier, ()))
-        registered = bool(handlers)
-        if not registered and not owner:
-            # For unresolved legacy tables only, point to the window files that name the ID.
-            naming = [path for path, text in sources.items() if literal in text]
-            handlers = table_owners(naming, placements)
         yield {
             'id': identifier,
             'category': category,
-            'registered': registered,
+            'registered': bool(handlers),
             'handlers': [relative(path) for path in handlers],
             'placements': [relative(path) for path in placements],
             'tests': [relative(path) for path, text in tests.items() if literal in text],
             'coverage': [path.parent.name for path, text in coverage.items() if f'`{identifier}`' in text],
         }
-
-
-def table_owners(naming, placements):
-    """The window files that name a table-registered command: those outside the placements when there are any."""
-    window = [path for path in naming if TABLE_OWNERS in path.as_posix()]
-    return [path for path in window if path not in placements] or window
 
 
 def short(paths):
@@ -224,26 +295,24 @@ def render():
     lines = [
         '# Command matrix',
         '',
-        'Generated by `python3 scripts/command_matrix.py` from the command catalog and the sources; do not edit by hand.',
-        'It is a snapshot: regenerate it after adding commands or tests (`--check` reports whether it is current).',
+        'Regenerate this file with `python3 scripts/command_matrix.py` after changing commands or tests.',
+        'Use `--check` to check that it matches the sources.',
         '`tests/ci/test_command_matrix.py` computes the same matrix from the sources on every run and fails when a command',
-        'is dropped from it or when the commands named by no test grow. It is the auditable matrix of',
-        '[#471](https://github.com/VasoliChatGPTOrg/BookProof/issues/471): every command identifier with the file that',
+        'loses its registration, drops out of the matrix or increases the untested total.',
+        'For [#471](https://github.com/VasoliChatGPTOrg/BookProof/issues/471), each row links a command to the file that',
         'registers its handler, the ribbon, menu or workspace files that place it, the test files that name it and the',
-        'coverage documents (`docs/design/*/command-coverage.md`) that describe it. A file that names a command is where to',
-        'look, not proof of behaviour.',
+        'coverage documents (`docs/design/*/command-coverage.md`) that describe it. The router and GUI tests check runtime behavior.',
         '',
         '## Summary',
         '',
         f'- Commands in the catalog: {len(table)}',
-        f'- Registered by literal, constant, module or complete ID list: {sum(row["registered"] for row in table)}; other tables (files naming the ID): {sum(not row["registered"] and bool(row["handlers"]) for row in table)}',
-        f'- Named by no window file (their identifiers are composed at run time from a prefix): {len(without["handlers"])}',
+        f'- Router registration found for {sum(row["registered"] for row in table)} commands',
         f'- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): {len(without["placements"])}',
         f'- Named by no test: {len(without["tests"])}',
         f'- Described by no coverage document: {len(without["coverage"])}',
         '',
     ]
-    for title, key in (('Commands named by no window file', 'handlers'), ('Commands named by no test', 'tests'), ('Commands described by no coverage document', 'coverage')):
+    for title, key in (('Commands without registration evidence', 'handlers'), ('Commands named by no test', 'tests'), ('Commands described by no coverage document', 'coverage')):
         lines += [f'### {title}', '', ', '.join(f'`{identifier}`' for identifier in without[key]) or 'None.', '']
     lines += ['## Matrix', '', '| Command | Category | Handler | Placement | Tests | Coverage |', '| --- | --- | --- | --- | --- | --- |']
     lines += [f'| `{row["id"]}` | {row["category"]} | {short(row["handlers"])} | {short(row["placements"])} | {short(row["tests"])} | {", ".join(row["coverage"]) or "—"} |' for row in table]
