@@ -76,6 +76,7 @@ jobs:
       has_contract_tests: ${{ steps.module-plan.outputs.has_contract_tests }}
       contract_matrix: ${{ steps.module-plan.outputs.contract_matrix }}
       has_modules: ${{ steps.module-plan.outputs.has_modules }}
+      has_prebuilt_print: ${{ steps.module-plan.outputs.has_prebuilt_print }}
       solution: ${{ steps.module-plan.outputs.solution }}
     steps:
       - uses: actions/checkout@v7
@@ -492,7 +493,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: ${{ needs.prepare.outputs.has_modules != 'true' }}
+          submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -568,7 +569,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: ${{ needs.prepare.outputs.has_modules != 'true' }}
+          submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -676,6 +677,7 @@ jobs:
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.autofix.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     with:
       has_modules: ${{ needs.prepare.outputs.has_modules == 'true' }}
+      has_prebuilt_print: ${{ needs.prepare.outputs.has_prebuilt_print == 'true' }}
       solution: ${{ needs.prepare.outputs.solution }}
     uses: ./.github/workflows/qodana.yml
     permissions:
@@ -700,7 +702,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
           persist-credentials: false
       - name: Restore verified prebuilt modules for integrated inspection
         if: needs.prepare.outputs.has_modules == 'true'
@@ -782,7 +784,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}
           persist-credentials: false
       - name: Restore verified prebuilt modules for integrated CodeQL
         if: needs.prepare.outputs.has_modules == 'true'

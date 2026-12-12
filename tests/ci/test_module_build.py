@@ -41,6 +41,17 @@ class ModuleBuildTests(unittest.TestCase):
     def test_zero_modules_is_supported(self):
         self.assertEqual([], plan({'schema': 1, 'modules': []}, {})['modules'])
 
+    def test_partial_registry_only_skips_print_sources_when_print_is_packaged(self):
+        # #667: an unrelated packaged module still leaves Print in the integrated source build.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        self.assertTrue(plan(registry, files)['has_prebuilt_print'])
+        registry['modules'] = [m for m in registry['modules'] if m['id'] != 'BookProof.Module.Print']
+        registry['contracts'] = []
+        partial = plan(registry, files)
+        self.assertTrue(partial['modules'])
+        self.assertFalse(partial['has_prebuilt_print'])
+
     def test_dependency_change_propagates_without_rebuilding_unrelated_module(self):
         modules = [module('B', ['A']), module('C'), module('A')]
         files = inputs(modules)

@@ -16,6 +16,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'build/modules.json'
+PRINT_PROJECT = 'src/BookProof.Print/BookProof.Print.csproj'
 WORK = '.bookproof/modules'
 CACHE = '.bookproof/module-cache'
 REPORTS = '.bookproof/module-reports'
@@ -176,7 +177,8 @@ def plan(registry, files):
         source = source_inputs(files, scope)
         contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions}),
                           'submodules': submodules_of(source)})
-    return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts}
+    return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts,
+            'has_prebuilt_print': any(m['project'] == PRINT_PROJECT for m in entries)}
 
 
 def write_xml(path, element):
@@ -590,6 +592,7 @@ def main():
     if args.mode == 'plan':
         macos = native_test_matrix(composition)
         outputs = {'has_modules': 'true' if composition['modules'] else 'false',
+                   'has_prebuilt_print': 'true' if composition['has_prebuilt_print'] else 'false',
                    'key': composition['key'],
                    'has_macos_module_tests': 'true' if macos else 'false',
                    'macos_module_matrix': json.dumps(macos),

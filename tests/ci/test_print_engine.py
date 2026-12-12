@@ -2,7 +2,7 @@
 
 Specification: issue #522. BookProof.Print lays out print pages with the fork in external/PeachPDF. Source builds need
 the submodule and keep its own MSBuild and analyzer settings. The licence and notices are available in the heads and
-packages. Issue #667 permits the desktop GUI jobs to use the verified module package with its notices instead.
+packages. Issue #667 permits packaged desktop GUI and analysis jobs to use verified Print rather than the fork sources.
 """
 import configparser
 from pathlib import Path
@@ -33,19 +33,26 @@ class PrintEngineTests(unittest.TestCase):
         entry = subprocess.run(['git', 'ls-files', '--stage', SUBMODULE], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         self.assertRegex(entry, r'^160000 [0-9a-f]{40} 0\t' + re.escape(SUBMODULE))
 
-    # Issue #522: source builds require the fork and its notices. Issue #667 allows native GUI shards to restore Print
-    # and its bundled notices from the verified composition. Source-mode GUI shards still require the fork.
+    # Issues #522 and #667: GUI and analysis jobs can skip the fork only when the actual Print project is packaged.
     def test_every_build_has_the_submodule_or_the_verified_print_package(self):
         for workflow in sorted((ROOT / '.github/workflows').glob('*.yml')):
             for name, body in JOB.findall(workflow.read_text(encoding='utf-8')):
                 if BUILDS.search(body):
                     with self.subTest(workflow=workflow.name, job=name):
-                        if workflow.name == 'build.yml' and name in ('gui-linux', 'gui-macos'):
-                            self.assertIn("submodules: ${{ needs.prepare.outputs.has_modules != 'true' }}", body)
+                        if workflow.name == 'build.yml' and name in ('gui-linux', 'gui-macos', 'inspectcode', 'codeql'):
+                            self.assertIn("submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", body)
                             self.assertIn("if: needs.prepare.outputs.has_modules == 'true'\n"
                                           "        uses: ./.github/actions/restore-module-composition", body)
                         else:
                             self.assertRegex(body, r'uses: actions/checkout@\S+\n\s+with:\n(?:\s+\S.*\n)*?\s+submodules: true')
+
+    def test_reusable_qodana_keeps_the_source_checkout_as_its_default(self):
+        workflow = (ROOT / '.github/workflows/qodana.yml').read_text()
+        self.assertIn('has_prebuilt_print:\n        type: boolean\n        default: false', workflow)
+        self.assertIn('submodules: ${{ !inputs.has_prebuilt_print }}', workflow)
+        self.assertIn('if: inputs.has_modules\n        uses: ./.github/actions/restore-module-composition', workflow)
+        caller = (ROOT / '.github/workflows/build.yml').read_text()
+        self.assertIn("has_prebuilt_print: ${{ needs.prepare.outputs.has_prebuilt_print == 'true' }}", caller)
 
     # Issue #522: the fork keeps its own settings. Its src/Directory.Build.props ends the MSBuild walk, and an
     # .editorconfig root above it keeps BookProof's analyzer severities and formatting rules off its sources.
