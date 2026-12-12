@@ -408,8 +408,8 @@ internal static class LexiconChecks
             {
                 var path = WriteStarDict( folder,
                     "typed-fields",
-                    [ ( "short", [ ( byte ) 'W', 0, 0 ] ),
-                        ( "overrun", [ ( byte ) 'W', 0, 0, 0, 4, 1 ] ),
+                    [ ( "short", [ .. "W\0\0"u8 ] ),
+                        ( "overrun", [ .. "W\0\0\0\u0004\u0001"u8 ] ),
                         ( "valid", [ .. "mordinary\0"u8 ] ) ],
                     sequence: null );
                 var dictionary = await ReadDictionaryAsync( path, "en" );
