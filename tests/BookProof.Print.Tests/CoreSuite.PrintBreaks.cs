@@ -55,18 +55,18 @@ internal sealed partial class CoreSuite
         const string english = "Internationalization characteristically demonstrates misunderstandings, responsibilities, interchangeability and counterproductive disproportionality.";
         const string words = $"<p>{latin} {latin}</p><p lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic}</p><p lang='en' xml:lang='en'>{english} {english}</p>";
         var multilingual = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", words );
-        var source = string.Concat( ( latin + latin + cyrillic + cyrillic + english + english ).Where( char.IsLetterOrDigit ) );
+        var expectedLetters = string.Concat( ( latin + latin + cyrillic + cyrillic + english + english ).Where( char.IsLetterOrDigit ) );
 
         await Test( "Hyphenation breaks Serbian Latin, Serbian Cyrillic and English words by their language, keeps every letter of the source and reports a book without a language",
             async () =>
             {
                 var before = ResourceBytes( multilingual );
                 var plain = ( await Print( multilingual ) ).Layout;
-                Check( LineEndHyphens( plain ) == 0 && PrintLetters( plain ) == source && plain.Findings.IsEmpty,
-                    $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {PrintLetters( plain ) == source} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
+                Check( LineEndHyphens( plain ) == 0 && PrintLetters( plain ) == expectedLetters && plain.Findings.IsEmpty,
+                    $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {PrintLetters( plain ) == expectedLetters} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
 
                 var hyphenated = ( await Print( multilingual, ( "hyphenation", true ) ) ).Layout;
-                Check( PrintLetters( hyphenated ) == source, "Hyphenation changed or lost letters of the source: " + PrintLetters( hyphenated ) );
+                Check( PrintLetters( hyphenated ) == expectedLetters, "Hyphenation changed or lost letters of the source: " + PrintLetters( hyphenated ) );
                 Check( hyphenated.Findings.IsEmpty && PrintPagesText( hyphenated ) != PrintPagesText( plain ), "Hyphenation did not change the lines or reported a finding" );
                 foreach ( var ( language, body ) in new[]
                          {

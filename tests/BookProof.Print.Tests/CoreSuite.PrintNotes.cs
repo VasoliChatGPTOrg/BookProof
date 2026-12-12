@@ -138,8 +138,8 @@ internal sealed partial class CoreSuite
                     $"<h1>Druga</h1>{filler}<p>Kraj<a href='#x' epub:type='noteref'>†</a>.</p><aside id='x' epub:type='footnote'><p>Druga fusnota.</p></aside>{filler}" );
                 var output = await Print( later, null );
                 var pages = PdfPageTexts( output ).ToArray();
-                Check( NotePage( "Prva fusnota" ) is > 0 and var first && pages[ first ].Contains( "Poziv*", StringComparison.Ordinal )
-                       && NotePage( "Druga fusnota" ) is var second && second > first && pages[ second ].Contains( "Kraj†", StringComparison.Ordinal )
+                Check( NotePage( "Prva fusnota" ) is > 0 and var firstPage && pages[ firstPage ].Contains( "Poziv*", StringComparison.Ordinal )
+                       && NotePage( "Druga fusnota" ) is var secondPage && secondPage > firstPage && pages[ secondPage ].Contains( "Kraj†", StringComparison.Ordinal )
                        && output.Layout.Findings.All( finding => finding.Kind != PrintFindingKind.FootnoteNotPrinted ),
                     "A footnote is not on the page of its call: " + string.Join( " | ", pages ) );
                 return;

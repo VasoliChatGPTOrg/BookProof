@@ -63,8 +63,8 @@ public static class BookPrintService
         {
             PdfOutline = contents.PdfOutline || running.UsesSections
         }, cancellationToken );
-        var index = PrintIndex.Read( book, profile, cancellationToken );
-        findings.AddRange( index.Problems.Select( problem => new PrintFinding( problem.Kind switch
+        var bookIndex = PrintIndex.Read( book, profile, cancellationToken );
+        findings.AddRange( bookIndex.Problems.Select( problem => new PrintFinding( problem.Kind switch
         {
             PrintIndexProblemKind.Unresolved => PrintFindingKind.IndexEntryUnresolved,
             PrintIndexProblemKind.Duplicated => PrintFindingKind.IndexEntryDuplicated,
@@ -72,7 +72,7 @@ public static class BookPrintService
         }, problem.Message ) ) );
         var additions = new PrintFlow.Additions( matter, PrintNoteSettings.Read( profile ), entries, contents )
         {
-            Index = index,
+            Index = bookIndex,
             ReplacementCover = PrintMatterOutput.LoadCover( matter, findings )
         };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );
@@ -141,7 +141,7 @@ public static class BookPrintService
         findings.AddRange( PrintMatterOutput.MetadataFindings( output, pdfSettings ) );
         var runningSource = new PrintRunningLayer.Source( running, page, output, laidOut.Listed, context, fonts.Css, language )
         {
-            BlankPages = PrintRunningLayer.BlankPages( pages ),
+            BlankPages = PrintRunningLayer.BlankPageIndexes( pages ),
             PageBreaks = PrintContentsPages.Locate( document, flow.PageBreaks, flow.ElementOrder )
         };
         using var layer = await PrintRunningLayer.LayOutAsync( runningSource, pages.Length, findings );

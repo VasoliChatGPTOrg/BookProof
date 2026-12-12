@@ -85,7 +85,7 @@ internal sealed class PrintRunningLayer : IDisposable
     /// left-hand page (#453), and those that hold only pictures, which take no running text either. The engine does not
     /// say which of its pages it reserved as blank, so the two are not told apart.
     /// </summary>
-    internal static IReadOnlySet<int> BlankPages( ImmutableArray<PrintPage> pages ) => pages.Where( page => page.TextRuns.IsEmpty ).Select( page => page.Index ).ToHashSet();
+    internal static IReadOnlySet<int> BlankPageIndexes( ImmutableArray<PrintPage> pages ) => pages.Where( page => page.TextRuns.IsEmpty ).Select( page => page.Index ).ToHashSet();
 
     /// <summary>Paints the header and footer of a page over what its canvas already holds.</summary>
     internal async Task PaintAsync( int pageIndex, Canvas canvas )

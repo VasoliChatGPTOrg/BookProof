@@ -275,7 +275,7 @@ internal sealed class PrintFlow
 
         findings.AddRange( PrintFootnotes.Problems( flow, DocumentPathAttribute, repeated ) );
 
-        var ( index, indexEntry ) = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
+        var ( printedIndex, indexEntry ) = AddIndex( flow, additions, anchors, indexPlaced ? indexHolder : null, ids, findings );
         var targets = PrintContentsPages.Resolve( additions.Contents, anchors, sectionIds );
         if ( indexEntry is not null )
         {
@@ -293,7 +293,7 @@ internal sealed class PrintFlow
         ImmutableArray<PrintContentsTarget> pageBreaks = [ .. flow.Body.Descendants<IElement>()
             .Where( element => Semantics.IsPage( element ) && element.Id is { Length: > 0 } id && order.ContainsKey( id ) )
             .Select( element => new PrintContentsTarget( Semantics.PageLabel( element ), 0, element.Id ) ) ];
-        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, index, order, notes.Placed, pageBreaks ) );
+        return new( root.ToHtml( Formatter ), baseUri, head.Stylesheets, anchors, findings.ToImmutable(), new( targets, printedIndex, order, notes.Placed, pageBreaks ) );
     }
 
     /// <summary>
