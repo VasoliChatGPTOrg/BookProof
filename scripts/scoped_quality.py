@@ -76,6 +76,24 @@ def run(*args, **kwargs):
     subprocess.run(args, cwd=ROOT, check=True, **kwargs)
 
 
+def run_qodana(config_path, out):
+    # The required module gate counts every finding. An explicit empty SARIF file
+    # takes precedence over the mutable baseline attached to the Cloud token.
+    baseline = config_path.with_name('qodana-empty-baseline.sarif.json')
+    baseline.write_text(json.dumps({'version': '2.1.0',
+                                    'runs': [{'tool': {'driver': {'name': 'QDNET'}}, 'results': []}]}))
+    try:
+        run('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
+            '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
+            'jetbrains/qodana-dotnet:2026.3', '--config', str(config_path.relative_to(ROOT)),
+            '--baseline', '/data/project/' + baseline.relative_to(ROOT).as_posix(),
+            '--results-dir', '/data/results')
+    finally:
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            run('sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(ROOT), str(out))
+    run('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('config', 'module'))
@@ -95,15 +113,7 @@ def main():
     local = ROOT / '.bookproof/modules'
     config_path = local / 'qodana-scope.yaml'
     config_path.write_text(value)
-    try:
-        run('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
-            '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
-            'jetbrains/qodana-dotnet:2026.3', '--config', str(config_path.relative_to(ROOT)),
-            '--results-dir', '/data/results')
-    finally:
-        if os.environ.get('GITHUB_ACTIONS') == 'true':
-            run('sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(ROOT), str(out))
-    run('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json'))
+    run_qodana(config_path, out)
     # Trace only this solution's compile; prior dependencies are NuGet binaries.
     command = shlex.join(['dotnet', 'build', args.solution, '-c', 'Release', '-m:1', '-t:Rebuild'])
     with tempfile.TemporaryDirectory(prefix='bookproof-codeql-') as directory:

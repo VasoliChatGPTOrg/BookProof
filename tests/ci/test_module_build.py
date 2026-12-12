@@ -14,7 +14,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from module_build import plan, tracked, write_references, verified_receipt, cached_receipt, materialize, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, file_sha, WORK, CACHE, SOURCE_REPOSITORY
-from scoped_quality import config, DOWNSTREAM_USAGE_RULES
+from check_sarif import findings
+from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
 SECOND_COMMIT = 'b' * 40
@@ -515,6 +516,22 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertIn('--properties=BookProofBuildingModule=BookProof.Module.A;BookProofModulePackageTest=true', commands[1])
             self.assertIn('scripts/check_sarif.py', commands[2])
             self.assertIn('scripts/scoped_quality.py', commands[3])
+
+    def test_module_qodana_uses_an_explicit_empty_baseline(self):
+        # #670: a Cloud baseline cannot decide which findings count for a required module check.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config_path = root / WORK / 'qodana-scope.yaml'
+            config_path.parent.mkdir(parents=True)
+            out = root / 'reports'
+            with patch('scoped_quality.ROOT', root), patch.dict('os.environ', {'GITHUB_ACTIONS': 'false'}), \
+                    patch('scoped_quality.run') as run:
+                run_qodana(config_path, out)
+            scan, gate = [call.args for call in run.call_args_list]
+            baseline = config_path.with_name('qodana-empty-baseline.sarif.json')
+            self.assertEqual(0, findings(json.loads(baseline.read_text())))
+            self.assertEqual('/data/project/' + baseline.relative_to(root).as_posix(), scan[scan.index('--baseline') + 1])
+            self.assertEqual(('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json')), gate)
 
     def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
         # #663 and #667: a failure cannot publish a composition or start its
