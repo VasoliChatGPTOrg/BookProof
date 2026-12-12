@@ -53,10 +53,8 @@ public sealed partial class StudioWindow
     private void ShowAccessibilityProblems()
     {
         var result = CurrentFindings( FindingSource.Accessibility );
-        _problems.ShowAccessibility( result, result is not null && !AuditedInputIsCurrent( result.Input ) );
+        _problems.ShowAccessibility( result, result is not null && !Findings.IsCurrent( Session, result ) );
     }
-
-    private bool AuditedInputIsCurrent( FindingsInput input ) => ReferenceEquals( input.Context, Session ) && input.IsCurrent( FindingSource.Accessibility );
 
     private async Task NavigateAccessibilityFindingAsync( AccessibilityAuditFinding finding )
     {
@@ -78,8 +76,7 @@ public sealed partial class StudioWindow
         }
         return;
 
-        bool Current() => !_closed && !FileWriteInProgress && CurrentFindings( FindingSource.Accessibility ) is { } result &&
-            result.Run.Number == finding.Id.Run && AuditedInputIsCurrent( result.Input );
+        bool Current() => !_closed && !FileWriteInProgress && Findings.IsCurrent( Session, finding );
     }
 
     /// <summary>Opens a source location in Code and selects the given length there.</summary>

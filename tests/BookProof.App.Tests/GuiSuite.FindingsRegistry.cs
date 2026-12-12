@@ -279,6 +279,15 @@ internal sealed partial class GuiSuite
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>", "Double-tapping the finding did not select the exact audited element" );
 
+            // Issue #602 (independent source inputs): changing the validation profile must leave published audit ranges usable.
+            var profile = studio.Session.Project.Profile;
+            studio.Session.ChangeValidationProfile( profile with
+            {
+                AllowInlineStyles = !profile.AllowInlineStyles
+            } );
+            Execute( studio, "validation" );
+            Check( ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Accessibility ), result ) );
+            list.SelectedItem = finding;
             code.Select( 0, 0 );
             var open = Find<Button>( studio, "StudioProblemOpenSource" );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
