@@ -541,19 +541,23 @@ def verify(root):
     write_references(root, expected)
 
 
-def contract_evidence_key(root, contract):
-    """Identify the exact locked package bytes consumed by this contract."""
+def locked_package_hashes(root, dependencies):
+    """Read the verified lock's package hashes for the transitive dependency closure."""
     lock = json.loads((root / WORK / 'composition.lock.json').read_text())
     modules = {module['id'].lower(): module for module in lock['modules']}
     packages = {}
-    pending = list(contract['dependencies'])
+    pending = list(dependencies)
     while pending:
         module = modules[pending.pop().lower()]
         if module['id'] in packages:
             continue
         packages[module['id']] = module['sha256']
         pending.extend(module['dependencies'])
-    return digest({'contract': contract['key'], 'packages': packages})
+    return packages
+
+
+def contract_evidence_key(root, contract):
+    return digest({'contract': contract['key'], 'packages': locked_package_hashes(root, contract['dependencies'])})
 
 
 def run_contract(root, contract):
@@ -588,10 +592,11 @@ def native_test_matrix(composition):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'contract-key', 'cache-status'))
+    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'contract-key', 'package-set-key', 'cache-status'))
     parser.add_argument('--jb', default='jb')
     parser.add_argument('--codeql')
     parser.add_argument('--contract')
+    parser.add_argument('--module')
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--cache-only', action='store_true', help='Materialize only verified cached packages')
     args = parser.parse_args()
@@ -599,6 +604,11 @@ def main():
         parser.error('--workers must be positive')
     if args.mode == 'verify':
         verify(ROOT)
+        return
+    if args.mode == 'package-set-key':
+        if not args.module:
+            parser.error('--module is required for the package set key')
+        print(digest(locked_package_hashes(ROOT, [args.module])))
         return
     composition = plan(json.loads((ROOT / REGISTRY).read_text()), tracked(ROOT))
     if args.mode in ('contract', 'contract-key'):

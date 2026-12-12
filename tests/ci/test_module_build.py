@@ -637,6 +637,10 @@ class ModuleBuildTests(unittest.TestCase):
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         job = workflow.split('\n  module-macos:\n', 1)[1].split('\n  prebuild-quality:\n', 1)[0]
         self.assertNotIn('submodules: true', job)
+        # #667: native evidence includes the locked package and all of its runtime dependencies.
+        package_key = job.index('module_build.py package-set-key --module "$MODULE_ID"')
+        self.assertLess(job.index('uses: ./.github/actions/restore-module-composition'), package_key)
+        self.assertLess(package_key, job.index('uses: actions/cache/restore@'))
         test_step = job.split('- name: Test the exact module package', 1)[1].split('- name:', 1)[0]
         self.assertIn("if: steps.evidence.outputs.cache-hit != 'true'", test_step)
         self.assertIn('MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}', test_step)

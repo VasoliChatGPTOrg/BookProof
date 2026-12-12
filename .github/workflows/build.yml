@@ -324,14 +324,14 @@ jobs:
         env:
           MODULE_ID: ${{ matrix.module }}
         run: |
-          sha=$(python -c 'import json, os; from pathlib import Path; print(next(m["sha256"] for m in json.loads(Path(".bookproof/modules/composition.lock.json").read_text())["modules"] if m["id"] == os.environ["MODULE_ID"]))')
-          echo "key=$RUNNER_OS-$RUNNER_ARCH-${ImageVersion:-$(sw_vers -buildVersion)}-$sha" >> "$GITHUB_OUTPUT"
+          packages=$(python3 scripts/module_build.py package-set-key --module "$MODULE_ID")
+          echo "key=$RUNNER_OS-$RUNNER_ARCH-${ImageVersion:-$(sw_vers -buildVersion)}-$packages" >> "$GITHUB_OUTPUT"
       - name: Restore verified native module test evidence
         id: evidence
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/module-macos.pass
-          key: module-native-tests-v1-${{ steps.native.outputs.key }}-${{ matrix.key }}
+          key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
       - uses: actions/setup-dotnet@v6
         if: steps.evidence.outputs.cache-hit != 'true'
         with:
@@ -352,7 +352,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: .bookproof/module-macos.pass
-          key: module-native-tests-v1-${{ steps.native.outputs.key }}-${{ matrix.key }}
+          key: module-native-tests-v2-${{ steps.native.outputs.key }}-${{ matrix.key }}
 
   # Production platform builds may start only after the composition and all
   # required integrated/global source quality checks succeed.
