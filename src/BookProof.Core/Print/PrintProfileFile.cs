@@ -390,7 +390,14 @@ public static class PrintProfileFile
     private static string? Text( JsonElement element, string property ) =>
         element.TryGetProperty( property, out var value ) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
 
-    private static bool Flag( JsonElement element, string property, bool fallback ) => element.TryGetProperty( property, out var value ) && value.ValueKind is JsonValueKind.True or JsonValueKind.False
-        ? value.GetBoolean()
-        : fallback;
+    private static bool Flag( JsonElement rule, string property, bool fallback )
+    {
+        if ( !rule.TryGetProperty( property, out var value ) )
+            return fallback;
+        if ( value.ValueKind is not ( JsonValueKind.True or JsonValueKind.False ) )
+        {
+            throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
+        }
+        return value.GetBoolean();
+    }
 }

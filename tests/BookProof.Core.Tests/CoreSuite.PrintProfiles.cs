@@ -316,6 +316,24 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (typed profile rules): malformed flags must not silently enable a rule or change its matching mode.
+        await Test( "Print profile rule flags must be booleans when stated",
+            () =>
+            {
+                const string minimal = """
+                    {"format":"bookproof-print-profile","version":1,"id":"novel","name":"Novel",
+                     "rules":[{"kind":"text","match":"x","replacement":"y"}]}
+                    """;
+                Check( PrintProfileFile.Parse( minimal ).Rules is [ { Enabled: true, Regex: false } ], "A rule without optional flags lost its defaults" );
+                foreach ( var flags in new[] { ", \"enabled\":\"false\"", ", \"enabled\":null", ", \"regex\":1" } )
+                {
+                    var malformed = minimal.Replace( "\"replacement\":\"y\"", "\"replacement\":\"y\"" + flags, StringComparison.Ordinal );
+                    Check( Refusal( () => PrintProfileFile.Parse( malformed ) ) == ErrorText.ThePrintProfileRulesAreNotValid &&
+                           PrintProfileFile.Restore( malformed ) is null, "An invalid rule flag silently used a default" );
+                }
+                return Task.CompletedTask;
+            } );
+
         // Issue #444 (saved profiles stay readable): a file in the layout 33ef8bb1 introduced, written before the fields of
         // a newer application were kept beside the settings and in rules, reads as before and is written back byte for byte.
         await Test( "A version 1 print profile file written before kept file and rule fields existed reads the same and is written back unchanged",
