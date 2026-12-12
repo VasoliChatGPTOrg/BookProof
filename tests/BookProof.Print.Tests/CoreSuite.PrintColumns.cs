@@ -25,15 +25,22 @@ internal sealed partial class CoreSuite
                     "A profile that states no columns declared some, or did not take the book's count" );
 
                 var two = PrintColumnStyle.Read( PrintProfileStating( ( "columns", 2 ) ), book, PrintColumnDocuments );
-                Check( two == new PrintColumnStyle( 2, $":root, body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: 2 !important }} {PrintColumnDocuments} {{ column-gap: 5mm !important }}" ),
+                var twoColumnProfile = PrintProfileStating( ( "columns", 2 ) );
+                Check( two == new PrintColumnStyle( 2, $"{PrintColumnDocuments} {{ columns: 2 !important }} {PrintColumnDocuments} {{ column-gap: 5mm !important }}" ) &&
+                       PrintColumnStyle.OuterDeclaration( twoColumnProfile ) == "columns: auto !important",
                     "Two stated columns are not on the documents with the book's gap: " + two.Css );
                 var defaultGap = PrintColumnStyle.Read( PrintProfileStating( ( "columns", 3 ), ( "columnGap", 0 ) ), PrintAuthorStyle.None, PrintColumnDocuments ).Css;
                 Check( defaultGap.EndsWith( $"{PrintColumnDocuments} {{ columns: 3 !important }} {PrintColumnDocuments} {{ column-gap: 0mm !important }}", StringComparison.Ordinal )
                        && PrintColumnStyle.Read( PrintProfileStating( ( "columns", 2 ) ), PrintAuthorStyle.None, PrintColumnDocuments ).Css.EndsWith( "column-gap: 3.175mm !important }", StringComparison.Ordinal ),
                     "A stated gap of zero or the default gap is not the gap of the columns: " + defaultGap );
-                Check( PrintColumnStyle.Read( PrintProfileStating( ( "columns", 1 ) ), book, PrintColumnDocuments ).Css == $":root, body {{ columns: auto !important }} {PrintColumnDocuments} {{ columns: auto !important }}",
+                var oneColumnProfile = PrintProfileStating( ( "columns", 1 ) );
+                Check( PrintColumnStyle.Read( oneColumnProfile, book, PrintColumnDocuments ).Css == $"{PrintColumnDocuments} {{ columns: auto !important }}" &&
+                       PrintColumnStyle.OuterDeclaration( oneColumnProfile ) == "columns: auto !important",
                     "One stated column did not take every multi-column layout away" );
-                Check( PrintColumnStyle.Read( PrintProfileStating( ( "columnGap", 6.5 ) ), book, PrintColumnDocuments ) == new PrintColumnStyle( 3, ":root, body { column-gap: 6.5mm !important }" ),
+                var gapOnly = PrintProfileStating( ( "columnGap", 6.5 ) );
+                Check( PrintColumnStyle.Read( gapOnly, book, PrintColumnDocuments ) == new PrintColumnStyle( 3, "" ) &&
+                       PrintColumnStyle.OuterDeclaration( gapOnly ) == "column-gap: 6.5mm !important" &&
+                       PrintColumnStyle.OuterDeclaration( PrintProfileStating() ).Length == 0,
                     "A gap stated alone did not replace the gap of the book's outer columns" );
 
                 Check( PrintAuthorStyle.Read( [ "body { columns: 12em 2 }" ] ).Value( "columns" ) == PrintSettingValue.Of( 2 )
@@ -135,14 +142,23 @@ internal sealed partial class CoreSuite
         await Test( "Explicit print columns replace author columns on the XHTML root",
             async () =>
             {
-                var rootColumns = await PrintBodyBook( PrintBreakBase + " p, h1 { text-indent: 0 } :root { columns: 2 !important; column-gap: 5mm }", "", paragraphs );
+                var rootColumns = await PrintBodyBook( PrintBreakBase + " p, h1 { text-indent: 0 } :root { columns: 2 !important; column-gap: 5mm !important }", "", paragraphs );
                 var one = await Print( rootColumns, ( "columns", 1 ) );
                 var three = await Print( rootColumns, ( "columns", 3 ) );
-                Check( one.Layout.Pages.All( page => ColumnLefts( page ).Length == 1 ) && ColumnLefts( three.Layout.Pages[ 0 ] ).Length == 3,
-                    "Author columns on the root still surrounded the columns stated by the profile" );
+                var oneColumnCounts = one.Layout.Pages.Select( page => ColumnLefts( page ).Length ).ToArray();
+                var threeColumnLefts = ColumnLefts( three.Layout.Pages[ 0 ] );
+                Check( oneColumnCounts.All( count => count == 1 ) && threeColumnLefts.Length == 3,
+                    $"Author columns on the root still surrounded the columns stated by the profile: {string.Join( ", ", oneColumnCounts )}; {string.Join( ", ", threeColumnLefts )}" );
                 Check( PrintLetters( one.Layout ) == PrintLetters( three.Layout ) &&
                     string.Concat( PdfPageTexts( three ).Select( PrintLettersOf ) ) == PrintLetters( three.Layout ),
                     "Replacing the root columns altered reading order or dropped text from the PDF" );
+
+                // Issue #588: overriding just the gap must retain the column count authored on the root.
+                var authored = ( await Print( rootColumns ) ).Layout.Pages[ 0 ];
+                var gapOnly = ( await Print( rootColumns, ( "columnGap", 9 ) ) ).Layout.Pages[ 0 ];
+                Check( ColumnLefts( authored ).Length == 2 && ColumnLefts( gapOnly ).Length == 2 &&
+                       Math.Abs( ColumnStep( gapOnly ) - ColumnStep( authored ) - PrintMillimetres( 2 ) ) <= 1,
+                    "Changing the gap did not move the second authored column by half the gap difference" );
             } );
 
         // Issue #588: an author-selected spanning heading uses the whole measure and retains its XHTML and PDF evidence.

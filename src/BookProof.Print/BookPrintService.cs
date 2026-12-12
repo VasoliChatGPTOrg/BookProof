@@ -73,6 +73,7 @@ public static class BookPrintService
         var additions = new PrintFlow.Additions( matter, PrintNoteSettings.Read( profile ), entries, contents )
         {
             Index = bookIndex,
+            OuterColumns = PrintColumnStyle.OuterDeclaration( profile ),
             ReplacementCover = PrintMatterOutput.LoadCover( matter, findings )
         };
         var flow = PrintFlow.Build( book, styles, additions, cancellationToken );

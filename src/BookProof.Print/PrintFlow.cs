@@ -112,6 +112,8 @@ internal sealed class PrintFlow
 
         public PrintPageLabels PageLabels { get; init; } = PrintPageLabels.Engine;
 
+        public string OuterColumns { get; init; } = "";
+
         /// <summary>The replacement cover image the profile names, read for this print, or null where none is named or it cannot be read (#593).</summary>
         public PrintReplacementCover? ReplacementCover { get; init; }
     }
@@ -220,6 +222,12 @@ internal sealed class PrintFlow
         root.SetAttribute( MarkupAttributes.Xmlns, XmlNamespaces.Xhtml );
         root.SetAttribute( MarkupAttributes.XmlnsEpub, XmlNamespaces.Epub );
         root.SetAttribute( XmlnsPrefix + "xlink", XmlNamespaces.Xlink );
+        if ( additions.OuterColumns.Length > 0 )
+        {
+            // PeachPDF lets an important author root rule defeat the user stylesheet. These elements belong to the print copy.
+            root.SetAttribute( MarkupAttributes.Style, additions.OuterColumns );
+            flow.Body!.SetAttribute( MarkupAttributes.Style, additions.OuterColumns );
+        }
         if ( book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } language )
         {
             root.SetAttribute( MarkupAttributes.Lang, language );
