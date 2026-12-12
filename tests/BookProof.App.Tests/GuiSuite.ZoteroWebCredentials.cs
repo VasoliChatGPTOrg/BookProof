@@ -139,6 +139,20 @@ internal sealed partial class GuiSuite
             "Another account's or provider's secret was changed or removed" );
     } );
 
+    // #603, #659: if saving the opt-in fails after the keychain accepts a key, remove that key and keep only the live session.
+    private void ZoteroWebUnwritablePreference() => Test( "Zotero removes a newly stored key when its preference cannot be saved",
+        () =>
+    {
+        ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
+        using var device = new RememberedZoteroWeb( TempDirectory );
+        Directory.CreateDirectory( Path.Combine( device.Directory, ZoteroModule.WebSettingsFile ) );
+        var session = device.Start();
+        var status = Completed( session.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) );
+        Check( status == ReferenceProviderStatus.Connected && session.Reader is not null, "An unsaved preference discarded the live session" );
+        Check( session.KeyKept == ZoteroWebKeyKept.StoreRefused && !session.KeyRemembered, "An unsaved preference was reported as remembered" );
+        Check( device.StoredKey is null && !device.Start().HasKey, "An unsaved preference left a key in protected storage" );
+    } );
+
     // Issue #603 (unavailable or denied store, explicit session-only fallback, no leaks): a device without a store, a store
     // that refuses to keep, give or remove the key, never makes the key land anywhere else; the key lasts for the session,
     // a refused read sends nothing, and a key the store would not remove is never used again. This protects against a

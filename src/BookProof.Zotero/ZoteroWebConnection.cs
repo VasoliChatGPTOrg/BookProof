@@ -189,7 +189,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
 
         if ( trySaveKeyPreference( true ) )
             return ZoteroWebKeyKept.OnDevice;
-        await ForgetStoredKeyAsync();
+        await DeleteStoredKeyAsync();
         return ZoteroWebKeyKept.StoreRefused;
     }
 
@@ -198,10 +198,10 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
     /// remembered, so a session-only connection never touches it. Returns false when the store refused; the choice is
     /// cleared anyway, so the key left behind is never used.
     /// </summary>
-    private async Task<bool> ForgetStoredKeyAsync()
+    private Task<bool> ForgetStoredKeyAsync() => KeyRemembered ? DeleteStoredKeyAsync() : Task.FromResult( true );
+
+    private async Task<bool> DeleteStoredKeyAsync()
     {
-        if ( !KeyRemembered )
-            return true;
         var removed = true;
         try
         {
