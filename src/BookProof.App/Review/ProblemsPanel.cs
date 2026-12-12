@@ -322,7 +322,7 @@ internal sealed class ProblemsPanel : ToolPanel
     /// </summary>
     internal void Show( FindingsSnapshot? results, ValidationCheck check, bool hasRevision )
     {
-        _findings = results is null ? [] : [ .. results.Findings.OfType<ValidationFinding>() ];
+        _findings = results is { Failure: null } ? [ .. results.Findings.OfType<ValidationFinding>() ] : [];
         _findingCounts = results?.Counts ?? default;
         _check = check;
         _hasRevision = hasRevision;

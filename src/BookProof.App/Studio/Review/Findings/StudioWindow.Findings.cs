@@ -42,7 +42,8 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The registry's validation findings of the active session, in the order the validation reported them.</summary>
-    private IEnumerable<ValidationFinding> CurrentValidationFindings() => CurrentFindings( FindingSource.Validation )?.Findings.OfType<ValidationFinding>() ?? [];
+    private IEnumerable<ValidationFinding> CurrentValidationFindings() =>
+        CurrentFindings( FindingSource.Validation ) is { Failure: null } result ? result.Findings.OfType<ValidationFinding>() : [];
 
     /// <summary>The text that explains a refused correction or ignore of a proofing finding.</summary>
     private static string ProofingRefusalText( FindingRefusal refusal ) => refusal switch

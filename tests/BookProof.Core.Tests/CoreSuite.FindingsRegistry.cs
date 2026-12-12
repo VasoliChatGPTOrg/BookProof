@@ -90,9 +90,19 @@ internal sealed partial class CoreSuite
                        !registry.Publish( Validated( interrupted, "late completion after failure" ) ) && ReferenceEquals( registry.Current( session, FindingSource.Validation ), current ) && changes == 1,
                     "A run that failed before publishing changed the last result or was later marked cancelled" );
                 var failed = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
-                var failure = FindingsSnapshot.ForValidation( failed, new( failure: "Inspector failed" ) );
+                // Issue #602 (failed result capability): partial rows can be kept as evidence but are not current or actionable.
+                var failure = Validated( failed, "partial finding" ) with
+                {
+                    Failure = "Inspector failed"
+                };
                 Check( registry.Publish( failure ) && registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Failed
                     && failure.Counts == default && registry.Counts( session ) == default, "A failed run was counted as a result" );
+                var partial = failure.Findings.Single();
+                Check( ReferenceEquals( registry.Current( session, FindingSource.Validation ), failure ) && failure.Open.IsEmpty &&
+                    !registry.IsCurrent( session, failure ) && !registry.IsCurrent( session, partial ) &&
+                    registry.Refusal( session, partial, new( BookSide.Revision, false ), FindingAction.Ignore ) == FindingRefusal.Stale &&
+                    !registry.Revise( failure, failure.Resolve( [ partial.Id ], FindingResolution.Ignored ) ),
+                    "A failed run exposed an actionable finding or lost its failure evidence" );
             } );
 
         // Issue #602 (stale completion): edits to the inputs invalidate a run before another run starts. Validation

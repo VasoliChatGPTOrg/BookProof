@@ -86,7 +86,7 @@ public sealed class FindingsRegistry
     public bool Revise( FindingsSnapshot current, FindingsSnapshot revised )
     {
         var state = StateOf( current.Input.Context, current.Source );
-        if ( !ReferenceEquals( state.Published, current ) || !ReferenceEquals( revised.Run, current.Run ) || !current.Input.CanAct( current.Source ) )
+        if ( !ReferenceEquals( state.Published, current ) || !ReferenceEquals( revised.Run, current.Run ) || !current.CanAct || revised.Failure is not null )
             return false;
         state.Published = revised;
         Changed?.Invoke( current.Input.Context, current.Source );
@@ -118,7 +118,7 @@ public sealed class FindingsRegistry
 
     /// <summary>Whether the context still publishes this result and its source has not changed.</summary>
     public bool IsCurrent( EditingSession context, FindingsSnapshot snapshot ) =>
-        ReferenceEquals( Current( context, snapshot.Source ), snapshot ) && snapshot.Input.CanAct( snapshot.Source );
+        ReferenceEquals( Current( context, snapshot.Source ), snapshot ) && snapshot.CanAct;
 
     /// <summary>The counts of the open findings of every published result in a context, or of one source.</summary>
     public FindingCounts Counts( EditingSession context, FindingSource? source = null ) => FindingCounts.For(
@@ -140,7 +140,7 @@ public sealed class FindingsRegistry
     private Finding? PublishedFinding( EditingSession context, FindingId id )
     {
         if ( Current( context, id.Source ) is not { } result || result.Run.Number != id.Run ||
-            id.Ordinal < 0 || id.Ordinal >= result.Findings.Length || !result.Input.CanAct( result.Source ) )
+            id.Ordinal < 0 || id.Ordinal >= result.Findings.Length || !result.CanAct )
             return null;
         var finding = result.Findings[ id.Ordinal ];
         return finding.Id == id ? finding : null;

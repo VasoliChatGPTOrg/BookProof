@@ -64,15 +64,17 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
 
     public FindingsInput Input => Run.Input;
 
+    internal bool CanAct => Failure is null && Input.CanAct( Source );
+
     /// <summary>The open findings by severity. Failed runs contribute no findings to the counts.</summary>
     public FindingCounts Counts => FindingCounts.For( OpenLevels );
 
-    /// <summary>The findings no one has accepted or ignored yet.</summary>
+    /// <summary>The findings of a successful run that no one has accepted or ignored yet.</summary>
     public ImmutableArray<Finding> Open => [ .. OpenFindings ];
 
-    internal IEnumerable<FindingLevel> OpenLevels => Failure is null ? OpenFindings.Select( finding => finding.Severity ) : [];
+    internal IEnumerable<FindingLevel> OpenLevels => OpenFindings.Select( finding => finding.Severity );
 
-    private IEnumerable<Finding> OpenFindings => Findings.Where( finding => finding.Resolution == FindingResolution.Open );
+    private IEnumerable<Finding> OpenFindings => Failure is null ? Findings.Where( finding => finding.Resolution == FindingResolution.Open ) : [];
 
     public static FindingsSnapshot ForValidation( FindingsRun run, ValidationCheck check ) =>
         new( run, [ .. check.Issues.Select( ( row, index ) => new ValidationFinding( run.Id( index ), row ) ) ], check.Failure );
