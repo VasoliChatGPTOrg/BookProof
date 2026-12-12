@@ -199,6 +199,9 @@ internal sealed partial class GuiSuite
             StatePrint( studio, ( "size", PrintSettingValue.Of( 14m ) ) );
             SettlePrintComparison( studio );
             Check( studio.CommandUnavailable( "print-compare" ) is null && studio.Commands[ "print-compare" ].All( control => control.IsEnabled ), "A changed profile did not offer Before and after" );
+            // Issue #698: enabling comparison restores the regular tooltip on every placed control.
+            Check( studio.Commands[ "print-compare" ].All( control => Equals( ToolTip.GetTip( control ), UiText.PrintCommandCompare ) ),
+                "The available print comparison still described a missing basis" );
             Execute( studio, "print-compare" );
             SettlePrintComparison( studio );
             var before = preview.Before ?? throw new InvalidOperationException( "Nothing was compared: " + preview.BeforeNote );

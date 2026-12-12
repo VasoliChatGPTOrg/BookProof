@@ -282,15 +282,14 @@ public sealed partial class StudioWindow
     /// <summary>Enables Before and after while there is something to compare with; otherwise its tooltip says what it needs.</summary>
     private void ShowPrintCompareAvailability()
     {
-        var reason = CommandUnavailable( "print-compare" );
-        foreach ( var control in Commands.GetValueOrDefault( "print-compare" ) ?? [] )
+        const string command = "print-compare";
+        var reason = CommandUnavailable( command );
+        var tip = reason ?? CommandTip( command, UiText.PrintCommandCompare );
+        foreach ( var control in Commands.GetValueOrDefault( command ) ?? [] )
         {
             control.IsEnabled = reason is null;
-            if ( reason is not null )
-            {
-                ToolTip.SetTip( control, reason );
-                ToolTip.SetShowOnDisabled( control, true );
-            }
+            ToolTip.SetTip( control, tip );
+            ToolTip.SetShowOnDisabled( control, true );
         }
     }
 }
