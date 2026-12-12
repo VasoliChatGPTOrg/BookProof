@@ -492,7 +492,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          submodules: ${{ needs.prepare.outputs.has_modules != 'true' }}
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition
@@ -568,7 +568,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          submodules: ${{ needs.prepare.outputs.has_modules != 'true' }}
       - name: Restore verified prebuilt modules
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/restore-module-composition

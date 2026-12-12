@@ -1,8 +1,8 @@
-"""Keep the PeachPDF fork a pinned submodule that every build checks out, outside BookProof's own policy, with its notices shipped.
+"""Keep the PeachPDF fork pinned, outside BookProof's own policy, with its notices shipped.
 
-Specification: issue #522. BookProof.Print lays out print pages with the fork in external/PeachPDF. Each job that builds
-or restores .NET projects checks the submodule out; the fork builds with its own MSBuild and analyzer settings; the
-heads embed its licence and notices, and the packages carry the same files.
+Specification: issue #522. BookProof.Print lays out print pages with the fork in external/PeachPDF. Source builds need
+the submodule and keep its own MSBuild and analyzer settings. The licence and notices are available in the heads and
+packages. Issue #667 permits the desktop GUI jobs to use the verified module package with its notices instead.
 """
 import configparser
 from pathlib import Path
@@ -33,13 +33,19 @@ class PrintEngineTests(unittest.TestCase):
         entry = subprocess.run(['git', 'ls-files', '--stage', SUBMODULE], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         self.assertRegex(entry, r'^160000 [0-9a-f]{40} 0\t' + re.escape(SUBMODULE))
 
-    # Issue #522: a job that builds without the submodule would miss the print projects and the notices the heads embed.
-    def test_every_job_that_builds_checks_out_the_submodule(self):
+    # Issue #522: source builds require the fork and its notices. Issue #667 allows native GUI shards to restore Print
+    # and its bundled notices from the verified composition. Source-mode GUI shards still require the fork.
+    def test_every_build_has_the_submodule_or_the_verified_print_package(self):
         for workflow in sorted((ROOT / '.github/workflows').glob('*.yml')):
             for name, body in JOB.findall(workflow.read_text(encoding='utf-8')):
                 if BUILDS.search(body):
                     with self.subTest(workflow=workflow.name, job=name):
-                        self.assertRegex(body, r'uses: actions/checkout@\S+\n\s+with:\n(?:\s+\S.*\n)*?\s+submodules: true')
+                        if workflow.name == 'build.yml' and name in ('gui-linux', 'gui-macos'):
+                            self.assertIn("submodules: ${{ needs.prepare.outputs.has_modules != 'true' }}", body)
+                            self.assertIn("if: needs.prepare.outputs.has_modules == 'true'\n"
+                                          "        uses: ./.github/actions/restore-module-composition", body)
+                        else:
+                            self.assertRegex(body, r'uses: actions/checkout@\S+\n\s+with:\n(?:\s+\S.*\n)*?\s+submodules: true')
 
     # Issue #522: the fork keeps its own settings. Its src/Directory.Build.props ends the MSBuild walk, and an
     # .editorconfig root above it keeps BookProof's analyzer severities and formatting rules off its sources.
@@ -69,11 +75,16 @@ class PrintEngineTests(unittest.TestCase):
         self.assertEqual({'MimeKit.Core', 'PeachImage', 'System.Security.Cryptography.Pkcs'},
                          {item.get('Include') for item in project.iter('PackageReference')})
 
-    # Issue #522: every head shows the fork's licence and notices, and every package carries the same files.
+    # Issue #522: both head types show the fork's licence and notices, and every package carries the same files.
+    # Issue #667: desktop takes them from the verified Print module, while single-view heads keep their own copy.
     def test_the_heads_and_packages_ship_the_fork_notices(self):
-        for project in ('src/BookProof.App/BookProof.App.csproj', 'src/BookProof.SingleView/BookProof.SingleView.csproj'):
-            imports = [item.get('Project') for item in ET.parse(ROOT / project).getroot().iter('Import')]
-            self.assertIn('../BookProof.Print/PeachPDF.Notices.props', imports, project)
+        desktop = ET.parse(ROOT / 'src/BookProof.App/BookProof.App.csproj').getroot()
+        self.assertIsNotNone(desktop.find(".//BookProofModuleReference[@Include='BookProof.Module.Print']"))
+        self.assertIsNone(desktop.find(".//Import[@Project='../BookProof.Print/PeachPDF.Notices.props']"))
+        single_view = ET.parse(ROOT / 'src/BookProof.SingleView/BookProof.SingleView.csproj').getroot()
+        self.assertIsNotNone(single_view.find(".//Import[@Project='../BookProof.Print/PeachPDF.Notices.props']"))
+        print_project = ET.parse(PRINT_PROJECT).getroot()
+        self.assertIn('PeachPDF.Notices.props', [item.get('Project') for item in print_project.iter('Import') if item.get('Condition') is None])
         for script in ('scripts/package.py', 'scripts/publish_browser.py'):
             self.assertIn('bundled_notices.write(', (ROOT / script).read_text(encoding='utf-8'), script)
         names = re.search(r'LicenseNames\s*=\s*\[([^\]]*)\]', (ROOT / 'src/BookProof.App/Startup/BundledAssets.cs').read_text(encoding='utf-8'))

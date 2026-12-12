@@ -19,6 +19,9 @@ internal sealed partial class GuiSuite
         var notices = licenses.GetLogicalDescendants().OfType<TabItem>().Select( tab => tab.Content ).OfType<TextBox>().ToArray();
         Check( notices.Length == BundledAssets.LicenseNames.Length && notices.All( notice => notice.IsReadOnly && !string.IsNullOrWhiteSpace( notice.Text ) ),
             "Licenses did not show every bundled notice read-only" );
+        // Issues #522 and #667: the verified Print package supplies the fork's license and third-party text to the desktop dialog.
+        Check( notices.Any( notice => notice.Text!.Contains( "Justin Haygood", StringComparison.Ordinal ) ) &&
+            notices.Any( notice => notice.Text!.Contains( "Hyphenation patterns", StringComparison.Ordinal ) ) );
         licenses.Close();
         Pump( showing );
 

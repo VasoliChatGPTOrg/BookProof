@@ -28,9 +28,8 @@
       <TfmSpecificPackageFile Include="@(PeachNotice)" PackagePath="notices/%(PeachNotice.LogicalName)/" />
     </ItemGroup>
   </Target>
-  <Import Project="PeachPDF.Notices.props" Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'" />
+  <Import Project="PeachPDF.Notices.props" />
   <ItemGroup Condition="'$(BookProofBuildingModule)' == 'BookProof.Module.Print'">
     <PeachNotice Include="@(EmbeddedResource)" />
-    <EmbeddedResource Remove="@(EmbeddedResource)" />
   </ItemGroup>
 </Project>
