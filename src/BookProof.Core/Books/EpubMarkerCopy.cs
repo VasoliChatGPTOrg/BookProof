@@ -61,16 +61,20 @@ public sealed class EpubMarkerCopy
         var sources = _edits.ToDictionary( entry => entry.Key,
             entry => SourceText.ApplyEdits( Source( entry.Key ), entry.Value.OrderBy( edit => edit.Start ), ct ),
             StringComparer.Ordinal );
-        if ( _entries.Count > 0 && _snapshot.NavigationPath is { } path )
-        {
-            var navigation = sources.TryGetValue( path, out var marked ) ? marked : Source( path );
-            if ( PageList.WithEntries( navigation, _entries ) is { } listed )
-            {
-                sources[ path ] = listed;
-            }
-        }
-
+        AddPageList( sources );
         return _snapshot.WithDocuments( sources ).ExportAsync( ct );
+    }
+
+    private void AddPageList( Dictionary<string, string> sources )
+    {
+        if ( _entries.Count == 0 || _snapshot.NavigationPath is not { } path )
+            return;
+
+        var navigation = sources.TryGetValue( path, out var marked ) ? marked : Source( path );
+        if ( PageList.WithEntries( navigation, _entries ) is { } listed )
+        {
+            sources[ path ] = listed;
+        }
     }
 
     private string Source( string path ) => Book.Decode( _snapshot.Resources[ path ] );
