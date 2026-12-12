@@ -79,9 +79,57 @@ context.Update( null, false );
 
 Check( Matches( context ), "Leaving the document clears every contextual tab" );
 
+// #647: registration must work in a feature referencing only the ribbon package. Composition may
+// run before the language is chosen and must not eagerly render buttons or materialize their captions.
+var caption = "Before";
+
+ContextRibbonTab source = new( StudioRibbonTab.Source, 20, () => caption );
+
+ContextRibbonTab table = new( StudioRibbonTab.Table, 10, () => "Table" );
+
+RibbonSection editing = new( source.Tab,
+    "editing",
+    20,
+    () => new( caption,
+        1,
+        new RibbonColumn( new RibbonRow( new RibbonButton( "source-find", caption, "search", RibbonCommandSize.Icon ) ),
+            new RibbonButton( "source-word-wrap", caption, "align-left", RibbonCommandSize.Small, Checkable: true ) ) ) );
+
+var tools = editing with
+{
+    Id = "tools",
+    Order = 10
+};
+
+var layout = new RibbonContributions( [ source, table ], [ editing, tools, tools with
+{
+    Id = "before"
+} ], InvalidRegistration );
+
+caption = "After";
+
+Check( layout.ContextTabs is [ var active ] && active.Title() == caption, "Only populated contextual tabs are offered in the current language" );
+
+Check( layout.Sections( source.Tab ).Select( section => section.Id ).SequenceEqual( [ "before", "tools", "editing" ] ),
+    "Placement order takes precedence over group IDs and insertion order" );
+
+Check( layout.Sections( source.Tab ).Last().Create() is
+{
+    Caption: "After", Items: [ RibbonColumn
+    {
+        Items: [ RibbonRow { Items: [ RibbonButton { Size: RibbonCommandSize.Icon, Id: "source-find" } ] },
+            RibbonButton { Label: "After", Checkable: true, Id: "source-word-wrap" } ]
+    } ]
+},
+    "A feature can contribute nested commands without UI or handler dependencies" );
+
+Check( !layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
+
 Console.WriteLine( $"{passed} passed; {failed} failed." );
 
 return failed == 0 ? 0 : 1;
+
+static string InvalidRegistration( StudioRibbonTab tab ) => tab.ToString();
 
 static double UnexpectedOverflow() => throw new InvalidOperationException( "The strip measured overflow without needing it" );
 

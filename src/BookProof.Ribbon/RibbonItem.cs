@@ -1,0 +1,26 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
+
+namespace Vipl.BookProof.Ribbon;
+
+/// <summary>Resolve titles and group content in the current language when the host creates a ribbon.</summary>
+public sealed record ContextRibbonTab( StudioRibbonTab Tab, int Order, Func<string> Title );
+
+public sealed record RibbonSection( StudioRibbonTab Tab, string Id, int Order, Func<RibbonGroupContent> Create );
+
+/// <summary>Priority controls fitting on narrow screens. It is independent of the section's placement order.</summary>
+public sealed record RibbonGroupContent( string Caption, int Priority, params ImmutableArray<RibbonItem> Items );
+
+/// <summary>Features supply presentation and command identities. The editor owns the controls and handlers.</summary>
+public abstract record RibbonItem
+{
+    private protected RibbonItem()
+    {
+    }
+}
+
+public sealed record RibbonButton( string Id, string Label, string Icon, RibbonCommandSize Size, bool Checkable = false ) : RibbonItem;
+
+public sealed record RibbonColumn( params ImmutableArray<RibbonItem> Items ) : RibbonItem;
+
+public sealed record RibbonRow( params ImmutableArray<RibbonItem> Items ) : RibbonItem;

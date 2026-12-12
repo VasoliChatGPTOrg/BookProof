@@ -12,7 +12,7 @@ coverage documents (`docs/design/*/command-coverage.md`) that describe it. The r
 
 - Commands in the catalog: 372
 - Router registration found for 372 commands
-- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 84
+- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 82
 - Named by no test: 0
 - Described by no coverage document: 0
 
@@ -111,7 +111,7 @@ None.
 | `source-go-line` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.LanguageAndSource.cs` | ribbon-v7.1 |
 | `source-match-tag` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
 | `source-open-reference` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.InertPreview.cs`<br>`GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
-| `source-find` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ShellAndSources.cs` | ribbon-v7.1 |
+| `source-find` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ShellAndSources.cs`<br>`Program.cs` | ribbon-v7.1 |
 | `source-replace` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
 | `element-language` | Language | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.TextInspector.cs` | ribbon-v7.1 |
 | `detect-language` | Review | `StudioWindow.SourceEditing.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
@@ -172,8 +172,8 @@ None.
 | `source-diff` | Compare | `StudioWindow.SourceComparison.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourceComparison.cs` | ribbon-v7.1 |
 | `change-types` | Compare | `StudioWindow.ChangeTypes.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ChangeTypes.cs` | ribbon-v7.1 |
 | `source-format-options` | Source | `StudioWindow.SourceEditing.cs` | `ContextRibbons.cs` | `GuiSuite.SourceScope.cs` | ribbon-v7.1 |
-| `source-word-wrap` | Source | `StudioWindow.ViewPreferences.cs` | — | `GuiSuite.LanguageAndSource.cs` | ribbon-v7.1 |
-| `source-auto-complete` | Source | `StudioWindow.SourceEditing.cs` | — | `GuiSuite.TypingCompletion.cs` | ribbon-v7.1 |
+| `source-word-wrap` | Source | `StudioWindow.ViewPreferences.cs` | `ContextRibbons.cs` | `GuiSuite.LanguageAndSource.cs`<br>`Program.cs` | ribbon-v7.1 |
+| `source-auto-complete` | Source | `StudioWindow.SourceEditing.cs` | `ContextRibbons.cs` | `GuiSuite.TypingCompletion.cs` | ribbon-v7.1 |
 | `source-view-preferences` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs`<br>`StudioWindow.CommandMenus.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1 |
 | `document-view-preferences` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs`<br>`StudioWindow.CommandMenus.cs` | `GuiSuite.DesignStructure.cs`<br>`GuiSuite.Editing.cs` | ribbon-v7.1 |
 | `reset-document-view` | View | `StudioWindow.ViewPreferences.cs` | `StudioWindow.RibbonControls.cs` | `GuiSuite.DesignStructure.cs`<br>`GuiSuite.Editing.cs` | workspaces-v17 |

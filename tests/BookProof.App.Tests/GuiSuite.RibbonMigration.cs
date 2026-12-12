@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -109,27 +110,27 @@ internal sealed partial class GuiSuite
         Test( "Ribbon registrations order additional groups and route through the current editor",
             () =>
         {
-            Button? action = null;
             var runtime = StudioRuntime.Create( configure: services =>
             {
                 Scripted( services );
-                services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, buttons =>
-                    new( UiText.View, 1, buttons.Small( "maximize-editor", UiText.MaximizeEditor, "fit-width" ) ) );
-                services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, buttons =>
-                {
-                    action = buttons.Large( "maximize-editor", UiText.MaximizeEditor, "fit-width" );
-                    return new( UiText.Workspace, 1, action );
-                } );
+                services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, () =>
+                    new( UiText.View, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
+                services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, () =>
+                    new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
             } );
             var studio = Track( new StudioWindow( runtime, "edit" ) );
             studio.Show();
             Pump( studio.LoadDemoLiveAsync() );
-            var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
+            var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
+            var strip = ( RibbonStrip ) tab.Content!;
             var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
             Check( labels.SequenceEqual( [ UiText.RibbonNotes, UiText.Workspace, UiText.View, UiText.RibbonCitations ] ) );
-            Check( action is not null && studio.Commands[ "maximize-editor" ].Contains( action ) );
+            // The portable declaration has no control references. Exercise the button rendered in its actual group.
+            var content = OpenRibbonGroup( tab, UiText.Workspace );
+            var action = content.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "maximize-editor" ) );
+            Check( studio.Commands[ "maximize-editor" ].Contains( action ) );
             Check( !studio.EditorMaximized );
-            action!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( studio.EditorMaximized );
             Execute( studio, "maximize-editor" );
@@ -143,8 +144,8 @@ internal sealed partial class GuiSuite
         {
             ContextRibbonTab table = new( StudioRibbonTab.Table, 10, () => UiText.Table );
             ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => UiText.Image );
-            RibbonSection section = new( table.Tab, "editing", 10, _ => throw new InvalidOperationException() );
-            var registry = new RibbonContributions( [ image, table ], [ section, section with
+            RibbonSection section = new( table.Tab, "editing", 10, () => throw new InvalidOperationException() );
+            var registry = RibbonModule.Compose( [ image, table ], [ section, section with
             {
                 Tab = StudioRibbonTab.Home
             } ] );
@@ -172,7 +173,7 @@ internal sealed partial class GuiSuite
             {
                 try
                 {
-                    _ = new RibbonContributions( tabs, sections );
+                    _ = RibbonModule.Compose( tabs, sections );
                 }
                 catch ( InvalidOperationException error )
                 {

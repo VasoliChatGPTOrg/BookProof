@@ -1,6 +1,7 @@
 using System.Text;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
@@ -246,12 +247,7 @@ public sealed partial class StudioWindow
 
         var title = CommandTitle( id );
         var icon = StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Icon ?? "document";
-        return placement.Size switch
-        {
-            RibbonCommandSize.Large => RibbonLarge( id, title, icon ),
-            RibbonCommandSize.Icon => IconCommand( id, title, icon ),
-            _ => RibbonSmall( id, title, icon )
-        };
+        return CreateRibbonControl( new RibbonButton( id, title, icon, placement.Size ) );
     }
 
     /// <summary>

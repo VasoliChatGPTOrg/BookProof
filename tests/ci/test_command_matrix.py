@@ -81,6 +81,21 @@ class CommandMatrixTests(unittest.TestCase):
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
 
+    def test_ribbon_buttons_with_constant_ids_are_placements_only(self):
+        # #647/#471: the Source toggles use qualified constants. A title, comment or handler elsewhere
+        # is not the placement. Rendering the button must never count as registering its command.
+        for name in ('source-word-wrap', 'source-auto-complete'):
+            row = next(row for row in self.rows if row['id'] == name)
+            placement = 'src/BookProof.App/Shell/Ribbon/ContextRibbons.cs'
+            self.assertIn(placement, row['placements'])
+            self.assertNotIn(placement, row['handlers'])
+
+        button = 'new RibbonButton( Source.Wrap, UiText.Wrap, "code", RibbonCommandSize.Small )'
+        self.assertEqual({'Source.Wrap'}, command_matrix.ribbon_targets(button))
+        self.assertEqual({'"source-word-wrap"'}, command_matrix.ribbon_targets(button.replace('Source.Wrap', '"source-word-wrap"')))
+        self.assertFalse(command_matrix.ribbon_targets('// ' + button))
+        self.assertFalse(command_matrix.ribbon_targets('/* ' + button + ' */'))
+
     def test_workspace_table_requires_both_the_router_binding_and_the_host_call(self):
         # #647, #646 and #471: a visible picker label alone cannot prove correct command dispatch.
         owner = command_matrix.WORKSPACES

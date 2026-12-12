@@ -1,13 +1,28 @@
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private RibbonButtons ButtonsForRibbon
+    private RibbonGroup CreateGroup( RibbonSection section )
     {
-        get => field ??= new( RibbonLarge, RibbonSmall, ( id, label, icon ) => IconCommand( id, label, icon ) );
+        var content = section.Create();
+        return Group( content.Caption, content.Priority, [ .. content.Items.Select( CreateRibbonControl ) ] );
     }
+
+    private Control CreateRibbonControl( RibbonItem item ) => item switch
+    {
+        RibbonColumn column => Column( [ .. column.Items.Select( CreateRibbonControl ) ] ),
+        RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
+        RibbonButton button => button.Size switch
+        {
+            RibbonCommandSize.Large => RibbonLarge( button.Id, button.Label, button.Icon, button.Checkable ),
+            RibbonCommandSize.Icon => IconCommand( button.Id, button.Label, button.Icon, checkable: button.Checkable ),
+            _ => RibbonSmall( button.Id, button.Label, button.Icon, button.Checkable )
+        },
+        _ => throw new ArgumentOutOfRangeException( nameof( item ) )
+    };
 
     private RibbonGroup? ModuleRibbonGroup( StudioCommandSurface surface, string title, int priority )
     {
@@ -19,7 +34,7 @@ public sealed partial class StudioWindow
     {
         var strip = new RibbonStrip();
         strip.Children.AddRange( groups.OfType<RibbonGroup>() );
-        strip.Children.AddRange( _runtime.Ribbons.CreateGroups( id, ButtonsForRibbon ) );
+        strip.Children.AddRange( _runtime.Ribbons.Sections( id ).Select( CreateGroup ) );
         return new TabItem
         {
             Header = title,
@@ -48,9 +63,9 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private Button RibbonLarge( string id, string label, string icon )
+    private Button RibbonLarge( string id, string label, string icon, bool checkable = false )
     {
-        var button = Cmd( id, label );
+        var button = Cmd( id, label, checkable: checkable );
         button.Content = Column( Glyph( icon ), Text( label ) );
         button.Classes.Add( StudioClasses.RibbonLarge );
         if ( id == "accept" )

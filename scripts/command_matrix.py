@@ -10,6 +10,7 @@ A command's identifier is searched as a string literal. A handler is a file that
 command router, by the literal or by a constant declared for it, or a content handler registered by a module.
 The projected ID tables count only at their exact router registrations. Named tables must pass the full ID collection or register the corresponding tuple field in a loop.
 A placement is a ribbon, menu or workspace file that names the command or consumes the surface contributed by its module.
+Typed ribbon buttons also name their target by a qualified constant, even in feature files outside the shell.
 A test is a test file that names it. Naming is not proof of behaviour; the matrix says where to look. The application
 itself verifies at startup that every catalog command has a handler (CommandRouter.VerifyCatalog).
 """
@@ -233,6 +234,14 @@ def registration_keys(source, shared=None):
     return keys
 
 
+def ribbon_targets(source):
+    """A portable button references the command in its first argument. Its label can use a different constant."""
+    if 'RibbonButton' not in source:
+        return set()
+    code = re.sub(r'//[^\n]*|/\*.*?\*/', '', source, flags=re.DOTALL)
+    return set(re.findall(r'\bnew\s+RibbonButton\(\s*("[a-z0-9-]+"|\w+\.\w+)\s*,', code))
+
+
 def workspace_registered(sources):
     """The complete command loop and the host call are both required, even in editions with fewer layouts."""
     return WORKSPACE_BINDING.search(sources[WORKSPACES]) is not None and any(
@@ -258,6 +267,7 @@ def rows():
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
     definitions, module_handlers, surfaces = module_catalog(sources)
+    ribbon_buttons = {path: keys for path, text in sources.items() if (keys := ribbon_targets(text))}
     placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}
     placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}
     projections = projected_commands()
@@ -272,6 +282,7 @@ def rows():
         placements = [path for path, text in placement_sources.items()
                       if literal in text or not placement_surfaces[path].isdisjoint(surfaces.get(identifier, ()))
                       or (owner == CATEGORY_IDS and path in category_menus)]
+        placements.extend(path for path, keys in ribbon_buttons.items() if path not in placements and not keys.isdisjoint(names))
         handlers = [path for path, keys in registrations.items() if not keys.isdisjoint(names)]
         handlers.extend(module_handlers.get(identifier, ()))
         yield {

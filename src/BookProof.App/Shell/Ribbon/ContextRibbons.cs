@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
 
@@ -19,27 +20,24 @@ internal static class ContextRibbons
         services.AddRibbonGroup( StudioRibbonTab.Table,
             "rows-columns",
             10,
-            buttons =>
-            Group( UiText.RibbonRowsColumns,
+            () => new( UiText.RibbonRowsColumns,
                 1,
-                Column( buttons.Small( "table-row-below", UiText.RibbonInsertRow, "plus" ), buttons.Small( "table-delete-row", UiText.RibbonDeleteRow, "trash" ) ),
-                Column( buttons.Small( "table-column-after", UiText.RibbonInsertColumn, "plus" ), buttons.Small( "table-delete-column", UiText.RibbonDeleteColumn, "trash" ) ) ) );
+                new RibbonColumn( new RibbonButton( "table-row-below", UiText.RibbonInsertRow, "plus", RibbonCommandSize.Small ), new RibbonButton( "table-delete-row", UiText.RibbonDeleteRow, "trash", RibbonCommandSize.Small ) ),
+                new RibbonColumn( new RibbonButton( "table-column-after", UiText.RibbonInsertColumn, "plus", RibbonCommandSize.Small ), new RibbonButton( "table-delete-column", UiText.RibbonDeleteColumn, "trash", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.Table,
             "cells",
             20,
-            buttons =>
-            Group( UiText.RibbonCells,
+            () => new( UiText.RibbonCells,
                 1,
-                buttons.Large( "table-merge-cells", UiText.RibbonMergeCells, "merge" ),
-                Column( buttons.Small( "table-split-cell", UiText.RibbonSplitCell, "table" ), buttons.Small( "element-attributes", UiText.RibbonCellProperties, "settings" ) ) ) );
+                new RibbonButton( "table-merge-cells", UiText.RibbonMergeCells, "merge", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "table-split-cell", UiText.RibbonSplitCell, "table", RibbonCommandSize.Small ), new RibbonButton( "element-attributes", UiText.RibbonCellProperties, "settings", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.Table,
             "table",
             30,
-            buttons =>
-            Group( UiText.Table,
+            () => new( UiText.Table,
                 1,
-                Column( buttons.Small( "table-header-row", UiText.RibbonHeaderRow, "table" ), buttons.Small( "insert-table", UiText.RibbonTableProperties, "settings" ) ),
-                buttons.Large( "table-delete", UiText.RibbonDeleteTable, "trash" ) ) );
+                new RibbonColumn( new RibbonButton( "table-header-row", UiText.RibbonHeaderRow, "table", RibbonCommandSize.Small ), new RibbonButton( "insert-table", UiText.RibbonTableProperties, "settings", RibbonCommandSize.Small ) ),
+                new RibbonButton( "table-delete", UiText.RibbonDeleteTable, "trash", RibbonCommandSize.Large ) ) );
     }
 
     private static void RegisterImage( IServiceCollection services )
@@ -48,19 +46,17 @@ internal static class ContextRibbons
         services.AddRibbonGroup( StudioRibbonTab.Image,
             "image",
             10,
-            buttons =>
-            Group( UiText.Image,
+            () => new( UiText.Image,
                 1,
-                buttons.Large( "insert-image", UiText.RibbonReplaceImage, "image" ),
-                Column( buttons.Small( "insert-image", UiText.RibbonAltText, "edit" ), buttons.Small( "insert-caption", UiText.TableCaption, "comment" ) ) ) );
+                new RibbonButton( "insert-image", UiText.RibbonReplaceImage, "image", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "insert-image", UiText.RibbonAltText, "edit", RibbonCommandSize.Small ), new RibbonButton( "insert-caption", UiText.TableCaption, "comment", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.Image,
             "layout",
             20,
-            buttons =>
-            Group( UiText.RibbonLayout,
+            () => new( UiText.RibbonLayout,
                 1,
-                Column( buttons.Small( "insert-image", UiText.Size, "settings" ), buttons.Small( "image-align", UiText.Alignment, "align-center" ) ),
-                buttons.Large( "image-remove", UiText.RibbonRemoveImage, "trash" ) ) );
+                new RibbonColumn( new RibbonButton( "insert-image", UiText.Size, "settings", RibbonCommandSize.Small ), new RibbonButton( "image-align", UiText.Alignment, "align-center", RibbonCommandSize.Small ) ),
+                new RibbonButton( "image-remove", UiText.RibbonRemoveImage, "trash", RibbonCommandSize.Large ) ) );
     }
 
     private static void RegisterFootnote( IServiceCollection services )
@@ -69,12 +65,11 @@ internal static class ContextRibbons
         services.AddRibbonGroup( StudioRibbonTab.Footnote,
             "footnote",
             10,
-            buttons =>
-            Group( UiText.Footnote,
+            () => new( UiText.Footnote,
                 1,
-                buttons.Large( "footnote-go-reference", UiText.RibbonGoToReference, "link" ),
-                Column( buttons.Small( "footnote-renumber", UiText.RibbonRenumber, "ordered-list" ), buttons.Small( "insert-footnote", UiText.RibbonEditReference, "edit" ) ),
-                buttons.Large( "footnote-remove", UiText.RibbonRemoveFootnote, "trash" ) ) );
+                new RibbonButton( "footnote-go-reference", UiText.RibbonGoToReference, "link", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "footnote-renumber", UiText.RibbonRenumber, "ordered-list", RibbonCommandSize.Small ), new RibbonButton( "insert-footnote", UiText.RibbonEditReference, "edit", RibbonCommandSize.Small ) ),
+                new RibbonButton( "footnote-remove", UiText.RibbonRemoveFootnote, "trash", RibbonCommandSize.Large ) ) );
     }
 
     private static void RegisterLink( IServiceCollection services )
@@ -83,11 +78,10 @@ internal static class ContextRibbons
         services.AddRibbonGroup( StudioRibbonTab.Link,
             "hyperlink",
             10,
-            buttons =>
-            Group( UiText.RibbonHyperlink,
+            () => new( UiText.RibbonHyperlink,
                 1,
-                buttons.Large( "insert-link", UiText.RibbonEditLink, "link" ),
-                Column( buttons.Small( "open-link-target", UiText.RibbonOpenTarget, "export-epub" ), buttons.Small( "insert-link", UiText.RemoveLink, "trash" ) ) ) );
+                new RibbonButton( "insert-link", UiText.RibbonEditLink, "link", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "open-link-target", UiText.RibbonOpenTarget, "export-epub", RibbonCommandSize.Small ), new RibbonButton( "insert-link", UiText.RemoveLink, "trash", RibbonCommandSize.Small ) ) ) );
     }
 
     private static void RegisterSource( IServiceCollection services )
@@ -96,27 +90,24 @@ internal static class ContextRibbons
         services.AddRibbonGroup( StudioRibbonTab.Source,
             "editing",
             10,
-            buttons =>
-            Group( UiText.RibbonEditing,
+            () => new( UiText.RibbonEditing,
                 1,
-                buttons.Large( "format-source", UiText.FormatSource, "align-left" ),
-                Column( buttons.Small( "apply-selected-drafts", UiText.RibbonApplyDraft, "accept" ), buttons.Small( "discard-draft", UiText.DiscardDraft, "undo" ) ) ) );
+                new RibbonButton( "format-source", UiText.FormatSource, "align-left", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "apply-selected-drafts", UiText.RibbonApplyDraft, "accept", RibbonCommandSize.Small ), new RibbonButton( "discard-draft", UiText.DiscardDraft, "undo", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.Source,
             "navigation",
             20,
-            buttons =>
-            Group( UiText.RibbonNavigation,
+            () => new( UiText.RibbonNavigation,
                 1,
-                Column( buttons.Small( "source-go-line", UiText.GoToLine, "ordered-list" ), buttons.Small( "source-find", UiText.RibbonFindInSource, "search" ) ),
-                buttons.Large( "validate-active-source", UiText.RibbonValidateSource, "validation" ) ) );
+                new RibbonColumn( new RibbonButton( "source-go-line", UiText.GoToLine, "ordered-list", RibbonCommandSize.Small ), new RibbonButton( "source-find", UiText.RibbonFindInSource, "search", RibbonCommandSize.Small ) ),
+                new RibbonButton( "validate-active-source", UiText.RibbonValidateSource, "validation", RibbonCommandSize.Large ) ) );
         services.AddRibbonGroup( StudioRibbonTab.Source,
             "view",
             30,
-            buttons =>
-            Group( UiText.View,
+            () => new( UiText.View,
                 2,
-                Column( buttons.Small( SourceViewCommands.SourceWordWrapCommand, UiText.SourceWordWrapCommand, "align-left", checkable: true ),
-                    buttons.Small( SourceViewCommands.AutomaticCompletionCommand, UiText.CompleteWhileTypingCommand, "code", checkable: true ),
-                    buttons.Small( "source-format-options", UiText.SourceFormattingOptions, "settings" ) ) ) );
+                new RibbonColumn( new RibbonButton( SourceViewCommands.SourceWordWrapCommand, UiText.SourceWordWrapCommand, "align-left", RibbonCommandSize.Small, Checkable: true ),
+                    new RibbonButton( SourceViewCommands.AutomaticCompletionCommand, UiText.CompleteWhileTypingCommand, "code", RibbonCommandSize.Small, Checkable: true ),
+                    new RibbonButton( "source-format-options", UiText.SourceFormattingOptions, "settings", RibbonCommandSize.Small ) ) ) );
     }
 }

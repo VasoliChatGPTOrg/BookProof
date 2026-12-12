@@ -1,0 +1,27 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
+
+namespace Vipl.BookProof.App.Shell.Ribbon;
+
+/// <summary>Presentation is present even when a smaller edition only explains why a command cannot run.</summary>
+internal sealed class RibbonModule : IBookProofModule
+{
+    public ModuleDescriptor Descriptor { get; } = new( new( "ribbon" ) );
+
+    public void Register( IServiceCollection services )
+    {
+        ContextRibbons.Register( services );
+        ReferencesRibbon.Register( services );
+        services.AddSingleton( provider => Compose( provider.GetServices<ContextRibbonTab>(), provider.GetServices<RibbonSection>() ) );
+    }
+
+    internal static RibbonContributions Compose( IEnumerable<ContextRibbonTab> tabs, IEnumerable<RibbonSection> sections ) =>
+        new( tabs, sections, tab => UiText.Format( UiText.InvalidRibbonRegistration, tab ) );
+}
+
+internal static class RibbonRegistration
+{
+    internal static void AddRibbonGroup( this IServiceCollection services, StudioRibbonTab tab, string id, int order, Func<RibbonGroupContent> create ) =>
+        services.AddSingleton( new RibbonSection( tab, id, order, create ) );
+}

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.References;
 
@@ -10,55 +11,49 @@ internal static class ReferencesRibbon
         services.AddRibbonGroup( StudioRibbonTab.References,
             "notes",
             10,
-            buttons =>
-            Group( UiText.RibbonNotes,
+            () => new( UiText.RibbonNotes,
                 0,
-                buttons.Large( "insert-footnote", UiText.Footnote, "footnote" ),
-                buttons.Large( "insert-endnote", UiText.RibbonEndnote, "document" ),
-                Column( Row( buttons.Small( "next-note", UiText.RibbonNextNote, "next" ), buttons.Icon( "previous-note", UiText.RibbonPreviousNote, "previous" ) ),
-                    buttons.Small( "show-notes", UiText.RibbonShowNotes, "list" ) ) ) );
+                new RibbonButton( "insert-footnote", UiText.Footnote, "footnote", RibbonCommandSize.Large ),
+                new RibbonButton( "insert-endnote", UiText.RibbonEndnote, "document", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonRow( new RibbonButton( "next-note", UiText.RibbonNextNote, "next", RibbonCommandSize.Small ), new RibbonButton( "previous-note", UiText.RibbonPreviousNote, "previous", RibbonCommandSize.Icon ) ),
+                    new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.References,
             "citations",
             20,
-            buttons =>
-            Group( UiText.RibbonCitations,
+            () => new( UiText.RibbonCitations,
                 1,
-                buttons.Large( "add-citation", UiText.RibbonAddCitation, "quote" ),
-                buttons.Large( "citation-library", UiText.RibbonZoteroLibrary, "book" ),
-                Column( buttons.Small( "edit-citation", UiText.RibbonEditCitation, "edit" ), buttons.Small( "link-citation", UiText.RibbonLinkExistingCitation, "link" ) ) ) );
+                new RibbonButton( "add-citation", UiText.RibbonAddCitation, "quote", RibbonCommandSize.Large ),
+                new RibbonButton( "citation-library", UiText.RibbonZoteroLibrary, "book", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "edit-citation", UiText.RibbonEditCitation, "edit", RibbonCommandSize.Small ), new RibbonButton( "link-citation", UiText.RibbonLinkExistingCitation, "link", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.References,
             "bibliography",
             30,
-            buttons =>
-            Group( UiText.RibbonBibliography,
+            () => new( UiText.RibbonBibliography,
                 2,
-                buttons.Large( "insert-bibliography", UiText.RibbonBibliography, "report" ),
-                Column( buttons.Small( "citation-style", UiText.RibbonCitationStyle, "stylesheet" ),
-                    Row( buttons.Small( "refresh-citations", UiText.RibbonRefreshCitations, "refresh" ), buttons.Icon( "bibliography-settings", UiText.RibbonBibliographySettings, "settings" ) ) ) ) );
+                new RibbonButton( "insert-bibliography", UiText.RibbonBibliography, "report", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "citation-style", UiText.RibbonCitationStyle, "stylesheet", RibbonCommandSize.Small ),
+                    new RibbonRow( new RibbonButton( "refresh-citations", UiText.RibbonRefreshCitations, "refresh", RibbonCommandSize.Small ), new RibbonButton( "bibliography-settings", UiText.RibbonBibliographySettings, "settings", RibbonCommandSize.Icon ) ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.References,
             "navigation",
             40,
-            buttons =>
-            Group( UiText.RibbonNavigation,
+            () => new( UiText.RibbonNavigation,
                 1,
-                buttons.Large( "generate-toc", UiText.Contents, "outline" ),
-                Column( buttons.Small( "toc", UiText.RibbonTocEntry, "bookmark" ), buttons.Small( "insert-cross-reference", UiText.RibbonCrossReference, "link" ) ) ) );
+                new RibbonButton( "generate-toc", UiText.Contents, "outline", RibbonCommandSize.Large ),
+                new RibbonColumn( new RibbonButton( "toc", UiText.RibbonTocEntry, "bookmark", RibbonCommandSize.Small ), new RibbonButton( "insert-cross-reference", UiText.RibbonCrossReference, "link", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.References,
             "captions-and-index",
             50,
-            buttons =>
-            Group( UiText.RibbonCaptionsAndIndex,
+            () => new( UiText.RibbonCaptionsAndIndex,
                 3,
-                Column( buttons.Small( "insert-caption", UiText.TableCaption, "comment" ), buttons.Small( "list-of-figures", UiText.RibbonListOfFigures, "list" ) ),
-                Column( buttons.Small( "insert-index-entry", UiText.RibbonMarkIndexEntry, "page-anchor" ), buttons.Small( "insert-index", UiText.RibbonInsertIndex, "book" ) ) ) );
+                new RibbonColumn( new RibbonButton( "insert-caption", UiText.TableCaption, "comment", RibbonCommandSize.Small ), new RibbonButton( "list-of-figures", UiText.RibbonListOfFigures, "list", RibbonCommandSize.Small ) ),
+                new RibbonColumn( new RibbonButton( "insert-index-entry", UiText.RibbonMarkIndexEntry, "page-anchor", RibbonCommandSize.Small ), new RibbonButton( "insert-index", UiText.RibbonInsertIndex, "book", RibbonCommandSize.Small ) ) ) );
         services.AddRibbonGroup( StudioRibbonTab.References,
             "zotero",
             60,
-            buttons =>
-            Group( UiText.RibbonZotero,
+            () => new( UiText.RibbonZotero,
                 4,
-                Column( buttons.Small( "zotero-connect", UiText.RibbonConnectZotero, "sync" ), buttons.Small( "unlink-citations", UiText.RibbonUnlinkCitations, "unlink" ) ),
-                Column( buttons.Small( "zotero-web-connect", UiText.RibbonConnectZoteroWeb, "globe" ),
-                    Row( buttons.Icon( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, "refresh" ), buttons.Icon( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, "close" ) ) ) ) );
+                new RibbonColumn( new RibbonButton( "zotero-connect", UiText.RibbonConnectZotero, "sync", RibbonCommandSize.Small ), new RibbonButton( "unlink-citations", UiText.RibbonUnlinkCitations, "unlink", RibbonCommandSize.Small ) ),
+                new RibbonColumn( new RibbonButton( "zotero-web-connect", UiText.RibbonConnectZoteroWeb, "globe", RibbonCommandSize.Small ),
+                    new RibbonRow( new RibbonButton( "zotero-web-refresh", UiText.RibbonRefreshZoteroWeb, "refresh", RibbonCommandSize.Icon ), new RibbonButton( "zotero-web-disconnect", UiText.RibbonDisconnectZoteroWeb, "close", RibbonCommandSize.Icon ) ) ) ) );
     }
 }

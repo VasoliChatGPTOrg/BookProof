@@ -432,8 +432,8 @@ mode's default without deleting the saved value. The shared audit
 command remains available in Review. Custom workspaces are user data
 based on these layouts and keep their own tabs and filters.
 
-The shared UI package `BookProof.Module.Ribbon` owns group sizing,
-overflow priority and selection-based contextual tabs. It depends on Core
+The shared UI package `BookProof.Module.Ribbon` owns group registration,
+order, sizing, overflow priority and selection-based contextual tabs. It depends on Core
 for persisted tab IDs and document semantics. Both Studio hosts pass the
 current selection and actual measured widths. The package has no window,
 command handler or dependency on any workspace package. A layout policy
@@ -963,6 +963,13 @@ Workspace descriptors choose tabs by their existing identities. A feature
 can register a group once for a tab offered by several layouts. The current
 editor supplies the controls, so all placements use its command router,
 availability and selection. Stored workspace layouts keep the same tab IDs.
+
+An independent feature registers a `RibbonSection` from the Ribbon
+package. Its factory supplies an immutable group of `RibbonButton`,
+`RibbonColumn` and `RibbonRow` items in the current language. It never
+holds a reference to a window. Custom placements use the same button
+renderer after checking for unresolved IDs. The matrix recognizes
+a button target by its literal ID or a qualified command constant.
 
 The shared Ribbon registration is present in both hosts. A group ID must
 be nonblank and unique within its tab. Lower placement numbers come first,
