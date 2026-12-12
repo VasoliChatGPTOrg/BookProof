@@ -1,7 +1,6 @@
 using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
-using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 
@@ -158,7 +157,7 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         _list.KeyDown += ( _, args ) =>
         {
-            if ( args is not { Key: Key.Enter, KeyModifiers: KeyModifiers.None } || _list.SelectedItem is null )
+            if ( !FindingsTable.OpensSelection( _list, args ) )
                 return;
             args.Handled = true;
             Navigate();

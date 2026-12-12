@@ -1,3 +1,4 @@
+using Avalonia.Input;
 using Avalonia.LogicalTree;
 
 namespace Vipl.BookProof.App.Shell;
@@ -24,6 +25,10 @@ internal static class FindingsTable
 
     /// <summary>The style class of each column's cells, in column order; the layout gives each its width.</summary>
     private static readonly string[] ColumnClasses = [ StudioClasses.FindingsSeverity, StudioClasses.FindingsCategory, StudioClasses.FindingsStatus ];
+
+    /// <summary>An unmodified Enter opens the selected finding; combinations remain workspace shortcuts.</summary>
+    internal static bool OpensSelection( ListBox list, KeyEventArgs args ) =>
+        list.SelectedItem is not null && args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None };
 
     internal static FindingsColumns Header() => Columns( StudioClasses.FindingsHeader,
         null,

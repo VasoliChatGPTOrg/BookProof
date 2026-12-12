@@ -1,6 +1,5 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
-using Avalonia.Input;
 using Avalonia.VisualTree;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
@@ -65,7 +64,7 @@ internal sealed class ProofingIssuesPanel
         };
         Findings.KeyDown += ( _, args ) =>
         {
-            if ( args.Key != Key.Enter || Findings.SelectedItem is null )
+            if ( !FindingsTable.OpensSelection( Findings, args ) )
                 return;
             args.Handled = true;
             revealSelected();
