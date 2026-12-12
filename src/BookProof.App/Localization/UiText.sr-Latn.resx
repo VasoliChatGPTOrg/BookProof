@@ -7926,6 +7926,9 @@ Predlog: {4}</value>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ovo izdanje ne sadrži taj radni prostor.</value>
   </data>
+  <data name="InvalidStatusRegistration" xml:space="preserve">
+    <value>Neispravna ili ponovljena stavka statusne trake {0}.</value>
+  </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Neispravna ili ponovljena kategorija pretrage {0}.</value>
   </data>

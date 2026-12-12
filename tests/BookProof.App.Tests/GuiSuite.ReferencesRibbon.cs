@@ -3,8 +3,10 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
+using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.App.Themes;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -169,6 +171,32 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Settle( studio );
         }
+    } );
+
+    // #647 and #412: an edition may omit the language field. An extra comparison-only field
+    // precedes the built-in progress and disappears with its divider on returning to Edit.
+    private void StatusProviderChecks() => Test( "Registered status fields follow the current workspace and hide their own divider",
+        () =>
+    {
+        const string id = "ComparisonContext";
+        var studio = OpenComposedStudio( services =>
+        {
+            services.Remove( services.Single( entry => entry.ImplementationInstance is StatusContribution { Id: "StudioStatusLanguage" } ) );
+            services.AddSingleton( new StatusContribution( id, StatusPosition.BeforeMessage, 5, StudioClasses.Muted,
+                context => context.Progress is null ? null : UiText.Compare ) );
+        } );
+        Check( studio.FindControl<TextBlock>( "StudioStatusLanguage" ) is null );
+        var label = Find<TextBlock>( studio, id );
+        var reviewed = Find<TextBlock>( studio, "StudioStatusReviewed" );
+        var panel = ( Grid ) label.Parent!;
+        var divider = panel.Children.OfType<Border>().Single( item => Grid.GetColumn( item ) == Grid.GetColumn( label ) + 1 );
+        Check( Grid.GetColumn( divider ) < Grid.GetColumn( reviewed ) );
+        Check( !label.IsVisible && !divider.IsVisible );
+        Execute( studio, "two-way" );
+        Check( label.IsVisible && label.Text == UiText.Compare );
+        Check( divider.IsVisible && reviewed.IsVisible );
+        Execute( studio, "mode-edit" );
+        Check( !label.IsVisible && !divider.IsVisible && !reviewed.IsVisible );
     } );
 
     // Since 03b27e89 (Refs #354, V8.2 status bar design): save state, drafts, issues and validation are separate segments,

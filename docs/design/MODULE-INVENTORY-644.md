@@ -1021,6 +1021,19 @@ the books searched along with each match so stale locations can still be
 detected before navigation (#223). The adapters currently live in the
 app's Search namespace. Independent navigation packages belong to #684.
 
+### Status fields (#647)
+
+A feature registers a stable field ID, position, order, style class and a
+function of the current document context. The shell places each field
+before the transient message or before the document position. Within a
+position, order ties use ordinal field IDs. Empty IDs, duplicate IDs and
+unknown positions fail during composition.
+
+The display function receives a snapshot of review counts and language.
+Returning null or empty text hides both the field and its separator.
+The Full edition keeps the existing review and language IDs. Removing a
+provider removes its controls without reserving space in the status bar.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command

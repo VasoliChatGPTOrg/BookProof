@@ -7926,6 +7926,9 @@ Suggestion: {4}</value>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>This edition does not include that workspace.</value>
   </data>
+  <data name="InvalidStatusRegistration" xml:space="preserve">
+    <value>Invalid or duplicate status item {0}.</value>
+  </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Invalid or duplicate search category {0}.</value>
   </data>

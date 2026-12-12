@@ -7927,6 +7927,9 @@ ID: {1}
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ово издање не садржи тај радни простор.</value>
   </data>
+  <data name="InvalidStatusRegistration" xml:space="preserve">
+    <value>Неисправна или поновљена ставка статусне траке {0}.</value>
+  </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Неисправна или поновљена категорија претраге {0}.</value>
   </data>

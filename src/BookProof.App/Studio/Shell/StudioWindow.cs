@@ -187,6 +187,7 @@ public sealed partial class StudioWindow : Window
         Place( Body, InspectorHost, 0, 4 );
         Place( Shell, Body, 1 );
         _status = new( _names,
+            _runtime.StatusItems,
             Mockup,
             Announcer.Region,
             // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
