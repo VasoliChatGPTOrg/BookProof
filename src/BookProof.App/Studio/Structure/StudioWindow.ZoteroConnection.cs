@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App;
 
@@ -20,11 +19,9 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ConnectZoteroAsync()
     {
-        var zotero = _runtime.Zotero;
-        using var dialog = new ZoteroConnectionDialog( zotero.Connected, zotero.CheckAsync );
-        if ( await dialog.ShowDialog<bool?>( this ) is not { } connect || _closed )
+        if ( await _runtime.ZoteroDialogs.DesktopAsync( this ) is not { } connect || _closed )
             return;
-        zotero.Remember( connect );
+        _runtime.ReferenceProviders.Desktop.Remember( connect );
         UpdateContentCommands();
         GlobalStatus.Text = connect ? ZoteroUiText.ZoteroConnected : ZoteroUiText.ZoteroDisconnected;
     }
@@ -40,7 +37,7 @@ public sealed partial class StudioWindow
 
     /// <summary>Connect is offered until a key is accepted; once connected, its reason names the connected account.</summary>
     private string? ZoteroWebConnectUnavailable() => OperatingSystem.IsBrowser() ? ZoteroUiText.ZoteroWebDesktopOnly
-        : ZoteroWeb.Status == ReferenceProviderStatus.Connected ? ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, ZoteroWeb.AccountName ) : null;
+        : ZoteroWeb.Status == ReferenceProviderStatus.Connected ? ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, ZoteroWeb.AccountName ) : null;
 
     /// <summary>Refresh needs a key the API has not refused; Disconnect needs only a key.</summary>
     private string? ZoteroWebRefreshUnavailable() => ZoteroWebDisconnectUnavailable()
@@ -54,7 +51,7 @@ public sealed partial class StudioWindow
     /// </summary>
     partial void ShowZoteroWebState()
     {
-        var state = ZoteroWeb.Status is { } status ? ZoteroWebConnectionDialog.Describe( status, ZoteroWeb.AccountName )
+        var state = ZoteroWeb.Status is { } status ? ZoteroUiText.DescribeWebStatus( status, ZoteroWeb.AccountName )
             : ZoteroWeb.KeyRemembered ? ZoteroUiText.ZoteroWebKeyRemembered : ZoteroUiText.ZoteroWebNotConnected;
         foreach ( var control in Commands.GetValueOrDefault( "zotero-web-connect" ) ?? [] )
         {
@@ -73,13 +70,10 @@ public sealed partial class StudioWindow
     {
         var web = ZoteroWeb;
         var storage = await web.StorageAsync( CancellationToken.None );
-        if ( _closed )
-            return;
-        using var dialog = new ZoteroWebConnectionDialog( storage, web.KeyRemembered, web.ConnectAsync );
-        if ( await dialog.ShowDialog<bool?>( this ) is not true || _closed )
+        if ( _closed || !await _runtime.ZoteroDialogs.WebAsync( this, storage ) || _closed )
             return;
         UpdateContentCommands();
-        var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, web.AccountName );
+        var connected = ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, web.AccountName );
         GlobalStatus.Text = web.KeyKept switch
         {
             ZoteroWebKeyKept.OnDevice => UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyKeptOnDevice ),
@@ -113,7 +107,7 @@ public sealed partial class StudioWindow
         if ( !work.IsCurrent || _closed )
             return;
         UpdateContentCommands();
-        GlobalStatus.Text = status is { } answer ? ZoteroWebConnectionDialog.Describe( answer, web.AccountName ) : ZoteroUiText.ZoteroWebNoStoredKey;
+        GlobalStatus.Text = status is { } answer ? ZoteroUiText.DescribeWebStatus( answer, web.AccountName ) : ZoteroUiText.ZoteroWebNoStoredKey;
     } );
 
     /// <summary>
@@ -148,8 +142,7 @@ public sealed partial class StudioWindow
         }
 
         var project = session.Project.Citations;
-        using var dialog = new ZoteroLibraryDialog( libraries, project.Items.Select( item => item.Key ).ToHashSet() );
-        if ( await dialog.ShowDialog<BibliographicItem[]?>( this ) is not { Length: > 0 } chosen || !Current() )
+        if ( await _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) is not { Length: > 0 } chosen || !Current() )
             return;
         var preview = new ReferenceImport( [ .. chosen ], 0 ).Preview( project, work.Token );
         session.ChangeCitations( project, preview.Apply( project ) );

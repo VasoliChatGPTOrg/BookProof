@@ -10,18 +10,36 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class ZoteroEditionTests(unittest.TestCase):
-    def test_desktop_cannot_reenable_the_provider_without_its_parent(self):
-        # #659: an explicit provider switch cannot reintroduce code, catalogs or packages into a reduced desktop.
+    @staticmethod
+    def desktop_items(*properties):
         result = subprocess.check_output([
-            'dotnet', 'msbuild', 'src/BookProof.App', '-nologo', '-p:BookProofIncludeReferences=false',
-            '-p:BookProofIncludeZotero=true', '-getItem:Compile,AdditionalFiles,EmbeddedResource,BookProofModuleReference',
+            'dotnet', 'msbuild', 'src/BookProof.App', '-nologo', *properties,
+            '-getItem:Compile,AdditionalFiles,EmbeddedResource,BookProofModuleReference',
         ], cwd=ROOT)
         items = json.loads(result)['Items']
         modules = {item['Identity'] for item in items['BookProofModuleReference']}
-        self.assertIn('BookProof.Module.Core', modules)
-        self.assertTrue(modules.isdisjoint({'BookProof.Module.Zotero', 'BookProof.Module.References'}))
         files = {Path(item['Identity']).as_posix() for kind in ('Compile', 'AdditionalFiles', 'EmbeddedResource')
                  for item in items[kind]}
+        return modules, files
+
+    def test_desktop_provider_dialogs_follow_the_provider(self):
+        # #659: removing only the provider keeps the local import and citation dialogs in both desktop compositions.
+        full, included = self.desktop_items()
+        offline, omitted = self.desktop_items('-p:BookProofIncludeZotero=false')
+        self.assertEqual({'BookProof.Module.Zotero'}, full - offline)
+        self.assertIn('BookProof.Module.References', offline)
+        self.assertIn('References/ReferenceDialogs.cs', included & omitted)
+        self.assertIn('Dialogs/References/ReferenceImportDialog.cs', included & omitted)
+        self.assertIn('References/ZoteroDialogs.cs', included - omitted)
+        self.assertIn('References/ReferenceProviders.cs', included - omitted)
+        self.assertTrue(any(path.startswith('Dialogs/References/Zotero/') for path in included))
+        self.assertFalse(any('Zotero' in path for path in omitted))
+
+    def test_desktop_cannot_reenable_the_provider_without_its_parent(self):
+        # #659: an explicit provider switch cannot reintroduce code, catalogs or packages into a reduced desktop.
+        modules, files = self.desktop_items('-p:BookProofIncludeReferences=false', '-p:BookProofIncludeZotero=true')
+        self.assertIn('BookProof.Module.Core', modules)
+        self.assertTrue(modules.isdisjoint({'BookProof.Module.Zotero', 'BookProof.Module.References'}))
         self.assertEqual({'References/ReferenceCommands.cs'}, {path for path in files if path.startswith('References/')})
         self.assertFalse(any(path.startswith(('Dialogs/References/', 'Dialogs/Coordinates/', 'Studio/References/'))
                              for path in files))

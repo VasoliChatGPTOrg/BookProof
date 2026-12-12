@@ -75,16 +75,6 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
         _closing.Dispose();
     }
 
-    /// <summary>What a state of the web API means to the reader; <paramref name="account"/> names a connected key's owner.</summary>
-    internal static string Describe( ReferenceProviderStatus status, string? account = null ) => status switch
-    {
-        ReferenceProviderStatus.Connected => UiText.Format( ZoteroUiText.ZoteroWebStatusConnected, account ?? "" ),
-        ReferenceProviderStatus.Unauthorized => ZoteroUiText.ZoteroWebStatusRefused,
-        ReferenceProviderStatus.Throttled => ZoteroUiText.ZoteroWebStatusThrottled,
-        ReferenceProviderStatus.NotRunning => ZoteroUiText.ZoteroWebStatusUnreachable,
-        _ => ZoteroUiText.ZoteroWebStatusInvalid
-    };
-
     /// <summary>What happens to the key on a device that can remember it, or why this one cannot.</summary>
     private static string StorageNote( CredentialStoreAvailability storage ) => storage switch
     {
@@ -125,7 +115,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
             return;
         }
 
-        _status.Text = Describe( status );
+        _status.Text = ZoteroUiText.DescribeWebStatus( status );
         Update();
     }
 

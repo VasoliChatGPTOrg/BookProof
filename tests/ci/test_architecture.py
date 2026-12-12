@@ -160,7 +160,8 @@ class ArchitectureTests(unittest.TestCase):
         app = ROOT / 'src/BookProof.App'
         commands = [*sorted((app / 'Studio/References').glob('*.cs')),
                     *sorted((app / 'Studio/Structure').glob('StudioWindow.Citation*.cs')),
-                    app / 'Studio/Structure/StudioWindow.ReferenceImport.cs']
+                    app / 'Studio/Structure/StudioWindow.ReferenceImport.cs',
+                    app / 'Studio/Structure/StudioWindow.ZoteroConnection.cs']
         for path in commands:
             with self.subTest(source=path.name):
                 source = path.read_text(encoding='utf-8')

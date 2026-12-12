@@ -18,6 +18,7 @@ internal sealed class ZoteroModule : IBookProofModule
         services.AddSingleton( _ => PlatformCredentialStores.Create() );
         services.AddSingleton( provider => Web( provider.GetRequiredService<ICredentialStore>(), SettingsFile( provider, WebSettingsFile ), WebTransport ) );
         services.AddSingleton<ReferenceProviders>();
+        services.AddSingleton<IZoteroDialogs, ZoteroDialogs>();
     }
 
     internal static ZoteroConnection Desktop( string path, Func<HttpMessageInvoker> openTransport )

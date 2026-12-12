@@ -244,7 +244,7 @@ internal sealed partial class GuiSuite
             remember.IsChecked = true;
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
             Pump( command );
-            var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, "reader" );
+            var connected = ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "reader" );
             Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyKeptOnDevice ) && StoredKey() == ScriptedZoteroWeb.ValidKey && web.KeyRemembered,
                 "Remembering the key was not done or not reported: " + studio.GlobalStatus.Text );
 
@@ -331,7 +331,7 @@ internal sealed partial class GuiSuite
                 "The restarted workspace does not name the remembered key, or read or sent it at startup" );
             Execute( studio, "zotero-web-refresh" );
             Check( studio.ZoteroWeb.Status == ReferenceProviderStatus.Connected && store.Requests == 1 && ScriptedZoteroWeb.Requests.Skip( sent ).All( request => request.Key == ScriptedZoteroWeb.ValidKey )
-                   && studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, "reader" ),
+                   && studio.GlobalStatus.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "reader" ),
                 "Refresh did not connect with the remembered key: " + studio.GlobalStatus.Text );
         }
         finally

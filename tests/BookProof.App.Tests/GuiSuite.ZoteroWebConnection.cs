@@ -109,7 +109,7 @@ internal sealed partial class GuiSuite
 
             // A key the API refuses is reported in the open dialog and is neither stored nor used.
             EnterZoteroWebKey( dialog, "Wrong000000000000000000A" );
-            Check( dialog.IsVisible && status.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Unauthorized ) && web.Status is null && StoredKey() is null,
+            Check( dialog.IsVisible && status.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Unauthorized ) && web.Status is null && StoredKey() is null,
                 "A refused key closed the dialog, was stored or connected: " + status.Text );
             SaveCapture( dialog, "zotero-web-connection.png" );
 
@@ -117,7 +117,7 @@ internal sealed partial class GuiSuite
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
             Pump( command );
             Status();
-            var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, "reader" );
+            var connected = ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "reader" );
             Check( studio.GlobalStatus.Text == connected && web.Status == ReferenceProviderStatus.Connected && web.HasKey && !web.KeyRemembered
                 && StoredKey() is null && ScriptedZoteroWeb.Credentials.Requests == 0,
                 "An accepted key was not connected for the session only: " + studio.GlobalStatus.Text );
@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
             ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Offline;
             Execute( studio, "zotero-web-refresh" );
             Status();
-            Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.NotRunning ) && web.Status == ReferenceProviderStatus.NotRunning && web.HasKey,
+            Check( studio.GlobalStatus.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.NotRunning ) && web.Status == ReferenceProviderStatus.NotRunning && web.HasKey,
                 "An unreachable API was not reported: " + studio.GlobalStatus.Text );
             ( browse, library ) = OpenZoteroLibrary( studio );
             Check( Find<ListBox>( library, "ZoteroLibraryRecords" ).ItemCount == 2 && Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text == UiText.Format( ZoteroUiText.ZoteroLibraryOffline, 2, 2 ),
@@ -177,7 +177,7 @@ internal sealed partial class GuiSuite
             Status();
             var sent = ScriptedZoteroWeb.Requests.Count;
             Execute( studio, "zotero-web-refresh" );
-            Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Throttled ) && web.Status == ReferenceProviderStatus.Throttled && ScriptedZoteroWeb.Requests.Count == sent,
+            Check( studio.GlobalStatus.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Throttled ) && web.Status == ReferenceProviderStatus.Throttled && ScriptedZoteroWeb.Requests.Count == sent,
                 "A throttled API was not reported, or was asked during its wait" );
 
             // Disconnect removes the key and the state and keeps the project's records.
@@ -193,7 +193,7 @@ internal sealed partial class GuiSuite
             ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Refused;
             Execute( studio, "zotero-web-refresh" );
             Status();
-            Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Unauthorized ) && web.Status == ReferenceProviderStatus.Unauthorized && StoredKey() is null && !web.KeyRemembered
+            Check( studio.GlobalStatus.Text == ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Unauthorized ) && web.Status == ReferenceProviderStatus.Unauthorized && StoredKey() is null && !web.KeyRemembered
                 && studio.CommandUnavailable( "zotero-web-refresh" ) == ZoteroUiText.ZoteroWebStatusRefused && studio.CommandUnavailable( "zotero-web-connect" ) is null && studio.CommandUnavailable( "zotero-web-disconnect" ) is null,
                 "A revoked key is not reported, is kept, or Refresh would send it again" );
             Execute( studio, "zotero-web-disconnect" );

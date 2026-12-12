@@ -36,7 +36,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IReferenceDialogs ReferenceDialogs { get; }
 #endif
 #if BOOKPROOF_ZOTERO
-    internal ZoteroConnection Zotero { get; }
+    internal IZoteroDialogs ZoteroDialogs { get; }
     internal ReferenceProviders ReferenceProviders { get; }
 #endif
     internal PersonalProofingDictionary PersonalDictionary { get; }
@@ -72,7 +72,7 @@ internal sealed class StudioRuntime : IDisposable
         ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs>();
 #endif
 #if BOOKPROOF_ZOTERO
-        Zotero = provider.GetRequiredService<ZoteroConnection>();
+        ZoteroDialogs = provider.GetRequiredService<IZoteroDialogs>();
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
 #endif
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
