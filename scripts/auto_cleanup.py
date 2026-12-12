@@ -117,6 +117,9 @@ def main():
     allowed = {p for p in owned if (eligible(p) or p.endswith('.axaml') and p.startswith('src/'))}
     formatted = [p for p in sorted(allowed) if not set(PurePosixPath(p).parts).intersection(('Assets', 'bin', 'obj'))]
     if not allowed:
+        # A scoped inspection still needs its semantic model when there are no editable sources.
+        if args.part != 'all':
+            run('dotnet', 'build', args.solution, '-c', 'Debug', '-m:1')
         args.patch.write_bytes(b'')
         return
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', delete=False) as file:

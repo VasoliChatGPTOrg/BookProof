@@ -1,14 +1,16 @@
 """Regression tests for deterministic cleanup scope and immutable CI verification."""
+import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from auto_cleanup import DIAGNOSTICS, MAX_CLEANUP_PASSES, check_changes, converge, eligible, owned_paths
+from auto_cleanup import DIAGNOSTICS, MAX_CLEANUP_PASSES, check_changes, converge, eligible, main, owned_paths
 
 
 class AutoCleanupTests(unittest.TestCase):
@@ -59,6 +61,23 @@ class AutoCleanupTests(unittest.TestCase):
         paths = ['src/A/A.cs', 'tests/A/Test.cs', 'src/App/B.cs', 'tests/Integration/Test.cs']
         self.assertEqual(paths[:2], owned_paths(paths, 'BookProof.Module.A', registry))
         self.assertEqual(paths[2:], owned_paths(paths, 'integration', registry))
+
+    # #670: Even a scope containing only generated files prepares the model InspectCode consumes.
+    def test_scoped_cleanup_builds_the_inspection_model_without_editable_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = root / 'build' / 'modules.json'
+            registry.parent.mkdir()
+            registry.write_text(json.dumps({'modules': [{'id': 'BookProof.Module.A', 'project': 'src/A/A.csproj', 'tests': []}]}))
+            solution = 'Scoped.slnx'
+            output = root / 'cleanup.patch'
+            argv = ['auto_cleanup.py', '--jb', 'jb', '--patch', str(output), '--solution', solution,
+                    '--owner', 'BookProof.Module.A', '--part', 'source']
+            with patch('auto_cleanup.ROOT', root), patch('sys.argv', argv), \
+                    patch('auto_cleanup.git', side_effect=[b'', b'src/A/A.g.cs\0']), patch('auto_cleanup.run') as run:
+                main()
+            run.assert_called_once_with('dotnet', 'build', solution, '-c', 'Debug', '-m:1')
+            self.assertEqual(b'', output.read_bytes())
 
     # Issue #695: a second edit is valid if a further semantic pass verifies it.
     @patch('auto_cleanup.check_changes', side_effect=[b'first', b'second', b'second'])

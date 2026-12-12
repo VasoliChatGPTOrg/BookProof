@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_receipt, cached_receipt, materialize, build_one, build_isolated, run_contract, native_test_matrix, file_sha, WORK, CACHE, SOURCE_REPOSITORY
+from module_build import plan, tracked, write_references, verified_receipt, cached_receipt, materialize, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, file_sha, WORK, CACHE, SOURCE_REPOSITORY
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
@@ -492,6 +492,29 @@ class ModuleBuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'finding'):
                     build_one(Path(tmp), m, 'jb', Path(tmp), source_commit=FIRST_COMMIT)
                 invoke.assert_not_called()
+
+    def test_module_inspection_reuses_cleanup_debug_model_and_runs_remaining_gates(self):
+        # #670: reuse the successful cleanup model of the same scope instead of building it again for InspectCode.
+        candidate = module('A')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / WORK).mkdir(parents=True)
+
+            def fake_invoke(cwd, *args):
+                if 'scripts/auto_cleanup.py' in args:
+                    Path(args[args.index('--patch') + 1]).write_bytes(b'')
+
+            with patch('module_build.invoke', side_effect=fake_invoke) as invoke:
+                inspect_projects(root, candidate, ['tests/A/Tests.csproj'], 'tests', 'jb', root / 'reports', 'codeql')
+            commands = [call.args[1:] for call in invoke.call_args_list]
+            self.assertEqual(4, len(commands))
+            self.assertIn('scripts/auto_cleanup.py', commands[0])
+            self.assertIn('BookProofModulePackageTest=true', commands[0])
+            self.assertEqual(('jb', 'inspectcode'), commands[1][:2])
+            self.assertIn('--no-build', commands[1])
+            self.assertIn('--properties=BookProofBuildingModule=BookProof.Module.A;BookProofModulePackageTest=true', commands[1])
+            self.assertIn('scripts/check_sarif.py', commands[2])
+            self.assertIn('scripts/scoped_quality.py', commands[3])
 
     def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
         # #663 and #667: a failure cannot publish a composition or start its

@@ -336,21 +336,15 @@ def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
         patch.with_suffix('.ready').write_text('verified\n')
         raise RuntimeError(f'Apply verified module cleanup patch: {patch}')
     patch.unlink()
-    # InspectCode needs source-generator outputs and resolved references. This
-    # Debug bootstrap never creates a distributable module/package.
-    properties = ['BookProofBuildingModule=' + module['id']]
-    if kind == 'tests':
-        properties.append('BookProofModulePackageTest=true')
-    invoke(root, 'dotnet', 'build', str(solution), '-c', 'Debug', '-m:1',
-           *('-p:' + p for p in properties))
-    report_dir.mkdir(parents=True, exist_ok=True)
+    # An empty cleanup patch means the preceding Debug build still describes this checkout.
+    # Reuse its generator outputs and resolved references in InspectCode.
     report = report_dir / (kind + '.sarif')
     # Public API usage needs the downstream projects. The full-source periodic
     # job enables SWEA on the complete solution; this job checks local findings.
     invoke(root, jb, 'inspectcode', str(solution), '--no-build', '--no-swea',
            '--severity=HINT',
            '--exclude=**/external/**;**/bin/**;**/obj/**',
-           '--properties=' + ';'.join(properties),
+           '--properties=' + ';'.join(env_args),
            '--caches-home=' + str(work / ('inspect-cache-' + kind)),
            '--format=Sarif', '--output=' + str(report))
     invoke(root, 'python3', 'scripts/check_sarif.py', str(report))
