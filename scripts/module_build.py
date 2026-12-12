@@ -22,6 +22,7 @@ PRINT_PROJECT = 'src/BookProof.Print/BookProof.Print.csproj'
 WORK = '.bookproof/modules'
 CACHE = '.bookproof/module-cache'
 REPORTS = '.bookproof/module-reports'
+PACKAGE_DOCUMENTS = ('build/module-package/README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md')
 # Integration suites are not assignable to a module; each module owns separate tests.
 INTEGRATION_TESTS = {'tests/BookProof.Tests/BookProof.Tests.csproj',
                      'tests/BookProof.App.Tests/BookProof.App.Tests.csproj',
@@ -33,7 +34,7 @@ GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'scripts/module_build.py', 'scripts/check_sarif.py',
                  'BookProof.slnx.DotSettings', '.github/workflows/build.yml',
                  'scripts/auto_cleanup.py', 'scripts/format_code.py', 'tools/BookProof.CodeMetrics',
-                 'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml')
+                 'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml', *PACKAGE_DOCUMENTS)
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
 BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 SOURCE_COMMIT = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
@@ -198,13 +199,17 @@ def write_references(root, composition):
     ET.SubElement(group, 'RestoreAdditionalProjectSources').text = '$(RestoreAdditionalProjectSources);$(MSBuildThisFileDirectory)feed'
     for m in composition['modules']:
         project = "$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '../../" + m['project'] + "'))"
+        producing = "'$(BookProofBuildingModule)' == '" + m['id'] + "' And '$(MSBuildProjectFullPath)' == " + project
         # Global PackageId/PackageVersion also apply to project references during
         # NuGet graph discovery. Set them only on the project that owns the package.
-        metadata = ET.SubElement(props, 'PropertyGroup',
-                                 Condition="'$(BookProofBuildingModule)' == '" + m['id'] + "' And '$(MSBuildProjectFullPath)' == " + project)
+        metadata = ET.SubElement(props, 'PropertyGroup', Condition=producing)
         ET.SubElement(metadata, 'PackageId').text = m['id']
         ET.SubElement(metadata, 'PackageVersion').text = m['version']
         ET.SubElement(metadata, 'RepositoryUrl').text = 'https://github.com/VasoliChatGPTOrg/BookProof'
+        ET.SubElement(metadata, 'PackageReadmeFile').text = PurePosixPath(PACKAGE_DOCUMENTS[0]).name
+        documents = ET.SubElement(props, 'ItemGroup', Condition=producing)
+        for document in PACKAGE_DOCUMENTS:
+            ET.SubElement(documents, 'None', Include='$(MSBuildThisFileDirectory)../../' + document, Pack='true', PackagePath='/')
     write_xml(work / 'ModuleVersions.props', props)
     targets = ET.Element('Project')
     items = ET.SubElement(targets, 'ItemGroup', Condition="'$(BookProofUsePrebuiltModules)' == 'true'")

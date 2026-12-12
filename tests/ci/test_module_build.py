@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, package_name, file_sha, WORK, CACHE, SOURCE_REPOSITORY
+from module_build import plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
 from check_sarif import findings
 from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
@@ -316,6 +316,42 @@ class ModuleBuildTests(unittest.TestCase):
                 result = subprocess.check_output(['dotnet', 'msbuild', str(path), '-getProperty:PackageId',
                                                   '-p:BookProofBuildingModule=' + pilot['id']], cwd=root, text=True)
                 self.assertEqual(expected, result.strip())
+
+    @unittest.skipUnless(shutil.which('dotnet'), 'NuGet pack requires the repository SDK')
+    def test_module_package_carries_reproducible_readme_license_and_notices(self):
+        # #663: the root package metadata links the readme and preserves the exact license and notices.
+        pilot = module('A')
+        registry = {'schema': 1, 'modules': [pilot]}
+        files = inputs([pilot])
+        composition = plan(registry, files)
+        with self.subTest('notice changes alter the package fingerprint'):
+            changed = plan(registry, {**files, 'THIRD-PARTY-NOTICES.md': ('100644', 'b')})
+            self.assertNotEqual(composition['modules'][0]['fingerprint'], changed['modules'][0]['fingerprint'])
+        with tempfile.TemporaryDirectory(prefix='module documents ') as tmp:
+            root = Path(tmp)
+            for name in ('Directory.Build.props', 'Directory.Build.targets', 'global.json', *PACKAGE_DOCUMENTS):
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / name, target)
+            (root / 'BookProof.slnx').write_text('<Solution/>')
+            write_references(root, composition)
+            project = root / pilot['project']
+            project.parent.mkdir(parents=True)
+            project.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>'
+                               '<TargetFramework>net11.0</TargetFramework></PropertyGroup></Project>')
+            output = root / 'packages'
+            result = subprocess.run(['dotnet', 'pack', str(project), '-o', str(output),
+                                     '-p:BookProofBuildingModule=' + pilot['id'],
+                                     '-p:IsTrimmable=false', '-p:EnableTrimAnalyzer=false',
+                                     '-p:EnableSingleFileAnalyzer=false', '-p:EnableAotAnalyzer=false'],
+                                    cwd=root, capture_output=True, text=True, check=False)
+            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            with zipfile.ZipFile(output / package_name(composition['modules'][0])) as package:
+                for document in PACKAGE_DOCUMENTS:
+                    self.assertEqual((root / document).read_bytes(), package.read(Path(document).name))
+                metadata = ET.fromstring(package.read(pilot['id'] + '.nuspec')).find('{*}metadata')
+                self.assertEqual('README.md', metadata.findtext('{*}readme'))
+                self.assertEqual('AGPL-3.0-only', metadata.findtext('{*}license'))
 
     @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
     def test_binary_mode_msbuild_rejects_direct_references_to_registered_modules(self):
