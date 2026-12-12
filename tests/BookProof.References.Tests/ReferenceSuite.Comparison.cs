@@ -148,6 +148,7 @@ internal sealed partial class ReferenceSuite
             ComparedSourceSets );
         await Test( "Confirmed correspondences are single Undo steps with provenance, keep the original read-only and refuse invalid pairs",
             CorrespondenceEditing );
+        await Test( "Edition comparison refuses to remove a newer confirmation under the same identity", StaleCorrespondenceRemoval );
         await Test( "Sides and correspondences survive save and reopen in version 3, versions 1 and 2 migrate, and later members in them are refused",
             CorrespondencePersistence );
     }
@@ -292,6 +293,40 @@ internal sealed partial class ReferenceSuite
         static string Of( ReferenceEquivalent equivalent, ReferenceWitness witness ) => equivalent.Matches.Single( match => match.Witness == witness ) is var match
             ? $"{match.Status}:{match.Span}:{string.Join( ",", match.Pages )}"
             : "";
+    }
+
+    // #659, #609: only remove the correspondence the reader reviewed. A newer basis for the same pair must survive a stale row.
+    private static async Task StaleCorrespondenceRemoval()
+    {
+        var session = new EditingSession( new()
+        {
+            Before = await KantSecondEdition(),
+            After = await KantFirstEdition()
+        } );
+        session.ChangeReferences( session.Project.References, KantEditionSystems() );
+        var workbench = new EditionComparisonWorkbench( session, null );
+        var shown = workbench.Library.Correspondences[ 0 ];
+        var updated = shown with
+        {
+            Provenance = shown.Provenance with
+            {
+                Evidence = "Revised concordance, page 19"
+            }
+        };
+        var revised = workbench.Library with
+        {
+            Correspondences = workbench.Library.Correspondences.SetItem( 0, updated )
+        };
+        session.ChangeReferences( workbench.Library, revised );
+        var history = session.HistoryCount;
+
+        Check( workbench.Remove( shown ) == ErrorText.ReferenceSystemsChanged, "The stale comparison reported a successful removal" );
+        Check( workbench.Library == revised && session.HistoryCount == history, "A stale removal changed the revised evidence or history" );
+
+        workbench.Remove( updated );
+        Check( !workbench.Library.Correspondences.Contains( updated ) && session.HistoryCount == history + 1, "The current confirmation was not removed in one step" );
+        await session.UndoAsync();
+        Check( workbench.Library == revised, "Undo lost the revised confirmation" );
     }
 
     // Issue #609: "Enable user-confirmed correspondences with provenance and Undo where persisted" and "read-only original preservation".

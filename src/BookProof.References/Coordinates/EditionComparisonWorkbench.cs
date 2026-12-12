@@ -88,6 +88,8 @@ public sealed class EditionComparisonWorkbench( EditingSession session, string? 
     public string Remove( ReferenceCorrespondence correspondence )
     {
         var current = Library;
+        if ( !current.Correspondences.Contains( correspondence ) )
+            return ErrorText.ReferenceSystemsChanged;
         return Commit( current,
             () => ReferenceCorrespondences.Remove( current, correspondence.Id ),
             ReferenceUiText.Format( ReferenceUiText.EditionComparisonRemovedStatus, Format( current, correspondence.From ), Format( current, correspondence.To ) ) );
