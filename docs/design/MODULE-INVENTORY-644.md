@@ -389,6 +389,45 @@ rule enforceable. The table proposes 6 infrastructure modules, 15 feature
 modules and 4 heads. That replaces today's 8 `src` projects, against about
 475 commands, so the result is far from a package per command.
 
+### Workspace modules (#647)
+
+The owner requested a separate module for every built-in workspace.
+Track the 12 workspace layouts and the 21 functional owners independently.
+For example, Review and Accessibility each compose the Validation tab.
+Findings can serve both and several other workspaces. Shared command IDs
+remain stable in the command catalog. The command router selects the
+handler and checks availability against the active context.
+
+| Workspace | Primary contributions used by the layout |
+| --- | --- |
+| Edit | Document surfaces, editing, formatting and rich content |
+| Compare | Comparison, proofing, synchronization and optional PDF |
+| Reading | Reading, annotations, navigation and optional Lexicon |
+| Print | Print layout, book matter, preparation and output |
+| Structure | EPUB structure, validation and the source editor |
+| Review | Proofing and shared findings |
+| Publishing | Readiness, EPUB structure and validation |
+| Styles | Formatting and design |
+| References | Citations, bibliography and optional Zotero |
+| Accessibility | Validation, proofing, EPUB and view controls |
+| Automation | Preparation, transforms and validation |
+| Designer | Layout design and view controls |
+
+`build/modules.json` maps each built-in workspace to its dedicated package
+or `null` during migration. The package contributes a `WorkspaceDescriptor`
+through the common Desktop and SingleView manifest. The host orders the
+picker by stable command identity, validates the supplied layouts and
+restores saved tabs against the active descriptor. Core retains the
+legacy presets and project compatibility rules. The remaining presets
+are registered by the host until their packages take over.
+
+Set `BookProofIncludeAccessibilityWorkspace=false` to omit the first
+workspace package. Its picker entry disappears, its stable command
+explains the omission and a saved selection falls back to the current
+mode's default without deleting the saved value. The shared audit
+command remains available in Review. Custom workspaces are user data
+based on these layouts and keep their own tabs and filters.
+
 ### Modules, edges and platform capabilities
 
 R = required (typed, mandatory, fails composition when absent). O = optional
@@ -923,10 +962,11 @@ in place to catch stale registrations.
   availability, session fan-out), which per-command packages would multiply
   instead of removing. Restore, build and inspection cost grows per project,
   which works against the CI goal of #643.
-- **Rejected: a package per workspace.** Feature tabs are offered in up to 7
-  workspaces (section 2). Packaging by workspace would duplicate features or
-  force cross-workspace references. Workspaces stay descriptors that compose
-  contributions (MOD-04).
+- **Revised for MOD-04 (#647).** Each built-in workspace owns a separate
+  layout package. Feature tabs can occur in several workspaces. The layout
+  selects those contributions while their implementations and command
+  handlers remain shared. This supersedes the earlier decision to keep
+  all workspace descriptors in a single package.
 - **Rejected: a package per current folder.** The `Studio/` folders do not
   follow the families. `Editing/Typography` holds proofing, and `Structure`
   holds references and Zotero.

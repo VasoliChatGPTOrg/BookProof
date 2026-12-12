@@ -314,7 +314,7 @@ public sealed partial class StudioWindow
                     Children =
                     {
                         Text( UiText.Workspaces, StudioClasses.Strong ),
-                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, WorkspaceTitle( State.ActiveWorkspace ) ), StudioClasses.Muted )
+                        Text( UiText.Format( UiText.CurrentWorkspaceFormat, StudioWorkspaces.Title( ActiveWorkspace.Kind ) ), StudioClasses.Muted )
                     }
                 },
                 WorkspaceChoices( flyout ),
@@ -388,12 +388,12 @@ public sealed partial class StudioWindow
     {
         var active = ActiveLayout();
         var layout = LayoutChoices().First( choice => choice.Id == active ).Title;
-        var workspace = State.ActiveWorkspace;
+        var workspace = ActiveWorkspace.Kind;
         // Edit and Compare are told apart by their layouts; every other workspace is named itself.
-        _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : WorkspaceTitle( workspace ) );
+        _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : StudioWorkspaces.Title( workspace ) );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
-            AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, WorkspaceTitle( workspace ), layout ) );
+            AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, StudioWorkspaces.Title( workspace ), layout ) );
         }
     }
 }

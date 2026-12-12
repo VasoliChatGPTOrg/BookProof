@@ -7923,6 +7923,12 @@ Suggestion: {4}</value>
   <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
     <value>The workspace could not be stored with the preferences.</value>
   </data>
+  <data name="WorkspaceNotIncluded" xml:space="preserve">
+    <value>This edition does not include that workspace.</value>
+  </data>
+  <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
+    <value>The workspace registration for {0} is missing, duplicated or invalid.</value>
+  </data>
   <data name="WorkspaceNoLongerKept" xml:space="preserve">
     <value>That workspace is no longer kept.</value>
   </data>

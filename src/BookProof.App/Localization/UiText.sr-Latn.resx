@@ -7923,6 +7923,12 @@ Predlog: {4}</value>
   <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
     <value>Radni prostor nije mogao da se sačuva uz podešavanja.</value>
   </data>
+  <data name="WorkspaceNotIncluded" xml:space="preserve">
+    <value>Ovo izdanje ne sadrži taj radni prostor.</value>
+  </data>
+  <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
+    <value>Registracija radnog prostora {0} nedostaje, ponavlja se ili je neispravna.</value>
+  </data>
   <data name="WorkspaceNoLongerKept" xml:space="preserve">
     <value>Taj radni prostor više nije sačuvan.</value>
   </data>

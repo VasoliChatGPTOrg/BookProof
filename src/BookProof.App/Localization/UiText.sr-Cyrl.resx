@@ -7924,6 +7924,12 @@ ID: {1}
   <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
     <value>Радни простор није могао да се сачува уз подешавања.</value>
   </data>
+  <data name="WorkspaceNotIncluded" xml:space="preserve">
+    <value>Ово издање не садржи тај радни простор.</value>
+  </data>
+  <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
+    <value>Регистрација радног простора {0} недостаје, понавља се или је неисправна.</value>
+  </data>
   <data name="WorkspaceNoLongerKept" xml:space="preserve">
     <value>Тај радни простор више није сачуван.</value>
   </data>

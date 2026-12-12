@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
 
         var shown = descriptor.Tabs.Contains( SelectedRibbonTab ) ? SelectedRibbonTab : descriptor.First;
         return new( CustomWorkspaces.NewId(),
-            WorkspaceTitle( descriptor.Kind ),
+            StudioWorkspaces.Title( descriptor.Kind ),
             descriptor.Kind,
             descriptor.Tabs,
             descriptor.Optional,
@@ -123,10 +123,10 @@ public sealed partial class StudioWindow
             return;
         }
 
-        if ( workspace.Base != State.ActiveWorkspace )
+        if ( workspace.Base != ActiveWorkspace.Kind )
         {
             await SwitchWorkspaceAsync( workspace.Base );
-            if ( workspace.Base != State.ActiveWorkspace || _closed )
+            if ( workspace.Base != ActiveWorkspace.Kind || _closed )
                 return;
         }
 
@@ -169,7 +169,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var descriptor = WorkspaceCatalog.For( workspace.Base );
+        var descriptor = Workspaces.For( workspace.Base );
         _customDescriptor = descriptor with
         {
             Tabs = workspace.Tabs,
@@ -267,7 +267,7 @@ public sealed partial class StudioWindow
                 Name = UiText.NewWorkspaceName
             }
             : CaptureWorkspaceDefinition();
-        var descriptor = WorkspaceCatalog.For( start.Base );
+        var descriptor = Workspaces.For( start.Base );
         ( StudioRibbonTab, string )[] builtIn = [ .. Ribbon.Items.OfType<TabItem>()
             .Where( tab => tab.Tag is StudioRibbonTab id && descriptor.Offers( id ) )
             .Select( tab => ( ( StudioRibbonTab ) tab.Tag!, ( string ) tab.Header! ) ) ];

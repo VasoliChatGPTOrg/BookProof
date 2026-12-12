@@ -1,6 +1,7 @@
 <Project>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Findings" StudioModule="Vipl.BookProof.Findings.FindingsModule" ProjectPath="../BookProof.Findings/BookProof.Findings.csproj" />
+    <BookProofModuleReference Condition="'$(BookProofIncludeAccessibilityWorkspace)' != 'false'" Include="BookProof.Module.Workspaces.Accessibility" StudioModule="Vipl.BookProof.Workspaces.Accessibility.AccessibilityWorkspaceModule" ProjectPath="../BookProof.Workspaces.Accessibility/BookProof.Workspaces.Accessibility.csproj" />
   </ItemGroup>
   <Import Project="../Lexicon/LexiconFeature.targets" />
   <Import Project="../References/ReferencesFeature.targets" />

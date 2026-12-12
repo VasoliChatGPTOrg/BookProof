@@ -20,7 +20,30 @@ class ModuleReportTests(unittest.TestCase):
         owners.remove('Heads')
         self.assertCountEqual(owners, registry['functional_owners'])
         packages = [package for group in registry['functional_owners'].values() for package in group]
+        # #647 supersedes the single-layer plan in 88f21189. Keep the exact coverage
+        # check and account for each workspace package separately from its shared features.
+        kinds = (ROOT / 'src/BookProof.Core/Workspace/Surfaces/WorkspaceCatalog.cs').read_text()
+        names = re.findall(r'new\( WorkspaceKind\.(\w+),', kinds)
+        self.assertEqual(names, list(registry['workspaces']))
+        packages.extend(package for package in registry['workspaces'].values() if package)
         self.assertCountEqual(packages, [m['id'] for m in registry['modules'] if m['id'] != 'BookProof.Module.Generators'])
+
+    def test_workspace_packages_are_measured_independently_from_shared_features(self):
+        # #647 and #644: a workspace using validation commands cannot count as a second Findings module.
+        registry = {'modules': [module('Findings'), module('Accessibility')],
+                    'functional_owners': {'Findings': ['BookProof.Module.Findings']},
+                    'workspaces': {'Accessibility': 'BookProof.Module.Accessibility', 'Review': None}}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = ['src/Findings/Check.cs', 'src/Accessibility/Layout.cs']
+            for name in sources:
+                (root / name).parent.mkdir(parents=True)
+                (root / name).write_text('class Example {}\n')
+            self.assertIn('**0 of 2 built-in workspaces (0.0%)**', scope_report(root, sources[:1], registry))
+            report = scope_report(root, sources, registry)
+            self.assertIn('**1 of 1 functional owners (100.0%)**', report)
+            self.assertIn('**1 of 2 built-in workspaces (50.0%)**', report)
+            self.assertIn('Workspace packages cover Accessibility.', report)
 
     def test_coverage_requires_production_source_and_counts_each_owner_once(self):
         # #644 and #643: two Print producers represent a single owner. Shared

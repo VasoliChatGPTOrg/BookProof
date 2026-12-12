@@ -6,43 +6,13 @@ public sealed partial class StudioWindow
 {
     private const int WorkspaceChoiceColumns = 2;
 
-    private static readonly ( WorkspaceKind Kind, string Command, string Icon )[] WorkspaceCommands =
-    [
-        ( WorkspaceKind.Edit, "workspace-edit", "edit" ),
-        ( WorkspaceKind.Compare, "workspace-compare", "compare" ),
-        ( WorkspaceKind.Reading, "workspace-reading", "book" ),
-        ( WorkspaceKind.Print, "workspace-print", "document" ),
-        ( WorkspaceKind.Structure, "workspace-structure", "outline" ),
-        ( WorkspaceKind.Review, "workspace-review", "spelling" ),
-        ( WorkspaceKind.Publishing, "workspace-publishing", "export-epub" ),
-        ( WorkspaceKind.Styles, "workspace-styles", "stylesheet" ),
-        ( WorkspaceKind.References, "workspace-references", "bookmark" ),
-        ( WorkspaceKind.Accessibility, "workspace-accessibility", "eye" ),
-        ( WorkspaceKind.Automation, "workspace-automation", "layers" ),
-        ( WorkspaceKind.Designer, "workspace-designer", "panels" )
-    ];
+    private StudioWorkspaces Workspaces => _runtime.Workspaces;
 
-    /// <summary>The open workspace's definition: its work mode and the ribbons it offers.</summary>
-    private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? WorkspaceCatalog.For( State.ActiveWorkspace );
-
-    private static string WorkspaceTitle( WorkspaceKind kind ) => kind switch
-    {
-        WorkspaceKind.Compare => UiText.WorkspaceCompareTitle,
-        WorkspaceKind.Reading => UiText.WorkspaceReadingTitle,
-        WorkspaceKind.Print => UiText.WorkspacePrintTitle,
-        WorkspaceKind.Structure => UiText.WorkspaceStructureTitle,
-        WorkspaceKind.Review => UiText.WorkspaceReviewTitle,
-        WorkspaceKind.Publishing => UiText.WorkspacePublishingTitle,
-        WorkspaceKind.Styles => UiText.WorkspaceStylesTitle,
-        WorkspaceKind.References => UiText.WorkspaceReferencesTitle,
-        WorkspaceKind.Accessibility => UiText.WorkspaceAccessibilityTitle,
-        WorkspaceKind.Automation => UiText.WorkspaceAutomationTitle,
-        WorkspaceKind.Designer => UiText.WorkspaceDesignerTitle,
-        _ => UiText.WorkspaceEditTitle
-    };
+    private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? Workspaces.Current( State );
 
     /// <summary>Why a workspace cannot open: comparison needs a book source, every other workspace works on the revision.</summary>
-    private string? WorkspaceUnavailable( WorkspaceKind kind ) => WorkspaceCatalog.For( kind ).Mode == WorkMode.Compare
+    private string? WorkspaceUnavailable( WorkspaceKind kind ) => !Workspaces.Contains( kind ) ? UiText.WorkspaceNotIncluded
+        : Workspaces.For( kind ).Mode == WorkMode.Compare
         ? WorkspaceLayoutUnavailable( "layout-compare" )
         : RevisionUnavailable();
 
@@ -53,12 +23,12 @@ public sealed partial class StudioWindow
         {
             Columns = WorkspaceChoiceColumns
         };
-        foreach ( var ( kind, command, icon ) in WorkspaceCommands )
+        foreach ( var ( kind, command, icon ) in Workspaces.Choices )
         {
-            var row = GalleryListAction( command, WorkspaceTitle( kind ), icon, flyout );
+            var row = GalleryListAction( command, StudioWorkspaces.Title( kind ), icon, flyout );
             row.Name = "StudioWorkspace" + kind;
             row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
-            row.Classes.Set( StudioClasses.Selected, kind == State.ActiveWorkspace );
+            row.Classes.Set( StudioClasses.Selected, kind == ActiveWorkspace.Kind );
             grid.Children.Add( row );
         }
 
@@ -69,7 +39,7 @@ public sealed partial class StudioWindow
             row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice, StudioClasses.Markers.CustomWorkspace ] );
             row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
             row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
-            ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, WorkspaceTitle( kept.Base ) ) );
+            ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
             grid.Children.Add( row );
         }
         return grid;
@@ -81,15 +51,15 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task SwitchWorkspaceAsync( WorkspaceKind kind )
     {
-        var current = State.ActiveWorkspace;
+        var current = ActiveWorkspace.Kind;
         if ( kind == current )
         {
-            GlobalStatus.Text = UiText.Format( UiText.WorkspaceAlreadyOpen, WorkspaceTitle( kind ) );
+            GlobalStatus.Text = UiText.Format( UiText.WorkspaceAlreadyOpen, StudioWorkspaces.Title( kind ) );
             return;
         }
         if ( Refused( WorkspaceUnavailable( kind ) ) )
             return;
-        var descriptor = WorkspaceCatalog.For( kind );
+        var descriptor = Workspaces.For( kind );
         if ( descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync() )
             return;
 
@@ -122,7 +92,7 @@ public sealed partial class StudioWindow
         FitRibbonHeader();
         ShowActiveLayoutName();
         UpdateRibbonAvailability();
-        GlobalStatus.Text = UiText.Format( UiText.WorkspaceOpened, WorkspaceTitle( kind ) );
+        GlobalStatus.Text = UiText.Format( UiText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
     }
 
     /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>
@@ -130,14 +100,4 @@ public sealed partial class StudioWindow
         descriptor.Mode == WorkMode.Compare
             ? ChangeWorkspaceLayoutAsync( State.ThreeWay && WorkspaceLayoutUnavailable( "layout-pdf" ) is null ? "layout-pdf" : "layout-compare" )
             : OpenEditingArrangementAsync( EditingArrangements.First( entry => entry.Arrangement == descriptor.Arrangement ).Command );
-
-    private void RegisterWorkspaces()
-    {
-        foreach ( var ( kind, command, _ ) in WorkspaceCommands )
-        {
-            _commandRouter.Register( command, () => SwitchWorkspaceAsync( kind ), () => WorkspaceUnavailable( kind ) );
-        }
-
-        RegisterCustomWorkspaces();
-    }
 }

@@ -6,6 +6,65 @@ internal sealed partial class GuiSuite
 {
     private void WorkspaceSwitching()
     {
+        // #647 and #470: a workspace contributes a layout. The shared audit command must keep working without that layout.
+        Test( "Workspace composition can omit Accessibility without disabling the shared audit command",
+            () =>
+        {
+            var runtime = StudioRuntime.Create( configure: services =>
+            {
+                Scripted( services );
+                services.Remove( services.Single( item => item.ImplementationInstance is WorkspaceDescriptor { Kind: WorkspaceKind.Accessibility } ) );
+            } );
+            var studio = Track( new StudioWindow( runtime, "edit" ) );
+            studio.Show();
+            Pump( studio.LoadDemoLiveAsync() );
+            Execute( studio, "workspace-review" );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.CommandUnavailable( "accessibility-audit" ) is null );
+            Check( studio.CommandUnavailable( "workspace-accessibility" ) == UiText.WorkspaceNotIncluded );
+            Execute( studio, "workspace-accessibility" );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && !runtime.Workspaces.Choices.Any( item => item.Kind == WorkspaceKind.Accessibility ) );
+            var saved = new WorkspaceState
+            {
+                Mode = WorkMode.Edit,
+                Workspace = WorkspaceKind.Accessibility
+            };
+            Check( runtime.Workspaces.Current( saved ).Kind == WorkspaceKind.Edit && saved.Workspace == WorkspaceKind.Accessibility );
+            studio.CloseTestSession();
+        } );
+        // #647 and #412: composition order cannot change the picker, and ambiguous or unusable layouts must fail at startup.
+        Test( "Workspace composition validates registrations and preserves picker order",
+            () =>
+        {
+            var all = WorkspaceCatalog.BuiltIn;
+            var layouts = new StudioWorkspaces( all.Reverse() );
+            Check( layouts.Choices.Select( item => item.Kind ).SequenceEqual( all.Select( layout => layout.Kind ) ) );
+            var edit = WorkspaceCatalog.For( WorkspaceKind.Edit );
+            Refuses( all.Add( edit ), WorkspaceKind.Edit );
+            Refuses( all.Remove( edit ), WorkspaceKind.Edit );
+            Refuses( all.Replace( edit, edit with
+            {
+                First = StudioRibbonTab.Compare
+            } ), WorkspaceKind.Edit );
+            Refuses( all.Replace( edit, edit with
+            {
+                Optional = [ StudioRibbonTab.Home ]
+            } ), WorkspaceKind.Edit );
+            return;
+
+            void Refuses( ImmutableArray<WorkspaceDescriptor> descriptors, WorkspaceKind kind )
+            {
+                try
+                {
+                    _ = new StudioWorkspaces( descriptors );
+                }
+                catch ( InvalidOperationException error ) when ( error.Message == UiText.Format( UiText.WorkspaceRegistrationInvalid, kind ) )
+                {
+                    return;
+                }
+                Check( false );
+            }
+        } );
+
         Test( "Workspaces keep their own ribbon tab and arrangement over one session and never touch a draft",
             () =>
         {

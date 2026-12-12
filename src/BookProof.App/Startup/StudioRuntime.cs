@@ -12,6 +12,7 @@ internal sealed class StudioRuntime : IDisposable
     internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
     private readonly WorkspaceLifetime _lifetime;
 
+    internal StudioWorkspaces Workspaces { get; }
     internal StudioOptions Options { get; }
     internal ReviewAnalysis Analysis { get; }
     internal FindingsRegistry Findings { get; }
@@ -49,6 +50,7 @@ internal sealed class StudioRuntime : IDisposable
     private StudioRuntime( ServiceProvider provider, WorkspaceLifetime lifetime )
     {
         _lifetime = lifetime;
+        Workspaces = new( provider.GetServices<WorkspaceDescriptor>() );
         Options = provider.GetRequiredService<IOptions<StudioOptions>>().Value;
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
         Findings = provider.GetRequiredService<FindingsRegistry>();
@@ -114,6 +116,11 @@ internal sealed class StudioRuntime : IDisposable
     {
         var services = new ServiceCollection();
         services.AddSingleton<IConfiguration>( configuration );
+        // Unmigrated workspaces still use the original presets. Extracted workspaces register through the edition manifest.
+        foreach ( var workspace in WorkspaceCatalog.BuiltIn.Where( workspace => workspace.Kind != WorkspaceKind.Accessibility ) )
+        {
+            services.AddSingleton( workspace );
+        }
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )
             .Validate( options => options.IsValid, UiText.InvalidConfiguration );
         if ( analysis is not null )

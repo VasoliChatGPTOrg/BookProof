@@ -22,9 +22,15 @@ def scope_report(root, paths, registry):
             f'{len(owners)} registered packages own {application_share(application, integration, sizes)}.']
     if outside_core != application:
         rows.append(f'Outside Core and Generators, packages own {application_share(outside_core, integration, sizes)}.')
+    producers = {name for name, files in owners.items() if any(sizes[p] for p in files if p in application)}
     if plan := registry.get('functional_owners'):
-        producers = {name for name, files in owners.items() if any(sizes[p] for p in files if p in application)}
         rows.extend(functional_coverage(plan, producers))
+    if workspaces := registry.get('workspaces'):
+        packaged = [name for name, package in workspaces.items() if package in producers]
+        rows.extend(['', f'**{len(packaged)} of {len(workspaces)} built-in workspaces ({len(packaged) / len(workspaces):.1%})** '
+                     'have dedicated packages.'])
+        if packaged:
+            rows.append(f'Workspace packages cover {", ".join(packaged)}.')
     rows.extend(['This measures the source split. Feature acceptance is tracked separately.', '',
                  '| Owner | Application | Tests | Tools |', '| --- | ---: | ---: | ---: |'])
     rows.extend(owner_row(name, paths, sizes) for name, paths in owners.items())
