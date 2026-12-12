@@ -105,4 +105,4 @@ internal sealed class StudioContentCommandRegistry
 
 /// <summary>The source snapshot and dialog lifetime the shell hands to a content command.</summary>
 internal sealed record ContentCommandInvocation( Window Owner, string Source, int Anchor, int Active, LatestOperation.Ticket Work,
-    Func<bool> IsOpen, Func<IStorageProvider> GetStorageProvider, Action<string> PublishStatus );
+    Func<bool> SourceIsCurrent, Func<IStorageProvider> GetStorageProvider, Action<string> PublishStatus );

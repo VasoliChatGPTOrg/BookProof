@@ -238,8 +238,14 @@ public sealed partial class StudioWindow
                 return Task.CompletedTask;
             }
 
-            return command.ExecuteAsync( new( this, input.Source.Text, input.Range.Anchor, input.Range.Active, work,
-                () => !_closed, () => StorageProvider, status => GlobalStatus.Text = status ) );
+            return command.ExecuteAsync( new( this,
+                input.Source.Text,
+                input.Range.Anchor,
+                input.Range.Active,
+                work,
+                () => OwnsSource( input.Source ) && input.Source.DraftUnchanged,
+                () => StorageProvider,
+                status => GlobalStatus.Text = status ) );
         } ),
             id => ContentSelectionUnavailable() ??
             ( commands.Resolve( id, ContentScope( ActiveBuffer! ) ) is null ? UiText.ContentCommandUnavailableForSource : null ) );

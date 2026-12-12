@@ -46,7 +46,7 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
         }
         return;
 
-        bool Current() => work.IsCurrent && invocation.IsOpen();
+        bool Current() => work.IsCurrent && invocation.SourceIsCurrent();
     }
 
     /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
@@ -62,7 +62,7 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
     private async Task<string?> AddDictionaryAsync( ContentCommandInvocation invocation, string? language )
     {
         if ( await storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path ||
-            !invocation.Work.IsCurrent || !invocation.IsOpen() )
+            !invocation.Work.IsCurrent || !invocation.SourceIsCurrent() )
             return null;
         try
         {

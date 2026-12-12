@@ -28,31 +28,54 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
-    // Issues #440 and #653: an explicit online lookup still belongs to the document and command that showed the dialog.
-    private void StaleDictionaryLookupChecks() => Test( "Replacing the revision discards a dictionary dialog's pending online choice",
-        () =>
-        {
-            var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><body><p>river bank</p></body></html>" );
-            PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "bank", 2 );
-            TaskCompletionSource<DictionaryLookupChoice?> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            DictionaryLookupRequest? shown = null;
-            studio.DialogAnswers.DictionaryLookup = request =>
+    private void StaleDictionaryLookupChecks()
+    {
+        // Issues #440 and #653: an explicit online lookup still belongs to the document and command that showed the dialog.
+        Test( "Replacing the revision discards a dictionary dialog's pending online choice",
+            () =>
             {
-                shown = request;
-                return answer.Task;
-            };
-            var lookup = studio.ExecuteAsync( "dictionary-lookup" );
-            WaitForUi( () => shown is not null );
-            Check( shown is { Word: "bank", Language: "en" }, "The dialog did not offer the original revision's word" );
+                var ( studio, lookup, answer ) = OpenPendingDictionaryLookup();
+                var replacement = NavigationBook();
+                Pump( studio.LoadBookAsync( BookSide.Revision, replacement ) );
+                answer.SetResult( new( DictionaryLookupAction.OpenOnline, "bank", "en" ) );
+                Pump( lookup );
+                Check( studio.Links.Opened.Count == 0 && ReferenceEquals( studio.Session.Project.After, replacement ),
+                    "The superseded dictionary lookup opened a page for the previous revision" );
+                studio.CloseTestSession();
+            } );
 
-            var replacement = NavigationBook();
-            Pump( studio.LoadBookAsync( BookSide.Revision, replacement ) );
-            answer.SetResult( new( DictionaryLookupAction.OpenOnline, "bank", "en" ) );
-            Pump( lookup );
-            Check( studio.Links.Opened.Count == 0 && ReferenceEquals( studio.Session.Project.After, replacement ),
-                "The superseded dictionary lookup opened a page for the previous revision" );
-            studio.CloseTestSession();
-        } );
+        // Issue #646: an installed content handler also loses its source when the draft changes in the same editor.
+        Test( "Changing the active draft discards a dictionary dialog's pending online choice",
+            () =>
+            {
+                var ( studio, lookup, answer ) = OpenPendingDictionaryLookup();
+                var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+                var draft = buffer.Draft.Replace( "bank", "shore", StringComparison.Ordinal );
+                studio.Session.UpdateDraft( buffer, draft );
+                answer.SetResult( new( DictionaryLookupAction.OpenOnline, "bank", "en" ) );
+                Pump( lookup );
+                Check( studio.Links.Opened.Count == 0 && buffer.Draft == draft && buffer.Modified,
+                    "The superseded dictionary lookup opened a page or changed the newer draft" );
+                studio.CloseTestSession();
+            } );
+    }
+
+    private ( StudioWindow Studio, Task Lookup, TaskCompletionSource<DictionaryLookupChoice?> Answer ) OpenPendingDictionaryLookup()
+    {
+        var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><body><p>river bank</p></body></html>" );
+        PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "bank", 2 );
+        TaskCompletionSource<DictionaryLookupChoice?> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        DictionaryLookupRequest? shown = null;
+        studio.DialogAnswers.DictionaryLookup = request =>
+        {
+            shown = request;
+            return answer.Task;
+        };
+        var lookup = studio.ExecuteAsync( "dictionary-lookup" );
+        WaitForUi( () => shown is not null );
+        Check( shown is { Word: "bank", Language: "en" }, "The dialog did not offer the original revision's word" );
+        return ( studio, lookup, answer );
+    }
 
     /// <summary>Writes a plain-text StarDict dictionary with the headwords in the given order; returns its information file.</summary>
     private static string WriteLexicon( string folder, string name, params ( string Headword, string Article )[] entries )
