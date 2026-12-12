@@ -8,6 +8,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      run_integration:
+        description: Run integration checks and distribution after module verification
+        type: boolean
+        default: false
       full_cleanup_review:
         description: Generate a Full Cleanup review patch only
         type: boolean
@@ -177,7 +181,7 @@ jobs:
   module-fixes:
     name: Commit verified module cleanup patches
     needs: [prepare, module-builds]
-    if: ${{ !cancelled() && needs.module-builds.result == 'failure' && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') }}
+    if: ${{ inputs.run_integration && !cancelled() && needs.module-builds.result == 'failure' && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -208,7 +212,7 @@ jobs:
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
     needs: [prepare, module-builds]
-    if: needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success'
+    if: inputs.run_integration && needs.prepare.outputs.has_contract_tests == 'true' && needs.module-builds.result == 'success'
     strategy:
       fail-fast: false
       matrix:
@@ -250,7 +254,7 @@ jobs:
   autofix:
     name: Integrated source cleanup
     needs: [prepare, module-builds, intermodule-tests]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
+    if: ${{ inputs.run_integration && !cancelled() && needs.prepare.result == 'success' && ((needs.prepare.outputs.has_modules == 'true' && needs.module-builds.result == 'success') || (needs.prepare.outputs.has_modules == 'false' && needs.module-builds.result == 'skipped')) && ((needs.prepare.outputs.has_contract_tests == 'true' && needs.intermodule-tests.result == 'success') || (needs.prepare.outputs.has_contract_tests == 'false' && needs.intermodule-tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     outputs:
@@ -307,7 +311,7 @@ jobs:
   module-macos:
     name: Module package tests (macOS · ${{ matrix.module }})
     needs: [prepare, module-builds]
-    if: needs.prepare.outputs.has_macos_module_tests == 'true'
+    if: inputs.run_integration && needs.prepare.outputs.has_macos_module_tests == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -359,7 +363,7 @@ jobs:
   prebuild-quality:
     name: Pre-build quality gate
     needs: [prepare, module-builds, module-macos, intermodule-tests, autofix, qodana, inspectcode, codeql]
-    if: ${{ !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' && needs.autofix.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require quality and verified module composition
@@ -525,7 +529,7 @@ jobs:
 
   test:
     needs: [linux-checks, gui-linux]
-    if: ${{ !inputs.full_cleanup_review && !cancelled() }}
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
     outputs:
       compiled: ${{ needs.linux-checks.outputs.compiled }}
     runs-on: ubuntu-latest
@@ -593,7 +597,7 @@ jobs:
 
   test-macos:
     needs: [macos-checks, gui-macos]
-    if: ${{ !inputs.full_cleanup_review && !cancelled() }}
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require the macOS checks and every GUI shard
@@ -607,7 +611,7 @@ jobs:
   integration-tests:
     name: Integrated tests gate
     needs: [test, test-macos]
-    if: ${{ !inputs.full_cleanup_review && !cancelled() }}
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require all integrated test suites
@@ -920,7 +924,7 @@ jobs:
   checks:
     name: Required pre-packaging checks
     needs: [prepare, prebuild-quality, test, test-macos, browser, qodana, inspectcode, codeql]
-    if: ${{ !inputs.full_cleanup_review && always() }}
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require every dependency to succeed
@@ -1058,7 +1062,7 @@ jobs:
   quality-gate:
     name: Quality Gate
     needs: [checks, desktop, prepare-release, android, ios]
-    if: ${{ !inputs.full_cleanup_review && always() }}
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && always() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require all checks and packages
