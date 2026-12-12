@@ -64,15 +64,20 @@ public static partial class BibliographyGeneration
     public static string? GeneratedIn( Book revision ) => GeneratedIn( revision, CancellationToken.None );
 
     /// <summary>Finds the first generated bibliography in reading order, checking for cancellation before each chapter.</summary>
-    public static string? GeneratedIn( Book revision, CancellationToken ct )
+    public static string? GeneratedIn( Book revision, CancellationToken ct ) => GeneratedIn( revision, null, ct );
+
+    /// <summary>When placing a bibliography with the pending drafts, their text supersedes the corresponding committed chapters.</summary>
+    internal static string? GeneratedIn( Book revision, IReadOnlyDictionary<string, string>? drafts, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
         foreach ( var document in revision.Documents )
         {
             ct.ThrowIfCancellationRequested();
-            if ( document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).Any( section =>
+            var hasBibliography = drafts?.TryGetValue( document.Path, out var draft ) == true ? ContainsGeneratedSection( draft, ct ) :
+                document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).Any( section =>
                 BibliographySemantics.IsGeneratedContainer( section.LocalName, section.NamespaceUri, section.GetAttribute( MarkupAttributes.DataBookproofGenerated ),
-                    section.GetAttribute( MarkupAttributes.Class ) ) ) == true )
+                    section.GetAttribute( MarkupAttributes.Class ) ) ) == true;
+            if ( hasBibliography )
                 return document.Path;
         }
 

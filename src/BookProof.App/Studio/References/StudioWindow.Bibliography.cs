@@ -103,11 +103,12 @@ public sealed partial class StudioWindow
         var settings = ProjectBibliographySettings;
         // The project style comes from the one style seam; a saved style that cannot be resolved refuses with its reason.
         var ( choice, scope, existing ) = await Task.Run( () => ( CitationStyles.Choice( library, work.Token ), CitationScope.Collect( library, revision, work.Token ),
-            BibliographyGeneration.GeneratedIn( revision, work.Token ) ),
+            caretDocument is null ? null : BibliographyGeneration.GeneratedIn( revision, work.Token ) ),
             work.Token );
         if ( !current() )
             return null;
-        existing ??= await Session.FindBibliographyInDraftsAsync( caretDocument, work.Token );
+        existing ??= caretDocument is null ? await Session.FindBibliographyForPlacementAsync( work.Token ) :
+            await Session.FindBibliographyInDraftsAsync( caretDocument, work.Token );
         if ( !current() )
             return null;
         if ( existing is not null )

@@ -166,6 +166,15 @@ public sealed partial class EditingSession
         return Task.Run( () => drafts.FirstOrDefault( draft => BibliographyGeneration.ContainsGeneratedSection( draft.Source, ct ) )?.Path, ct );
     }
 
+    /// <summary>Finds an existing bibliography in the same committed chapters and pending drafts that placement would use.</summary>
+    public Task<string?> FindBibliographyForPlacementAsync( CancellationToken ct = default )
+    {
+        ct.ThrowIfCancellationRequested();
+        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var drafts = CaptureRevisionDrafts( revision ).ToDictionary( draft => draft.Path, draft => draft.Source, StringComparer.Ordinal );
+        return Task.Run( () => BibliographyGeneration.GeneratedIn( revision, drafts, ct ), ct );
+    }
+
     /// <summary>
     /// Places a prepared bibliography at the end of the book or in its own document (#392) as one Undo step, with any valid pending
     /// draft as its own preceding checkpoint; returns the path of the document that holds it. The citation library is not changed, and

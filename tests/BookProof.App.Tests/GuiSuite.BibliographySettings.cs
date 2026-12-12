@@ -87,6 +87,42 @@ internal sealed partial class GuiSuite
                 studio.CloseTestSession();
             } );
 
+        // Issue #393: end-of-book placement uses pending drafts, so a draft removing the old generated section
+        // must allow a new preview. Cancel keeps the draft and committed chapter separate.
+        Test( "Bibliography placement previews a replacement when a valid draft removes the old section",
+            () =>
+            {
+                var ( studio, _, _ ) = OpenBibliographyBook();
+                UseBibliographySettings( studio, "Stari izvori", 2, BibliographyPlacement.EndOfBook );
+                var ( first, placing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                InvokeTextDialogButton( first, UiText.BibliographyInsert, placing );
+
+                var session = studio.Session;
+                var revision = session.Project.After!;
+                var path = BibliographyGeneration.GeneratedIn( revision ) ?? throw new CheckFailedException( "The original bibliography was not placed" );
+                var source = revision.GetDocumentSource( path );
+                const string closingTag = "</section>";
+                var start = source.IndexOf( "<section id=\"bibliography\"", StringComparison.Ordinal );
+                var end = source.IndexOf( closingTag, start, StringComparison.Ordinal ) + closingTag.Length;
+                var draft = source.Remove( start, end - start );
+                var buffer = session.Open( BookSide.Revision, path );
+                session.UpdateDraft( buffer, draft );
+                var history = session.HistoryCount;
+
+                var ( preview, closing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                InvokeTextDialogButton( preview, UiText.Cancel, closing );
+                Check( session.HistoryCount == history && buffer is { Modified: true, Error: null } && buffer.Draft == draft &&
+                       session.Project.After!.GetDocumentSource( path ) == source, "Cancelling the replacement changed the draft or committed bibliography" );
+                var ( replacement, confirming ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                Find<TextBox>( replacement, "BibliographyHeading" ).Text = "Novi izvori";
+                InvokeTextDialogButton( replacement, UiText.BibliographyInsert, confirming );
+                var placed = session.Project.After!.GetDocumentSource( path );
+                Check( placed.Contains( "<h2>Novi izvori</h2>", StringComparison.Ordinal ) && !placed.Contains( "Stari izvori", StringComparison.Ordinal ) &&
+                       !session.HasDrafts && BibliographyGeneration.GeneratedIn( session.Project.After! ) == path,
+                    "Placement did not apply the draft removal and insert the replacement" );
+                studio.CloseTestSession();
+            } );
+
         // Issue #393 (optional uncited explicitly included records, cancel and actual References ribbon integration):
         // the native dialog saves the selection only on confirmation, and the insertion preview reads that selection.
         Test( "Bibliography settings explicitly include an uncited project record in the insertion preview",
