@@ -42,8 +42,8 @@ public sealed class FindingsRegistry
 
     /// <summary>
     /// Publishes the result of <paramref name="snapshot"/>'s run when that run is still the latest of its source and context,
-    /// was not cancelled, and checked the current book and draft inputs. Committed validation can finish while a draft
-    /// changes, provided it does not replace a result of a newer version. Returns whether the result was published.
+    /// was not cancelled, and checked the current book and draft inputs. Each finding must belong to its position in the
+    /// run. Committed validation can finish while a draft changes, provided it does not replace a result of a newer version.
     /// </summary>
     public bool Publish( FindingsSnapshot snapshot )
     {
@@ -58,6 +58,9 @@ public sealed class FindingsRegistry
             }
             return false;
         }
+        if ( !snapshot.HasRunIdentities() )
+            return false;
+
         state.State = snapshot.Failure is null ? FindingsRunState.Completed : FindingsRunState.Failed;
         state.Published = snapshot;
         Changed?.Invoke( run.Input.Context, run.Source );

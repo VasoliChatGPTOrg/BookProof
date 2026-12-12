@@ -228,8 +228,8 @@ internal sealed partial class CoreSuite
                 bool Open( int index ) => resolved.Findings[ index ].Resolution == FindingResolution.Open;
             } );
 
-        // Issue #602 (typed identity and context ownership): two registry instances cannot interpret each other's finding IDs.
-        await Test( "Findings from another registry cannot be corrected even when both checked the same session",
+        // Issue #602 (typed identity and context ownership): a finding ID identifies one row of one registry run.
+        await Test( "Foreign and duplicate finding identities cannot be published or corrected",
             async () =>
             {
                 var session = await RegistrySession();
@@ -243,6 +243,30 @@ internal sealed partial class CoreSuite
                 Check( current.Findings[ 0 ].Id != foreign.Findings[ 0 ].Id && !active.IsCurrent( session, foreign.Findings[ 0 ] ) &&
                        active.Refusal( session, foreign.Findings[ 0 ], new( BookSide.Revision, false ), FindingAction.Correct ) == FindingRefusal.Stale,
                     "A foreign finding was mistaken for a current finding and could be corrected" );
+
+                var nextRun = active.Begin( FindingSource.Proofing, input );
+                var next = FindingsSnapshot.ForProofing( nextRun, [ issue, new( "book.xhtml", new( 2, 1 ), "z" ) ], [] );
+                var changes = 0;
+                active.Changed += ( _, _ ) => changes ++;
+
+                Check( !active.Publish( next with
+                {
+                    Findings = next.Findings.SetItem( 1, foreign.Findings[ 0 ] )
+                } )
+                    && !active.Publish( next with
+                    {
+                        Findings = next.Findings.SetItem( 1, next.Findings[ 0 ] )
+                    } )
+                    && !active.Publish( next with
+                    {
+                        Findings = default
+                    } )
+                    && ReferenceEquals( active.Current( session, FindingSource.Proofing ), current )
+                    && active.RunState( session, FindingSource.Proofing ) == FindingsRunState.Running
+                    && changes == 0,
+                    "Invalid finding identities disturbed the running check or previous result" );
+                Check( active.Publish( next ) && changes == 1 && active.IsCurrent( session, next.Findings[ 1 ] ),
+                    "The same run could not publish its valid result" );
             } );
 
         // Issue #602 (corrections target the editable canonical session only; read-only behavior): the read-only original,
