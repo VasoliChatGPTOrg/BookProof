@@ -283,6 +283,16 @@ internal static class LexiconChecks
                     && LexicalLookup.WordInMarkup( markup, In( "</p>" ), In( ", " ) ) == "друга" && LexicalLookup.WordInMarkup( markup, 0, In( "Prva" ) ) is null && LexicalLookup.WordInMarkup( markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
                     "The word of a caret or selection in markup is a tag name, or the first selected word is missed" );
 
+                // #440 and #653: a closing bracket in an attribute, processing instruction or comment is not visible text.
+                const string hidden = "<?author before > instruction?><p title='before > attribute'><!-- before > comment -->visible.</p>";
+                foreach ( var word in new[] { "instruction", "attribute", "comment" } )
+                {
+                    var offset = hidden.IndexOf( word, StringComparison.Ordinal );
+                    Check( LexicalLookup.WordInMarkup( hidden, offset, offset ) is null &&
+                           LexicalLookup.WordInMarkup( hidden, offset, hidden.Length ) == "visible",
+                        "The lookup included text hidden inside markup" );
+                }
+
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
                 var serbian = Find( all, "sat", "sr-Latn-RS" );
                 var inEnglish = Find( all, "sat", "en-US" );

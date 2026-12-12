@@ -107,34 +107,69 @@ public static class LexicalLookup
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
+        var text = Text( source, start, out var caretInMarkup );
 
         if ( start == end )
-            return InTag( start ) ? null : WordAt( Text( source ), start );
+            return caretInMarkup ? null : WordAt( text, start );
         for ( var offset = start; offset < end; offset ++ )
         {
-            if ( IsWordCharacter( source[ offset ] ) && !InTag( offset ) )
-                return WordAt( Text( source ), offset );
+            if ( IsWordCharacter( text[ offset ] ) )
+                return WordAt( text, offset );
         }
 
         return null;
-
-        bool InTag( int offset ) => offset > 0 && source.LastIndexOf( '<', offset - 1 ) > source.LastIndexOf( '>', offset - 1 );
     }
 
-    /// <summary>The source with every tag blanked, so a word never runs into a tag name; offsets stay the same.</summary>
-    private static string Text( string source )
+    /// <summary>Blanks tags, comments and processing instructions without shifting source offsets.</summary>
+    private static string Text( string source, int caret, out bool caretInMarkup )
     {
         var text = source.ToCharArray();
-        var inTag = false;
-        for ( var index = 0; index < text.Length; index ++ )
+        caretInMarkup = false;
+        var start = source.IndexOf( '<' );
+        while ( start >= 0 )
         {
-            inTag = text[ index ] == '<' || inTag;
-            var closes = text[ index ] == '>';
-            text[ index ] = inTag ? ' ' : text[ index ];
-            inTag &= !closes;
+            var end = MarkupEnd( source, start );
+            caretInMarkup |= caret > start && caret < end;
+            text.AsSpan( start, end - start ).Fill( ' ' );
+            start = source.IndexOf( '<', end );
         }
 
         return new( text );
+    }
+
+    private static int MarkupEnd( string source, int start )
+    {
+        var markup = source.AsSpan( start );
+        if ( markup.StartsWith( "<!--", StringComparison.Ordinal ) )
+            return EndAfter( source, start + 4, "-->" );
+        if ( markup.StartsWith( "<?", StringComparison.Ordinal ) )
+            return EndAfter( source, start + 2, "?>" );
+
+        var quote = '\0';
+        for ( var position = start + 1; position < source.Length; position ++ )
+        {
+            var character = source[ position ];
+            if ( quote != '\0' )
+            {
+                if ( character == quote )
+                {
+                    quote = '\0';
+                }
+            }
+            else if ( character is '\'' or '"' )
+            {
+                quote = character;
+            }
+            else if ( character == '>' )
+                return position + 1;
+        }
+        return source.Length;
+    }
+
+    private static int EndAfter( string source, int start, string terminator )
+    {
+        var end = source.IndexOf( terminator, start, StringComparison.Ordinal );
+        return end >= 0 ? end + terminator.Length : source.Length;
     }
 
     /// <summary>The dictionaries nearest to <paramref name="language"/>: those of its primary language, else those without a language.</summary>
