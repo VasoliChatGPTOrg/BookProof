@@ -1,62 +1,7 @@
-using System.Net;
-using System.Text.RegularExpressions;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.App.Lexicon;
-
-/// <summary>The wording of look-up results, shared by the dialog and its checks.</summary>
-internal static partial class DictionaryLookupText
-{
-    internal static string Status( LexicalLookupResult result )
-    {
-        var status = result.Status switch
-        {
-            LexicalLookupStatus.Found => UiText.Format( DictionaryUiText.DictionaryLookupFound, result.Matches.Length, result.Word ),
-            LexicalLookupStatus.NotFound => UiText.Format( DictionaryUiText.DictionaryLookupNotFound, result.Word ),
-            LexicalLookupStatus.NoDictionary => UiText.Format( DictionaryUiText.DictionaryLookupNoDictionary, result.Language ?? DictionaryUiText.DictionaryLookupNoLanguage ),
-            LexicalLookupStatus.Incomplete => DictionaryUiText.DictionaryLookupIncomplete,
-            _ => DictionaryUiText.DictionaryLookupNoWord
-        };
-        return string.Join( Environment.NewLine, result.Failures.Select( failure => Row( failure.Dictionary.Source, failure.Reason ) ).Prepend( status ) );
-    }
-
-    /// <summary>An article with the dictionary it comes from, so every answer carries its attribution.</summary>
-    internal static string Row( LexicalMatch match ) => UiText.Format( DictionaryUiText.DictionaryLookupMatchRow,
-        match.Entry.Headword,
-        match.Dictionary.Name,
-        match.Kind switch
-        {
-            LexicalMatchKind.Exact => DictionaryUiText.DictionaryLookupMatchExact,
-            LexicalMatchKind.CaseFolded => DictionaryUiText.DictionaryLookupMatchCase,
-            LexicalMatchKind.Inflected => DictionaryUiText.DictionaryLookupMatchForm,
-            _ => DictionaryUiText.DictionaryLookupMatchScript
-        },
-        Article( match.Entry ) );
-
-    /// <summary>The article as plain text: markup is shown as its text and never interpreted.</summary>
-    private static string Article( LexicalEntry entry ) => string.Join( "\n",
-        entry.Parts
-            .Select( part => part.Kind switch
-            {
-                LexicalTextKind.Plain => part.Text.Trim(),
-                LexicalTextKind.Phonetic => "/" + part.Text.Trim() + "/",
-                _ => WebUtility.HtmlDecode( Tag().Replace( part.Text, " " ) ).Trim()
-            } )
-            .Where( text => text.Length > 0 ) );
-
-    internal static string Row( LexicalDictionaryInfo info ) => string.Join( "\n",
-        new[]
-        {
-            UiText.Format( DictionaryUiText.DictionaryLookupDictionaryRow, info.Name, info.Language ?? DictionaryUiText.DictionaryLookupNoLanguage, info.WordCount ), info.Author, info.Description, info.Source
-        }
-            .Where( line => !string.IsNullOrWhiteSpace( line ) ) );
-
-    internal static string Row( string path, string reason ) => UiText.Format( DictionaryUiText.DictionaryLookupUnavailableRow, path, reason );
-
-    [ GeneratedRegex( "<[^>]*>" ) ]
-    private static partial Regex Tag();
-}
 
 /// <summary>
 /// Looks a word up in the imported dictionaries of its language (#440) and lists them with their attribution. The

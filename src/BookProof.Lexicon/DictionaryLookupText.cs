@@ -1,0 +1,95 @@
+using System.Globalization;
+using System.Net;
+using System.Text;
+using Vipl.BookProof.Lexicon.Localization;
+
+namespace Vipl.BookProof.Lexicon;
+
+/// <summary>The wording of look-up results, shared by the dialog and its checks.</summary>
+public static class DictionaryLookupText
+{
+    public static string Status( LexicalLookupResult result )
+    {
+        var status = result.Status switch
+        {
+            LexicalLookupStatus.Found => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupFound, result.Matches.Length, result.Word ),
+            LexicalLookupStatus.NotFound => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupNotFound, result.Word ),
+            LexicalLookupStatus.NoDictionary => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupNoDictionary, result.Language ?? DictionaryUiText.DictionaryLookupNoLanguage ),
+            LexicalLookupStatus.Incomplete => DictionaryUiText.DictionaryLookupIncomplete,
+            _ => DictionaryUiText.DictionaryLookupNoWord
+        };
+        return string.Join( Environment.NewLine, result.Failures.Select( failure => Row( failure.Dictionary.Source, failure.Reason ) ).Prepend( status ) );
+    }
+
+    /// <summary>An article with the dictionary it comes from, so every answer carries its attribution.</summary>
+    public static string Row( LexicalMatch match ) => string.Format( CultureInfo.CurrentCulture,
+        DictionaryUiText.DictionaryLookupMatchRow,
+        match.Entry.Headword,
+        match.Dictionary.Name,
+        match.Kind switch
+        {
+            LexicalMatchKind.Exact => DictionaryUiText.DictionaryLookupMatchExact,
+            LexicalMatchKind.CaseFolded => DictionaryUiText.DictionaryLookupMatchCase,
+            LexicalMatchKind.Inflected => DictionaryUiText.DictionaryLookupMatchForm,
+            _ => DictionaryUiText.DictionaryLookupMatchScript
+        },
+        Article( match.Entry ) );
+
+    /// <summary>The article as plain text: markup is shown as its text and never interpreted.</summary>
+    private static string Article( LexicalEntry entry ) => string.Join( "\n",
+        entry.Parts
+            .Select( part => part.Kind switch
+            {
+                LexicalTextKind.Plain => part.Text.Trim(),
+                LexicalTextKind.Phonetic => "/" + part.Text.Trim() + "/",
+                _ => ArticleMarkup( part.Text )
+            } )
+            .Where( text => text.Length > 0 ) );
+
+    public static string Row( LexicalDictionaryInfo info ) => string.Join( "\n",
+        new[]
+        {
+            string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupDictionaryRow, info.Name, info.Language ?? DictionaryUiText.DictionaryLookupNoLanguage, info.WordCount ), info.Author, info.Description, info.Source
+        }
+            .Where( line => !string.IsNullOrWhiteSpace( line ) ) );
+
+    public static string Row( string path, string reason ) => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupUnavailableRow, path, reason );
+
+    /// <summary>Decode entities only in visible text runs. Keep CDATA literal and adjacent inline fragments joined.</summary>
+    private static string ArticleMarkup( string source )
+    {
+        if ( !source.Contains( '<' ) )
+            return WebUtility.HtmlDecode( source ).Trim();
+
+        var article = new StringBuilder();
+        var copied = 0;
+        foreach ( var node in LexicalMarkup.Nodes( source, allowComparisons: true ) )
+        {
+            AppendText( node.Start );
+            if ( node.Literal is { } literal )
+            {
+                article.Append( source.AsSpan( literal ) );
+            }
+            else if ( !node.Inline )
+            {
+                article.Append( ' ' );
+            }
+            copied = node.End;
+        }
+        AppendText( source.Length );
+        return article.ToString().Trim();
+
+        void AppendText( int end )
+        {
+            var text = source.AsSpan( copied, end - copied );
+            if ( text.Contains( '&' ) )
+            {
+                article.Append( WebUtility.HtmlDecode( text.ToString() ) );
+            }
+            else
+            {
+                article.Append( text );
+            }
+        }
+    }
+}

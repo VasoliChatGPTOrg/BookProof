@@ -65,7 +65,6 @@ public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Wor
 public static partial class LexicalLookup
 {
     private const string Serbian = "sr";
-    private const string CDataStart = "<![CDATA[", CDataEnd = "]]>";
     private static readonly char[] InnerWordMarks = [ '\'', '’', '-', '‑' ];
 
     /// <summary>
@@ -142,87 +141,30 @@ public static partial class LexicalLookup
         caretInMarkup = false;
         literalRuns = [];
         invisibleRuns = [];
-        var start = source.IndexOf( '<' );
-        while ( start >= 0 )
+        foreach ( var node in LexicalMarkup.Nodes( source ) )
         {
-            if ( source.AsSpan( start ).StartsWith( CDataStart, StringComparison.Ordinal ) &&
-                source.IndexOf( CDataEnd, start + CDataStart.Length, StringComparison.Ordinal ) is >= 0 and var literalEnd )
+            if ( node.Literal is { } literal )
             {
-                var literalStart = start + CDataStart.Length;
-                var next = literalEnd + CDataEnd.Length;
-                caretInMarkup |= caret > start && caret < literalStart || caret > literalEnd && caret < next;
-                text.AsSpan( start, CDataStart.Length ).Fill( ' ' );
-                text.AsSpan( literalEnd, CDataEnd.Length ).Fill( ' ' );
-                literalRuns.Add( literalStart .. literalEnd );
-                invisibleRuns.Add( start .. literalStart );
-                invisibleRuns.Add( literalEnd .. next );
-                start = source.IndexOf( '<', next );
+                var literalStart = literal.Start.Value;
+                var literalEnd = literal.End.Value;
+                caretInMarkup |= caret > node.Start && caret < literalStart || caret > literalEnd && caret < node.End;
+                text.AsSpan( node.Start, literalStart - node.Start ).Fill( ' ' );
+                text.AsSpan( literalEnd, node.End - literalEnd ).Fill( ' ' );
+                literalRuns.Add( literal );
+                invisibleRuns.Add( node.Start .. literalStart );
+                invisibleRuns.Add( literalEnd .. node.End );
                 continue;
             }
 
-            var invisibleEnd = CommentOrInstructionEnd( source, start );
-            var end = invisibleEnd ?? MarkupEnd( source, start );
-            if ( invisibleEnd is not null || InlineFormattingTag().IsMatch( source.AsSpan( start, end - start ) ) )
+            if ( node.Inline )
             {
-                invisibleRuns.Add( start .. end );
+                invisibleRuns.Add( node.Start .. node.End );
             }
-            caretInMarkup |= caret > start && caret < end;
-            text.AsSpan( start, end - start ).Fill( ' ' );
-            start = source.IndexOf( '<', end );
+            caretInMarkup |= caret > node.Start && caret < node.End;
+            text.AsSpan( node.Start, node.End - node.Start ).Fill( ' ' );
         }
 
         return new( text );
-    }
-
-    private static int MarkupEnd( string source, int start )
-    {
-        var documentType = source.AsSpan( start ).StartsWith( "<!DOCTYPE", StringComparison.OrdinalIgnoreCase );
-        var internalSubset = false;
-        var quote = '\0';
-        for ( var position = start + 1; position < source.Length; position ++ )
-        {
-            switch ( source[ position ] )
-            {
-                case var closing when quote != '\0' && closing == quote:
-                    quote = '\0';
-                    break;
-                case var opening when quote == '\0' && opening is '\'' or '"':
-                    quote = opening;
-                    break;
-                case '[' when documentType && quote == '\0':
-                    internalSubset = true;
-                    break;
-                case ']' when internalSubset && quote == '\0':
-                    internalSubset = false;
-                    break;
-                case '<' when internalSubset && quote == '\0' && CommentOrInstructionEnd( source, position ) is { } nestedEnd:
-                    position = nestedEnd - 1;
-                    break;
-                case '>' when quote == '\0' && !internalSubset:
-                    return position + 1;
-            }
-        }
-        return source.Length;
-    }
-
-    private static int? CommentOrInstructionEnd( string source, int start )
-    {
-        var markup = source.AsSpan( start );
-        if ( markup.StartsWith( "<!--", StringComparison.Ordinal ) )
-            return EndAfter( source, start + 4, "-->" );
-        if ( markup.StartsWith( "<?", StringComparison.Ordinal ) )
-            return EndAfter( source, start + 2, "?>" );
-        return null;
-    }
-
-    // Formatting can split a word without adding whitespace. Blocks, breaks and reference markers remain separators.
-    [ GeneratedRegex( @"^</?(?:[a-z_][a-z0-9_.-]*:)?(?:b|bdi|bdo|em|i|mark|s|small|span|strong|u)(?=[\s/>])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant ) ]
-    private static partial Regex InlineFormattingTag();
-
-    private static int EndAfter( string source, int start, string terminator )
-    {
-        var end = source.IndexOf( terminator, start, StringComparison.Ordinal );
-        return end >= 0 ? end + terminator.Length : source.Length;
     }
 
     private readonly record struct DecodedReference( int SourceOffset, int TextOffset, int SourceLength, int TextLength );
