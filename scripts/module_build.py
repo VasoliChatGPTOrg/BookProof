@@ -34,6 +34,7 @@ GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
 BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 SOURCE_COMMIT = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
+SOURCE_REPOSITORY = 'https://github.com/VasoliChatGPTOrg/BookProof'
 
 
 def canonical(value):
@@ -253,7 +254,7 @@ def write_references(root, composition):
         shutil.copy2(settings, work / 'BookProof.Integrated.slnx.DotSettings')
 
 
-def package_matches(path, module):
+def package_matches(path, module, source_commit):
     with zipfile.ZipFile(path) as archive:
         members = archive.infolist()
         names = [member.filename for member in members if member.filename.lower().endswith('.nuspec')]
@@ -269,6 +270,11 @@ def package_matches(path, module):
     if (metadata is None
             or metadata.findtext('{*}id', '').lower() != module['id'].lower()
             or metadata.findtext('{*}version', '').lower() != module['version'].lower()):
+        return False
+    repository = metadata.find('{*}repository')
+    if (repository is None or repository.get('type') != 'git'
+            or repository.get('url') != SOURCE_REPOSITORY or repository.get('commit') != source_commit):
+        print(f'{path.name}: expected repository metadata for {source_commit}', flush=True)
         return False
 
     # Some declared dependencies are compile-time only (for example Generators).
@@ -292,7 +298,7 @@ def verified_receipt(path, receipt, module):
         if (SOURCE_COMMIT.fullmatch(value['source_commit'])
                 and value == {'fingerprint': module['fingerprint'], 'sha256': file_sha(path),
                               'source_commit': value['source_commit']}
-                and package_matches(path, module)):
+                and package_matches(path, module, value['source_commit'])):
             return value
     except (ValueError, OSError, KeyError, AttributeError, TypeError, zipfile.BadZipFile, ET.ParseError):
         pass
@@ -363,16 +369,17 @@ def cached_receipt(root, module):
     return verified_receipt(package, package.with_suffix('.nupkg.json'), module)
 
 
-def build_one(root, module, jb, report_dir, codeql=None):
+def build_one(root, module, jb, report_dir, codeql=None, *, source_commit):
     """One shared sequential pipeline; a failed inspection cannot publish."""
     feed = root / WORK / 'feed'
     inspect_projects(root, module, [module['project']], 'source', jb, report_dir, codeql)
     with_build = ('-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + module['id'])
     invoke(root, 'dotnet', 'build', module['project'], *with_build)
     invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
+           '-p:RepositoryUrl=' + SOURCE_REPOSITORY, '-p:RepositoryType=git', '-p:RepositoryCommit=' + source_commit,
            '-o', str(feed), *with_build)
     destination = feed / package_name(module)
-    if not destination.is_file() or not package_matches(destination, module):
+    if not destination.is_file() or not package_matches(destination, module, source_commit):
         raise RuntimeError(f'Expected exact package {destination.name}')
     inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
     # Own tests consume the isolated candidate package. Only after they pass
@@ -424,7 +431,7 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None, *, so
             for dep in dependency_closure(module, by_id):
                 name = package_name(by_id[dep])
                 shutil.copy2(root / WORK / 'feed' / name, local_feed / name)
-            package = build_one(checkout, module, jb, report_dir, codeql)
+            package = build_one(checkout, module, jb, report_dir, codeql, source_commit=source_commit)
             destination = root / WORK / 'feed' / package.name
             shutil.copy2(package, destination)
             return destination
@@ -469,7 +476,7 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
         report_dir = root / REPORTS / m['id']
         if workers == 1:
             checkout_submodules(root, m['submodules'])
-            return build_one(root, m, jb, report_dir, codeql)
+            return build_one(root, m, jb, report_dir, codeql, source_commit=source_commit)
         return build_isolated(root, composition, m, jb, report_dir, codeql, source_commit=source_commit)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -531,7 +538,7 @@ def verify(root):
         path = work / 'feed' / name
         if (m['package'] != name or m['dependencies'] != planned['resolved_dependencies']
                 or not SOURCE_COMMIT.fullmatch(m.get('source_commit', ''))
-                or file_sha(path) != m['sha256'] or not package_matches(path, planned)):
+                or file_sha(path) != m['sha256'] or not package_matches(path, planned, m['source_commit'])):
             raise ValueError(f'Invalid composition package: {m["id"]}')
     # Regenerate the references from this checkout, rather than trusting
     # downloaded MSBuild XML.

@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_receipt, cached_receipt, materialize, build_one, build_isolated, run_contract, native_test_matrix, file_sha, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_receipt, cached_receipt, materialize, build_one, build_isolated, run_contract, native_test_matrix, file_sha, WORK, CACHE, SOURCE_REPOSITORY
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
@@ -30,6 +30,10 @@ def module(name, dependencies=()):
 def inputs(modules):
     return {p: ('100644', 'a') for m in modules
             for p in [m['project'], m['tests'][0]['project']]}
+
+
+def package_repository(commit, url=SOURCE_REPOSITORY):
+    return f'<repository type="git" url="{url}" commit="{commit}"/>'
 
 
 class ModuleBuildTests(unittest.TestCase):
@@ -150,7 +154,8 @@ class ModuleBuildTests(unittest.TestCase):
             root = Path(tmp)
             (root / WORK / 'feed').mkdir(parents=True)
 
-            def fake_build(checkout, m, *args):
+            def fake_build(checkout, m, *args, source_commit):
+                self.assertEqual(FIRST_COMMIT, source_commit)
                 package = checkout / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
                 package.write_bytes(b'candidate')
                 return package
@@ -326,12 +331,31 @@ class ModuleBuildTests(unittest.TestCase):
                 with self.subTest(path=path, size=len(data)):
                     with zipfile.ZipFile(package, 'w') as archive:
                         archive.writestr('Generators.nuspec',
-                                         f'<package><metadata><id>{planned["id"]}</id><version>{planned["version"]}</version></metadata></package>')
+                                         f'<package><metadata><id>{planned["id"]}</id><version>{planned["version"]}</version>'
+                                         f'{package_repository(FIRST_COMMIT)}</metadata></package>')
                         if path:
                             archive.writestr(path, data)
                     receipt.write_text(json.dumps({'fingerprint': planned['fingerprint'], 'sha256': file_sha(package),
                                                    'source_commit': FIRST_COMMIT}))
                     self.assertEqual(accepted, verified_receipt(package, receipt, planned) is not None)
+
+    def test_receipt_must_match_package_repository_provenance(self):
+        # #663: a receipt must describe the source recorded inside the package, even if both agree on its bytes.
+        candidate = module('A')
+        planned = plan({'schema': 1, 'modules': [candidate]}, inputs([candidate]))['modules'][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            package, receipt = Path(tmp) / 'A.nupkg', Path(tmp) / 'A.json'
+            for repository, accepted in (('', False), (package_repository(SECOND_COMMIT), False),
+                                         (package_repository(FIRST_COMMIT, 'https://example.com/BookProof'), False),
+                                         (package_repository(FIRST_COMMIT), True)):
+                with self.subTest(repository=repository):
+                    with zipfile.ZipFile(package, 'w') as archive:
+                        archive.writestr('A.nuspec', f'<package><metadata><id>{planned["id"]}</id>'
+                                         f'<version>{planned["version"]}</version>{repository}</metadata></package>')
+                    evidence = {'fingerprint': planned['fingerprint'], 'sha256': file_sha(package),
+                                'source_commit': FIRST_COMMIT}
+                    receipt.write_text(json.dumps(evidence))
+                    self.assertEqual(evidence if accepted else None, verified_receipt(package, receipt, planned))
 
     def test_receipt_and_package_identity_do_not_override_dependency_lock(self):
         # #663: verified content must restore the exact same declared packages.
@@ -353,6 +377,7 @@ class ModuleBuildTests(unittest.TestCase):
                     with zipfile.ZipFile(package, 'w') as archive:
                         archive.writestr('B.nuspec', '<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">'
                                          f'<metadata><id>{consumer["id"]}</id><version>{consumer["version"]}</version>'
+                                         f'{package_repository(FIRST_COMMIT)}'
                                          '<dependencies><group targetFramework="net11.0">'
                                          f'<dependency id="{name}" version="{requirement}"/>'
                                          '</group></dependencies></metadata></package>')
@@ -383,6 +408,9 @@ class ModuleBuildTests(unittest.TestCase):
                 if args[:2] != ('dotnet', 'pack'):
                     return
                 package_id = next(a.split('=', 1)[1] for a in args if a.startswith('-p:BookProofBuildingModule='))
+                source_commit = next(a.split('=', 1)[1] for a in args if a.startswith('-p:RepositoryCommit='))
+                self.assertIn('-p:RepositoryUrl=' + SOURCE_REPOSITORY, args)
+                self.assertIn('-p:RepositoryType=git', args)
                 props = ET.parse(root / WORK / 'ModuleVersions.props')
                 version = next(group.findtext('PackageVersion') for group in props.iter('PropertyGroup')
                                if group.findtext('PackageId') == package_id)
@@ -390,7 +418,7 @@ class ModuleBuildTests(unittest.TestCase):
                 with zipfile.ZipFile(path, 'w') as archive:
                     archive.writestr(package_id + '.nuspec',
                                      '<package><metadata><id>' + package_id + '</id><version>' +
-                                     version + '</version></metadata></package>')
+                                     version + '</version>' + package_repository(source_commit) + '</metadata></package>')
                 builds.append(package_id)
 
             with patch('module_build.invoke', side_effect=fake_invoke), patch('module_build.inspect_projects'):
@@ -448,7 +476,7 @@ class ModuleBuildTests(unittest.TestCase):
                 package = root / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
                 with zipfile.ZipFile(package, 'w') as archive:
                     archive.writestr(m['id'] + '.nuspec', '<package><metadata><id>' + m['id'] +
-                                     '</id><version>' + m['version'] + '</version></metadata></package>')
+                                     '</id><version>' + m['version'] + '</version>' + package_repository(source_commit) + '</metadata></package>')
                 if m['id'].endswith('.A'):
                     a_finished.set()
                 return package
@@ -462,7 +490,7 @@ class ModuleBuildTests(unittest.TestCase):
             with patch('module_build.inspect_projects', side_effect=RuntimeError('finding')), \
                     patch('module_build.invoke') as invoke:
                 with self.assertRaisesRegex(RuntimeError, 'finding'):
-                    build_one(Path(tmp), m, 'jb', Path(tmp))
+                    build_one(Path(tmp), m, 'jb', Path(tmp), source_commit=FIRST_COMMIT)
                 invoke.assert_not_called()
 
     def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
@@ -485,7 +513,7 @@ class ModuleBuildTests(unittest.TestCase):
                 package = root / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
                 with zipfile.ZipFile(package, 'w') as archive:
                     archive.writestr(m['id'] + '.nuspec', '<package><metadata><id>' + m['id'] +
-                                     '</id><version>' + m['version'] + '</version></metadata></package>')
+                                     '</id><version>' + m['version'] + '</version>' + package_repository(source_commit) + '</metadata></package>')
                 return package
 
             with patch('module_build.build_isolated', side_effect=fake_build):
