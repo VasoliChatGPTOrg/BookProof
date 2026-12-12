@@ -15,7 +15,7 @@ internal enum CommandTone
 /// declare the source capabilities its handlers must cover.
 /// </summary>
 internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null,
-    CommandTone Tone = CommandTone.Neutral, string? Icon = null, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null ) : ICommandDeclaration;
+    CommandTone Tone = CommandTone.Neutral, string? Icon = null, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null ) : ICommandDeclaration, ISearchableCommand;
 
 internal enum ShortcutScope
 {
@@ -51,8 +51,6 @@ internal sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = Shortc
 internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList<CommandDefinition>>? definitions = null )
     : CommandRegistry<CommandDefinition>( unavailable, definitions ?? Catalog )
 {
-    private const int MaximumResults = 60;
-
     private static IReadOnlyList<CommandDefinition> Catalog() => StudioCommandCatalog.Definitions;
 
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
@@ -79,20 +77,11 @@ internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyLi
         .Where( group => group.Count() > 1 )
         .Select( group => $"{group.Key}" );
 
-    internal IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra )
-    {
-        var terms = query.Split( ' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries );
-        return Definitions
-            .Concat( extra )
-            .Where( definition => terms.All( term => ( definition.Title + " " + definition.Category + " " + definition.Id ).Contains( term, StringComparison.OrdinalIgnoreCase ) || Compact( definition.Title + definition.Id ).Contains( Compact( term ), StringComparison.OrdinalIgnoreCase ) ) )
-            .OrderByDescending( definition => definition.Title.StartsWith( query, StringComparison.OrdinalIgnoreCase ) )
-            .ThenBy( definition => definition.Category, StringComparer.Ordinal )
-            .ThenBy( definition => definition.Title, StringComparer.Ordinal )
-            .Take( MaximumResults )
-            .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category, definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
+    internal IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra ) =>
+        CommandSearch.Find( query, Definitions.Concat( extra ) )
+            .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category,
+                definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
             .ToArray();
-        static string Compact( string value ) => new( value.Where( char.IsLetterOrDigit ).ToArray() );
-    }
 
     internal static string? Shortcut( KeyEventArgs key, bool source = false )
     {
