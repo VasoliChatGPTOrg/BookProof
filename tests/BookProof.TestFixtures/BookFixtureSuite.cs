@@ -6,7 +6,7 @@ using CultureInfo = System.Globalization.CultureInfo;
 namespace Vipl.BookProof.TestFixtures;
 
 /// <summary>Runs independent domain and print scenarios with the same fixtures and reports every failure.</summary>
-public abstract class BookFixtureSuite
+public abstract partial class BookFixtureSuite
 {
     private int _passed, _failed;
 

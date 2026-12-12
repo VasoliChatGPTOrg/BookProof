@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using static Vipl.BookProof.Core.JsonFields;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>Reads the JSON the Zotero API returns, desktop or web, into provider-independent records.</summary>
 internal static class ZoteroItems

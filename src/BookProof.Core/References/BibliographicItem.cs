@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>An opaque, case-sensitive identity within a provider's library.</summary>
@@ -11,7 +13,8 @@ public sealed record BibliographicKey( string Provider, string Library, string I
 
 public sealed record BibliographicCreator( string Role, string? Family = null, string? Given = null, string? Literal = null )
 {
-    internal bool IsValid => !string.IsNullOrWhiteSpace( Role ) &&
+    [ JsonIgnore ]
+    public bool IsValid => !string.IsNullOrWhiteSpace( Role ) &&
         !( string.IsNullOrWhiteSpace( Family ) && string.IsNullOrWhiteSpace( Given ) && string.IsNullOrWhiteSpace( Literal ) );
 
     internal long HistoryBytes => CitationLibrary.TextBytes( Role, Family, Given, Literal );
@@ -34,7 +37,8 @@ public sealed record BibliographicMetadata
     public string? Container { get; init; }
     public ImmutableArray<BibliographicCreator> Creators { get; init; } = [];
 
-    internal bool IsValid => !Creators.IsDefault && Creators.All( creator => creator is { IsValid: true } );
+    [ JsonIgnore ]
+    public bool IsValid => !Creators.IsDefault && Creators.All( creator => creator is { IsValid: true } );
 
     internal long HistoryBytes => CitationLibrary.TextBytes( Type, Title, Date, Edition, Doi, Isbn, Issn, Language, Container ) +
         Creators.Sum( creator => creator.HistoryBytes );

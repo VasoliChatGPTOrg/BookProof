@@ -2,10 +2,7 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private const string CitationChapter = "chapter.xhtml";
-    private const string CitationLead = "Увод 📖 ";
     private const string CitationQuote = "(Жић, 2024)";
-    private const string CitationParagraph = "<p id='ref'>" + CitationLead + "(<em>Жић</em>, 2024)</p>";
 
     private static CitationLibrary CitedWorks()
     {
@@ -40,9 +37,6 @@ internal sealed partial class CoreSuite
             Occurrences = [ occurrence ]
         };
     }
-
-    private static Task<Book> CitationBook() => ChapterBook( ( CitationChapter, "<h1>Title</h1>\n" + CitationParagraph ),
-        ( "appendix.xhtml", "<p>Appendix</p>" ) );
 
     private async Task CitationChecks()
     {

@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>
 /// How long the Zotero web API may make the provider wait. A <c>Backoff</c> or <c>Retry-After</c> answer up to

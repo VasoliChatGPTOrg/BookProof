@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>
 /// The HTTP exchange shared by the Zotero desktop and web providers: one bounded GET of API version 3 and a response

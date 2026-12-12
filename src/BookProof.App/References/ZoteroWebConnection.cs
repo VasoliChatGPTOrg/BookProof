@@ -1,3 +1,5 @@
+using Vipl.BookProof.Zotero;
+
 namespace Vipl.BookProof.App.References;
 
 /// <summary>Where the reader chose to keep the web API key: for the session only, or on this device until disconnecting.</summary>

@@ -264,6 +264,23 @@ class ModuleBuildTests(unittest.TestCase):
                     self.assertIn(test_root, source)
                     self.assertNotIn(test_root, tests)
 
+    def test_zotero_provider_edits_rebuild_only_the_provider_package(self):
+        # MOD-16 (#659): provider implementation and coverage belong to the optional
+        # package. Editing either must leave the offline citation and Print packages reusable.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+
+        def versions(source):
+            return {m['id']: m['version'] for m in plan(registry, source)['modules']}
+
+        before = versions(files)
+        for path in ('src/BookProof.Zotero/ZoteroWebProvider.cs',
+                     'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs'):
+            with self.subTest(path=path):
+                mode, _ = files[path]
+                after = versions({**files, path: (mode, 'a' * 40)})
+                self.assertEqual({'BookProof.Module.Zotero'}, {m for m in before if before[m] != after[m]})
+
     def test_qodana_checks_package_api_usage_only_with_downstream_callers(self):
         # #670, builds 939, 940 and 961: keep global usage rules out of the isolated
         # producer scope only. The periodic full-source configuration retains them.

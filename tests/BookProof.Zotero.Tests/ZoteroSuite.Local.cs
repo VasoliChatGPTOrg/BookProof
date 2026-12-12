@@ -1,9 +1,10 @@
 using System.Net;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.TestFixtures;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Zotero.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class ZoteroSuite
 {
     /// <summary>A transport that answers each request from a function and records what was asked, without a network.</summary>
     private sealed class ScriptedTransport( Func<HttpRequestMessage, HttpResponseMessage> answer ) : HttpMessageHandler
@@ -40,12 +41,6 @@ internal sealed partial class CoreSuite
             return true;
         }
     }
-
-    private static Task<bool> Refused<TError>( Action action ) where TError : Exception => RefusedAsync<TError>( () =>
-    {
-        action();
-        return Task.CompletedTask;
-    } );
 
     private const string ZoteroCollections = """
         [
@@ -87,7 +82,7 @@ internal sealed partial class CoreSuite
                     "An answer without the API headers is not reported as invalid" );
 
                 using var remote = new HttpMessageInvoker( new ScriptedTransport( _ => new( HttpStatusCode.OK ) ) );
-                Check( await Refused<ArgumentException>( () => _ = new ZoteroLocalProvider( remote, new( "http://zotero.example/" ) ) ) && await Refused<ArgumentException>( () => _ = new ZoteroLocalProvider( remote, new( "https://127.0.0.1:23119/" ) ) ),
+                Check( Throws<ArgumentException>( () => _ = new ZoteroLocalProvider( remote, new( "http://zotero.example/" ) ) ) && Throws<ArgumentException>( () => _ = new ZoteroLocalProvider( remote, new( "https://127.0.0.1:23119/" ) ) ),
                     "A provider was created for an address that is not plain loopback" );
                 return;
 

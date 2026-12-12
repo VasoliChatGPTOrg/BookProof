@@ -52,8 +52,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ReadingAnnotationChecks();
         await ReadingInkChecks();
         await VocabularyCompletionChecks();
-        await ReferenceProviderChecks();
-        await ZoteroWebProviderChecks();
         await CredentialStoreChecks();
         await ReferenceImportChecks();
         await CslProcessorChecks();

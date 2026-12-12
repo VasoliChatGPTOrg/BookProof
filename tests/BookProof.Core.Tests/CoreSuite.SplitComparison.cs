@@ -3,9 +3,6 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     /// <summary>An EPUB whose spine holds the given chapters, each an XHTML body.</summary>
-    private static Task<Book> ChapterBook( params ( string Path, string Body )[] chapters ) => SpineBook( "chapters.epub",
-        [ .. chapters.Select( chapter => ( chapter.Path, $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>{chapter.Path}</title></head><body>\n{chapter.Body}\n</body></html>" ) ) ] );
-
     private async Task SplitComparison()
     {
         await Test( "Differently named and split chapters keep the semantic comparison exact while the source comparison lists each file in reading order",

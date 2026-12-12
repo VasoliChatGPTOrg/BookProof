@@ -1,11 +1,14 @@
 using System.Globalization;
+using System.IO.Compression;
 using System.Net;
+using System.Text;
 using System.Web;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Zotero.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class ZoteroSuite
 {
     /// <summary>
     /// Stands in for the Zotero web API so no test reaches the network. It answers keys/current, group listings, collections

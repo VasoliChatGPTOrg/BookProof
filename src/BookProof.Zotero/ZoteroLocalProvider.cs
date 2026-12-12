@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>
 /// Reads the library of Zotero Desktop through its local API on this computer. Requests go only to a loopback

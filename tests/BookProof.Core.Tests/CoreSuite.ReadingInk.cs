@@ -49,7 +49,7 @@ internal sealed partial class CoreSuite
             () => Draw( ( InkTool ) 9, "#000000", 2, first, new InkPoint( 0, 0 ) )
         } )
         {
-            Check( await Refused<InvalidDataException>( () => refused() ), "A stroke without a usable color, width, block or point was accepted" );
+            Check( Throws<InvalidDataException>( () => refused() ), "A stroke without a usable color, width, block or point was accepted" );
         }
 
         // Each stroke drawn or erased is one Undo step; a change against an older list is refused.
@@ -62,7 +62,7 @@ internal sealed partial class CoreSuite
         Check( session.Workspace.Ink.SequenceEqual( [ underline, margin ] ), "Undo did not remove only the last stroke" );
         await session.RedoAsync();
         Check( session.Workspace.Ink.SequenceEqual( [ underline, margin, dot ] ), "Redo did not draw the stroke again" );
-        Check( await Refused<BookOperationRefusedException>( () => session.ChangeInk( [ underline ], [] ) ) && session.Workspace.Ink.Length == 3, "A change against older ink was accepted" );
+        Check( Throws<BookOperationRefusedException>( () => session.ChangeInk( [ underline ], [] ) ) && session.Workspace.Ink.Length == 3, "A change against older ink was accepted" );
 
         // The eraser removes the whole stroke it touches, the same at any block size, and the one drawn last where two cross.
         var inSecond = ReadingInk.In( session.Workspace.Ink, BookSide.Revision, "a.xhtml", null ).Where( stroke => stroke.Offset == second.Start ).ToArray();
