@@ -292,13 +292,13 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var profile = PrintSettings.Profile;
-        if ( await PickLiveAsync( UiText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] ) is not { } path || !Current() )
+        if ( await PickLiveAsync( UiText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] ) is not { } path || !PrintProfileEditIsCurrent( session, profile ) )
             return;
 
         try
         {
             var image = await Storage.ReadImageAsync( path, CancellationToken.None );
-            if ( !Current() )
+            if ( !PrintProfileEditIsCurrent( session, profile ) )
                 return;
 
             var name = Path.GetFileName( path );
@@ -308,23 +308,22 @@ public sealed partial class StudioWindow
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
         {
-            if ( Current() )
+            if ( PrintProfileEditIsCurrent( session, profile ) )
             {
                 GlobalStatus.Text = UiText.Format( UiText.PrintProfileCoverNotAdded, refused.Message );
             }
         }
+    }
 
-        return;
-
-        bool Current()
-        {
-            if ( _closed || !ReferenceEquals( session, Session ) )
-                return false;
-            if ( ReferenceEquals( profile, PrintSettings.Profile ) )
-                return true;
-            GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+    /// <summary>Checks that an awaited profile edit still owns its session and the profile it started from.</summary>
+    private bool PrintProfileEditIsCurrent( EditingSession session, PrintProfile profile )
+    {
+        if ( _closed || !ReferenceEquals( session, Session ) )
             return false;
-        }
+        if ( ReferenceEquals( profile, PrintSettings.Profile ) )
+            return true;
+        GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+        return false;
     }
 
     /// <summary>Starts the project on a kept preset. The preset keeps its identity, so keeping it again replaces it.</summary>
@@ -337,12 +336,14 @@ public sealed partial class StudioWindow
     /// <summary>Reads a profile file into the project. A file that is not a usable profile changes nothing and is explained.</summary>
     internal async Task ImportPrintProfileAsync()
     {
-        if ( await PickLiveAsync( UiText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] ) is not { } path || _closed )
+        var session = Session;
+        var startingProfile = PrintSettings.Profile;
+        if ( await PickLiveAsync( UiText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] ) is not { } path || !PrintProfileEditIsCurrent( session, startingProfile ) )
             return;
         try
         {
             var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-            if ( _closed )
+            if ( !PrintProfileEditIsCurrent( session, startingProfile ) )
                 return;
             var profile = PrintProfileFile.ParseUtf8( bytes.AsSpan() );
             ChangePrintProfile( profile, UiText.Format( UiText.PrintSettingsUseProfile, profile.Name ) );
@@ -350,7 +351,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
         {
-            GlobalStatus.Text = UiText.Format( UiText.PrintProfileNotImported, Path.GetFileName( path ), refused.Message );
+            if ( PrintProfileEditIsCurrent( session, startingProfile ) )
+            {
+                GlobalStatus.Text = UiText.Format( UiText.PrintProfileNotImported, Path.GetFileName( path ), refused.Message );
+            }
         }
     }
 

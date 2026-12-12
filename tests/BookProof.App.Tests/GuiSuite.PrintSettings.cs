@@ -132,6 +132,19 @@ internal sealed partial class GuiSuite
         Check( panel.Profile.Id == "poetry" && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.PrintProfileNotImported, "novel.bpprint", "" ), StringComparison.Ordinal ),
             "A file that is no profile was not refused: " + studio.GlobalStatus.Text );
 
+        // Issue #444: the old import cannot replace a profile edited while its file read was pending.
+        var read = new TaskCompletionSource<ImmutableArray<byte>>( TaskCreationOptions.RunContinuationsAsynchronously );
+        studio.Files.ReadResource = ( _, _ ) => read.Task;
+        var importing = studio.ImportPrintProfileAsync();
+        Check( !importing.IsCompleted, "The import did not wait for the selected profile file" );
+        var editedProfile = PrintProfiles.Set( panel.Profile, "gutter", PrintSettingValue.Of( 6m ) );
+        studio.ChangePrintProfile( editedProfile, UiText.Format( UiText.PrintSettingsUseProfile, editedProfile.Name ) );
+        read.SetResult( [ .. System.Text.Encoding.UTF8.GetBytes( newer ) ] );
+        Pump( importing );
+        studio.Files.ReadResource = null;
+        Check( panel.Profile == editedProfile && PrintProfileFile.Restore( studio.State.PrintProfile ) == editedProfile &&
+               studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, "A delayed import replaced a newer edit or hid why it was refused" );
+
         Execute( studio, "workspace-edit" );
         Check( !PrintTab().IsVisible && !PrintTab().IsSelected, "Leaving the Print workspace kept its inspector tab" );
 
