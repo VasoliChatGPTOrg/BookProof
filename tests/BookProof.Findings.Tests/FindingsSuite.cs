@@ -376,6 +376,8 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "Findings composition isolates workspaces and respects a supplied analysis worker", WorkspaceServices );
         // #646 and #470: preserve every stable ID and its target family, including the distinct reset command.
         await Test( "Validation commands map exactly to the selectable problem families in order", CategoryCommands );
+        // #602: filtering preserves the exact occurrence, including when another item has identical validation evidence.
+        await Test( "Problem selection and stepping distinguish equal evidence and new checks", RepeatedRows );
         return Complete();
     }
 
@@ -464,6 +466,41 @@ internal sealed class FindingsSuite : BookFixtureSuite
             Check( ValidationCategoryCommands.TryFind( expected[ index + 1 ], out var selected ) && selected == families[ index ] );
             var listed = problems.Listed( null, selected, false, null ).OfType<ValidationFinding>().Select( finding => finding.Row );
             Check( selected == ValidationRuleFamily.OriginalAudit ? listed.SequenceEqual( [ audit ] ) : !listed.Any() );
+        }
+    }
+
+    private static async Task RepeatedRows()
+    {
+        var registry = new FindingsRegistry();
+        var session = await RegistrySession();
+        var first = Error();
+        var second = Error();
+        var warning = Warning();
+        var result = Publish( [ first, second, warning ] );
+        var rows = new ProblemList( result, null, null, false, null );
+        Check( rows.HasNavigableRows && rows.IndexOf( second ) == 1 && rows.IndexOf( first ) == 0 );
+        Check( rows.Step( 0, 1 ) == 1 && rows.Step( 0, - 1 ) == 2 && rows.Step( 2, 1 ) == 0 );
+        var onlySecond = new ProblemList( result, null, null, false, finding => finding.Id == rows.Items[ 1 ].Id );
+        Check( onlySecond.SelectionFrom( rows, 1 ) == 0 && onlySecond.SelectionFrom( rows, 0 ) == - 1 );
+        Check( rows.SelectionFrom( onlySecond, 0 ) == 1 && rows.SelectionFrom( onlySecond, 1 ) == - 1 );
+        Check( rows.SelectionFrom( rows, - 1 ) == - 1 && onlySecond.Step( - 1, 1 ) == 0 );
+
+        var audit = new ProblemList( result, null, null, true, null );
+        Check( !audit.HasNavigableRows && audit.Step( 0, 1 ) is null );
+        var renewed = new ProblemList( Publish( [ Error(), Error(), Warning() ] ), null, null, false, null );
+        Check( renewed.SelectionFrom( rows, 1 ) == - 1 && renewed.SelectionFrom( rows, 2 ) == 2 );
+        return;
+
+        static InspectionRow Error() => new( InspectionRow.IssueCategory, "Check", "duplicate", "source", InspectionRow.ErrorSeverity );
+
+        static InspectionRow Warning() => new( InspectionRow.IssueCategory, "Warning", "unique", "source", InspectionRow.WarningSeverity );
+
+        ProblemFindings Publish( IEnumerable<InspectionRow> issues )
+        {
+            var run = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+            var snapshot = FindingsSnapshot.ForValidation( run, new( version: session.ChangeVersion, findings: issues ) );
+            Check( registry.Publish( snapshot ) );
+            return new( snapshot, null );
         }
     }
 

@@ -20,7 +20,7 @@ internal sealed class ProblemsPanel : ToolPanel
         IsVisible = false
     };
     private readonly Action _listed;
-    private object[] _rows = [];
+    private ProblemList _rows = new( new( null, null ), null, null, false, null );
     private ProblemFindings _results = new( null, null );
     private bool _accessibilityStale;
     private FindingCounts _findingCounts;
@@ -234,7 +234,7 @@ internal sealed class ProblemsPanel : ToolPanel
             _search.Text = "";
         }
         Render();
-        _list.SelectedItem = row;
+        _list.SelectedIndex = _rows.IndexOf( row );
     }
 
     /// <summary>The severity the list shows, or null for every severity; setting it lists that severity at once.</summary>
@@ -277,11 +277,9 @@ internal sealed class ProblemsPanel : ToolPanel
     }
 
     /// <summary>Whether the filtered list has a problem for the selected check.</summary>
-    internal bool HasListedProblems => _rows.Any( CanStepTo );
+    internal bool HasListedProblems => _rows.HasNavigableRows;
 
     internal bool StepsThroughAccessibility => SelectedCategory?.AccessibilityOnly == true;
-
-    private bool CanStepTo( object row ) => StepsThroughAccessibility ? row is AccessibilityAuditFinding : row is InspectionRow;
 
     internal bool HasAccessibilityFindings => _results.Accessibility?.Findings.IsEmpty == false;
 
@@ -291,11 +289,11 @@ internal sealed class ProblemsPanel : ToolPanel
     /// </summary>
     internal object? Step( int direction )
     {
-        if ( FindingNavigation.Step( _rows.Length, _list.SelectedIndex, direction, index => CanStepTo( _rows[ index ] ) ) is not { } next )
+        if ( _rows.Step( _list.SelectedIndex, direction ) is not { } next )
             return null;
         _list.SelectedIndex = next;
         _list.ScrollIntoView( next );
-        return _rows[ next ];
+        return _list.Items[ next ];
     }
 
     /// <summary>
@@ -316,12 +314,7 @@ internal sealed class ProblemsPanel : ToolPanel
     /// </summary>
     internal void Show( FindingsSnapshot? results, ValidationCheck check, bool hasRevision )
     {
-        var previous = _results;
-        _results = new( results, previous.Accessibility );
-        if ( _list.SelectedItem is InspectionRow && !_results.CanKeepSelectionFrom( previous ) )
-        {
-            _list.SelectedItem = null;
-        }
+        _results = new( results, _results.Accessibility );
         _findingCounts = _results.Validation?.Counts ?? default;
         _check = check;
         _hasRevision = hasRevision;
@@ -339,17 +332,17 @@ internal sealed class ProblemsPanel : ToolPanel
 
     private void Render()
     {
-        var selected = _list.SelectedItem;
+        var previous = _rows;
+        var selected = _list.SelectedIndex;
         var category = SelectedCategory;
         var search = _search.Text?.Trim() ?? "";
-        var rows = _results.Listed( Filter, category?.Family, category?.AccessibilityOnly == true,
+        _rows = new( _results, Filter, category?.Family, category?.AccessibilityOnly == true,
             search.Length == 0 ? null : finding => MatchesSearch( finding, search ) );
-        _rows = [ .. rows.Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding ) ];
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;
-            _list.ItemsSource = _rows;
-            _list.SelectedItem = _rows.FirstOrDefault( row => Equals( row, selected ) );
+            _list.ItemsSource = _rows.Items.Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding ).ToArray();
+            _list.SelectedIndex = _rows.SelectionFrom( previous, selected );
             UpdateOpenButton();
             _counts.Text = ValidationStatusText.ProblemCounts( _check, _findingCounts, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );

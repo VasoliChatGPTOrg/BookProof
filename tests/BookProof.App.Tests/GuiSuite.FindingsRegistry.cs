@@ -8,6 +8,40 @@ internal sealed partial class GuiSuite
 {
     private void FindingsRegistryChecks()
     {
+        // #602: equal validation rows have distinct IDs. Marking the table stale or filtering it must keep the selected occurrence.
+        Test( "Problems keeps the exact duplicate occurrence across status and severity changes",
+            () =>
+        {
+            var first = Duplicate();
+            var second = Duplicate();
+            var session = new EditingSession();
+            session.SetBook( BookSide.Revision, Sample( "revision.epub" ) );
+            var registry = new FindingsRegistry();
+            var run = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+            var check = new ValidationCheck( version: session.ChangeVersion, findings: [ first, second ] );
+            var results = FindingsSnapshot.ForValidation( run, check );
+            Check( registry.Publish( results ) );
+
+            var names = new NameScope();
+            var panel = new ProblemsPanel( names, ( _, _ ) => new Border(), _ => throw new CheckFailedException( "Filtering opened a problem" ), () =>
+            {
+            } );
+            var list = ( ListBox ) names.Find( "StudioProblems" )!;
+            panel.Show( results, check, true );
+            list.SelectedIndex = 1;
+            panel.MarkStale( true );
+            Check( list.SelectedIndex == 1 && ReferenceEquals( list.SelectedItem, second ) );
+            panel.Filter = FindingLevel.Error;
+            Check( list.SelectedIndex == 1 && ReferenceEquals( list.SelectedItem, second ) );
+            Check( ReferenceEquals( panel.Step( 1 ), first ) && ReferenceEquals( panel.Step( - 1 ), second ) );
+            panel.Filter = FindingLevel.Warning;
+            Check( list.SelectedIndex == - 1 && !panel.HasListedProblems );
+            panel.SelectError( second );
+            Check( list.SelectedIndex == 1 && ReferenceEquals( list.SelectedItem, second ) );
+            return;
+
+            static InspectionRow Duplicate() => new( InspectionRow.IssueCategory, "Rule", "Same evidence", "book.xhtml", InspectionRow.ErrorSeverity );
+        } );
         // #602: identical evidence can keep the current row only within the same editing session and book.
         Test( "Problems drops a matching validation selection when the session or book changes",
             () =>
