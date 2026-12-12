@@ -145,6 +145,29 @@ internal sealed partial class CoreSuite
                     "Replacing the root columns altered reading order or dropped text from the PDF" );
             } );
 
+        // Issue #588: an author-selected spanning heading uses the whole measure and retains its XHTML and PDF evidence.
+        await Test( "An author heading spans both stated print columns and retains its source anchor",
+            async () =>
+            {
+                const string heading = "SpanningHeading";
+                const string anchor = "spanning-heading";
+                const string css = PrintBreakBase + " h2 { text-align: right; break-before: auto; text-indent: 0 }";
+                var body = $"<h2 id='{anchor}'>{heading}</h2><p>First paragraph.</p><p>Second paragraph.</p>";
+                var unspanned = await PrintBodyBook( css, "", body );
+                var bookWithSpan = await PrintBodyBook( css + " h2 { column-span: all }", "", body );
+                var before = ResourceBytes( bookWithSpan );
+                var columns = await Print( unspanned, ( "columns", 2 ) );
+                var spanning = await Print( bookWithSpan, ( "columns", 2 ) );
+                var ordinary = columns.Layout.Pages[ 0 ].TextRuns.Single( run => run.Text == heading );
+                var wide = spanning.Layout.Pages[ 0 ].TextRuns.Single( run => run.Text == heading );
+                Check( wide.Bounds.Left > ordinary.Bounds.Left + spanning.Layout.Pages[ 0 ].WidthPoints / 4 &&
+                    wide.Source is { Fragment: anchor, Path: PrintStyleChapter }, "The author-selected heading did not span the columns or lost its XHTML anchor" );
+                Check( PrintLetters( spanning.Layout ) == PrintLetters( columns.Layout ) &&
+                    string.Concat( PdfPageTexts( spanning ).Select( PrintLettersOf ) ) == PrintLetters( spanning.Layout ) &&
+                    PrintLeftBook( bookWithSpan, before ),
+                    "The span changed reading order, PDF text or committed resources" );
+            } );
+
         // Issue #588 ("explicit selection of layout tables if required, and never flatten data tables"; "no truncation"): in
         // two columns a data table taller than a page keeps every row with its cells side by side and continues from column
         // to column and page to page; linearizing still reaches only the table whose role says it lays out, so the explicit
