@@ -73,6 +73,21 @@
       ]
     },
     {
+      "id": "BookProof.Module.Findings",
+      "version": "1.0.0",
+      "project": "src/BookProof.Findings/BookProof.Findings.csproj",
+      "assets": ["lib/net11.0/BookProof.Findings.dll"],
+      "dependencies": ["BookProof.Module.Core"],
+      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.References",
       "version": "1.0.0",
       "project": "src/BookProof.References/BookProof.References.csproj",

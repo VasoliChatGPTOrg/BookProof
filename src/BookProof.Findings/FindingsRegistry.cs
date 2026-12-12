@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Findings;
 
 /// <summary>
 /// Owns the current findings of every source for each editing session. A run starts with <see cref="Begin"/> and its
@@ -83,7 +83,7 @@ public sealed class FindingsRegistry
     }
 
     /// <summary>
-    /// Records resolutions in the current published result. This does not change the run's findings or reopen a resolved
+    /// Records at least one new resolution in the current published result. This does not change the run's findings or reopen a resolved
     /// finding; changed evidence or a reopened finding requires a new result.
     /// </summary>
     public bool Revise( FindingsSnapshot current, FindingsSnapshot revised )

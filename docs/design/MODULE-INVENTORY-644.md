@@ -788,6 +788,27 @@ registered package, its lines leave this breakdown. Test and tool sources
 appear separately in the ownership table. The reduced-edition measurement
 below uses MSBuild to answer a different question about omission at build time.
 
+### Findings registry extraction (#602)
+
+The eighth package, `BookProof.Module.Findings`, owns run identity,
+publication, resolution, counts over published findings, navigation and
+action eligibility. Desktop and SingleView reference it directly. Core
+retains the validators used by save and export, the book revision check
+and the severity counter shared with validation. The host still owns the
+Problems table and coordinates the individual providers.
+
+A registry-only edit changes just the Findings package and its tests.
+The matrix schedules it alongside Print once Core succeeds. The six
+registry cases moved from Core to the package test executable, which
+also rejects a resolution request containing only superseded IDs.
+The executable carries the original HTML and revision EPUB fixtures
+with it. Run it with `dotnet run -c Release --project tests/BookProof.Findings.Tests`.
+
+Relative to `3ce6c49e`, Core dropped from 51,974 to 51,580 nonblank
+production C# lines and from 22,392 to 22,046 test lines. This extraction
+moves ownership between packages. A separate count for the application
+host remains necessary to track the UI migration.
+
 ### StudioWindow and the remaining host at `367149f9`
 
 The preparation summary breaks down the StudioWindow files already included

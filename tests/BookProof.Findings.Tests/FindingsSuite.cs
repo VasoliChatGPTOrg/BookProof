@@ -1,8 +1,13 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.TestFixtures;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Findings.Tests;
+
+internal sealed class FindingsSuite : BookFixtureSuite
 {
-    private async Task FindingsRegistryChecks()
+    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ) );
+
+    internal async Task<int> RunAsync()
     {
         // Issue #602 (typed finding identity, source and scope, category/severity, stable anchor, input revision/draft version):
         // validation, proofing and the accessibility audit keep their own evidence, but every finding answers the same questions,
@@ -358,6 +363,30 @@ internal sealed partial class CoreSuite
                        ReferenceEquals( registry.Current( session, FindingSource.Proofing ), ignored ),
                     "The registry allowed a finding from the previous revision to be changed" );
             } );
+        // #602: a selection containing only IDs from another run must not signal a resolution or displace the live snapshot.
+        await Test( "A superseded finding ID cannot publish a no-op correction", StaleResolution );
+        return Complete();
+    }
+
+    private static async Task StaleResolution()
+    {
+        var session = await RegistrySession();
+        var registry = new FindingsRegistry();
+        var input = FindingsInput.Of( session );
+        var old = Validated( registry.Begin( FindingSource.Validation, input ), "obsolete report" );
+        Check( registry.Publish( old ) );
+        var current = Validated( registry.Begin( FindingSource.Validation, input ), "updated report" );
+        Check( registry.Publish( current ) );
+
+        var changes = 0;
+        registry.Changed += ( _, _ ) => changes ++;
+        var stale = current.Resolve( [ old.Findings[ 0 ].Id ], FindingResolution.Ignored );
+        Check( !registry.Revise( current, stale ), "An obsolete finding was reported as resolved" );
+        Check( changes == 0 && ReferenceEquals( current, registry.Current( session, FindingSource.Validation ) ) );
+
+        var ignored = current.Resolve( [ current.Findings[ 0 ].Id ], FindingResolution.Ignored );
+        Check( registry.Revise( current, ignored ) && changes == 1 );
+        Check( !registry.Revise( ignored, ignored ) && changes == 1 );
     }
 
     private static async Task<EditingSession> RegistrySession()

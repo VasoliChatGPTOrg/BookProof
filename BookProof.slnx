@@ -4,6 +4,7 @@
        scripts/dependency_report.py build and list them by project path. -->
   <Project Path="src/BookProof.Core/BookProof.Core.csproj" />
   <Project Path="src/BookProof.Modules/BookProof.Modules.csproj" />
+  <Project Path="src/BookProof.Findings/BookProof.Findings.csproj" />
   <Project Path="src/BookProof.References/BookProof.References.csproj" />
   <Project Path="src/BookProof.Zotero/BookProof.Zotero.csproj" />
   <Project Path="src/BookProof.Lexicon/BookProof.Lexicon.csproj" />
@@ -14,6 +15,7 @@
   <Project Path="tests/BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
   <Project Path="tests/BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />
+  <Project Path="tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj" />
   <Project Path="tests/BookProof.References.Tests/BookProof.References.Tests.csproj" />
   <Project Path="tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj" />
   <Project Path="tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj" />

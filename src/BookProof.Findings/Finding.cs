@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Findings;
 
 /// <summary>The existing service that reported a finding; the registry keeps one current result for each.</summary>
 public enum FindingSource

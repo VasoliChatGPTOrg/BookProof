@@ -242,7 +242,8 @@ class ModuleBuildTests(unittest.TestCase):
         composition = plan(registry, tracked(ROOT))
         modules = composition['modules']
         self.assertLessEqual({'BookProof.Module.Composition', 'BookProof.Module.Lexicon',
-                              'BookProof.Module.Generators', 'BookProof.Module.Core', 'BookProof.Module.Print'}, {m['id'] for m in modules})
+                              'BookProof.Module.Generators', 'BookProof.Module.Core', 'BookProof.Module.Print',
+                              'BookProof.Module.Findings'}, {m['id'] for m in modules})
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -276,6 +277,21 @@ class ModuleBuildTests(unittest.TestCase):
                     self.assertIn(test_root, integrated)
                     self.assertIn(test_root, source)
                     self.assertNotIn(test_root, tests)
+
+    def test_findings_registry_changes_are_isolated_from_core_and_other_consumers(self):
+        # #602: editing the registry or its tests must leave the mandatory save validator and its consumers reusable.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        owner = 'BookProof.Module.Findings'
+        modules = {m['id']: m for m in plan(registry, files)['modules']}
+        self.assertEqual(['BookProof.Module.Core'], modules[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj'],
+                         [test['project'] for test in modules[owner]['tests']])
+        for path in ('src/BookProof.Findings/FindingsRegistry.cs', 'tests/BookProof.Findings.Tests/FindingsSuite.cs'):
+            with self.subTest(path=path):
+                changed = {**files, path: (files[path][0], 'a' * 40)}
+                updated = plan(registry, changed)['modules']
+                self.assertEqual([owner], [m['id'] for m in updated if m['version'] != modules[m['id']]['version']])
 
     def test_reference_edits_rebuild_only_the_owner_and_its_consumers(self):
         # MOD-16 (#659): an import or reader change invalidates the optional provider,

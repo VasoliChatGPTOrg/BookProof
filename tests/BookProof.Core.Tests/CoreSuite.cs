@@ -17,7 +17,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
     {
         await WorkspaceAndSource();
         await ValidationStateChecks();
-        await FindingsRegistryChecks();
         await MarkupAndErrors();
         await Projections();
         await Editing();

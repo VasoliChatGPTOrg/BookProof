@@ -1,15 +1,29 @@
 namespace Vipl.BookProof.Core;
 
-internal sealed record BookRevision( Book? Book, long Resources, ImmutableArray<( ContentDocument Document, long Revision )> Documents, ImmutableArray<MetadataItem> Metadata )
+/// <summary>Tests a committed book against the exact resources, document revisions and metadata a reader saw.</summary>
+public sealed record BookRevision
 {
-    internal static BookRevision Capture( Book? book ) => new( book,
-        book?.Resources.Revision ?? 0,
-        book?.AllDocuments.Select( document => ( document, document.Revision ) ).ToImmutableArray() ?? [],
-        book?.Metadata ?? [] );
+    private BookRevision( Book? book )
+    {
+        Book = book;
+        Resources = book?.Resources.Revision ?? 0;
+        Documents = book?.AllDocuments.Select( document => ( document, document.Revision ) ).ToImmutableArray() ?? [];
+        Metadata = book?.Metadata ?? [];
+    }
+
+    internal Book? Book { get; }
+
+    private long Resources { get; }
+
+    private ImmutableArray<( ContentDocument Document, long Revision )> Documents { get; }
+
+    private ImmutableArray<MetadataItem> Metadata { get; }
+
+    public static BookRevision Capture( Book? book ) => new( book );
 
     internal bool Matches( BookRevision? other ) => other is not null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
 
-    internal bool MatchesCurrent( Book? book )
+    public bool MatchesCurrent( Book? book )
     {
         if ( !ReferenceEquals( Book, book ) )
             return false;

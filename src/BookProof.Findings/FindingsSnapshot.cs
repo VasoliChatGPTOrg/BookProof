@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Findings;
 
 /// <summary>Where the latest run of one source stands; a cancelled or superseded run leaves the last published result in place.</summary>
 public enum FindingsRunState
@@ -121,6 +121,7 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
         if ( !ReferenceEquals( Run, current.Run ) || Failure is not null || Findings.IsDefault || Findings.Length != current.Findings.Length )
             return false;
 
+        var changed = false;
         for ( var index = 0; index < Findings.Length; index ++ )
         {
             var before = current.Findings[ index ];
@@ -132,9 +133,10 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
 
             if ( !before.MatchesEvidence( after ) )
                 return false;
+            changed = true;
         }
 
-        return true;
+        return changed;
     }
 
     /// <summary>This result with the given findings resolved; a finding that is not open keeps its resolution.</summary>

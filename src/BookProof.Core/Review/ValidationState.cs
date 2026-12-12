@@ -9,7 +9,7 @@ public readonly record struct FindingCounts( int Errors, int Warnings, int Sugge
 {
     internal static FindingCounts For( ImmutableArray<InspectionRow> findings ) => For( findings.Select( row => row.Level ) );
 
-    internal static FindingCounts For( IEnumerable<FindingLevel> levels )
+    public static FindingCounts For( IEnumerable<FindingLevel> levels )
     {
         var errors = 0;
         var warnings = 0;

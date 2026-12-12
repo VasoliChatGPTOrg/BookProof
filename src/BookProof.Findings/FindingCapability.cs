@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Findings;
 
 /// <summary>What a person asks to do with a finding: apply its correction, or ignore it.</summary>
 public enum FindingAction
