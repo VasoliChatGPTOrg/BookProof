@@ -42,6 +42,59 @@ internal static partial class LexiconChecks
         }
     }
 
+    // #440, #652 and #653: dictionary lookup must keep the source offset through markup, and only open for the active source.
+    private static async Task SelectedWord()
+    {
+        const string source = "<p lang='en'>see <em lang='sr' title='a > b'>&#114;<i>e</i>č</em> here</p>";
+        var start = source.IndexOf( "<em", StringComparison.Ordinal );
+        var end = source.IndexOf( " here", StringComparison.Ordinal );
+        var offset = source.IndexOf( '&' );
+        var current = true;
+        var library = new LexicalDictionaryLibrary( new MemorySourceStore(), tag => tag );
+        List<DictionaryLookupRequest> requests = [];
+        List<( int Anchor, int Active )> resolved = [];
+        DictionaryLookupHost host = new( () => current,
+            request =>
+        {
+            requests.Add( request );
+            return Task.FromResult<DictionaryLookupChoice?>( null );
+        },
+            () => throw new InvalidOperationException(),
+            _ => throw new InvalidOperationException(),
+            _ => throw new InvalidOperationException() );
+
+        await Lookup( end, start );
+        await Lookup( offset + 2, offset + 2 );
+        await Lookup( start + 1, start + 3 );
+        Check( requests is [ { Word: "reč", Language: "sr" }, { Word: "reč", Language: "sr" }, { Word: "", Language: "en" } ] );
+        Check( resolved.SequenceEqual( [ ( offset, offset ), ( offset, offset ), ( start + 1, start + 3 ) ] ) );
+
+        // A reloaded book invalidates the dialog even when the background language check finished successfully.
+        await Lookup( start, end, replace: true );
+        await Lookup( start, end );
+        Check( !current && requests.Count == 3 && resolved.Count == 4 );
+
+        current = true;
+        Check( await Refuses<OperationCanceledException>( () => Lookup( start, end, token: new( canceled: true ) ) ) );
+        Check( requests.Count == 3 && resolved.Count == 4 );
+        return;
+
+        Task Lookup( int anchor, int active, bool replace = false, CancellationToken token = default ) =>
+            DictionaryLookup.RunAtSelectionAsync( library,
+                host,
+                source,
+                anchor,
+                active,
+                ( text, first, last, ct ) =>
+            {
+                Check( text == source && ct == token );
+                resolved.Add( ( first, last ) );
+                current = !replace;
+                return first == offset ? "sr" : "en";
+            },
+                token );
+    }
+
     private static async Task SupersededImport( string folder )
     {
         var path = WriteStarDict( folder, "stale", [ ( "bank", [ .. "riverbank"u8 ] ) ] );

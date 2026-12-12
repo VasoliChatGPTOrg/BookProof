@@ -17,24 +17,15 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
 
     internal LexicalDictionaryLibrary Library { get; } = library;
 
-    public async Task ExecuteAsync( ContentCommandInvocation invocation )
+    public Task ExecuteAsync( ContentCommandInvocation invocation )
     {
         var work = invocation.Work;
-        var ( word, language ) = await Task.Run( () =>
-        {
-            var hit = LexicalLookup.LocateInMarkup( invocation.Source, invocation.Anchor, invocation.Active );
-            var anchor = hit?.SourceOffset ?? invocation.Anchor;
-            var active = hit?.SourceOffset ?? invocation.Active;
-            return ( hit?.Word ?? "", SourceTypography.LanguageAt( invocation.Source, anchor, active, work.Token ) );
-        },
-            work.Token );
-
         DictionaryLookupHost host = new(
             () => work.IsCurrent && invocation.SourceIsCurrent(),
             request => dialogs.DictionaryLookupAsync( invocation.Owner, request ),
             () => storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ),
             address => externalLinks.OpenAsync( invocation.Owner, address ),
             invocation.PublishStatus );
-        await DictionaryLookup.RunAsync( Library, host, word, language, work.Token );
+        return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, SourceTypography.LanguageAt, work.Token );
     }
 }

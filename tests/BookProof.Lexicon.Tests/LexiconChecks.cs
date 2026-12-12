@@ -578,6 +578,9 @@ internal static partial class LexiconChecks
         await Test( "The lookup keeps the edited query and opens only the explicitly requested word",
             () => InLexiconFolder( LookupActions ) );
 
+        // #653 and #440: use the visible word's original language for selections in either direction.
+        await Test( "Lookup resolves the selected word before its language and skips superseded work", SelectedWord );
+
         // #653: a change of draft during index decoding must prevent the later preference write.
         await Test( "An import for a superseded source leaves no dictionary or status behind",
             () => InLexiconFolder( SupersededImport ) );

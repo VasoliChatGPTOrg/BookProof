@@ -28,6 +28,28 @@ public sealed record DictionaryLookupHost(
 /// <summary>Runs the offline lookup and the actions explicitly requested by the reader (#440).</summary>
 public static class DictionaryLookup
 {
+    /// <summary>Resolve the language at the visible word's original position, or at the selection when it has no word.</summary>
+    public static async Task RunAtSelectionAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host,
+        string source, int anchor, int active, Func<string, int, int, CancellationToken, string?> languageAt, CancellationToken cancellationToken )
+    {
+        ArgumentNullException.ThrowIfNull( library );
+        ArgumentNullException.ThrowIfNull( host );
+        ArgumentNullException.ThrowIfNull( source );
+        ArgumentNullException.ThrowIfNull( languageAt );
+        cancellationToken.ThrowIfCancellationRequested();
+        if ( !host.IsCurrent() )
+            return;
+
+        var ( word, language ) = await Task.Run( () =>
+        {
+            var hit = LexicalLookup.LocateInMarkup( source, anchor, active, cancellationToken );
+            cancellationToken.ThrowIfCancellationRequested();
+            return ( hit?.Word ?? "", languageAt( source, hit?.SourceOffset ?? anchor, hit?.SourceOffset ?? active, cancellationToken ) );
+        },
+            cancellationToken );
+        await RunAsync( library, host, word, language, cancellationToken );
+    }
+
     public static async Task RunAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string word, string? language, CancellationToken cancellationToken )
     {
         ArgumentNullException.ThrowIfNull( library );
