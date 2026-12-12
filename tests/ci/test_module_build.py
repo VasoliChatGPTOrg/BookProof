@@ -284,6 +284,9 @@ class ModuleBuildTests(unittest.TestCase):
             'tests/BookProof.References.Tests/ReferenceSuite.cs': references,
             'src/BookProof.References/ReferenceUsage.cs': references,
             'tests/BookProof.References.Tests/ReferenceSuite.Usage.cs': references,
+            'src/BookProof.References/Citations/CitationEditing.cs': references,
+            'src/BookProof.References/Citations/CitationUnlinking.cs': references,
+            'tests/BookProof.References.Tests/ReferenceSuite.CitationEditing.cs': references,
         }
         for path, expected in cases.items():
             with self.subTest(path=path):

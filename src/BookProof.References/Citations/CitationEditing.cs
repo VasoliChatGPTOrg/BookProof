@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>Finds the linked citation at a selection and changes its cited records and locators while it keeps its identity and anchor.</summary>
 public static class CitationEditing
@@ -9,22 +9,14 @@ public static class CitationEditing
     /// </summary>
     public static CitationOccurrence? At( CitationLibrary library, Book revision, string path, string source, int anchor, int active, CancellationToken ct = default )
     {
-        var candidates = CitationUnlinking.Select( library, revision, CitationUnlinkScope.Selection, path, source, anchor, active, ct );
-        if ( candidates.Length < 2 )
-            return candidates.SingleOrDefault();
+        ct.ThrowIfCancellationRequested();
+        var selection = new CitationAnchorSelection( source, anchor, active, ct );
+        var candidates = CitationTargets.InDocument( library, revision, path, selection, ct ).ToArray();
+        if ( candidates.Length == 1 )
+            return candidates[ 0 ].Occurrence;
 
-        var start = Math.Min( anchor, active );
-        var elements = SourceXml.Read( source, ct ).Where( element => element.Id is not null ).ToArray();
-        var containing = candidates.Where( occurrence =>
-        {
-            var resolved = CitationAnchors.Resolve( revision, occurrence.Anchor );
-            if ( resolved is not { Status: CitationAnchorStatus.Resolved, Start: { } from, Length: { } length } ||
-                elements.FirstOrDefault( element => element.Id == resolved.ElementId ) is not { } anchorElement || start < anchorElement.OpenEnd || start > anchorElement.CloseStart )
-                return false;
-            var offset = CitationLinks.Visible( source, anchorElement.OpenEnd, start ).Length;
-            return offset >= from && offset <= from + length;
-        } ).ToArray();
-        return containing.Length == 1 ? containing[ 0 ] : null;
+        var containing = candidates.Where( target => selection.StartsInside( target.Location ) ).Take( 2 ).ToArray();
+        return containing.Length == 1 ? containing[ 0 ].Occurrence : null;
     }
 
     /// <summary>

@@ -6,7 +6,6 @@ namespace Vipl.BookProof.References.Tests;
 
 internal sealed partial class ReferenceSuite : BookFixtureSuite
 {
-    private const string CitationQuote = "(Жић, 2024)";
     private const string BibImportFixture = """
         @string{journal = "Čitanje"}
         @article{duplicate, title = {First}}
@@ -132,6 +131,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
             Check( library.HasSameContent( snapshot ), "Cancelling import changed the destination" );
             return Task.CompletedTask;
         } );
+        await CitationEditingChecks();
         await ReferenceUsageChecks();
         await RepeatedCitationLocations();
         return Complete();

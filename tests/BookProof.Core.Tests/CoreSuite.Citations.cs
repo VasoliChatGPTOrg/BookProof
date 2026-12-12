@@ -2,42 +2,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private const string CitationQuote = "(Жић, 2024)";
-
-    private static CitationLibrary CitedWorks()
-    {
-        var first = new BibliographicKey( "zotero", "personal", "A" );
-        var second = first with
-        {
-            Library = "shared"
-        };
-        var metadata = new BibliographicMetadata
-        {
-            Title = "О читању",
-            Creators = [ new( "author", "Жић", "Ана" ) ],
-            Date = "2024",
-            Language = "sr-Cyrl",
-            Container = "Časopis",
-            Edition = "2",
-            Doi = "10.1234/test",
-            Isbn = "9780306406157",
-            Type = "book"
-        };
-        var occurrence = new CitationOccurrence( Guid.NewGuid(),
-            CitationOwnership.LinkedExisting,
-            new( CitationChapter, "ref", CitationQuote, CitationLead.Length ),
-            [ new( first, "page", "12–14", "видети ", ", таб. 2", true ), new( second ) ] );
-        return new()
-        {
-            Style = "chicago-author-date",
-            Items = [ new( first, metadata, "7" ), new( second, metadata with
-            {
-                Title = "Други рад"
-            }, "3" ) ],
-            Occurrences = [ occurrence ]
-        };
-    }
-
     private async Task CitationChecks()
     {
         await Test( "Offline citation metadata and readable inline text survive project and EPUB round trips", CitationRoundTrip );

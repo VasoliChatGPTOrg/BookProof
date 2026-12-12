@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>Which citations an unlink removes: those at the selection, those of the active document or all of the book's.</summary>
 public enum CitationUnlinkScope
@@ -19,22 +19,14 @@ public static class CitationUnlinking
     public static ImmutableArray<CitationOccurrence> Select( CitationLibrary library, Book revision, CitationUnlinkScope scope, string path, string source,
         int anchor, int active, CancellationToken ct = default )
     {
+        ct.ThrowIfCancellationRequested();
         if ( scope == CitationUnlinkScope.Book )
             return library.Occurrences;
+        if ( scope is not ( CitationUnlinkScope.Document or CitationUnlinkScope.Selection ) )
+            return [];
 
-        var ( start, end ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
-        var elements = scope == CitationUnlinkScope.Selection ? SourceXml.Read( source, ct ).Where( element => element.Id is not null ).ToArray() : [];
-        return [ .. library.Occurrences.Where( occurrence =>
-        {
-            var resolved = CitationAnchors.Resolve( revision, occurrence.Anchor );
-            var document = resolved.Path ?? occurrence.Anchor.Path;
-            if ( document != path )
-                return false;
-            if ( scope == CitationUnlinkScope.Document )
-                return true;
-            var id = resolved.ElementId ?? occurrence.Anchor.ElementId;
-            return elements.Any( element => element.Id == id && element.Start <= end && start <= element.End );
-        } ) ];
+        var selection = scope == CitationUnlinkScope.Selection ? new CitationAnchorSelection( source, anchor, active, ct ) : null;
+        return [ .. CitationTargets.InDocument( library, revision, path, selection, ct ).Select( target => target.Occurrence ) ];
     }
 
     /// <summary>The library without the chosen occurrences; every record and every other occurrence stays.</summary>
