@@ -1007,6 +1007,20 @@ parent section stay out of the menu. A section without visible commands
 and a Settings submenu without choices are omitted. A command that is
 installed but unavailable in the current editor keeps its normal reason.
 
+### Portable presentation contracts (#647)
+
+A module can contribute a panel, status field or search provider by
+referencing `BookProof.Module.Ribbon`. The package provides the typed
+descriptors, ordering and conflict checks without referencing Avalonia,
+the application assembly or a workspace implementation. It has one
+package dependency, Core. The desktop host supplies translated messages,
+controls, session services and the action router.
+
+`PlaceSearchProviders.FindAsync` streams completed groups in order. The
+consumer keeps earlier groups if a later provider fails. Cancellation
+applies before and after each call and between matches in a group. The
+host controls the per-group limit and maps returned locations to editors.
+
 ### Search Everywhere contributions (#647)
 
 The shell owns All, Actions and command execution. Each place category

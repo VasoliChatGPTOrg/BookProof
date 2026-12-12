@@ -3,6 +3,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Commands;
 

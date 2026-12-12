@@ -201,9 +201,96 @@ Check( !panelLayout.Actions( "history" ).Any() && panelLayout.Title( "history" )
 Check( InvalidPanel( [ sourcePane, sourcePane ] ) && InvalidPanel( [ sourcePane ], edit, edit ) &&
     InvalidPanel( [ new( "unknown", () => "Unknown" ) ] ), "Reject panel conflicts before constructing the host" );
 
+// #647/#412: status providers can be supplied without the desktop assembly. Order ties use ordinal IDs.
+StatusContribution language = new( "language", StatusPosition.BeforePosition, 20, "language", state => state.Language );
+
+StatusContribution extra = new( "extra", StatusPosition.BeforePosition, 20, "muted", state => state.Progress is null ? null : "Review" );
+
+StatusContributions statusFields = new( [ language, extra ], id => id );
+
+Check( statusFields.Entries.SequenceEqual( [ extra, language ] ) && extra.Read( default ) is null,
+    "Equal-order status providers sort by stable ID and can opt out of a context" );
+
+Check( InvalidField( language ) && InvalidField( extra with
+{
+    Position = ( StatusPosition ) int.MaxValue
+} ), "Duplicate fields and unknown status positions fail during composition" );
+
+// #647/#223: request only installed providers, limit each All group independently and stop a late provider.
+SearchRequest query = new( BookSide.Revision, null, false, FindScope.LoadedBooks, true, new(), "term" );
+
+var searches = new List<SearchCategory>();
+
+PlaceSearchProviders placeProviders = new( [ Provider( SearchCategory.Files ), Provider( SearchCategory.Structure ) ], category => category.ToString() );
+
+var matches = new List<PlaceMatch>();
+
+await foreach ( var result in placeProviders.FindAsync( new(), query, SearchCategory.All, 1, CancellationToken.None ) )
+{
+    matches.Add( result );
+}
+
+Check( searches.SequenceEqual( [ SearchCategory.Structure, SearchCategory.Files ] ) &&
+    matches.Select( match => match.Category ).SequenceEqual( searches ), "All orders installed providers and limits each provider separately" );
+
+// #223: choosing Files narrows the actual search to the installed Files provider.
+searches.Clear();
+
+var narrowed = new List<PlaceMatch>();
+
+await foreach ( var result in placeProviders.FindAsync( new(), query, SearchCategory.Files, 2, CancellationToken.None ) )
+{
+    narrowed.Add( result );
+}
+
+Check( narrowed.Count == 2 && searches.SequenceEqual( [ SearchCategory.Files ] ), "Files skips the structure provider" );
+
+searches.Clear();
+
+using var stop = new CancellationTokenSource();
+
+var interrupted = false;
+
+try
+{
+    await foreach ( var result in placeProviders.FindAsync( new(), query, SearchCategory.All, 2, stop.Token ) )
+    {
+        matches.Add( result );
+        await stop.CancelAsync();
+    }
+}
+catch ( OperationCanceledException error ) when ( error.CancellationToken == stop.Token )
+{
+    interrupted = true;
+}
+
+Check( interrupted && matches.Count == 3 && searches.SequenceEqual( [ SearchCategory.Structure ] ),
+    "Cancelling a streamed group prevents both its remaining matches and the next provider" );
+
 Console.WriteLine( $"{passed} passed; {failed} failed." );
 
 return failed == 0 ? 0 : 1;
+
+PlaceSearchProvider Provider( SearchCategory category ) => new( category,
+    ( _, request, _, _ ) =>
+{
+    searches.Add( category );
+    PlaceMatch match = new( category, request.Query, "", new DocumentLocation( request.Side, "chapter.xhtml" ) );
+    return Task.FromResult<IReadOnlyList<PlaceMatch>>( [ match, match ] );
+} );
+
+bool InvalidField( StatusContribution field )
+{
+    try
+    {
+        _ = new StatusContributions( [ language, field ], id => id );
+        return false;
+    }
+    catch ( InvalidOperationException error )
+    {
+        return error.Message == field.Id;
+    }
+}
 
 static ToolPanelLayout ToolLayout( PanelDefinition[] panels, params PanelPlacement[] actions ) =>
     new( panels, actions, new HashSet<string>( StringComparer.Ordinal ) { "view-code", "drafts" }, id => id );

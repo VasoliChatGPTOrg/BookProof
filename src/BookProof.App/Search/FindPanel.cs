@@ -1,20 +1,13 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Search;
 
 internal sealed record FindPanelResult( string Excerpt, string Location, object Target )
 {
     public override string ToString() => Location + " · " + Excerpt;
-}
-
-internal enum FindScope
-{
-    CurrentDocument, Revision, Changes,
-
-    /// <summary>Every loaded book, the revision first; Search Everywhere uses it and the Find panel does not offer it.</summary>
-    LoadedBooks
 }
 
 internal enum FindRepresentation

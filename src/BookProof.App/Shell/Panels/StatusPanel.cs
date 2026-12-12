@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 

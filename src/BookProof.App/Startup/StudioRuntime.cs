@@ -134,8 +134,8 @@ internal sealed class StudioRuntime : IDisposable
             services.AddSingleton( _ => analysis );
         }
         services.AddSingleton<DocumentSearch>();
-        PlaceSearchProviders.Register( services );
-        StatusContributions.Register( services );
+        DocumentPlaceSearch.Register( services );
+        DocumentStatusFields.Register( services );
         services.AddSingleton<ICrashReports, LocalCrashReports>();
         services.AddSingleton<CommandFailurePolicy>();
         services.AddSingleton<DraftStyleOptimizer>();

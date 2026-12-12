@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Search;
 

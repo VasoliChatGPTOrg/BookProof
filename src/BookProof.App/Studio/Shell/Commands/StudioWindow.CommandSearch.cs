@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Interactivity;
+using Vipl.BookProof.Ribbon;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -114,12 +115,9 @@ public sealed partial class StudioWindow
         try
         {
             var request = new SearchRequest( State.ActiveSide, null, false, FindScope.LoadedBooks, true, new(), query );
-            foreach ( var provider in _runtime.PlaceSearch.For( category ) )
+            await foreach ( var match in _runtime.PlaceSearch.FindAsync( Session, request, category, limit, ct ) )
             {
-                ct.ThrowIfCancellationRequested();
-                var matches = await provider.FindAsync( Session, request, limit, ct );
-                ct.ThrowIfCancellationRequested();
-                places.AddRange( matches.Take( limit ) );
+                places.Add( match );
             }
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )

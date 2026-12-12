@@ -1,6 +1,6 @@
-namespace Vipl.BookProof.App.Search;
+using Vipl.BookProof.Ribbon;
 
-internal sealed record SearchRequest( BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings, string Query );
+namespace Vipl.BookProof.App.Search;
 
 internal sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary<BookSide, Book> Books,
     SourceSearchResult Result, string Target, IReadOnlyList<string> Skipped )

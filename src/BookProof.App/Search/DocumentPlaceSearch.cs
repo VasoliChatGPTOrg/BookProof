@@ -1,41 +1,16 @@
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Search;
 
-/// <summary>One search category. A provider only receives the current search, never the palette or the window.</summary>
-internal delegate Task<IReadOnlyList<PlaceMatch>> FindPlaces( EditingSession session, SearchRequest request, int limit, CancellationToken ct );
-
-internal sealed record PlaceSearchProvider( SearchCategory Category, FindPlaces FindAsync );
-
-/// <summary>Search Everywhere offers only installed categories in the original All order.</summary>
-internal sealed class PlaceSearchProviders
+internal static class DocumentPlaceSearch
 {
-    private readonly ImmutableArray<PlaceSearchProvider> _providers;
-
-    internal ImmutableArray<SearchCategory> Categories { get; }
-
-    internal bool HasPlaces => !_providers.IsEmpty;
-
-    public PlaceSearchProviders( IEnumerable<PlaceSearchProvider> providers )
-    {
-        _providers = [ .. providers.OrderBy( provider => provider.Category ) ];
-        var seen = new HashSet<SearchCategory> { SearchCategory.All, SearchCategory.Actions };
-        foreach ( var provider in _providers )
-        {
-            if ( !Enum.IsDefined( provider.Category ) || !seen.Add( provider.Category ) )
-            {
-                throw new InvalidOperationException( UiText.Format( UiText.InvalidSearchRegistration, provider.Category ) );
-            }
-        }
-        Categories = [ SearchCategory.All, SearchCategory.Actions, .. _providers.Select( provider => provider.Category ) ];
-    }
-
-    internal IEnumerable<PlaceSearchProvider> For( SearchCategory category ) =>
-        _providers.Where( provider => category == SearchCategory.All || provider.Category == category );
+    internal static PlaceSearchProviders Compose( IEnumerable<PlaceSearchProvider> providers ) =>
+        new( providers, category => UiText.Format( UiText.InvalidSearchRegistration, category ) );
 
     internal static void Register( IServiceCollection services )
     {
-        services.AddSingleton<PlaceSearchProviders>();
+        services.AddSingleton( provider => Compose( provider.GetServices<PlaceSearchProvider>() ) );
         services.AddSingleton( provider => Text( provider.GetRequiredService<DocumentSearch>() ) );
         services.AddSingleton( new PlaceSearchProvider( SearchCategory.Structure, StructureAsync ) );
         services.AddSingleton( new PlaceSearchProvider( SearchCategory.Files, FilesAsync ) );

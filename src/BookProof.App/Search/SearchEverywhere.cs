@@ -1,19 +1,6 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App.Search;
-
-/// <summary>The result groups of Search Everywhere, in the order All lists them.</summary>
-internal enum SearchCategory
-{
-    All, Actions, Text, Structure, Files, Changes
-}
-
-/// <summary>
-/// A Search Everywhere result that leads to a place rather than a command: a text match, a heading, ID or printed page, a
-/// resource, or a comparison change. Text matches keep the books they were found in so navigation can detect later edits.
-/// </summary>
-internal sealed record PlaceMatch( SearchCategory Category, string Title, string Detail, object Target )
-{
-    public IReadOnlyDictionary<BookSide, Book>? SearchedBooks { get; init; }
-}
 
 /// <summary>Matches the non-text places of loaded books and the comparison against a Search Everywhere query.</summary>
 internal static class SearchEverywhere

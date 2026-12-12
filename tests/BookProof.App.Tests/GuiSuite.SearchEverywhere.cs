@@ -1,5 +1,6 @@
 using Avalonia.Controls.Primitives;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -145,12 +146,12 @@ internal sealed partial class GuiSuite
             () =>
         {
             PlaceSearchProvider files = new( SearchCategory.Files, ( _, _, _, _ ) => throw new InvalidOperationException() );
-            Check( !new PlaceSearchProviders( [] ).HasPlaces );
+            Check( !DocumentPlaceSearch.Compose( [] ).HasPlaces );
             foreach ( var category in new[] { SearchCategory.Files, SearchCategory.All, SearchCategory.Actions } )
             {
                 try
                 {
-                    _ = new PlaceSearchProviders( [ files, files with
+                    _ = DocumentPlaceSearch.Compose( [ files, files with
                     {
                         Category = category
                     } ] );
