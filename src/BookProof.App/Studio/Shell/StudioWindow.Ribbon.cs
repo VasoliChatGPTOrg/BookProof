@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             StylesRibbonTab(),
             DesignRibbonTab(),
             InsertRibbonTab(),
-            ReferencesRibbonTab(),
+            RibbonTab( StudioRibbonTab.References, UiText.RibbonReferences ),
             EpubRibbonTab(),
             ProofingRibbonTab(),
             .. PrintRibbonTabs(),
@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
             Ribbon.Items.Add( tab );
         }
 
-        _contextTabs = [ TableRibbonTab(), ImageRibbonTab(), FootnoteRibbonTab(), LinkRibbonTab(), SourceRibbonTab() ];
+        _contextTabs = [ .. _runtime.Ribbons.ContextTabs.Select( entry => RibbonTab( entry.Tab, entry.Title() ) ) ];
         var identity = HeaderQuickAccess();
         var actions = RibbonActions();
         _ribbonIdentity = identity;

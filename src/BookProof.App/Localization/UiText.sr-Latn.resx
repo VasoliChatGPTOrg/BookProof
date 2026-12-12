@@ -7926,6 +7926,9 @@ Predlog: {4}</value>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ovo izdanje ne sadrži taj radni prostor.</value>
   </data>
+  <data name="InvalidRibbonRegistration" xml:space="preserve">
+    <value>Neispravna ili ponovljena registracija na traci za {0}.</value>
+  </data>
   <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
     <value>Registracija radnog prostora {0} nedostaje, ponavlja se ili je neispravna.</value>
   </data>

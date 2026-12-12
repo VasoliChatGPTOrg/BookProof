@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Startup;
@@ -12,6 +13,7 @@ internal sealed class StudioRuntime : IDisposable
     internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
     private readonly WorkspaceLifetime _lifetime;
 
+    internal RibbonContributions Ribbons { get; }
     internal StudioWorkspaces Workspaces { get; }
     internal StudioOptions Options { get; }
     internal ReviewAnalysis Analysis { get; }
@@ -50,6 +52,7 @@ internal sealed class StudioRuntime : IDisposable
     private StudioRuntime( ServiceProvider provider, WorkspaceLifetime lifetime )
     {
         _lifetime = lifetime;
+        Ribbons = provider.GetRequiredService<RibbonContributions>();
         Workspaces = new( provider.GetServices<WorkspaceDescriptor>() );
         Options = provider.GetRequiredService<IOptions<StudioOptions>>().Value;
         Analysis = provider.GetRequiredService<ReviewAnalysis>();

@@ -7927,6 +7927,9 @@ ID: {1}
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ово издање не садржи тај радни простор.</value>
   </data>
+  <data name="InvalidRibbonRegistration" xml:space="preserve">
+    <value>Неисправна или поновљена регистрација на траци за {0}.</value>
+  </data>
   <data name="WorkspaceRegistrationInvalid" xml:space="preserve">
     <value>Регистрација радног простора {0} недостаје, понавља се или је неисправна.</value>
   </data>

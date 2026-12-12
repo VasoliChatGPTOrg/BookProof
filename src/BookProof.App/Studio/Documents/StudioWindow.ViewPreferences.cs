@@ -6,15 +6,13 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string SourceWordWrapCommand = "source-word-wrap";
-
     private string? SourceWordWrapUnavailable() =>
         !PdfFocused && State.Editor is EditorView.Code or EditorView.Split && State.ActivePath is { } path &&
         Views[ State.ActiveSide ].Editors.ContainsKey( path ) ? null : UiText.SelectATextualBookResourceFirst;
 
     private void ToggleSourceWordWrap()
     {
-        if ( CommandRefused( SourceWordWrapCommand ) )
+        if ( CommandRefused( SourceViewCommands.SourceWordWrapCommand ) )
             return;
         var side = State.ActiveSide;
         var path = State.ActivePath!;
@@ -148,7 +146,7 @@ public sealed partial class StudioWindow
             () => PdfPresentationUnavailable() ?? ( BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst ) );
         _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
         _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
-        _commandRouter.Register( SourceWordWrapCommand, ToggleSourceWordWrap, SourceWordWrapUnavailable );
+        _commandRouter.Register( SourceViewCommands.SourceWordWrapCommand, ToggleSourceWordWrap, SourceWordWrapUnavailable );
         _commandRouter.Register( "source-view-preferences", EditSourceViewAsync,
             () => SelectedSourceBook is { } book && WorkspaceState.IsTextResource( book, State.ActivePath ) ? null : UiText.SelectATextualBookResourceFirst );
         _commandRouter.Register( "document-view-preferences", () => EditPresentationAsync( false ), PresentationUnavailable );

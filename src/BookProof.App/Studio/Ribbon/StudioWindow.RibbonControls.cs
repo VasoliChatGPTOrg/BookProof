@@ -4,21 +4,9 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static StackPanel Column( params Control[] controls )
+    private RibbonButtons ButtonsForRibbon
     {
-        var panel = new StackPanel
-        {
-            Classes = { StudioClasses.RibbonStack }
-        };
-        panel.Children.AddRange( controls );
-        return panel;
-    }
-
-    private static RibbonGroup Group( string caption, int priority, params Control[] controls )
-    {
-        var row = Row( controls );
-        row.Classes.Add( StudioClasses.RibbonCommands );
-        return new( caption, priority, row );
+        get => field ??= new( RibbonLarge, RibbonSmall, ( id, label, icon ) => IconCommand( id, label, icon ) );
     }
 
     private RibbonGroup? ModuleRibbonGroup( StudioCommandSurface surface, string title, int priority )
@@ -27,10 +15,11 @@ public sealed partial class StudioWindow
         return controls.Length == 0 ? null : Group( title, priority, controls );
     }
 
-    private static TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup?[] groups )
+    private TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup?[] groups )
     {
         var strip = new RibbonStrip();
         strip.Children.AddRange( groups.OfType<RibbonGroup>() );
+        strip.Children.AddRange( _runtime.Ribbons.CreateGroups( id, ButtonsForRibbon ) );
         return new TabItem
         {
             Header = title,

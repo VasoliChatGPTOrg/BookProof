@@ -200,14 +200,17 @@ public sealed partial class StudioWindow
     private void UpdateRibbonContext( IElement? selected )
     {
         _availableContexts.Update( selected, !PdfFocused && ActiveBuffer is not null && ContentUsesCode );
-        foreach ( var tab in _contextTabs )
+        for ( var index = 0; index < _contextTabs.Length; index ++ )
         {
+            var tab = _contextTabs[ index ];
             var available = _availableContexts.Contains( ( StudioRibbonTab ) tab.Tag! );
             if ( available == Ribbon.Items.Contains( tab ) )
                 continue;
             if ( available )
             {
-                Ribbon.Items.Add( tab );
+                // A surrounding object may become available after the inner tab has already opened.
+                var next = _contextTabs.Skip( index + 1 ).FirstOrDefault( Ribbon.Items.Contains );
+                Ribbon.Items.Insert( next is null ? Ribbon.Items.Count : Ribbon.Items.IndexOf( next ), tab );
             }
             else
             {

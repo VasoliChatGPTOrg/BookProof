@@ -169,8 +169,6 @@ public sealed partial class StudioWindow
     // Session: reset by CleanupLiveViews, which retires the editor it completes in.
     private readonly LatestOperation _sourceCompletion = new();
 
-    private const string AutomaticCompletionCommand = "source-auto-complete";
-
     /// <summary>How long typing must pause before completion is offered, so a burst of keys starts one computation.</summary>
     private static readonly TimeSpan TypingCompletionDelay = TimeSpan.FromMilliseconds( 120 );
 
@@ -504,7 +502,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "source-find", () => FindSourceAsync( false ), () => SourceNavigationUnavailable( "source-find" ) );
         _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
         _commandRouter.Register( "source-complete", CompleteSourceAsync, CompletionUnavailable );
-        _commandRouter.Register( AutomaticCompletionCommand, ToggleAutomaticCompletion );
+        _commandRouter.Register( SourceViewCommands.AutomaticCompletionCommand, ToggleAutomaticCompletion );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
         _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
         _commandRouter.Register( "discard-draft",

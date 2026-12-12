@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from command_matrix import studio_modules
 
+RIBBON = 'Vipl.BookProof.App.Shell.Ribbon.RibbonModule'
 FINDINGS = 'Vipl.BookProof.Findings.FindingsModule'
 WORKSPACES = ('Edit', 'Compare', 'Reading', 'Print', 'Structure', 'Review', 'Publishing', 'Styles',
               'References', 'Accessibility', 'Automation', 'Designer')
@@ -35,17 +36,18 @@ class StudioModuleTests(unittest.TestCase):
         # #645/#659: switching editions in the same output folder must remove stale registrations.
         # bc41a137 added mandatory Findings to d914872f's host list. #647 adds a layout for
         # each workspace. Edit and Compare are required for mode fallback. Preserve fe54f9f4's exact checks for each removal.
+        # #647 adds the shared Ribbon service to both manifests. All optional layout checks from 44dd63a6 still apply.
         for host in ('BookProof.App', 'BookProof.SingleView'):
             with self.subTest(host=host), tempfile.TemporaryDirectory() as directory:
                 full = self.manifest(host, directory)
-                self.assertEqual([FINDINGS, *LAYOUTS, LEXICON, REFERENCES, ZOTERO], full)
+                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS, LEXICON, REFERENCES, ZOTERO], full)
                 # #646: the offline matrix must see the exact same registrations in the same order as MSBuild.
                 self.assertEqual(full, list(studio_modules()))
-                self.assertEqual([FINDINGS, *LAYOUTS, LEXICON, REFERENCES], self.manifest(host, directory, 'Zotero'))
-                self.assertEqual([FINDINGS, *LAYOUTS, LEXICON], self.manifest(host, directory, 'References'))
-                self.assertEqual([FINDINGS, *LAYOUTS], self.manifest(host, directory, 'References', 'Lexicon'))
+                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS, LEXICON, REFERENCES], self.manifest(host, directory, 'Zotero'))
+                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS, LEXICON], self.manifest(host, directory, 'References'))
+                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS], self.manifest(host, directory, 'References', 'Lexicon'))
                 switches = [name + 'Workspace' for name in WORKSPACES]
-                self.assertEqual([FINDINGS, *LAYOUTS[:2]], self.manifest(host, directory, 'References', 'Lexicon', *switches))
+                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS[:2]], self.manifest(host, directory, 'References', 'Lexicon', *switches))
                 for switch, excluded in zip(switches, LAYOUTS, strict=True):
                     with self.subTest(disabled=switch):
                         expected = full if excluded in LAYOUTS[:2] else [name for name in full if name != excluded]

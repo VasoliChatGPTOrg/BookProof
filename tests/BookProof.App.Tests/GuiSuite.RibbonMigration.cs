@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -6,6 +7,7 @@ internal sealed partial class GuiSuite
 {
     private void RibbonMigration()
     {
+        RibbonRegistrations();
         CaptureRibbonSurfaces();
         Test( "Ribbon groups stay inside the fixed band from 480 to 1440 DIP",
             () =>
@@ -26,6 +28,8 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // #239 (6d1fe247) selects real source objects. #647 keeps the selected Source tab after earlier
+        // contextual tabs appear and disappear, in the same order no matter which object was visited first.
         Test( "Real source selections expose only the matching contextual tabs",
             () =>
         {
@@ -37,6 +41,7 @@ internal sealed partial class GuiSuite
             var code = PlaceCodeCaret( studio, BookSide.Revision, path, "Cell", 1 );
             var openedSource = code.Text;
             Check( Has( StudioRibbonTab.Source ) && Has( StudioRibbonTab.Table ) );
+            var sourceTab = SelectRibbonPage( studio, StudioRibbonTab.Source );
             foreach ( var ( marker, expected ) in new[]
             {
                 ( "Picture", StudioRibbonTab.Image ), ( "Local link", StudioRibbonTab.Link ), ( "Note content", StudioRibbonTab.Footnote )
@@ -45,6 +50,8 @@ internal sealed partial class GuiSuite
                 code.CaretOffset = code.Text.IndexOf( marker, StringComparison.Ordinal ) + 1;
                 Dispatcher.UIThread.RunJobs();
                 Check( Has( expected ) && !Has( StudioRibbonTab.Table ), marker );
+                Check( ReferenceEquals( sourceTab, studio.Ribbon.SelectedItem ) );
+                Check( studio.Ribbon.Items.IndexOf( RibbonTab( studio, expected ) ) < studio.Ribbon.Items.IndexOf( sourceTab ) );
             }
             code.CaretOffset = code.Text.IndexOf( "Plain paragraph", StringComparison.Ordinal ) + 1;
             Dispatcher.UIThread.RunJobs();
@@ -92,6 +99,88 @@ internal sealed partial class GuiSuite
             Check( reopened[ 0 ] == new RecentWorkspaceFile( RecentFileKind.Revision, revisionPath ) );
             Check( reopened.Contains( new RecentWorkspaceFile( RecentFileKind.Original, sourcePath ) ) );
             Check( reopened.Contains( new RecentWorkspaceFile( RecentFileKind.Project, projectPath ) ) );
+        } );
+    }
+
+    private void RibbonRegistrations()
+    {
+        // #647: contributions from unrelated features have stable placement, can share a router target,
+        // and do not require edits to the workspace that displays the tab.
+        Test( "Ribbon registrations order additional groups and route through the current editor",
+            () =>
+        {
+            Button? action = null;
+            var runtime = StudioRuntime.Create( configure: services =>
+            {
+                Scripted( services );
+                services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, buttons =>
+                    new( UiText.View, 1, buttons.Small( "maximize-editor", UiText.MaximizeEditor, "fit-width" ) ) );
+                services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, buttons =>
+                {
+                    action = buttons.Large( "maximize-editor", UiText.MaximizeEditor, "fit-width" );
+                    return new( UiText.Workspace, 1, action );
+                } );
+            } );
+            var studio = Track( new StudioWindow( runtime, "edit" ) );
+            studio.Show();
+            Pump( studio.LoadDemoLiveAsync() );
+            var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
+            var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
+            Check( labels.SequenceEqual( [ UiText.RibbonNotes, UiText.Workspace, UiText.View, UiText.RibbonCitations ] ) );
+            Check( action is not null && studio.Commands[ "maximize-editor" ].Contains( action ) );
+            Check( !studio.EditorMaximized );
+            action!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            Check( studio.EditorMaximized );
+            Execute( studio, "maximize-editor" );
+            Check( !studio.EditorMaximized );
+        } );
+
+        // #647: an absent feature leaves no empty contextual tab, duplicate identities and obsolete
+        // aliases are rejected, and the same group ID on two different tabs remains valid.
+        Test( "Ribbon registrations reject conflicting placements and omit empty contextual tabs",
+            () =>
+        {
+            ContextRibbonTab table = new( StudioRibbonTab.Table, 10, () => UiText.Table );
+            ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => UiText.Image );
+            RibbonSection section = new( table.Tab, "editing", 10, _ => throw new InvalidOperationException() );
+            var registry = new RibbonContributions( [ image, table ], [ section, section with
+            {
+                Tab = StudioRibbonTab.Home
+            } ] );
+            Check( registry.ContextTabs.SequenceEqual( [ table ] ) );
+            Refused( [ table, table ], [ section ], table.Tab );
+            Refused( [ table ], [ section, section with
+            {
+                Order = 20
+            } ], table.Tab );
+            Refused( [ table ], [ section with
+            {
+                Id = " "
+            } ], table.Tab );
+            Refused( [ table ], [ section with
+            {
+                Tab = StudioRibbonTab.File
+            } ], StudioRibbonTab.File );
+            Refused( [ table with
+            {
+                Tab = StudioRibbonTab.Home
+            } ], [], StudioRibbonTab.Home );
+            return;
+
+            void Refused( ContextRibbonTab[] tabs, RibbonSection[] sections, StudioRibbonTab invalid )
+            {
+                try
+                {
+                    _ = new RibbonContributions( tabs, sections );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    Check( error.Message == UiText.Format( UiText.InvalidRibbonRegistration, invalid ) );
+                    return;
+                }
+                Check( false );
+            }
         } );
     }
 }

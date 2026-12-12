@@ -152,8 +152,8 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
-        ShowCommandToggle( AutomaticCompletionCommand, !State.ManualCompletionOnly, UiText.Format( UiText.CompleteWhileTypingHelp, ShortcutConvention.Current.Describe( Key.Space, ShortcutKeys.Command ) ) );
-        ShowCommandToggle( SourceWordWrapCommand, State.ActivePath is { } source && State.ViewFor( State.ActiveSide, source ).SourceWordWrap );
+        ShowCommandToggle( SourceViewCommands.AutomaticCompletionCommand, !State.ManualCompletionOnly, UiText.Format( UiText.CompleteWhileTypingHelp, ShortcutConvention.Current.Describe( Key.Space, ShortcutKeys.Command ) ) );
+        ShowCommandToggle( SourceViewCommands.SourceWordWrapCommand, State.ActivePath is { } source && State.ViewFor( State.ActiveSide, source ).SourceWordWrap );
         foreach ( var ( id, display ) in PageBreakCommands )
         {
             ShowCommandToggle( id, State.PageBreaks == display, UiText.PageBreaksHelp );
@@ -189,7 +189,7 @@ public sealed partial class StudioWindow
         "source-format-options",
         "clean-html",
         "source-view-preferences",
-        SourceWordWrapCommand,
+        SourceViewCommands.SourceWordWrapCommand,
         "document-view-preferences",
         "reset-document-view",
         "current-html",

@@ -957,6 +957,25 @@ the full edition's imports without running a build. The packaging check
 compares that list with both compiled manifests and switches editions
 in place to catch stale registrations.
 
+### Ribbon contributions (#647)
+
+Workspace descriptors choose tabs by their existing identities. A feature
+can register a group once for a tab offered by several layouts. The current
+editor supplies the controls, so all placements use its command router,
+availability and selection. Stored workspace layouts keep the same tab IDs.
+
+The shared Ribbon registration is present in both hosts. A group ID must
+be nonblank and unique within its tab. Lower placement numbers come first,
+then IDs in ordinal order. A tab's remaining built-in controls precede the
+registered groups during migration. The numeric priority for reducing
+groups on a narrow screen remains independent of placement.
+
+Each context tab has one registration. The order is its placement number
+followed by its stable tab ID. A selection can match several tabs at once.
+Tabs with no groups stay hidden. Removing a selected context restores the
+workspace's first tab. The References tab retains the localized disabled
+actions that explain an omitted provider, including Zotero.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
