@@ -153,19 +153,17 @@ public static partial class LexicalLookup
         for ( var position = start + 1; position < source.Length; position ++ )
         {
             var character = source[ position ];
-            if ( quote != '\0' )
+            switch ( character )
             {
-                if ( character == quote )
-                {
+                case var closing when quote != '\0' && closing == quote:
                     quote = '\0';
-                }
+                    break;
+                case '\'' or '"' when quote == '\0':
+                    quote = character;
+                    break;
+                case '>' when quote == '\0':
+                    return position + 1;
             }
-            else if ( character is '\'' or '"' )
-            {
-                quote = character;
-            }
-            else if ( character == '>' )
-                return position + 1;
         }
         return source.Length;
     }
@@ -218,7 +216,7 @@ public static partial class LexicalLookup
         return ( result.ToString(), first, last );
     }
 
-    [ GeneratedRegex( @"&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);" ) ]
+    [ GeneratedRegex( "&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);" ) ]
     private static partial Regex CharacterReferences();
 
     /// <summary>The dictionaries nearest to <paramref name="language"/>: those of its primary language, else those without a language.</summary>
