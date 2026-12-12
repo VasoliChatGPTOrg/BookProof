@@ -19,6 +19,7 @@ START_TIMEOUT_SECONDS = 15
 STABILITY_SECONDS = 10
 POLL_SECONDS = 1
 DEVICE_FAMILIES = ('iPhone', 'iPad')
+PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,10 @@ def wait_for_application(identifier, bundle, pid, device_name):
 def smoke(app, bundle, executable, device, output):
     output.mkdir(parents=True, exist_ok=True)
     identifier = device.identifier
+    screenshot = output / 'demo.png'
+    candidate = output / 'demo-partial.png'
+    screenshot.unlink(missing_ok=True)
+    candidate.unlink(missing_ok=True)
     (output / 'device.json').write_text(json.dumps(asdict(device), indent=2) + '\n', encoding='utf-8')
     try:
         try:
@@ -107,7 +112,13 @@ def smoke(app, bundle, executable, device, output):
         launch = simctl('launch', '--terminate-running-process', identifier, bundle, '--demo')
         (output / 'launch.log').write_text(launch, encoding='utf-8')
         wait_for_application(identifier, bundle, launched_pid(launch, bundle), device.name)
-        simctl('io', identifier, 'screenshot', str(output / 'demo.png'))
+        simctl('io', identifier, 'screenshot', str(candidate))
+        if not candidate.is_file():
+            raise RuntimeError(f'{device.name} did not produce a screenshot.')
+        with candidate.open('rb') as capture:
+            if capture.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
+                raise RuntimeError(f'{device.name} did not produce a PNG screenshot. See {candidate.name}.')
+        candidate.replace(screenshot)
     finally:
         try:
             logs = simctl('spawn', identifier, 'log', 'show', '--last', '5m', '--style', 'compact',

@@ -9,6 +9,9 @@ from unittest.mock import patch
 from scripts import smoke_ios
 
 
+SCREENSHOT = b'\x89PNG\r\n\x1a\n' + b'screenshot fixture'
+
+
 class IosSimulatorSmokeTests(unittest.TestCase):
     # Issue #575 requires coverage of both form factors. Simulator selection uses the installed iOS
     # runtimes, ignores unavailable and non-iOS devices, and can choose a different runtime for each.
@@ -58,7 +61,7 @@ class IosSimulatorSmokeTests(unittest.TestCase):
             if args[:4] == ('spawn', 'phone', 'launchctl', 'list'):
                 return next(statuses)
             if args[0] == 'io':
-                Path(args[-1]).write_bytes(b'screenshot fixture')
+                Path(args[-1]).write_bytes(SCREENSHOT)
             return ''
 
         with (TemporaryDirectory() as directory, patch.object(smoke_ios, 'simctl', side_effect=run) as simctl,
@@ -68,7 +71,7 @@ class IosSimulatorSmokeTests(unittest.TestCase):
             smoke_ios.smoke(Path('BookProof.app'), bundle, 'BookProof', device, output)
             simctl.assert_any_call('install', 'phone', 'BookProof.app', timeout=smoke_ios.INSTALL_TIMEOUT_SECONDS)
             simctl.assert_any_call('launch', '--terminate-running-process', 'phone', bundle, '--demo')
-            self.assertTrue((output / 'demo.png').is_file())
+            self.assertEqual(SCREENSHOT, (output / 'demo.png').read_bytes())
             self.assertIn('42', (output / 'launch.log').read_text(encoding='utf-8'))
             self.assertTrue((output / 'simulator.log').is_file())
             self.assertEqual(simctl.call_args.args, ('shutdown', 'phone'))
@@ -94,6 +97,28 @@ class IosSimulatorSmokeTests(unittest.TestCase):
             self.assertFalse((output / 'demo.png').exists())
             self.assertNotIn('shutdown', [call.args[0] for call in simctl.call_args_list])
 
+    # Issue #575 requires fresh screenshot evidence for each simulator. A stale or invalid file never counts.
+    def test_reports_invalid_capture_and_discards_a_previous_screenshot(self):
+        device = smoke_ios.Simulator('iPad Air', 'tablet', (27, 2), False)
+        bundle = 'org.bookproof.app'
+
+        def run(*args, **_):
+            if args[0] == 'launch':
+                return f'{bundle}: 42\n'
+            if args[0] == 'io':
+                Path(args[-1]).write_bytes(b'no framebuffer')
+            return ''
+
+        with (TemporaryDirectory() as directory, patch.object(smoke_ios, 'simctl', side_effect=run),
+              patch.object(smoke_ios, 'wait_for_application')):
+            output = Path(directory)
+            (output / 'demo.png').write_bytes(SCREENSHOT)
+            with self.assertRaisesRegex(RuntimeError, 'did not produce a PNG screenshot'):
+                smoke_ios.smoke(Path('BookProof.app'), bundle, 'BookProof', device, output)
+            self.assertFalse((output / 'demo.png').exists())
+            self.assertEqual(b'no framebuffer', (output / 'demo-partial.png').read_bytes())
+            self.assertTrue((output / 'simulator.log').is_file())
+
     # Issue #575, mobile 104: both iOS 27.2 devices timed out during installation and provided no launch evidence.
     # Retry preparation on a second installed runtime, but never retry an application failure as a setup problem.
     def test_retries_only_simulator_preparation_timeout_on_a_different_runtime(self):
@@ -115,7 +140,7 @@ class IosSimulatorSmokeTests(unittest.TestCase):
             if args[:4] == ('spawn', 'older', 'launchctl', 'list'):
                 return f'42\t0\tUIKitApplication:{bundle}[ab12]\n'
             if args[0] == 'io':
-                Path(args[-1]).write_bytes(b'screenshot fixture')
+                Path(args[-1]).write_bytes(SCREENSHOT)
             return ''
 
         with (TemporaryDirectory() as directory, patch.object(smoke_ios, 'simctl', side_effect=run) as simctl,
