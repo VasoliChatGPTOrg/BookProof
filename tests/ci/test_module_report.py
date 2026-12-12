@@ -30,11 +30,42 @@ class ModuleReportTests(unittest.TestCase):
         self.assertIn('| Integration | 1 | 1 | 2 |', report)
         self.assertIn('**5** nonblank C# lines in 4 files', report)
 
+    def test_host_breakdown_only_counts_application_files_still_owned_by_integration(self):
+        # #644: keep the startup and platform reference point distinct from Studio and dialog
+        # feature code. A linked file has one owner and a newly packaged folder drops out.
+        sources = ['src/BookProof.App/Program.cs', 'src/BookProof.App/Startup/Credentials/Store.cs',
+                   'src/BookProof.SingleView/Startup/Browser.cs', 'src/BookProof.Android/Activity.cs',
+                   'src/BookProof.iOS/Delegate.cs', 'src/BookProof.Browser/Program.cs',
+                   'src/BookProof.App/Studio/Editing/Editor.cs', 'src/BookProof.App/Dialogs/Picker.cs',
+                   'src/BookProof.App/Lexicon/Lookup.cs', 'src/BookProof.App/StudioTools/Tool.cs',
+                   'src/NewProject/Feature.cs', 'src/Shared.cs', 'tests/Desktop/Fixture.cs', 'tools/Helpers/Example.cs']
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for source in sources:
+                path = root / source
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('class Example {}\n \n// tracked\n', encoding='utf-8')
+            report = scope_report(root, [*sources, sources[0]], {'modules': []})
+            self.assertIn('**24** nonblank application lines in 12 files', report)
+            self.assertIn('| Desktop root, Startup and platform heads | 6 | 12 |', report)
+            self.assertIn('| Studio | 1 | 2 |', report)
+            self.assertIn('| Dialogs | 1 | 2 |', report)
+            self.assertIn('| Other desktop folders | 2 | 4 |', report)
+            self.assertIn('| Other projects | 2 | 4 |', report)
+
+            feature = module('Lexicon')
+            feature['project'] = 'src/BookProof.App/Lexicon/Feature.csproj'
+            packaged = scope_report(root, sources, {'modules': [feature]})
+            self.assertIn('**22** nonblank application lines in 11 files', packaged)
+            self.assertIn('| Other desktop folders | 1 | 2 |', packaged)
+
     def test_empty_registry_can_still_report_the_source_scope(self):
         # #666 supports a host with no registered producers.
         report = scope_report(ROOT, [], {'modules': []})
         self.assertIn('0 of 0 application lines (n/a)', report)
         self.assertIn('| Integration | 0 | 0 | 0 |', report)
+        self.assertIn('**0** nonblank application lines in 0 files', report)
+        self.assertNotIn('| Source location |', report)
 
     def test_only_other_commits_are_identified_as_reused(self):
         # #666: the lock proves provenance but cannot distinguish a same-commit retry from a fresh build.

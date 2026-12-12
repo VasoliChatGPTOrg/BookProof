@@ -28,7 +28,36 @@ def scope_report(root, paths, registry):
     rows.extend(['', f'The integration formatter covers **{sum(sizes[path] for path in formatted):,}** nonblank C# lines '
                  f'in {len(formatted):,} files, including {len(formatted - integration):,} files retained for formatting only.',
                  'Counts include comments and exclude generated build output.'])
+    rows.extend(host_breakdown(application & integration, sizes))
     return '\n'.join(rows)
+
+
+def host_area(path):
+    """Match the MOD-01 inventory using the source path, including every linked file only once."""
+    project, _, relative = path.removeprefix('src/').partition('/')
+    folder, separator, _ = relative.partition('/')
+    if project in ('BookProof.SingleView', 'BookProof.Android', 'BookProof.Browser', 'BookProof.iOS') or (
+            project == 'BookProof.App' and (not separator or folder == 'Startup')):
+        return 'Desktop root, Startup and platform heads'
+    if project != 'BookProof.App':
+        return 'Other projects'
+    return folder if folder in ('Studio', 'Dialogs') else 'Other desktop folders'
+
+
+def host_breakdown(paths, sizes):
+    """Describe the source that has not yet moved to a registered package."""
+    areas = {}
+    for path in paths:
+        areas.setdefault(host_area(path), []).append(sizes[path])
+    total = sum(sizes[path] for path in paths)
+    rows = ['', '### Application code in integration', '',
+            f'**{total:,}** nonblank application lines in {len(paths):,} files remain outside registered packages.']
+    if areas:
+        rows.extend(['', '| Source location | Files | C# lines |', '| --- | ---: | ---: |'])
+        for area, counts in sorted(areas.items(), key=lambda item: (-sum(item[1]), item[0])):
+            rows.append(f'| {area} | {len(counts):,} | {sum(counts):,} |')
+        rows.extend(['', 'Startup and platform files are a reference point. Other folders still contain routing and lifecycle code.'])
+    return rows
 
 
 def owner_row(owner, paths, sizes):

@@ -738,6 +738,22 @@ a cleanup commit.
 [Zotero log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150655795651) ·
 [Composition check](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150663436503)
 
+### Tracking the remaining application code
+
+The preparation job and `python3 scripts/module_report.py scope` count the
+tracked C# sources outside registered packages. At `f3839b32` the 54,166
+nonblank application lines include 25,697 in Studio, 10,859 in Dialogs,
+16,116 in other desktop folders and 1,494 in the desktop project root,
+Startup, SingleView and platform heads. The last group includes platform
+credentials and startup services. Routing and lifetime code also lives in
+the other groups, so this number alone cannot predict the final host size.
+
+This breakdown includes optional desktop adapters that still ship from the
+host project. Each linked source counts once. When a folder moves to a
+registered package, its lines leave this breakdown. Test and tool sources
+appear separately in the ownership table. The reduced-edition measurement
+below uses MSBuild to answer a different question about omission at build time.
+
 ### Application composition at `a02f07b4`
 
 The seven producers include the build-time generator. Excluding platform
