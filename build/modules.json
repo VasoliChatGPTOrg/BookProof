@@ -71,8 +71,12 @@
       "id": "BookProof.Module.References",
       "version": "1.0.0",
       "project": "src/BookProof.References/BookProof.References.csproj",
-      "assets": ["lib/net11.0/BookProof.References.dll"],
-      "dependencies": ["BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.References.dll",
+        "lib/net11.0/sr-Latn/BookProof.References.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.References.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Generators"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -86,8 +90,12 @@
       "id": "BookProof.Module.Zotero",
       "version": "1.0.0",
       "project": "src/BookProof.Zotero/BookProof.Zotero.csproj",
-      "assets": ["lib/net11.0/BookProof.Zotero.dll"],
-      "dependencies": ["BookProof.Module.Core", "BookProof.Module.References"],
+      "assets": [
+        "lib/net11.0/BookProof.Zotero.dll",
+        "lib/net11.0/sr-Latn/BookProof.Zotero.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Zotero.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.References", "BookProof.Module.Generators"],
       "inputs": ["tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
       "tests": [
         {

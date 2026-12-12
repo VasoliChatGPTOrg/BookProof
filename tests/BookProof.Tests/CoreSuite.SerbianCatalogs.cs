@@ -25,9 +25,14 @@ internal sealed partial class CoreSuite
     private static Task CheckGeneratedCyrillicCatalogs()
     {
         var catalogs = SerbianCyrillicCatalog.Generate( SourceDirectory );
-        // #653: the dictionary diagnoses and optional UI texts each have their own catalog.
-        Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( [ "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx" ] ),
-            "The generator did not find exactly the interface, domain, and dictionary catalogs" );
+        // #521, #653 and #659: check the exact set, including the optional dialog and provider catalogs.
+        string[] expected =
+        [
+            "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx",
+            "ReferenceUiText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx", "ZoteroUiText.sr-Cyrl.resx"
+        ];
+        Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( expected ),
+            "The generator did not find exactly the interface, domain and feature catalogs" );
         foreach ( var catalog in catalogs )
         {
             var checkedIn = File.Exists( catalog.CyrillicPath ) ? File.ReadAllText( catalog.CyrillicPath ).ReplaceLineEndings( "\n" ) : null;

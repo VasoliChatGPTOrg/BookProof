@@ -1,3 +1,5 @@
+using System.Globalization;
+using Vipl.BookProof.References;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Zotero.Tests;
@@ -7,6 +9,25 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        // #385 and #659: the provider package formats its own translated status without a Studio host.
+        await Test( "Zotero reports the connected account in the selected Serbian script",
+            () =>
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
+                Check( ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "Ana" ) == "Zotero veb API je povezan kao Ana." );
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
+                Check( ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "Ana" ) == "Zotero веб API је повезан као Ana." );
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
+
+            return Task.CompletedTask;
+        } );
         await ReferenceProviderChecks();
         await ZoteroWebProviderChecks();
         await ConnectionChecks();

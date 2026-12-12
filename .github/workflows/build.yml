@@ -166,7 +166,7 @@ jobs:
 
   build-bookproof-module-references:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-core]
+    needs: [prepare, build-bookproof-module-core, build-bookproof-module-generators]
     strategy:
       fail-fast: false
       matrix:
@@ -181,7 +181,7 @@ jobs:
 
   build-bookproof-module-zotero:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-core, build-bookproof-module-references]
+    needs: [prepare, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-references]
     strategy:
       fail-fast: false
       matrix:

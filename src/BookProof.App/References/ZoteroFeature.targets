@@ -4,11 +4,8 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false' And '$(BookProofIncludeZotero)' != 'false'">
     <BookProofModuleReference Include="BookProof.Module.Zotero" StudioModule="Vipl.BookProof.App.References.ZoteroModule" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
-    <AdditionalFiles Include="$(AppSources)References/ZoteroUiText.resx" CatalogNamespace="Vipl.BookProof.App.References" CatalogAccess="internal" />
-    <EmbeddedResource Include="$(AppSources)References/ZoteroUiText*.resx" Link="References/%(Filename)%(Extension)" Condition="'$(AppSources)' != ''" />
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false' Or '$(BookProofIncludeZotero)' == 'false'">
-    <EmbeddedResource Remove="$(AppSources)References/ZoteroUiText*.resx" />
     <Compile Remove="$(AppSources)References/Zotero*.cs" />
     <Compile Remove="$(AppSources)Dialogs/References/Zotero/**/*.cs;$(AppSources)Studio/Structure/StudioWindow.ZoteroConnection.cs" />
   </ItemGroup>

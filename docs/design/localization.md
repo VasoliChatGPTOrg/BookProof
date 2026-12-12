@@ -4,6 +4,12 @@ The shared text catalogs are `UiText` (src/BookProof.App/Localization) and `Erro
 The Lexicon package owns both the lookup interface (`DictionaryUiText`) and dictionary diagnostics (`StarDictText`)
 ([#653](https://github.com/VasoliChatGPTOrg/BookProof/issues/653)). Both catalogs are omitted from editions built with
 `-p:BookProofIncludeLexicon=false`. Each catalog has a neutral English resource and satellites for the supported locales.
+References owns `ReferenceUiText`, including offline import and citation dialogs. Zotero owns
+`ZoteroUiText` and its connection messages ([#659](https://github.com/VasoliChatGPTOrg/BookProof/issues/659)).
+The respective packages generate their accessors and ship both Serbian satellite assemblies.
+An offline edition includes the first catalog and omits the provider catalog. An edition without
+reference tools omits both.
+
 [#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)
 centralized the strings, [#212](https://github.com/VasoliChatGPTOrg/BookProof/issues/212) made a language change apply to
 the open workspace at once, and [#521](https://github.com/VasoliChatGPTOrg/BookProof/issues/521) extends the interface to

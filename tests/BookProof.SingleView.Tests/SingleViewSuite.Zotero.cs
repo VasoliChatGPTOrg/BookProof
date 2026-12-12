@@ -2,7 +2,6 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.Core;
 #if !BOOKPROOF_WITHOUT_REFERENCES
-using Vipl.BookProof.App.References;
 using Vipl.BookProof.References;
 #endif
 
@@ -15,7 +14,7 @@ internal sealed partial class SingleViewSuite
     internal int RunWithoutReferences() => TestReferenceEdition( "An edition without reference tools keeps existing project citations", studio =>
     {
         Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.References.dll" ) ), "The edition ships the References module" );
-        Check( !HasCatalog( "ReferenceUiText" ), "The edition ships the omitted reference dialogs' resources" );
+        Check( !HasCatalog( "ReferenceUiText", "BookProof.References" ), "The edition ships the omitted reference dialogs' resources" );
         var project = studio.Session.Project;
         var item = new BibliographicItem( new( "zotero", "user:123", "BOOK0001" ), new() { Title = "Saved book" }, "7" );
         var anchor = new CitationAnchor( "book.xhtml", "ref1", "[1]" );
@@ -109,8 +108,10 @@ internal sealed partial class SingleViewSuite
     } );
 #endif
 
-    private static bool HasCatalog( string name ) =>
-        typeof( StudioWindow ).Assembly.GetManifestResourceNames().Contains( $"Vipl.BookProof.App.References.{name}.resources", StringComparer.Ordinal );
+    // #659: an omitted feature must leave neither a host copy of its catalog nor any package satellites.
+    private static bool HasCatalog( string name, string assembly ) =>
+        typeof( StudioWindow ).Assembly.GetManifestResourceNames().Any( path => path.EndsWith( $".{name}.resources", StringComparison.Ordinal ) ) ||
+        Directory.EnumerateFiles( AppContext.BaseDirectory, assembly + ".resources.dll", SearchOption.AllDirectories ).Any();
 
     private int TestReferenceEdition( string name, Action<StudioWindow> verify )
     {
@@ -118,7 +119,7 @@ internal sealed partial class SingleViewSuite
             () =>
         {
             Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Zotero.dll" ) ), "The edition ships the Zotero provider" );
-            Check( !HasCatalog( "ZoteroUiText" ), "The edition ships the omitted provider's resources" );
+            Check( !HasCatalog( "ZoteroUiText", "BookProof.Zotero" ), "The edition ships the omitted provider's resources" );
             var ( view, _, studio ) = Open( 1080, 720 );
             try
             {
