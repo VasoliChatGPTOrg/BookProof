@@ -4,6 +4,35 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #467/#659: a place resolved against an older draft must never replace the reader's new Code selection.
+    private void StaleReferenceUsageChecks() => Test( "Used sources discards a location after the draft changes in the dialog",
+        () =>
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Notes</title></head><body><p id='p1'>See (Kant, 1790).</p></body></html>";
+        var ( studio, code, original ) = OpenSourceSelection( source, "See", 3 );
+        var item = CitationLinkRecords[ 0 ];
+        var anchor = new CitationAnchor( "book.xhtml", "p1", CitationLinkText, "See ".Length );
+        studio.Session.ChangeCitations( studio.Session.Project.Citations,
+            new()
+            {
+                Items = [ item ],
+                Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( item.Key ) ] ) ]
+            } );
+        const string replacement = "New selection";
+        var draft = original.Replace( "See", replacement, StringComparison.Ordinal );
+        studio.DialogAnswers.ReferenceUsage = usage =>
+        {
+            code.Text = draft;
+            code.Select( draft.IndexOf( replacement, StringComparison.Ordinal ), replacement.Length );
+            Dispatcher.UIThread.RunJobs();
+            return Task.FromResult<ReferenceLocation?>( usage.References.Single().Locations.Single() );
+        };
+        Execute( studio, "reference-usage" );
+        Check( studio.GlobalStatus.Text == ReferenceUiText.ReferenceUsageContextChanged, "Used sources accepted a stale citation" );
+        Check( code.Text == draft && code.SelectedText == replacement, "A stale citation replaced the new draft or its selection" );
+        studio.CloseTestSession();
+    } );
+
     // Issue #467 ("Reuse existing Zotero/CSL provider and citation model; ... used sources and linked document
     // locations ...; Exact anchor selection and navigation; distinguish absent provider from demo data, no fake Zotero
     // connection"; "Test local provider/import and offline states, multiple locators ..., original editor controls"):

@@ -16,30 +16,41 @@ public sealed partial class StudioWindow
     private async Task ShowReferenceUsageAsync()
     {
         var session = Session;
+        var version = session.ChangeVersion;
         var ( book, library ) = ( session.Project.After!, session.Project.Citations );
         var usage = await Task.Run( () => ReferenceUsage.Read( library, book ) );
-        if ( _closed || await _runtime.ReferenceDialogs.ReferenceUsageAsync( this, usage ) is not { } location || _closed )
+        if ( !Current() || await _runtime.ReferenceDialogs.ReferenceUsageAsync( this, usage ) is not { } location || _closed )
             return;
-        if ( !location.Found || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !ReferenceEquals( library, session.Project.Citations ) )
+        if ( !location.Found || !Current() )
         {
             GlobalStatus.Text = ReferenceUiText.ReferenceUsageContextChanged;
             return;
         }
 
         var anchor = location.Occurrence.Anchor;
-        if ( await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) ) is { } cited && !_closed && ReferenceEquals( book, session.Project.After ) )
+        var range = await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) );
+        if ( !Current() )
+            return;
+        if ( range is { } cited )
         {
             if ( !await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, cited.Path )
             {
                 SourceOffset = cited.Offset
-            }, cited.Length ) )
+            }, cited.Length, Current ) )
                 return;
         }
         else
         {
-            await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ) );
+            await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ), Current );
         }
 
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceUsageOpened, anchor.Path );
+        if ( Current() )
+        {
+            GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceUsageOpened, anchor.Path );
+        }
+        return;
+
+        bool Current() => !_closed && ReferenceEquals( session, Session ) && version == session.ChangeVersion &&
+            ReferenceEquals( book, session.Project.After ) && ReferenceEquals( library, session.Project.Citations );
     }
 }

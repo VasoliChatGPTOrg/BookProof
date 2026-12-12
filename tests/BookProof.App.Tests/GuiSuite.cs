@@ -265,6 +265,7 @@ internal sealed partial class GuiSuite : IDisposable
         BookmarkPanelChecks();
         CitationLinkChecks();
         ReferenceUsageChecks();
+        StaleReferenceUsageChecks();
         SourceCoordinatesChecks();
         ReferenceLocatorChecks();
         EditionComparisonChecks();
