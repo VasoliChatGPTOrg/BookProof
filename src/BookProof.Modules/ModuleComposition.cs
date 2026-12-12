@@ -107,9 +107,16 @@ public static class ModuleComposition
             }
             return provider;
         }
-        catch
+        catch ( Exception startupFailure )
         {
-            provider.Dispose();
+            try
+            {
+                provider.Dispose();
+            }
+            catch ( Exception disposalFailure )
+            {
+                throw new AggregateException( startupFailure, disposalFailure );
+            }
             throw;
         }
     }

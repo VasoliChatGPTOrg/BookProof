@@ -11,7 +11,7 @@ internal static class ModuleChecks
         public void Register( IServiceCollection services ) => register?.Invoke( services );
     }
 
-    private sealed class TestStartup( string id, List<string> events, bool fail = false ) : IModuleStartup
+    private sealed class TestStartup( string id, List<string> events, bool fail = false, bool failDisposal = false ) : IModuleStartup
     {
         public void Start()
         {
@@ -22,7 +22,14 @@ internal static class ModuleChecks
             }
         }
 
-        public void Dispose() => events.Add( "dispose " + id );
+        public void Dispose()
+        {
+            events.Add( "dispose " + id );
+            if ( failDisposal )
+            {
+                throw new InvalidOperationException( "dispose " + id );
+            }
+        }
     }
 
     internal static int Run()
@@ -128,6 +135,27 @@ internal static class ModuleChecks
                 using var omitted = ModuleComposition.Build( services, [] );
                 Check( retry.GetServices<string>().SequenceEqual( [ "shell", "reader", "override" ] ) &&
                        omitted.GetServices<string>().SequenceEqual( [ "shell" ] ), "One workspace's registrations leaked into another" );
+            } );
+
+        // #645 (module lifecycle): a failure while rolling back the container must preserve the original startup failure.
+        Test( "Failed startup reports both the startup and rollback errors when disposal also fails",
+            () =>
+            {
+                const string id = "failing-module";
+                List<string> events = [];
+                var module = new TestModule( new( new( id ) ),
+                    services => services.AddSingleton<IModuleStartup>( _ => new TestStartup( id, events, fail: true, failDisposal: true ) ) );
+                try
+                {
+                    using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
+                }
+                catch ( AggregateException error )
+                {
+                    Check( error.InnerExceptions.Select( exception => exception.Message ).SequenceEqual( [ id, "dispose " + id ] ) &&
+                        events.SequenceEqual( [ "start " + id, "dispose " + id ] ), "Rollback lost the startup error or failed to attempt disposal" );
+                    return;
+                }
+                Check( false, "A failed module returned a workspace container" );
             } );
         return failed == 0 ? 0 : 1;
 
