@@ -14,12 +14,15 @@ internal sealed partial class GuiSuite
         var ( dialog, operation ) = OpenTextDialog<MoveElementsDialog>( studio, "print-move-elements" );
         Find<TextBox>( dialog, "MoveSource" ).Text = "aside p";
         Find<TextBox>( dialog, "MoveDestination" ).Text = "p";
+        // Issue #601: deliver the queued field edits before invoking the native preview as a separate action.
+        Dispatcher.UIThread.RunJobs();
         Pump( dialog.PreviewAsync() );
         var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) );
         var rows = Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>().ToArray();
         Check( !apply.IsEnabled && rows.Single().Contains( UiText.MoveRefusalAmbiguous, StringComparison.Ordinal ), "An ambiguous destination was not refused: " + string.Join( " | ", rows ) );
 
         Find<TextBox>( dialog, "MoveDestination" ).Text = "section#s1";
+        Dispatcher.UIThread.RunJobs();
         Check( !apply.IsEnabled, "Apply stayed offered for fields the dry run did not read" );
         Pump( dialog.PreviewAsync() );
         rows = [ .. Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>() ];
