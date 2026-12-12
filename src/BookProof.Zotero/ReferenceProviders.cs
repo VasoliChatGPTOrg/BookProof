@@ -32,9 +32,9 @@ public sealed class ReferenceProviders( ZoteroConnection desktop, ZoteroWebConne
     {
         ct.ThrowIfCancellationRequested();
         var desktopReader = desktop.Connected ? desktop.Reader : null;
-        ImmutableArray<ReferenceLibraryInfo> local = desktopReader is null ? [] : await desktop.LibrariesAsync( ct );
+        var local = desktopReader is null ? [] : await desktop.LibrariesAsync( ct );
         var webReader = web.Reader;
-        ImmutableArray<ReferenceLibraryInfo> remote = webReader is null ? [] : await web.LibrariesAsync( ct );
+        var remote = webReader is null ? [] : await web.LibrariesAsync( ct );
         ct.ThrowIfCancellationRequested();
 
         // A disconnect or a different web account can supersede either source while the other request runs.
