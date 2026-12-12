@@ -674,6 +674,31 @@ platform and packaging stages.
 [Build 1058](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48912240412) ·
 [Module job log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48912240412/job/150432252837)
 
+Build 1069 at `68803765` queued for **3m08s** and then ran for **26m07s**.
+The recorded jobs total **26m01s** of unweighted runner time. The module job
+took **25m32s**. The following UTC log intervals measure the Core source path
+after the change to reuse cleanup output.
+
+| Core source stage | UTC interval | Wall time |
+| --- | --- | ---: |
+| Debug bootstrap and cleanup | 02:02:03–02:06:09 | 4m05s |
+| InspectCode and SARIF gate | 02:06:11–02:08:19 | 2m09s |
+| Qodana stage between source gates | 02:08:19–02:14:09 | 5m49s |
+| CodeQL and SARIF gate | 02:14:09–02:16:35 | 2m26s |
+| Release packaging after CodeQL | 02:16:35–02:16:36 | about 1s |
+
+InspectCode started about two seconds after the formatter returned, with no
+second Debug build logged. Total module wall time increased by **1m16s**
+between builds 1058 and 1069. The source changes and concurrent workers
+differed, so that difference cannot isolate the effect of the removed build.
+Composition and Generators passed package tests in 1069. Lexicon stopped at
+one test-source inspection finding; Core created its Release candidate and
+then its package tests failed to compile. Print and platform test timings
+are still pending a run that reaches those stages.
+
+[Build 1069](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48915180773) ·
+[Module job log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48915180773/job/150441372091)
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
