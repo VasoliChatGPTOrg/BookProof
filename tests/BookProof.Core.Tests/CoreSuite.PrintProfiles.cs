@@ -436,6 +436,19 @@ internal sealed partial class CoreSuite
                 Check( Refusal( () => PrintProfileLibrary.Add( full, incoming, PrintProfileCollision.KeepBoth ) ) == ErrorText.Format( ErrorText.TooManyPrintProfiles, PrintProfileLibrary.MaximumCount )
                        && Refusal( () => PrintProfileLibrary.Duplicate( full, "p0" ) ).Length > 0 && full.Length == PrintProfileLibrary.MaximumCount,
                     "A full list accepted another profile" );
+
+                // Issue #444 (preset identity and exact round-trip): a numbered name must not cut a supplementary character in half.
+                var prefix = new string( 'a', PrintProfiles.MaximumNameLength - 3 );
+                var longNamed = novel with
+                {
+                    Name = prefix + "\U0001F4DAz"
+                };
+                var copy = PrintProfileLibrary.Duplicate( [ longNamed ], longNamed.Id )[ 1 ];
+                var keptBoth = PrintProfileLibrary.Add( [ longNamed ], longNamed, PrintProfileCollision.KeepBoth )[ 1 ];
+                Check( copy.Name == prefix + " 2" && keptBoth.Name == copy.Name &&
+                    PrintProfileFile.Parse( PrintProfileFile.Serialize( copy ) ) == copy &&
+                    PrintProfileFile.Parse( PrintProfileFile.Serialize( keptBoth ) ) == keptBoth,
+                    "Numbering a long preset name cut a Unicode character or changed the profile on reopen" );
                 return Task.CompletedTask;
             } );
 

@@ -64,7 +64,18 @@ public static class PrintProfileLibrary
         var taken = kept.Select( profile => profile.Name ).ToHashSet( StringComparer.OrdinalIgnoreCase );
         return Enumerable.Range( 2, int.MaxValue - 2 )
             .Select( number => " " + number.ToString( CultureInfo.InvariantCulture ) )
-            .Select( suffix => name[ .. Math.Min( name.Length, PrintProfiles.MaximumNameLength - suffix.Length ) ].TrimEnd() + suffix )
+            .Select( WithSuffix )
             .First( candidate => !taken.Contains( candidate ) );
+
+        string WithSuffix( string suffix )
+        {
+            var length = Math.Min( name.Length, PrintProfiles.MaximumNameLength - suffix.Length );
+            if ( length > 0 && length < name.Length && char.IsSurrogatePair( name, length - 1 ) )
+            {
+                length --;
+            }
+
+            return name[ .. length ].TrimEnd() + suffix;
+        }
     }
 }
