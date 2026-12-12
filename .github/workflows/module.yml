@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - name: Download verified packages from this run
         if: inputs.upstream_pattern != ''
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: ${{ inputs.upstream_pattern }}
           path: .bookproof/module-upstream
@@ -123,7 +123,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: module-cleanup-${{ inputs.module }}
           path: ${{ runner.temp }}/cleanup/${{ inputs.module }}
