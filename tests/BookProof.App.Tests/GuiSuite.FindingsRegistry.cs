@@ -201,6 +201,8 @@ internal sealed partial class GuiSuite
             Check( resolved.Run == proofing!.Run && !ReferenceEquals( resolved, proofing ) && resolved.Findings.Count( finding => finding.Resolution == FindingResolution.Ignored ) == 1
                 && findings.ItemCount == 2 && studio.Findings.Counts( studio.Session, FindingSource.Proofing ).Suggestions == 1,
                 "Ignoring a finding did not record its resolution in the registry result" );
+            // Issue #602: the published proofing result and the shared registry report the same unresolved count.
+            Check( resolved.Counts == studio.Findings.Counts( studio.Session, FindingSource.Proofing ) );
             findings.SelectedIndex = 0;
             Check( studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved, "The resolved registry finding was still offered for correction" );
             studio.CloseTestSession();

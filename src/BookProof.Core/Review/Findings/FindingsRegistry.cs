@@ -126,9 +126,7 @@ public sealed class FindingsRegistry
             .Where( candidate => source is null || candidate == source )
             .Select( candidate => Current( context, candidate ) )
             .OfType<FindingsSnapshot>()
-            .Where( snapshot => snapshot.Failure is null )
-            .SelectMany( snapshot => snapshot.Open )
-            .Select( finding => finding.Severity ) );
+            .SelectMany( snapshot => snapshot.OpenLevels ) );
 
     /// <summary>
     /// Whether a correction or an ignore of <paramref name="finding"/> may start from <paramref name="target"/>: only the

@@ -180,6 +180,8 @@ internal sealed partial class CoreSuite
                     "The registry did not count the open findings of each source and context" );
                 var resolved = proofing.Resolve( [ proofing.Findings[ 1 ].Id ], FindingResolution.Ignored );
                 Check( registry.Revise( proofing, resolved ) && registry.Counts( first, FindingSource.Proofing ) == new FindingCounts( 0, 0, 2 ) );
+                // Issue #602 (shared counts): open totals agree while resolved findings stay in the snapshot for review.
+                Check( resolved.Counts == registry.Counts( first, FindingSource.Proofing ) && resolved.Findings.Length == 3 );
                 Check( !registry.Revise( proofing, proofing.Resolve( [ proofing.Findings[ 0 ].Id ], FindingResolution.Accepted ) ),
                     "A decision about a replaced snapshot was recorded" );
                 // Previous and next skip the resolved finding, wrap at either end and start at an end without a selection.
@@ -187,6 +189,9 @@ internal sealed partial class CoreSuite
                     && FindingNavigation.Step( 3, 2, 1, Open ) == 0 && FindingNavigation.Step( 3, 0, - 1, Open ) == 2 && FindingNavigation.Step( 0, - 1, 1, Open ) is null
                     && FindingNavigation.Step( 3, 0, 1, _ => false ) is null,
                     "Finding navigation did not skip resolved findings or wrap" );
+                var accepted = resolved.Resolve( [ resolved.Findings[ 0 ].Id ], FindingResolution.Accepted );
+                Check( registry.Revise( resolved, accepted ) && accepted.Counts == new FindingCounts( 0, 0, 1 ) &&
+                    registry.Counts( first ) == new FindingCounts( 1, 0, 1 ) && accepted.Findings.Length == 3 );
                 registry.Withdraw( first, FindingSource.Proofing );
                 Check( registry.Current( first, FindingSource.Proofing ) is null && registry.Counts( first ) == new FindingCounts( 1, 0, 0 ) );
                 return;
