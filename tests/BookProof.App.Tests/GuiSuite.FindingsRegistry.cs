@@ -90,6 +90,8 @@ internal sealed partial class GuiSuite
             Pump( studio.ProblemNavigationTask );
             var expected = first.Findings.OfType<ValidationFinding>().OrderBy( finding => finding.Severity ).First().Row;
             Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem did not step to the registry's first listed finding" );
+            Check( ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Validation ), first ),
+                "Opening a finding replaced its published Validation snapshot" );
 
             // Issue #470: changing the validation profile keeps the published rows visible but makes their ribbon ranges stale.
             var profile = studio.Session.Project.Profile;

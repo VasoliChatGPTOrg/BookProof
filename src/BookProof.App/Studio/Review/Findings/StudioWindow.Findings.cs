@@ -21,11 +21,20 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task<bool> PrepareAnalysisAsync( EditingSession session, bool forceValidation, CancellationToken ct )
     {
+        var project = session.Project;
+        if ( !forceValidation && Findings.RunState( session, FindingSource.Validation ) == FindingsRunState.Completed &&
+             Findings.Current( session, FindingSource.Validation ) is { } current && Findings.IsCurrent( session, current ) &&
+             _analysis.IsContentCurrent( project ) && _analysis.Validation.Profile == project.Profile.ToJson() )
+        {
+            // A refresh of the same committed inputs keeps the published finding identities and the table selection.
+            return await _analysis.PrepareAsync( project, session.ChangeVersion, false, ct );
+        }
+
         var run = Findings.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         var prepared = false;
         try
         {
-            prepared = await _analysis.PrepareAsync( session.Project, session.ChangeVersion, forceValidation, ct );
+            prepared = await _analysis.PrepareAsync( project, session.ChangeVersion, forceValidation, ct );
         }
         finally
         {
