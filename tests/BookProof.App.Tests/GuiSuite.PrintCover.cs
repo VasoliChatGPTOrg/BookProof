@@ -132,10 +132,11 @@ internal sealed partial class GuiSuite
         File.WriteAllText( profileFile, PrintProfileFile.Serialize( portable ) );
         studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( profileFile );
         Pump( studio.ImportPrintProfileAsync() );
+        var portablePrint = SettledPrint( studio );
         field = panel.FileFieldOf( "coverFile" )!;
         Check( field.Path.Text == "" && field.Preview.IsVisible && panel.StateOf( "coverFile" ) == UiText.Format( UiText.PrintCoverEmbedded, embeddedName ) &&
-               SettledPrint( studio ).PageCount == covered.PageCount,
-            "Import did not show and print the embedded cover independently of a local file path" );
+               portablePrint.PageCount == covered.PageCount,
+            $"Import did not show and print the embedded cover independently of a local file path: {studio.GlobalStatus.Text}, path {field.Path.Text}, preview {field.Preview.IsVisible}, state {panel.StateOf( "coverFile" )}, pages {portablePrint.PageCount}/{covered.PageCount}" );
         Press( panel.ResetOf( "coverFile" )! );
         Check( panel.Profile.EmbeddedCover is null && SettledPrint( studio ).PageCount == plain.PageCount && panel.UndoChange(),
             "The cover field did not reset the portable asset as an undoable edit" );

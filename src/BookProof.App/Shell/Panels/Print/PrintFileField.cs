@@ -41,11 +41,12 @@ internal sealed class PrintFileField
             Children = { Path, Browse, Preview, Details }
         };
         ShowPreview( value, embedded );
-        Path.TextChanged += ( _, _ ) =>
+        // Listen after initialization so a queued TextChanged for the starting path cannot clear the embedded preview.
+        Path.WhenTextChanges( () =>
         {
             ShowPreview( Path.Text ?? "" );
             state( PrintSettingValue.Of( Path.Text ?? "" ) );
-        };
+        } );
         Browse.Click += async ( _, _ ) => await BrowseAsync();
     }
 
