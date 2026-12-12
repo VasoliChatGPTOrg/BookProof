@@ -88,7 +88,7 @@
       "project": "src/BookProof.Zotero/BookProof.Zotero.csproj",
       "assets": ["lib/net11.0/BookProof.Zotero.dll"],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.References"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj",

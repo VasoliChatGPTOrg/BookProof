@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../BookProof.Zotero.Tests/ZoteroTestResponse.cs" Link="ZoteroTestResponse.cs" />
+    <ProjectReference Include="../BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
     <ProjectReference Include="../../src/BookProof.App/BookProof.App.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
   </ItemGroup>
