@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.References.Tests;
@@ -125,7 +126,7 @@ internal sealed partial class ReferenceSuite
     {
         Key = original.Key with
         {
-            Item = index.ToString( System.Globalization.CultureInfo.InvariantCulture )
+            Item = index.ToString( CultureInfo.InvariantCulture )
         },
         Metadata = original.Metadata with
         {
