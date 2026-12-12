@@ -738,6 +738,25 @@ a cleanup commit.
 [Zotero log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150655795651) ·
 [Composition check](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150663436503)
 
+### Reusing verified packages after a failed run (12 December 2026)
+
+Build 1196 at `97394638` failed during References test cleanup. The successful
+Core and Print jobs published their own verified packages. Build 1209 at
+`17f62897` restored both from run `48994145243`, attempt 1. Each restore
+log records the cache key and `verified=true`.
+
+| Module | Build 1196, including tests | Build 1209, verified reuse |
+| --- | ---: | ---: |
+| Core | [69m26s, 621 passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48994145243/job/150695377743) | [17s](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49003168206/job/150727595120) |
+| Print | [26m24s, 105 passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48994145243/job/150718528932) | [19s](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49003168206/job/150727709652) |
+
+Times use each job's start and completion timestamps. The two jobs consumed
+95m50s of runner time together in 1196 and 36s in 1209. Other jobs ran in
+parallel. The overall workflow duration also depends on the slowest chain
+of changed modules. [The References publisher](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48994145243/job/150721589315)
+detected newer inputs on main and skipped the stale cleanup commit. The
+verified patch applied to the updated citation tests in `f3b9e461`.
+
 ### Tracking the remaining application code
 
 The preparation job and `python3 scripts/module_report.py scope` count the
@@ -747,6 +766,21 @@ nonblank application lines include 25,697 in Studio, 10,859 in Dialogs,
 Startup, SingleView and platform heads. The last group includes platform
 credentials and startup services. Routing and lifetime code also lives in
 the other groups, so this number alone cannot predict the final host size.
+
+At `b0aa5548` the remaining count was 53,275 application lines in 492 files,
+a reduction of 891 lines since `f3839b32`. The report shows two measures
+of physical ownership to make the effect of Core's size visible.
+
+| Scope | Application lines in packages | All application lines in scope | Share |
+| --- | ---: | ---: | ---: |
+| All registered packages and host | 60,119 | 113,394 | 53.0% |
+| Excluding Core and Generators from both counts | 8,020 | 61,295 | 13.1% |
+
+The second row includes Composition, Lexicon, Print, References and Zotero.
+Both rows leave the same 53,275 lines in integration. Moving a feature out
+of Core into a separate package can increase the second percentage while
+the host size stays constant. Track the remaining line count alongside
+the separate acceptance criteria of each feature.
 
 This breakdown includes optional desktop adapters that still ship from the
 host project. Each linked source counts once. When a folder moves to a

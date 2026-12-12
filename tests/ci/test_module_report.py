@@ -59,6 +59,26 @@ class ModuleReportTests(unittest.TestCase):
             self.assertIn('**22** nonblank application lines in 11 files', packaged)
             self.assertIn('| Other desktop folders | 1 | 2 |', packaged)
 
+    def test_report_distinguishes_feature_extraction_from_core_and_build_tools(self):
+        # #644: the large mandatory Core and the generator can mask how much of the shell is still integrated.
+        # Resolve the package roots from the manifest, including a relocated Core and a shared linked source.
+        core = module('Core')
+        core['project'] = 'src/Domain/BookProof.Core.csproj'
+        registry = {'modules': [core, module('Generators'), module('Lexicon')]}
+        base = ['src/Domain/Engine.cs', 'src/Generators/Catalog.cs']
+        sources = [*base, 'src/Lexicon/Lookup.cs', 'src/App/Studio.cs', 'tests/Domain/EngineTest.cs']
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for index, source in enumerate(sources, start=1):
+                path = root / source
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('// example\n' * index, encoding='utf-8')
+            report = scope_report(root, [*sources, sources[2]], registry)
+            self.assertIn('6 of 10 application lines (60.0%)', report)
+            self.assertIn('Outside Core and Generators, packages own **3 of 7 application lines (42.9%)**.', report)
+            self.assertIn('0 of 0 application lines (n/a)', scope_report(root, base, registry))
+            self.assertNotIn('Outside Core', scope_report(root, sources, {'modules': [module('Lexicon')]}))
+
     def test_empty_registry_can_still_report_the_source_scope(self):
         # #666 supports a host with no registered producers.
         report = scope_report(ROOT, [], {'modules': []})

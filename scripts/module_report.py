@@ -15,21 +15,30 @@ def scope_report(root, paths, registry):
     integration = set(owned_paths(sizes, 'integration', registry))
     formatted = set(integration_format_paths(sizes, registry))
     application = {path for path in sizes if path.startswith('src/')}
-    total = sum(sizes[path] for path in application)
-    extracted = sum(sizes[path] for path in application - integration)
-    share = f'{extracted / total:.1%}' if total else 'n/a'
+    owners = {m['id']: owned_paths(sizes, m['id'], registry) for m in registry['modules']}
+    outside_core = application.difference(owners.get('BookProof.Module.Core', ()),
+                                          owners.get('BookProof.Module.Generators', ()))
     rows = ['### C# ownership', '',
-            f'{len(registry["modules"])} registered packages own **{extracted:,} of {total:,} application lines ({share})**.',
-            'This measures the source split. Feature acceptance is tracked separately.', '',
-            '| Owner | Application | Tests | Tools |', '| --- | ---: | ---: | ---: |']
-    for module in registry['modules']:
-        rows.append(owner_row(module['id'], owned_paths(sizes, module['id'], registry), sizes))
+            f'{len(owners)} registered packages own {application_share(application, integration, sizes)}.']
+    if outside_core != application:
+        rows.append(f'Outside Core and Generators, packages own {application_share(outside_core, integration, sizes)}.')
+    rows.extend(['This measures the source split. Feature acceptance is tracked separately.', '',
+                 '| Owner | Application | Tests | Tools |', '| --- | ---: | ---: | ---: |'])
+    rows.extend(owner_row(name, paths, sizes) for name, paths in owners.items())
     rows.append(owner_row('Integration', integration, sizes))
     rows.extend(['', f'The integration formatter covers **{sum(sizes[path] for path in formatted):,}** nonblank C# lines '
                  f'in {len(formatted):,} files, including {len(formatted - integration):,} files retained for formatting only.',
                  'Counts include comments and exclude generated build output.'])
     rows.extend(host_breakdown(application & integration, sizes))
     return '\n'.join(rows)
+
+
+def application_share(paths, integration, sizes):
+    """Use the same source scope for the packaged line count and its denominator."""
+    total = sum(sizes[path] for path in paths)
+    extracted = sum(sizes[path] for path in paths - integration)
+    share = f'{extracted / total:.1%}' if total else 'n/a'
+    return f'**{extracted:,} of {total:,} application lines ({share})**'
 
 
 def host_area(path):
