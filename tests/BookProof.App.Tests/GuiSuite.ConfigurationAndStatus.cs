@@ -5,12 +5,23 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
 using Avalonia.Automation;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    private sealed class StartupDisposalFailure( Exception failure ) : IModuleStartup
+    {
+        public void Start()
+        {
+        }
+
+        public void Dispose() => throw failure;
+    }
+
     private void ConfigurationAndStatus()
     {
         // Issues #58 and #669: a newer update owns the full quiet period even when a previous delay has expired and its
@@ -111,6 +122,30 @@ internal sealed partial class GuiSuite
             Check( first.Options.Window.Width == 1480 && first.Options.Timing.FindMilliseconds == 180 && first.Options.Pdf.CacheBytes == 48L * 1024 * 1024 );
             Check( !ReferenceEquals( first.Analysis, second.Analysis ) && !ReferenceEquals( first.Search, second.Search ) && !ReferenceEquals( first.Pdf, second.Pdf ) );
         } );
+
+        // Issue #645: the workspace can fail to resolve its configuration after the module container started.
+        // A later rollback failure must not replace that original reason.
+        Test( "Workspace composition reports both configuration failure and module rollback failure",
+            () =>
+            {
+                var setup = new InvalidOperationException( "Fixture options failed." );
+                var rollback = new InvalidOperationException( "Fixture disposal failed." );
+                try
+                {
+                    using var unexpected = StudioRuntime.Create( configurationDirectory: TempDirectory,
+                        configure: services =>
+                    {
+                        services.AddSingleton<IOptions<StudioOptions>>( _ => throw setup );
+                        services.AddSingleton<IModuleStartup>( _ => new StartupDisposalFailure( rollback ) );
+                    } );
+                }
+                catch ( AggregateException error )
+                {
+                    Check( error.InnerExceptions.SequenceEqual( [ setup, rollback ] ), "Workspace rollback did not preserve both failures in order" );
+                    return;
+                }
+                throw new CheckFailedException( "Workspace composition returned a runtime after configuration failed" );
+            } );
 
         // Issue #499 (TD-52): StudioOptions is bound by the configuration binding generator instead of the reflection binder.
         // The generator skips a member it cannot assign without any diagnostic, so every embedded setting is overridden with a

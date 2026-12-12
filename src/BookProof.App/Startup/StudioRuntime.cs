@@ -137,17 +137,31 @@ internal sealed class StudioRuntime : IDisposable
             provider = ModuleComposition.Build( services, FullStudioModules.Modules, configure );
             return new( provider, configuration );
         }
-        catch
+        catch ( Exception startupFailure )
         {
-            provider?.Dispose();
-            ( ( IDisposable ) configuration ).Dispose();
+            try
+            {
+                DisposeResources( provider, ( IDisposable ) configuration );
+            }
+            catch ( Exception disposalFailure )
+            {
+                throw new AggregateException( startupFailure, disposalFailure );
+            }
             throw;
         }
     }
 
-    public void Dispose()
+    public void Dispose() => DisposeResources( _provider, _configuration );
+
+    private static void DisposeResources( ServiceProvider? provider, IDisposable configuration )
     {
-        _provider.Dispose();
-        _configuration.Dispose();
+        try
+        {
+            provider?.Dispose();
+        }
+        finally
+        {
+            configuration.Dispose();
+        }
     }
 }
