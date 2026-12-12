@@ -141,7 +141,7 @@ internal static class LexiconChecks
             "The declared form count counted headwords instead of synonym entries" );
 
         var formPath = Path.ChangeExtension( path, ".syn" );
-        using ( var forms = File.OpenWrite( formPath ) )
+        await using ( var forms = File.OpenWrite( formPath ) )
         {
             forms.SetLength( "banks"u8.Length + 1 + sizeof( uint ) );
         }
@@ -283,7 +283,7 @@ internal static class LexiconChecks
                 }
                 File.Delete( plain );
                 var dictionary = await ReadDictionaryAsync( path, "en" );
-                Check( dictionary.Find( "bank" ) is [ { Entry.Headword: "bank", Entry.Parts: [ { Text: "a riverbank" } ] } ],
+                Check( dictionary.Find( "bank" ) is [ { Entry: { Headword: "bank", Parts: [ { Text: "a riverbank" } ] } } ],
                     "The compressed index did not resolve the original article" );
 
                 var header = await File.ReadAllTextAsync( path, CancellationToken.None );

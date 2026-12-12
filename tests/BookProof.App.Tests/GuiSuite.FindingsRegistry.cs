@@ -1,6 +1,7 @@
 using Avalonia.Input.Raw;
 using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
+using InputPointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -387,10 +388,10 @@ internal sealed partial class GuiSuite
 
     private static bool DoubleTapFinding( StudioWindow studio, Control target )
     {
-        var pointer = new Pointer( Pointer.GetNextFreeId(), PointerType.Touch, true );
+        var pointer = new InputPointer( InputPointer.GetNextFreeId(), PointerType.Touch, true );
         var release = new PointerEventArgs( InputElement.PointerReleasedEvent, target, pointer, studio, default, 0,
             new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None );
-        TappedEventArgs tap = new( Gestures.DoubleTappedEvent, release );
+        TappedEventArgs tap = new( InputElement.DoubleTappedEvent, release );
         target.RaiseEvent( tap );
         return tap.Handled;
     }
