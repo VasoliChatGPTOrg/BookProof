@@ -4,6 +4,8 @@
     <Description>Offline bibliographic import, library previews, cited locations and reference provider contracts.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Rider loads its project settings directly from this sidecar. -->
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
   </ItemGroup>
 </Project>

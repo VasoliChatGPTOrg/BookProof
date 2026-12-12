@@ -24,6 +24,24 @@ def first_party(pattern):
 
 
 class NamespaceTests(unittest.TestCase):
+    # #659, build 1182: a moved file can keep a valid public namespace but
+    # trigger CheckNamespace when its responsibility folder is a namespace provider.
+    def test_references_root_types_keep_their_namespace_in_responsibility_folders(self):
+        project = ROOT / 'src' / 'BookProof.References'
+        settings = ET.parse(project / 'BookProof.References.csproj.DotSettings')
+        key = '{http://schemas.microsoft.com/winfx/2006/xaml}Key'
+        enabled = {entry.get(key) for entry in settings.getroot() if entry.text == 'True'}
+        for source in project.rglob('*.cs'):
+            relative = source.relative_to(project)
+            if GENERATED.intersection(relative.parts) or PREFIX + project.name not in NAMESPACE.findall(source.read_text()):
+                continue
+            for folder in relative.parents:
+                if folder.parts:
+                    path = '_005C'.join(part.lower() for part in folder.parts)
+                    with self.subTest(source=str(relative), folder=str(folder)):
+                        self.assertIn(f'/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/={path}/@EntryIndexedValue',
+                                      enabled)
+
     def test_every_project_has_a_prefixed_root_namespace_and_keeps_its_assembly_name(self):
         shared = ET.parse(ROOT / 'Directory.Build.props').find('.//RootNamespace')
         self.assertIsNotNone(shared, 'Directory.Build.props must set the default RootNamespace')
