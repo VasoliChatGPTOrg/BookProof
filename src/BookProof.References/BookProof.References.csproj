@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>Offline bibliographic import, library previews and reference provider contracts.</Description>
+    <Description>Offline bibliographic import, library previews, cited locations and reference provider contracts.</Description>
   </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />

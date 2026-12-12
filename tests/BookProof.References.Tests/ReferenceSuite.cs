@@ -4,7 +4,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.References.Tests;
 
-internal sealed class ReferenceSuite : BookFixtureSuite
+internal sealed partial class ReferenceSuite : BookFixtureSuite
 {
     private const string CitationQuote = "(Жић, 2024)";
     private const string BibImportFixture = """
@@ -132,6 +132,8 @@ internal sealed class ReferenceSuite : BookFixtureSuite
             Check( library.HasSameContent( snapshot ), "Cancelling import changed the destination" );
             return Task.CompletedTask;
         } );
+        await ReferenceUsageChecks();
+        await RepeatedCitationLocations();
         return Complete();
     }
 

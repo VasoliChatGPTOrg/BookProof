@@ -1,7 +1,10 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.References.Tests;
+
+internal sealed partial class ReferenceSuite
 {
+    // MOD-16 (#659): moved with its original anchor and byte-preservation checks from 8c60a4f4.
     // Issue #467 ("Reuse existing Zotero/CSL provider and citation model; catalog/search, item details, used sources and
     // linked document locations ...; Exact anchor selection and navigation; distinguish absent provider from demo data";
     // "Test ... multiple locators"): the usage of the project's own library lists every record with the places that cite
@@ -67,5 +70,38 @@ internal sealed partial class CoreSuite
         // #467 "Exact anchor selection": the source range is the cited text itself, the second of two equal texts when
         // that one is cited, the whole element when markup splits the text, and nothing for a place that is gone.
         string Selected( Book from, CitationAnchor anchor ) => CitationAnchors.SourceRange( from, anchor ) is { } range ? from.GetDocumentSource( range.Path ).Substring( range.Offset, range.Length ) : "";
+    } );
+
+    // #467/#659: a single cluster can cite the same record at two different pages. Grouping must preserve both.
+    private Task RepeatedCitationLocations() => Test( "Used sources preserves repeated locators within a cluster and respects cancellation without citations",
+        async () =>
+    {
+        var book = await ChapterBook( ( "one.xhtml", "<p id='a'>See (A).</p>" ) );
+        var item = new BibliographicItem( new( "bibtex", "works.bib", "a" ), new()
+        {
+            Title = "First work"
+        } );
+        var library = new CitationLibrary
+        {
+            Items = [ item ],
+            Occurrences = [ new( Guid.NewGuid(),
+                CitationOwnership.LinkedExisting,
+                new( "one.xhtml", "a", "(A)", 4 ),
+                [ new( item.Key, "page", "19" ), new( item.Key, "page", "7" ) ] ) ]
+        };
+        library.Validate();
+        var usage = ReferenceUsage.Read( library, book );
+        var places = usage.References.Single().Locations;
+        Check( usage.Citations == 1 && places is [ { Order: 1, Item.LocatorValue: "19" }, { Order: 1, Item.LocatorValue: "7" } ],
+            "Grouping by record changed or dropped a locator in the same cluster" );
+
+        var uncited = library with
+        {
+            Occurrences = []
+        };
+        using var cancellation = new CancellationTokenSource();
+        cancellation.Cancel();
+        Check( Throws<OperationCanceledException>( () => ReferenceUsage.Read( uncited, book, cancellation.Token ) ),
+            "An uncited library ignored cancellation" );
     } );
 }

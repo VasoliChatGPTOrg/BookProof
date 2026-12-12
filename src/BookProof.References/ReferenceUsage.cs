@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// One place a source is cited: the citation cluster, the item of it that names the source with its own locator, and
@@ -46,26 +46,48 @@ public sealed record ReferenceUsage( ImmutableArray<UsedReference> References, i
 
     public static ReferenceUsage Read( CitationLibrary library, Book revision, CancellationToken cancellationToken = default )
     {
-        var found = CitationReadingOrder.Of( library, revision, cancellationToken ).Occurrences
-            .Select( ( occurrence, index ) => ( Occurrence: occurrence, Order: index + 1 ) )
-            .ToDictionary( entry => entry.Occurrence.Id );
-        var places = library.Occurrences
-            .Select( occurrence => found.TryGetValue( occurrence.Id, out var entry )
-                ? ( entry.Occurrence, Status: CitationAnchorStatus.Resolved, Order: ( int? ) entry.Order )
-                : ( Occurrence: occurrence, Status: NotFoundStatus( revision, occurrence ), Order: null ) )
-            .ToImmutableArray();
-        ImmutableArray<UsedReference> references =
-        [
-            .. library.Items.Select( item => new UsedReference( item,
-                [
-                    .. places
-                    .SelectMany( place => place.Occurrence.Items
-                        .Where( cited => cited.Key == item.Key )
-                        .Select( cited => new ReferenceLocation( place.Occurrence, cited, place.Status, place.Order ) ) )
-                    .OrderBy( location => location.Order ?? int.MaxValue )
-            ] ) )
-        ];
-        return new( references, places.Length, places.Count( place => place.Order is null ) );
+        cancellationToken.ThrowIfCancellationRequested();
+        var order = CitationReadingOrder.Of( library, revision, cancellationToken );
+        var locations = Locations( library, revision, order, cancellationToken ).ToLookup( location => location.Item.Key );
+        var references = ImmutableArray.CreateBuilder<UsedReference>( library.Items.Length );
+        foreach ( var item in library.Items )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            references.Add( new( item, [ .. locations[ item.Key ] ] ) );
+        }
+        return new( references.MoveToImmutable(), library.Occurrences.Length, order.LeftOut );
+    }
+
+    /// <summary>Index each cited item once. Missing places follow resolved ones in their original library order.</summary>
+    private static IEnumerable<ReferenceLocation> Locations( CitationLibrary library, Book revision, CitationReadingOrder order, CancellationToken ct )
+    {
+        var resolved = order.Occurrences;
+        for ( var index = 0; index < resolved.Length; index ++ )
+        {
+            ct.ThrowIfCancellationRequested();
+            var occurrence = resolved[ index ];
+            foreach ( var item in occurrence.Items )
+            {
+                yield return new( occurrence, item, CitationAnchorStatus.Resolved, index + 1 );
+            }
+        }
+        if ( order.LeftOut == 0 )
+        {
+            yield break;
+        }
+
+        var found = resolved.Select( occurrence => occurrence.Id ).ToHashSet();
+        foreach ( var occurrence in library.Occurrences )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( found.Contains( occurrence.Id ) )
+                continue;
+            var status = NotFoundStatus( revision, occurrence );
+            foreach ( var item in occurrence.Items )
+            {
+                yield return new( occurrence, item, status, null );
+            }
+        }
     }
 
     /// <summary>Why a citation is outside the reading order; one whose text is found outside the spine counts as missing.</summary>
