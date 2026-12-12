@@ -141,10 +141,20 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     /// The letters and digits of a text in lower case, with ligatures and other compatibility forms decomposed, which a
     /// printed text holds whatever its line breaks, hyphens, spaces and letter case.
     /// </summary>
-    private static string LettersAndDigits( string text ) => string.Concat( text
-        .Normalize( NormalizationForm.FormKC )
-        .Where( char.IsLetterOrDigit )
-        .Select( char.ToLowerInvariant ) );
+    internal static string LettersAndDigits( string text )
+    {
+        var letters = new StringBuilder( text.Length );
+        Span<char> utf16 = stackalloc char[ 2 ];
+        foreach ( var rune in text.Normalize( NormalizationForm.FormKC ).EnumerateRunes() )
+        {
+            if ( !Rune.IsLetterOrDigit( rune ) )
+                continue;
+            var length = Rune.ToLowerInvariant( rune ).EncodeToUtf16( utf16 );
+            letters.Append( utf16[ .. length ] );
+        }
+
+        return letters.ToString();
+    }
 
     /// <summary>
     /// Takes the collected footnotes of a document out of its text, in the order of their first calls, each with a backlink

@@ -186,10 +186,12 @@ internal sealed partial class CoreSuite
             () =>
             {
                 const string path = "OEBPS/prva.xhtml";
-                const string excerpt = "A distinctive footnote.";
-                const string letters = "adistinctivefootnote";
+                const string excerpt = "\U00010400–\U00020000 \U0001D7D9.";
+                // Issues #588 and #594: the PDF comparison keeps supplementary letters and normalizes compatibility digits.
+                var letters = PrintFootnotes.LettersAndDigits( excerpt );
+                Check( letters == "𐐨𠀀1", "Normalizing footnote text dropped supplementary characters" );
                 var note = new PrintPlacedFootnote( path, "call", "note", excerpt, letters );
-                string[] displaced = [ "firstcall", letters ];
+                string[] displaced = [ "firstcall", PrintFootnotes.LettersAndDigits( "\U00010428 \U00020000, 1" ) ];
                 var finding = PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, ( 0, 1 ) );
                 Check( finding is { Kind: PrintFindingKind.FootnoteOnDifferentPage, PageIndex: 1, DocumentPath: path }
                        && finding.Message == ErrorText.Format( ErrorText.PrintFootnoteOnDifferentPage, excerpt, path, 2, 1 ),
