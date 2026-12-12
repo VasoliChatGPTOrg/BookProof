@@ -120,10 +120,9 @@ internal sealed partial class ReferenceSuite
             var overlapping = CitationUnlinking.Select( library, book, CitationUnlinkScope.Selection, path, source, anchor, active );
             Check( overlapping.SequenceEqual( library.Occurrences ), "Unlink lost another occurrence in the same selected element" );
 
-            using var cancellation = new CancellationTokenSource();
-            cancellation.Cancel();
-            Check( Throws<OperationCanceledException>( () => CitationEditing.At( library, book, path, source, anchor, active, cancellation.Token ) ) );
-            Check( Throws<OperationCanceledException>( () => CitationUnlinking.Select( library, book, CitationUnlinkScope.Document, path, source, anchor, active, cancellation.Token ) ) );
+            var cancelled = new CancellationToken( true );
+            Check( Throws<OperationCanceledException>( () => CitationEditing.At( library, book, path, source, anchor, active, cancelled ) ) );
+            Check( Throws<OperationCanceledException>( () => CitationUnlinking.Select( library, book, CitationUnlinkScope.Document, path, source, anchor, active, cancelled ) ) );
             return;
 
             CitationOccurrence Cited( string text, string prefix ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting,

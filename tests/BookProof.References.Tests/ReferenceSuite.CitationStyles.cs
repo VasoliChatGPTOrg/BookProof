@@ -104,7 +104,7 @@ internal sealed partial class ReferenceSuite
                         "The preview included records outside its cited sample" );
                 }
                 var cancelled = new CancellationToken( true );
-                Check( Throws<OperationCanceledException>( () => new CitationStylePreview( source, revision, cancelled ) ) &&
+                Check( Throws<OperationCanceledException>( () => _ = new CitationStylePreview( source, revision, cancelled ) ) &&
                     Throws<OperationCanceledException>( () => sample.Render( BundledStyle( IeeeStyleId ), cancelled ) ),
                     "Cancelled preview work was retained" );
             } );

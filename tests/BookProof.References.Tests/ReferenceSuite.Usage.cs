@@ -99,9 +99,8 @@ internal sealed partial class ReferenceSuite
         {
             Occurrences = []
         };
-        using var cancellation = new CancellationTokenSource();
-        cancellation.Cancel();
-        Check( Throws<OperationCanceledException>( () => ReferenceUsage.Read( uncited, book, cancellation.Token ) ),
+        var cancelled = new CancellationToken( true );
+        Check( Throws<OperationCanceledException>( () => ReferenceUsage.Read( uncited, book, cancelled ) ),
             "An uncited library ignored cancellation" );
     } );
 }

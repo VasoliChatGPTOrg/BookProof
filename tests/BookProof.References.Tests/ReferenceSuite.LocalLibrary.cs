@@ -36,7 +36,7 @@ internal sealed partial class ReferenceSuite
                 };
                 var library = new LocalReferenceLibrary( store );
                 await RefusesProject( library.TryReplaceAsync( records, project, CancellationToken.None ) );
-                Check( store.Saved == records && store.Writes == 0 && !store.Locked );
+                Check( store.Saved == records && store is { Writes: 0, Locked: false } );
 
                 store.Saved = project;
                 await RefusesProject( library.ReadAsync( CancellationToken.None ) );
@@ -54,7 +54,7 @@ internal sealed partial class ReferenceSuite
             var competing = ParseReferences( "works.ris", RisImportFixture ).Preview( snapshot ).Apply( snapshot );
             store.OnLock = () => store.Saved = competing;
             Check( !await library.TryReplaceAsync( snapshot, incoming, CancellationToken.None ) );
-            Check( store.Saved == competing && store.Writes == 0 && !store.Locked );
+            Check( store.Saved == competing && store is { Writes: 0, Locked: false } );
 
             using var cancellation = new CancellationTokenSource();
             store.OnLock = cancellation.Cancel;
@@ -65,12 +65,12 @@ internal sealed partial class ReferenceSuite
             }
             catch ( OperationCanceledException error ) when ( error.CancellationToken == cancellation.Token )
             {
-                Check( store.Saved == competing && store.Writes == 0 && !store.Locked );
+                Check( store.Saved == competing && store is { Writes: 0, Locked: false } );
             }
 
             store.OnLock = null;
             Check( await library.TryReplaceAsync( competing, incoming, CancellationToken.None ) );
-            Check( store.Writes == 1 && !store.Locked && await library.ReadAsync( CancellationToken.None ) == incoming );
+            Check( store is { Writes: 1, Locked: false } && await library.ReadAsync( CancellationToken.None ) == incoming );
         } );
     }
 
