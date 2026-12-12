@@ -28,7 +28,9 @@ case "$*" in
     fi ;;
   install*) printf 'Success\n' ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
-  'shell am start'*) printf 'Status: ok\n' ;;
+  'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.demo true')
+    printf 'Status: ok\n' ;;
+  'shell am start'*) printf 'Error: demo launch was not requested\n' ;;
   'shell pidof -s org.bookproof.app')
     if [[ $BOOKPROOF_SMOKE_TEST == 'exited' ]]; then
       exit 1
@@ -83,7 +85,7 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
             return result, {path.name: path.read_text(encoding='utf-8') for path in output.iterdir()}
 
     # Issue #575 requires the installable APK to start on Android without Google Play services and publish a
-    # screenshot and logs. The device image is Android 12 AOSP and a foreground app is a required check.
+    # screenshot and logs. The launch must explicitly request the demo on the Android 12 AOSP image.
     def test_launches_the_built_apk_on_aosp_and_retains_evidence(self):
         result, artifacts = self.run_smoke('running')
         self.assertEqual(result.returncode, 0, result.stderr)

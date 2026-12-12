@@ -39,6 +39,15 @@ def claimed_minimum(platform):
 
 
 class MobileTargetTests(unittest.TestCase):
+    # Issue #575 requires the Android emulator to open the demo without changing ordinary launcher behavior.
+    def test_android_activity_reads_the_demo_request_before_creating_the_view(self):
+        source = HEADS['android'].with_name('MainActivity.cs').read_text(encoding='utf-8')
+        setup, _, _ = source.partition('base.OnCreate(')
+        self.assertIn('base.OnCreate(', source)
+        self.assertRegex(setup, r'\bBookProofApp\.StartupArguments\s*=\s*Intent\?\.GetBooleanExtra\(\s*'
+                                 r'"org\.bookproof\.app\.demo",\s*false\s*\)\s*==\s*true\s*\?\s*'
+                                 r'\[\s*"--demo"\s*\]\s*:\s*\[\s*\]')
+
     # Issue #575, mobile run 104: Avalonia's AppCompatActivity crashed when the launcher
     # selected a platform Material theme instead of an AppCompat theme.
     def test_android_launcher_uses_an_appcompat_theme_without_an_action_bar(self):

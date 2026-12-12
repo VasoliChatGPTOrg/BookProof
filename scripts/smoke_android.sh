@@ -80,7 +80,7 @@ if [[ $activity != "$package/"* ]]; then
     exit 1
 fi
 
-adb shell am start -W -n "$activity" >"$output/launch.log"
+adb shell am start -W -n "$activity" --ez "$package.demo" true >"$output/launch.log"
 if ! grep -Eq '^Status: ok[[:space:]]*$' "$output/launch.log"; then
     printf 'The Android activity failed to start. See launch.log.\n' >&2
     exit 1
