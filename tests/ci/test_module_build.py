@@ -1,4 +1,6 @@
 """Module orchestration regression tests (MOD-22/23)."""
+from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
 import shutil
@@ -542,13 +544,18 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertEqual(3, len(materialize(root, composition, workers=2, source_commit=FIRST_COMMIT)))
 
     def test_failed_own_source_inspection_prevents_production_build(self):
+        # #670: a failed stage stays identifiable when the CI log interleaves independent modules.
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
-        with tempfile.TemporaryDirectory() as tmp:
+        output = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(output):
             with patch('module_build.inspect_projects', side_effect=RuntimeError('finding')), \
                     patch('module_build.invoke') as invoke:
                 with self.assertRaisesRegex(RuntimeError, 'finding'):
                     build_one(Path(tmp), m, 'jb', Path(tmp), source_commit=FIRST_COMMIT)
                 invoke.assert_not_called()
+        started, failed = output.getvalue().splitlines()
+        self.assertEqual('BookProof.Module.A: start source quality', started)
+        self.assertRegex(failed, r'^BookProof\.Module\.A: failed source quality after \d+\.\d{2}s$')
 
     def test_module_inspection_reuses_cleanup_debug_model_and_runs_remaining_gates(self):
         # #670: reuse the successful cleanup model of the same scope instead of building it again for InspectCode.

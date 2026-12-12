@@ -2,6 +2,7 @@
 """Plan and materialize a single, immutable package composition for platform builds."""
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import contextmanager
 from fnmatch import fnmatchcase
 import hashlib
 import json
@@ -11,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -378,32 +380,50 @@ def cached_modules(root, composition):
     return receipts
 
 
+@contextmanager
+def module_stage(module_id, stage):
+    """Keep timing and outcome attributable when module worker logs interleave."""
+    print(f'{module_id}: start {stage}', flush=True)
+    start = time.monotonic()
+    try:
+        yield
+    except BaseException:
+        print(f'{module_id}: failed {stage} after {time.monotonic() - start:.2f}s', flush=True)
+        raise
+    else:
+        print(f'{module_id}: finished {stage} in {time.monotonic() - start:.2f}s', flush=True)
+
+
 def build_one(root, module, jb, report_dir, codeql=None, *, source_commit):
     """One shared sequential pipeline; a failed inspection cannot publish."""
     feed = root / WORK / 'feed'
-    inspect_projects(root, module, [module['project']], 'source', jb, report_dir, codeql)
+    with module_stage(module['id'], 'source quality'):
+        inspect_projects(root, module, [module['project']], 'source', jb, report_dir, codeql)
     with_build = ('-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + module['id'])
-    invoke(root, 'dotnet', 'build', module['project'], *with_build)
-    invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
-           '-p:RepositoryUrl=' + SOURCE_REPOSITORY, '-p:RepositoryType=git', '-p:RepositoryCommit=' + source_commit,
-           '-o', str(feed), *with_build)
     destination = feed / package_name(module)
-    if not destination.is_file() or not package_matches(destination, module, source_commit):
-        raise RuntimeError(f'Expected exact package {destination.name}')
-    inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
+    with module_stage(module['id'], 'candidate build and packaging'):
+        invoke(root, 'dotnet', 'build', module['project'], *with_build)
+        invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
+               '-p:RepositoryUrl=' + SOURCE_REPOSITORY, '-p:RepositoryType=git', '-p:RepositoryCommit=' + source_commit,
+               '-o', str(feed), *with_build)
+        if not destination.is_file() or not package_matches(destination, module, source_commit):
+            raise RuntimeError(f'Expected exact package {destination.name}')
+    with module_stage(module['id'], 'test source quality'):
+        inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
     # Own tests consume the isolated candidate package. Only after they pass
     # may materialize() promote its exact bytes as a reusable module build.
     # No second, untested compilation is used for promotion.
     for test in module['tests']:
         project = test['project']
-        invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
-               '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
-        if test['kind'] == 'run':
-            invoke(root, 'env', 'BookProofBuildingModule=' + module['id'], 'BookProofModulePackageTest=true',
-                   'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
-        else:
-            invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
+        with module_stage(module['id'], 'package tests ' + project):
+            invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
                    '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
+            if test['kind'] == 'run':
+                invoke(root, 'env', 'BookProofBuildingModule=' + module['id'], 'BookProofModulePackageTest=true',
+                       'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
+            else:
+                invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
+                       '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
     return destination
 
 
