@@ -6,10 +6,9 @@ using PeachDrawing.Text.Unicode;
 namespace Vipl.BookProof.Print;
 
 /// <summary>
-/// Issue #588 (a diagnostic for a language without hyphenation patterns): the languages of a print's text that the
-/// engine cannot hyphenate. The engine takes the closest of its pattern sets for the language of each element and breaks
-/// no word where it has none, without saying so. The hyphenator does not expose pattern availability, so this diagnostic
-/// infers it from a bounded sample of distinct long words per language. The flow is only read.
+/// Issue #588 (hyphenation diagnostics): the engine takes the closest pattern set for the language of each element.
+/// The hyphenator does not expose pattern availability, so the diagnostic reports when it finds no breakpoints in a
+/// bounded sample of distinct long words per language. The flow is only read.
 /// </summary>
 internal static partial class PrintHyphenationLanguages
 {
@@ -25,7 +24,7 @@ internal static partial class PrintHyphenationLanguages
     /// whose long words the engine hyphenates, with the first source chapter that supplied a sample for each language.
     /// Also identifies the first chapter with untagged text or an undetermined language tag. A language without a long word is not probed.
     /// </summary>
-    internal static ( string? UntaggedDocument, ImmutableArray<( string Language, string? DocumentPath )> WithoutPatterns ) Inspect(
+    internal static ( string? UntaggedDocument, ImmutableArray<( string Language, string? DocumentPath )> WithoutBreakpoints ) Inspect(
         string xhtml, CancellationToken cancellationToken )
     {
         using var document = new HtmlParser().ParseDocument( xhtml );

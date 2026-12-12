@@ -264,11 +264,10 @@ internal sealed partial class CoreSuite
                 }
             } );
 
-        // Issue #588 ("language without patterns diagnostic if possible"): the engine breaks no word of a language it has no
-        // hyphenation patterns for and says nothing, so a print with hyphenation on reports each such language of its text
-        // once, by the tag the text states; a language it hyphenates, a text with no long word to judge and a print
-        // without hyphenation report nothing.
-        await Test( "Hyphenation reports each language of the text that the engine has no hyphenation patterns for, once, and nothing for a language it hyphenates",
+        // Issue #588 ("language without patterns diagnostic if possible"): a print reports each sampled language with no
+        // automatic breakpoints once. A sample with a breakpoint, a text with no long words and a print without
+        // hyphenation report nothing.
+        await Test( "Hyphenation reports sampled languages with no automatic breakpoints once",
             async () =>
             {
                 const string hungarian = "Az önkormányzatok egészségügyi intézményei magyarországi kormányzati támogatással működnek.";
@@ -307,6 +306,11 @@ internal sealed partial class CoreSuite
                 const string breakable = "internationalization";
                 Check( Hyphenator.FindBreakPoints( repeated, "en" ).Count == 0 && Hyphenator.FindBreakPoints( breakable, "en" ).Count > 0,
                     "The hyphenator no longer distinguishes the repeated word from the breakable word in this fixture" );
+                var noBreaks = await PrintBodyBook( PrintBreakBase, "", $"<p>{repeated}.</p>", "en" );
+                var noBreaksPrint = await Print( noBreaks, ( "hyphenation", true ) );
+                Check( noBreaksPrint.Layout.Findings is [ { Kind: PrintFindingKind.HyphenationPatternsMissing, DocumentPath: PrintStyleChapter } sample ]
+                    && sample.Message == ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "en" ),
+                    "The diagnostic did not describe the sample of unbreakable English text" );
                 var variants = Enumerable.Range( 0, 80 ).Select( mask => string.Concat( repeated.Select( ( letter, index ) =>
                     ( mask & ( 1 << index ) ) == 0 ? letter : char.ToUpperInvariant( letter ) ) ) );
                 var repetitions = string.Join( ' ', Enumerable.Repeat( repeated, 80 ).Concat( variants ) );

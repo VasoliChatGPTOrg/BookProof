@@ -99,13 +99,13 @@ public static class BookPrintService
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
         if ( breaks.Hyphenates )
         {
-            var ( untaggedDocument, withoutPatterns ) = PrintHyphenationLanguages.Inspect( flow.Xhtml, cancellationToken );
+            var ( untaggedDocument, withoutBreakpoints ) = PrintHyphenationLanguages.Inspect( flow.Xhtml, cancellationToken );
             if ( untaggedDocument is not null )
             {
                 findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage, untaggedDocument ) );
             }
 
-            findings.AddRange( withoutPatterns
+            findings.AddRange( withoutBreakpoints
                 .Select( missing => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing,
                     ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, missing.Language ), missing.DocumentPath ) ) );
         }

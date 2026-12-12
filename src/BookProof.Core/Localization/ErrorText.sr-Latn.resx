@@ -2271,7 +2271,7 @@ POSLE
     <value>Hifenacija je uključena, ali deo teksta nema naveden jezik. Te reči se dele samo tamo gde tekst sadrži meke crtice.</value>
   </data>
   <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
-    <value>Hifenacija je uključena, ali štampa nema obrasce za deljenje reči na jeziku {0}. Njegove reči se dele samo tamo gde sam tekst sadrži meke crtice.</value>
+    <value>Automatska hifenacija nije pronašla mesta za deljenje u uzorku reči za jezik {0}.</value>
   </data>
   <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
     <value>Familija fonta „{0}“ nije instalirana i knjiga je ne sadrži. Štampa koristi zamenski font.</value>

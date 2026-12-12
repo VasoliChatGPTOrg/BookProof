@@ -73,7 +73,7 @@ public enum PrintFindingKind
     /// <summary>Hyphenation is on, but the book states no language, so the engine has no patterns to hyphenate by.</summary>
     HyphenationLanguageUnknown,
 
-    /// <summary>Hyphenation is on, but the engine has no hyphenation patterns for a language of the text, so its words are not hyphenated (#588).</summary>
+    /// <summary>Hyphenation is on and the engine found no breakpoints in the sampled words of a language (#588).</summary>
     HyphenationPatternsMissing,
 
     /// <summary>A font family the profile states is not installed and the book does not bring it; the engine's fallback is used.</summary>
