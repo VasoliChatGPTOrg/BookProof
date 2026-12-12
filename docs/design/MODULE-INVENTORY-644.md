@@ -812,6 +812,25 @@ production C# lines and from 22,392 to 22,046 test lines. This extraction
 moves ownership between packages. A separate count for the application
 host remains necessary to track the UI migration.
 
+### Tracking the split in each build
+
+Run `python3 scripts/module_report.py scope` to reproduce the Actions
+preparation summary. When registering an application package, add its ID
+to the corresponding `functional_owners` entry in `build/modules.json`.
+The list follows section 5. Several producers can serve one owner. The
+first tracked nonblank C# source under a registered production project
+counts that owner once. Platform heads, the generator and tests contribute
+no additional owners. The mapping is outside the package build inputs.
+
+At `4d75c60f`, seven of 21 owners (33.3%) have packaged code. This includes
+the Print engine while its workspace still lives in Studio. The eight
+packages including the generator contain 60,922 of 113,888 nonblank C#
+lines under `src`. Integration contains the other 52,966 lines (46.5%),
+including 25,535 in StudioWindow. Excluding Core and Generators, packages
+account for 9,186 of 62,152 lines (14.8%). Compare all three measures as
+features move out of the host. Use the owning issues for acceptance and
+the verified composition for evidence of the tested package versions.
+
 ### StudioWindow and the remaining host at `367149f9`
 
 The preparation summary breaks down the StudioWindow files already included

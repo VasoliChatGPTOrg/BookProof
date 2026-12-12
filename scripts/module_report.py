@@ -22,6 +22,9 @@ def scope_report(root, paths, registry):
             f'{len(owners)} registered packages own {application_share(application, integration, sizes)}.']
     if outside_core != application:
         rows.append(f'Outside Core and Generators, packages own {application_share(outside_core, integration, sizes)}.')
+    if plan := registry.get('functional_owners'):
+        producers = {name for name, files in owners.items() if any(sizes[p] for p in files if p in application)}
+        rows.extend(functional_coverage(plan, producers))
     rows.extend(['This measures the source split. Feature acceptance is tracked separately.', '',
                  '| Owner | Application | Tests | Tools |', '| --- | ---: | ---: | ---: |'])
     rows.extend(owner_row(name, paths, sizes) for name, paths in owners.items())
@@ -29,8 +32,18 @@ def scope_report(root, paths, registry):
     rows.extend(['', f'The integration formatter covers **{sum(sizes[path] for path in formatted):,}** nonblank C# lines '
                  f'in {len(formatted):,} files, including {len(formatted - integration):,} files retained for formatting only.',
                  'Counts include comments and exclude generated build output.'])
-    rows.extend(host_breakdown(application & integration, sizes))
+    rows.extend(host_breakdown(application & integration, sizes, sum(sizes[p] for p in application)))
     return '\n'.join(rows)
+
+
+def functional_coverage(plan, producers):
+    """Count a proposed owner once even when several packages deliver it."""
+    started = [name for name, packages in plan.items() if not producers.isdisjoint(packages)]
+    yield ''
+    yield (f'**{len(started)} of {len(plan)} functional owners ({len(started) / len(plan):.1%})** '
+           'have packaged application code, including partial extractions.')
+    if started:
+        yield f'Packaged code belongs to {", ".join(started)}.'
 
 
 def application_share(paths, integration, sizes):
@@ -62,7 +75,7 @@ def area_table(areas):
         yield f'| {area} | {len(counts):,} | {sum(counts):,} |'
 
 
-def host_breakdown(paths, sizes):
+def host_breakdown(paths, sizes, application_lines):
     """Describe the source that has not yet moved to a registered package."""
     areas = {}
     window = {}
@@ -76,6 +89,8 @@ def host_breakdown(paths, sizes):
     total = sum(sizes[path] for path in paths)
     rows = ['', '### Application code in integration', '',
             f'**{total:,}** nonblank application lines in {len(paths):,} files remain outside registered packages.']
+    if application_lines:
+        rows.append(f'This is **{total / application_lines:.1%} of application code**.')
     if areas:
         rows.extend(area_table(areas))
         rows.extend(['', 'Startup and platform files are a reference point. Other folders still contain routing and lifecycle code.'])

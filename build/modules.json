@@ -1,5 +1,28 @@
 {
   "schema": 1,
+  "functional_owners": {
+    "Core document services": ["BookProof.Module.Core"],
+    "Module contracts": ["BookProof.Module.Composition"],
+    "Shared UI": [],
+    "Shell": [],
+    "Book document surfaces": [],
+    "Edit workspace and source editor": [],
+    "Reading and annotations": [],
+    "Navigation and search providers": [],
+    "Lexicon": ["BookProof.Module.Lexicon"],
+    "PDF evidence": [],
+    "Compare / OCR proofing": [],
+    "Print": ["BookProof.Module.Print"],
+    "References": ["BookProof.Module.References"],
+    "Zotero provider": ["BookProof.Module.Zotero"],
+    "Formatting, typography and styles": [],
+    "Rich content": [],
+    "EPUB structure": [],
+    "Spelling and live proofing": [],
+    "Findings": ["BookProof.Module.Findings"],
+    "Automation and preparation": [],
+    "Publishing": []
+  },
   "modules": [
     {
       "id": "BookProof.Module.Composition",

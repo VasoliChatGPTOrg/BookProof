@@ -1,4 +1,6 @@
 """MOD-01 and MOD-23 (#644, #666) expose current verification ownership and tested package provenance in Actions."""
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +10,39 @@ from module_report import package_report, scope_report
 
 
 class ModuleReportTests(unittest.TestCase):
+    def test_registered_packages_match_the_functional_inventory(self):
+        # #644 section 5: an owner can have several packages. Platform heads and
+        # the build-time generator must never inflate functional coverage.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        inventory = (ROOT / 'docs/design/MODULE-INVENTORY-644.md').read_text()
+        section = inventory.split('## 5. Proposed module owners', 1)[1].split('```mermaid', 1)[0]
+        owners = re.findall(r'^\| \*\*([^*]+)\*\*', section, re.MULTILINE)
+        owners.remove('Heads')
+        self.assertCountEqual(owners, registry['functional_owners'])
+        packages = [package for group in registry['functional_owners'].values() for package in group]
+        self.assertCountEqual(packages, [m['id'] for m in registry['modules'] if m['id'] != 'BookProof.Module.Generators'])
+
+    def test_coverage_requires_production_source_and_counts_each_owner_once(self):
+        # #644 and #643: two Print producers represent a single owner. Shared
+        # fixtures, test-only or blank projects and build tools cannot count as extraction.
+        registry = {'modules': [module(name) for name in ('Generators', 'Print', 'PrintUi', 'Search', 'Reading')],
+                    'functional_owners': {'Print': ['BookProof.Module.Print', 'BookProof.Module.PrintUi'],
+                                          'Search': ['BookProof.Module.Search'], 'Reading': ['BookProof.Module.Reading'],
+                                          'Shared UI': []}}
+        files = ['src/Generators/Build.cs', 'src/Print/Page.cs', 'src/PrintUi/Dialog.cs',
+                 'src/Host/App.cs', 'tests/Search/SearchTest.cs', 'src/Reading/Empty.cs']
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in files:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('  \n' if name.endswith('Empty.cs') else 'class Example {}\n')
+            report = scope_report(root, [*files, files[1]], registry)
+            self.assertIn('**1 of 4 functional owners (25.0%)** have packaged application code', report)
+            self.assertIn('Packaged code belongs to Print.', report)
+            self.assertIn('**25.0% of application code**', report)
+            self.assertIn('**0 of 4 functional owners (0.0%)**', scope_report(root, [], registry))
+
     def test_ownership_is_distinct_from_the_integration_formatter_scope(self):
         # #644: linked files count once, shared fixtures stay central and formatter-only exceptions remain visible.
         registry = {'modules': [module('A')]}
