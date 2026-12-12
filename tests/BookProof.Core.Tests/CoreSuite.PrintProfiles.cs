@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.Json;
 using Vipl.BookProof.Core.Localization;
 using static Vipl.BookProof.Core.PrintSettingValue;

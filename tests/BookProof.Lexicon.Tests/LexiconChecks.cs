@@ -108,19 +108,21 @@ internal static class LexiconChecks
 
     private static async Task CheckDeclaredIndexTotals( string folder )
     {
-        var path = WriteStarDict( folder, "short", [ ( "bank", "a riverbank"u8.ToArray() ), ( "book", "a bound work"u8.ToArray() ) ] );
+        var path = WriteStarDict( folder, "short", [ ( "bank", [ .. "a riverbank"u8 ] ), ( "book", [ .. "a bound work"u8 ] ) ] );
         var indexPath = Path.ChangeExtension( path, ".idx" );
-        var index = File.ReadAllBytes( indexPath );
+        var index = await File.ReadAllBytesAsync( indexPath, CancellationToken.None );
         var retained = index.Length / 2;
-        File.WriteAllBytes( indexPath, index.AsSpan( 0, retained ) );
-        var header = File.ReadAllText( path ).ReplaceLineEndings( "\n" );
-        File.WriteAllText( path, header.Replace( "wordcount=2\n", "wordcount=1\n", StringComparison.Ordinal ) );
+        await File.WriteAllBytesAsync( indexPath, index.AsMemory( 0, retained ), CancellationToken.None );
+        var header = ( await File.ReadAllTextAsync( path, CancellationToken.None ) ).ReplaceLineEndings( "\n" );
+        await File.WriteAllTextAsync( path, header.Replace( "wordcount=2\n", "wordcount=1\n", StringComparison.Ordinal ), CancellationToken.None );
         Check( await Refuses<InvalidDataException>( Load, "The StarDict file short.idx is damaged." ), "The shortened index matched the original file size" );
         var revisedSize = header.Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ), FormattableString.Invariant( $"idxfilesize={retained}\n" ), StringComparison.Ordinal );
-        File.WriteAllText( path, revisedSize );
+        await File.WriteAllTextAsync( path, revisedSize, CancellationToken.None );
         Check( await Refuses<InvalidDataException>( Load, "The StarDict file short.idx is damaged." ), "The original word count accepted a missing entry" );
-        File.WriteAllText( path, header.Replace( "wordcount=2\n", "", StringComparison.Ordinal )
-            .Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ), "", StringComparison.Ordinal ) );
+        await File.WriteAllTextAsync( path,
+            header.Replace( "wordcount=2\n", "", StringComparison.Ordinal )
+            .Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ), "", StringComparison.Ordinal ),
+            CancellationToken.None );
         var legacy = await Load();
         Check( legacy.Info.WordCount == 1 && legacy.Find( "bank" ) is [ { Entry.Headword: "bank" } ], "A dictionary with no declared totals was refused" );
         return;
@@ -130,9 +132,9 @@ internal static class LexiconChecks
 
     private static async Task CheckDeclaredFormCount( string folder )
     {
-        var path = WriteStarDict( folder, "forms", [ ( "bank", "a riverbank"u8.ToArray() ) ], forms: [ ( "banks", 0 ), ( "riverbank", 0 ) ] );
-        var header = File.ReadAllText( path );
-        File.AppendAllText( path, "synwordcount=2\n" );
+        var path = WriteStarDict( folder, "forms", [ ( "bank", [ .. "a riverbank"u8 ] ) ], forms: [ ( "banks", 0 ), ( "riverbank", 0 ) ] );
+        var header = await File.ReadAllTextAsync( path, CancellationToken.None );
+        await File.AppendAllTextAsync( path, "synwordcount=2\n", CancellationToken.None );
         var dictionary = await ReadDictionaryAsync( path, "en" );
         Check( dictionary.Find( "banks" ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ] &&
                dictionary.Find( "riverbank" ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ],
@@ -148,7 +150,7 @@ internal static class LexiconChecks
         File.Delete( formPath );
         Check( await Refuses<InvalidDataException>( Load, damaged ), "Missing forms matched a nonzero declared count" );
 
-        File.WriteAllText( path, header );
+        await File.WriteAllTextAsync( path, header, CancellationToken.None );
         var legacy = await Load();
         Check( legacy.Find( "bank" ) is [ { Kind: LexicalMatchKind.Exact } ], "A header without a declared synonym count was refused" );
         return;
@@ -252,7 +254,8 @@ internal static class LexiconChecks
                 Check( await Refuses<FileNotFoundException>( () => ReadDictionaryAsync( lonely, "en", CancellationToken.None ), "The StarDict file lonely.dict.dz is missing." ), "A dictionary without its articles was accepted" );
                 var damaged = WriteStarDict( folder, "damaged", [ ( "a", Text( "b" ) ) ] );
                 File.WriteAllBytes( Path.Combine( folder, "damaged.idx" ), "a\0\0\0"u8 );
-                File.WriteAllText( damaged, File.ReadAllText( damaged ).Replace( "idxfilesize=10\n", "idxfilesize=4\n", StringComparison.Ordinal ) );
+                var damagedHeader = await File.ReadAllTextAsync( damaged, CancellationToken.None );
+                await File.WriteAllTextAsync( damaged, damagedHeader.Replace( "idxfilesize=10\n", "idxfilesize=4\n", StringComparison.Ordinal ), CancellationToken.None );
                 Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( damaged, "en", CancellationToken.None ), "The StarDict file damaged.idx is damaged." ), "A truncated index was accepted" );
                 Check( files.All( File.Exists ), "Reading a dictionary removed one of its files" );
             } ) );
@@ -270,12 +273,12 @@ internal static class LexiconChecks
                 var path = WriteStarDict( folder, "gzip-index", [ ( "bank", Text( "a riverbank" ) ) ] );
                 var plain = Path.ChangeExtension( path, ".idx" );
                 var compressed = plain + ".gz";
-                var index = File.ReadAllBytes( plain );
-                using ( var file = File.Create( compressed ) )
+                var index = await File.ReadAllBytesAsync( plain, CancellationToken.None );
+                await using ( var file = File.Create( compressed ) )
                 {
-                    using ( var gzip = new GZipStream( file, CompressionLevel.Optimal ) )
+                    await using ( var gzip = new GZipStream( file, CompressionLevel.Optimal ) )
                     {
-                        gzip.Write( index );
+                        await gzip.WriteAsync( index.AsMemory(), CancellationToken.None );
                     }
                 }
                 File.Delete( plain );
@@ -283,10 +286,12 @@ internal static class LexiconChecks
                 Check( dictionary.Find( "bank" ) is [ { Entry.Headword: "bank", Entry.Parts: [ { Text: "a riverbank" } ] } ],
                     "The compressed index did not resolve the original article" );
 
-                var header = File.ReadAllText( path );
+                var header = await File.ReadAllTextAsync( path, CancellationToken.None );
                 var compressedLength = new FileInfo( compressed ).Length;
-                File.WriteAllText( path, header.Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ),
-                    FormattableString.Invariant( $"idxfilesize={compressedLength}\n" ), StringComparison.Ordinal ) );
+                await File.WriteAllTextAsync( path,
+                    header.Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ),
+                        FormattableString.Invariant( $"idxfilesize={compressedLength}\n" ), StringComparison.Ordinal ),
+                    CancellationToken.None );
                 Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( path, "en" ), "The StarDict file gzip-index.idx.gz is damaged." ),
                     "The compressed byte count was accepted as the declared uncompressed index size" );
             } ) );

@@ -43,7 +43,7 @@ public static class ModuleComposition
                 return;
             if ( visiting.TryGetValue( id, out var cycleStart ) )
             {
-                var cycle = path.Skip( cycleStart ).Select( module => module.Value ).Append( id.Value );
+                var cycle = path.Skip( cycleStart ).Select( dependency => dependency.Value ).Append( id.Value );
                 throw InvalidDescriptor( ModuleText.ModuleDependencyCycle, string.Join( " -> ", cycle ) );
             }
             visiting.Add( id, path.Count );
