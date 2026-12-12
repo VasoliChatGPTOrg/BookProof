@@ -26,7 +26,7 @@ internal sealed partial class CoreSuite
     {
         var catalogs = SerbianCyrillicCatalog.Generate( SourceDirectory );
         // #653: the dictionary diagnoses and optional UI texts each have their own catalog.
-        Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( [ "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx" ] ),
+        Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( [ "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx" ] ),
             "The generator did not find exactly the interface, domain, and dictionary catalogs" );
         foreach ( var catalog in catalogs )
         {

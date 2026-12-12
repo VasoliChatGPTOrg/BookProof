@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Vipl.BookProof.Modules.Tests;
@@ -76,6 +77,25 @@ internal static class ModuleChecks
                     Throws<InvalidOperationException>( () => ModuleComposition.Order( declared.Reverse() ), cycle ),
                     "The required and optional edges did not report the same complete cycle for both declaration orders" );
                 Check( registrations == 0 );
+            } );
+
+        // #645: independently packaged composition reports actionable startup errors in the selected interface language.
+        Test( "Module startup diagnostics use the Serbian Latin and Cyrillic satellite catalogs",
+            () =>
+            {
+                var original = CultureInfo.CurrentUICulture;
+                var reader = new TestModule( new( new( "reader" ), [ new( "shell" ) ] ) );
+                try
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
+                    Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ reader ] ), "Modul „reader“ zahteva modul „shell“, koji nedostaje." ) );
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
+                    Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ reader ] ), "Модул „reader“ захтева модул „shell“, који недостаје." ) );
+                }
+                finally
+                {
+                    CultureInfo.CurrentUICulture = original;
+                }
             } );
 
         // #645: declarations must be unambiguous before the workspace receives any module registrations.

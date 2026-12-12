@@ -6,6 +6,9 @@
       "version": "1.0.0",
       "project": "src/BookProof.Modules/BookProof.Modules.csproj",
       "assets": ["lib/net11.0/BookProof.Modules.dll"],
+      "dependencies": [
+        "BookProof.Module.Generators"
+      ],
       "tests": [
         {
           "project": "tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj",

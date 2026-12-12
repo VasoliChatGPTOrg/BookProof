@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ModuleIdRequired" xml:space="preserve">
+    <value>A module ID is required.</value>
+  </data>
+  <data name="ModuleIdDuplicate" xml:space="preserve">
+    <value>Module '{0}' is registered twice.</value>
+  </data>
+  <data name="ModuleDependencyCycle" xml:space="preserve">
+    <value>Module dependency cycle: {0}.</value>
+  </data>
+  <data name="ModuleDependencyIdInvalid" xml:space="preserve">
+    <value>Module '{0}' has an empty or repeated dependency ID.</value>
+  </data>
+  <data name="ModuleCapabilityIdInvalid" xml:space="preserve">
+    <value>Module '{0}' has an empty or repeated capability ID.</value>
+  </data>
+  <data name="ModuleDependencyDisabled" xml:space="preserve">
+    <value>Module '{0}' requires disabled module '{1}'.</value>
+  </data>
+  <data name="ModuleDependencyMissing" xml:space="preserve">
+    <value>Module '{0}' requires missing module '{1}'.</value>
+  </data>
+</root>

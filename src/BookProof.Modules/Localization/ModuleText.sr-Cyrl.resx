@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ModuleText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ModuleIdRequired" xml:space="preserve">
+    <value>Идентификатор модула је обавезан.</value>
+  </data>
+  <data name="ModuleIdDuplicate" xml:space="preserve">
+    <value>Модул „{0}“ је регистрован два пута.</value>
+  </data>
+  <data name="ModuleDependencyCycle" xml:space="preserve">
+    <value>Циклус зависности модула: {0}.</value>
+  </data>
+  <data name="ModuleDependencyIdInvalid" xml:space="preserve">
+    <value>Модул „{0}“ има празан или поновљен идентификатор зависности.</value>
+  </data>
+  <data name="ModuleCapabilityIdInvalid" xml:space="preserve">
+    <value>Модул „{0}“ има празан или поновљен идентификатор могућности.</value>
+  </data>
+  <data name="ModuleDependencyDisabled" xml:space="preserve">
+    <value>Модул „{0}“ захтева искључени модул „{1}“.</value>
+  </data>
+  <data name="ModuleDependencyMissing" xml:space="preserve">
+    <value>Модул „{0}“ захтева модул „{1}“, који недостаје.</value>
+  </data>
+</root>

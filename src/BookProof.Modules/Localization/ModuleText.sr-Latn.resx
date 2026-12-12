@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ModuleIdRequired" xml:space="preserve">
+    <value>Identifikator modula je obavezan.</value>
+  </data>
+  <data name="ModuleIdDuplicate" xml:space="preserve">
+    <value>Modul „{0}“ je registrovan dva puta.</value>
+  </data>
+  <data name="ModuleDependencyCycle" xml:space="preserve">
+    <value>Ciklus zavisnosti modula: {0}.</value>
+  </data>
+  <data name="ModuleDependencyIdInvalid" xml:space="preserve">
+    <value>Modul „{0}“ ima prazan ili ponovljen identifikator zavisnosti.</value>
+  </data>
+  <data name="ModuleCapabilityIdInvalid" xml:space="preserve">
+    <value>Modul „{0}“ ima prazan ili ponovljen identifikator mogućnosti.</value>
+  </data>
+  <data name="ModuleDependencyDisabled" xml:space="preserve">
+    <value>Modul „{0}“ zahteva isključeni modul „{1}“.</value>
+  </data>
+  <data name="ModuleDependencyMissing" xml:space="preserve">
+    <value>Modul „{0}“ zahteva modul „{1}“, koji nedostaje.</value>
+  </data>
+</root>

@@ -1,5 +1,7 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Modules.Localization;
 
 namespace Vipl.BookProof.Modules;
 
@@ -14,11 +16,11 @@ public static class ModuleComposition
             var id = module.Descriptor.Id;
             if ( string.IsNullOrWhiteSpace( id.Value ) )
             {
-                throw new InvalidOperationException( "A module ID is required." );
+                throw new InvalidOperationException( ModuleText.ModuleIdRequired );
             }
             if ( !all.TryAdd( id, module ) )
             {
-                throw new InvalidOperationException( $"Module '{id.Value}' is registered twice." );
+                throw InvalidDescriptor( ModuleText.ModuleIdDuplicate, id.Value );
             }
         }
 
@@ -41,7 +43,7 @@ public static class ModuleComposition
             if ( visiting.TryGetValue( id, out var cycleStart ) )
             {
                 var cycle = path.Skip( cycleStart ).Select( module => module.Value ).Append( id.Value );
-                throw new InvalidOperationException( $"Module dependency cycle: {string.Join( " -> ", cycle )}." );
+                throw InvalidDescriptor( ModuleText.ModuleDependencyCycle, string.Join( " -> ", cycle ) );
             }
             visiting.Add( id, path.Count );
             path.Add( id );
@@ -51,19 +53,19 @@ public static class ModuleComposition
             var optional = descriptor.Optional.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Optional;
             if ( !DistinctNames( required.Concat( optional ).Select( dependency => dependency.Value ) ) )
             {
-                throw new InvalidOperationException( $"Module '{id.Value}' has an empty or repeated dependency ID." );
+                throw InvalidDescriptor( ModuleText.ModuleDependencyIdInvalid, id.Value );
             }
             if ( !descriptor.Capabilities.IsDefault && !DistinctNames( descriptor.Capabilities.Select( capability => capability.Value ) ) )
             {
-                throw new InvalidOperationException( $"Module '{id.Value}' has an empty or repeated capability ID." );
+                throw InvalidDescriptor( ModuleText.ModuleCapabilityIdInvalid, id.Value );
             }
 
             foreach ( var dependency in required.Concat( optional.Where( enabled.ContainsKey ) ).OrderBy( dependency => dependency.Value, StringComparer.Ordinal ) )
             {
                 if ( !enabled.ContainsKey( dependency ) )
                 {
-                    var status = all.ContainsKey( dependency ) ? "disabled" : "missing";
-                    throw new InvalidOperationException( $"Module '{id.Value}' requires {status} module '{dependency.Value}'." );
+                    var message = all.ContainsKey( dependency ) ? ModuleText.ModuleDependencyDisabled : ModuleText.ModuleDependencyMissing;
+                    throw InvalidDescriptor( message, id.Value, dependency.Value );
                 }
 
                 Visit( dependency );
@@ -75,6 +77,9 @@ public static class ModuleComposition
             ordered.Add( module );
         }
     }
+
+    private static InvalidOperationException InvalidDescriptor( string template, params object?[] arguments ) =>
+        new( string.Format( CultureInfo.CurrentCulture, template, arguments ) );
 
     private static bool DistinctNames( IEnumerable<string> names )
     {
