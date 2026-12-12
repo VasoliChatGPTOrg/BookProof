@@ -319,6 +319,15 @@ internal sealed partial class CoreSuite
                 Check( kept.Kept.Single() == new CitationRefreshKept( CitationRefreshKeptReason.HeadingEdited, InsertionChapter, "bibliography", "Izvori i dela", SettingsHeading ) &&
                        kept.Changes.IsEmpty,
                     "A marked-up heading was not kept and reported" );
+
+                // Issues #392 and #393: source markup can carry an author's notes without a nested HTML element.
+                const string annotated = "<h3>Izvori<!-- translator's note --> i dela</h3>";
+                session.UpdateDraft( buffer, refreshed.Replace( "<h3>Izvori &amp; dela</h3>", annotated, StringComparison.Ordinal ) );
+                await session.ApplyDraftsAsync();
+                var noted = CitationRefresh.Prepare( session.Project.Citations, session.Project.After! );
+                Check( noted.Changes.IsEmpty && noted.Kept is [ { Reason: CitationRefreshKeptReason.HeadingEdited } ] &&
+                       session.Project.After!.GetDocumentSource( InsertionChapter ).Contains( annotated, StringComparison.Ordinal ),
+                    "Refresh proposed overwriting an author's comment in the bibliography heading" );
             } );
     }
 }

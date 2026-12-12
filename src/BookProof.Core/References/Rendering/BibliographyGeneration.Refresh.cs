@@ -112,7 +112,8 @@ public static partial class BibliographyGeneration
         var heading = Children( document, section ).FirstOrDefault();
         var wanted = settings.Heading.Trim();
         var tag = settings.HeadingTag;
-        if ( heading is null || heading.Empty || heading.Name != heading.Local || !HtmlGrammar.Headings.Contains( heading.Local ) || Children( document, heading ).Any() )
+        if ( heading is null || heading.Empty || heading.Name != heading.Local || !HtmlGrammar.Headings.Contains( heading.Local ) ||
+             document.Source.AsSpan( heading.OpenEnd, heading.CloseStart - heading.OpenEnd ).Contains( '<' ) )
         {
             kept.Add( new( CitationRefreshKeptReason.HeadingEdited, document.Path, section.Id ?? "", heading is null ? "" : document.Text( heading ), wanted ) );
             return;
