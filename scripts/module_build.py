@@ -559,6 +559,9 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
             path.unlink()
     if failures:
         failed = sorted(failures)
+        for module_id in sorted(pending):
+            blocked_by = sorted(dependencies[module_id].intersection(failures))
+            print(f"{module_id}: blocked by failed modules {', '.join(blocked_by)}", flush=True)
         raise RuntimeError(f"Module verification failed: {', '.join(failed)}") from failures[failed[0]]
     locked = [finished[m['id']] for m in composition['modules']]
     lock.write_text(json.dumps({'schema': 1, 'modules': locked}, indent=2) + '\n')

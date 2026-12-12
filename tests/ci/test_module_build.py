@@ -635,7 +635,8 @@ class ModuleBuildTests(unittest.TestCase):
     def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
         # #663 and #667: a failure cannot publish a composition or start its
         # dependents, but a verified independent package can serve the retry.
-        modules = [module('A'), module('B', ['A']), module('C')]
+        # Report the root failure for both direct and transitive blocked modules.
+        modules = [module('A'), module('B', ['A']), module('C'), module('D', ['B'])]
         composition = plan({'schema': 1, 'modules': modules}, inputs(modules))
         built = []
         with tempfile.TemporaryDirectory() as tmp:
@@ -659,9 +660,13 @@ class ModuleBuildTests(unittest.TestCase):
                                      '</id><version>' + m['version'] + '</version>' + package_repository(source_commit) + '</metadata></package>')
                 return package
 
-            with patch('module_build.build_isolated', side_effect=fake_build):
+            output = io.StringIO()
+            with patch('module_build.build_isolated', side_effect=fake_build), redirect_stdout(output):
                 with self.assertRaisesRegex(RuntimeError, 'Module verification failed: BookProof.Module.A'):
                     materialize(root, composition, workers=2, source_commit=FIRST_COMMIT)
+            blocked = [line for line in output.getvalue().splitlines() if 'blocked by failed modules' in line]
+            self.assertEqual(['BookProof.Module.B: blocked by failed modules BookProof.Module.A',
+                              'BookProof.Module.D: blocked by failed modules BookProof.Module.A'], blocked)
             self.assertCountEqual(['BookProof.Module.A', 'BookProof.Module.C'], built)
             self.assertFalse(lock.exists())
             verified = cached_modules(root, composition)
