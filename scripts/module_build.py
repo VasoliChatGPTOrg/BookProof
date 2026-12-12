@@ -67,6 +67,10 @@ def source_inputs(files, patterns):
         for pattern in patterns)}
 
 
+def submodules_of(source):
+    return [path for path, (mode, _) in source.items() if mode == '160000']
+
+
 def tracked(root):
     raw = subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=root)
     files = {}
@@ -139,7 +143,7 @@ def plan(registry, files):
         result[key] = {**m, 'fingerprint': fingerprint,
                        'version': m['version'] + '-ci.h' + fingerprint[:32],
                        'resolved_dependencies': deps,
-                       'submodules': [p for p, (mode, _) in source.items() if mode == '160000']}
+                       'submodules': submodules_of(source)}
         visiting.remove(key)
 
     for key in sorted(modules):
@@ -163,7 +167,8 @@ def plan(registry, files):
         versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
         scope = [str(PurePosixPath(project).parent), *(safe_path(pattern) for pattern in test.get('inputs', [])), *GLOBAL_INPUTS]
         source = source_inputs(files, scope)
-        contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions})})
+        contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions}),
+                          'submodules': submodules_of(source)})
     return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts}
 
 
@@ -381,6 +386,11 @@ def dependency_closure(module, by_id):
     return found
 
 
+def checkout_submodules(root, submodules):
+    if submodules:
+        invoke(root, 'git', 'submodule', 'update', '--init', '--recursive', '--', *submodules)
+
+
 def build_isolated(root, composition, module, jb, report_dir, codeql=None):
     """No shared MSBuild obj/bin directories or mutable feeds between workers."""
     by_id = {m['id']: m for m in composition['modules']}
@@ -392,8 +402,7 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None):
         invoke(root, 'git', 'clone', '--local', '--no-hardlinks', '--no-checkout', str(root), str(checkout))
         invoke(checkout, 'git', 'checkout', '--detach', sha)
         try:
-            if module['submodules']:
-                invoke(checkout, 'git', 'submodule', 'update', '--init', '--recursive', '--', *module['submodules'])
+            checkout_submodules(checkout, module['submodules'])
             write_references(checkout, composition)
             local_feed = checkout / WORK / 'feed'
             local_feed.mkdir(parents=True)
@@ -521,6 +530,7 @@ def run_contract(root, composition, name):
             pass
     project = contract['project']
     owner = 'BookProofBuildingModule=contract.' + name
+    checkout_submodules(root, contract['submodules'])
     invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1', '-p:' + owner)
     if contract['kind'] == 'run':
         invoke(root, 'env', owner, 'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')

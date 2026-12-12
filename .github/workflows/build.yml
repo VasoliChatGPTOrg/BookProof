@@ -216,7 +216,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
           persist-credentials: false
       - uses: ./.github/actions/restore-module-composition
       - uses: actions/setup-dotnet@v6

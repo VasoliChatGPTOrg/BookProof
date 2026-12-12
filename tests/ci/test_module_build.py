@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, build_isolated, file_sha, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, build_isolated, run_contract, file_sha, WORK, CACHE
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 
@@ -70,6 +70,26 @@ class ModuleBuildTests(unittest.TestCase):
         files['Directory.Build.props'] = ('100644', 'changed')
         second = plan(registry, files)
         self.assertTrue(all(a['version'] != b['version'] for a, b in zip(first['modules'], second['modules'])))
+
+    def test_contract_checks_out_only_declared_submodules_on_a_cache_miss(self):
+        # #667: contracts consume locked packages and fetch only uncached test fixtures.
+        module_a = module('A')
+        contract = {'id': 'AB', 'project': 'tests/Contracts/AB.csproj', 'kind': 'run',
+                    'dependencies': [module_a['id']], 'inputs': ['external/Fixtures/assets']}
+        files = inputs([module_a])
+        files[contract['project']] = ('100644', 'a')
+        files['external/Fixtures'] = ('160000', 'fixtures')
+        files['external/PeachPDF'] = ('160000', 'source')
+        composition = plan({'schema': 1, 'modules': [module_a], 'contracts': [contract]}, files)
+        with tempfile.TemporaryDirectory() as tmp, patch('module_build.invoke') as invoke:
+            root = Path(tmp)
+            run_contract(root, composition, contract['id'])
+            first, *_ = invoke.call_args_list
+            self.assertEqual((root, 'git', 'submodule', 'update', '--init', '--recursive', '--', 'external/Fixtures'), first.args)
+            self.assertEqual(3, invoke.call_count)
+            invoke.reset_mock()
+            run_contract(root, composition, contract['id'])
+            invoke.assert_not_called()
 
     def test_module_and_contract_fingerprints_track_normalized_shared_inputs(self):
         # #667: changing a declared fixture invalidates its module or contract
