@@ -923,6 +923,21 @@ internal sealed partial class GuiSuite
             set => Volatile.Write( ref _blocked, value ? 1 : 0 );
         }
 
+        internal void WhilePaused( Task operation, Action change )
+        {
+            try
+            {
+                WaitForUi( () => Entered.IsSet || operation.IsCompleted );
+                Check( Entered.IsSet && !operation.IsCompleted, "Navigation did not pause during validation" );
+                change();
+            }
+            finally
+            {
+                Release.Set();
+                Pump( operation );
+            }
+        }
+
         /// <summary>
         /// Changes the validation profile, so the committed result turns stale, and starts a validation that this gate holds
         /// until <see cref="Release"/>. Issue #602 gave this blocked run one owner for the cancel checks of #470 and #602.

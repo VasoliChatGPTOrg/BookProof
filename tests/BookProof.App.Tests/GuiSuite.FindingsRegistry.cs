@@ -228,12 +228,8 @@ internal sealed partial class GuiSuite
             () =>
             {
                 using var gate = new ValidationGate();
-                var studio = ShowValidationStudio( gate.Analysis );
-                var revision = Sample( "revision.epub" );
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>A ﬀ ligature.</p></body></html>";
-                Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml", source ) );
-                Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
-                Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+                var studio = OpenFindingsNavigationStudio( gate.Analysis, source );
                 Execute( studio, "mode-edit" );
                 PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
                 Check( ReadProofingCandidates( studio, "proof-typography" ).Length == 1, "The typography check did not find the ligature" );
@@ -248,19 +244,40 @@ internal sealed partial class GuiSuite
                 var reveal = studio.ExecuteAsync( "proof-issue-reveal" );
                 var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
                 var draft = source.Replace( "ﬀ", "ff", StringComparison.Ordinal );
-                try
-                {
-                    WaitForUi( () => gate.Entered.IsSet || reveal.IsCompleted );
-                    Check( gate.Entered.IsSet && !reveal.IsCompleted, "Navigation did not pause during validation" );
-                    studio.Session.UpdateDraft( buffer, draft );
-                }
-                finally
-                {
-                    gate.Release.Set();
-                    Pump( reveal );
-                }
+                gate.WhilePaused( reveal, () => studio.Session.UpdateDraft( buffer, draft ) );
                 Check( studio.State.Editor == EditorView.Design && buffer.Draft == draft && buffer.Modified,
                     "An outdated finding switched to Code or changed the newer draft" );
+                studio.CloseTestSession();
+            } );
+
+        // Issue #464: a native audit range can finish opening after the reader has activated another source.
+        Test( "Revealing an audit finding preserves the other source activated during navigation",
+            () =>
+            {
+                using var gate = new ValidationGate();
+                var studio = OpenFindingsNavigationStudio( gate.Analysis, AuditedSource );
+                var original = studio.Session.Project.Before!;
+                studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityFinding?>( null );
+                Execute( studio, "workspace-review", "validation", "accessibility-audit", "focus-validation" );
+                SelectAccessibilityProblemCategory( studio );
+                var list = Find<ListBox>( studio, "StudioProblems" );
+                list.SelectedItem = list.Items.OfType<AccessibilityAuditFinding>().Single();
+                var open = Find<Button>( studio, "StudioProblemOpenSource" );
+
+                // Changing the original makes the refresh validate again, without invalidating the revision-only audit.
+                original.Resources[ "navigation-refresh.txt" ] = [ .. "changed"u8 ];
+                gate.Blocked = true;
+                open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+                var reveal = studio.ProblemNavigationTask;
+                var originalPath = original.Documents[ 0 ].Path;
+                gate.WhilePaused( reveal, () =>
+                {
+                    studio.ActivateBookSource( BookSide.Original, originalPath );
+                    Check( studio.State.Editor == EditorView.Design, "The original fixture did not start in Design" );
+                } );
+
+                Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == originalPath && studio.State.Editor == EditorView.Design,
+                    "The superseded audit range changed the original's focus or editor" );
                 studio.CloseTestSession();
             } );
 
@@ -341,6 +358,16 @@ internal sealed partial class GuiSuite
                 return tap.Handled;
             }
         } );
+    }
+
+    private StudioWindow OpenFindingsNavigationStudio( ReviewAnalysis analysis, string revisionSource )
+    {
+        var studio = ShowValidationStudio( analysis );
+        var revision = Sample( "revision.epub" );
+        Pump( revision.ReplaceDocumentSourceAsync( "book.xhtml", revisionSource ) );
+        Pump( studio.LoadBookAsync( BookSide.Revision, revision ) );
+        Pump( studio.LoadBookAsync( BookSide.Original, Sample( "original.html" ) ) );
+        return studio;
     }
 
     private StudioWindow OpenAccessibilityProblems()

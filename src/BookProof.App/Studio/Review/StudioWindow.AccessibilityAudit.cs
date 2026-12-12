@@ -79,20 +79,25 @@ public sealed partial class StudioWindow
         bool Current() => !_closed && !FileWriteInProgress && Findings.IsCurrent( Session, finding );
     }
 
-    /// <summary>Opens a source location in Code and selects the given length there.</summary>
+    /// <summary>Opens a source range in Code while the target still owns the active pane.</summary>
     private async Task RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool>? current = null )
     {
-        await OpenExplorerLocationAsync( location );
-        if ( current?.Invoke() == false )
+        var session = Session;
+        await OpenExplorerLocationAsync( location, OwnsTarget );
+        if ( !OwnsTarget() )
             return;
         if ( !ContentUsesCode )
         {
             await SetActiveEditorAsync( EditorView.Code );
         }
 
-        if ( current?.Invoke() != false && Views[ location.Side ].Editors.TryGetValue( location.Path, out var editor ) && location.SourceOffset is { } offset )
+        if ( OwnsTarget() && Views[ location.Side ].Editors.TryGetValue( location.Path, out var editor ) && location.SourceOffset is { } offset )
         {
             new SourceSelection( offset, Math.Min( offset + length, editor.Text.Length ) ).Restore( editor, true );
         }
+        return;
+
+        bool OwnsTarget() => !_closed && ReferenceEquals( Session, session ) && !PdfFocused &&
+            State.ActiveSide == location.Side && State.ActivePath == location.Path && current?.Invoke() != false;
     }
 }

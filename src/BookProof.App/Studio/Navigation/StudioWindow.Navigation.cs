@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private async Task OpenExplorerLocationAsync( object? selected )
+    private async Task OpenExplorerLocationAsync( object? selected, Func<bool>? mayRestore = null )
     {
         var location = selected switch
         {
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
             view.SelectionStart = view.SelectionEnd = offset;
         }
         await RefreshAfterDraftEditAsync();
-        if ( location.SourceOffset is not null || location.ElementId is not null )
+        if ( ( location.SourceOffset is not null || location.ElementId is not null ) && mayRestore?.Invoke() != false )
         {
             NavigateToBookLocation( location, buffer );
         }
