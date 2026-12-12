@@ -324,6 +324,18 @@ internal static class LexiconChecks
                     && LexicalLookup.WordInMarkup( markup, In( "</p>" ), In( ", " ) ) == "друга" && LexicalLookup.WordInMarkup( markup, 0, In( "Prva" ) ) is null && LexicalLookup.WordInMarkup( markup, In( "em>" ) + 1, In( "em>" ) + 1 ) is null,
                     "The word of a caret or selection in markup is a tag name, or the first selected word is missed" );
 
+                // Issues #440 and #653: inline formatting is zero-width, while a line or paragraph break still separates words.
+                const string styled = "<p>co<x:span xmlns:x='http://www.w3.org/1999/xhtml' class='style'><em>oper</em></x:span>ate<br/>later</p><p>next</p>";
+                var formattedText = styled.IndexOf( "oper", StringComparison.Ordinal );
+                var tagAttribute = styled.IndexOf( "class", StringComparison.Ordinal );
+                var afterBreak = styled.IndexOf( "later", StringComparison.Ordinal );
+                var afterParagraph = styled.IndexOf( "next", StringComparison.Ordinal );
+                Check( LexicalLookup.LocateInMarkup( styled, formattedText, formattedText + 4 ) == ( "cooperate", 3 ) &&
+                       LexicalLookup.LocateInMarkup( styled, tagAttribute, tagAttribute ) is null &&
+                       LexicalLookup.LocateInMarkup( styled, afterBreak, afterBreak ) == ( "later", afterBreak ) &&
+                       LexicalLookup.LocateInMarkup( styled, afterParagraph, afterParagraph ) == ( "next", afterParagraph ),
+                    "Inline formatting split the visible word or a line or paragraph boundary disappeared" );
+
                 // #440 and #653: a closing bracket in an attribute, processing instruction or comment is not visible text.
                 const string hidden = "<?author before > instruction?><p title='before > attribute'><!-- before > comment -->visible.</p>";
                 foreach ( var word in new[] { "instruction", "attribute", "comment" } )

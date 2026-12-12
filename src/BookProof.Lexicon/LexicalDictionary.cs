@@ -135,7 +135,7 @@ public static partial class LexicalLookup
             : null;
     }
 
-    /// <summary>Blanks markup while recording literal CDATA and invisible XML nodes within words.</summary>
+    /// <summary>Blanks markup while recording literal CDATA and zero-width markup within visible words.</summary>
     private static string ProjectMarkup( string source, int caret, out bool caretInMarkup, out List<Range> literalRuns, out List<Range> invisibleRuns )
     {
         var text = source.ToCharArray();
@@ -162,7 +162,7 @@ public static partial class LexicalLookup
 
             var invisibleEnd = CommentOrInstructionEnd( source, start );
             var end = invisibleEnd ?? MarkupEnd( source, start );
-            if ( invisibleEnd is not null )
+            if ( invisibleEnd is not null || InlineFormattingTag().IsMatch( source.AsSpan( start, end - start ) ) )
             {
                 invisibleRuns.Add( start .. end );
             }
@@ -214,6 +214,10 @@ public static partial class LexicalLookup
             return EndAfter( source, start + 2, "?>" );
         return null;
     }
+
+    // Formatting can split a word without adding whitespace. Blocks, breaks and reference markers remain separators.
+    [ GeneratedRegex( @"^</?(?:[a-z_][a-z0-9_.-]*:)?(?:b|bdi|bdo|em|i|mark|s|small|span|strong|u)(?=[\s/>])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant ) ]
+    private static partial Regex InlineFormattingTag();
 
     private static int EndAfter( string source, int start, string terminator )
     {
