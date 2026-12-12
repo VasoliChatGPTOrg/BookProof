@@ -106,6 +106,28 @@ internal static class LexiconChecks
         }
     }
 
+    private static async Task CheckDeclaredIndexTotals( string folder )
+    {
+        var path = WriteStarDict( folder, "short", [ ( "bank", Text( "a riverbank" ) ), ( "book", Text( "a bound work" ) ) ] );
+        var indexPath = Path.ChangeExtension( path, ".idx" );
+        var index = File.ReadAllBytes( indexPath );
+        var retained = index.Length / 2;
+        File.WriteAllBytes( indexPath, index.AsSpan( 0, retained ) );
+        var header = File.ReadAllText( path ).ReplaceLineEndings( "\n" );
+        File.WriteAllText( path, header.Replace( "wordcount=2\n", "wordcount=1\n", StringComparison.Ordinal ) );
+        Check( await Refuses<InvalidDataException>( Load, "The StarDict file short.idx is damaged." ), "The shortened index matched the original file size" );
+        var revisedSize = header.Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ), FormattableString.Invariant( $"idxfilesize={retained}\n" ), StringComparison.Ordinal );
+        File.WriteAllText( path, revisedSize );
+        Check( await Refuses<InvalidDataException>( Load, "The StarDict file short.idx is damaged." ), "The original word count accepted a missing entry" );
+        File.WriteAllText( path, header.Replace( "wordcount=2\n", "", StringComparison.Ordinal )
+            .Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ), "", StringComparison.Ordinal ) );
+        var legacy = await Load();
+        Check( legacy.Info.WordCount == 1 && legacy.Find( "bank" ) is [ { Entry.Headword: "bank" } ], "A dictionary with no declared totals was refused" );
+        return;
+
+        Task<StarDictDictionary> Load() => ReadDictionaryAsync( path, "en" );
+    }
+
     internal static async Task<int> RunAsync()
     {
         var failed = 0;
@@ -202,9 +224,15 @@ internal static class LexiconChecks
                 Check( await Refuses<FileNotFoundException>( () => ReadDictionaryAsync( lonely, "en", CancellationToken.None ), "The StarDict file lonely.dict.dz is missing." ), "A dictionary without its articles was accepted" );
                 var damaged = WriteStarDict( folder, "damaged", [ ( "a", Text( "b" ) ) ] );
                 File.WriteAllBytes( Path.Combine( folder, "damaged.idx" ), "a\0\0\0"u8 );
+                File.WriteAllText( damaged, File.ReadAllText( damaged ).Replace( "idxfilesize=10\n", "idxfilesize=4\n", StringComparison.Ordinal ) );
                 Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( damaged, "en", CancellationToken.None ), "The StarDict file damaged.idx is damaged." ), "A truncated index was accepted" );
                 Check( files.All( File.Exists ), "Reading a dictionary removed one of its files" );
             } ) );
+
+        // Issues #440 and #653: dropping a complete index record leaves the remaining entries readable, but
+        // the declared index size and word count must expose the loss. An older header may omit both fields.
+        await Test( "StarDict rejects a missing complete index record when either declared total disagrees",
+            () => InLexiconFolder( CheckDeclaredIndexTotals ) );
 
         // #440 and #653: the packaged library manages saved dictionaries through a source store. A refused write
         // or cancelled import must leave the saved list and open dictionaries intact. Warm reads also honor cancellation,

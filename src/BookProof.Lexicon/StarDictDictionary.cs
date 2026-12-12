@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using System.Collections.Immutable;
+using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using Vipl.BookProof.Lexicon.Localization;
@@ -18,6 +19,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private const string IndexExtension = ".idx", ArticlesExtension = ".dict", CompressedArticlesExtension = ".dict.dz", FormsExtension = ".syn";
     private const string VersionKey = "version", NameKey = "bookname", OffsetBitsKey = "idxoffsetbits", SequenceKey = "sametypesequence";
     private const string AuthorKey = "author", DescriptionKey = "description";
+    private const string IndexSizeKey = "idxfilesize", WordCountKey = "wordcount";
     private const string WideOffsets = "64";
     private static readonly ImmutableHashSet<string> SupportedVersions = [ "2.4.2", "3.0.0" ];
 
@@ -68,11 +70,13 @@ public sealed class StarDictDictionary : ILexicalDictionary
         var wide = settings.GetValueOrDefault( OffsetBitsKey ) == WideOffsets;
         var indexPath = stem + IndexExtension;
         var index = await ReadMemoryFileAsync( indexPath, cancellationToken ).ConfigureAwait( false );
+        ValidateIndexTotal( settings, IndexSizeKey, index.Length, indexPath );
         var plain = File.Exists( stem + ArticlesExtension );
         var articlesPath = plain ? stem + ArticlesExtension : Existing( stem + CompressedArticlesExtension );
         var inflated = plain ? null : await InflateAsync( articlesPath, cancellationToken ).ConfigureAwait( false );
         var articleBytes = inflated?.LongLength ?? new FileInfo( articlesPath ).Length;
         var articles = ReadIndex( indexPath, index, wide, ( ulong ) articleBytes, cancellationToken );
+        ValidateIndexTotal( settings, WordCountKey, articles.Length, indexPath );
         var info = new LexicalDictionaryInfo( settings.GetValueOrDefault( NameKey, Path.GetFileNameWithoutExtension( infoPath ) ),
             string.IsNullOrWhiteSpace( language ) ? null : normalizeLanguage( language ),
             articles.Length,
@@ -163,6 +167,14 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private static InvalidDataException TooLarge( string path ) => new( StarDictText.Message( "StarDictFileTooLarge", Path.GetFileName( path ), MaximumMemoryFileBytes / BytesPerMegabyte ) );
 
     private static InvalidDataException DamagedFile( string path ) => new( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
+
+    private static void ValidateIndexTotal( Dictionary<string, string> settings, string key, int actual, string path )
+    {
+        if ( settings.TryGetValue( key, out var value ) && ( !int.TryParse( value.AsSpan().Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var declared ) || declared != actual ) )
+        {
+            throw DamagedFile( path );
+        }
+    }
 
     /// <summary>A .dict.dz file is a gzip file with a random-access table that is not needed to read it whole.</summary>
     private static async Task<byte[]> InflateAsync( string path, CancellationToken cancellationToken )
