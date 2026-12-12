@@ -123,6 +123,22 @@ internal sealed partial class GuiSuite
             Check( !ReferenceEquals( first.Analysis, second.Analysis ) && !ReferenceEquals( first.Search, second.Search ) && !ReferenceEquals( first.Pdf, second.Pdf ) );
         } );
 
+        // #645 and #602: the generated edition manifest must bind the very same registry to the runtime and its window.
+        Test( "Workspace composition supplies the window with its own findings registry",
+            () =>
+        {
+            var registry = new FindingsRegistry();
+            var runtime = StudioRuntime.Create( configurationDirectory: TempDirectory, configure: services =>
+            {
+                Check( services.Count( service => service.ServiceType == typeof( FindingsRegistry ) ) == 1 );
+                services.AddSingleton( registry );
+            } );
+            var window = Track( new StudioWindow( runtime, "edit" ) );
+            window.Show();
+            Check( ReferenceEquals( window.Findings, registry ) && ReferenceEquals( runtime.Findings, registry ) );
+            window.CloseTestSession();
+        } );
+
         // Issue #645: the workspace can fail to resolve its configuration after the module container started.
         // A later rollback failure must not replace that original reason.
         Test( "Workspace composition reports both configuration failure and module rollback failure",

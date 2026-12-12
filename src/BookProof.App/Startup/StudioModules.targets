@@ -1,4 +1,7 @@
 <Project>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Findings" StudioModule="Vipl.BookProof.Findings.FindingsModule" ProjectPath="../BookProof.Findings/BookProof.Findings.csproj" />
+  </ItemGroup>
   <Import Project="../Lexicon/LexiconFeature.targets" />
   <Import Project="../References/ReferencesFeature.targets" />
 

@@ -1,4 +1,6 @@
+using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Findings.Tests;
@@ -370,6 +372,8 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "Validation refresh keeps the same rows only for the same completed check", RefreshValidation );
         // #602: the Problems table filters both providers but never borrows rows or selection from another session.
         await Test( "Listed problems keep provider order filters and selection inside one context", ListedProblems );
+        // #645 and #602: workers and snapshots belong to one workspace, including when the host supplies the worker.
+        await Test( "Findings composition isolates workspaces and respects a supplied analysis worker", WorkspaceServices );
         return Complete();
     }
 
@@ -458,6 +462,36 @@ internal sealed class FindingsSuite : BookFixtureSuite
         session.SetBook( BookSide.Revision, other.Project.After! );
         var replaced = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" ), null );
         Check( !replaced.CanKeepSelectionFrom( problems ) );
+    }
+
+    private static async Task WorkspaceServices()
+    {
+        var module = new FindingsModule();
+        var session = await RegistrySession();
+        var services = new ServiceCollection();
+        await using var second = ModuleComposition.Build( services, [ module ] );
+        var registry = second.GetRequiredService<FindingsRegistry>();
+        var analysis = second.GetRequiredService<ReviewAnalysis>();
+        Check( ReferenceEquals( registry, second.GetRequiredService<FindingsRegistry>() ) );
+        Check( ReferenceEquals( analysis, second.GetRequiredService<ReviewAnalysis>() ) );
+        await using ( var first = ModuleComposition.Build( services, [ module ] ) )
+        {
+            var other = first.GetRequiredService<FindingsRegistry>();
+            var worker = first.GetRequiredService<ReviewAnalysis>();
+            Check( !ReferenceEquals( worker, analysis ) && !ReferenceEquals( registry, other ) );
+            Check( await other.PrepareValidationAsync( worker, session, false ) );
+            Check( registry.Current( session, FindingSource.Validation ) is null );
+        }
+        Check( await registry.PrepareValidationAsync( analysis, session, false ) );
+        Check( registry.Current( session, FindingSource.Validation ) is not null && services.Count == 0 );
+
+        var supplied = new ReviewAnalysis( _ => [] );
+        services.AddSingleton( _ => supplied );
+        await using var custom = ModuleComposition.Build( services, [ module ] );
+        Check( ReferenceEquals( supplied, custom.GetServices<ReviewAnalysis>().Single() ) );
+        HashSet<ModuleId> omitted = [ module.Descriptor.Id ];
+        await using var disabled = ModuleComposition.Build( new ServiceCollection(), [ module ], disabled: omitted );
+        Check( disabled.GetService<FindingsRegistry>() is null && disabled.GetService<ReviewAnalysis>() is null );
     }
 
     private static async Task StaleResolution()

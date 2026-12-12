@@ -55,6 +55,14 @@ and `tests` (objects with project and kind: test or run). Include all non-module
 references, generators, native assets and shared inputs that affect the package in inputs.
 Module source and tests stay in the full source solution for global analysis.
 
+A workspace service can live in its package. For example, Findings declares
+Core and Composition as build dependencies. The shared
+`src/BookProof.App/Startup/StudioModules.targets` reference names its
+`StudioModule` type. Both desktop and SingleView generate a direct constructor
+call from that reference. Their containers each own one registry and analysis
+worker. A change to the registration in Findings rebuilds Findings alone.
+A change to the underlying Composition contract also rebuilds Findings.
+
 Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" ProjectPath="../Example/Example.csproj" />`.
 Local and global source inspection builds use its project path; integrated CI resolves it
 into an exact-version PackageReference. Direct ProjectReference to a registered module is

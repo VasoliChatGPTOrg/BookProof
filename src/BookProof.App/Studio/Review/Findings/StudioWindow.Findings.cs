@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
     /// The one owner of this window's findings: validation, proofing and the accessibility audit publish their results here,
     /// and the Problems and proofing tables, the Validation ribbon, the counters, navigation and corrections read them back.
     /// </summary>
-    internal FindingsRegistry Findings { get; } = new();
+    internal FindingsRegistry Findings => _runtime.Findings;
 
     /// <summary>The published result of <paramref name="source"/> for the active session, or null when it has none.</summary>
     private FindingsSnapshot? CurrentFindings( FindingSource source ) => Findings.Current( Session, source );

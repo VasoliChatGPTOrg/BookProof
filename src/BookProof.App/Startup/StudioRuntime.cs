@@ -14,6 +14,7 @@ internal sealed class StudioRuntime : IDisposable
 
     internal StudioOptions Options { get; }
     internal ReviewAnalysis Analysis { get; }
+    internal FindingsRegistry Findings { get; }
     internal DocumentSearch Search { get; }
     internal PdfPageCache Pdf { get; }
     internal WorkspaceFiles Files { get; }
@@ -50,6 +51,7 @@ internal sealed class StudioRuntime : IDisposable
         _lifetime = lifetime;
         Options = provider.GetRequiredService<IOptions<StudioOptions>>().Value;
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
+        Findings = provider.GetRequiredService<FindingsRegistry>();
         Search = provider.GetRequiredService<DocumentSearch>();
         Pdf = provider.GetRequiredService<PdfPageCache>();
         Files = provider.GetRequiredService<WorkspaceFiles>();
@@ -114,7 +116,10 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IConfiguration>( configuration );
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )
             .Validate( options => options.IsValid, UiText.InvalidConfiguration );
-        services.AddSingleton( _ => analysis ?? new ReviewAnalysis() );
+        if ( analysis is not null )
+        {
+            services.AddSingleton( _ => analysis );
+        }
         services.AddSingleton<DocumentSearch>();
         services.AddSingleton<ICrashReports, LocalCrashReports>();
         services.AddSingleton<CommandFailurePolicy>();

@@ -284,14 +284,41 @@ class ModuleBuildTests(unittest.TestCase):
         files = tracked(ROOT)
         owner = 'BookProof.Module.Findings'
         modules = {m['id']: m for m in plan(registry, files)['modules']}
-        self.assertEqual(['BookProof.Module.Core'], modules[owner]['dependencies'])
+        # #645: since the package now registers its own services it also consumes the composition contract.
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], modules[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj'],
                          [test['project'] for test in modules[owner]['tests']])
-        for path in ('src/BookProof.Findings/FindingsRegistry.cs', 'tests/BookProof.Findings.Tests/FindingsSuite.cs'):
+        for path in ('src/BookProof.Findings/FindingsRegistry.cs', 'src/BookProof.Findings/FindingsModule.cs',
+                     'tests/BookProof.Findings.Tests/FindingsSuite.cs'):
             with self.subTest(path=path):
                 changed = {**files, path: (files[path][0], 'a' * 40)}
                 updated = plan(registry, changed)['modules']
                 self.assertEqual([owner], [m['id'] for m in updated if m['version'] != modules[m['id']]['version']])
+
+    def test_findings_registration_belongs_to_the_shared_studio_manifest(self):
+        # #645: both hosts must get the same typed descriptor even in a build without optional feature imports.
+        manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
+        package = 'BookProof.Module.Findings'
+        self.assertEqual(['Vipl.BookProof.Findings.FindingsModule'],
+                         [item.get('StudioModule') for item in manifest.iter('BookProofModuleReference')
+                          if item.get('Include') == package])
+        for host in ('BookProof.App', 'BookProof.SingleView'):
+            with self.subTest(host=host):
+                project = ET.parse(ROOT / 'src' / host / (host + '.csproj'))
+                self.assertTrue(any(item.get('Project', '').endswith('Startup/StudioModules.targets')
+                                    for item in project.iter('Import')))
+                self.assertFalse(any(item.get('Include') == package for item in project.iter('BookProofModuleReference')))
+
+    def test_findings_uses_the_current_composition_contract(self):
+        # #645: an edit to the descriptor must rebuild its implementing package and leave Core and Print reusable.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        path = 'src/BookProof.Modules/ModuleDescriptor.cs'
+        before = {m['id']: m['version'] for m in plan(registry, files)['modules']}
+        changed = {**files, path: (files[path][0], 'b' * 40)}
+        after = plan(registry, changed)['modules']
+        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings'},
+                         {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_reference_edits_rebuild_only_the_owner_and_its_consumers(self):
         # MOD-16 (#659): an import or reader change invalidates the optional provider,

@@ -798,7 +798,10 @@ and the severity counter shared with validation. The host still owns the
 Problems table and coordinates the individual providers.
 
 A registry-only edit changes just the Findings package and its tests.
-The matrix schedules it alongside Print once Core succeeds. The six
+The matrix waits for Core and Composition before Findings. The package
+implements the composition contract (#645) and registers its own
+workspace registry and analysis worker. Desktop and SingleView select
+the same descriptor through the generated manifest. The six
 registry cases moved from Core to the package test executable, which
 also rejects a resolution request containing only superseded IDs.
 The executable carries the original HTML and revision EPUB fixtures
