@@ -54,6 +54,19 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertTrue(partial['modules'])
         self.assertFalse(partial['has_prebuilt_print'])
 
+    def test_scripted_zotero_response_only_invalidates_its_provider_package(self):
+        # #667: the provider and Studio share this response, but a changed header
+        # must not rebuild Core, References, Print or their unrelated contracts.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        fixture, = (name for name in files if name.endswith('/ZoteroTestResponse.cs'))
+        before = plan(registry, files)
+        after = plan(registry, files | {fixture: ('100644', 'changed')})
+        previous = {item['id']: item['fingerprint'] for item in before['modules']}
+        changed = [item['id'] for item in after['modules'] if item['fingerprint'] != previous[item['id']]]
+        self.assertEqual(['BookProof.Module.Zotero'], changed)
+        self.assertEqual(before['contracts'], after['contracts'])
+
     def test_dependency_change_propagates_without_rebuilding_unrelated_module(self):
         modules = [module('B', ['A']), module('C'), module('A')]
         files = inputs(modules)

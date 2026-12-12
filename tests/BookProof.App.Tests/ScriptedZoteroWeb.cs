@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Net;
-using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.Zotero.Tests;
 
 namespace Vipl.BookProof.App.Tests;
 

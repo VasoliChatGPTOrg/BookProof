@@ -80,10 +80,10 @@ internal sealed partial class ZoteroSuite
             var initial = await session.RefreshAsync( CancellationToken.None );
             Check( initial is null && !session.HasKey && api.Requests.Count == 0, "Starting a disconnected session contacted the web API" );
             var status = await session.ConnectAsync( SimulatedZoteroWeb.ValidKey, true, CancellationToken.None );
-            Check( status == ReferenceProviderStatus.Connected && session.KeyKept == ZoteroWebKeyKept.StoreRefused && session.Reader is not null,
+            Check( status == ReferenceProviderStatus.Connected && session is { KeyKept: ZoteroWebKeyKept.StoreRefused, Reader: not null },
                 "The session-only device failed to report the unavailable store" );
             var disconnected = await session.DisconnectAsync();
-            Check( disconnected && !session.HasKey && session.Reader is null && preferenceWrites == 0, "A session-only connection left saved state" );
+            Check( disconnected && session is { HasKey: false, Reader: null } && preferenceWrites == 0, "A session-only connection left saved state" );
             return;
 
             bool SavePreference( bool remember )

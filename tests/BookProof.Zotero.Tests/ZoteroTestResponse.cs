@@ -1,12 +1,12 @@
 using System.Globalization;
 using System.Net;
 
-namespace Vipl.BookProof.TestFixtures;
+namespace Vipl.BookProof.Zotero.Tests;
 
 /// <summary>Builds scripted Zotero responses consistently for the provider and Studio tests.</summary>
-public static class ZoteroTestResponse
+internal static class ZoteroTestResponse
 {
-    public static HttpResponseMessage Create( string body, HttpStatusCode status, int? total, string version = "3", string? serverId = null )
+    internal static HttpResponseMessage Create( string body, HttpStatusCode status, int? total, string version = "3", string? serverId = null )
     {
         var response = new HttpResponseMessage( status )
         {
