@@ -234,7 +234,8 @@ internal sealed partial class CoreSuite
                 SameTexts( refused.ToArray(), "font-variant:small-caps", "text-decoration:underline;color:red" );
             } );
 
-        // Issue #393 (preserve authored content): a comment and metadata on a paragraph do not own a generated bibliography.
+        // Issue #393 (preserve authored content): comments, markers on paragraphs and a class joined by a nonbreaking
+        // space do not own a generated bibliography.
         await Test( "Bibliography detection ignores comments and markers on elements other than the generated section",
             async () =>
             {
@@ -245,6 +246,7 @@ internal sealed partial class CoreSuite
                 const string authored = """
                     <!-- <section data-bookproof-generated="bibliography">Example marker</section> -->
                     <p data-bookproof-generated="bibliography">Author's note</p>
+                    <div class="bibliography&#160;bookproof-generated-bibliography">An authored class</div>
                     """;
                 const string path = "a.xhtml";
                 var source = book.GetDocumentSource( path ).Replace( "</body>", authored + "</body>", StringComparison.Ordinal );
@@ -259,6 +261,10 @@ internal sealed partial class CoreSuite
                 var beforeScan = book.GetDocumentSource( path );
                 Check( Throws<OperationCanceledException>( () => BibliographyGeneration.GeneratedIn( book, new( true ) ) ) &&
                     book.GetDocumentSource( path ) == beforeScan, "A cancelled scan returned a bibliography or changed its source" );
+
+                const string legacy = """<div class="bibliography&#x9;bookproof-generated-bibliography">Generated</div>""";
+                await book.ReplaceDocumentSourceAsync( path, source.Replace( "</body>", legacy + "</body>", StringComparison.Ordinal ) );
+                Check( BibliographyGeneration.GeneratedIn( book ) == path, "A legacy marker separated by a tab was not recognized" );
             } );
 
         // Issue #393 (no citations, unresolved record, repeated generation/idempotence; preserve manually authored bibliography;

@@ -167,7 +167,7 @@ public static class BibliographySemantics
 
     internal static bool IsGeneratedContainer( string tag, string? namespaceUri, string? marker, string? classes ) =>
         namespaceUri == XmlNamespaces.Xhtml && ( tag == HtmlTags.Section && marker == Generated ||
-            tag == HtmlTags.Div && classes?.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( LegacyGeneratedClass, StringComparer.Ordinal ) == true );
+            tag == HtmlTags.Div && classes?.Split( [ ' ', '\t', '\n', '\f', '\r' ], StringSplitOptions.RemoveEmptyEntries ).Contains( LegacyGeneratedClass, StringComparer.Ordinal ) == true );
 }
 
 public static class EpubElements
