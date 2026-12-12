@@ -43,6 +43,12 @@ class PrintEngineTests(unittest.TestCase):
                             self.assertIn("submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", body)
                             self.assertIn("if: needs.prepare.outputs.has_modules == 'true'\n"
                                           "        uses: ./.github/actions/restore-module-composition", body)
+                        elif workflow.name == 'build.yml' and name == 'module-macos':
+                            # #667, 63465328: native suites run against locked packages. The module matrix test
+                            # separately verifies that Print fetches its PeachPDF fixtures before an uncached run.
+                            self.assertIn("BookProofModulePackageTest: 'true'", body)
+                            self.assertLess(body.index('uses: ./.github/actions/restore-module-composition'),
+                                            body.index('dotnet run --project "$TEST_PROJECT"'))
                         else:
                             self.assertRegex(body, r'uses: actions/checkout@\S+\n\s+with:\n(?:\s+\S.*\n)*?\s+submodules: true')
 
