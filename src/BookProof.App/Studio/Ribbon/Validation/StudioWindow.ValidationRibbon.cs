@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
                     ( UiText.ErrorsFilter, "problem-filter-errors" ),
                     ( UiText.WarningsFilter, "problem-filter-warnings" ),
                     ( UiText.SuggestionsFilter, "problem-filter-suggestions" ) ),
-                RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryCommands.Choices() ) ),
+                RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryMenu.Choices() ) ),
                 Named( "StudioValidationCounter", _validationCounter ) ),
             Named( "StudioValidationCategoryCounter", _validationFamilyCounter ) ),
         Group( UiText.RibbonValidationProfiles,

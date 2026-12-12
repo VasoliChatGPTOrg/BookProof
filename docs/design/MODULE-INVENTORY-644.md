@@ -134,10 +134,10 @@ unneeded implementations and native assets rather than hide buttons".
 | Built-in workspaces | 12 (Edit, Compare, Reading, Print, Structure, Review, Publishing, Styles, References, Accessibility, Automation, Designer), plus user-defined custom workspaces | `Core/Workspace/Surfaces/WorkspaceCatalog.cs` |
 | Ribbon tabs | 26 (`StudioRibbonTab`) | `Core/Workspace/WorkspaceTabs.cs` |
 | Catalog commands, literal | 352 IDs. 83 have no placement, 6 are composed at run time from a prefix, and every one is named by a test | `scripts/command_matrix.py` |
-| Catalog commands from tables | 12 table-editing and 7 validation-category definitions (`TableEditingCommands`, `ValidationCategoryCommands`) | counted in source, not at run time |
+| Catalog commands from tables | 12 table-editing and 8 validation-category definitions, including the reset command (`TableEditingCommands`, `ValidationCategoryCommands`) | included in the 372 IDs in the command matrix (#646) |
 | Print ribbon commands | 103 IDs registered from Core `PrintRibbons.Commands`, outside the catalog | `Core/Print/PrintRibbons.cs`, `Studio/Print/StudioWindow.PrintSettings.cs` |
 | Command prefixes | 21 `RegisterPrefix` families (fonts, styles, colors, layouts, recent files and others) | `rg RegisterPrefix` |
-| Router IDs in total | about 474 (352 + 19 + 103), plus prefix families | derived; **unverified at run time** |
+| Router IDs in total | about 475 (352 + 20 + 103), plus prefix families | derived; **unverified at run time** |
 | GUI checks | 773 top-level checks, partitioned across shards | #676, local shard run |
 | Persisted project parts | `project.json` (manifest 2), books, `source.pdf`, `references.json` (format 2), retained unknown settings and entries, recovery `drafts.json` and `version.json` | `docs/PROJECT-FORMAT.md`, `Core/Review/Persistence` |
 
@@ -387,7 +387,7 @@ platform closure and the same release cadence, and splitting them would buy
 no build or test isolation. This keeps the "no package merely to split files"
 rule enforceable. The table proposes 6 infrastructure modules, 15 feature
 modules and 4 heads. That replaces today's 8 `src` projects, against about
-474 commands, so the result is far from a package per command.
+475 commands, so the result is far from a package per command.
 
 ### Modules, edges and platform capabilities
 
@@ -481,7 +481,7 @@ cycles is removed by a contract, not by a move:
 | --- | --- | --- | --- | --- |
 | **Document session, transactions and Undo** | `Session` is referenced by 15 of 16 other units. `EditingSession` has 43 partials, 57 sites name a `…TransactionAsync` method (39 of them `RevisionTransactionAsync`), and there is one untyped `Changed` event | Keep one `EditingSession` and one transaction and Undo history. Modules add domain operations as Core types or extension members that run inside the session's transaction API, not as further `EditingSession` partials in feature packages. Typed change notifications: document replaced, draft changed, revision committed, project settings changed. | MOD-05 #648, MOD-07 #650 | TD-81, TD-86, TD-78 |
 | **Active document and selection** | `ActivateBookSource` lives in the PDF partial. There are 10 direct writes of `State.ActiveSide`/`ActivePath`, and `PdfFocused` is read by text commands | One active-document owner in Surfaces exposes a typed document (EPUB revision, original, PDF, code resource) with capabilities and the selection. Writes go only through the owner. | MOD-09 #652, MOD-11 #654 | TD-83 |
-| **Command definitions, availability and dispatch** | One 352-entry catalog, `RegisterCommands` (48 calls), and `UpdateContentCommands` (63 literal IDs and 8 foreign lists) | Each module contributes definitions and handlers. The router verifies required handlers and treats absent optional modules as "omit", not as an error. One generic availability refresh. Capability dispatch per document kind. | MOD-03 #646, MOD-09 #652 | TD-79 (done), TD-82, TD-84 (done), TD-85 |
+| **Command definitions, availability and dispatch** | One 372-entry catalog, `RegisterCommands` (48 calls), and `UpdateContentCommands` (63 literal IDs and 8 foreign lists) | Each module contributes definitions and handlers. The router verifies required handlers and treats absent optional modules as "omit", not as an error. One generic availability refresh. Capability dispatch per document kind. | MOD-03 #646, MOD-09 #652 | TD-79 (done), TD-82, TD-84 (done), TD-85 |
 | **Workspace and UI contributions** | Ribbon tabs are offered in up to 12 workspaces. Ribbon fields and panel slots are fields of `StudioWindow` | Workspace descriptors plus independently registered tabs, groups, panels, status items and settings, with stable placement and ordering keys | MOD-04 #647 | #412, #429, #471 |
 | **Notifications and lifecycle** | `ObserveFileSession` resets 13 per-session states and the refresh lists about 14; the `Closed` handler holds a third list; #527 counted 22 `LatestOperation` owners | Session participants with `Reset`, `OnChanged` and `Dispose`, registered by each module. Typed events, not a bus used as RPC. A completeness check like CA2213. | MOD-05 #648 | TD-80 (done), TD-81, TD-87 |
 | **Background work and idle** | 27 `…Task` test hooks, awaited 205 times (#527) | Registered background-work participants. The host offers `WhenIdleAsync()` for module test hosts. | MOD-05 #648, MOD-24 #667 | TD-87 |
@@ -892,7 +892,7 @@ in place to catch stale registrations.
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
 
-- **Context.** About 474 router IDs, 21 prefix families. A typical feature
+- **Context.** About 475 router IDs, 21 prefix families. A typical feature
   touches 1–7 files in its own unit but 3–12 hub files elsewhere.
 - **Decision.** One module owns its command family, handlers, availability,
   dialogs, panels, ribbon contributions, resources, persisted section and
@@ -1121,7 +1121,7 @@ first match wins.
   remaining dialogs in `Dialogs/Typography`, `Proofing` and `Languages`.
 - `findings`: Review `Validation`, `Problems`, `AccessibilityAudit`,
   `DraftReview` and `Findings`, `Ribbon/Validation`,
-  `Commands/ValidationCategoryCommands`, `Review/ProblemsPanel`,
+  `BookProof.Findings/ValidationCategoryCommands`, `Review/ProblemsPanel`,
   `Status/ValidationStatusText`, `ValidationPanel`, `Shell/FindingsTable`,
   `Shell/FindingsColumns`, `Dialogs/Validation`.
 - `automation`: `Studio/Automation`, `Ribbon/Automation`,

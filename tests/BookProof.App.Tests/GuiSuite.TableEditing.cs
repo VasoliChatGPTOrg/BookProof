@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml.Linq;
 using Avalonia.Automation;
 
@@ -7,6 +8,31 @@ internal sealed partial class GuiSuite
 {
     private void TableEditing()
     {
+        // #646 and 13333ff3: IDs contributed by the operation table must reach the selected cell, not the adjacent action.
+        Test( "Table commands insert before the selected row and column and toggle its header in Code",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Table</title></head><body>"
+                + "<table><tr><td>Anchor cell</td><td>Neighbour</td></tr></table></body></html>";
+            var studio = OpenRevisionSource( source );
+            foreach ( var id in new[] { "table-row-above", "table-column-before", "table-header-row" } )
+            {
+                PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Anchor cell", 2 );
+                Execute( studio, id );
+            }
+            var buffer = ModifiedValidDraft( studio, "book.xhtml" );
+            var rows = XDocument.Parse( buffer.Draft ).Descendants().Where( element => element.Name.LocalName == "tr" ).ToArray();
+            Check( rows.Length == 2 && !rows[ 0 ].Value.Contains( "Anchor cell", StringComparison.Ordinal ) );
+            var cells = rows[ 1 ].Elements().ToArray();
+            Check( cells.Length == 3 && cells[ 1 ].Value == "Anchor cell" && cells[ 2 ].Value == "Neighbour" );
+            Check( cells.All( cell => cell.Name.LocalName == "th" && cell.Attribute( "scope" )?.Value == "col" ) );
+            Execute( studio, "undo" );
+            Check( !XDocument.Parse( buffer.Draft ).Descendants().Any( element => element.Name.LocalName == "th" ) );
+            studio.CloseTestSession();
+        } );
+        // #646: table actions are shared by the dialog and catalog. Opening either in a second language must not
+        // reuse the titles captured by the first one. The operation and ID pair stays fixed across languages.
+        Test( "Table actions and catalog titles follow the active interface language", TableCommandLanguages );
         Test( "Insert Caption edits a table caption in place and inserts a figure caption with Cancel and Undo", CheckInsertCaption );
         Test( "Delete Table confirms removal of the selected table and restores it on Undo",
             () =>
@@ -125,6 +151,34 @@ internal sealed partial class GuiSuite
             UndoRestoresChapter( studio, source );
         }
         studio.CloseTestSession();
+    }
+
+    private static void TableCommandLanguages()
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                CheckAction( "table-row-above", TableOperation.RowAbove, UiText.AddTableRowAbove );
+                CheckAction( "table-column-before", TableOperation.ColumnBefore, UiText.AddTableColumnBefore );
+                CheckAction( "table-header-row", TableOperation.HeaderRow, UiText.ToggleTableHeaderRow );
+            }
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
+        return;
+
+        static void CheckAction( string id, TableOperation operation, string caption )
+        {
+            var action = TableEditingCommands.Actions.Single( candidate => candidate.Id == id );
+            var command = StudioCommandCatalog.Definitions.Single( candidate => candidate.Id == id );
+            Check( action.Operation == operation && action.ToString() == caption && command.Title == caption && command.Category == UiText.Table,
+                "An earlier interface language leaked into the table dialog or its catalog" );
+        }
     }
 
     private void CheckTableWorkflow( string mode )

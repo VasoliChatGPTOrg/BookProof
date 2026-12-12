@@ -8,8 +8,8 @@ The matrix is evidence for issue #471. It is derived from the sources, so it can
 
 A command's identifier is searched as a string literal. A handler is a file that registers the identifier with the
 command router, by the literal or by a constant declared for it, or a content handler registered by a module.
-A command registered from a table instead lists the window files that name it. A placement is a ribbon, menu or
-workspace file that names the command or consumes the surface contributed by its module.
+The two projected ID tables count only at their exact router registrations. Other tables list files naming the ID.
+A placement is a ribbon, menu or workspace file that names the command or consumes the surface contributed by its module.
 A test is a test file that names it. Naming is not proof of behaviour; the matrix says where to look. The application
 itself verifies at startup that every catalog command has a handler (CommandRouter.VerifyCatalog).
 """
@@ -32,6 +32,12 @@ TESTS = (ROOT / 'tests',)
 GENERATED = {'obj', 'bin'}
 PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
+TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
+CATEGORY_COMMANDS = ROOT / 'src/BookProof.Findings/ValidationCategoryCommands.cs'
+CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
+TABLE_IDS = 'TableEditingCommands.Ids'
+CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
+CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
 TABLE_OWNERS = 'src/BookProof.App/Studio/'
 CONSTANT = re.compile(r'const string (\w+) = "([a-z0-9-]+)"')
 REGISTER = re.compile(r'^[ \t]*(?:\w+[^;{}\r\n]*\)\s*=>\s*)?_commandRouter\.Register\(\s*'
@@ -81,16 +87,44 @@ def module_catalog(sources, manifest=COMPOSITION):
     return '\n'.join(definitions), handlers, surfaces
 
 
-def catalog(module_definitions):
+def projected_commands():
+    """Read the same ID lists as the two menu adapters, including the named category reset."""
+    actions = TABLE_ACTIONS.read_text(encoding='utf-8')
+    categories = CATEGORY_COMMANDS.read_text(encoding='utf-8')
+    menu = CATEGORY_MENU.read_text(encoding='utf-8')
+    constants = dict(CONSTANT.findall(categories))
+    tables = re.findall(r'^\s*new\( "([a-z0-9-]+)", TableOperation\.', actions, re.MULTILINE)
+    choices = re.findall(r'^\s*\( ("[a-z0-9-]+"|\w+), (?:null|ValidationRuleFamily\.\w+) \)', categories, re.MULTILINE)
+    filters = [key.strip('"') if key.startswith('"') else constants[key] for key in choices]
+
+    def projection(source, ids):
+        category = re.search(r'UiText\.(\w+),\s*Icon:', source)[1]
+        return [(key, category) for key in ids]
+
+    return {
+        '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
+        '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
+    }
+
+
+def catalog(module_definitions, projections=None):
     """The identifiers of the catalog in its order, each with the name of its category resource."""
     source = CATALOG.read_text(encoding='utf-8')
     for marker, path in CATALOG_PARTS.items():
         source = source.replace(marker, path.read_text(encoding='utf-8'))
-    return DEFINITION.findall(source.replace(MODULE_DEFINITIONS, module_definitions))
+    source = source.replace(MODULE_DEFINITIONS, module_definitions)
+    if projections is None:
+        projections = projected_commands()
+    # Expand at the spread site. Appending at the end would change the palette's order.
+    split = '(' + '|'.join(map(re.escape, projections)) + ')'
+    result = []
+    for part in re.split(split, source):
+        result.extend(projections[part][1] if part in projections else DEFINITION.findall(part))
+    return result
 
 
 def registration_keys(source):
-    """Only literal and constant keys passed as the first argument can prove direct registration."""
+    """Only literal, constant or complete projected key lists in the first argument prove registration."""
     keys = set()
     if '_commandRouter.Register(' not in source:
         return keys
@@ -99,6 +133,8 @@ def registration_keys(source):
             key = value.strip()
             if COMMAND_KEY.fullmatch(key):
                 keys.add(key)
+            elif key.startswith('.. ') and key[3:] in (TABLE_IDS, CATEGORY_IDS):
+                keys.add(key[3:])
     # A tuple list proves its literal keys only if the loop registers its first field under that same variable.
     for _, pairs in REGISTER_PAIRS.findall(source):
         keys.update(re.findall(r'^\s*\(\s*("[a-z0-9-]+")\s*,', pairs, re.MULTILINE))
@@ -123,21 +159,30 @@ def rows():
     definitions, module_handlers, surfaces = module_catalog(sources)
     placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}
     placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}
-    for identifier, category in catalog(definitions):
+    projections = projected_commands()
+    owners = {identifier: owner for owner, group in projections.values() for identifier, _ in group}
+    category_menus = {path for path, text in placement_sources.items() if CATEGORY_PLACEMENT.search(text)}
+    for identifier, category in catalog(definitions, projections):
         literal = f'"{identifier}"'
         # Each typed handler owns its CommandId. A bare CommandId in another class cannot register this one.
         names = {literal} | (constants.get(identifier, set()) - {'CommandId'})
-        naming = [path for path, text in sources.items() if literal in text]
+        if owner := owners.get(identifier):
+            names.add(owner)
         placements = [path for path, text in placement_sources.items()
-                      if literal in text or not placement_surfaces[path].isdisjoint(surfaces.get(identifier, ()))]
+                      if literal in text or not placement_surfaces[path].isdisjoint(surfaces.get(identifier, ()))
+                      or (owner == CATEGORY_IDS and path in category_menus)]
         handlers = [path for path, keys in registrations.items() if not keys.isdisjoint(names)]
         handlers.extend(module_handlers.get(identifier, ()))
+        registered = bool(handlers)
+        if not registered and not owner:
+            # For unresolved legacy tables only, point to the window files that name the ID.
+            naming = [path for path, text in sources.items() if literal in text]
+            handlers = table_owners(naming, placements)
         yield {
             'id': identifier,
             'category': category,
-            'registered': bool(handlers),
-            # A command registered from a table has no literal registration; the window files that name it own that table.
-            'handlers': [relative(path) for path in handlers or table_owners(naming, placements)],
+            'registered': registered,
+            'handlers': [relative(path) for path in handlers],
             'placements': [relative(path) for path in placements],
             'tests': [relative(path) for path, text in tests.items() if literal in text],
             'coverage': [path.parent.name for path, text in coverage.items() if f'`{identifier}`' in text],
@@ -172,7 +217,7 @@ def render():
         '## Summary',
         '',
         f'- Commands in the catalog: {len(table)}',
-        f'- Registered by literal or constant: {sum(row["registered"] for row in table)}; registered from a table (the Handler column lists the files that name them): {sum(not row["registered"] and bool(row["handlers"]) for row in table)}',
+        f'- Registered by literal, constant, module or complete ID list: {sum(row["registered"] for row in table)}; other tables (files naming the ID): {sum(not row["registered"] and bool(row["handlers"]) for row in table)}',
         f'- Named by no window file (their identifiers are composed at run time from a prefix): {len(without["handlers"])}',
         f'- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): {len(without["placements"])}',
         f'- Named by no test: {len(without["tests"])}',

@@ -416,6 +416,31 @@ internal sealed partial class GuiSuite
                 "Review did not restore its filters or switching workspaces changed the validation input" );
             studio.CloseTestSession();
         } );
+        // #646 and #470: every Findings category command reaches the shared filter without running validation again.
+        Test( "Validation ribbon commands select each Findings category and reset without changing the report",
+            () =>
+        {
+            var ( studio, analysis ) = ShowInspectingStudio();
+            Check( ValidationCategoryCommands.Ids.All( id => studio.CommandUnavailable( id ) == UiText.OpenARevisionEPUBFirst ) );
+            var book = LoadSecondChapterProblems( studio, "<p id='duplicate'>One</p><p id='duplicate' hidden='hidden'>Two</p>" );
+            var bytes = Snapshot( book );
+            Execute( studio, "validation" );
+            var report = analysis.Validation;
+            var runs = analysis.ValidationRuns;
+            var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
+            var list = Find<ListBox>( studio, "StudioProblems" );
+            Check( report.Issues.Length > 0 );
+            foreach ( var ( id, family ) in ValidationCategoryCommands.Commands.Reverse() )
+            {
+                Execute( studio, id );
+                var position = family is { } value ? ProblemsPanel.FilteredFamilies.IndexOf( value ) + 1 : 0;
+                Check( category.SelectedIndex == position, id );
+                var expected = report.Issues.Where( row => family is null || row.Family == family ).OrderBy( row => row.Level );
+                Check( list.Items.OfType<InspectionRow>().SequenceEqual( expected ), id );
+            }
+            Check( analysis.ValidationRuns == runs && ReferenceEquals( report, analysis.Validation ) && Preserved( book, bytes ) );
+            studio.CloseTestSession();
+        } );
         // Issue #470 (category/severity counters, filter, accessibility): the ribbon counts the shared validation by rule family
         // beside its severity counter, and its category filter drives the Problems panel's category filter, which combines
         // with the severity filter for the list and for previous and next; both are named and work from the keyboard, the

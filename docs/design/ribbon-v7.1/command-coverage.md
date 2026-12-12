@@ -487,6 +487,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
+| Design context menu / Insert row above | `table-row-above` | Selected table cell | `StudioWindow.TableEditing` | Implemented, #646 |
+| Design context menu / Insert column before | `table-column-before` | Selected table cell | `StudioWindow.TableEditing` | Implemented, #646 |
+| Design context menu / Edit caption | `table-caption` | Selected table | `StudioWindow.TableEditing` | Implemented, #646 |
+| Table dialog / Toggle header column | `table-header-column` | Existing table | `SourceTableDialog`, `StudioWindow.TableEditing` | Implemented, #646 |
 | Rows & columns / Insert row | `table-row-below` | Selected table or cell | `StudioWindow.TableEditing` | Implemented |
 | Rows & columns / Delete row | `table-delete-row` | Selected table or cell | `StudioWindow.ContextualRibbon` | Implemented |
 | Rows & columns / Insert column | `table-column-after` | Selected table or cell | `StudioWindow.TableEditing` | Implemented |

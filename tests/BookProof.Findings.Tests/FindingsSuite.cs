@@ -374,6 +374,8 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "Listed problems keep provider order filters and selection inside one context", ListedProblems );
         // #645 and #602: workers and snapshots belong to one workspace, including when the host supplies the worker.
         await Test( "Findings composition isolates workspaces and respects a supplied analysis worker", WorkspaceServices );
+        // #646 and #470: preserve every stable ID and its target family, including the distinct reset command.
+        await Test( "Validation commands map exactly to the selectable problem families in order", CategoryCommands );
         return Complete();
     }
 
@@ -435,6 +437,34 @@ internal sealed class FindingsSuite : BookFixtureSuite
     {
         var audit = new AccessibilityFinding( AccessibilityRule.ImageWithoutAlternative, AccessibilitySeverity.Error, "book.xhtml", 12, 20, "<img src='a.png'>" );
         return ( audit, FindingsSnapshot.ForAccessibility( registry.Begin( FindingSource.Accessibility, input ), [ audit ] ) );
+    }
+
+    private static async Task CategoryCommands()
+    {
+        string[] expected = [
+            "problem-category-all", "problem-category-links-ids", "problem-category-css", "problem-category-notes",
+            "problem-category-pages", "problem-category-package", "problem-category-markup", "problem-category-original-audit"
+        ];
+        Check( ValidationCategoryCommands.Ids.SequenceEqual( expected ) );
+        var families = Enum.GetValues<ValidationRuleFamily>().Where( family => family != ValidationRuleFamily.Other ).ToArray();
+        Check( ValidationCategoryCommands.Families.SequenceEqual( families ) && expected.Length == families.Length + 1 );
+        Check( ValidationCategoryCommands.TryFind( expected[ 0 ], out var all ) && all is null );
+        Check( !ValidationCategoryCommands.TryFind( "problem-category-css-extra", out _ ) );
+        Check( !ValidationCategoryCommands.TryFind( "problem-category-", out _ ) );
+
+        var session = await RegistrySession();
+        var run = new FindingsRegistry().Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+        var audit = new InspectionRow( InspectionRow.ChangeCategory, "Audit", "changed", "book.xhtml" );
+        var other = new InspectionRow( InspectionRow.IssueCategory, "External", "external", "book.xhtml" );
+        var validation = FindingsSnapshot.ForValidation( run, new( version: run.Input.DraftVersion, findings: [ audit, other ] ) );
+        var problems = new ProblemFindings( validation, null );
+        Check( problems.Listed( null, all, false, null ).Count() == 2 );
+        for ( var index = 0; index < families.Length; index ++ )
+        {
+            Check( ValidationCategoryCommands.TryFind( expected[ index + 1 ], out var selected ) && selected == families[ index ] );
+            var listed = problems.Listed( null, selected, false, null ).OfType<ValidationFinding>().Select( finding => finding.Row );
+            Check( selected == ValidationRuleFamily.OriginalAudit ? listed.SequenceEqual( [ audit ] ) : !listed.Any() );
+        }
     }
 
     private static async Task ListedProblems()

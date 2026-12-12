@@ -44,7 +44,7 @@ internal sealed class ProblemsPanel : ToolPanel
     }
 
     /// <summary>The rule families a reader can list on their own; findings without an internal rule are listed under all categories.</summary>
-    internal static ValidationRuleFamily[] FilteredFamilies { get; } = [ .. Enum.GetValues<ValidationRuleFamily>().Where( family => family != ValidationRuleFamily.Other ) ];
+    internal static ImmutableArray<ValidationRuleFamily> FilteredFamilies => ValidationCategoryCommands.Families;
 
     internal ProblemsPanel( NameScope names, Func<string, string?, Control> glyph, Action<InspectionRow> navigate, Action listed,
         Action<AccessibilityAuditFinding>? navigateAccessibility = null ) : base( names )

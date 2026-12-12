@@ -45,9 +45,52 @@ class CommandMatrixTests(unittest.TestCase):
             if 'IStudioCommandModule' in text:
                 commands = text.split('IEnumerable<CommandDefinition> Definitions =>', 1)[1].split(';', 1)[0]
                 definitions.extend(re.findall(r'\bnew\(', commands))
+        # #646/#471: table rows do not contain a literal CommandDefinition. Count them even when
+        # the host drops the spread or when a projected ID stops matching the matrix parser.
+        for owner, start in (('BookProof.App/Commands/TableEditingCommands', 'new('),
+                             ('BookProof.Findings/ValidationCategoryCommands', '(')):
+            source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
+            entries = source.split(' = [', 1)[1].split('];', 1)[0]
+            definitions.extend(line for line in entries.splitlines() if line.strip().startswith(start))
         identifiers = [row['id'] for row in self.rows]
         self.assertEqual(len(definitions), len(identifiers))
         self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')
+
+    def test_projected_definitions_keep_their_actual_handlers_and_order(self):
+        # #646/#471: the missing 20 rows include the All constant and the dialog's header-column choice.
+        for category, first, last, size, handler in (
+                ('Table', 'insert-table', 'table-split-cell', 12, 'Editing/StudioWindow.TableEditing.cs'),
+                ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
+                 'Ribbon/Validation/StudioWindow.ValidationRibbon.cs')):
+            with self.subTest(first=first):
+                ids = [row['id'] for row in self.rows]
+                self.assertIn(first, ids)
+                group = self.rows[ids.index(first):ids.index(last) + 1]
+                self.assertEqual(size, len(group))
+                for row in group:
+                    self.assertEqual(category, row['category'])
+                    self.assertTrue(row['registered'], row['id'])
+                    self.assertEqual(['src/BookProof.App/Studio/' + handler], row['handlers'])
+                    if category == 'Validation':
+                        self.assertIn('src/BookProof.App/Studio/' + handler, row['placements'])
+        header = next(row for row in self.rows if row['id'] == 'table-header-column')
+        self.assertFalse(any('Ribbon' in path for path in header['placements']))
+
+    def test_category_choices_have_to_reach_the_menu(self):
+        # #646: building the choices in isolation or commenting out a menu is not evidence of placement.
+        menu = 'RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryMenu.Choices() )'
+        self.assertRegex(menu, command_matrix.CATEGORY_PLACEMENT)
+        for wrong in ('// ' + menu, 'var unused = ValidationCategoryMenu.Choices();', menu.replace('Choices()', 'Ids')):
+            self.assertNotRegex(wrong, command_matrix.CATEGORY_PLACEMENT)
+
+    def test_only_a_complete_table_supplies_all_its_keys(self):
+        # #646/#632: registration of an arbitrary subset must not stand in for a complete table.
+        raw = '_commandRouter.Register( [ .. ValidationCategoryCommands.Ids ], Apply );'
+        key = 'ValidationCategoryCommands.Ids'
+        self.assertIn(key, command_matrix.registration_keys(raw))
+        for wrong in ('// ' + raw, raw.replace('.Ids', '.Ids.Take( 1 )'), raw.replace('.Ids', '.Other'),
+                      raw.replace('ValidationCategoryCommands', 'TableEditingCommands')):
+            self.assertNotIn(key, command_matrix.registration_keys(wrong))
 
     def test_module_command_has_its_typed_handler_and_all_surfaces(self):
         # #653/#646: dictionary lookup disappeared from #471 when its metadata moved to the Lexicon module.

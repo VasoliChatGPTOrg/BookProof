@@ -11,10 +11,10 @@ look, not proof of behaviour.
 
 ## Summary
 
-- Commands in the catalog: 352
-- Registered by literal or constant: 294; registered from a table (the Handler column lists the files that name them): 52
+- Commands in the catalog: 372
+- Registered by literal, constant, module or complete ID list: 314; other tables (files naming the ID): 52
 - Named by no window file (their identifiers are composed at run time from a prefix): 6
-- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 83
+- Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 84
 - Named by no test: 0
 - Described by no coverage document: 0
 
@@ -94,6 +94,18 @@ None.
 | `quote-pairs` | TypographyGroup | `StudioWindow.Typography.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `insert-nbsp` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | workspaces-v17 |
 | `insert-soft-hyphen` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | workspaces-v17 |
+| `insert-table` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `table-row-above` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-row-below` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-delete-row` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-column-before` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-column-after` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-delete-column` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-header-row` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-header-column` | Table | `StudioWindow.TableEditing.cs` | — | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-caption` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-merge-cells` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
+| `table-split-cell` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ContextualRibbon.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
 | `source-toggle-fold` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
 | `source-collapse-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
 | `source-expand-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
@@ -323,6 +335,14 @@ None.
 | `problem-filter-errors` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `problem-filter-warnings` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `problem-filter-suggestions` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `problem-category-all` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-links-ids` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-css` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-notes` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-pages` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-package` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-markup` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-original-audit` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
 | `validation-epubcheck` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `validation-cancel` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
 | `replace-resource` | EPUB | `StudioWindow.ResourceInspection.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.ResourceReplacement.cs` | workspaces-v17 |
