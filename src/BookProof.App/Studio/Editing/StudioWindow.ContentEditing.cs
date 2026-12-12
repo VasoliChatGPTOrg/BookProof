@@ -124,11 +124,16 @@ public sealed partial class StudioWindow
                 "bookmark-remove",
                 "bookmark-go",
                 "bookmark-rename" ] )
-            .Concat( TableEditingCommands.Ids ) )
+            .Concat( TableEditingCommands.Ids )
+            .Concat( _runtime.ContentCommands.Ids ) )
         {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            if ( !Commands.TryGetValue( id, out var controls ) )
+                continue;
+
+            var enabled = CommandUnavailable( id ) is null;
+            foreach ( var control in controls )
             {
-                control.IsEnabled = CommandUnavailable( id ) is null;
+                control.IsEnabled = enabled;
             }
         }
         UpdateScriptFormattingState();
@@ -221,7 +226,7 @@ public sealed partial class StudioWindow
     private void RegisterContentCommands()
     {
         var commands = _runtime.ContentCommands;
-        _commandRouter.Register( commands.Ids,
+        _commandRouter.Register( [ .. commands.Ids ],
             id => RunContentDialogAsync( id,
                 ( context, work ) =>
         {

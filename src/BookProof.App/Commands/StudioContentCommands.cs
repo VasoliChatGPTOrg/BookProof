@@ -61,11 +61,12 @@ internal sealed class StudioContentCommandRegistry
             Register( handler, ContentCommandScope.ReadOnly );
             Register( handler, ContentCommandScope.Writable );
         }
+        Ids = [ .. _bindings.Keys.Select( key => key.Id ).Distinct( StringComparer.Ordinal ) ];
     }
 
     internal ImmutableArray<IStudioContentCommand> Handlers { get; }
 
-    internal string[] Ids => [ .. _bindings.Keys.Select( key => key.Id ).Distinct( StringComparer.Ordinal ) ];
+    internal ImmutableArray<string> Ids { get; }
 
     internal IStudioContentCommand? Resolve( string id, ContentCommandScope scope ) => _bindings.GetValueOrDefault( ( id, scope ) );
 

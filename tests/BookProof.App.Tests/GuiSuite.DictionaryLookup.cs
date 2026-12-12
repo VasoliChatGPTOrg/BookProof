@@ -6,6 +6,28 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Issue #646 (module-owned availability): a real PDF focus change updates the feature's placed controls and search.
+    private void DictionaryCommandAvailabilityChecks() => Test( "Dictionary command placements follow the active source capability",
+        () =>
+        {
+            var studio = PdfFocusedDemo();
+            const string id = DictionaryLookupCommand.CommandId;
+            var title = DictionaryUiText.DictionaryLookupCommandTitle;
+            Check( studio.State.PdfFocused && CommandMenuItems( studio, id ).All( item => !item.IsEnabled )
+                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == UiText.SelectXhtmlForFormatting,
+                "The dictionary menu and command search disagreed with the PDF context" );
+            Execute( studio, id );
+            Check( studio.GlobalStatus.Text == UiText.SelectXhtmlForFormatting, "Command execution reported a different refusal" );
+
+            var originalPath = studio.Session.Project.Before!.Documents[ 0 ].Path;
+            studio.ActivateBookSource( BookSide.Original, originalPath );
+            Execute( studio, "view-code" );
+            Check( !studio.State.PdfFocused && CommandMenuItems( studio, id ).Any( item => item.IsEnabled )
+                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason is null,
+                "The read-only XHTML context did not re-enable the dictionary command" );
+            studio.CloseTestSession();
+        } );
+
     // Issues #440 and #653: an explicit online lookup still belongs to the document and command that showed the dialog.
     private void StaleDictionaryLookupChecks() => Test( "Replacing the revision discards a dictionary dialog's pending online choice",
         () =>
