@@ -233,6 +233,18 @@ internal sealed partial class GuiSuite
             var navigation = studio.ProblemNavigationTask;
             Check( !DoubleTapFinding( studio, details ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ) &&
                    ReferenceEquals( list.SelectedItem, suggestion ), "Double-tapping the details opened the selected finding" );
+            // Issue #464 (keyboard activation): an Enter event inside the row's details must stay with that control.
+            details.IsExpanded = true;
+            studio.UpdateLayout();
+            var detailText = details.GetVisualDescendants().OfType<SelectableTextBlock>().Single();
+            var status = studio.GlobalStatus.Text;
+            detailText.RaiseEvent( new KeyEventArgs
+            {
+                RoutedEvent = InputElement.KeyDownEvent,
+                Key = Key.Enter
+            } );
+            Check( studio.GlobalStatus.Text == status && ReferenceEquals( list.SelectedItem, suggestion ),
+                "Enter from the details opened the finding" );
             Pump( studio.NavigateProblemAsync( suggestion ) );
             Check( studio.GlobalStatus.Text!.Contains( "book-wide" ) && other.Draft == draft );
             injected = null;

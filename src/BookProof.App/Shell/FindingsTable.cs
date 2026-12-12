@@ -27,16 +27,19 @@ internal static class FindingsTable
     /// <summary>The style class of each column's cells, in column order; the layout gives each its width.</summary>
     private static readonly string[] ColumnClasses = [ StudioClasses.FindingsSeverity, StudioClasses.FindingsCategory, StudioClasses.FindingsStatus ];
 
-    /// <summary>An unmodified Enter opens the selected finding; combinations remain workspace shortcuts.</summary>
+    /// <summary>An unmodified Enter opens the selected finding when focus is outside its interactive details.</summary>
     internal static bool OpensSelection( ListBox list, KeyEventArgs args ) =>
-        list.SelectedItem is not null && args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None };
+        list.SelectedItem is not null && args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None, Source: Visual source } &&
+        !IsInDetails( source );
 
     /// <summary>A double-tap on the selected row opens it, except in its interactive details.</summary>
     internal static bool OpensSelection( ListBox list, TappedEventArgs args ) =>
         list.SelectedItem is { } selected && args.Source is Visual hit &&
-        hit.FindAncestorOfType<Expander>( includeSelf: true ) is null &&
+        !IsInDetails( hit ) &&
         hit.FindAncestorOfType<ListBoxItem>( includeSelf: true ) is { IsSelected: true } row &&
         ReferenceEquals( row.DataContext, selected );
+
+    private static bool IsInDetails( Visual source ) => source.FindAncestorOfType<Expander>( includeSelf: true ) is not null;
 
     internal static FindingsColumns Header() => Columns( StudioClasses.FindingsHeader,
         null,
