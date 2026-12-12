@@ -699,6 +699,79 @@ are still pending a run that reaches those stages.
 [Build 1069](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48915180773) ·
 [Module job log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48915180773/job/150441372091)
 
+### First parallel module sweep (12 December 2026)
+
+[Build 1167](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774)
+ran the six producers registered at `3bb33d15` from a cold start. Preparation
+started 35 seconds after dispatch and took eight seconds. Generators and
+Lexicon started one second apart. Core and Composition started together two
+seconds after Generators finished. Print and Zotero both started two seconds
+after Core finished. References joined the graph after this run started.
+
+| Job | UTC interval | Elapsed |
+| --- | --- | ---: |
+| prepare | 12:25:11–12:25:19 | 0m08s |
+| Generators | 12:25:20–12:34:26 | 9m06s |
+| Lexicon | 12:25:21–12:35:15 | 9m54s |
+| Composition | 12:34:28–12:43:10 | 8m42s |
+| Core | 12:34:28–13:47:54 | 73m26s |
+| Print | 13:47:56–14:13:02 | 25m06s |
+| Zotero | 13:47:56–13:57:59 | 10m03s |
+| Verified module composition | 14:13:05–14:13:17 | 0m12s |
+
+The six jobs and the final composition check passed. The eight jobs,
+including preparation, took **108m06s** of elapsed time and **136m37s** of
+runner time. The difference measures overlap in this run. A change to
+the number of workers or a warm cache can change both numbers. The
+critical path ran through Generators → Core → Print. Integration was
+disabled for this sweep.
+
+Core produced its candidate at 12:56:49 UTC. Cleanup, inspections and
+Release checks for the package test project continued until 13:47:45.
+Qodana spent 26m46s in the project analysis stage for those tests.
+Core passed 642 checks, Print 105 and Zotero 11. Both formatter passes
+reported zero changed files in each of these three jobs, so none needed
+a cleanup commit.
+
+[Core log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150633583822) ·
+[Print log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150655795634) ·
+[Zotero log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150655795651) ·
+[Composition check](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48973883774/job/150663436503)
+
+### Application composition at `a02f07b4`
+
+The seven producers include the build-time generator. Excluding platform
+heads, six of the 21 functional owners in section 5 (29%) have code in
+a separate project (Core, contracts, Print, Lexicon, References and
+Zotero). This counts partial extractions. Each issue tracks the
+remaining dependencies, packaged tests and integration checks.
+
+| C# scope | Files | Nonblank lines |
+| --- | ---: | ---: |
+| Tracked C# under `src`, including the build-time generator | 1,018 | 113,091 |
+| Desktop host, full edition | 492 | 53,750 |
+| Desktop files omitted with Lexicon and References off, including Zotero | 49 | 3,612 |
+| Desktop host with those features off | 443 | 50,138 |
+| SingleView and the Android, iOS and browser heads | 9 | 507 |
+| Remaining desktop host and heads | 452 | 50,645 |
+| Of those, files directly under the desktop project, Startup and the heads | 22 | 1,515 |
+
+The **44.8%** still compiled by the reduced host and heads includes 24,801
+lines under Studio and 8,667 under Dialogs. Much of that work belongs to
+the planned shell, document surfaces and feature modules. The last row is
+a reference point for startup and platform code. It excludes composition,
+routing and lifecycle work still mixed with feature code. Neither measure
+is a target for the final host.
+
+To reproduce the desktop sets, run
+`dotnet msbuild src/BookProof.App -nologo -getItem:Compile` with the defaults
+and then with
+`-p:BookProofIncludeLexicon=false -p:BookProofIncludeReferences=false`.
+Count distinct tracked source paths once, excluding `obj`, generated output
+and tests. Count lines containing a non-whitespace character, including
+comments. The reduced edition omits Zotero with References. Do not subtract
+Zotero a second time or add linked desktop files again for SingleView.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
