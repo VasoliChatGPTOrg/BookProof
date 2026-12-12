@@ -168,19 +168,34 @@ internal sealed partial class CoreSuite
 
         // Issue #392 (bibliography placement settings; commits as one undoable operation; valid XHTML; preserve unrelated resources): in
         // its own document the bibliography is a new spine document after the last one, titled with the heading and named so that it
-        // does not replace an existing file; Undo removes the document.
+        // does not replace an existing file. Issue #393: a missing manifest resource still reserves its normalized path.
         await Test( "Bibliography placed in its own document adds a free-named spine document after the last one, titled with its heading, undone in one step",
             async () =>
             {
                 var ( session, _, originalPreserved ) = await BibliographySettingsSession( "<p>Existing file.</p>", "bibliography.xhtml" );
-                var existing = session.Project.After!.GetDocumentSource( "bibliography.xhtml" );
+                var book = session.Project.After!;
+                var existing = book.GetDocumentSource( "bibliography.xhtml" );
+                var packagePath = book.PackagePath!;
+                var package = XDocument.Parse( book.GetResourceSource( packagePath ) );
+                var root = package.Root!;
+                var ns = root.Name.Namespace;
+                const string reservedName = "Bibliography%2D2.xhtml";
+                root.Element( ns + "manifest" )!.Add( new XElement( ns + "item",
+                    new XAttribute( "id", "reserved-bibliography" ),
+                    new XAttribute( "href", reservedName ),
+                    new XAttribute( "media-type", "application/xhtml+xml" ) ) );
+                book.Resources[ packagePath ] = [ .. Encoding.UTF8.GetBytes( package.ToString( SaveOptions.DisableFormatting ) ) ];
                 var settings = new BibliographySettings( SettingsHeading, 1, BibliographyPlacement.OwnDocument );
 
                 var path = await session.PlaceBibliographyAsync( SettingsBibliography( session, settings ), settings.Placement );
                 var revision = session.Project.After!;
                 var source = revision.GetDocumentSource( path );
-                Check( path == "bibliography-2.xhtml" && revision.Documents[ ^ 1 ].Path == path && revision.GetDocumentSource( "bibliography.xhtml" ) == existing,
+                Check( path == "bibliography-3.xhtml" && revision.Documents[ ^ 1 ].Path == path && revision.GetDocumentSource( "bibliography.xhtml" ) == existing,
                     "The new document did not follow the last spine document under a free name" );
+                var reserved = XDocument.Parse( revision.GetResourceSource( packagePath ) ).Descendants( ns + "item" )
+                    .Single( item => ( string? ) item.Attribute( "id" ) == "reserved-bibliography" );
+                Check( ( string? ) reserved.Attribute( "href" ) == reservedName && !revision.Resources.ContainsKey( "bibliography-2.xhtml" ),
+                    "Placing the bibliography populated or rewrote a missing manifest resource" );
                 Check( source.Contains( "<title>Izvori &amp; dela</title>", StringComparison.Ordinal ) && source.Contains( "<h1>Izvori &amp; dela</h1>", StringComparison.Ordinal ) &&
                        source.Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal ) && BibliographyGeneration.GeneratedIn( revision ) == path && originalPreserved(),
                     "The new document does not hold the titled bibliography alone: " + source );

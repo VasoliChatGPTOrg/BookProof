@@ -6,7 +6,10 @@ namespace Vipl.BookProof.Core;
 /// <summary>One owner for registering generated resources without changing existing manifest identities.</summary>
 internal static class BookAssets
 {
-    internal static bool IsRegistered( Book book, string path ) => Items( book ).Any( item => Target( book, item ) == path );
+    internal static bool IsRegistered( Book book, string path ) => ManifestPaths( book ).Contains( path, StringComparer.Ordinal );
+
+    /// <summary>Resolved local paths reserved by the manifest, including resources missing from the archive.</summary>
+    internal static IEnumerable<string> ManifestPaths( Book book ) => Items( book ).Select( item => Target( book, item ) ).OfType<string>();
 
     internal static string AvailablePath( Book book, string stem, string extension )
     {

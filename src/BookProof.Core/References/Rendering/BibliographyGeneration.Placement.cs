@@ -61,11 +61,12 @@ public static partial class BibliographyGeneration
         }
     }
 
-    /// <summary>The first of bibliography.xhtml, bibliography-2.xhtml, … that no file in <paramref name="folder"/> uses, ignoring case.</summary>
+    /// <summary>The first free bibliography file name in <paramref name="folder"/>, excluding names reserved by the manifest.</summary>
     private static string FreeDocumentName( Book book, string folder )
     {
+        var reserved = book.Resources.Keys.Concat( BookAssets.ManifestPaths( book ) ).ToHashSet( StringComparer.OrdinalIgnoreCase );
         var name = OwnDocumentName + EpubFormat.XhtmlExtension;
-        for ( var suffix = 2; book.Resources.Keys.Any( path => path.Equals( folder + name, StringComparison.OrdinalIgnoreCase ) ); suffix ++ )
+        for ( var suffix = 2; reserved.Contains( folder + name ); suffix ++ )
         {
             name = $"{OwnDocumentName}-{suffix}{EpubFormat.XhtmlExtension}";
         }
