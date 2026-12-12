@@ -4,6 +4,8 @@ using Vipl.BookProof.Core;
 namespace Vipl.BookProof.Ribbon;
 
 /// <summary>Resolve titles and group content in the current language when the host creates a ribbon.</summary>
+public sealed record RibbonPage( StudioRibbonTab Tab, int Order, Func<string> Title );
+
 public sealed record ContextRibbonTab( StudioRibbonTab Tab, int Order, Func<string> Title );
 
 public sealed record RibbonSection( StudioRibbonTab Tab, string Id, int Order, Func<RibbonGroupContent> Create );
@@ -19,7 +21,7 @@ public abstract record RibbonItem
     }
 }
 
-public sealed record RibbonButton( string Id, string Label, string Icon, RibbonCommandSize Size, bool Checkable = false ) : RibbonItem;
+public sealed record RibbonButton( string Id, string Label, string Icon, RibbonCommandSize Size, bool Checkable = false, bool Primary = false ) : RibbonItem;
 
 public sealed record RibbonColumn( params ImmutableArray<RibbonItem> Items ) : RibbonItem;
 

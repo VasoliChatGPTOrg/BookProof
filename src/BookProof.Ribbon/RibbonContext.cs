@@ -9,6 +9,9 @@ public sealed class RibbonContext
 {
     private readonly HashSet<StudioRibbonTab> _available = [];
 
+    public static bool Supports( StudioRibbonTab tab ) =>
+        tab is StudioRibbonTab.Table or StudioRibbonTab.Image or StudioRibbonTab.Link or StudioRibbonTab.Footnote or StudioRibbonTab.Source;
+
     public bool Contains( StudioRibbonTab tab ) => _available.Contains( tab );
 
     /// <summary>Include surrounding objects as well as the selection itself, for example a note link in a table cell.</summary>

@@ -8,6 +8,7 @@ internal static class ReferencesRibbon
 {
     internal static void Register( IServiceCollection services )
     {
+        services.AddSingleton( new RibbonPage( StudioRibbonTab.References, 50, () => UiText.RibbonReferences ) );
         services.AddRibbonGroup( StudioRibbonTab.References,
             "notes",
             10,

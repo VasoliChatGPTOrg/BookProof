@@ -125,9 +125,52 @@ Check( layout.Sections( source.Tab ).Last().Create() is
 
 Check( !layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
 
+// #647 and #412: a layout can request a tab supplied by an independent feature. Order is stable
+// across installation order. Missing contributions must not leave an empty tab behind.
+RibbonPage automation = new( StudioRibbonTab.Automation, 20, () => "Automation" );
+
+RibbonPage publishing = new( StudioRibbonTab.Publishing, 20, () => "Publishing" );
+
+RibbonPage references = new( StudioRibbonTab.References, 10, () => "References" );
+
+RibbonPage absent = new( StudioRibbonTab.Validation, 5, () => "Validation" );
+
+var pages = new[] { automation, publishing, references };
+
+var registrations = pages.Select( page => editing with
+{
+    Tab = page.Tab
+} ).ToArray();
+
+var header = new RibbonContributions( [], registrations, InvalidRegistration, [ absent, .. pages ] );
+
+Check( header.Pages.SequenceEqual( [ references, publishing, automation ] ), "Only nonempty tabs appear in order with stable ties" );
+
+Check( Rejected( [ references, references ] ) && Rejected( [ references with
+{
+    Tab = StudioRibbonTab.Link
+} ] ) &&
+    Rejected( [ references with
+    {
+        Tab = StudioRibbonTab.Review
+    } ] ), "Reject duplicate, contextual and retired identities for ordinary tabs" );
+
 Console.WriteLine( $"{passed} passed; {failed} failed." );
 
 return failed == 0 ? 0 : 1;
+
+static bool Rejected( RibbonPage[] pages )
+{
+    try
+    {
+        _ = new RibbonContributions( [], [], InvalidRegistration, pages );
+        return false;
+    }
+    catch ( InvalidOperationException error )
+    {
+        return error.Message == InvalidRegistration( pages[ 0 ].Tab );
+    }
+}
 
 static string InvalidRegistration( StudioRibbonTab tab ) => tab.ToString();
 

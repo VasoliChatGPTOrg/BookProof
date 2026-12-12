@@ -41,8 +41,8 @@ public sealed partial class StudioWindow
         Enum.GetValues<PrintSettingGroup>().Where( group => PrintRibbonTab( group ) == tab ).Select( group => ( PrintSettingGroup? ) group ).FirstOrDefault();
 
     /// <summary>The V17 print ribbons in header order, drawn from the Core layout of each setting group; only the Print workspace offers them.</summary>
-    private TabItem[] PrintRibbonTabs() =>
-        [ .. PrintRibbons.Layouts.Select( ribbon => RibbonTab( PrintRibbonTab( ribbon.Group ), PrintSettingText.Group( ribbon.Group ), [ .. ribbon.Sections.Select( PrintRibbonGroup ) ] ) ) ];
+    private TabItem PrintRibbonPage( PrintRibbonLayout ribbon ) =>
+        RibbonTab( PrintRibbonTab( ribbon.Group ), PrintSettingText.Group( ribbon.Group ), [ .. ribbon.Sections.Select( PrintRibbonGroup ) ] );
 
     /// <summary>A visual group: its large commands, then its fixed grid of rows.</summary>
     private RibbonGroup PrintRibbonGroup( PrintRibbonGroupLayout section )

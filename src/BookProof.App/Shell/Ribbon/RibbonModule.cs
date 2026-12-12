@@ -13,11 +13,13 @@ internal sealed class RibbonModule : IBookProofModule
     {
         ContextRibbons.Register( services );
         ReferencesRibbon.Register( services );
-        services.AddSingleton( provider => Compose( provider.GetServices<ContextRibbonTab>(), provider.GetServices<RibbonSection>() ) );
+        PublishingRibbon.Register( services );
+        AutomationRibbon.Register( services );
+        services.AddSingleton( provider => Compose( provider.GetServices<ContextRibbonTab>(), provider.GetServices<RibbonSection>(), provider.GetServices<RibbonPage>() ) );
     }
 
-    internal static RibbonContributions Compose( IEnumerable<ContextRibbonTab> tabs, IEnumerable<RibbonSection> sections ) =>
-        new( tabs, sections, tab => UiText.Format( UiText.InvalidRibbonRegistration, tab ) );
+    internal static RibbonContributions Compose( IEnumerable<ContextRibbonTab> tabs, IEnumerable<RibbonSection> sections, IEnumerable<RibbonPage>? pages = null ) =>
+        new( tabs, sections, tab => UiText.Format( UiText.InvalidRibbonRegistration, tab ), pages );
 }
 
 internal static class RibbonRegistration

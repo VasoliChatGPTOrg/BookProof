@@ -8,16 +8,25 @@ public sealed class RibbonContributions
 {
     private readonly ILookup<StudioRibbonTab, RibbonSection> _sections;
 
+    public ImmutableArray<RibbonPage> Pages { get; }
     public ImmutableArray<ContextRibbonTab> ContextTabs { get; }
 
-    public RibbonContributions( IEnumerable<ContextRibbonTab> tabs, IEnumerable<RibbonSection> sections, Func<StudioRibbonTab, string> invalidRegistration )
+    public RibbonContributions( IEnumerable<ContextRibbonTab> tabs, IEnumerable<RibbonSection> sections, Func<StudioRibbonTab, string> invalidRegistration, IEnumerable<RibbonPage>? pages = null )
     {
         var registered = new HashSet<StudioRibbonTab>();
+        var headers = pages?.ToArray() ?? [];
+        foreach ( var page in headers )
+        {
+            if ( WorkspaceTabs.NormalizeRibbon( page.Tab ) != page.Tab || RibbonContext.Supports( page.Tab ) || !registered.Add( page.Tab ) )
+            {
+                throw new InvalidOperationException( invalidRegistration( page.Tab ) );
+            }
+        }
         var contexts = tabs.ToArray();
         var contributions = sections.ToArray();
         foreach ( var tab in contexts )
         {
-            if ( tab.Tab is not ( StudioRibbonTab.Table or StudioRibbonTab.Image or StudioRibbonTab.Link or StudioRibbonTab.Footnote or StudioRibbonTab.Source ) || !registered.Add( tab.Tab ) )
+            if ( !RibbonContext.Supports( tab.Tab ) || !registered.Add( tab.Tab ) )
             {
                 throw new InvalidOperationException( invalidRegistration( tab.Tab ) );
             }
@@ -34,6 +43,9 @@ public sealed class RibbonContributions
         _sections = contributions.OrderBy( section => section.Order )
             .ThenBy( section => section.Id, StringComparer.Ordinal )
             .ToLookup( section => section.Tab );
+        Pages = [ .. headers.Where( page => _sections.Contains( page.Tab ) )
+            .OrderBy( page => page.Order )
+            .ThenBy( page => page.Tab ) ];
         ContextTabs = [ .. contexts.Where( tab => _sections.Contains( tab.Tab ) )
             .OrderBy( tab => tab.Order )
             .ThenBy( tab => tab.Tab ) ];

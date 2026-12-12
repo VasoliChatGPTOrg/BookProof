@@ -13,26 +13,48 @@ public sealed partial class StudioWindow
     private Control? _ribbonIdentity;
     private Control? _ribbonActions;
 
+    /// <summary>Keep the V17 header order while migrating tabs with host-specific controls to independent registrations.</summary>
+    private IEnumerable<TabItem> BuildRibbonPages()
+    {
+        List<( int Order, Func<TabItem> Build )> pages = [
+            ( 10, HomeRibbonTab ),
+            ( 20, StylesRibbonTab ),
+            ( 30, DesignRibbonTab ),
+            ( 40, InsertRibbonTab ),
+            ( 60, EpubRibbonTab ),
+            ( 70, ProofingRibbonTab ),
+            ( 90, ValidationRibbonTab ),
+            ( 100, CompareRibbonTab ),
+            ( 110, ViewRibbonTab ),
+            ( 120, ReadingRibbonTab ),
+            ( 130, AnnotationsRibbonTab ) ];
+        foreach ( var print in PrintRibbons.Layouts )
+        {
+            pages.Add( ( 80, () => PrintRibbonPage( print ) ) );
+        }
+        foreach ( var page in _runtime.Ribbons.Pages )
+        {
+            pages.Add( ( page.Order, () => RibbonTab( page.Tab, page.Title() ) ) );
+        }
+
+        var seen = new HashSet<StudioRibbonTab>();
+        foreach ( var ( _, build ) in pages.OrderBy( entry => entry.Order ) )
+        {
+            var tab = build();
+            var id = ( StudioRibbonTab ) tab.Tag!;
+            if ( !seen.Add( id ) )
+            {
+                throw new InvalidOperationException( UiText.Format( UiText.InvalidRibbonRegistration, id ) );
+            }
+            yield return tab;
+        }
+    }
+
     private TabControl BuildRibbon()
     {
         Ribbon.VerticalAlignment = VerticalAlignment.Top;
         Ribbon.ZIndex = 1;
-        TabItem[] tabs = [ HomeRibbonTab(),
-            StylesRibbonTab(),
-            DesignRibbonTab(),
-            InsertRibbonTab(),
-            RibbonTab( StudioRibbonTab.References, UiText.RibbonReferences ),
-            EpubRibbonTab(),
-            ProofingRibbonTab(),
-            .. PrintRibbonTabs(),
-            ValidationRibbonTab(),
-            CompareRibbonTab(),
-            ViewRibbonTab(),
-            ReadingRibbonTab(),
-            AnnotationsRibbonTab(),
-            PublishingRibbonTab(),
-            AutomationRibbonTab() ];
-        foreach ( var tab in tabs )
+        foreach ( var tab in BuildRibbonPages() )
         {
             Ribbon.Items.Add( tab );
         }
@@ -121,14 +143,16 @@ public sealed partial class StudioWindow
     private void SelectRibbonTab( StudioRibbonTab tab )
     {
         tab = WorkspaceTabs.NormalizeRibbon( tab );
-        var selected = Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, tab ) && RibbonTabAvailable( item ) );
+        // An edition can keep the workspace layout and omit the feature that supplied its first tab.
+        var selected = FindAvailableTab( tab ) ?? FindAvailableTab( ActiveWorkspace.First ) ?? FindAvailableTab( StudioRibbonTab.View );
         if ( selected is null )
-        {
-            SelectTab( Ribbon, ActiveWorkspace.First );
             return;
-        }
         selected.IsVisible = true;
         Ribbon.SelectedItem = selected;
+        return;
+
+        TabItem? FindAvailableTab( StudioRibbonTab id ) =>
+            Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, id ) && RibbonTabAvailable( item ) );
     }
 
     private void AttachRibbonActions()

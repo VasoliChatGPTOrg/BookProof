@@ -977,6 +977,16 @@ then IDs in ordinal order. A tab's remaining built-in controls precede the
 registered groups during migration. The numeric priority for reducing
 groups on a narrow screen remains independent of placement.
 
+A `RibbonPage` registers the title and header placement of a complete
+tab. References (50), Publishing (140) and Automation (150) use this
+contract. Host-specific pages keep their original order at intervals
+of ten, with the Print pages together at 80. At equal placements the
+host-specific pages come first, followed by registrations in stable ID
+order. A tab can have only one title registration. Contextual and retired
+IDs cannot replace ordinary pages. An absent or empty page is omitted.
+If a layout's initial page is unavailable, Studio opens View and leaves
+the layout definition intact.
+
 Each context tab has one registration. The order is its placement number
 followed by its stable tab ID. A selection can match several tabs at once.
 Tabs with no groups stay hidden. Removing a selected context restores the

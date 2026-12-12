@@ -14,10 +14,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private const string AutomationPane = "automation";
-    private const string AutomationDryRunCommand = "automation-dry-run";
-    private const string AutomationApplyCommand = "automation-apply";
-    private const string AutomationImportCommand = "automation-import";
-    private const string AutomationExportCommand = "automation-export";
 
     private ListBox? _automationStages;
     private ListBox? _automationResults;
@@ -62,10 +58,10 @@ public sealed partial class StudioWindow
 
     private void RegisterAutomationCommands()
     {
-        _commandRouter.Register( AutomationDryRunCommand, RunAutomationDryRunAsync, AutomationDryRunUnavailable );
-        _commandRouter.Register( AutomationApplyCommand, ApplyAutomationPlanAsync, AutomationApplyUnavailable );
-        _commandRouter.Register( AutomationImportCommand, ImportAutomationPlanAsync );
-        _commandRouter.Register( AutomationExportCommand, ExportAutomationPlanAsync, () => AutomationPlan.Stages.IsEmpty ? UiText.AutomationPlanEmpty : null );
+        _commandRouter.Register( AutomationCommands.DryRun, RunAutomationDryRunAsync, AutomationDryRunUnavailable );
+        _commandRouter.Register( AutomationCommands.Apply, ApplyAutomationPlanAsync, AutomationApplyUnavailable );
+        _commandRouter.Register( AutomationCommands.Import, ImportAutomationPlanAsync );
+        _commandRouter.Register( AutomationCommands.Export, ExportAutomationPlanAsync, () => AutomationPlan.Stages.IsEmpty ? UiText.AutomationPlanEmpty : null );
     }
 
     private string? AutomationDryRunUnavailable() => RevisionUnavailable()
@@ -130,7 +126,7 @@ public sealed partial class StudioWindow
                 Wrap( _automationStageButtons ),
                 _automationScopeHeading,
                 _automationScope,
-                Wrap( Cmd( AutomationDryRunCommand, UiText.AutomationDryRun, "skip" ), _automationCancel, Cmd( AutomationApplyCommand, UiText.AutomationApply, "apply-next" ) ),
+                Wrap( Cmd( AutomationCommands.DryRun, UiText.AutomationDryRun, "skip" ), _automationCancel, Cmd( AutomationCommands.Apply, UiText.AutomationApply, "apply-next" ) ),
                 _automationState,
                 Heading( UiText.AutomationResultsHeading ),
                 _automationResults,
@@ -142,7 +138,7 @@ public sealed partial class StudioWindow
                     HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
                     MaxHeight = StudioLayout.Number( "Automation.ComparisonHeight" )
                 },
-                Wrap( Cmd( AutomationImportCommand, UiText.AutomationImport, "download" ), Cmd( AutomationExportCommand, UiText.AutomationExport, "upload" ) )
+                Wrap( Cmd( AutomationCommands.Import, UiText.AutomationImport, "download" ), Cmd( AutomationCommands.Export, UiText.AutomationExport, "upload" ) )
             }
         };
         panel.AttachedToVisualTree += ( _, _ ) => ShowAutomationPanel();
@@ -205,7 +201,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var id in new[]
         {
-            AutomationDryRunCommand, AutomationApplyCommand, AutomationImportCommand, AutomationExportCommand
+            AutomationCommands.DryRun, AutomationCommands.Apply, AutomationCommands.Import, AutomationCommands.Export
         } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
@@ -402,7 +398,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task RunAutomationDryRunAsync()
     {
-        if ( CommandRefused( AutomationDryRunCommand ) )
+        if ( CommandRefused( AutomationCommands.DryRun ) )
             return;
         using var run = new CancellationTokenSource();
         Action cancel = run.Cancel;
@@ -456,7 +452,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task ApplyAutomationPlanAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( AutomationApplyCommand ) )
+        if ( CommandRefused( AutomationCommands.Apply ) )
             return;
         var preview = ShownAutomationPreview!;
         var chosen = ChosenAutomationStages();
@@ -507,7 +503,7 @@ public sealed partial class StudioWindow
     /// <summary>Writes the window's plan as a portable versioned plan file. Neither the project nor a book changes.</summary>
     private async Task ExportAutomationPlanAsync()
     {
-        if ( CommandRefused( AutomationExportCommand ) )
+        if ( CommandRefused( AutomationCommands.Export ) )
             return;
         var plan = AutomationPlan;
         if ( await SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern ) is not { } path || _closed )

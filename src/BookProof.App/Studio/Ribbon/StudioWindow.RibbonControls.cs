@@ -15,14 +15,24 @@ public sealed partial class StudioWindow
     {
         RibbonColumn column => Column( [ .. column.Items.Select( CreateRibbonControl ) ] ),
         RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
-        RibbonButton button => button.Size switch
+        RibbonButton button => CreateRibbonButton( button ),
+        _ => throw new ArgumentOutOfRangeException( nameof( item ) )
+    };
+
+    private Button CreateRibbonButton( RibbonButton button )
+    {
+        var control = button.Size switch
         {
             RibbonCommandSize.Large => RibbonLarge( button.Id, button.Label, button.Icon, button.Checkable ),
             RibbonCommandSize.Icon => IconCommand( button.Id, button.Label, button.Icon, checkable: button.Checkable ),
             _ => RibbonSmall( button.Id, button.Label, button.Icon, button.Checkable )
-        },
-        _ => throw new ArgumentOutOfRangeException( nameof( item ) )
-    };
+        };
+        if ( button.Primary )
+        {
+            control.Classes.Add( StudioClasses.Primary );
+        }
+        return control;
+    }
 
     private RibbonGroup? ModuleRibbonGroup( StudioCommandSurface surface, string title, int priority )
     {

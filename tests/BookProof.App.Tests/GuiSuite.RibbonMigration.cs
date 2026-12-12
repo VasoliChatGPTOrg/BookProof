@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Ribbon;
 
@@ -103,6 +104,20 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    // #647: change the edition before creating any controls. Each scenario still starts in a live editing session.
+    private StudioWindow OpenComposedStudio( Action<IServiceCollection> configure )
+    {
+        var runtime = StudioRuntime.Create( configure: services =>
+        {
+            Scripted( services );
+            configure( services );
+        } );
+        var studio = Track( new StudioWindow( runtime, "edit" ) );
+        studio.Show();
+        Pump( studio.LoadDemoLiveAsync() );
+        return studio;
+    }
+
     private void RibbonRegistrations()
     {
         // #647: contributions from unrelated features have stable placement, can share a router target,
@@ -110,17 +125,13 @@ internal sealed partial class GuiSuite
         Test( "Ribbon registrations order additional groups and route through the current editor",
             () =>
         {
-            var runtime = StudioRuntime.Create( configure: services =>
+            var studio = OpenComposedStudio( services =>
             {
-                Scripted( services );
                 services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, () =>
                     new( UiText.View, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
                 services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, () =>
                     new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
             } );
-            var studio = Track( new StudioWindow( runtime, "edit" ) );
-            studio.Show();
-            Pump( studio.LoadDemoLiveAsync() );
             var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
             var strip = ( RibbonStrip ) tab.Content!;
             var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
@@ -135,6 +146,24 @@ internal sealed partial class GuiSuite
             Check( studio.EditorMaximized );
             Execute( studio, "maximize-editor" );
             Check( !studio.EditorMaximized );
+        } );
+
+        // #647/#412: restoring a built-in layout without its preferred tab must leave a usable
+        // View tab. A missing presentation does not remove the feature's independent commands.
+        Test( "Ribbon registrations fall back to View without the preferred page",
+            () =>
+        {
+            var studio = OpenComposedStudio( services =>
+            {
+                services.Remove( services.Single( entry => entry.ImplementationInstance is RibbonPage { Tab: StudioRibbonTab.Automation } ) );
+            } );
+            Execute( studio, "workspace-automation" );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.Automation );
+            Check( studio.Ribbon.Items.OfType<TabItem>().All( item => !Equals( item.Tag, StudioRibbonTab.Automation ) ) );
+            Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.View, IsVisible: true } );
+            Check( studio.CommandUnavailable( "automation-dry-run" ) == UiText.AutomationPlanEmpty );
+            Execute( studio, "workspace-edit" );
+            Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit );
         } );
 
         // #647: an absent feature leaves no empty contextual tab, duplicate identities and obsolete
