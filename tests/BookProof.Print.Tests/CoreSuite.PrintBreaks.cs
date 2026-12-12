@@ -359,6 +359,7 @@ internal sealed partial class CoreSuite
                 var longWordFlow = $"<html lang='{language}'><body><p>{eightLetters}</p></body></html>";
                 Check( PrintHyphenationLanguages.Inspect( longWordFlow, CancellationToken.None ).WithoutBreakpoints is [ ( language, null ) ],
                     "The diagnostic missed a long word written with supplementary letters" );
+                return Task.CompletedTask;
             } );
         return;
 
