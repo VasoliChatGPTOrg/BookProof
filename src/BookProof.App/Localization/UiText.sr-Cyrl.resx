@@ -7294,6 +7294,9 @@ ID: {1}
   <data name="BibliographyNeedsRecords" xml:space="preserve">
     <value>Прво повежите цитат или изаберите записе у подешавањима библиографије.</value>
   </data>
+  <data name="BibliographyNeedsReadingOrder" xml:space="preserve">
+    <value>Поставите курсор у поглавље из редоследа читања књиге или изаберите друго место у подешавањима библиографије.</value>
+  </data>
   <data name="BibliographySettingsCitationFormat" xml:space="preserve">
     <value>Формат цитата: {0}. {1} То одређује стил пројекта {2}; да бисте то променили, изаберите други стил у одељку Стил цитирања.</value>
   </data>

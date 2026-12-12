@@ -12,12 +12,15 @@ public sealed partial class StudioWindow
     private BibliographySettings ProjectBibliographySettings => Session.Project.Citations.Bibliography ?? new( UiText.BibliographyDefaultHeading );
 
     /// <summary>
-    /// Why Insert bibliography is unavailable. At the caret it needs an editable revision document; placed at the end of the book or in
+    /// Why Insert bibliography is unavailable. At the caret it needs an editable spine document; placed at the end of the book or in
     /// its own document it needs only a revision. Both need linked citations or explicitly included records.
     /// </summary>
     private string? InsertBibliographyUnavailable() =>
-        ( ProjectBibliographySettings.Placement == BibliographyPlacement.Caret ? ContentEditingUnavailable() : RevisionUnavailable() ) ??
+        ( ProjectBibliographySettings.Placement == BibliographyPlacement.Caret ? BibliographyCaretUnavailable() : RevisionUnavailable() ) ??
         ( Session.Project.Citations.Occurrences.IsEmpty && ProjectBibliographySettings.AdditionalItems.IsEmpty ? UiText.BibliographyNeedsRecords : null );
+
+    private string? BibliographyCaretUnavailable() => ContentEditingUnavailable() ??
+        ( Session.Project.After!.Documents.Any( document => document.Path == State.ActivePath ) ? null : UiText.BibliographyNeedsReadingOrder );
 
     /// <summary>
     /// Inserts the cited and explicitly included records in the project style, using the saved heading and placement (#392, #393).

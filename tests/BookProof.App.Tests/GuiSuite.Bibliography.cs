@@ -60,6 +60,12 @@ internal sealed partial class GuiSuite
             PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", "<body>", 0 );
             Check( BibliographyRefusal( studio ) == UiText.SelectAWritableRevisionXHTMLResourceFirst, "The bibliography was offered in the read-only Original" );
 
+            // Issue #393: navigation is editable but outside the reading order that refresh and print consume.
+            PlaceCodeCaret( studio, BookSide.Revision, "nav.xhtml", "<body>", 0 );
+            Check( BibliographyRefusal( studio ) == UiText.BibliographyNeedsReadingOrder &&
+                   Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history,
+                "Bibliography insertion was available in the auxiliary navigation document or changed the book" );
+
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var before = buffer.Draft;

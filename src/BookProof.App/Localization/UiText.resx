@@ -7293,6 +7293,9 @@ Suggestion: {4}</value>
   <data name="BibliographyNeedsRecords" xml:space="preserve">
     <value>Link a citation or select records in Bibliography settings first.</value>
   </data>
+  <data name="BibliographyNeedsReadingOrder" xml:space="preserve">
+    <value>Place the caret in a chapter in the book’s reading order, or choose a different placement in Bibliography settings.</value>
+  </data>
   <data name="BibliographySettingsCitationFormat" xml:space="preserve">
     <value>Citation format: {0}. {1} The project style {2} decides this; choose another style under Citation style to change it.</value>
   </data>
