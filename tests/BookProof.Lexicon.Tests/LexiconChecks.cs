@@ -365,6 +365,17 @@ internal static class LexiconChecks
                     LexicalLookup.WordInMarkup( cdata, delimiter, delimiter ) is null,
                     "Lookup treated CDATA text as markup or decoded a literal reference" );
 
+                // Issue #653: CDATA delimiters do not split a single word in the visible text.
+                const string joinedCdata = "<p>co<![CDATA[oper]]>ate later.</p>";
+                var insideCdata = joinedCdata.IndexOf( "oper", StringComparison.Ordinal );
+                var afterCdata = joinedCdata.IndexOf( "ate", StringComparison.Ordinal );
+                var afterWord = joinedCdata.IndexOf( "later", StringComparison.Ordinal );
+                Check( LexicalLookup.LocateInMarkup( joinedCdata, insideCdata, afterCdata + 1 ) == ( "cooperate", 3 ) &&
+                    LexicalLookup.LocateInMarkup( joinedCdata, afterCdata + 1, afterCdata + 1 ) == ( "cooperate", 3 ) &&
+                    LexicalLookup.LocateInMarkup( joinedCdata, afterWord + 1, afterWord + 1 ) == ( "later", afterWord ) &&
+                    LexicalLookup.WordInMarkup( joinedCdata, afterCdata - 1, afterCdata - 1 ) is null,
+                    "CDATA delimiters split a word, became selectable or shifted a following word" );
+
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
                 var serbian = Find( all, "sat", "sr-Latn-RS" );
                 var inEnglish = Find( all, "sat", "en-US" );

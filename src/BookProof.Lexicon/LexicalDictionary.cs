@@ -154,6 +154,8 @@ public static partial class LexicalLookup
                 text.AsSpan( start, CDataStart.Length ).Fill( ' ' );
                 text.AsSpan( literalEnd, CDataEnd.Length ).Fill( ' ' );
                 literalRuns.Add( literalStart .. literalEnd );
+                invisibleRuns.Add( start .. literalStart );
+                invisibleRuns.Add( literalEnd .. next );
                 start = source.IndexOf( '<', next );
                 continue;
             }
