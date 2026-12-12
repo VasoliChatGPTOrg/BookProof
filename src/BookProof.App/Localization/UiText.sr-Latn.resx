@@ -1423,6 +1423,9 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Provera izvornog PDF-a, slika i fontova nije uspela.</value>
   </data>
+  <data name="NativeTextShapingVerificationFailed" xml:space="preserve">
+    <value>Provera oblikovanja teksta pomoću nativne biblioteke nije uspela.</value>
+  </data>
   <data name="NewStyle" xml:space="preserve">
     <value>Novi stil</value>
   </data>

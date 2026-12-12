@@ -1423,6 +1423,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Native PDF/image/font verification failed.</value>
   </data>
+  <data name="NativeTextShapingVerificationFailed" xml:space="preserve">
+    <value>Native text shaping verification failed.</value>
+  </data>
   <data name="NewStyle" xml:space="preserve">
     <value>New style</value>
   </data>

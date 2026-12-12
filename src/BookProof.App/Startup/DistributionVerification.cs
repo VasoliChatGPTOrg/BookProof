@@ -41,11 +41,15 @@ internal static partial class DistributionVerification
         await Console.Error.WriteLineAsync( nameof( SKBitmap.Encode ) );
         using var encoded = image.Encode( SKEncodedImageFormat.Png, LosslessPngQuality );
         await Console.Error.WriteLineAsync( nameof( SKTypeface.FromStream ) );
-        using var typeface = SKTypeface.FromStream( new MemoryStream( BundledAssets.Font() ) );
+        var fontBytes = BundledAssets.Font();
+        using var typeface = SKTypeface.FromStream( new MemoryStream( fontBytes ) );
         if ( pages < 1 || encoded.Size == 0 || typeface is null )
         {
             throw new InvalidDataException( UiText.NativePDFImageFontVerificationFailed );
         }
+
+        await Console.Error.WriteLineAsync( "HarfBuzzSharp.Font.Shape" );
+        var shapedGlyphs = VerifyShaping( fontBytes );
 
         var licenses = BundledAssets.LicenseNames.Select( name => new BundledLicense( name, BundledAssets.License( name ).Length ) ).ToArray();
         if ( licenses.Any( license => license.Characters < MinimumLicenseCharacters ) )
@@ -75,7 +79,8 @@ internal static partial class DistributionVerification
             image.Height,
             typeface.FamilyName,
             [ InterfaceLanguageSetting.EnglishTag, serbian.Name ],
-            licenses ),
+            licenses,
+            shapedGlyphs ),
             ReportJson.Default.DistributionReport );
         if ( reportPath is not null )
         {
@@ -83,6 +88,35 @@ internal static partial class DistributionVerification
         }
 
         Console.WriteLine( report );
+    }
+
+    // Issue #516: use the same bundled font through the native HarfBuzz library in the shipped package.
+    private static int VerifyShaping( byte[] fontBytes )
+    {
+        using var stream = new MemoryStream( fontBytes );
+        using var blob = HarfBuzzSharp.Blob.FromStream( stream );
+        using var face = new HarfBuzzSharp.Face( blob, 0 );
+        using var font = new HarfBuzzSharp.Font( face );
+        using var buffer = new HarfBuzzSharp.Buffer();
+        var sample = "BookProof"u8;
+        buffer.AddUtf8( sample );
+        buffer.GuessSegmentProperties();
+        font.SetFunctionsOpenType();
+        font.Shape( buffer );
+        var glyphs = buffer.GetGlyphInfoSpan();
+        if ( glyphs.Length != sample.Length || buffer.GetGlyphPositionSpan()[ 0 ].XAdvance <= 0 )
+        {
+            throw new InvalidDataException( UiText.NativeTextShapingVerificationFailed );
+        }
+        foreach ( var glyph in glyphs )
+        {
+            if ( glyph.Codepoint == 0 )
+            {
+                throw new InvalidDataException( UiText.NativeTextShapingVerificationFailed );
+            }
+        }
+
+        return glyphs.Length;
     }
 
     private sealed record BundledLicense( string Name, int Characters );
@@ -100,7 +134,8 @@ internal static partial class DistributionVerification
         int ImageHeight,
         string Font,
         string[] InterfaceLanguages,
-        BundledLicense[] Licenses );
+        BundledLicense[] Licenses,
+        int ShapedGlyphs );
 
     [ JsonSourceGenerationOptions( WriteIndented = true ) ]
     [ JsonSerializable( typeof( DistributionReport ) ) ]

@@ -1424,6 +1424,9 @@ ID: {1}
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Провера изворног PDF-а, слика и фонтова није успела.</value>
   </data>
+  <data name="NativeTextShapingVerificationFailed" xml:space="preserve">
+    <value>Провера обликовања текста помоћу нативне библиотеке није успела.</value>
+  </data>
   <data name="NewStyle" xml:space="preserve">
     <value>Нови стил</value>
   </data>
