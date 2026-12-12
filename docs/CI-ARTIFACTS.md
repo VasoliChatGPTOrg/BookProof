@@ -61,13 +61,16 @@ into an exact-version PackageReference. Direct ProjectReference to a registered 
 rejected in integrated mode. Module package tests must consume the package through the
 same reference mechanism. The shared builder rejects undeclared module dependencies
 and direct, unlocked PackageReference entries to registered packages. The planner builds only unavailable fingerprints, in topological
-order, using a shared inspect/build/pack/test implementation. Independent ready modules run
-concurrently in isolated worktrees; each module waits only for its declared dependencies.
+order. Each module has a named Actions matrix job using the same reusable workflow.
+Only modules with identical prerequisites can share a matrix, and producers get their own
+job so consumers can start as soon as their inputs are ready. Each worker verifies the
+upstream packages from this run before consulting its own cache. After changing the module
+registry, run `python3 scripts/module_matrix.py workflow --write`; the planning job checks
+that the committed job graph matches the registry.
 Every new package must pass its own source inspection before Release build, and package tests
 have their own inspection before test execution. The Debug bootstrap exists only for analysis;
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate
-to downstream module fingerprints. On a full verified cache hit, the module job assembles the
-composition without starting the SDK or inspection tools. Receipts and the composition lock record the
+to downstream module fingerprints. On a full verified cache hit, each module job skips the SDK and inspection tools, and a final job verifies the complete composition. Receipts and the composition lock record the
 source commit, input fingerprint and SHA-256 of the tested package. Cache reuse retains the package's
 original source commit. The package must contain each declared runtime or analyzer asset at its
 expected NuGet path. Missing or invalid receipts require the normal inspection, build and test path.
@@ -83,10 +86,12 @@ registry and graph-aware per-platform/edition impact selection remain follow-up 
 ### Verification order
 
 During modularization, pushes, pull requests, tags and ordinary manual runs end after
-the module job uploads the verified composition. A failed module still fails the run
-and retains its reports and available cleanup patches. To run the full pipeline for
+the verified composition is uploaded. A failed module retains its reports. When cleanup
+produces a verified patch, that module's publisher immediately pushes it on a trusted
+branch. Independent modules continue. Concurrent pushes preserve newer work and defer
+changed module inputs to their new revision. The original revision keeps its failure. To run the full pipeline for
 a specific revision, select **Run integration checks and distribution after module verification**
-in the manual workflow. A module-only result covers the module job on Linux. The macOS
+in the manual workflow. A module-only result covers the Linux module jobs. The macOS
 fixtures, cross-module tests, application checks and distribution run in the full pipeline.
 
 Plan changed modules first. Each missing module version goes through mandatory scoped cleanup, its own quality gates (InspectCode, Qodana and CodeQL), candidate compilation and own tests before the package is promoted. Independent modules may run concurrently. Inter-module contract tests are a separate matrix, keyed by declared input fingerprints and exact dependency versions. Only after they pass does mandatory integrated cleanup run. A changed cleanup patch must be committed to a new SHA; PRs/tags/missing credentials fail closed with a patch. Integrated Qodana, InspectCode and CodeQL analyze the filtered solution with exact binary dependencies, not the module source. Existing monolithic Qodana baseline stays in effect with zero registered modules; once modular, local and integrated scopes use zero findings and the periodic full-source review checks global findings without changing the historical baseline. Candidate test compilation is necessary before tests; final deliverables/releases are gated by successful verification.

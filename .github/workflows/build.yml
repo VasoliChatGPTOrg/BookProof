@@ -91,7 +91,9 @@ jobs:
           PYTHONPATH=scripts python3 -c 'import json; from package import RUNTIMES; print("runtimes=" + json.dumps(RUNTIMES))' >> "$GITHUB_OUTPUT"
       - name: Plan immutable module composition
         id: module-plan
-        run: python3 scripts/module_build.py plan
+        run: |
+          python3 scripts/module_matrix.py workflow
+          python3 scripts/module_build.py plan
       - name: Record the immutable batch
         env:
           BUILD_VERSION: ${{ steps.version.outputs.version }}
@@ -100,74 +102,100 @@ jobs:
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
 
-  # Zero modules bypass this stage. Independent modules use isolated worktrees;
-  # each module is inspected before its production build and owns its tests.
+  # Generated module jobs (scripts/module_matrix.py workflow --write).
+  build-bookproof-module-composition:
+    name: ${{ matrix.module }}
+    needs: [prepare, build-bookproof-module-generators]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.Composition]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: 'module-package-BookProof.Module.Generators'
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  build-bookproof-module-core:
+    name: ${{ matrix.module }}
+    needs: [prepare, build-bookproof-module-generators]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.Core]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: 'module-package-BookProof.Module.Generators'
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  build-bookproof-module-generators:
+    name: ${{ matrix.module }}
+    needs: [prepare]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.Generators]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ''
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  build-bookproof-module-lexicon:
+    name: ${{ matrix.module }}
+    needs: [prepare]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.Lexicon]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ''
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  build-bookproof-module-print:
+    name: ${{ matrix.module }}
+    needs: [prepare, build-bookproof-module-core]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.Print, BookProof.Module.Zotero]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: 'module-package-{BookProof.Module.Core,BookProof.Module.Generators}'
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
   module-builds:
-    name: Module cleanup, quality, tests and package
-    needs: prepare
+    name: Verified module composition
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-print]
+  # End generated module jobs.
     if: needs.prepare.outputs.has_modules == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Restore previously built immutable module packages
-        id: module-cache
-        uses: actions/cache/restore@v5
+      - name: Collect this run's verified packages
+        uses: actions/download-artifact@v7
         with:
+          pattern: module-package-*
           path: .bookproof/module-cache
-          key: bookproof-modules-v1-${{ needs.prepare.outputs.module_key }}
-          restore-keys: bookproof-modules-v1-
-      - name: Verify all required cached packages and receipts
-        id: module-cache-status
-        run: python3 scripts/module_build.py cache-status
-      - uses: actions/setup-dotnet@v6
-        if: steps.module-cache-status.outputs.all_verified == 'false'
-        env:
-          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
-        with:
-          dotnet-version: '11.0.100'
-      - name: Install shared module inspection tools
-        if: steps.module-cache-status.outputs.all_verified == 'false'
-        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
-      - uses: github/codeql-action/setup-codeql@v4
-        if: steps.module-cache-status.outputs.all_verified == 'false'
-        id: module-codeql
-        with:
-          languages: csharp
-      - name: Clean, inspect, test and build the ready modules; lock integrated references
-        if: steps.module-cache-status.outputs.all_verified == 'false'
-        env:
-          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
-        run: python3 scripts/module_build.py build --jb "$RUNNER_TEMP/resharper/jb" --codeql "${{ steps.module-codeql.outputs.codeql-path }}" --workers 2
-      - name: Lock the composition using verified packages
-        if: steps.module-cache-status.outputs.all_verified == 'true'
+          merge-multiple: true
+      - name: Verify receipts and lock the complete composition
         run: python3 scripts/module_build.py build --cache-only
-      - name: Retain verified module cleanup patches
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: module-cleanup-patches
-          path: |
-            .bookproof/module-reports/**/*.patch
-            .bookproof/module-reports/**/*.ready
-          include-hidden-files: true
-          if-no-files-found: ignore
-      - name: Retain per-module inspection reports
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: module-inspection-reports
-          path: .bookproof/module-reports/
-          include-hidden-files: true
-          if-no-files-found: ignore
-      - name: Save verified module packages
-        if: ${{ !cancelled() && steps.module-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('.bookproof/module-cache/*.nupkg.json') != '' }}
-        uses: actions/cache/save@v5
-        with:
-          path: .bookproof/module-cache
-          key: ${{ job.status == 'success' && format('bookproof-modules-v1-{0}', needs.prepare.outputs.module_key) || format('bookproof-modules-v1-partial-{0}-{1}', github.run_id, github.run_attempt) }}
       - name: Publish the exact package composition for platform jobs
         uses: actions/upload-artifact@v7
         with:
@@ -175,39 +203,6 @@ jobs:
           path: .bookproof/modules/
           include-hidden-files: true
           if-no-files-found: error
-
-  # A module cleanup patch is a new source revision, not a successful build of
-  # the old revision. The writer never executes downloaded patches as scripts.
-  module-fixes:
-    name: Commit verified module cleanup patches
-    needs: [prepare, module-builds]
-    if: ${{ inputs.run_integration && !cancelled() && needs.module-builds.result == 'failure' && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v7
-        continue-on-error: true
-        with:
-          name: module-cleanup-patches
-          path: ${{ runner.temp }}/module-cleanup-patches
-      - name: Apply only verified scoped patches
-        run: python3 scripts/publish_module_cleanup.py "$RUNNER_TEMP/module-cleanup-patches"
-      - name: Commit corrections and trigger the new immutable run
-        env:
-          GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-        run: |
-          if git diff --cached --quiet HEAD; then exit 0; fi
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::error::AUTOFIX_TOKEN is required to commit verified corrections."
-            exit 1
-          fi
-          gh auth setup-git
-          current=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
-          test "$current" = "$GITHUB_SHA"
-          git -c user.name="BookProof AutoFix" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Apply verified module source cleanup"
-          git push origin "HEAD:$GITHUB_REF"
 
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})

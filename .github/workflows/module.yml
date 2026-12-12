@@ -1,0 +1,137 @@
+name: Verify one BookProof module
+on:
+  workflow_call:
+    inputs:
+      module:
+        required: true
+        type: string
+      upstream_pattern:
+        type: string
+        default: ''
+    secrets:
+      QODANA_TOKEN:
+        required: false
+      AUTOFIX_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Cleanup, quality, tests and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      MODULE_ID: ${{ inputs.module }}
+    outputs:
+      patch: ${{ steps.patch.outputs.present }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Download verified packages from this run
+        if: inputs.upstream_pattern != ''
+        uses: actions/download-artifact@v7
+        with:
+          pattern: ${{ inputs.upstream_pattern }}
+          path: .bookproof/module-upstream
+          merge-multiple: true
+      - name: Verify upstream packages and compute module cache key
+        id: cache-key
+        run: python3 scripts/module_matrix.py key --module "$MODULE_ID"
+      - name: Restore this module's package and receipt
+        uses: actions/cache/restore@v5
+        with:
+          path: .bookproof/module-cache
+          key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-
+      - name: Verify cached package and its tested dependencies
+        id: receipt
+        run: python3 scripts/module_matrix.py status --module "$MODULE_ID"
+      - uses: actions/setup-dotnet@v6
+        if: steps.receipt.outputs.verified == 'false'
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: '11.0.100'
+      - name: Install module inspection tools
+        if: steps.receipt.outputs.verified == 'false'
+        run: dotnet tool install --tool-path "$RUNNER_TEMP/resharper" JetBrains.ReSharper.GlobalTools --version 2026.3.0.2 --allow-roll-forward
+      - uses: github/codeql-action/setup-codeql@v4
+        if: steps.receipt.outputs.verified == 'false'
+        id: codeql
+        with:
+          languages: csharp
+      - name: Clean, inspect, build and test the module
+        if: steps.receipt.outputs.verified == 'false'
+        env:
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+          CODEQL: ${{ steps.codeql.outputs.codeql-path }}
+        run: python3 scripts/module_matrix.py build --module "$MODULE_ID" --jb "$RUNNER_TEMP/resharper/jb" --codeql "$CODEQL"
+      - name: Identify a verified cleanup patch
+        id: patch
+        if: failure()
+        run: |
+          if compgen -G ".bookproof/module-reports/$MODULE_ID/*.ready" > /dev/null; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retain verified cleanup patch
+        if: failure() && steps.patch.outputs.present == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-cleanup-${{ inputs.module }}
+          path: |
+            .bookproof/module-reports/${{ inputs.module }}/*.patch
+            .bookproof/module-reports/${{ inputs.module }}/*.ready
+          include-hidden-files: true
+          overwrite: true
+          if-no-files-found: error
+      - name: Publish verified package for dependent modules
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-package-${{ inputs.module }}
+          path: |
+            .bookproof/module-cache/${{ steps.cache-key.outputs.filename }}
+            .bookproof/module-cache/${{ steps.cache-key.outputs.filename }}.json
+          include-hidden-files: true
+          overwrite: true
+          if-no-files-found: error
+      - name: Cache the tested package for later runs
+        if: steps.receipt.outputs.verified == 'false' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/module-cache
+          key: bookproof-module-v2-${{ steps.cache-key.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Retain module inspection reports
+        if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-inspections-${{ inputs.module }}
+          path: .bookproof/module-reports/
+          include-hidden-files: true
+          overwrite: true
+          if-no-files-found: ignore
+
+  publish-cleanup:
+    name: Push verified cleanup
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.result == 'failure' && needs.verify.outputs.patch == 'true' && github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@v7
+        with:
+          name: module-cleanup-${{ inputs.module }}
+          path: ${{ runner.temp }}/cleanup/${{ inputs.module }}
+      - name: Push this module's verified corrections
+        env:
+          MODULE_ID: ${{ inputs.module }}
+          GH_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+        run: |
+          : "${GH_TOKEN:?AUTOFIX_TOKEN is required to push verified cleanup}"
+          gh auth setup-git
+          python3 scripts/publish_module_cleanup.py "$RUNNER_TEMP/cleanup" --module "$MODULE_ID" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"

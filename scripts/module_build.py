@@ -32,7 +32,7 @@ INTEGRATION_TESTS = {'tests/BookProof.Tests/BookProof.Tests.csproj',
 GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'Directory.Packages.props', 'NuGet.Config', 'nuget.config',
                  'scripts/module_build.py', 'scripts/check_sarif.py',
-                 'BookProof.slnx.DotSettings', '.github/workflows/build.yml',
+                 'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module_matrix.py',
                  'scripts/auto_cleanup.py', 'scripts/format_code.py', 'tools/BookProof.CodeMetrics',
                  'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml', *PACKAGE_DOCUMENTS)
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
@@ -367,6 +367,17 @@ def package_name(module):
     return module['id'] + '.' + module['version'] + '.nupkg'
 
 
+def cache_tested_package(root, module, package, source_commit, tested_dependencies):
+    cache = root / CACHE
+    cache.mkdir(parents=True, exist_ok=True)
+    destination = cache / package_name(module)
+    shutil.copy2(package, destination)
+    receipt = {'fingerprint': module['fingerprint'], 'sha256': file_sha(destination),
+               'source_commit': source_commit, 'tested_dependencies': tested_dependencies}
+    destination.with_suffix('.nupkg.json').write_text(json.dumps(receipt))
+    return receipt
+
+
 def cached_receipt(root, module, tested_dependencies):
     package = root / CACHE / package_name(module)
     return verified_receipt(package, package.with_suffix('.nupkg.json'), module, tested_dependencies)
@@ -496,13 +507,9 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
 
     def record(m, destination, evidence=None):
         name = package_name(m)
-        package, receipt = cache / name, cache / (name + '.json')
         reused = evidence is not None
         if not reused:
-            shutil.copy2(destination, package)
-            evidence = {'fingerprint': m['fingerprint'], 'sha256': file_sha(package), 'source_commit': source_commit,
-                        'tested_dependencies': tested_hashes(m['id'])}
-            receipt.write_text(json.dumps(evidence))
+            evidence = cache_tested_package(root, m, destination, source_commit, tested_hashes(m['id']))
         finished[m['id']] = {'id': m['id'], 'version': m['version'],
                              'dependencies': m['resolved_dependencies'], 'package': name,
                              **evidence}

@@ -18,7 +18,8 @@ class ModuleIterationTests(unittest.TestCase):
     def test_downstream_jobs_cannot_run_after_module_only_success_or_failure(self):
         pipeline = jobs()
         conditions = {name: re.search(r'^    if: (.+(?:\n      .+)?)', job, re.MULTILINE)[1]
-                      for name, job in pipeline.items() if name not in {'prepare', 'module-builds', 'cleanup-review'}}
+                      for name, job in pipeline.items() if name not in {'prepare', 'module-builds', 'cleanup-review'}
+                      and 'uses: ./.github/workflows/module.yml' not in job}
         gated = {name for name, condition in conditions.items() if 'inputs.run_integration && ' in condition}
         # A skipped prerequisite cannot satisfy a downstream job's required success condition.
         while remaining := conditions.keys() - gated:

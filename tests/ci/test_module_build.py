@@ -691,11 +691,12 @@ class ModuleBuildTests(unittest.TestCase):
             package = package_name(next(m for m in composition['modules'] if m['id'] in verified))
             self.assertEqual({package, package + '.json'}, {file.name for file in cache.iterdir()})
 
-        workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        cache_save = workflow.split('name: Save verified module packages', 1)[1].split('name: Publish the exact package composition', 1)[0]
-        self.assertIn('!cancelled()', cache_save)
-        self.assertIn("hashFiles('.bookproof/module-cache/*.nupkg.json') != ''", cache_save)
-        self.assertIn('bookproof-modules-v1-partial-', cache_save)
+        # MOD-23: each successful matrix member now saves its own evidence even if a sibling fails.
+        workflow = (ROOT / '.github/workflows/module.yml').read_text()
+        cache_save = workflow.split('name: Cache the tested package', 1)[1].split('- name:', 1)[0]
+        self.assertIn("steps.receipt.outputs.verified == 'false'", cache_save)
+        self.assertIn('uses: actions/cache/save@', cache_save)
+        self.assertIn('steps.cache-key.outputs.key', cache_save)
 
     def test_module_test_projects_cannot_be_shared_or_integration_hosts(self):
         a, b = module('A'), module('B')
@@ -716,13 +717,13 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_module_job_checks_receipts_before_deciding_whether_to_start_scanners(self):
         # #670: cache service hits alone do not authorize skipping verification.
-        workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        job = workflow.split('\n  module-builds:\n', 1)[1].split('\n  module-fixes:\n', 1)[0]
-        probe = job.index('python3 scripts/module_build.py cache-status')
+        job = (ROOT / '.github/workflows/module.yml').read_text()
+        probe = job.index('python3 scripts/module_matrix.py status')
         self.assertLess(probe, job.index('github/codeql-action/setup-codeql@v4'))
-        self.assertIn("if: steps.module-cache-status.outputs.all_verified == 'true'\n"
-                      '        run: python3 scripts/module_build.py build --cache-only', job)
-        self.assertIn('python3 scripts/module_build.py build --jb', job)
+        for step in ('actions/setup-dotnet@', 'github/codeql-action/setup-codeql@', 'Install module inspection tools',
+                     'Clean, inspect, build and test the module'):
+            self.assertIn("if: steps.receipt.outputs.verified == 'false'", job.split(step, 1)[1].split('\n      - ', 1)[0])
+        self.assertIn('python3 scripts/module_matrix.py build', job)
 
     def test_native_module_jobs_fetch_owned_fixtures_only_after_a_cache_miss(self):
         # #667: a native suite uses the verified packages and only fetches its own checkout inputs.
