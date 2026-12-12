@@ -61,10 +61,23 @@ public static partial class BibliographyGeneration
     }
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>
-    public static string? GeneratedIn( Book revision ) =>
-        revision.Documents.FirstOrDefault( document => document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).Any( section =>
-            BibliographySemantics.IsGeneratedContainer( section.LocalName, section.NamespaceUri, section.GetAttribute( MarkupAttributes.DataBookproofGenerated ),
-                section.GetAttribute( MarkupAttributes.Class ) ) ) == true )?.Path;
+    public static string? GeneratedIn( Book revision ) => GeneratedIn( revision, CancellationToken.None );
+
+    /// <summary>Finds the first generated bibliography in reading order, checking for cancellation before each chapter.</summary>
+    public static string? GeneratedIn( Book revision, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        foreach ( var document in revision.Documents )
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( document.Dom.Body?.QuerySelectorAll( BibliographySemantics.GeneratedContainers ).Any( section =>
+                BibliographySemantics.IsGeneratedContainer( section.LocalName, section.NamespaceUri, section.GetAttribute( MarkupAttributes.DataBookproofGenerated ),
+                    section.GetAttribute( MarkupAttributes.Class ) ) ) == true )
+                return document.Path;
+        }
+
+        return null;
+    }
 
     internal static bool ContainsGeneratedSection( string source, CancellationToken ct ) =>
         SourceXml.Read( source, ct ).Any( IsGeneratedSection );

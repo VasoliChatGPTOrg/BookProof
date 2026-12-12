@@ -27,7 +27,7 @@ public static partial class BibliographyGeneration
     /// </summary>
     internal static async Task<( Book Book, string Path )> PlaceAsync( Book book, GeneratedBibliography bibliography, BibliographyPlacement placement, CancellationToken ct )
     {
-        if ( GeneratedIn( book ) is { } existing )
+        if ( GeneratedIn( book, ct ) is { } existing )
         {
             throw new BookOperationRefusedException( ErrorText.Format( ErrorText.BibliographyAlreadyGenerated, existing ) );
         }

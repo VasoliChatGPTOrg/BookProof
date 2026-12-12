@@ -254,6 +254,11 @@ internal sealed partial class CoreSuite
                 Check( inserted.Text.Contains( authored, StringComparison.Ordinal ), "The inserted section changed the authored content" );
                 await book.ReplaceDocumentSourceAsync( path, inserted.Text );
                 Check( BibliographyGeneration.GeneratedIn( book ) == path );
+
+                // Issue #393: a cancelled bibliography preview must stop scanning without touching the chapter.
+                var beforeScan = book.GetDocumentSource( path );
+                Check( Throws<OperationCanceledException>( () => BibliographyGeneration.GeneratedIn( book, new( true ) ) ) &&
+                    book.GetDocumentSource( path ) == beforeScan, "A cancelled scan returned a bibliography or changed its source" );
             } );
 
         // Issue #393 (no citations, unresolved record, repeated generation/idempotence; preserve manually authored bibliography;

@@ -191,7 +191,7 @@ public static partial class CitationRefresh
         var snapshot = BookRevision.Capture( revision );
         var choice = CitationStyles.Choice( library, ct );
         var order = CitationReadingOrder.Of( library, revision, ct );
-        var bibliography = BibliographyGeneration.GeneratedIn( revision );
+        var bibliography = BibliographyGeneration.GeneratedIn( revision, ct );
         if ( order.Citations.IsEmpty && bibliography is null )
         {
             throw new BookOperationRefusedException( ErrorText.CitationRefreshHasNothing );
