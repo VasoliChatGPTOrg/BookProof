@@ -1,0 +1,63 @@
+using System.Collections.Immutable;
+
+namespace Vipl.BookProof.References.Tests;
+
+internal sealed partial class ReferenceSuite
+{
+    // #659 and #387: a transport may finish after its search was superseded, even when passed a cancellation token.
+    private sealed class DelayedLibrary( Func<Task<ReferencePage>> respond ) : IReferenceProvider
+    {
+        public Task<ReferencePage> ItemsAsync( ReferenceQuery query, CancellationToken ct = default ) => respond();
+
+        public Task<ReferenceProviderState> CheckAsync( CancellationToken ct = default ) => throw new NotSupportedException();
+
+        public Task<ImmutableArray<ReferenceLibraryInfo>> LibrariesAsync( CancellationToken ct = default ) => throw new NotSupportedException();
+
+        public Task<ImmutableArray<ReferenceCollection>> CollectionsAsync( string library, CancellationToken ct = default ) => throw new NotSupportedException();
+    }
+
+    // #387 requires real cached records and cancellation. Neither a late page nor a late refusal may answer a cancelled search.
+    private static async Task CancelledLibraryRead()
+    {
+        var item = CitedWorks().Items[ 0 ];
+        ReferenceQuery query = new( item.Key.Library );
+        ReferencePage current = new( [ item ], 1, 0, 0 );
+        foreach ( var refused in new[] { false, true } )
+        {
+            TaskCompletionSource<ReferencePage> delayed = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            var response = delayed.Task;
+            var reader = new ReferenceLibraryReader( new DelayedLibrary( () => response ) );
+            using var cancellation = new CancellationTokenSource();
+            var first = reader.ReadAsync( query, cancellation.Token );
+            await cancellation.CancelAsync();
+            // The replacement search and the later offline lookup have independent lifetimes.
+            response = Task.FromResult( current );
+            Check( ( await reader.ReadAsync( query, CancellationToken.None ) ).Page == current );
+
+            if ( refused )
+            {
+                delayed.SetException( Offline() );
+            }
+            else
+            {
+                delayed.SetResult( new( [], 0, 0, 0 ) );
+            }
+            try
+            {
+                await first;
+            }
+            catch ( OperationCanceledException error )
+            {
+                Check( error.CancellationToken == cancellation.Token );
+            }
+            Check( first.IsCanceled, "A superseded search returned a late result" );
+
+            response = Task.FromException<ReferencePage>( Offline() );
+            var offline = await reader.ReadAsync( query, CancellationToken.None );
+            Check( offline.Offline && offline.Page == current, "A cancelled search replaced the current cached library page" );
+        }
+        return;
+
+        static ReferenceProviderException Offline() => new( ReferenceProviderStatus.NotRunning, "Offline" );
+    }
+}

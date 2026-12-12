@@ -29,6 +29,7 @@ public sealed class ReferenceLibraryReader( IReferenceProvider provider )
     public async Task<ReferenceReading> ReadAsync( ReferenceQuery query, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( query );
+        ct.ThrowIfCancellationRequested();
         query = query with
         {
             Search = string.IsNullOrWhiteSpace( query.Search ) ? null : query.Search.Trim()
@@ -36,11 +37,14 @@ public sealed class ReferenceLibraryReader( IReferenceProvider provider )
         try
         {
             var page = await provider.ItemsAsync( query, ct ).ConfigureAwait( false );
+            // A provider can complete after the workspace has already replaced this search.
+            ct.ThrowIfCancellationRequested();
             Remember( query, page );
             return new( page, false );
         }
         catch ( ReferenceProviderException error )
         {
+            ct.ThrowIfCancellationRequested();
             return new( _pages.TryGetValue( query, out var remembered ) ? remembered.Page : Remembered( query ), true, error.Status );
         }
     }
