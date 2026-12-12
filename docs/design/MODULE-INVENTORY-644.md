@@ -788,6 +788,32 @@ registered package, its lines leave this breakdown. Test and tool sources
 appear separately in the ownership table. The reduced-edition measurement
 below uses MSBuild to answer a different question about omission at build time.
 
+### StudioWindow and the remaining host at `367149f9`
+
+The preparation summary breaks down the StudioWindow files already included
+in the Studio row. It counts `StudioWindow.cs` and `StudioWindow.*.cs` under
+`src/BookProof.App/Studio/` by their first subfolder. Nested files and linked
+sources count once. A folder leaves this table when a registered module
+takes ownership. The percentages use the remaining host source as their
+denominator. Folder names describe where the code lives today.
+
+| Measurement | Nonblank C# lines |
+| --- | ---: |
+| Seven registered packages | 60,565 of 113,656 (53.3%) |
+| Packages outside Core and Generators | 8,435 of 61,526 (13.7%) |
+| Application code still in integration | 53,091 |
+| StudioWindow subset of integration | 25,629 (48.3%) |
+| Editing and Documents subset of StudioWindow | 9,004 |
+| Shell and Ribbon subset of StudioWindow | 6,415 |
+| Desktop root, Startup and platform heads | 1,469 |
+
+The desktop Compile items at this revision cover 52,584 lines in 482
+files. Disabling Lexicon and References also disables Zotero and removes
+2,699 lines in 40 files. The resulting desktop and the nine platform
+files together contain 50,392 lines. Startup, dependency wiring, platform
+entry points and shared UI still span several folders. A final host size
+depends on which of those responsibilities move into modules.
+
 ### Application composition at `a02f07b4`
 
 The seven producers include the build-time generator. Excluding platform

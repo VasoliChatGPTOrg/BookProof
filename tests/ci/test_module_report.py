@@ -59,6 +59,38 @@ class ModuleReportTests(unittest.TestCase):
             self.assertIn('**22** nonblank application lines in 11 files', packaged)
             self.assertIn('| Other desktop folders | 1 | 2 |', packaged)
 
+    def test_studio_window_breakdown_is_a_subset_of_current_integration(self):
+        # #644: locate the largest StudioWindow areas while counting linked platform sources once.
+        # Similar names, helpers and a packaged subfolder must not inflate the remaining window size.
+        studio = 'src/BookProof.App/Studio/'
+        files = {studio + 'Editing/Code/StudioWindow.Selection.cs': 4,
+                 studio + 'Editing/StudioWindow.Edit.cs': 1,
+                 studio + 'Shell/StudioWindow.cs': 5,
+                 studio + 'StudioWindow.Start.cs': 2,
+                 studio + 'Shell/StudioWindowHelper.cs': 3,
+                 'src/BookProof.App/StudioTools/StudioWindow.Fake.cs': 1,
+                 'tests/Desktop/StudioWindow.Fake.cs': 9}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, count in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('// fixture\n\n' * count, encoding='utf-8')
+            report = scope_report(root, [*files, studio + 'Shell/StudioWindow.cs'], {'modules': []})
+            self.assertIn('**16** nonblank application lines in 6 files', report)
+            self.assertIn('**12** lines in 4 StudioWindow files (75.0% of integration)', report)
+            self.assertIn('| Editing | 2 | 5 |', report)
+            self.assertIn('| Studio root | 1 | 2 |', report)
+            self.assertLess(report.index('| Editing |'), report.index('| Shell |'))
+
+            feature = module('Editing')
+            feature['project'] = studio + 'Editing/Editor.csproj'
+            packaged = scope_report(root, files, {'modules': [feature]})
+            self.assertIn('**7** lines in 2 StudioWindow files (63.6% of integration)', packaged)
+            self.assertNotIn('| Editing |', packaged)
+            only_tests = scope_report(root, ['tests/Desktop/StudioWindow.Fake.cs'], {'modules': []})
+            self.assertNotIn('StudioWindow', only_tests)
+
     def test_report_distinguishes_feature_extraction_from_core_and_build_tools(self):
         # #644: the large mandatory Core and the generator can mask how much of the shell is still integrated.
         # Resolve the package roots from the manifest, including a relocated Core and a shared linked source.

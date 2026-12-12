@@ -53,19 +53,39 @@ def host_area(path):
     return folder if folder in ('Studio', 'Dialogs') else 'Other desktop folders'
 
 
+def area_table(areas):
+    """Order by remaining work, breaking ties consistently across file enumeration orders."""
+    yield ''
+    yield '| Source location | Files | C# lines |'
+    yield '| --- | ---: | ---: |'
+    for area, counts in sorted(areas.items(), key=lambda item: (-sum(item[1]), item[0])):
+        yield f'| {area} | {len(counts):,} | {sum(counts):,} |'
+
+
 def host_breakdown(paths, sizes):
     """Describe the source that has not yet moved to a registered package."""
     areas = {}
+    window = {}
     for path in paths:
-        areas.setdefault(host_area(path), []).append(sizes[path])
+        area = host_area(path)
+        areas.setdefault(area, []).append(sizes[path])
+        if area == 'Studio' and Path(path).name.startswith('StudioWindow.'):
+            relative = path.removeprefix('src/BookProof.App/Studio/')
+            folder, separator, _ = relative.partition('/')
+            window.setdefault(folder if separator else 'Studio root', []).append(sizes[path])
     total = sum(sizes[path] for path in paths)
     rows = ['', '### Application code in integration', '',
             f'**{total:,}** nonblank application lines in {len(paths):,} files remain outside registered packages.']
     if areas:
-        rows.extend(['', '| Source location | Files | C# lines |', '| --- | ---: | ---: |'])
-        for area, counts in sorted(areas.items(), key=lambda item: (-sum(item[1]), item[0])):
-            rows.append(f'| {area} | {len(counts):,} | {sum(counts):,} |')
+        rows.extend(area_table(areas))
         rows.extend(['', 'Startup and platform files are a reference point. Other folders still contain routing and lifecycle code.'])
+    if window:
+        lines = sum(map(sum, window.values()))
+        files = sum(map(len, window.values()))
+        share = f'{lines / total:.1%}' if total else 'n/a'
+        rows.extend(['', '#### StudioWindow by folder', '',
+                     f'The Studio row includes **{lines:,}** lines in {files:,} StudioWindow files ({share} of integration).'])
+        rows.extend(area_table(window))
     return rows
 
 
