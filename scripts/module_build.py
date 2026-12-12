@@ -524,16 +524,19 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
                 if failures:
                     break
                 raise RuntimeError('No ready module; invalid dependency graph')
+
+    # The workflow also saves partial results after a failed build. Only files
+    # accepted for this composition should take space in that retry cache.
+    keep = {entry['package'] for entry in finished.values()}
+    keep |= {name + '.json' for name in keep}
+    for path in cache.iterdir():
+        if path.is_file() and path.name not in keep:
+            path.unlink()
     if failures:
         failed = sorted(failures)
         raise RuntimeError(f"Module verification failed: {', '.join(failed)}") from failures[failed[0]]
     locked = [finished[m['id']] for m in composition['modules']]
     lock.write_text(json.dumps({'schema': 1, 'modules': locked}, indent=2) + '\n')
-    keep = {x['package'] for x in locked}
-    keep |= {name + '.json' for name in keep}
-    for path in cache.iterdir():
-        if path.is_file() and path.name not in keep:
-            path.unlink()
     return locked
 
 

@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, file_sha, WORK, CACHE, SOURCE_REPOSITORY
+from module_build import plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, package_name, file_sha, WORK, CACHE, SOURCE_REPOSITORY
 from check_sarif import findings
 from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
@@ -601,6 +601,10 @@ class ModuleBuildTests(unittest.TestCase):
             lock = root / WORK / 'composition.lock.json'
             lock.parent.mkdir(parents=True)
             lock.write_text('obsolete composition')
+            cache = root / CACHE
+            cache.mkdir(parents=True)
+            (cache / 'old.nupkg').write_bytes(b'obsolete package')
+            (cache / 'old.nupkg.json').write_text('{}')
 
             def fake_build(root, composition, m, jb, report_dir, codeql=None, *, source_commit):
                 built.append(m['id'])
@@ -617,7 +621,10 @@ class ModuleBuildTests(unittest.TestCase):
                     materialize(root, composition, workers=2, source_commit=FIRST_COMMIT)
             self.assertCountEqual(['BookProof.Module.A', 'BookProof.Module.C'], built)
             self.assertFalse(lock.exists())
-            self.assertEqual(['BookProof.Module.C'], list(cached_modules(root, composition)))
+            verified = cached_modules(root, composition)
+            self.assertEqual(['BookProof.Module.C'], list(verified))
+            package = package_name(next(m for m in composition['modules'] if m['id'] in verified))
+            self.assertEqual({package, package + '.json'}, {file.name for file in cache.iterdir()})
 
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         cache_save = workflow.split('name: Save verified module packages', 1)[1].split('name: Publish the exact package composition', 1)[0]
