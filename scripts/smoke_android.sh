@@ -16,6 +16,7 @@ hardware_profile=pixel
 port=5554
 boot_timeout=180
 startup_checks=10
+demo_checks=30
 export ANDROID_SERIAL="emulator-$port"
 if [[ -n ${ANDROID_HOME:-} ]]; then
     export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
@@ -97,6 +98,18 @@ for ((check = 0; check < startup_checks; check++)); do
     fi
     sleep 1
 done
+
+for ((check = 0; check < demo_checks; check++)); do
+    if timeout 5 adb logcat -d --pid="$app_pid" >"$output/demo.log" 2>&1 &&
+        grep -Fq 'BookProof demo loaded.' "$output/demo.log"; then
+        break
+    fi
+    sleep 1
+done
+if (( check == demo_checks )); then
+    printf 'The demo did not finish opening. See demo.log and logcat.txt.\n' >&2
+    exit 1
+fi
 
 adb shell dumpsys activity activities >"$output/activities.txt"
 if ! grep -E 'mResumedActivity|topResumedActivity' "$output/activities.txt" | grep -F "$package/" >/dev/null; then

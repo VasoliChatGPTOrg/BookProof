@@ -53,6 +53,8 @@ public partial class App : Application
                 {
                     window.StartupTask = window.LoadDemoLiveAsync();
                     await window.StartupTask;
+                    // The emulator smoke check reads this diagnostic after the demo workspace is ready.
+                    Console.WriteLine( "BookProof demo loaded." );
                 }
                 catch ( Exception ex )
                 {

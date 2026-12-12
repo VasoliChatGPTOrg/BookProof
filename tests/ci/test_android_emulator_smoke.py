@@ -43,6 +43,10 @@ case "$*" in
     printf '42\n' ;;
   'shell dumpsys activity activities')
     printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.MainActivity}\n' ;;
+  'logcat -d --pid=42')
+    if [[ $BOOKPROOF_SMOKE_TEST != 'demo-not-ready' ]]; then
+      printf 'I mono-stdout: BookProof demo loaded.\n'
+    fi ;;
   'exec-out screencap -p')
     if [[ $BOOKPROOF_SMOKE_TEST == 'bad-screenshot' ]]; then
       printf 'no framebuffer';
@@ -106,14 +110,16 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
         self.assertEqual(artifacts['avd-list.log'].strip(), 'bookproof-smoke')
         self.assertIn('package:com.google.android.gms.test', artifacts['play-services.txt'])
         self.assertIn('Status: ok', artifacts['launch.log'])
+        self.assertIn('BookProof demo loaded.', artifacts['demo.log'])
         self.assertIn('org.bookproof.app/.MainActivity', artifacts['activities.txt'])
         self.assertIn('application logs', artifacts['logcat.txt'])
         self.assertTrue(artifacts['workspace.png'].startswith(b'\x89PNG\r\n\x1a\n'))
 
-    # Issue #575 requires the installed APK and a screenshot. Keep diagnostics when either step fails.
-    def test_rejects_a_failed_install_or_non_png_screenshot(self):
+    # Issue #575 requires an installed APK, a loaded demo and a screenshot. Keep diagnostics when a step fails.
+    def test_preserves_diagnostics_when_install_demo_or_capture_fails(self):
         for scenario, message, diagnostic, detail in (
                 ('install-failed', 'failed to install', 'install.log', 'adb: install failed'),
+                ('demo-not-ready', 'demo did not finish opening', 'launch.log', 'Status: ok'),
                 ('bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer')):
             with self.subTest(scenario=scenario):
                 result, artifacts = self.run_smoke(scenario)
