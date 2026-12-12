@@ -85,6 +85,18 @@ internal sealed partial class CoreSuite
                 Check( unknown.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown } finding ] && finding.Message == ErrorText.PrintHyphenationNeedsTheBookLanguage && LineEndHyphens( unknown ) == 0
                        && ( await Print( nameless ) ).Layout.Findings.IsEmpty,
                     "A book without a language was hyphenated or the missing language was not reported once" );
+
+                // Issue #588 (language-sensitive diagnostics): a chapter declaration is sufficient without OPF language metadata.
+                const string narrow = PrintBreakBase + " p { padding: 0 45pt }";
+                var chapterLanguage = await PrintBodyBook( narrow, "", $"<p>{english} {english}</p>", null, bodyAttributes: " xml:lang='en'" );
+                var chapterPrint = ( await Print( chapterLanguage, ( "hyphenation", true ) ) ).Layout;
+                Check( chapterPrint.Findings.IsEmpty && LineEndHyphens( chapterPrint ) > 0,
+                    "The print did not use the declared chapter language" );
+
+                var partlyTagged = await PrintBodyBook( narrow, "", $"<p lang='en'>{english} {english}</p><p>{latin}</p>", null );
+                var mixedPrint = ( await Print( partlyTagged, ( "hyphenation", true ) ) ).Layout;
+                Check( mixedPrint.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown, DocumentPath: PrintStyleChapter } ] &&
+                    LineEndHyphens( mixedPrint ) > 0, "Untagged text hid the language of the tagged paragraph or was not reported at its chapter" );
                 Check( SameResources( multilingual, before ) && multilingual.Documents.All( document => !document.Dirty ), "Hyphenation changed the book" );
             } );
 

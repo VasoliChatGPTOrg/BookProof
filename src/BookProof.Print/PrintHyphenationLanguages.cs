@@ -22,24 +22,33 @@ internal static partial class PrintHyphenationLanguages
     /// <summary>
     /// The languages of the flow's body text, by the tags it states and in the order they first appear, none of
     /// whose long words the engine hyphenates, with the first source chapter that supplied a sample for each language.
-    /// Text without a language and a language without a long word are not judged.
+    /// Also identifies the first chapter with untagged text. A language without a long word is not probed.
     /// </summary>
-    internal static ImmutableArray<( string Language, string? DocumentPath )> WithoutPatterns( string xhtml, CancellationToken cancellationToken )
+    internal static ( string? UntaggedDocument, ImmutableArray<( string Language, string? DocumentPath )> WithoutPatterns ) Inspect(
+        string xhtml, CancellationToken cancellationToken )
     {
         using var document = new HtmlParser().ParseDocument( xhtml );
         if ( document.Body is not { } body )
-            return [];
+            return ( null, [] );
 
         var probes = new Dictionary<string, LanguageProbe>( StringComparer.OrdinalIgnoreCase );
         var order = new List<string>();
         var pending = new Stack<( INode Node, string? Language )>();
+        string? untaggedDocument = null;
         pending.Push( ( body, Language( document.DocumentElement ) ) );
         while ( pending.TryPop( out var item ) )
         {
             cancellationToken.ThrowIfCancellationRequested();
             if ( item.Node is IText text )
             {
-                Probe( text, item.Language, probes, order, cancellationToken );
+                if ( item.Language is { Length: > 0 } tag )
+                {
+                    Probe( text, tag, probes, order, cancellationToken );
+                }
+                else if ( untaggedDocument is null && !string.IsNullOrWhiteSpace( text.Data ) )
+                {
+                    untaggedDocument = SourcePath( text );
+                }
                 continue;
             }
 
@@ -53,7 +62,8 @@ internal static partial class PrintHyphenationLanguages
             }
         }
 
-        return [ .. order.Where( tag => probes[ tag ] is { Words.Count: > 0, Breaks: false } ).Select( tag => ( tag, probes[ tag ].DocumentPath ) ) ];
+        return ( untaggedDocument,
+            [ .. order.Where( tag => probes[ tag ] is { Words.Count: > 0, Breaks: false } ).Select( tag => ( tag, probes[ tag ].DocumentPath ) ) ] );
     }
 
     /// <summary>The language an element states for itself, by <c>lang</c> or <c>xml:lang</c>; null where it states none.</summary>
@@ -61,12 +71,9 @@ internal static partial class PrintHyphenationLanguages
         ( element.GetAttribute( MarkupAttributes.Lang ) ?? element.GetAttribute( MarkupAttributes.XmlLang ) ) is { Length: > 0 } tag ? tag.Trim() : null;
 
     /// <summary>Asks the engine's hyphenator to break the long words of one text in its language until one breaks or the probe of that language is spent.</summary>
-    private static void Probe( IText text, string? language, Dictionary<string, LanguageProbe> probes, List<string> order,
+    private static void Probe( IText text, string language, Dictionary<string, LanguageProbe> probes, List<string> order,
         CancellationToken cancellationToken )
     {
-        if ( string.IsNullOrEmpty( language ) )
-            return;
-
         if ( !probes.TryGetValue( language, out var probe ) )
         {
             probe = new();
@@ -82,7 +89,7 @@ internal static partial class PrintHyphenationLanguages
             if ( word.Length < ShortestProbedWord )
                 continue;
 
-            probe.DocumentPath ??= text.ParentElement?.Closest( PrintFlow.BookDocuments )?.GetAttribute( PrintFlow.DocumentPathAttribute );
+            probe.DocumentPath ??= SourcePath( text );
             var candidate = word.Value;
             if ( probe.Words.Add( candidate ) )
             {
@@ -90,6 +97,9 @@ internal static partial class PrintHyphenationLanguages
             }
         }
     }
+
+    private static string? SourcePath( IText text ) =>
+        text.ParentElement?.Closest( PrintFlow.BookDocuments )?.GetAttribute( PrintFlow.DocumentPathAttribute );
 
     /// <summary>A run of letters: the hyphenator breaks only words made of letters alone.</summary>
     [ GeneratedRegex( @"\p{L}+" ) ]

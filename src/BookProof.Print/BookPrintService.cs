@@ -97,14 +97,15 @@ public static class BookPrintService
 
         // The text is laid out and hyphenated in the book's own language; a language override names the output and its generated title page only.
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
-        if ( breaks.Hyphenates && string.IsNullOrWhiteSpace( language ) )
-        {
-            findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage ) );
-        }
-
         if ( breaks.Hyphenates )
         {
-            findings.AddRange( PrintHyphenationLanguages.WithoutPatterns( flow.Xhtml, cancellationToken )
+            var ( untaggedDocument, withoutPatterns ) = PrintHyphenationLanguages.Inspect( flow.Xhtml, cancellationToken );
+            if ( untaggedDocument is not null )
+            {
+                findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage, untaggedDocument ) );
+            }
+
+            findings.AddRange( withoutPatterns
                 .Select( missing => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing,
                     ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, missing.Language ), missing.DocumentPath ) ) );
         }
