@@ -6,6 +6,9 @@ internal sealed partial class ReferenceSuite
 {
     private async Task LocalLibraryChecks()
     {
+        await Test( "The local reference file preserves its schema, Unicode records and update lock", LocalFileRoundTrip );
+        await Test( "A corrupt local library cannot be mistaken for a missing or empty one", RefuseDamagedLibrary );
+
         // #386/#659: project-only data must never enter the device library, even through a valid project snapshot.
         await Test( "Local storage rejects project styles, bibliography settings and citation anchors on both read and write",
             async () =>

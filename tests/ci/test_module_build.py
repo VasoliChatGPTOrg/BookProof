@@ -297,6 +297,8 @@ class ModuleBuildTests(unittest.TestCase):
             'src/BookProof.Zotero/ReferenceProviders.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Connections.cs': provider,
             'src/BookProof.References/Import/BibTeXImport.cs': references,
+            'src/BookProof.References/Import/ReferencePreferenceFile.cs': references,
+            'tests/BookProof.References.Tests/ReferenceSuite.LocalFile.cs': references,
             'src/BookProof.References/Providers/ReferenceLibraryReader.cs': references,
             'tests/BookProof.References.Tests/ReferenceSuite.cs': references,
             'src/BookProof.References/ReferenceUsage.cs': references,
