@@ -3863,6 +3863,12 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ContentCommandScopeInvalid" xml:space="preserve">
     <value>The content command “{0}” must declare a supported source capability.</value>
   </data>
+  <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
+    <value>A module places command "{0}" on "{1}", but the command or the surface is unknown.</value>
+  </data>
+  <data name="ModuleCommandPlacementDuplicate" xml:space="preserve">
+    <value>Command "{0}" is placed more than once on "{1}" by modules.</value>
+  </data>
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>This command is unavailable for the selected source.</value>
   </data>

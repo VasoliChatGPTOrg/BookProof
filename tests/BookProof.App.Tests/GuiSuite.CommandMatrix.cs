@@ -178,6 +178,40 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Issues #646 and #652: placement metadata is checked before rendering any command surface. A command can
+        // be shared between surfaces, while every placement still needs a valid surface and an exact catalog ID.
+        Test( "Module placements accept shared commands and refuse duplicate placements and unknown commands or surfaces",
+            () =>
+        {
+            const string id = "feature-lookup";
+            const string unknownId = "feature-Lookup";
+            const StudioCommandSurface unknownSurface = ( StudioCommandSurface ) int.MaxValue;
+            var reading = ( Surface: StudioCommandSurface.ReadingDictionaries, Id: id );
+            var design = ( Surface: StudioCommandSurface.DesignText, Id: id );
+            CommandDefinition[] definitions = [ new( id, "Lookup", "Fixture" ) ];
+            StudioCommandCatalog.VerifyModulePlacements( definitions, [ reading, design ] );
+
+            ( ( StudioCommandSurface Surface, string Id ) Placement, string Expected )[] invalid =
+            [
+                ( reading, UiText.Format( UiText.ModuleCommandPlacementDuplicate, id, reading.Surface ) ),
+                ( ( design.Surface, unknownId ), UiText.Format( UiText.ModuleCommandPlacementInvalid, unknownId, design.Surface ) ),
+                ( ( unknownSurface, id ), UiText.Format( UiText.ModuleCommandPlacementInvalid, id, unknownSurface ) )
+            ];
+            foreach ( var ( placement, expected ) in invalid )
+            {
+                try
+                {
+                    StudioCommandCatalog.VerifyModulePlacements( definitions, [ reading, placement ] );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    Check( error.Message == expected, "The placement failed with an unexpected diagnostic" );
+                    continue;
+                }
+                throw new CheckFailedException( "An invalid module placement passed startup validation" );
+            }
+        } );
+
         Test( "Every catalog focus command has its own handler and shows and selects the panel it names, and an unknown focus identifier has none",
             () =>
         {

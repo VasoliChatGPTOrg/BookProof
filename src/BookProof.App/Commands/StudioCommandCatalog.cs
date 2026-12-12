@@ -7,13 +7,34 @@ namespace Vipl.BookProof.App.Commands;
 internal static class StudioCommandCatalog
 {
     private static readonly ConditionalWeakTable<CultureInfo, CommandDefinition[]> Catalogs = new();
-    private static readonly ILookup<StudioCommandSurface, string> ModulePlacements = FullStudioModules.Modules.OfType<IStudioCommandModule>()
-        .SelectMany( module => module.Placements ).ToLookup( placement => placement.Surface, placement => placement.Id );
+    private static readonly ImmutableArray<( StudioCommandSurface Surface, string Id )> ModulePlacements =
+        [ .. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Placements ) ];
 
     internal static CommandDefinition[] Definitions => Catalogs.GetValue( CultureInfo.CurrentUICulture, _ => CreateDefinitions() );
 
     internal static IEnumerable<CommandDefinition> On( StudioCommandSurface surface ) =>
-        ModulePlacements[ surface ].Select( id => Definitions.Single( definition => definition.Id == id ) );
+        ModulePlacements.Where( placement => placement.Surface == surface )
+            .Select( placement => Definitions.Single( definition => definition.Id == placement.Id ) );
+
+    internal static void VerifyModulePlacements( IReadOnlyList<CommandDefinition> definitions ) => VerifyModulePlacements( definitions, ModulePlacements );
+
+    /// <summary>Validates contributed placements before any workspace creates controls, including surfaces it will not show.</summary>
+    internal static void VerifyModulePlacements( IReadOnlyList<CommandDefinition> definitions, IEnumerable<( StudioCommandSurface Surface, string Id )> placements )
+    {
+        var ids = definitions.Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
+        var seen = new HashSet<( StudioCommandSurface Surface, string Id )>();
+        foreach ( var placement in placements )
+        {
+            if ( !Enum.IsDefined( placement.Surface ) || !ids.Contains( placement.Id ) )
+            {
+                throw new InvalidOperationException( UiText.Format( UiText.ModuleCommandPlacementInvalid, placement.Id, placement.Surface ) );
+            }
+            if ( !seen.Add( placement ) )
+            {
+                throw new InvalidOperationException( UiText.Format( UiText.ModuleCommandPlacementDuplicate, placement.Id, placement.Surface ) );
+            }
+        }
+    }
 
     private static CommandDefinition[] CreateDefinitions() => [
         new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ), Icon: "bold" ),
