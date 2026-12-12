@@ -91,12 +91,27 @@ internal sealed partial class GuiSuite
             var expected = first.Findings.OfType<ValidationFinding>().OrderBy( finding => finding.Severity ).First().Row;
             Check( ReferenceEquals( list.SelectedItem, expected ), "Next problem did not step to the registry's first listed finding" );
 
+            // Issue #470: changing the validation profile keeps the published rows visible but makes their ribbon ranges stale.
+            var profile = studio.Session.Project.Profile;
+            studio.Session.ChangeValidationProfile( profile with
+            {
+                AllowInlineStyles = !profile.AllowInlineStyles
+            } );
+            var stale = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
+            Check( list.Items.Contains( expected ) && studio.CommandUnavailable( "problem-previous" ) == stale &&
+                studio.CommandUnavailable( "problem-next" ) == stale && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ),
+                "The Validation ribbon could still step through the old profile's findings" );
+            Execute( studio, "problem-next" );
+            Check( ReferenceEquals( list.SelectedItem, expected ) && studio.GlobalStatus.Text == stale,
+                "Stepping through stale findings changed the selection or gave a different refusal" );
+
             var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( buffer, "<html" );
             Execute( studio, "validation" );
             var second = CheckValidationConsumers( studio, list );
             Check( second.Run.Number > first.Run.Number && second.Findings.All( finding => finding.Id.Run == second.Run.Number ),
                 "A new validation run did not replace the registry result" );
+            Check( studio.CommandUnavailable( "problem-next" ) is null, "Current committed results were not available while an invalid draft was pending" );
             Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Publishing validation findings changed the invalid draft or the book" );
             studio.CloseTestSession();
         } );

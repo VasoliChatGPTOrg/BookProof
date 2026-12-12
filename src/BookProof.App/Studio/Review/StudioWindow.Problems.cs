@@ -17,12 +17,15 @@ public sealed partial class StudioWindow
 
     private string? ProblemNavigationUnavailable()
     {
+        var accessibility = _problems.StepsThroughAccessibility;
         if ( !_problems.HasListedProblems )
-            return _problems.StepsThroughAccessibility ? UiText.NoAccessibilityProblemsListed : UiText.NoValidationProblemsListed;
-        if ( _problems.StepsThroughAccessibility && ( CurrentFindings( FindingSource.Accessibility ) is not { } audit || !Findings.IsCurrent( Session, audit ) ) )
-            return UiText.AccessibilityFindingsStale;
+            return accessibility ? UiText.NoAccessibilityProblemsListed : UiText.NoValidationProblemsListed;
 
-        return null;
+        var source = accessibility ? FindingSource.Accessibility : FindingSource.Validation;
+        if ( CurrentFindings( source ) is { } result && Findings.IsCurrent( Session, result ) )
+            return null;
+
+        return accessibility ? UiText.AccessibilityFindingsStale : UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
     }
 
     /// <summary>
