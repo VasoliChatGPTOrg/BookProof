@@ -228,6 +228,11 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             Check( list.ItemCount == 1 && list.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == "Suggestion" ) );
             list.SelectedItem = suggestion;
+            // Issue #464: touching the row's details must leave it selected without opening its source.
+            var details = list.GetVisualDescendants().OfType<Expander>().Single();
+            var navigation = studio.ProblemNavigationTask;
+            Check( !DoubleTapFinding( studio, details ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ) &&
+                   ReferenceEquals( list.SelectedItem, suggestion ), "Double-tapping the details opened the selected finding" );
             Pump( studio.NavigateProblemAsync( suggestion ) );
             Check( studio.GlobalStatus.Text!.Contains( "book-wide" ) && other.Draft == draft );
             injected = null;

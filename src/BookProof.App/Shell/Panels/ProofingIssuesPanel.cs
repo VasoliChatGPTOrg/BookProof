@@ -1,6 +1,5 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
-using Avalonia.VisualTree;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;
@@ -71,9 +70,7 @@ internal sealed class ProofingIssuesPanel
         };
         Findings.DoubleTapped += ( _, args ) =>
         {
-            if ( args.Source is not Visual hit ||
-                hit.FindAncestorOfType<ListBoxItem>( includeSelf: true )?.DataContext is not ViewChoice<ProofingFindingRow> row ||
-                !ReferenceEquals( Findings.SelectedItem, row ) )
+            if ( !FindingsTable.OpensSelection( Findings, args ) )
                 return;
             args.Handled = true;
             revealSelected();

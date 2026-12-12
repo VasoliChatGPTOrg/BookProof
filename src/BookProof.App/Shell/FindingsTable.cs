@@ -1,5 +1,6 @@
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Shell;
 
@@ -29,6 +30,13 @@ internal static class FindingsTable
     /// <summary>An unmodified Enter opens the selected finding; combinations remain workspace shortcuts.</summary>
     internal static bool OpensSelection( ListBox list, KeyEventArgs args ) =>
         list.SelectedItem is not null && args is { Key: Key.Enter, KeyModifiers: KeyModifiers.None };
+
+    /// <summary>A double-tap on the selected row opens it, except in its interactive details.</summary>
+    internal static bool OpensSelection( ListBox list, TappedEventArgs args ) =>
+        list.SelectedItem is { } selected && args.Source is Visual hit &&
+        hit.FindAncestorOfType<Expander>( includeSelf: true ) is null &&
+        hit.FindAncestorOfType<ListBoxItem>( includeSelf: true ) is { IsSelected: true } row &&
+        ReferenceEquals( row.DataContext, selected );
 
     internal static FindingsColumns Header() => Columns( StudioClasses.FindingsHeader,
         null,

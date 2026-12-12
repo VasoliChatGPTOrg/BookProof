@@ -2,7 +2,6 @@ using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
-using Avalonia.VisualTree;
 
 namespace Vipl.BookProof.App.Review;
 
@@ -164,10 +163,7 @@ internal sealed class ProblemsPanel : ToolPanel
         };
         _list.DoubleTapped += ( _, args ) =>
         {
-            if ( _list.SelectedItem is not { } selected ||
-                args.Source is not Visual hit ||
-                hit.FindAncestorOfType<ListBoxItem>( includeSelf: true ) is not { IsSelected: true } row ||
-                !ReferenceEquals( row.DataContext, selected ) )
+            if ( !FindingsTable.OpensSelection( _list, args ) )
                 return;
             args.Handled = true;
             Navigate();

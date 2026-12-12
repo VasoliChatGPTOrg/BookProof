@@ -329,7 +329,7 @@ internal sealed partial class GuiSuite
             // Issue #464: a double-tap on the table's empty area must not reveal a previously selected finding.
             studio.UpdateLayout();
             var navigation = studio.ProblemNavigationTask;
-            Check( !DoubleTap( list ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ),
+            Check( !DoubleTapFinding( studio, list ) && ReferenceEquals( studio.ProblemNavigationTask, navigation ),
                 "Double-tapping the empty table opened the selected finding" );
             // Issue #464: modified Enter belongs to the workspace shortcut, not the selected finding.
             list.RaiseEvent( new KeyEventArgs
@@ -340,7 +340,7 @@ internal sealed partial class GuiSuite
             } );
             Check( ReferenceEquals( studio.ProblemNavigationTask, navigation ), "Modified Enter opened the selected finding" );
             var row = list.ContainerFromIndex( list.SelectedIndex ) ?? throw new CheckFailedException( "The selected finding had no row" );
-            DoubleTap( row );
+            DoubleTapFinding( studio, row );
             Pump( studio.ProblemNavigationTask );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>", "Double-tapping the finding did not select the exact audited element" );
@@ -382,18 +382,17 @@ internal sealed partial class GuiSuite
                 "The refused ribbon command selected or navigated to a stale audit row" );
             Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Audit navigation applied or lost the invalid draft" );
             studio.CloseTestSession();
-            return;
-
-            bool DoubleTap( Control target )
-            {
-                var pointer = new Pointer( Pointer.GetNextFreeId(), PointerType.Touch, true );
-                var release = new PointerEventArgs( InputElement.PointerReleasedEvent, target, pointer, studio, default, 0,
-                    new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None );
-                TappedEventArgs tap = new( Gestures.DoubleTappedEvent, release );
-                target.RaiseEvent( tap );
-                return tap.Handled;
-            }
         } );
+    }
+
+    private static bool DoubleTapFinding( StudioWindow studio, Control target )
+    {
+        var pointer = new Pointer( Pointer.GetNextFreeId(), PointerType.Touch, true );
+        var release = new PointerEventArgs( InputElement.PointerReleasedEvent, target, pointer, studio, default, 0,
+            new( RawInputModifiers.None, PointerUpdateKind.Other ), KeyModifiers.None );
+        TappedEventArgs tap = new( Gestures.DoubleTappedEvent, release );
+        target.RaiseEvent( tap );
+        return tap.Handled;
     }
 
     private StudioWindow OpenFindingsNavigationStudio( ReviewAnalysis analysis, string revisionSource )
