@@ -80,8 +80,8 @@ internal sealed partial class CoreSuite
                 Check( PrintLeftBook( book, before ), "The print rules changed a source resource in the book" );
             } );
 
-        // Issue #444 (field-level refusal): unsafe HTML and CSS incompatible with the profile remain unapplied and
-        // visible in print diagnostics, while a later valid rule can still change the output copy.
+        // Issue #444 (field-level refusal): unsafe HTML, incompatible CSS and selectors marked as regex are refused
+        // individually in print diagnostics, while a later valid rule can still change the output copy.
         await Test( "Refused print rules are reported and do not block later compatible rules",
             async () =>
             {
@@ -90,6 +90,8 @@ internal sealed partial class CoreSuite
                     [
                         new( PrintRuleKind.Html, true, "p", "script" ),
                         new( PrintRuleKind.Css, true, "p", "text-align: right" ),
+                        new( PrintRuleKind.Html, true, "p", "h2", Regex: true ),
+                        new( PrintRuleKind.Css, true, "p", "font-weight: bold", Regex: true ),
                         new( PrintRuleKind.Text, true, "Before", "After" )
                 ] );
                 var output = await PrintOnA6( book, profile );
@@ -97,7 +99,9 @@ internal sealed partial class CoreSuite
                 string[] expected =
                 [
                     ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 1, ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, firstName ) ),
-                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 2, ErrorText.PrintPreparationCssRuleNeedsInlineStyles )
+                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 2, ErrorText.PrintPreparationCssRuleNeedsInlineStyles ),
+                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 3, ErrorText.PrintPreparationRegexNeedsTextRule ),
+                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 4, ErrorText.PrintPreparationRegexNeedsTextRule )
                 ];
                 var refusals = output.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.PreparationNotApplied );
                 Check( refusals.Select( finding => finding.Message ).SequenceEqual( expected ), "The unsafe or incompatible rule was silently skipped" );

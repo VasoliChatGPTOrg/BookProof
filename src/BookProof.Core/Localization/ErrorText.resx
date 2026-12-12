@@ -2688,6 +2688,9 @@ The person who saved these files chose to include the book's text: the findings,
   <data name="PrintPreparationRuleNotApplied" xml:space="preserve">
     <value>Print rule {0} was not applied. {1}</value>
   </data>
+  <data name="PrintPreparationRegexNeedsTextRule" xml:space="preserve">
+    <value>Only text rules in the print profile support regular expressions.</value>
+  </data>
   <data name="PrintPreparationCssRuleNeedsInlineStyles" xml:space="preserve">
     <value>CSS rules in the print profile require keeping inline styles.</value>
   </data>

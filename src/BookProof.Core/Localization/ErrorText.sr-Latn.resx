@@ -2688,6 +2688,9 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="PrintPreparationRuleNotApplied" xml:space="preserve">
     <value>Pravilo štampe {0} nije primenjeno. {1}</value>
   </data>
+  <data name="PrintPreparationRegexNeedsTextRule" xml:space="preserve">
+    <value>Samo pravila za tekst u profilu štampe podržavaju regularne izraze.</value>
+  </data>
   <data name="PrintPreparationCssRuleNeedsInlineStyles" xml:space="preserve">
     <value>Pravila stilova u profilu štampe zahtevaju zadržavanje stilova unutar elemenata.</value>
   </data>

@@ -2689,6 +2689,9 @@
   <data name="PrintPreparationRuleNotApplied" xml:space="preserve">
     <value>Правило штампе {0} није примењено. {1}</value>
   </data>
+  <data name="PrintPreparationRegexNeedsTextRule" xml:space="preserve">
+    <value>Само правила за текст у профилу штампе подржавају регуларне изразе.</value>
+  </data>
   <data name="PrintPreparationCssRuleNeedsInlineStyles" xml:space="preserve">
     <value>Правила стилова у профилу штампе захтевају задржавање стилова унутар елемената.</value>
   </data>

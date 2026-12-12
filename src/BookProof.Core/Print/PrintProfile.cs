@@ -7,7 +7,8 @@ public enum PrintRuleKind
 
 /// <summary>
 /// One ordered transform rule of a profile. A text rule replaces literal text or a regular expression, a CSS rule sets a
-/// declaration on a selector, an HTML rule renames the elements a selector matches. Rules run on the output copy only.
+/// declaration on a selector, an HTML rule renames the elements a selector matches. Only text rules accept regex.
+/// Rules run on the output copy only.
 /// Fields a newer application wrote into the rule are kept with it and written back, but have no effect here.
 /// </summary>
 public sealed record PrintTransformRule( PrintRuleKind Kind, bool Enabled, string Match, string Replacement, bool Regex = false )

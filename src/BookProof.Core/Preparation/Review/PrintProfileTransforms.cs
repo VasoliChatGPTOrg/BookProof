@@ -37,6 +37,7 @@ internal static class PrintProfileTransforms
     private static ITransformPreview Preview( PrintTransformRule rule, string name, TransformSource[] documents, BookSnapshot book, bool keepsInline, CancellationToken ct ) =>
         rule.Kind switch
         {
+            PrintRuleKind.Css or PrintRuleKind.Html when rule.Regex => throw new BookOperationRefusedException( ErrorText.PrintPreparationRegexNeedsTextRule ),
             PrintRuleKind.Text => TransformPipeline.Preview( new( [ TextTransformRule.Create( name, rule.Regex ? TextMatchKind.Regex : TextMatchKind.Literal, rule.Match, rule.Replacement ) ] ),
                 documents, ct ),
             PrintRuleKind.Html => HtmlTransformPipeline.Preview( new( [ HtmlTransformRule.Create( name, rule.Match, new( HtmlElementOperationKind.Rename, rule.Replacement.Trim() ) ) ] ),
