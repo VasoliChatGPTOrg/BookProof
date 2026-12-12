@@ -727,6 +727,12 @@
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Извори за поређење</value>
   </data>
+  <data name="EditionComparisonOriginal" xml:space="preserve">
+    <value>Оригинал</value>
+  </data>
+  <data name="EditionComparisonRevision" xml:space="preserve">
+    <value>Ревизија</value>
+  </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Скен</value>
   </data>

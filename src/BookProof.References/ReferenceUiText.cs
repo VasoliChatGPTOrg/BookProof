@@ -10,6 +10,8 @@ public static partial class ReferenceUiText
 {
     public static ResourceManager Resources { get; } = new( typeof( ReferenceUiText ) );
 
+    internal static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, arguments );
+
     private static string Get( [ CallerMemberName ] string key = "" ) =>
         Resources.GetString( key, CultureInfo.CurrentUICulture ) ?? throw new MissingManifestResourceException( key );
 }

@@ -150,6 +150,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await ReferenceCaptureChecks();
         await ReferenceNavigationChecks();
         await ReferenceComparisonChecks();
+        await CoordinateWorkbenchChecks();
         return Complete();
     }
 

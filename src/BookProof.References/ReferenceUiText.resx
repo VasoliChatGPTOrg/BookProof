@@ -726,6 +726,12 @@
   <data name="EditionComparisonSources" xml:space="preserve">
     <value>Sources to compare</value>
   </data>
+  <data name="EditionComparisonOriginal" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="EditionComparisonRevision" xml:space="preserve">
+    <value>Revision</value>
+  </data>
   <data name="EditionComparisonScan" xml:space="preserve">
     <value>Scan</value>
   </data>

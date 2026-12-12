@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Coordinates;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
