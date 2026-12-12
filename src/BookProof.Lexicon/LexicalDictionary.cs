@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Net;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Lexicon;
 
@@ -60,7 +62,7 @@ public sealed record LexicalLookupResult( LexicalLookupStatus Status, string Wor
 /// Looks a word up in the dictionaries of its language. Nothing leaves the process: only the given dictionaries are
 /// read. A Serbian word is also looked up in the other script, because a dictionary is written in one of them.
 /// </summary>
-public static class LexicalLookup
+public static partial class LexicalLookup
 {
     private const string Serbian = "sr";
     private static readonly char[] InnerWordMarks = [ '\'', '’', '-', '‑' ];
@@ -108,13 +110,14 @@ public static class LexicalLookup
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
         var text = Text( source, start, out var caretInMarkup );
+        var ( decoded, first, last ) = DecodeEntities( text, start, end );
 
         if ( start == end )
-            return caretInMarkup ? null : WordAt( text, start );
-        for ( var offset = start; offset < end; offset ++ )
+            return caretInMarkup ? null : WordAt( decoded, first );
+        for ( var offset = first; offset < last; offset ++ )
         {
-            if ( IsWordCharacter( text[ offset ] ) )
-                return WordAt( text, offset );
+            if ( IsWordCharacter( decoded[ offset ] ) )
+                return WordAt( decoded, offset );
         }
 
         return null;
@@ -171,6 +174,51 @@ public static class LexicalLookup
         var end = source.IndexOf( terminator, start, StringComparison.Ordinal );
         return end >= 0 ? end + terminator.Length : source.Length;
     }
+
+    /// <summary>Maps caret and selection offsets to visible text where a character reference occupies several source characters.</summary>
+    private static ( string Text, int Start, int End ) DecodeEntities( string text, int start, int end )
+    {
+        if ( !text.Contains( '&' ) )
+            return ( text, start, end );
+
+        var result = new StringBuilder( text.Length );
+        var copied = 0;
+        var first = start;
+        var last = end;
+        foreach ( Match entity in CharacterReferences().Matches( text ) )
+        {
+            var decoded = WebUtility.HtmlDecode( entity.Value );
+            if ( decoded == entity.Value )
+                continue;
+
+            result.Append( text, copied, entity.Index - copied );
+            copied = entity.Index + entity.Length;
+            var removed = entity.Length - decoded.Length;
+            if ( start >= copied )
+            {
+                first -= removed;
+            }
+            else if ( start > entity.Index )
+            {
+                first = result.Length;
+            }
+            if ( end >= copied )
+            {
+                last -= removed;
+            }
+            else if ( end > entity.Index )
+            {
+                last = result.Length + decoded.Length;
+            }
+            result.Append( decoded );
+        }
+
+        result.Append( text, copied, text.Length - copied );
+        return ( result.ToString(), first, last );
+    }
+
+    [ GeneratedRegex( @"&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);" ) ]
+    private static partial Regex CharacterReferences();
 
     /// <summary>The dictionaries nearest to <paramref name="language"/>: those of its primary language, else those without a language.</summary>
     private static ImmutableArray<ILexicalDictionary> Nearest( IEnumerable<ILexicalDictionary> dictionaries, string? language )

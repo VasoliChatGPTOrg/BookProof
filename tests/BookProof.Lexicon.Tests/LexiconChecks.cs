@@ -293,6 +293,15 @@ internal static class LexiconChecks
                         "The lookup included text hidden inside markup" );
                 }
 
+                // #440 and #653: the native source offsets may point into the spelling of a visible character.
+                const string encoded = "<p>caf&eacute; &amp; na&#239;ve</p>";
+                var named = encoded.IndexOf( "eacute", StringComparison.Ordinal );
+                var numeric = encoded.IndexOf( "239", StringComparison.Ordinal );
+                Check( LexicalLookup.WordInMarkup( encoded, named, named ) == "café" &&
+                       LexicalLookup.WordInMarkup( encoded, numeric, numeric ) == "naïve" &&
+                       LexicalLookup.WordInMarkup( encoded, numeric + 1, numeric ) == "naïve",
+                    "Lookup treated a character reference as source punctuation or part of its literal spelling" );
+
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
                 var serbian = Find( all, "sat", "sr-Latn-RS" );
                 var inEnglish = Find( all, "sat", "en-US" );
