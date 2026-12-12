@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
 
     private void ShowFloatingDocumentWindow( SourceBuffer buffer )
     {
-        if ( FloatingDocumentWindow is { } open && open.Tag is DocumentLocation shown && shown.Side == buffer.Side && shown.Path == buffer.Path )
+        if ( FloatingDocumentWindow is { Tag: DocumentLocation shown } open && shown.Side == buffer.Side && shown.Path == buffer.Path )
         {
             open.Activate();
             return;

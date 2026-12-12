@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
             return;
 
         if ( !ReferenceEquals( session, Session ) || session.Project.After is not { } book || session.Project.PdfContent != pdf ||
-            session.Project.References.Coordinates.FirstOrDefault( coordinate => coordinate.Id == id ) is not { } coordinate )
+            session.Project.References.Coordinates.FirstOrDefault( candidate => candidate.Id == id ) is not { } coordinate )
         {
             GlobalStatus.Text = UiText.SourceCoordinatesContextChanged;
             return;

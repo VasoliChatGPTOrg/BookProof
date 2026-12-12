@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
                 } )
             } );
         Describe( _publicationChecks, UiText.PublicationReadinessChecks );
-        _publicationSettle = PanelButton( "StudioPublicationSettle", UiText.PublicationReadinessSettle, () => SettleChosenPublicationCheck() );
+        _publicationSettle = PanelButton( "StudioPublicationSettle", UiText.PublicationReadinessSettle, SettleChosenPublicationCheck );
         _publicationExport = PanelButton( "StudioPublicationExport", UiText.ExportEPUB, () => Events.Start( () => ExecuteAsync( FileCommandRules.Export ) ) );
         _publicationChecks.SelectionChanged += ( _, _ ) => _publicationSettle.IsEnabled = ChosenPublicationCommand() is not null;
         var panel = new StackPanel

@@ -146,7 +146,7 @@ public sealed partial class StudioWindow
             if ( view == shown || !State.ShowSecondView( buffer.Side, buffer.Path, view ) )
                 return;
             Session.Touch();
-            Events.Start( () => RefreshAfterStructureChangeAsync() );
+            Events.Start( RefreshAfterStructureChangeAsync );
         };
         return choice;
     }
