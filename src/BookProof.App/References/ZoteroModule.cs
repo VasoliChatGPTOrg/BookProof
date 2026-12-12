@@ -6,17 +6,14 @@ namespace Vipl.BookProof.App.References;
 /// <summary>Owns the optional local and web connections and their per-workspace lifetime (#659).</summary>
 internal sealed class ZoteroModule : IBookProofModule
 {
-    internal const string DesktopSettingsFile = "zotero.json";
-    internal const string WebSettingsFile = "zotero-web.json";
-
     public ModuleDescriptor Descriptor { get; } = new( new( "zotero" ), Required: [ ReferencesModule.Id ] );
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( provider => Desktop( SettingsFile( provider, DesktopSettingsFile ) ) );
+        services.AddSingleton( provider => Desktop( SettingsFile( provider, ZoteroPreferenceJson.DesktopSettingsFile ) ) );
         // The platform's protected credential storage, or a store that keeps nothing where there is none; creating it asks nothing.
         services.AddSingleton( _ => PlatformCredentialStores.Create() );
-        services.AddSingleton( provider => Web( provider.GetRequiredService<ICredentialStore>(), SettingsFile( provider, WebSettingsFile ) ) );
+        services.AddSingleton( provider => Web( provider.GetRequiredService<ICredentialStore>(), SettingsFile( provider, ZoteroPreferenceJson.WebSettingsFile ) ) );
         services.AddSingleton<ReferenceProviders>();
         services.AddSingleton<IZoteroDialogs, ZoteroDialogs>();
     }

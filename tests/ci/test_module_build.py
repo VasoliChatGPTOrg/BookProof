@@ -293,6 +293,8 @@ class ModuleBuildTests(unittest.TestCase):
             # #667. Shared satellite coverage belongs to these three test hosts only.
             'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs': references | {'BookProof.Module.Lexicon'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
+            'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
+            'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs': provider,
             'src/BookProof.Zotero/ReferenceProviders.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Connections.cs': provider,

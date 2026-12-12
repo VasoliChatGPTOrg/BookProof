@@ -19,9 +19,9 @@ internal static class ScriptedServices
         services.AddSingleton<IDictionaryLookupDialogs>( provider => provider.GetRequiredService<ScriptedDialogs>() );
         services.AddSingleton<IWorkspaceClipboard, ScriptedClipboard>();
         services.AddSingleton<IExternalLinks, ScriptedLinks>();
-        services.AddSingleton( ZoteroModule.Desktop( Path.Combine( directory, ZoteroModule.DesktopSettingsFile ), () => new( new ScriptedZotero() ) ) );
+        services.AddSingleton( ZoteroModule.Desktop( Path.Combine( directory, ZoteroPreferenceJson.DesktopSettingsFile ), () => new( new ScriptedZotero() ) ) );
         services.AddSingleton<ICredentialStore>( _ => ScriptedZoteroWeb.Credentials = new() );
-        services.AddSingleton( provider => ZoteroModule.Web( provider.GetRequiredService<ICredentialStore>(), Path.Combine( directory, ZoteroModule.WebSettingsFile ),
+        services.AddSingleton( provider => ZoteroModule.Web( provider.GetRequiredService<ICredentialStore>(), Path.Combine( directory, ZoteroPreferenceJson.WebSettingsFile ),
             () => new( new ScriptedZoteroWeb() ) ) );
     }
 

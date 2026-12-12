@@ -140,6 +140,7 @@ internal sealed partial class GuiSuite : IDisposable
         ZoteroConnectionWorkflow();
         ZoteroLibraryWorkflow();
         ZoteroWebConnectionWorkflow();
+        ZoteroPreferenceFallback();
         ZoteroWebRememberedKeyLifecycle();
         ZoteroWebUnavailableCredentialStore();
         ZoteroWebUnwritablePreference();

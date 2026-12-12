@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
         /// <summary>Composes the connection as the application does at startup, which asks neither the store nor the API.</summary>
         internal ZoteroWebConnection Start()
         {
-            var connection = ZoteroModule.Web( Store, Path.Combine( Directory, ZoteroModule.WebSettingsFile ), () => new( new ScriptedZoteroWeb() ) );
+            var connection = ZoteroModule.Web( Store, Path.Combine( Directory, ZoteroPreferenceJson.WebSettingsFile ), () => new( new ScriptedZoteroWeb() ) );
             _connections.Add( connection );
             return connection;
         }
@@ -39,6 +39,24 @@ internal sealed partial class GuiSuite
             }
         }
     }
+
+    // #659 and #603: neither a damaged choice nor an unknown numeric value is consent to reconnect.
+    private void ZoteroPreferenceFallback() => Test( "Unknown and damaged Zotero preferences stay offline without reading credentials",
+        () =>
+    {
+        var desktopPath = Path.Combine( TempDirectory, "zotero.json" );
+        var webPath = Path.Combine( TempDirectory, "zotero-web.json" );
+        foreach ( var stored in new[] { "2", "{", "null" } )
+        {
+            File.WriteAllText( desktopPath, stored );
+            File.WriteAllText( webPath, stored );
+            using var desktop = ZoteroModule.Desktop( desktopPath );
+            using var device = new RememberedZoteroWeb( TempDirectory );
+            var web = device.Start();
+            Check( !desktop.Connected && !web.HasKey && device.Store.Requests == 0 );
+            Check( File.ReadAllText( desktopPath ) == stored && File.ReadAllText( webPath ) == stored );
+        }
+    } );
 
     /// <summary>Connects the scripted web API with its valid key through the dialog, with "Remember the key on this device" ticked.</summary>
     private static void ConnectZoteroWebRemembering( StudioWindow studio )
@@ -145,7 +163,7 @@ internal sealed partial class GuiSuite
     {
         ScriptedZoteroWeb.State = ScriptedZoteroWeb.Answer.Library;
         using var device = new RememberedZoteroWeb( TempDirectory );
-        Directory.CreateDirectory( Path.Combine( device.Directory, ZoteroModule.WebSettingsFile ) );
+        Directory.CreateDirectory( Path.Combine( device.Directory, ZoteroPreferenceJson.WebSettingsFile ) );
         var session = device.Start();
         var status = Completed( session.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) );
         Check( status == ReferenceProviderStatus.Connected && session.Reader is not null, "An unsaved preference discarded the live session" );
