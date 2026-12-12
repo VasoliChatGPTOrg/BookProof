@@ -201,6 +201,12 @@ internal sealed partial class CoreSuite
                 var written = PrintProfileFile.Serialize( loaded );
                 Check( written.ReplaceLineEndings( "\n" ) == damaged.ReplaceLineEndings( "\n" ) && PrintProfileFile.Parse( written ).Equals( loaded ),
                     "An export changed a refused or unknown value:\n" + written );
+                // Issue #444: one invalid string must be kept as written while the rest of the profile loads.
+                var invalidUnicode = PrintProfileFile.Parse( damaged.Replace( """dijagonal\u0161no""", """\ud800""", StringComparison.Ordinal ) );
+                Check( invalidUnicode.Values[ "columns" ] == Of( 2m ) && invalidUnicode.RefusedSettings[ "align" ] == "\"\\ud800\"" &&
+                    PrintProfileFile.Parse( PrintProfileFile.Serialize( invalidUnicode ) ).Equals( invalidUnicode ),
+                    "An invalid Unicode setting was applied, discarded or refused the whole profile" );
+
                 var repeated = PrintProfileFile.Parse( damaged.Replace( "\"columns\": 2,", "\"columns\": \"x\", \"gutter\": 6, \"columns\": 2, \"size\": 10,", StringComparison.Ordinal ) );
                 Check( repeated.Values[ "columns" ] == Of( 2m ) && repeated.Values[ "gutter" ] == Of( 6m ) && !repeated.RefusedSettings.ContainsKey( "gutter" )
                        && repeated.RefusedSettings[ "size" ] == "\"big\"" && !repeated.Values.ContainsKey( "size" ),

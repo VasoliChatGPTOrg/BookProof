@@ -311,7 +311,7 @@ public static class PrintProfileFile
             {
                 ( PrintValueKind.Toggle, JsonValueKind.True or JsonValueKind.False ) => PrintSettingValue.Of( setting.Value.GetBoolean() ),
                 ( PrintValueKind.Number, JsonValueKind.Number ) when setting.Value.TryGetDecimal( out var number ) => PrintSettingValue.Of( number ),
-                ( PrintValueKind.Text, JsonValueKind.String ) => PrintSettingValue.Of( setting.Value.GetString() ?? "" ),
+                ( PrintValueKind.Text, JsonValueKind.String ) => ReadSettingText( setting.Value ),
                 _ => null
             };
 
@@ -325,6 +325,19 @@ public static class PrintProfileFile
         {
             UnknownSettings = unknown
         };
+    }
+
+    private static PrintSettingValue? ReadSettingText( JsonElement value )
+    {
+        try
+        {
+            return PrintSettingValue.Of( value.GetString()! );
+        }
+        catch ( InvalidOperationException )
+        {
+            // A malformed Unicode escape in a setting is refused alone; the caller keeps its raw JSON.
+            return null;
+        }
     }
 
     private static ImmutableArray<PrintTransformRule> ReadRules( JsonElement rules )
