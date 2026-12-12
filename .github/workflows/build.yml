@@ -309,7 +309,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
           persist-credentials: false
       - uses: ./.github/actions/restore-module-composition
       - name: Identify the native test environment
@@ -334,8 +333,10 @@ jobs:
         env:
           BookProofBuildingModule: ${{ matrix.module }}
           TEST_PROJECT: ${{ matrix.project }}
+          MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}
           BookProofModulePackageTest: 'true'
         run: |
+          python3 -c 'import json, os; from pathlib import Path; from scripts.module_build import checkout_submodules; checkout_submodules(Path.cwd(), json.loads(os.environ["MODULE_SUBMODULES"]))'
           dotnet run --project "$TEST_PROJECT" -c Release
           touch .bookproof/module-macos.pass
       - name: Save verified native module test evidence

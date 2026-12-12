@@ -541,6 +541,13 @@ def run_contract(root, composition, name):
     receipt.write_text(json.dumps({'key': contract['key']}))
 
 
+def native_test_matrix(composition):
+    """Carries the owned external inputs alongside each native package test."""
+    return [{'module': module['id'], 'project': test['project'], 'submodules': module['submodules'],
+             'key': digest({'module': module['fingerprint'], 'project': test['project']})}
+            for module in composition['modules'] for test in module['tests'] if test.get('macos')]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'cache-status'))
@@ -561,9 +568,7 @@ def main():
         run_contract(ROOT, composition, args.contract)
         return
     if args.mode == 'plan':
-        macos = [{'module': m['id'], 'project': t['project'],
-                  'key': digest({'module': m['fingerprint'], 'project': t['project']})}
-                 for m in composition['modules'] for t in m['tests'] if t.get('macos')]
+        macos = native_test_matrix(composition)
         outputs = {'has_modules': 'true' if composition['modules'] else 'false',
                    'key': composition['key'],
                    'has_macos_module_tests': 'true' if macos else 'false',

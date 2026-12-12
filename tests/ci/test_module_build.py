@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, build_isolated, run_contract, file_sha, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, build_isolated, run_contract, native_test_matrix, file_sha, WORK, CACHE
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 
@@ -494,6 +494,22 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertIn("if: steps.module-cache-status.outputs.all_verified == 'true'\n"
                       '        run: python3 scripts/module_build.py build --cache-only', job)
         self.assertIn('python3 scripts/module_build.py build --jb', job)
+
+    def test_native_module_jobs_fetch_owned_fixtures_only_after_a_cache_miss(self):
+        # #667: a native suite uses the verified packages and only fetches its own checkout inputs.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        matrix = native_test_matrix(plan(registry, tracked(ROOT)))
+        native_inputs = {item['module']: item['submodules'] for item in matrix}
+        self.assertEqual([], native_inputs['BookProof.Module.Core'])
+        self.assertEqual(['external/PeachPDF'], native_inputs['BookProof.Module.Print'])
+
+        workflow = (ROOT / '.github/workflows/build.yml').read_text()
+        job = workflow.split('\n  module-macos:\n', 1)[1].split('\n  prebuild-quality:\n', 1)[0]
+        self.assertNotIn('submodules: true', job)
+        test_step = job.split('- name: Test the exact module package', 1)[1].split('- name:', 1)[0]
+        self.assertIn("if: steps.evidence.outputs.cache-hit != 'true'", test_step)
+        self.assertIn('MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}', test_step)
+        self.assertLess(test_step.index('checkout_submodules(Path.cwd()'), test_step.index('dotnet run'))
 
 
 if __name__ == '__main__':
