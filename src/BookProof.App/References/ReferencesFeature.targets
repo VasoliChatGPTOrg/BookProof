@@ -3,7 +3,7 @@
     <DefineConstants>$(DefineConstants);BOOKPROOF_REFERENCES</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false'">
-    <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../BookProof.References/BookProof.References.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.References" StudioModule="Vipl.BookProof.App.References.ReferencesModule" ProjectPath="../BookProof.References/BookProof.References.csproj" />
     <AdditionalFiles Include="$(AppSources)References/ReferenceUiText.resx" CatalogNamespace="Vipl.BookProof.App.References" CatalogAccess="internal" />
     <EmbeddedResource Include="$(AppSources)References/ReferenceUiText*.resx" Link="References/%(Filename)%(Extension)" Condition="'$(AppSources)' != ''" />
   </ItemGroup>

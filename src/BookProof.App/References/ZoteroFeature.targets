@@ -3,7 +3,7 @@
     <DefineConstants>$(DefineConstants);BOOKPROOF_ZOTERO</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false' And '$(BookProofIncludeZotero)' != 'false'">
-    <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Zotero" StudioModule="Vipl.BookProof.App.References.ZoteroModule" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
     <AdditionalFiles Include="$(AppSources)References/ZoteroUiText.resx" CatalogNamespace="Vipl.BookProof.App.References" CatalogAccess="internal" />
     <EmbeddedResource Include="$(AppSources)References/ZoteroUiText*.resx" Link="References/%(Filename)%(Extension)" Condition="'$(AppSources)' != ''" />
   </ItemGroup>

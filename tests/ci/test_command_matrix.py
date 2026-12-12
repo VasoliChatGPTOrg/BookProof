@@ -63,11 +63,18 @@ class CommandMatrixTests(unittest.TestCase):
         directory = ROOT / 'src/BookProof.App/Lexicon'
         module = directory / 'DictionaryModule.cs'
         handler = directory / 'DictionaryLookupCommand.cs'
-        sources = {path: path.read_text(encoding='utf-8') for path in (command_matrix.COMPOSITION, module, handler)}
+        sources = {path: path.read_text(encoding='utf-8') for path in (module, handler)}
         sources[module] = sources[module].replace('services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();', '')
         definitions, handlers, _ = command_matrix.module_catalog(sources)
         self.assertIn(('dictionary-lookup', 'Review'), command_matrix.catalog(definitions))
         self.assertNotIn('dictionary-lookup', handlers)
+
+    def test_omitted_feature_cannot_supply_a_handler_or_placement(self):
+        # #645/#646: source still exists on disk when the manifest does not import the Lexicon feature.
+        app = ROOT / 'src/BookProof.App'
+        sources = {path: path.read_text(encoding='utf-8') for path in (app / 'Lexicon').glob('*.cs')}
+        without_lexicon = app / 'References/ReferencesFeature.targets'
+        self.assertEqual(('', {}, {}), command_matrix.module_catalog(sources, without_lexicon))
 
     def test_every_row_has_a_category(self):
         self.assertEqual([], [row['id'] for row in self.rows if not row['category']])

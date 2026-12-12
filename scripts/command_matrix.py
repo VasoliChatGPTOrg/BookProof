@@ -16,13 +16,14 @@ itself verifies at startup that every catalog command has a handler (CommandRout
 from pathlib import Path
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / 'src/BookProof.App/Commands/StudioCommandCatalog.cs'
 CATALOG_PARTS = {
     '.. ReferenceCommands.Definitions,': ROOT / 'src/BookProof.App/References/ReferenceCommands.cs',
 }
-COMPOSITION = ROOT / 'src/BookProof.App/Startup/FullStudioModules.cs'
+COMPOSITION = ROOT / 'src/BookProof.App/Startup/StudioModules.targets'
 MODULE_DEFINITIONS = '.. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Definitions ),'
 MATRIX = ROOT / 'docs/design/workspaces-v17/command-matrix.md'
 COVERAGE = sorted((ROOT / 'docs/design').glob('*/command-coverage.md'))
@@ -43,13 +44,23 @@ def files(folders):
                 yield path
 
 
-def module_catalog(sources):
+def studio_modules(manifest=COMPOSITION):
+    """Follow the full edition's feature imports in the order used by both Studio builds."""
+    for item in ET.parse(manifest).iter():
+        if item.tag == 'Import':
+            yield from studio_modules(manifest.parent / item.attrib['Project'])
+        elif item.tag == 'BookProofModuleReference' and 'StudioModule' in item.attrib:
+            yield item.attrib['StudioModule']
+
+
+def module_catalog(sources, manifest=COMPOSITION):
     """Expand the full edition's command modules in startup order, resolving each ID in its declaring type."""
-    modules = {path.stem: path for path, text in sources.items() if 'IStudioCommandModule' in text}
+    modules = {namespace[1] + '.' + path.stem: path for path, text in sources.items()
+               if 'IStudioCommandModule' in text and (namespace := re.search(r'namespace ([\w.]+);', text))}
     definitions = []
     handlers = {}
     surfaces = {}
-    for name in re.findall(r'new (\w+Module)\(\)', sources[COMPOSITION]):
+    for name in studio_modules(manifest):
         if name not in modules:
             continue
         path = modules[name]

@@ -64,6 +64,5 @@
   </ItemGroup>
   <ItemGroup><Content Include="../../samples/**" ExcludeFromSingleFile="true" Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><AvaloniaResource Include="Assets/**" /></ItemGroup>
-  <Import Project="Lexicon/LexiconFeature.targets" />
-  <Import Project="References/ReferencesFeature.targets" />
+  <Import Project="Startup/StudioModules.targets" />
 </Project>

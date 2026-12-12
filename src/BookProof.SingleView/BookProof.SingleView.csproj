@@ -72,7 +72,6 @@
          archive built for the .NET 11 one and matches the desktop PDFium (#572). -->
     <PackageReference Include="Sungaila.PDFium.BlazorWebAssembly" Version="$(PdfiumVersion)" />
   </ItemGroup>
-  <Import Project="$(AppSources)Lexicon/LexiconFeature.targets" />
-  <Import Project="$(AppSources)References/ReferencesFeature.targets" />
+  <Import Project="$(AppSources)Startup/StudioModules.targets" />
   <Import Project="../BookProof.Print/PeachPDF.Notices.props" />
 </Project>

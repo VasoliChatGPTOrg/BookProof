@@ -3,7 +3,7 @@
     <DefineConstants>$(DefineConstants);BOOKPROOF_LEXICON</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeLexicon)' != 'false'">
-    <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Lexicon" StudioModule="Vipl.BookProof.App.Lexicon.DictionaryModule" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
     <AdditionalFiles Include="$(AppSources)Lexicon/DictionaryUiText.resx" CatalogNamespace="Vipl.BookProof.App.Lexicon" CatalogAccess="internal" />
     <EmbeddedResource Include="$(AppSources)Lexicon/*.resx" Link="Lexicon/%(Filename)%(Extension)" Condition="'$(AppSources)' != ''" />
   </ItemGroup>

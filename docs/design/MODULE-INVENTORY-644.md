@@ -772,6 +772,22 @@ and tests. Count lines containing a non-whitespace character, including
 comments. The reduced edition omits Zotero with References. Do not subtract
 Zotero a second time or add linked desktop files again for SingleView.
 
+### Edition registration (#645)
+
+Desktop and SingleView import the same `Startup/StudioModules.targets`.
+To contribute a startup registration, put the fully qualified type in
+`StudioModule` on the feature's existing `BookProofModuleReference`.
+The feature import controls its package, resources, implementation and
+registration together. Libraries without a startup role omit the metadata.
+
+MSBuild writes typed constructor calls under the current target framework's
+intermediate directory. The compiler checks the constructors and the
+`IBookProofModule` contract. The runtime still validates descriptors and
+orders dependencies before registering services. The command matrix reads
+the full edition's imports without running a build. The packaging check
+compares that list with both compiled manifests and switches editions
+in place to catch stale registrations.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
