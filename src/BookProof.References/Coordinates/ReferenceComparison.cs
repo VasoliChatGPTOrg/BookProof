@@ -79,6 +79,9 @@ public enum ReferenceMatchStatus
 /// </summary>
 public sealed record ReferenceWitnessMatch( ReferenceWitness Witness, ReferenceMatchStatus Status, ReferenceLookup? Lookup = null )
 {
+    /// <summary>The immutable reference data used to locate this match, even if the dialog returns just one row.</summary>
+    internal ReferenceSystemLibrary? ComparedLibrary { get; init; }
+
     public ImmutableArray<int> Pages { get; init; } = [];
 
     /// <summary>The text from the first match to the end of the last, for an exact or conflicting match in a text.</summary>
@@ -197,7 +200,10 @@ public static class ReferenceComparisons
                     ReferenceLookupStatus.Unresolved => ReferenceMatchStatus.Unresolved,
                     _ => ReferenceMatchStatus.Missing
                 },
-                lookup );
+                lookup )
+            {
+                ComparedLibrary = library
+            };
         }
     }
 
@@ -241,6 +247,7 @@ public static class ReferenceComparisons
         var status = ambiguous ? ReferenceMatchStatus.Ambiguous : incomplete ? ReferenceMatchStatus.Incomplete : ReferenceMatchStatus.Exact;
         return new( witness, status )
         {
+            ComparedLibrary = library,
             Pages = pages
         };
 

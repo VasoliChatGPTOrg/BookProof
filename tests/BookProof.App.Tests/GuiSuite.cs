@@ -273,6 +273,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReferenceLocatorChecks();
         ReferenceLocatorExportSnapshot();
         EditionComparisonChecks();
+        StaleEditionComparison();
         CitationInsertionChecks();
         CitationStyleChecks();
         BibliographyChecks();

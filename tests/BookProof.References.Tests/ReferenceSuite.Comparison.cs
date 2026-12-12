@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core;
@@ -148,6 +149,8 @@ internal sealed partial class ReferenceSuite
             ComparedSourceSets );
         await Test( "Confirmed correspondences are single Undo steps with provenance, keep the original read-only and refuse invalid pairs",
             CorrespondenceEditing );
+        await Test( "Edition navigation skips a draft, a hidden pane and a changed scan independently", ComparedPaneNavigation );
+        await Test( "A scan that finishes opening after the project changes cannot redirect another pane", SupersededScanNavigation );
         await Test( "Edition comparison refuses to remove a newer confirmation under the same identity", StaleCorrespondenceRemoval );
         await Test( "Sides and correspondences survive save and reopen in version 3, versions 1 and 2 migrate, and later members in them are refused",
             CorrespondencePersistence );
@@ -295,8 +298,7 @@ internal sealed partial class ReferenceSuite
             : "";
     }
 
-    // #659, #609: only remove the correspondence the reader reviewed. A newer basis for the same pair must survive a stale row.
-    private static async Task StaleCorrespondenceRemoval()
+    private static async Task<EditingSession> ComparedSession()
     {
         var session = new EditingSession( new()
         {
@@ -304,6 +306,82 @@ internal sealed partial class ReferenceSuite
             After = await KantFirstEdition()
         } );
         session.ChangeReferences( session.Project.References, KantEditionSystems() );
+        return session;
+    }
+
+    private static async Task<EditionComparisonChoice> CompareFirstPassage( EditingSession session )
+    {
+        var workbench = new EditionComparisonWorkbench( session, ComparedScan );
+        var ( rows, _ ) = await workbench.CompareAsync( "A19", KantA.Id, workbench.Available );
+        return EditionComparisonWorkbench.Targets( rows[ 0 ].Comparison, workbench.Library ) ?? throw new InvalidOperationException();
+    }
+
+    // #659, #609: exact navigation is independent per source. A pending draft must survive even when the other sources can move.
+    private static async Task ComparedPaneNavigation()
+    {
+        var session = await ComparedSession();
+        var choice = await CompareFirstPassage( session );
+        var buffer = session.Open( BookSide.Revision, KantFirst );
+        var draft = buffer.Draft + "<";
+        session.UpdateDraft( buffer, draft );
+
+        List<( BookSide Side, string Text )> selections = [];
+        List<int> pages = [];
+        var visible = false;
+        var scan = ComparedScan;
+        EditionComparisonNavigation navigation = new( session,
+            () => true,
+            side => side == BookSide.Revision || visible,
+            ( source, start, end ) => selections.Add( ( source.Side, source.Draft[ start .. end ] ) ),
+            () => scan,
+            page =>
+            {
+                pages.Add( page );
+                return Task.CompletedTask;
+            } );
+        var status = await navigation.ShowAsync( choice );
+        Check( selections.Count == 0 && pages.SequenceEqual( [ 3 ] ) );
+        Check( status == string.Join( " ",
+            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonShown, "A19", ReferenceUiText.EditionComparisonScan ),
+            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceDraft, ReferenceUiText.EditionComparisonRevision ),
+            string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceHidden, ReferenceUiText.EditionComparisonOriginal ) ) );
+
+        visible = true;
+        scan = OtherScan;
+        status = await navigation.ShowAsync( choice );
+        Check( status.EndsWith( string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonSourceChanged, ReferenceUiText.EditionComparisonScan ), StringComparison.Ordinal ) );
+        Check( selections is [ ( BookSide.Original, var text ) ] && text.StartsWith( "Die transzendentale", StringComparison.Ordinal ) );
+        Check( pages.Count == 1 && buffer.Draft == draft );
+    }
+
+    // #659, #609: switching projects during asynchronous PDF navigation invalidates all remaining text targets and the success status.
+    private static async Task SupersededScanNavigation()
+    {
+        var session = await ComparedSession();
+        var choice = await CompareFirstPassage( session );
+        var current = true;
+        var selected = false;
+        EditionComparisonNavigation navigation = new( session,
+            () => current,
+            _ => true,
+            ( _, _, _ ) => selected = true,
+            () => ComparedScan,
+            async _ =>
+            {
+                await Task.Yield();
+                current = false;
+            } );
+        var status = await navigation.ShowAsync( choice with
+        {
+            Matches = [ .. choice.Matches.Reverse() ]
+        } );
+        Check( !current && !selected && status == ReferenceUiText.EditionComparisonContextChanged );
+    }
+
+    // #659, #609: only remove the correspondence the reader reviewed. A newer basis for the same pair must survive a stale row.
+    private static async Task StaleCorrespondenceRemoval()
+    {
+        var session = await ComparedSession();
         var workbench = new EditionComparisonWorkbench( session, null );
         var shown = workbench.Library.Correspondences[ 0 ];
         var updated = shown with

@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Coordinates;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -82,6 +83,39 @@ internal sealed partial class GuiSuite
     private static EditionComparisonWorkbench OfferedComparison( StudioWindow studio, Func<EditionComparisonWorkbench, EditionComparisonChoice?>? answer = null ) =>
         OfferedWorkbench( studio, "compare-editions", ( dialogs, script ) => dialogs.EditionComparison = script, answer );
 
+    private static ( TextEditor Original, TextEditor Revision ) SelectOriginalPassage( StudioWindow studio )
+    {
+        var original = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
+        var revision = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        original.Select( SecondEditionSource.IndexOf( "Refutation", StringComparison.Ordinal ), 10 );
+        return ( original, revision );
+    }
+
+    // #659, #609: a removed correspondence must not navigate either pane after a delayed comparison dialog returns.
+    private void StaleEditionComparison() => Test( "Edition comparison leaves both selections alone when the mapping changed while the dialog was open",
+        () =>
+    {
+        var studio = OpenEditionComparison();
+        var ( original, revision ) = SelectOriginalPassage( studio );
+        revision.Select( FirstEditionSource.IndexOf( "paralogisms", StringComparison.Ordinal ), 11 );
+
+        OfferedComparison( studio,
+            offered =>
+        {
+            var comparing = offered.CompareAsync( "A19", LocatorKantA.Id, offered.Available );
+            Pump( comparing );
+            var comparison = comparing.GetAwaiter().GetResult().Rows[ 0 ].Comparison;
+            var choice = EditionComparisonWorkbench.Targets( comparison, offered.Library );
+            Check( choice?.Matches.Length == 2, "The comparison did not offer both panes" );
+            offered.Remove( offered.Library.Correspondences[ 0 ] );
+            return choice;
+        } );
+
+        Check( studio.GlobalStatus.Text == ReferenceUiText.EditionComparisonContextChanged, "Studio accepted a superseded edition mapping" );
+        Check( original.SelectedText == "Refutation" && revision.SelectedText == "paralogisms", "A stale comparison moved a selection" );
+        studio.CloseTestSession();
+    } );
+
     // Issue #609 ("match textual ranges across editions/translations with equivalent canonical coordinates, preserve source identities
     // and independent pane state"; "one-to-many, missing ... explicitly"; "user-confirmed correspondences with provenance and Undo";
     // "two/three source changes, read-only original preservation and exact navigation"; "Native GUI evidence"): the native dialog lists
@@ -150,9 +184,7 @@ internal sealed partial class GuiSuite
 
         // Showing one match moves only its pane: the original keeps its selection and the synchronization stays as it was.
         ShowEditionChapters( studio );
-        var original = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
-        var revision = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-        original.Select( SecondEditionSource.IndexOf( "Refutation", StringComparison.Ordinal ), 10 );
+        var ( original, revision ) = SelectOriginalPassage( studio );
         var ( sync, group ) = ( studio.State.SyncMode, studio.State.EffectiveSyncGroup );
         OfferedComparison( studio, offered => Choose( offered, "A341", row => row.Match.Witness.Kind == ReferenceWitnessKind.Revision ) );
         Check( revision.SelectedText.StartsWith( "Of the paralogisms", StringComparison.Ordinal ) && original.SelectedText == "Refutation" &&
