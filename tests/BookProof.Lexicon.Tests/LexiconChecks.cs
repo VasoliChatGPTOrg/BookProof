@@ -293,6 +293,16 @@ internal static class LexiconChecks
                         "The lookup included text hidden inside markup" );
                 }
 
+                // #440 and #653: the internal subset of a document type is markup even after an internal closing bracket.
+                const string declaration = "<!DOCTYPE html [<!ELEMENT html ANY><!-- ] > comment --><!ENTITY note 'not yet closed'";
+                const string declared = "<!DOCTYPE html [<!ELEMENT html ANY><!-- ] > comment --><?author ] > instruction?><!ENTITY note 'hidden ] > content'>]><p>visible.</p>";
+                var declarationWord = declared.IndexOf( "ENTITY", StringComparison.Ordinal );
+                var visibleWord = declared.IndexOf( "visible", StringComparison.Ordinal );
+                Check( LexicalLookup.WordInMarkup( declared, declarationWord, declarationWord ) is null &&
+                    LexicalLookup.LocateInMarkup( declared, 0, declared.Length ) == ( "visible", visibleWord ) &&
+                    LexicalLookup.WordInMarkup( declaration, 0, declaration.Length ) is null,
+                    "The lookup exposed document type declarations or lost the first real word after them" );
+
                 // #440 and #653: the native source offsets may point into the spelling of a visible character.
                 const string encoded = "<p>caf&eacute; &amp; na&#239;ve encore</p>";
                 var named = encoded.IndexOf( "eacute", StringComparison.Ordinal );

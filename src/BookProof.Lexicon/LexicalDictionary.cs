@@ -168,12 +168,11 @@ public static partial class LexicalLookup
 
     private static int MarkupEnd( string source, int start )
     {
-        var markup = source.AsSpan( start );
-        if ( markup.StartsWith( "<!--", StringComparison.Ordinal ) )
-            return EndAfter( source, start + 4, "-->" );
-        if ( markup.StartsWith( "<?", StringComparison.Ordinal ) )
-            return EndAfter( source, start + 2, "?>" );
+        if ( CommentOrInstructionEnd( source, start ) is { } end )
+            return end;
 
+        var documentType = source.AsSpan( start ).StartsWith( "<!DOCTYPE", StringComparison.OrdinalIgnoreCase );
+        var internalSubset = false;
         var quote = '\0';
         for ( var position = start + 1; position < source.Length; position ++ )
         {
@@ -185,11 +184,30 @@ public static partial class LexicalLookup
                 case var opening when quote == '\0' && opening is '\'' or '"':
                     quote = opening;
                     break;
-                case '>' when quote == '\0':
+                case '[' when documentType && quote == '\0':
+                    internalSubset = true;
+                    break;
+                case ']' when internalSubset && quote == '\0':
+                    internalSubset = false;
+                    break;
+                case '<' when internalSubset && quote == '\0' && CommentOrInstructionEnd( source, position ) is { } nestedEnd:
+                    position = nestedEnd - 1;
+                    break;
+                case '>' when quote == '\0' && !internalSubset:
                     return position + 1;
             }
         }
         return source.Length;
+    }
+
+    private static int? CommentOrInstructionEnd( string source, int start )
+    {
+        var markup = source.AsSpan( start );
+        if ( markup.StartsWith( "<!--", StringComparison.Ordinal ) )
+            return EndAfter( source, start + 4, "-->" );
+        if ( markup.StartsWith( "<?", StringComparison.Ordinal ) )
+            return EndAfter( source, start + 2, "?>" );
+        return null;
     }
 
     private static int EndAfter( string source, int start, string terminator )
