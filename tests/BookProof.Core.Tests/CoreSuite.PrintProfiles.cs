@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using Vipl.BookProof.Core.Localization;
 using static Vipl.BookProof.Core.PrintSettingValue;
@@ -388,6 +389,24 @@ internal sealed partial class CoreSuite
                     Check( Refusal( () => PrintProfileFile.Parse( malformed ) ) == ErrorText.ThePrintProfileRulesAreNotValid &&
                            PrintProfileFile.Restore( malformed ) is null, "An invalid rule flag silently used a default" );
                 }
+                return Task.CompletedTask;
+            } );
+
+        // Issue #444: file import preserves the original UTF-8 text and refuses damaged bytes without replacing them.
+        await Test( "Print profile files accept the UTF-8 encoding marker and refuse invalid UTF-8",
+            () =>
+            {
+                const string profile = """{"format":"bookproof-print-profile","version":1,"id":"novel","name":"Čitanje"}""";
+                var bytes = Encoding.UTF8.GetBytes( profile );
+                byte[] marked = [ .. Encoding.UTF8.Preamble, .. bytes ];
+                Check( PrintProfileFile.ParseUtf8( bytes ).Name == "Čitanje" && PrintProfileFile.ParseUtf8( marked ) == PrintProfileFile.Parse( profile ),
+                    "The UTF-8 file marker changed the decoded profile" );
+                var prefix = """
+                    {"format":"bookproof-print-profile","version":1,"id":"novel","name":"
+                    """u8;
+                byte[] damaged = [ .. prefix, 0xff, .. "\"}"u8 ];
+                Check( Refusal( () => PrintProfileFile.ParseUtf8( damaged ) ) == ErrorText.ThePrintProfileFileCannotBeRead,
+                    "An invalid UTF-8 byte silently changed the profile name" );
                 return Task.CompletedTask;
             } );
 

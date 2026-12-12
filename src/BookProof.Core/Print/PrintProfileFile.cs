@@ -91,6 +91,8 @@ public static class PrintProfileFile
         Indented = true
     };
 
+    private static readonly UTF8Encoding ProfileEncoding = new( false, true );
+
     /// <summary>
     /// The profile as a file: stated and refused settings in registry order, then the settings kept for a newer
     /// application, then the rules, each followed by its kept fields, then the file's own kept fields. Kept fields are
@@ -186,6 +188,24 @@ public static class PrintProfileFile
     {
         VerifyLength( json );
         return ReadProfile( json );
+    }
+
+    /// <summary>Reads a UTF-8 profile file with or without its encoding marker, preserving the decoded text exactly.</summary>
+    public static PrintProfile ParseUtf8( ReadOnlySpan<byte> bytes )
+    {
+        if ( bytes.StartsWith( Encoding.UTF8.Preamble ) )
+        {
+            bytes = bytes[ Encoding.UTF8.Preamble.Length .. ];
+        }
+
+        try
+        {
+            return Parse( ProfileEncoding.GetString( bytes ) );
+        }
+        catch ( DecoderFallbackException error )
+        {
+            throw new InvalidDataException( ErrorText.ThePrintProfileFileCannotBeRead, error );
+        }
     }
 
     private static PrintProfile ReadProfile( string json )

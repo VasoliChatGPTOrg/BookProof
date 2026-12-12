@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -346,7 +344,7 @@ public sealed partial class StudioWindow
             var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
             if ( _closed )
                 return;
-            var profile = PrintProfileFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
+            var profile = PrintProfileFile.ParseUtf8( bytes.AsSpan() );
             ChangePrintProfile( profile, UiText.Format( UiText.PrintSettingsUseProfile, profile.Name ) );
             GlobalStatus.Text = UiText.Format( UiText.PrintProfileImported, profile.Name, Path.GetFileName( path ) );
         }
