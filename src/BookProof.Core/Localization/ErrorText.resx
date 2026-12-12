@@ -2393,6 +2393,9 @@ AFTER
   <data name="PrintFootnoteNotPrinted" xml:space="preserve">
     <value>The footnote "{0}" of {1} is taller than the foot of a page, which the print cannot split, so it is missing from the print. Place the footnotes behind the chapter, behind the book or at their source.</value>
   </data>
+  <data name="PrintFootnoteOnDifferentPage" xml:space="preserve">
+    <value>The footnote "{0}" in {1} printed on PDF page {2}. Its first reference is on PDF page {3}.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
   </data>

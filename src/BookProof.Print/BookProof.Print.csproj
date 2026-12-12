@@ -7,6 +7,7 @@
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackPeachPdf</TargetsForTfmSpecificContentInPackage>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="BookProof.Print.Tests" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <!-- The PeachPDF fork (external/PeachPDF, a pinned submodule) builds with its own src/Directory.Build.props and
          Directory.Packages.props; external/.editorconfig keeps BookProof's analyzer rules out of its sources. -->

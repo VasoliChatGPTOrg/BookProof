@@ -2393,6 +2393,9 @@ POSLE
   <data name="PrintFootnoteNotPrinted" xml:space="preserve">
     <value>Fusnota „{0}“ iz {1} viša je od podnožja strane, a štampa ne može da je podeli, pa je nema u štampi. Postavite fusnote iza poglavlja, iza knjige ili na njihovo mesto u tekstu.</value>
   </data>
+  <data name="PrintFootnoteOnDifferentPage" xml:space="preserve">
+    <value>Fusnota „{0}“ iz {1} odštampana je na strani {2} PDF-a. Njen prvi poziv je na strani {3} PDF-a.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>Štampa ne primenjuje podešavanje „{0}“ onako kako ga profil navodi: ova verzija to ne ume.</value>
   </data>

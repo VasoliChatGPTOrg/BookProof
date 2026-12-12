@@ -153,7 +153,10 @@ public enum PrintFindingKind
     RunningTextDoesNotFit,
 
     /// <summary>A statement of the page map cannot be read or repeats what an earlier one states (#590); it is left out and the rest applies.</summary>
-    PageMapNotValid
+    PageMapNotValid,
+
+    /// <summary>A bottom-of-page footnote was printed on a different physical page from its first call (#588).</summary>
+    FootnoteOnDifferentPage
 }
 
 /// <summary>Something the layout could not print as the book states it, with the localized explanation.</summary>

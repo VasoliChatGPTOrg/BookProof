@@ -170,7 +170,7 @@ internal sealed partial class CoreSuite
                 var pages = PdfPageTexts( output ).ToArray();
                 Check( PrintedOnceOnCallPage( "Leftnotetext" ) && PrintedOnceOnCallPage( "Rightnotetext" )
                        && pages[ callPage.Index ].Contains( "After both notes.", StringComparison.Ordinal )
-                       && output.Layout.Findings.All( finding => finding.Kind != PrintFindingKind.FootnoteNotPrinted )
+                       && output.Layout.Findings.All( finding => finding.Kind is not ( PrintFindingKind.FootnoteNotPrinted or PrintFindingKind.FootnoteOnDifferentPage ) )
                        && PrintLeftBook( columns, before ),
                     "A column footnote moved or disappeared, the surrounding text was lost, or printing changed the book" );
                 return;
@@ -178,6 +178,35 @@ internal sealed partial class CoreSuite
                 bool PrintedOnceOnCallPage( string note ) => pages[ callPage.Index ].IndexOf( note, StringComparison.Ordinal ) is >= 0 and var offset
                     && pages[ callPage.Index ].LastIndexOf( note, StringComparison.Ordinal ) == offset
                     && pages.Count( page => page.Contains( note, StringComparison.Ordinal ) ) == 1;
+            } );
+
+        // Issue #588: a link to a different page is insufficient on its own. The emitted PDF must also hold one
+        // unambiguous occurrence of the footnote on that physical page. Missing footnotes retain the #594 finding.
+        await Test( "A displaced footnote is reported only when its link and PDF text agree on where it printed",
+            () =>
+            {
+                const string path = "OEBPS/prva.xhtml";
+                const string excerpt = "A distinctive footnote.";
+                const string letters = "adistinctivefootnote";
+                var note = new PrintPlacedFootnote( path, "call", "note", excerpt, letters );
+                string[] displaced = [ "firstcall", letters ];
+                var finding = PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, ( 0, 1 ) );
+                Check( finding is { Kind: PrintFindingKind.FootnoteOnDifferentPage, PageIndex: 1, DocumentPath: path }
+                       && finding.Message == ErrorText.Format( ErrorText.PrintFootnoteOnDifferentPage, excerpt, path, 2, 1 ),
+                    "The warning did not identify the note's physical PDF page, the call page and the source document" );
+                Check( PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, null ) is null,
+                    "A note whose first call could not be located was reported as displaced" );
+                Check( PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, ( 1, 1 ) ) is null,
+                    "A note on the same page as its first call was reported as displaced" );
+                string[] repeated = [ "firstcall", letters, letters ];
+                Check( PrintFootnotes.Finding( note, string.Concat( repeated ), repeated, ( 0, 1 ) ) is null,
+                    "Text repeated elsewhere was treated as proof of a note's location" );
+                string[] inconsistent = [ "firstcall", "othercontent", letters ];
+                Check( PrintFootnotes.Finding( note, string.Concat( inconsistent ), inconsistent, ( 0, 1 ) ) is null,
+                    "PDF text on a page different from the link's destination was treated as proof of a note's location" );
+                Check( PrintFootnotes.Finding( note, "firstcall", [ "firstcall", "" ], ( 0, 1 ) ) is { Kind: PrintFindingKind.FootnoteNotPrinted },
+                    "A missing footnote did not retain the missing-footnote finding" );
+                return Task.CompletedTask;
             } );
 
         await PrintCollectedNoteChecks();

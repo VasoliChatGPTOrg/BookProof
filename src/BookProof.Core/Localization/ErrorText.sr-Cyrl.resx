@@ -2394,6 +2394,9 @@
   <data name="PrintFootnoteNotPrinted" xml:space="preserve">
     <value>Фуснота „{0}“ из {1} виша је од подножја стране, а штампа не може да је подели, па је нема у штампи. Поставите фусноте иза поглавља, иза књиге или на њихово место у тексту.</value>
   </data>
+  <data name="PrintFootnoteOnDifferentPage" xml:space="preserve">
+    <value>Фуснота „{0}“ из {1} одштампана је на страни {2} PDF-а. Њен први позив је на страни {3} PDF-а.</value>
+  </data>
   <data name="PrintPdfSettingNotApplied" xml:space="preserve">
     <value>Штампа не примењује подешавање „{0}“ онако како га профил наводи: ова верзија то не уме.</value>
   </data>

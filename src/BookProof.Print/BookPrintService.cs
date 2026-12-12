@@ -160,7 +160,7 @@ public static class BookPrintService
             return new PrintIndexLine( target.Term, occurrences );
         } ).ToImmutableArray();
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
-        findings.AddRange( PrintFootnotes.NotPrinted( flow.Footnotes, pdf ) );
+        findings.AddRange( PrintFootnotes.PlacementFindings( flow.Footnotes, document, pdf ) );
         findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
         if ( pdfSettings.Format == PrintPdfFormat.PdfUa1 && !ClaimsAccessibility( output, pdfSettings ) )
         {

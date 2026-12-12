@@ -1,11 +1,12 @@
 using System.Globalization;
 using AngleSharp.Dom;
+using PeachBrackets;
 using PeachDrawing.PDF;
 
 namespace Vipl.BookProof.Print;
 
-/// <summary>A footnote the flow sets at the foot of a page: the document that calls it, the start of its text and the letters and digits of its text, which its printed text must hold.</summary>
-internal sealed record PrintPlacedFootnote( string Path, string Excerpt, string Letters );
+/// <summary>A footnote set at the foot of a page, its source document, its first call and the text to find in the print.</summary>
+internal sealed record PrintPlacedFootnote( string Path, string CallId, string TargetFragment, string Excerpt, string Letters );
 
 /// <summary>
 /// Sets the footnotes of the flow's documents where the profile's <see cref="PrintNoteSettings"/> say (#460, #594), in the
@@ -71,7 +72,8 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
             note.SetAttribute( FootnoteAttribute, "" );
             reference.After( note );
             var text = Normalized( note.TextContent );
-            _placed.Add( new( path, text.Length <= ExcerptLength ? text : text[ .. ExcerptLength ] + "…", LettersAndDigits( text ) ) );
+            var targetFragment = reference.GetAttribute( MarkupAttributes.Href )![ 1 .. ];
+            _placed.Add( new( path, reference.Id!, targetFragment, text.Length <= ExcerptLength ? text : text[ .. ExcerptLength ] + "…", LettersAndDigits( text ) ) );
         }
     }
 
@@ -79,20 +81,60 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     internal ImmutableArray<PrintPlacedFootnote> Placed => [ .. _placed ];
 
     /// <summary>
-    /// The footnotes set at the foot of a page whose text the PDF does not hold (#594). The engine sets a footnote whole on
-    /// the page of its call and does not split one taller than the foot of a page, which it then leaves out; the layout
-    /// records no text of the foot of the page, so the text of the PDF's pages is what shows a note that is missing.
+    /// Reports footnotes missing from the PDF (#594) or printed on another page than their first call (#588).
+    /// Layout text runs omit footnote bodies, so the PDF's text layer establishes where the note was printed.
     /// </summary>
-    internal static IEnumerable<PrintFinding> NotPrinted( ImmutableArray<PrintPlacedFootnote> placed, ImmutableArray<byte> pdf )
+    internal static IEnumerable<PrintFinding> PlacementFindings( ImmutableArray<PrintPlacedFootnote> placed, HtmlDocument document, ImmutableArray<byte> pdf )
     {
         if ( placed.IsEmpty )
             return [];
 
         var source = PdfPageSource.Open( [ .. pdf ] );
-        var printed = string.Concat( Enumerable.Range( 0, source.PageCount ).Select( page => LettersAndDigits( source.GetText( page ).Text ) ) );
+        var pages = Enumerable.Range( 0, source.PageCount ).Select( page => LettersAndDigits( source.GetText( page ).Text ) ).ToArray();
+        var printed = string.Concat( pages );
+        var links = document.Annotations.Links.ToLookup( link => link.Anchor, StringComparer.Ordinal );
         return placed
-            .Where( note => !printed.Contains( note.Letters, StringComparison.Ordinal ) )
-            .Select( note => new PrintFinding( PrintFindingKind.FootnoteNotPrinted, ErrorText.Format( ErrorText.PrintFootnoteNotPrinted, note.Excerpt, note.Path ), note.Path ) );
+            .Select( note => Finding( note, printed, pages, LinkedPages( note ) ) )
+            .OfType<PrintFinding>();
+
+        ( int Call, int Note )? LinkedPages( PrintPlacedFootnote note )
+        {
+            // A link to the same note on a later page might be a repeated call. Confirm the element at the link.
+            var matches = links[ note.TargetFragment ]
+                .Where( link => link.Destination is not null && document.GetElementAt( link.PageIndex,
+                    link.Bounds.X + link.Bounds.Width / 2, link.Bounds.Y + link.Bounds.Height / 2 )?.Id == note.CallId )
+                .Select( link => ( link.PageIndex, link.Destination!.Value.PageIndex ) )
+                .Distinct()
+                .Take( 2 )
+                .ToArray();
+            return matches is [ var linked ] ? linked : null;
+        }
+    }
+
+    /// <summary>A displaced footnote needs both a known first call and one unambiguous occurrence of its text on a PDF page.</summary>
+    internal static PrintFinding? Finding( PrintPlacedFootnote note, string printed, IReadOnlyList<string> pages, ( int Call, int Note )? linkedPages )
+    {
+        if ( !printed.Contains( note.Letters, StringComparison.Ordinal ) )
+            return new( PrintFindingKind.FootnoteNotPrinted, ErrorText.Format( ErrorText.PrintFootnoteNotPrinted, note.Excerpt, note.Path ), note.Path );
+
+        if ( linkedPages is not { } linked || linked.Call == linked.Note || note.Letters.Length == 0 )
+            return null;
+
+        int? printedPage = null;
+        for ( var page = 0; page < pages.Count; page ++ )
+        {
+            var offset = pages[ page ].IndexOf( note.Letters, StringComparison.Ordinal );
+            if ( offset < 0 )
+                continue;
+            if ( printedPage is not null || offset != pages[ page ].LastIndexOf( note.Letters, StringComparison.Ordinal ) )
+                return null;
+
+            printedPage = page;
+        }
+
+        return printedPage == linked.Note
+            ? new( PrintFindingKind.FootnoteOnDifferentPage, ErrorText.Format( ErrorText.PrintFootnoteOnDifferentPage, note.Excerpt, note.Path, linked.Note + 1, linked.Call + 1 ), note.Path, linked.Note )
+            : null;
     }
 
     /// <summary>
