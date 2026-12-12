@@ -340,6 +340,6 @@ internal sealed partial class CoreSuite
 
     private static string[] EntryIds( string source ) => [ .. BibliographyEntryId().Matches( source ).Select( match => match.Groups[ 1 ].Value ) ];
 
-    [ GeneratedRegex( "<p id=\"(bib-[0-9a-f]+)\" class=\"csl-entry\">" ) ]
+    [ GeneratedRegex( "<p id=\"(bib-[0-9a-f]+(?:-[0-9]+)?)\" class=\"csl-entry\">" ) ]
     private static partial Regex BibliographyEntryId();
 }

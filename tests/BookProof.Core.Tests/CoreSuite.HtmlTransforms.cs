@@ -275,7 +275,14 @@ internal sealed partial class CoreSuite
 
                 var stage = AutomationStage.Of( "Remove lists and ids", rules );
                 var automation = await session.PreviewAutomationAsync( new( [ stage ] ) );
-                Check( automation.Refusal is null && automation.Files.SequenceEqual( files ), "The automation HTML stage did not preserve navigation" );
+                var expectedFile = files.Single();
+                // Issue #586: each preview creates its own stage arrays. Compare the edits and document text by value.
+                Check( automation.Refusal is null && automation.Files is [ var actual ] &&
+                       ( actual.Path, actual.Before, actual.After ) == ( expectedFile.Path, expectedFile.Before, expectedFile.After ) &&
+                       actual.Stages.Length == expectedFile.Stages.Length && actual.Stages.Zip( expectedFile.Stages ).All( pair =>
+                           pair.First.Before == pair.Second.Before && pair.First.After == pair.Second.After &&
+                           pair.First.Changes.SequenceEqual( pair.Second.Changes ) && pair.First.Unchanged.SequenceEqual( pair.Second.Unchanged ) ),
+                    "The automation HTML stage did not preserve navigation: " + automation.Refusal );
                 await session.ApplyAutomationAsync( automation, [ 1 ] );
                 Check( session.Project.After!.GetDocumentSource( navigationPath ) == nav && session.Project.After.GetDocumentSource( "a.xhtml" ) == files[ 0 ].After,
                     "Applying the selected stage changed the navigation document or failed to edit the chapter" );

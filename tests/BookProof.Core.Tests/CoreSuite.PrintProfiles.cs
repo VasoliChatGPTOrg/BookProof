@@ -587,9 +587,9 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
-        // Issue #444 (versioned profile validation): malformed version values and incomplete Unicode escapes use the
-        // profile-file refusal. An invalid saved profile must not prevent the rest of a workspace from reopening.
-        await Test( "Malformed print profile versions and Unicode are refused and the workspace still opens",
+        // Issue #444 (versioned validation and field-level refusal): malformed versions, names and field names refuse
+        // the profile. A malformed known setting value is kept in the profile, and the workspace still reopens.
+        await Test( "Malformed print profile identity refuses the profile while malformed setting text only refuses its value",
             () =>
             {
                 foreach ( var version in new[]
@@ -603,7 +603,16 @@ internal sealed partial class CoreSuite
 
                 CheckRefused( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "\uD800" }""" );
                 CheckRefused( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "settings": { "\uD800": true } }""" );
-                CheckRefused( """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "settings": { "coverFile": "\uD800" } }""" );
+                const string refusedCover = """{ "format": "bookproof-print-profile", "version": 1, "id": "novel", "name": "Novel", "settings": { "coverFile": "\uD800" } }""";
+                var reopened = WorkspaceState.Restore( new()
+                {
+                    PrintProfile = refusedCover,
+                    RibbonCollapsed = true
+                }, null, null, false );
+                var profile = PrintProfileFile.Restore( reopened.PrintProfile );
+                Check( reopened.RibbonCollapsed && profile is not null && !profile.Values.ContainsKey( "coverFile" ) &&
+                       profile.RefusedSettings[ "coverFile" ] == "\"\\uD800\"",
+                    "Restoring the workspace applied or lost the malformed cover setting" );
                 return Task.CompletedTask;
 
                 void CheckRefused( string json )
