@@ -501,7 +501,7 @@ internal static class CslOutput
                 var segment = segments[ index ];
                 if ( segment.WebLink is { } link )
                 {
-                    output.Append( '<' ).Append( HtmlTags.Anchor ).Append( ' ' ).Append( MarkupAttributes.Href ).Append( "=\"" );
+                    output.Append( "<a " ).Append( MarkupAttributes.Href ).Append( "=\"" );
                     Escape( output, link );
                     output.Append( "\">" );
                 }
@@ -522,7 +522,7 @@ internal static class CslOutput
                 }
                 if ( segment.WebLink is not null )
                 {
-                    output.Append( "</" ).Append( HtmlTags.Anchor ).Append( '>' );
+                    output.Append( "</a>" );
                 }
                 index ++;
             }

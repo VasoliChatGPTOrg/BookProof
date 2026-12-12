@@ -225,14 +225,14 @@ internal static class LexiconChecks
 
                 // Issues #440 and #653: a well-formed index must still point inside the actual articles before a dictionary is saved.
                 var shortArticles = WriteStarDict( folder, "short", [ ( "a", Text( "long article" ) ) ] );
-                File.WriteAllBytes( Path.ChangeExtension( shortArticles, ".dict" ), [ 0 ] );
+                await File.WriteAllBytesAsync( Path.ChangeExtension( shortArticles, ".dict" ), [ 0 ], CancellationToken.None );
                 Check( await Refuses<InvalidDataException>( () => reopened.AddAsync( shortArticles, "en", CancellationToken.None ),
                     "The StarDict file short.idx is damaged." ), "Import accepted an article past the end of a plain dictionary" );
                 var wideOffset = WriteStarDict( folder, "wide", [ ( "a", Text( "article" ) ) ], wide: true, compressed: true );
                 var wideIndexPath = Path.ChangeExtension( wideOffset, ".idx" );
-                var wideIndex = File.ReadAllBytes( wideIndexPath );
+                var wideIndex = await File.ReadAllBytesAsync( wideIndexPath, CancellationToken.None );
                 BinaryPrimitives.WriteUInt64BigEndian( wideIndex.AsSpan( "a\0"u8.Length ), ulong.MaxValue );
-                File.WriteAllBytes( wideIndexPath, wideIndex );
+                await File.WriteAllBytesAsync( wideIndexPath, wideIndex, CancellationToken.None );
                 Check( await Refuses<InvalidDataException>( () => reopened.AddAsync( wideOffset, "en", CancellationToken.None ),
                     "The StarDict file wide.idx is damaged." ) && reopened.Sources.Length == 1,
                     "An out-of-bounds index was accepted or changed the saved list" );
@@ -328,7 +328,7 @@ internal static class LexiconChecks
                 var goodPath = WriteStarDict( folder, "available", [ ( "bank", Text( "a financial institution" ) ) ] );
                 var bad = await ReadDictionaryAsync( badPath, "en" );
                 var good = await ReadDictionaryAsync( goodPath, "en" );
-                File.WriteAllBytes( Path.ChangeExtension( badPath, ".dict" ), [] );
+                await File.WriteAllBytesAsync( Path.ChangeExtension( badPath, ".dict" ), [], CancellationToken.None );
                 var partial = Find( [ bad, good ], "bank", "en" );
                 Check( partial is
                 {
