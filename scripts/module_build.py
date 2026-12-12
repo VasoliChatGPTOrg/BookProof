@@ -59,6 +59,14 @@ def matches(path, pattern):
     return path == pattern or path.startswith(pattern.rstrip('/') + '/') or fnmatchcase(path, pattern)
 
 
+def source_inputs(files, patterns):
+    # Git tracks a submodule as one entry, even when the module declares a
+    # specific subtree inside it as an input.
+    return {p: files[p] for p in sorted(files) if any(
+        matches(p, pattern) or (files[p][0] == '160000' and pattern.startswith(p + '/'))
+        for pattern in patterns)}
+
+
 def tracked(root):
     raw = subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=root)
     files = {}
@@ -125,12 +133,13 @@ def plan(registry, files):
         inputs = [str(PurePosixPath(m['project']).parent),
                   *(str(PurePosixPath(t['project']).parent) for t in m['tests']),
                   *(safe_path(pattern) for pattern in m.get('inputs', [])), *GLOBAL_INPUTS]
-        source = {p: files[p] for p in sorted(files) if any(matches(p, x) for x in inputs)}
+        source = source_inputs(files, inputs)
         deps = {result[d]['id']: result[d]['version'] for d in dependencies}
         fingerprint = digest({'module': m, 'files': source, 'dependencies': deps})
         result[key] = {**m, 'fingerprint': fingerprint,
                        'version': m['version'] + '-ci.h' + fingerprint[:32],
-                       'resolved_dependencies': deps}
+                       'resolved_dependencies': deps,
+                       'submodules': [p for p, (mode, _) in source.items() if mode == '160000']}
         visiting.remove(key)
 
     for key in sorted(modules):
@@ -153,7 +162,7 @@ def plan(registry, files):
         test_projects.add(project)
         versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
         scope = [str(PurePosixPath(project).parent), *(safe_path(pattern) for pattern in test.get('inputs', [])), *GLOBAL_INPUTS]
-        source = {p: files[p] for p in sorted(files) if any(matches(p, x) for x in scope)}
+        source = source_inputs(files, scope)
         contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions})})
     return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts}
 
@@ -383,7 +392,8 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None):
         invoke(root, 'git', 'clone', '--local', '--no-hardlinks', '--no-checkout', str(root), str(checkout))
         invoke(checkout, 'git', 'checkout', '--detach', sha)
         try:
-            invoke(checkout, 'git', 'submodule', 'update', '--init', '--recursive')
+            if module['submodules']:
+                invoke(checkout, 'git', 'submodule', 'update', '--init', '--recursive', '--', *module['submodules'])
             write_references(checkout, composition)
             local_feed = checkout / WORK / 'feed'
             local_feed.mkdir(parents=True)

@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, file_sha, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, build_isolated, file_sha, WORK, CACHE
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
 
 
@@ -103,6 +103,42 @@ class ModuleBuildTests(unittest.TestCase):
         candidate['tests'][0]['project'] = 'tests/A/fixture.txt'
         with self.assertRaisesRegex(ValueError, 'Invalid or shared test project'):
             plan({'schema': 1, 'modules': [candidate]}, inputs([candidate]))
+
+    def test_isolated_builds_checkout_only_owned_submodules(self):
+        # #667: a dependent consumes its verified package without fetching the
+        # package owner's external sources. A declared subtree tracks its gitlink.
+        owner, consumer = module('A'), module('B', ['A'])
+        owner['inputs'] = ['external/PrintEngine/src']
+        registry = {'schema': 1, 'modules': [owner, consumer]}
+        files = inputs([owner, consumer])
+        files['external/PrintEngine'] = ('160000', 'old')
+        files['external/Unrelated'] = ('160000', 'unrelated')
+        first = plan(registry, files)
+        files['external/PrintEngine'] = ('160000', 'new')
+        composition = plan(registry, files)
+        first_owner, first_consumer = first['modules']
+        planned_owner, planned_consumer = composition['modules']
+        self.assertNotEqual(first_owner['version'], planned_owner['version'])
+        self.assertNotEqual(first_consumer['version'], planned_consumer['version'])
+        self.assertEqual(['external/PrintEngine'], planned_owner['submodules'])
+        self.assertEqual([], planned_consumer['submodules'])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / WORK / 'feed').mkdir(parents=True)
+
+            def fake_build(checkout, m, *args):
+                package = checkout / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
+                package.write_bytes(b'candidate')
+                return package
+
+            with patch('module_build.subprocess.check_output', return_value='revision'), \
+                    patch('module_build.invoke') as invoke, patch('module_build.write_references'), \
+                    patch('module_build.build_one', side_effect=fake_build):
+                for m in composition['modules']:
+                    build_isolated(root, composition, m, 'jb', root)
+            submodules = [call.args[1:] for call in invoke.call_args_list if call.args[1:3] == ('git', 'submodule')]
+            self.assertEqual([('git', 'submodule', 'update', '--init', '--recursive', '--', 'external/PrintEngine')], submodules)
 
     def test_missing_dependency_and_cycle_fail(self):
         for modules in ([module('A', ['B'])], [module('A', ['B']), module('B', ['A'])]):

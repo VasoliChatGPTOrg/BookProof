@@ -106,7 +106,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: true
           persist-credentials: false
       - name: Restore previously built immutable module packages
         id: module-cache
