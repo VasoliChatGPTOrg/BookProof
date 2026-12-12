@@ -578,6 +578,10 @@ internal static partial class LexiconChecks
         await Test( "The lookup keeps the edited query and opens only the explicitly requested word",
             () => InLexiconFolder( LookupActions ) );
 
+        // #653, #440: stale removal used to delete a replacement at the same path or claim success
+        // for an absent source. The refreshed dialog must display the new assignment instead.
+        await Test( "Removing a dictionary requires the displayed path and language to still match", () => InLexiconFolder( StaleRemoval ) );
+
         // #653 and #440: use the visible word's original language for selections in either direction.
         await Test( "Lookup resolves the selected word before its language and skips superseded work", SelectedWord );
 

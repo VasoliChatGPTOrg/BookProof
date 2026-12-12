@@ -76,6 +76,9 @@
   <data name="DictionaryLookupRemoved" xml:space="preserve">
     <value>Removed {0} from the dictionary list; its files are untouched.</value>
   </data>
+  <data name="DictionaryLookupSourceChanged" xml:space="preserve">
+    <value>The selected dictionary has changed. Review the updated list before removing it.</value>
+  </data>
   <data name="DictionaryLookupNotSaved" xml:space="preserve">
     <value>The dictionary list could not be saved.</value>
   </data>

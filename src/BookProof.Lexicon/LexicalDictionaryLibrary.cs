@@ -14,7 +14,16 @@ public interface ILexicalDictionarySourceStore
 }
 
 /// <summary>The dictionaries that could be read and, for each one that could not, why.</summary>
-public sealed record LexicalDictionaries( ImmutableArray<ILexicalDictionary> Available, ImmutableArray<( LexicalDictionarySource Source, string Reason )> Unavailable );
+public sealed record LexicalDictionaries( ImmutableArray<ILexicalDictionary> Available, ImmutableArray<( LexicalDictionarySource Source, string Reason )> Unavailable )
+{
+    // Keep the original language assignment even when a provider normalizes the displayed language tag.
+    internal ImmutableArray<LexicalDictionarySource> Sources { get; init; } = [];
+}
+
+internal enum DictionaryRemoval
+{
+    Removed, SourceChanged, NotSaved
+}
 
 /// <summary>
 /// The reader's imported lexical dictionaries (#440). Only the place and language of each dictionary are saved; the
@@ -52,13 +61,22 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     }
 
     /// <summary>Forgets the dictionary read from <paramref name="infoPath"/>; its files are not touched.</summary>
-    public bool Remove( string infoPath )
+    public bool Remove( string infoPath ) => Remove( infoPath, null ) == DictionaryRemoval.Removed;
+
+    /// <summary>Remove only the source the reader saw. Retain unrelated additions made while the dialog was open.</summary>
+    internal DictionaryRemoval Remove( string? infoPath, LexicalDictionaries? displayed )
     {
+        if ( infoPath is null )
+            return DictionaryRemoval.SourceChanged;
         var path = PathKey( infoPath );
-        if ( !store.TryWrite( [ .. store.Current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ) ] ) )
-            return false;
+        var current = store.Current;
+        var selected = current.FirstOrDefault( source => PathComparer.Equals( PathKey( source.Path ), path ) );
+        if ( selected is null || displayed is not null && !displayed.Sources.Contains( selected ) )
+            return DictionaryRemoval.SourceChanged;
+        if ( !store.TryWrite( [ .. current.Where( source => source != selected ) ] ) )
+            return DictionaryRemoval.NotSaved;
         Forget( path );
-        return true;
+        return DictionaryRemoval.Removed;
     }
 
     /// <summary>Every remembered dictionary, read now if it was not yet; one that cannot be read is listed with its reason.</summary>
@@ -67,7 +85,8 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         cancellationToken.ThrowIfCancellationRequested();
         var available = ImmutableArray.CreateBuilder<ILexicalDictionary>();
         var unavailable = ImmutableArray.CreateBuilder<( LexicalDictionarySource, string )>();
-        foreach ( var source in store.Current )
+        var sources = Sources;
+        foreach ( var source in sources )
         {
             try
             {
@@ -85,7 +104,10 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        return new( available.ToImmutable(), unavailable.ToImmutable() );
+        return new( available.ToImmutable(), unavailable.ToImmutable() )
+        {
+            Sources = sources
+        };
     }
 
     private void Forget( string path )

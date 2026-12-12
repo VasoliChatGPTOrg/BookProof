@@ -1,7 +1,48 @@
+using Vipl.BookProof.Lexicon.Localization;
+
 namespace Vipl.BookProof.Lexicon.Tests;
 
 internal static partial class LexiconChecks
 {
+    private static async Task StaleRemoval( string folder )
+    {
+        var path = Path.Combine( folder, "missing.ifo" );
+        var store = new MemorySourceStore
+        {
+            AcceptsWrites = true
+        };
+        LexicalDictionarySource saved = new( path, "en" );
+        Check( store.TryWrite( [ saved ] ) );
+        var library = new LexicalDictionaryLibrary( store, tag => tag );
+        var original = store.Current;
+        Check( !library.Remove( Path.Combine( folder, "unknown.ifo" ) ) && ReferenceEquals( original, store.Current ),
+            "Removing an absent dictionary rewrote the preferences" );
+
+        var changed = saved with
+        {
+            Language = "sr"
+        };
+        List<string> statuses = [];
+        var requests = 0;
+        DictionaryLookupHost host = new( () => true, Choose, () => throw new InvalidOperationException(), _ => throw new InvalidOperationException(), statuses.Add );
+        await DictionaryLookup.RunAsync( library, host, "reč", "sr", CancellationToken.None );
+        Check( requests == 2 && library.Sources.Single() == changed, "The old selection deleted the replacement source" );
+        Check( statuses.Count == 1 && statuses.Single() == DictionaryUiText.DictionaryLookupSourceChanged );
+        return;
+
+        Task<DictionaryLookupChoice?> Choose( DictionaryLookupRequest request )
+        {
+            var selected = request.Dictionaries.Unavailable.Single().Source;
+            if ( ++ requests == 1 )
+            {
+                Check( selected == saved && store.TryWrite( [ changed ] ) );
+                return Task.FromResult<DictionaryLookupChoice?>( new( DictionaryLookupAction.RemoveDictionary, request.Word, request.Language, selected.Path ) );
+            }
+            Check( selected == changed, "The next dialog did not show the updated language" );
+            return Task.FromResult<DictionaryLookupChoice?>( null );
+        }
+    }
+
     private static async Task LookupActions( string folder )
     {
         var path = WriteStarDict( folder, "words", [ ( "reč", [ .. "word"u8 ] ) ] );

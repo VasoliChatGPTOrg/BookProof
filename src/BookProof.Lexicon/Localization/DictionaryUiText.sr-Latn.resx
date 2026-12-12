@@ -76,6 +76,9 @@
   <data name="DictionaryLookupRemoved" xml:space="preserve">
     <value>Rečnik {0} je uklonjen sa spiska; njegove datoteke nisu dirane.</value>
   </data>
+  <data name="DictionaryLookupSourceChanged" xml:space="preserve">
+    <value>Izabrani rečnik se promenio. Pre uklanjanja proverite ažurirani spisak.</value>
+  </data>
   <data name="DictionaryLookupNotSaved" xml:space="preserve">
     <value>Spisak rečnika nije mogao da se sačuva.</value>
   </data>

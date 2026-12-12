@@ -64,7 +64,7 @@ public static class DictionaryLookup
             ( word, language ) = ( choice.Word, choice.Language );
             var status = choice.Action switch
             {
-                DictionaryLookupAction.RemoveDictionary => Remove( library, choice.Path ),
+                DictionaryLookupAction.RemoveDictionary => Remove( library, dictionaries, choice.Path ),
                 DictionaryLookupAction.OpenOnline => await OpenOnlineAsync( host, word, language ),
                 DictionaryLookupAction.AddDictionary => await AddAsync( library, host, language, cancellationToken ),
                 _ => throw new InvalidOperationException()
@@ -84,10 +84,13 @@ public static class DictionaryLookup
         return string.Format( CultureInfo.CurrentCulture, template, address.Host );
     }
 
-    private static string Remove( LexicalDictionaryLibrary library, string? path ) =>
-        path is not null && library.Remove( path )
-            ? string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRemoved, path )
-            : DictionaryUiText.DictionaryLookupNotSaved;
+    private static string Remove( LexicalDictionaryLibrary library, LexicalDictionaries displayed, string? path ) =>
+        library.Remove( path, displayed ) switch
+        {
+            DictionaryRemoval.Removed => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRemoved, path ),
+            DictionaryRemoval.SourceChanged => DictionaryUiText.DictionaryLookupSourceChanged,
+            _ => DictionaryUiText.DictionaryLookupNotSaved
+        };
 
     private static async Task<string?> AddAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string? language, CancellationToken cancellationToken )
     {
