@@ -362,7 +362,7 @@ public static class PrintProfileFile
 
     private static ImmutableArray<PrintTransformRule> ReadRules( JsonElement rules )
     {
-        if ( rules.ValueKind != JsonValueKind.Array )
+        if ( rules.ValueKind != JsonValueKind.Array || rules.GetArrayLength() > PrintProfiles.MaximumRules )
         {
             throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
         }
