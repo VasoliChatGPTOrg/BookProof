@@ -207,7 +207,7 @@ internal sealed partial class CslEvaluator( CslStyle style, CslLocaleChain local
             if ( value is null )
                 return CslResult.Empty( called: true );
             scope.Rendered( variable );
-            List<CslSegment> segments = variable switch
+            var segments = variable switch
             {
                 "URL" => [ new( value, WebLink: BibliographyWebLink( value, scope ) ) ],
                 "DOI" => [ new( value ) ],

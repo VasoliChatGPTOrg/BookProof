@@ -394,10 +394,8 @@ public static class PrintProfileFile
     {
         if ( !rule.TryGetProperty( property, out var value ) )
             return fallback;
-        if ( value.ValueKind is not ( JsonValueKind.True or JsonValueKind.False ) )
-        {
-            throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
-        }
-        return value.GetBoolean();
+        return value.ValueKind is JsonValueKind.True or JsonValueKind.False
+            ? value.GetBoolean()
+            : throw new InvalidDataException( ErrorText.ThePrintProfileRulesAreNotValid );
     }
 }
