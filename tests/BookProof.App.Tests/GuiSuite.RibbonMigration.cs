@@ -106,6 +106,46 @@ internal sealed partial class GuiSuite
 
     private void RibbonRegistrations()
     {
+        // #647 and #646: removing the Source tool leaves its Code command available on another panel.
+        // The routed button must act on the current editor. Optional slots must not leave a live toggle.
+        Test( "Panel registrations share the command router when a dock surface is omitted",
+            () =>
+        {
+            var studio = OpenComposedStudio( services =>
+            {
+                var omitted = services.Where( entry => entry.ImplementationInstance is PanelDefinition { Id: "source" or "notes" or "issues" } ).ToArray();
+                foreach ( var entry in omitted )
+                {
+                    services.Remove( entry );
+                }
+                services.AddSingleton( new PanelPlacement( "styles", "view-code", 5 ) );
+                services.AddSingleton( new PanelPlacement( "styles", "missing-command", 1 ) );
+            } );
+
+            var dock = studio.ToolDock!;
+            Check( !dock.PaneIds.Contains( "source" ) && !dock.PaneIds.Contains( "notes" ) && !dock.PaneIds.Contains( "issues" ) );
+            Check( studio.CommandUnavailable( "panel-source" ) == UiText.PanelNotInstalled );
+            // #632: a prefix alone is not a registration. Status, ribbon and aliases agree on missing panels.
+            Check( !studio.HandlesCommand( "toggle-panel:unknown" ) );
+            Check( studio.CommandUnavailable( "toggle-panel:source" ) == UiText.PanelNotInstalled );
+            Check( studio.CommandUnavailable( "toggle-panel:issues" ) == UiText.PanelNotInstalled );
+            Check( !Find<Button>( studio, "StudioStatusIssues" ).IsEnabled );
+            Check( !CommandControls<Button>( studio, "toggle-panel:source", StudioRibbonTab.View ).Single().IsEnabled );
+            Check( studio.CommandUnavailable( "show-notes" ) == UiText.PanelNotInstalled );
+            Check( studio.CommandUnavailable( "layout-proofreading" ) == UiText.PanelNotInstalled );
+            Check( !studio.Commands.ContainsKey( "missing-command" ) );
+            Execute( studio, "view-design", "panel-styles" );
+            var panel = ( StackPanel ) ( ( ScrollViewer ) dock.ContentFor( "styles" ) ).Content!;
+            var buttons = panel.Children.OfType<Button>().ToArray();
+            Check( buttons.Select( button => button.Tag ).Take( 4 ).SequenceEqual( [ "view-code", "new-style", "modify-style", "stylesheet" ] ) );
+            Check( studio.State.Editor == EditorView.Design );
+            buttons[ 0 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( studio.CommandTask );
+            Settle( studio );
+            Check( studio.State.Editor == EditorView.Code );
+            Check( dock.IsSelected( "styles" ) );
+        } );
+
         // #647: contributions from unrelated features have stable placement, can share a router target,
         // and do not require edits to the workspace that displays the tab.
         Test( "Ribbon registrations order additional groups and route through the current editor",

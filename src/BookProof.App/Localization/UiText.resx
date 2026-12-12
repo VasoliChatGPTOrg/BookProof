@@ -11094,4 +11094,10 @@ Suggestion: {4}</value>
   <data name="ZoteroNotIncluded" xml:space="preserve">
     <value>This edition does not include Zotero.</value>
   </data>
+  <data name="InvalidPanelRegistration" xml:space="preserve">
+    <value>Invalid or duplicate panel registration for {0}.</value>
+  </data>
+  <data name="PanelNotInstalled" xml:space="preserve">
+    <value>This panel is not installed in this edition.</value>
+  </data>
 </root>

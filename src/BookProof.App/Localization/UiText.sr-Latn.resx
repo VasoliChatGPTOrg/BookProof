@@ -11094,4 +11094,10 @@ Predlog: {4}</value>
   <data name="ZoteroNotIncluded" xml:space="preserve">
     <value>Ovo izdanje ne uključuje Zotero.</value>
   </data>
+  <data name="InvalidPanelRegistration" xml:space="preserve">
+    <value>Neispravna ili ponovljena registracija panela {0}.</value>
+  </data>
+  <data name="PanelNotInstalled" xml:space="preserve">
+    <value>Ovaj panel nije instaliran u ovom izdanju.</value>
+  </data>
 </root>

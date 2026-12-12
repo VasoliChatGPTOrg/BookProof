@@ -173,6 +173,26 @@ internal sealed partial class GuiSuite
         }
     } );
 
+    // #647, #646 and #354: status buttons use the same router as the View ribbon.
+    // One click must not run a synchronous toggle twice, or offer an absent panel.
+    private void StatusIssueToggle() => Test( "A status click toggles the installed Issues panel exactly once",
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        var button = Find<Button>( studio, "StudioStatusIssues" );
+        var dock = studio.ToolDock!;
+        Check( dock.IsHidden( "issues" ) );
+        button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.CommandTask );
+        Settle( studio );
+        Check( dock.IsSelected( "issues" ) && !dock.IsHidden( "issues" ) );
+        button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( studio.CommandTask );
+        Settle( studio );
+        Check( dock.IsHidden( "issues" ) );
+        studio.CloseTestSession();
+    } );
+
     // #647 and #412: an edition may omit the language field. An extra comparison-only field
     // precedes the built-in progress and disappears with its divider on returning to Edit.
     private void StatusProviderChecks() => Test( "Registered status fields follow the current workspace and hide their own divider",

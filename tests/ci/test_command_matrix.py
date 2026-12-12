@@ -96,6 +96,17 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertFalse(command_matrix.ribbon_targets('// ' + button))
         self.assertFalse(command_matrix.ribbon_targets('/* ' + button + ' */'))
 
+    def test_panel_and_menu_registrations_place_only_the_routed_target(self):
+        # #647/#646/#471: packages outside the shell can contribute actions without owning the command.
+        panel = 'new PanelPlacement( "source", Source.Wrap, 10, () => UiText.Wrap )'
+        menu = 'new MenuPlacement( ApplicationMenuLayout.Settings, "view-code", 20, () => UiText.Code )'
+        self.assertEqual({'Source.Wrap', '"view-code"'}, command_matrix.placement_targets(panel + '\n' + menu))
+        self.assertFalse(command_matrix.placement_targets('// ' + panel + '\n/* ' + menu + ' */'))
+        row = next(row for row in self.rows if row['id'] == 'view-code')
+        location = 'src/BookProof.App/Shell/Ribbon/ToolPanels.cs'
+        self.assertIn(location, row['placements'])
+        self.assertNotIn(location, row['handlers'])
+
     def test_workspace_table_requires_both_the_router_binding_and_the_host_call(self):
         # #647, #646 and #471: a visible picker label alone cannot prove correct command dispatch.
         owner = command_matrix.WORKSPACES

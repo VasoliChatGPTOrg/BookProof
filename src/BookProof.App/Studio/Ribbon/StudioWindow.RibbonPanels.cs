@@ -1,5 +1,3 @@
-using static Vipl.BookProof.Core.WorkspaceDockingState;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -12,7 +10,7 @@ public sealed partial class StudioWindow
     private readonly TextBlock _proofSelection = ChromeText( string.Empty );
 
     private ( string Id, string Title, TabItem Tab, DockRegion Region )[] BuildRibbonToolPanes() =>
-        [ .. AdditionalPanes.Select( pane => ( pane.Id, ToolTitle( pane.Id ), new TabItem
+        [ .. _runtime.Panels.Panes.Select( pane => ( pane.Id, ToolTitle( pane.Id ), new TabItem
         {
             Tag = pane.Id,
             Header = ToolTitle( pane.Id ),
@@ -30,63 +28,13 @@ public sealed partial class StudioWindow
         {
             Classes = { StudioClasses.DialogForm }
         };
-        switch ( pane )
+        foreach ( var control in PanelControls( pane ) )
         {
-            case "styles":
-                actions.Children.Add( StylesPanelList );
-                actions.Children.Add( Cmd( "new-style", UiText.NewStyle, "plus" ) );
-                actions.Children.Add( Cmd( "modify-style", UiText.ModifyStyle, "edit" ) );
-                actions.Children.Add( Cmd( "stylesheet", UiText.Stylesheet, "stylesheet" ) );
-                break;
-            case "issues":
-                actions.Children.Add( Row( Text( UiText.ToolSourceContext ), _proofContext ) );
-                actions.Children.Add( Row( Text( UiText.ToolSelection ), _proofSelection ) );
-                actions.Children.Add( Row( Text( UiText.Language ), _proofLanguage ) );
-                _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ),
-                    () => StartCommand( "proof-issue-reveal" ), ShowSelectedProofingIssue, SetProofingSearch, ProofingIssueContext, ChooseProofingReplacement );
-                actions.Children.Add( _proofingIssuesPanel.Content );
-                foreach ( var id in new[]
-                         {
-                             "proof-check", "replace-proof-issue", "replace-all-proof", "replace-listed-proof", "ignore-once", "ignore-all", "add-project-word", "add-personal-word"
-                         } )
-                {
-                    actions.Children.Add( Cmd( id, Title( id ) ) );
-                }
-
-                // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
-                _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, Title( id ) ) ) );
-                break;
-                string Title( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
-            case "source":
-                actions.Children.Add( SourcePanelEditor );
-                actions.Children.Add( Cmd( "view-code", UiText.RibbonEditHtml, "code" ) );
-                actions.Children.Add( Cmd( "drafts", UiText.RibbonDrafts, "draft" ) );
-                break;
-            case "dictionaries":
-                _proofingDictionariesPanel = new( _names );
-                actions.Children.Add( _proofingDictionariesPanel.Content );
-                actions.Children.Add( Cmd( "manage-dictionaries", UiText.RibbonManageDictionaries, "dictionary" ) );
-                actions.Children.Add( Cmd( "import-dictionary", UiText.RibbonImport, "download" ) );
-                actions.Children.Add( Cmd( "export-dictionary", UiText.RibbonExport, "upload" ) );
-                break;
-            case "bookmarks":
-                actions.Children.Add( BookmarksPanelContent() );
-                break;
-            case AnnotationsPane:
-                actions.Children.Add( AnnotationsPanelContent() );
-                break;
-            case NotesPane:
-                actions.Children.Add( NotesPanelContent() );
-                break;
-            case PublicationPane:
-                actions.Children.Add( PublicationPanelContent() );
-                break;
-            case AutomationPane:
-                actions.Children.Add( AutomationPanelContent() );
-                break;
-            case "history":
-                actions.Children.Add( HistoryPanelContent() );
-                break;
+            actions.Children.Add( control );
+        }
+        foreach ( var placement in _runtime.Panels.Actions( pane ) )
+        {
+            actions.Children.Add( Cmd( placement.Command, placement.Label?.Invoke() ?? PanelCommandTitle( placement.Command ), placement.Icon ) );
         }
         if ( gap is not null )
         {
@@ -97,6 +45,36 @@ public sealed partial class StudioWindow
         {
             Content = actions
         };
+    }
+
+    // Only document-bound controls need the host. Panel titles, ordering and command placements come from registration.
+    private Control[] PanelControls( string pane ) => pane switch
+    {
+        "styles" => [ StylesPanelList ],
+        "issues" => ProofingPanelControls(),
+        SourceToolPane => [ SourcePanelEditor ],
+        "dictionaries" => [ ( _proofingDictionariesPanel = new( _names ) ).Content ],
+        "bookmarks" => [ BookmarksPanelContent() ],
+        AnnotationsPane => [ AnnotationsPanelContent() ],
+        NotesPane => [ NotesPanelContent() ],
+        PublicationPane => [ PublicationPanelContent() ],
+        AutomationPane => [ AutomationPanelContent() ],
+        "history" => [ HistoryPanelContent() ],
+        _ => []
+    };
+
+    private string PanelCommandTitle( string id ) => _ribbonGaps.GetValueOrDefault( id )?.Title ?? CommandTitle( id );
+
+    private Control[] ProofingPanelControls()
+    {
+        _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ),
+            () => StartCommand( "proof-issue-reveal" ), ShowSelectedProofingIssue, SetProofingSearch, ProofingIssueContext, ChooseProofingReplacement );
+        // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
+        _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ) );
+        return [ Row( Text( UiText.ToolSourceContext ), _proofContext ),
+            Row( Text( UiText.ToolSelection ), _proofSelection ),
+            Row( Text( UiText.Language ), _proofLanguage ),
+            _proofingIssuesPanel.Content ];
     }
 
     /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>

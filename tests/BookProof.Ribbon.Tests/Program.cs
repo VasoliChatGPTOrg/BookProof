@@ -177,9 +177,49 @@ Check( minimal.Sections.SequenceEqual( [ project ] ) && !minimal.Commands( appli
 
 Check( RejectsDuplicateMenuItem( save ), "A section cannot register one command twice" );
 
+// #647 and #429: dock slots retain persisted order, independent of provider order or identical translated titles.
+PanelDefinition sourcePane = new( "source", () => "Editor" );
+
+PanelDefinition stylePane = new( "styles", () => "Editor" );
+
+PanelPlacement edit = new( sourcePane.Id, "view-code", 10 );
+
+PanelPlacement draftList = new( sourcePane.Id, "drafts", 10 );
+
+var panelLayout = ToolLayout( [ sourcePane, stylePane ], edit, draftList, new( "styles", "drafts", 0 ),
+    new( "history", "drafts", 0 ), new( "source", "absent", 0 ) );
+
+Check( panelLayout.Panes is [ ( "styles", ToolDockRegion.Right ), ( "source", ToolDockRegion.Bottom ) ],
+    "Default slots follow project order even with matching captions" );
+
+Check( panelLayout.Actions( "source" ).SequenceEqual( [ draftList, edit ] ) && panelLayout.Actions( "styles" ).Single().Command == "drafts",
+    "One action may appear on several panels, with ties resolved by command ID" );
+
+Check( !panelLayout.Actions( "history" ).Any() && panelLayout.Title( "history" ) is null, "An omitted panel has no surface" );
+
+// #647: a second owner, a duplicate placement or an unknown persisted ID must fail during composition.
+Check( InvalidPanel( [ sourcePane, sourcePane ] ) && InvalidPanel( [ sourcePane ], edit, edit ) &&
+    InvalidPanel( [ new( "unknown", () => "Unknown" ) ] ), "Reject panel conflicts before constructing the host" );
+
 Console.WriteLine( $"{passed} passed; {failed} failed." );
 
 return failed == 0 ? 0 : 1;
+
+static ToolPanelLayout ToolLayout( PanelDefinition[] panels, params PanelPlacement[] actions ) =>
+    new( panels, actions, new HashSet<string>( StringComparer.Ordinal ) { "view-code", "drafts" }, id => id );
+
+static bool InvalidPanel( PanelDefinition[] panels, params PanelPlacement[] actions )
+{
+    try
+    {
+        _ = ToolLayout( panels, actions );
+        return false;
+    }
+    catch ( InvalidOperationException error )
+    {
+        return error.Message == panels[ 0 ].Id;
+    }
+}
 
 ApplicationMenuLayout Menu( params MenuPlacement[] entries ) =>
     new( [ project, application ], entries, new HashSet<string>( StringComparer.Ordinal ) { "save" }, id => id );

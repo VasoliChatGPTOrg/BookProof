@@ -13,6 +13,7 @@ internal sealed class StudioRuntime : IDisposable
     internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
     private readonly WorkspaceLifetime _lifetime;
 
+    internal ToolPanelLayout Panels { get; }
     internal StatusContributions StatusItems { get; }
     internal ApplicationMenuLayout ApplicationMenu { get; }
     internal RibbonContributions Ribbons { get; }
@@ -55,6 +56,7 @@ internal sealed class StudioRuntime : IDisposable
     private StudioRuntime( ServiceProvider provider, WorkspaceLifetime lifetime )
     {
         _lifetime = lifetime;
+        Panels = provider.GetRequiredService<ToolPanelLayout>();
         StatusItems = provider.GetRequiredService<StatusContributions>();
         ApplicationMenu = provider.GetRequiredService<ApplicationMenuLayout>();
         Ribbons = provider.GetRequiredService<RibbonContributions>();

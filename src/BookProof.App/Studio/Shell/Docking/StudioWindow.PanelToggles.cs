@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia.Automation;
+using Vipl.BookProof.Ribbon;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -38,19 +39,58 @@ public sealed partial class StudioWindow
         return Column( Row( toggles[ .. upper ] ), Row( toggles[ upper .. ] ) );
     }
 
-    private void RegisterPanelToggleCommands()
+    private readonly HashSet<string> _absentPanelCommands;
+
+    private static IEnumerable<string> ToggleCommands( string pane ) =>
+        PanelCommandAliases.Where( alias => alias.Pane == pane )
+            .Select( alias => alias.Command )
+            .Prepend( TogglePanelPrefix + pane );
+
+    /// <summary>Apply the edition's fixed omissions to every placement, including controls created after startup.</summary>
+    private static HashSet<string> AbsentPanelCommands( ToolPanelLayout panels )
     {
-        _commandRouter.RegisterPrefix( TogglePanelPrefix, id => TogglePanelAsync( id[ TogglePanelPrefix.Length .. ] ), PanelToggleUnavailable );
-        foreach ( var ( command, pane ) in PanelCommandAliases )
+        var commands = new HashSet<string>( StringComparer.Ordinal );
+        foreach ( var ( pane, _ ) in AdditionalPanes.Where( pane => !panels.Contains( pane.Id ) ) )
         {
-            _commandRouter.Register( command, () => TogglePanelAsync( pane ), PanelToggleUnavailable );
+            commands.UnionWith( ToggleCommands( pane ) );
+            switch ( pane )
+            {
+                case NotesPane:
+                    commands.Add( "show-notes" );
+                    break;
+                case "issues":
+                    commands.Add( "layout-proofreading" );
+                    break;
+            }
         }
+        return commands;
     }
 
-    private string? PanelToggleUnavailable() => ToolDock is null ? UiText.WaitForTheCurrentToolOrDocumentOperation : null;
+    private void RegisterPanelToggleCommands()
+    {
+        foreach ( var ( pane, _ ) in WorkspaceDockingState.Defaults )
+        {
+            RegisterToggle( TogglePanelPrefix + pane, pane );
+        }
+        foreach ( var ( command, pane ) in PanelCommandAliases )
+        {
+            RegisterToggle( command, pane );
+        }
+        return;
 
-    private static IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
-        PanelCommandAliases.Select( alias => new CommandDefinition( alias.Command, ToolTitle( alias.Pane ), UiText.View ) );
+        void RegisterToggle( string command, string pane ) =>
+            _commandRouter.Register( command, () => TogglePanelAsync( pane ), () => PanelUnavailable( pane ) );
+    }
+
+    private string? PanelUnavailable( string pane )
+    {
+        if ( ToolDock is null )
+            return UiText.WaitForTheCurrentToolOrDocumentOperation;
+        return ToolDock.PaneIds.Contains( pane ) ? null : UiText.PanelNotInstalled;
+    }
+
+    private IEnumerable<CommandDefinition> PanelAliasDefinitions() =>
+        PanelCommandAliases.Where( alias => _runtime.Panels.Contains( alias.Pane ) ).Select( alias => new CommandDefinition( alias.Command, ToolTitle( alias.Pane ), UiText.View ) );
 
     /// <summary>
     /// A panel is visible while its tab is selected in a shown dock region or its floating window is open. A panel that is
@@ -73,7 +113,7 @@ public sealed partial class StudioWindow
     /// <summary>Hides a visible panel where it is docked or floats; shows any other panel through its focus command.</summary>
     private async Task TogglePanelAsync( string pane )
     {
-        if ( !KnownPane( pane ) )
+        if ( ToolDock?.PaneIds.Contains( pane ) != true )
             return;
         if ( PanelVisible( pane ) )
         {
@@ -89,12 +129,11 @@ public sealed partial class StudioWindow
 
     private void UpdatePanelToggles()
     {
-        foreach ( var pane in ToggledPanels.Select( panel => panel.Pane ).Concat( AdditionalPanes.Select( panel => panel.Id ) ) )
+        foreach ( var pane in ToggledPanels.Select( panel => panel.Pane ).Concat( _runtime.Panels.Panes.Select( panel => panel.Id ) ) )
         {
             var visible = PanelVisible( pane );
             var action = UiText.Format( UiText.ToolPanelAction, visible ? UiText.Hide : UiText.Show, ToolTitle( pane ).ToLower( CultureInfo.CurrentUICulture ) );
-            var aliases = PanelCommandAliases.Where( alias => alias.Pane == pane ).Select( alias => alias.Command ).Prepend( TogglePanelPrefix + pane );
-            foreach ( var control in aliases.SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
+            foreach ( var control in ToggleCommands( pane ).SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
             {
                 control.Classes.Set( StudioClasses.PanelShown, visible );
                 if ( control is MenuItem item )

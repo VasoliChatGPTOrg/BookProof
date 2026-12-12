@@ -12,6 +12,7 @@ internal sealed class RibbonModule : IBookProofModule
     public void Register( IServiceCollection services )
     {
         ApplicationMenu.Register( services );
+        ToolPanels.Register( services );
         ContextRibbons.Register( services );
         ReferencesRibbon.Register( services );
         PublishingRibbon.Register( services );

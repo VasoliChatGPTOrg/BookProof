@@ -187,5 +187,5 @@ public sealed partial class StudioWindow
         await FocusToolAsync( NotesPane );
         RefreshNotesPanel();
         _notesSearch.Focus();
-    } );
+    }, () => PanelUnavailable( NotesPane ) );
 }

@@ -11095,4 +11095,10 @@ ID: {1}
   <data name="ZoteroNotIncluded" xml:space="preserve">
     <value>Ово издање не укључује Zotero.</value>
   </data>
+  <data name="InvalidPanelRegistration" xml:space="preserve">
+    <value>Неисправна или поновљена регистрација панела {0}.</value>
+  </data>
+  <data name="PanelNotInstalled" xml:space="preserve">
+    <value>Овај панел није инсталиран у овом издању.</value>
+  </data>
 </root>

@@ -1036,6 +1036,18 @@ provider removes its controls without reserving space in the status bar.
 
 ### Optional dock panels and saved layouts (#647)
 
+Each additional dock slot has at most one `PanelDefinition` with a
+localized title. The ten slots follow the project's persisted panel IDs
+and default regions. The host still constructs the stateful document
+controls. Features register `PanelPlacement` actions independently, ordered
+by number and then ordinal command ID. The same command can appear on
+several panels. Duplicate placements in one panel fail composition.
+
+A missing command or panel omits its actions. The shared router disables
+direct commands for an absent panel with a localized reason. Removing
+the Source panel leaves Code available through the editor and any other
+placements. No feature needs a workspace-specific command handler.
+
 When an edition lacks a known panel, the dock keeps its saved slot, pin,
 visibility, floating bounds and region without creating a control for it.
 Opening and saving in that edition preserves the original selection until

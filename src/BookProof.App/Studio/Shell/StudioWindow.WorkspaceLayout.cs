@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     private NavigatorTool _lastNavigatorTool;
     private BottomTool _lastBottomTool;
 
-    private static string ToolTitle( string id ) => id switch
+    private string ToolTitle( string id ) => id switch
     {
         ChangesPane => UiText.Changes,
         BookPane => UiText.Contents,
@@ -23,17 +23,7 @@ public sealed partial class StudioWindow
         ValidationPane => UiText.Validation,
         FindPane => UiText.FindInEPUB,
         PdfAlignmentPane => UiText.PDFAlignment,
-        "styles" => UiText.Styles,
-        "issues" => UiText.RibbonIssues,
-        "bookmarks" => UiText.RibbonBookmarks,
-        AnnotationsPane => UiText.RibbonAnnotations,
-        "source" => UiText.RibbonSourceEditor,
-        "dictionaries" => UiText.RibbonDictionaries,
-        "history" => UiText.History,
-        NotesPane => UiText.RibbonNotes,
-        PublicationPane => UiText.RibbonPublication,
-        AutomationPane => UiText.AutomationPanel,
-        _ => id
+        _ => _runtime.Panels.Title( id ) ?? id
     };
 
     private void InitializeToolDocking()
@@ -100,7 +90,7 @@ public sealed partial class StudioWindow
             .. bottomTabs.Select( tab => Pane( tab, DockRegion.Bottom ) ),
             .. _ribbonToolPanes ];
 
-        static ( string Id, string Title, TabItem Tab, DockRegion Region ) Pane( TabItem tab, DockRegion region )
+        ( string Id, string Title, TabItem Tab, DockRegion Region ) Pane( TabItem tab, DockRegion region )
         {
             var id = ( string ) tab.Tag!;
             return ( id, ToolTitle( id ), tab, region );
@@ -236,7 +226,7 @@ public sealed partial class StudioWindow
 
     internal async Task ChangeToolDockAsync( string action, string id )
     {
-        if ( ToolDock is null || FileWriteInProgress )
+        if ( ToolDock is null || FileWriteInProgress || !ToolDock.PaneIds.Contains( id ) )
             return;
         if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {

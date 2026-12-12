@@ -202,7 +202,8 @@ public sealed partial class StudioWindow
     }
 
     private void RegisterRibbonLayouts() =>
-        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ], OpenEditingArrangementAsync, _ => RevisionUnavailable() );
+        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ], OpenEditingArrangementAsync,
+            id => RevisionUnavailable() ?? ( id == "layout-proofreading" ? PanelUnavailable( "issues" ) : null ) );
 
     /// <summary>Opens one arrangement of the editing workspace: its panels, its editor view and the tools the task uses.</summary>
     private async Task OpenEditingArrangementAsync( string id )

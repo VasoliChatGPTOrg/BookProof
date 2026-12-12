@@ -71,6 +71,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReferencesRibbon();
         ImportReferencesChecks();
         HeaderLayoutPicker();
+        StatusIssueToggle();
         StatusProviderChecks();
         StatusSegments();
         StartComparisonChoosesOriginal();

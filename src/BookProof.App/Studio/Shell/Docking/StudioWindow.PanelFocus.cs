@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
             throw new ArgumentOutOfRangeException( nameof( pane ), pane, null );
         }
 
-        if ( ToolDock is null )
+        if ( ToolDock?.PaneIds.Contains( pane ) != true )
             return;
         if ( pane == CorrectionPane && State.Mode != WorkMode.Compare )
         {

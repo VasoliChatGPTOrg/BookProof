@@ -102,6 +102,7 @@ public sealed partial class StudioWindow : Window
     internal StudioWindow( StudioRuntime runtime, string? screen = null, bool mockup = false )
     {
         _runtime = runtime;
+        _absentPanelCommands = AbsentPanelCommands( runtime.Panels );
         _analysis = runtime.Analysis;
         _search = runtime.Search;
         _files = runtime.Files;
@@ -195,14 +196,9 @@ public sealed partial class StudioWindow : Window
             WorkStatus() );
         Track( "validation", _status.ValidationStatus );
         _status.SaveState.Bind( TextBlock.TextProperty, SaveLabel.GetObservable( TextBlock.TextProperty ) );
-        foreach ( var ( id, segment ) in new[]
-        {
-            ( "drafts", _status.Drafts ), ( "toggle-panel:issues", _status.Issues )
-        } )
-        {
-            Track( id, segment );
-            segment.Click += ( _, _ ) => StartCommand( id );
-        }
+        // AttachActions wires the click once for every tracked button, including the status bar.
+        Track( "drafts", _status.Drafts );
+        Track( "toggle-panel:issues", _status.Issues );
         Track( "zoom-reset", _status.ResetZoom );
         Place( Shell, _status.Root, 2 );
         Content = Shell;
@@ -533,5 +529,10 @@ public sealed partial class StudioWindow : Window
         }
 
         list.Add( control );
+        if ( _absentPanelCommands.Contains( id ) )
+        {
+            control.IsEnabled = false;
+            ToolTip.SetTip( control, UiText.PanelNotInstalled );
+        }
     }
 }
