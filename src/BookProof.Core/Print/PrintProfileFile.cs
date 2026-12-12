@@ -236,13 +236,14 @@ public static class PrintProfileFile
     private static PrintProfileCoverAsset? ReadEmbeddedCover( JsonElement root )
     {
         if ( !root.TryGetProperty( EmbeddedCoverField, out var cover ) || cover.ValueKind != JsonValueKind.Object ||
-            !cover.TryGetProperty( CoverData, out var data ) || data.ValueKind != JsonValueKind.String ||
-            data.GetRawText().Length > MaximumEncodedCoverLength + 2 )
+            !cover.TryGetProperty( CoverData, out var data ) || data.ValueKind != JsonValueKind.String )
             return null;
 
         try
         {
-            if ( !data.TryGetBytesFromBase64( out var bytes ) || PrintProfileCoverAsset.Read( Text( cover, Name ), [ .. bytes ] ) is not { } image )
+            // The JSON spelling may use escape sequences for base64 characters. Count the decoded string first.
+            if ( data.GetString() is not { Length: > 0 and <= MaximumEncodedCoverLength } encoded ||
+                PrintProfileCoverAsset.Read( Text( cover, Name ), [ .. Convert.FromBase64String( encoded ) ] ) is not { } image )
                 return null;
 
             return image with
@@ -250,7 +251,7 @@ public static class PrintProfileFile
                 UnknownFields = Kept( cover, EmbeddedCoverFields )
             };
         }
-        catch ( InvalidOperationException )
+        catch ( Exception error ) when ( error is InvalidOperationException or FormatException )
         {
             return null;
         }

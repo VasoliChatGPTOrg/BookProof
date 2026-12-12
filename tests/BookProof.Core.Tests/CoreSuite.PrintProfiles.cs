@@ -316,6 +316,32 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #444 (portable profile assets): JSON escaping changes the written size of a base64 string without changing
+        // its data. The profile file still has its own limit, and the decoded image still has its smaller asset limit.
+        await Test( "A profile reads an embedded cover with JSON-escaped base64 and still refuses oversize image data",
+            () =>
+            {
+                var bytes = new byte[ 192 * 1024 ];
+                "GIF89a"u8.CopyTo( bytes );
+                var escaped = Convert.ToBase64String( bytes ).Replace( "A", "\\u0041", StringComparison.Ordinal );
+                var profile = PrintProfileFile.Parse( FileWithCover( escaped ) );
+                Check( profile.EmbeddedCover is { Name: "cover.gif" } cover && cover.Bytes.AsSpan().SequenceEqual( bytes ) &&
+                    PrintProfileFile.Findings( profile ).IsEmpty && PrintProfileFile.Parse( PrintProfileFile.Serialize( profile ) ) == profile,
+                    "JSON escapes prevented a recognized cover from loading or changed its bytes on export" );
+
+                var oversized = new byte[ PrintProfileCoverAsset.MaximumBytes + 1 ];
+                "GIF89a"u8.CopyTo( oversized );
+                var refused = PrintProfileFile.Parse( FileWithCover( Convert.ToBase64String( oversized ) ) );
+                Check( refused.EmbeddedCover is null && PrintProfileFile.Findings( refused ) is [ { Kind: PrintProfileFindingKind.RefusedEmbeddedCover } ],
+                    "The profile applied embedded cover data larger than the asset limit" );
+                return Task.CompletedTask;
+
+                static string FileWithCover( string base64 ) => $$"""
+                    {"format":"bookproof-print-profile","version":1,"id":"novel","name":"Novel",
+                     "embeddedCover":{"name":"cover.gif","data":"{{base64}}"} }
+                    """;
+            } );
+
         // Issue #444 (typed profile rules): only a single rule name may select the operation executed on the output copy.
         await Test( "Print profile rule kinds reject numeric and combined names",
             () =>
