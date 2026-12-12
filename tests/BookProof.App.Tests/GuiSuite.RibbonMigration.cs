@@ -104,20 +104,6 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    // #647: change the edition before creating any controls. Each scenario still starts in a live editing session.
-    private StudioWindow OpenComposedStudio( Action<IServiceCollection> configure )
-    {
-        var runtime = StudioRuntime.Create( configure: services =>
-        {
-            Scripted( services );
-            configure( services );
-        } );
-        var studio = Track( new StudioWindow( runtime, "edit" ) );
-        studio.Show();
-        Pump( studio.LoadDemoLiveAsync() );
-        return studio;
-    }
-
     private void RibbonRegistrations()
     {
         // #647: contributions from unrelated features have stable placement, can share a router target,

@@ -20,6 +20,7 @@ internal sealed class StudioRuntime : IDisposable
     internal ReviewAnalysis Analysis { get; }
     internal FindingsRegistry Findings { get; }
     internal DocumentSearch Search { get; }
+    internal PlaceSearchProviders PlaceSearch { get; }
     internal PdfPageCache Pdf { get; }
     internal WorkspaceFiles Files { get; }
     internal IWorkspaceStorage Storage { get; }
@@ -60,6 +61,7 @@ internal sealed class StudioRuntime : IDisposable
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
         Findings = provider.GetRequiredService<FindingsRegistry>();
         Search = provider.GetRequiredService<DocumentSearch>();
+        PlaceSearch = provider.GetRequiredService<PlaceSearchProviders>();
         Pdf = provider.GetRequiredService<PdfPageCache>();
         Files = provider.GetRequiredService<WorkspaceFiles>();
         Storage = provider.GetRequiredService<IWorkspaceStorage>();
@@ -128,6 +130,7 @@ internal sealed class StudioRuntime : IDisposable
             services.AddSingleton( _ => analysis );
         }
         services.AddSingleton<DocumentSearch>();
+        PlaceSearchProviders.Register( services );
         services.AddSingleton<ICrashReports, LocalCrashReports>();
         services.AddSingleton<CommandFailurePolicy>();
         services.AddSingleton<DraftStyleOptimizer>();

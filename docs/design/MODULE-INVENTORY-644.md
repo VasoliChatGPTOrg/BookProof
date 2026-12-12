@@ -1007,6 +1007,20 @@ parent section stay out of the menu. A section without visible commands
 and a Settings submenu without choices are omitted. A command that is
 installed but unavailable in the current editor keeps its normal reason.
 
+### Search Everywhere contributions (#647)
+
+The shell owns All, Actions and command execution. Each place category
+has at most one `PlaceSearchProvider` in the current session. The palette
+orders installed providers by category, skips absent categories and can
+run with Actions alone. It refuses duplicate and reserved categories.
+
+Each provider receives the editing session, request, group limit and
+cancellation token. The shell checks cancellation between providers and
+keeps the existing navigation targets. The rendered text provider returns
+the books searched along with each match so stale locations can still be
+detected before navigation (#223). The adapters currently live in the
+app's Search namespace. Independent navigation packages belong to #684.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command

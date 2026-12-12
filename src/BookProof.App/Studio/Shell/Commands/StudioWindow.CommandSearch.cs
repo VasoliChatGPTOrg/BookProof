@@ -72,7 +72,8 @@ public sealed partial class StudioWindow
         object? choice;
         try
         {
-            ActiveCommandPalette = new CommandPaletteWindow( SearchCommandsFor, SearchPlacesAsync, category );
+            var places = _runtime.PlaceSearch;
+            ActiveCommandPalette = new CommandPaletteWindow( SearchCommandsFor, places.HasPlaces ? SearchPlacesAsync : null, category, places.Categories );
             choice = await ActiveCommandPalette.ShowDialog<object?>( this );
         }
         finally
@@ -113,31 +114,12 @@ public sealed partial class StudioWindow
         try
         {
             var request = new SearchRequest( State.ActiveSide, null, false, FindScope.LoadedBooks, true, new(), query );
-            if ( Wants( SearchCategory.Text ) )
+            foreach ( var provider in _runtime.PlaceSearch.For( category ) )
             {
-                var snapshot = await _search.FindAsync( Session, request, ct );
-                places.AddRange( snapshot.Result.Matches
-                    .Take( limit )
-                    .Select( match => new PlaceMatch( SearchCategory.Text, match.Excerpt, FindResults.Location( match ), match )
-                    {
-                        SearchedBooks = snapshot.Books
-                    } ) );
-            }
-
-            if ( Wants( SearchCategory.Structure ) )
-            {
-                var documents = new SearchInputCapture( Session, request ).Capture().Inputs;
-                places.AddRange( await Task.Run( () => SearchEverywhere.Structure( documents, query, limit, ct ), ct ) );
-            }
-
-            if ( Wants( SearchCategory.Files ) )
-            {
-                places.AddRange( SearchEverywhere.Files( LoadedBooks(), query, limit ) );
-            }
-
-            if ( Wants( SearchCategory.Changes ) && LiveComparison is { } comparison )
-            {
-                places.AddRange( SearchEverywhere.Changes( comparison.Changes, ContentScopeLabel( Session.Project.Options.Scope ), query, limit ) );
+                ct.ThrowIfCancellationRequested();
+                var matches = await provider.FindAsync( Session, request, limit, ct );
+                ct.ThrowIfCancellationRequested();
+                places.AddRange( matches.Take( limit ) );
             }
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
@@ -146,18 +128,6 @@ public sealed partial class StudioWindow
         }
 
         return places;
-        bool Wants( SearchCategory group ) => category == SearchCategory.All || category == group;
-    }
-
-    private IEnumerable<( BookSide Side, Book Book )> LoadedBooks()
-    {
-        foreach ( var side in new[] { BookSide.Revision, BookSide.Original } )
-        {
-            if ( Session.BookFor( side ) is { } book )
-            {
-                yield return ( side, book );
-            }
-        }
     }
 
     /// <summary>Opens a Search Everywhere place: text where Find would, a landmark or resource in its book pane, a change in Changes.</summary>

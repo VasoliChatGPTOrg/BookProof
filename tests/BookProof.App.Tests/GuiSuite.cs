@@ -364,6 +364,20 @@ internal sealed partial class GuiSuite : IDisposable
 
     private StudioRuntime ScriptedRuntime( ReviewAnalysis? analysis = null, string? configurationDirectory = null ) => StudioRuntime.Create( analysis, configurationDirectory, Scripted );
 
+    // #647: change the edition before creating any controls. Each scenario still starts in a live editing session.
+    private StudioWindow OpenComposedStudio( Action<IServiceCollection> configure )
+    {
+        var runtime = StudioRuntime.Create( configure: services =>
+        {
+            Scripted( services );
+            configure( services );
+        } );
+        var studio = Track( new StudioWindow( runtime, "edit" ) );
+        studio.Show();
+        Pump( studio.LoadDemoLiveAsync() );
+        return studio;
+    }
+
     private StudioWindow OpenStudio( string screen = "compare" )
     {
         var studio = Track( new StudioWindow( ScriptedRuntime(), screen ) );

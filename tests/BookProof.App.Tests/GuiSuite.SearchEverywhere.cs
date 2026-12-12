@@ -1,9 +1,14 @@
+using Avalonia.Controls.Primitives;
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     private void SearchEverywhereChecks()
     {
+        SearchContributions();
+        // #223 (84bf36b9) and #647: the complete edition retains all six groups, navigation and original bytes.
         Test( "Search Everywhere lists actions, text, structure, files and changes of both books by category and opens the chosen place",
             () =>
         {
@@ -54,6 +59,7 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // #223 (84bf36b9): distinguish two isolated Shift presses from holding Shift for another key.
         Test( "Double Shift opens Search Everywhere while Shift held for another key does not",
             () =>
         {
@@ -78,6 +84,83 @@ internal sealed partial class GuiSuite
             } );
             Dispatcher.UIThread.RunJobs();
             Check( studio.ActiveCommandPalette is null, "Escape did not close Search Everywhere" );
+        } );
+    }
+
+    private void SearchContributions()
+    {
+        // #647/#223: edition order cannot change All. A provider completing after cancellation cannot
+        // publish an old query or start work in the next provider. Omitted categories leave no dead tab.
+        Test( "Search Everywhere uses installed providers in category order and drops superseded work",
+            () =>
+        {
+            var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+            var release = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+            var fileQueries = new List<string>();
+            var studio = OpenComposedStudio( services =>
+            {
+                foreach ( var registration in services.Where( item => item.ServiceType == typeof( PlaceSearchProvider ) ).ToArray() )
+                {
+                    services.Remove( registration );
+                }
+                services.AddSingleton( new PlaceSearchProvider( SearchCategory.Files, ( _, request, _, _ ) =>
+                {
+                    fileQueries.Add( request.Query );
+                    return Task.FromResult<IReadOnlyList<PlaceMatch>>( [] );
+                } ) );
+                services.AddSingleton( new PlaceSearchProvider( SearchCategory.Structure,
+                    async ( _, request, _, _ ) =>
+                {
+                    if ( request.Query == "previous" )
+                    {
+                        entered.SetResult();
+                        await release.Task;
+                    }
+                    return [ new( SearchCategory.Structure, request.Query, "chapter", new DocumentLocation( BookSide.Revision, "book.xhtml" ) ) ];
+                } ) );
+            } );
+
+            var search = studio.ExecuteAsync( "search-everywhere" );
+            Dispatcher.UIThread.RunJobs();
+            var palette = studio.ActiveCommandPalette!;
+            var tabs = palette.Categories!.Items.OfType<TabStripItem>().Select( item => ( SearchCategory ) item.Tag! );
+            Check( tabs.SequenceEqual( [ SearchCategory.All, SearchCategory.Actions, SearchCategory.Structure, SearchCategory.Files ] ) );
+            palette.Query.Text = "previous";
+            Pump( entered.Task );
+            var previous = palette.SearchTask;
+            palette.Query.Text = "current";
+            Dispatcher.UIThread.RunJobs();
+            release.SetResult();
+            Pump( previous );
+            Pump( () => palette.SearchTask );
+            Check( fileQueries.SequenceEqual( [ "current" ] ) );
+            Check( palette.Results.Items.OfType<PlaceMatch>().Single().Title == "current" );
+            SaveCapture( palette, "search-provider-subset.png" );
+            palette.Close();
+            Pump( search );
+        } );
+
+        // #647: a category has one owner. All and Actions always belong to the shell.
+        Test( "Search Everywhere refuses duplicate or reserved categories",
+            () =>
+        {
+            PlaceSearchProvider files = new( SearchCategory.Files, ( _, _, _, _ ) => throw new InvalidOperationException() );
+            Check( !new PlaceSearchProviders( [] ).HasPlaces );
+            foreach ( var category in new[] { SearchCategory.Files, SearchCategory.All, SearchCategory.Actions } )
+            {
+                try
+                {
+                    _ = new PlaceSearchProviders( [ files, files with
+                    {
+                        Category = category
+                    } ] );
+                    Check( false );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    Check( error.Message == UiText.Format( UiText.InvalidSearchRegistration, category ) );
+                }
+            }
         } );
     }
 }

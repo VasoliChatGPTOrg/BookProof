@@ -32,7 +32,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
     private readonly PlaceSearch? _places;
     private readonly LatestOperation _placeWork = new();
 
-    internal CommandPaletteWindow( Func<string, IReadOnlyList<CommandMatch>> commands, PlaceSearch? places = null, SearchCategory category = SearchCategory.Actions )
+    internal CommandPaletteWindow( Func<string, IReadOnlyList<CommandMatch>> commands, PlaceSearch? places = null, SearchCategory category = SearchCategory.Actions, ImmutableArray<SearchCategory> categories = default )
     {
         _commands = commands;
         _places = places;
@@ -63,7 +63,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         root.Children.Add( Query );
         if ( places is not null )
         {
-            Categories = Register( "SearchCategories", CategoryStrip( category ) );
+            Categories = Register( "SearchCategories", CategoryStrip( category, categories.IsDefault ? [ .. Enum.GetValues<SearchCategory>() ] : categories ) );
             Categories.SelectionChanged += ( _, _ ) => Refresh();
             Place( root, Categories, 1 );
         }
@@ -84,11 +84,11 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
 
     internal SearchCategory Category => ( Categories?.SelectedItem as TabStripItem )?.Tag is SearchCategory category ? category : SearchCategory.Actions;
 
-    private static TabStrip CategoryStrip( SearchCategory selected )
+    private static TabStrip CategoryStrip( SearchCategory selected, ImmutableArray<SearchCategory> categories )
     {
         var strip = new TabStrip();
         AutomationProperties.SetName( strip, UiText.SearchCategories );
-        foreach ( var category in Enum.GetValues<SearchCategory>() )
+        foreach ( var category in categories )
         {
             strip.Items.Add( new TabStripItem
             {
@@ -97,7 +97,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
             } );
         }
 
-        strip.SelectedIndex = Array.IndexOf( Enum.GetValues<SearchCategory>(), selected );
+        strip.SelectedIndex = Math.Max( 0, categories.IndexOf( selected ) );
         return strip;
     }
 
