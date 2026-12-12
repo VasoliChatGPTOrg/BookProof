@@ -44,6 +44,49 @@ internal sealed partial class GuiSuite
 
     private void BibliographySettingsChecks()
     {
+        // Issue #393 (native References, Edit and Reading integration): the actual insertion command creates the chapter,
+        // and the contents control can open it from both workspaces without changing the generated material.
+        Test( "The bibliography generated in References opens from the native contents in Edit and Reading",
+            () =>
+            {
+                const string heading = "Literatura za čitanje";
+                var ( studio, original, originalBytes ) = OpenBibliographyBook();
+                var source = studio.Session.Project.After!;
+                var navigation = source.GetDocumentSource( "nav.xhtml" ).Replace( "<nav id='contents'>",
+                    "<nav id='contents' xmlns:epub='http://www.idpf.org/2007/ops' epub:type='toc'>", StringComparison.Ordinal );
+                Pump( source.ReplaceDocumentSourceAsync( "nav.xhtml", navigation ) );
+                Execute( studio, "workspace-references" );
+                UseBibliographySettings( studio, heading, 2, BibliographyPlacement.OwnDocument );
+                var ( preview, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                InvokeTextDialogButton( preview, UiText.BibliographyInsert, inserting );
+                var revision = studio.Session.Project.After!;
+                var path = BibliographyGeneration.GeneratedIn( revision ) ?? throw new CheckFailedException( studio.GlobalStatus.Text ?? "No bibliography was generated" );
+                var history = studio.Session.HistoryCount;
+                var bytes = Snapshot( revision );
+
+                foreach ( var ( command, workspace ) in new[]
+                {
+                    ( "workspace-edit", WorkspaceKind.Edit ), ( "workspace-reading", WorkspaceKind.Reading )
+                } )
+                {
+                    Execute( studio, command );
+                    studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
+                    Execute( studio, "book-contents" );
+                    var list = Find<ListBox>( studio, "StudioContentsList" );
+                    var entry = list.Items.OfType<ListBoxItem>().Single( row => row.Tag is ContentsTarget target && target.Label == heading );
+                    Check( entry.Tag is ContentsTarget target && target.Location.Path == path && target.Location.Side == BookSide.Revision,
+                        "The bibliography contents entry did not point to its revision chapter" );
+                    list.SelectedItem = entry;
+                    WaitForUi( () => studio.State.ActivePath == path );
+                    Check( studio.State.ActiveWorkspace == workspace && studio.State.ActiveSide == BookSide.Revision && ReferenceEquals( revision, studio.Session.Project.After ),
+                        "Opening the bibliography from contents did not stay in the selected workspace and revision" );
+                }
+
+                Check( studio.Session.HistoryCount == history && !studio.Session.HasDrafts && Preserved( revision, bytes ) && Preserved( original, originalBytes ),
+                    "Navigating to the bibliography changed the books, history or drafts" );
+                studio.CloseTestSession();
+            } );
+
         // Issue #393 (optional uncited explicitly included records, cancel and actual References ribbon integration):
         // the native dialog saves the selection only on confirmation, and the insertion preview reads that selection.
         Test( "Bibliography settings explicitly include an uncited project record in the insertion preview",
