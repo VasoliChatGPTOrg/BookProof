@@ -71,7 +71,10 @@ public static partial class LexicalLookup
     /// The word at <paramref name="offset"/> of <paramref name="text"/>: letters, marks and digits with apostrophes and
     /// hyphens between them, or null when the offset is not in or at the end of a word.
     /// </summary>
-    public static string? WordAt( string text, int offset )
+    public static string? WordAt( string text, int offset ) =>
+        WordRangeAt( text, offset ) is { } range ? text[ range ].Normalize( NormalizationForm.FormC ) : null;
+
+    private static Range? WordRangeAt( string text, int offset )
     {
         if ( offset < 0 || offset > text.Length )
             return null;
@@ -95,7 +98,7 @@ public static partial class LexicalLookup
             end ++;
         }
 
-        return text[ start .. ( end + 1 ) ].Normalize( NormalizationForm.FormC );
+        return start .. ( end + 1 );
 
         bool Inside( int index ) => HasWordRuneAt( text, index ) ||
             index > 0 && index < text.Length - 1 && InnerWordMarks.Contains( text[ index ] ) &&
@@ -106,22 +109,29 @@ public static partial class LexicalLookup
     /// The word to look up in markup <paramref name="source"/> for a caret or selection: the word at a caret outside a
     /// tag, or the first word of the selected text. Tag and attribute names are never words.
     /// </summary>
-    public static string? WordInMarkup( string source, int anchor, int active )
+    public static string? WordInMarkup( string source, int anchor, int active ) => LocateInMarkup( source, anchor, active )?.Word;
+
+    /// <summary>Includes the original source offset of the looked-up word, even when it starts with an XHTML character reference.</summary>
+    public static ( string Word, int SourceOffset )? LocateInMarkup( string source, int anchor, int active )
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
         var text = Text( source, start, out var caretInMarkup );
-        var ( decoded, first, last ) = DecodeEntities( text, start, end );
+        var ( decoded, first, last, references ) = DecodeEntities( text, start, end );
 
         if ( start == end )
-            return caretInMarkup ? null : WordAt( decoded, first );
+            return caretInMarkup ? null : ResultAt( first );
         for ( var offset = first; offset < last; offset ++ )
         {
             if ( HasWordRuneAt( decoded, offset ) )
-                return WordAt( decoded, offset );
+                return ResultAt( offset );
         }
 
         return null;
+
+        ( string Word, int SourceOffset )? ResultAt( int offset ) => WordRangeAt( decoded, offset ) is { } range
+            ? ( decoded[ range ].Normalize( NormalizationForm.FormC ), ToSourceOffset( range.Start.Value, references ) )
+            : null;
     }
 
     /// <summary>Blanks tags, comments and processing instructions without shifting source offsets.</summary>
@@ -174,13 +184,16 @@ public static partial class LexicalLookup
         return end >= 0 ? end + terminator.Length : source.Length;
     }
 
+    private readonly record struct DecodedReference( int SourceOffset, int TextOffset, int SourceLength, int TextLength );
+
     /// <summary>Maps caret and selection offsets to visible text where a character reference occupies several source characters.</summary>
-    private static ( string Text, int Start, int End ) DecodeEntities( string text, int start, int end )
+    private static ( string Text, int Start, int End, List<DecodedReference> References ) DecodeEntities( string text, int start, int end )
     {
         if ( !text.Contains( '&' ) )
-            return ( text, start, end );
+            return ( text, start, end, [] );
 
         var result = new StringBuilder( text.Length );
+        var references = new List<DecodedReference>();
         var copied = 0;
         var first = start;
         var last = end;
@@ -191,6 +204,7 @@ public static partial class LexicalLookup
                 continue;
 
             result.Append( text, copied, entity.Index - copied );
+            references.Add( new( entity.Index, result.Length, entity.Length, decoded.Length ) );
             copied = entity.Index + entity.Length;
             var removed = entity.Length - decoded.Length;
             if ( start >= copied )
@@ -213,7 +227,22 @@ public static partial class LexicalLookup
         }
 
         result.Append( text, copied, text.Length - copied );
-        return ( result.ToString(), first, last );
+        return ( result.ToString(), first, last, references );
+    }
+
+    private static int ToSourceOffset( int offset, List<DecodedReference> references )
+    {
+        var source = offset;
+        foreach ( var reference in references )
+        {
+            if ( offset < reference.TextOffset )
+                break;
+            if ( offset < reference.TextOffset + reference.TextLength )
+                return reference.SourceOffset;
+            source += reference.SourceLength - reference.TextLength;
+        }
+
+        return source;
     }
 
     [ GeneratedRegex( "&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);" ) ]

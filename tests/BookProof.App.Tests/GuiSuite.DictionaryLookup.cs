@@ -117,6 +117,13 @@ internal sealed partial class GuiSuite
         var transliterated = LexicalLookup.Find( cyrillic[ 1 ].Dictionaries.Available, cyrillic[ 1 ].Word, cyrillic[ 1 ].Language, SerbianScript.OtherScript );
         Check( transliterated is { Status: LexicalLookupStatus.Found, Matches: [ { Kind: LexicalMatchKind.Transliterated, Entry.Headword: "reč", Dictionary.Name: "srpski" } ] },
             "The Cyrillic word was not found in the Latin dictionary of its language" );
+        // Issues #440 and #653 (nearest language): a range spanning two languages takes the language of its first selected word.
+        var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "реч", 0 );
+        var selectedWord = code.Text.IndexOf( "реч", StringComparison.Ordinal );
+        code.Select( selectedWord, code.Text.IndexOf( "stays", StringComparison.Ordinal ) + "stays".Length - selectedWord );
+        offered.Clear();
+        Execute( studio, "dictionary-lookup" );
+        Check( offered is [ { Word: "реч", Language: "sr" } ], "A selection spanning languages used the language of its enclosing paragraph" );
         // #440 / #653: the module uses the application's existing script rules,
         // including Latin digraphs and uppercase queries.
         Check( SerbianScript.OtherScript( "љубав" ) == "ljubav" && SerbianScript.OtherScript( "knjiga" ) == "књига"

@@ -311,6 +311,9 @@ internal static class LexiconChecks
                     LexicalLookup.WordInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == deseret &&
                     Find( [ supplementary ], deseret, null ) is { Status: LexicalLookupStatus.Found, Matches: [ { Entry.Headword: deseret } ] },
                     "A supplementary letter was split or rejected by lexical lookup" );
+                // Issue #653 (source capability): a lookup retains the source location that supplies the word's language.
+                Check( LexicalLookup.LocateInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == ( deseret, deseretSource.IndexOf( '&' ) ) &&
+                    LexicalLookup.LocateInMarkup( encoded, numeric, numeric ) == ( "naïve", encoded.IndexOf( "na&", StringComparison.Ordinal ) ) );
 
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
                 var serbian = Find( all, "sat", "sr-Latn-RS" );

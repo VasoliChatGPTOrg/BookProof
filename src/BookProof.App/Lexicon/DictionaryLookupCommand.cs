@@ -19,8 +19,12 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
     {
         var work = invocation.Work;
         var ( word, language ) = await Task.Run( () =>
-            ( LexicalLookup.WordInMarkup( invocation.Source, invocation.Anchor, invocation.Active ) ?? "",
-              SourceTypography.LanguageAt( invocation.Source, invocation.Anchor, invocation.Active, work.Token ) ),
+        {
+            var hit = LexicalLookup.LocateInMarkup( invocation.Source, invocation.Anchor, invocation.Active );
+            var anchor = hit?.SourceOffset ?? invocation.Anchor;
+            var active = hit?.SourceOffset ?? invocation.Active;
+            return ( hit?.Word ?? "", SourceTypography.LanguageAt( invocation.Source, anchor, active, work.Token ) );
+        },
             work.Token );
         while ( Current() )
         {
