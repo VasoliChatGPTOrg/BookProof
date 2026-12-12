@@ -97,8 +97,9 @@ public static partial class LexicalLookup
 
         return text[ start .. ( end + 1 ) ].Normalize( NormalizationForm.FormC );
 
-        bool Inside( int index ) => index >= 0 && index < text.Length && ( IsWordCharacter( text[ index ] )
-                                                                           || InnerWordMarks.Contains( text[ index ] ) && index > 0 && index < text.Length - 1 && IsWordCharacter( text[ index - 1 ] ) && IsWordCharacter( text[ index + 1 ] ) );
+        bool Inside( int index ) => HasWordRuneAt( text, index ) ||
+            index > 0 && index < text.Length - 1 && InnerWordMarks.Contains( text[ index ] ) &&
+            HasWordRuneAt( text, index - 1 ) && HasWordRuneAt( text, index + 1 );
     }
 
     /// <summary>
@@ -116,7 +117,7 @@ public static partial class LexicalLookup
             return caretInMarkup ? null : WordAt( decoded, first );
         for ( var offset = first; offset < last; offset ++ )
         {
-            if ( IsWordCharacter( decoded[ offset ] ) )
+            if ( HasWordRuneAt( decoded, offset ) )
                 return WordAt( decoded, offset );
         }
 
@@ -233,7 +234,7 @@ public static partial class LexicalLookup
     public static LexicalLookupResult Find( IEnumerable<ILexicalDictionary> dictionaries, string word, string? language, Func<string, string?> otherSerbianScript, CancellationToken cancellationToken = default )
     {
         var query = word.Trim().Normalize( NormalizationForm.FormC );
-        if ( query.Length == 0 || !query.Any( IsWordCharacter ) )
+        if ( !query.EnumerateRunes().Any( IsWordRune ) )
             return new( LexicalLookupStatus.NoWord, query, language, [] );
         var nearest = Nearest( dictionaries, language );
         if ( nearest.IsEmpty )
@@ -272,7 +273,19 @@ public static partial class LexicalLookup
         };
     }
 
-    private static bool IsWordCharacter( char character ) => char.IsLetterOrDigit( character ) || char.GetUnicodeCategory( character ) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark;
+    /// <summary>Recognizes either UTF-16 code unit of a word rune so native caret and selection offsets stay valid.</summary>
+    private static bool HasWordRuneAt( string text, int index )
+    {
+        if ( index < 0 || index >= text.Length )
+            return false;
+        if ( char.IsLowSurrogate( text[ index ] ) )
+            return index > 0 && char.IsHighSurrogate( text[ index - 1 ] ) &&
+                Rune.TryGetRuneAt( text, index - 1, out var pair ) && IsWordRune( pair );
+        return Rune.TryGetRuneAt( text, index, out var rune ) && IsWordRune( rune );
+    }
+
+    private static bool IsWordRune( Rune rune ) => Rune.IsLetterOrDigit( rune ) ||
+        Rune.GetUnicodeCategory( rune ) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark;
 
     private static string? Primary( string? language ) => string.IsNullOrWhiteSpace( language ) ? null : language.Split( '-', '_' )[ 0 ].ToLowerInvariant();
 }

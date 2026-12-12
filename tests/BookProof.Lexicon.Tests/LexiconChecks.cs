@@ -302,6 +302,16 @@ internal static class LexiconChecks
                        LexicalLookup.WordInMarkup( encoded, numeric + 1, numeric ) == "naïve",
                     "Lookup treated a character reference as source punctuation or part of its literal spelling" );
 
+                // Issues #440 and #653: supplementary Unicode letters are whole word characters at native UTF-16 offsets.
+                const string deseret = "\U00010400-\U00010429";
+                const string deseretSource = "<p>&#x10400;-\U00010429</p>";
+                var entityOffset = deseretSource.IndexOf( "10400", StringComparison.Ordinal );
+                var supplementary = await Load( "supplementary", null, [ ( deseret, Text( "a Deseret entry" ) ) ] );
+                Check( LexicalLookup.WordAt( deseret, 1 ) == deseret && LexicalLookup.WordAt( deseret, 2 ) == deseret &&
+                    LexicalLookup.WordInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == deseret &&
+                    Find( [ supplementary ], deseret, null ) is { Status: LexicalLookupStatus.Found, Matches: [ { Entry.Headword: deseret } ] },
+                    "A supplementary letter was split or rejected by lexical lookup" );
+
                 // The same spelling is a different word in each language; only the dictionaries of the language answer.
                 var serbian = Find( all, "sat", "sr-Latn-RS" );
                 var inEnglish = Find( all, "sat", "en-US" );
