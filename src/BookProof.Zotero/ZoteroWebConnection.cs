@@ -23,12 +23,12 @@ public enum ZoteroWebKeyKept
 /// already in a project stay there.
 /// </summary>
 public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool> isKeyRemembered, Func<bool, bool> trySaveKeyPreference,
-    Func<HttpMessageInvoker> openTransport, ZoteroWebBackoff? backoff = null ) : IDisposable
+    Func<HttpMessageInvoker>? openTransport = null, ZoteroWebBackoff? backoff = null ) : IDisposable
 {
     /// <summary>The identity of the key in the credential store; no other provider or account shares it.</summary>
     public static readonly CredentialIdentity KeyIdentity = new( "zotero-web-api", "api-key" );
 
-    private HttpMessageInvoker? _transport;
+    private readonly ZoteroTransport _transport = new( ZoteroSource.Web, openTransport );
     private ZoteroWebProvider? _provider;
 
     /// <summary>The libraries the API last listed, offered again while it cannot be asked.</summary>
@@ -62,7 +62,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
     /// </summary>
     public async Task<ReferenceProviderStatus> ConnectAsync( string apiKey, bool remember, CancellationToken ct )
     {
-        var provider = new ZoteroWebProvider( _transport ??= openTransport(), apiKey, backoff );
+        var provider = new ZoteroWebProvider( _transport.Current, apiKey, backoff );
         var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ) ).Status;
         if ( status != ReferenceProviderStatus.Connected )
             return status;
@@ -91,7 +91,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
             }
 
             KeyKept = ZoteroWebKeyKept.OnDevice;
-            Adopt( new ZoteroWebProvider( _transport ??= openTransport(), stored, backoff ) );
+            Adopt( new ZoteroWebProvider( _transport.Current, stored, backoff ) );
         }
 
         var provider = _provider!;
@@ -129,7 +129,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
         return ForgetStoredKeyAsync();
     }
 
-    public void Dispose() => _transport?.Dispose();
+    public void Dispose() => _transport.Dispose();
 
     private void Adopt( ZoteroWebProvider provider )
     {

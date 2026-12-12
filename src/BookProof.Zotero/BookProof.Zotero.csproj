@@ -4,6 +4,7 @@
     <Description>Read-only local and web Zotero reference providers.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="BookProof.Zotero.Tests" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../BookProof.References/BookProof.References.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />

@@ -5,9 +5,9 @@ namespace Vipl.BookProof.Zotero;
 /// is opened on first use and belongs to this connection. Disconnecting changes only the saved choice; records and
 /// citations already in a project stay there.
 /// </summary>
-public sealed class ZoteroConnection( Func<bool> isConnected, Action<bool> saveConnection, Func<HttpMessageInvoker> openTransport ) : IDisposable
+public sealed class ZoteroConnection( Func<bool> isConnected, Action<bool> saveConnection, Func<HttpMessageInvoker>? openTransport = null ) : IDisposable
 {
-    private HttpMessageInvoker? _transport;
+    private readonly ZoteroTransport _transport = new( ZoteroSource.Desktop, openTransport );
     private ZoteroLocalProvider? _provider;
 
     /// <summary>Whether the reader connected Zotero and has not disconnected it since.</summary>
@@ -33,12 +33,12 @@ public sealed class ZoteroConnection( Func<bool> isConnected, Action<bool> saveC
         return _libraries;
     }
 
-    private IReferenceProvider Provider => _provider ??= new ZoteroLocalProvider( _transport ??= openTransport() );
+    private IReferenceProvider Provider => _provider ??= new ZoteroLocalProvider( _transport.Current );
 
     /// <summary>Asks Zotero for its state away from the interface thread.</summary>
     public Task<ReferenceProviderState> CheckAsync( CancellationToken ct ) => Task.Run( () => Provider.CheckAsync( ct ), ct );
 
     public void Remember( bool connected ) => saveConnection( connected );
 
-    public void Dispose() => _transport?.Dispose();
+    public void Dispose() => _transport.Dispose();
 }
