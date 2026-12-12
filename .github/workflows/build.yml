@@ -101,6 +101,7 @@ jobs:
           echo "## BookProof $BUILD_VERSION" >> "$GITHUB_STEP_SUMMARY"
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/module_report.py scope >> "$GITHUB_STEP_SUMMARY"
 
   # Generated module jobs (scripts/module_matrix.py workflow --write).
   build-bookproof-module-composition:
@@ -226,6 +227,8 @@ jobs:
           merge-multiple: true
       - name: Verify receipts and lock the complete composition
         run: python3 scripts/module_build.py build --cache-only
+      - name: Show the source of each verified package
+        run: python3 scripts/module_report.py packages >> "$GITHUB_STEP_SUMMARY"
       - name: Publish the exact package composition for platform jobs
         uses: actions/upload-artifact@v7
         with:
