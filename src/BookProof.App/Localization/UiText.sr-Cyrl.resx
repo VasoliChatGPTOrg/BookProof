@@ -5578,6 +5578,9 @@ ID: {1}
   <data name="NoValidationProblemsListed" xml:space="preserve">
     <value>Нема приказаних проблема валидације. Покрените Валидацију или изаберите другу озбиљност или категорију.</value>
   </data>
+  <data name="NoAccessibilityProblemsListed" xml:space="preserve">
+    <value>Нема приказаних налаза приступачности. Покрените проверу приступачности или промените филтере.</value>
+  </data>
   <data name="RibbonFindings" xml:space="preserve">
     <value>Налази</value>
   </data>

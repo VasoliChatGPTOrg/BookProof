@@ -15,17 +15,23 @@ public sealed partial class StudioWindow
         RegisterValidationRibbonCommands();
     }
 
-    private string? ProblemNavigationUnavailable() => _problems.HasListedProblems ? null : UiText.NoValidationProblemsListed;
+    private string? ProblemNavigationUnavailable() => _problems.HasListedProblems ? null :
+        _problems.StepsThroughAccessibility ? UiText.NoAccessibilityProblemsListed : UiText.NoValidationProblemsListed;
 
     /// <summary>
-    /// Selects the listed validation problem after the selected one, or before it, and opens its source as Enter does in
-    /// the list. The steps follow the severity filter and wrap at either end.
+    /// Selects the next or previous problem for the selected check and opens its source as Enter does in the list.
+    /// The steps follow the table filters and wrap at either end.
     /// </summary>
     private Task StepProblemAsync( int direction )
     {
-        if ( CommandRefused( direction < 0 ? "problem-previous" : "problem-next" ) || _problems.Step( direction ) is not { } row )
+        if ( CommandRefused( direction < 0 ? "problem-previous" : "problem-next" ) )
             return Task.CompletedTask;
-        return ProblemNavigationTask = NavigateProblemAsync( row );
+        return ProblemNavigationTask = _problems.Step( direction ) switch
+        {
+            InspectionRow row => NavigateProblemAsync( row ),
+            AccessibilityAuditFinding audit => NavigateAccessibilityFindingAsync( audit ),
+            _ => Task.CompletedTask
+        };
     }
 
     /// <summary>Whether the problem belongs to the registry's validation result and that result checks the current revision and profile.</summary>

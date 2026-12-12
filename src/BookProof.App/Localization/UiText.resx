@@ -5577,6 +5577,9 @@ Revision: {1}</value>
   <data name="NoValidationProblemsListed" xml:space="preserve">
     <value>No validation problems are listed. Run Validation or choose another severity or category.</value>
   </data>
+  <data name="NoAccessibilityProblemsListed" xml:space="preserve">
+    <value>No accessibility findings are listed. Run the accessibility audit or change the filters.</value>
+  </data>
   <data name="RibbonFindings" xml:space="preserve">
     <value>Findings</value>
   </data>

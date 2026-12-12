@@ -282,8 +282,12 @@ internal sealed class ProblemsPanel : ToolPanel
         Render();
     }
 
-    /// <summary>Whether the filters list any validation problem that the ribbon can step to.</summary>
-    internal bool HasListedProblems => _rows.Any( row => row is InspectionRow );
+    /// <summary>Whether the filtered list has a problem for the selected check.</summary>
+    internal bool HasListedProblems => _rows.Any( CanStepTo );
+
+    internal bool StepsThroughAccessibility => SelectedCategory?.AccessibilityOnly == true;
+
+    private bool CanStepTo( object row ) => StepsThroughAccessibility ? row is AccessibilityAuditFinding : row is InspectionRow;
 
     internal bool HasAccessibilityFindings => _accessibility?.Findings.IsEmpty == false;
 
@@ -291,13 +295,13 @@ internal sealed class ProblemsPanel : ToolPanel
     /// Selects the listed problem after the selected one, or before it when <paramref name="direction"/> is negative,
     /// wrapping at either end; without a selection it starts at the first or the last. Null when nothing is listed.
     /// </summary>
-    internal InspectionRow? Step( int direction )
+    internal object? Step( int direction )
     {
-        if ( FindingNavigation.Step( _rows.Length, _list.SelectedIndex, direction, index => _rows[ index ] is InspectionRow ) is not { } next )
+        if ( FindingNavigation.Step( _rows.Length, _list.SelectedIndex, direction, index => CanStepTo( _rows[ index ] ) ) is not { } next )
             return null;
         _list.SelectedIndex = next;
         _list.ScrollIntoView( next );
-        return ( InspectionRow ) _rows[ next ];
+        return _rows[ next ];
     }
 
     /// <summary>

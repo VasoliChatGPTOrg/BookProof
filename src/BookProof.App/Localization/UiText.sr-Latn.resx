@@ -5577,6 +5577,9 @@ Revizija: {1}</value>
   <data name="NoValidationProblemsListed" xml:space="preserve">
     <value>Nema prikazanih problema validacije. Pokrenite Validaciju ili izaberite drugu ozbiljnost ili kategoriju.</value>
   </data>
+  <data name="NoAccessibilityProblemsListed" xml:space="preserve">
+    <value>Nema prikazanih nalaza pristupačnosti. Pokrenite proveru pristupačnosti ili promenite filtere.</value>
+  </data>
   <data name="RibbonFindings" xml:space="preserve">
     <value>Nalazi</value>
   </data>

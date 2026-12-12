@@ -48,6 +48,19 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( ReferenceEquals( list.Items.Single(), audit ) && list.SelectedItem is null && !open.IsEnabled,
                 "The accessibility category kept a validation row selected or failed to show the audited finding" );
+            // Issues #470 and #464: Previous and Next follow the explicitly selected audit category and reveal its source range.
+            Execute( studio, "problem-next" );
+            var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Check( ReferenceEquals( list.SelectedItem, audit ) && code.SelectedText == "<img src='a.png'/>",
+                "Next did not reveal the listed accessibility finding" );
+            list.SelectedItem = null;
+            code.Select( 0, 0 );
+            Execute( studio, "problem-previous" );
+            Check( ReferenceEquals( list.SelectedItem, audit ) && code.SelectedText == "<img src='a.png'/>",
+                "Previous did not reveal the listed accessibility finding" );
+            Execute( studio, "problem-filter-suggestions" );
+            Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoAccessibilityProblemsListed );
+            Execute( studio, "problem-filter-all" );
             Execute( studio, "problem-category-all" );
             Check( list.ItemCount == 2 && Preserved( book, bytes ) && studio.Session.HistoryCount == history,
                 "Clearing the filters did not restore both findings or filtering changed the project" );
