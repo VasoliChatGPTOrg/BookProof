@@ -33,73 +33,30 @@ public sealed record WorkspaceDescriptor( WorkspaceKind Kind,
     public bool Offers( StudioRibbonTab tab ) => Tabs.Contains( tab ) || Optional.Contains( tab );
 }
 
-/// <summary>Owns the built-in workspace definitions, the legacy mode mapping and the rules for stored workspace state.</summary>
+/// <summary>Compatibility rules for stored project state and layouts that predate workspace modules.</summary>
 public static class WorkspaceCatalog
 {
-    public static ImmutableArray<WorkspaceDescriptor> BuiltIn { get; } =
-    [
-        new( WorkspaceKind.Edit,
-            WorkMode.Edit,
-            StudioRibbonTab.Home,
-            [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
-            [] ),
-        new( WorkspaceKind.Compare,
+    /// <summary>Old layout files contain only a work mode. Keep both original migration presets available without a UI.</summary>
+    public static WorkspaceDescriptor LegacyLayout( WorkMode mode ) => mode == WorkMode.Compare
+        ? new( WorkspaceKind.Compare,
             WorkMode.Compare,
             StudioRibbonTab.Compare,
             [ StudioRibbonTab.Home, StudioRibbonTab.Proofing, StudioRibbonTab.Compare, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Validation ] ),
-        new( WorkspaceKind.Reading,
+            [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Validation ] )
+        : new( WorkspaceKind.Edit,
             WorkMode.Edit,
-            StudioRibbonTab.Reading,
-            [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ],
-            [],
-            EditingArrangement.Reading ),
-        new( WorkspaceKind.Print,
-            WorkMode.Edit,
-            StudioRibbonTab.PageLayout,
-            [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Validation ] ),
-        new( WorkspaceKind.Structure,
-            WorkMode.Edit,
-            StudioRibbonTab.Epub,
-            [ StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Home, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Proofing ],
-            EditingArrangement.Validation ),
-        new( WorkspaceKind.Review,
-            WorkMode.Edit,
-            StudioRibbonTab.Proofing,
-            [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.References, StudioRibbonTab.Epub ],
-            EditingArrangement.Proofreading ),
-        new( WorkspaceKind.Publishing,
-            WorkMode.Edit,
-            StudioRibbonTab.Publishing,
-            [ StudioRibbonTab.Publishing, StudioRibbonTab.Epub, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Proofing ] ),
-        new( WorkspaceKind.Styles, WorkMode.Edit, StudioRibbonTab.Styles, [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.View ], [ StudioRibbonTab.Home ] ),
-        new( WorkspaceKind.References, WorkMode.Edit, StudioRibbonTab.References,
-            [ StudioRibbonTab.References, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Home, StudioRibbonTab.Insert ] ),
-        new( WorkspaceKind.Accessibility, WorkMode.Edit, StudioRibbonTab.Validation,
-            [ StudioRibbonTab.Validation, StudioRibbonTab.Proofing, StudioRibbonTab.Epub, StudioRibbonTab.View ],
-            [],
-            EditingArrangement.Validation ),
-        new( WorkspaceKind.Automation,
-            WorkMode.Edit,
-            StudioRibbonTab.Automation,
-            [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-            [ StudioRibbonTab.Epub ] ),
-        new( WorkspaceKind.Designer, WorkMode.Edit, StudioRibbonTab.View, [ StudioRibbonTab.View ], [] )
-    ];
+            StudioRibbonTab.Home,
+            [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.View ],
+            [] );
 
-    public static WorkspaceDescriptor For( WorkspaceKind kind ) => BuiltIn.FirstOrDefault( descriptor => descriptor.Kind == kind ) ?? BuiltIn[ 0 ];
+    public static WorkMode ModeFor( WorkspaceKind kind ) => kind == WorkspaceKind.Compare ? WorkMode.Compare : WorkMode.Edit;
 
     /// <summary>The workspace a project saved before workspaces existed was using: its work mode names it.</summary>
     public static WorkspaceKind Legacy( WorkMode mode ) => mode == WorkMode.Compare ? WorkspaceKind.Compare : WorkspaceKind.Edit;
 
     /// <summary>The stored workspace when it exists and runs in the current work mode; otherwise the mode's own workspace.</summary>
     public static WorkspaceKind Active( WorkspaceKind? saved, WorkMode mode ) =>
-        saved is { } kind && Enum.IsDefined( kind ) && For( kind ).Mode == mode ? kind : Legacy( mode );
+        saved is { } kind && Enum.IsDefined( kind ) && ModeFor( kind ) == mode ? kind : Legacy( mode );
 
     /// <summary>The tab a workspace opens with: the one it last showed while it still offers it, otherwise its first tab.</summary>
     public static StudioRibbonTab Ribbon( WorkspaceDescriptor descriptor, StudioRibbonTab? saved ) =>

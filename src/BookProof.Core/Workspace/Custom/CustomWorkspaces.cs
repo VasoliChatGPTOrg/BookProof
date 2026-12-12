@@ -88,7 +88,7 @@ public static class CustomWorkspaces
             throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, initial ) );
         }
 
-        if ( workspace.Layout == WorkspaceLayoutKind.Edit != ( WorkspaceCatalog.For( workspace.Base ).Mode == WorkMode.Edit ) )
+        if ( workspace.Layout == WorkspaceLayoutKind.Edit != ( WorkspaceCatalog.ModeFor( workspace.Base ) == WorkMode.Edit ) )
         {
             throw new InvalidDataException( ErrorText.WorkspaceLayoutDoesNotFit );
         }

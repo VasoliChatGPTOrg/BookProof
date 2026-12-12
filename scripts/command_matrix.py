@@ -8,7 +8,7 @@ The matrix is evidence for issue #471. It is derived from the sources, so it can
 
 A command's identifier is searched as a string literal. A handler is a file that registers the identifier with the
 command router, by the literal or by a constant declared for it, or a content handler registered by a module.
-The two projected ID tables count only at their exact router registrations. Other tables list files naming the ID.
+The projected ID tables count only at their exact router registrations. Other tables list files naming the ID.
 A placement is a ribbon, menu or workspace file that names the command or consumes the surface contributed by its module.
 A test is a test file that names it. Naming is not proof of behaviour; the matrix says where to look. The application
 itself verifies at startup that every catalog command has a handler (CommandRouter.VerifyCatalog).
@@ -35,6 +35,13 @@ DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 CATEGORY_COMMANDS = ROOT / 'src/BookProof.Findings/ValidationCategoryCommands.cs'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
+WORKSPACES = ROOT / 'src/BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'
+WORKSPACE_IDS = 'StudioWorkspaces.WorkspaceCommands'
+WORKSPACE_BINDING = re.compile(
+    r'^\s*foreach\s*\( var \( kind, command, _ \) in WorkspaceCommands \)\s*\{\s*'
+    r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
+WORKSPACE_REGISTRATION = re.compile(
+    r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
 TABLE_IDS = 'TableEditingCommands.Ids'
 CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
 CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
@@ -88,7 +95,10 @@ def module_catalog(sources, manifest=COMPOSITION):
 
 
 def projected_commands():
-    """Read the same ID lists as the two menu adapters, including the named category reset."""
+    """Read the ID lists used by the picker and menu adapters, including the named category reset."""
+    layouts = WORKSPACES.read_text(encoding='utf-8')
+    entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
+    workspaces = re.findall(r'^\s*\( WorkspaceKind\.\w+, "([a-z0-9-]+)", "[a-z0-9-]+" \)', entries, re.MULTILINE)
     actions = TABLE_ACTIONS.read_text(encoding='utf-8')
     categories = CATEGORY_COMMANDS.read_text(encoding='utf-8')
     menu = CATEGORY_MENU.read_text(encoding='utf-8')
@@ -102,6 +112,7 @@ def projected_commands():
         return [(key, category) for key in ids]
 
     return {
+        '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
     }
@@ -141,6 +152,12 @@ def registration_keys(source):
     return keys
 
 
+def workspace_registered(sources):
+    """The complete command loop and the host call are both required, even in editions with fewer layouts."""
+    return WORKSPACE_BINDING.search(sources[WORKSPACES]) is not None and any(
+        WORKSPACE_REGISTRATION.search(text) for path, text in sources.items() if path.name.startswith('StudioWindow.'))
+
+
 def relative(path):
     return path.relative_to(ROOT).as_posix()
 
@@ -156,6 +173,8 @@ def rows():
             registrations[path] = keys
         for name, value in CONSTANT.findall(text):
             constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
+    if workspace_registered(sources):
+        registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
     definitions, module_handlers, surfaces = module_catalog(sources)
     placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}
     placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}

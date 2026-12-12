@@ -4,44 +4,34 @@ internal sealed partial class CoreSuite
 {
     private async Task WorkspaceCatalogChecks()
     {
-        await Test( "Every built-in workspace opens with a ribbon it shows and offers no ribbon twice",
+        // #432 and #647: pre-workspace layout files keep their original defaults without loading a Studio package.
+        await Test( "Legacy layouts keep their original initial tabs and optional ribbons in either mode",
             () =>
             {
-                Check( WorkspaceCatalog.BuiltIn.Select( descriptor => descriptor.Kind ).SequenceEqual( Enum.GetValues<WorkspaceKind>() ), "A workspace has no definition" );
-                foreach ( var descriptor in WorkspaceCatalog.BuiltIn )
+                var editing = WorkspaceCatalog.LegacyLayout( WorkMode.Edit );
+                var comparison = WorkspaceCatalog.LegacyLayout( WorkMode.Compare );
+                Check( editing is { Kind: WorkspaceKind.Edit, Mode: WorkMode.Edit, First: StudioRibbonTab.Home, Optional.Length: 0 } );
+                Check( comparison is { Kind: WorkspaceKind.Compare, Mode: WorkMode.Compare, First: StudioRibbonTab.Compare } );
+                Check( WorkspaceCatalog.Ribbon( editing, StudioRibbonTab.Validation ) == StudioRibbonTab.Home
+                    && WorkspaceCatalog.Ribbon( comparison, StudioRibbonTab.Validation ) == StudioRibbonTab.Validation );
+                return Task.CompletedTask;
+            } );
+
+        // #430 and #647: restoration of a known project must be independent of the packages installed by the reader.
+        await Test( "Every stored workspace is retained only in its own work mode",
+            () =>
+            {
+                foreach ( var kind in Enum.GetValues<WorkspaceKind>() )
                 {
-                    Check( descriptor.Tabs.Contains( descriptor.First ) && descriptor.Tabs.Contains( StudioRibbonTab.View ), descriptor.Kind + " does not show its first ribbon or View" );
-                    Check( !descriptor.Tabs.Intersect( descriptor.Optional ).Any() && descriptor.Tabs.Concat( descriptor.Optional ).Distinct().Count() == descriptor.Tabs.Length + descriptor.Optional.Length,
-                        descriptor.Kind + " offers a ribbon twice" );
-                    Check( descriptor.Offers( StudioRibbonTab.Compare ) == ( descriptor.Mode == WorkMode.Compare ), descriptor.Kind + " offers Compare outside a comparison" );
-                    Check( WorkspaceCatalog.Ribbon( descriptor, StudioRibbonTab.Compare ) == ( descriptor.Mode == WorkMode.Compare ? StudioRibbonTab.Compare : descriptor.First )
-                           && WorkspaceCatalog.Ribbon( descriptor, null ) == descriptor.First );
+                    var comparison = kind == WorkspaceKind.Compare;
+                    Check( WorkspaceCatalog.ModeFor( kind ) == ( comparison ? WorkMode.Compare : WorkMode.Edit ) );
+                    Check( WorkspaceCatalog.Active( kind, WorkMode.Edit ) == ( comparison ? WorkspaceKind.Edit : kind ) );
+                    Check( WorkspaceCatalog.Active( kind, WorkMode.Compare ) == WorkspaceKind.Compare );
                 }
                 return Task.CompletedTask;
             } );
 
-        // Issue #470 (shared contextual validation ribbon): the V17 reference shows one Validation ribbon in the Structure,
-        // Review, Publishing, Accessibility and Automation workspaces and offers it in Print and Compare, so each context
-        // reaches the same validation commands without the EPUB ribbon; Accessibility opens with it.
-        await Test( "The shared Validation ribbon is shown or offered in each checking workspace and Accessibility opens with it",
-            () =>
-            {
-                WorkspaceKind[] shown = [ WorkspaceKind.Structure, WorkspaceKind.Review, WorkspaceKind.Publishing, WorkspaceKind.Accessibility, WorkspaceKind.Automation ];
-                WorkspaceKind[] offered = [ WorkspaceKind.Print, WorkspaceKind.Compare ];
-                foreach ( var descriptor in WorkspaceCatalog.BuiltIn )
-                {
-                    Check( descriptor.Tabs.Contains( StudioRibbonTab.Validation ) == shown.Contains( descriptor.Kind )
-                           && descriptor.Optional.Contains( StudioRibbonTab.Validation ) == offered.Contains( descriptor.Kind ),
-                        descriptor.Kind + " shows or offers the Validation ribbon outside the V17 contexts" );
-                }
-                var accessibility = WorkspaceCatalog.For( WorkspaceKind.Accessibility );
-                Check( accessibility.First == StudioRibbonTab.Validation && WorkspaceCatalog.Ribbon( accessibility, null ) == StudioRibbonTab.Validation,
-                    "Accessibility does not open with the Validation ribbon" );
-                Check( WorkspaceCatalog.Ribbon( WorkspaceCatalog.For( WorkspaceKind.Edit ), StudioRibbonTab.Validation ) == StudioRibbonTab.Home,
-                    "Edit keeps its EPUB validation group and must not open a Validation ribbon it does not offer" );
-                return Task.CompletedTask;
-            } );
-
+        // #430 restored states in Core before #647 moved the live layouts to workspace packages.
         await Test( "A project saved before workspaces existed opens in its work mode's workspace and unusable workspace states are left out",
             () =>
             {
@@ -77,11 +67,13 @@ internal sealed partial class CoreSuite
                 // Without a revision nothing can be edited, so the stored editing workspace yields to Compare.
                 var restored = WorkspaceState.Restore( saved, null, null, false );
                 Check( restored.Workspace == WorkspaceKind.Compare && restored.Surfaces.Keys.SequenceEqual( [ WorkspaceKind.Styles ] ), "Unusable workspace states were restored" );
+                var styleLayout = new WorkspaceDescriptor( WorkspaceKind.Styles, WorkMode.Edit, StudioRibbonTab.Styles,
+                    [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.View ], [ StudioRibbonTab.Home ] );
                 var styles = restored.Surfaces[ WorkspaceKind.Styles ];
-                Check( styles is { RibbonTab: StudioRibbonTab.Compare, Preset: not null } && WorkspaceCatalog.Restorable( WorkspaceCatalog.For( WorkspaceKind.Styles ), styles )
-                    && !WorkspaceCatalog.Restorable( WorkspaceCatalog.For( WorkspaceKind.Compare ), styles ) && !WorkspaceCatalog.Restorable( WorkspaceCatalog.For( WorkspaceKind.Styles ), new() ),
+                Check( styles is { RibbonTab: StudioRibbonTab.Compare, Preset: not null } && WorkspaceCatalog.Restorable( styleLayout, styles )
+                    && !WorkspaceCatalog.Restorable( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ), styles ) && !WorkspaceCatalog.Restorable( styleLayout, new() ),
                     "A workspace state was restorable in the wrong work mode or without a preset" );
-                Check( WorkspaceCatalog.Ribbon( WorkspaceCatalog.For( WorkspaceKind.Styles ), styles.RibbonTab ) == StudioRibbonTab.Styles, "A ribbon the workspace does not offer was selected" );
+                Check( WorkspaceCatalog.Ribbon( styleLayout, styles.RibbonTab ) == StudioRibbonTab.Styles, "A ribbon the workspace does not offer was selected" );
                 return Task.CompletedTask;
             } );
     }

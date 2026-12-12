@@ -84,7 +84,7 @@ public static partial class CustomWorkspaceFile
             throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
         }
 
-        var descriptor = WorkspaceCatalog.For( layout.Kind == WorkspaceLayoutKind.Edit ? WorkspaceKind.Edit : WorkspaceKind.Compare );
+        var descriptor = WorkspaceCatalog.LegacyLayout( layout.Kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
         var check = CustomWorkspaces.Validate( new( CustomWorkspaces.NewId(),
             layout.Name,
             descriptor.Kind,

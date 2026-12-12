@@ -25,7 +25,7 @@ internal sealed class StudioWorkspaces
     {
         foreach ( var workspace in contributions )
         {
-            if ( !Enum.IsDefined( workspace.Kind ) || WorkspaceCatalog.Active( workspace.Kind, workspace.Mode ) != workspace.Kind ||
+            if ( !Enum.IsDefined( workspace.Kind ) || WorkspaceCatalog.ModeFor( workspace.Kind ) != workspace.Mode ||
                 workspace.Tabs.IsDefaultOrEmpty || workspace.Optional.IsDefault || !workspace.Tabs.Contains( workspace.First ) ||
                 !workspace.Tabs.Contains( StudioRibbonTab.View ) || workspace.Tabs.Concat( workspace.Optional ).Distinct().Count() != workspace.Tabs.Length + workspace.Optional.Length ||
                 !_layouts.TryAdd( workspace.Kind, workspace ) )
@@ -41,6 +41,10 @@ internal sealed class StudioWorkspaces
             }
         }
     }
+
+    /// <summary>All editions keep the same command identities. Only the picker filters by installed layout.</summary>
+    internal static IEnumerable<CommandDefinition> Definitions => WorkspaceCommands.Select( entry =>
+        new CommandDefinition( entry.Command, UiText.Format( UiText.WorkspaceCommandTitle, Title( entry.Kind ) ), UiText.Workspace, Icon: entry.Icon ) );
 
     internal IEnumerable<( WorkspaceKind Kind, string Command, string Icon )> Choices => WorkspaceCommands.Where( choice => Contains( choice.Kind ) );
 

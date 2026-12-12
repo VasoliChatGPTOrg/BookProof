@@ -12,7 +12,7 @@ look, not proof of behaviour.
 ## Summary
 
 - Commands in the catalog: 372
-- Registered by literal, constant, module or complete ID list: 314; other tables (files naming the ID): 52
+- Registered by literal, constant, module or complete ID list: 326; other tables (files naming the ID): 40
 - Named by no window file (their identifiers are composed at run time from a prefix): 6
 - Placed in no ribbon, menu or workspace file (reachable through the command search and shortcuts): 84
 - Named by no test: 0
@@ -252,7 +252,7 @@ None.
 | `workspace-edit` | Workspace | `StudioWorkspaces.cs` | `StudioWorkspaces.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.CitationInsertion.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellCommandCoverage.cs`<br>`GuiSuite.ZoteroWebConnection.cs`<br>`SingleViewSuite.cs` | workspaces-v17 |
 | `workspace-compare` | Workspace | `StudioWorkspaces.cs` | `StudioWorkspaces.cs` | `GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-reading` | Workspace | `StudioWorkspaces.cs` | `StudioWorkspaces.cs` | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.Bookmarks.cs`<br>`GuiSuite.ReadingColumns.cs`<br>`GuiSuite.ReadingColumnsProbe.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`GuiSuite.ZoteroWebConnection.cs`<br>`SingleViewSuite.cs` | workspaces-v17 |
-| `workspace-print` | Workspace | `StudioWindow.PublishingRibbon.cs`<br>`StudioWorkspaces.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWorkspaces.cs` | `GuiSuite.DialogGridPlacement.cs`<br>`GuiSuite.PrintColumns.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintCover.cs`<br>`GuiSuite.PrintImposition.cs`<br>`GuiSuite.PrintOutput.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintProfileFindings.cs`<br>`GuiSuite.PrintProfileNotification.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettingPreview.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TransformRuleEditor.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `workspace-print` | Workspace | `StudioWorkspaces.cs` | `StudioWindow.PublishingRibbon.cs`<br>`StudioWorkspaces.cs` | `GuiSuite.DialogGridPlacement.cs`<br>`GuiSuite.PrintColumns.cs`<br>`GuiSuite.PrintComparison.cs`<br>`GuiSuite.PrintCover.cs`<br>`GuiSuite.PrintImposition.cs`<br>`GuiSuite.PrintOutput.cs`<br>`GuiSuite.PrintPreview.cs`<br>`GuiSuite.PrintProfileFindings.cs`<br>`GuiSuite.PrintProfileNotification.cs`<br>`GuiSuite.PrintRibbons.cs`<br>`GuiSuite.PrintSettingPreview.cs`<br>`GuiSuite.PrintSettings.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TransformRuleEditor.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
 | `workspace-structure` | Workspace | `StudioWorkspaces.cs` | `StudioWorkspaces.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-review` | Workspace | `StudioWorkspaces.cs` | `StudioWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | workspaces-v17 |
 | `workspace-publishing` | Workspace | `StudioWorkspaces.cs` | `StudioWorkspaces.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |

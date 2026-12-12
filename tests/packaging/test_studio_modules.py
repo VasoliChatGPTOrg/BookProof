@@ -12,8 +12,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from command_matrix import studio_modules
 
 FINDINGS = 'Vipl.BookProof.Findings.FindingsModule'
-WORKSPACES = ('Accessibility', 'Review')
-LAYOUTS = [f'Vipl.BookProof.Workspaces.{name}.{name}WorkspaceModule' for name in WORKSPACES]
+WORKSPACES = ('Edit', 'Compare', 'Reading', 'Print', 'Structure', 'Review', 'Publishing', 'Styles',
+              'References', 'Accessibility', 'Automation', 'Designer')
+# #647: Structure is a reserved namespace in Visual Basic (CA1716). Keep the stable workspace ID.
+NAMESPACES = {'Structure': 'BookStructure'}
+LAYOUTS = [f'Vipl.BookProof.Workspaces.{NAMESPACES.get(name, name)}.{name}WorkspaceModule' for name in WORKSPACES]
 LEXICON = 'Vipl.BookProof.App.Lexicon.DictionaryModule'
 REFERENCES = 'Vipl.BookProof.App.References.ReferencesModule'
 ZOTERO = 'Vipl.BookProof.App.References.ZoteroModule'
@@ -30,8 +33,8 @@ class StudioModuleTests(unittest.TestCase):
 
     def test_both_hosts_compose_exactly_the_enabled_modules(self):
         # #645/#659: switching editions in the same output folder must remove stale registrations.
-        # bc41a137 added mandatory Findings to d914872f's host list. #647 adds an independently
-        # removable layout for each workspace. Preserve fe54f9f4's exact checks for each removal.
+        # bc41a137 added mandatory Findings to d914872f's host list. #647 adds a layout for
+        # each workspace. Edit and Compare are required for mode fallback. Preserve fe54f9f4's exact checks for each removal.
         for host in ('BookProof.App', 'BookProof.SingleView'):
             with self.subTest(host=host), tempfile.TemporaryDirectory() as directory:
                 full = self.manifest(host, directory)
@@ -42,10 +45,11 @@ class StudioModuleTests(unittest.TestCase):
                 self.assertEqual([FINDINGS, *LAYOUTS, LEXICON], self.manifest(host, directory, 'References'))
                 self.assertEqual([FINDINGS, *LAYOUTS], self.manifest(host, directory, 'References', 'Lexicon'))
                 switches = [name + 'Workspace' for name in WORKSPACES]
-                self.assertEqual([FINDINGS], self.manifest(host, directory, 'References', 'Lexicon', *switches))
+                self.assertEqual([FINDINGS, *LAYOUTS[:2]], self.manifest(host, directory, 'References', 'Lexicon', *switches))
                 for switch, excluded in zip(switches, LAYOUTS, strict=True):
                     with self.subTest(disabled=switch):
-                        self.assertEqual([name for name in full if name != excluded], self.manifest(host, directory, switch))
+                        expected = full if excluded in LAYOUTS[:2] else [name for name in full if name != excluded]
+                        self.assertEqual(expected, self.manifest(host, directory, switch))
                 self.assertEqual(full, self.manifest(host, directory))
 
     def manifest(self, host, directory, *disabled):

@@ -76,9 +76,10 @@ internal sealed partial class CoreSuite
                         InspectorPinned = true
                     }
                 }, FixtureJson.Default.NamedWorkspaceLayout );
+                // #432 and #647: migrate against the historical layout even without Studio installed.
                 var migrated = CustomWorkspaceFile.Parse( legacy, Known );
                 Check( migrated is { Migrated: true, Unresolved.Length: 0, Workspace: { Name: "Wide compare", Base: WorkspaceKind.Compare, Layout: WorkspaceLayoutKind.Compare, Preset.InspectorPinned: true } }
-                       && migrated.Workspace.Tabs.SequenceEqual( WorkspaceCatalog.For( WorkspaceKind.Compare ).Tabs ) && migrated.Workspace.InitialTab == nameof( StudioRibbonTab.Compare ),
+                       && migrated.Workspace.Tabs.SequenceEqual( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ).Tabs ) && migrated.Workspace.InitialTab == nameof( StudioRibbonTab.Compare ),
                     "A saved layout was not migrated into a workspace over its built-in one" );
             } );
 

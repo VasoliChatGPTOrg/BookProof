@@ -4,8 +4,80 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    private ImmutableArray<WorkspaceDescriptor> FullWorkspaceLayouts()
+    {
+        using var runtime = ScriptedRuntime();
+        return [ .. runtime.Workspaces.Choices.Select( choice => runtime.Workspaces.For( choice.Kind ) ) ];
+    }
+
     private void WorkspaceSwitching()
     {
+        // #430 and #647: verify the assembled presets after transferring ownership from Core to twelve layouts.
+        Test( "Every built-in workspace opens with a ribbon it shows and offers no ribbon twice",
+            () =>
+            {
+                var all = FullWorkspaceLayouts();
+                Check( all.Select( descriptor => descriptor.Kind ).SequenceEqual( Enum.GetValues<WorkspaceKind>() ), "A workspace has no definition" );
+                foreach ( var descriptor in all )
+                {
+                    Check( descriptor.Tabs.Contains( descriptor.First ) && descriptor.Tabs.Contains( StudioRibbonTab.View ), descriptor.Kind + " does not show its first ribbon or View" );
+                    Check( !descriptor.Tabs.Intersect( descriptor.Optional ).Any() && descriptor.Tabs.Concat( descriptor.Optional ).Distinct().Count() == descriptor.Tabs.Length + descriptor.Optional.Length,
+                        descriptor.Kind + " offers a ribbon twice" );
+                    Check( descriptor.Offers( StudioRibbonTab.Compare ) == ( descriptor.Mode == WorkMode.Compare ), descriptor.Kind + " offers Compare outside a comparison" );
+                    Check( WorkspaceCatalog.Ribbon( descriptor, StudioRibbonTab.Compare ) == ( descriptor.Mode == WorkMode.Compare ? StudioRibbonTab.Compare : descriptor.First )
+                           && WorkspaceCatalog.Ribbon( descriptor, null ) == descriptor.First );
+                }
+            } );
+
+        // Issue #470 (shared contextual validation ribbon): the V17 reference shows one Validation ribbon in the Structure,
+        // Review, Publishing, Accessibility and Automation workspaces and offers it in Print and Compare, so each context
+        // reaches the same validation commands without the EPUB ribbon; Accessibility opens with it.
+        Test( "The shared Validation ribbon is shown or offered in each checking workspace and Accessibility opens with it",
+            () =>
+            {
+                var all = FullWorkspaceLayouts();
+                WorkspaceKind[] shown = [ WorkspaceKind.Structure, WorkspaceKind.Review, WorkspaceKind.Publishing, WorkspaceKind.Accessibility, WorkspaceKind.Automation ];
+                WorkspaceKind[] offered = [ WorkspaceKind.Print, WorkspaceKind.Compare ];
+                foreach ( var descriptor in all )
+                {
+                    Check( descriptor.Tabs.Contains( StudioRibbonTab.Validation ) == shown.Contains( descriptor.Kind )
+                           && descriptor.Optional.Contains( StudioRibbonTab.Validation ) == offered.Contains( descriptor.Kind ),
+                        descriptor.Kind + " shows or offers the Validation ribbon outside the V17 contexts" );
+                }
+                var accessibility = all.Single( item => item.Kind == WorkspaceKind.Accessibility );
+                Check( accessibility.First == StudioRibbonTab.Validation && WorkspaceCatalog.Ribbon( accessibility, null ) == StudioRibbonTab.Validation,
+                    "Accessibility does not open with the Validation ribbon" );
+                Check( WorkspaceCatalog.Ribbon( all.Single( item => item.Kind == WorkspaceKind.Edit ), StudioRibbonTab.Validation ) == StudioRibbonTab.Home,
+                    "Edit keeps its EPUB validation group and must not open a Validation ribbon it does not offer" );
+            } );
+
+        // #647, #646 and #471: palette, picker, execution and availability use the same stable workspace IDs.
+        Test( "Workspace composition routes all twelve commands without loading any layouts",
+            () =>
+        {
+            var definitions = StudioWorkspaces.Definitions.ToArray();
+            var router = new CommandRouter( () => null, () => definitions );
+            WorkspaceKind? opened = null;
+            WorkspaceKind? blocked = null;
+            StudioWorkspaces.Register( router, kind =>
+            {
+                opened = kind;
+                return Task.CompletedTask;
+            }, kind => blocked == kind ? UiText.WorkspaceNotIncluded : null );
+            var kinds = Enum.GetValues<WorkspaceKind>();
+            Check( definitions.Length == kinds.Length );
+            foreach ( var ( definition, kind ) in definitions.Zip( kinds ) )
+            {
+                Check( definition.Id == "workspace-" + kind.ToString().ToLowerInvariant() && router.HasHandler( definition.Id ) );
+                Check( StudioCommandCatalog.Definitions.Single( item => item.Id == definition.Id ) == definition );
+                blocked = kind;
+                Check( router.Unavailable( definition.Id ) == UiText.WorkspaceNotIncluded );
+                blocked = null;
+                Pump( router.ExecuteAsync( definition.Id ) );
+                Check( opened == kind );
+            }
+        } );
+
         // #647 and #470: a workspace contributes a layout. The shared audit command must keep working without that layout.
         Test( "Workspace composition can omit Accessibility without disabling the shared audit command",
             () =>
@@ -35,11 +107,15 @@ internal sealed partial class GuiSuite
         Test( "Workspace composition validates registrations and preserves picker order",
             () =>
         {
-            var all = WorkspaceCatalog.BuiltIn;
+            var all = FullWorkspaceLayouts();
             var layouts = new StudioWorkspaces( all.Reverse() );
             Check( layouts.Choices.Select( item => item.Kind ).SequenceEqual( all.Select( layout => layout.Kind ) ) );
-            var edit = WorkspaceCatalog.For( WorkspaceKind.Edit );
+            var edit = all.Single( item => item.Kind == WorkspaceKind.Edit );
             Refuses( all.Add( edit ), WorkspaceKind.Edit );
+            Refuses( all.Replace( edit, edit with
+            {
+                Mode = ( WorkMode ) 99
+            } ), WorkspaceKind.Edit );
             Refuses( all.Remove( edit ), WorkspaceKind.Edit );
             Refuses( all.Replace( edit, edit with
             {
@@ -112,7 +188,7 @@ internal sealed partial class GuiSuite
             panel.ShowAt( picker );
             Dispatcher.UIThread.RunJobs();
             var choices = ( ( Control ) panel.Content! ).GetLogicalDescendants().OfType<Button>().Where( row => row.Classes.Contains( "studio-workspace-choice" ) ).ToArray();
-            Check( choices.Length == WorkspaceCatalog.BuiltIn.Length && choices.Single( row => row.Classes.Contains( "selected" ) ).Name == "StudioWorkspaceReview",
+            Check( choices.Length == Enum.GetValues<WorkspaceKind>().Length && choices.Single( row => row.Classes.Contains( "selected" ) ).Name == "StudioWorkspaceReview",
                 "The picker does not list the built-in workspaces with the open one marked" );
             panel.Hide();
 

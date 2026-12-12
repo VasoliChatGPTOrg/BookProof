@@ -52,13 +52,18 @@ class CommandMatrixTests(unittest.TestCase):
             source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
             entries = source.split(' = [', 1)[1].split('];', 1)[0]
             definitions.extend(line for line in entries.splitlines() if line.strip().startswith(start))
+        # #647: count every workspace independently of the projection, including disabled layouts.
+        layouts = command_matrix.WORKSPACES.read_text(encoding='utf-8').split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
+        definitions.extend(line for line in layouts.splitlines() if line.strip().startswith('('))
         identifiers = [row['id'] for row in self.rows]
         self.assertEqual(len(definitions), len(identifiers))
         self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')
 
     def test_projected_definitions_keep_their_actual_handlers_and_order(self):
+        # #647: workspace handlers remain registered when the picker omits an optional layout.
         # #646/#471: the missing 20 rows include the All constant and the dialog's header-column choice.
         for category, first, last, size, handler in (
+                ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'Shell/Workspaces/StudioWorkspaces.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'Editing/StudioWindow.TableEditing.cs'),
                 ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
                  'Ribbon/Validation/StudioWindow.ValidationRibbon.cs')):
@@ -75,6 +80,21 @@ class CommandMatrixTests(unittest.TestCase):
                         self.assertIn('src/BookProof.App/Studio/' + handler, row['placements'])
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
+
+    def test_workspace_table_requires_both_the_router_binding_and_the_host_call(self):
+        # #647, #646 and #471: a visible picker label alone cannot prove correct command dispatch.
+        owner = command_matrix.WORKSPACES
+        host = owner.parent.parent / 'StudioWindow.WorkspaceLayout.cs'
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, host)}
+        self.assertTrue(command_matrix.workspace_registered(sources))
+        for path, before, after in (
+                (host, 'StudioWorkspaces.Register(', '// StudioWorkspaces.Register('),
+                (owner, 'in WorkspaceCommands )', 'in Choices )'),
+                (owner, 'router.Register( command,', 'router.Register( other,'),
+                (owner, 'open( kind )', 'open( WorkspaceKind.Edit )'),
+                (owner, 'unavailable( kind )', 'unavailable( WorkspaceKind.Compare )')):
+            with self.subTest(replacement=after):
+                self.assertFalse(command_matrix.workspace_registered({**sources, path: sources[path].replace(before, after)}))
 
     def test_category_choices_have_to_reach_the_menu(self):
         # #646: building the choices in isolation or commenting out a menu is not evidence of placement.

@@ -23,7 +23,10 @@ class ModuleReportTests(unittest.TestCase):
         # #647 supersedes the single-layer plan in 88f21189. Keep the exact coverage
         # check and account for each workspace package separately from its shared features.
         kinds = (ROOT / 'src/BookProof.Core/Workspace/Surfaces/WorkspaceCatalog.cs').read_text()
-        names = re.findall(r'new\( WorkspaceKind\.(\w+),', kinds)
+        # #647 keeps the persisted identities in Core and moves live defaults to individual packages.
+        members = kinds.split('public enum WorkspaceKind', 1)[1].split('{', 1)[1].split('}', 1)[0]
+        names = [member.strip() for member in members.split(',') if member.strip()]
+        self.assertTrue(all(registry['workspaces'].values()))
         self.assertEqual(names, list(registry['workspaces']))
         packages.extend(package for package in registry['workspaces'].values() if package)
         self.assertCountEqual(packages, [m['id'] for m in registry['modules'] if m['id'] != 'BookProof.Module.Generators'])

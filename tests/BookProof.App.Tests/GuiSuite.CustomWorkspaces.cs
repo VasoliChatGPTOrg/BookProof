@@ -10,13 +10,13 @@ internal sealed partial class GuiSuite
     {
         var ( studio, booksPreserved, store, draft ) = OpenWithoutPreference( "workspaces.json" );
 
-        // Export writes the open built-in workspace with the arrangement it has now; nothing in the project changes.
+        // #432 and #647: export writes the open built-in workspace with the arrangement it has now; nothing in the project changes.
         Execute( studio, "workspace-review" );
         var file = Path.Combine( TempDirectory, "review-desk.bpworkspace" );
         var suggested = ExportTo( studio, "workspace-export", file );
         var exported = CustomWorkspaceFile.Parse( File.ReadAllText( file ), _ => true ).Workspace;
         Check( suggested == FilePatterns.WorkspaceFileName( UiText.WorkspaceReviewTitle ) + "|" + FilePatterns.WorkspacePattern && exported is { Base: WorkspaceKind.Review, Layout: WorkspaceLayoutKind.Edit, Preset: not null } && exported.Preset.InspectorHidden == studio.State.InspectorHidden
-            && exported.Name == UiText.WorkspaceReviewTitle && exported.Tabs.SequenceEqual( WorkspaceCatalog.For( WorkspaceKind.Review ).Tabs )
+            && exported.Name == UiText.WorkspaceReviewTitle && exported.Tabs.SequenceEqual( [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ] )
             && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceExported, exported.Name, "review-desk.bpworkspace" ) && Kept().Length == 0 && Untouched(),
             "The open workspace was not exported as it is: " + studio.GlobalStatus.Text );
 

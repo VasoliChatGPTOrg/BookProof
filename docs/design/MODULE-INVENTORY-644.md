@@ -131,7 +131,7 @@ unneeded implementations and native assets rather than hide buttons".
 
 | Surface | Count | Source |
 | --- | ---: | --- |
-| Built-in workspaces | 12 (Edit, Compare, Reading, Print, Structure, Review, Publishing, Styles, References, Accessibility, Automation, Designer), plus user-defined custom workspaces | `Core/Workspace/Surfaces/WorkspaceCatalog.cs` |
+| Built-in workspaces | 12 (Edit, Compare, Reading, Print, Structure, Review, Publishing, Styles, References, Accessibility, Automation, Designer), plus user-defined custom workspaces | `BookProof.Workspaces.*` and `Core/Workspace/Surfaces/WorkspaceCatalog.cs` |
 | Ribbon tabs | 26 (`StudioRibbonTab`) | `Core/Workspace/WorkspaceTabs.cs` |
 | Catalog commands, literal | 352 IDs. 83 have no placement, 6 are composed at run time from a prefix, and every one is named by a test | `scripts/command_matrix.py` |
 | Catalog commands from tables | 12 table-editing and 8 validation-category definitions, including the reset command (`TableEditingCommands`, `ValidationCategoryCommands`) | included in the 372 IDs in the command matrix (#646) |
@@ -413,16 +413,20 @@ handler and checks availability against the active context.
 | Automation | Preparation, transforms and validation |
 | Designer | Layout design and view controls |
 
-`build/modules.json` maps each built-in workspace to its dedicated package
-or `null` during migration. The package contributes a `WorkspaceDescriptor`
-through the common Desktop and SingleView manifest. The host orders the
-picker by stable command identity, validates the supplied layouts and
-restores saved tabs against the active descriptor. Core retains the
-legacy presets and project compatibility rules. The remaining presets
-are registered by the host until their packages take over.
+`build/modules.json` maps each of the twelve built-in workspaces to a
+dedicated package. Each package supplies its default tabs, optional
+tabs, opening tab and arrangement through a `WorkspaceDescriptor`.
+Desktop and SingleView use the same manifest. The host orders the
+picker, validates registrations and restores tabs against the active
+descriptor. Core keeps persisted identities, compatibility rules and
+the two historical defaults used by layout files that only store a mode.
 
-Set `BookProofIncludeAccessibilityWorkspace=false` to omit the first
-workspace package. Its picker entry disappears, its stable command
+Edit and Compare supply the two required mode defaults. The other ten
+layouts are optional through `BookProofInclude<Name>Workspace=false`.
+The shared command router and registry serve every layout. Omitting
+a layout leaves its feature providers available to other workspaces.
+For example, set `BookProofIncludeAccessibilityWorkspace=false`.
+Its picker entry disappears, its stable command
 explains the omission and a saved selection falls back to the current
 mode's default without deleting the saved value. The shared audit
 command remains available in Review. Custom workspaces are user data

@@ -5,10 +5,10 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Workspaces.TestFixtures;
 
 /// <summary>Checks the layout supplied by a single package against the saved project contract, without Studio or a second workspace.</summary>
-internal static class WorkspaceChecks
+public static class WorkspaceChecks
 {
     // #647 and #412: each built-in layout preserves the full edition and its persisted tab selections when packaged.
-    internal static int Run( IBookProofModule module, WorkspaceDescriptor expected )
+    public static int Run( IBookProofModule module, WorkspaceDescriptor expected )
     {
         using var enabled = ModuleComposition.Build( new ServiceCollection(), [ module ] );
         var layout = enabled.GetServices<WorkspaceDescriptor>().Single();
@@ -17,6 +17,16 @@ internal static class WorkspaceChecks
             WorkspaceCatalog.Ribbon( layout, null ) != expected.First || layout.First != expected.First || !layout.Tabs.SequenceEqual( expected.Tabs ) || !layout.Optional.SequenceEqual( expected.Optional ) )
             return Fail( "The packaged layout changed the built-in workspace" );
         Console.WriteLine( $"PASS {kind} preserves the built-in layout and tab order" );
+
+        // #430 and #470: check the original shell invariants even when only this package is built.
+        var validates = kind is WorkspaceKind.Structure or WorkspaceKind.Review or WorkspaceKind.Publishing or WorkspaceKind.Accessibility or WorkspaceKind.Automation;
+        var offersValidation = kind is WorkspaceKind.Print or WorkspaceKind.Compare;
+        if ( !layout.Tabs.Contains( layout.First ) || !layout.Tabs.Contains( StudioRibbonTab.View ) ||
+            layout.Tabs.Concat( layout.Optional ).Distinct().Count() != layout.Tabs.Length + layout.Optional.Length ||
+            layout.Mode != WorkspaceCatalog.ModeFor( kind ) || layout.Offers( StudioRibbonTab.Compare ) != ( layout.Mode == WorkMode.Compare ) ||
+            layout.Tabs.Contains( StudioRibbonTab.Validation ) != validates || layout.Optional.Contains( StudioRibbonTab.Validation ) != offersValidation )
+            return Fail( "The workspace violates the shared ribbon contract" );
+        Console.WriteLine( $"PASS {kind} satisfies shared ribbon and validation rules" );
 
         foreach ( var tab in Enum.GetValues<StudioRibbonTab>() )
         {
@@ -32,7 +42,7 @@ internal static class WorkspaceChecks
         if ( disabled.GetServices<WorkspaceDescriptor>().Any() || !ReferenceEquals( layout, enabled.GetRequiredService<WorkspaceDescriptor>() ) )
             return Fail( "Workspace registration escaped its composition" );
         Console.WriteLine( $"PASS {kind} is independently removable" );
-        Console.WriteLine( "3 passed; 0 failed." );
+        Console.WriteLine( "4 passed; 0 failed." );
         return 0;
     }
 

@@ -24,20 +24,146 @@
     "Publishing": []
   },
   "workspaces": {
-    "Edit": null,
-    "Compare": null,
-    "Reading": null,
-    "Print": null,
-    "Structure": null,
+    "Edit": "BookProof.Module.Workspaces.Edit",
+    "Compare": "BookProof.Module.Workspaces.Compare",
+    "Reading": "BookProof.Module.Workspaces.Reading",
+    "Print": "BookProof.Module.Workspaces.Print",
+    "Structure": "BookProof.Module.Workspaces.Structure",
     "Review": "BookProof.Module.Workspaces.Review",
-    "Publishing": null,
-    "Styles": null,
-    "References": null,
+    "Publishing": "BookProof.Module.Workspaces.Publishing",
+    "Styles": "BookProof.Module.Workspaces.Styles",
+    "References": "BookProof.Module.Workspaces.References",
     "Accessibility": "BookProof.Module.Workspaces.Accessibility",
-    "Automation": null,
-    "Designer": null
+    "Automation": "BookProof.Module.Workspaces.Automation",
+    "Designer": "BookProof.Module.Workspaces.Designer"
   },
   "modules": [
+    {
+      "id": "BookProof.Module.Workspaces.Edit",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Edit/BookProof.Workspaces.Edit.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Edit.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Edit.Tests/BookProof.Workspaces.Edit.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Compare",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Compare/BookProof.Workspaces.Compare.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Compare.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Compare.Tests/BookProof.Workspaces.Compare.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Reading",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Reading/BookProof.Workspaces.Reading.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Reading.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Reading.Tests/BookProof.Workspaces.Reading.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Print",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Print/BookProof.Workspaces.Print.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Print.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Print.Tests/BookProof.Workspaces.Print.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Structure",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Structure/BookProof.Workspaces.Structure.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Structure.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Structure.Tests/BookProof.Workspaces.Structure.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Review",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Review.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Review.Tests/BookProof.Workspaces.Review.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Publishing",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Publishing/BookProof.Workspaces.Publishing.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Publishing.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Publishing.Tests/BookProof.Workspaces.Publishing.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Styles",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Styles/BookProof.Workspaces.Styles.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Styles.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Styles.Tests/BookProof.Workspaces.Styles.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.References",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.References/BookProof.Workspaces.References.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.References.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.References.Tests/BookProof.Workspaces.References.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
     {
       "id": "BookProof.Module.Workspaces.Accessibility",
       "version": "1.0.0",
@@ -53,15 +179,29 @@
       ]
     },
     {
-      "id": "BookProof.Module.Workspaces.Review",
+      "id": "BookProof.Module.Workspaces.Automation",
       "version": "1.0.0",
-      "project": "src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj",
-      "assets": ["lib/net11.0/BookProof.Workspaces.Review.dll"],
+      "project": "src/BookProof.Workspaces.Automation/BookProof.Workspaces.Automation.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Automation.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
       "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
       "tests": [
         {
-          "project": "tests/BookProof.Workspaces.Review.Tests/BookProof.Workspaces.Review.Tests.csproj",
+          "project": "tests/BookProof.Workspaces.Automation.Tests/BookProof.Workspaces.Automation.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Designer",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Designer/BookProof.Workspaces.Designer.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Designer.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Designer.Tests/BookProof.Workspaces.Designer.Tests.csproj",
           "kind": "run"
         }
       ]

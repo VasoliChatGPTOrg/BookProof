@@ -4,7 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../BookProof.Workspaces.TestFixtures/WorkspaceChecks.cs" Link="WorkspaceChecks.cs" />
+    <ProjectReference Include="../BookProof.Workspaces.TestFixtures/BookProof.Workspaces.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Review" ProjectPath="../../src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj" />
   </ItemGroup>
 </Project>
