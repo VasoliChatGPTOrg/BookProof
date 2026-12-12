@@ -103,6 +103,10 @@ internal sealed partial class CoreSuite
                 var session = await RegistrySession();
                 var registry = new FindingsRegistry();
                 var input = FindingsInput.Of( session );
+                var publishedProofing = FindingsSnapshot.ForProofing( registry.Begin( FindingSource.Proofing, input ),
+                    [ new( "book.xhtml", new( 0, 1 ), "x", Suggestion: new( 0, 1, "x", "y", "spelling" ) ) ],
+                    [] );
+                Check( registry.Publish( publishedProofing ) );
                 var proofing = registry.Begin( FindingSource.Proofing, input );
                 var audit = registry.Begin( FindingSource.Accessibility, input );
                 var validation = registry.Begin( FindingSource.Validation, input );
@@ -115,6 +119,13 @@ internal sealed partial class CoreSuite
                 Check( registry.RunState( session, FindingSource.Proofing ) == FindingsRunState.Superseded );
                 Check( registry.RunState( session, FindingSource.Accessibility ) == FindingsRunState.Superseded );
                 Check( registry.Publish( committed ), "Editing a draft prevented validation of the committed book" );
+                // Issue #602: a changed draft makes existing proofing ranges stale while validation still describes the committed book.
+                var finding = publishedProofing.Findings.Single();
+                Check( !registry.IsCurrent( session, finding ) &&
+                       registry.Refusal( session, finding, new( BookSide.Revision, false ), FindingAction.Correct ) == FindingRefusal.Stale &&
+                       !registry.Revise( publishedProofing, publishedProofing.Resolve( [ finding.Id ], FindingResolution.Ignored ) ),
+                    "The registry still allowed changes to a finding from before the new draft" );
+                Check( registry.IsCurrent( session, committed ), "Editing a draft made committed validation unusable" );
 
                 buffer.Discard();
                 var pending = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );

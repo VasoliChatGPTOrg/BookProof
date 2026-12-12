@@ -20,9 +20,16 @@ public sealed record FindingsInput( EditingSession Context, Book? Revision, long
 
     private CompareOptions Options { get; } = Context.Project.Options;
 
+    private ImmutableArray<( SourceBuffer Buffer, int Version )> Drafts { get; } = [ .. RevisionDrafts( Context ) ];
+
     public static FindingsInput Of( EditingSession session ) => new( session, session.Project.After, session.ChangeVersion );
 
-    internal bool RevisionIsCurrent => RevisionContent.MatchesCurrent( Context.Project.After );
+    private bool RevisionIsCurrent => RevisionContent.MatchesCurrent( Context.Project.After );
+
+    private bool DraftsAreCurrent => Drafts.SequenceEqual( RevisionDrafts( Context ) );
+
+    /// <summary>Whether this result still permits actions. A proofing ignore rule can change without editing the source.</summary>
+    internal bool CanAct( FindingSource source ) => source == FindingSource.Validation ? IsCurrent( source ) : RevisionIsCurrent && DraftsAreCurrent;
 
     /// <summary>Whether the inputs used by this type of check still match the editing session.</summary>
     public bool IsCurrent( FindingSource source )
@@ -30,8 +37,12 @@ public sealed record FindingsInput( EditingSession Context, Book? Revision, long
         var project = Context.Project;
         return RevisionIsCurrent && ( source == FindingSource.Validation
             ? OriginalContent.MatchesCurrent( project.Before ) && Profile == project.Profile && Options == project.Options
-            : DraftVersion == Context.ChangeVersion );
+            : DraftVersion == Context.ChangeVersion && DraftsAreCurrent );
     }
+
+    private static IEnumerable<( SourceBuffer Buffer, int Version )> RevisionDrafts( EditingSession session ) => session.Buffers
+        .Where( buffer => buffer is { Modified: true, Side: BookSide.Revision } )
+        .Select( buffer => ( buffer, buffer.Revision ) );
 }
 
 /// <summary>
