@@ -27,4 +27,28 @@
   <data name="ModuleDependencyMissing" xml:space="preserve">
     <value>Module '{0}' requires missing module '{1}'.</value>
   </data>
+  <data name="CommandsLackHandlers" xml:space="preserve">
+    <value>Commands lack handlers: {0}</value>
+  </data>
+  <data name="DuplicateCommand" xml:space="preserve">
+    <value>Duplicate command: {0}</value>
+  </data>
+  <data name="PendingCommandPlacementsAreStale" xml:space="preserve">
+    <value>Pending command placements are implemented or no longer placed: {0}</value>
+  </data>
+  <data name="ContentCommandIdRequired" xml:space="preserve">
+    <value>A content command must have an identifier.</value>
+  </data>
+  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
+    <value>Content command '{0}' must have a definition in the command catalog.</value>
+  </data>
+  <data name="ContentCommandScopeInvalid" xml:space="preserve">
+    <value>The content command “{0}” must declare a supported source capability.</value>
+  </data>
+  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
+    <value>Content command '{0}' is missing a handler for a required source capability.</value>
+  </data>
+  <data name="CommandPrefixesOverlap" xml:space="preserve">
+    <value>Command prefixes '{0}' and '{1}' overlap.</value>
+  </data>
 </root>

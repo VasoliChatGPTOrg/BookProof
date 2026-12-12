@@ -5,7 +5,11 @@
       "id": "BookProof.Module.Composition",
       "version": "1.0.0",
       "project": "src/BookProof.Modules/BookProof.Modules.csproj",
-      "assets": ["lib/net11.0/BookProof.Modules.dll"],
+      "assets": [
+        "lib/net11.0/BookProof.Modules.dll",
+        "lib/net11.0/sr-Latn/BookProof.Modules.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Modules.resources.dll"
+      ],
       "dependencies": [
         "BookProof.Module.Generators"
       ],

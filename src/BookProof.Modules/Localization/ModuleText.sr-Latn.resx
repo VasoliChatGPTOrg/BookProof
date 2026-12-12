@@ -27,4 +27,28 @@
   <data name="ModuleDependencyMissing" xml:space="preserve">
     <value>Modul „{0}“ zahteva modul „{1}“, koji nedostaje.</value>
   </data>
+  <data name="CommandsLackHandlers" xml:space="preserve">
+    <value>Komande nemaju obrađivače: {0}</value>
+  </data>
+  <data name="DuplicateCommand" xml:space="preserve">
+    <value>Dupla komanda: {0}</value>
+  </data>
+  <data name="PendingCommandPlacementsAreStale" xml:space="preserve">
+    <value>Komande na čekanju su implementirane ili više nisu postavljene: {0}</value>
+  </data>
+  <data name="ContentCommandIdRequired" xml:space="preserve">
+    <value>Komanda za sadržaj mora da ima identifikator.</value>
+  </data>
+  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
+    <value>Komanda za sadržaj „{0}“ mora da ima definiciju u katalogu komandi.</value>
+  </data>
+  <data name="ContentCommandScopeInvalid" xml:space="preserve">
+    <value>Komanda za sadržaj „{0}” mora da navede podržanu mogućnost izvora.</value>
+  </data>
+  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
+    <value>Komandi za sadržaj „{0}“ nedostaje rukovalac za obaveznu mogućnost izvora.</value>
+  </data>
+  <data name="CommandPrefixesOverlap" xml:space="preserve">
+    <value>Prefiksi komandi „{0}“ i „{1}“ se preklapaju.</value>
+  </data>
 </root>

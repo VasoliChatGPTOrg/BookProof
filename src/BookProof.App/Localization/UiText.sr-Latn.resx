@@ -405,9 +405,6 @@
   <data name="CombinedPositions" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
-  <data name="CommandsLackHandlers" xml:space="preserve">
-    <value>Komande nemaju obrađivače: {0}</value>
-  </data>
   <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
     <value>Potvrđeno poređenje · nacrti revizije nisu pronađeni</value>
   </data>
@@ -710,9 +707,6 @@
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Prevucite da pomerite ovu karticu; prevucite izvan radnog prostora da je odvojite.</value>
-  </data>
-  <data name="DuplicateCommand" xml:space="preserve">
-    <value>Dupla komanda: {0}</value>
   </data>
   <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
     <value>Definicije komandi ponavljaju ID ili prečicu: {0}</value>
@@ -1894,9 +1888,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="PendingChangesFilter" xml:space="preserve">
     <value>Na čekanju</value>
-  </data>
-  <data name="PendingCommandPlacementsAreStale" xml:space="preserve">
-    <value>Komande na čekanju su implementirane ili više nisu postavljene: {0}</value>
   </data>
   <data name="PhysicalPDFPage" xml:space="preserve">
     <value>Fizička PDF strana</value>
@@ -3859,18 +3850,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Izaberite XHTML pasus u prikazu dizajna, koda ili podeljenom prikazu.</value>
-  </data>
-  <data name="ContentCommandIdRequired" xml:space="preserve">
-    <value>Komanda za sadržaj mora da ima identifikator.</value>
-  </data>
-  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
-    <value>Komanda za sadržaj „{0}“ mora da ima definiciju u katalogu komandi.</value>
-  </data>
-  <data name="ContentCommandScopeInvalid" xml:space="preserve">
-    <value>Komanda za sadržaj „{0}” mora da navede podržanu mogućnost izvora.</value>
-  </data>
-  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
-    <value>Komandi za sadržaj „{0}“ nedostaje rukovalac za obaveznu mogućnost izvora.</value>
   </data>
   <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
     <value>Modul postavlja komandu „{0}“ na „{1}“, ali komanda ili mesto prikaza nisu poznati.</value>

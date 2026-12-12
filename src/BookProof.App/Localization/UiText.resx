@@ -405,9 +405,6 @@
   <data name="CombinedPositions" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
-  <data name="CommandsLackHandlers" xml:space="preserve">
-    <value>Commands lack handlers: {0}</value>
-  </data>
   <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
     <value>Committed comparison · revision drafts not located</value>
   </data>
@@ -710,9 +707,6 @@
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Drag to move this tab; drag outside the workspace to float.</value>
-  </data>
-  <data name="DuplicateCommand" xml:space="preserve">
-    <value>Duplicate command: {0}</value>
   </data>
   <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
     <value>Command definitions repeat an ID or shortcut: {0}</value>
@@ -1894,9 +1888,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PendingChangesFilter" xml:space="preserve">
     <value>Pending</value>
-  </data>
-  <data name="PendingCommandPlacementsAreStale" xml:space="preserve">
-    <value>Pending command placements are implemented or no longer placed: {0}</value>
   </data>
   <data name="PhysicalPDFPage" xml:space="preserve">
     <value>Physical PDF page</value>
@@ -3859,18 +3850,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Select an XHTML paragraph in Design, Code or Split.</value>
-  </data>
-  <data name="ContentCommandIdRequired" xml:space="preserve">
-    <value>A content command must have an identifier.</value>
-  </data>
-  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
-    <value>Content command '{0}' must have a definition in the command catalog.</value>
-  </data>
-  <data name="ContentCommandScopeInvalid" xml:space="preserve">
-    <value>The content command “{0}” must declare a supported source capability.</value>
-  </data>
-  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
-    <value>Content command '{0}' is missing a handler for a required source capability.</value>
   </data>
   <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
     <value>A module places command "{0}" on "{1}", but the command or the surface is unknown.</value>

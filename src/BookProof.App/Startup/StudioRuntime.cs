@@ -41,7 +41,7 @@ internal sealed class StudioRuntime : IDisposable
 #endif
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
-    internal StudioContentCommandRegistry ContentCommands { get; }
+    internal ContentCommandRegistry<IStudioContentCommand> ContentCommands { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
     internal DraftStyleOptimizer StyleOptimizer { get; }

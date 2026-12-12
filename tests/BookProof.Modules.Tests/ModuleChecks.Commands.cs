@@ -1,0 +1,100 @@
+namespace Vipl.BookProof.Modules.Tests;
+
+internal static partial class ModuleChecks
+{
+    private sealed record Declaration( string Id, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null ) : ICommandDeclaration;
+
+    private sealed record Provider( string Id, ContentCommandScope Scope ) : IContentCommandHandler;
+
+    private static void CommandChecks( Action<string, Action> test )
+    {
+        // #646 and #632: a dynamic namespace must have exactly one owner regardless of registration order.
+        test( "Overlapping prefixes cannot reroute an action or shadow an exact binding",
+            () =>
+            {
+                foreach ( var first in new[] { "style:", "style:new:" } )
+                {
+                    var second = first == "style:" ? "style:new:" : "style:";
+                    CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                    Check( Throws<ArgumentException>( () => commands.RegisterPrefix( "", _ => Task.CompletedTask ) ) );
+                    commands.RegisterPrefix( first, _ => Task.CompletedTask, () => "Prefix" );
+                    Check( Throws<InvalidOperationException>( () => commands.RegisterPrefix( second, _ => Task.CompletedTask ) ) );
+                    Check( Throws<InvalidOperationException>( () => commands.RegisterPrefix( first, _ => Task.CompletedTask ) ) );
+                    Check( commands.Unavailable( "style:new:1" ) == "Prefix" );
+                    commands.Register( "style:new:1", () => Task.CompletedTask, () => "Exact" );
+                    Check( commands.Unavailable( "style:new:1" ) == "Exact" );
+                }
+            } );
+
+        // #646 and #471: a rejected contribution must leave the rest of the catalog usable.
+        test( "Conflicting definitions and mixed registration batches fail atomically",
+            () =>
+            {
+                Declaration required = new( "fixture-save" );
+                Declaration optional = new( "fixture-save", "Unavailable" );
+                Check( Throws<InvalidOperationException>( () => _ = new CommandRegistry<Declaration>( () => null, () => [ required, optional ] ) ) );
+                CommandRegistry<Declaration> commands = new( () => null, () => [ required ] );
+                commands.Register( required.Id, () => Task.CompletedTask );
+                Check( Throws<InvalidOperationException>( () => commands.Register( [ "fixture-edit", "fixture-save" ], _ => Task.CompletedTask ) ) );
+                Check( Throws<InvalidOperationException>( () => commands.Register( [ "fixture-edit", "fixture-edit" ], _ => Task.CompletedTask ) ) );
+                Check( !commands.HasHandler( "fixture-edit" ) );
+                commands.VerifyHandlers( [ "fixture-save", "fixture-edit" ], [ "fixture-edit" ] );
+                Check( Throws<InvalidOperationException>( () => commands.VerifyHandlers( [], [ "fixture-edit" ] ) ) );
+                Check( Throws<InvalidOperationException>( () => commands.VerifyHandlers( [ "fixture-save" ], [ "fixture-save" ] ) ) );
+            } );
+
+        // #646 and #632: missing providers retain their current localized explanation across UI culture changes.
+        test( "Catalog IDs bypass dynamic prefixes and read the current optional reason",
+            () =>
+            {
+                var reason = "Absent";
+                string? blocked = null;
+                CommandRegistry<Declaration> commands = new( () => blocked, () => [ new( "tool:edit" ), new( "tool:read", reason ) ] );
+                commands.RegisterPrefix( "tool:", _ => Task.CompletedTask );
+                Check( commands.HasHandler( "tool:1" ) && !commands.HasHandler( "tool:edit" ) && !commands.HasHandler( "tool:read" ) );
+                Check( Throws<InvalidOperationException>( () => commands.VerifyHandlers( [], [] ) ) );
+                commands.Register( "tool:edit", () => Task.CompletedTask );
+                commands.VerifyHandlers( [ "tool:read", "tool:1" ], [] );
+                Check( commands.Unavailable( "tool:read" ) == reason );
+                reason = "Nedostaje";
+                Check( commands.ExecuteAsync( "tool:read" ).GetAwaiter().GetResult() == reason );
+                blocked = "Busy";
+                Check( commands.Unavailable( "tool:read" ) == blocked );
+            } );
+
+        // #646: async failure must release the workspace and preserve the task observed by the host.
+        test( "A failing asynchronous command releases the workspace for the next command",
+            () =>
+            {
+                TaskCompletionSource completion = new( TaskCreationOptions.RunContinuationsAsynchronously );
+                CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                commands.Register( "fixture-open", () => completion.Task );
+                var calls = 0;
+                commands.Register( "fixture-next", () => calls ++ );
+                var pending = commands.ExecuteAsync( "fixture-open" );
+                Check( commands is { IsExecuting: true, CurrentId: "fixture-open" } );
+                commands.ExecuteAsync( "fixture-next" ).GetAwaiter().GetResult();
+                Check( calls == 0 && ReferenceEquals( commands.LastExecution, pending ) );
+                completion.SetException( new IOException( "Fixture" ) );
+                Check( Throws<IOException>( () => pending.GetAwaiter().GetResult(), "Fixture" ) );
+                Check( commands is { IsExecuting: false, CurrentId: null } );
+                commands.ExecuteAsync( "fixture-next" ).GetAwaiter().GetResult();
+                Check( calls == 1 );
+            } );
+
+        // #646 and #652: supported capabilities must be unambiguous and cover the declared contract.
+        test( "A shared command requires disjoint providers for all requested capabilities",
+            () =>
+            {
+                const string id = "lookup";
+                Declaration required = new( id, RequiredContentScope: ContentCommandScope.All );
+                Provider read = new( id, ContentCommandScope.ReadOnly ), write = new( id, ContentCommandScope.Writable );
+                ContentCommandRegistry<Provider> registry = new( [ read, write ], [ required ] );
+                Check( registry.Ids.SequenceEqual( [ id ] ) );
+                Check( ReferenceEquals( read, registry.Resolve( id, read.Scope ) ) && ReferenceEquals( write, registry.Resolve( id, write.Scope ) ) );
+                Check( registry.Resolve( id, ContentCommandScope.All ) is null );
+                Check( Throws<InvalidOperationException>( () => _ = new ContentCommandRegistry<Provider>( [ read ], [ required ] ) ) );
+                Check( Throws<InvalidOperationException>( () => _ = new ContentCommandRegistry<Provider>( [ read, new( id, ContentCommandScope.All ) ], [ required ] ) ) );
+            } );
+    }
+}

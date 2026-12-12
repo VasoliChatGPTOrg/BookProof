@@ -1,3 +1,6 @@
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Modules.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -146,28 +149,28 @@ internal sealed partial class GuiSuite
             var writable = new ScopedContentCommand( id, ContentCommandScope.Writable );
             var limited = new ScopedContentCommand( limitedId, ContentCommandScope.Writable );
             CommandDefinition[] definitions = [ new( id, "Content", "Fixture" ), new( limitedId, "Limited content", "Fixture" ) ];
-            StudioContentCommandRegistry registry = new( [ readable, writable, limited ], definitions );
+            ContentCommandRegistry<IStudioContentCommand> registry = new( [ readable, writable, limited ], definitions );
             Check( registry.Ids.SequenceEqual( [ id, limitedId ] ) &&
                    ReferenceEquals( registry.Resolve( id, ContentCommandScope.ReadOnly ), readable ) &&
                    ReferenceEquals( registry.Resolve( id, ContentCommandScope.Writable ), writable ) &&
                    registry.Resolve( limitedId, ContentCommandScope.ReadOnly ) is null,
                 "Content dispatch did not select the exact scope for the shared command" );
 
-            Refuses( new( id, ContentCommandScope.All ), UiText.Format( UiText.DuplicateCommand, id ) );
+            Refuses( new( id, ContentCommandScope.All ), UiText.Format( ModuleText.DuplicateCommand, id ) );
             // Issue #646: malformed module declarations must fail instead of being silently omitted or partially registered.
-            Refuses( new( " ", ContentCommandScope.Writable ), UiText.ContentCommandIdRequired );
-            Refuses( new( limitedId, 0 ), UiText.Format( UiText.ContentCommandScopeInvalid, limitedId ) );
-            Refuses( new( limitedId, ContentCommandScope.Writable | ( ContentCommandScope ) 4 ), UiText.Format( UiText.ContentCommandScopeInvalid, limitedId ) );
+            Refuses( new( " ", ContentCommandScope.Writable ), ModuleText.ContentCommandIdRequired );
+            Refuses( new( limitedId, 0 ), UiText.Format( ModuleText.ContentCommandScopeInvalid, limitedId ) );
+            Refuses( new( limitedId, ContentCommandScope.Writable | ( ContentCommandScope ) 4 ), UiText.Format( ModuleText.ContentCommandScopeInvalid, limitedId ) );
             // Issues #646 and #471: an executable module command needs its exact catalog identity for search and coverage.
             const string unknownId = "test-content-uncatalogued";
-            Refuses( new( unknownId, ContentCommandScope.ReadOnly ), UiText.Format( UiText.ContentCommandDefinitionRequired, unknownId ) );
+            Refuses( new( unknownId, ContentCommandScope.ReadOnly ), UiText.Format( ModuleText.ContentCommandDefinitionRequired, unknownId ) );
             return;
 
             void Refuses( ScopedContentCommand invalid, string reason )
             {
                 try
                 {
-                    _ = new StudioContentCommandRegistry( [ readable, invalid ], definitions );
+                    _ = new ContentCommandRegistry<IStudioContentCommand>( [ readable, invalid ], definitions );
                 }
                 catch ( InvalidOperationException error )
                 {
@@ -190,26 +193,26 @@ internal sealed partial class GuiSuite
             };
             var readable = new ScopedContentCommand( id, ContentCommandScope.ReadOnly );
             var writable = new ScopedContentCommand( id, ContentCommandScope.Writable );
-            StudioContentCommandRegistry complete = new( [ readable, writable ], [ required ] );
-            StudioContentCommandRegistry absent = new( [], [ optional ] );
+            ContentCommandRegistry<IStudioContentCommand> complete = new( [ readable, writable ], [ required ] );
+            ContentCommandRegistry<IStudioContentCommand> absent = new( [], [ optional ] );
             Check( complete.Ids.SequenceEqual( [ id ] ) && absent.Ids.IsEmpty,
                 "A complete provider must be registered and an absent optional provider must remain unbound" );
 
-            var missing = UiText.Format( UiText.ContentCommandRequiredHandlerMissing, id );
+            var missing = UiText.Format( ModuleText.ContentCommandRequiredHandlerMissing, id );
             Rejects( required, [], missing );
             Rejects( required, [ writable ], missing );
             Rejects( optional, [ readable ], missing );
             Rejects( required with
             {
                 RequiredContentScope = 0
-            }, [ readable, writable ], UiText.Format( UiText.ContentCommandScopeInvalid, id ) );
+            }, [ readable, writable ], UiText.Format( ModuleText.ContentCommandScopeInvalid, id ) );
             return;
 
             void Rejects( CommandDefinition definition, ScopedContentCommand[] handlers, string expected )
             {
                 try
                 {
-                    _ = new StudioContentCommandRegistry( handlers, [ definition ] );
+                    _ = new ContentCommandRegistry<IStudioContentCommand>( handlers, [ definition ] );
                 }
                 catch ( InvalidOperationException error )
                 {

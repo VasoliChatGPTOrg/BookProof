@@ -406,9 +406,6 @@
   <data name="CombinedPositions" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
-  <data name="CommandsLackHandlers" xml:space="preserve">
-    <value>Команде немају обрађиваче: {0}</value>
-  </data>
   <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
     <value>Потврђено поређење · нацрти ревизије нису пронађени</value>
   </data>
@@ -711,9 +708,6 @@
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Превуците да померите ову картицу; превуците изван радног простора да је одвојите.</value>
-  </data>
-  <data name="DuplicateCommand" xml:space="preserve">
-    <value>Дупла команда: {0}</value>
   </data>
   <data name="CommandDefinitionsRepeatAnIdOrShortcut" xml:space="preserve">
     <value>Дефиниције команди понављају ID или пречицу: {0}</value>
@@ -1895,9 +1889,6 @@ ID: {1}
   </data>
   <data name="PendingChangesFilter" xml:space="preserve">
     <value>На чекању</value>
-  </data>
-  <data name="PendingCommandPlacementsAreStale" xml:space="preserve">
-    <value>Команде на чекању су имплементиране или више нису постављене: {0}</value>
   </data>
   <data name="PhysicalPDFPage" xml:space="preserve">
     <value>Физичка PDF страна</value>
@@ -3860,18 +3851,6 @@ ID: {1}
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Изаберите XHTML пасус у приказу дизајна, кода или подељеном приказу.</value>
-  </data>
-  <data name="ContentCommandIdRequired" xml:space="preserve">
-    <value>Команда за садржај мора да има идентификатор.</value>
-  </data>
-  <data name="ContentCommandDefinitionRequired" xml:space="preserve">
-    <value>Команда за садржај „{0}“ мора да има дефиницију у каталогу команди.</value>
-  </data>
-  <data name="ContentCommandScopeInvalid" xml:space="preserve">
-    <value>Команда за садржај „{0}” мора да наведе подржану могућност извора.</value>
-  </data>
-  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
-    <value>Команди за садржај „{0}“ недостаје руковалац за обавезну могућност извора.</value>
   </data>
   <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
     <value>Модул поставља команду „{0}“ на „{1}“, али команда или место приказа нису познати.</value>

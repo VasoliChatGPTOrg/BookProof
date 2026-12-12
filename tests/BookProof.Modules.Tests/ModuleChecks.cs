@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Vipl.BookProof.Modules.Tests;
 
-internal static class ModuleChecks
+internal static partial class ModuleChecks
 {
     private sealed class TestModule( ModuleDescriptor descriptor, Action<IServiceCollection>? register = null ) : IBookProofModule
     {
@@ -100,10 +100,20 @@ internal static class ModuleChecks
                 var reader = new TestModule( new( new( "reader" ), [ new( "shell" ) ] ) );
                 try
                 {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
-                    Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ reader ] ), "Modul „reader“ zahteva modul „shell“, koji nedostaje." ) );
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-                    Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ reader ] ), "Модул „reader“ захтева модул „shell“, који недостаје." ) );
+                    // #646: command registration failures must also come from the package's current satellite.
+                    CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                    commands.RegisterPrefix( "x:", _ => Task.CompletedTask );
+                    ( string Culture, string Conflict, string Missing )[] cases =
+                    [
+                        ( "sr-Latn", "Prefiksi komandi „x:y:“ i „x:“ se preklapaju.", "Modul „reader“ zahteva modul „shell“, koji nedostaje." ),
+                        ( "sr-Cyrl", "Префикси команди „x:y:“ и „x:“ се преклапају.", "Модул „reader“ захтева модул „shell“, који недостаје." )
+                    ];
+                    foreach ( var ( culture, conflict, missing ) in cases )
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
+                        Check( Throws<InvalidOperationException>( () => commands.RegisterPrefix( "x:y:", _ => Task.CompletedTask ), conflict ) );
+                        Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ reader ] ), missing ) );
+                    }
                 }
                 finally
                 {
@@ -197,6 +207,7 @@ internal static class ModuleChecks
                 }
                 Check( false, "A failed module returned a workspace container" );
             } );
+        CommandChecks( Test );
         return failed == 0 ? 0 : 1;
 
         void Test( string name, Action body )

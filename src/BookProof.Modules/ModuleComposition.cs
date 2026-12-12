@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules.Localization;
 
@@ -21,7 +20,7 @@ public static class ModuleComposition
             }
             if ( !all.TryAdd( id, ( module, descriptor ) ) )
             {
-                throw InvalidDescriptor( ModuleText.ModuleIdDuplicate, id.Value );
+                throw ModuleText.Invalid( ModuleText.ModuleIdDuplicate, id.Value );
             }
         }
 
@@ -44,7 +43,7 @@ public static class ModuleComposition
             if ( visiting.TryGetValue( id, out var cycleStart ) )
             {
                 var cycle = path.Skip( cycleStart ).Select( dependency => dependency.Value ).Append( id.Value );
-                throw InvalidDescriptor( ModuleText.ModuleDependencyCycle, string.Join( " -> ", cycle ) );
+                throw ModuleText.Invalid( ModuleText.ModuleDependencyCycle, string.Join( " -> ", cycle ) );
             }
             visiting.Add( id, path.Count );
             path.Add( id );
@@ -53,11 +52,11 @@ public static class ModuleComposition
             var optional = descriptor.Optional.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Optional;
             if ( !DistinctNames( required.Concat( optional ).Select( dependency => dependency.Value ) ) )
             {
-                throw InvalidDescriptor( ModuleText.ModuleDependencyIdInvalid, id.Value );
+                throw ModuleText.Invalid( ModuleText.ModuleDependencyIdInvalid, id.Value );
             }
             if ( !descriptor.Capabilities.IsDefault && !DistinctNames( descriptor.Capabilities.Select( capability => capability.Value ) ) )
             {
-                throw InvalidDescriptor( ModuleText.ModuleCapabilityIdInvalid, id.Value );
+                throw ModuleText.Invalid( ModuleText.ModuleCapabilityIdInvalid, id.Value );
             }
 
             foreach ( var dependency in required.Concat( optional.Where( enabled.ContainsKey ) ).OrderBy( dependency => dependency.Value, StringComparer.Ordinal ) )
@@ -65,7 +64,7 @@ public static class ModuleComposition
                 if ( !enabled.ContainsKey( dependency ) )
                 {
                     var message = all.ContainsKey( dependency ) ? ModuleText.ModuleDependencyDisabled : ModuleText.ModuleDependencyMissing;
-                    throw InvalidDescriptor( message, id.Value, dependency.Value );
+                    throw ModuleText.Invalid( message, id.Value, dependency.Value );
                 }
 
                 Visit( dependency );
@@ -77,9 +76,6 @@ public static class ModuleComposition
             ordered.Add( module );
         }
     }
-
-    private static InvalidOperationException InvalidDescriptor( string template, params object?[] arguments ) =>
-        new( string.Format( CultureInfo.CurrentCulture, template, arguments ) );
 
     private static bool DistinctNames( IEnumerable<string> names )
     {

@@ -1,0 +1,162 @@
+using Vipl.BookProof.Modules.Localization;
+
+namespace Vipl.BookProof.Modules;
+
+/// <summary>Stable identity and provider requirements, independent of the host's presentation and keyboard model.</summary>
+public interface ICommandDeclaration
+{
+    string Id { get; }
+
+    string? MissingHandlerReason { get; }
+
+    ContentCommandScope? RequiredContentScope { get; }
+}
+
+/// <summary>Routes a workspace's commands on the host thread. IDs are fixed at startup and localized reasons are read live.</summary>
+public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaration
+{
+    private sealed record Binding( Func<string, Task> Execute, Func<string, string?>? Unavailable );
+
+    private readonly Func<string?> _unavailable;
+    private readonly Func<IReadOnlyList<TDefinition>> _definitions;
+    private readonly HashSet<string> _catalogIds = new( StringComparer.Ordinal );
+    private readonly HashSet<string> _optional = new( StringComparer.Ordinal );
+    private readonly Dictionary<string, Binding> _handlers = new( StringComparer.Ordinal );
+    private readonly List<( string Prefix, Binding Binding )> _prefixes = [];
+
+    protected IReadOnlyList<TDefinition> Definitions => _definitions();
+
+    public bool IsExecuting { get; private set; }
+    public string? CurrentId { get; private set; }
+    public Task LastExecution { get; private set; } = Task.CompletedTask;
+
+    public CommandRegistry( Func<string?> unavailable, Func<IReadOnlyList<TDefinition>> definitions )
+    {
+        _unavailable = unavailable;
+        _definitions = definitions;
+        foreach ( var definition in Definitions )
+        {
+            if ( !_catalogIds.Add( definition.Id ) )
+            {
+                throw ModuleText.Invalid( ModuleText.DuplicateCommand, definition.Id );
+            }
+            if ( definition.MissingHandlerReason is not null )
+            {
+                _optional.Add( definition.Id );
+            }
+        }
+    }
+
+    public void Register( string id, Action action, Func<string?>? availability = null ) =>
+        Register( [ id ], _ => action(), ForEveryId( availability ) );
+
+    public void Register( string id, Func<Task> action, Func<string?>? availability = null ) =>
+        Register( [ id ], _ => action(), ForEveryId( availability ) );
+
+    public void Register( string[] ids, Action<string> action, Func<string, string?>? availability = null ) => Register( ids, id =>
+    {
+        action( id );
+        return Task.CompletedTask;
+    }, availability );
+
+    public void Register( string[] ids, Func<string, Task> action, Func<string, string?>? availability = null )
+    {
+        var seen = new HashSet<string>( StringComparer.Ordinal );
+        foreach ( var id in ids )
+        {
+            if ( _handlers.ContainsKey( id ) || !seen.Add( id ) )
+            {
+                throw ModuleText.Invalid( ModuleText.DuplicateCommand, id );
+            }
+        }
+
+        var binding = new Binding( action, availability );
+        foreach ( var id in ids )
+        {
+            _handlers.Add( id, binding );
+        }
+    }
+
+    /// <summary>Dynamic item namespaces must be disjoint so registration order never changes the selected handler.</summary>
+    public void RegisterPrefix( string prefix, Func<string, Task> action, Func<string?>? availability = null )
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace( prefix );
+        var conflict = _prefixes.FindIndex( item => prefix.StartsWith( item.Prefix, StringComparison.Ordinal ) ||
+            item.Prefix.StartsWith( prefix, StringComparison.Ordinal ) );
+        if ( conflict >= 0 )
+        {
+            throw ModuleText.Invalid( ModuleText.CommandPrefixesOverlap, prefix, _prefixes[ conflict ].Prefix );
+        }
+        _prefixes.Add( ( prefix, new( action, ForEveryId( availability ) ) ) );
+    }
+
+    private static Func<string, string?>? ForEveryId( Func<string?>? availability ) => availability is null ? null : _ => availability();
+
+    private Binding? Resolve( string id ) => _handlers.GetValueOrDefault( id ) ??
+        ( _catalogIds.Contains( id ) ? null : _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding );
+
+    public bool HasHandler( string id ) => Resolve( id ) is not null;
+
+    /// <summary>Checks required registrations and placed IDs, including dynamic items and explicitly pending placements.</summary>
+    public void VerifyHandlers( IReadOnlyCollection<string> placements, IReadOnlyCollection<string> pending )
+    {
+        // A prefix may supply a dynamic placement, but cannot satisfy a catalog declaration (#632).
+        var missing = Definitions
+            .Select( definition => definition.Id )
+            .Where( id => !_optional.Contains( id ) && !_handlers.ContainsKey( id ) )
+            .Concat( placements.Except( pending ).Where( id => !_optional.Contains( id ) && !HasHandler( id ) ) )
+            .Distinct( StringComparer.Ordinal )
+            .ToArray();
+        if ( missing.Length > 0 )
+        {
+            throw ModuleText.Invalid( ModuleText.CommandsLackHandlers, string.Join( ", ", missing ) );
+        }
+
+        var stale = pending.Where( id => HasHandler( id ) || !placements.Contains( id ) ).ToArray();
+        if ( stale.Length > 0 )
+        {
+            throw ModuleText.Invalid( ModuleText.PendingCommandPlacementsAreStale, string.Join( ", ", stale ) );
+        }
+    }
+
+    public string? Unavailable( string id ) => Unavailable( id, Resolve( id ) );
+
+    private string? Unavailable( string id, Binding? binding )
+    {
+        if ( _unavailable() is { } reason )
+            return reason;
+        if ( binding is not null )
+            return binding.Unavailable?.Invoke( id );
+        return _optional.Contains( id ) ? Definitions.First( definition => definition.Id == id ).MissingHandlerReason : null;
+    }
+
+    public Task<string?> ExecuteAsync( string id )
+    {
+        if ( IsExecuting )
+            return Task.FromResult<string?>( null );
+        var task = RunAsync( id );
+        LastExecution = task;
+        return task;
+    }
+
+    private async Task<string?> RunAsync( string id )
+    {
+        var binding = Resolve( id );
+        if ( Unavailable( id, binding ) is { } reason )
+            return reason;
+        if ( binding is null )
+            return null;
+        IsExecuting = true;
+        CurrentId = id;
+        try
+        {
+            await binding.Execute( id );
+            return null;
+        }
+        finally
+        {
+            IsExecuting = false;
+            CurrentId = null;
+        }
+    }
+}
