@@ -166,13 +166,21 @@ public sealed partial class EditingSession
         return Task.Run( () => drafts.FirstOrDefault( draft => BibliographyGeneration.ContainsGeneratedSection( draft.Source, ct ) )?.Path, ct );
     }
 
-    /// <summary>Finds an existing bibliography in the same committed chapters and pending drafts that placement would use.</summary>
-    public Task<string?> FindBibliographyForPlacementAsync( CancellationToken ct = default )
+    /// <summary>Checks citations and any existing bibliography on the same effective revision that placement would use.</summary>
+    public Task<( CitationScope Scope, string? Existing )> InspectBibliographyPlacementAsync( CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
         var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
-        var drafts = CaptureRevisionDrafts( revision ).ToDictionary( draft => draft.Path, draft => draft.Source, StringComparer.Ordinal );
-        return Task.Run( () => BibliographyGeneration.GeneratedIn( revision, drafts, ct ), ct );
+        var library = Project.Citations;
+        var profile = Project.Profile;
+        var drafts = CaptureRevisionDrafts( revision );
+        var snapshot = drafts.IsEmpty ? null : BookSnapshot.Capture( revision, ct );
+        return Task.Run( async () =>
+        {
+            var staged = snapshot is null ? revision : await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false );
+            return ( CitationScope.Collect( library, staged, ct ), BibliographyGeneration.GeneratedIn( staged, ct ) );
+        },
+            ct );
     }
 
     /// <summary>

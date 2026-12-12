@@ -87,9 +87,9 @@ internal sealed partial class GuiSuite
                 studio.CloseTestSession();
             } );
 
-        // Issue #393: end-of-book placement uses pending drafts, so a draft removing the old generated section
-        // must allow a new preview. Cancel keeps the draft and committed chapter separate.
-        Test( "Bibliography placement previews a replacement when a valid draft removes the old section",
+        // Issue #393: end-of-book placement uses pending drafts for both the existing section and the cited records.
+        // Cancel keeps the drafts and committed chapters separate.
+        Test( "Bibliography placement previews the remaining citations after drafts remove the old section and a citation",
             () =>
             {
                 var ( studio, _, _ ) = OpenBibliographyBook();
@@ -107,18 +107,28 @@ internal sealed partial class GuiSuite
                 var draft = source.Remove( start, end - start );
                 var buffer = session.Open( BookSide.Revision, path );
                 session.UpdateDraft( buffer, draft );
+                var citations = session.Open( BookSide.Revision, "book.xhtml" );
+                const string removedCitation = "<p id='c2'>Later (Kant, 1793).</p>";
+                Check( citations.Draft.Contains( removedCitation, StringComparison.Ordinal ), "The citation to remove was missing from the fixture" );
+                var citationDraft = citations.Draft.Replace( removedCitation, "", StringComparison.Ordinal );
+                session.UpdateDraft( citations, citationDraft );
                 var history = session.HistoryCount;
 
                 var ( preview, closing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                Check( DialogText( preview, "BibliographySummary" ) == UiText.Format( UiText.BibliographySummary, 1, 1 ),
+                    "The preview retained a record whose only citation was removed by a draft" );
                 InvokeTextDialogButton( preview, UiText.Cancel, closing );
-                Check( session.HistoryCount == history && buffer is { Modified: true, Error: null } && buffer.Draft == draft &&
-                       session.Project.After!.GetDocumentSource( path ) == source, "Cancelling the replacement changed the draft or committed bibliography" );
+                Check( session.HistoryCount == history && buffer is { Modified: true, Error: null } && citations.Draft == citationDraft &&
+                       buffer.Draft == ( ReferenceEquals( buffer, citations ) ? citationDraft : draft ) &&
+                       session.Project.After!.GetDocumentSource( path ) == source,
+                    "Cancelling the replacement changed the draft or committed bibliography" );
                 var ( replacement, confirming ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
                 Find<TextBox>( replacement, "BibliographyHeading" ).Text = "Novi izvori";
                 InvokeTextDialogButton( replacement, UiText.BibliographyInsert, confirming );
                 var placed = session.Project.After!.GetDocumentSource( path );
                 Check( placed.Contains( "<h2>Novi izvori</h2>", StringComparison.Ordinal ) && !placed.Contains( "Stari izvori", StringComparison.Ordinal ) &&
-                       !session.HasDrafts && BibliographyGeneration.GeneratedIn( session.Project.After! ) == path,
+                       placed.Contains( "1790", StringComparison.Ordinal ) && !placed.Contains( "1793", StringComparison.Ordinal ) && !session.HasDrafts &&
+                       BibliographyGeneration.GeneratedIn( session.Project.After! ) == path,
                     "Placement did not apply the draft removal and insert the replacement" );
                 studio.CloseTestSession();
             } );
