@@ -334,14 +334,21 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_reuses_verified_binary_and_updates_dependency_versions(self):
         modules = [module('B', ['A']), module('C'), module('A')]
+        # #667: the single-worker path fetches only the inputs of the module it builds.
+        modules[1]['inputs'] = ['external/PrintEngine/src']
         files = inputs(modules)
+        files['external/PrintEngine'] = ('160000', 'print')
+        files['external/Unrelated'] = ('160000', 'unrelated')
         registry = {'schema': 1, 'modules': modules}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / 'BookProof.slnx').write_text('<Solution><Project Path="src/App/App.csproj"/></Solution>')
             builds = []
+            submodule_fetches = []
 
             def fake_invoke(root, *args):
+                if args[:3] == ('git', 'submodule', 'update'):
+                    submodule_fetches.append(args[3:])
                 if args[:2] != ('dotnet', 'pack'):
                     return
                 package_id = next(a.split('=', 1)[1] for a in args if a.startswith('-p:BookProofBuildingModule='))
@@ -358,6 +365,9 @@ class ModuleBuildTests(unittest.TestCase):
             with patch('module_build.invoke', side_effect=fake_invoke), patch('module_build.inspect_projects'):
                 first = materialize(root, plan(registry, files))
                 self.assertEqual(3, len(builds))
+                print_inputs = ('--init', '--recursive', '--', 'external/PrintEngine')
+                self.assertEqual([print_inputs], submodule_fetches)
+                submodule_fetches.clear()
                 builds.clear()
                 # #670: a warm cache can assemble the same composition without
                 # scanners, but a corrupt entry must require full verification.
@@ -368,6 +378,7 @@ class ModuleBuildTests(unittest.TestCase):
                 files['src/A/changed.cs'] = ('100644', 'changed')
                 second = materialize(root, plan(registry, files))
                 self.assertEqual(['BookProof.Module.A', 'BookProof.Module.B'], builds)
+                self.assertEqual([], submodule_fetches)
                 self.assertEqual(second[0]['version'], second[1]['dependencies']['BookProof.Module.A'])
                 self.assertEqual(first[2]['version'], second[2]['version'])
                 (root / CACHE / second[2]['package']).write_bytes(b'corrupt')
@@ -379,6 +390,7 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertEqual([], builds)
                 materialize(root, updated_plan)
                 self.assertEqual(['BookProof.Module.C'], builds)
+                self.assertEqual([print_inputs], submodule_fetches)
 
     def test_independent_modules_overlap_but_dependent_waits_for_verified_package(self):
         modules = [module('B', ['A']), module('C'), module('A')]

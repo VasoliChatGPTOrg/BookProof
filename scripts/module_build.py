@@ -450,6 +450,7 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
     def execute(m):
         report_dir = root / REPORTS / m['id']
         if workers == 1:
+            checkout_submodules(root, m['submodules'])
             return build_one(root, m, jb, report_dir, codeql)
         return build_isolated(root, composition, m, jb, report_dir, codeql)
 
