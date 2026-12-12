@@ -175,6 +175,19 @@ internal static class LexiconChecks
                 await cancelled.CancelAsync();
                 Check( await Refuses<OperationCanceledException>( () => Task.FromResult( english.Find( "bank", cancelled.Token ) ) ) && await Refuses<OperationCanceledException>( () => ReadDictionaryAsync( Path.Combine( folder, "english.ifo" ), "en", cancelled.Token ) ),
                     "A cancelled lookup or load was not stopped" );
+                // #653: package consumers can cancel a miss, or stop loading after the raw index was read.
+                Check( await Refuses<OperationCanceledException>( () => Task.FromResult( english.Find( "missing", cancelled.Token ) ) ),
+                    "A cancelled lookup returned an empty result" );
+                using var indexing = new CancellationTokenSource();
+                Check( await Refuses<OperationCanceledException>( () => StarDictDictionary.LoadAsync( Path.Combine( folder, "sequenced.ifo" ),
+                    "sr-Latn",
+                    tag =>
+                    {
+                        indexing.Cancel();
+                        return tag;
+                    },
+                    indexing.Token ) ),
+                    "Loading a dictionary without forms returned an index after cancellation" );
 
                 // Refusals name what is wrong and nothing is written to the folder.
                 var files = Directory.GetFiles( folder ).Order().ToArray();

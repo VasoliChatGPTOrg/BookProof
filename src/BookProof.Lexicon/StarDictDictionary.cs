@@ -39,7 +39,8 @@ public sealed class StarDictDictionary : ILexicalDictionary
 
     public LexicalDictionaryInfo Info { get; }
 
-    private StarDictDictionary( LexicalDictionaryInfo info, Article[] articles, string articlesPath, byte[]? inflated, string? sequence )
+    private StarDictDictionary( LexicalDictionaryInfo info, Article[] articles, string articlesPath, byte[]? inflated, string? sequence,
+        CancellationToken cancellationToken )
     {
         Info = info;
         _articles = articles;
@@ -48,6 +49,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
         _sequence = sequence;
         for ( var index = 0; index < articles.Length; index ++ )
         {
+            cancellationToken.ThrowIfCancellationRequested();
             Add( _headwords, Folded( articles[ index ].Headword ), index );
         }
     }
@@ -55,6 +57,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     /// <summary>Loads the dictionary whose information file is <paramref name="infoPath"/>, with the language the user assigns to its headwords.</summary>
     public static async Task<StarDictDictionary> LoadAsync( string infoPath, string? language, Func<string, string> normalizeLanguage, CancellationToken cancellationToken = default )
     {
+        cancellationToken.ThrowIfCancellationRequested();
         if ( !infoPath.EndsWith( InfoExtension, StringComparison.OrdinalIgnoreCase ) )
         {
             throw new InvalidDataException( StarDictText.Message( "StarDictInfoFileExpected" ) );
@@ -76,17 +79,21 @@ public sealed class StarDictDictionary : ILexicalDictionary
             settings.GetValueOrDefault( AuthorKey, "" ),
             settings.GetValueOrDefault( DescriptionKey, "" ),
             infoPath );
-        var dictionary = new StarDictDictionary( info, articles, articlesPath, inflated, settings.GetValueOrDefault( SequenceKey ) );
+        var dictionary = new StarDictDictionary( info, articles, articlesPath, inflated, settings.GetValueOrDefault( SequenceKey ), cancellationToken );
         if ( File.Exists( stem + FormsExtension ) )
         {
-            dictionary.ReadForms( stem + FormsExtension, await ReadMemoryFileAsync( stem + FormsExtension, cancellationToken ).ConfigureAwait( false ) );
+            var formsPath = stem + FormsExtension;
+            var forms = await ReadMemoryFileAsync( formsPath, cancellationToken ).ConfigureAwait( false );
+            dictionary.ReadForms( formsPath, forms, cancellationToken );
         }
 
+        cancellationToken.ThrowIfCancellationRequested();
         return dictionary;
     }
 
     public ImmutableArray<LexicalMatch> Find( string word, CancellationToken cancellationToken = default )
     {
+        cancellationToken.ThrowIfCancellationRequested();
         var query = word.Normalize( NormalizationForm.FormC );
         var folded = Folded( query );
         var headwords = _headwords.GetValueOrDefault( folded ) ?? [];
@@ -103,6 +110,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
             matches.Add( new( Info, new( article.Headword, Parts( ReadArticle( article ), article.Length ) ), kind ) );
         }
 
+        cancellationToken.ThrowIfCancellationRequested();
         return matches.ToImmutable();
     }
 
@@ -206,10 +214,11 @@ public sealed class StarDictDictionary : ILexicalDictionary
     }
 
     /// <summary>Form entries are a UTF-8 form ending in a zero byte and the big-endian position of its headword in the index.</summary>
-    private void ReadForms( string path, byte[] forms )
+    private void ReadForms( string path, byte[] forms, CancellationToken cancellationToken )
     {
         for ( var position = 0; position < forms.Length; )
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var end = Array.IndexOf( forms, ( byte ) 0, position );
             if ( end < 0 || end + 1 + sizeof( int ) > forms.Length )
             {
