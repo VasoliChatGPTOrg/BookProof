@@ -238,7 +238,7 @@ internal sealed partial class GuiSuite
             IEnumerable<ProofingDiagnostic> ProofingRows() => findings.Items.OfType<ViewChoice<ProofingFindingRow>>().Select( row => row.Value.Finding );
         } );
 
-        // Issues #464 and #602: a proofing finding that becomes stale during navigation must not switch Design to Code.
+        // Issues #464 and #602: a proofing finding that becomes stale during navigation cannot restore its range or switch Design to Code.
         Test( "Revealing a proofing finding keeps Design when a draft changes during navigation",
             () =>
             {
@@ -262,6 +262,9 @@ internal sealed partial class GuiSuite
                 gate.WhilePaused( reveal, () => studio.Session.UpdateDraft( buffer, draft ) );
                 Check( studio.State.Editor == EditorView.Design && buffer.Draft == draft && buffer.Modified,
                     "An outdated finding switched to Code or changed the newer draft" );
+                var revealed = UiText.Format( UiText.LocationSelected, BookSide.Revision, buffer.Path, "" );
+                Check( studio.GlobalStatus.Text != revealed && studio.GlobalStatus.Text != UiText.ThisElementHasNoVisibleDesignBlockUseCode,
+                    "An outdated proofing location was revealed after the workspace refreshed" );
                 studio.CloseTestSession();
             } );
 

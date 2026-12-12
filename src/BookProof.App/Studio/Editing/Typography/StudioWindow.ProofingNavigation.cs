@@ -257,7 +257,7 @@ public sealed partial class StudioWindow
         await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, finding.Path )
         {
             SourceOffset = finding.Range.Offset
-        } );
+        }, CurrentTarget );
         if ( !CurrentTarget() )
             return;
         var end = finding.Range.Offset + finding.Range.Length;
@@ -286,6 +286,7 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
         return;
 
-        bool CurrentTarget() => ReferenceEquals( queue, CurrentProofingQueue ) && State.ActiveSide == BookSide.Revision && State.ActivePath == finding.Path;
+        bool CurrentTarget() => ReferenceEquals( queue, CurrentProofingQueue ) && !PdfFocused &&
+            State.ActiveSide == BookSide.Revision && State.ActivePath == finding.Path;
     }
 }
