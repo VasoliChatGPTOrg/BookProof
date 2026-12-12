@@ -24,13 +24,13 @@ public sealed partial class StudioWindow
             return;
         }
 
+        var snapshot = CaptureSource( buffer );
         State.ViewFor( source.Side, source.Path ).Editor = EditorView.Code;
         await OpenExplorerLocationAsync( new DocumentLocation( source.Side, source.Path )
         {
             SourceOffset = source.Offset ?? 0
-        } );
-        if ( _closed || !current() || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.BookFor( source.Side ) ) ||
-            buffer.Draft != source.Text || !Views[ source.Side ].Editors.TryGetValue( source.Path, out var editor ) )
+        }, OwnsTarget );
+        if ( !OwnsTarget() || !Views[ source.Side ].Editors.TryGetValue( source.Path, out var editor ) )
             return;
         var offset = source.Offset ?? 0;
         new SourceSelection( offset, offset + source.Length ).Restore( editor, true );
@@ -39,5 +39,8 @@ public sealed partial class StudioWindow
             ? UiText.Format( UiText.AnalyzedSourcePosition, SideCaption( source.Side ), source.Path, source.Line, source.Column )
             : UiText.Format( UiText.AnalyzedResourcePosition, SideCaption( source.Side ), source.Path );
         GlobalStatus.Text = location + ( source.Offset.HasValue ? UiText.CheckedSourceSelectedSuffix : UiText.ResourceOpenedWithoutRangeSuffix );
+        return;
+
+        bool OwnsTarget() => OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.Editor == EditorView.Code && current();
     }
 }

@@ -562,6 +562,41 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
             Check( studio.State.ActiveSide == BookSide.Original && editor.IsReadOnly && editor.SelectedText.Contains( "id='removed-problem-page'" ) && Preserved( original, bytes ) && buffer.Draft == source );
         } );
+        // Issue #470: a Validation result must not reclaim the editor after the reader activates another source.
+        Test( "Opening a Validation finding keeps the source activated during refresh",
+            () =>
+        {
+            using var gate = new ValidationGate();
+            var source = AuditedSource.Replace( "<h1>Title</h1><p>", "<h1 id='duplicate'>Title</h1><p id='duplicate'>", StringComparison.Ordinal );
+            var studio = OpenFindingsNavigationStudio( gate.Analysis, source );
+            var row = Find<ListBox>( studio, "StudioProblems" ).Items.OfType<InspectionRow>().Single( item => item.Name == "Duplicate ID" );
+            var session = studio.Session;
+            var originalPath = session.Project.Before!.Documents[ 0 ].Path;
+            gate.Blocked = true;
+            // Hold the analysis worker. A comparison-only refresh reuses the published Validation rows once it acquires it.
+            var inspection = gate.Analysis.PrepareAsync( session.Project, session.ChangeVersion, forceValidation: true );
+            var navigation = Task.CompletedTask;
+            gate.WhilePaused( inspection,
+                () =>
+            {
+                var options = session.Project.Options;
+                session.ChangeComparisonOptions( options with
+                {
+                    IgnoreWhitespace = !options.IgnoreWhitespace
+                } );
+                navigation = studio.NavigateProblemAsync( row );
+                Check( !navigation.IsCompleted, "Validation navigation did not wait for the analysis worker" );
+                studio.ActivateBookSource( BookSide.Original, originalPath );
+            } );
+            Pump( navigation );
+            var status = studio.GlobalStatus.Text ?? "";
+            Check( studio.State.ActiveSide == BookSide.Original && studio.State.ActivePath == originalPath && studio.State.Editor == EditorView.Design &&
+                status != UiText.ThisElementHasNoVisibleDesignBlockUseCode &&
+                status != UiText.Format( UiText.LocationSelected, BookSide.Revision, "book.xhtml", "" ) &&
+                !status.EndsWith( UiText.CheckedSourceSelectedSuffix, StringComparison.Ordinal ),
+                "The superseded Validation finding restored its location or reclaimed the editor" );
+            studio.CloseTestSession();
+        } );
         Test( "Validation failure clears result counters and a successful retry restores the real result",
             () =>
         {
