@@ -63,12 +63,13 @@ public sealed class ReferenceMap
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( library );
+        ct.ThrowIfCancellationRequested();
         var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
         var documents = book.Documents
             .Select( ( document, index ) => ( document.Path, index ) )
             .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );
         var sources = new CitationSourceMap( book, ct );
-        List<( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker )> placed = [];
+        List<Placement> placed = [];
         List<ReferenceCoordinateState> unresolved = [];
         foreach ( var state in library.Resolve( book, side ).Where( state => state.Coordinate.Scheme == definition.Id ) )
         {
@@ -82,26 +83,43 @@ public sealed class ReferenceMap
             var end = state is { End: { } last, Coordinate.End: { } anchor } && sources.Place( last, anchor ) is { } finish
                 ? new ReferencePlace( documents[ finish.Path ], finish.Path, finish.Offset + finish.Length )
                 : null;
-            placed.Add( ( state, new( documents[ start.Path ], start.Path, start.Offset ), end, start.Exact, start.Exact ? start.Offset : start.ContentStart ) );
+            placed.Add( new( state, new( documents[ start.Path ], start.Path, start.Offset ), end, start.Exact, start.Exact ? start.Offset : start.ContentStart ) );
         }
 
-        var ordered = placed
-            .Select( ( entry, index ) => ( Entry: entry, Index: index ) )
-            .OrderBy( item => item.Entry.Start.Document )
-            .ThenBy( item => item.Entry.Start.Offset )
-            .ThenBy( item => item.Index )
-            .Select( item => item.Entry )
-            .ToArray();
-        var bookEnd = book.Documents.Count == 0 ? new ReferencePlace( 0, "", 0 )
-            : new ReferencePlace( book.Documents.Count - 1, book.Documents[ ^ 1 ].Path, book.GetDocumentSource( book.Documents[ ^ 1 ].Path ).Length );
-        var extents = ordered.Select( entry => new ReferenceExtent( entry.State,
-            entry.Start,
-            entry.End ?? ordered.FirstOrDefault( next => entry.Start.Before( next.Start ) ).Start ?? bookEnd,
-            entry.Exact )
+        var extents = CompleteMilestones( placed, book, ct );
+        return new( definition, side, extents, [ .. unresolved ] );
+    }
+
+    private readonly record struct Placement( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker );
+
+    private static ImmutableArray<ReferenceExtent> CompleteMilestones( List<Placement> placed, Book book, CancellationToken ct )
+    {
+        ct.ThrowIfCancellationRequested();
+        if ( placed.Count == 0 )
+            return [];
+
+        // OrderBy is stable. Keep library order for equal starts and give them the same next distinct boundary.
+        var ordered = placed.OrderBy( entry => entry.Start.Document ).ThenBy( entry => entry.Start.Offset ).ToArray();
+        var last = book.Documents[ ^ 1 ].Path;
+        var boundary = new ReferencePlace( book.Documents.Count - 1, last, book.GetDocumentSource( last ).Length );
+        var extents = ImmutableArray.CreateBuilder<ReferenceExtent>( ordered.Length );
+        extents.Count = ordered.Length;
+        for ( var index = ordered.Length - 1; index >= 0; index -- )
         {
-            MarkerOffset = entry.Marker
-        } );
-        return new( definition, side, [ .. extents ], [ .. unresolved ] );
+            ct.ThrowIfCancellationRequested();
+            var entry = ordered[ index ];
+            if ( index + 1 < ordered.Length && entry.Start.Before( ordered[ index + 1 ].Start ) )
+            {
+                boundary = ordered[ index + 1 ].Start;
+            }
+
+            extents[ index ] = new( entry.State, entry.Start, entry.End ?? boundary, entry.Exact )
+            {
+                MarkerOffset = entry.Marker
+            };
+        }
+
+        return extents.MoveToImmutable();
     }
 
     /// <summary>The place of a source offset in a spine document of the revision, or null for a resource outside the spine.</summary>

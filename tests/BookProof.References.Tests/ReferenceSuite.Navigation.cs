@@ -81,6 +81,10 @@ internal sealed partial class ReferenceSuite
 
     private async Task ReferenceNavigationChecks()
     {
+        await Test( "Coincident milestones keep their library order and run to the next distinct place across chapters",
+            CoincidentMilestones );
+        await Test( "A cancelled reference map stops even when the requested side has no matching labels",
+            CancelledMap );
         await Test( "Canonical locators are found as labels and ranges in several schemes, and missing, unresolved, ambiguous and incomplete ones are reported",
             ReferenceLocatorLookup );
         await Test( "A selected quotation is copied as it reads with its locator in each chosen scheme, and uncovered or unusable selections are reported",
@@ -91,6 +95,44 @@ internal sealed partial class ReferenceSuite
             ReferenceExportRoundTrip );
         await Test( "A navigation document in the spine retains both its new marker and the page list that targets it",
             ExportInNavigationDocument );
+    }
+
+    // #608 and #659: the next distinct start ends every milestone at a shared place, never an explicit range.
+    private static async Task CoincidentMilestones()
+    {
+        var book = await LocatorBook();
+        var first = Coordinate( KantA, Label( "20" ), LocatorChapterOne, "b", "Zweiter Absatz" );
+        var second = Coordinate( KantA, Label( "21" ), LocatorChapterOne, "b", "Zweiter Absatz" );
+        var range = Coordinate( KantA, Label( "22" ), LocatorChapterOne, "b", "Zweiter Absatz" ) with
+        {
+            End = new( LocatorChapterOne, "b", "über Zeit.", 15 )
+        };
+        var last = Coordinate( KantA, Label( "23" ), LocatorChapterTwo, "d", "Vierter Absatz" );
+        var other = Coordinate( KantB, Label( "34" ), LocatorChapterOne, "c", "Dritter Absatz" );
+        var library = LocatorSystems() with
+        {
+            Coordinates = [ last, second, range, other, first ]
+        };
+        library.Validate();
+        var map = ReferenceMap.Build( book, library, KantA.Id );
+        Check( map.Extents.Select( extent => extent.Coordinate ).SequenceEqual( [ second, range, first, last ] ) );
+        var start = map.Extents[ 0 ].Start;
+        var next = map.Extents[ 3 ].Start;
+        Check( map.Extents[ 0 ].End == next && map.Extents[ 2 ].End == next && next.Path == LocatorChapterTwo );
+        Check( map.Extents[ 1 ].End == start with
+        {
+            Offset = start.Offset + "Zweiter Absatz über Zeit.".Length
+        } );
+        Check( map.Extents[ 3 ].End == new ReferencePlace( 2, LocatorGreek, book.GetDocumentSource( LocatorGreek ).Length ) );
+    }
+
+    // #659: an empty selection must honor the same cancellation contract as a populated map.
+    private static async Task CancelledMap()
+    {
+        var book = await LocatorBook();
+        var library = LocatorSystems();
+        var cancelled = new CancellationToken( true );
+        Check( Throws<OperationCanceledException>( () => ReferenceMap.Build( book, BookSide.Original, library, KantA.Id, cancelled ) ) );
     }
 
     // #608/#659: generating a page list from the original navigation source used to overwrite markers in that document.
