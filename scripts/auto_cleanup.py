@@ -95,6 +95,21 @@ def owned_paths(paths, owner, registry):
                                   else belongs(p, groups[owner]))]
 
 
+def formatter_inputs(paths):
+    # The formatter also owns AXAML layout and syntax-only safe C# files.
+    allowed = {p for p in paths if eligible(p) or p.endswith('.axaml') and p.startswith('src/')}
+    formatted = [p for p in sorted(allowed) if not set(PurePosixPath(p).parts).intersection(('Assets', 'bin', 'obj'))]
+    return allowed, formatted
+
+
+def integration_format_paths(paths, registry):
+    # Retain formatter-only paths even inside a module when its cleanup did not check them.
+    integrated = set(owned_paths(paths, 'integration', registry))
+    _, already_verified = formatter_inputs(p for p in paths if p not in integrated)
+    return sorted(p for p in set(paths).difference(already_verified)
+                  if p.endswith('.cs') or p.endswith('.axaml') and p.startswith('src/'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jb', required=True)
@@ -113,9 +128,7 @@ def main():
                  ([module['project']] if args.part == 'source' else [t['project'] for t in module['tests']])]
         owned = [p for p in owned if any(p.startswith(r) for r in roots)]
     paths = [p for p in owned if eligible(p)]
-    # The formatter also owns AXAML layout and syntax-only safe C# files.
-    allowed = {p for p in owned if (eligible(p) or p.endswith('.axaml') and p.startswith('src/'))}
-    formatted = [p for p in sorted(allowed) if not set(PurePosixPath(p).parts).intersection(('Assets', 'bin', 'obj'))]
+    allowed, formatted = formatter_inputs(owned)
     if not allowed:
         # A scoped inspection still needs its semantic model when there are no editable sources.
         if args.part != 'all':

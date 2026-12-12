@@ -419,9 +419,9 @@ jobs:
         id: single-view-build
         if: ${{ !cancelled() }}
         run: dotnet build tests/BookProof.SingleView.Tests -c Release -m:1 -p:BuildVersion=${{ needs.prepare.outputs.version }}
-      - name: Check formatting
+      - name: Check integration formatting
         if: ${{ !cancelled() }}
-        run: python3 scripts/format_code.py
+        run: python3 scripts/format_code.py --integration
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet run --project tests/BookProof.Tests -c Release --no-build

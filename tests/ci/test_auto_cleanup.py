@@ -10,7 +10,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from auto_cleanup import DIAGNOSTICS, MAX_CLEANUP_PASSES, check_changes, converge, eligible, main, owned_paths
+from auto_cleanup import (
+    DIAGNOSTICS, MAX_CLEANUP_PASSES, check_changes, converge, eligible, integration_format_paths, main, owned_paths,
+)
 
 
 class AutoCleanupTests(unittest.TestCase):
@@ -61,6 +63,17 @@ class AutoCleanupTests(unittest.TestCase):
         paths = ['src/A/A.cs', 'tests/A/Test.cs', 'src/App/B.cs', 'tests/Integration/Test.cs']
         self.assertEqual(paths[:2], owned_paths(paths, 'BookProof.Module.A', registry))
         self.assertEqual(paths[2:], owned_paths(paths, 'integration', registry))
+
+    # Issue #667: the integration formatter reuses verified module cleanup without losing formatter-only coverage.
+    def test_integration_format_retains_paths_not_checked_by_module_cleanup(self):
+        registry = {'modules': [{'id': 'BookProof.Module.A', 'project': 'src/A/A.csproj',
+                                 'tests': [{'project': 'tests/A/Tests.csproj'}]}]}
+        module = ['src/A/A.cs', 'tests/A/Test.cs', 'src/A/Main.axaml']
+        remaining = ['src/A/GlobalUsings.cs', 'src/A/Assets/Template.axaml', 'src/A/Generated.g.cs',
+                     'src/App/B.cs', 'tests/Integration/Test.cs', 'tools/BookProof.CodeMetrics/Program.cs']
+        paths = module + remaining + ['src/A/A.csproj']
+        self.assertEqual(sorted(remaining), integration_format_paths(paths, registry))
+        self.assertEqual(sorted(module + remaining), integration_format_paths(paths, {'modules': []}))
 
     # #670: Even a scope containing only generated files prepares the model InspectCode consumes.
     def test_scoped_cleanup_builds_the_inspection_model_without_editable_files(self):
