@@ -101,14 +101,12 @@ def plan(registry, files):
             raise ValueError(f'Module {name} must declare package-level tests')
         for test in tests:
             path = safe_path(test['project'])
-            if (path not in files or test['kind'] not in ('test', 'run')
+            if (path not in files or not path.endswith('.csproj') or test['kind'] not in ('test', 'run')
                     or 'macos' in test and (not isinstance(test['macos'], bool) or test['kind'] != 'run')
                     or path in test_projects or path in INTEGRATION_TESTS):
                 raise ValueError(f'Invalid or shared test project for {name}: {test}')
             claim(path)
             test_projects.add(path)
-        for pattern in m.get('inputs', []):
-            safe_path(pattern)
         modules[name.lower()] = m
     result, visiting = {}, set()
 
@@ -126,7 +124,7 @@ def plan(registry, files):
             visit(dependency)
         inputs = [str(PurePosixPath(m['project']).parent),
                   *(str(PurePosixPath(t['project']).parent) for t in m['tests']),
-                  *m.get('inputs', []), *GLOBAL_INPUTS]
+                  *(safe_path(pattern) for pattern in m.get('inputs', [])), *GLOBAL_INPUTS]
         source = {p: files[p] for p in sorted(files) if any(matches(p, x) for x in inputs)}
         deps = {result[d]['id']: result[d]['version'] for d in dependencies}
         fingerprint = digest({'module': m, 'files': source, 'dependencies': deps})
@@ -154,7 +152,7 @@ def plan(registry, files):
         contract_ids.add(name)
         test_projects.add(project)
         versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
-        scope = [str(PurePosixPath(project).parent), *test.get('inputs', []), *GLOBAL_INPUTS]
+        scope = [str(PurePosixPath(project).parent), *(safe_path(pattern) for pattern in test.get('inputs', [])), *GLOBAL_INPUTS]
         source = {p: files[p] for p in sorted(files) if any(matches(p, x) for x in scope)}
         contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions})})
     return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts}

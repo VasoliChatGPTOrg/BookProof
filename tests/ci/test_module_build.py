@@ -71,6 +71,39 @@ class ModuleBuildTests(unittest.TestCase):
         second = plan(registry, files)
         self.assertTrue(all(a['version'] != b['version'] for a, b in zip(first['modules'], second['modules'])))
 
+    def test_module_and_contract_fingerprints_track_normalized_shared_inputs(self):
+        # #667: changing a declared fixture invalidates its module or contract
+        # evidence, including paths written with a leading ./.
+        modules = [module('A'), module('B')]
+        modules[0]['inputs'] = ['./tests/Fixtures/Module']
+        contract = {'id': 'AB', 'project': 'tests/Contracts/AB.csproj', 'kind': 'run',
+                    'dependencies': ['BookProof.Module.A', 'BookProof.Module.B'],
+                    'inputs': ['./tests/Fixtures/Contract']}
+        registry = {'schema': 1, 'modules': modules, 'contracts': [contract]}
+        files = inputs(modules)
+        files['tests/Contracts/AB.csproj'] = ('100644', 'test')
+        files['tests/Fixtures/Module/input.txt'] = ('100644', 'old')
+        files['tests/Fixtures/Contract/input.txt'] = ('100644', 'old')
+        first = plan(registry, files)
+        files['tests/Fixtures/Contract/input.txt'] = ('100644', 'new')
+        changed_contract = plan(registry, files)
+        self.assertEqual(first['key'], changed_contract['key'])
+        self.assertNotEqual(first['contracts'][0]['key'], changed_contract['contracts'][0]['key'])
+        files['tests/Fixtures/Module/input.txt'] = ('100644', 'new')
+        changed_module = plan(registry, files)
+        self.assertNotEqual(first['modules'][0]['version'], changed_module['modules'][0]['version'])
+        self.assertEqual(first['modules'][1]['version'], changed_module['modules'][1]['version'])
+        contract['inputs'] = ['../fixtures']
+        with self.assertRaisesRegex(ValueError, 'Unsafe repository-relative path'):
+            plan(registry, files)
+
+    def test_module_tests_must_be_projects(self):
+        # #667: declaring a tracked fixture as the test host cannot satisfy module test ownership.
+        candidate = module('A')
+        candidate['tests'][0]['project'] = 'tests/A/fixture.txt'
+        with self.assertRaisesRegex(ValueError, 'Invalid or shared test project'):
+            plan({'schema': 1, 'modules': [candidate]}, inputs([candidate]))
+
     def test_missing_dependency_and_cycle_fail(self):
         for modules in ([module('A', ['B'])], [module('A', ['B']), module('B', ['A'])]):
             with self.assertRaises(ValueError):
