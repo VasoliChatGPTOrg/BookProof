@@ -222,12 +222,19 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'
+      - name: Identify the exact contract package inputs
+        id: contract-key
+        env:
+          CONTRACT_ID: ${{ matrix.contract.id }}
+        run: |
+          key=$(python3 scripts/module_build.py contract-key --contract "$CONTRACT_ID")
+          echo "key=$key" >> "$GITHUB_OUTPUT"
       - name: Restore exact verified contract-test evidence
         id: contract-cache
         uses: actions/cache/restore@v5
         with:
           path: .bookproof/contract-results/${{ matrix.contract.id }}.json
-          key: bookproof-contract-v1-${{ matrix.contract.key }}
+          key: bookproof-contract-v2-${{ steps.contract-key.outputs.key }}
       - name: Verify or run the declared contract against locked packages
         env:
           CONTRACT_ID: ${{ matrix.contract.id }}
@@ -237,7 +244,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: .bookproof/contract-results/${{ matrix.contract.id }}.json
-          key: bookproof-contract-v1-${{ matrix.contract.key }}
+          key: bookproof-contract-v2-${{ steps.contract-key.outputs.key }}
 
   # Mandatory integrated cleanup after verified module and contract tests.
   autofix:

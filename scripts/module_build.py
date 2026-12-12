@@ -541,12 +541,28 @@ def verify(root):
     write_references(root, expected)
 
 
-def run_contract(root, composition, name):
-    contract = next(t for t in composition['contracts'] if t['id'] == name)
+def contract_evidence_key(root, contract):
+    """Identify the exact locked package bytes consumed by this contract."""
+    lock = json.loads((root / WORK / 'composition.lock.json').read_text())
+    modules = {module['id'].lower(): module for module in lock['modules']}
+    packages = {}
+    pending = list(contract['dependencies'])
+    while pending:
+        module = modules[pending.pop().lower()]
+        if module['id'] in packages:
+            continue
+        packages[module['id']] = module['sha256']
+        pending.extend(module['dependencies'])
+    return digest({'contract': contract['key'], 'packages': packages})
+
+
+def run_contract(root, contract):
+    name = contract['id']
+    key = contract_evidence_key(root, contract)
     receipt = root / '.bookproof/contract-results' / (name + '.json')
     if receipt.is_file():
         try:
-            if json.loads(receipt.read_text()) == {'key': contract['key']}:
+            if json.loads(receipt.read_text()) == {'key': key}:
                 print(f'Reused verified contract {name}')
                 return
         except (OSError, ValueError):
@@ -560,7 +576,7 @@ def run_contract(root, composition, name):
     else:
         invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build', '-p:' + owner)
     receipt.parent.mkdir(parents=True, exist_ok=True)
-    receipt.write_text(json.dumps({'key': contract['key']}))
+    receipt.write_text(json.dumps({'key': key}))
 
 
 def native_test_matrix(composition):
@@ -572,7 +588,7 @@ def native_test_matrix(composition):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'cache-status'))
+    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'contract', 'contract-key', 'cache-status'))
     parser.add_argument('--jb', default='jb')
     parser.add_argument('--codeql')
     parser.add_argument('--contract')
@@ -585,9 +601,15 @@ def main():
         verify(ROOT)
         return
     composition = plan(json.loads((ROOT / REGISTRY).read_text()), tracked(ROOT))
-    if args.mode == 'contract':
-        verify(ROOT)
-        run_contract(ROOT, composition, args.contract)
+    if args.mode in ('contract', 'contract-key'):
+        contract = next((test for test in composition['contracts'] if test['id'] == args.contract), None)
+        if contract is None:
+            parser.error('--contract must name a declared contract')
+        if args.mode == 'contract-key':
+            print(contract_evidence_key(ROOT, contract))
+        else:
+            verify(ROOT)
+            run_contract(ROOT, contract)
         return
     if args.mode == 'plan':
         macos = native_test_matrix(composition)
@@ -597,7 +619,7 @@ def main():
                    'has_macos_module_tests': 'true' if macos else 'false',
                    'macos_module_matrix': json.dumps(macos),
                    'has_contract_tests': 'true' if composition['contracts'] else 'false',
-                   'contract_matrix': json.dumps([{'id': t['id'], 'key': t['key']} for t in composition['contracts']]),
+                   'contract_matrix': json.dumps([{'id': t['id']} for t in composition['contracts']]),
                    'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}
         print(f"{len(composition['modules'])} registered modules")
         if os.environ.get('GITHUB_OUTPUT'):
