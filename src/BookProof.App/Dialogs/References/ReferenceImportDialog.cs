@@ -33,24 +33,13 @@ internal sealed class ReferenceImportDialog : StudioDialog
                 ReferenceImportScope.Local => local,
                 _ => null
             };
-            import.IsEnabled = preview is { Added.IsEmpty: false };
+            import.IsEnabled = preview is { CanImport: true };
             summary.IsVisible = preview is not null;
             titles.IsVisible = import.IsEnabled;
             if ( preview is null )
                 return;
-            var total = preview.Added.Length + preview.Duplicates + preview.Conflicts + preview.Invalid;
-            summary.Text = UiText.Format( ReferenceUiText.ReferenceImportSummary, total, preview.Added.Length, preview.Duplicates, preview.Conflicts,
-                preview.Invalid );
-            titles.Text = string.Join( Environment.NewLine, preview.Added.Take( 8 ).Select( item => PreviewTitle( item.Metadata.Title ?? item.Key.Item ) ) );
+            summary.Text = preview.Summary;
+            titles.Text = preview.Titles;
         }
-    }
-
-    private static string PreviewTitle( string title )
-    {
-        const int limit = 160;
-        if ( title.Length <= limit )
-            return title;
-        var length = char.IsHighSurrogate( title[ limit - 2 ] ) ? limit - 2 : limit - 1;
-        return title[ .. length ] + "…";
     }
 }

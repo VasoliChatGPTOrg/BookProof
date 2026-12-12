@@ -3,11 +3,6 @@ using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.References;
 
-internal enum ReferenceImportScope
-{
-    Project, Local
-}
-
 /// <summary>The saved selection, available styles and sample from the same project snapshot.</summary>
 internal sealed record CitationStyleOptions( ImmutableArray<CitationStyleOption> Bundled, CitationStyleResolution Saved, string? Locale, CitationStylePreview Preview )
 {

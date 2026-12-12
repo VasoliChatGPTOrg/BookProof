@@ -79,8 +79,26 @@ public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, i
 
 public sealed record ReferenceImportPreview( ImmutableArray<BibliographicItem> Added, int Duplicates, int Conflicts, int Invalid )
 {
+    private const int ShownTitles = 8;
+
+    public bool CanImport => !Added.IsEmpty;
+
+    public string Summary => ReferenceUiText.Format( ReferenceUiText.ReferenceImportSummary,
+        Added.Length + Duplicates + Conflicts + Invalid, Added.Length, Duplicates, Conflicts, Invalid );
+
+    public string Titles => string.Join( Environment.NewLine, Added.Take( ShownTitles ).Select( item => PreviewTitle( item.Metadata.Title ?? item.Key.Item ) ) );
+
     public CitationLibrary Apply( CitationLibrary target ) => target with
     {
         Items = target.Items.AddRange( Added )
     };
+
+    private static string PreviewTitle( string title )
+    {
+        const int limit = 160;
+        if ( title.Length <= limit )
+            return title;
+        var length = char.IsHighSurrogate( title[ limit - 2 ] ) ? limit - 2 : limit - 1;
+        return title[ .. length ] + "…";
+    }
 }
