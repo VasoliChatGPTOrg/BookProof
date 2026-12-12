@@ -3,6 +3,7 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Pdf;
+using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Core;
 using BookProofApp = Vipl.BookProof.App.App;
@@ -27,6 +28,16 @@ internal sealed partial class SingleViewSuite( string? output )
 
     internal int Run()
     {
+        // #522, #667 and build 1163: single-view heads ship the PeachPDF notices in the app without loading the desktop Print module.
+        Test( "Single-view reads both PeachPDF notices from its own resources",
+            () =>
+        {
+            Check( BundledAssets.License( "PEACHPDF-LICENSE.txt" ).Contains( "Justin Haygood", StringComparison.Ordinal ),
+                "The bundled PeachPDF license is missing its copyright holder" );
+            Check( BundledAssets.License( "PEACHPDF-THIRD-PARTY-LICENSES.md" ).Contains( "Hyphenation patterns", StringComparison.Ordinal ),
+                "The bundled PeachPDF notices are missing the hyphenation patterns" );
+        } );
+
         var report = output is null ? null : new GuiCaptureReport( output );
         foreach ( var ( name, width, height, touch ) in FormFactors )
         {

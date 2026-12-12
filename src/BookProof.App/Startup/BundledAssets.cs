@@ -1,5 +1,8 @@
 using System.Reflection;
 using System.Text;
+#if !SINGLE_VIEW
+using Vipl.BookProof.Print;
+#endif
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -45,7 +48,7 @@ internal static class BundledAssets
     {
 #if !SINGLE_VIEW
         if ( name.StartsWith( "PEACHPDF-", StringComparison.Ordinal ) )
-            return typeof( Vipl.BookProof.Print.BookPrintService ).Assembly;
+            return typeof( BookPrintService ).Assembly;
 #endif
         return typeof( App ).Assembly;
     }

@@ -1,4 +1,3 @@
-using Avalonia.Input.Raw;
 using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
 using InputPointer = Avalonia.Input.Pointer;

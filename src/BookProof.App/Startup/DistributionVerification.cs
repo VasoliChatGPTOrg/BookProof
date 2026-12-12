@@ -3,10 +3,12 @@ using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using HarfBuzzSharp;
 using PDFtoImage;
 using SkiaSharp;
 using Svg.Skia;
 using Vipl.BookProof.Core.Localization;
+using Buffer = HarfBuzzSharp.Buffer;
 using RenderOptions = PDFtoImage.RenderOptions;
 
 namespace Vipl.BookProof.App.Startup;
@@ -98,10 +100,10 @@ internal static partial class DistributionVerification
     private static int VerifyShaping( byte[] fontBytes )
     {
         using var stream = new MemoryStream( fontBytes );
-        using var blob = HarfBuzzSharp.Blob.FromStream( stream );
-        using var face = new HarfBuzzSharp.Face( blob, 0 );
-        using var font = new HarfBuzzSharp.Font( face );
-        using var buffer = new HarfBuzzSharp.Buffer();
+        using var blob = Blob.FromStream( stream );
+        using var face = new Face( blob, 0 );
+        using var font = new Font( face );
+        using var buffer = new Buffer();
         var sample = "BookProof"u8;
         buffer.AddUtf8( sample );
         buffer.GuessSegmentProperties();

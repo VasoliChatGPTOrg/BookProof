@@ -1,4 +1,7 @@
 using Vipl.BookProof.Modules;
+#if BOOKPROOF_LEXICON
+using Vipl.BookProof.App.Lexicon;
+#endif
 
 namespace Vipl.BookProof.App.Startup;
 
@@ -8,7 +11,7 @@ internal static class FullStudioModules
     internal static ImmutableArray<IBookProofModule> Modules { get; } =
     [
 #if BOOKPROOF_LEXICON
-        new Lexicon.DictionaryModule()
+        new DictionaryModule()
 #endif
     ];
 }

@@ -1,3 +1,4 @@
+using System.Text;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Vipl.BookProof.App.Shell.Panels;
@@ -139,7 +140,7 @@ internal sealed partial class GuiSuite
         Check( !importing.IsCompleted, "The import did not wait for the selected profile file" );
         var editedProfile = PrintProfiles.Set( panel.Profile, "gutter", PrintSettingValue.Of( 6m ) );
         studio.ChangePrintProfile( editedProfile, UiText.Format( UiText.PrintSettingsUseProfile, editedProfile.Name ) );
-        read.SetResult( [ .. System.Text.Encoding.UTF8.GetBytes( newer ) ] );
+        read.SetResult( [ .. Encoding.UTF8.GetBytes( newer ) ] );
         Pump( importing );
         studio.Files.ReadResource = null;
         Check( panel.Profile == editedProfile && PrintProfileFile.Restore( studio.State.PrintProfile ) == editedProfile &&
