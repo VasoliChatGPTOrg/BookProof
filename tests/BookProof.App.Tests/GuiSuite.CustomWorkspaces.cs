@@ -126,6 +126,37 @@ internal sealed partial class GuiSuite
         }
     } );
 
+    // #646, #632: an imported button with a dynamic prefix but no layout name must stay visible
+    // as an unresolved placement. Import, opening and the router must all agree about the missing target.
+    private void IncompleteWorkspaceCommand() => Test( "Dynamic workspace placement with a missing layout name stays disabled",
+        () =>
+        {
+            const string incomplete = "layout-named:";
+            var ( studio, preserved, _, _ ) = OpenWithoutPreference( "workspaces.json" );
+            var file = Path.Combine( TempDirectory, "missing-layout.bpworkspace" );
+            ExportTo( studio, "workspace-export", file );
+            var saved = CustomWorkspaceFile.Parse( File.ReadAllText( file ), _ => true ).Workspace;
+            CustomRibbonGroup group = new( "layouts", "Layouts", [ new( incomplete, RibbonCommandSize.Icon ) ] );
+            var desk = saved with
+            {
+                Id = "imported-layout",
+                Name = "Imported layout",
+                InitialTab = "layouts-tab",
+                Ribbons = [ new( "layouts-tab", "My layouts", [ group ] ) ]
+            };
+            File.WriteAllText( file, CustomWorkspaceFile.Serialize( desk ) );
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( file );
+            Execute( studio, "workspace-import" );
+            Check( studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportedUnresolved, desk.Name, 1, incomplete ),
+                "The import recognized an incomplete layout command: " + studio.GlobalStatus.Text );
+            Execute( studio, "workspace-custom:" + desk.Id );
+            studio.UpdateLayout();
+            var tab = studio.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag as string == desk.InitialTab );
+            var unresolved = tab.GetLogicalDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-unresolved-command" ) );
+            Check( !unresolved.IsEnabled && !studio.HandlesCommand( incomplete ) && preserved() && studio.Session.HasDrafts );
+            studio.CloseTestSession();
+        } );
+
     private void WorkspaceDesignerWorkflow() => Test( "The ribbon editor builds a workspace's own tab from the command catalog by buttons alone, previews it with the ribbon's renderer, drags a placement, undoes an edit, refuses a taken name, and keeps nothing when cancelled",
         () =>
     {

@@ -95,6 +95,7 @@ internal sealed partial class GuiSuite : IDisposable
         PinnedDocumentTabs();
         NamedLayoutsWorkflow();
         CustomWorkspaceWorkflow();
+        IncompleteWorkspaceCommand();
         WorkspaceDesignerWorkflow();
         PrintRibbons();
         ReadingRibbons();

@@ -24,9 +24,6 @@ public sealed partial class StudioWindow
 
     internal IEnumerable<string> KeptWorkspaceNames() => KeptWorkspaces().Select( workspace => workspace.Name );
 
-    /// <summary>Whether the application registers the command or lists it; a workspace may place either.</summary>
-    private bool KnownCommand( string id ) => _commandRouter.HasHandler( id ) || StudioCommandCatalog.Definitions.Any( definition => definition.Id == id );
-
     /// <summary>
     /// The open workspace as a definition: the open custom workspace with the arrangement it has now, or the built-in one
     /// with its tabs, the tab it shows and its arrangement of panels and views.
@@ -81,7 +78,7 @@ public sealed partial class StudioWindow
         try
         {
             var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-            var read = CustomWorkspaceFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ), KnownCommand );
+            var read = CustomWorkspaceFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ), _commandRouter.IsKnown );
             var kept = KeptWorkspaces();
             var collision = WorkspaceCollision.Replace;
             if ( CustomWorkspaces.Collisions( kept, read.Workspace ).Length > 0 )
@@ -143,7 +140,7 @@ public sealed partial class StudioWindow
         }
 
         ShowCustomWorkspace( workspace );
-        var unresolved = CustomWorkspaces.PlacedCommands( workspace ).Distinct( StringComparer.Ordinal ).Count( command => !KnownCommand( command ) );
+        var unresolved = CustomWorkspaces.PlacedCommands( workspace ).Distinct( StringComparer.Ordinal ).Count( command => !_commandRouter.IsKnown( command ) );
         GlobalStatus.Text = unresolved == 0
             ? UiText.Format( UiText.WorkspaceOpened, workspace.Name )
             : UiText.Format( UiText.CustomWorkspaceOpenedUnresolved, workspace.Name, unresolved );
@@ -230,7 +227,7 @@ public sealed partial class StudioWindow
     private Control PlacedCommand( CustomCommandPlacement placement )
     {
         var id = placement.Command;
-        if ( !KnownCommand( id ) )
+        if ( !_commandRouter.IsKnown( id ) )
         {
             var missing = new Button
             {

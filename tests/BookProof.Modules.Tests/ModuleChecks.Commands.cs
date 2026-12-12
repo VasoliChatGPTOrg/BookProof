@@ -48,6 +48,45 @@ internal static partial class ModuleChecks
                 Check( Throws<InvalidOperationException>( () => CommandCatalog.VerifyPlacements( items, new[] { ( ( Surface ) int.MaxValue, "edit" ) } ) ) );
             } );
 
+        // #646, #632: an imported workspace may name a dynamic namespace without an item.
+        // It must stay unresolved and never reach an action that expects a target after the prefix.
+        test( "Empty dynamic targets fail placement validation and cannot run a prefix handler",
+            () =>
+            {
+                CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                List<string> executed = [];
+                commands.RegisterPrefix( "layout-named:",
+                    id =>
+                    {
+                        executed.Add( id );
+                        return Task.CompletedTask;
+                    } );
+                foreach ( var id in new[] { "layout-named:", "layout-named:  ", "layout-named:\t" } )
+                {
+                    Check( !commands.IsKnown( id ) && !commands.HasHandler( id ), "A command without a layout was considered executable" );
+                    Check( Throws<InvalidOperationException>( () => commands.VerifyHandlers( [ id ], [] ) ) );
+                    commands.ExecuteAsync( id ).GetAwaiter().GetResult();
+                }
+                const string target = "layout-named:Reading desk";
+                commands.VerifyHandlers( [ target ], [] );
+                commands.ExecuteAsync( target ).GetAwaiter().GetResult();
+                Check( executed.SequenceEqual( [ target ] ) );
+            } );
+
+        // #646: a smaller edition still recognizes a declared optional command, and explicit
+        // registrations keep priority even when their ID is exactly a dynamic namespace.
+        test( "Workspace command discovery preserves optional entries and exact bindings",
+            () =>
+            {
+                Declaration optional = new( "tool:provider", "Unavailable" );
+                CommandRegistry<Declaration> commands = new( () => null, () => [ optional ] );
+                commands.RegisterPrefix( "tool:", _ => Task.CompletedTask );
+                Check( commands.IsKnown( optional.Id ) && !commands.HasHandler( optional.Id ) );
+                Check( commands.IsKnown( "tool:reader" ) && !commands.IsKnown( "Tool:reader" ) );
+                commands.Register( "tool:", () => Task.CompletedTask, () => "Exact" );
+                Check( commands.IsKnown( "tool:" ) && commands.Unavailable( "tool:" ) == "Exact" );
+            } );
+
         // #646 and #632: a dynamic namespace must have exactly one owner regardless of registration order.
         test( "Overlapping prefixes cannot reroute an action or shadow an exact binding",
             () =>

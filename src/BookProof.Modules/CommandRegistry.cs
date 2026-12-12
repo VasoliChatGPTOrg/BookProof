@@ -93,8 +93,20 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
 
     private static Func<string, string?>? ForEveryId( Func<string?>? availability ) => availability is null ? null : _ => availability();
 
-    private Binding? Resolve( string id ) => _handlers.GetValueOrDefault( id ) ??
-        ( _catalogIds.Contains( id ) ? null : _prefixes.FirstOrDefault( item => id.StartsWith( item.Prefix, StringComparison.Ordinal ) ).Binding );
+    private Binding? Resolve( string id )
+    {
+        if ( _handlers.TryGetValue( id, out var exact ) || _catalogIds.Contains( id ) )
+            return exact;
+        foreach ( var ( prefix, binding ) in _prefixes )
+        {
+            if ( id.StartsWith( prefix, StringComparison.Ordinal ) && !id.AsSpan( prefix.Length ).IsWhiteSpace() )
+                return binding;
+        }
+        return null;
+    }
+
+    /// <summary>Saved workspaces may place a declared command even when its optional handler is absent.</summary>
+    public bool IsKnown( string id ) => _catalogIds.Contains( id ) || HasHandler( id );
 
     public bool HasHandler( string id ) => Resolve( id ) is not null;
 
