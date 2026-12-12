@@ -147,6 +147,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await CitationEditingChecks();
         await CitationStyleChecks();
         await ReferenceUsageChecks();
+        await Test( "Reference rows translate known locator labels and preserve unfamiliar terms", ReferenceLabels );
         await RepeatedCitationLocations();
         await ReferenceCaptureChecks();
         await ReferenceNavigationChecks();

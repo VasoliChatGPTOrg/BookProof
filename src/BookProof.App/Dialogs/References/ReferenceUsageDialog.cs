@@ -1,51 +1,5 @@
 namespace Vipl.BookProof.App.Dialogs.References;
 
-/// <summary>The wording of the used sources, shared by the dialog and its checks.</summary>
-internal static class ReferenceUsageText
-{
-    internal static string Summary( ReferenceUsage usage ) => UiText.Format( ReferenceUiText.ReferenceUsageSummary, usage.References.Length, usage.Used, usage.Unused, usage.Citations, usage.NotFound );
-
-    internal static string Row( UsedReference reference )
-    {
-        var record = CitationRecordText.Describe( reference.Item );
-        return reference.Locations.IsEmpty ? UiText.Format( ReferenceUiText.ReferenceUsageUnusedRow, record ) : UiText.Format( ReferenceUiText.ReferenceUsageSourceRow, record, reference.Locations.Length );
-    }
-
-    /// <summary>A found place with its position in reading order and its own locator, or a lost place with what happened to its text.</summary>
-    internal static string Row( ReferenceLocation location )
-    {
-        var anchor = location.Occurrence.Anchor;
-        if ( !location.Found )
-            return UiText.Format( ReferenceUiText.ReferenceUsageLostRow, anchor.Path, anchor.Text, Problem( location.Status ) );
-        var place = UiText.Format( ReferenceUiText.ReferenceUsageLocationRow, location.Order, anchor.Path, anchor.Text );
-        return location.Item is { LocatorType: { } type, LocatorValue: { } value }
-            ? UiText.Format( ReferenceUiText.ReferenceUsageLocatorRow, place, CitationRecordText.Locators().FirstOrDefault( locator => locator.Type == type ).Label ?? type, value )
-            : place;
-    }
-
-    /// <summary>What the record itself states beyond its row: kind, container, identifiers, language and where it was imported from.</summary>
-    internal static string Details( BibliographicItem item )
-    {
-        var metadata = item.Metadata;
-        string?[] parts = [ metadata.Type,
-            metadata.Container,
-            Labelled( "DOI", metadata.Doi ),
-            Labelled( "ISBN", metadata.Isbn ),
-            Labelled( "ISSN", metadata.Issn ),
-            metadata.Language,
-            UiText.Format( ReferenceUiText.ReferenceUsageOrigin, item.Key.Provider, item.Key.Library ) ];
-        return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
-        string? Labelled( string label, string? value ) => string.IsNullOrWhiteSpace( value ) ? null : label + " " + value;
-    }
-
-    private static string Problem( CitationAnchorStatus status ) => status switch
-    {
-        CitationAnchorStatus.Ambiguous => ReferenceUiText.ReferenceUsageAmbiguous,
-        CitationAnchorStatus.TextChanged => ReferenceUiText.ReferenceUsageTextChanged,
-        _ => ReferenceUiText.ReferenceUsageMissing
-    };
-}
-
 /// <summary>
 /// Shows the records of the project's own library with the places of the revision that cite each (#467). Choosing a
 /// source lists its places in reading order with their locators and states the record's details; a place whose text
