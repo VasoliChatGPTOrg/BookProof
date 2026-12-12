@@ -6,6 +6,7 @@
   <Project Path="src/BookProof.Modules/BookProof.Modules.csproj" />
   <Project Path="src/BookProof.Findings/BookProof.Findings.csproj" />
   <Project Path="src/BookProof.Workspaces.Accessibility/BookProof.Workspaces.Accessibility.csproj" />
+  <Project Path="src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj" />
   <Project Path="src/BookProof.References/BookProof.References.csproj" />
   <Project Path="src/BookProof.Zotero/BookProof.Zotero.csproj" />
   <Project Path="src/BookProof.Lexicon/BookProof.Lexicon.csproj" />
@@ -18,6 +19,7 @@
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />
   <Project Path="tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj" />
   <Project Path="tests/BookProof.Workspaces.Accessibility.Tests/BookProof.Workspaces.Accessibility.Tests.csproj" />
+  <Project Path="tests/BookProof.Workspaces.Review.Tests/BookProof.Workspaces.Review.Tests.csproj" />
   <Project Path="tests/BookProof.References.Tests/BookProof.References.Tests.csproj" />
   <Project Path="tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj" />
   <Project Path="tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj" />

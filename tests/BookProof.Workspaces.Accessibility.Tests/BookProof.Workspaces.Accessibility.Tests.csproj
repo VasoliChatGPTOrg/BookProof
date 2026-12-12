@@ -4,6 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../BookProof.Workspaces.TestFixtures/WorkspaceChecks.cs" Link="WorkspaceChecks.cs" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Accessibility" ProjectPath="../../src/BookProof.Workspaces.Accessibility/BookProof.Workspaces.Accessibility.csproj" />
   </ItemGroup>
 </Project>

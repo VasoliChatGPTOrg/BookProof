@@ -29,7 +29,7 @@
     "Reading": null,
     "Print": null,
     "Structure": null,
-    "Review": null,
+    "Review": "BookProof.Module.Workspaces.Review",
     "Publishing": null,
     "Styles": null,
     "References": null,
@@ -44,9 +44,24 @@
       "project": "src/BookProof.Workspaces.Accessibility/BookProof.Workspaces.Accessibility.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Accessibility.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Accessibility.Tests/BookProof.Workspaces.Accessibility.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Workspaces.Review",
+      "version": "1.0.0",
+      "project": "src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj",
+      "assets": ["lib/net11.0/BookProof.Workspaces.Review.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Workspaces.Review.Tests/BookProof.Workspaces.Review.Tests.csproj",
           "kind": "run"
         }
       ]

@@ -317,23 +317,28 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m['version'] for m in plan(registry, files)['modules']}
         changed = {**files, path: (files[path][0], 'b' * 40)}
         after = plan(registry, changed)['modules']
-        # #647 adds a second independent implementer to the #645 graph of bc41a137.
-        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Workspaces.Accessibility'},
+        # #647 extends bc41a137's exact consumer set with each independently built workspace.
+        layouts = {owner for owner in registry['workspaces'].values() if owner}
+        self.assertTrue({'BookProof.Module.Workspaces.Accessibility', 'BookProof.Module.Workspaces.Review'} <= layouts)
+        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
-    def test_accessibility_workspace_does_not_rebuild_the_features_it_uses(self):
-        # #647 and #643: the layout is a leaf and the shared command handlers remain independent.
+    def test_workspace_edits_rebuild_only_the_owning_layout(self):
+        # #647 and #643: extend fe54f9f4's Accessibility isolation check to every layout.
+        # Each production and test edit must leave the shared handlers and other workspaces reusable.
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
-        owner = registry['workspaces']['Accessibility']
         before = {m['id']: m for m in plan(registry, files)['modules']}
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], before[owner]['dependencies'])
-        for path in ('src/BookProof.Workspaces.Accessibility/AccessibilityWorkspaceModule.cs',
-                     'tests/BookProof.Workspaces.Accessibility.Tests/Program.cs'):
-            with self.subTest(path=path):
-                changed = {**files, path: (files[path][0], 'c' * 40)}
-                after = plan(registry, changed)['modules']
-                self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
+        for name, owner in registry['workspaces'].items():
+            if not owner:
+                continue
+            self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], before[owner]['dependencies'])
+            for path in (f'src/BookProof.Workspaces.{name}/{name}WorkspaceModule.cs',
+                         f'tests/BookProof.Workspaces.{name}.Tests/Program.cs'):
+                with self.subTest(path=path):
+                    changed = {**files, path: (files[path][0], 'c' * 40)}
+                    after = plan(registry, changed)['modules']
+                    self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
 
     def test_reference_edits_rebuild_only_the_owner_and_its_consumers(self):
         # MOD-16 (#659): an import or reader change invalidates the optional provider,

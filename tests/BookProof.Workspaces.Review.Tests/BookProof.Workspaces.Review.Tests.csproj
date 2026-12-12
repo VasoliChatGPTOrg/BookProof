@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../BookProof.Workspaces.TestFixtures/WorkspaceChecks.cs" Link="WorkspaceChecks.cs" />
+    <BookProofModuleReference Include="BookProof.Module.Workspaces.Review" ProjectPath="../../src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj" />
+  </ItemGroup>
+</Project>

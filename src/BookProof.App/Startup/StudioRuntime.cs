@@ -117,7 +117,7 @@ internal sealed class StudioRuntime : IDisposable
         var services = new ServiceCollection();
         services.AddSingleton<IConfiguration>( configuration );
         // Unmigrated workspaces still use the original presets. Extracted workspaces register through the edition manifest.
-        foreach ( var workspace in WorkspaceCatalog.BuiltIn.Where( workspace => workspace.Kind != WorkspaceKind.Accessibility ) )
+        foreach ( var workspace in WorkspaceCatalog.BuiltIn.Where( workspace => workspace.Kind is not ( WorkspaceKind.Accessibility or WorkspaceKind.Review ) ) )
         {
             services.AddSingleton( workspace );
         }
