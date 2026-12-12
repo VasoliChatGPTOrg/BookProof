@@ -4,6 +4,30 @@ namespace Vipl.BookProof.Lexicon.Tests;
 
 internal static partial class LexiconChecks
 {
+    // #653, #440: the dialog must not offer an online page for an empty query or crash while a pasted word is incomplete.
+    private static Task InvalidWordLookup()
+    {
+        foreach ( var input in new[]
+        {
+            ".", "..", " — ", "\uD800", "a\uDC00"
+        } )
+        {
+            Check( Find( [], input, "sr" ).Status == LexicalLookupStatus.NoWord );
+            Check( OnlineLexicalLookup.Address( input, "sr" ) is null );
+        }
+
+        const string decomposed = " rec\u030C ";
+        Check( Find( [], decomposed, "sr" ).Word == "reč" );
+        Check( OnlineLexicalLookup.Address( decomposed, "sr-Latn" )?.AbsolutePath == "/wiki/re%C4%8D" );
+        // MediaWiki Manual:Page_title counts UTF-8 bytes, independently of the length accepted by System.Uri.
+        var stem = new string( 'ч', 127 );
+        Check( OnlineLexicalLookup.Address( stem + "a", "sr" ) is not null );
+        Check( OnlineLexicalLookup.Address( stem + "ч", "sr" ) is null );
+        Check( Find( [], stem + "ч", "sr" ).Status == LexicalLookupStatus.NoDictionary );
+        Check( OnlineLexicalLookup.Address( new string( 'a', 70_000 ), "en" ) is null );
+        return Task.CompletedTask;
+    }
+
     private static async Task StaleRemoval( string folder )
     {
         var path = Path.Combine( folder, "missing.ifo" );

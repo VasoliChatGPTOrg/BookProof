@@ -255,10 +255,25 @@ public static partial class LexicalLookup
         return same.IsEmpty ? [ .. all.Where( dictionary => Primary( dictionary.Info.Language ) is null ) ] : same;
     }
 
+    /// <summary>One normalization rule for offline lookup and the optional online page, including partially entered UTF-16.</summary>
+    internal static bool TryQuery( string? word, out string query )
+    {
+        try
+        {
+            query = word?.Trim().Normalize( NormalizationForm.FormC ) ?? "";
+        }
+        catch ( ArgumentException )
+        {
+            query = "";
+            return false;
+        }
+
+        return query.EnumerateRunes().Any( IsWordRune );
+    }
+
     public static LexicalLookupResult Find( IEnumerable<ILexicalDictionary> dictionaries, string word, string? language, Func<string, string?> otherSerbianScript, CancellationToken cancellationToken = default )
     {
-        var query = word.Trim().Normalize( NormalizationForm.FormC );
-        if ( !query.EnumerateRunes().Any( IsWordRune ) )
+        if ( !TryQuery( word, out var query ) )
             return new( LexicalLookupStatus.NoWord, query, language, [] );
         var nearest = Nearest( dictionaries, language );
         if ( nearest.IsEmpty )

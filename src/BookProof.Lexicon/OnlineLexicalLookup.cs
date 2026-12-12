@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.Lexicon;
 
 /// <summary>
@@ -11,13 +13,19 @@ public static class OnlineLexicalLookup
 
     private const string Host = "wiktionary.org";
 
+    // https://www.mediawiki.org/wiki/Manual:Page_title limits a base name before URI escaping.
+    private const int MaximumTitleBytes = 255;
+
     private const int ShortestSubtag = 2, LongestSubtag = 3;
 
-    /// <summary>The page of <paramref name="word"/> in the edition of <paramref name="language"/>; null without a word.</summary>
+    /// <summary>The page of <paramref name="word"/> in the edition of <paramref name="language"/>; null without a word or a usable address.</summary>
     public static Uri? Address( string? word, string? language )
     {
-        var sought = word?.Trim().Normalize();
-        return string.IsNullOrEmpty( sought ) ? null : new( $"https://{Edition( language )}.{Host}/wiki/{Uri.EscapeDataString( sought )}" );
+        if ( !LexicalLookup.TryQuery( word, out var sought ) || Encoding.UTF8.GetByteCount( sought ) > MaximumTitleBytes )
+            return null;
+
+        var url = $"https://{Edition( language )}.{Host}/wiki/{Uri.EscapeDataString( sought )}";
+        return Uri.TryCreate( url, UriKind.Absolute, out var address ) ? address : null;
     }
 
     private static string Edition( string? language )
