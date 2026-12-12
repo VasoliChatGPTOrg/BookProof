@@ -1403,6 +1403,9 @@ AFTER
   <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
     <value>EPUB 2 requires the spine to point to a manifest NCX item.</value>
   </data>
+  <data name="BibliographyNeedsNcxNavigationMap" xml:space="preserve">
+    <value>The NCX must contain a navigation map before a bibliography chapter can be linked from it.</value>
+  </data>
   <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
     <value>The EPUB 2 NCX must contain a navigation map with at least one entry.</value>
   </data>

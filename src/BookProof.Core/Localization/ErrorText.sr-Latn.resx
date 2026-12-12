@@ -1403,6 +1403,9 @@ POSLE
   <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
     <value>EPUB 2 zahteva da redosled čitanja pokazuje na NCX stavku u manifestu.</value>
   </data>
+  <data name="BibliographyNeedsNcxNavigationMap" xml:space="preserve">
+    <value>NCX dokument mora da sadrži navigacionu mapu da bi mogao da poveže poglavlje bibliografije.</value>
+  </data>
   <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
     <value>EPUB 2 NCX mora da sadrži navigacionu mapu sa najmanje jednom stavkom.</value>
   </data>

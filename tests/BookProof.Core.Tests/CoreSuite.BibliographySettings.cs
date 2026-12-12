@@ -226,6 +226,60 @@ internal sealed partial class CoreSuite
                     "A book without a usable TOC was partly changed" );
             } );
 
+        // Issue #393: an EPUB 3 file can still declare a legacy NCX for older readers. Update both navigation resources
+        // in the same edit. If the NCX cannot be updated, the staged navigation and new chapter must not be committed.
+        await Test( "An EPUB 3 bibliography keeps its XHTML and NCX contents in sync and undoes them together",
+            async () =>
+            {
+                const string navPath = "nav.xhtml", ncxPath = "legacy/contents.ncx";
+                const string ncx = """
+                    <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><navMap>
+                      <navPoint id="chapter" playOrder="1"><navLabel><text>Chapter</text></navLabel><content src="../book.xhtml"/></navPoint>
+                    </navMap></ncx>
+                    """;
+                const string expectedEntry = """<navPoint id="bookproof-bibliography" playOrder="2"><navLabel><text>Izvori &amp; dela</text></navLabel><content src="../bibliography.xhtml"/></navPoint>""";
+                var nav = HtmlChapter( """<nav xmlns:epub="http://www.idpf.org/2007/ops" epub:type="toc"><ol><li><a href="book.xhtml">Chapter</a></li></ol></nav>""" );
+                var book = await WithNcx( ncx );
+                var ( session, bibliography ) = StandaloneBibliography( book );
+                var path = await session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument );
+                var exported = await Book.LoadBytesAsync( "hybrid-export.epub", await session.Project.After!.ExportBytesAsync() );
+                var expectedNcx = ncx.Replace( "</navMap>", expectedEntry + "</navMap>", StringComparison.Ordinal );
+                Check( exported.GetResourceSource( ncxPath ) == expectedNcx, "Export lost the NCX link or rewrote its earlier entries" );
+                var targets = TableOfContents.Read( exported ).Entries.Select( entry => entry.Href );
+                Check( targets.SequenceEqual( [ "book.xhtml", path ] ) && exported.FindDocument( path ) is not null,
+                    "The EPUB 3 contents did not link to both exported chapters" );
+                await session.UndoAsync();
+                var restored = session.Project.After!;
+                Check( restored.GetResourceSource( ncxPath ) == ncx && restored.GetDocumentSource( navPath ) == nav && !restored.Resources.ContainsKey( path ),
+                    "Undo did not remove both navigation links along with the bibliography" );
+
+                const string unavailable = """<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"/>""";
+                var ( refused, preview ) = StandaloneBibliography( await WithNcx( unavailable ) );
+                await RefreshRefused( () => refused.PlaceBibliographyAsync( preview, BibliographyPlacement.OwnDocument ), ErrorText.BibliographyNeedsNcxNavigationMap );
+                var untouched = refused.Project.After!;
+                Check( !untouched.Resources.ContainsKey( path ) && untouched.GetDocumentSource( navPath ) == nav && untouched.GetResourceSource( ncxPath ) == unavailable,
+                    "The failed NCX update committed a bibliography or changed the XHTML contents" );
+                return;
+
+                Task<Book> WithNcx( string contents ) => EpubBook( "hybrid.epub", "package.opf", new Dictionary<string, string>
+                {
+                    [ "package.opf" ] = """
+                        <package xmlns="http://www.idpf.org/2007/opf" version="3.0">
+                          <metadata/>
+                          <manifest>
+                            <item id="chapter" href="book.xhtml" media-type="application/xhtml+xml"/>
+                            <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+                            <item id="ncx" href="legacy/contents.ncx" media-type="application/x-dtbncx+xml"/>
+                          </manifest>
+                          <spine toc="ncx"><itemref idref="chapter"/></spine>
+                        </package>
+                        """,
+                    [ "book.xhtml" ] = HtmlChapter( "<p>Chapter text.</p>" ),
+                    [ navPath ] = nav,
+                    [ ncxPath ] = contents
+                } );
+            } );
+
         // Issue #393 (atomic manifest, spine and navigation updates): older books keep an NCX. The appended entry shares
         // its ordering with page targets and chooses an unused ID without editing any previous point or list.
         // Its generated XHTML container must use the EPUB 2 vocabulary and remain available to Refresh.

@@ -16,7 +16,7 @@ internal static class NcxContents
         var source = book.GetResourceSource( ncxPath );
         var elements = SourceXml.Read( source, ct ).ToArray();
         var map = elements.FirstOrDefault( element => element is { Namespace: XmlNamespaces.Ncx, Local: NavigationMap, Depth: 1, Empty: false } )
-            ?? throw new BookOperationRefusedException( ErrorText.Epub2RequiresNcxNavigationMap );
+            ?? throw new BookOperationRefusedException( ErrorText.BibliographyNeedsNcxNavigationMap );
         var prefix = map.Name[ .. ^ map.Local.Length ];
         var id = FreeId( elements );
         var order = LargestPlayOrder( elements );
