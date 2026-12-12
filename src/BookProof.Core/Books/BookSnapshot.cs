@@ -90,11 +90,11 @@ public sealed class BookSnapshot
     }
 
     /// <summary>
-    /// A copy for export whose named documents hold other XHTML (#608 reference markers); the book is not touched. Its class reference
-    /// index is the captured one, so the copy is exported, never restored.
+    /// A copy for export with the named XHTML documents encoded as UTF-8. Its class reference index remains the captured index.
     /// </summary>
-    internal BookSnapshot WithDocuments( IReadOnlyDictionary<string, string> sources ) => sources.Count == 0 ? this : new( this, _resources.SetItems( sources
-        .Select( entry => KeyValuePair.Create( entry.Key, ImmutableArray.Create( Encoding.UTF8.GetBytes( entry.Value ) ) ) ) ) );
+    internal BookSnapshot WithDocuments( IReadOnlyDictionary<string, string> sources ) => sources.Count == 0 ? this : new( this,
+        _resources.SetItems( sources
+        .Select( entry => KeyValuePair.Create( entry.Key, ImmutableArray.Create( Encoding.UTF8.GetBytes( XmlSyntax.NormalizeEncoding( entry.Value ) ) ) ) ) ) );
 
     /// <summary>Captures the book as it is now; call it on the thread that owns the book.</summary>
     public static BookSnapshot Capture( Book book, CancellationToken ct = default )

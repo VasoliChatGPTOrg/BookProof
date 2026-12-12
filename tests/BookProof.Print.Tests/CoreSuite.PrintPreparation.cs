@@ -127,6 +127,26 @@ internal sealed partial class CoreSuite
                 }
             } );
 
+        // Issue #444: a transformed legacy chapter's XML declaration and bytes must agree in the output copy.
+        await Test( "Print rules rewrite the declared encoding of the changed output copy",
+            async () =>
+            {
+                const string legacy = "<?xml version='1.0' encoding='ISO-8859-1'?><html xmlns='http://www.w3.org/1999/xhtml'><head><title>Chapitre</title></head><body><p>Café avant.</p><!-- <?xml encoding='ISO-8859-1'?> --></body></html>";
+                var book = await PrintContentsBook( null, "<p>Café avant.</p>" );
+                var path = book.Documents[ 0 ].Path;
+                book.Resources[ path ] = [ .. Encoding.Latin1.GetBytes( legacy ) ];
+                var original = ResourceBytes( book );
+                var profile = PrintProfiles.WithRules( PrintProfileStating(), [ new( PrintRuleKind.Text, true, "avant", "après" ) ] );
+                var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
+                Check( prepared.Book.TryGetResource( path, out var changed ) && Book.Decode( changed ) is var source &&
+                       source.StartsWith( "<?xml version='1.0' encoding='utf-8'?>", StringComparison.Ordinal ) &&
+                       source.Contains( "<p>Café après.</p><!-- <?xml encoding='ISO-8859-1'?> -->", StringComparison.Ordinal ),
+                    "The encoded output copy lost accents or rewrote the author's encoding example" );
+                var printed = await PrintOnA6( book, profile );
+                Check( PdfPageTexts( printed ).Any( page => page.Contains( "Café après.", StringComparison.Ordinal ) ) && PrintLeftBook( book, original ),
+                    "The PDF did not preserve the prepared French text or printing changed the original bytes" );
+            } );
+
         // Issues #444 and #690: broken navigation cannot stop preparation or let a heuristic join away a possible anchor.
         await Test( "Print reports unreadable navigation and preserves possible link targets during preparation",
             async () =>
