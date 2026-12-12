@@ -3,13 +3,6 @@ using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.References;
 
-/// <summary>The saved selection, available styles and sample from the same project snapshot.</summary>
-internal sealed record CitationStyleOptions( ImmutableArray<CitationStyleOption> Bundled, CitationStyleResolution Saved, string? Locale, CitationStylePreview Preview )
-{
-    internal static CitationStyleOptions Read( CitationLibrary library, Book revision, CancellationToken ct ) =>
-        new( CitationStyleCatalog.Bundled, CitationStyleCatalog.Resolve( library, ct ), library.StyleLocale, new( library, revision, ct ) );
-}
-
 internal interface IReferenceDialogs
 {
     Task<ReferenceImportScope?> ImportReferencesAsync( Window owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project );

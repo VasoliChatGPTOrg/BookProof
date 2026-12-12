@@ -9,16 +9,7 @@ namespace Vipl.BookProof.App.Dialogs.References;
 /// </summary>
 internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 {
-    /// <summary>The most processor findings the dialog lists; the count names the rest.</summary>
-    private const int ShownFindings = 5;
-
-    /// <summary>The length of an ISO 8601 date at the start of a style's info/updated value.</summary>
-    private const int UpdatedDateLength = 10;
-
-    private readonly List<CitationStyleOption> _styles;
-    private readonly CitationStyleResolution _saved;
-    private readonly string? _savedLocale;
-    private readonly CitationStylePreview _preview;
+    private readonly CitationStyleOptions _options;
     private readonly Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> _readStyleFile;
     private readonly LatestOperation _previews = new();
     private readonly LatestOperation _imports = new();
@@ -42,15 +33,8 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     internal CitationStyleDialog( CitationStyleOptions options, Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> readStyleFile )
     {
-        _saved = options.Saved;
-        _savedLocale = options.Locale;
-        _preview = options.Preview;
+        _options = options;
         _readStyleFile = readStyleFile;
-        _styles = [ .. options.Bundled ];
-        if ( _saved.Option is { Origin: CitationStyleOrigin.Imported } imported )
-        {
-            _styles.Add( imported );
-        }
 
         Title = UiText.RibbonCitationStyle;
         Classes.Add( StudioClasses.CitationStyleDialog );
@@ -64,7 +48,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
             },
             ReferenceUiText.CitationStyleList );
         var import = ActionButton( "CitationStyleImport", ReferenceUiText.CitationStyleImport, () => Importing = ImportAsync() );
-        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions( _savedLocale ), _savedLocale, ReferenceUiText.CitationStyleLocale );
+        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions(), options.Locale, ReferenceUiText.CitationStyleLocale );
         Register( "CitationStyleDetails", _details );
         Register( "CitationStyleProblem", _problem );
         Register( "CitationStylePreviewCitations", _citationText );
@@ -100,7 +84,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         _search.TextChanged += ( _, _ ) => ShowStyles();
         _list.SelectionChanged += ( _, _ ) => Changed();
         _locale.SelectionChanged += ( _, _ ) => Changed();
-        _problem.Text = _saved.Problem ?? "";
+        _problem.Text = options.Saved.Problem ?? "";
         ShowStyles();
     }
 
@@ -117,33 +101,15 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private CitationStyleChoice? Choice() => Selected is { } style ? new( style, Locale ) : null;
 
-    private static DialogOption<string?>[] LocaleOptions( string? saved )
-    {
-        List<DialogOption<string?>> options = [ new( null, ReferenceUiText.CitationStyleLocaleDefault ), .. CitationStyleCatalog.Locales.Select( locale => new DialogOption<string?>( locale, LocaleName( locale ) ) ) ];
-        if ( saved is not null && options.All( option => option.Value != saved ) )
-        {
-            options.Add( new( saved, saved ) );
-        }
-        return [ .. options ];
-    }
-
-    private static string LocaleName( string locale ) => locale switch
-    {
-        "en-US" => ReferenceUiText.CitationLocaleEnglishUnitedStates,
-        "sr-Latn-RS" => ReferenceUiText.CitationLocaleSerbianLatin,
-        "sr-Cyrl-RS" => ReferenceUiText.CitationLocaleSerbianCyrillic,
-        _ => locale
-    };
+    private DialogOption<string?>[] LocaleOptions() =>
+        [ new( null, ReferenceUiText.CitationStyleLocaleDefault ),
+            .. _options.Locales.Select( locale => new DialogOption<string?>( locale, CitationStyleText.LocaleName( locale ) ) ) ];
 
     /// <summary>Lists the styles whose title or ID contains the search text, keeping the selection while it is listed.</summary>
     private void ShowStyles( CitationStyleOption? select = null )
     {
-        var selected = select ?? Selected ?? _saved.Option;
-        var query = _search.Text?.Trim() ?? "";
-        var rows = _styles
-            .Where( style => query.Length == 0 || style.Title.Contains( query, StringComparison.CurrentCultureIgnoreCase ) || style.Id.Contains( query, StringComparison.OrdinalIgnoreCase ) )
-            .Select( style => new ViewChoice<CitationStyleOption>( style, Caption( style ) ) )
-            .ToArray();
+        var selected = select ?? Selected ?? _options.Saved.Option;
+        var rows = _options.Search( _search.Text ).Select( style => new ViewChoice<CitationStyleOption>( style, _options.Caption( style ) ) ).ToArray();
         _showing = true;
         _list.ItemsSource = rows;
         _list.SelectedItem = rows.FirstOrDefault( row => row.Value == selected );
@@ -151,18 +117,12 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         Changed();
     }
 
-    private string Caption( CitationStyleOption style )
-    {
-        var title = style.Origin == CitationStyleOrigin.Imported ? UiText.Format( ReferenceUiText.CitationStyleImported, style.Title ) : style.Title;
-        return style == _saved.Option ? UiText.Format( ReferenceUiText.CitationStyleProjectMarker, title ) : title;
-    }
-
     private void Changed()
     {
         if ( _showing )
             return;
         var choice = Choice();
-        _use.IsEnabled = choice is not null && ( choice.Option != _saved.Option || choice.Locale != _savedLocale || _saved.VersionChanged );
+        _use.IsEnabled = _options.CanChoose( choice );
         if ( choice is null )
         {
             _details.Text = _list.ItemCount == 0 ? ReferenceUiText.CitationStyleNoMatch : "";
@@ -172,34 +132,16 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
             return;
         }
 
-        var style = choice.Option.Style;
-        _details.Text = UiText.Format( ReferenceUiText.CitationStyleDetails,
-            choice.Option.Origin == CitationStyleOrigin.Bundled ? ReferenceUiText.CitationStyleOriginBundled : ReferenceUiText.CitationStyleOriginImported,
-            FormatName( style.CitationFormat ),
-            style.Updated is { Length: >= UpdatedDateLength } updated ? updated[ .. UpdatedDateLength ] : style.Updated ?? "" );
-        if ( choice.Option == _saved.Option && _saved.VersionChanged )
-        {
-            _details.Text += Environment.NewLine + UiText.Format( ReferenceUiText.CitationStyleVersionChanged, _saved.Option.Style.Updated ?? "" );
-        }
+        _details.Text = CitationStyleText.Details( choice.Option, _options.Saved );
         Previewing = _previews.RunAsync( ticket => PreviewAsync( choice, ticket ) );
     }
-
-    internal static string FormatName( string? format ) => format switch
-    {
-        "author-date" => ReferenceUiText.CitationFormatAuthorDate,
-        "author" => ReferenceUiText.CitationFormatAuthor,
-        "numeric" => ReferenceUiText.CitationFormatNumeric,
-        "label" => ReferenceUiText.CitationFormatLabel,
-        "note" => ReferenceUiText.CitationFormatNote,
-        _ => ReferenceUiText.CitationFormatUnknown
-    };
 
     private async Task PreviewAsync( CitationStyleChoice choice, LatestOperation.Ticket ticket )
     {
         CslRendering rendering;
         try
         {
-            rendering = await Task.Run( () => _preview.Render( choice, ticket.Token ), ticket.Token );
+            rendering = await Task.Run( () => _options.Preview.Render( choice, ticket.Token ), ticket.Token );
         }
         catch ( InvalidDataException error )
         {
@@ -217,20 +159,16 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private void ShowPreview( CslRendering rendering, bool hasBibliography )
     {
-        var heading = _preview.CitationCount > 0 ? UiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _preview.CitationCount )
+        var heading = _options.Preview.CitationCount > 0 ? UiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _options.Preview.CitationCount )
             : rendering.Bibliography.IsEmpty ? ReferenceUiText.CitationStylePreviewEmpty : ReferenceUiText.CitationStylePreviewLibrary;
-        _citationsHeading.Text = _preview.Unresolved > 0 ? heading + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, _preview.Unresolved ) : heading;
+        _citationsHeading.Text = _options.Preview.Unresolved > 0 ? heading + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, _options.Preview.Unresolved ) : heading;
         _citationText.Text = string.Join( Environment.NewLine, rendering.Citations.Select( citation => citation.Text ) );
         // An entry the style leaves empty, such as a kind of record its bibliography omits, is named among the findings instead.
         _bibliographyText.Text = hasBibliography
             ? string.Join( Environment.NewLine, rendering.Bibliography.Where( entry => entry.Text.Length > 0 ).Select( entry => entry.Text ) )
             : ReferenceUiText.CitationStylePreviewNoBibliography;
-        _findings.Text = FindingsText( rendering.Findings );
+        _findings.Text = CitationStyleText.Findings( rendering.Findings );
     }
-
-    /// <summary>What a preview leaves unrendered: the count and the first findings, or that it renders everything it uses.</summary>
-    internal static string FindingsText( ImmutableArray<CslFinding> findings ) => findings.IsEmpty ? ReferenceUiText.CitationStyleAllRendered : string.Join( Environment.NewLine,
-        [ UiText.Format( ReferenceUiText.CitationStyleFindings, findings.Length ), .. findings.Take( ShownFindings ).Select( finding => "• " + finding.Message ) ] );
 
     private void ShowPreviewFailure( string message )
     {
@@ -262,18 +200,9 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         if ( imported is null || !ticket.IsCurrent )
             return;
 
-        // The saved imported style read again from the same file stays the one entry for it; another file with its ID replaces it.
-        if ( _saved.Option is { Origin: CitationStyleOrigin.Imported } saved && saved.Id == imported.Id && saved.Source == imported.Source )
-        {
-            imported = saved;
-        }
-        _styles.RemoveAll( style => style.Origin == CitationStyleOrigin.Imported && style.Id == imported.Id && style != _saved.Option );
-        if ( !_styles.Contains( imported ) )
-        {
-            _styles.Add( imported );
-        }
+        var selected = _options.Offer( imported );
         _problem.Text = "";
         _search.Text = "";
-        ShowStyles( imported );
+        ShowStyles( selected );
     } );
 }

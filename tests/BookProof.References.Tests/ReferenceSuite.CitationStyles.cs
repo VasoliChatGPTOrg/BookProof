@@ -6,6 +6,9 @@ internal sealed partial class ReferenceSuite
 {
     private async Task CitationStyleChecks()
     {
+        await Test( "Style search keeps the saved style and offers one replacement per imported ID", ReimportStyle );
+        await Test( "Style, bibliography and refresh previews share the finding count and first five messages", PreviewFindings );
+
         // Issue #392 (switching style previews affected generated citations; queries/preview/cancel leave dirty/history unchanged;
         // persist project style ID/version and locale): previewing must not touch the book, and committing a style changes only the
         // project setting as one undoable step that survives saving and reopening.

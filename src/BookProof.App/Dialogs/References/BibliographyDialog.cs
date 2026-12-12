@@ -43,7 +43,7 @@ internal sealed class BibliographyDialog : StudioDialog
             summaryText,
             entriesTitle,
             Register( "BibliographyEntries", WrappedText( string.Join( Environment.NewLine, entries ) ) ),
-            Register( "BibliographyFindings", WrappedText( CitationStyleDialog.FindingsText( preview.Findings ) ) ) );
+            Register( "BibliographyFindings", WrappedText( CitationStyleText.Findings( preview.Findings ) ) ) );
         Content = ScrollingForm( [ DialogTitle( Title ), Register( "BibliographyIntro", WrappedText( intro ) ) ], insert, fields );
         heading.TextChanged += ( _, _ ) =>
         {

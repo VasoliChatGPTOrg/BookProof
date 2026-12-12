@@ -54,7 +54,7 @@ internal sealed class BibliographySettingsDialog : StudioDialog
         var fields = FormFields( headingLabel,
             _heading,
             Pair( ReferenceUiText.BibliographyHeadingLevel, _level, ReferenceUiText.BibliographyPlacement, _placement ),
-            Register( "BibliographySettingsFormat", WrappedText( StyleText( style, styleProblem ) ) ),
+            Register( "BibliographySettingsFormat", WrappedText( CitationStyleText.Bibliography( style, styleProblem ) ) ),
             DialogTitle( ReferenceUiText.BibliographySettingsPreview ),
             _preview,
             new TextBlock
@@ -86,16 +86,6 @@ internal sealed class BibliographySettingsDialog : StudioDialog
         {
             AdditionalItems = [ .. _additionalItems.Items.OfType<ViewChoice<BibliographicKey>>().Where( selected.Contains ).Select( item => item.Value ) ]
         };
-    }
-
-    /// <summary>The citation format the project style defines, and whether it has a bibliography at all; a saved style that cannot be read names its problem.</summary>
-    private static string StyleText( CitationStyleOption? style, string? problem )
-    {
-        if ( style is null )
-            return problem ?? "";
-        var text = UiText.Format( ReferenceUiText.BibliographySettingsCitationFormat, CitationStyleDialog.FormatName( style.Style.CitationFormat ),
-            style.Style.IsNoteStyle ? ReferenceUiText.BibliographySettingsNoteStyle : ReferenceUiText.BibliographySettingsInTextStyle, style.Title );
-        return style.Style.HasBibliography ? text : text + Environment.NewLine + UiText.Format( ReferenceUiText.BibliographySettingsNoBibliography, style.Title );
     }
 
     /// <summary>Shows the heading markup the settings write and where Insert bibliography places it; Use needs a valid heading.</summary>

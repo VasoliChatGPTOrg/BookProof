@@ -34,7 +34,7 @@ internal sealed class CitationRefreshDialog : StudioDialog
             changes,
             SectionTitle( ReferenceUiText.RefreshCitationsKept ),
             Register( "CitationRefreshKept", WrappedText( kept ) ),
-            Register( "CitationRefreshFindings", WrappedText( CitationStyleDialog.FindingsText( plan.Findings ) ) ) );
+            Register( "CitationRefreshFindings", WrappedText( CitationStyleText.Findings( plan.Findings ) ) ) );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( ReferenceUiText.RefreshCitationsIntro, plan.Style, plan.Language ) ) ], apply, fields );
     }
 
