@@ -39,9 +39,35 @@ class CommandMatrixTests(unittest.TestCase):
         sources = [command_matrix.CATALOG, *command_matrix.CATALOG_PARTS.values()]
         definitions = [line for path in sources for line in path.read_text(encoding='utf-8').splitlines()
                        if re.match(r'^\s*new\( "', line)]
+        # #646: count the declared command list independently of discovery through FullStudioModules.
+        for path in (ROOT / 'src/BookProof.App').rglob('*Module.cs'):
+            text = path.read_text(encoding='utf-8')
+            if 'IStudioCommandModule' in text:
+                commands = text.split('IEnumerable<CommandDefinition> Definitions =>', 1)[1].split(';', 1)[0]
+                definitions.extend(re.findall(r'\bnew\(', commands))
         identifiers = [row['id'] for row in self.rows]
         self.assertEqual(len(definitions), len(identifiers))
         self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')
+
+    def test_module_command_has_its_typed_handler_and_all_surfaces(self):
+        # #653/#646: dictionary lookup disappeared from #471 when its metadata moved to the Lexicon module.
+        row = next(row for row in self.rows if row['id'] == 'dictionary-lookup')
+        self.assertEqual('Review', row['category'])
+        self.assertTrue(row['registered'])
+        self.assertEqual(['src/BookProof.App/Lexicon/DictionaryLookupCommand.cs'], row['handlers'])
+        self.assertCountEqual(['StudioWindow.ReadingRibbons.cs', 'StudioWindow.WorkspaceRibbon.cs',
+                               'StudioWindow.DesignContextMenu.cs'], [Path(path).name for path in row['placements']])
+
+    def test_module_definition_alone_does_not_prove_registration(self):
+        # #646: a handler's constant may still be referenced by metadata after its registration disappears.
+        directory = ROOT / 'src/BookProof.App/Lexicon'
+        module = directory / 'DictionaryModule.cs'
+        handler = directory / 'DictionaryLookupCommand.cs'
+        sources = {path: path.read_text(encoding='utf-8') for path in (command_matrix.COMPOSITION, module, handler)}
+        sources[module] = sources[module].replace('services.AddSingleton<IStudioContentCommand, DictionaryLookupCommand>();', '')
+        definitions, handlers, _ = command_matrix.module_catalog(sources)
+        self.assertIn(('dictionary-lookup', 'Review'), command_matrix.catalog(definitions))
+        self.assertNotIn('dictionary-lookup', handlers)
 
     def test_every_row_has_a_category(self):
         self.assertEqual([], [row['id'] for row in self.rows if not row['category']])

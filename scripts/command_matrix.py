@@ -7,8 +7,9 @@ The matrix is evidence for issue #471. It is derived from the sources, so it can
     python3 scripts/command_matrix.py --check    # exit 1 when the file is out of date
 
 A command's identifier is searched as a string literal. A handler is a file that registers the identifier with the
-command router, by the literal or by a constant declared for it; a command registered from a table instead lists the
-window files that name it. A placement is a file of the ribbons, menus or workspace bars that names it.
+command router, by the literal or by a constant declared for it, or a content handler registered by a module.
+A command registered from a table instead lists the window files that name it. A placement is a ribbon, menu or
+workspace file that names the command or consumes the surface contributed by its module.
 A test is a test file that names it. Naming is not proof of behaviour; the matrix says where to look. The application
 itself verifies at startup that every catalog command has a handler (CommandRouter.VerifyCatalog).
 """
@@ -21,6 +22,8 @@ CATALOG = ROOT / 'src/BookProof.App/Commands/StudioCommandCatalog.cs'
 CATALOG_PARTS = {
     '.. ReferenceCommands.Definitions,': ROOT / 'src/BookProof.App/References/ReferenceCommands.cs',
 }
+COMPOSITION = ROOT / 'src/BookProof.App/Startup/FullStudioModules.cs'
+MODULE_DEFINITIONS = '.. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Definitions ),'
 MATRIX = ROOT / 'docs/design/workspaces-v17/command-matrix.md'
 COVERAGE = sorted((ROOT / 'docs/design').glob('*/command-coverage.md'))
 SOURCES = (ROOT / 'src',)
@@ -40,18 +43,41 @@ def files(folders):
                 yield path
 
 
-def catalog():
+def module_catalog(sources):
+    """Expand the full edition's command modules in startup order, resolving each ID in its declaring type."""
+    modules = {path.stem: path for path, text in sources.items() if 'IStudioCommandModule' in text}
+    definitions = []
+    handlers = {}
+    surfaces = {}
+    for name in re.findall(r'new (\w+Module)\(\)', sources[COMPOSITION]):
+        if name not in modules:
+            continue
+        path = modules[name]
+        text = sources[path]
+        for command in sorted(set(re.findall(r'\b(\w+)\.CommandId\b', text))):
+            owner = path.with_name(command + '.cs')
+            identifier = dict(CONSTANT.findall(sources[owner]))['CommandId']
+            if f'AddSingleton<IStudioContentCommand, {command}>()' in text:
+                handlers.setdefault(identifier, []).append(owner)
+            text = re.sub(rf'\b{command}\.CommandId\b', f'"{identifier}"', text)
+        for surface, identifier in re.findall(r'\( (StudioCommandSurface\.\w+), "([a-z0-9-]+)" \)', text):
+            surfaces.setdefault(identifier, set()).add(surface)
+        definitions.append(text)
+    return '\n'.join(definitions), handlers, surfaces
+
+
+def catalog(module_definitions):
     """The identifiers of the catalog in its order, each with the name of its category resource."""
     source = CATALOG.read_text(encoding='utf-8')
     for marker, path in CATALOG_PARTS.items():
         source = source.replace(marker, path.read_text(encoding='utf-8'))
-    return DEFINITION.findall(source)
+    return DEFINITION.findall(source.replace(MODULE_DEFINITIONS, module_definitions))
 
 
-def registered(text, names):
+def registered(statements, names):
     """Whether the text registers the command with the router under one of its names: the literal or a constant."""
-    statements = [statement for statement in text.split(';') if REGISTER.search(statement)]
-    return any(re.search(r'(?<![\w"])' + re.escape(name) + r'(?![\w"])', statement) for name in names for statement in statements)
+    return any(name in statement and re.search(r'(?<![\w"])' + re.escape(name) + r'(?![\w"])', statement)
+               for name in names for statement in statements)
 
 
 def relative(path):
@@ -66,12 +92,20 @@ def rows():
     for text in sources.values():
         for name, value in CONSTANT.findall(text):
             constants.setdefault(value, set()).add(name)
-    for identifier, category in catalog():
+    definitions, module_handlers, surfaces = module_catalog(sources)
+    registrations = {path: [statement for statement in text.split(';') if REGISTER.search(statement)]
+                     for path, text in sources.items() if REGISTER.search(text)}
+    placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}
+    placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}
+    for identifier, category in catalog(definitions):
         literal = f'"{identifier}"'
-        names = [literal, *sorted(constants.get(identifier, ()))]
+        # Each typed handler owns its CommandId. A bare CommandId in another class cannot register this one.
+        names = [literal, *sorted(constants.get(identifier, set()) - {'CommandId'})]
         naming = [path for path, text in sources.items() if literal in text]
-        placements = [path for path in naming if any(part in path.as_posix() for part in PLACEMENT_PARTS)]
-        handlers = [path for path, text in sources.items() if registered(text, names)]
+        placements = [path for path, text in placement_sources.items()
+                      if literal in text or not placement_surfaces[path].isdisjoint(surfaces.get(identifier, ()))]
+        handlers = [path for path, statements in registrations.items() if registered(statements, names)]
+        handlers.extend(module_handlers.get(identifier, ()))
         yield {
             'id': identifier,
             'category': category,
