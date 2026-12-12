@@ -128,6 +128,34 @@ internal static class LexiconChecks
         Task<StarDictDictionary> Load() => ReadDictionaryAsync( path, "en" );
     }
 
+    private static async Task CheckDeclaredFormCount( string folder )
+    {
+        var path = WriteStarDict( folder, "forms", [ ( "bank", "a riverbank"u8.ToArray() ) ], forms: [ ( "banks", 0 ), ( "riverbank", 0 ) ] );
+        var header = File.ReadAllText( path );
+        File.AppendAllText( path, "synwordcount=2\n" );
+        var dictionary = await ReadDictionaryAsync( path, "en" );
+        Check( dictionary.Find( "banks" ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ] &&
+               dictionary.Find( "riverbank" ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ],
+            "The declared form count counted headwords instead of synonym entries" );
+
+        var formPath = Path.ChangeExtension( path, ".syn" );
+        using ( var forms = File.OpenWrite( formPath ) )
+        {
+            forms.SetLength( "banks"u8.Length + 1 + sizeof( uint ) );
+        }
+        const string damaged = "The StarDict file forms.syn is damaged.";
+        Check( await Refuses<InvalidDataException>( Load, damaged ), "A shortened form file matched the original count" );
+        File.Delete( formPath );
+        Check( await Refuses<InvalidDataException>( Load, damaged ), "Missing forms matched a nonzero declared count" );
+
+        File.WriteAllText( path, header );
+        var legacy = await Load();
+        Check( legacy.Find( "bank" ) is [ { Kind: LexicalMatchKind.Exact } ], "A header without a declared synonym count was refused" );
+        return;
+
+        Task<StarDictDictionary> Load() => ReadDictionaryAsync( path, "en" );
+    }
+
     internal static async Task<int> RunAsync()
     {
         var failed = 0;
@@ -262,6 +290,11 @@ internal static class LexiconChecks
                 Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( path, "en" ), "The StarDict file gzip-index.idx.gz is damaged." ),
                     "The compressed byte count was accepted as the declared uncompressed index size" );
             } ) );
+
+        // Issues #440 and #653: StarDictFileFormat sections {2} and {4} record the number of synonym entries in the
+        // header. Losing a whole entry or the form file must be reported even when the headwords are still readable.
+        await Test( "StarDict checks the declared synonym count and still reads older headers without it",
+            () => InLexiconFolder( CheckDeclaredFormCount ) );
 
         // #440 and #653: the packaged library manages saved dictionaries through a source store. A refused write
         // or cancelled import must leave the saved list and open dictionaries intact. Warm reads also honor cancellation,

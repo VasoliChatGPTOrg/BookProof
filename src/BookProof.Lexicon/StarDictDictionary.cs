@@ -19,7 +19,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
     private const string IndexExtension = ".idx", CompressedIndexExtension = ".idx.gz", ArticlesExtension = ".dict", CompressedArticlesExtension = ".dict.dz", FormsExtension = ".syn";
     private const string VersionKey = "version", NameKey = "bookname", OffsetBitsKey = "idxoffsetbits", SequenceKey = "sametypesequence";
     private const string AuthorKey = "author", DescriptionKey = "description";
-    private const string IndexSizeKey = "idxfilesize", WordCountKey = "wordcount";
+    private const string IndexSizeKey = "idxfilesize", WordCountKey = "wordcount", FormCountKey = "synwordcount";
     private const string WideOffsets = "64";
     private static readonly ImmutableHashSet<string> SupportedVersions = [ "2.4.2", "3.0.0" ];
 
@@ -69,13 +69,13 @@ public sealed class StarDictDictionary : ILexicalDictionary
         var settings = ReadInfo( infoPath, await File.ReadAllTextAsync( Existing( infoPath ), Encoding.UTF8, cancellationToken ).ConfigureAwait( false ) );
         var wide = settings.GetValueOrDefault( OffsetBitsKey ) == WideOffsets;
         var ( indexPath, index ) = await ReadIndexFileAsync( stem, cancellationToken ).ConfigureAwait( false );
-        ValidateIndexTotal( settings, IndexSizeKey, index.Length, indexPath );
+        ValidateDeclaredTotal( settings, IndexSizeKey, index.Length, indexPath );
         var plain = File.Exists( stem + ArticlesExtension );
         var articlesPath = plain ? stem + ArticlesExtension : Existing( stem + CompressedArticlesExtension );
         var inflated = plain ? null : await InflateAsync( articlesPath, cancellationToken ).ConfigureAwait( false );
         var articleBytes = inflated?.LongLength ?? new FileInfo( articlesPath ).Length;
         var articles = ReadIndex( indexPath, index, wide, ( ulong ) articleBytes, cancellationToken );
-        ValidateIndexTotal( settings, WordCountKey, articles.Length, indexPath );
+        ValidateDeclaredTotal( settings, WordCountKey, articles.Length, indexPath );
         var info = new LexicalDictionaryInfo( settings.GetValueOrDefault( NameKey, Path.GetFileNameWithoutExtension( infoPath ) ),
             string.IsNullOrWhiteSpace( language ) ? null : normalizeLanguage( language ),
             articles.Length,
@@ -83,14 +83,16 @@ public sealed class StarDictDictionary : ILexicalDictionary
             settings.GetValueOrDefault( DescriptionKey, "" ),
             infoPath );
         var dictionary = new StarDictDictionary( info, articles, articlesPath, inflated, settings.GetValueOrDefault( SequenceKey ), cancellationToken );
-        if ( File.Exists( stem + FormsExtension ) )
+        var formsPath = stem + FormsExtension;
+        var formCount = 0;
+        if ( File.Exists( formsPath ) )
         {
-            var formsPath = stem + FormsExtension;
             var forms = await ReadMemoryFileAsync( formsPath, cancellationToken ).ConfigureAwait( false );
-            dictionary.ReadForms( formsPath, forms, cancellationToken );
+            formCount = dictionary.ReadForms( formsPath, forms, cancellationToken );
         }
 
         cancellationToken.ThrowIfCancellationRequested();
+        ValidateDeclaredTotal( settings, FormCountKey, formCount, formsPath );
         return dictionary;
     }
 
@@ -177,7 +179,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
 
     private static InvalidDataException DamagedFile( string path ) => new( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
 
-    private static void ValidateIndexTotal( Dictionary<string, string> settings, string key, int actual, string path )
+    private static void ValidateDeclaredTotal( Dictionary<string, string> settings, string key, int actual, string path )
     {
         if ( settings.TryGetValue( key, out var value ) && ( !int.TryParse( value.AsSpan().Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var declared ) || declared != actual ) )
         {
@@ -235,8 +237,9 @@ public sealed class StarDictDictionary : ILexicalDictionary
     }
 
     /// <summary>Form entries are a UTF-8 form ending in a zero byte and the big-endian position of its headword in the index.</summary>
-    private void ReadForms( string path, byte[] forms, CancellationToken cancellationToken )
+    private int ReadForms( string path, byte[] forms, CancellationToken cancellationToken )
     {
+        var count = 0;
         for ( var position = 0; position < forms.Length; )
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -253,7 +256,10 @@ public sealed class StarDictDictionary : ILexicalDictionary
             }
 
             position = end + 1 + sizeof( int );
+            count ++;
         }
+
+        return count;
     }
 
     private byte[] ReadArticle( Article article )
