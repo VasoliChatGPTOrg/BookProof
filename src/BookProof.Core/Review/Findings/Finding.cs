@@ -50,6 +50,12 @@ public abstract record Finding( FindingId Id, FindingLevel Severity, FindingAnch
 
     /// <summary>Whether the finding carries a correction that can be applied to the revision.</summary>
     public virtual bool Correctable => false;
+
+    internal bool MatchesEvidence( Finding other ) => Resolution == other.Resolution ? this == other :
+        this == other with
+        {
+            Resolution = Resolution
+        };
 }
 
 /// <summary>A validation problem; its row keeps the rule, the detail and the exact source the Problems panel shows.</summary>

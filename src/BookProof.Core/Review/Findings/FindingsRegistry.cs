@@ -117,7 +117,7 @@ public sealed class FindingsRegistry
     public FindingsRunState RunState( EditingSession context, FindingSource source ) => StateOf( context, source ).State;
 
     /// <summary>Whether the finding belongs to a published result whose source is still current.</summary>
-    public bool IsCurrent( EditingSession context, Finding finding ) => PublishedFinding( context, finding.Id ) is not null;
+    public bool IsCurrent( EditingSession context, Finding finding ) => PublishedFinding( context, finding ) is not null;
 
     /// <summary>Whether the context still publishes this result and its source has not changed.</summary>
     public bool IsCurrent( EditingSession context, FindingsSnapshot snapshot ) =>
@@ -137,16 +137,17 @@ public sealed class FindingsRegistry
     /// applies even when the caller holds a row from before it was resolved. Returns the first refusal, or null.
     /// </summary>
     public FindingRefusal? Refusal( EditingSession context, Finding finding, FindingTarget target, FindingAction action ) =>
-        PublishedFinding( context, finding.Id ) is { } published ? FindingCapability.Refusal( published, target, action ) :
+        PublishedFinding( context, finding ) is { } published ? FindingCapability.Refusal( published, target, action ) :
             FindingCapability.TargetRefusal( target ) ?? FindingRefusal.Stale;
 
-    private Finding? PublishedFinding( EditingSession context, FindingId id )
+    private Finding? PublishedFinding( EditingSession context, Finding candidate )
     {
+        var id = candidate.Id;
         if ( Current( context, id.Source ) is not { } result || result.Run.Number != id.Run ||
             id.Ordinal < 0 || id.Ordinal >= result.Findings.Length || !result.CanAct )
             return null;
         var finding = result.Findings[ id.Ordinal ];
-        return finding.Id == id ? finding : null;
+        return finding.MatchesEvidence( candidate ) ? finding : null;
     }
 
     private static bool OlderThanPublished( FindingsSnapshot? published, FindingsInput input ) => published is not null &&

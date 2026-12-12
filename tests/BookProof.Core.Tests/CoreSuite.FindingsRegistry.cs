@@ -326,6 +326,11 @@ internal sealed partial class CoreSuite
                 Check( registry.Refusal( session, outdated.Findings[ 0 ], revision, FindingAction.Correct ) == FindingRefusal.Stale
                     && registry.Refusal( session, results.Findings[ 1 ], revision, FindingAction.Correct ) == FindingRefusal.NotCorrectable
                     && registry.Refusal( session, results.Findings[ 1 ], revision, FindingAction.Ignore ) is null );
+                // Issue #602: matching a live row ID never authorizes evidence for a different source range.
+                var moved = new ProofingFinding( correctable.Id, plain );
+                Check( registry.IsCurrent( session, correctable ) && !registry.IsCurrent( session, moved ) &&
+                       registry.Refusal( session, moved, revision, FindingAction.Correct ) == FindingRefusal.Stale,
+                    "A different range could use the identity of a current finding" );
                 // Saving a project ignore rule marks the session changed without changing its revision.
                 session.Touch();
                 var ignored = results.Resolve( [ correctable.Id ], FindingResolution.Ignored );

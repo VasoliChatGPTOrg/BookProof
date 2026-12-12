@@ -130,11 +130,7 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
             if ( before.Resolution != FindingResolution.Open || after is not { Resolution: FindingResolution.Accepted or FindingResolution.Ignored } )
                 return false;
 
-            var resolved = before with
-            {
-                Resolution = after.Resolution
-            };
-            if ( resolved != after )
+            if ( !before.MatchesEvidence( after ) )
                 return false;
         }
 
