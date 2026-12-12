@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
@@ -28,10 +27,7 @@ internal sealed class ProblemsPanel : ToolPanel
     private bool _hasRevision;
     private bool _stale;
     private readonly SuppressionScope _setting = new();
-    private readonly ConditionalWeakTable<WorkspaceState, Dictionary<( WorkspaceKind Kind, string? CustomId ), ProblemFilters>> _workspaceFilters = new();
-    private ( WorkspaceState State, WorkspaceKind Kind, string? CustomId )? _filterContext;
-
-    private readonly record struct ProblemFilters( FindingLevel? Severity, CategoryFilter? Category, string? Search );
+    private readonly ProblemFilterHistory _workspaceFilters = new();
 
     private sealed record SeverityFilter( string Caption, FindingLevel? Level )
     {
@@ -246,29 +242,23 @@ internal sealed class ProblemsPanel : ToolPanel
 
     private CategoryFilter? SelectedCategory => _category.SelectedItem as CategoryFilter;
 
+    private ProblemFilters DisplayedFilters => new( Filter, SelectedCategory?.Family, StepsThroughAccessibility, _search.Text );
+
     /// <summary>Selects one validation family, or every category when the ribbon selects All.</summary>
-    internal void SetCategory( ValidationRuleFamily? family ) => _category.SelectedItem = _category.Items.OfType<CategoryFilter>()
-        .Single( filter => filter.Family == family && !filter.AccessibilityOnly );
+    internal void SetCategory( ValidationRuleFamily? family, bool accessibilityOnly = false ) => _category.SelectedItem = _category.Items.OfType<CategoryFilter>()
+        .Single( filter => filter.Family == family && filter.AccessibilityOnly == accessibilityOnly );
 
     internal bool IsCategorySelected( ValidationRuleFamily? family ) => SelectedCategory is { AccessibilityOnly: false } filter && filter.Family == family;
 
     /// <summary>Keeps each workspace's filters on the shared result, using all findings on its first visit.</summary>
     internal void SetContext( WorkspaceState state, string? customId )
     {
-        var context = ( State: state, Kind: state.ActiveWorkspace, CustomId: customId );
-        if ( _filterContext == context )
+        if ( _workspaceFilters.SwitchTo( state, customId, DisplayedFilters ) is not { } filters )
             return;
-        var previous = _filterContext;
-        _filterContext = context;
-        if ( previous is not { } leaving )
-            return;
-
-        _workspaceFilters.GetValue( leaving.State, static _ => [] )[ ( leaving.Kind, leaving.CustomId ) ] = new( Filter, SelectedCategory, _search.Text );
-        var filters = _workspaceFilters.GetValue( state, static _ => [] ).GetValueOrDefault( ( context.Kind, context.CustomId ) );
         using ( _setting.Enter() )
         {
             Filter = filters.Severity;
-            _category.SelectedItem = filters.Category ?? _category.Items.OfType<CategoryFilter>().First();
+            SetCategory( filters.Family, filters.AccessibilityOnly );
             _search.Text = filters.Search;
             _list.SelectedItem = null;
         }
@@ -334,10 +324,7 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         var previous = _rows;
         var selected = _list.SelectedIndex;
-        var category = SelectedCategory;
-        var search = _search.Text?.Trim() ?? "";
-        _rows = new( _results, Filter, category?.Family, category?.AccessibilityOnly == true,
-            search.Length == 0 ? null : finding => MatchesSearch( finding, search ) );
+        _rows = DisplayedFilters.Apply( _results, MatchesSearch );
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;

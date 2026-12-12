@@ -378,7 +378,74 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "Validation commands map exactly to the selectable problem families in order", CategoryCommands );
         // #602: filtering preserves the exact occurrence, including when another item has identical validation evidence.
         await Test( "Problem selection and stepping distinguish equal evidence and new checks", RepeatedRows );
+        // #602 and #470: filters on a shared result belong to the project, base workspace and optional custom workspace.
+        await Test( "Problem filters stay independent across projects and custom workspaces", WorkspaceFilters );
+        // #602 and #464: search applies to localized rows after scope and severity, without changing the saved query.
+        await Test( "Problem search trims only the query and preserves the published audit identity", FilteredSearch );
         return Complete();
+    }
+
+    private static Task WorkspaceFilters()
+    {
+        var history = new ProblemFilterHistory();
+        var state = new WorkspaceState
+        {
+            Mode = WorkMode.Edit,
+            Workspace = WorkspaceKind.Review
+        };
+        var other = new WorkspaceState
+        {
+            Mode = WorkMode.Edit,
+            Workspace = WorkspaceKind.Review
+        };
+        var review = new ProblemFilters( FindingLevel.Error, ValidationRuleFamily.Css, false, "  chapter  " );
+        var audit = new ProblemFilters( null, null, true, "слика" );
+        var notes = new ProblemFilters( FindingLevel.Warning, ValidationRuleFamily.Notes, false, null );
+        var empty = new ProblemFilters();
+
+        Check( history.SwitchTo( state, null, empty ) is null );
+        Check( history.SwitchTo( state, null, review ) is null );
+        Check( history.SwitchTo( state, "first", review ) == empty );
+        Check( history.SwitchTo( state, "second", audit ) == empty );
+        Check( history.SwitchTo( state, "first", notes ) == audit );
+        Check( history.SwitchTo( other, "first", audit ) == empty );
+        Check( history.SwitchTo( state, "second", review ) == notes );
+        state.Workspace = WorkspaceKind.Structure;
+        Check( history.SwitchTo( state, null, notes ) == empty );
+        state.Workspace = WorkspaceKind.Review;
+        Check( history.SwitchTo( state, null, audit ) == review );
+        Check( history.SwitchTo( other, "first", review ) == review );
+        return Task.CompletedTask;
+    }
+
+    private static async Task FilteredSearch()
+    {
+        var registry = new FindingsRegistry();
+        var input = FindingsInput.Of( await RegistrySession() );
+        var validation = Validated( registry.Begin( FindingSource.Validation, input ), "rule" );
+        var ( _, accessibility ) = ImageAudit( registry, input );
+        Check( registry.Publish( validation ) && registry.Publish( accessibility ) );
+        var results = new ProblemFindings( validation, accessibility );
+        var filters = new ProblemFilters( FindingLevel.Error, null, true, "  слика  " );
+        var audit = accessibility.Findings.Single();
+        var calls = 0;
+        var rows = filters.Apply( results, Matches );
+        Check( calls == 1 && ReferenceEquals( rows.Items.Single(), audit ) && filters.Search == "  слика  " );
+        Check( ( filters with
+        {
+            Severity = FindingLevel.Warning
+        } ).Apply( results, Matches ).Items.IsEmpty );
+        Check( ( filters with
+        {
+            Search = "  "
+        } ).Apply( results, Matches ).Items.Single() == audit && calls == 1 );
+        return;
+
+        bool Matches( Finding finding, string query )
+        {
+            calls ++;
+            return ReferenceEquals( finding, audit ) && query == "слика";
+        }
     }
 
     private static readonly TimeSpan InspectionTimeout = TimeSpan.FromSeconds( 30 );
