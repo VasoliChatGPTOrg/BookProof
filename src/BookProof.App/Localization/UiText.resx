@@ -3854,6 +3854,12 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Select an XHTML paragraph in Design, Code or Split.</value>
   </data>
+  <data name="ContentCommandIdRequired" xml:space="preserve">
+    <value>A content command must have an identifier.</value>
+  </data>
+  <data name="ContentCommandScopeInvalid" xml:space="preserve">
+    <value>The content command “{0}” must declare a supported source capability.</value>
+  </data>
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>This command is unavailable for the selected source.</value>
   </data>

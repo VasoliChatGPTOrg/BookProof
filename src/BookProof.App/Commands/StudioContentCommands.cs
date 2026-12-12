@@ -45,6 +45,14 @@ internal sealed class StudioContentCommandRegistry
         Handlers = [ .. handlers ];
         foreach ( var handler in Handlers )
         {
+            if ( string.IsNullOrWhiteSpace( handler.Id ) )
+            {
+                throw new InvalidOperationException( UiText.ContentCommandIdRequired );
+            }
+            if ( handler.Scope is not ( ContentCommandScope.ReadOnly or ContentCommandScope.Writable or ContentCommandScope.All ) )
+            {
+                throw new InvalidOperationException( UiText.Format( UiText.ContentCommandScopeInvalid, handler.Id ) );
+            }
             Register( handler, ContentCommandScope.ReadOnly );
             Register( handler, ContentCommandScope.Writable );
         }

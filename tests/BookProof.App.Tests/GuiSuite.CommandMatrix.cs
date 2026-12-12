@@ -152,17 +152,26 @@ internal sealed partial class GuiSuite
                    registry.Resolve( limitedId, ContentCommandScope.ReadOnly ) is null,
                 "Content dispatch did not select the exact scope for the shared command" );
 
-            string? ambiguity = null;
-            try
-            {
-                _ = new StudioContentCommandRegistry( [ readable, new ScopedContentCommand( id, ContentCommandScope.All ) ] );
-            }
-            catch ( InvalidOperationException error )
-            {
-                ambiguity = error.Message;
-            }
+            Refuses( new( id, ContentCommandScope.All ), UiText.Format( UiText.DuplicateCommand, id ) );
+            // Issue #646: malformed module declarations must fail instead of being silently omitted or partially registered.
+            Refuses( new( " ", ContentCommandScope.Writable ), UiText.ContentCommandIdRequired );
+            Refuses( new( limitedId, 0 ), UiText.Format( UiText.ContentCommandScopeInvalid, limitedId ) );
+            Refuses( new( limitedId, ContentCommandScope.Writable | ( ContentCommandScope ) 4 ), UiText.Format( UiText.ContentCommandScopeInvalid, limitedId ) );
+            return;
 
-            Check( ambiguity == UiText.Format( UiText.DuplicateCommand, id ), "Ambiguous content commands were accepted" );
+            void Refuses( ScopedContentCommand invalid, string reason )
+            {
+                try
+                {
+                    _ = new StudioContentCommandRegistry( [ readable, invalid ] );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    Check( error.Message == reason, "The declaration was refused for the wrong reason" );
+                    return;
+                }
+                throw new CheckFailedException( "An invalid content command declaration was accepted" );
+            }
         } );
 
         Test( "Every catalog focus command has its own handler and shows and selects the panel it names, and an unknown focus identifier has none",
