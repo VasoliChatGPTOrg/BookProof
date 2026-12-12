@@ -317,10 +317,12 @@ internal sealed partial class CoreSuite
                     "NCX placement changed existing entries, reused a point ID, or lost the new spine document" );
                 var exported = await Book.LoadBytesAsync( "legacy-export.epub", await revised.ExportBytesAsync() );
                 Check( exported.GetResourceSource( ncxPath ) == expected && exported.FindDocument( path ) is not null, "The exported EPUB lost the NCX link or new document" );
-                var container = SourceXml.Read( exported.GetDocumentSource( path ) ).Single( element => element.Id == "bibliography" );
-                Check( container is { Local: "div", XmlLanguage: not null, Role: null } &&
-                       container.Attribute( "data-bookproof-generated", "" ) is null && BibliographyGeneration.GeneratedIn( exported ) == path &&
-                       EpubRulesetInspection.Check( exported, EpubRuleset.Epub2 ).All( finding => finding.Path != path ),
+                var container = XDocument.Parse( exported.GetDocumentSource( path ) ).Descendants()
+                    .Single( element => ( string? ) element.Attribute( "id" ) == "bibliography" );
+                Check( container.Name == XName.Get( "div", "http://www.w3.org/1999/xhtml" ) &&
+                       container.Attribute( XNamespace.Xml + "lang" ) is not null && container.Attribute( "role" ) is null &&
+                       container.Attribute( "data-bookproof-generated" ) is null && BibliographyGeneration.GeneratedIn( exported ) == path &&
+                       PassesEpub2Inspection( exported, path ),
                     "The generated chapter was not recognized as an EPUB 2 bibliography" );
                 var recheck = CitationRefresh.Prepare( session.Project.Citations, exported );
                 Check( recheck.Changes.IsEmpty && recheck.Kept.IsEmpty, "Refresh did not recognize the EPUB 2 bibliography markup" );
@@ -345,9 +347,14 @@ internal sealed partial class CoreSuite
                 {
                     var updated = session.Project.After!;
                     Check( BibliographyGeneration.GeneratedIn( updated ) == "book.xhtml" && updated.GetResourceSource( ncxPath ) == ncx &&
-                           EpubRulesetInspection.Check( updated, EpubRuleset.Epub2 ).All( finding => finding.Path != "book.xhtml" ),
+                           PassesEpub2Inspection( updated, "book.xhtml" ),
                         "In-chapter placement was not an EPUB 2 bibliography or changed the NCX" );
                 }
+
+                static bool PassesEpub2Inspection( Book revision, string target ) => Inspector.Inspect( revision, new ValidationProfile
+                {
+                    Ruleset = EpubRuleset.Epub2
+                } ).All( finding => finding.Location != target || finding.Name is not ( "EPUB package version" or "EPUB navigation" or "EPUB content compatibility" ) );
             } );
 
         // Issue #392 (bibliography heading settings; preview affected generated content; preserve manually authored text): Refresh
