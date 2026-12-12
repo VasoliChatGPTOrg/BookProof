@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.Tests;
@@ -54,6 +55,34 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.ReferenceDestination = _ => Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local );
             Execute( studio, "import-references" );
             Check( File.Exists( local ) && studio.Session.ChangeVersion == version, "Explicit local import did not store the library independently" );
+        } );
+
+        // #659: another window can replace the local file while the destination dialog is open.
+        Test( "Bibliographic import preserves a newer device library and reports a stale preview",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            var selected = Path.Combine( TempDirectory, "incoming.bib" );
+            File.WriteAllText( selected, "@book{two, title={Druga knjiga}}" );
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( selected );
+            var local = Path.Combine( TempDirectory, "references.json" );
+            CitationLibrary newer = new()
+            {
+                Items = [ new( new( "bibtex", "other.bib", "one" ), new()
+            {
+                Title = "Prva knjiga"
+            } ) ]
+            };
+            var saved = JsonSerializer.SerializeToUtf8Bytes( newer, ReferencePreferenceJson.Default.CitationLibrary );
+            studio.DialogAnswers.ReferenceDestination = _ =>
+            {
+                File.WriteAllBytes( local, saved );
+                return Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local );
+            };
+
+            Execute( studio, "import-references" );
+            Check( File.ReadAllBytes( local ).AsSpan().SequenceEqual( saved ) );
+            Check( studio.GlobalStatus.Text?.Contains( ReferenceUiText.LocalReferenceLibraryChanged, StringComparison.Ordinal ) == true );
         } );
 
         Test( "Bibliographic import previews project and local changes and preserves a pending XHTML draft",

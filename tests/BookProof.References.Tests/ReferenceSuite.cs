@@ -131,6 +131,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
             Check( library.HasSameContent( snapshot ), "Cancelling import changed the destination" );
             return Task.CompletedTask;
         } );
+        await LocalLibraryChecks();
         await CitationEditingChecks();
         await CitationStyleChecks();
         await ReferenceUsageChecks();

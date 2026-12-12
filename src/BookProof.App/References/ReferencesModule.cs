@@ -13,6 +13,7 @@ internal sealed class ReferencesModule : IBookProofModule
     public void Register( IServiceCollection services )
     {
         services.AddSingleton<IReferenceDialogs, ReferenceDialogs>();
-        services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
+        services.AddSingleton<ILocalReferenceStore, ReferencePreferenceFile>();
+        services.AddSingleton<LocalReferenceLibrary>();
     }
 }

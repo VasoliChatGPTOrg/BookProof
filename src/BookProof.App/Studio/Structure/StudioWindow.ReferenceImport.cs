@@ -34,7 +34,10 @@ public sealed partial class StudioWindow
                 UpdateContentCommands();
                 break;
             case ReferenceImportScope.Local:
-                await _runtime.LocalReferences.ReplaceAsync( local, localPreview.Apply( local ), work.Token );
+                if ( !await _runtime.LocalReferences.TryReplaceAsync( local, localPreview.Apply( local ), work.Token ) )
+                {
+                    throw new InvalidDataException( ReferenceUiText.LocalReferenceLibraryChanged );
+                }
                 count = localPreview.Added.Length;
                 break;
             default:
