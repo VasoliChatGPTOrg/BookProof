@@ -33,6 +33,7 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
         await ReferenceProviderChecks();
+        await Test( "Zotero paging counts all provider rows and preserves chosen works across searches", LibraryPages );
         await ZoteroWebProviderChecks();
         await ConnectionChecks();
         await Test( "Device and session choices keep their numeric format and separate file names", StoredChoices );

@@ -75,6 +75,15 @@ internal sealed partial class GuiSuite
             WaitForUi( () => dialog.Loading.IsCompleted );
             Check( records.ItemCount == 2 * ReferenceQuery.MaximumPage && Captions().Distinct().Count() == records.ItemCount, "Load more did not append the next page" );
 
+            // #387 and #659: Load more must pass a page of skipped records and stop at the provider's end.
+            Search( "paged" );
+            var more = Find<Button>( dialog, "ZoteroLibraryMore" );
+            Check( records.ItemCount == 0 && more.IsEnabled, "A skipped record hid the rest of the library" );
+            more.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            WaitForUi( () => dialog.Loading.IsCompleted );
+            Check( records.ItemCount == 1 && Captions().Single().Contains( "Paged book", StringComparison.Ordinal ) && !more.IsEnabled,
+                "Load more repeated the skipped record or stayed enabled at the end" );
+
             // Two editions of one title stay distinguishable, and a newer search replaces an older one.
             search.Text = "Annual";
             Dispatcher.UIThread.RunJobs();

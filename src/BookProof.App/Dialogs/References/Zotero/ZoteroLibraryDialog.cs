@@ -19,11 +19,10 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     private readonly TextBlock _status = WrappedText( "" );
     private readonly Button _more;
     private readonly Button _add;
-    private readonly List<BibliographicItem> _shown = [];
-    private readonly List<BibliographicItem> _chosen = [];
+    private readonly ZoteroLibraryResults _results = new();
     private readonly LatestOperation _requests = new();
     private bool _showing;
-    private int _total;
+    private bool _pending;
 
     /// <summary>The read that is running or last ran; the list shows its records when it ends unless a newer one replaced it.</summary>
     internal Task Loading { get; private set; } = Task.CompletedTask;
@@ -51,7 +50,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         }, ReferenceUiText.CitationLinkRecords );
         Register( "ZoteroLibraryStatus", _status );
         _more = ActionButton( "ZoteroLibraryMore", ZoteroUiText.ZoteroLoadMore, () => Load( false, true ) );
-        _add = Register( "ZoteroLibraryAdd", PrimaryButton( ZoteroUiText.ZoteroAddToProject, () => _chosen.ToArray() ) );
+        _add = Register( "ZoteroLibraryAdd", PrimaryButton( ZoteroUiText.ZoteroAddToProject, () => _results.Chosen.ToArray() ) );
         Content = PreviewForm( [ DialogTitle( Title ), Pair( ZoteroUiText.ZoteroLibraryScope, _library, ZoteroUiText.ZoteroLibraryCollection, _collection ), _search, _status ], _add, _records, _more );
 
         _library.SelectionChanged += ( _, _ ) => Loading = ChangeLibraryAsync();
@@ -85,26 +84,32 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
                 return;
         }
 
+        if ( token.IsCancellationRequested )
+            return;
         _showing = true;
         DialogOption<string?>[] choices = [ new( null, ZoteroUiText.ZoteroAllItems ), .. collections.Select( collection => new DialogOption<string?>( collection.Key, collection.Name ) ) ];
         _collection.ItemsSource = choices;
         _collection.SelectedIndex = 0;
         _showing = false;
-        await LoadAsync( false, false, token );
+        await LoadAsync( false, 0, token );
     }
 
     private void Load( bool typed, bool append )
     {
-        if ( !_showing )
-        {
-            Loading = LoadAsync( typed, append, Replace() );
-        }
+        if ( _showing || append && ( _pending || _results.NextStart is null ) )
+            return;
+        Loading = LoadAsync( typed, append ? _results.NextStart.GetValueOrDefault() : 0, Replace() );
     }
 
     /// <summary>Cancels the request in progress and returns the token of the one that replaces it.</summary>
-    private CancellationToken Replace() => _requests.Begin().Token;
+    private CancellationToken Replace()
+    {
+        _pending = true;
+        _more.IsEnabled = false;
+        return _requests.Begin().Token;
+    }
 
-    private async Task LoadAsync( bool typed, bool append, CancellationToken token )
+    private async Task LoadAsync( bool typed, int start, CancellationToken token )
     {
         try
         {
@@ -114,49 +119,32 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
             }
 
             var source = Source;
-            var query = new ReferenceQuery( source.Library.Id, ( _collection.SelectedItem as DialogOption<string?> )?.Value, _search.Text, append ? _shown.Count : 0 );
+            var query = new ReferenceQuery( source.Library.Id, ( _collection.SelectedItem as DialogOption<string?> )?.Value, _search.Text, start );
             var reading = await Task.Run( () => source.Reader.ReadAsync( query, token ), token );
             if ( token.IsCancellationRequested )
                 return;
-            Show( reading, append );
+            Show( reading );
         }
         catch ( OperationCanceledException )
         {
         }
     }
 
-    private void Show( ReferenceReading reading, bool append )
+    private void Show( ReferenceReading reading )
     {
-        if ( !append )
-        {
-            _shown.Clear();
-        }
-
-        _shown.AddRange( reading.Page.Items.Where( item => _shown.All( shown => shown.Key != item.Key ) ) );
-        _total = Math.Max( reading.Page.Total, _shown.Count );
+        _results.Show( reading );
+        _pending = false;
         _showing = true;
-        var rows = _shown.Select( item => new ViewChoice<BibliographicItem>( item, Describe( item ) ) ).ToArray();
+        var rows = _results.Shown.Select( item => new ViewChoice<BibliographicItem>( item, Describe( item ) ) ).ToArray();
         _records.ItemsSource = rows;
-        foreach ( var row in rows.Where( row => _chosen.Any( chosen => chosen.Key == row.Value.Key ) ) )
+        foreach ( var row in rows.Where( row => _results.IsChosen( row.Value.Key ) ) )
         {
             _records.SelectedItems!.Add( row );
         }
 
         _showing = false;
-        _status.Text = Describe( reading, _shown.Count, _total );
+        _status.Text = _results.Status;
         Update();
-    }
-
-    /// <summary>How many records are shown and, when the source could not be read, why only records read earlier are.</summary>
-    private static string Describe( ReferenceReading reading, int shown, int total )
-    {
-        if ( !reading.Offline )
-            return shown == 0 ? ZoteroUiText.ZoteroLibraryEmpty : UiText.Format( ZoteroUiText.ZoteroLibraryShowing, shown, total );
-        if ( reading.Status is not ( ReferenceProviderStatus.Unauthorized or ReferenceProviderStatus.Throttled ) )
-            return shown == 0 ? ZoteroUiText.ZoteroLibraryOfflineEmpty : UiText.Format( ZoteroUiText.ZoteroLibraryOffline, shown, total );
-        return shown == 0
-            ? ZoteroUiText.ZoteroLibraryNoRememberedMatch
-            : UiText.Format( reading.Status == ReferenceProviderStatus.Throttled ? ZoteroUiText.ZoteroLibraryThrottled : ZoteroUiText.ZoteroLibraryRefused, shown, total );
     }
 
     /// <summary>Type, creators, date, title and edition, then whether the record is already in the project.</summary>
@@ -171,16 +159,14 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     {
         if ( _showing )
             return;
-        var selected = _records.SelectedItems?.OfType<ViewChoice<BibliographicItem>>().Select( row => row.Value ).ToArray() ?? [];
-        _chosen.RemoveAll( chosen => _shown.Any( shown => shown.Key == chosen.Key ) && selected.All( item => item.Key != chosen.Key ) );
-        _chosen.AddRange( selected.Where( item => _chosen.All( chosen => chosen.Key != item.Key ) ) );
+        _results.Choose( _records.SelectedItems?.OfType<ViewChoice<BibliographicItem>>().Select( row => row.Value ).ToArray() ?? [] );
         Update();
     }
 
     private void Update()
     {
-        _add.IsEnabled = _chosen.Count > 0;
-        _add.Content = _chosen.Count > 0 ? UiText.Format( ZoteroUiText.ZoteroAddCountToProject, _chosen.Count ) : ZoteroUiText.ZoteroAddToProject;
-        _more.IsEnabled = _shown.Count < _total;
+        _add.IsEnabled = _results.Chosen.Count > 0;
+        _add.Content = _results.Chosen.Count > 0 ? UiText.Format( ZoteroUiText.ZoteroAddCountToProject, _results.Chosen.Count ) : ZoteroUiText.ZoteroAddToProject;
+        _more.IsEnabled = !_pending && _results.NextStart is not null;
     }
 }

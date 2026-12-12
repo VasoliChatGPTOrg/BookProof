@@ -53,6 +53,14 @@ internal sealed class ScriptedZotero : HttpMessageHandler
             return ( address.AbsolutePath.EndsWith( "/collections", StringComparison.Ordinal ) ? """[ { "key": "COLL0001", "data": { "key": "COLL0001", "name": "Philosophy" }, "meta": { "numItems": 2 } } ]""" : "[]", 0 );
         var query = HttpUtility.ParseQueryString( address.Query );
         var search = query[ "q" ] ?? "";
+        // #387 and #659: even a page with no usable records consumes a position in the provider's result.
+        if ( search == "paged" )
+            return query[ "start" ] switch
+            {
+                "0" => ( """[{"key":"NOTE0001","data":{"itemType":"note"}}]""", 2 ),
+                "1" => ( """[{"key":"BOOK0001","library":{"type":"user","id":7001},"data":{"itemType":"book","title":"Paged book"}}]""", 2 ),
+                _ => ( "[]", 2 )
+            };
         var matching = Records
             .Where( record => record.Title.Contains( search, StringComparison.OrdinalIgnoreCase ) || record.Family.Contains( search, StringComparison.OrdinalIgnoreCase ) )
             .Where( record => !address.AbsolutePath.Contains( "/collections/", StringComparison.Ordinal ) || record.Family == "Kant" )
