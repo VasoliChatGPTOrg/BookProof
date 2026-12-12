@@ -58,6 +58,9 @@ public sealed record FindingsRun( FindingSource Source, FindingsInput Input, lon
 /// </summary>
 public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> Findings, string? Failure = null )
 {
+    /// <summary>The exact check behind the validation rows, including a check that found no issues.</summary>
+    internal ValidationCheck? Check { get; private init; }
+
     public FindingSource Source => Run.Source;
 
     public FindingsInput Input => Run.Input;
@@ -75,7 +78,10 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
     private IEnumerable<Finding> OpenFindings => Failure is null ? Findings.Where( finding => finding.Resolution == FindingResolution.Open ) : [];
 
     public static FindingsSnapshot ForValidation( FindingsRun run, ValidationCheck check ) =>
-        new( run, [ .. check.Issues.Select( ( row, index ) => new ValidationFinding( run.Id( index ), row ) ) ], check.Failure );
+        new( run, [ .. check.Issues.Select( ( row, index ) => new ValidationFinding( run.Id( index ), row ) ) ], check.Failure )
+        {
+            Check = check
+        };
 
     /// <summary>The open findings of a proofing run followed by the findings resolved since its check, which stay listed.</summary>
     public static FindingsSnapshot ForProofing( FindingsRun run, IEnumerable<ProofingDiagnostic> open,

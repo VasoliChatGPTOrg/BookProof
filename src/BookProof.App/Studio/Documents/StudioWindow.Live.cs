@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
         var previousComparison = LiveComparison;
         var previousChange = _liveChange;
         var previousOriginal = _analysis.ComparedOriginal;
-        if ( !await PrepareAnalysisAsync( session, false, work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
+        if ( !await Findings.PrepareValidationAsync( _analysis, session, false, work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         _analysis.ReconcileReviewDecisions( session );
         if ( captureLocations )

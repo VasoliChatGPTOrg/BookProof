@@ -333,7 +333,7 @@ public sealed partial class StudioWindow
             await _reviewRefresh.RunAsync( async work =>
             {
                 using var report = Work.Begin( WorkKind.Validating, UiText.WorkValidating, _reviewRefresh.Cancel );
-                if ( !await PrepareAnalysisAsync( Session, true, work.Token ) || !work.IsCurrent )
+                if ( !await Findings.PrepareValidationAsync( _analysis, Session, true, work.Token ) || !work.IsCurrent )
                     return;
                 RenderValidationState();
                 UpdateFileCommands();

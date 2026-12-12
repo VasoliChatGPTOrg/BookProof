@@ -365,7 +365,65 @@ internal sealed class FindingsSuite : BookFixtureSuite
             } );
         // #602: a selection containing only IDs from another run must not signal a resolution or displace the live snapshot.
         await Test( "A superseded finding ID cannot publish a no-op correction", StaleResolution );
+        // #602: pause the real inspector until a newer run has published, then deliver the old answer last.
+        await Test( "An analysis that loses publication cannot complete the refresh", SupersededValidation );
+        // #602: an ordinary refresh keeps the selection, a forced check replaces it and a cancelled check preserves it.
+        await Test( "Validation refresh keeps the same rows only for the same completed check", RefreshValidation );
         return Complete();
+    }
+
+    private static readonly TimeSpan InspectionTimeout = TimeSpan.FromSeconds( 30 );
+
+    private static async Task SupersededValidation()
+    {
+        var session = await RegistrySession();
+        var registry = new FindingsRegistry();
+        using var release = new ManualResetEventSlim();
+        using var analysis = new ReviewAnalysis( _ => release.Wait( InspectionTimeout ) ? [] : throw new TimeoutException() );
+        var pending = registry.PrepareValidationAsync( analysis, session, true );
+        var run = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+        var winner = Validated( run, "updated report" );
+        var published = registry.Publish( winner );
+        release.Set();
+        var completed = await pending;
+
+        Check( published && analysis.ValidationRuns == 1 );
+        Check( !completed, "A superseded analysis reported success after the registry refused its result" );
+        Check( ReferenceEquals( winner, registry.Current( session, FindingSource.Validation ) ) );
+        Check( await registry.PrepareValidationAsync( analysis, session, false ) );
+        Check( analysis.ValidationRuns == 2 && registry.Current( session, FindingSource.Validation ) is { Findings.IsEmpty: true } );
+    }
+
+    private static async Task RefreshValidation()
+    {
+        var session = await RegistrySession();
+        var registry = new FindingsRegistry();
+        using var analysis = new ReviewAnalysis( _ => [ new( InspectionRow.IssueCategory, "Rule", "detail", "book", InspectionRow.ErrorSeverity ) ] );
+        var changes = 0;
+        registry.Changed += ( _, _ ) => changes ++;
+        Check( await registry.PrepareValidationAsync( analysis, session, false ) );
+        var initial = registry.Current( session, FindingSource.Validation );
+        Check( initial is { Findings.Length: 1 } );
+        Check( await registry.PrepareValidationAsync( analysis, session, false ) );
+        Check( changes == 1 && analysis.ValidationRuns == 1 && ReferenceEquals( initial, registry.Current( session, FindingSource.Validation ) ) );
+
+        Check( await registry.PrepareValidationAsync( analysis, session, true ) );
+        var updated = registry.Current( session, FindingSource.Validation );
+        Check( changes == 2 && analysis.ValidationRuns == 2 && !ReferenceEquals( initial, updated ) );
+        Check( !registry.IsCurrent( session, initial!.Findings[ 0 ] ) && registry.IsCurrent( session, updated!.Findings[ 0 ] ) );
+
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+        var cancelled = registry.PrepareValidationAsync( analysis, session, true, cancellation.Token );
+        try
+        {
+            await cancelled;
+        }
+        catch ( OperationCanceledException ) when ( cancelled.IsCanceled )
+        {
+            Check( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Cancelled );
+        }
+        Check( cancelled.IsCanceled && changes == 2 && ReferenceEquals( updated, registry.Current( session, FindingSource.Validation ) ) );
     }
 
     private static async Task StaleResolution()
