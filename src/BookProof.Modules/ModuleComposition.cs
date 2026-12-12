@@ -10,15 +10,16 @@ public static class ModuleComposition
     /// <summary>Validates the enabled module graph and orders its registrations before touching the container.</summary>
     public static ImmutableArray<IBookProofModule> Order( IEnumerable<IBookProofModule> modules, IReadOnlySet<ModuleId>? disabled = null )
     {
-        var all = new Dictionary<ModuleId, IBookProofModule>();
+        var all = new Dictionary<ModuleId, ( IBookProofModule Module, ModuleDescriptor Descriptor )>();
         foreach ( var module in modules )
         {
-            var id = module.Descriptor.Id;
+            var descriptor = module.Descriptor;
+            var id = descriptor.Id;
             if ( string.IsNullOrWhiteSpace( id.Value ) )
             {
                 throw new InvalidOperationException( ModuleText.ModuleIdRequired );
             }
-            if ( !all.TryAdd( id, module ) )
+            if ( !all.TryAdd( id, ( module, descriptor ) ) )
             {
                 throw InvalidDescriptor( ModuleText.ModuleIdDuplicate, id.Value );
             }
@@ -47,8 +48,7 @@ public static class ModuleComposition
             }
             visiting.Add( id, path.Count );
             path.Add( id );
-            var module = enabled[ id ];
-            var descriptor = module.Descriptor;
+            var ( module, descriptor ) = enabled[ id ];
             var required = descriptor.Required.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Required;
             var optional = descriptor.Optional.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Optional;
             if ( !DistinctNames( required.Concat( optional ).Select( dependency => dependency.Value ) ) )

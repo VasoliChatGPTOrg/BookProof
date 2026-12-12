@@ -7,7 +7,16 @@ internal static class ModuleChecks
 {
     private sealed class TestModule( ModuleDescriptor descriptor, Action<IServiceCollection>? register = null ) : IBookProofModule
     {
-        public ModuleDescriptor Descriptor => descriptor;
+        public ModuleDescriptor Descriptor
+        {
+            get
+            {
+                DescriptorReads ++;
+                return descriptor;
+            }
+        }
+
+        internal int DescriptorReads { get; private set; }
 
         public void Register( IServiceCollection services ) => register?.Invoke( services );
     }
@@ -42,14 +51,18 @@ internal static class ModuleChecks
             () =>
             {
                 ModuleId dictionary = new( "dictionary" ), workspace = new( "workspace" ), shell = new( "shell" );
-                IBookProofModule[] modules =
+                TestModule[] modules =
                 [
-                    new TestModule( new( workspace, [ shell ], [ dictionary ] ) ),
-                    new TestModule( new( shell, Optional: [ new( "pdf" ) ] ) ),
-                    new TestModule( new( dictionary, [ shell ], Capabilities: [ new( "dictionary-lookup" ) ] ) )
+                    new( new( workspace, [ shell ], [ dictionary ] ) ),
+                    new( new( shell, Optional: [ new( "pdf" ) ] ) ),
+                    new( new( dictionary, [ shell ], Capabilities: [ new( "dictionary-lookup" ) ] ) )
                 ];
                 ModuleId[] all = [ shell, dictionary, workspace ];
-                Check( ModuleComposition.Order( modules ).Select( module => module.Descriptor.Id ).SequenceEqual( all ) );
+                var ordered = ModuleComposition.Order( modules );
+                // #645: one captured descriptor determines identity and dependencies throughout a composition.
+                Check( modules.All( module => module.DescriptorReads == 1 ),
+                    "A module descriptor was read again during dependency traversal" );
+                Check( ordered.Select( module => module.Descriptor.Id ).SequenceEqual( all ) );
                 Check( ModuleComposition.Order( modules.Reverse() ).Select( module => module.Descriptor.Id ).SequenceEqual( all ) );
                 Check( ModuleComposition.Order( modules, new HashSet<ModuleId> { dictionary } )
                     .Select( module => module.Descriptor.Id ).SequenceEqual( [ shell, workspace ] ) );
