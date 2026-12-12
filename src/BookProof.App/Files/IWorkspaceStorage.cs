@@ -17,6 +17,8 @@ internal interface IWorkspaceStorage
 
     Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths );
 
+    Task WriteRevisionBytesAsync( Book revision, string path, IEnumerable<string?> protectedPaths, Func<Task<byte[]>> export );
+
     Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths );
 
     Task WriteStyleLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, IEnumerable<string?> protectedPaths );

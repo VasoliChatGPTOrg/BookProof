@@ -67,6 +67,29 @@ internal sealed partial class GuiSuite
         return offered ?? throw new InvalidOperationException( $"The {command} command offered no workbench" );
     }
 
+    // #608, #659 and UI-09: a reference export must not overwrite the shared snapshot warning with
+    // marker counts when a later edit arrives before the write reports completion.
+    private void ReferenceLocatorExportSnapshot() => Test( "Reference locator export keeps the newer draft warning and the original copy",
+        () =>
+        {
+            var studio = OpenLocatorRevision();
+            var session = studio.Session;
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            const string later = "Later wording";
+            var changed = buffer.Draft.Replace( "Refutation", later, StringComparison.Ordinal );
+            studio.Files.RevisionBytesWritten = () => session.UpdateDraft( buffer, changed );
+            var path = Path.Combine( TempDirectory, "locator-snapshot.epub" );
+            Pump( studio.ExportReferencesToAsync( path, LocatorKantA.Id, true ) );
+            Check( studio.GlobalStatus.Text == UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved &&
+                   buffer.Modified && buffer.Draft == changed, "The marker summary hid the newer draft warning: " + studio.GlobalStatus.Text );
+            var reading = Book.LoadAsync( path );
+            Pump( reading );
+            var copy = reading.GetAwaiter().GetResult();
+            Check( ReferenceExport.Read( copy ).Length == 2 && !copy.GetDocumentSource( buffer.Path ).Contains( later, StringComparison.Ordinal ),
+                "The exported copy lost its markers or included the later draft" );
+            studio.CloseTestSession();
+        } );
+
     // Issue #608 ("Find exact/range locators (including A51/B75), display optional inline/status reference markers, copy a selected
     // quotation with the chosen edition/scheme locator, preserve readable markers ... on export"; "Tests: offline export/reopen, multiple
     // schemes, missing/ambiguous reference, exact text selection"): the native dialog reads the selection's references, copies the exact

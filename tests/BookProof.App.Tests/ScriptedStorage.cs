@@ -38,6 +38,15 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
     public Task WriteRevisionAsync( Book revision, string path, IEnumerable<string?> protectedPaths )
         => WriteRevision is { } write ? write( revision, path, protectedPaths ) : _native.WriteRevisionAsync( revision, path, protectedPaths );
 
+    // #659, #608: inject an editor change after writing the reference copy but before reporting completion.
+    internal Action? RevisionBytesWritten { get; set; }
+
+    public async Task WriteRevisionBytesAsync( Book revision, string path, IEnumerable<string?> protectedPaths, Func<Task<byte[]>> export )
+    {
+        await _native.WriteRevisionBytesAsync( revision, path, protectedPaths, export );
+        RevisionBytesWritten?.Invoke();
+    }
+
     public Task WriteReportAsync( ValidationReportDocument report, string path, IEnumerable<string?> protectedPaths )
         => WriteReport is { } write ? write( report, path, protectedPaths ) : _native.WriteReportAsync( report, path, protectedPaths );
 

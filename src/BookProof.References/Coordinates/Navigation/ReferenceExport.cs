@@ -30,7 +30,28 @@ public enum ReferencePageListOutcome
 /// they do not resolve, those written without page-break semantics because their label is repeated or uncertain, and those placed
 /// before their anchor element's text because the anchored text is not written in the source as it reads.
 /// </summary>
-public sealed record ReferenceExportReport( string Scheme, int Markers, int PageListEntries, int Unresolved, int Ambiguous, int Approximate, ReferencePageListOutcome PageList );
+public sealed record ReferenceExportReport( string Scheme, int Markers, int PageListEntries, int Unresolved, int Ambiguous, int Approximate, ReferencePageListOutcome PageList )
+{
+    /// <summary>Describes the markers, omissions and page list of this exported copy in the current interface language.</summary>
+    public string Describe( ReferenceSystemLibrary library )
+    {
+        var name = library.FindScheme( Scheme )?.Name ?? Scheme;
+        List<string> parts = [ ReferenceUiText.Format( ReferenceUiText.ReferenceExportDone, Markers, name, PageListEntries ) ];
+        if ( Unresolved + Ambiguous + Approximate > 0 )
+        {
+            parts.Add( ReferenceUiText.Format( ReferenceUiText.ReferenceExportLeftOut, Unresolved, Ambiguous, Approximate ) );
+        }
+
+        parts.Add( PageList switch
+        {
+            ReferencePageListOutcome.ExistingPagination => ReferenceUiText.ReferenceExportExistingPagination,
+            ReferencePageListOutcome.NotAPagination => ReferenceUiText.Format( ReferenceUiText.ReferenceExportCanonical, name ),
+            ReferencePageListOutcome.NoNavigation => ReferenceUiText.ReferenceExportNoNavigation,
+            _ => ""
+        } );
+        return string.Join( " ", parts.Where( part => part.Length > 0 ) );
+    }
+}
 
 /// <summary>An exported EPUB with reference markers and its report.</summary>
 public sealed record ReferenceExportResult( byte[] Bytes, ReferenceExportReport Report );

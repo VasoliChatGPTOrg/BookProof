@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
             ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
             ( book, protectedPaths ) => Storage.WriteRevisionAsync( book, path, protectedPaths ) );
 
-    private async Task ExportRevisionAsync( Action<Book, string?[]> validateDestination, Func<Book, string?[], Task> export )
+    private async Task ExportRevisionAsync( Action<Book, string?[]> validateDestination, Func<Book, string?[], Task> export, Func<string?>? completion = null )
     {
         if ( FileWriteInProgress )
         {
@@ -220,7 +220,9 @@ public sealed partial class StudioWindow
 
                 var version = Session.ChangeVersion;
                 await export( book, protectedPaths );
-                GlobalStatus.Text = version == Session.ChangeVersion ? UiText.ReviewedEPUBExportedProjectSaveIsSeparate : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
+                GlobalStatus.Text = version == Session.ChangeVersion
+                    ? completion?.Invoke() ?? UiText.ReviewedEPUBExportedProjectSaveIsSeparate
+                    : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
             } );
     }
 

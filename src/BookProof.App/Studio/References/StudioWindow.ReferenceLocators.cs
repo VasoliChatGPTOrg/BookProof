@@ -99,11 +99,11 @@ public sealed partial class StudioWindow
     /// Writes a separate EPUB copy whose text carries the scheme's readable markers and, when asked and allowed, its page list, through the
     /// same checks as Export EPUB (drafts applied, validation, protected inputs); the revision and the project are not changed.
     /// </summary>
-    internal async Task ExportReferencesToAsync( string path, string scheme, bool pageList )
+    internal Task ExportReferencesToAsync( string path, string scheme, bool pageList )
     {
         ReferenceExportReport? report = null;
-        await ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
-            ( book, protectedPaths ) => EpubExport.WriteBytesAsync( book,
+        return ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
+            ( book, protectedPaths ) => Storage.WriteRevisionBytesAsync( book,
                 path,
                 protectedPaths,
                 async () =>
@@ -111,30 +111,8 @@ public sealed partial class StudioWindow
                 var result = await ReferenceExport.ExportAsync( book, Session.Project.References, scheme, pageList );
                 report = result.Report;
                 return result.Bytes;
-            } ) );
-        if ( report is not null && !_closed )
-        {
-            GlobalStatus.Text = ReferenceExportStatus( report );
-        }
-    }
-
-    private string ReferenceExportStatus( ReferenceExportReport report )
-    {
-        var name = Session.Project.References.FindScheme( report.Scheme )?.Name ?? report.Scheme;
-        List<string> parts = [ UiText.Format( ReferenceUiText.ReferenceExportDone, report.Markers, name, report.PageListEntries ) ];
-        if ( report.Unresolved + report.Ambiguous + report.Approximate > 0 )
-        {
-            parts.Add( UiText.Format( ReferenceUiText.ReferenceExportLeftOut, report.Unresolved, report.Ambiguous, report.Approximate ) );
-        }
-
-        parts.Add( report.PageList switch
-        {
-            ReferencePageListOutcome.ExistingPagination => ReferenceUiText.ReferenceExportExistingPagination,
-            ReferencePageListOutcome.NotAPagination => UiText.Format( ReferenceUiText.ReferenceExportCanonical, name ),
-            ReferencePageListOutcome.NoNavigation => ReferenceUiText.ReferenceExportNoNavigation,
-            _ => ""
-        } );
-        return string.Join( " ", parts.Where( part => part.Length > 0 ) );
+            } ),
+            () => report?.Describe( Session.Project.References ) );
     }
 
     /// <summary>

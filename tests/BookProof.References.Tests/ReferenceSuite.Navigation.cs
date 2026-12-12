@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -93,8 +94,40 @@ internal sealed partial class ReferenceSuite
             ReferenceLocatorIndependence );
         await Test( "A reference export writes readable markers and one source pagination as the EPUB page list, reopens offline and leaks no private data",
             ReferenceExportRoundTrip );
+        // #608 and #659: report counts, unresolved positions and page-list decisions in the same
+        // language as the rest of References, without requiring a desktop or an installed provider.
+        await Test( "Reference export summaries explain omissions and page list outcomes in the selected language", ReferenceExportSummary );
         await Test( "A navigation document in the spine retains both its new marker and the page list that targets it",
             ExportInNavigationDocument );
+    }
+
+    private static Task ReferenceExportSummary()
+    {
+        var library = LocatorSystems();
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                ReferenceExportReport report = new( KantA.Id, 4, 0, 2, 1, 3, ReferencePageListOutcome.ExistingPagination );
+                var done = string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceExportDone, 4, KantA.Name, 0 );
+                var omissions = string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceExportLeftOut, 2, 1, 3 );
+                Check( report.Describe( library ) == string.Join( " ", done, omissions, ReferenceUiText.ReferenceExportExistingPagination ) );
+                ReferenceExportReport plain = new( KantA.Id, 4, 0, 0, 0, 0, ReferencePageListOutcome.NotRequested );
+                Check( plain.Describe( library ) == done );
+                var canonical = plain with
+                {
+                    PageList = ReferencePageListOutcome.NotAPagination
+                };
+                Check( canonical.Describe( library ) == done + " " + string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceExportCanonical, KantA.Name ) );
+            }
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
+        return Task.CompletedTask;
     }
 
     // #608 and #659: the next distinct start ends every milestone at a shared place, never an explicit range.
