@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
 
@@ -385,7 +386,7 @@ internal sealed partial class CoreSuite
         try
         {
             var json = await DeterministicReferenceEntry( session, directory, library );
-            using var exported = System.Text.Json.JsonDocument.Parse( json );
+            using var exported = JsonDocument.Parse( json );
             Check( exported.RootElement.GetProperty( "schemaVersion" ).GetInt32() == 3 && json.Contains( "\"side\": \"Original\"", StringComparison.Ordinal ) &&
                 json.Contains( $"\"evidence\": \"{ConcordanceBasis}\"", StringComparison.Ordinal ),
                 "Sides and correspondences were not written in version 3" );

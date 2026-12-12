@@ -108,7 +108,7 @@ internal static class LexiconChecks
 
     private static async Task CheckDeclaredIndexTotals( string folder )
     {
-        var path = WriteStarDict( folder, "short", [ ( "bank", Text( "a riverbank" ) ), ( "book", Text( "a bound work" ) ) ] );
+        var path = WriteStarDict( folder, "short", [ ( "bank", "a riverbank"u8.ToArray() ), ( "book", "a bound work"u8.ToArray() ) ] );
         var indexPath = Path.ChangeExtension( path, ".idx" );
         var index = File.ReadAllBytes( indexPath );
         var retained = index.Length / 2;
