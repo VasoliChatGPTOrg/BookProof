@@ -323,6 +323,20 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
+    def test_ribbon_layout_edits_do_not_rebuild_workspaces_or_feature_packages(self):
+        # #647: contextual and compact layout decisions are shared by both hosts. No workspace owns the renderer.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        before = {m['id']: m for m in plan(registry, files)['modules']}
+        owner = 'BookProof.Module.Ribbon'
+        self.assertEqual(['BookProof.Module.Core'], before[owner]['dependencies'])
+        for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
+                     'tests/BookProof.Ribbon.Tests/Program.cs'):
+            with self.subTest(path=path):
+                changed = {**files, path: (files[path][0], 'b' * 40)}
+                after = plan(registry, changed)['modules']
+                self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
+
     def test_workspace_edits_rebuild_only_the_owning_layout(self):
         # #647 and #643: extend fe54f9f4's Accessibility isolation check to every layout.
         # Each production and test edit must leave the shared handlers and other workspaces reusable.

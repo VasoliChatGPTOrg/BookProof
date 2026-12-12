@@ -1,6 +1,7 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Chrome;
 using Avalonia.Input;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
@@ -194,36 +195,11 @@ public sealed partial class StudioWindow
         return false;
     }
 
-    private readonly HashSet<StudioRibbonTab> _availableContexts = [];
+    private readonly RibbonContext _availableContexts = new();
 
     private void UpdateRibbonContext( IElement? selected )
     {
-        _availableContexts.Clear();
-        if ( !PdfFocused && ActiveBuffer is not null && ContentUsesCode )
-        {
-            _availableContexts.Add( StudioRibbonTab.Source );
-        }
-        for ( var element = selected; element is not null; element = element.ParentElement )
-        {
-            var types = element.GetAttribute( MarkupAttributes.EpubType );
-            var role = element.GetAttribute( MarkupAttributes.Role );
-            if ( NoteSemantics.IsNote( types, role ) || NoteSemantics.IsReference( types, role ) )
-            {
-                _availableContexts.Add( StudioRibbonTab.Footnote );
-            }
-            switch ( element.LocalName )
-            {
-                case HtmlTags.Table:
-                    _availableContexts.Add( StudioRibbonTab.Table );
-                    break;
-                case HtmlTags.Image or HtmlTags.Figure:
-                    _availableContexts.Add( StudioRibbonTab.Image );
-                    break;
-                case HtmlTags.Anchor when element.HasAttribute( MarkupAttributes.Href ):
-                    _availableContexts.Add( StudioRibbonTab.Link );
-                    break;
-            }
-        }
+        _availableContexts.Update( selected, !PdfFocused && ActiveBuffer is not null && ContentUsesCode );
         foreach ( var tab in _contextTabs )
         {
             var available = _availableContexts.Contains( ( StudioRibbonTab ) tab.Tag! );

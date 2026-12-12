@@ -1,5 +1,6 @@
 <Project>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Ribbon" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Findings" StudioModule="Vipl.BookProof.Findings.FindingsModule" ProjectPath="../BookProof.Findings/BookProof.Findings.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Edit" StudioModule="Vipl.BookProof.Workspaces.Edit.EditWorkspaceModule" ProjectPath="../BookProof.Workspaces.Edit/BookProof.Workspaces.Edit.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Compare" StudioModule="Vipl.BookProof.Workspaces.Compare.CompareWorkspaceModule" ProjectPath="../BookProof.Workspaces.Compare/BookProof.Workspaces.Compare.csproj" />

@@ -5,6 +5,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -422,6 +423,27 @@ internal sealed partial class GuiSuite
             string? At() => studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position?.ElementId;
         } );
 
+        // #573 and #647: after a wide layout hides More groups, Avalonia would measure that hidden button at zero.
+        Test( "A ribbon reserves the same More groups space after widening and narrowing again",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            var strip = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.Home ).Content!;
+            var narrow = new Size( 360, double.PositiveInfinity );
+            strip.Measure( narrow );
+            var button = strip.OverflowButton;
+            Check( button is { IsVisible: true, DesiredSize.Width: > 0 } );
+            var width = strip.DesiredSize.Width;
+            var moved = strip.OverflowGroups.ToArray();
+            Check( moved.Length > 0 );
+            strip.Measure( Size.Infinity );
+            Check( !button!.IsVisible && strip.OverflowGroups.Count == 0 );
+            strip.Measure( narrow );
+            Check( button.IsVisible && Math.Abs( strip.DesiredSize.Width - width ) < 1 && strip.OverflowGroups.SequenceEqual( moved ),
+                "The second narrow layout forgot the width of More groups" );
+        } );
+
+        // The complete caption check introduced in e52ca3fb still applies to #647's shared layout decisions.
         Test( "A collapsed ribbon group shows its whole caption",
             () =>
         {

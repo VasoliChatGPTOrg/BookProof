@@ -432,6 +432,13 @@ mode's default without deleting the saved value. The shared audit
 command remains available in Review. Custom workspaces are user data
 based on these layouts and keep their own tabs and filters.
 
+The shared UI package `BookProof.Module.Ribbon` owns group sizing,
+overflow priority and selection-based contextual tabs. It depends on Core
+for persisted tab IDs and document semantics. Both Studio hosts pass the
+current selection and actual measured widths. The package has no window,
+command handler or dependency on any workspace package. A layout policy
+change therefore runs the Ribbon module checks independently.
+
 ### Modules, edges and platform capabilities
 
 R = required (typed, mandatory, fails composition when absent). O = optional

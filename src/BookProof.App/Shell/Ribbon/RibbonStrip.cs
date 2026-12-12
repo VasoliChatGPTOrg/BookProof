@@ -2,13 +2,9 @@ using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.App.Shell.Geometry;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
-
-internal enum RibbonGroupSize
-{
-    Full, Compact, Collapsed
-}
 
 /// <summary>
 /// Measures the real groups and reduces the least important ones first: full, compact, collapsed and finally overflow,
@@ -26,66 +22,31 @@ internal sealed class RibbonStrip : Panel
     {
         var groups = Children.OfType<RibbonGroup>().ToArray();
         var gap = StudioLayout.Number( "Ribbon.GroupGap", this );
-        var total = gap * Math.Max( 0, groups.Length - 1 ) + groups.Sum( group => group.FullWidth );
-        var sizes = new RibbonGroupSize[ groups.Length ];
-        var order = Enumerable.Range( 0, groups.Length ).OrderByDescending( i => groups[ i ].Priority ).ThenByDescending( i => i ).ToArray();
-        foreach ( var size in new[] { RibbonGroupSize.Compact, RibbonGroupSize.Collapsed } )
-        {
-            foreach ( var index in order )
-            {
-                if ( total <= availableSize.Width )
-                    break;
-                var group = groups[ index ];
-                var saving = group.WidthFor( sizes[ index ] ) - group.WidthFor( size );
-                if ( saving <= 0 )
-                    continue;
-                sizes[ index ] = size;
-                total -= saving;
-            }
-        }
-
-        total = MoveIntoOverflow( groups, sizes, order, total, gap, availableSize );
+        var layout = RibbonLayout.Fit( groups, availableSize.Width, gap, MeasureOverflow );
         for ( var i = 0; i < groups.Length; i ++ )
         {
-            groups[ i ].Show( sizes[ i ] );
-            groups[ i ].Measure( new( groups[ i ].WidthFor( sizes[ i ] ), availableSize.Height ) );
+            var placement = layout.Groups[ i ];
+            var group = groups[ i ];
+            group.IsVisible = !placement.InOverflow;
+            group.Show( placement.Size );
+            group.Measure( new( group.WidthFor( placement.Size ), availableSize.Height ) );
         }
-        return new( Math.Min( availableSize.Width, total ), StudioLayout.Number( "Ribbon.CommandHeight", this ) );
-    }
-
-    /// <summary>
-    /// Issue #573: a phone is narrower than the collapsed groups of a tab, so the least important groups leave the strip
-    /// for one More groups button instead of running past the view's edge.
-    /// </summary>
-    private double MoveIntoOverflow( RibbonGroup[] groups, RibbonGroupSize[] sizes, int[] order, double total, double gap, Size availableSize )
-    {
-        var hidden = new bool[ groups.Length ];
-        if ( total > availableSize.Width )
-        {
-            var overflow = Overflow();
-            overflow.Measure( Size.Infinity );
-            total += overflow.DesiredSize.Width + gap;
-            foreach ( var index in order )
-            {
-                if ( total <= availableSize.Width || hidden.Count( moved => !moved ) == 1 )
-                    break;
-                hidden[ index ] = true;
-                total -= groups[ index ].WidthFor( sizes[ index ] ) + gap;
-                sizes[ index ] = RibbonGroupSize.Collapsed;
-            }
-        }
-
-        for ( var i = 0; i < groups.Length; i ++ )
-        {
-            groups[ i ].IsVisible = !hidden[ i ];
-        }
-        OverflowGroups = [ .. groups.Where( ( _, index ) => hidden[ index ] ) ];
+        OverflowGroups = [ .. groups.Where( ( _, index ) => layout.Groups[ index ].InOverflow ) ];
         if ( OverflowButton is { } shown )
         {
             shown.IsVisible = OverflowGroups.Count > 0;
             shown.Measure( new( shown.IsVisible ? double.PositiveInfinity : 0, availableSize.Height ) );
         }
-        return total;
+        return new( layout.Width, StudioLayout.Number( "Ribbon.CommandHeight", this ) );
+    }
+
+    private double MeasureOverflow()
+    {
+        var button = Overflow();
+        // Avalonia measures hidden controls as zero when a previously wide strip narrows again.
+        button.IsVisible = true;
+        button.Measure( Size.Infinity );
+        return button.DesiredSize.Width;
     }
 
     private Button Overflow()
@@ -153,7 +114,7 @@ internal sealed class RibbonStrip : Panel
     }
 }
 
-internal sealed class RibbonGroup : Border
+internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
 {
     protected override Type StyleKeyOverride => typeof( Border );
 
@@ -172,7 +133,7 @@ internal sealed class RibbonGroup : Border
     /// <summary>Whether the cached widths were measured with metrics that the view has since replaced.</summary>
     private bool _metricsChanged;
 
-    internal int Priority { get; }
+    public int Priority { get; }
     internal RibbonGroupSize Size { get; private set; }
     internal string Label { get; }
 
@@ -314,7 +275,7 @@ internal sealed class RibbonGroup : Border
         }
     }
 
-    internal double WidthFor( RibbonGroupSize size ) => size switch
+    public double WidthFor( RibbonGroupSize size ) => size switch
     {
         RibbonGroupSize.Full => FullWidth,
         RibbonGroupSize.Collapsed => Math.Min( FullWidth, Math.Max( StudioLayout.Number( "Ribbon.CollapsedGroupWidth", this ), CollapsedCaptionWidth() ) ),
