@@ -35,9 +35,9 @@ internal sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemL
     {
         var lookups = await Task.Run( () => ReferenceNavigation.Search( revision, library, text, scheme, ct ), ct );
         if ( lookups.IsEmpty )
-            return ( [], UiText.Format( UiText.ReferenceLocatorNoScheme, text.Trim() ) );
+            return ( [], UiText.Format( ReferenceUiText.ReferenceLocatorNoScheme, text.Trim() ) );
 
-        var summary = UiText.Format( UiText.ReferenceLocatorSummary,
+        var summary = UiText.Format( ReferenceUiText.ReferenceLocatorSummary,
             Count( ReferenceLookupStatus.Found ),
             Count( ReferenceLookupStatus.Ambiguous ),
             Count( ReferenceLookupStatus.Incomplete ),
@@ -55,7 +55,7 @@ internal sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemL
     internal ( string? Text, string Status ) Quotation( string? scheme )
     {
         if ( selection is not { } selected )
-            return ( null, UiText.ReferenceQuotationNoSelection );
+            return ( null, ReferenceUiText.ReferenceQuotationNoSelection );
 
         ReferenceQuotation quotation;
         try
@@ -75,16 +75,16 @@ internal sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemL
 
         List<string> notes = [ .. quotation.Citations
             .Where( citation => citation.Ambiguous )
-            .Select( citation => UiText.Format( UiText.ReferenceQuotationAmbiguous, citation.Text ) ) ];
+            .Select( citation => UiText.Format( ReferenceUiText.ReferenceQuotationAmbiguous, citation.Text ) ) ];
         if ( !quotation.Uncovered.IsEmpty )
         {
-            notes.Add( UiText.Format( UiText.ReferenceQuotationUncovered, string.Join( ", ", quotation.Uncovered.Select( uncovered => uncovered.Name ) ) ) );
+            notes.Add( UiText.Format( ReferenceUiText.ReferenceQuotationUncovered, string.Join( ", ", quotation.Uncovered.Select( uncovered => uncovered.Name ) ) ) );
         }
 
         if ( quotation.Citations.IsEmpty )
-            return ( null, string.Join( " ", notes.Prepend( UiText.ReferenceQuotationNoLocator ) ) );
+            return ( null, string.Join( " ", notes.Prepend( ReferenceUiText.ReferenceQuotationNoLocator ) ) );
 
-        var text = UiText.Format( UiText.ReferenceQuotationFormat, quotation.Text, string.Join( "; ", quotation.Citations.Select( citation => citation.Text ) ) );
+        var text = UiText.Format( ReferenceUiText.ReferenceQuotationFormat, quotation.Text, string.Join( "; ", quotation.Citations.Select( citation => citation.Text ) ) );
         return ( text, string.Join( " ", notes ) );
     }
 
@@ -96,7 +96,7 @@ internal sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemL
             return status;
 
         await copy( text );
-        return string.Join( " ", new[] { UiText.Format( UiText.ReferenceQuotationCopied, text ), status }.Where( part => part.Length > 0 ) );
+        return string.Join( " ", new[] { UiText.Format( ReferenceUiText.ReferenceQuotationCopied, text ), status }.Where( part => part.Length > 0 ) );
     }
 
     /// <summary>The canonical references that hold the start of the selection, in every scheme.</summary>
@@ -104,10 +104,10 @@ internal sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemL
     {
         if ( selection is not { } selected || ReferenceMap.PlaceOf( revision, selected.Path, Math.Min( selected.Anchor, selected.Active ) ) is not { } place ||
             revision.GetDocumentSource( selected.Path ) != selected.Source )
-            return UiText.ReferenceLocatorAtNothing;
+            return ReferenceUiText.ReferenceLocatorAtNothing;
 
         var labels = LabelsAt( library.Schemes.Select( scheme => ReferenceMap.Build( revision, library, scheme.Id ) ), place );
-        return labels.Length == 0 ? UiText.ReferenceLocatorAtNothing : UiText.Format( UiText.ReferenceLocatorAtSelection, string.Join( " · ", labels ) );
+        return labels.Length == 0 ? ReferenceUiText.ReferenceLocatorAtNothing : UiText.Format( ReferenceUiText.ReferenceLocatorAtSelection, string.Join( " · ", labels ) );
     }
 
     /// <summary>The label of each scheme's innermost coordinate at the place, written by its scheme, in the maps' order.</summary>
@@ -124,24 +124,24 @@ internal sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemL
                 yield return new( lookup,
                     span.Start,
                     span.End,
-                    UiText.Format( UiText.ReferenceLocatorFound, lookup.Scheme.Name, locator, first.Coordinate.Anchor!.Text, span.Start.Path ) );
+                    UiText.Format( ReferenceUiText.ReferenceLocatorFound, lookup.Scheme.Name, locator, first.Coordinate.Anchor!.Text, span.Start.Path ) );
                 break;
             case ReferenceLookupStatus.Ambiguous or ReferenceLookupStatus.Incomplete:
                 foreach ( var place in lookup.Places )
                 {
                     var readings = string.Join( " / ", place.Coordinate.Readings().Select( lookup.Scheme.Format ) );
                     var text = lookup.Status == ReferenceLookupStatus.Ambiguous
-                        ? UiText.Format( UiText.ReferenceLocatorAmbiguousPlace, lookup.Scheme.Name, locator, readings, place.Coordinate.Anchor!.Text, place.Start.Path )
-                        : UiText.Format( UiText.ReferenceLocatorIncompletePlace, lookup.Scheme.Name, locator, readings, place.Coordinate.Anchor!.Text, place.Start.Path );
+                        ? UiText.Format( ReferenceUiText.ReferenceLocatorAmbiguousPlace, lookup.Scheme.Name, locator, readings, place.Coordinate.Anchor!.Text, place.Start.Path )
+                        : UiText.Format( ReferenceUiText.ReferenceLocatorIncompletePlace, lookup.Scheme.Name, locator, readings, place.Coordinate.Anchor!.Text, place.Start.Path );
                     yield return new( lookup, place.Start, place.End, text );
                 }
 
                 break;
             case ReferenceLookupStatus.Unresolved:
-                yield return new( lookup, null, null, UiText.Format( UiText.ReferenceLocatorUnresolved, lookup.Scheme.Name, locator, lookup.Unresolved.Length ) );
+                yield return new( lookup, null, null, UiText.Format( ReferenceUiText.ReferenceLocatorUnresolved, lookup.Scheme.Name, locator, lookup.Unresolved.Length ) );
                 break;
             default:
-                yield return new( lookup, null, null, UiText.Format( UiText.ReferenceLocatorMissing, lookup.Scheme.Name, locator ) );
+                yield return new( lookup, null, null, UiText.Format( ReferenceUiText.ReferenceLocatorMissing, lookup.Scheme.Name, locator ) );
                 break;
         }
     }

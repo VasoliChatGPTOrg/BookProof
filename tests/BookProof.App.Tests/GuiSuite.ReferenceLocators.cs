@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
         () =>
     {
         var empty = OpenRevisionSource( LocatorSource );
-        Check( empty.SearchCommandsFor( UiText.ReferenceLocatorsTitle ).Single( match => match.Id == "reference-locators" ).DisabledReason == UiText.ReferenceLocatorsNoSchemes,
+        Check( empty.SearchCommandsFor( UiText.ReferenceLocatorsTitle ).Single( match => match.Id == "reference-locators" ).DisabledReason == ReferenceUiText.ReferenceLocatorsNoSchemes,
             "Reference locators were offered without a reference scheme" );
         empty.CloseTestSession();
 
@@ -92,26 +92,26 @@ internal sealed partial class GuiSuite
         dialog.UpdateLayout();
         var summary = Find<TextBlock>( dialog, "ReferenceLocatorSummary" );
         var quotation = Find<TextBlock>( dialog, "ReferenceLocatorQuotation" );
-        var both = UiText.Format( UiText.ReferenceQuotationFormat, "transcendental aesthetic", "A19; B33" );
-        Check( summary.Text == UiText.Format( UiText.ReferenceLocatorAtSelection, "A19 · B33" ) && quotation.Text == both,
+        var both = UiText.Format( ReferenceUiText.ReferenceQuotationFormat, "transcendental aesthetic", "A19; B33" );
+        Check( summary.Text == UiText.Format( ReferenceUiText.ReferenceLocatorAtSelection, "A19 · B33" ) && quotation.Text == both,
             $"The dialog did not show the selection's references and quotation: {summary.Text} / {quotation.Text}" );
 
         Find<ComboBox>( dialog, "ReferenceLocatorScheme" ).SelectedIndex = 1;
         Click( "ReferenceLocatorCopy" );
         Pump( () => dialog.Copying );
-        var copied = UiText.Format( UiText.ReferenceQuotationFormat, "transcendental aesthetic", "A19" );
-        Check( clipboard.Written.SequenceEqual( [ copied ] ) && Find<TextBlock>( dialog, "ReferenceLocatorStatus" ).Text == UiText.Format( UiText.ReferenceQuotationCopied, copied ),
+        var copied = UiText.Format( ReferenceUiText.ReferenceQuotationFormat, "transcendental aesthetic", "A19" );
+        Check( clipboard.Written.SequenceEqual( [ copied ] ) && Find<TextBlock>( dialog, "ReferenceLocatorStatus" ).Text == UiText.Format( ReferenceUiText.ReferenceQuotationCopied, copied ),
             "The quotation was not copied with the chosen scheme's locator" );
 
-        Check( Search( "A341" ).SequenceEqual( [ UiText.Format( UiText.ReferenceLocatorFound, "Kant A", "A341", "Of the paralogisms", "book.xhtml" ) ] ), "A341 was not found" );
+        Check( Search( "A341" ).SequenceEqual( [ UiText.Format( ReferenceUiText.ReferenceLocatorFound, "Kant A", "A341", "Of the paralogisms", "book.xhtml" ) ] ), "A341 was not found" );
         Find<ComboBox>( dialog, "ReferenceLocatorScheme" ).SelectedIndex = 0;
-        Check( Search( "B33–274" ).SequenceEqual( [ UiText.Format( UiText.ReferenceLocatorFound, "Kant B", "B33–274", "The transcendental", "book.xhtml" ) ] ) &&
-            summary.Text == UiText.Format( UiText.ReferenceLocatorSummary, 1, 0, 0, 0, 0 ),
+        Check( Search( "B33–274" ).SequenceEqual( [ UiText.Format( ReferenceUiText.ReferenceLocatorFound, "Kant B", "B33–274", "The transcendental", "book.xhtml" ) ] ) &&
+            summary.Text == UiText.Format( ReferenceUiText.ReferenceLocatorSummary, 1, 0, 0, 0, 0 ),
             "The B range was not found in all schemes" );
-        Check( Search( "B275" ).SequenceEqual( [ UiText.Format( UiText.ReferenceLocatorUnresolved, "Kant B", "B275", 1 ) ] ) &&
-            Search( "A999" ).SequenceEqual( [ UiText.Format( UiText.ReferenceLocatorMissing, "Kant A", "A999" ) ] ) && !Find<Button>( dialog, "ReferenceLocatorShow" ).IsEnabled,
+        Check( Search( "B275" ).SequenceEqual( [ UiText.Format( ReferenceUiText.ReferenceLocatorUnresolved, "Kant B", "B275", 1 ) ] ) &&
+            Search( "A999" ).SequenceEqual( [ UiText.Format( ReferenceUiText.ReferenceLocatorMissing, "Kant A", "A999" ) ] ) && !Find<Button>( dialog, "ReferenceLocatorShow" ).IsEnabled,
             "An unplaced or missing label was not reported or could be shown" );
-        Check( Search( "zz" ).Length == 0 && summary.Text == UiText.Format( UiText.ReferenceLocatorNoScheme, "zz" ), "Text no scheme reads was looked up" );
+        Check( Search( "zz" ).Length == 0 && summary.Text == UiText.Format( ReferenceUiText.ReferenceLocatorNoScheme, "zz" ), "Text no scheme reads was looked up" );
         dialog.Close();
         Check( session.HistoryCount == history && clipboard.Written.Count == 1, "Searching or previewing changed the project" );
 
@@ -124,7 +124,7 @@ internal sealed partial class GuiSuite
             return found.GetAwaiter().GetResult().Rows.Single() is { Start: { } start } row ? new( start, row.End, "A341" ) : null;
         } );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-        Check( editor.SelectedText.StartsWith( "Of the paralogisms", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( UiText.ReferenceLocatorShown, "A341", "book.xhtml" ),
+        Check( editor.SelectedText.StartsWith( "Of the paralogisms", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.ReferenceLocatorShown, "A341", "book.xhtml" ),
             $"The found locator was not shown in Code: '{editor.SelectedText}' {studio.GlobalStatus.Text}" );
 
         // The optional status display names the canonical references at the caret, apart from the printed page.
@@ -143,7 +143,7 @@ internal sealed partial class GuiSuite
         // An export writes a separate copy with readable markers and the A pagination as its page list; the revision stays as it was.
         var destination = Path.Combine( TempDirectory, "references.epub" );
         Pump( studio.ExportReferencesToAsync( destination, LocatorKantA.Id, true ) );
-        Check( studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.ReferenceExportDone, 2, "Kant A", 2 ), StringComparison.Ordinal ), "The export was not reported: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text!.StartsWith( UiText.Format( ReferenceUiText.ReferenceExportDone, 2, "Kant A", 2 ), StringComparison.Ordinal ), "The export was not reported: " + studio.GlobalStatus.Text );
         var reading = Book.LoadAsync( destination );
         Pump( reading );
         var exported = reading.GetAwaiter().GetResult();

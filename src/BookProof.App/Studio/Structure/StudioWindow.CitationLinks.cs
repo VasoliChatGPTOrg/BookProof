@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
     /// <summary>Why the citation commands that choose library records are unavailable: no editable selection, or an empty library.</summary>
     private string? CitationRecordsUnavailable() => ContentEditingUnavailable() ??
-        ( Session.Project.Citations.Items.IsEmpty ? UiText.ImportABibliographicLibraryFirst : null );
+        ( Session.Project.Citations.Items.IsEmpty ? ReferenceUiText.ImportABibliographicLibraryFirst : null );
 
     /// <summary>
     /// Adds a citation rendered from records the reader chooses at the actual caret of the Code or Design editor, keeping selected text
@@ -30,12 +30,12 @@ public sealed partial class StudioWindow
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.CitationInsertionContextChanged;
+            GlobalStatus.Text = ReferenceUiText.CitationInsertionContextChanged;
             return;
         }
 
         var result = await Session.InsertCitationAsync( input.Source.Buffer, range.Anchor, range.Active, choice.Placement, choice.Items, library, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.Format( UiText.CitationInserted, Session.Project.Citations.Occurrences[ ^ 1 ].Anchor.Text, path ) );
+        await ShowContentTransactionAsync( input, result, UiText.Format( ReferenceUiText.CitationInserted, Session.Project.Citations.Occurrences[ ^ 1 ].Anchor.Text, path ) );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context ) && ReferenceEquals( Session.Project.Citations, library );
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
         }
 
         await Session.LinkExistingCitationAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, [ .. items ], work.Token );
-        var status = UiText.Format( UiText.CitationLinked, target.Text, items.Length );
+        var status = UiText.Format( ReferenceUiText.CitationLinked, target.Text, items.Length );
         if ( target.NewId is null )
         {
             UpdateContentCommands();

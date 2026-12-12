@@ -230,7 +230,7 @@ internal sealed partial class GuiSuite
             // Without a Secret Service the dialog offers no option and names the reason.
             store.Availability = CredentialStoreAvailability.SecretServiceMissing;
             var ( command, dialog ) = OpenZoteroWebConnection( studio );
-            Check( Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebNoSecretServiceNote && dialog.FindControl<CheckBox>( "ZoteroWebRemember" ) is null,
+            Check( Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == ZoteroUiText.ZoteroWebNoSecretServiceNote && dialog.FindControl<CheckBox>( "ZoteroWebRemember" ) is null,
                 "A device without a Secret Service offers to remember the key or does not say why it cannot" );
             dialog.Close();
             Pump( command );
@@ -239,13 +239,13 @@ internal sealed partial class GuiSuite
             store.Availability = CredentialStoreAvailability.Available;
             ( command, dialog ) = OpenZoteroWebConnection( studio );
             var remember = Find<CheckBox>( dialog, "ZoteroWebRemember" );
-            Check( remember.IsChecked == false && AutomationProperties.GetName( remember ) == UiText.ZoteroWebRememberKey && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebStoredNote,
+            Check( remember.IsChecked == false && AutomationProperties.GetName( remember ) == ZoteroUiText.ZoteroWebRememberKey && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == ZoteroUiText.ZoteroWebStoredNote,
                 "The option to remember the key is missing, checked by default or unexplained" );
             remember.IsChecked = true;
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
             Pump( command );
             var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, "reader" );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, UiText.ZoteroWebKeyKeptOnDevice ) && StoredKey() == ScriptedZoteroWeb.ValidKey && web.KeyRemembered,
+            Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyKeptOnDevice ) && StoredKey() == ScriptedZoteroWeb.ValidKey && web.KeyRemembered,
                 "Remembering the key was not done or not reported: " + studio.GlobalStatus.Text );
 
             // While the API cannot be reached a replacement key may be entered; the option starts from the reader's choice, and a
@@ -258,7 +258,7 @@ internal sealed partial class GuiSuite
             Check( Find<CheckBox>( dialog, "ZoteroWebRemember" ).IsChecked == true, "The option does not start from the reader's earlier choice" );
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ReplacementKey );
             Pump( command );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, UiText.ZoteroWebKeyStoreRefused ) && !web.KeyRemembered && web.Status == ReferenceProviderStatus.Connected,
+            Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyStoreRefused ) && !web.KeyRemembered && web.Status == ReferenceProviderStatus.Connected,
                 "A refused store was not reported: " + studio.GlobalStatus.Text );
             store.RefuseWrites = false;
 
@@ -267,14 +267,14 @@ internal sealed partial class GuiSuite
             ConnectZoteroWebRemembering( studio );
             store.RefuseDeletes = true;
             Execute( studio, "zotero-web-disconnect" );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.ZoteroWebKeyNotRemoved, ZoteroWebConnection.KeyIdentity.QualifiedName ) && !web.HasKey,
+            Check( studio.GlobalStatus.Text == UiText.Format( ZoteroUiText.ZoteroWebKeyNotRemoved, ZoteroWebConnection.KeyIdentity.QualifiedName ) && !web.HasKey,
                 "A refused removal was not reported: " + studio.GlobalStatus.Text );
             store.RefuseDeletes = false;
             store.Secrets.Clear();
             ConnectZoteroWebRemembering( studio );
             Execute( studio, "zotero-web-disconnect" );
             var connect = ZoteroWebConnectCommand( studio );
-            Check( studio.GlobalStatus.Text == UiText.ZoteroWebDisconnected && StoredKey() is null && !web.KeyRemembered && AutomationProperties.GetHelpText( connect ) == UiText.ZoteroWebNotConnected,
+            Check( studio.GlobalStatus.Text == ZoteroUiText.ZoteroWebDisconnected && StoredKey() is null && !web.KeyRemembered && AutomationProperties.GetHelpText( connect ) == ZoteroUiText.ZoteroWebNotConnected,
                 "Disconnect left the remembered key: " + studio.GlobalStatus.Text );
             Check( !AnyFileContains( TempDirectory, ScriptedZoteroWeb.ValidKey ) && !AnyFileContains( TempDirectory, ScriptedZoteroWeb.ReplacementKey ), "A key was written to a file" );
         }
@@ -326,7 +326,7 @@ internal sealed partial class GuiSuite
             store.Availability = CredentialStoreAvailability.Available;
             store.Secrets[ ZoteroWebConnection.KeyIdentity ] = remembered;
             var connect = ZoteroWebConnectCommand( studio );
-            Check( AutomationProperties.GetHelpText( connect ) == UiText.ZoteroWebKeyRemembered && studio.CommandUnavailable( "zotero-web-refresh" ) is null
+            Check( AutomationProperties.GetHelpText( connect ) == ZoteroUiText.ZoteroWebKeyRemembered && studio.CommandUnavailable( "zotero-web-refresh" ) is null
                    && studio.ZoteroWeb.Status is null && store.Requests == 0 && ScriptedZoteroWeb.Requests.Count == sent,
                 "The restarted workspace does not name the remembered key, or read or sent it at startup" );
             Execute( studio, "zotero-web-refresh" );

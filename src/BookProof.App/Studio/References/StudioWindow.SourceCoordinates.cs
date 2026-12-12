@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
         if ( !ReferenceEquals( session, Session ) || session.Project.After is not { } book || session.Project.PdfContent != pdf ||
             session.Project.References.Coordinates.FirstOrDefault( candidate => candidate.Id == id ) is not { } coordinate )
         {
-            GlobalStatus.Text = UiText.SourceCoordinatesContextChanged;
+            GlobalStatus.Text = ReferenceUiText.SourceCoordinatesContextChanged;
             return;
         }
 
@@ -48,6 +48,6 @@ public sealed partial class StudioWindow
             }, place.Length );
         }
 
-        GlobalStatus.Text = UiText.Format( UiText.SourceCoordinatesShown, label, session.Project.PdfPage );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.SourceCoordinatesShown, label, session.Project.PdfPage );
     }
 }

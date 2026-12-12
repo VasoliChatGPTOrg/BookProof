@@ -85,7 +85,7 @@ internal sealed partial class GuiSuite
             var ( dialog, canceled ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
             var use = Find<Button>( dialog, "CitationStyleUse" );
             // A project without a setting renders with the bundled default, which the dialog offers as the project style.
-            Check( !use.IsEnabled && Find<ListBox>( dialog, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( UiText.CitationStyleProjectMarker, "BookProof author-date" ),
+            Check( !use.IsEnabled && Find<ListBox>( dialog, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleProjectMarker, "BookProof author-date" ),
                 "The default style was not preselected as the project style" );
             Find<TextBox>( dialog, "CitationStyleSearch" ).Text = "ieee";
             Dispatcher.UIThread.RunJobs();
@@ -94,23 +94,23 @@ internal sealed partial class GuiSuite
             Check( DialogText( dialog, "CitationStylePreviewCitations" ) == "[1]" + Environment.NewLine + "[2]" &&
                 DialogText( dialog, "CitationStylePreviewBibliography" ).StartsWith( "[1]I. Kant, ", StringComparison.Ordinal ) && use.IsEnabled,
                 "The IEEE preview did not number the book's citations: " + DialogText( dialog, "CitationStylePreviewCitations" ) );
-            Check( DialogText( dialog, "CitationStyleDetails" ).Contains( UiText.CitationFormatNumeric, StringComparison.Ordinal ), "The details do not name the numeric format" );
-            SelectCitationLocale( dialog, UiText.CitationLocaleSerbianLatin );
+            Check( DialogText( dialog, "CitationStyleDetails" ).Contains( ReferenceUiText.CitationFormatNumeric, StringComparison.Ordinal ), "The details do not name the numeric format" );
+            SelectCitationLocale( dialog, ReferenceUiText.CitationLocaleSerbianLatin );
             InvokeTextDialogButton( dialog, UiText.Cancel, canceled );
             Check( ReferenceEquals( studio.Session.Project.Citations, library ) && studio.Session.HistoryCount == history && !studio.Session.Dirty,
                 "Previewing and cancelling changed the project" );
 
             var ( choosing, choose ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
             SelectCitationStyle( choosing, "IEEE" );
-            SelectCitationLocale( choosing, UiText.CitationLocaleSerbianLatin );
-            InvokeTextDialogButton( choosing, UiText.CitationStyleUse, choose );
+            SelectCitationLocale( choosing, ReferenceUiText.CitationLocaleSerbianLatin );
+            InvokeTextDialogButton( choosing, ReferenceUiText.CitationStyleUse, choose );
             var chosen = studio.Session.Project.Citations;
             Check( chosen is { Style: "http://www.zotero.org/styles/ieee", StyleLocale: "sr-Latn-RS", CustomStyle: null, StyleVersion: not null } &&
                    chosen.Occurrences.SequenceEqual( library.Occurrences ) && studio.Session.HistoryCount == history + 1 && studio.Session.Dirty,
                 "Use style did not save the style and locale as one step" );
             Check( Preserved( studio.Session.Project.After!, book ) && draft.Draft == "<html><p>" && draft.Error is not null,
                 "Choosing a style changed the book or the pending draft" );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.CitationStyleChanged, "IEEE Reference Guide version 11.29.2023" ), "The status did not name the new style" );
+            Check( studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.CitationStyleChanged, "IEEE Reference Guide version 11.29.2023" ), "The status did not name the new style" );
 
             // Book history waits for pending drafts, so the malformed draft is discarded before Undo.
             draft.Discard();
@@ -133,7 +133,7 @@ internal sealed partial class GuiSuite
             var picked = dependent;
             studio.Files.Pick = ( title, patterns ) =>
             {
-                Check( title == UiText.CitationStyleImport && patterns.SequenceEqual( [ "*.csl" ] ), "The import asked for other files" );
+                Check( title == ReferenceUiText.CitationStyleImport && patterns.SequenceEqual( [ "*.csl" ] ), "The import asked for other files" );
                 return Task.FromResult<string?>( picked );
             };
             var ( dialog, importing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
@@ -141,24 +141,24 @@ internal sealed partial class GuiSuite
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => dialog.Importing.IsCompleted );
             var parent = CoreErrorText.Format( CoreErrorText.CslStyleDependent, "http://www.zotero.org/styles/apa" );
-            Check( DialogText( dialog, "CitationStyleProblem" ) == UiText.Format( UiText.CitationStyleImportFailed, parent ) && !Find<Button>( dialog, "CitationStyleUse" ).IsEnabled,
+            Check( DialogText( dialog, "CitationStyleProblem" ) == UiText.Format( ReferenceUiText.CitationStyleImportFailed, parent ) && !Find<Button>( dialog, "CitationStyleUse" ).IsEnabled,
                 "The dependent style was not refused with its parent: " + DialogText( dialog, "CitationStyleProblem" ) );
 
             picked = valid;
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => dialog.Importing.IsCompleted && dialog.Previewing.IsCompleted );
-            Check( Find<ListBox>( dialog, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( UiText.CitationStyleImported, "BookProof GUI test style" ) &&
+            Check( Find<ListBox>( dialog, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleImported, "BookProof GUI test style" ) &&
                 DialogText( dialog, "CitationStylePreviewCitations" ) == "«Kritik der Urteilskraft»" + Environment.NewLine + "«Kritik der Urteilskraft»" &&
                 DialogText( dialog, "CitationStyleProblem" ) == "",
                 "The imported style was not selected and previewed: " + DialogText( dialog, "CitationStylePreviewCitations" ) );
-            InvokeTextDialogButton( dialog, UiText.CitationStyleUse, importing );
+            InvokeTextDialogButton( dialog, ReferenceUiText.CitationStyleUse, importing );
             Check( studio.Session.Project.Citations is { Style: "urn:bookproof:test:gui-style", CustomStyle: ImportedStyleSource }, "The imported style was not saved in the project" );
 
             File.Delete( valid );
             var ( reopened, closing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
             WaitForUi( () => reopened.Previewing.IsCompleted );
-            Check( Find<ListBox>( reopened, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( UiText.CitationStyleProjectMarker,
-                UiText.Format( UiText.CitationStyleImported, "BookProof GUI test style" ) ) && !Find<Button>( reopened, "CitationStyleUse" ).IsEnabled,
+            Check( Find<ListBox>( reopened, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleProjectMarker,
+                UiText.Format( ReferenceUiText.CitationStyleImported, "BookProof GUI test style" ) ) && !Find<Button>( reopened, "CitationStyleUse" ).IsEnabled,
                 "The saved imported style was not offered as the project style without its file" );
             InvokeTextDialogButton( reopened, UiText.Cancel, closing );
             studio.CloseTestSession();
@@ -178,7 +178,7 @@ internal sealed partial class GuiSuite
             dialog =>
         {
             SelectCitationStyle( dialog, "Chicago Manual of Style 18th edition (notes and bibliography)" );
-            SelectCitationLocale( dialog, UiText.CitationLocaleSerbianLatin );
+            SelectCitationLocale( dialog, ReferenceUiText.CitationLocaleSerbianLatin );
             Check( DialogText( dialog, "CitationStylePreviewCitations" ).Length > 0 && DialogText( dialog, "CitationStyleFindings" ).Length > 0,
                 "The capture's preview or findings are empty" );
         } );

@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="BibliographyDefaultHeading" xml:space="preserve">
+    <value>Literatura</value>
+  </data>
+  <data name="BibliographyHeading" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="BibliographyIntro" xml:space="preserve">
+    <value>Umeće citirane i izričito uključene zapise, prikazane u stilu {0}, na mesto kursora u {1} kao jednu izmenu koja može da se opozove.</value>
+  </data>
+  <data name="BibliographySummary" xml:space="preserve">
+    <value>Broj stavki: {0} · broj povezanih citata: {1}</value>
+  </data>
+  <data name="CitationsLeftOut" xml:space="preserve">
+    <value>Izostavljeni su povezani citati čiji tekst više nije u redosledu čitanja knjige (spine) (broj: {0}).</value>
+  </data>
+  <data name="BibliographyEntries" xml:space="preserve">
+    <value>Stavke</value>
+  </data>
+  <data name="BibliographyMoreEntries" xml:space="preserve">
+    <value>… i još stavki: {0}.</value>
+  </data>
+  <data name="BibliographyInsert" xml:space="preserve">
+    <value>Umetni bibliografiju</value>
+  </data>
+  <data name="BibliographyInserted" xml:space="preserve">
+    <value>Bibliografija je umetnuta u nacrt (broj stavki: {0}).</value>
+  </data>
+  <data name="BibliographyContextChanged" xml:space="preserve">
+    <value>Dokument ili kursor su se promenili dok je dijalog bibliografije bio otvoren, pa ništa nije umetnuto.</value>
+  </data>
+  <data name="BibliographyIntroEndOfBook" xml:space="preserve">
+    <value>Umeće citirane i izričito uključene zapise, prikazane u stilu {0}, posle poslednjeg bloka dokumenta {1} kao jednu izmenu koja može da se opozove.</value>
+  </data>
+  <data name="BibliographyIntroOwnDocument" xml:space="preserve">
+    <value>Umeće citirane i izričito uključene zapise, prikazane u stilu {0}, u novi dokument posle dokumenta {1} kao jednu izmenu koja može da se opozove.</value>
+  </data>
+  <data name="BibliographyPlaced" xml:space="preserve">
+    <value>Bibliografija je umetnuta u {1} (broj stavki: {0}).</value>
+  </data>
+  <data name="BibliographyHeadingLevel" xml:space="preserve">
+    <value>Nivo naslova</value>
+  </data>
+  <data name="BibliographyHeadingLevelOption" xml:space="preserve">
+    <value>Naslov {0}</value>
+  </data>
+  <data name="BibliographyPlacement" xml:space="preserve">
+    <value>Mesto</value>
+  </data>
+  <data name="BibliographyPlacementCaret" xml:space="preserve">
+    <value>Na mestu kursora</value>
+  </data>
+  <data name="BibliographyPlacementEndOfBook" xml:space="preserve">
+    <value>Na kraju knjige</value>
+  </data>
+  <data name="BibliographyPlacementOwnDocument" xml:space="preserve">
+    <value>U posebnom dokumentu</value>
+  </data>
+  <data name="BibliographySettingsIntro" xml:space="preserve">
+    <value>Podešavanja se čuvaju u projektu. Koristite Osveži citate da u istom koraku primenite izmene na generisanu bibliografiju i ažurirate njene citate.</value>
+  </data>
+  <data name="BibliographyAdditionalItems" xml:space="preserve">
+    <value>Uključi ove zapise i kad nisu citirani</value>
+  </data>
+  <data name="BibliographyNeedsRecords" xml:space="preserve">
+    <value>Prvo povežite citat ili izaberite zapise u podešavanjima bibliografije.</value>
+  </data>
+  <data name="BibliographyNeedsReadingOrder" xml:space="preserve">
+    <value>Postavite kursor u poglavlje iz redosleda čitanja knjige ili izaberite drugo mesto u podešavanjima bibliografije.</value>
+  </data>
+  <data name="BibliographySettingsCitationFormat" xml:space="preserve">
+    <value>Format citata: {0}. {1} To određuje stil projekta {2}; da biste to promenili, izaberite drugi stil u odeljku Stil citiranja.</value>
+  </data>
+  <data name="BibliographySettingsNoteStyle" xml:space="preserve">
+    <value>Citati se upisuju u fusnote.</value>
+  </data>
+  <data name="BibliographySettingsInTextStyle" xml:space="preserve">
+    <value>Citati ostaju u tekstu.</value>
+  </data>
+  <data name="BibliographySettingsNoBibliography" xml:space="preserve">
+    <value>Stil {0} ne definiše bibliografiju, pa se umetanje bibliografije odbija dok je to stil projekta.</value>
+  </data>
+  <data name="BibliographySettingsPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="BibliographySettingsPreviewPlacement" xml:space="preserve">
+    <value>Mesto: {0}</value>
+  </data>
+  <data name="BibliographySettingsUse" xml:space="preserve">
+    <value>Primeni podešavanja</value>
+  </data>
+  <data name="BibliographySettingsChanged" xml:space="preserve">
+    <value>Podešavanja bibliografije su sačuvana u projektu. Knjiga ostaje nepromenjena dok ih umetanje bibliografije ili osvežavanje ne primene.</value>
+  </data>
+  <data name="CitationStyleSearch" xml:space="preserve">
+    <value>Pretraži stilove</value>
+  </data>
+  <data name="CitationStyleList" xml:space="preserve">
+    <value>Stilovi citiranja</value>
+  </data>
+  <data name="CitationStyleNoMatch" xml:space="preserve">
+    <value>Nijedan stil ne odgovara pretrazi.</value>
+  </data>
+  <data name="CitationStyleImport" xml:space="preserve">
+    <value>Uvezi CSL datoteku…</value>
+  </data>
+  <data name="CitationStyleImportFailed" xml:space="preserve">
+    <value>Datoteka stila ne može da se koristi: {0}</value>
+  </data>
+  <data name="CitationStyleImported" xml:space="preserve">
+    <value>{0} (uvezen)</value>
+  </data>
+  <data name="CitationStyleProjectMarker" xml:space="preserve">
+    <value>{0} · stil projekta</value>
+  </data>
+  <data name="CitationStyleLocale" xml:space="preserve">
+    <value>Jezik citata</value>
+  </data>
+  <data name="CitationStyleLocaleDefault" xml:space="preserve">
+    <value>Podrazumevani jezik stila</value>
+  </data>
+  <data name="CitationLocaleEnglishUnitedStates" xml:space="preserve">
+    <value>Engleski (Sjedinjene Države)</value>
+  </data>
+  <data name="CitationLocaleSerbianLatin" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
+  <data name="CitationLocaleSerbianCyrillic" xml:space="preserve">
+    <value>Srpski (ćirilica)</value>
+  </data>
+  <data name="CitationStyleDetails" xml:space="preserve">
+    <value>{0} · {1} · ažuriran {2}</value>
+  </data>
+  <data name="CitationStyleOriginBundled" xml:space="preserve">
+    <value>Ugrađeni stil</value>
+  </data>
+  <data name="CitationStyleOriginImported" xml:space="preserve">
+    <value>Uvezen iz lokalne datoteke i sačuvan u projektu</value>
+  </data>
+  <data name="CitationFormatAuthorDate" xml:space="preserve">
+    <value>autor-godina</value>
+  </data>
+  <data name="CitationFormatAuthor" xml:space="preserve">
+    <value>autor</value>
+  </data>
+  <data name="CitationFormatNumeric" xml:space="preserve">
+    <value>numerički</value>
+  </data>
+  <data name="CitationFormatLabel" xml:space="preserve">
+    <value>oznaka</value>
+  </data>
+  <data name="CitationFormatNote" xml:space="preserve">
+    <value>napomene</value>
+  </data>
+  <data name="CitationFormatUnknown" xml:space="preserve">
+    <value>format citiranja nije naveden</value>
+  </data>
+  <data name="CitationStyleVersionChanged" xml:space="preserve">
+    <value>Ugrađeni stil je izmenjen otkako ga je projekat izabrao (sačuvana verzija {0}). Ponovnim izborom čuva se trenutna verzija.</value>
+  </data>
+  <data name="CitationStyleAllRendered" xml:space="preserve">
+    <value>Pregled prikazuje svaki deo stila koji koristi.</value>
+  </data>
+  <data name="CitationStyleFindings" xml:space="preserve">
+    <value>Pregled navodi {0} stavki koje ne prikazuje:</value>
+  </data>
+  <data name="CitationStylePreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="CitationStylePreviewChoose" xml:space="preserve">
+    <value>Izaberite stil da biste videli pregled citata i bibliografije.</value>
+  </data>
+  <data name="CitationStylePreviewCitations" xml:space="preserve">
+    <value>Citati u knjizi (prvih {0} od {1})</value>
+  </data>
+  <data name="CitationStylePreviewLibrary" xml:space="preserve">
+    <value>Knjiga još nema povezanih citata; bibliografija prikazuje prve zapise iz biblioteke.</value>
+  </data>
+  <data name="CitationStylePreviewEmpty" xml:space="preserve">
+    <value>Projekat nema reference za pregled.</value>
+  </data>
+  <data name="CitationStylePreviewBibliography" xml:space="preserve">
+    <value>Bibliografija</value>
+  </data>
+  <data name="CitationStylePreviewNoBibliography" xml:space="preserve">
+    <value>Ovaj stil ne definiše bibliografiju.</value>
+  </data>
+  <data name="CitationStylePreviewFailed" xml:space="preserve">
+    <value>Pregled ne može da se prikaže: {0}</value>
+  </data>
+  <data name="CitationStyleUse" xml:space="preserve">
+    <value>Koristi stil</value>
+  </data>
+  <data name="CitationStyleChanged" xml:space="preserve">
+    <value>Stil citiranja projekta je sada {0}. Tekst citata u knjizi je nepromenjen.</value>
+  </data>
+  <data name="RefreshCitationsIntro" xml:space="preserve">
+    <value>Ponovo prikazuje citate koje je BookProof generisao i generisanu bibliografiju u stilu {0} ({1}), prema trenutnom redosledu čitanja knjige, tako da njihovi brojevi, pozicije i slovne oznake uz godinu prate knjigu. Tekst povezanih citata i generisani citati koje ste izmenili ostaju kako su napisani. Ništa se ne menja dok ne primenite osvežavanje, koje je jedna izmena koja može da se opozove.</value>
+  </data>
+  <data name="RefreshCitationsSummary" xml:space="preserve">
+    <value>Broj izmena: {0}; broj dokumenata: {1}.</value>
+  </data>
+  <data name="RefreshCitationsUpToDate" xml:space="preserve">
+    <value>Generisani citati i bibliografija već odgovaraju stilu projekta i redosledu čitanja knjige.</value>
+  </data>
+  <data name="RefreshCitationsChanges" xml:space="preserve">
+    <value>Izmene</value>
+  </data>
+  <data name="RefreshCitationsCitationLocation" xml:space="preserve">
+    <value>Citat {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsEntryLocation" xml:space="preserve">
+    <value>Stavka bibliografije {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsLanguageLocation" xml:space="preserve">
+    <value>Jezik bibliografije · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsHeadingLocation" xml:space="preserve">
+    <value>Naslov bibliografije · {0}#{1}</value>
+  </data>
+  <data name="RefreshCitationsNoteNumberLocation" xml:space="preserve">
+    <value>Broj fusnote citata {0} · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoNoteLocation" xml:space="preserve">
+    <value>Citat {0} prelazi u fusnotu · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsIntoTextLocation" xml:space="preserve">
+    <value>Citat {0} prelazi iz fusnote u tekst · {1}#{2}</value>
+  </data>
+  <data name="RefreshCitationsBefore" xml:space="preserve">
+    <value>Pre: {0}</value>
+  </data>
+  <data name="RefreshCitationsAfter" xml:space="preserve">
+    <value>Posle: {0}</value>
+  </data>
+  <data name="RefreshCitationsNone" xml:space="preserve">
+    <value>(ništa)</value>
+  </data>
+  <data name="RefreshCitationsKept" xml:space="preserve">
+    <value>Zadržano kako je napisano</value>
+  </data>
+  <data name="RefreshCitationsNothingKept" xml:space="preserve">
+    <value>Svi generisani citati i bibliografija mogu da se osveže.</value>
+  </data>
+  <data name="RefreshCitationsKeptLinked" xml:space="preserve">
+    <value>Povezani tekst u {0}#{1} ostaje „{2}”; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEdited" xml:space="preserve">
+    <value>Generisani citat u {0}#{1} izmenjen je u „{2}” i ostaje takav; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptInsideLinked" xml:space="preserve">
+    <value>Generisani citat u {0}#{1} nalazi se u tekstu povezanog citata i ostaje „{2}”; stil daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptEmpty" xml:space="preserve">
+    <value>Stil ne daje nikakav tekst za {0}#{1}, pa ostaje kako je napisano.</value>
+  </data>
+  <data name="RefreshCitationsKeptBibliography" xml:space="preserve">
+    <value>Generisana bibliografija u {0}#{1} sadrži i nešto osim generisanih stavki, pa ostaje kako je napisana.</value>
+  </data>
+  <data name="RefreshCitationsKeptHeading" xml:space="preserve">
+    <value>Generisana bibliografija u {0}#{1} ne počinje naslovom od običnog teksta, pa njen naslov „{2}” ostaje kako je napisan umesto sačuvanog „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsKeptNote" xml:space="preserve">
+    <value>Fusnota generisanog citata u {0}#{1} sadrži i nešto osim citata „{2}”, pa ostaje kako je napisana; stil u tekstu daje „{3}”.</value>
+  </data>
+  <data name="RefreshCitationsApply" xml:space="preserve">
+    <value>Primeni osvežavanje</value>
+  </data>
+  <data name="RefreshCitationsApplied" xml:space="preserve">
+    <value>Osveženo citata i stavki bibliografije: {0}; broj dokumenata: {1}.</value>
+  </data>
+  <data name="RefreshCitationsRevisionOnly" xml:space="preserve">
+    <value>Osvežavanje menja reviziju. Izaberite dokument revizije; original i PDF su samo za čitanje.</value>
+  </data>
+  <data name="ReferenceImportDesktopOnly" xml:space="preserve">
+    <value>Uvoz bibliografske biblioteke dostupan je u aplikaciji za računar.</value>
+  </data>
+  <data name="ReferenceImportLocal" xml:space="preserve">
+    <value>Lokalna biblioteka</value>
+  </data>
+  <data name="ReferenceImportProject" xml:space="preserve">
+    <value>Biblioteka projekta</value>
+  </data>
+  <data name="ReferenceImportChooseDestination" xml:space="preserve">
+    <value>Izaberite odredište</value>
+  </data>
+  <data name="ReferenceImportDestination" xml:space="preserve">
+    <value>Odredište uvoza</value>
+  </data>
+  <data name="ReferenceImportSummary" xml:space="preserve">
+    <value>Zapisi: {0} · Za uvoz: {1} · Duplikati: {2} · Sukobi: {3} · Neispravni: {4}. Uvoze se samo novi zapisi.</value>
+  </data>
+  <data name="ReferenceImportCompleted" xml:space="preserve">
+    <value>Uvezeni bibliografski zapisi: {0}.</value>
+  </data>
+  <data name="LocalReferenceLibraryChanged" xml:space="preserve">
+    <value>Lokalna biblioteka je izmenjena dok je uvoz bio otvoren. Pokrenite uvoz ponovo da vidite trenutne zapise.</value>
+  </data>
+  <data name="LocalReferenceLibraryInvalid" xml:space="preserve">
+    <value>Lokalnu bibliografsku biblioteku nije moguće pročitati.</value>
+  </data>
+  <data name="ImportABibliographicLibraryFirst" xml:space="preserve">
+    <value>Najpre uvezite bibliografsku biblioteku u projekat.</value>
+  </data>
+  <data name="CitationLinked" xml:space="preserve">
+    <value>„{0}“ je povezano sa {1} zapisa bez izmene teksta.</value>
+  </data>
+  <data name="CitationLinkFilter" xml:space="preserve">
+    <value>Pronađi zapis</value>
+  </data>
+  <data name="CitationLinkRecords" xml:space="preserve">
+    <value>Bibliografski zapisi</value>
+  </data>
+  <data name="CitationLocatorNone" xml:space="preserve">
+    <value>Bez lokatora</value>
+  </data>
+  <data name="CitationLocatorType" xml:space="preserve">
+    <value>Lokator</value>
+  </data>
+  <data name="CitationLocatorValue" xml:space="preserve">
+    <value>Vrednost lokatora</value>
+  </data>
+  <data name="CitationLocatorPage" xml:space="preserve">
+    <value>Strana</value>
+  </data>
+  <data name="CitationLocatorChapter" xml:space="preserve">
+    <value>Poglavlje</value>
+  </data>
+  <data name="CitationLocatorSection" xml:space="preserve">
+    <value>Odeljak</value>
+  </data>
+  <data name="CitationLocatorParagraph" xml:space="preserve">
+    <value>Pasus</value>
+  </data>
+  <data name="CitationLocatorVolume" xml:space="preserve">
+    <value>Tom</value>
+  </data>
+  <data name="LinkCitation" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="CitationLinkSelectedText" xml:space="preserve">
+    <value>Tekst citata „{0}“ u {1}. Tekst se ne menja.</value>
+  </data>
+  <data name="CitationRecordEdition" xml:space="preserve">
+    <value>izdanje {0}</value>
+  </data>
+  <data name="NoLinkedCitations" xml:space="preserve">
+    <value>U ovom projektu nema povezanih citata.</value>
+  </data>
+  <data name="UnlinkCitationsScope" xml:space="preserve">
+    <value>Raskini</value>
+  </data>
+  <data name="UnlinkCitationsSelection" xml:space="preserve">
+    <value>Citati na izboru</value>
+  </data>
+  <data name="UnlinkCitationsDocument" xml:space="preserve">
+    <value>Citati u ovom dokumentu</value>
+  </data>
+  <data name="UnlinkCitationsBook" xml:space="preserve">
+    <value>Svi citati u knjizi</value>
+  </data>
+  <data name="UnlinkCitations" xml:space="preserve">
+    <value>Raskini vezu</value>
+  </data>
+  <data name="UnlinkCitationsKeepsText" xml:space="preserve">
+    <value>Uklanjaju se samo veze sa zapisima biblioteke. Tekst citata, bibliografija, napomene, ID-jevi i zapisi ostaju nepromenjeni.</value>
+  </data>
+  <data name="UnlinkCitationsSummary" xml:space="preserve">
+    <value>Biće uklonjeno veza citata: {0}.</value>
+  </data>
+  <data name="CitationsUnlinked" xml:space="preserve">
+    <value>Uklonjeno veza citata: {0}; tekst je nepromenjen.</value>
+  </data>
+  <data name="CitationEditItems" xml:space="preserve">
+    <value>Citirani zapisi, po redu</value>
+  </data>
+  <data name="CitationPrefix" xml:space="preserve">
+    <value>Prefiks</value>
+  </data>
+  <data name="CitationSuffix" xml:space="preserve">
+    <value>Sufiks</value>
+  </data>
+  <data name="CitationSuppressAuthor" xml:space="preserve">
+    <value>Izostavi autora</value>
+  </data>
+  <data name="CitationMoveUp" xml:space="preserve">
+    <value>Pomeri gore</value>
+  </data>
+  <data name="CitationMoveDown" xml:space="preserve">
+    <value>Pomeri dole</value>
+  </data>
+  <data name="CitationRemoveRecord" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="CitationAddRecord" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="SelectALinkedCitation" xml:space="preserve">
+    <value>Na izboru nije tačno jedan povezan citat. Izaberite ga ili povežite tekst komandom Poveži postojeći.</value>
+  </data>
+  <data name="CitationEdited" xml:space="preserve">
+    <value>„{0}“ sada citira {1} zapisa; tekst je nepromenjen.</value>
+  </data>
+  <data name="CitationInsertionPoint" xml:space="preserve">
+    <value>Na mestu kursora u {0}. Citat se prikazuje na jeziku „{1}“ teksta u kome se nalazi.</value>
+  </data>
+  <data name="CitationSelectedText" xml:space="preserve">
+    <value>Izabrani tekst: „{0}“</value>
+  </data>
+  <data name="CitationPlacement" xml:space="preserve">
+    <value>Izabrani tekst</value>
+  </data>
+  <data name="CitationKeepSelection" xml:space="preserve">
+    <value>Zadrži ga i dodaj citat na mestu kursora</value>
+  </data>
+  <data name="CitationReplaceSelection" xml:space="preserve">
+    <value>Zameni ga citatom</value>
+  </data>
+  <data name="CitationPreview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="CitationPreviewEmpty" xml:space="preserve">
+    <value>Dodajte zapis da biste videli citat.</value>
+  </data>
+  <data name="InsertCitation" xml:space="preserve">
+    <value>Umetni</value>
+  </data>
+  <data name="CitationInsertionContextChanged" xml:space="preserve">
+    <value>Kursor, nacrt ili biblioteka su se promenili dok je citat sastavljan. Ništa nije umetnuto; dodajte ga ponovo.</value>
+  </data>
+  <data name="CitationInserted" xml:space="preserve">
+    <value>Umetnut je citat „{0}“ u {1}.</value>
+  </data>
+  <data name="ReferenceUsageHelp" xml:space="preserve">
+    <value>Prikazuje zapise iz biblioteke ovog projekta i svako mesto revizije koje ih citira. Ništa se ne čita iz mrežne biblioteke i ništa se ne menja.</value>
+  </data>
+  <data name="ReferenceUsageSummary" xml:space="preserve">
+    <value>Zapisa: {0} · citirano: {1} · necitirano: {2} · citata: {3} · nepronađenih mesta: {4}</value>
+  </data>
+  <data name="ReferenceUsageSources" xml:space="preserve">
+    <value>Izvori</value>
+  </data>
+  <data name="ReferenceUsageLocations" xml:space="preserve">
+    <value>Mesta koja citiraju izvor</value>
+  </data>
+  <data name="ReferenceUsageSourceRow" xml:space="preserve">
+    <value>{0} · citata: {1}</value>
+  </data>
+  <data name="ReferenceUsageUnusedRow" xml:space="preserve">
+    <value>{0} · nije citiran</value>
+  </data>
+  <data name="ReferenceUsageLocationRow" xml:space="preserve">
+    <value>{0}. {1} — „{2}”</value>
+  </data>
+  <data name="ReferenceUsageLocatorRow" xml:space="preserve">
+    <value>{0} · {1} {2}</value>
+  </data>
+  <data name="ReferenceUsageLostRow" xml:space="preserve">
+    <value>{0} — „{1}” — {2}</value>
+  </data>
+  <data name="ReferenceUsageMissing" xml:space="preserve">
+    <value>citirani tekst više nije u knjizi</value>
+  </data>
+  <data name="ReferenceUsageAmbiguous" xml:space="preserve">
+    <value>citirani tekst više ne može da se razlikuje od istog teksta u blizini</value>
+  </data>
+  <data name="ReferenceUsageTextChanged" xml:space="preserve">
+    <value>citirani tekst je izmenjen</value>
+  </data>
+  <data name="ReferenceUsageGoTo" xml:space="preserve">
+    <value>Idi na citat</value>
+  </data>
+  <data name="ReferenceUsageOpened" xml:space="preserve">
+    <value>Otvoren je citat u {0}.</value>
+  </data>
+  <data name="ReferenceUsageContextChanged" xml:space="preserve">
+    <value>Knjiga ili njena biblioteka su se promenile dok su izvori bili otvoreni; ništa nije otvoreno.</value>
+  </data>
+  <data name="ReferenceUsageNoPlaces" xml:space="preserve">
+    <value>Ovaj izvor nije citiran u reviziji.</value>
+  </data>
+  <data name="ReferenceUsageFilter" xml:space="preserve">
+    <value>Pretraži izvore</value>
+  </data>
+  <data name="ReferenceUsageOrigin" xml:space="preserve">
+    <value>Iz {0}, biblioteka {1}</value>
+  </data>
+  <data name="SourceCoordinatesHelp" xml:space="preserve">
+    <value>Preuzmite referentne oznake iz tekstualnog sloja skena, uporedite svaku sa njenom stranom skena, pa je potvrdite ili ispravite. Uočene i izvedene oznake ostaju nepotvrđene dok ih ne potvrdite; sam sken se samo čita.</value>
+  </data>
+  <data name="SourceCoordinatesScheme" xml:space="preserve">
+    <value>Referentna šema</value>
+  </data>
+  <data name="SourceCoordinatesNoScheme" xml:space="preserve">
+    <value>Najpre definišite šemu za sken: naziv i prefiks odštampan ispred brojeva (A, B), ili bez prefiksa za odštampane brojeve strana izdanja.</value>
+  </data>
+  <data name="SourceCoordinatesSchemeName" xml:space="preserve">
+    <value>Naziv šeme</value>
+  </data>
+  <data name="SourceCoordinatesSchemePrefix" xml:space="preserve">
+    <value>Prefiks oznake</value>
+  </data>
+  <data name="SourceCoordinatesDefine" xml:space="preserve">
+    <value>Definiši šemu</value>
+  </data>
+  <data name="SourceCoordinatesImport" xml:space="preserve">
+    <value>Preuzmi iz skena</value>
+  </data>
+  <data name="SourceCoordinatesVerify" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="SourceCoordinatesCorrect" xml:space="preserve">
+    <value>Ispravi oznaku</value>
+  </data>
+  <data name="SourceCoordinatesAssign" xml:space="preserve">
+    <value>Dodaj na ovoj strani skena</value>
+  </data>
+  <data name="SourceCoordinatesLabel" xml:space="preserve">
+    <value>Oznaka</value>
+  </data>
+  <data name="SourceCoordinatesShow" xml:space="preserve">
+    <value>Prikaži u skenu i tekstu</value>
+  </data>
+  <data name="SourceCoordinatesList" xml:space="preserve">
+    <value>Koordinate</value>
+  </data>
+  <data name="SourceCoordinatesSelected" xml:space="preserve">
+    <value>Izabrana koordinata</value>
+  </data>
+  <data name="SourceCoordinatesSummary" xml:space="preserve">
+    <value>Koordinata: {0} — uočenih {1}, izvedenih {2}, potvrđenih {3}, bez porekla {4} · nesigurnih {5} · nepostavljenih {6}</value>
+  </data>
+  <data name="SourceCoordinatesObserved" xml:space="preserve">
+    <value>uočena</value>
+  </data>
+  <data name="SourceCoordinatesInferred" xml:space="preserve">
+    <value>izvedena</value>
+  </data>
+  <data name="SourceCoordinatesVerifiedState" xml:space="preserve">
+    <value>potvrđena</value>
+  </data>
+  <data name="SourceCoordinatesUnrecorded" xml:space="preserve">
+    <value>bez porekla</value>
+  </data>
+  <data name="SourceCoordinatesPdfPage" xml:space="preserve">
+    <value>PDF strana {0}</value>
+  </data>
+  <data name="SourceCoordinatesPrinted" xml:space="preserve">
+    <value>odštampano {0}</value>
+  </data>
+  <data name="SourceCoordinatesNoPrinted" xml:space="preserve">
+    <value>odštampana strana nije pročitana</value>
+  </data>
+  <data name="SourceCoordinatesNoScanPage" xml:space="preserve">
+    <value>bez strane skena</value>
+  </data>
+  <data name="SourceCoordinatesOtherScan" xml:space="preserve">
+    <value>iz drugog skena</value>
+  </data>
+  <data name="SourceCoordinatesReadAs" xml:space="preserve">
+    <value>pročitano kao „{0}“</value>
+  </data>
+  <data name="SourceCoordinatesAlso" xml:space="preserve">
+    <value>pročitano i kao {0}</value>
+  </data>
+  <data name="SourceCoordinatesDuplicate" xml:space="preserve">
+    <value>oznaka se ponavlja</value>
+  </data>
+  <data name="SourceCoordinatesPlaced" xml:space="preserve">
+    <value>{0}: „{1}“</value>
+  </data>
+  <data name="SourceCoordinatesUnplaced" xml:space="preserve">
+    <value>nije postavljena u tekstu</value>
+  </data>
+  <data name="SourceCoordinatesLost" xml:space="preserve">
+    <value>mesto u tekstu je izgubljeno</value>
+  </data>
+  <data name="SourceCoordinatesImported" xml:space="preserve">
+    <value>Preuzeto iz {0}: dodato {1}, već preuzeto {2}, slaže se sa postojećim mestima {3}, u sukobu sa njima {4}, nepostavljeno {5}.</value>
+  </data>
+  <data name="SourceCoordinatesUnsupported" xml:space="preserve">
+    <value>Oznake ove šeme ne mogu da se razlikuju od običnih brojeva u skenu; dodajte ih na njihovoj strani skena.</value>
+  </data>
+  <data name="SourceCoordinatesNoText" xml:space="preserve">
+    <value>Sken nema tekstualni sloj iz kog bi se čitale oznake; dodajte oznake na njihovoj strani skena.</value>
+  </data>
+  <data name="SourceCoordinatesVerifiedStatus" xml:space="preserve">
+    <value>{0} je potvrđena prema skenu.</value>
+  </data>
+  <data name="SourceCoordinatesCorrected" xml:space="preserve">
+    <value>{0} je ispravljena i potvrđena.</value>
+  </data>
+  <data name="SourceCoordinatesAssigned" xml:space="preserve">
+    <value>{0} je dodata na PDF strani {1}.</value>
+  </data>
+  <data name="SourceCoordinatesDefined" xml:space="preserve">
+    <value>Šema {0} je definisana.</value>
+  </data>
+  <data name="SourceCoordinatesLabelUnreadable" xml:space="preserve">
+    <value>„{0}“ nije oznaka ove šeme.</value>
+  </data>
+  <data name="SourceCoordinatesShown" xml:space="preserve">
+    <value>{0} je prikazana na PDF strani {1}.</value>
+  </data>
+  <data name="SourceCoordinatesContextChanged" xml:space="preserve">
+    <value>Knjiga, sken ili referentni sistemi su se promenili; ništa nije prikazano.</value>
+  </data>
+  <data name="ReferenceLocatorsHelp" xml:space="preserve">
+    <value>Pronađite kanonsku referencu kao što su A51, B75, 514a ili A51–53 u referentnim šemama ovog projekta. Lokatori proizlaze samo iz teksta: prelom, fontovi, uvećanje, prikaz za čitanje i profil štampe ih ne menjaju, i nisu ni oznake izvornih stranica knjige ni generisani brojevi štampanih stranica. Kopirajte izabrani citat sa lokatorom ili izvezite EPUB kopiju koja prikazuje reference jedne šeme.</value>
+  </data>
+  <data name="ReferenceLocatorScheme" xml:space="preserve">
+    <value>Šema</value>
+  </data>
+  <data name="ReferenceLocatorAllSchemes" xml:space="preserve">
+    <value>Sve šeme</value>
+  </data>
+  <data name="ReferenceLocatorText" xml:space="preserve">
+    <value>Lokator</value>
+  </data>
+  <data name="ReferenceLocatorFind" xml:space="preserve">
+    <value>Pronađi</value>
+  </data>
+  <data name="ReferenceLocatorResults" xml:space="preserve">
+    <value>Rezultati</value>
+  </data>
+  <data name="ReferenceLocatorShow" xml:space="preserve">
+    <value>Prikaži u tekstu</value>
+  </data>
+  <data name="ReferenceLocatorQuotation" xml:space="preserve">
+    <value>Citat</value>
+  </data>
+  <data name="ReferenceLocatorCopy" xml:space="preserve">
+    <value>Kopiraj citat</value>
+  </data>
+  <data name="ReferenceLocatorStatusOption" xml:space="preserve">
+    <value>Prikaži reference na mestu kursora u statusnoj traci</value>
+  </data>
+  <data name="ReferenceLocatorPageList" xml:space="preserve">
+    <value>Upiši šemu i kao EPUB spisak stranica (samo paginacija jednog izdanja izvora)</value>
+  </data>
+  <data name="ReferenceLocatorExport" xml:space="preserve">
+    <value>Izvezi EPUB sa referencama…</value>
+  </data>
+  <data name="ReferenceLocatorNoScheme" xml:space="preserve">
+    <value>Nijedna izabrana referentna šema ne čita „{0}“ kao oznaku ili opseg.</value>
+  </data>
+  <data name="ReferenceLocatorSummary" xml:space="preserve">
+    <value>Pronađeno: {0}, dvosmisleno: {1}, nepotpuno: {2}, nesmešteno: {3}, nedostaje: {4}.</value>
+  </data>
+  <data name="ReferenceLocatorFound" xml:space="preserve">
+    <value>{0} · {1} · pronađeno kod „{2}“ u {3}</value>
+  </data>
+  <data name="ReferenceLocatorAmbiguousPlace" xml:space="preserve">
+    <value>{0} · {1} · dvosmisleno: {2} kod „{3}“ u {4}</value>
+  </data>
+  <data name="ReferenceLocatorIncompletePlace" xml:space="preserve">
+    <value>{0} · {1} · nepotpun opseg: {2} kod „{3}“ u {4}</value>
+  </data>
+  <data name="ReferenceLocatorUnresolved" xml:space="preserve">
+    <value>{0} · {1} · poznato, ali nije smešteno u tekst ({2})</value>
+  </data>
+  <data name="ReferenceLocatorMissing" xml:space="preserve">
+    <value>{0} · {1} · nijedna koordinata nema ovu oznaku</value>
+  </data>
+  <data name="ReferenceLocatorAtSelection" xml:space="preserve">
+    <value>Kod izbora: {0}</value>
+  </data>
+  <data name="ReferenceLocatorAtNothing" xml:space="preserve">
+    <value>Nijedna referentna koordinata ne obuhvata izbor.</value>
+  </data>
+  <data name="ReferenceLocatorsNoSchemes" xml:space="preserve">
+    <value>Najpre definišite referentnu šemu u koordinatama izvora.</value>
+  </data>
+  <data name="ReferenceLocatorsContextChanged" xml:space="preserve">
+    <value>Knjiga ili njeni referentni sistemi su se promenili dok su referentni lokatori bili otvoreni. Otvorite ih ponovo.</value>
+  </data>
+  <data name="ReferenceLocatorShown" xml:space="preserve">
+    <value>Prikazuje se {0} u {1}.</value>
+  </data>
+  <data name="ReferenceQuotationFormat" xml:space="preserve">
+    <value>„{0}“ ({1})</value>
+  </data>
+  <data name="ReferenceQuotationNoSelection" xml:space="preserve">
+    <value>Izaberite tekst u reviziji pre otvaranja referentnih lokatora da biste ga citirali sa lokatorom.</value>
+  </data>
+  <data name="ReferenceQuotationAmbiguous" xml:space="preserve">
+    <value>{0} se ponavlja ili je nesigurno u svojoj šemi; proverite pre citiranja.</value>
+  </data>
+  <data name="ReferenceQuotationUncovered" xml:space="preserve">
+    <value>Nijedna koordinata šeme {0} ne obuhvata izbor.</value>
+  </data>
+  <data name="ReferenceQuotationNoLocator" xml:space="preserve">
+    <value>Nijedna izabrana šema nema koordinatu koja obuhvata izbor, pa nema lokatora za kopiranje.</value>
+  </data>
+  <data name="ReferenceQuotationCopied" xml:space="preserve">
+    <value>Kopirano: {0}</value>
+  </data>
+  <data name="ReferenceExportDone" xml:space="preserve">
+    <value>Izvezena je EPUB kopija sa {0} oznaka reference šeme {1}, od toga {2} u spisku stranica. Projekat i njegova revizija nisu promenjeni.</value>
+  </data>
+  <data name="ReferenceExportLeftOut" xml:space="preserve">
+    <value>Izostavljeno je {0} koordinata bez mesta u tekstu; {1} ponovljenih ili nesigurnih oznaka nema semantiku stranice; {2} oznaka stoji na početku svog elementa.</value>
+  </data>
+  <data name="ReferenceExportExistingPagination" xml:space="preserve">
+    <value>Knjiga već ima spisak stranica ili oznake stranica, koji su zadržani; reference su samo čitljive oznake.</value>
+  </data>
+  <data name="ReferenceExportCanonical" xml:space="preserve">
+    <value>{0} je kanonska za delo, a ne paginacija jednog izdanja, pa spisak stranica nije upisan.</value>
+  </data>
+  <data name="ReferenceExportNoNavigation" xml:space="preserve">
+    <value>Knjiga nema navigacioni dokument, pa spisak stranica nije upisan.</value>
+  </data>
+  <data name="ReferenceExportBrowser" xml:space="preserve">
+    <value>Izvoz sa referencama je dostupan u aplikaciji za računar.</value>
+  </data>
+  <data name="EditionComparisonHelp" xml:space="preserve">
+    <value>Uporedite kanonsku referencu, kao što je 1094a1 ili A19, u reviziji, originalu i skenu. Jednake oznake iste šeme se poklapaju neposredno; druga šema se dostiže samo preko korespondencija koje ste potvrdili, nikada po sličnom tekstu. Nedostajuća, ponovljena, nesigurna, višestruka i protivrečna poklapanja se navode, a ne pogađaju. Prikaz poklapanja pomera samo okno njegovog izvora.</value>
+  </data>
+  <data name="EditionComparisonSources" xml:space="preserve">
+    <value>Izvori za poređenje</value>
+  </data>
+  <data name="EditionComparisonScan" xml:space="preserve">
+    <value>Sken</value>
+  </data>
+  <data name="EditionComparisonCompare" xml:space="preserve">
+    <value>Uporedi</value>
+  </data>
+  <data name="EditionComparisonNoSources" xml:space="preserve">
+    <value>Izaberite bar jedan izvor za poređenje.</value>
+  </data>
+  <data name="EditionComparisonSummary" xml:space="preserve">
+    <value>{0} tačnih, {1} dvosmislenih, {2} nepotpunih, {3} nepostavljenih, {4} nedostajućih, {5} protivrečnih.</value>
+  </data>
+  <data name="EditionComparisonOneToMany" xml:space="preserve">
+    <value>Jedan lokator odgovara većem broju u: {0}; izaberite mesto.</value>
+  </data>
+  <data name="EditionComparisonUnreadable" xml:space="preserve">
+    <value>„{0}” nije lokator izabrane šeme.</value>
+  </data>
+  <data name="EditionComparisonConfirmedStatus" xml:space="preserve">
+    <value>Zabeleženo: {0} odgovara {1}. Opoziv ga uklanja.</value>
+  </data>
+  <data name="EditionComparisonRemovedStatus" xml:space="preserve">
+    <value>Uklonjena je korespondencija {0} = {1}. Opoziv je vraća.</value>
+  </data>
+  <data name="EditionComparisonLocator" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="EditionComparisonSameLabel" xml:space="preserve">
+    <value>ista oznaka</value>
+  </data>
+  <data name="EditionComparisonByCorrespondence" xml:space="preserve">
+    <value>potvrđena korespondencija: {0}</value>
+  </data>
+  <data name="EditionComparisonNoBasis" xml:space="preserve">
+    <value>osnov nije naveden</value>
+  </data>
+  <data name="EditionComparisonPartial" xml:space="preserve">
+    <value>(obuhvata više ili manje od upoređenog lokatora)</value>
+  </data>
+  <data name="EditionComparisonAt" xml:space="preserve">
+    <value>kod „{0}” u {1}</value>
+  </data>
+  <data name="EditionComparisonPages" xml:space="preserve">
+    <value>na stranama skena {0}–{1}</value>
+  </data>
+  <data name="EditionComparisonPage" xml:space="preserve">
+    <value>na strani skena {0}</value>
+  </data>
+  <data name="EditionComparisonExact" xml:space="preserve">
+    <value>tačno {0}</value>
+  </data>
+  <data name="EditionComparisonConflicting" xml:space="preserve">
+    <value>u sukobu sa upoređenim lokatorom, nađeno {0}</value>
+  </data>
+  <data name="EditionComparisonAmbiguous" xml:space="preserve">
+    <value>dvosmisleno: {0} mesta, nijedno nije izabrano</value>
+  </data>
+  <data name="EditionComparisonIncomplete" xml:space="preserve">
+    <value>nepotpuno: granica opsega nije postavljena</value>
+  </data>
+  <data name="EditionComparisonUnresolved" xml:space="preserve">
+    <value>poznato, ali nije postavljeno u ovom izvoru</value>
+  </data>
+  <data name="EditionComparisonMissing" xml:space="preserve">
+    <value>nema poklapanja u ovom izvoru</value>
+  </data>
+  <data name="EditionComparisonRow" xml:space="preserve">
+    <value>{0} · {1} · {2}: {3}</value>
+  </data>
+  <data name="EditionComparisonCorrespondence" xml:space="preserve">
+    <value>Korespondencija</value>
+  </data>
+  <data name="EditionComparisonConfirmHelp" xml:space="preserve">
+    <value>Potvrdite da upoređeni lokator izabranog reda označava isti odlomak kao lokator druge šeme istog dela, uz osnov koji ste proverili.</value>
+  </data>
+  <data name="EditionComparisonTargetScheme" xml:space="preserve">
+    <value>Odgovarajuća šema</value>
+  </data>
+  <data name="EditionComparisonTarget" xml:space="preserve">
+    <value>Odgovarajući lokator</value>
+  </data>
+  <data name="EditionComparisonBasis" xml:space="preserve">
+    <value>Osnov (konkordancija, izdanje, strana)</value>
+  </data>
+  <data name="EditionComparisonConfirm" xml:space="preserve">
+    <value>Potvrdi korespondenciju</value>
+  </data>
+  <data name="EditionComparisonRemove" xml:space="preserve">
+    <value>Ukloni korespondenciju</value>
+  </data>
+  <data name="EditionComparisonShow" xml:space="preserve">
+    <value>Prikaži u njegovom oknu</value>
+  </data>
+  <data name="EditionComparisonShowAll" xml:space="preserve">
+    <value>Prikaži u svakom izvoru</value>
+  </data>
+  <data name="EditionComparisonChooseRow" xml:space="preserve">
+    <value>Prvo izaberite red poređenja.</value>
+  </data>
+  <data name="EditionComparisonContextChanged" xml:space="preserve">
+    <value>Projekat se promenio dok je poređenje izdanja bilo otvoreno. Otvorite ga ponovo.</value>
+  </data>
+  <data name="EditionComparisonSourceChanged" xml:space="preserve">
+    <value>{0} se promenio od poređenja i ostavljen je kakav jeste.</value>
+  </data>
+  <data name="EditionComparisonSourceHidden" xml:space="preserve">
+    <value>{0} nije prikazan; prikažite njegovo okno da biste videli poklapanje.</value>
+  </data>
+  <data name="EditionComparisonSourceDraft" xml:space="preserve">
+    <value>{0} tamo ima nacrt na čekanju; prvo ga primenite ili odbacite.</value>
+  </data>
+  <data name="EditionComparisonShown" xml:space="preserve">
+    <value>Prikazuje se {0} u: {1}.</value>
+  </data>
+</root>

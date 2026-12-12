@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private const string EditionComparisonCommand = "compare-editions";
 
     private void RegisterEditionComparisonCommand() => _commandRouter.Register( EditionComparisonCommand, ShowEditionComparisonAsync,
-        () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? UiText.ReferenceLocatorsNoSchemes : null ) );
+        () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? ReferenceUiText.ReferenceLocatorsNoSchemes : null ) );
 
     /// <summary>
     /// Compares editions by canonical references and confirmed correspondences (#609). The dialog compares the committed revision, the
@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
             return;
         if ( !ReferenceEquals( session, Session ) )
         {
-            GlobalStatus.Text = UiText.EditionComparisonContextChanged;
+            GlobalStatus.Text = ReferenceUiText.EditionComparisonContextChanged;
             return;
         }
 
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
                 if ( match.Pages.IsEmpty || _scan.PageCount == 0 || _scan.Identity is not { } identity ||
                     !string.Equals( identity, match.Witness.Scan, StringComparison.OrdinalIgnoreCase ) )
                 {
-                    skipped.Add( UiText.Format( UiText.EditionComparisonSourceChanged, name ) );
+                    skipped.Add( UiText.Format( ReferenceUiText.EditionComparisonSourceChanged, name ) );
                     continue;
                 }
 
@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
 
         UpdateDocumentStatus();
         QueuePositionStatus();
-        var parts = shown.Count == 0 ? skipped : skipped.Prepend( UiText.Format( UiText.EditionComparisonShown, choice.Label, string.Join( ", ", shown ) ) );
+        var parts = shown.Count == 0 ? skipped : skipped.Prepend( UiText.Format( ReferenceUiText.EditionComparisonShown, choice.Label, string.Join( ", ", shown ) ) );
         GlobalStatus.Text = string.Join( " ", parts );
     }
 
@@ -77,13 +77,13 @@ public sealed partial class StudioWindow
     private string? RevealComparedSpan( BookSide side, ReferenceWitnessMatch match )
     {
         if ( match.Span is not { } span || !ReferenceEquals( Session.BookFor( side ), match.Witness.Book ) )
-            return UiText.EditionComparisonSourceChanged;
+            return ReferenceUiText.EditionComparisonSourceChanged;
         if ( Views[ side ].Host is null )
-            return UiText.EditionComparisonSourceHidden;
+            return ReferenceUiText.EditionComparisonSourceHidden;
 
         var buffer = Session.Open( side, span.Start.Path );
         if ( buffer.Modified || buffer.Error is not null )
-            return UiText.EditionComparisonSourceDraft;
+            return ReferenceUiText.EditionComparisonSourceDraft;
 
         var end = span.End.Path == span.Start.Path ? span.End.Offset : buffer.Draft.Length;
         var block = SourceLocationModel( buffer ).BlockAtAnchor( null, span.Start.Offset );

@@ -11,10 +11,10 @@ internal sealed class ReferenceImportDialog : StudioDialog
     {
         Title = UiText.ImportBibliographicLibrary;
         Classes.Add( StudioClasses.PresentationDialog );
-        var localOption = new DialogOption<ReferenceImportScope?>( ReferenceImportScope.Local, UiText.ReferenceImportLocal );
-        var choose = new DialogOption<ReferenceImportScope?>( null, UiText.ReferenceImportChooseDestination );
+        var localOption = new DialogOption<ReferenceImportScope?>( ReferenceImportScope.Local, ReferenceUiText.ReferenceImportLocal );
+        var choose = new DialogOption<ReferenceImportScope?>( null, ReferenceUiText.ReferenceImportChooseDestination );
         var destination = ChoiceField<ReferenceImportScope?>( "ReferenceImportDestination", project is null ? [ choose, localOption ] :
-            [ choose, new( ReferenceImportScope.Project, UiText.ReferenceImportProject ), localOption ], null, UiText.ReferenceImportDestination );
+            [ choose, new( ReferenceImportScope.Project, ReferenceUiText.ReferenceImportProject ), localOption ], null, ReferenceUiText.ReferenceImportDestination );
         var summary = WrappedText( "" );
         var titles = WrappedText( "" );
         var import = PrimaryButton( UiText.RibbonImport, () => Scope() );
@@ -44,7 +44,7 @@ internal sealed class ReferenceImportDialog : StudioDialog
             if ( preview is null )
                 return;
             var total = preview.Added.Length + preview.Duplicates + preview.Conflicts + preview.Invalid;
-            summary.Text = UiText.Format( UiText.ReferenceImportSummary, total, preview.Added.Length, preview.Duplicates, preview.Conflicts,
+            summary.Text = UiText.Format( ReferenceUiText.ReferenceImportSummary, total, preview.Added.Length, preview.Duplicates, preview.Conflicts,
                 preview.Invalid );
             titles.Text = string.Join( Environment.NewLine, preview.Added.Take( 8 ).Select( item => PreviewTitle( item.Metadata.Title ?? item.Key.Item ) ) );
         }

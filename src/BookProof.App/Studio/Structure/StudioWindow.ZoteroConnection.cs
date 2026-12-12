@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     partial void RegisterZoteroCommands()
     {
         _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, ZoteroLibraryUnavailable );
-        _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, () => OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : null );
+        _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, () => OperatingSystem.IsBrowser() ? ZoteroUiText.ZoteroDesktopOnly : null );
         _commandRouter.Register( "zotero-web-connect", ConnectZoteroWebAsync, ZoteroWebConnectUnavailable );
         _commandRouter.Register( "zotero-web-refresh", RefreshZoteroWebAsync, ZoteroWebRefreshUnavailable );
         _commandRouter.Register( "zotero-web-disconnect", DisconnectZoteroWebAsync, ZoteroWebDisconnectUnavailable );
@@ -26,11 +26,11 @@ public sealed partial class StudioWindow
             return;
         zotero.Remember( connect );
         UpdateContentCommands();
-        GlobalStatus.Text = connect ? UiText.ZoteroConnected : UiText.ZoteroDisconnected;
+        GlobalStatus.Text = connect ? ZoteroUiText.ZoteroConnected : ZoteroUiText.ZoteroDisconnected;
     }
 
     private string? ZoteroLibraryUnavailable() =>
-        OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : !_runtime.ReferenceProviders.AnyReadable ? UiText.ZoteroConnectFirst : RevisionUnavailable();
+        OperatingSystem.IsBrowser() ? ZoteroUiText.ZoteroDesktopOnly : !_runtime.ReferenceProviders.AnyReadable ? ZoteroUiText.ZoteroConnectFirst : RevisionUnavailable();
 
     /// <summary>The background work of the web API commands; closing the window or a newer request cancels it.</summary>
     // Session: kept, the Zotero web connection belongs to the application, not to a session.
@@ -39,14 +39,14 @@ public sealed partial class StudioWindow
     internal ZoteroWebConnection ZoteroWeb => _runtime.ReferenceProviders.Web;
 
     /// <summary>Connect is offered until a key is accepted; once connected, its reason names the connected account.</summary>
-    private string? ZoteroWebConnectUnavailable() => OperatingSystem.IsBrowser() ? UiText.ZoteroWebDesktopOnly
+    private string? ZoteroWebConnectUnavailable() => OperatingSystem.IsBrowser() ? ZoteroUiText.ZoteroWebDesktopOnly
         : ZoteroWeb.Status == ReferenceProviderStatus.Connected ? ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, ZoteroWeb.AccountName ) : null;
 
     /// <summary>Refresh needs a key the API has not refused; Disconnect needs only a key.</summary>
     private string? ZoteroWebRefreshUnavailable() => ZoteroWebDisconnectUnavailable()
-        ?? ( ZoteroWeb.Status == ReferenceProviderStatus.Unauthorized ? UiText.ZoteroWebStatusRefused : null );
+        ?? ( ZoteroWeb.Status == ReferenceProviderStatus.Unauthorized ? ZoteroUiText.ZoteroWebStatusRefused : null );
 
-    private string? ZoteroWebDisconnectUnavailable() => OperatingSystem.IsBrowser() ? UiText.ZoteroWebDesktopOnly : !ZoteroWeb.HasKey ? UiText.ZoteroWebConnectFirst : null;
+    private string? ZoteroWebDisconnectUnavailable() => OperatingSystem.IsBrowser() ? ZoteroUiText.ZoteroWebDesktopOnly : !ZoteroWeb.HasKey ? ZoteroUiText.ZoteroWebConnectFirst : null;
 
     /// <summary>
     /// Shows the web API's true state on its ribbon command, as help text and in the tooltip, which also appears while
@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
     partial void ShowZoteroWebState()
     {
         var state = ZoteroWeb.Status is { } status ? ZoteroWebConnectionDialog.Describe( status, ZoteroWeb.AccountName )
-            : ZoteroWeb.KeyRemembered ? UiText.ZoteroWebKeyRemembered : UiText.ZoteroWebNotConnected;
+            : ZoteroWeb.KeyRemembered ? ZoteroUiText.ZoteroWebKeyRemembered : ZoteroUiText.ZoteroWebNotConnected;
         foreach ( var control in Commands.GetValueOrDefault( "zotero-web-connect" ) ?? [] )
         {
             AutomationProperties.SetHelpText( control, state );
@@ -82,8 +82,8 @@ public sealed partial class StudioWindow
         var connected = ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Connected, web.AccountName );
         GlobalStatus.Text = web.KeyKept switch
         {
-            ZoteroWebKeyKept.OnDevice => UiText.Format( UiText.TwoPartDetail, connected, UiText.ZoteroWebKeyKeptOnDevice ),
-            ZoteroWebKeyKept.StoreRefused => UiText.Format( UiText.TwoPartDetail, connected, UiText.ZoteroWebKeyStoreRefused ),
+            ZoteroWebKeyKept.OnDevice => UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyKeptOnDevice ),
+            ZoteroWebKeyKept.StoreRefused => UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyStoreRefused ),
             _ => connected
         };
     }
@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
         {
             if ( work.IsCurrent && !_closed )
             {
-                GlobalStatus.Text = UiText.ZoteroWebKeyUnreadable;
+                GlobalStatus.Text = ZoteroUiText.ZoteroWebKeyUnreadable;
             }
 
             return;
@@ -113,7 +113,7 @@ public sealed partial class StudioWindow
         if ( !work.IsCurrent || _closed )
             return;
         UpdateContentCommands();
-        GlobalStatus.Text = status is { } answer ? ZoteroWebConnectionDialog.Describe( answer, web.AccountName ) : UiText.ZoteroWebNoStoredKey;
+        GlobalStatus.Text = status is { } answer ? ZoteroWebConnectionDialog.Describe( answer, web.AccountName ) : ZoteroUiText.ZoteroWebNoStoredKey;
     } );
 
     /// <summary>
@@ -125,10 +125,10 @@ public sealed partial class StudioWindow
         _zoteroWebWork.Cancel();
         var removal = ZoteroWeb.DisconnectAsync();
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.ZoteroWebDisconnected;
+        GlobalStatus.Text = ZoteroUiText.ZoteroWebDisconnected;
         if ( await removal || _closed )
             return;
-        GlobalStatus.Text = UiText.Format( UiText.ZoteroWebKeyNotRemoved, ZoteroWebConnection.KeyIdentity.QualifiedName );
+        GlobalStatus.Text = UiText.Format( ZoteroUiText.ZoteroWebKeyNotRemoved, ZoteroWebConnection.KeyIdentity.QualifiedName );
     }
 
     /// <summary>
@@ -143,7 +143,7 @@ public sealed partial class StudioWindow
             return;
         if ( libraries.IsEmpty )
         {
-            GlobalStatus.Text = UiText.ZoteroLibraryUnreachable;
+            GlobalStatus.Text = ZoteroUiText.ZoteroLibraryUnreachable;
             return;
         }
 
@@ -154,7 +154,7 @@ public sealed partial class StudioWindow
         var preview = new ReferenceImport( [ .. chosen ], 0 ).Preview( project, work.Token );
         session.ChangeCitations( project, preview.Apply( project ) );
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( UiText.ZoteroRecordsAdded, preview.Added.Length, preview.Duplicates, preview.Conflicts );
+        GlobalStatus.Text = UiText.Format( ZoteroUiText.ZoteroRecordsAdded, preview.Added.Length, preview.Duplicates, preview.Conflicts );
         return;
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && session.Project.After is not null;

@@ -34,7 +34,7 @@ internal sealed partial class GuiSuite
         ClickNamed( dialog, "CitationInsertAdd" );
         Dispatcher.UIThread.RunJobs();
         var rendered = Find<TextBlock>( dialog, "CitationInsertPreview" ).Text ?? "";
-        InvokeTextDialogButton( dialog, UiText.InsertCitation, inserting );
+        InvokeTextDialogButton( dialog, ReferenceUiText.InsertCitation, inserting );
         return rendered;
     }
 
@@ -47,10 +47,10 @@ internal sealed partial class GuiSuite
         var ( dialog, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
         Check( RefreshChangeTexts( dialog ).SequenceEqual( expected.Changes.Select( CitationRefreshDialog.ChangeText ) ) &&
             Find<Button>( dialog, "CitationRefreshApply" ).IsEnabled == !expected.Changes.IsEmpty &&
-            DialogText( dialog, "CitationRefreshKept" ) == ( expected.Kept.IsEmpty ? UiText.RefreshCitationsNothingKept
+            DialogText( dialog, "CitationRefreshKept" ) == ( expected.Kept.IsEmpty ? ReferenceUiText.RefreshCitationsNothingKept
                 : string.Join( Environment.NewLine, expected.Kept.Select( entry => "• " + CitationRefreshDialog.KeptText( entry ) ) ) ),
             "The refresh preview did not list the planned changes and what it keeps: " + string.Join( " | ", RefreshChangeTexts( dialog ) ) );
-        InvokeTextDialogButton( dialog, expected.Changes.IsEmpty ? UiText.Cancel : UiText.RefreshCitationsApply, closing );
+        InvokeTextDialogButton( dialog, expected.Changes.IsEmpty ? UiText.Cancel : ReferenceUiText.RefreshCitationsApply, closing );
         return expected;
     }
 
@@ -96,7 +96,7 @@ internal sealed partial class GuiSuite
                 plan.Changes[ 1 ] is { Target: CitationRefreshTarget.NoteNumber, ElementId: "bookproof-citation-1", Before: "1", After: "2" } &&
                 refreshed.Contains( "1790)" + CitationNoteReference( 1, "2" ), StringComparison.Ordinal ) &&
                 refreshed.Contains( CitationFootnoteStart( 1, 1 ) + plan.Changes[ 0 ].After + "</span>", StringComparison.Ordinal ) &&
-                studio.Session.HistoryCount == history + 3 && studio.GlobalStatus.Text == UiText.Format( UiText.RefreshCitationsApplied, 2, 1 ),
+                studio.Session.HistoryCount == history + 3 && studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.RefreshCitationsApplied, 2, 1 ),
                 "The refresh did not renumber the later note and give it the subsequent short form: " + refreshed );
             Check( RefreshThroughDialog( studio ).Changes.IsEmpty, "A refreshed book offered another refresh" );
 

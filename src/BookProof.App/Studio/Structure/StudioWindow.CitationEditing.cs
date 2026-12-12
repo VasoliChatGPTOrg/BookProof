@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? EditCitationUnavailable() => ContentEditingUnavailable() ?? ( Session.Project.Citations.Occurrences.IsEmpty ? UiText.NoLinkedCitations : null );
+    private string? EditCitationUnavailable() => ContentEditingUnavailable() ?? ( Session.Project.Citations.Occurrences.IsEmpty ? ReferenceUiText.NoLinkedCitations : null );
 
     /// <summary>
     /// Edits the records, order and locators of the linked citation at the selection. The citation keeps its identity and anchor and the
@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
             return;
         if ( occurrence is null )
         {
-            GlobalStatus.Text = UiText.SelectALinkedCitation;
+            GlobalStatus.Text = ReferenceUiText.SelectALinkedCitation;
             return;
         }
 
@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             return;
         Session.ChangeCitations( library, CitationEditing.Replace( library, Session.Project.After!, occurrence.Id, [ .. items ] ) );
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( UiText.CitationEdited, occurrence.Anchor.Text, items.Length );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.CitationEdited, occurrence.Anchor.Text, items.Length );
         return;
 
         bool Current() => work.IsCurrent && CurrentContentDialog( context ) && ReferenceEquals( Session.Project.Citations, library );

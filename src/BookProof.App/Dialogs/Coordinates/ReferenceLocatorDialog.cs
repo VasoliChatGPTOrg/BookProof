@@ -24,40 +24,40 @@ internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
         _workbench = workbench;
         Title = UiText.ReferenceLocatorsTitle;
         Classes.Add( StudioClasses.ReferenceLocatorsDialog );
-        _schemes = SchemeField( "ReferenceLocatorScheme", workbench.Schemes, true, UiText.ReferenceLocatorScheme );
-        _locator = TextField( "ReferenceLocatorText", "", UiText.ReferenceLocatorText );
-        _results = WrappedList( "ReferenceLocatorResults", UiText.ReferenceLocatorResults );
+        _schemes = SchemeField( "ReferenceLocatorScheme", workbench.Schemes, true, ReferenceUiText.ReferenceLocatorScheme );
+        _locator = TextField( "ReferenceLocatorText", "", ReferenceUiText.ReferenceLocatorText );
+        _results = WrappedList( "ReferenceLocatorResults", ReferenceUiText.ReferenceLocatorResults );
         _summary = Register( "ReferenceLocatorSummary", WrappedText( workbench.AtSelection() ) );
         _quotation = Register( "ReferenceLocatorQuotation", WrappedText( "" ) );
         _status = Register( "ReferenceLocatorStatus", WrappedText( "" ) );
-        var find = ActionButton( "ReferenceLocatorFind", UiText.ReferenceLocatorFind, () => Events.Start( () => Searching = SearchAsync() ) );
+        var find = ActionButton( "ReferenceLocatorFind", ReferenceUiText.ReferenceLocatorFind, () => Events.Start( () => Searching = SearchAsync() ) );
         find.IsDefault = true;
         _show = ActionButton( "ReferenceLocatorShow",
-            UiText.ReferenceLocatorShow,
+            ReferenceUiText.ReferenceLocatorShow,
             () => Close( Chosen is { Start: { } start } row ? new ReferenceLocatorChoice( start, row.End, row.Lookup.Scheme.Format( row.Lookup.Locator ) ) : null ) );
-        _copy = ActionButton( "ReferenceLocatorCopy", UiText.ReferenceLocatorCopy, () => Events.Start( () => Copying = CopyAsync() ) );
+        _copy = ActionButton( "ReferenceLocatorCopy", ReferenceUiText.ReferenceLocatorCopy, () => Events.Start( () => Copying = CopyAsync() ) );
         _pageList = Register( "ReferenceLocatorPageList", new CheckBox
         {
-            Content = UiText.ReferenceLocatorPageList
-        }, UiText.ReferenceLocatorPageList );
+            Content = ReferenceUiText.ReferenceLocatorPageList
+        }, ReferenceUiText.ReferenceLocatorPageList );
         var statusOption = Register( "ReferenceLocatorStatusOption", new CheckBox
         {
-            Content = UiText.ReferenceLocatorStatusOption,
+            Content = ReferenceUiText.ReferenceLocatorStatusOption,
             IsChecked = workbench.ShowStatus
-        }, UiText.ReferenceLocatorStatusOption );
+        }, ReferenceUiText.ReferenceLocatorStatusOption );
         statusOption.IsCheckedChanged += ( _, _ ) => workbench.ShowStatus = statusOption.IsChecked == true;
-        _export = ActionButton( "ReferenceLocatorExport", UiText.ReferenceLocatorExport, () => Close( Scheme is { } scheme ? new ReferenceLocatorChoice( ExportScheme: scheme, PageList: _pageList.IsChecked == true ) : null ) );
+        _export = ActionButton( "ReferenceLocatorExport", ReferenceUiText.ReferenceLocatorExport, () => Close( Scheme is { } scheme ? new ReferenceLocatorChoice( ExportScheme: scheme, PageList: _pageList.IsChecked == true ) : null ) );
         var close = ActionButton( "ReferenceLocatorClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
 
         var quotation = FormFields( _quotation, _copy, statusOption, _pageList, _export );
-        var body = HeadedPanes( "ReferenceLocators.Columns", StudioClasses.ReferenceLocators, ( UiText.ReferenceLocatorResults, _results ),
-            ( UiText.ReferenceLocatorQuotation, quotation ) );
+        var body = HeadedPanes( "ReferenceLocators.Columns", StudioClasses.ReferenceLocators, ( ReferenceUiText.ReferenceLocatorResults, _results ),
+            ( ReferenceUiText.ReferenceLocatorQuotation, quotation ) );
         Content = ChoiceForm(
             [
                 DialogTitle( UiText.ReferenceLocatorsTitle ),
-                WrappedText( UiText.ReferenceLocatorsHelp ),
-                Pair( UiText.ReferenceLocatorScheme, _schemes, UiText.ReferenceLocatorText, _locator ),
+                WrappedText( ReferenceUiText.ReferenceLocatorsHelp ),
+                Pair( ReferenceUiText.ReferenceLocatorScheme, _schemes, ReferenceUiText.ReferenceLocatorText, _locator ),
                 find,
                 _summary,
                 _status

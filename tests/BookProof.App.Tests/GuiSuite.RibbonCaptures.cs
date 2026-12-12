@@ -99,7 +99,7 @@ internal sealed partial class GuiSuite
             {
                 ResizeStudio( studio, width );
                 var ( dialog, importing ) = OpenTextDialog<ReferenceImportDialog>( studio, "import-references" );
-                SelectScope( dialog, UiText.ReferenceImportProject );
+                SelectScope( dialog, ReferenceUiText.ReferenceImportProject );
                 Dispatcher.UIThread.RunJobs();
                 dialog.UpdateLayout();
                 report.Add( dialog, "reference-import-" + theme + "-" + size, "popup-or-dialog", theme );

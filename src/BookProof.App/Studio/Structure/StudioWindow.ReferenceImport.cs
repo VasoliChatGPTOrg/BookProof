@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         }
         if ( Current() )
         {
-            GlobalStatus.Text = UiText.Format( UiText.ReferenceImportCompleted, count );
+            GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceImportCompleted, count );
         }
 
         return;

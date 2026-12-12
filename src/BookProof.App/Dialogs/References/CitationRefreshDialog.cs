@@ -14,35 +14,35 @@ internal sealed class CitationRefreshDialog : StudioDialog
         Title = UiText.RefreshCitationsTitle;
         Classes.Add( StudioClasses.CitationRefreshDialog );
         var documents = plan.Paths.Count();
-        var summary = plan.Changes.IsEmpty ? UiText.RefreshCitationsUpToDate : UiText.Format( UiText.RefreshCitationsSummary, plan.Changes.Length, documents );
+        var summary = plan.Changes.IsEmpty ? ReferenceUiText.RefreshCitationsUpToDate : UiText.Format( ReferenceUiText.RefreshCitationsSummary, plan.Changes.Length, documents );
         if ( plan.LeftOut > 0 )
         {
-            summary += Environment.NewLine + UiText.Format( UiText.CitationsLeftOut, plan.LeftOut );
+            summary += Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, plan.LeftOut );
         }
 
         var changes = Register( "CitationRefreshChanges", new ListBox
         {
             Classes = { StudioClasses.CitationRefreshList },
             ItemsSource = plan.Changes.Select( ChangeItem ).ToArray()
-        }, UiText.RefreshCitationsChanges );
-        var kept = plan.Kept.IsEmpty ? UiText.RefreshCitationsNothingKept : string.Join( Environment.NewLine, plan.Kept.Select( entry => "• " + KeptText( entry ) ) );
-        var apply = Register( "CitationRefreshApply", PrimaryButton( UiText.RefreshCitationsApply, () => true ) );
+        }, ReferenceUiText.RefreshCitationsChanges );
+        var kept = plan.Kept.IsEmpty ? ReferenceUiText.RefreshCitationsNothingKept : string.Join( Environment.NewLine, plan.Kept.Select( entry => "• " + KeptText( entry ) ) );
+        var apply = Register( "CitationRefreshApply", PrimaryButton( ReferenceUiText.RefreshCitationsApply, () => true ) );
         apply.IsEnabled = !plan.Changes.IsEmpty;
 
         var fields = FormFields( Register( "CitationRefreshSummary", WrappedText( summary ) ),
-            SectionTitle( UiText.RefreshCitationsChanges ),
+            SectionTitle( ReferenceUiText.RefreshCitationsChanges ),
             changes,
-            SectionTitle( UiText.RefreshCitationsKept ),
+            SectionTitle( ReferenceUiText.RefreshCitationsKept ),
             Register( "CitationRefreshKept", WrappedText( kept ) ),
             Register( "CitationRefreshFindings", WrappedText( CitationStyleDialog.FindingsText( plan.Findings ) ) ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.RefreshCitationsIntro, plan.Style, plan.Language ) ) ], apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( ReferenceUiText.RefreshCitationsIntro, plan.Style, plan.Language ) ) ], apply, fields );
     }
 
     /// <summary>The text of a change as the list shows it and a screen reader reads it: its location, then the text before and after.</summary>
     internal static string ChangeText( CitationRefreshChange change ) => string.Join( Environment.NewLine,
         Location( change ),
-        UiText.Format( UiText.RefreshCitationsBefore, Shown( change.Before ) ),
-        UiText.Format( UiText.RefreshCitationsAfter, Shown( change.After ) ) );
+        UiText.Format( ReferenceUiText.RefreshCitationsBefore, Shown( change.Before ) ),
+        UiText.Format( ReferenceUiText.RefreshCitationsAfter, Shown( change.After ) ) );
 
     private static ListBoxItem ChangeItem( CitationRefreshChange change )
     {
@@ -57,26 +57,26 @@ internal sealed class CitationRefreshDialog : StudioDialog
 
     private static string Location( CitationRefreshChange change ) => change.Target switch
     {
-        CitationRefreshTarget.Citation => UiText.Format( UiText.RefreshCitationsCitationLocation, change.Position, change.Path, change.ElementId ),
-        CitationRefreshTarget.BibliographyEntry => UiText.Format( UiText.RefreshCitationsEntryLocation, change.Position, change.Path, change.ElementId ),
-        CitationRefreshTarget.NoteNumber => UiText.Format( UiText.RefreshCitationsNoteNumberLocation, change.Position, change.Path, change.ElementId ),
-        CitationRefreshTarget.MovedIntoNote => UiText.Format( UiText.RefreshCitationsIntoNoteLocation, change.Position, change.Path, change.ElementId ),
-        CitationRefreshTarget.MovedIntoText => UiText.Format( UiText.RefreshCitationsIntoTextLocation, change.Position, change.Path, change.ElementId ),
-        CitationRefreshTarget.BibliographyHeading => UiText.Format( UiText.RefreshCitationsHeadingLocation, change.Path, change.ElementId ),
-        _ => UiText.Format( UiText.RefreshCitationsLanguageLocation, change.Path, change.ElementId )
+        CitationRefreshTarget.Citation => UiText.Format( ReferenceUiText.RefreshCitationsCitationLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.BibliographyEntry => UiText.Format( ReferenceUiText.RefreshCitationsEntryLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.NoteNumber => UiText.Format( ReferenceUiText.RefreshCitationsNoteNumberLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.MovedIntoNote => UiText.Format( ReferenceUiText.RefreshCitationsIntoNoteLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.MovedIntoText => UiText.Format( ReferenceUiText.RefreshCitationsIntoTextLocation, change.Position, change.Path, change.ElementId ),
+        CitationRefreshTarget.BibliographyHeading => UiText.Format( ReferenceUiText.RefreshCitationsHeadingLocation, change.Path, change.ElementId ),
+        _ => UiText.Format( ReferenceUiText.RefreshCitationsLanguageLocation, change.Path, change.ElementId )
     };
 
-    private static string Shown( string text ) => text.Length == 0 ? UiText.RefreshCitationsNone : text;
+    private static string Shown( string text ) => text.Length == 0 ? ReferenceUiText.RefreshCitationsNone : text;
 
     internal static string KeptText( CitationRefreshKept kept ) => kept.Reason switch
     {
-        CitationRefreshKeptReason.LinkedText => UiText.Format( UiText.RefreshCitationsKeptLinked, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
-        CitationRefreshKeptReason.ManualEdit => UiText.Format( UiText.RefreshCitationsKeptEdited, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
-        CitationRefreshKeptReason.InsideLinkedText => UiText.Format( UiText.RefreshCitationsKeptInsideLinked, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
-        CitationRefreshKeptReason.RendersEmpty => UiText.Format( UiText.RefreshCitationsKeptEmpty, kept.Path, kept.ElementId ),
-        CitationRefreshKeptReason.NoteEdited => UiText.Format( UiText.RefreshCitationsKeptNote, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
-        CitationRefreshKeptReason.HeadingEdited => UiText.Format( UiText.RefreshCitationsKeptHeading, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
-        _ => UiText.Format( UiText.RefreshCitationsKeptBibliography, kept.Path, kept.ElementId )
+        CitationRefreshKeptReason.LinkedText => UiText.Format( ReferenceUiText.RefreshCitationsKeptLinked, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
+        CitationRefreshKeptReason.ManualEdit => UiText.Format( ReferenceUiText.RefreshCitationsKeptEdited, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
+        CitationRefreshKeptReason.InsideLinkedText => UiText.Format( ReferenceUiText.RefreshCitationsKeptInsideLinked, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
+        CitationRefreshKeptReason.RendersEmpty => UiText.Format( ReferenceUiText.RefreshCitationsKeptEmpty, kept.Path, kept.ElementId ),
+        CitationRefreshKeptReason.NoteEdited => UiText.Format( ReferenceUiText.RefreshCitationsKeptNote, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
+        CitationRefreshKeptReason.HeadingEdited => UiText.Format( ReferenceUiText.RefreshCitationsKeptHeading, kept.Path, kept.ElementId, kept.Text, kept.Rendered ),
+        _ => UiText.Format( ReferenceUiText.RefreshCitationsKeptBibliography, kept.Path, kept.ElementId )
     };
 
     private static TextBlock SectionTitle( string text ) => new()

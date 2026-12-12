@@ -92,7 +92,7 @@ internal sealed partial class GuiSuite
         () =>
     {
         var empty = OpenRevisionSource( FirstEditionSource );
-        Check( empty.SearchCommandsFor( UiText.EditionComparisonTitle ).Single( match => match.Id == "compare-editions" ).DisabledReason == UiText.ReferenceLocatorsNoSchemes,
+        Check( empty.SearchCommandsFor( UiText.EditionComparisonTitle ).Single( match => match.Id == "compare-editions" ).DisabledReason == ReferenceUiText.ReferenceLocatorsNoSchemes,
             "Edition comparison was offered without a reference scheme" );
         empty.CloseTestSession();
 
@@ -110,16 +110,16 @@ internal sealed partial class GuiSuite
 
         var a19 = Compare( "A19" );
         Check( a19.SequenceEqual( [ Own( "A19", UiText.Revision, Exact( "Transcendental aesthetic" ) ),
-            Own( "A19", UiText.Original, UiText.EditionComparisonMissing ),
-            Row( "B33", "Kant B", Basis(), UiText.Revision, UiText.EditionComparisonMissing ),
+            Own( "A19", UiText.Original, ReferenceUiText.EditionComparisonMissing ),
+            Row( "B33", "Kant B", Basis(), UiText.Revision, ReferenceUiText.EditionComparisonMissing ),
             Row( "B33", "Kant B", Basis(), UiText.Original, Exact( "Transcendental aesthetic" ) ) ] ) &&
-            Text( "EditionComparisonSummary" ) == UiText.Format( UiText.EditionComparisonSummary, 2, 0, 0, 0, 2, 0 ),
+            Text( "EditionComparisonSummary" ) == UiText.Format( ReferenceUiText.EditionComparisonSummary, 2, 0, 0, 0, 2, 0 ),
             "A19 was not matched through its confirmed correspondence: " + string.Join( " | ", a19 ) );
         var a21 = Compare( "A21" );
-        Check( a21.Length == 6 && Text( "EditionComparisonSummary" ).EndsWith( UiText.Format( UiText.EditionComparisonOneToMany, "Kant B" ), StringComparison.Ordinal ),
+        Check( a21.Length == 6 && Text( "EditionComparisonSummary" ).EndsWith( UiText.Format( ReferenceUiText.EditionComparisonOneToMany, "Kant B" ), StringComparison.Ordinal ),
             "The split passage was not reported one-to-many: " + Text( "EditionComparisonSummary" ) );
         var a341 = Own( "A341", UiText.Revision, Exact( "Of the paralogisms" ) );
-        Check( Compare( "A341" ).SequenceEqual( [ a341, Own( "A341", UiText.Original, UiText.EditionComparisonMissing ) ] ),
+        Check( Compare( "A341" ).SequenceEqual( [ a341, Own( "A341", UiText.Original, ReferenceUiText.EditionComparisonMissing ) ] ),
             "An A-only passage was matched in the B edition" );
 
         // Two sources, then one: the revision's rows stay the same when the original is no longer compared.
@@ -133,7 +133,7 @@ internal sealed partial class GuiSuite
         Write( "EditionComparisonTarget", "B34" );
         Write( "EditionComparisonBasis", EditionBasis );
         Click( "EditionComparisonConfirm" );
-        Check( Text( "EditionComparisonStatus" ) == UiText.Format( UiText.EditionComparisonConfirmedStatus, "A20", "B34" ) && session.HistoryCount == history + 1 &&
+        Check( Text( "EditionComparisonStatus" ) == UiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, "A20", "B34" ) && session.HistoryCount == history + 1 &&
             session.Project.References.Correspondences[ ^ 1 ].Provenance is { Certainty: ReferenceCertainty.Verified, Evidence: EditionBasis } &&
             Rows().Contains( Row( "B34", "Kant B", Basis(), UiText.Original, Exact( "Space is no" ) ) ),
             "The confirmed correspondence was not recorded with its basis or not listed: " + Text( "EditionComparisonStatus" ) );
@@ -156,7 +156,7 @@ internal sealed partial class GuiSuite
         var ( sync, group ) = ( studio.State.SyncMode, studio.State.EffectiveSyncGroup );
         OfferedComparison( studio, offered => Choose( offered, "A341", row => row.Match.Witness.Kind == ReferenceWitnessKind.Revision ) );
         Check( revision.SelectedText.StartsWith( "Of the paralogisms", StringComparison.Ordinal ) && original.SelectedText == "Refutation" &&
-            studio.GlobalStatus.Text == UiText.Format( UiText.EditionComparisonShown, "A341", UiText.Revision ),
+            studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.EditionComparisonShown, "A341", UiText.Revision ),
             $"Showing a revision match moved the original: '{revision.SelectedText}' / '{original.SelectedText}' {studio.GlobalStatus.Text}" );
 
         // Showing in each source selects A19 in the revision and its confirmed B33 in the original, each in its own pane.
@@ -169,7 +169,7 @@ internal sealed partial class GuiSuite
         } );
         Check( revision.SelectedText.StartsWith( "Transcendental aesthetic as the first", StringComparison.Ordinal ) &&
             original.SelectedText.StartsWith( "Transcendental aesthetic as the second", StringComparison.Ordinal ) &&
-            studio.GlobalStatus.Text == UiText.Format( UiText.EditionComparisonShown, "A19", UiText.Revision + ", " + UiText.Original ) &&
+            studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.EditionComparisonShown, "A19", UiText.Revision + ", " + UiText.Original ) &&
             studio.State.SyncMode == sync && studio.State.EffectiveSyncGroup == group,
             $"A19 was not shown in each pane: '{revision.SelectedText}' / '{original.SelectedText}' {studio.GlobalStatus.Text}" );
 
@@ -215,13 +215,13 @@ internal sealed partial class GuiSuite
         }
 
         static string Row( string locator, string scheme, string basis, string source, string status ) =>
-            UiText.Format( UiText.EditionComparisonRow, UiText.Format( UiText.EditionComparisonLocator, locator, scheme ), basis, source, status );
+            UiText.Format( ReferenceUiText.EditionComparisonRow, UiText.Format( ReferenceUiText.EditionComparisonLocator, locator, scheme ), basis, source, status );
 
-        static string Own( string locator, string source, string status ) => Row( locator, "Kant A", UiText.EditionComparisonSameLabel, source, status );
+        static string Own( string locator, string source, string status ) => Row( locator, "Kant A", ReferenceUiText.EditionComparisonSameLabel, source, status );
 
-        static string Basis() => UiText.Format( UiText.EditionComparisonByCorrespondence, EditionBasis );
+        static string Basis() => UiText.Format( ReferenceUiText.EditionComparisonByCorrespondence, EditionBasis );
 
-        static string Exact( string text ) => UiText.Format( UiText.EditionComparisonExact, UiText.Format( UiText.EditionComparisonAt, text, "book.xhtml" ) );
+        static string Exact( string text ) => UiText.Format( ReferenceUiText.EditionComparisonExact, UiText.Format( ReferenceUiText.EditionComparisonAt, text, "book.xhtml" ) );
 
         static EditionComparisonChoice? Choose( EditionComparisonWorkbench offered, string text, Func<EditionComparisonRow, bool> row )
         {

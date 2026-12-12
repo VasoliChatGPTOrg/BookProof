@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private void RegisterReferenceUsageCommand() => _commandRouter.Register( ReferenceUsageCommand, ShowReferenceUsageAsync, ReferenceUsageUnavailable );
 
     /// <summary>The usage is of the project's own library; without records there is nothing to show, and nothing is made up.</summary>
-    private string? ReferenceUsageUnavailable() => RevisionUnavailable() ?? ( Session.Project.Citations.Items.IsEmpty ? UiText.ImportABibliographicLibraryFirst : null );
+    private string? ReferenceUsageUnavailable() => RevisionUnavailable() ?? ( Session.Project.Citations.Items.IsEmpty ? ReferenceUiText.ImportABibliographicLibraryFirst : null );
 
     /// <summary>
     /// Shows the library's records with the places of the committed revision that cite them (#467) and opens the chosen
@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
             return;
         if ( !location.Found || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !ReferenceEquals( library, session.Project.Citations ) )
         {
-            GlobalStatus.Text = UiText.ReferenceUsageContextChanged;
+            GlobalStatus.Text = ReferenceUiText.ReferenceUsageContextChanged;
             return;
         }
 
@@ -40,6 +40,6 @@ public sealed partial class StudioWindow
             await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ) );
         }
 
-        GlobalStatus.Text = UiText.Format( UiText.ReferenceUsageOpened, anchor.Path );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceUsageOpened, anchor.Path );
     }
 }

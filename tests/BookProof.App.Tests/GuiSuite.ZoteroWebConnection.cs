@@ -86,11 +86,11 @@ internal sealed partial class GuiSuite
             Check( ScriptedZoteroWeb.Requests.Count == 0 && web.Status is null && StoredKey() is null, "The web API was asked before the reader connected it" );
             var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
             Control Placed( string id ) => studio.Commands[ id ].Single( control => control.GetVisualAncestors().Contains( references ) );
-            Check( AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == UiText.ZoteroWebNotConnected && Placed( "zotero-web-connect" ).IsEnabled
+            Check( AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == ZoteroUiText.ZoteroWebNotConnected && Placed( "zotero-web-connect" ).IsEnabled
                 && !Placed( "zotero-web-refresh" ).IsEnabled && !Placed( "zotero-web-disconnect" ).IsEnabled,
                 "The References ribbon does not show the disconnected state" );
-            Check( studio.CommandUnavailable( "zotero-web-refresh" ) == UiText.ZoteroWebConnectFirst && studio.CommandUnavailable( "zotero-web-disconnect" ) == UiText.ZoteroWebConnectFirst
-                && studio.CommandUnavailable( "citation-library" ) == UiText.ZoteroConnectFirst,
+            Check( studio.CommandUnavailable( "zotero-web-refresh" ) == ZoteroUiText.ZoteroWebConnectFirst && studio.CommandUnavailable( "zotero-web-disconnect" ) == ZoteroUiText.ZoteroWebConnectFirst
+                && studio.CommandUnavailable( "citation-library" ) == ZoteroUiText.ZoteroConnectFirst,
                 "Refresh, Disconnect or the library are offered without a key" );
 
             // The dialog masks the key, offers no option to remember it on a device without a store, says the key lasts for this
@@ -99,13 +99,13 @@ internal sealed partial class GuiSuite
             var key = Find<TextBox>( dialog, "ZoteroWebKey" );
             var connect = Find<Button>( dialog, "ZoteroWebConnect" );
             var status = Find<TextBlock>( dialog, "ZoteroWebStatus" );
-            Check( key.PasswordChar != '\0' && connect is { IsEnabled: false, IsDefault: true } && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == UiText.ZoteroWebSessionOnlyNote
+            Check( key.PasswordChar != '\0' && connect is { IsEnabled: false, IsDefault: true } && Find<TextBlock>( dialog, "ZoteroWebStorage" ).Text == ZoteroUiText.ZoteroWebSessionOnlyNote
                    && dialog.FindControl<CheckBox>( "ZoteroWebRemember" ) is null
-                   && AutomationProperties.GetName( key ) == UiText.ZoteroWebKeyLabel && ShellActions( dialog ).Buttons.Last() == connect && ShellActions( dialog ).Buttons.First().IsCancel,
+                   && AutomationProperties.GetName( key ) == ZoteroUiText.ZoteroWebKeyLabel && ShellActions( dialog ).Buttons.Last() == connect && ShellActions( dialog ).Buttons.First().IsCancel,
                 "The key field, its storage note or the dialog's keyboard actions are wrong" );
             key.Text = "not a key!";
             Dispatcher.UIThread.RunJobs();
-            Check( !connect.IsEnabled && status.Text == UiText.ZoteroWebKeyMalformedHint && ScriptedZoteroWeb.Requests.Count == 0, "A malformed key can be sent" );
+            Check( !connect.IsEnabled && status.Text == ZoteroUiText.ZoteroWebKeyMalformedHint && ScriptedZoteroWeb.Requests.Count == 0, "A malformed key can be sent" );
 
             // A key the API refuses is reported in the open dialog and is neither stored nor used.
             EnterZoteroWebKey( dialog, "Wrong000000000000000000A" );
@@ -131,9 +131,9 @@ internal sealed partial class GuiSuite
             SetZoteroConnected( studio, true );
             var ( browse, library ) = OpenZoteroLibrary( studio );
             var scope = Find<ComboBox>( library, "ZoteroLibraryScope" );
-            string Named( string name, string source ) => UiText.Format( UiText.ZoteroLibrarySourceName, name, source );
+            string Named( string name, string source ) => UiText.Format( ZoteroUiText.ZoteroLibrarySourceName, name, source );
             var own = ErrorText.ReferenceProviderOwnLibrary;
-            Check( scope.Items.Select( item => item!.ToString() ).SequenceEqual( [ Named( own, UiText.ZoteroDesktopSource ), Named( own, UiText.ZoteroWebSource ), Named( "Seminar", UiText.ZoteroWebSource ) ] ),
+            Check( scope.Items.Select( item => item!.ToString() ).SequenceEqual( [ Named( own, ZoteroUiText.ZoteroDesktopSource ), Named( own, ZoteroUiText.ZoteroWebSource ), Named( "Seminar", ZoteroUiText.ZoteroWebSource ) ] ),
                 "The library does not name both sources and the authorized group only: " + string.Join( ", ", scope.Items ) );
             scope.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
@@ -151,7 +151,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( library, "ZoteroLibrarySearch" ).Text = "Kritik";
             Dispatcher.UIThread.RunJobs();
             WaitForUi( () => library.Loading.IsCompleted );
-            var marked = Find<ListBox>( library, "ZoteroLibraryRecords" ).Items.OfType<ViewChoice<BibliographicItem>>().ToDictionary( row => row.Value.Key.Item, row => row.Caption.EndsWith( UiText.Format( UiText.ZoteroRecordInProject, "" ), StringComparison.Ordinal ) );
+            var marked = Find<ListBox>( library, "ZoteroLibraryRecords" ).Items.OfType<ViewChoice<BibliographicItem>>().ToDictionary( row => row.Value.Key.Item, row => row.Caption.EndsWith( UiText.Format( ZoteroUiText.ZoteroRecordInProject, "" ), StringComparison.Ordinal ) );
             Check( marked is { Count: 2 } && marked[ "KANT1781" ] && !marked[ "KANT1787" ], "The same Zotero item read from the desktop is not recognized as the web record, or another edition is" );
             library.Close();
             Pump( browse );
@@ -166,7 +166,7 @@ internal sealed partial class GuiSuite
             Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.NotRunning ) && web.Status == ReferenceProviderStatus.NotRunning && web.HasKey,
                 "An unreachable API was not reported: " + studio.GlobalStatus.Text );
             ( browse, library ) = OpenZoteroLibrary( studio );
-            Check( Find<ListBox>( library, "ZoteroLibraryRecords" ).ItemCount == 2 && Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text == UiText.Format( UiText.ZoteroLibraryOffline, 2, 2 ),
+            Check( Find<ListBox>( library, "ZoteroLibraryRecords" ).ItemCount == 2 && Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text == UiText.Format( ZoteroUiText.ZoteroLibraryOffline, 2, 2 ),
                 "The records read earlier are not offered offline: " + Find<TextBlock>( library, "ZoteroLibraryStatus" ).Text );
             library.Close();
             Pump( browse );
@@ -183,8 +183,8 @@ internal sealed partial class GuiSuite
             // Disconnect removes the key and the state and keeps the project's records.
             Execute( studio, "zotero-web-disconnect" );
             Status();
-            Check( studio.GlobalStatus.Text == UiText.ZoteroWebDisconnected && web.Status is null && !web.HasKey && studio.CommandUnavailable( "citation-library" ) == UiText.ZoteroConnectFirst
-                && AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == UiText.ZoteroWebNotConnected,
+            Check( studio.GlobalStatus.Text == ZoteroUiText.ZoteroWebDisconnected && web.Status is null && !web.HasKey && studio.CommandUnavailable( "citation-library" ) == ZoteroUiText.ZoteroConnectFirst
+                && AutomationProperties.GetHelpText( Placed( "zotero-web-connect" ) ) == ZoteroUiText.ZoteroWebNotConnected,
                 "Disconnect left the key, the state or the library behind" );
             Check( ReferenceEquals( studio.Session.Project.Citations, citations ) && studio.Session.ChangeVersion == version && !studio.Session.HasDrafts, "Refreshing or disconnecting changed the project" );
 
@@ -194,7 +194,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "zotero-web-refresh" );
             Status();
             Check( studio.GlobalStatus.Text == ZoteroWebConnectionDialog.Describe( ReferenceProviderStatus.Unauthorized ) && web.Status == ReferenceProviderStatus.Unauthorized && StoredKey() is null && !web.KeyRemembered
-                && studio.CommandUnavailable( "zotero-web-refresh" ) == UiText.ZoteroWebStatusRefused && studio.CommandUnavailable( "zotero-web-connect" ) is null && studio.CommandUnavailable( "zotero-web-disconnect" ) is null,
+                && studio.CommandUnavailable( "zotero-web-refresh" ) == ZoteroUiText.ZoteroWebStatusRefused && studio.CommandUnavailable( "zotero-web-connect" ) is null && studio.CommandUnavailable( "zotero-web-disconnect" ) is null,
                 "A revoked key is not reported, is kept, or Refresh would send it again" );
             Execute( studio, "zotero-web-disconnect" );
 

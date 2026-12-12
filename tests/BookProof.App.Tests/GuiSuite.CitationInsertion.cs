@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( empty, _, _ ) = OpenCitationInsertion( false );
-            Check( AddCitationRefusal( empty ) == UiText.ImportABibliographicLibraryFirst, "Add citation was offered without a bibliographic library" );
+            Check( AddCitationRefusal( empty ) == ReferenceUiText.ImportABibliographicLibraryFirst, "Add citation was offered without a bibliographic library" );
             empty.CloseTestSession();
 
             var ( studio, code, original ) = OpenCitationInsertion();
@@ -65,7 +65,7 @@ internal sealed partial class GuiSuite
             var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
             var apply = Find<Button>( dialog, "CitationInsertApply" );
             var preview = Find<TextBlock>( dialog, "CitationInsertPreview" );
-            Check( !apply.IsEnabled && preview.Text == UiText.CitationPreviewEmpty, "An empty citation could be inserted" );
+            Check( !apply.IsEnabled && preview.Text == ReferenceUiText.CitationPreviewEmpty, "An empty citation could be inserted" );
             Find<ComboBox>( dialog, "CitationInsertRecords" ).SelectedIndex = 1;
             ClickNamed( dialog, "CitationInsertAdd" );
             Find<ComboBox>( dialog, "CitationInsertLocatorType" ).SelectedIndex = 1;
@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var rendered = preview.Text;
             Check( rendered == "(Kant, 1793, p. 12)" && apply.IsEnabled, "The preview did not render the chosen edition and page: " + rendered );
-            InvokeTextDialogButton( dialog, UiText.InsertCitation, inserting );
+            InvokeTextDialogButton( dialog, ReferenceUiText.InsertCitation, inserting );
 
             // The transaction re-renders the pane, so the caret is read from the Code editor shown now.
             var span = $"<span id=\"bookproof-citation-1\">{rendered}</span>";
@@ -155,7 +155,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<CitationInsertChoice?>( new( [ new( context.Records[ 0 ].Key ) ], CitationPlacement.AtCaret ) );
             };
             Execute( studio, "add-citation" );
-            Check( studio.GlobalStatus.Text == UiText.CitationInsertionContextChanged && code.Text == unchanged && studio.Session.HistoryCount == history
+            Check( studio.GlobalStatus.Text == ReferenceUiText.CitationInsertionContextChanged && code.Text == unchanged && studio.Session.HistoryCount == history
                 && studio.Session.Project.Citations.Occurrences.IsEmpty, "A dialog answered after the caret moved inserted a citation" );
             Check( Preserved( originalBook, baseline ) && studio.Session.Project.Before!.GetDocumentSource( "book.xhtml" ) == CitationInsertSource, "The Original changed" );
             studio.CloseTestSession();
@@ -203,8 +203,8 @@ internal sealed partial class GuiSuite
             var ( studio, code, original ) = OpenCitationInsertion();
             var caret = code.CaretOffset;
             var ( style, choosing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
-            SelectCitationLocale( style, UiText.CitationLocaleSerbianCyrillic );
-            InvokeTextDialogButton( style, UiText.CitationStyleUse, choosing );
+            SelectCitationLocale( style, ReferenceUiText.CitationLocaleSerbianCyrillic );
+            InvokeTextDialogButton( style, ReferenceUiText.CitationStyleUse, choosing );
             Check( studio.Session.Project.Citations is { Style: CitationStyleCatalog.DefaultId, StyleLocale: "sr-Cyrl-RS" }, "Citation style did not save the Serbian Cyrillic locale" );
 
             var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
@@ -215,7 +215,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             var rendered = Find<TextBlock>( dialog, "CitationInsertPreview" ).Text;
             Check( rendered == "(Kant, 1793, стр. 12)", "The preview did not render in the saved project locale: " + rendered );
-            InvokeTextDialogButton( dialog, UiText.InsertCitation, inserting );
+            InvokeTextDialogButton( dialog, ReferenceUiText.InsertCitation, inserting );
             var shown = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( shown.Text == original.Insert( caret, $"<span id=\"bookproof-citation-1\">{rendered}</span>" ) &&
                    studio.Session.Project.Citations.Occurrences.Single().Anchor.Text == rendered,
@@ -223,7 +223,7 @@ internal sealed partial class GuiSuite
 
             var history = studio.Session.HistoryCount;
             var ( refresh, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
-            Check( DialogText( refresh, "CitationRefreshSummary" ) == UiText.RefreshCitationsUpToDate && !Find<Button>( refresh, "CitationRefreshApply" ).IsEnabled &&
+            Check( DialogText( refresh, "CitationRefreshSummary" ) == ReferenceUiText.RefreshCitationsUpToDate && !Find<Button>( refresh, "CitationRefreshApply" ).IsEnabled &&
                    RefreshChangeTexts( refresh ).Length == 0,
                 "Refresh citations offered to rewrite the citation just added: " + string.Join( " | ", RefreshChangeTexts( refresh ) ) );
             InvokeTextDialogButton( refresh, UiText.Cancel, closing );

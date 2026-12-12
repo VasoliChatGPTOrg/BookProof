@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     /// checks whether there are citations or a generated bibliography, away from the UI thread.
     /// </summary>
     private string? RefreshCitationsUnavailable() => RevisionUnavailable() ??
-        ( PdfFocused || ActiveBuffer is { ReadOnly: true } ? UiText.RefreshCitationsRevisionOnly : null );
+        ( PdfFocused || ActiveBuffer is { ReadOnly: true } ? ReferenceUiText.RefreshCitationsRevisionOnly : null );
 
     /// <summary>
     /// Re-renders the book's generated citations and generated bibliography in the project style and reading order (#394). The plan is
@@ -43,6 +43,6 @@ public sealed partial class StudioWindow
         await Session.RefreshCitationsAsync( plan, work.Token );
         await RefreshAfterDraftEditAsync();
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( UiText.RefreshCitationsApplied, plan.Changes.Length, plan.Paths.Count() );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.RefreshCitationsApplied, plan.Changes.Length, plan.Paths.Count() );
     } );
 }

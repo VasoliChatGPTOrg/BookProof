@@ -207,7 +207,15 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | A web key in use | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking` | Implemented, #395 |
 
-The citation, bibliography and Zotero placeholders report their unavailable status.
+### Availability by edition
+
+The full edition includes References and Zotero. Set `BookProofIncludeZotero=false`
+to keep offline bibliographic imports and citation editing while omitting the
+provider. Set `BookProofIncludeReferences=false` to omit both features. Existing
+workspaces retain the command IDs and show a localized explanation for disabled
+commands. Saving a book in either edition preserves its library, citation anchors
+and style settings. The two editions are exercised by
+`tests/packaging/test_zotero_edition.py` (#659).
 
 ### Offline bibliographic import
 

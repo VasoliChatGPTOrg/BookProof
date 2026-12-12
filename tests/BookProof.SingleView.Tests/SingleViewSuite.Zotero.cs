@@ -2,6 +2,7 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.Core;
 #if !BOOKPROOF_WITHOUT_REFERENCES
+using Vipl.BookProof.App.References;
 using Vipl.BookProof.References;
 #endif
 
@@ -14,6 +15,7 @@ internal sealed partial class SingleViewSuite
     internal int RunWithoutReferences() => TestReferenceEdition( "An edition without reference tools keeps existing project citations", studio =>
     {
         Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.References.dll" ) ), "The edition ships the References module" );
+        Check( !HasCatalog( "ReferenceUiText" ), "The edition ships the omitted reference dialogs' resources" );
         var project = studio.Session.Project;
         var item = new BibliographicItem( new( "zotero", "user:123", "BOOK0001" ), new() { Title = "Saved book" }, "7" );
         var anchor = new CitationAnchor( "book.xhtml", "ref1", "[1]" );
@@ -52,6 +54,7 @@ internal sealed partial class SingleViewSuite
     internal int RunWithoutZotero() => TestReferenceEdition( "An edition without Zotero keeps offline citations and explains unavailable provider commands",
         studio =>
     {
+        Check( !string.IsNullOrWhiteSpace( ReferenceUiText.ReferenceImportProject ), "The offline import dialog lost its translations" );
         foreach ( var id in new[]
         {
             "zotero-connect", "zotero-web-connect", "zotero-web-refresh", "zotero-web-disconnect", "citation-library"
@@ -84,12 +87,16 @@ internal sealed partial class SingleViewSuite
     } );
 #endif
 
+    private static bool HasCatalog( string name ) =>
+        typeof( StudioWindow ).Assembly.GetManifestResourceNames().Contains( $"Vipl.BookProof.App.References.{name}.resources", StringComparer.Ordinal );
+
     private int TestReferenceEdition( string name, Action<StudioWindow> verify )
     {
         Test( name,
             () =>
         {
             Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Zotero.dll" ) ), "The edition ships the Zotero provider" );
+            Check( !HasCatalog( "ZoteroUiText" ), "The edition ships the omitted provider's resources" );
             var ( view, _, studio ) = Open( 1080, 720 );
             try
             {

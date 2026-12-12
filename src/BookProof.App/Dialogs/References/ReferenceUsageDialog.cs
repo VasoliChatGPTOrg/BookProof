@@ -3,12 +3,12 @@ namespace Vipl.BookProof.App.Dialogs.References;
 /// <summary>The wording of the used sources, shared by the dialog and its checks.</summary>
 internal static class ReferenceUsageText
 {
-    internal static string Summary( ReferenceUsage usage ) => UiText.Format( UiText.ReferenceUsageSummary, usage.References.Length, usage.Used, usage.Unused, usage.Citations, usage.NotFound );
+    internal static string Summary( ReferenceUsage usage ) => UiText.Format( ReferenceUiText.ReferenceUsageSummary, usage.References.Length, usage.Used, usage.Unused, usage.Citations, usage.NotFound );
 
     internal static string Row( UsedReference reference )
     {
         var record = CitationRecordText.Describe( reference.Item );
-        return reference.Locations.IsEmpty ? UiText.Format( UiText.ReferenceUsageUnusedRow, record ) : UiText.Format( UiText.ReferenceUsageSourceRow, record, reference.Locations.Length );
+        return reference.Locations.IsEmpty ? UiText.Format( ReferenceUiText.ReferenceUsageUnusedRow, record ) : UiText.Format( ReferenceUiText.ReferenceUsageSourceRow, record, reference.Locations.Length );
     }
 
     /// <summary>A found place with its position in reading order and its own locator, or a lost place with what happened to its text.</summary>
@@ -16,10 +16,10 @@ internal static class ReferenceUsageText
     {
         var anchor = location.Occurrence.Anchor;
         if ( !location.Found )
-            return UiText.Format( UiText.ReferenceUsageLostRow, anchor.Path, anchor.Text, Problem( location.Status ) );
-        var place = UiText.Format( UiText.ReferenceUsageLocationRow, location.Order, anchor.Path, anchor.Text );
+            return UiText.Format( ReferenceUiText.ReferenceUsageLostRow, anchor.Path, anchor.Text, Problem( location.Status ) );
+        var place = UiText.Format( ReferenceUiText.ReferenceUsageLocationRow, location.Order, anchor.Path, anchor.Text );
         return location.Item is { LocatorType: { } type, LocatorValue: { } value }
-            ? UiText.Format( UiText.ReferenceUsageLocatorRow, place, CitationRecordText.Locators().FirstOrDefault( locator => locator.Type == type ).Label ?? type, value )
+            ? UiText.Format( ReferenceUiText.ReferenceUsageLocatorRow, place, CitationRecordText.Locators().FirstOrDefault( locator => locator.Type == type ).Label ?? type, value )
             : place;
     }
 
@@ -33,16 +33,16 @@ internal static class ReferenceUsageText
             Labelled( "ISBN", metadata.Isbn ),
             Labelled( "ISSN", metadata.Issn ),
             metadata.Language,
-            UiText.Format( UiText.ReferenceUsageOrigin, item.Key.Provider, item.Key.Library ) ];
+            UiText.Format( ReferenceUiText.ReferenceUsageOrigin, item.Key.Provider, item.Key.Library ) ];
         return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
         string? Labelled( string label, string? value ) => string.IsNullOrWhiteSpace( value ) ? null : label + " " + value;
     }
 
     private static string Problem( CitationAnchorStatus status ) => status switch
     {
-        CitationAnchorStatus.Ambiguous => UiText.ReferenceUsageAmbiguous,
-        CitationAnchorStatus.TextChanged => UiText.ReferenceUsageTextChanged,
-        _ => UiText.ReferenceUsageMissing
+        CitationAnchorStatus.Ambiguous => ReferenceUiText.ReferenceUsageAmbiguous,
+        CitationAnchorStatus.TextChanged => ReferenceUiText.ReferenceUsageTextChanged,
+        _ => ReferenceUiText.ReferenceUsageMissing
     };
 }
 
@@ -64,21 +64,21 @@ internal sealed class ReferenceUsageDialog : StudioDialog
     {
         Title = UiText.ReferenceUsageCommandTitle;
         Classes.Add( StudioClasses.ReferenceUsageDialog );
-        _sources = WrappedList( "ReferenceUsageSources", UiText.ReferenceUsageSources );
-        _locations = WrappedList( "ReferenceUsageLocations", UiText.ReferenceUsageLocations );
+        _sources = WrappedList( "ReferenceUsageSources", ReferenceUiText.ReferenceUsageSources );
+        _locations = WrappedList( "ReferenceUsageLocations", ReferenceUiText.ReferenceUsageLocations );
         _usage = usage;
-        _filter = TextField( "ReferenceUsageFilter", "", UiText.ReferenceUsageFilter );
-        _filter.PlaceholderText = UiText.ReferenceUsageFilter;
-        var body = HeadedPanes( "ReferenceUsage.Columns", StudioClasses.ReferenceUsage, ( UiText.ReferenceUsageSources, _sources ), ( UiText.ReferenceUsageLocations, _locations ) );
+        _filter = TextField( "ReferenceUsageFilter", "", ReferenceUiText.ReferenceUsageFilter );
+        _filter.PlaceholderText = ReferenceUiText.ReferenceUsageFilter;
+        var body = HeadedPanes( "ReferenceUsage.Columns", StudioClasses.ReferenceUsage, ( ReferenceUiText.ReferenceUsageSources, _sources ), ( ReferenceUiText.ReferenceUsageLocations, _locations ) );
         _note = Register( "ReferenceUsageNote", WrappedText( "" ) );
         _details = Register( "ReferenceUsageDetails", WrappedText( "" ) );
-        _goTo = ActionButton( "ReferenceUsageGoTo", UiText.ReferenceUsageGoTo, () => Close( Chosen ) );
+        _goTo = ActionButton( "ReferenceUsageGoTo", ReferenceUiText.ReferenceUsageGoTo, () => Close( Chosen ) );
         var close = ActionButton( "ReferenceUsageClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         Content = ChoiceForm(
             [
                 DialogTitle( UiText.ReferenceUsageCommandTitle ),
-                WrappedText( UiText.ReferenceUsageHelp ),
+                WrappedText( ReferenceUiText.ReferenceUsageHelp ),
                 Register( "ReferenceUsageSummary", WrappedText( ReferenceUsageText.Summary( usage ) ) ),
                 _filter,
                 _details,
@@ -120,7 +120,7 @@ internal sealed class ReferenceUsageDialog : StudioDialog
             .ToArray();
         var found = locations.FirstOrDefault( location => location.Found );
         _locations.SelectedIndex = found is null ? - 1 : locations.IndexOf( found );
-        _note.Text = locations.IsEmpty && _sources.SelectedItem is not null ? UiText.ReferenceUsageNoPlaces : "";
+        _note.Text = locations.IsEmpty && _sources.SelectedItem is not null ? ReferenceUiText.ReferenceUsageNoPlaces : "";
         Describe( _note, _note.Text );
         _goTo.IsEnabled = Chosen is { Found: true };
     }

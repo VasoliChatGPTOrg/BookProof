@@ -9,20 +9,20 @@ internal static class CitationRecordText
         var metadata = record.Metadata;
         var creators = string.Join( "; ",
             metadata.Creators.Select( creator => creator.Literal ?? string.Join( ", ", new[] { creator.Family, creator.Given }.Where( part => !string.IsNullOrWhiteSpace( part ) ) ) ) );
-        string?[] parts = [ creators, metadata.Date, metadata.Title ?? record.Key.Item, metadata.Edition is null ? null : UiText.Format( UiText.CitationRecordEdition, metadata.Edition ) ];
+        string?[] parts = [ creators, metadata.Date, metadata.Title ?? record.Key.Item, metadata.Edition is null ? null : UiText.Format( ReferenceUiText.CitationRecordEdition, metadata.Edition ) ];
         return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
     }
 
     /// <summary>No locator first, then each CSL locator term with its label.</summary>
     internal static ( string? Type, string Label )[] Locators() =>
-        [ ( null, UiText.CitationLocatorNone ), .. CitationLinks.LocatorTypes.Select( type => ( ( string? ) type, LocatorLabel( type ) ) ) ];
+        [ ( null, ReferenceUiText.CitationLocatorNone ), .. CitationLinks.LocatorTypes.Select( type => ( ( string? ) type, LocatorLabel( type ) ) ) ];
 
     private static string LocatorLabel( string type ) => type switch
     {
-        "page" => UiText.CitationLocatorPage,
-        "chapter" => UiText.CitationLocatorChapter,
-        "section" => UiText.CitationLocatorSection,
-        "paragraph" => UiText.CitationLocatorParagraph,
-        _ => UiText.CitationLocatorVolume
+        "page" => ReferenceUiText.CitationLocatorPage,
+        "chapter" => ReferenceUiText.CitationLocatorChapter,
+        "section" => ReferenceUiText.CitationLocatorSection,
+        "paragraph" => ReferenceUiText.CitationLocatorParagraph,
+        _ => ReferenceUiText.CitationLocatorVolume
     };
 }

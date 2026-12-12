@@ -62,7 +62,7 @@ internal sealed partial class GuiSuite
 
             // Issue #393: navigation is editable but outside the reading order that refresh and print consume.
             PlaceCodeCaret( studio, BookSide.Revision, "nav.xhtml", "<body>", 0 );
-            Check( BibliographyRefusal( studio ) == UiText.BibliographyNeedsReadingOrder &&
+            Check( BibliographyRefusal( studio ) == ReferenceUiText.BibliographyNeedsReadingOrder &&
                    Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history,
                 "Bibliography insertion was available in the auxiliary navigation document or changed the book" );
 
@@ -72,8 +72,8 @@ internal sealed partial class GuiSuite
             var ( preview, cancelling ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
             var entries = DialogText( preview, "BibliographyEntries" ).Split( Environment.NewLine );
             Check( entries.Length == 2 && entries.All( entry => entry.StartsWith( "Kant, I. (", StringComparison.Ordinal ) ) &&
-                Find<TextBox>( preview, "BibliographyHeading" ).Text == UiText.BibliographyDefaultHeading &&
-                DialogText( preview, "BibliographySummary" ) == UiText.Format( UiText.BibliographySummary, 2, 2 ),
+                Find<TextBox>( preview, "BibliographyHeading" ).Text == ReferenceUiText.BibliographyDefaultHeading &&
+                DialogText( preview, "BibliographySummary" ) == UiText.Format( ReferenceUiText.BibliographySummary, 2, 2 ),
                 "The dialog did not preview the two cited editions in APA: " + string.Join( " | ", entries ) );
             // Issue #393 (valid XHTML): a bad heading disables confirmation and gives the reason while the preview stays open.
             Find<TextBox>( preview, "BibliographyHeading" ).Text = "Sources\u0001";
@@ -86,25 +86,25 @@ internal sealed partial class GuiSuite
             var ( stale, moving ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
             code.CaretOffset = code.Text.IndexOf( "<p id='c1'>", StringComparison.Ordinal );
             Dispatcher.UIThread.RunJobs();
-            InvokeTextDialogButton( stale, UiText.BibliographyInsert, moving );
-            Check( buffer.Draft == before && studio.GlobalStatus.Text == UiText.BibliographyContextChanged, "A moved caret did not stop the insertion: " + studio.GlobalStatus.Text );
+            InvokeTextDialogButton( stale, ReferenceUiText.BibliographyInsert, moving );
+            Check( buffer.Draft == before && studio.GlobalStatus.Text == ReferenceUiText.BibliographyContextChanged, "A moved caret did not stop the insertion: " + studio.GlobalStatus.Text );
 
             code.CaretOffset = code.Text.IndexOf( "<p id='c2'>", StringComparison.Ordinal );
             Dispatcher.UIThread.RunJobs();
             var ( dialog, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
             Find<TextBox>( dialog, "BibliographyHeading" ).Text = "  Literatura  ";
-            InvokeTextDialogButton( dialog, UiText.BibliographyInsert, inserting );
+            InvokeTextDialogButton( dialog, ReferenceUiText.BibliographyInsert, inserting );
             var section = buffer.Draft.IndexOf( "<section id=\"bibliography\"", StringComparison.Ordinal );
             Check( section > before.IndexOf( "<p id='c1'>", StringComparison.Ordinal ) && section < buffer.Draft.IndexOf( "<p id='c2'>", StringComparison.Ordinal ) &&
                 buffer.Draft.Contains( "<h2>Literatura</h2>", StringComparison.Ordinal ) && buffer.Draft.Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal ) &&
-                studio.GlobalStatus.Text == UiText.Format( UiText.BibliographyInserted, 2 ),
+                studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.BibliographyInserted, 2 ),
                 "The bibliography was not inserted at the caret: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, revision ) && Preserved( original, originalBytes ) && ReferenceEquals( studio.Session.Project.Citations, library ),
                 "Inserting the bibliography changed a committed book or the citation library" );
 
             var inserted = buffer.Draft;
             var ( again, repeating ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
-            InvokeTextDialogButton( again, UiText.BibliographyInsert, repeating );
+            InvokeTextDialogButton( again, ReferenceUiText.BibliographyInsert, repeating );
             Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( CoreErrorText.BibliographyAlreadyInDocument, StringComparison.Ordinal ),
                 "A second bibliography was inserted in the document: " + studio.GlobalStatus.Text );
 
@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
             // A viewport reading can arrive while the dialog has focus. It must not replace the retained caret.
             Check( view.Selection?.Active.ElementId == "c2", "The dialog did not retain the Design caret" );
             view.Position = new( BookSide.Revision, "book.xhtml", "c1" );
-            InvokeTextDialogButton( dialog, UiText.BibliographyInsert, inserting );
+            InvokeTextDialogButton( dialog, ReferenceUiText.BibliographyInsert, inserting );
             Check( buffer.Draft != before, "The Design caret did not produce a bibliography draft: " + studio.GlobalStatus.Text );
 
             var body = XDocument.Parse( buffer.Draft ).Descendants( XName.Get( HtmlTags.Body, XmlNamespaces.Xhtml ) ).Single();

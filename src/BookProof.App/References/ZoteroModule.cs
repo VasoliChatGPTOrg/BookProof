@@ -42,7 +42,7 @@ internal sealed class ZoteroModule : IBookProofModule
     {
         if ( OperatingSystem.IsBrowser() )
         {
-            throw new PlatformNotSupportedException( UiText.ZoteroDesktopOnly );
+            throw new PlatformNotSupportedException( ZoteroUiText.ZoteroDesktopOnly );
         }
 
         return new( new SocketsHttpHandler
@@ -61,7 +61,7 @@ internal sealed class ZoteroModule : IBookProofModule
     {
         if ( OperatingSystem.IsBrowser() )
         {
-            throw new PlatformNotSupportedException( UiText.ZoteroWebDesktopOnly );
+            throw new PlatformNotSupportedException( ZoteroUiText.ZoteroWebDesktopOnly );
         }
 
         return new( new SocketsHttpHandler

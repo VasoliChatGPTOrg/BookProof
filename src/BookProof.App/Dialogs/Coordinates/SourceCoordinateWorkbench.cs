@@ -39,7 +39,7 @@ internal sealed class SourceCoordinateWorkbench( EditingSession session, string 
     internal string Summary( string scheme )
     {
         var rows = Rows( scheme );
-        return UiText.Format( UiText.SourceCoordinatesSummary,
+        return UiText.Format( ReferenceUiText.SourceCoordinatesSummary,
             rows.Length,
             Count( ReferenceCertainty.Observed ),
             Count( ReferenceCertainty.Inferred ),
@@ -59,7 +59,7 @@ internal sealed class SourceCoordinateWorkbench( EditingSession session, string 
             var current = Library;
             var ( defined, id ) = ReferenceCapture.DefineScanScheme( current, name, prefix, session.Project.After?.Title ?? scanName, scanName );
             session.ChangeReferences( current, defined );
-            return ( UiText.Format( UiText.SourceCoordinatesDefined, name.Trim() ), id );
+            return ( UiText.Format( ReferenceUiText.SourceCoordinatesDefined, name.Trim() ), id );
         }
         catch ( Exception error ) when ( error is BookOperationRefusedException or InvalidDataException )
         {
@@ -76,16 +76,16 @@ internal sealed class SourceCoordinateWorkbench( EditingSession session, string 
         if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is not { } revision )
             return ErrorText.ReferenceSchemeNotFound;
         if ( ScanMarkerReader.ModeOf( definition ) == ScanMarkerMode.Unsupported )
-            return UiText.SourceCoordinatesUnsupported;
+            return ReferenceUiText.SourceCoordinatesUnsupported;
         if ( text is not { HasText: true } layer )
-            return UiText.SourceCoordinatesNoText;
+            return ReferenceUiText.SourceCoordinatesNoText;
 
         var current = Library;
         var source = ReferenceCapture.SourceTitled( current, scanName ) ?? definition.Source;
         var result = await Task.Run( () => ReferenceCapture.Import( current, revision, ScanMarkerReader.Read( layer, definition, ct ).Markers, scan, source, ct ), ct );
         return Commit( current,
             result.Library,
-            () => UiText.Format( UiText.SourceCoordinatesImported,
+            () => UiText.Format( ReferenceUiText.SourceCoordinatesImported,
                 scanName,
                 result.Count( ScanMarkerOutcome.Added ),
                 result.Count( ScanMarkerOutcome.AlreadyCaptured ),
@@ -95,26 +95,26 @@ internal sealed class SourceCoordinateWorkbench( EditingSession session, string 
     }
 
     internal string Verify( ReferenceCoordinate coordinate ) => Commit( Library, library => ReferenceCapture.Verify( library, coordinate.Id ),
-        () => UiText.Format( UiText.SourceCoordinatesVerifiedStatus, Format( coordinate.Scheme, coordinate.Label ) ) );
+        () => UiText.Format( ReferenceUiText.SourceCoordinatesVerifiedStatus, Format( coordinate.Scheme, coordinate.Label ) ) );
 
     internal string Correct( ReferenceCoordinate coordinate, string written )
     {
         if ( Library.FindScheme( coordinate.Scheme )?.Parse( written.Trim() ) is not { } label )
-            return UiText.Format( UiText.SourceCoordinatesLabelUnreadable, written.Trim() );
+            return UiText.Format( ReferenceUiText.SourceCoordinatesLabelUnreadable, written.Trim() );
 
-        return Commit( Library, library => ReferenceCapture.Correct( library, coordinate.Id, label ), () => UiText.Format( UiText.SourceCoordinatesCorrected, Format( coordinate.Scheme, label ) ) );
+        return Commit( Library, library => ReferenceCapture.Correct( library, coordinate.Id, label ), () => UiText.Format( ReferenceUiText.SourceCoordinatesCorrected, Format( coordinate.Scheme, label ) ) );
     }
 
     /// <summary>Adds a verified label on the scan page shown, without a place in the text; Import or a later placement locates it.</summary>
     internal string Assign( string scheme, string written )
     {
         if ( Library.FindScheme( scheme )?.Parse( written.Trim() ) is not { } label )
-            return UiText.Format( UiText.SourceCoordinatesLabelUnreadable, written.Trim() );
+            return UiText.Format( ReferenceUiText.SourceCoordinatesLabelUnreadable, written.Trim() );
 
         var source = ReferenceCapture.SourceTitled( Library, scanName );
         return Commit( Library,
             library => ReferenceCapture.Assign( library, scheme, label, null, scan, pdfPage, source ).Library,
-            () => UiText.Format( UiText.SourceCoordinatesAssigned, Format( scheme, label ), pdfPage ) );
+            () => UiText.Format( ReferenceUiText.SourceCoordinatesAssigned, Format( scheme, label ), pdfPage ) );
     }
 
     internal string Format( string scheme, ReferenceLabel label ) => Library.FindScheme( scheme )?.Format( label ) ?? string.Join( " ", label.Values );
@@ -155,41 +155,41 @@ internal sealed class SourceCoordinateWorkbench( EditingSession session, string 
         List<string> parts = [ scheme.Format( coordinate.Label ), Certainty( provenance ) ];
         if ( state.Uncertain )
         {
-            parts.Add( UiText.Format( UiText.SourceCoordinatesAlso, string.Join( ", ", coordinate.Alternatives.Select( scheme.Format ) ) ) );
+            parts.Add( UiText.Format( ReferenceUiText.SourceCoordinatesAlso, string.Join( ", ", coordinate.Alternatives.Select( scheme.Format ) ) ) );
         }
         if ( state.Duplicate )
         {
-            parts.Add( UiText.SourceCoordinatesDuplicate );
+            parts.Add( ReferenceUiText.SourceCoordinatesDuplicate );
         }
 
-        parts.Add( provenance?.PdfPage is { } page ? UiText.Format( UiText.SourceCoordinatesPdfPage, page ) : UiText.SourceCoordinatesNoScanPage );
+        parts.Add( provenance?.PdfPage is { } page ? UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, page ) : ReferenceUiText.SourceCoordinatesNoScanPage );
         if ( provenance?.PdfPage is not null )
         {
-            parts.Add( provenance.PrintedPage is { } printed ? UiText.Format( UiText.SourceCoordinatesPrinted, printed ) : UiText.SourceCoordinatesNoPrinted );
+            parts.Add( provenance.PrintedPage is { } printed ? UiText.Format( ReferenceUiText.SourceCoordinatesPrinted, printed ) : ReferenceUiText.SourceCoordinatesNoPrinted );
         }
         if ( provenance?.ScanOf( scan ) == ReferenceEvidenceScan.OtherScan )
         {
-            parts.Add( UiText.SourceCoordinatesOtherScan );
+            parts.Add( ReferenceUiText.SourceCoordinatesOtherScan );
         }
         if ( provenance is { Evidence: { } evidence } && provenance.Misread( scheme, coordinate.Label ) )
         {
-            parts.Add( UiText.Format( UiText.SourceCoordinatesReadAs, evidence ) );
+            parts.Add( UiText.Format( ReferenceUiText.SourceCoordinatesReadAs, evidence ) );
         }
 
         parts.Add( state.Status switch
         {
-            ReferenceCoordinateStatus.Resolved => UiText.Format( UiText.SourceCoordinatesPlaced, coordinate.Anchor!.Path, coordinate.Anchor.Text ),
-            ReferenceCoordinateStatus.Unplaced => UiText.SourceCoordinatesUnplaced,
-            _ => UiText.SourceCoordinatesLost
+            ReferenceCoordinateStatus.Resolved => UiText.Format( ReferenceUiText.SourceCoordinatesPlaced, coordinate.Anchor!.Path, coordinate.Anchor.Text ),
+            ReferenceCoordinateStatus.Unplaced => ReferenceUiText.SourceCoordinatesUnplaced,
+            _ => ReferenceUiText.SourceCoordinatesLost
         } );
         return string.Join( " · ", parts );
     }
 
     private static string Certainty( ReferenceProvenance? provenance ) => provenance?.Certainty switch
     {
-        ReferenceCertainty.Observed => UiText.SourceCoordinatesObserved,
-        ReferenceCertainty.Inferred => UiText.SourceCoordinatesInferred,
-        ReferenceCertainty.Verified => UiText.SourceCoordinatesVerifiedState,
-        _ => UiText.SourceCoordinatesUnrecorded
+        ReferenceCertainty.Observed => ReferenceUiText.SourceCoordinatesObserved,
+        ReferenceCertainty.Inferred => ReferenceUiText.SourceCoordinatesInferred,
+        ReferenceCertainty.Verified => ReferenceUiText.SourceCoordinatesVerifiedState,
+        _ => ReferenceUiText.SourceCoordinatesUnrecorded
     };
 }

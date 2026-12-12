@@ -9,7 +9,7 @@ internal abstract class CitationDialog : StudioDialog
 
     /// <summary>The locator term choice and its value field, named after the dialog that owns them.</summary>
     protected ( ComboBox Type, TextBox Value ) LocatorFields( string owner ) =>
-        ( ChoiceField( owner + "LocatorType", _locators, null, UiText.CitationLocatorType ), TextField( owner + "LocatorValue", "", UiText.CitationLocatorValue ) );
+        ( ChoiceField( owner + "LocatorType", _locators, null, ReferenceUiText.CitationLocatorType ), TextField( owner + "LocatorValue", "", ReferenceUiText.CitationLocatorValue ) );
 
     protected static string? LocatorOf( ComboBox type ) => ( type.SelectedItem as DialogOption<string?> )?.Value;
 
@@ -30,27 +30,27 @@ internal abstract class CitationDialog : StudioDialog
         var cited = Register( owner + "Items", new ListBox
         {
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
-        }, UiText.CitationEditItems );
+        }, ReferenceUiText.CitationEditItems );
         var library = Register( owner + "Records",
             new ComboBox
             {
                 ItemsSource = records.Select( record => new ViewChoice<BibliographicItem>( record, names[ record.Key ] ) ).ToArray(),
                 HorizontalAlignment = HorizontalAlignment.Stretch
             },
-            UiText.CitationLinkRecords );
+            ReferenceUiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( owner );
-        var prefix = TextField( owner + "Prefix", "", UiText.CitationPrefix );
-        var suffix = TextField( owner + "Suffix", "", UiText.CitationSuffix );
+        var prefix = TextField( owner + "Prefix", "", ReferenceUiText.CitationPrefix );
+        var suffix = TextField( owner + "Suffix", "", ReferenceUiText.CitationSuffix );
         // The free-text fields show what they hold, since the form names them only for assistive technology.
-        ( locatorValue.PlaceholderText, prefix.PlaceholderText, suffix.PlaceholderText ) = ( UiText.CitationLocatorValue, UiText.CitationPrefix, UiText.CitationSuffix );
+        ( locatorValue.PlaceholderText, prefix.PlaceholderText, suffix.PlaceholderText ) = ( ReferenceUiText.CitationLocatorValue, ReferenceUiText.CitationPrefix, ReferenceUiText.CitationSuffix );
         var suppress = Register( owner + "SuppressAuthor", new CheckBox
         {
-            Content = UiText.CitationSuppressAuthor
+            Content = ReferenceUiText.CitationSuppressAuthor
         } );
-        var up = EditorButton( "Up", UiText.CitationMoveUp );
-        var down = EditorButton( "Down", UiText.CitationMoveDown );
-        var remove = EditorButton( "Remove", UiText.CitationRemoveRecord );
-        var add = EditorButton( "Add", UiText.CitationAddRecord );
+        var up = EditorButton( "Up", ReferenceUiText.CitationMoveUp );
+        var down = EditorButton( "Down", ReferenceUiText.CitationMoveDown );
+        var remove = EditorButton( "Remove", ReferenceUiText.CitationRemoveRecord );
+        var add = EditorButton( "Add", ReferenceUiText.CitationAddRecord );
 
         var showing = false;
         up.Click += ( _, _ ) => Move( - 1 );

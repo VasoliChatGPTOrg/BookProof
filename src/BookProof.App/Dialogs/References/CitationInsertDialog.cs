@@ -16,21 +16,21 @@ internal sealed class CitationInsertDialog : CitationDialog
         Classes.Add( StudioClasses.PresentationDialog );
         List<CitationItem> items = [];
         DialogOption<CitationPlacement>[] placements = context.ReplaceRefusal is null
-            ? [ new( CitationPlacement.AtCaret, UiText.CitationKeepSelection ), new( CitationPlacement.ReplaceSelection, UiText.CitationReplaceSelection ) ]
-            : [ new( CitationPlacement.AtCaret, UiText.CitationKeepSelection ) ];
-        var placement = ChoiceField( "CitationInsertPlacement", placements, CitationPlacement.AtCaret, UiText.CitationPlacement );
-        var preview = Register( "CitationInsertPreview", WrappedText( "" ), UiText.CitationPreview );
-        var insert = Register( "CitationInsertApply", PrimaryButton( UiText.InsertCitation,
+            ? [ new( CitationPlacement.AtCaret, ReferenceUiText.CitationKeepSelection ), new( CitationPlacement.ReplaceSelection, ReferenceUiText.CitationReplaceSelection ) ]
+            : [ new( CitationPlacement.AtCaret, ReferenceUiText.CitationKeepSelection ) ];
+        var placement = ChoiceField( "CitationInsertPlacement", placements, CitationPlacement.AtCaret, ReferenceUiText.CitationPlacement );
+        var preview = Register( "CitationInsertPreview", WrappedText( "" ), ReferenceUiText.CitationPreview );
+        var insert = Register( "CitationInsertApply", PrimaryButton( ReferenceUiText.InsertCitation,
             () => new CitationInsertChoice( [ .. items ], ( ( DialogOption<CitationPlacement> ) placement.SelectedItem! ).Value ) ) );
         var editor = ClusterEditor( "CitationInsert", items, context.Records, Update );
         List<Control> fields = [ .. editor ];
         if ( context.LeftOut > 0 )
         {
-            fields.Add( Register( "CitationInsertLeftOut", WrappedText( UiText.Format( UiText.CitationsLeftOut, context.LeftOut ) ) ) );
+            fields.Add( Register( "CitationInsertLeftOut", WrappedText( UiText.Format( ReferenceUiText.CitationsLeftOut, context.LeftOut ) ) ) );
         }
         if ( context.SelectedText.Length > 0 )
         {
-            fields.InsertRange( 0, [ WrappedText( UiText.Format( UiText.CitationSelectedText, context.SelectedText ) ), placement ] );
+            fields.InsertRange( 0, [ WrappedText( UiText.Format( ReferenceUiText.CitationSelectedText, context.SelectedText ) ), placement ] );
             if ( context.ReplaceRefusal is { } refusal )
             {
                 fields.Insert( 2, WrappedText( refusal ) );
@@ -39,10 +39,10 @@ internal sealed class CitationInsertDialog : CitationDialog
 
         // The preview stays above the scrolling fields, so every edit shows its rendering without scrolling.
         Content = ScrollingForm( [ DialogTitle( Title ),
-            WrappedText( UiText.Format( UiText.CitationInsertionPoint, context.Path, context.Language ) ),
+            WrappedText( UiText.Format( ReferenceUiText.CitationInsertionPoint, context.Path, context.Language ) ),
             new TextBlock
                 {
-                    Text = UiText.CitationPreview,
+                    Text = ReferenceUiText.CitationPreview,
                     Classes = { StudioClasses.PropertySection }
                 },
             preview ],
@@ -54,7 +54,7 @@ internal sealed class CitationInsertDialog : CitationDialog
         {
             if ( items.Count == 0 )
             {
-                preview.Text = UiText.CitationPreviewEmpty;
+                preview.Text = ReferenceUiText.CitationPreviewEmpty;
                 insert.IsEnabled = false;
                 return;
             }

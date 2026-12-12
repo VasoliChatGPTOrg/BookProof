@@ -1,6 +1,10 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.App.Files;
+namespace Vipl.BookProof.App.References;
+
+[ JsonSerializable( typeof( CitationLibrary ) ) ]
+internal sealed partial class ReferencePreferenceJson : JsonSerializerContext;
 
 internal sealed class LocalReferenceLibrary( string path )
 {
@@ -13,11 +17,11 @@ internal sealed class LocalReferenceLibrary( string path )
         using var edit = PreferenceFile.LockForUpdate( path );
         if ( !Read().HasSameContent( expected ) )
         {
-            throw new InvalidDataException( UiText.LocalReferenceLibraryChanged );
+            throw new InvalidDataException( ReferenceUiText.LocalReferenceLibraryChanged );
         }
 
         ct.ThrowIfCancellationRequested();
-        PreferenceFile.WriteJson( path, updated, PreferenceJson.Default.CitationLibrary );
+        PreferenceFile.WriteJson( path, updated, ReferencePreferenceJson.Default.CitationLibrary );
     },
         ct );
 
@@ -26,10 +30,10 @@ internal sealed class LocalReferenceLibrary( string path )
         try
         {
             using var source = File.OpenRead( path );
-            var library = JsonSerializer.Deserialize( source, PreferenceJson.Default.CitationLibrary );
+            var library = JsonSerializer.Deserialize( source, ReferencePreferenceJson.Default.CitationLibrary );
             if ( library is null || !library.Occurrences.IsDefaultOrEmpty || library.Style is not null )
             {
-                throw new InvalidDataException( UiText.LocalReferenceLibraryInvalid );
+                throw new InvalidDataException( ReferenceUiText.LocalReferenceLibraryInvalid );
             }
             library.Validate();
             return library;
@@ -40,7 +44,7 @@ internal sealed class LocalReferenceLibrary( string path )
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( UiText.LocalReferenceLibraryInvalid, error );
+            throw new InvalidDataException( ReferenceUiText.LocalReferenceLibraryInvalid, error );
         }
     }
 }

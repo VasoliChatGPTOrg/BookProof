@@ -33,31 +33,31 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
         Title = UiText.ZoteroWebConnectionTitle;
         Classes.Add( StudioClasses.PresentationDialog );
         SizeToContent = SizeToContent.Height;
-        _key = TextField( "ZoteroWebKey", "", UiText.ZoteroWebKeyLabel );
+        _key = TextField( "ZoteroWebKey", "", ZoteroUiText.ZoteroWebKeyLabel );
         _key.PasswordChar = KeyMask;
         _key.TextChanged += ( _, _ ) => Update();
         Register( "ZoteroWebStatus", _status, UiText.ZoteroWebConnectionTitle );
         _connectButton = Register( "ZoteroWebConnect", new Button
         {
-            Content = UiText.ZoteroConnect,
+            Content = ZoteroUiText.ZoteroConnect,
             IsDefault = true,
             Classes = { StudioClasses.Primary }
-        }, UiText.ZoteroConnect );
+        }, ZoteroUiText.ZoteroConnect );
         _connectButton.Click += ( _, _ ) => Connecting = ConnectAsync();
         Control[] storageChoice = [ Register( "ZoteroWebStorage", WrappedText( StorageNote( storage ) ) ) ];
         if ( storage == CredentialStoreAvailability.Available )
         {
             _remember = Register( "ZoteroWebRemember", new CheckBox
             {
-                Content = UiText.ZoteroWebRememberKey,
+                Content = ZoteroUiText.ZoteroWebRememberKey,
                 IsChecked = rememberedBefore
-            }, UiText.ZoteroWebRememberKey );
+            }, ZoteroUiText.ZoteroWebRememberKey );
             storageChoice = [ _remember, .. storageChoice ];
         }
 
         Content = ChoiceForm(
-            [ DialogTitle( Title ), WrappedText( UiText.ZoteroWebInstructions ), Labeled( UiText.ZoteroWebKeyLabel, _key ), _status, .. storageChoice,
-                WrappedText( UiText.ZoteroWebPrivacyNote ) ],
+            [ DialogTitle( Title ), WrappedText( ZoteroUiText.ZoteroWebInstructions ), Labeled( ZoteroUiText.ZoteroWebKeyLabel, _key ), _status, .. storageChoice,
+                WrappedText( ZoteroUiText.ZoteroWebPrivacyNote ) ],
             null,
             CancelButton(),
             _connectButton );
@@ -78,19 +78,19 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
     /// <summary>What a state of the web API means to the reader; <paramref name="account"/> names a connected key's owner.</summary>
     internal static string Describe( ReferenceProviderStatus status, string? account = null ) => status switch
     {
-        ReferenceProviderStatus.Connected => UiText.Format( UiText.ZoteroWebStatusConnected, account ?? "" ),
-        ReferenceProviderStatus.Unauthorized => UiText.ZoteroWebStatusRefused,
-        ReferenceProviderStatus.Throttled => UiText.ZoteroWebStatusThrottled,
-        ReferenceProviderStatus.NotRunning => UiText.ZoteroWebStatusUnreachable,
-        _ => UiText.ZoteroWebStatusInvalid
+        ReferenceProviderStatus.Connected => UiText.Format( ZoteroUiText.ZoteroWebStatusConnected, account ?? "" ),
+        ReferenceProviderStatus.Unauthorized => ZoteroUiText.ZoteroWebStatusRefused,
+        ReferenceProviderStatus.Throttled => ZoteroUiText.ZoteroWebStatusThrottled,
+        ReferenceProviderStatus.NotRunning => ZoteroUiText.ZoteroWebStatusUnreachable,
+        _ => ZoteroUiText.ZoteroWebStatusInvalid
     };
 
     /// <summary>What happens to the key on a device that can remember it, or why this one cannot.</summary>
     private static string StorageNote( CredentialStoreAvailability storage ) => storage switch
     {
-        CredentialStoreAvailability.Available => UiText.ZoteroWebStoredNote,
-        CredentialStoreAvailability.SecretServiceMissing => UiText.ZoteroWebNoSecretServiceNote,
-        _ => UiText.ZoteroWebSessionOnlyNote
+        CredentialStoreAvailability.Available => ZoteroUiText.ZoteroWebStoredNote,
+        CredentialStoreAvailability.SecretServiceMissing => ZoteroUiText.ZoteroWebNoSecretServiceNote,
+        _ => ZoteroUiText.ZoteroWebSessionOnlyNote
     };
 
     private string Key => _key.Text?.Trim() ?? "";
@@ -104,7 +104,7 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
             return;
         _checking = true;
         Update();
-        _status.Text = UiText.ZoteroWebChecking;
+        _status.Text = ZoteroUiText.ZoteroWebChecking;
         ReferenceProviderStatus status;
         try
         {
@@ -145,9 +145,9 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
             return;
         if ( key.Length > 0 && !wellFormed )
         {
-            _status.Text = UiText.ZoteroWebKeyMalformedHint;
+            _status.Text = ZoteroUiText.ZoteroWebKeyMalformedHint;
         }
-        else if ( _status.Text == UiText.ZoteroWebKeyMalformedHint )
+        else if ( _status.Text == ZoteroUiText.ZoteroWebKeyMalformedHint )
         {
             _status.Text = "";
         }

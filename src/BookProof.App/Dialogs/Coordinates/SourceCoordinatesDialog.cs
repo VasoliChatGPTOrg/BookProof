@@ -28,38 +28,38 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
         _schemes = Register( "SourceCoordinatesScheme", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
-        }, UiText.SourceCoordinatesScheme );
-        _coordinates = WrappedList( "SourceCoordinatesList", UiText.SourceCoordinatesList );
-        _label = TextField( "SourceCoordinatesLabel", "", UiText.SourceCoordinatesLabel );
-        _name = TextField( "SourceCoordinatesSchemeName", "", UiText.SourceCoordinatesSchemeName );
-        _prefix = TextField( "SourceCoordinatesSchemePrefix", "", UiText.SourceCoordinatesSchemePrefix );
+        }, ReferenceUiText.SourceCoordinatesScheme );
+        _coordinates = WrappedList( "SourceCoordinatesList", ReferenceUiText.SourceCoordinatesList );
+        _label = TextField( "SourceCoordinatesLabel", "", ReferenceUiText.SourceCoordinatesLabel );
+        _name = TextField( "SourceCoordinatesSchemeName", "", ReferenceUiText.SourceCoordinatesSchemeName );
+        _prefix = TextField( "SourceCoordinatesSchemePrefix", "", ReferenceUiText.SourceCoordinatesSchemePrefix );
         _summary = Register( "SourceCoordinatesSummary", WrappedText( "" ) );
         _status = Register( "SourceCoordinatesStatus", WrappedText( "" ) );
-        _import = ActionButton( "SourceCoordinatesImport", UiText.SourceCoordinatesImport, () => Events.Start( () => Importing = ImportAsync() ) );
-        _verify = ActionButton( "SourceCoordinatesVerify", UiText.SourceCoordinatesVerify, () => Act( coordinate => _workbench.Verify( coordinate ) ) );
-        _correct = ActionButton( "SourceCoordinatesCorrect", UiText.SourceCoordinatesCorrect, () => Act( coordinate => _workbench.Correct( coordinate, _label.Text ?? "" ) ) );
-        _assign = ActionButton( "SourceCoordinatesAssign", UiText.SourceCoordinatesAssign, () => Report( Scheme is { } scheme ? _workbench.Assign( scheme, _label.Text ?? "" ) : "" ) );
-        _show = ActionButton( "SourceCoordinatesShow", UiText.SourceCoordinatesShow, () => Close( Chosen?.State.Coordinate.Id ) );
-        var define = ActionButton( "SourceCoordinatesDefine", UiText.SourceCoordinatesDefine, Define );
+        _import = ActionButton( "SourceCoordinatesImport", ReferenceUiText.SourceCoordinatesImport, () => Events.Start( () => Importing = ImportAsync() ) );
+        _verify = ActionButton( "SourceCoordinatesVerify", ReferenceUiText.SourceCoordinatesVerify, () => Act( coordinate => _workbench.Verify( coordinate ) ) );
+        _correct = ActionButton( "SourceCoordinatesCorrect", ReferenceUiText.SourceCoordinatesCorrect, () => Act( coordinate => _workbench.Correct( coordinate, _label.Text ?? "" ) ) );
+        _assign = ActionButton( "SourceCoordinatesAssign", ReferenceUiText.SourceCoordinatesAssign, () => Report( Scheme is { } scheme ? _workbench.Assign( scheme, _label.Text ?? "" ) : "" ) );
+        _show = ActionButton( "SourceCoordinatesShow", ReferenceUiText.SourceCoordinatesShow, () => Close( Chosen?.State.Coordinate.Id ) );
+        var define = ActionButton( "SourceCoordinatesDefine", ReferenceUiText.SourceCoordinatesDefine, Define );
         var close = ActionButton( "SourceCoordinatesClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
 
         var selected = FormFields( new TextBlock
         {
-            Text = UiText.SourceCoordinatesLabel
+            Text = ReferenceUiText.SourceCoordinatesLabel
         }, _label, Row( _verify, _correct, _assign ), _show );
-        var body = HeadedPanes( "SourceCoordinates.Columns", StudioClasses.SourceCoordinates, ( UiText.SourceCoordinatesList, _coordinates ),
-            ( UiText.SourceCoordinatesSelected, selected ) );
+        var body = HeadedPanes( "SourceCoordinates.Columns", StudioClasses.SourceCoordinates, ( ReferenceUiText.SourceCoordinatesList, _coordinates ),
+            ( ReferenceUiText.SourceCoordinatesSelected, selected ) );
         Content = ChoiceForm(
             [
                 DialogTitle( UiText.SourceCoordinatesTitle ),
-                WrappedText( UiText.SourceCoordinatesHelp ),
+                WrappedText( ReferenceUiText.SourceCoordinatesHelp ),
                 new TextBlock
                 {
-                    Text = UiText.SourceCoordinatesScheme
+                    Text = ReferenceUiText.SourceCoordinatesScheme
                 },
                 _schemes,
-                Pair( UiText.SourceCoordinatesSchemeName, _name, UiText.SourceCoordinatesSchemePrefix, _prefix ),
+                Pair( ReferenceUiText.SourceCoordinatesSchemeName, _name, ReferenceUiText.SourceCoordinatesSchemePrefix, _prefix ),
                 define,
                 _summary,
                 _status
@@ -96,7 +96,7 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
         _coordinates.ItemsSource = rows;
         _coordinates.SelectedItem = kept ?? rows.FirstOrDefault();
         _keepingLabel = false;
-        _summary.Text = Scheme is { } current ? _workbench.Summary( current ) : UiText.SourceCoordinatesNoScheme;
+        _summary.Text = Scheme is { } current ? _workbench.Summary( current ) : ReferenceUiText.SourceCoordinatesNoScheme;
         Describe( _summary, _summary.Text );
         UpdateActions();
     }

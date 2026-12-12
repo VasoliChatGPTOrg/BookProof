@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ZoteroConnect" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="ZoteroDisconnect" xml:space="preserve">
+    <value>Prekini vezu</value>
+  </data>
+  <data name="ZoteroCheckAgain" xml:space="preserve">
+    <value>Proveri ponovo</value>
+  </data>
+  <data name="ZoteroStatusChecking" xml:space="preserve">
+    <value>Tražim Zotero na ovom računaru…</value>
+  </data>
+  <data name="ZoteroStatusAvailable" xml:space="preserve">
+    <value>Zotero je pokrenut i njegova biblioteka može da se čita.</value>
+  </data>
+  <data name="ZoteroStatusNotRunning" xml:space="preserve">
+    <value>Zotero nije pokrenut na ovom računaru.</value>
+  </data>
+  <data name="ZoteroStartInstructions" xml:space="preserve">
+    <value>Pokrenite Zotero 7 ili noviji, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroStatusDisabled" xml:space="preserve">
+    <value>Zotero je pokrenut, ali ne dozvoljava drugim aplikacijama da čitaju njegovu biblioteku.</value>
+  </data>
+  <data name="ZoteroEnableInstructions" xml:space="preserve">
+    <value>U Zoteru otvorite Settings, izaberite Advanced i uključite „Allow other applications on this computer to communicate with Zotero“, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroStatusUnsupported" xml:space="preserve">
+    <value>Ova verzija Zotera odgovara na način koji BookProof ne čita.</value>
+  </data>
+  <data name="ZoteroUpdateInstructions" xml:space="preserve">
+    <value>Ažurirajte Zotero ili BookProof, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroStatusInvalid" xml:space="preserve">
+    <value>Na mestu gde Zotero sluša odgovorio je neki drugi program.</value>
+  </data>
+  <data name="ZoteroPortInstructions" xml:space="preserve">
+    <value>Zatvorite program koji koristi port 23119 ili ponovo pokrenite Zotero, pa proverite ponovo.</value>
+  </data>
+  <data name="ZoteroReadOnlyNote" xml:space="preserve">
+    <value>BookProof samo čita iz Zotera na ovom računaru i nikada ne menja vašu biblioteku. Prekid veze čuva sve zapise i citate koji su već u projektu.</value>
+  </data>
+  <data name="ZoteroConnected" xml:space="preserve">
+    <value>Zotero je povezan.</value>
+  </data>
+  <data name="ZoteroDisconnected" xml:space="preserve">
+    <value>Veza sa Zoterom je prekinuta; sačuvani citati su nepromenjeni.</value>
+  </data>
+  <data name="ZoteroDesktopOnly" xml:space="preserve">
+    <value>Zotero na računaru može da se poveže samo u aplikaciji za računar.</value>
+  </data>
+  <data name="ZoteroLibraryScope" xml:space="preserve">
+    <value>Biblioteka</value>
+  </data>
+  <data name="ZoteroLibraryCollection" xml:space="preserve">
+    <value>Kolekcija</value>
+  </data>
+  <data name="ZoteroAllItems" xml:space="preserve">
+    <value>Sve stavke</value>
+  </data>
+  <data name="ZoteroLibrarySearch" xml:space="preserve">
+    <value>Pretraga naslova, autora, godine ili identifikatora</value>
+  </data>
+  <data name="ZoteroLoadMore" xml:space="preserve">
+    <value>Učitaj još</value>
+  </data>
+  <data name="ZoteroAddToProject" xml:space="preserve">
+    <value>Dodaj u projekat</value>
+  </data>
+  <data name="ZoteroAddCountToProject" xml:space="preserve">
+    <value>Dodaj {0} u projekat</value>
+  </data>
+  <data name="ZoteroLibraryShowing" xml:space="preserve">
+    <value>Prikazano {0} od {1} zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryOffline" xml:space="preserve">
+    <value>Zotero ne odgovara. Prikazano {0} od {1} ranije pročitanih zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryOfflineEmpty" xml:space="preserve">
+    <value>Zotero ne odgovara, a nijedan ranije pročitan zapis ne odgovara pretrazi.</value>
+  </data>
+  <data name="ZoteroLibraryEmpty" xml:space="preserve">
+    <value>Nijedan zapis ne odgovara pretrazi.</value>
+  </data>
+  <data name="ZoteroRecordInProject" xml:space="preserve">
+    <value>{0} · u projektu</value>
+  </data>
+  <data name="ZoteroConnectFirst" xml:space="preserve">
+    <value>Prvo povežite Zotero.</value>
+  </data>
+  <data name="ZoteroLibraryUnreachable" xml:space="preserve">
+    <value>Zotero ne odgovara, a njegove biblioteke još nisu pročitane. Proverite vezu.</value>
+  </data>
+  <data name="ZoteroRecordsAdded" xml:space="preserve">
+    <value>U projekat dodato zapisa: {0}; već postoji: {1}, izmenjeno u Zoteru i ostavljeno za osvežavanje: {2}.</value>
+  </data>
+  <data name="ZoteroDesktopSource" xml:space="preserve">
+    <value>Zotero na računaru</value>
+  </data>
+  <data name="ZoteroWebSource" xml:space="preserve">
+    <value>Zotero veb</value>
+  </data>
+  <data name="ZoteroLibrarySourceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ZoteroLibraryRefused" xml:space="preserve">
+    <value>Zotero je odbio ključ. Prikazano {0} od {1} ranije pročitanih zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryThrottled" xml:space="preserve">
+    <value>Zotero je zatražio od BookProof-a da sačeka. Prikazano {0} od {1} ranije pročitanih zapisa.</value>
+  </data>
+  <data name="ZoteroLibraryNoRememberedMatch" xml:space="preserve">
+    <value>Zotero trenutno ne može da se čita, a nijedan ranije pročitan zapis ne odgovara pretrazi.</value>
+  </data>
+  <data name="ZoteroWebInstructions" xml:space="preserve">
+    <value>Na zotero.org/settings/keys napravite ključ koji sme da čita vašu biblioteku i grupe iz kojih citirate, pa ga nalepite ovde. Pravo upisa nije potrebno.</value>
+  </data>
+  <data name="ZoteroWebKeyLabel" xml:space="preserve">
+    <value>Zotero API ključ</value>
+  </data>
+  <data name="ZoteroWebKeyMalformedHint" xml:space="preserve">
+    <value>Zotero API ključ se sastoji samo od slova i cifara.</value>
+  </data>
+  <data name="ZoteroWebChecking" xml:space="preserve">
+    <value>Proveravam kod Zotera šta ovaj ključ sme da čita…</value>
+  </data>
+  <data name="ZoteroWebStatusConnected" xml:space="preserve">
+    <value>Zotero veb API je povezan kao {0}.</value>
+  </data>
+  <data name="ZoteroWebStatusRefused" xml:space="preserve">
+    <value>Zotero je odbio ovaj ključ: pogrešan je, opozvan ili ne sme da čita nijednu biblioteku. Neće biti ponovo poslat; povežite se ispravnim ključem.</value>
+  </data>
+  <data name="ZoteroWebStatusThrottled" xml:space="preserve">
+    <value>Zotero je zatražio od BookProof-a da sačeka pre sledećeg zahteva. Ranije pročitani zapisi ostaju dostupni; osvežite za nekoliko minuta.</value>
+  </data>
+  <data name="ZoteroWebStatusUnreachable" xml:space="preserve">
+    <value>Zotero veb API nije dostupan. Ranije pročitani zapisi ostaju dostupni; osvežite kada se veza vrati.</value>
+  </data>
+  <data name="ZoteroWebStatusInvalid" xml:space="preserve">
+    <value>Zotero veb API je odgovorio na način koji BookProof ne čita.</value>
+  </data>
+  <data name="ZoteroWebNotConnected" xml:space="preserve">
+    <value>Zotero veb API nije povezan.</value>
+  </data>
+  <data name="ZoteroWebRememberKey" xml:space="preserve">
+    <value>Zapamti ključ na ovom uređaju</value>
+  </data>
+  <data name="ZoteroWebSessionOnlyNote" xml:space="preserve">
+    <value>Ovaj uređaj ne nudi BookProof-u bezbedno skladište akreditiva, pa ključ neće biti zapamćen: čuva se samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
+  </data>
+  <data name="ZoteroWebStoredNote" xml:space="preserve">
+    <value>Zapamćeni ključ se čuva u bezbednom skladištu akreditiva ovog sistema (Credential Manager, Keychain ili Secret Service) dok ne prekinete vezu, a Zoteru se šalje tek kada osvežite vezu. U suprotnom se ključ čuva samo dok se BookProof ne zatvori.</value>
+  </data>
+  <data name="ZoteroWebNoSecretServiceNote" xml:space="preserve">
+    <value>Nijedan Secret Service (na primer GNOME Keyring ili KWallet) ne odgovara preko alata secret-tool u ovoj sesiji, pa ključ neće biti zapamćen: čuva se samo dok se BookProof ne zatvori i nikada se ne upisuje na disk.</value>
+  </data>
+  <data name="ZoteroWebPrivacyNote" xml:space="preserve">
+    <value>BookProof samo čita vaše Zotero biblioteke. Nikada ne šalje tekst knjige i nikada ne menja vašu biblioteku. Prekid veze uklanja ključ i čuva sve zapise i citate koji su već u projektu.</value>
+  </data>
+  <data name="ZoteroWebKeyRemembered" xml:space="preserve">
+    <value>Zotero veb API ključ je zapamćen na ovom uređaju. Osvežite vezu da biste se povezali njime.</value>
+  </data>
+  <data name="ZoteroWebKeyKeptOnDevice" xml:space="preserve">
+    <value>Ključ je zapamćen na ovom uređaju dok ne prekinete vezu.</value>
+  </data>
+  <data name="ZoteroWebKeyStoreRefused" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo da sačuva ključ, pa on neće biti zapamćen i važi samo dok se BookProof ne zatvori.</value>
+  </data>
+  <data name="ZoteroWebKeyUnreadable" xml:space="preserve">
+    <value>Sistemsko skladište akreditiva je odbilo da da zapamćeni ključ, pa Zoteru ništa nije poslato. Dozvolite pristup i ponovo osvežite vezu ili se povežite ključem.</value>
+  </data>
+  <data name="ZoteroWebKeyNotRemoved" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem je prekinuta, ali je sistemsko skladište akreditiva odbilo da ukloni ključ. BookProof ga više neće koristiti; uklonite tamo stavku „{0}”.</value>
+  </data>
+  <data name="ZoteroWebDisconnected" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem je prekinuta i ključ je uklonjen; sačuvani citati su nepromenjeni.</value>
+  </data>
+  <data name="ZoteroWebNoStoredKey" xml:space="preserve">
+    <value>Nijedan Zotero veb API ključ nije sačuvan. Povežite se ključem.</value>
+  </data>
+  <data name="ZoteroWebConnectFirst" xml:space="preserve">
+    <value>Prvo povežite Zotero veb API.</value>
+  </data>
+  <data name="ZoteroWebDesktopOnly" xml:space="preserve">
+    <value>Zotero veb API može da se poveže samo u aplikaciji za računar.</value>
+  </data>
+</root>

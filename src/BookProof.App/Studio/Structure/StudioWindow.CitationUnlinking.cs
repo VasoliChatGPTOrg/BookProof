@@ -2,7 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? UnlinkCitationsUnavailable() => RevisionUnavailable() ?? ( Session.Project.Citations.Occurrences.IsEmpty ? UiText.NoLinkedCitations : null );
+    private string? UnlinkCitationsUnavailable() => RevisionUnavailable() ?? ( Session.Project.Citations.Occurrences.IsEmpty ? ReferenceUiText.NoLinkedCitations : null );
 
     /// <summary>
     /// Removes citation associations in the scope the reader previews and confirms, keeping the book's text, IDs and library records.
@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         var removed = scopes[ chosen ];
         session.ChangeCitations( library, CitationUnlinking.Without( library, removed ) );
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( UiText.CitationsUnlinked, removed.Length );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.CitationsUnlinked, removed.Length );
         return;
 
         bool Current() => work.IsCurrent && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.Citations, library ) && !FileWriteInProgress;

@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     private ( ReferenceSystemLibrary Library, Book Book, long Version, ImmutableArray<ReferenceMap> Maps )? _referenceStatusMaps;
 
     private void RegisterReferenceLocatorsCommand() => _commandRouter.Register( ReferenceLocatorsCommand, ShowReferenceLocatorsAsync,
-        () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? UiText.ReferenceLocatorsNoSchemes : null ) );
+        () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? ReferenceUiText.ReferenceLocatorsNoSchemes : null ) );
 
     /// <summary>
     /// Finds canonical locators, copies the selected quotation with its locator and exports an EPUB copy with one scheme's markers (#608).
@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
         if ( !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !ReferenceEquals( library, session.Project.References ) ||
             version != session.ChangeVersion )
         {
-            GlobalStatus.Text = UiText.ReferenceLocatorsContextChanged;
+            GlobalStatus.Text = ReferenceUiText.ReferenceLocatorsContextChanged;
             return;
         }
 
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
             return;
         if ( session.FindBuffer( BookSide.Revision, start.Path ) is { Modified: true } )
         {
-            GlobalStatus.Text = UiText.ReferenceLocatorsContextChanged;
+            GlobalStatus.Text = ReferenceUiText.ReferenceLocatorsContextChanged;
             return;
         }
 
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
             SourceOffset = start.Offset
         }, length ) )
         {
-            GlobalStatus.Text = UiText.Format( UiText.ReferenceLocatorShown, choice.Label ?? "", start.Path );
+            GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceLocatorShown, choice.Label ?? "", start.Path );
         }
     }
 
@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
     {
         if ( OperatingSystem.IsBrowser() )
         {
-            GlobalStatus.Text = UiText.ReferenceExportBrowser;
+            GlobalStatus.Text = ReferenceUiText.ReferenceExportBrowser;
             return;
         }
 
@@ -123,17 +123,17 @@ public sealed partial class StudioWindow
     private string ReferenceExportStatus( ReferenceExportReport report )
     {
         var name = Session.Project.References.FindScheme( report.Scheme )?.Name ?? report.Scheme;
-        List<string> parts = [ UiText.Format( UiText.ReferenceExportDone, report.Markers, name, report.PageListEntries ) ];
+        List<string> parts = [ UiText.Format( ReferenceUiText.ReferenceExportDone, report.Markers, name, report.PageListEntries ) ];
         if ( report.Unresolved + report.Ambiguous + report.Approximate > 0 )
         {
-            parts.Add( UiText.Format( UiText.ReferenceExportLeftOut, report.Unresolved, report.Ambiguous, report.Approximate ) );
+            parts.Add( UiText.Format( ReferenceUiText.ReferenceExportLeftOut, report.Unresolved, report.Ambiguous, report.Approximate ) );
         }
 
         parts.Add( report.PageList switch
         {
-            ReferencePageListOutcome.ExistingPagination => UiText.ReferenceExportExistingPagination,
-            ReferencePageListOutcome.NotAPagination => UiText.Format( UiText.ReferenceExportCanonical, name ),
-            ReferencePageListOutcome.NoNavigation => UiText.ReferenceExportNoNavigation,
+            ReferencePageListOutcome.ExistingPagination => ReferenceUiText.ReferenceExportExistingPagination,
+            ReferencePageListOutcome.NotAPagination => UiText.Format( ReferenceUiText.ReferenceExportCanonical, name ),
+            ReferencePageListOutcome.NoNavigation => ReferenceUiText.ReferenceExportNoNavigation,
             _ => ""
         } );
         return string.Join( " ", parts.Where( part => part.Length > 0 ) );

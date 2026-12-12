@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
             return;
 
         session.ChangeCitations( library, CitationStyleCatalog.Choose( library, chosen ) );
-        GlobalStatus.Text = UiText.Format( UiText.CitationStyleChanged, chosen.Option.Title );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.CitationStyleChanged, chosen.Option.Title );
         return;
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session );
@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
     private async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Window owner, CancellationToken ct )
     {
         if ( TopLevel.GetTopLevel( owner ) is not { } top
-            || await Storage.PickAsync( top.StorageProvider, UiText.CitationStyleImport, [ CitationStylePattern ] ) is not { } path )
+            || await Storage.PickAsync( top.StorageProvider, ReferenceUiText.CitationStyleImport, [ CitationStylePattern ] ) is not { } path )
             return null;
         return await Storage.ReadResourceAsync( path, ct );
     }

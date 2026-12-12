@@ -11,16 +11,16 @@ internal sealed class CitationLinkDialog : CitationDialog
         Title = UiText.RibbonLinkExistingCitation;
         Classes.Add( StudioClasses.PresentationDialog );
         var rows = records.Select( record => new ViewChoice<BibliographicItem>( record, CitationRecordText.Describe( record ) ) ).ToArray();
-        var filter = TextField( "CitationLinkFilter", "", UiText.CitationLinkFilter );
+        var filter = TextField( "CitationLinkFilter", "", ReferenceUiText.CitationLinkFilter );
         var list = Register( "CitationLinkRecords", new ListBox
         {
             SelectionMode = SelectionMode.Multiple,
             ItemsSource = rows,
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
-        }, UiText.CitationLinkRecords );
+        }, ReferenceUiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( "CitationLink" );
-        var link = Register( "CitationLinkApply", PrimaryButton( UiText.LinkCitation, Result ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
+        var link = Register( "CitationLinkApply", PrimaryButton( ReferenceUiText.LinkCitation, Result ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( ReferenceUiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
             link,
             FormFields( filter, list, locatorType, locatorValue ) );
 

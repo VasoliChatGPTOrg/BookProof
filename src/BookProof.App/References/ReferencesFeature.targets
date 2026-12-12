@@ -4,9 +4,12 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false'">
     <BookProofModuleReference Include="BookProof.Module.References" ProjectPath="../BookProof.References/BookProof.References.csproj" />
+    <AdditionalFiles Include="$(AppSources)References/ReferenceUiText.resx" CatalogNamespace="Vipl.BookProof.App.References" CatalogAccess="internal" />
+    <EmbeddedResource Include="$(AppSources)References/ReferenceUiText*.resx" Link="References/%(Filename)%(Extension)" Condition="'$(AppSources)' != ''" />
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false'">
-    <Compile Remove="$(AppSources)References/ReferencesModule.cs;$(AppSources)References/ReferenceDialogs.cs;$(AppSources)Files/LocalReferenceLibrary.cs" />
+    <EmbeddedResource Remove="$(AppSources)References/ReferenceUiText*.resx" />
+    <Compile Remove="$(AppSources)References/ReferencesModule.cs;$(AppSources)References/ReferenceDialogs.cs;$(AppSources)References/LocalReferenceLibrary.cs;$(AppSources)References/ReferenceUiText.cs" />
     <Compile Remove="$(AppSources)Dialogs/References/**/*.cs;$(AppSources)Dialogs/Coordinates/**/*.cs" />
     <Compile Remove="$(AppSources)Studio/References/**/*.cs;$(AppSources)Studio/Structure/StudioWindow.Citation*.cs;$(AppSources)Studio/Structure/StudioWindow.ReferenceImport.cs" />
   </ItemGroup>

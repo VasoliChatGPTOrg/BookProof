@@ -46,7 +46,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( empty, _, _ ) = OpenCitationSelection( false );
-            Check( empty.SearchCommandsFor( "link-citation" ).Single( match => match.Id == "link-citation" ).DisabledReason == UiText.ImportABibliographicLibraryFirst,
+            Check( empty.SearchCommandsFor( "link-citation" ).Single( match => match.Id == "link-citation" ).DisabledReason == ReferenceUiText.ImportABibliographicLibraryFirst,
                 "Linking was offered without a bibliographic library" );
             empty.CloseTestSession();
 
@@ -73,7 +73,7 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( dialog, "CitationLinkLocatorType" ).SelectedIndex = 1;
             Check( !Find<Button>( dialog, "CitationLinkApply" ).IsEnabled, "A locator without a value could be linked" );
             Find<TextBox>( dialog, "CitationLinkLocatorValue" ).Text = "12";
-            InvokeTextDialogButton( dialog, UiText.LinkCitation, linking );
+            InvokeTextDialogButton( dialog, ReferenceUiText.LinkCitation, linking );
 
             var occurrence = studio.Session.Project.Citations.Occurrences.Single();
             var book = studio.Session.Project.After!;
@@ -109,11 +109,11 @@ internal sealed partial class GuiSuite
 
             var ( dialog, unlinking ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
             Find<ComboBox>( dialog, "UnlinkCitationsScope" ).SelectedIndex = 2;
-            InvokeTextDialogButton( dialog, UiText.UnlinkCitations, unlinking );
+            InvokeTextDialogButton( dialog, ReferenceUiText.UnlinkCitations, unlinking );
             Check( studio.Session.Project.Citations.Occurrences.IsEmpty && studio.Session.Project.Citations.Items.Length == CitationLinkRecords.Length
                 && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source,
                 "Unlinking removed records or changed the text: " + studio.GlobalStatus.Text );
-            Check( studio.SearchCommandsFor( "unlink-citations" ).Single( match => match.Id == "unlink-citations" ).DisabledReason == UiText.NoLinkedCitations,
+            Check( studio.SearchCommandsFor( "unlink-citations" ).Single( match => match.Id == "unlink-citations" ).DisabledReason == ReferenceUiText.NoLinkedCitations,
                 "Unlink stayed available without links" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.Citations.Occurrences.SequenceEqual( linked.Occurrences ), "Undo did not restore the link" );
@@ -128,7 +128,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, _, _ ) = OpenCitationSelection();
             Execute( studio, "edit-citation" );
-            Check( studio.GlobalStatus.Text == UiText.SelectALinkedCitation || studio.SearchCommandsFor( "edit-citation" ).Single( match => match.Id == "edit-citation" ).DisabledReason == UiText.NoLinkedCitations,
+            Check( studio.GlobalStatus.Text == ReferenceUiText.SelectALinkedCitation || studio.SearchCommandsFor( "edit-citation" ).Single( match => match.Id == "edit-citation" ).DisabledReason == ReferenceUiText.NoLinkedCitations,
                 "Editing was offered for unlinked text" );
             studio.DialogAnswers.CitationLink = ( _, records ) => Task.FromResult<CitationItem[]?>( [ new( records[ 0 ].Key ) ] );
             Execute( studio, "link-citation" );

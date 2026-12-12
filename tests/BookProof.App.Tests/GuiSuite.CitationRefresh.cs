@@ -68,7 +68,7 @@ internal sealed partial class GuiSuite
                 "The fixture's refresh is not the IEEE renumbering of the generated citation" );
 
             PlaceCodeCaret( studio, BookSide.Original, "book.xhtml", "<body>", 0 );
-            Check( RefreshRefusal( studio ) == UiText.RefreshCitationsRevisionOnly, "Refresh was offered from the read-only Original" );
+            Check( RefreshRefusal( studio ) == ReferenceUiText.RefreshCitationsRevisionOnly, "Refresh was offered from the read-only Original" );
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "As shown", 3 );
             var caret = code.CaretOffset;
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
@@ -77,7 +77,7 @@ internal sealed partial class GuiSuite
 
             var ( preview, cancelling ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             Check( RefreshChangeTexts( preview ).SequenceEqual( [ CitationRefreshDialog.ChangeText( expected.Changes[ 0 ] ) ] ) &&
-                DialogText( preview, "CitationRefreshSummary" ) == UiText.Format( UiText.RefreshCitationsSummary, 1, 1 ) &&
+                DialogText( preview, "CitationRefreshSummary" ) == UiText.Format( ReferenceUiText.RefreshCitationsSummary, 1, 1 ) &&
                 DialogText( preview, "CitationRefreshKept" ) == "• " + CitationRefreshDialog.KeptText( expected.Kept[ 0 ] ) &&
                 Find<Button>( preview, "CitationRefreshApply" ).IsEnabled,
                 "The dialog did not preview the change with its location and the linked text it keeps: " + string.Join( " | ", RefreshChangeTexts( preview ) ) );
@@ -86,9 +86,9 @@ internal sealed partial class GuiSuite
                 "Cancelling the refresh changed the book, the library or the history" );
 
             var ( dialog, applying ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
-            InvokeTextDialogButton( dialog, UiText.RefreshCitationsApply, applying );
+            InvokeTextDialogButton( dialog, ReferenceUiText.RefreshCitationsApply, applying );
             Check( buffer.Draft == before.Replace( ">(Kant, 1793)</span>", ">[2]</span>", StringComparison.Ordinal ) && code.Text == buffer.Draft && code.CaretOffset == caret &&
-                studio.GlobalStatus.Text == UiText.Format( UiText.RefreshCitationsApplied, 1, 1 ) && studio.Session.HistoryCount == history + 1,
+                studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.RefreshCitationsApplied, 1, 1 ) && studio.Session.HistoryCount == history + 1,
                 "The refresh did not rewrite the generated citation as one step and keep the caret: " + studio.GlobalStatus.Text );
             Check( studio.Session.Project.Citations.Occurrences[ 1 ].Anchor.Text == "[2]" && studio.Session.Project.Citations.Occurrences[ 0 ] == library.Occurrences[ 0 ] &&
                 studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "As shown (Kant, 1790) here.", StringComparison.Ordinal ) &&
@@ -96,7 +96,7 @@ internal sealed partial class GuiSuite
                 "The refresh changed the linked text, the original or did not record the new text" );
 
             var ( current, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
-            Check( DialogText( current, "CitationRefreshSummary" ) == UiText.RefreshCitationsUpToDate && !Find<Button>( current, "CitationRefreshApply" ).IsEnabled &&
+            Check( DialogText( current, "CitationRefreshSummary" ) == ReferenceUiText.RefreshCitationsUpToDate && !Find<Button>( current, "CitationRefreshApply" ).IsEnabled &&
                 RefreshChangeTexts( current ).Length == 0, "A refreshed book offered another refresh" );
             InvokeTextDialogButton( current, UiText.Cancel, closing );
             Execute( studio, "undo" );
@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
 
             var demo = PdfFocusedDemo();
-            Check( demo.State.PdfFocused && RefreshRefusal( demo ) == UiText.RefreshCitationsRevisionOnly, "Refresh was offered from the read-only PDF" );
+            Check( demo.State.PdfFocused && RefreshRefusal( demo ) == ReferenceUiText.RefreshCitationsRevisionOnly, "Refresh was offered from the read-only PDF" );
             demo.CloseTestSession();
         } );
 
@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
             {
                 StyleLocale = "sr-Latn-RS"
             } );
-            InvokeTextDialogButton( stale, UiText.RefreshCitationsApply, changing );
+            InvokeTextDialogButton( stale, ReferenceUiText.RefreshCitationsApply, changing );
             Check( buffer.Draft == before && studio.Session.HistoryCount == history + 1 && studio.GlobalStatus.Text == CoreErrorText.CitationLibraryChanged,
                 "A refresh previewed before the library changed was applied: " + studio.GlobalStatus.Text );
 

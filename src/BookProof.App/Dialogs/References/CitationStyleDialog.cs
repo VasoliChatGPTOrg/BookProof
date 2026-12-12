@@ -64,35 +64,35 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
         Title = UiText.RibbonCitationStyle;
         Classes.Add( StudioClasses.CitationStyleDialog );
-        _search = TextField( "CitationStyleSearch", "", UiText.CitationStyleSearch );
-        _search.PlaceholderText = UiText.CitationStyleSearch;
+        _search = TextField( "CitationStyleSearch", "", ReferenceUiText.CitationStyleSearch );
+        _search.PlaceholderText = ReferenceUiText.CitationStyleSearch;
         _list = Register( "CitationStyleList",
             new ListBox
             {
                 Classes = { StudioClasses.CitationStyleList },
                 ItemTemplate = new FuncDataTemplate<ViewChoice<CitationStyleOption>?>( ( row, _ ) => WrappedText( row?.Caption ?? "" ) )
             },
-            UiText.CitationStyleList );
-        var import = ActionButton( "CitationStyleImport", UiText.CitationStyleImport, () => Importing = ImportAsync() );
-        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions( savedLocale ), savedLocale, UiText.CitationStyleLocale );
+            ReferenceUiText.CitationStyleList );
+        var import = ActionButton( "CitationStyleImport", ReferenceUiText.CitationStyleImport, () => Importing = ImportAsync() );
+        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions( savedLocale ), savedLocale, ReferenceUiText.CitationStyleLocale );
         Register( "CitationStyleDetails", _details );
         Register( "CitationStyleProblem", _problem );
         Register( "CitationStylePreviewCitations", _citationText );
         Register( "CitationStylePreviewBibliography", _bibliographyText );
         Register( "CitationStyleFindings", _findings );
-        _use = Register( "CitationStyleUse", PrimaryButton( UiText.CitationStyleUse, Choice ) );
+        _use = Register( "CitationStyleUse", PrimaryButton( ReferenceUiText.CitationStyleUse, Choice ) );
 
         var choices = FormFields( _search, _list, import, new TextBlock
         {
-            Text = UiText.CitationStyleLocale
+            Text = ReferenceUiText.CitationStyleLocale
         }, _locale, _details, _problem );
         var preview = new ScrollViewer
         {
             Classes = { StudioClasses.DialogScroll },
-            Content = FormFields( DialogTitle( UiText.CitationStylePreview ), _citationsHeading, _citationText,
+            Content = FormFields( DialogTitle( ReferenceUiText.CitationStylePreview ), _citationsHeading, _citationText,
                 new TextBlock
                 {
-                    Text = UiText.CitationStylePreviewBibliography,
+                    Text = ReferenceUiText.CitationStylePreviewBibliography,
                     Classes = { StudioClasses.DialogTitle }
                 },
                 _bibliographyText,
@@ -129,7 +129,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private static DialogOption<string?>[] LocaleOptions( string? saved )
     {
-        List<DialogOption<string?>> options = [ new( null, UiText.CitationStyleLocaleDefault ), .. CitationStyleCatalog.Locales.Select( locale => new DialogOption<string?>( locale, LocaleName( locale ) ) ) ];
+        List<DialogOption<string?>> options = [ new( null, ReferenceUiText.CitationStyleLocaleDefault ), .. CitationStyleCatalog.Locales.Select( locale => new DialogOption<string?>( locale, LocaleName( locale ) ) ) ];
         if ( saved is not null && options.All( option => option.Value != saved ) )
         {
             options.Add( new( saved, saved ) );
@@ -139,9 +139,9 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private static string LocaleName( string locale ) => locale switch
     {
-        "en-US" => UiText.CitationLocaleEnglishUnitedStates,
-        "sr-Latn-RS" => UiText.CitationLocaleSerbianLatin,
-        "sr-Cyrl-RS" => UiText.CitationLocaleSerbianCyrillic,
+        "en-US" => ReferenceUiText.CitationLocaleEnglishUnitedStates,
+        "sr-Latn-RS" => ReferenceUiText.CitationLocaleSerbianLatin,
+        "sr-Cyrl-RS" => ReferenceUiText.CitationLocaleSerbianCyrillic,
         _ => locale
     };
 
@@ -163,8 +163,8 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private string Caption( CitationStyleOption style )
     {
-        var title = style.Origin == CitationStyleOrigin.Imported ? UiText.Format( UiText.CitationStyleImported, style.Title ) : style.Title;
-        return style == _saved.Option ? UiText.Format( UiText.CitationStyleProjectMarker, title ) : title;
+        var title = style.Origin == CitationStyleOrigin.Imported ? UiText.Format( ReferenceUiText.CitationStyleImported, style.Title ) : style.Title;
+        return style == _saved.Option ? UiText.Format( ReferenceUiText.CitationStyleProjectMarker, title ) : title;
     }
 
     private void Changed()
@@ -175,33 +175,33 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         _use.IsEnabled = choice is not null && ( choice.Option != _saved.Option || choice.Locale != _savedLocale || _saved.VersionChanged );
         if ( choice is null )
         {
-            _details.Text = _list.ItemCount == 0 ? UiText.CitationStyleNoMatch : "";
-            _citationsHeading.Text = UiText.CitationStylePreviewChoose;
+            _details.Text = _list.ItemCount == 0 ? ReferenceUiText.CitationStyleNoMatch : "";
+            _citationsHeading.Text = ReferenceUiText.CitationStylePreviewChoose;
             ( _citationText.Text, _bibliographyText.Text, _findings.Text ) = ( "", "", "" );
             Previewing = Task.CompletedTask;
             return;
         }
 
         var style = choice.Option.Style;
-        _details.Text = UiText.Format( UiText.CitationStyleDetails,
-            choice.Option.Origin == CitationStyleOrigin.Bundled ? UiText.CitationStyleOriginBundled : UiText.CitationStyleOriginImported,
+        _details.Text = UiText.Format( ReferenceUiText.CitationStyleDetails,
+            choice.Option.Origin == CitationStyleOrigin.Bundled ? ReferenceUiText.CitationStyleOriginBundled : ReferenceUiText.CitationStyleOriginImported,
             FormatName( style.CitationFormat ),
             style.Updated is { Length: >= UpdatedDateLength } updated ? updated[ .. UpdatedDateLength ] : style.Updated ?? "" );
         if ( choice.Option == _saved.Option && _saved.VersionChanged )
         {
-            _details.Text += Environment.NewLine + UiText.Format( UiText.CitationStyleVersionChanged, _saved.Option.Style.Updated ?? "" );
+            _details.Text += Environment.NewLine + UiText.Format( ReferenceUiText.CitationStyleVersionChanged, _saved.Option.Style.Updated ?? "" );
         }
         Previewing = _previews.RunAsync( ticket => PreviewAsync( choice, ticket ) );
     }
 
     internal static string FormatName( string? format ) => format switch
     {
-        "author-date" => UiText.CitationFormatAuthorDate,
-        "author" => UiText.CitationFormatAuthor,
-        "numeric" => UiText.CitationFormatNumeric,
-        "label" => UiText.CitationFormatLabel,
-        "note" => UiText.CitationFormatNote,
-        _ => UiText.CitationFormatUnknown
+        "author-date" => ReferenceUiText.CitationFormatAuthorDate,
+        "author" => ReferenceUiText.CitationFormatAuthor,
+        "numeric" => ReferenceUiText.CitationFormatNumeric,
+        "label" => ReferenceUiText.CitationFormatLabel,
+        "note" => ReferenceUiText.CitationFormatNote,
+        _ => ReferenceUiText.CitationFormatUnknown
     };
 
     private async Task PreviewAsync( CitationStyleChoice choice, LatestOperation.Ticket ticket )
@@ -227,24 +227,24 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private void ShowPreview( CslRendering rendering, bool hasBibliography )
     {
-        var heading = _citations > 0 ? UiText.Format( UiText.CitationStylePreviewCitations, rendering.Citations.Length, _citations )
-            : rendering.Bibliography.IsEmpty ? UiText.CitationStylePreviewEmpty : UiText.CitationStylePreviewLibrary;
-        _citationsHeading.Text = _unresolved > 0 ? heading + Environment.NewLine + UiText.Format( UiText.CitationsLeftOut, _unresolved ) : heading;
+        var heading = _citations > 0 ? UiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _citations )
+            : rendering.Bibliography.IsEmpty ? ReferenceUiText.CitationStylePreviewEmpty : ReferenceUiText.CitationStylePreviewLibrary;
+        _citationsHeading.Text = _unresolved > 0 ? heading + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, _unresolved ) : heading;
         _citationText.Text = string.Join( Environment.NewLine, rendering.Citations.Select( citation => citation.Text ) );
         // An entry the style leaves empty, such as a kind of record its bibliography omits, is named among the findings instead.
         _bibliographyText.Text = hasBibliography
             ? string.Join( Environment.NewLine, rendering.Bibliography.Where( entry => entry.Text.Length > 0 ).Select( entry => entry.Text ) )
-            : UiText.CitationStylePreviewNoBibliography;
+            : ReferenceUiText.CitationStylePreviewNoBibliography;
         _findings.Text = FindingsText( rendering.Findings );
     }
 
     /// <summary>What a preview leaves unrendered: the count and the first findings, or that it renders everything it uses.</summary>
-    internal static string FindingsText( ImmutableArray<CslFinding> findings ) => findings.IsEmpty ? UiText.CitationStyleAllRendered : string.Join( Environment.NewLine,
-        [ UiText.Format( UiText.CitationStyleFindings, findings.Length ), .. findings.Take( ShownFindings ).Select( finding => "• " + finding.Message ) ] );
+    internal static string FindingsText( ImmutableArray<CslFinding> findings ) => findings.IsEmpty ? ReferenceUiText.CitationStyleAllRendered : string.Join( Environment.NewLine,
+        [ UiText.Format( ReferenceUiText.CitationStyleFindings, findings.Length ), .. findings.Take( ShownFindings ).Select( finding => "• " + finding.Message ) ] );
 
     private void ShowPreviewFailure( string message )
     {
-        _citationsHeading.Text = UiText.Format( UiText.CitationStylePreviewFailed, message );
+        _citationsHeading.Text = UiText.Format( ReferenceUiText.CitationStylePreviewFailed, message );
         ( _citationText.Text, _bibliographyText.Text, _findings.Text ) = ( "", "", "" );
     }
 
@@ -265,7 +265,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         {
             if ( ticket.IsCurrent )
             {
-                _problem.Text = UiText.Format( UiText.CitationStyleImportFailed, error.Message );
+                _problem.Text = UiText.Format( ReferenceUiText.CitationStyleImportFailed, error.Message );
             }
             return;
         }

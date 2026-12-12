@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private const string BibliographySettingsCommand = "bibliography-settings";
 
     /// <summary>The project's saved bibliography settings, or the defaults: the localized heading as h2 at the caret, as #393 inserted it.</summary>
-    private BibliographySettings ProjectBibliographySettings => Session.Project.Citations.Bibliography ?? new( UiText.BibliographyDefaultHeading );
+    private BibliographySettings ProjectBibliographySettings => Session.Project.Citations.Bibliography ?? new( ReferenceUiText.BibliographyDefaultHeading );
 
     /// <summary>
     /// Why Insert bibliography is unavailable. At the caret it needs an editable spine document; placed at the end of the book or in
@@ -17,10 +17,10 @@ public sealed partial class StudioWindow
     /// </summary>
     private string? InsertBibliographyUnavailable() =>
         ( ProjectBibliographySettings.Placement == BibliographyPlacement.Caret ? BibliographyCaretUnavailable() : RevisionUnavailable() ) ??
-        ( Session.Project.Citations.Occurrences.IsEmpty && ProjectBibliographySettings.AdditionalItems.IsEmpty ? UiText.BibliographyNeedsRecords : null );
+        ( Session.Project.Citations.Occurrences.IsEmpty && ProjectBibliographySettings.AdditionalItems.IsEmpty ? ReferenceUiText.BibliographyNeedsRecords : null );
 
     private string? BibliographyCaretUnavailable() => ContentEditingUnavailable() ??
-        ( Session.Project.After!.Documents.Any( document => document.Path == State.ActivePath ) ? null : UiText.BibliographyNeedsReadingOrder );
+        ( Session.Project.After!.Documents.Any( document => document.Path == State.ActivePath ) ? null : ReferenceUiText.BibliographyNeedsReadingOrder );
 
     /// <summary>
     /// Inserts the cited and explicitly included records in the project style, using the saved heading and placement (#392, #393).
@@ -37,17 +37,17 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var path = context.Selection.Source.Buffer.Path;
-        if ( await AskBibliographyAsync( style => UiText.Format( UiText.BibliographyIntro, style, path ), work, Current, path ) is not { } bibliography )
+        if ( await AskBibliographyAsync( style => UiText.Format( ReferenceUiText.BibliographyIntro, style, path ), work, Current, path ) is not { } bibliography )
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.BibliographyContextChanged;
+            GlobalStatus.Text = ReferenceUiText.BibliographyContextChanged;
             return;
         }
 
         await TransformContentAsync( context.Selection,
             ( source, anchor, active, ct ) => BibliographyGeneration.Insert( context.Selection.Source.Book, source, anchor, active, bibliography, ct ),
-            UiText.Format( UiText.BibliographyInserted, bibliography.Entries.Length ),
+            UiText.Format( ReferenceUiText.BibliographyInserted, bibliography.Entries.Length ),
             Current );
         return;
 
@@ -72,19 +72,19 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var intro = placement == BibliographyPlacement.EndOfBook ? UiText.BibliographyIntroEndOfBook : UiText.BibliographyIntroOwnDocument;
+        var intro = placement == BibliographyPlacement.EndOfBook ? ReferenceUiText.BibliographyIntroEndOfBook : ReferenceUiText.BibliographyIntroOwnDocument;
         if ( await AskBibliographyAsync( style => UiText.Format( intro, style, last ), work, Current ) is not { } bibliography )
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.BibliographyContextChanged;
+            GlobalStatus.Text = ReferenceUiText.BibliographyContextChanged;
             return;
         }
 
         var path = await session.PlaceBibliographyAsync( bibliography, placement, work.Token );
         await RefreshAfterDraftEditAsync();
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( UiText.BibliographyPlaced, bibliography.Entries.Length, path );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.BibliographyPlaced, bibliography.Entries.Length, path );
         return;
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.Citations, library ) &&
@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
             Bibliography = chosen
         } );
         UpdateContentCommands();
-        GlobalStatus.Text = UiText.BibliographySettingsChanged;
+        GlobalStatus.Text = ReferenceUiText.BibliographySettingsChanged;
         return;
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.Citations, library );

@@ -7,7 +7,7 @@ internal abstract class ReferenceSchemeDialog : StudioDialog
     protected ComboBox SchemeField( string name, ImmutableArray<ReferenceScheme> schemes, bool includeAll, string label )
     {
         DialogOption<string?>[] each = [ .. schemes.Select( scheme => new DialogOption<string?>( scheme.Id, scheme.Name ) ) ];
-        return ChoiceField( name, includeAll ? [ new( null, UiText.ReferenceLocatorAllSchemes ), .. each ] : each, null, label );
+        return ChoiceField( name, includeAll ? [ new( null, ReferenceUiText.ReferenceLocatorAllSchemes ), .. each ] : each, null, label );
     }
 
     /// <summary>The scheme a <see cref="SchemeField"/> holds, or null for all schemes or no choice.</summary>

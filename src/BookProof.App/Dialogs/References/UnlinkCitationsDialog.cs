@@ -14,11 +14,11 @@ internal sealed class UnlinkCitationsDialog : StudioDialog
         Title = UiText.RibbonUnlinkCitations;
         Classes.Add( StudioClasses.PresentationDialog );
         DialogOption<CitationUnlinkScope>[] options = [ .. scopes.Keys.Order().Select( scope => new DialogOption<CitationUnlinkScope>( scope, ScopeLabel( scope ) ) ) ];
-        var scope = ChoiceField( "UnlinkCitationsScope", options, initial, UiText.UnlinkCitationsScope );
+        var scope = ChoiceField( "UnlinkCitationsScope", options, initial, ReferenceUiText.UnlinkCitationsScope );
         var summary = WrappedText( "" );
         var listed = WrappedText( "" );
-        var unlink = Register( "UnlinkCitationsApply", PrimaryButton( UiText.UnlinkCitations, () => Selected() ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
+        var unlink = Register( "UnlinkCitationsApply", PrimaryButton( ReferenceUiText.UnlinkCitations, () => Selected() ) );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
         scope.SelectionChanged += ( _, _ ) => Update();
         Update();
         return;
@@ -29,15 +29,15 @@ internal sealed class UnlinkCitationsDialog : StudioDialog
         {
             var occurrences = scopes[ Selected() ];
             unlink.IsEnabled = !occurrences.IsEmpty;
-            summary.Text = UiText.Format( UiText.UnlinkCitationsSummary, occurrences.Length );
+            summary.Text = UiText.Format( ReferenceUiText.UnlinkCitationsSummary, occurrences.Length );
             listed.Text = string.Join( Environment.NewLine, occurrences.Take( PreviewedCitations ).Select( occurrence => UiText.Format( UiText.TwoPartDetail, occurrence.Anchor.Text, occurrence.Anchor.Path ) ) );
         }
     }
 
     private static string ScopeLabel( CitationUnlinkScope scope ) => scope switch
     {
-        CitationUnlinkScope.Selection => UiText.UnlinkCitationsSelection,
-        CitationUnlinkScope.Document => UiText.UnlinkCitationsDocument,
-        _ => UiText.UnlinkCitationsBook
+        CitationUnlinkScope.Selection => ReferenceUiText.UnlinkCitationsSelection,
+        CitationUnlinkScope.Document => ReferenceUiText.UnlinkCitationsDocument,
+        _ => ReferenceUiText.UnlinkCitationsBook
     };
 }

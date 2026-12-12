@@ -109,7 +109,7 @@ internal sealed partial class GuiSuite
         var schemes = Find<ComboBox>( dialog, "SourceCoordinatesScheme" );
         var list = Find<ListBox>( dialog, "SourceCoordinatesList" );
         var status = Find<TextBlock>( dialog, "SourceCoordinatesStatus" );
-        Check( Find<TextBlock>( dialog, "SourceCoordinatesSummary" ).Text == UiText.SourceCoordinatesNoScheme && !Find<Button>( dialog, "SourceCoordinatesImport" ).IsEnabled,
+        Check( Find<TextBlock>( dialog, "SourceCoordinatesSummary" ).Text == ReferenceUiText.SourceCoordinatesNoScheme && !Find<Button>( dialog, "SourceCoordinatesImport" ).IsEnabled,
             "Without a scheme the dialog does not ask for one" );
 
         // Two schemes are defined for the scan: A and B, each one Undo step.
@@ -121,27 +121,27 @@ internal sealed partial class GuiSuite
 
         schemes.SelectedIndex = 0;
         Import();
-        Check( status.Text == UiText.Format( UiText.SourceCoordinatesImported, CoordinateScanName, 2, 0, 0, 0, 0 ) && session.HistoryCount == history + 3,
+        Check( status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, 2, 0, 0, 0, 0 ) && session.HistoryCount == history + 3,
             "Importing the A markers was not one step: " + status.Text );
         Check( Rows().SequenceEqual(
             [
-                Observed( "A19", 1, "12", UiText.Format( UiText.SourceCoordinatesPlaced, "book.xhtml", "The transcendental aesthetic is the science" ) ),
-                Observed( "A341", 2, "13", UiText.Format( UiText.SourceCoordinatesReadAs, "A 34l" ), UiText.Format( UiText.SourceCoordinatesPlaced, "book.xhtml", "Of the paralogisms of pure reason" ) )
+                Observed( "A19", 1, "12", UiText.Format( ReferenceUiText.SourceCoordinatesPlaced, "book.xhtml", "The transcendental aesthetic is the science" ) ),
+                Observed( "A341", 2, "13", UiText.Format( ReferenceUiText.SourceCoordinatesReadAs, "A 34l" ), UiText.Format( ReferenceUiText.SourceCoordinatesPlaced, "book.xhtml", "Of the paralogisms of pure reason" ) )
             ] ),
             "The A coordinates do not show their certainty, pages, misread evidence and place: " + string.Join( " | ", Rows() ) );
 
         schemes.SelectedIndex = 1;
         Import();
-        Check( status.Text == UiText.Format( UiText.SourceCoordinatesImported, CoordinateScanName, 4, 0, 0, 0, 2 ), "Importing the B markers did not report the unplaced ones: " + status.Text );
+        Check( status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, 4, 0, 0, 0, 2 ), "Importing the B markers did not report the unplaced ones: " + status.Text );
         var uncertain = Rows()[ 2 ];
         Check( uncertain == string.Join( " · ",
             "B275",
-            UiText.SourceCoordinatesObserved,
-            UiText.Format( UiText.SourceCoordinatesAlso, "B278" ),
-            UiText.Format( UiText.SourceCoordinatesPdfPage, 4 ),
-            UiText.Format( UiText.SourceCoordinatesPrinted, "15" ),
-            UiText.Format( UiText.SourceCoordinatesReadAs, "B 27S" ),
-            UiText.SourceCoordinatesUnplaced ),
+            ReferenceUiText.SourceCoordinatesObserved,
+            UiText.Format( ReferenceUiText.SourceCoordinatesAlso, "B278" ),
+            UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, 4 ),
+            UiText.Format( ReferenceUiText.SourceCoordinatesPrinted, "15" ),
+            UiText.Format( ReferenceUiText.SourceCoordinatesReadAs, "B 27S" ),
+            ReferenceUiText.SourceCoordinatesUnplaced ),
             "The ambiguous marker does not show its other reading and missing place: " + uncertain );
         var coordinates = session.Project.References.Coordinates;
         Check( coordinates[ 0 ].Anchor == coordinates[ 2 ].Anchor && coordinates[ 2 ].Provenance is { Scan: { Length: 64 }, Source: not null, Evidence: "B 33" },
@@ -151,30 +151,30 @@ internal sealed partial class GuiSuite
         var imported = session.Project.References;
         Import();
         Check( ReferenceEquals( session.Project.References, imported ) && session.HistoryCount == history + 4 &&
-            status.Text == UiText.Format( UiText.SourceCoordinatesImported, CoordinateScanName, 0, 4, 0, 0, 0 ),
+            status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesImported, CoordinateScanName, 0, 4, 0, 0, 0 ),
             "Importing the same scan again changed the coordinates: " + status.Text );
 
         // Verify the uncertain marker, then correct it; an unreadable label is refused with nothing recorded.
         list.SelectedIndex = 2;
         Click( "SourceCoordinatesVerify" );
-        Check( Rows()[ 2 ].StartsWith( "B275 · " + UiText.SourceCoordinatesVerifiedState, StringComparison.Ordinal ) && !Rows()[ 2 ].Contains( "B278", StringComparison.Ordinal ) &&
+        Check( Rows()[ 2 ].StartsWith( "B275 · " + ReferenceUiText.SourceCoordinatesVerifiedState, StringComparison.Ordinal ) && !Rows()[ 2 ].Contains( "B278", StringComparison.Ordinal ) &&
             session.HistoryCount == history + 5 && list.SelectedIndex == 2,
             "Verification did not confirm the label and dismiss the other reading" );
         var label = Find<TextBox>( dialog, "SourceCoordinatesLabel" );
         label.Text = "B27x";
         Click( "SourceCoordinatesCorrect" );
-        Check( status.Text == UiText.Format( UiText.SourceCoordinatesLabelUnreadable, "B27x" ) && session.HistoryCount == history + 5 && label.Text == "B27x",
+        Check( status.Text == UiText.Format( ReferenceUiText.SourceCoordinatesLabelUnreadable, "B27x" ) && session.HistoryCount == history + 5 && label.Text == "B27x",
             "An unreadable correction was recorded or lost the typed label" );
         label.Text = "B278";
         Click( "SourceCoordinatesCorrect" );
-        Check( Rows()[ 2 ].StartsWith( "B278 · " + UiText.SourceCoordinatesVerifiedState, StringComparison.Ordinal ) && Rows()[ 2 ].Contains( UiText.Format( UiText.SourceCoordinatesReadAs, "B 27S" ), StringComparison.Ordinal ),
+        Check( Rows()[ 2 ].StartsWith( "B278 · " + ReferenceUiText.SourceCoordinatesVerifiedState, StringComparison.Ordinal ) && Rows()[ 2 ].Contains( UiText.Format( ReferenceUiText.SourceCoordinatesReadAs, "B 27S" ), StringComparison.Ordinal ),
             "The correction lost the evidence that was read: " + Rows()[ 2 ] );
 
         // A label added by hand on the scan page shown is verified and unplaced.
         label.Text = "B276";
         Click( "SourceCoordinatesAssign" );
-        Check( Rows()[ ^ 1 ] == string.Join( " · ", "B276", UiText.SourceCoordinatesVerifiedState, UiText.Format( UiText.SourceCoordinatesPdfPage, workbench.PdfPage ),
-            UiText.SourceCoordinatesNoPrinted, UiText.SourceCoordinatesUnplaced ) && session.HistoryCount == history + 7,
+        Check( Rows()[ ^ 1 ] == string.Join( " · ", "B276", ReferenceUiText.SourceCoordinatesVerifiedState, UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, workbench.PdfPage ),
+            ReferenceUiText.SourceCoordinatesNoPrinted, ReferenceUiText.SourceCoordinatesUnplaced ) && session.HistoryCount == history + 7,
             "A manual label is not a verified label of the shown scan page: " + Rows()[ ^ 1 ] );
         list.SelectedIndex = 0;
         SaveCapture( dialog, "source-coordinates-dialog.png" );
@@ -190,10 +190,10 @@ internal sealed partial class GuiSuite
         var misread = session.Project.References.Coordinates[ 1 ];
         OfferedWorkbench( studio, misread.Id );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
-        Check( session.Project.PdfPage == 2 && editor.SelectedText == misread.Anchor!.Text && studio.GlobalStatus.Text == UiText.Format( UiText.SourceCoordinatesShown, "A341", 2 ),
+        Check( session.Project.PdfPage == 2 && editor.SelectedText == misread.Anchor!.Text && studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.SourceCoordinatesShown, "A341", 2 ),
             $"The coordinate was not shown on its scan page and text: page {session.Project.PdfPage}, '{editor.SelectedText}', {studio.GlobalStatus.Text}" );
         OfferedWorkbench( studio, Guid.NewGuid() );
-        Check( studio.GlobalStatus.Text == UiText.SourceCoordinatesContextChanged, "A coordinate that no longer exists was shown" );
+        Check( studio.GlobalStatus.Text == ReferenceUiText.SourceCoordinatesContextChanged, "A coordinate that no longer exists was shown" );
         studio.CloseTestSession();
         return;
 
@@ -212,7 +212,7 @@ internal sealed partial class GuiSuite
 
         // An observed row: its label and certainty, the PDF and printed page it was read on, then what else it states.
         static string Observed( string label, int page, string printed, params string[] rest ) => string.Join( " · ",
-            [ label, UiText.SourceCoordinatesObserved, UiText.Format( UiText.SourceCoordinatesPdfPage, page ), UiText.Format( UiText.SourceCoordinatesPrinted, printed ), .. rest ] );
+            [ label, ReferenceUiText.SourceCoordinatesObserved, UiText.Format( ReferenceUiText.SourceCoordinatesPdfPage, page ), UiText.Format( ReferenceUiText.SourceCoordinatesPrinted, printed ), .. rest ] );
 
         void Click( string name ) => Find<Button>( dialog, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 

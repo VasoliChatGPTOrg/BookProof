@@ -15,7 +15,7 @@ internal sealed partial class GuiSuite
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Citations</title></head><body><p id='p1'>As shown (Kant, 1790) here.</p><p id='p2'>Again (Kant 1793, 12).</p><p id='p3'>Lost (Kant, 1790).</p></body></html>";
         var studio = OpenRevisionSource( source );
-        Check( studio.SearchCommandsFor( UiText.ReferenceUsageCommandTitle ).Single( match => match.Id == "reference-usage" ).DisabledReason == UiText.ImportABibliographicLibraryFirst,
+        Check( studio.SearchCommandsFor( UiText.ReferenceUsageCommandTitle ).Single( match => match.Id == "reference-usage" ).DisabledReason == ReferenceUiText.ImportABibliographicLibraryFirst,
             "Used sources were offered for a project without a bibliographic library" );
 
         var ( first, second ) = ( CitationLinkRecords[ 0 ].Key, CitationLinkRecords[ 1 ].Key );
@@ -56,11 +56,11 @@ internal sealed partial class GuiSuite
         // A found place is opened in the editor; a lost place opens nothing.
         Execute( studio, "view-design" );
         Show( shown => shown.References[ 1 ].Locations[ 1 ] );
-        Check( studio.State.ActivePath == "book.xhtml" && studio.GlobalStatus.Text == UiText.Format( UiText.ReferenceUsageOpened, "book.xhtml" ), "A found citation was not opened: " + studio.GlobalStatus.Text );
+        Check( studio.State.ActivePath == "book.xhtml" && studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.ReferenceUsageOpened, "book.xhtml" ), "A found citation was not opened: " + studio.GlobalStatus.Text );
         var opened = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( studio.State.Editor == EditorView.Code && opened.SelectedText == "(Kant 1793, 12)", "The opened citation's text is not selected in Code: " + opened.SelectedText );
         Show( shown => shown.References[ 0 ].Locations[ 1 ] );
-        Check( studio.GlobalStatus.Text == UiText.ReferenceUsageContextChanged, "A lost citation was opened: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == ReferenceUiText.ReferenceUsageContextChanged, "A lost citation was opened: " + studio.GlobalStatus.Text );
 
         // The native dialog opens on the first cited record, lists its places and enables opening only for a found place.
         var dialog = new ReferenceUsageDialog( usage );
@@ -69,23 +69,23 @@ internal sealed partial class GuiSuite
         var sources = Find<ListBox>( dialog, "ReferenceUsageSources" );
         var places = Find<ListBox>( dialog, "ReferenceUsageLocations" );
         var go = Find<Button>( dialog, "ReferenceUsageGoTo" );
-        Check( sources.SelectedIndex == 0 && Rows( sources ).SequenceEqual( usage.References.Select( ReferenceUsageText.Row ) ) && Rows( sources )[ 0 ] == UiText.Format( UiText.ReferenceUsageSourceRow, CitationRecordText.Describe( CitationLinkRecords[ 0 ] ), 2 )
-               && Find<TextBlock>( dialog, "ReferenceUsageSummary" ).Text == UiText.Format( UiText.ReferenceUsageSummary, 2, 2, 0, 3, 1 ),
+        Check( sources.SelectedIndex == 0 && Rows( sources ).SequenceEqual( usage.References.Select( ReferenceUsageText.Row ) ) && Rows( sources )[ 0 ] == UiText.Format( ReferenceUiText.ReferenceUsageSourceRow, CitationRecordText.Describe( CitationLinkRecords[ 0 ] ), 2 )
+               && Find<TextBlock>( dialog, "ReferenceUsageSummary" ).Text == UiText.Format( ReferenceUiText.ReferenceUsageSummary, 2, 2, 0, 3, 1 ),
             "The dialog does not list the records with their citation counts" );
         Check( Rows( places ).SequenceEqual(
             [
-                UiText.Format( UiText.ReferenceUsageLocatorRow, UiText.Format( UiText.ReferenceUsageLocationRow, 1, "book.xhtml", "(Kant, 1790)" ), UiText.CitationLocatorPage, "5" ),
-                UiText.Format( UiText.ReferenceUsageLostRow, "book.xhtml", "(Kant, 1790)", UiText.ReferenceUsageMissing )
+                UiText.Format( ReferenceUiText.ReferenceUsageLocatorRow, UiText.Format( ReferenceUiText.ReferenceUsageLocationRow, 1, "book.xhtml", "(Kant, 1790)" ), ReferenceUiText.CitationLocatorPage, "5" ),
+                UiText.Format( ReferenceUiText.ReferenceUsageLostRow, "book.xhtml", "(Kant, 1790)", ReferenceUiText.ReferenceUsageMissing )
             ] ) && places.SelectedIndex == 0 && go.IsEnabled,
             "The places of the first record are not listed with locator and lost state: " + string.Join( " | ", Rows( places ) ) );
         var details = Find<TextBlock>( dialog, "ReferenceUsageDetails" );
-        Check( details.Text == UiText.Format( UiText.ReferenceUsageOrigin, "bibtex", "kant.bib" ) && details.Text == ReferenceUsageText.Details( CitationLinkRecords[ 0 ] ),
+        Check( details.Text == UiText.Format( ReferenceUiText.ReferenceUsageOrigin, "bibtex", "kant.bib" ) && details.Text == ReferenceUsageText.Details( CitationLinkRecords[ 0 ] ),
             "The chosen record does not state where it was imported from: " + details.Text );
         SaveCapture( dialog, "reference-usage-dialog.png" );
         places.SelectedIndex = 1;
         Check( !go.IsEnabled, "A lost place can be opened" );
         sources.SelectedIndex = 1;
-        Check( Rows( places ).Length == 2 && Rows( places )[ 1 ] == UiText.Format( UiText.ReferenceUsageLocatorRow, UiText.Format( UiText.ReferenceUsageLocationRow, 2, "book.xhtml", "(Kant 1793, 12)" ), UiText.CitationLocatorChapter, "12" ) && go.IsEnabled,
+        Check( Rows( places ).Length == 2 && Rows( places )[ 1 ] == UiText.Format( ReferenceUiText.ReferenceUsageLocatorRow, UiText.Format( ReferenceUiText.ReferenceUsageLocationRow, 2, "book.xhtml", "(Kant 1793, 12)" ), ReferenceUiText.CitationLocatorChapter, "12" ) && go.IsEnabled,
             "Choosing another record did not list its places" );
 
         // #467 "catalog search": the search narrows the records by their own fields and an unmatched search lists none.

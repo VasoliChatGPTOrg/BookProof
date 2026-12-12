@@ -33,7 +33,7 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
     {
         ReferenceWitness[] witnesses = [ .. chosen.Distinct().Select( Witness ).OfType<ReferenceWitness>() ];
         if ( witnesses.Length == 0 )
-            return ( [], UiText.EditionComparisonNoSources );
+            return ( [], ReferenceUiText.EditionComparisonNoSources );
 
         var library = Library;
         var written = text.Trim();
@@ -42,12 +42,12 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
             .Select( candidate => written.Length == 0 ? null : candidate.ParseLocator( written ) )
             .OfType<ReferenceLocator>() ];
         if ( queries.Length == 0 )
-            return ( [], UiText.Format( UiText.ReferenceLocatorNoScheme, written ) );
+            return ( [], UiText.Format( ReferenceUiText.ReferenceLocatorNoScheme, written ) );
 
         var comparisons = await Task.Run( () => queries.Select( query => ReferenceComparisons.Compare( library, query, witnesses, ct ) ).ToArray(), ct );
         ImmutableArray<EditionComparisonRow> rows = [ .. comparisons.SelectMany( comparison => comparison.Equivalents.SelectMany( equivalent => equivalent.Matches
             .Select( match => new EditionComparisonRow( comparison, equivalent, match, Describe( library, equivalent, match ) ) ) ) ) ];
-        var summary = UiText.Format( UiText.EditionComparisonSummary,
+        var summary = UiText.Format( ReferenceUiText.EditionComparisonSummary,
             Count( ReferenceMatchStatus.Exact ),
             Count( ReferenceMatchStatus.Ambiguous ),
             Count( ReferenceMatchStatus.Incomplete ),
@@ -58,7 +58,7 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
             .SelectMany( comparison => comparison.OneToMany )
             .Distinct( StringComparer.Ordinal )
             .Select( id => library.FindScheme( id )?.Name ?? id ) ];
-        return ( rows, split.Length == 0 ? summary : summary + " " + UiText.Format( UiText.EditionComparisonOneToMany, string.Join( ", ", split ) ) );
+        return ( rows, split.Length == 0 ? summary : summary + " " + UiText.Format( ReferenceUiText.EditionComparisonOneToMany, string.Join( ", ", split ) ) );
 
         int Count( ReferenceMatchStatus status ) => rows.Count( row => row.Match.Status == status );
     }
@@ -77,11 +77,11 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
     {
         var current = Library;
         if ( targetScheme is null || current.FindScheme( targetScheme ) is not { } scheme || scheme.ParseLocator( target.Trim() ) is not { } locator )
-            return UiText.Format( UiText.EditionComparisonUnreadable, target.Trim() );
+            return UiText.Format( ReferenceUiText.EditionComparisonUnreadable, target.Trim() );
 
         return Commit( current,
             () => ReferenceCorrespondences.Confirm( current, query, locator, null, basis ).Library,
-            UiText.Format( UiText.EditionComparisonConfirmedStatus, Format( current, query ), scheme.Format( locator ) ) );
+            UiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, Format( current, query ), scheme.Format( locator ) ) );
     }
 
     /// <summary>Removes a recorded correspondence as one Undo step.</summary>
@@ -90,7 +90,7 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
         var current = Library;
         return Commit( current,
             () => ReferenceCorrespondences.Remove( current, correspondence.Id ),
-            UiText.Format( UiText.EditionComparisonRemovedStatus, Format( current, correspondence.From ), Format( current, correspondence.To ) ) );
+            UiText.Format( ReferenceUiText.EditionComparisonRemovedStatus, Format( current, correspondence.From ), Format( current, correspondence.To ) ) );
     }
 
     internal static string Format( ReferenceSystemLibrary library, ReferenceLocator locator ) => library.FindScheme( locator.Scheme )?.Format( locator ) ?? locator.Scheme;
@@ -119,7 +119,7 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
     {
         ReferenceWitnessKind.Revision => UiText.Revision,
         ReferenceWitnessKind.Original => UiText.Original,
-        _ => UiText.EditionComparisonScan
+        _ => ReferenceUiText.EditionComparisonScan
     };
 
     /// <summary>
@@ -129,32 +129,32 @@ internal sealed class EditionComparisonWorkbench( EditingSession session, string
     private static string Describe( ReferenceSystemLibrary library, ReferenceEquivalent equivalent, ReferenceWitnessMatch match )
     {
         var scheme = library.FindScheme( equivalent.Locator.Scheme );
-        var locator = UiText.Format( UiText.EditionComparisonLocator, Format( library, equivalent.Locator ), scheme?.Name ?? equivalent.Locator.Scheme );
-        var basis = equivalent.Correspondence is not { } correspondence ? UiText.EditionComparisonSameLabel
-            : UiText.Format( UiText.EditionComparisonByCorrespondence, correspondence.Provenance.Evidence ?? UiText.EditionComparisonNoBasis );
+        var locator = UiText.Format( ReferenceUiText.EditionComparisonLocator, Format( library, equivalent.Locator ), scheme?.Name ?? equivalent.Locator.Scheme );
+        var basis = equivalent.Correspondence is not { } correspondence ? ReferenceUiText.EditionComparisonSameLabel
+            : UiText.Format( ReferenceUiText.EditionComparisonByCorrespondence, correspondence.Provenance.Evidence ?? ReferenceUiText.EditionComparisonNoBasis );
         if ( equivalent.Partial )
         {
-            basis += " " + UiText.EditionComparisonPartial;
+            basis += " " + ReferenceUiText.EditionComparisonPartial;
         }
 
         var place = match switch
         {
-            { Span: { } span, Lookup: { } lookup } => UiText.Format( UiText.EditionComparisonAt,
+            { Span: { } span, Lookup: { } lookup } => UiText.Format( ReferenceUiText.EditionComparisonAt,
                 lookup.Places.First( extent => extent.Start == span.Start ).Coordinate.Anchor!.Text,
                 span.Start.Path ),
-            { Pages: [ var first, .., var last ] } when first != last => UiText.Format( UiText.EditionComparisonPages, first, last ),
-            { Pages: [ var page, .. ] } => UiText.Format( UiText.EditionComparisonPage, page ),
+            { Pages: [ var first, .., var last ] } when first != last => UiText.Format( ReferenceUiText.EditionComparisonPages, first, last ),
+            { Pages: [ var page, .. ] } => UiText.Format( ReferenceUiText.EditionComparisonPage, page ),
             _ => ""
         };
         var status = match.Status switch
         {
-            ReferenceMatchStatus.Exact => UiText.Format( UiText.EditionComparisonExact, place ),
-            ReferenceMatchStatus.Conflicting => UiText.Format( UiText.EditionComparisonConflicting, place ),
-            ReferenceMatchStatus.Ambiguous => UiText.Format( UiText.EditionComparisonAmbiguous, Math.Max( match.Lookup?.Places.Length ?? 0, match.Pages.Length ) ),
-            ReferenceMatchStatus.Incomplete => UiText.EditionComparisonIncomplete,
-            ReferenceMatchStatus.Unresolved => UiText.EditionComparisonUnresolved,
-            _ => UiText.EditionComparisonMissing
+            ReferenceMatchStatus.Exact => UiText.Format( ReferenceUiText.EditionComparisonExact, place ),
+            ReferenceMatchStatus.Conflicting => UiText.Format( ReferenceUiText.EditionComparisonConflicting, place ),
+            ReferenceMatchStatus.Ambiguous => UiText.Format( ReferenceUiText.EditionComparisonAmbiguous, Math.Max( match.Lookup?.Places.Length ?? 0, match.Pages.Length ) ),
+            ReferenceMatchStatus.Incomplete => ReferenceUiText.EditionComparisonIncomplete,
+            ReferenceMatchStatus.Unresolved => ReferenceUiText.EditionComparisonUnresolved,
+            _ => ReferenceUiText.EditionComparisonMissing
         };
-        return UiText.Format( UiText.EditionComparisonRow, locator, basis, SourceName( match.Witness.Kind ), status );
+        return UiText.Format( ReferenceUiText.EditionComparisonRow, locator, basis, SourceName( match.Witness.Kind ), status );
     }
 }

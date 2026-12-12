@@ -40,19 +40,19 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         Classes.Add( StudioClasses.PresentationDialog );
         var named = libraries.Select( library => library.Source ).Distinct().Count() > 1;
         DialogOption<int>[] scopes = [ .. libraries.Select( ( library, index ) =>
-            new DialogOption<int>( index, named ? UiText.Format( UiText.ZoteroLibrarySourceName, library.Library.Name, library.Source ) : library.Library.Name ) ) ];
-        _library = ChoiceField( "ZoteroLibraryScope", scopes, 0, UiText.ZoteroLibraryScope );
-        _collection = ChoiceField( "ZoteroLibraryCollection", [ new DialogOption<string?>( null, UiText.ZoteroAllItems ) ], null, UiText.ZoteroLibraryCollection );
-        _search = TextField( "ZoteroLibrarySearch", "", UiText.ZoteroLibrarySearch );
-        _search.PlaceholderText = UiText.ZoteroLibrarySearch;
+            new DialogOption<int>( index, named ? UiText.Format( ZoteroUiText.ZoteroLibrarySourceName, library.Library.Name, library.Source ) : library.Library.Name ) ) ];
+        _library = ChoiceField( "ZoteroLibraryScope", scopes, 0, ZoteroUiText.ZoteroLibraryScope );
+        _collection = ChoiceField( "ZoteroLibraryCollection", [ new DialogOption<string?>( null, ZoteroUiText.ZoteroAllItems ) ], null, ZoteroUiText.ZoteroLibraryCollection );
+        _search = TextField( "ZoteroLibrarySearch", "", ZoteroUiText.ZoteroLibrarySearch );
+        _search.PlaceholderText = ZoteroUiText.ZoteroLibrarySearch;
         _records = Register( "ZoteroLibraryRecords", new ListBox
         {
             SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle
-        }, UiText.CitationLinkRecords );
+        }, ReferenceUiText.CitationLinkRecords );
         Register( "ZoteroLibraryStatus", _status );
-        _more = ActionButton( "ZoteroLibraryMore", UiText.ZoteroLoadMore, () => Load( false, true ) );
-        _add = Register( "ZoteroLibraryAdd", PrimaryButton( UiText.ZoteroAddToProject, () => _chosen.ToArray() ) );
-        Content = PreviewForm( [ DialogTitle( Title ), Pair( UiText.ZoteroLibraryScope, _library, UiText.ZoteroLibraryCollection, _collection ), _search, _status ], _add, _records, _more );
+        _more = ActionButton( "ZoteroLibraryMore", ZoteroUiText.ZoteroLoadMore, () => Load( false, true ) );
+        _add = Register( "ZoteroLibraryAdd", PrimaryButton( ZoteroUiText.ZoteroAddToProject, () => _chosen.ToArray() ) );
+        Content = PreviewForm( [ DialogTitle( Title ), Pair( ZoteroUiText.ZoteroLibraryScope, _library, ZoteroUiText.ZoteroLibraryCollection, _collection ), _search, _status ], _add, _records, _more );
 
         _library.SelectionChanged += ( _, _ ) => Loading = ChangeLibraryAsync();
         _collection.SelectionChanged += ( _, _ ) => Load( false, false );
@@ -84,7 +84,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         }
 
         _showing = true;
-        DialogOption<string?>[] choices = [ new( null, UiText.ZoteroAllItems ), .. collections.Select( collection => new DialogOption<string?>( collection.Key, collection.Name ) ) ];
+        DialogOption<string?>[] choices = [ new( null, ZoteroUiText.ZoteroAllItems ), .. collections.Select( collection => new DialogOption<string?>( collection.Key, collection.Name ) ) ];
         _collection.ItemsSource = choices;
         _collection.SelectedIndex = 0;
         _showing = false;
@@ -149,19 +149,19 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     private static string Describe( ReferenceReading reading, int shown, int total )
     {
         if ( !reading.Offline )
-            return shown == 0 ? UiText.ZoteroLibraryEmpty : UiText.Format( UiText.ZoteroLibraryShowing, shown, total );
+            return shown == 0 ? ZoteroUiText.ZoteroLibraryEmpty : UiText.Format( ZoteroUiText.ZoteroLibraryShowing, shown, total );
         if ( reading.Status is not ( ReferenceProviderStatus.Unauthorized or ReferenceProviderStatus.Throttled ) )
-            return shown == 0 ? UiText.ZoteroLibraryOfflineEmpty : UiText.Format( UiText.ZoteroLibraryOffline, shown, total );
+            return shown == 0 ? ZoteroUiText.ZoteroLibraryOfflineEmpty : UiText.Format( ZoteroUiText.ZoteroLibraryOffline, shown, total );
         return shown == 0
-            ? UiText.ZoteroLibraryNoRememberedMatch
-            : UiText.Format( reading.Status == ReferenceProviderStatus.Throttled ? UiText.ZoteroLibraryThrottled : UiText.ZoteroLibraryRefused, shown, total );
+            ? ZoteroUiText.ZoteroLibraryNoRememberedMatch
+            : UiText.Format( reading.Status == ReferenceProviderStatus.Throttled ? ZoteroUiText.ZoteroLibraryThrottled : ZoteroUiText.ZoteroLibraryRefused, shown, total );
     }
 
     /// <summary>Type, creators, date, title and edition, then whether the record is already in the project.</summary>
     private string Describe( BibliographicItem item )
     {
         var text = UiText.Format( UiText.TwoPartDetail, CitationRecordText.Describe( item ), item.Metadata.Type ?? "" );
-        return _inProject.Contains( item.Key ) ? UiText.Format( UiText.ZoteroRecordInProject, text ) : text;
+        return _inProject.Contains( item.Key ) ? UiText.Format( ZoteroUiText.ZoteroRecordInProject, text ) : text;
     }
 
     /// <summary>Keeps the chosen records in the order they were chosen, across searches that no longer show them.</summary>
@@ -178,7 +178,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     private void Update()
     {
         _add.IsEnabled = _chosen.Count > 0;
-        _add.Content = _chosen.Count > 0 ? UiText.Format( UiText.ZoteroAddCountToProject, _chosen.Count ) : UiText.ZoteroAddToProject;
+        _add.Content = _chosen.Count > 0 ? UiText.Format( ZoteroUiText.ZoteroAddCountToProject, _chosen.Count ) : ZoteroUiText.ZoteroAddToProject;
         _more.IsEnabled = _shown.Count < _total;
     }
 }

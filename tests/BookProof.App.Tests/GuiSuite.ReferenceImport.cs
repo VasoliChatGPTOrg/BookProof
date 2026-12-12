@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Globalization;
+using System.Text;
 using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.Tests;
@@ -6,6 +9,28 @@ internal sealed partial class GuiSuite
 {
     private void ImportReferencesChecks()
     {
+        // MOD-16 (#659): feature-owned messages keep the original format checks and both Serbian translations.
+        Test( "Reference and Zotero catalogs translate every template in both Serbian scripts",
+            () =>
+        {
+            foreach ( var catalog in new[] { ReferenceUiText.Resources, ZoteroUiText.Resources } )
+            {
+                var neutral = catalog.GetResourceSet( CultureInfo.InvariantCulture, true, false )!;
+                foreach ( var language in new[] { "sr-Cyrl", "sr-Latn" } )
+                {
+                    var translated = catalog.GetResourceSet( CultureInfo.GetCultureInfo( language ), true, false )!;
+                    foreach ( DictionaryEntry entry in neutral )
+                    {
+                        var key = ( string ) entry.Key;
+                        var template = translated.GetString( key );
+                        var expected = CompositeFormat.Parse( ( string ) entry.Value! );
+                        Check( !string.IsNullOrWhiteSpace( template ) && CompositeFormat.Parse( template ).MinimumArgumentCount == expected.MinimumArgumentCount,
+                            $"Missing or incompatible translation of {catalog.BaseName}.{key} in {language}" );
+                    }
+                }
+            }
+        } );
+
         Test( "Bibliographic import previews project and local changes and preserves a pending XHTML draft",
             () =>
         {
@@ -33,27 +58,27 @@ internal sealed partial class GuiSuite
 
             var ( first, canceled ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
             Check( !ImportButton( first ).IsEnabled );
-            SelectScope( first, UiText.ReferenceImportProject );
+            SelectScope( first, ReferenceUiText.ReferenceImportProject );
             Check( HasSummary( first, 1, 1 ) && ImportButton( first ).IsEnabled );
             InvokeTextDialogButton( first, UiText.Cancel, canceled );
             Check( studio.Session.ChangeVersion == version && studio.Session.HistoryCount == history && !File.Exists( local ) );
 
             var ( project, importing ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
-            SelectScope( project, UiText.ReferenceImportProject );
+            SelectScope( project, ReferenceUiText.ReferenceImportProject );
             InvokeTextDialogButton( project, UiText.RibbonImport, importing );
             Check( studio.Session.Project.Citations.Items.Single().Metadata.Title == "Čitanka" && studio.Session.HistoryCount == history + 1 );
             Check( buffer is { Draft: malformed, Error: not null } && !File.Exists( local ) );
 
             var ( saving, storing ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
-            SelectScope( saving, UiText.ReferenceImportProject );
+            SelectScope( saving, ReferenceUiText.ReferenceImportProject );
             Check( HasSummary( saving, 0, 2 ) && !ImportButton( saving ).IsEnabled );
-            SelectScope( saving, UiText.ReferenceImportLocal );
+            SelectScope( saving, ReferenceUiText.ReferenceImportLocal );
             Check( HasSummary( saving, 1, 1 ) && ImportButton( saving ).IsEnabled );
             InvokeTextDialogButton( saving, UiText.RibbonImport, storing );
             Check( File.Exists( local ) && studio.Session.HistoryCount == history + 1 );
 
             var ( repeated, unchanged ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
-            SelectScope( repeated, UiText.ReferenceImportLocal );
+            SelectScope( repeated, ReferenceUiText.ReferenceImportLocal );
             Check( HasSummary( repeated, 0, 2 ) && !ImportButton( repeated ).IsEnabled );
             InvokeTextDialogButton( repeated, UiText.Cancel, unchanged );
             Check( buffer.Draft == malformed && studio.Session.Project.Citations.Items.Length == 1 );
@@ -70,5 +95,5 @@ internal sealed partial class GuiSuite
     }
 
     private static bool HasSummary( ReferenceImportDialog dialog, int added, int duplicates ) => dialog.GetVisualDescendants().OfType<TextBlock>()
-        .Any( block => block.Text == UiText.Format( UiText.ReferenceImportSummary, 2, added, duplicates, 0, 0 ) );
+        .Any( block => block.Text == UiText.Format( ReferenceUiText.ReferenceImportSummary, 2, added, duplicates, 0, 0 ) );
 }

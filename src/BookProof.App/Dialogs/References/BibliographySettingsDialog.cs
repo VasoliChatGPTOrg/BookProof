@@ -17,20 +17,20 @@ internal sealed class BibliographySettingsDialog : StudioDialog
     {
         Title = UiText.RibbonBibliographySettings;
         Classes.Add( StudioClasses.PresentationDialog );
-        _heading = TextField( "BibliographySettingsHeading", saved.Heading, UiText.BibliographyHeading );
+        _heading = TextField( "BibliographySettingsHeading", saved.Heading, ReferenceUiText.BibliographyHeading );
         DialogOption<int>[] levels =
         [
             .. Enumerable.Range( BibliographySettings.MinimumHeadingLevel, BibliographySettings.MaximumHeadingLevel )
-                .Select( level => new DialogOption<int>( level, UiText.Format( UiText.BibliographyHeadingLevelOption, level ) ) )
+                .Select( level => new DialogOption<int>( level, UiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, level ) ) )
         ];
-        _level = ChoiceField( "BibliographySettingsLevel", levels, saved.HeadingLevel, UiText.BibliographyHeadingLevel );
+        _level = ChoiceField( "BibliographySettingsLevel", levels, saved.HeadingLevel, ReferenceUiText.BibliographyHeadingLevel );
         DialogOption<BibliographyPlacement>[] placements =
         [
-            new( BibliographyPlacement.Caret, UiText.BibliographyPlacementCaret ),
-            new( BibliographyPlacement.EndOfBook, UiText.BibliographyPlacementEndOfBook ),
-            new( BibliographyPlacement.OwnDocument, UiText.BibliographyPlacementOwnDocument )
+            new( BibliographyPlacement.Caret, ReferenceUiText.BibliographyPlacementCaret ),
+            new( BibliographyPlacement.EndOfBook, ReferenceUiText.BibliographyPlacementEndOfBook ),
+            new( BibliographyPlacement.OwnDocument, ReferenceUiText.BibliographyPlacementOwnDocument )
         ];
-        _placement = ChoiceField( "BibliographySettingsPlacement", placements, saved.Placement, UiText.BibliographyPlacement );
+        _placement = ChoiceField( "BibliographySettingsPlacement", placements, saved.Placement, ReferenceUiText.BibliographyPlacement );
         var rows = records.Select( item => new ViewChoice<BibliographicKey>( item.Key, CitationRecordText.Describe( item ) ) ).ToArray();
         _additionalItems = Register( "BibliographySettingsAdditionalItems", new ListBox
         {
@@ -38,32 +38,32 @@ internal sealed class BibliographySettingsDialog : StudioDialog
             ItemsSource = rows,
             MaxHeight = StudioLayout.Number( "CitationStyleDialog.ListHeight" ),
             IsVisible = rows.Length > 0
-        }, UiText.BibliographyAdditionalItems );
+        }, ReferenceUiText.BibliographyAdditionalItems );
         var included = saved.AdditionalItems.ToHashSet();
         foreach ( var row in rows.Where( row => included.Contains( row.Value ) ) )
         {
             _additionalItems.SelectedItems?.Add( row );
         }
         Register( "BibliographySettingsPreview", _preview );
-        _use = Register( "BibliographySettingsUse", PrimaryButton( UiText.BibliographySettingsUse, Settings ) );
+        _use = Register( "BibliographySettingsUse", PrimaryButton( ReferenceUiText.BibliographySettingsUse, Settings ) );
 
         var headingLabel = new TextBlock
         {
-            Text = UiText.BibliographyHeading
+            Text = ReferenceUiText.BibliographyHeading
         };
         var fields = FormFields( headingLabel,
             _heading,
-            Pair( UiText.BibliographyHeadingLevel, _level, UiText.BibliographyPlacement, _placement ),
+            Pair( ReferenceUiText.BibliographyHeadingLevel, _level, ReferenceUiText.BibliographyPlacement, _placement ),
             Register( "BibliographySettingsFormat", WrappedText( StyleText( style, styleProblem ) ) ),
-            DialogTitle( UiText.BibliographySettingsPreview ),
+            DialogTitle( ReferenceUiText.BibliographySettingsPreview ),
             _preview,
             new TextBlock
             {
-                Text = UiText.BibliographyAdditionalItems,
+                Text = ReferenceUiText.BibliographyAdditionalItems,
                 IsVisible = _additionalItems.IsVisible
             },
             _additionalItems );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.BibliographySettingsIntro ) ], _use, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.BibliographySettingsIntro ) ], _use, fields );
 
         _heading.TextChanged += ( _, _ ) => Changed();
         _level.SelectionChanged += ( _, _ ) => Changed();
@@ -93,9 +93,9 @@ internal sealed class BibliographySettingsDialog : StudioDialog
     {
         if ( style is null )
             return problem ?? "";
-        var text = UiText.Format( UiText.BibliographySettingsCitationFormat, CitationStyleDialog.FormatName( style.Style.CitationFormat ),
-            style.Style.IsNoteStyle ? UiText.BibliographySettingsNoteStyle : UiText.BibliographySettingsInTextStyle, style.Title );
-        return style.Style.HasBibliography ? text : text + Environment.NewLine + UiText.Format( UiText.BibliographySettingsNoBibliography, style.Title );
+        var text = UiText.Format( ReferenceUiText.BibliographySettingsCitationFormat, CitationStyleDialog.FormatName( style.Style.CitationFormat ),
+            style.Style.IsNoteStyle ? ReferenceUiText.BibliographySettingsNoteStyle : ReferenceUiText.BibliographySettingsInTextStyle, style.Title );
+        return style.Style.HasBibliography ? text : text + Environment.NewLine + UiText.Format( ReferenceUiText.BibliographySettingsNoBibliography, style.Title );
     }
 
     /// <summary>Shows the heading markup the settings write and where Insert bibliography places it; Use needs a valid heading.</summary>
@@ -111,6 +111,6 @@ internal sealed class BibliographySettingsDialog : StudioDialog
 
         var tag = BibliographySettings.TagFor( Level );
         var placement = ( _placement.SelectedItem as DialogOption<BibliographyPlacement> )?.Label ?? "";
-        _preview.Text = $"<{tag}>{Heading}</{tag}>" + Environment.NewLine + UiText.Format( UiText.BibliographySettingsPreviewPlacement, placement );
+        _preview.Text = $"<{tag}>{Heading}</{tag}>" + Environment.NewLine + UiText.Format( ReferenceUiText.BibliographySettingsPreviewPlacement, placement );
     }
 }

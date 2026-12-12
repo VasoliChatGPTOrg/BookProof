@@ -50,7 +50,7 @@ internal sealed partial class GuiSuite
         try
         {
             var initial = Snapshot( studio.Session.Project.After! );
-            Check( studio.CommandUnavailable( "citation-library" ) == UiText.ZoteroConnectFirst, "The library is offered before Zotero is connected" );
+            Check( studio.CommandUnavailable( "citation-library" ) == ZoteroUiText.ZoteroConnectFirst, "The library is offered before Zotero is connected" );
             SetZoteroConnected( studio, true );
             Check( studio.CommandUnavailable( "citation-library" ) is null, "The library is unavailable after connecting: " + studio.CommandUnavailable( "citation-library" ) );
 
@@ -69,7 +69,7 @@ internal sealed partial class GuiSuite
             }
 
             // A large library arrives a page at a time and nothing is chosen for the reader.
-            Check( records.ItemCount == ReferenceQuery.MaximumPage && status.Text == UiText.Format( UiText.ZoteroLibraryShowing, ReferenceQuery.MaximumPage, total ) && !add.IsEnabled,
+            Check( records.ItemCount == ReferenceQuery.MaximumPage && status.Text == UiText.Format( ZoteroUiText.ZoteroLibraryShowing, ReferenceQuery.MaximumPage, total ) && !add.IsEnabled,
                 "The first page is not shown with the library's size: " + status.Text );
             Find<Button>( dialog, "ZoteroLibraryMore" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => dialog.Loading.IsCompleted );
@@ -84,30 +84,30 @@ internal sealed partial class GuiSuite
                 "The editions are not listed apart, or a stale search answered: " + string.Join( " | ", editions.Take( 4 ) ) );
             records.SelectAll();
             Search( "авлија" );
-            Check( Captions().Single().Contains( "Андрић", StringComparison.Ordinal ) && add.Content as string == UiText.Format( UiText.ZoteroAddCountToProject, 2 ), "A non-Latin record is not found, or the chosen editions were dropped by the next search" );
+            Check( Captions().Single().Contains( "Андрић", StringComparison.Ordinal ) && add.Content as string == UiText.Format( ZoteroUiText.ZoteroAddCountToProject, 2 ), "A non-Latin record is not found, or the chosen editions were dropped by the next search" );
             records.SelectAll();
             Search( "no such work" );
-            Check( records.ItemCount == 0 && status.Text == UiText.ZoteroLibraryEmpty && add.Content as string == UiText.Format( UiText.ZoteroAddCountToProject, 3 ), "An empty search is not reported, or lost the chosen records" );
+            Check( records.ItemCount == 0 && status.Text == ZoteroUiText.ZoteroLibraryEmpty && add.Content as string == UiText.Format( ZoteroUiText.ZoteroAddCountToProject, 3 ), "An empty search is not reported, or lost the chosen records" );
             SaveCapture( dialog, "zotero-library.png" );
 
             // When the client stops answering, the records read earlier are searched and marked offline.
             ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
             Search( "Kritik" );
-            Check( records.ItemCount == 2 && status.Text == UiText.Format( UiText.ZoteroLibraryOffline, 2, 2 ) && records.SelectedItems!.Count == 2, "Offline, the remembered editions are not shown as chosen: " + status.Text );
+            Check( records.ItemCount == 2 && status.Text == UiText.Format( ZoteroUiText.ZoteroLibraryOffline, 2, 2 ) && records.SelectedItems!.Count == 2, "Offline, the remembered editions are not shown as chosen: " + status.Text );
             Check( studio.Session.Project.Citations.Items.IsEmpty && !studio.Session.HasDrafts, "Browsing changed the project before confirmation" );
 
             add.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             var added = studio.Session.Project.Citations.Items;
             Check( added.Select( item => item.Key.Item ).SequenceEqual( [ "KANT1781", "KANT1787", "ANDR1954" ] ) && added.All( item => item is { Key: { Provider: "zotero", Library: "user:7001" }, Version: "7" } )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.ZoteroRecordsAdded, 3, 0, 0 ),
+                && studio.GlobalStatus.Text == UiText.Format( ZoteroUiText.ZoteroRecordsAdded, 3, 0, 0 ),
                 "The chosen records were not added with their identity and version: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, initial ) && !studio.Session.HasDrafts, "Adding records changed the book" );
 
             // Offline, the library still opens from what was read; records in the project are marked and adding them again changes nothing.
             ( command, dialog ) = OpenZoteroLibrary( studio );
             records = Find<ListBox>( dialog, "ZoteroLibraryRecords" );
-            Check( records.Items.OfType<ViewChoice<BibliographicItem>>().Count( row => row.Caption == UiText.Format( UiText.ZoteroRecordInProject, row.Caption.Replace( UiText.Format( UiText.ZoteroRecordInProject, "" ), "" ) ) ) == 3,
+            Check( records.Items.OfType<ViewChoice<BibliographicItem>>().Count( row => row.Caption == UiText.Format( ZoteroUiText.ZoteroRecordInProject, row.Caption.Replace( UiText.Format( ZoteroUiText.ZoteroRecordInProject, "" ), "" ) ) ) == 3,
                 "Records already in the project are not marked" );
             dialog.Close();
             Pump( command );
@@ -163,19 +163,19 @@ internal sealed partial class GuiSuite
             Check( Shows( ReferenceProviderStatus.Connected ) && connect.IsEnabled, "A readable client cannot be connected" );
             connect.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
-            Check( studio.GlobalStatus.Text == UiText.ZoteroConnected, "Connecting was not confirmed: " + studio.GlobalStatus.Text );
+            Check( studio.GlobalStatus.Text == ZoteroUiText.ZoteroConnected, "Connecting was not confirmed: " + studio.GlobalStatus.Text );
 
             // Closing the dialog keeps the connection; Disconnect ends it and keeps the project as it was.
             ( command, dialog ) = OpenZoteroConnection( studio );
             Check( Find<Button>( dialog, "ZoteroDisconnect" ).IsVisible, "A connected client does not offer Disconnect" );
             dialog.Close();
             Pump( command );
-            Check( studio.GlobalStatus.Text == UiText.ZoteroConnected, "Closing the dialog changed the connection" );
+            Check( studio.GlobalStatus.Text == ZoteroUiText.ZoteroConnected, "Closing the dialog changed the connection" );
             ( command, dialog ) = OpenZoteroConnection( studio );
             Find<Button>( dialog, "ZoteroDisconnect" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             ( command, dialog ) = OpenZoteroConnection( studio );
-            Check( studio.GlobalStatus.Text == UiText.ZoteroDisconnected && !Find<Button>( dialog, "ZoteroDisconnect" ).IsVisible, "Disconnecting was not saved" );
+            Check( studio.GlobalStatus.Text == ZoteroUiText.ZoteroDisconnected && !Find<Button>( dialog, "ZoteroDisconnect" ).IsVisible, "Disconnecting was not saved" );
             dialog.Close();
             Pump( command );
 

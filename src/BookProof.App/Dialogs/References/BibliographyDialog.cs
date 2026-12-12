@@ -14,28 +14,28 @@ internal sealed class BibliographyDialog : StudioDialog
     {
         Title = UiText.RibbonBibliography;
         Classes.Add( StudioClasses.PresentationDialog );
-        var heading = TextField( "BibliographyHeading", preview.Heading, UiText.BibliographyHeading );
-        var summary = UiText.Format( UiText.BibliographySummary, preview.Entries.Length, citations );
+        var heading = TextField( "BibliographyHeading", preview.Heading, ReferenceUiText.BibliographyHeading );
+        var summary = UiText.Format( ReferenceUiText.BibliographySummary, preview.Entries.Length, citations );
         if ( preview.Unresolved > 0 )
         {
-            summary += Environment.NewLine + UiText.Format( UiText.CitationsLeftOut, preview.Unresolved );
+            summary += Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, preview.Unresolved );
         }
         List<string> entries = [ .. preview.Entries.Take( PreviewedEntries ).Select( entry => entry.Text ) ];
         if ( preview.Entries.Length > PreviewedEntries )
         {
-            entries.Add( UiText.Format( UiText.BibliographyMoreEntries, preview.Entries.Length - PreviewedEntries ) );
+            entries.Add( UiText.Format( ReferenceUiText.BibliographyMoreEntries, preview.Entries.Length - PreviewedEntries ) );
         }
-        var insert = Register( "BibliographyInsert", PrimaryButton( UiText.BibliographyInsert,
+        var insert = Register( "BibliographyInsert", PrimaryButton( ReferenceUiText.BibliographyInsert,
             () => BibliographySettings.HeadingProblem( heading.Text ) is null ? heading.Text?.Trim() : null ) );
         var summaryText = Register( "BibliographySummary", WrappedText( summary ) );
 
         var headingLabel = new TextBlock
         {
-            Text = UiText.BibliographyHeading
+            Text = ReferenceUiText.BibliographyHeading
         };
         var entriesTitle = new TextBlock
         {
-            Text = UiText.BibliographyEntries,
+            Text = ReferenceUiText.BibliographyEntries,
             Classes = { StudioClasses.DialogTitle }
         };
         var fields = FormFields( headingLabel,

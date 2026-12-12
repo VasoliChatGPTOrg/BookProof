@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     /// </summary>
     partial void RegisterReferenceCommands()
     {
-        _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? UiText.ReferenceImportDesktopOnly : null );
+        _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? ReferenceUiText.ReferenceImportDesktopOnly : null );
         _commandRouter.Register( "add-citation", AddCitationAsync, CitationRecordsUnavailable );
         _commandRouter.Register( "link-citation", LinkExistingCitationAsync, CitationRecordsUnavailable );
         RegisterZoteroCommands();
