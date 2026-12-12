@@ -103,6 +103,7 @@ public sealed partial class StudioWindow
                 "insert-bibliography",
                 "refresh-citations",
                 "citation-library",
+                "zotero-connect",
                 "zotero-web-connect",
                 "zotero-web-refresh",
                 "zotero-web-disconnect",

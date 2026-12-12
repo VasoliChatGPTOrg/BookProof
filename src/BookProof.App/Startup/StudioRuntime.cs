@@ -32,8 +32,10 @@ internal sealed class StudioRuntime : IDisposable
     internal PrintProfileStore PrintProfiles { get; }
     internal PaperFavorites PaperFavorites { get; }
     internal LocalReferenceLibrary LocalReferences { get; }
+#if BOOKPROOF_ZOTERO
     internal ZoteroConnection Zotero { get; }
     internal ReferenceProviders ReferenceProviders { get; }
+#endif
     internal PersonalProofingDictionary PersonalDictionary { get; }
     internal InstalledSpellingDictionaries SpellingDictionaries { get; }
     internal StudioContentCommandRegistry ContentCommands { get; }
@@ -63,8 +65,10 @@ internal sealed class StudioRuntime : IDisposable
         PrintProfiles = provider.GetRequiredService<PrintProfileStore>();
         PaperFavorites = provider.GetRequiredService<PaperFavorites>();
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
+#if BOOKPROOF_ZOTERO
         Zotero = provider.GetRequiredService<ZoteroConnection>();
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
+#endif
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
         SpellingDictionaries = provider.GetRequiredService<InstalledSpellingDictionaries>();
         var commandDefinitions = StudioCommandCatalog.Definitions;
@@ -121,13 +125,6 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new PrintProfileStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PrintProfileStore.SettingsFileName ) ) );
         services.AddSingleton( provider => new PaperFavorites( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PaperFavorites.SettingsFileName ) ) );
         services.AddSingleton( provider => new LocalReferenceLibrary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "references.json" ) ) );
-        services.AddSingleton( provider => new ZoteroConnection( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, ZoteroConnection.SettingsFileName ),
-            ZoteroConnection.LoopbackTransport ) );
-        // The platform's protected credential storage, or a store that keeps nothing where there is none; creating it asks nothing.
-        services.AddSingleton( _ => PlatformCredentialStores.Create() );
-        services.AddSingleton( provider => new ZoteroWebConnection( provider.GetRequiredService<ICredentialStore>(),
-            Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, ZoteroWebConnection.SettingsFileName ), ZoteroWebConnection.WebTransport ) );
-        services.AddSingleton<ReferenceProviders>();
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );

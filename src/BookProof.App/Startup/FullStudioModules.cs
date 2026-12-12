@@ -11,7 +11,10 @@ internal static class FullStudioModules
     internal static ImmutableArray<IBookProofModule> Modules { get; } =
     [
 #if BOOKPROOF_LEXICON
-        new DictionaryModule()
+        new DictionaryModule(),
+#endif
+#if BOOKPROOF_ZOTERO
+        new ZoteroModule(),
 #endif
     ];
 }

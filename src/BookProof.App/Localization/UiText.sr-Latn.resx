@@ -12120,4 +12120,7 @@ Predlog: {4}</value>
   <data name="PrintPreviewTextOutsideTrim" xml:space="preserve">
     <value>Pomeranje neparnih i parnih strana pomera tekst preko ivice stranice.</value>
   </data>
+  <data name="ZoteroNotIncluded" xml:space="preserve">
+    <value>Ovo izdanje ne uključuje Zotero.</value>
+  </data>
 </root>

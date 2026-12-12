@@ -5,6 +5,15 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    partial void RegisterZoteroCommands()
+    {
+        _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, ZoteroLibraryUnavailable );
+        _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, () => OperatingSystem.IsBrowser() ? UiText.ZoteroDesktopOnly : null );
+        _commandRouter.Register( "zotero-web-connect", ConnectZoteroWebAsync, ZoteroWebConnectUnavailable );
+        _commandRouter.Register( "zotero-web-refresh", RefreshZoteroWebAsync, ZoteroWebRefreshUnavailable );
+        _commandRouter.Register( "zotero-web-disconnect", DisconnectZoteroWebAsync, ZoteroWebDisconnectUnavailable );
+    }
+
     /// <summary>
     /// Shows the state of Zotero Desktop and saves the reader's choice to connect or disconnect. Nothing in the project
     /// changes: a connection only allows later commands to read the library, and disconnecting keeps saved citations.
@@ -43,7 +52,7 @@ public sealed partial class StudioWindow
     /// Shows the web API's true state on its ribbon command, as help text and in the tooltip, which also appears while
     /// the command is unavailable because a key is connected.
     /// </summary>
-    private void ShowZoteroWebState()
+    partial void ShowZoteroWebState()
     {
         var state = ZoteroWeb.Status is { } status ? ZoteroWebConnectionDialog.Describe( status, ZoteroWeb.AccountName )
             : ZoteroWeb.KeyRemembered ? UiText.ZoteroWebKeyRemembered : UiText.ZoteroWebNotConnected;

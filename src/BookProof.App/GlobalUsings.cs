@@ -43,7 +43,9 @@ global using Vipl.BookProof.App.Themes;
 global using Vipl.BookProof.App.Shell.Panels;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.Review;
+#if BOOKPROOF_ZOTERO
 global using Vipl.BookProof.App.References;
+#endif
 global using Vipl.BookProof.App.Review.Classification;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.App.Files;
