@@ -158,7 +158,7 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         _list.KeyDown += ( _, args ) =>
         {
-            if ( args.Key != Key.Enter )
+            if ( args is not { Key: Key.Enter, KeyModifiers: KeyModifiers.None } || _list.SelectedItem is null )
                 return;
             args.Handled = true;
             Navigate();
