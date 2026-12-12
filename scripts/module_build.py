@@ -33,6 +33,7 @@ GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml')
 PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
 BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
+SOURCE_COMMIT = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
 
 
 def canonical(value):
@@ -272,15 +273,19 @@ def package_matches(path, module):
     return True
 
 
-def verified_package(path, receipt, module):
+def verified_receipt(path, receipt, module):
     if not path.is_file() or not receipt.is_file():
-        return False
+        return None
     try:
         value = json.loads(receipt.read_text())
-        return (value == {'fingerprint': module['fingerprint'], 'sha256': file_sha(path)}
-                and package_matches(path, module))
+        if (SOURCE_COMMIT.fullmatch(value['source_commit'])
+                and value == {'fingerprint': module['fingerprint'], 'sha256': file_sha(path),
+                              'source_commit': value['source_commit']}
+                and package_matches(path, module)):
+            return value
     except (ValueError, OSError, KeyError, AttributeError, TypeError, zipfile.BadZipFile, ET.ParseError):
-        return False
+        pass
+    return None
 
 
 def invoke(root, *args):
@@ -342,9 +347,9 @@ def package_name(module):
     return module['id'] + '.' + module['version'] + '.nupkg'
 
 
-def cached_package(root, module):
+def cached_receipt(root, module):
     package = root / CACHE / package_name(module)
-    return verified_package(package, package.with_suffix('.nupkg.json'), module)
+    return verified_receipt(package, package.with_suffix('.nupkg.json'), module)
 
 
 def build_one(root, module, jb, report_dir, codeql=None):
@@ -391,16 +396,15 @@ def checkout_submodules(root, submodules):
         invoke(root, 'git', 'submodule', 'update', '--init', '--recursive', '--', *submodules)
 
 
-def build_isolated(root, composition, module, jb, report_dir, codeql=None):
+def build_isolated(root, composition, module, jb, report_dir, codeql=None, *, source_commit):
     """No shared MSBuild obj/bin directories or mutable feeds between workers."""
     by_id = {m['id']: m for m in composition['modules']}
     with tempfile.TemporaryDirectory(prefix='bookproof-module-') as tmp:
         checkout = Path(tmp) / 'checkout'
         # A standalone clone has a real .git directory that the Qodana Docker
         # container can access; worktree .git pointers refer outside the mount.
-        sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
         invoke(root, 'git', 'clone', '--local', '--no-hardlinks', '--no-checkout', str(root), str(checkout))
-        invoke(checkout, 'git', 'checkout', '--detach', sha)
+        invoke(checkout, 'git', 'checkout', '--detach', source_commit)
         try:
             checkout_submodules(checkout, module['submodules'])
             write_references(checkout, composition)
@@ -419,7 +423,9 @@ def build_isolated(root, composition, module, jb, report_dir, codeql=None):
                 invoke(root, 'sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(checkout))
 
 
-def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=False):
+def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=False, *, source_commit):
+    if not SOURCE_COMMIT.fullmatch(source_commit):
+        raise ValueError('A full source commit is required to build a module composition')
     work = root / WORK
     cache = root / CACHE
     feed = work / 'feed'
@@ -435,16 +441,17 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
     failures = {}
     running = {}
 
-    def record(m, destination, reused):
+    def record(m, destination, evidence=None):
         name = package_name(m)
         package, receipt = cache / name, cache / (name + '.json')
+        reused = evidence is not None
         if not reused:
             shutil.copy2(destination, package)
-            receipt.write_text(json.dumps({'fingerprint': m['fingerprint'], 'sha256': file_sha(package)}))
+            evidence = {'fingerprint': m['fingerprint'], 'sha256': file_sha(package), 'source_commit': source_commit}
+            receipt.write_text(json.dumps(evidence))
         finished[m['id']] = {'id': m['id'], 'version': m['version'],
-                             'fingerprint': m['fingerprint'],
                              'dependencies': m['resolved_dependencies'], 'package': name,
-                             'sha256': file_sha(destination)}
+                             **evidence}
         print(f"{'Reused' if reused else 'Inspected, built and tested'} {m['id']} {m['version']}", flush=True)
 
     def execute(m):
@@ -452,7 +459,7 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
         if workers == 1:
             checkout_submodules(root, m['submodules'])
             return build_one(root, m, jb, report_dir, codeql)
-        return build_isolated(root, composition, m, jb, report_dir, codeql)
+        return build_isolated(root, composition, m, jb, report_dir, codeql, source_commit=source_commit)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending or running:
@@ -460,10 +467,10 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
                 if not set(m['resolved_dependencies']).issubset(finished):
                     continue
                 name = package_name(m)
-                if cached_package(root, m):
+                if (evidence := cached_receipt(root, m)) is not None:
                     destination = feed / name
                     shutil.copy2(cache / name, destination)
-                    record(m, destination, True)
+                    record(m, destination, evidence)
                     del pending[key]
                 elif cache_only:
                     raise RuntimeError(f'Verified cached module is missing or invalid: {name}')
@@ -480,7 +487,7 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
                         failures[m['id']] = error
                         print(f"Module {m['id']} failed: {error}", flush=True)
                     else:
-                        record(m, package, False)
+                        record(m, package)
             elif pending and not any(set(m['resolved_dependencies']).issubset(finished) for m in pending.values()):
                 if failures:
                     break
@@ -512,6 +519,7 @@ def verify(root):
         name = package_name(planned)
         path = work / 'feed' / name
         if (m['package'] != name or m['dependencies'] != planned['resolved_dependencies']
+                or not SOURCE_COMMIT.fullmatch(m.get('source_commit', ''))
                 or file_sha(path) != m['sha256'] or not package_matches(path, planned)):
             raise ValueError(f'Invalid composition package: {m["id"]}')
     # Regenerate the references from this checkout, rather than trusting
@@ -583,7 +591,7 @@ def main():
                     print(f'{name}={value}', file=out)
         return
     if args.mode == 'cache-status':
-        complete = all(cached_package(ROOT, m) for m in composition['modules'])
+        complete = all(cached_receipt(ROOT, m) for m in composition['modules'])
         status = 'true' if complete else 'false'
         print(f'all_verified={status}')
         if os.environ.get('GITHUB_OUTPUT'):
@@ -593,7 +601,8 @@ def main():
     if composition['modules']:
         if not args.cache_only and not args.codeql:
             parser.error('A real module build requires the CodeQL executable')
-        materialize(ROOT, composition, args.jb, args.workers, args.codeql, cache_only=args.cache_only)
+        source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+        materialize(ROOT, composition, args.jb, args.workers, args.codeql, cache_only=args.cache_only, source_commit=source_commit)
 
 
 if __name__ == '__main__':

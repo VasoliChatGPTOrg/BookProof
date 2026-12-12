@@ -13,8 +13,11 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import plan, tracked, write_references, verified_package, cached_package, materialize, build_one, build_isolated, run_contract, native_test_matrix, file_sha, WORK, CACHE
+from module_build import plan, tracked, write_references, verified_receipt, cached_receipt, materialize, build_one, build_isolated, run_contract, native_test_matrix, file_sha, WORK, CACHE
 from scoped_quality import config, DOWNSTREAM_USAGE_RULES
+
+FIRST_COMMIT = 'a' * 40
+SECOND_COMMIT = 'b' * 40
 
 
 def module(name, dependencies=()):
@@ -152,11 +155,12 @@ class ModuleBuildTests(unittest.TestCase):
                 package.write_bytes(b'candidate')
                 return package
 
-            with patch('module_build.subprocess.check_output', return_value='revision'), \
-                    patch('module_build.invoke') as invoke, patch('module_build.write_references'), \
+            with patch('module_build.invoke') as invoke, patch('module_build.write_references'), \
                     patch('module_build.build_one', side_effect=fake_build):
                 for m in composition['modules']:
-                    build_isolated(root, composition, m, 'jb', root)
+                    build_isolated(root, composition, m, 'jb', root, source_commit=FIRST_COMMIT)
+            checkouts = [call.args[1:] for call in invoke.call_args_list if call.args[1:3] == ('git', 'checkout')]
+            self.assertEqual([('git', 'checkout', '--detach', FIRST_COMMIT)] * len(composition['modules']), checkouts)
             submodules = [call.args[1:] for call in invoke.call_args_list if call.args[1:3] == ('git', 'submodule')]
             self.assertEqual([('git', 'submodule', 'update', '--init', '--recursive', '--', 'external/PrintEngine')], submodules)
 
@@ -304,7 +308,7 @@ class ModuleBuildTests(unittest.TestCase):
     def test_cache_miss_never_counts_as_verified(self):
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertFalse(verified_package(Path(tmp) / 'missing.nupkg', Path(tmp) / 'missing.json', m))
+            self.assertIsNone(verified_receipt(Path(tmp) / 'missing.nupkg', Path(tmp) / 'missing.json', m))
 
     def test_receipt_and_package_identity_do_not_override_dependency_lock(self):
         # #663: verified content must restore the exact same declared packages.
@@ -329,8 +333,12 @@ class ModuleBuildTests(unittest.TestCase):
                                          '<dependencies><group targetFramework="net11.0">'
                                          f'<dependency id="{name}" version="{requirement}"/>'
                                          '</group></dependencies></metadata></package>')
-                    receipt.write_text(json.dumps({'fingerprint': consumer['fingerprint'], 'sha256': file_sha(package)}))
-                    self.assertEqual(accepted, verified_package(package, receipt, consumer))
+                    evidence = {'fingerprint': consumer['fingerprint'], 'sha256': file_sha(package)}
+                    receipt.write_text(json.dumps(evidence))
+                    self.assertIsNone(verified_receipt(package, receipt, consumer), 'A receipt without provenance was accepted')
+                    evidence['source_commit'] = FIRST_COMMIT
+                    receipt.write_text(json.dumps(evidence))
+                    self.assertEqual(evidence if accepted else None, verified_receipt(package, receipt, consumer))
 
     def test_reuses_verified_binary_and_updates_dependency_versions(self):
         modules = [module('B', ['A']), module('C'), module('A')]
@@ -363,7 +371,7 @@ class ModuleBuildTests(unittest.TestCase):
                 builds.append(package_id)
 
             with patch('module_build.invoke', side_effect=fake_invoke), patch('module_build.inspect_projects'):
-                first = materialize(root, plan(registry, files))
+                first = materialize(root, plan(registry, files), source_commit=FIRST_COMMIT)
                 self.assertEqual(3, len(builds))
                 print_inputs = ('--init', '--recursive', '--', 'external/PrintEngine')
                 self.assertEqual([print_inputs], submodule_fetches)
@@ -372,23 +380,26 @@ class ModuleBuildTests(unittest.TestCase):
                 # #670: a warm cache can assemble the same composition without
                 # scanners, but a corrupt entry must require full verification.
                 cached_plan = plan(registry, files)
-                self.assertTrue(all(cached_package(root, m) for m in cached_plan['modules']))
-                self.assertEqual(first, materialize(root, cached_plan, cache_only=True))
+                self.assertTrue(all(cached_receipt(root, m) for m in cached_plan['modules']))
+                self.assertEqual(first, materialize(root, cached_plan, cache_only=True, source_commit=SECOND_COMMIT))
                 self.assertEqual([], builds)
                 files['src/A/changed.cs'] = ('100644', 'changed')
-                second = materialize(root, plan(registry, files))
+                second = materialize(root, plan(registry, files), source_commit=SECOND_COMMIT)
                 self.assertEqual(['BookProof.Module.A', 'BookProof.Module.B'], builds)
                 self.assertEqual([], submodule_fetches)
                 self.assertEqual(second[0]['version'], second[1]['dependencies']['BookProof.Module.A'])
                 self.assertEqual(first[2]['version'], second[2]['version'])
+                # #663: reused binary evidence must keep the SHA that was actually built and tested.
+                self.assertEqual([SECOND_COMMIT, SECOND_COMMIT, FIRST_COMMIT], [m['source_commit'] for m in second])
+                self.assertEqual(second, json.loads((root / WORK / 'composition.lock.json').read_text())['modules'])
                 (root / CACHE / second[2]['package']).write_bytes(b'corrupt')
                 builds.clear()
                 updated_plan = plan(registry, files)
-                self.assertFalse(cached_package(root, updated_plan['modules'][2]))
+                self.assertIsNone(cached_receipt(root, updated_plan['modules'][2]))
                 with self.assertRaisesRegex(RuntimeError, 'Verified cached module is missing or invalid'):
-                    materialize(root, updated_plan, cache_only=True)
+                    materialize(root, updated_plan, cache_only=True, source_commit=SECOND_COMMIT)
                 self.assertEqual([], builds)
-                materialize(root, updated_plan)
+                materialize(root, updated_plan, source_commit=SECOND_COMMIT)
                 self.assertEqual(['BookProof.Module.C'], builds)
                 self.assertEqual([print_inputs], submodule_fetches)
 
@@ -400,7 +411,7 @@ class ModuleBuildTests(unittest.TestCase):
             root = Path(tmp)
             (root / 'BookProof.slnx').write_text('<Solution/>')
 
-            def fake_build(root, composition, m, jb, report_dir, codeql=None):
+            def fake_build(root, composition, m, jb, report_dir, codeql=None, *, source_commit):
                 if m['id'].endswith('.A'):
                     a_started.set()
                     self.assertTrue(c_started.wait(10), 'Independent module C did not start')
@@ -420,7 +431,7 @@ class ModuleBuildTests(unittest.TestCase):
                 return package
 
             with patch('module_build.build_isolated', side_effect=fake_build):
-                self.assertEqual(3, len(materialize(root, composition, workers=2)))
+                self.assertEqual(3, len(materialize(root, composition, workers=2, source_commit=FIRST_COMMIT)))
 
     def test_failed_own_source_inspection_prevents_production_build(self):
         m = plan({'schema': 1, 'modules': [module('A')]}, inputs([module('A')]))['modules'][0]
@@ -444,7 +455,7 @@ class ModuleBuildTests(unittest.TestCase):
             lock.parent.mkdir(parents=True)
             lock.write_text('obsolete composition')
 
-            def fake_build(root, composition, m, jb, report_dir, codeql=None):
+            def fake_build(root, composition, m, jb, report_dir, codeql=None, *, source_commit):
                 built.append(m['id'])
                 if m['id'].endswith('.A'):
                     raise RuntimeError('inspection failed')
@@ -456,11 +467,11 @@ class ModuleBuildTests(unittest.TestCase):
 
             with patch('module_build.build_isolated', side_effect=fake_build):
                 with self.assertRaisesRegex(RuntimeError, 'Module verification failed: BookProof.Module.A'):
-                    materialize(root, composition, workers=2)
+                    materialize(root, composition, workers=2, source_commit=FIRST_COMMIT)
             self.assertCountEqual(['BookProof.Module.A', 'BookProof.Module.C'], built)
             self.assertFalse(lock.exists())
             self.assertEqual(['BookProof.Module.C'],
-                             [m['id'] for m in composition['modules'] if cached_package(root, m)])
+                             [m['id'] for m in composition['modules'] if cached_receipt(root, m)])
 
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         cache_save = workflow.split('name: Save verified module packages', 1)[1].split('name: Publish the exact package composition', 1)[0]
