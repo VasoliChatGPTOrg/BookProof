@@ -16,11 +16,12 @@ internal static class StudioCommandCatalog
         ModulePlacements.Where( placement => placement.Surface == surface )
             .Select( placement => Definitions.Single( definition => definition.Id == placement.Id ) );
 
-    internal static void VerifyModulePlacements( IReadOnlyList<CommandDefinition> definitions ) => VerifyModulePlacements( definitions, ModulePlacements );
+    internal static void VerifyModuleCatalog( IReadOnlyList<CommandDefinition> definitions ) => VerifyModuleCatalog( definitions, ModulePlacements );
 
-    /// <summary>Validates contributed placements before any workspace creates controls, including surfaces it will not show.</summary>
-    internal static void VerifyModulePlacements( IReadOnlyList<CommandDefinition> definitions, IEnumerable<( StudioCommandSurface Surface, string Id )> placements )
+    /// <summary>Validates command definitions and contributed placements before any workspace creates controls.</summary>
+    internal static void VerifyModuleCatalog( IReadOnlyList<CommandDefinition> definitions, IEnumerable<( StudioCommandSurface Surface, string Id )> placements )
     {
+        CommandRouter.VerifyDefinitions( definitions );
         var ids = definitions.Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
         var seen = new HashSet<( StudioCommandSurface Surface, string Id )>();
         foreach ( var placement in placements )

@@ -124,13 +124,7 @@ internal sealed class CommandRouter
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {
         var definitions = _definitions();
-        var repeated = Repeated( definitions.Select( definition => definition.Id ) )
-            .Concat( Repeated( definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() ) )
-            .ToArray();
-        if ( repeated.Length > 0 )
-        {
-            throw new InvalidOperationException( UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, string.Join( ", ", repeated ) ) );
-        }
+        VerifyDefinitions( definitions );
 
         // A catalog command needs a handler registered under its own identifier: a prefix binding would also answer for a
         // misspelled or removed identifier (TD-79, proposed in #527). Placements may name run-time prefix identifiers.
@@ -150,6 +144,18 @@ internal sealed class CommandRouter
         if ( stale.Length > 0 )
         {
             throw new InvalidOperationException( UiText.Format( UiText.PendingCommandPlacementsAreStale, string.Join( ", ", stale ) ) );
+        }
+    }
+
+    /// <summary>Rejects ambiguous identities and shortcuts before looking up any command presentation or handler.</summary>
+    internal static void VerifyDefinitions( IReadOnlyList<CommandDefinition> definitions )
+    {
+        var repeated = Repeated( definitions.Select( definition => definition.Id ) )
+            .Concat( Repeated( definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() ) )
+            .ToArray();
+        if ( repeated.Length > 0 )
+        {
+            throw new InvalidOperationException( UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, string.Join( ", ", repeated ) ) );
         }
     }
 

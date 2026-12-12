@@ -220,9 +220,8 @@ internal sealed partial class GuiSuite
             }
         } );
 
-        // Issues #646 and #652: placement metadata is checked before rendering any command surface. A command can
-        // be shared between surfaces, while every placement still needs a valid surface and an exact catalog ID.
-        Test( "Module placements accept shared commands and refuse duplicate placements and unknown commands or surfaces",
+        // Issues #646 and #652: identities, shortcuts and placements are checked before any command surface is rendered.
+        Test( "The module command catalog accepts shared placements and refuses conflicting definitions or invalid placements",
             () =>
         {
             const string id = "feature-lookup";
@@ -230,27 +229,35 @@ internal sealed partial class GuiSuite
             const StudioCommandSurface unknownSurface = ( StudioCommandSurface ) int.MaxValue;
             var reading = ( Surface: StudioCommandSurface.ReadingDictionaries, Id: id );
             var design = ( Surface: StudioCommandSurface.DesignText, Id: id );
-            CommandDefinition[] definitions = [ new( id, "Lookup", "Fixture" ) ];
-            StudioCommandCatalog.VerifyModulePlacements( definitions, [ reading, design ] );
+            var shortcut = new CommandShortcut( Key.F8, Scope: ShortcutScope.Source );
+            CommandDefinition lookup = new( id, "Lookup", "Fixture", shortcut );
+            CommandDefinition[] definitions = [ lookup ];
+            var other = new CommandDefinition( "feature-search", "Search", "Fixture", shortcut );
+            StudioCommandCatalog.VerifyModuleCatalog( [ lookup, other with
+            {
+                Shortcut = new( Key.F8, Scope: ShortcutScope.Explorer )
+            } ], [ reading, design ] );
 
-            ( ( StudioCommandSurface Surface, string Id ) Placement, string Expected )[] invalid =
+            ( CommandDefinition[] Definitions, ( StudioCommandSurface Surface, string Id ) Placement, string Expected )[] invalid =
             [
-                ( reading, UiText.Format( UiText.ModuleCommandPlacementDuplicate, id, reading.Surface ) ),
-                ( ( design.Surface, unknownId ), UiText.Format( UiText.ModuleCommandPlacementInvalid, unknownId, design.Surface ) ),
-                ( ( unknownSurface, id ), UiText.Format( UiText.ModuleCommandPlacementInvalid, id, unknownSurface ) )
+                ( definitions, reading, UiText.Format( UiText.ModuleCommandPlacementDuplicate, id, reading.Surface ) ),
+                ( definitions, ( design.Surface, unknownId ), UiText.Format( UiText.ModuleCommandPlacementInvalid, unknownId, design.Surface ) ),
+                ( definitions, ( unknownSurface, id ), UiText.Format( UiText.ModuleCommandPlacementInvalid, id, unknownSurface ) ),
+                ( [ .. definitions, new( id, "A different label", "Fixture" ) ], design, UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, id ) ),
+                ( [ lookup, other ], design, UiText.Format( UiText.CommandDefinitionsRepeatAnIdOrShortcut, shortcut.ToString() ) )
             ];
-            foreach ( var ( placement, expected ) in invalid )
+            foreach ( var ( catalog, placement, expected ) in invalid )
             {
                 try
                 {
-                    StudioCommandCatalog.VerifyModulePlacements( definitions, [ reading, placement ] );
+                    StudioCommandCatalog.VerifyModuleCatalog( catalog, [ reading, placement ] );
                 }
                 catch ( InvalidOperationException error )
                 {
-                    Check( error.Message == expected, "The placement failed with an unexpected diagnostic" );
+                    Check( error.Message == expected, "The catalog failed with an unexpected diagnostic" );
                     continue;
                 }
-                throw new CheckFailedException( "An invalid module placement passed startup validation" );
+                throw new CheckFailedException( "An invalid module command catalog passed startup validation" );
             }
         } );
 
