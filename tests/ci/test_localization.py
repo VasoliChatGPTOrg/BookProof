@@ -5,8 +5,9 @@ import unittest
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
+# #653 includes dictionary UI accessors generated inside the optional Lexicon package.
 CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProof.Core/Localization/ErrorText',
-            ROOT / 'src/BookProof.Modules/Localization/ModuleText')
+            ROOT / 'src/BookProof.Modules/Localization/ModuleText', ROOT / 'src/BookProof.Lexicon/Localization/DictionaryUiText')
 SERBIAN_LATIN = 'sr-Latn'
 SERBIAN_CYRILLIC = 'sr-Cyrl'
 # Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes

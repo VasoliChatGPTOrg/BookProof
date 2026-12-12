@@ -2,11 +2,12 @@ using System.Buffers.Binary;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
+using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.Lexicon.Tests;
 
 // Offline lexical dictionaries: the StarDict reader and the language-aware lookup (#440).
-internal static class LexiconChecks
+internal static partial class LexiconChecks
 {
     /// <summary>
     /// Writes a StarDict dictionary as the format specifies it: the .ifo file, the .idx index with big-endian offsets
@@ -569,6 +570,14 @@ internal static class LexiconChecks
                     "A damaged article blocked later independent lookups" );
             } ) );
 
+        // #440 and #653: the package owns the lookup loop without a desktop, a browser or an editor.
+        await Test( "The lookup keeps the edited query and opens only the explicitly requested word",
+            () => InLexiconFolder( LookupActions ) );
+
+        // #653: a change of draft during index decoding must prevent the later preference write.
+        await Test( "An import for a superseded source leaves no dictionary or status behind",
+            () => InLexiconFolder( SupersededImport ) );
+
         // #653 and #521: moving the backend into a package must ship both Serbian
         // satellite catalogs as well as the neutral dictionary diagnostics.
         await Test( "The dictionary package serves its Serbian Latin and Cyrillic diagnostics",
@@ -577,10 +586,8 @@ internal static class LexiconChecks
             var previous = CultureInfo.CurrentUICulture;
             try
             {
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn" );
-                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( "wrong.idx", null ), "Izaberite .ifo datoteku StarDict rečnika." ) );
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( "wrong.idx", null ), "Изаберите .ifo датотеку StarDict речника." ) );
+                await CheckDictionaryLocale( "sr-Latn", "Potraži reč u rečniku", "Izaberite .ifo datoteku StarDict rečnika." );
+                await CheckDictionaryLocale( "sr-Cyrl", "Потражи реч у речнику", "Изаберите .ifo датотеку StarDict речника." );
             }
             finally
             {
@@ -606,6 +613,13 @@ internal static class LexiconChecks
         static byte[] Text( string text ) => Encoding.UTF8.GetBytes( text );
 
         static byte[] Joined( params byte[][] parts ) => [ .. parts.SelectMany( part => part ) ];
+    }
+
+    private static async Task CheckDictionaryLocale( string locale, string title, string diagnostic )
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( locale );
+        Check( DictionaryUiText.DictionaryLookupCommandTitle == title );
+        Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( "wrong.idx", null ), diagnostic ) );
     }
 
     private static Task<StarDictDictionary> ReadDictionaryAsync( string path, string? language, CancellationToken cancellationToken = default ) =>

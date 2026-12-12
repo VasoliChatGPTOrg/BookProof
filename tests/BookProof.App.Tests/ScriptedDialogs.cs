@@ -1,6 +1,7 @@
 using Vipl.BookProof.App.Dialogs.Coordinates;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Print;
+using Vipl.BookProof.Lexicon;
 
 namespace Vipl.BookProof.App.Tests;
 

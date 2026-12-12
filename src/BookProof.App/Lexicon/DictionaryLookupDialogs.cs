@@ -1,3 +1,5 @@
+using Vipl.BookProof.Lexicon;
+
 namespace Vipl.BookProof.App.Lexicon;
 
 /// <summary>Shows a lookup and returns the dictionary action the user chose, if any.</summary>

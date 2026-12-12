@@ -1,4 +1,5 @@
 using Vipl.BookProof.Lexicon;
+using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.App.Lexicon;
 
@@ -26,53 +27,13 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
             return ( hit?.Word ?? "", SourceTypography.LanguageAt( invocation.Source, anchor, active, work.Token ) );
         },
             work.Token );
-        while ( Current() )
-        {
-            var dictionaries = await Library.LoadAsync( work.Token );
-            if ( !Current() || await dialogs.DictionaryLookupAsync( invocation.Owner, new( word, language, dictionaries ) ) is not { } choice || !Current() )
-                return;
 
-            ( word, language ) = ( choice.Word, choice.Language );
-            var status = choice.Action switch
-            {
-                DictionaryLookupAction.RemoveDictionary => RemoveDictionary( choice.Path ),
-                DictionaryLookupAction.OpenOnline => await OpenOnlineLookupAsync( invocation.Owner, word, language ),
-                _ => await AddDictionaryAsync( invocation, language )
-            };
-            if ( status is not null && Current() )
-            {
-                invocation.PublishStatus( status );
-            }
-        }
-        return;
-
-        bool Current() => work.IsCurrent && invocation.SourceIsCurrent();
-    }
-
-    /// <summary>Opens the word's online page at the user's request; only the word and its language are in the address.</summary>
-    private async Task<string> OpenOnlineLookupAsync( Window owner, string word, string? language ) =>
-        OnlineLexicalLookup.Address( word, language ) is { } address
-            ? UiText.Format( await externalLinks.OpenAsync( owner, address ) ? DictionaryUiText.DictionaryLookupOnlineOpened : DictionaryUiText.DictionaryLookupOnlineFailed, address.Host )
-            : DictionaryUiText.DictionaryLookupNoWord;
-
-    private string RemoveDictionary( string? path ) =>
-        path is not null && Library.Remove( path ) ? UiText.Format( DictionaryUiText.DictionaryLookupRemoved, path ) : DictionaryUiText.DictionaryLookupNotSaved;
-
-    /// <summary>Adds the chosen StarDict dictionary for <paramref name="language"/>; null when no file was chosen.</summary>
-    private async Task<string?> AddDictionaryAsync( ContentCommandInvocation invocation, string? language )
-    {
-        if ( await storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ) is not { } path ||
-            !invocation.Work.IsCurrent || !invocation.SourceIsCurrent() )
-            return null;
-        try
-        {
-            return await Library.AddAsync( path, language, invocation.Work.Token ) is { } info
-                ? UiText.Format( DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount )
-                : DictionaryUiText.DictionaryLookupNotSaved;
-        }
-        catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
-        {
-            return UiText.Format( DictionaryUiText.DictionaryLookupRefused, error.Message );
-        }
+        DictionaryLookupHost host = new(
+            () => work.IsCurrent && invocation.SourceIsCurrent(),
+            request => dialogs.DictionaryLookupAsync( invocation.Owner, request ),
+            () => storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ),
+            address => externalLinks.OpenAsync( invocation.Owner, address ),
+            invocation.PublishStatus );
+        await DictionaryLookup.RunAsync( Library, host, word, language, work.Token );
     }
 }

@@ -1,22 +1,9 @@
 using System.Net;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Lexicon;
+using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.App.Lexicon;
-
-/// <summary>The word and language the look-up opens with, and the imported dictionaries as they could be read.</summary>
-internal sealed record DictionaryLookupRequest( string Word, string? Language, LexicalDictionaries Dictionaries );
-
-internal enum DictionaryLookupAction
-{
-    AddDictionary, RemoveDictionary, OpenOnline
-}
-
-/// <summary>
-/// What the look-up was closed with to change the list of dictionaries or to open the word's online page: the word
-/// and language to come back to, and the information file of the dictionary to forget.
-/// </summary>
-internal sealed record DictionaryLookupChoice( DictionaryLookupAction Action, string Word, string? Language, string? Path = null );
 
 /// <summary>The wording of look-up results, shared by the dialog and its checks.</summary>
 internal static partial class DictionaryLookupText

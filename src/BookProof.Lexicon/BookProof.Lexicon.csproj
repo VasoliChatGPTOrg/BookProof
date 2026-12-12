@@ -3,4 +3,8 @@
     <TargetFramework>net11.0</TargetFramework>
     <Description>Offline dictionaries and language-aware lexical lookup.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/DictionaryUiText.resx" CatalogNamespace="Vipl.BookProof.Lexicon.Localization" CatalogAccess="public" />
+  </ItemGroup>
 </Project>

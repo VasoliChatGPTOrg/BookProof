@@ -20,7 +20,14 @@
       "id": "BookProof.Module.Lexicon",
       "version": "1.0.0",
       "project": "src/BookProof.Lexicon/BookProof.Lexicon.csproj",
-      "assets": ["lib/net11.0/BookProof.Lexicon.dll"],
+      "assets": [
+        "lib/net11.0/BookProof.Lexicon.dll",
+        "lib/net11.0/sr-Latn/BookProof.Lexicon.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Lexicon.resources.dll"
+      ],
+      "dependencies": [
+        "BookProof.Module.Generators"
+      ],
       "tests": [
         {
           "project": "tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj",

@@ -32,10 +32,16 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     /// Reads the dictionary to make sure it can be used and then remembers it, replacing an earlier entry for the same
     /// file. Returns null when the list could not be saved; the dictionary is then not remembered.
     /// </summary>
-    public async Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, CancellationToken cancellationToken )
+    public Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, CancellationToken cancellationToken ) =>
+        AddAsync( infoPath, language, () => true, cancellationToken );
+
+    internal async Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, Func<bool> isCurrent, CancellationToken cancellationToken )
     {
         var dictionary = await StarDictDictionary.LoadAsync( infoPath, language, normalizeLanguage, cancellationToken );
         cancellationToken.ThrowIfCancellationRequested();
+        // The source can change while the index is being read, even with the same window open.
+        if ( !isCurrent() )
+            return null;
         var path = PathKey( infoPath );
         var source = new LexicalDictionarySource( path, dictionary.Info.Language );
         if ( !store.TryWrite( [ .. store.Current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ), source ] ) )

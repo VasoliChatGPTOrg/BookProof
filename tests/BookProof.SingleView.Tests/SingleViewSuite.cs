@@ -157,8 +157,11 @@ internal sealed partial class SingleViewSuite( string? output )
         {
             const string lookup = "dictionary-lookup";
             Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Lexicon.dll" ) ), "The edition ships the Lexicon binary" );
-            Check( !typeof( StudioWindow ).Assembly.GetManifestResourceNames().Contains( "Vipl.BookProof.App.Lexicon.DictionaryUiText.resources", StringComparer.Ordinal ),
+            // #653: neither a leftover Studio catalog nor a satellite of the omitted package may ship.
+            Check( !typeof( StudioWindow ).Assembly.GetManifestResourceNames().Any( name => name.EndsWith( ".DictionaryUiText.resources", StringComparison.Ordinal ) ),
                 "The edition embeds the dictionary UI catalog" );
+            Check( !Directory.EnumerateFiles( AppContext.BaseDirectory, "BookProof.Lexicon.resources.dll", SearchOption.AllDirectories ).Any(),
+                "The edition ships dictionary translations" );
             var ( view, _, studio ) = Open( 1440, 900 );
             try
             {

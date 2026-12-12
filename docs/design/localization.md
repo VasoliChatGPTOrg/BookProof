@@ -1,7 +1,7 @@
 # Interface localization
 
 The shared text catalogs are `UiText` (src/BookProof.App/Localization) and `ErrorText` (src/BookProof.Core/Localization).
-Dictionary Lookup owns `DictionaryUiText` in Studio and `StarDictText` in the Lexicon package
+The Lexicon package owns both the lookup interface (`DictionaryUiText`) and dictionary diagnostics (`StarDictText`)
 ([#653](https://github.com/VasoliChatGPTOrg/BookProof/issues/653)). Both catalogs are omitted from editions built with
 `-p:BookProofIncludeLexicon=false`. Each catalog has a neutral English resource and satellites for the supported locales.
 [#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)

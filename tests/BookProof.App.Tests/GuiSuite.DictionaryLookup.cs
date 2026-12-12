@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Text;
 using Vipl.BookProof.Lexicon;
+using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 

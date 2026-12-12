@@ -110,7 +110,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [BookProof.Module.Composition]
+        module: [BookProof.Module.Composition, BookProof.Module.Lexicon]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
@@ -141,21 +141,6 @@ jobs:
       fail-fast: false
       matrix:
         module: [BookProof.Module.Generators]
-    uses: ./.github/workflows/module.yml
-    with:
-      module: ${{ matrix.module }}
-      upstream_pattern: ''
-    secrets:
-      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
-      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-
-  build-bookproof-module-lexicon:
-    name: ${{ matrix.module }}
-    needs: [prepare]
-    strategy:
-      fail-fast: false
-      matrix:
-        module: [BookProof.Module.Lexicon]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
@@ -211,7 +196,7 @@ jobs:
 
   module-builds:
     name: Verified module composition
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-print, build-bookproof-module-references, build-bookproof-module-zotero]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-print, build-bookproof-module-references, build-bookproof-module-zotero]
   # End generated module jobs.
     if: needs.prepare.outputs.has_modules == 'true'
     runs-on: ubuntu-latest

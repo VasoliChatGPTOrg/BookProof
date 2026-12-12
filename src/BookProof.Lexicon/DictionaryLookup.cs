@@ -1,0 +1,85 @@
+using System.Globalization;
+using Vipl.BookProof.Lexicon.Localization;
+
+namespace Vipl.BookProof.Lexicon;
+
+/// <summary>The word and language the look-up opens with, and the imported dictionaries as they could be read.</summary>
+public sealed record DictionaryLookupRequest( string Word, string? Language, LexicalDictionaries Dictionaries );
+
+public enum DictionaryLookupAction
+{
+    AddDictionary, RemoveDictionary, OpenOnline
+}
+
+/// <summary>
+/// What the look-up was closed with to change the list of dictionaries or to open the word's online page: the word
+/// and language to come back to, and the information file of the dictionary to forget.
+/// </summary>
+public sealed record DictionaryLookupChoice( DictionaryLookupAction Action, string Word, string? Language, string? Path = null );
+
+/// <summary>Interactions supplied by the current workspace for one dictionary command.</summary>
+public sealed record DictionaryLookupHost(
+    Func<bool> IsCurrent,
+    Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>> ChooseAsync,
+    Func<Task<string?>> PickDictionaryAsync,
+    Func<Uri, Task<bool>> OpenAsync,
+    Action<string> PublishStatus );
+
+/// <summary>Runs the offline lookup and the actions explicitly requested by the reader (#440).</summary>
+public static class DictionaryLookup
+{
+    public static async Task RunAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string word, string? language, CancellationToken cancellationToken )
+    {
+        ArgumentNullException.ThrowIfNull( library );
+        ArgumentNullException.ThrowIfNull( host );
+        while ( host.IsCurrent() )
+        {
+            var dictionaries = await library.LoadAsync( cancellationToken );
+            if ( !host.IsCurrent() || await host.ChooseAsync( new( word, language, dictionaries ) ) is not { } choice || !host.IsCurrent() )
+                return;
+
+            cancellationToken.ThrowIfCancellationRequested();
+            ( word, language ) = ( choice.Word, choice.Language );
+            var status = choice.Action switch
+            {
+                DictionaryLookupAction.RemoveDictionary => Remove( library, choice.Path ),
+                DictionaryLookupAction.OpenOnline => await OpenOnlineAsync( host, word, language ),
+                DictionaryLookupAction.AddDictionary => await AddAsync( library, host, language, cancellationToken ),
+                _ => throw new InvalidOperationException()
+            };
+            if ( status is not null && host.IsCurrent() && !cancellationToken.IsCancellationRequested )
+            {
+                host.PublishStatus( status );
+            }
+        }
+    }
+
+    private static async Task<string> OpenOnlineAsync( DictionaryLookupHost host, string word, string? language )
+    {
+        if ( OnlineLexicalLookup.Address( word, language ) is not { } address )
+            return DictionaryUiText.DictionaryLookupNoWord;
+        var template = await host.OpenAsync( address ) ? DictionaryUiText.DictionaryLookupOnlineOpened : DictionaryUiText.DictionaryLookupOnlineFailed;
+        return string.Format( CultureInfo.CurrentCulture, template, address.Host );
+    }
+
+    private static string Remove( LexicalDictionaryLibrary library, string? path ) =>
+        path is not null && library.Remove( path )
+            ? string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRemoved, path )
+            : DictionaryUiText.DictionaryLookupNotSaved;
+
+    private static async Task<string?> AddAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string? language, CancellationToken cancellationToken )
+    {
+        if ( await host.PickDictionaryAsync() is not { } path || !host.IsCurrent() )
+            return null;
+        try
+        {
+            return await library.AddAsync( path, language, host.IsCurrent, cancellationToken ) is { } info
+                ? string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount )
+                : DictionaryUiText.DictionaryLookupNotSaved;
+        }
+        catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
+        {
+            return string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRefused, error.Message );
+        }
+    }
+}
