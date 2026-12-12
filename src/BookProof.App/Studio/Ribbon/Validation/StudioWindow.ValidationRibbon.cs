@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( [ .. ProblemFilterCommands.Keys ], id => _problems.Filter = ProblemFilterCommands[ id ], _ => RevisionUnavailable() );
         _commandRouter.Register( [ .. ValidationCategoryCommands.Ids ],
-            id => _problems.Category = ValidationCategoryCommands.TryFind( id, out var family ) ? family : null,
+            id => _problems.SetCategory( ValidationCategoryCommands.TryFind( id, out var family ) ? family : null ),
             _ => RevisionUnavailable() );
         // EPUBCheck is a separate validator that this build does not include; the command says so instead of passing a book.
         _commandRouter.Register( EpubCheckCommand, () => GlobalStatus.Text = UiText.EpubCheckUnavailable, () => UiText.EpubCheckUnavailable );
@@ -110,7 +110,7 @@ public sealed partial class StudioWindow
     {
         if ( ProblemFilterCommands.TryGetValue( id, out var level ) )
             return _problems.Filter == level;
-        return ValidationCategoryCommands.TryFind( id, out var family ) ? _problems.Category == family : null;
+        return ValidationCategoryCommands.TryFind( id, out var family ) ? _problems.IsCategorySelected( family ) : null;
     }
 
     /// <summary>

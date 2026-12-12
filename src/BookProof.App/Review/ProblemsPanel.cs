@@ -34,14 +34,14 @@ internal sealed class ProblemsPanel : ToolPanel
     private readonly ConditionalWeakTable<WorkspaceState, Dictionary<( WorkspaceKind Kind, string? CustomId ), ProblemFilters>> _workspaceFilters = new();
     private ( WorkspaceState State, WorkspaceKind Kind, string? CustomId )? _filterContext;
 
-    private readonly record struct ProblemFilters( FindingLevel? Severity, ValidationRuleFamily? Category, string? Search );
+    private readonly record struct ProblemFilters( FindingLevel? Severity, CategoryFilter? Category, string? Search );
 
     private sealed record SeverityFilter( string Caption, FindingLevel? Level )
     {
         public override string ToString() => Caption;
     }
 
-    private sealed record CategoryFilter( string Caption, ValidationRuleFamily? Family )
+    private sealed record CategoryFilter( string Caption, ValidationRuleFamily? Family, bool AccessibilityOnly = false )
     {
         public override string ToString() => Caption;
     }
@@ -128,7 +128,8 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         CategoryFilter[] filters = [
             new( UiText.AllCategories, null ),
-            .. FilteredFamilies.Select( family => new CategoryFilter( UiText.Caption( family ), family ) )
+            .. FilteredFamilies.Select( family => new CategoryFilter( UiText.Caption( family ), family ) ),
+            new( UiText.RibbonAccessibilityAudit, null, AccessibilityOnly: true )
         ];
         var filter = Named( "StudioProblemCategoryFilter", new ComboBox
         {
@@ -235,7 +236,7 @@ internal sealed class ProblemsPanel : ToolPanel
         using ( _setting.Enter() )
         {
             Filter = FindingLevel.Error;
-            Category = null;
+            SetCategory( null );
             _search.Text = "";
         }
         Render();
@@ -249,12 +250,13 @@ internal sealed class ProblemsPanel : ToolPanel
         set => _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == value );
     }
 
-    /// <summary>The rule family the list shows, or null for every family; it combines with the severity filter.</summary>
-    internal ValidationRuleFamily? Category
-    {
-        get => ( _category.SelectedItem as CategoryFilter )?.Family;
-        set => _category.SelectedItem = _category.Items.OfType<CategoryFilter>().Single( filter => filter.Family == value );
-    }
+    private CategoryFilter? SelectedCategory => _category.SelectedItem as CategoryFilter;
+
+    /// <summary>Selects one validation family, or every category when the ribbon selects All.</summary>
+    internal void SetCategory( ValidationRuleFamily? family ) => _category.SelectedItem = _category.Items.OfType<CategoryFilter>()
+        .Single( filter => filter.Family == family && !filter.AccessibilityOnly );
+
+    internal bool IsCategorySelected( ValidationRuleFamily? family ) => SelectedCategory is { AccessibilityOnly: false } filter && filter.Family == family;
 
     /// <summary>Keeps each workspace's filters on the shared result, using all findings on its first visit.</summary>
     internal void SetContext( WorkspaceState state, string? customId )
@@ -267,12 +269,12 @@ internal sealed class ProblemsPanel : ToolPanel
         if ( previous is not { } leaving )
             return;
 
-        _workspaceFilters.GetValue( leaving.State, static _ => [] )[ ( leaving.Kind, leaving.CustomId ) ] = new( Filter, Category, _search.Text );
+        _workspaceFilters.GetValue( leaving.State, static _ => [] )[ ( leaving.Kind, leaving.CustomId ) ] = new( Filter, SelectedCategory, _search.Text );
         var filters = _workspaceFilters.GetValue( state, static _ => [] ).GetValueOrDefault( ( context.Kind, context.CustomId ) );
         using ( _setting.Enter() )
         {
             Filter = filters.Severity;
-            Category = filters.Category;
+            _category.SelectedItem = filters.Category ?? _category.Items.OfType<CategoryFilter>().First();
             _search.Text = filters.Search;
             _list.SelectedItem = null;
         }
@@ -336,9 +338,10 @@ internal sealed class ProblemsPanel : ToolPanel
     {
         var selected = _list.SelectedItem;
         var level = Filter;
-        var family = Category;
+        var category = SelectedCategory;
+        var family = category?.Family;
         var search = _search.Text?.Trim() ?? "";
-        IEnumerable<Finding> validationFindings = _findings.Where( finding => family is null || finding.Row.Family == family );
+        IEnumerable<Finding> validationFindings = category?.AccessibilityOnly == true ? [] : _findings.Where( finding => family is null || finding.Row.Family == family );
         _rows =
         [
             .. validationFindings

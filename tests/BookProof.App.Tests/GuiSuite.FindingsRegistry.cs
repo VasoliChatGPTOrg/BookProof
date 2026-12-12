@@ -41,8 +41,16 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 0 && list.SelectedItem is null && !open.IsEnabled, "A filtered-out result stayed available to open" );
             Execute( studio, "problem-filter-all" );
             Filter( "" );
+            // Issue #464: the shared table can list just the native accessibility results by category.
+            var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
+            list.SelectedItem = row;
+            category.SelectedItem = category.Items.Single( option => option?.ToString() == UiText.RibbonAccessibilityAudit );
+            Dispatcher.UIThread.RunJobs();
+            Check( ReferenceEquals( list.Items.Single(), audit ) && list.SelectedItem is null && !open.IsEnabled,
+                "The accessibility category kept a validation row selected or failed to show the audited finding" );
+            Execute( studio, "problem-category-all" );
             Check( list.ItemCount == 2 && Preserved( book, bytes ) && studio.Session.HistoryCount == history,
-                "Clearing search did not restore both findings or filtering changed the project" );
+                "Clearing the filters did not restore both findings or filtering changed the project" );
             studio.CloseTestSession();
             return;
 
