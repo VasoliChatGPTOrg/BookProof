@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -30,19 +32,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>The header's settings button, whose menu holds the appearance, interface language and view preferences.</summary>
-    private static ( string Label, string Id )[] SettingsChoices() =>
-    [
-        ( UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.Light ), "theme-light" ),
-        ( UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.Dark ), "theme-dark" ),
-        ( UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.System ), "theme-system" ),
-        ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.System ), "interface-language-system" ),
-        ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.EnglishLanguageName ), "interface-language-english" ),
-        ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.SerbianLanguageName ), "interface-language-serbian" ),
-        ( UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.SerbianCyrillicLanguageName ), "interface-language-serbian-cyrillic" ),
-        ( UiText.DocumentViewPreferences, "document-view-preferences" ),
-        ( UiText.CodeAndSplitPreferences, "source-view-preferences" )
-    ];
+    private Button SettingsButton( string title )
+    {
+        var choices = _runtime.ApplicationMenu.Commands( ApplicationMenuLayout.Settings );
+        var settings = WithCommandMenu( Cmd( ApplicationMenuLayout.Settings, title, "settings" ),
+            [ .. choices.Select( choice => ( choice.Label(), choice.Command ) ) ] );
+        settings.Classes.Add( StudioClasses.ApplicationCommand );
+        return settings;
+    }
 
     private void RegisterCommandMenus() => _commandRouter.Register( [ "settings", "line-spacing", "heading", "text-color", "highlight" ], OpenCommandMenu );
 }

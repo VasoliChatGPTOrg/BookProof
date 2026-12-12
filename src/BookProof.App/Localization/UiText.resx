@@ -7926,6 +7926,9 @@ Suggestion: {4}</value>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>This edition does not include that workspace.</value>
   </data>
+  <data name="InvalidMenuRegistration" xml:space="preserve">
+    <value>Invalid or duplicate application menu registration for {0}.</value>
+  </data>
   <data name="InvalidRibbonRegistration" xml:space="preserve">
     <value>Invalid or duplicate ribbon registration for {0}.</value>
   </data>

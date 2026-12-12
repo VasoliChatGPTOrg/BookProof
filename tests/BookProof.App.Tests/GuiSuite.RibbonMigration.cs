@@ -166,6 +166,30 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit );
         } );
 
+        // #647 and the V8.2 application menu (2ff77b26): localized captions are not identities.
+        // An extra section with the same heading cannot duplicate Settings or bypass command routing.
+        Test( "Application menu registrations preserve one Settings menu when two captions match",
+            () =>
+        {
+            var studio = OpenComposedStudio( services =>
+            {
+                services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => UiText.MenuApplication ) );
+                services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => UiText.MaximizeEditor ) );
+                services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => UiText.Graphite ) );
+            } );
+            Execute( studio, "application-menu" );
+            Dispatcher.UIThread.RunJobs();
+            var settings = studio.Commands[ "settings" ].OfType<Button>().Single();
+            var choices = settings.ContextMenu!.Items.OfType<MenuItem>().ToArray();
+            Check( studio.Commands[ "theme-graphite" ].Contains( choices[ 1 ] ) );
+            Check( Equals( choices[ 1 ].Header, UiText.Graphite ) );
+            var action = ( ( StackPanel ) settings.Parent! ).Children.OfType<Button>().First();
+            Check( Equals( action.Tag, "maximize-editor" ) && !studio.EditorMaximized );
+            action.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Dispatcher.UIThread.RunJobs();
+            Check( studio.EditorMaximized );
+        } );
+
         // #647: an absent feature leaves no empty contextual tab, duplicate identities and obsolete
         // aliases are rejected, and the same group ID on two different tabs remains valid.
         Test( "Ribbon registrations reject conflicting placements and omit empty contextual tabs",

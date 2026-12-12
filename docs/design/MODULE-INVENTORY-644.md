@@ -993,6 +993,20 @@ Tabs with no groups stay hidden. Removing a selected context restores the
 workspace's first tab. The References tab retains the localized disabled
 actions that explain an omitted provider, including Zotero.
 
+### Application menu and Settings (#647)
+
+A feature can register an `ApplicationMenuSection` or add a `MenuPlacement`
+to an existing section. Use `ApplicationMenuLayout.Settings` as the parent
+to contribute a preference command. The menu and the Settings submenu use
+the existing command catalog and router for handlers and availability.
+
+Section IDs are ordinal and unique. Command IDs are unique per section.
+Ordering uses placement number and then ID, even when translations are
+identical. Commands missing from the edition and placements without a
+parent section stay out of the menu. A section without visible commands
+and a Settings submenu without choices are omitted. A command that is
+installed but unavailable in the current editor keeps its normal reason.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command

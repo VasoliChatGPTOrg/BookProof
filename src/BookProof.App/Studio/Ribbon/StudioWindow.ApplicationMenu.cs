@@ -1,5 +1,6 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
@@ -10,16 +11,6 @@ public sealed partial class StudioWindow
         Placement = PlacementMode.BottomEdgeAlignedLeft,
         FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
     };
-
-    /// <summary>The application menu's command sections in reading order.</summary>
-    private static ( string Caption, ( string Id, string Label )[] Commands )[] ApplicationMenuSections() =>
-    [
-        ( UiText.Project, [ ( "new-project", UiText.NewProject ), ( "open-project", UiText.OpenProject ), ( "open-revision", UiText.OpenEpub ), ( "close-project", UiText.CloseProject ) ] ),
-        ( UiText.MenuSaveAndExport, [ ( "save", UiText.SaveProject ), ( "save-project-as", UiText.SaveProjectAs ), ( "export", UiText.ExportEPUB ) ] ),
-        ( UiText.MenuSources, [ ( "open-original", UiText.OpenOriginalBook ), ( "open-pdf", UiText.OpenOriginalPDF ) ] ),
-        ( UiText.MenuApplication, [ ( "project-properties", UiText.ProjectProperties ), ( "revert-project", UiText.RevertProject ) ] ),
-        ( UiText.Workspace, [ ( "mode-compare", UiText.RibbonStartComparison ) ] )
-    ];
 
     /// <summary>
     /// Quick access commands that a phone leaves to their other places (#573): Redo in the History panel and command
@@ -35,21 +26,16 @@ public sealed partial class StudioWindow
         {
             Classes = { StudioClasses.ApplicationCommands }
         };
-        foreach ( var ( caption, commands ) in ApplicationMenuSections() )
+        var menu = _runtime.ApplicationMenu;
+        foreach ( var section in menu.Sections )
         {
-            actions.Children.Add( PropertySection( caption ) );
-            foreach ( var ( id, label ) in commands )
+            actions.Children.Add( PropertySection( section.Caption() ) );
+            foreach ( var placement in menu.Commands( section.Id ) )
             {
-                actions.Children.Add( ApplicationMenuCommand( id, label ) );
+                actions.Children.Add( placement.Command == ApplicationMenuLayout.Settings
+                    ? SettingsButton( placement.Label() )
+                    : ApplicationMenuCommand( placement.Command, placement.Label() ) );
             }
-
-            // Settings open their own choices and close the Application section.
-            if ( caption != UiText.MenuApplication )
-                continue;
-            var settings = WithCommandMenu( Cmd( "settings", UiText.Settings, "settings" ),
-                SettingsChoices() );
-            settings.Classes.Add( StudioClasses.ApplicationCommand );
-            actions.Children.Add( settings );
         }
 
         var recent = new StackPanel

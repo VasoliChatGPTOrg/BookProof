@@ -155,9 +155,50 @@ Check( Rejected( [ references, references ] ) && Rejected( [ references with
         Tab = StudioRibbonTab.Review
     } ] ), "Reject duplicate, contextual and retired identities for ordinary tabs" );
 
+// #647: feature menus use stable IDs across languages. Missing providers cannot leave an empty
+// section or Settings submenu, and the host refuses duplicate commands in one section.
+ApplicationMenuSection project = new( "project", 20, () => "Project" );
+
+ApplicationMenuSection application = new( "application", 10, () => "Application" );
+
+MenuPlacement save = new( project.Id, "save", 10, () => "Save" );
+
+MenuPlacement settings = new( application.Id, ApplicationMenuLayout.Settings, 20, () => "Settings" );
+
+MenuPlacement theme = new( ApplicationMenuLayout.Settings, "theme", 10, () => "Theme" );
+
+var minimal = Menu( save, settings, theme, save with
+{
+    Section = "absent"
+} );
+
+Check( minimal.Sections.SequenceEqual( [ project ] ) && !minimal.Commands( application.Id ).Any() && !minimal.Commands( "absent" ).Any(),
+    "An omitted settings provider and missing host leave no empty sections or actions" );
+
+Check( RejectsDuplicateMenuItem( save ), "A section cannot register one command twice" );
+
 Console.WriteLine( $"{passed} passed; {failed} failed." );
 
 return failed == 0 ? 0 : 1;
+
+ApplicationMenuLayout Menu( params MenuPlacement[] entries ) =>
+    new( [ project, application ], entries, new HashSet<string>( StringComparer.Ordinal ) { "save" }, id => id );
+
+bool RejectsDuplicateMenuItem( MenuPlacement item )
+{
+    try
+    {
+        _ = Menu( item, item with
+        {
+            Order = 20
+        } );
+        return false;
+    }
+    catch ( InvalidOperationException error )
+    {
+        return error.Message == item.Section;
+    }
+}
 
 static bool Rejected( RibbonPage[] pages )
 {
