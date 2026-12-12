@@ -177,14 +177,13 @@ public static partial class LexicalLookup
         var quote = '\0';
         for ( var position = start + 1; position < source.Length; position ++ )
         {
-            var character = source[ position ];
-            switch ( character )
+            switch ( source[ position ] )
             {
                 case var closing when quote != '\0' && closing == quote:
                     quote = '\0';
                     break;
-                case '\'' or '"' when quote == '\0':
-                    quote = character;
+                case var opening when quote == '\0' && opening is '\'' or '"':
+                    quote = opening;
                     break;
                 case '>' when quote == '\0':
                     return position + 1;
@@ -256,17 +255,13 @@ public static partial class LexicalLookup
 
     private static int ToSourceOffset( int offset, List<DecodedReference> references )
     {
-        var source = offset;
-        foreach ( var reference in references )
-        {
-            if ( offset < reference.TextOffset )
-                break;
-            if ( offset < reference.TextOffset + reference.TextLength )
-                return reference.SourceOffset;
-            source += reference.SourceLength - reference.TextLength;
-        }
+        var index = references.FindLastIndex( reference => reference.TextOffset <= offset );
+        if ( index < 0 )
+            return offset;
 
-        return source;
+        var preceding = references[ index ];
+        var distance = offset - preceding.TextOffset;
+        return distance < preceding.TextLength ? preceding.SourceOffset : preceding.SourceOffset + preceding.SourceLength + distance - preceding.TextLength;
     }
 
     [ GeneratedRegex( "&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[a-zA-Z][a-zA-Z0-9]*);" ) ]

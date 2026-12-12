@@ -294,9 +294,10 @@ internal static class LexiconChecks
                 }
 
                 // #440 and #653: the native source offsets may point into the spelling of a visible character.
-                const string encoded = "<p>caf&eacute; &amp; na&#239;ve</p>";
+                const string encoded = "<p>caf&eacute; &amp; na&#239;ve encore</p>";
                 var named = encoded.IndexOf( "eacute", StringComparison.Ordinal );
                 var numeric = encoded.IndexOf( "239", StringComparison.Ordinal );
+                var afterReferences = encoded.IndexOf( "encore", StringComparison.Ordinal );
                 Check( LexicalLookup.WordInMarkup( encoded, named, named ) == "café" &&
                        LexicalLookup.WordInMarkup( encoded, numeric, numeric ) == "naïve" &&
                        LexicalLookup.WordInMarkup( encoded, numeric + 1, numeric ) == "naïve",
@@ -313,7 +314,9 @@ internal static class LexiconChecks
                     "A supplementary letter was split or rejected by lexical lookup" );
                 // Issue #653 (source capability): a lookup retains the source location that supplies the word's language.
                 Check( LexicalLookup.LocateInMarkup( deseretSource, entityOffset, entityOffset + 1 ) == ( deseret, deseretSource.IndexOf( '&' ) ) &&
-                    LexicalLookup.LocateInMarkup( encoded, numeric, numeric ) == ( "naïve", encoded.IndexOf( "na&", StringComparison.Ordinal ) ) );
+                    LexicalLookup.LocateInMarkup( encoded, numeric, numeric ) == ( "naïve", encoded.IndexOf( "na&", StringComparison.Ordinal ) ) &&
+                    LexicalLookup.LocateInMarkup( encoded, afterReferences + 1, afterReferences + 1 ) == ( "encore", afterReferences ),
+                    "The lookup lost the source offset after decoding a character reference" );
 
                 // Issues #440 and #653: CDATA is text, with literal angle brackets and ampersands rather than XML markup or references.
                 const string cdata = "<p>&#160;<![CDATA[růže < květ &amp;]]> na&#239;ve</p>";
