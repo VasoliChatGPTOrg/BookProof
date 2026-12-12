@@ -105,7 +105,7 @@ internal sealed class BookRenderContext : PdfRenderContext
 
         if ( FontEmbeddingRights.IsFontData( bytes.AsSpan() ) )
         {
-            var rights = _bookFonts.GetOrAdd( path, _ => FontEmbeddingRights.Read( bytes.AsSpan() ) );
+            var rights = _bookFonts.GetOrAdd( path, static ( _, contents ) => FontEmbeddingRights.Read( contents.AsSpan() ), bytes );
             if ( rights is { PermitsPdfSubsetEmbedding: false } )
                 return default;
         }
