@@ -15,8 +15,15 @@ public sealed partial class StudioWindow
         RegisterValidationRibbonCommands();
     }
 
-    private string? ProblemNavigationUnavailable() => _problems.HasListedProblems ? null :
-        _problems.StepsThroughAccessibility ? UiText.NoAccessibilityProblemsListed : UiText.NoValidationProblemsListed;
+    private string? ProblemNavigationUnavailable()
+    {
+        if ( !_problems.HasListedProblems )
+            return _problems.StepsThroughAccessibility ? UiText.NoAccessibilityProblemsListed : UiText.NoValidationProblemsListed;
+        if ( _problems.StepsThroughAccessibility && ( CurrentFindings( FindingSource.Accessibility ) is not { } audit || !Findings.IsCurrent( Session, audit ) ) )
+            return UiText.AccessibilityFindingsStale;
+
+        return null;
+    }
 
     /// <summary>
     /// Selects the next or previous problem for the selected check and opens its source as Enter does in the list.

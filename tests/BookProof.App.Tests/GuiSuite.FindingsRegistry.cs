@@ -42,10 +42,8 @@ internal sealed partial class GuiSuite
             Execute( studio, "problem-filter-all" );
             Filter( "" );
             // Issue #464: the shared table can list just the native accessibility results by category.
-            var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
             list.SelectedItem = row;
-            category.SelectedItem = category.Items.Single( option => option?.ToString() == UiText.RibbonAccessibilityAudit );
-            Dispatcher.UIThread.RunJobs();
+            SelectAccessibilityProblemCategory( studio );
             Check( ReferenceEquals( list.Items.Single(), audit ) && list.SelectedItem is null && !open.IsEnabled,
                 "The accessibility category kept a validation row selected or failed to show the audited finding" );
             // Issues #470 and #464: Previous and Next follow the explicitly selected audit category and reveal its source range.
@@ -319,6 +317,16 @@ internal sealed partial class GuiSuite
             Pump( studio.ProblemNavigationTask );
             Check( studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale && code.CaretOffset == caret,
                 "The shared table navigated to a stale accessibility finding" );
+
+            // Issue #470 (stale validation ribbon navigation): audit rows stay listed, but stepping cannot move through obsolete ranges.
+            SelectAccessibilityProblemCategory( studio );
+            Check( ReferenceEquals( list.Items.Single(), finding ) && studio.CommandUnavailable( "problem-previous" ) == UiText.AccessibilityFindingsStale &&
+                studio.CommandUnavailable( "problem-next" ) == UiText.AccessibilityFindingsStale && studio.Commands[ "problem-next" ].All( control => !control.IsEnabled ),
+                "Ribbon navigation stayed available for the stale audit" );
+            list.SelectedItem = null;
+            Execute( studio, "problem-next" );
+            Check( list.SelectedItem is null && code.CaretOffset == caret && studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale,
+                "The refused ribbon command selected or navigated to a stale audit row" );
             Check( buffer is { Draft: "<html", Error: not null } && Preserved( book, bytes ), "Audit navigation applied or lost the invalid draft" );
             studio.CloseTestSession();
             return;
@@ -342,6 +350,13 @@ internal sealed partial class GuiSuite
         studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityFinding?>( null );
         Execute( studio, "workspace-review", "validation", "accessibility-audit", "focus-validation" );
         return studio;
+    }
+
+    private static void SelectAccessibilityProblemCategory( StudioWindow studio )
+    {
+        var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
+        category.SelectedItem = category.Items.Single( option => option?.ToString() == UiText.RibbonAccessibilityAudit );
+        Dispatcher.UIThread.RunJobs();
     }
 
     /// <summary>
