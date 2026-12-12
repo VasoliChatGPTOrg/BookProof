@@ -8,6 +8,41 @@ internal sealed partial class ZoteroSuite
 {
     private async Task ConnectionChecks()
     {
+        // #659, #384 and #385: each library keeps its reader, even if the two sources use the same display name.
+        // Disconnecting a source while the other is still listing libraries must discard the disconnected results.
+        await Test( "The library list retains current readers and drops a source disconnected during enumeration",
+            async () =>
+        {
+            using var api = new SimulatedZoteroWeb();
+            var connected = false;
+            using var desktop = new ZoteroConnection( () => connected, value => connected = value,
+                () => new( new ScriptedTransport( _ => ZoteroAnswer( "[]" ) ) ) );
+            using var web = new ZoteroWebConnection( new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore ),
+                () => false, _ => true, () => new( api, disposeHandler: false ) );
+            var providers = new ReferenceProviders( desktop, web );
+            Check( !providers.AnyReadable && ( await providers.LibrariesAsync( CancellationToken.None ) ).IsEmpty && api.Requests.Count == 0,
+                "A disconnected source was contacted" );
+            desktop.Remember( true );
+            await web.ConnectAsync( SimulatedZoteroWeb.ValidKey, false, CancellationToken.None );
+            var libraries = await providers.LibrariesAsync( CancellationToken.None );
+            Check( providers.AnyReadable && libraries.Length > 1 && libraries[ 0 ].Source == ZoteroSource.Desktop &&
+                ReferenceEquals( libraries[ 0 ].Reader, desktop.Reader ) && libraries.Skip( 1 ).All( library =>
+                    library.Source == ZoteroSource.Web && ReferenceEquals( library.Reader, web.Reader ) ),
+                "A library lost its source or reader" );
+
+            api.Override = _ =>
+            {
+                desktop.Remember( false );
+                return null;
+            };
+            var remaining = await providers.LibrariesAsync( CancellationToken.None );
+            Check( !desktop.Connected && remaining.SequenceEqual( libraries.Skip( 1 ) ),
+                "Disconnecting the desktop during the web listing left its libraries available" );
+            await web.DisconnectAsync();
+            Check( !providers.AnyReadable && ( await providers.LibrariesAsync( CancellationToken.None ) ).IsEmpty,
+                "Disconnected libraries survived in the next listing" );
+        } );
+
         // #384, #659: the desktop session opens its transport on demand and keeps the last readable library list offline.
         await Test( "The desktop session connects on demand and keeps its libraries offline",
             async () =>

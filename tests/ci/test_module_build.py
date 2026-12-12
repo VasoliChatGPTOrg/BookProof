@@ -279,6 +279,8 @@ class ModuleBuildTests(unittest.TestCase):
         cases = {
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs': provider,
+            'src/BookProof.Zotero/ReferenceProviders.cs': provider,
+            'tests/BookProof.Zotero.Tests/ZoteroSuite.Connections.cs': provider,
             'src/BookProof.References/Import/BibTeXImport.cs': references,
             'src/BookProof.References/Providers/ReferenceLibraryReader.cs': references,
             'tests/BookProof.References.Tests/ReferenceSuite.cs': references,

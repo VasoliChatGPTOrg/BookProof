@@ -9,7 +9,7 @@
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false' Or '$(BookProofIncludeZotero)' == 'false'">
     <EmbeddedResource Remove="$(AppSources)References/ZoteroUiText*.resx" />
-    <Compile Remove="$(AppSources)References/Zotero*.cs;$(AppSources)References/ReferenceProviders.cs" />
+    <Compile Remove="$(AppSources)References/Zotero*.cs" />
     <Compile Remove="$(AppSources)Dialogs/References/Zotero/**/*.cs;$(AppSources)Studio/Structure/StudioWindow.ZoteroConnection.cs" />
   </ItemGroup>
 </Project>

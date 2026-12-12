@@ -31,7 +31,9 @@ class ZoteroEditionTests(unittest.TestCase):
         self.assertIn('References/ReferenceDialogs.cs', included & omitted)
         self.assertIn('Dialogs/References/ReferenceImportDialog.cs', included & omitted)
         self.assertIn('References/ZoteroDialogs.cs', included - omitted)
-        self.assertIn('References/ReferenceProviders.cs', included - omitted)
+        # #659: provider enumeration ships in the Zotero binary and must not be compiled again by either host.
+        self.assertNotIn('References/ReferenceProviders.cs', included | omitted)
+        self.assertIn('References/ZoteroModule.cs', included - omitted)
         self.assertTrue(any(path.startswith('Dialogs/References/Zotero/') for path in included))
         self.assertFalse(any('Zotero' in path for path in omitted))
 

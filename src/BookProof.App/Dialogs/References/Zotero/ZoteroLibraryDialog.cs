@@ -40,7 +40,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         Classes.Add( StudioClasses.PresentationDialog );
         var named = libraries.Select( library => library.Source ).Distinct().Count() > 1;
         DialogOption<int>[] scopes = [ .. libraries.Select( ( library, index ) =>
-            new DialogOption<int>( index, named ? UiText.Format( ZoteroUiText.ZoteroLibrarySourceName, library.Library.Name, library.Source ) : library.Library.Name ) ) ];
+            new DialogOption<int>( index, named ? UiText.Format( ZoteroUiText.ZoteroLibrarySourceName, library.Library.Name, SourceName( library.Source ) ) : library.Library.Name ) ) ];
         _library = ChoiceField( "ZoteroLibraryScope", scopes, 0, ZoteroUiText.ZoteroLibraryScope );
         _collection = ChoiceField( "ZoteroLibraryCollection", [ new DialogOption<string?>( null, ZoteroUiText.ZoteroAllItems ) ], null, ZoteroUiText.ZoteroLibraryCollection );
         _search = TextField( "ZoteroLibrarySearch", "", ZoteroUiText.ZoteroLibrarySearch );
@@ -64,6 +64,8 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
 
     /// <summary>Closing cancels the request in progress.</summary>
     public void Dispose() => _requests.Dispose();
+
+    private static string SourceName( ZoteroSource source ) => source == ZoteroSource.Desktop ? ZoteroUiText.ZoteroDesktopSource : ZoteroUiText.ZoteroWebSource;
 
     private ReferenceSourceLibrary Source => _libraries[ ( ( DialogOption<int> ) _library.SelectedItem! ).Value ];
 
