@@ -10,8 +10,7 @@ internal sealed class StudioRuntime : IDisposable
 {
     internal const string SettingsFileName = "appsettings.json";
     internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
-    private readonly ServiceProvider _provider;
-    private readonly IDisposable _configuration;
+    private readonly WorkspaceLifetime _lifetime;
 
     internal StudioOptions Options { get; }
     internal ReviewAnalysis Analysis { get; }
@@ -46,10 +45,9 @@ internal sealed class StudioRuntime : IDisposable
     internal CommandFailurePolicy Failures { get; }
     internal DraftStyleOptimizer StyleOptimizer { get; }
 
-    private StudioRuntime( ServiceProvider provider, IConfigurationRoot configuration )
+    private StudioRuntime( ServiceProvider provider, WorkspaceLifetime lifetime )
     {
-        _provider = provider;
-        _configuration = ( IDisposable ) configuration;
+        _lifetime = lifetime;
         Options = provider.GetRequiredService<IOptions<StudioOptions>>().Value;
         Analysis = provider.GetRequiredService<ReviewAnalysis>();
         Search = provider.GetRequiredService<DocumentSearch>();
@@ -106,6 +104,12 @@ internal sealed class StudioRuntime : IDisposable
             ?? throw new InvalidDataException( EmbeddedSettingsName );
         var configuration = new ConfigurationBuilder().AddJsonStream( defaults )
             .AddJsonFile( Path.Combine( configurationDirectory ?? AppContext.BaseDirectory, SettingsFileName ), optional: true, reloadOnChange: false ).Build();
+        return WorkspaceLifetime.Create( ( IDisposable ) configuration, () => Compose( configuration, analysis, configure ),
+            static ( provider, lifetime ) => new StudioRuntime( provider, lifetime ) );
+    }
+
+    private static ServiceProvider Compose( IConfiguration configuration, ReviewAnalysis? analysis, Action<IServiceCollection>? configure )
+    {
         var services = new ServiceCollection();
         services.AddSingleton<IConfiguration>( configuration );
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )
@@ -133,37 +137,8 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
-        ServiceProvider? provider = null;
-        try
-        {
-            provider = ModuleComposition.Build( services, FullStudioModules.Modules, configure );
-            return new( provider, configuration );
-        }
-        catch ( Exception startupFailure )
-        {
-            try
-            {
-                DisposeResources( provider, ( IDisposable ) configuration );
-            }
-            catch ( Exception disposalFailure )
-            {
-                throw new AggregateException( startupFailure, disposalFailure );
-            }
-            throw;
-        }
+        return ModuleComposition.Build( services, FullStudioModules.Modules, configure );
     }
 
-    public void Dispose() => DisposeResources( _provider, _configuration );
-
-    private static void DisposeResources( ServiceProvider? provider, IDisposable configuration )
-    {
-        try
-        {
-            provider?.Dispose();
-        }
-        finally
-        {
-            configuration.Dispose();
-        }
-    }
+    public void Dispose() => _lifetime.Dispose();
 }

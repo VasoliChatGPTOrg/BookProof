@@ -116,14 +116,7 @@ public static class ModuleComposition
         }
         catch ( Exception startupFailure )
         {
-            try
-            {
-                provider.Dispose();
-            }
-            catch ( Exception disposalFailure )
-            {
-                throw new AggregateException( startupFailure, disposalFailure );
-            }
+            WorkspaceLifetime.Release( provider, null, startupFailure );
             throw;
         }
     }

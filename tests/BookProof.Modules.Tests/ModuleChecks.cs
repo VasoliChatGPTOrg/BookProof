@@ -207,6 +207,7 @@ internal static partial class ModuleChecks
                 }
                 Check( false, "A failed module returned a workspace container" );
             } );
+        LifetimeChecks( Test );
         CommandChecks( Test );
         SearchChecks( Test );
         return failed == 0 ? 0 : 1;
