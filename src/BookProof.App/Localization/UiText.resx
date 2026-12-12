@@ -3863,6 +3863,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ContentCommandScopeInvalid" xml:space="preserve">
     <value>The content command “{0}” must declare a supported source capability.</value>
   </data>
+  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
+    <value>Content command '{0}' is missing a handler for a required source capability.</value>
+  </data>
   <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
     <value>A module places command "{0}" on "{1}", but the command or the surface is unknown.</value>
   </data>

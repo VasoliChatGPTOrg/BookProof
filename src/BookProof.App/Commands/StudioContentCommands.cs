@@ -62,6 +62,13 @@ internal sealed class StudioContentCommandRegistry
             Register( handler, ContentCommandScope.Writable );
         }
         Ids = [ .. _bindings.Keys.Select( key => key.Id ).Distinct( StringComparer.Ordinal ) ];
+        foreach ( var definition in definitions )
+        {
+            if ( definition.RequiredContentScope is { } scope )
+            {
+                VerifyRequiredScope( definition, scope );
+            }
+        }
     }
 
     internal ImmutableArray<IStudioContentCommand> Handlers { get; }
@@ -69,6 +76,23 @@ internal sealed class StudioContentCommandRegistry
     internal ImmutableArray<string> Ids { get; }
 
     internal IStudioContentCommand? Resolve( string id, ContentCommandScope scope ) => _bindings.GetValueOrDefault( ( id, scope ) );
+
+    private void VerifyRequiredScope( CommandDefinition definition, ContentCommandScope scope )
+    {
+        if ( scope is not ( ContentCommandScope.ReadOnly or ContentCommandScope.Writable or ContentCommandScope.All ) )
+        {
+            throw new InvalidOperationException( UiText.Format( UiText.ContentCommandScopeInvalid, definition.Id ) );
+        }
+        var readable = Resolve( definition.Id, ContentCommandScope.ReadOnly );
+        var writable = Resolve( definition.Id, ContentCommandScope.Writable );
+        if ( definition.MissingHandlerReason is not null && readable is null && writable is null )
+            return;
+        if ( scope.HasFlag( ContentCommandScope.ReadOnly ) && readable is null ||
+             scope.HasFlag( ContentCommandScope.Writable ) && writable is null )
+        {
+            throw new InvalidOperationException( UiText.Format( UiText.ContentCommandRequiredHandlerMissing, definition.Id ) );
+        }
+    }
 
     private void Register( IStudioContentCommand handler, ContentCommandScope scope )
     {

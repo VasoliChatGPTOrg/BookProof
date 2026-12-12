@@ -9,7 +9,8 @@ internal sealed class DictionaryModule : IBookProofModule, IStudioCommandModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "dictionary" ), Capabilities: [ new( DictionaryLookupCommand.CommandId ) ] );
 
-    public IEnumerable<CommandDefinition> Definitions => [ new( DictionaryLookupCommand.CommandId, DictionaryUiText.DictionaryLookupCommandTitle, UiText.Review, Icon: "dictionary" ) ];
+    public IEnumerable<CommandDefinition> Definitions =>
+        [ new( DictionaryLookupCommand.CommandId, DictionaryUiText.DictionaryLookupCommandTitle, UiText.Review, Icon: "dictionary", RequiredContentScope: ContentCommandScope.All ) ];
 
     public IEnumerable<( StudioCommandSurface Surface, string Id )> Placements =>
     [

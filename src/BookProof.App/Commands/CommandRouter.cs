@@ -10,10 +10,11 @@ internal enum CommandTone
 
 /// <summary>
 /// A command's identity, presentation and optional shortcut. A localized missing-handler reason allows the command
-/// to be declared by an edition even when the appropriate feature module is absent.
+/// to be declared by an edition even when the appropriate feature module is absent. A content feature may also
+/// declare the source capabilities its handlers must cover.
 /// </summary>
 internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null,
-    CommandTone Tone = CommandTone.Neutral, string? Icon = null, string? MissingHandlerReason = null );
+    CommandTone Tone = CommandTone.Neutral, string? Icon = null, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null );
 
 internal enum ShortcutScope
 {

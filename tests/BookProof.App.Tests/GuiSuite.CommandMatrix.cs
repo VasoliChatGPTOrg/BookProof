@@ -178,6 +178,48 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Issues #646 and #652: installed commands cover all declared source capabilities before Studio creates a window.
+        Test( "Module command startup distinguishes complete providers from missing and partial providers",
+            () =>
+        {
+            const string id = "test-required-content";
+            CommandDefinition required = new( id, "Content", "Fixture", RequiredContentScope: ContentCommandScope.All );
+            var optional = required with
+            {
+                MissingHandlerReason = UiText.ContentCommandUnavailableForSource
+            };
+            var readable = new ScopedContentCommand( id, ContentCommandScope.ReadOnly );
+            var writable = new ScopedContentCommand( id, ContentCommandScope.Writable );
+            StudioContentCommandRegistry complete = new( [ readable, writable ], [ required ] );
+            StudioContentCommandRegistry absent = new( [], [ optional ] );
+            Check( complete.Ids.SequenceEqual( [ id ] ) && absent.Ids.IsEmpty,
+                "A complete provider must be registered and an absent optional provider must remain unbound" );
+
+            var missing = UiText.Format( UiText.ContentCommandRequiredHandlerMissing, id );
+            Rejects( required, [], missing );
+            Rejects( required, [ writable ], missing );
+            Rejects( optional, [ readable ], missing );
+            Rejects( required with
+            {
+                RequiredContentScope = 0
+            }, [ readable, writable ], UiText.Format( UiText.ContentCommandScopeInvalid, id ) );
+            return;
+
+            void Rejects( CommandDefinition definition, ScopedContentCommand[] handlers, string expected )
+            {
+                try
+                {
+                    _ = new StudioContentCommandRegistry( handlers, [ definition ] );
+                }
+                catch ( InvalidOperationException error )
+                {
+                    Check( error.Message == expected, "The provider failed with an unexpected diagnostic" );
+                    return;
+                }
+                throw new CheckFailedException( "An incomplete or invalid provider passed startup validation" );
+            }
+        } );
+
         // Issues #646 and #652: placement metadata is checked before rendering any command surface. A command can
         // be shared between surfaces, while every placement still needs a valid surface and an exact catalog ID.
         Test( "Module placements accept shared commands and refuse duplicate placements and unknown commands or surfaces",

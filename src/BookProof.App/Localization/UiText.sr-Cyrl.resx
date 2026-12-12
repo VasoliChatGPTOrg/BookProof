@@ -3864,6 +3864,9 @@ ID: {1}
   <data name="ContentCommandScopeInvalid" xml:space="preserve">
     <value>Команда за садржај „{0}” мора да наведе подржану могућност извора.</value>
   </data>
+  <data name="ContentCommandRequiredHandlerMissing" xml:space="preserve">
+    <value>Команди за садржај „{0}“ недостаје руковалац за обавезну могућност извора.</value>
+  </data>
   <data name="ModuleCommandPlacementInvalid" xml:space="preserve">
     <value>Модул поставља команду „{0}“ на „{1}“, али команда или место приказа нису познати.</value>
   </data>
