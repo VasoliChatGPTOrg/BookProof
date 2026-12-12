@@ -75,6 +75,11 @@ internal sealed partial class GuiSuite
                 Find<TextBox>( preview, "BibliographyHeading" ).Text == UiText.BibliographyDefaultHeading &&
                 DialogText( preview, "BibliographySummary" ) == UiText.Format( UiText.BibliographySummary, 2, 2 ),
                 "The dialog did not preview the two cited editions in APA: " + string.Join( " | ", entries ) );
+            // Issue #393 (valid XHTML): a bad heading disables confirmation and gives the reason while the preview stays open.
+            Find<TextBox>( preview, "BibliographyHeading" ).Text = "Sources\u0001";
+            Dispatcher.UIThread.RunJobs();
+            Check( !Find<Button>( preview, "BibliographyInsert" ).IsEnabled &&
+                DialogText( preview, "BibliographySummary" ) == CoreErrorText.BibliographyHeadingInvalidCharacters );
             InvokeTextDialogButton( preview, UiText.Cancel, cancelling );
             Check( buffer.Draft == before && studio.Session.HistoryCount == history && !studio.Session.Dirty, "Cancelling changed the draft or the project" );
 

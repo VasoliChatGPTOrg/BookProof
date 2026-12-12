@@ -35,10 +35,9 @@ public static partial class BibliographyGeneration
     public static GeneratedBibliography Prepare( CitationScope scope, CitationStyleChoice choice, string heading,
         int headingLevel = BibliographySettings.DefaultHeadingLevel, CancellationToken ct = default )
     {
-        var trimmed = heading.Trim();
-        if ( trimmed.Length is 0 or > MaximumHeadingLength )
+        if ( BibliographySettings.HeadingProblem( heading ) is { } problem )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.BibliographyHeadingInvalid, MaximumHeadingLength ) );
+            throw new BookOperationRefusedException( problem );
         }
         ArgumentOutOfRangeException.ThrowIfLessThan( headingLevel, BibliographySettings.MinimumHeadingLevel );
         ArgumentOutOfRangeException.ThrowIfGreaterThan( headingLevel, BibliographySettings.MaximumHeadingLevel );
@@ -55,7 +54,7 @@ public static partial class BibliographyGeneration
         ImmutableArray<CslBibliographyEntry> entries = [ .. rendering.Bibliography.Where( entry => entry.Text.Length > 0 ) ];
         return entries.IsEmpty
             ? throw new BookOperationRefusedException( ErrorText.BibliographyIsEmpty )
-            : new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings, headingLevel );
+            : new( heading.Trim(), rendering.Language, entries, scope.Unresolved, rendering.Findings, headingLevel );
     }
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>

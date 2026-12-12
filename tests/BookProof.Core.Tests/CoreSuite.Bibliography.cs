@@ -273,6 +273,11 @@ internal sealed partial class CoreSuite
                 BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, " " ), ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength ) );
                 BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, new string( 'L', BibliographyGeneration.MaximumHeadingLength + 1 ) ),
                     ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength ) );
+                // Issue #393 (valid XHTML): refuse invalid characters before rendering, and escape plain text while keeping supplementary Unicode.
+                BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, "Sources\u0001" ), ErrorText.BibliographyHeadingInvalidCharacters );
+                var plainHeading = BibliographyGeneration.Prepare( scope, apa, "  Извори < & \U0001F4DA  " );
+                var withHeading = BibliographyGeneration.InsertAtEnd( revision.GetDocumentSource( "a.xhtml" ), plainHeading ).Text;
+                Check( withHeading.Contains( "<h2>Извори &lt; &amp; \U0001F4DA</h2>", StringComparison.Ordinal ) );
                 var citationOnly = CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( CslStyleSource( "<text variable='title'/>" ) ) );
                 BibliographyRefused( () => BibliographyGeneration.Prepare( scope, new( citationOnly, null ), "Literatura" ),
                     ErrorText.Format( ErrorText.BibliographyStyleHasNone, citationOnly.Title ) );

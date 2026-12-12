@@ -1868,6 +1868,9 @@ AFTER
   <data name="BibliographyHeadingInvalid" xml:space="preserve">
     <value>Enter a bibliography heading of at most {0} characters.</value>
   </data>
+  <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
+    <value>A bibliography heading cannot contain characters that are invalid in XHTML.</value>
+  </data>
   <data name="BibliographyAlreadyInDocument" xml:space="preserve">
     <value>This document already holds the generated bibliography, and a book holds one. Edit or remove it before generating another.</value>
   </data>

@@ -1,3 +1,5 @@
+using System.Xml;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>Where Insert bibliography places the generated bibliography.</summary>
@@ -38,8 +40,24 @@ public sealed record BibliographySettings( string Heading, int HeadingLevel = Bi
     /// <summary>The heading element name of a level from <see cref="MinimumHeadingLevel"/> to <see cref="MaximumHeadingLevel"/>.</summary>
     public static string TagFor( int level ) => HtmlGrammar.Headings[ level - MinimumHeadingLevel ];
 
-    /// <summary>A heading that is not blank and within the generation limit, a level from h1 to h6 and a known placement.</summary>
-    internal bool IsValid => !string.IsNullOrWhiteSpace( Heading ) && Heading.Trim().Length <= BibliographyGeneration.MaximumHeadingLength &&
+    /// <summary>The localized reason a heading cannot be written as XHTML text, or null when it can be used.</summary>
+    public static string? HeadingProblem( string? heading )
+    {
+        if ( heading?.Trim() is not { Length: > 0 and <= BibliographyGeneration.MaximumHeadingLength } trimmed )
+            return ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength );
+        try
+        {
+            XmlConvert.VerifyXmlChars( trimmed );
+            return null;
+        }
+        catch ( XmlException )
+        {
+            return ErrorText.BibliographyHeadingInvalidCharacters;
+        }
+    }
+
+    /// <summary>A heading that can be written as XHTML text, a level from h1 to h6 and a known placement.</summary>
+    internal bool IsValid => HeadingProblem( Heading ) is null &&
         HeadingLevel >= MinimumHeadingLevel && HeadingLevel <= MaximumHeadingLevel && Enum.IsDefined( Placement ) &&
         !AdditionalItems.IsDefault && AdditionalItems.All( key => key is { IsValid: true } ) &&
         AdditionalItems.Distinct().Count() == AdditionalItems.Length;

@@ -1869,6 +1869,9 @@
   <data name="BibliographyHeadingInvalid" xml:space="preserve">
     <value>Унесите наслов библиографије од највише {0} знакова.</value>
   </data>
+  <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
+    <value>Наслов библиографије не може да садржи знакове који нису дозвољени у XHTML-у.</value>
+  </data>
   <data name="BibliographyAlreadyInDocument" xml:space="preserve">
     <value>Овај документ већ садржи генерисану библиографију, а књига има само једну. Измените је или уклоните пре него што генеришете нову.</value>
   </data>

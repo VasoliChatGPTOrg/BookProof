@@ -25,7 +25,9 @@ internal sealed class BibliographyDialog : StudioDialog
         {
             entries.Add( UiText.Format( UiText.BibliographyMoreEntries, preview.Entries.Length - PreviewedEntries ) );
         }
-        var insert = Register( "BibliographyInsert", PrimaryButton( UiText.BibliographyInsert, () => heading.Text?.Trim() ) );
+        var insert = Register( "BibliographyInsert", PrimaryButton( UiText.BibliographyInsert,
+            () => BibliographySettings.HeadingProblem( heading.Text ) is null ? heading.Text?.Trim() : null ) );
+        var summaryText = Register( "BibliographySummary", WrappedText( summary ) );
 
         var headingLabel = new TextBlock
         {
@@ -38,11 +40,16 @@ internal sealed class BibliographyDialog : StudioDialog
         };
         var fields = FormFields( headingLabel,
             heading,
-            Register( "BibliographySummary", WrappedText( summary ) ),
+            summaryText,
             entriesTitle,
             Register( "BibliographyEntries", WrappedText( string.Join( Environment.NewLine, entries ) ) ),
             Register( "BibliographyFindings", WrappedText( CitationStyleDialog.FindingsText( preview.Findings ) ) ) );
         Content = ScrollingForm( [ DialogTitle( Title ), Register( "BibliographyIntro", WrappedText( intro ) ) ], insert, fields );
-        heading.TextChanged += ( _, _ ) => insert.IsEnabled = heading.Text?.Trim() is { Length: > 0 and <= BibliographyGeneration.MaximumHeadingLength };
+        heading.TextChanged += ( _, _ ) =>
+        {
+            var problem = BibliographySettings.HeadingProblem( heading.Text );
+            insert.IsEnabled = problem is null;
+            summaryText.Text = problem ?? summary;
+        };
     }
 }

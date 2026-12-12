@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core.Localization;
-
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
@@ -81,7 +79,7 @@ internal sealed class BibliographySettingsDialog : StudioDialog
 
     private object? Settings()
     {
-        if ( Heading.Length is 0 or > BibliographyGeneration.MaximumHeadingLength )
+        if ( BibliographySettings.HeadingProblem( Heading ) is not null )
             return null;
         var selected = _additionalItems.SelectedItems?.OfType<ViewChoice<BibliographicKey>>().ToHashSet() ?? [];
         return new BibliographySettings( Heading, Level, Placement )
@@ -103,11 +101,11 @@ internal sealed class BibliographySettingsDialog : StudioDialog
     /// <summary>Shows the heading markup the settings write and where Insert bibliography places it; Use needs a valid heading.</summary>
     private void Changed()
     {
-        var valid = Heading.Length is > 0 and <= BibliographyGeneration.MaximumHeadingLength;
-        _use.IsEnabled = valid;
-        if ( !valid )
+        var problem = BibliographySettings.HeadingProblem( Heading );
+        _use.IsEnabled = problem is null;
+        if ( problem is not null )
         {
-            _preview.Text = ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength );
+            _preview.Text = problem;
             return;
         }
 

@@ -82,6 +82,11 @@ internal sealed partial class CoreSuite
                     {
                         Heading = new string( 'L', BibliographyGeneration.MaximumHeadingLength + 1 )
                     },
+                    // Issues #392 and #393: saved heading options must remain safe to use in generated XHTML.
+                    settings with
+                    {
+                        Heading = "Sources\u0001"
+                    },
                     settings with
                     {
                         HeadingLevel = BibliographySettings.MinimumHeadingLevel - 1
