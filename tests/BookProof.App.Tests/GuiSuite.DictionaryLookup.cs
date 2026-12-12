@@ -176,8 +176,14 @@ internal sealed partial class GuiSuite
         Check( !online.IsEnabled, "The online page is offered without a word" );
         Check( studio.Links.Opened.Count == 0, "Looking words up opened an address: " + string.Join( ", ", studio.Links.Opened ) );
 
+        // Issues #440 and #653: a null record in stored preferences must not block lookup in the remaining dictionaries.
+        var savedSources = File.ReadAllText( preferenceFile.SettingsPath );
+        var damagedSources = savedSources.Insert( savedSources.IndexOf( '[' ) + 1, "null," );
+        File.WriteAllText( preferenceFile.SettingsPath, damagedSources );
         var restarted = Restarted();
         Check( restarted is { Available.Length: 2, Unavailable.IsEmpty: true }, "The remembered dictionaries are not read again from their files" );
+        Check( File.ReadAllText( preferenceFile.SettingsPath ) == damagedSources, "Loading the valid dictionaries rewrote the preferences" );
+        File.WriteAllText( preferenceFile.SettingsPath, savedSources );
         File.Delete( serbian );
         var missing = Restarted();
         Check( missing is { Available: [ { Info.Name: "english" } ], Unavailable: [ { Source.Path: var lost, Reason.Length: > 0 } ] } && lost == serbian,

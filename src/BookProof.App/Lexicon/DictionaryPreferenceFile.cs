@@ -22,6 +22,6 @@ internal sealed class DictionaryPreferenceFile( StudioAppearance appearance ) : 
     public bool TryWrite( LexicalDictionarySource[] sources ) => _store.TryWrite( sources );
 
     private static LexicalDictionarySource[] Distinct( LexicalDictionarySource[] sources ) => [ .. sources
-        .Where( source => !string.IsNullOrWhiteSpace( source.Path ) )
+        .Where( source => source is not null && !string.IsNullOrWhiteSpace( source.Path ) )
         .DistinctBy( source => source.Path, StringComparer.Ordinal ) ];
 }
