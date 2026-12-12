@@ -72,7 +72,10 @@ if grep -Eq '^package:com\.google\.android\.gms[[:space:]]*$' "$output/play-serv
 fi
 
 adb shell getprop ro.build.fingerprint >"$output/device.txt"
-adb install "$apk" >"$output/install.log"
+if ! timeout 120 adb install "$apk" >"$output/install.log" 2>&1; then
+    printf 'The Android APK failed to install. See install.log.\n' >&2
+    exit 1
+fi
 adb shell wm dismiss-keyguard
 activity=$(adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$package" | tail -n 1 | tr -d '\r')
 if [[ $activity != "$package/"* ]]; then
@@ -80,8 +83,8 @@ if [[ $activity != "$package/"* ]]; then
     exit 1
 fi
 
-adb shell am start -W -n "$activity" --ez "$package.demo" true >"$output/launch.log"
-if ! grep -Eq '^Status: ok[[:space:]]*$' "$output/launch.log"; then
+if ! timeout 40 adb shell am start -W -n "$activity" --ez "$package.demo" true >"$output/launch.log" 2>&1 ||
+    ! grep -Eq '^Status: ok[[:space:]]*$' "$output/launch.log"; then
     printf 'The Android activity failed to start. See launch.log.\n' >&2
     exit 1
 fi
@@ -100,5 +103,11 @@ if ! grep -E 'mResumedActivity|topResumedActivity' "$output/activities.txt" | gr
     printf 'BookProof did not remain in the foreground. See activities.txt.\n' >&2
     exit 1
 fi
-adb exec-out screencap -p >"$output/workspace.png"
+screenshot="$output/workspace.png.partial"
+if ! timeout 20 adb exec-out screencap -p >"$screenshot" 2>"$output/screenshot.log" ||
+    ! cmp -s -n 8 "$screenshot" <(printf '\211PNG\r\n\032\n'); then
+    printf 'The emulator did not produce a PNG screenshot. See screenshot.log.\n' >&2
+    exit 1
+fi
+mv -- "$screenshot" "$output/workspace.png"
 printf 'PASS Android 12 AOSP startup (PID %s)\n' "$app_pid"

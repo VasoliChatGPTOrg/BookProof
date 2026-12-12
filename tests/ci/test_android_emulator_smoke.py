@@ -26,7 +26,12 @@ case "$*" in
     else
       printf 'package:com.google.android.gms.test\r\n'
     fi ;;
-  install*) printf 'Success\n' ;;
+  install*)
+    if [[ $BOOKPROOF_SMOKE_TEST == 'install-failed' ]]; then
+      printf 'adb: install failed\n' >&2
+      exit 1
+    fi
+    printf 'Success\n' ;;
   'shell cmd package resolve-activity'*) printf 'org.bookproof.app/.MainActivity\n' ;;
   'shell am start -W -n org.bookproof.app/.MainActivity --ez org.bookproof.app.demo true')
     printf 'Status: ok\n' ;;
@@ -38,7 +43,12 @@ case "$*" in
     printf '42\n' ;;
   'shell dumpsys activity activities')
     printf 'mResumedActivity: ActivityRecord{a1 u0 org.bookproof.app/.MainActivity}\n' ;;
-  'exec-out screencap -p') printf 'screenshot fixture' ;;
+  'exec-out screencap -p')
+    if [[ $BOOKPROOF_SMOKE_TEST == 'bad-screenshot' ]]; then
+      printf 'no framebuffer';
+    else
+      printf '\\211PNG\\r\\n\\032\\nscreenshot fixture';
+    fi ;;
   'logcat -d -t 600') printf 'application logs\n' ;;
 esac
 """
@@ -82,7 +92,8 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
             apk.touch()
             env = {**os.environ, 'ANDROID_HOME': '', 'PATH': str(root) + os.pathsep + os.environ['PATH'], 'BOOKPROOF_SMOKE_TEST': scenario}
             result = subprocess.run(['bash', str(SCRIPT), str(apk), str(output)], capture_output=True, text=True, env=env, timeout=15)
-            return result, {path.name: path.read_text(encoding='utf-8') for path in output.iterdir()}
+            return result, {path.name: path.read_bytes() if path.suffix == '.png' else path.read_text(encoding='utf-8')
+                            for path in output.iterdir()}
 
     # Issue #575 requires the installable APK to start on Android without Google Play services and publish a
     # screenshot and logs. The launch must explicitly request the demo on the Android 12 AOSP image.
@@ -97,7 +108,20 @@ class AndroidEmulatorSmokeTests(unittest.TestCase):
         self.assertIn('Status: ok', artifacts['launch.log'])
         self.assertIn('org.bookproof.app/.MainActivity', artifacts['activities.txt'])
         self.assertIn('application logs', artifacts['logcat.txt'])
-        self.assertIn('workspace.png', artifacts)
+        self.assertTrue(artifacts['workspace.png'].startswith(b'\x89PNG\r\n\x1a\n'))
+
+    # Issue #575 requires the installed APK and a screenshot. Keep diagnostics when either step fails.
+    def test_rejects_a_failed_install_or_non_png_screenshot(self):
+        for scenario, message, diagnostic, detail in (
+                ('install-failed', 'failed to install', 'install.log', 'adb: install failed'),
+                ('bad-screenshot', 'did not produce a PNG', 'workspace.png.partial', 'no framebuffer')):
+            with self.subTest(scenario=scenario):
+                result, artifacts = self.run_smoke(scenario)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                self.assertIn(detail, artifacts[diagnostic])
+                self.assertIn('logcat.txt', artifacts)
+                self.assertNotIn('workspace.png', artifacts)
 
     # Issue #575 requires startup on a Play-services-free device. An image with GMS or an app that exits
     # must fail while preserving log evidence for diagnosis.
