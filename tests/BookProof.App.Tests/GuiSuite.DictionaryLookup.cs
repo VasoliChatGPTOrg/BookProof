@@ -29,6 +29,27 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+    // #653 and #440: restarting from legacy preferences must not import a single dictionary twice through path aliases.
+    private void DictionarySourceChecks() => Test( "Dictionary preferences load one copy of an aliased dictionary after restart",
+        () =>
+        {
+            var folder = Directory.CreateDirectory( Path.Combine( TempDirectory, "dictionary-restart" ) ).FullName;
+            var appearance = new StudioAppearance( Path.Combine( folder, "appearance.json" ) );
+            var path = WriteLexicon( folder, "bilingual", ( "bank", "land beside a river" ) );
+            var alias = Path.Combine( folder, ".", Path.GetFileName( path ) );
+            var settings = new DictionaryPreferenceFile( appearance );
+            Check( settings.SettingsPath == Path.Combine( folder, "lexical-dictionaries.json" ) &&
+                settings.TryWrite( [ new( path, "en" ), new( alias, "sr" ) ] ), "Could not save the existing dictionary preferences" );
+
+            var library = new LexicalDictionaryLibrary( new DictionaryPreferenceFile( appearance ), LanguageTag.Normalize );
+            var loading = library.LoadAsync( CancellationToken.None );
+            Pump( loading );
+            Check( loading.Result is { Available: [ { Info.Language: "en" } ], Unavailable.IsEmpty: true },
+                "The first saved language was lost or the dictionary was loaded more than once" );
+            Check( library.Remove( alias ) && new DictionaryPreferenceFile( appearance ).Current.Count == 0 && File.Exists( path ),
+                "Removing by alias must forget the source without deleting the dictionary" );
+        } );
+
     private void StaleDictionaryLookupChecks()
     {
         // Issues #440 and #653: an explicit online lookup still belongs to the document and command that showed the dialog.

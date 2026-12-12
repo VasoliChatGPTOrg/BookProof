@@ -582,6 +582,9 @@ internal static partial class LexiconChecks
         await Test( "An import for a superseded source leaves no dictionary or status behind",
             () => InLexiconFolder( SupersededImport ) );
 
+        // #653 and #440: package upgrades must keep existing dictionaries in order, including unavailable paths.
+        await Test( "Saved dictionary paths keep their first language across upgrades", () => InLexiconFolder( SavedSources ) );
+
         await Test( "StarDict articles retain words and literal text without leaking markup attributes", () => InLexiconFolder( ArticleText ) );
         await Test( "Lookup rows and partial failures use the current dictionary language", LocalizedRows );
 

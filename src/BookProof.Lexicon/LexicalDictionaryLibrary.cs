@@ -96,6 +96,12 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         }
     }
 
+    /// <summary>Keep the first saved language for each dictionary, using the same path identity as import and removal.</summary>
+    public static LexicalDictionarySource[] NormalizeSources( LexicalDictionarySource?[] sources ) => [ .. sources
+        .OfType<LexicalDictionarySource>()
+        .Where( source => !string.IsNullOrWhiteSpace( source.Path ) )
+        .DistinctBy( source => PathKey( source.Path ), PathComparer ) ];
+
     /// <summary>Normalizes absolute aliases while leaving unavailable legacy paths removable as saved.</summary>
     private static string PathKey( string path )
     {
