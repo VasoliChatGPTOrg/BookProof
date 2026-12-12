@@ -129,6 +129,11 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // #393, #659: a citation deleted in another open chapter must disappear from both the preview and
+        // the bibliography inserted at the Code caret. Undo affects only the insertion in the target chapter.
+        Test( "Caret bibliography respects a draft removing the only citation of an edition in another chapter",
+            CaretBibliographyWithChapterDraft );
+
         // Issue #393 (native insertion at the actual caret, before the next block, with one Undo): the Design
         // editor uses document positions for the same References command and keeps the neighboring citations.
         Test( "Insert bibliography from Design keeps the surrounding paragraphs and undoes in one step",
@@ -166,6 +171,32 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == before && !studio.Session.HasDrafts, "One Undo did not restore the original Design source" );
             studio.CloseTestSession();
         } );
+    }
+
+    private void CaretBibliographyWithChapterDraft()
+    {
+        var ( studio, _, _, revision, library, history ) = OpenBibliographyBaseline();
+        PlaceCodeCaret( studio, BookSide.Revision, "second.xhtml", "<p id='target-paragraph'>", 0 );
+        var session = studio.Session;
+        var chapter = session.Open( BookSide.Revision, "book.xhtml" );
+        var edited = chapter.Draft.Replace( "(Kant, 1793)", "…", StringComparison.Ordinal );
+        session.UpdateDraft( chapter, edited );
+        var target = session.Open( BookSide.Revision, "second.xhtml" );
+        var before = target.Draft;
+
+        var ( dialog, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+        var entries = DialogText( dialog, "BibliographyEntries" );
+        InvokeTextDialogButton( dialog, ReferenceUiText.BibliographyInsert, inserting );
+        Check( entries.Contains( "1790", StringComparison.Ordinal ) && !entries.Contains( "1793", StringComparison.Ordinal ),
+            "The caret preview retained the deleted citation: " + entries );
+        Check( target.Draft.Contains( "1790", StringComparison.Ordinal ) && !target.Draft.Contains( "1793", StringComparison.Ordinal ),
+            "The inserted entries differed from the cited editions in the drafts" );
+
+        Execute( studio, "undo" );
+        Check( target.Draft == before && chapter.Modified && chapter.Draft == edited && session.HistoryCount == history &&
+               ReferenceEquals( session.Project.Citations, library ) && Preserved( session.Project.After!, revision ),
+            "Undo changed the earlier chapter edit, the library or the committed book" );
+        studio.CloseTestSession();
     }
 
     // Issue #393 (native command and dialog): the bibliography dialog with its heading, the cited entries and the processor's

@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core.Localization;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -8,7 +6,7 @@ public sealed partial class StudioWindow
     private const string BibliographySettingsCommand = "bibliography-settings";
 
     /// <summary>The project's saved bibliography settings, or the defaults: the localized heading as h2 at the caret, as #393 inserted it.</summary>
-    private BibliographySettings ProjectBibliographySettings => Session.Project.Citations.Bibliography ?? new( ReferenceUiText.BibliographyDefaultHeading );
+    private BibliographySettings ProjectBibliographySettings => BibliographyPreview.Settings( Session.Project.Citations );
 
     /// <summary>
     /// Why Insert bibliography is unavailable. At the caret it needs an editable spine document; placed at the end of the book or in
@@ -36,13 +34,8 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var path = context.Selection.Source.Buffer.Path;
-        if ( await AskBibliographyAsync( style => UiText.Format( ReferenceUiText.BibliographyIntro, style, path ), work, Current, path ) is not { } bibliography )
+        if ( await AskBibliographyAsync( work, Current, path ) is not { } bibliography )
             return;
-        if ( !Current() )
-        {
-            GlobalStatus.Text = ReferenceUiText.BibliographyContextChanged;
-            return;
-        }
 
         await TransformContentAsync( context.Selection,
             ( source, anchor, active, ct ) => BibliographyGeneration.Insert( context.Selection.Source.Book, source, anchor, active, bibliography, ct ),
@@ -62,23 +55,11 @@ public sealed partial class StudioWindow
         if ( CommandRefused( InsertBibliographyCommand ) )
             return;
         var session = Session;
-        var ( library, revision ) = ( session.Project.Citations, session.Project.After! );
+        var library = session.Project.Citations;
         var version = session.ChangeVersion;
         var placement = ProjectBibliographySettings.Placement;
-        if ( revision.Documents.LastOrDefault( document => revision.CanEditSource( document.Path ) )?.Path is not { } last )
-        {
-            GlobalStatus.Text = ErrorText.BibliographyNeedsEditableDocument;
+        if ( await AskBibliographyAsync( work, Current ) is not { } bibliography )
             return;
-        }
-
-        var intro = placement == BibliographyPlacement.EndOfBook ? ReferenceUiText.BibliographyIntroEndOfBook : ReferenceUiText.BibliographyIntroOwnDocument;
-        if ( await AskBibliographyAsync( style => UiText.Format( intro, style, last ), work, Current ) is not { } bibliography )
-            return;
-        if ( !Current() )
-        {
-            GlobalStatus.Text = ReferenceUiText.BibliographyContextChanged;
-            return;
-        }
 
         var path = await session.PlaceBibliographyAsync( bibliography, placement, work.Token );
         await RefreshAfterDraftEditAsync();
@@ -90,42 +71,33 @@ public sealed partial class StudioWindow
             session.ChangeVersion == version;
     } );
 
-    /// <summary>
-    /// Previews the bibliography of the cited records in the project style with the saved heading and asks to insert it; returns it with
-    /// the heading the reader confirmed, or null when the book already holds one, the reader cancelled or the work is no longer current.
-    /// <paramref name="intro"/> describes where it goes for the title of the style.
-    /// </summary>
-    private async Task<GeneratedBibliography?> AskBibliographyAsync( Func<string, string> intro, LatestOperation.Ticket work, Func<bool> current, string? caretDocument = null )
+    /// <summary>Keep both the preview and the confirmed heading tied to the original editor context.</summary>
+    private async Task<GeneratedBibliography?> AskBibliographyAsync( LatestOperation.Ticket work, Func<bool> current, string? caretDocument = null )
     {
-        var library = Session.Project.Citations;
-        var revision = Session.Project.After!;
-        var settings = ProjectBibliographySettings;
-        // The project style comes from the one style seam; a saved style that cannot be resolved refuses with its reason.
-        var choice = await Task.Run( () => CitationStyles.Choice( library, work.Token ), work.Token );
-        if ( !current() )
-            return null;
-        var ( scope, existing ) = caretDocument is null ? await Session.InspectBibliographyPlacementAsync( work.Token ) :
-            await Task.Run( () => ( CitationScope.Collect( library, revision, work.Token ), BibliographyGeneration.GeneratedIn( revision, work.Token ) ), work.Token );
-        if ( !current() )
-            return null;
-        if ( existing is null && caretDocument is not null )
+        BibliographyPreview preview;
+        try
         {
-            existing = await Session.FindBibliographyInDraftsAsync( caretDocument, work.Token );
+            preview = await BibliographyPreview.PrepareAsync( Session, caretDocument, work.Token );
+        }
+        catch ( BookOperationRefusedException refused )
+        {
+            if ( current() )
+            {
+                GlobalStatus.Text = refused.Message;
+            }
+            return null;
         }
         if ( !current() )
             return null;
-        if ( existing is not null )
-        {
-            GlobalStatus.Text = ErrorText.Format( ErrorText.BibliographyAlreadyGenerated, existing );
-            return null;
-        }
 
-        var preview = await Task.Run( () => BibliographyGeneration.Prepare( scope, choice, settings.Heading, settings.HeadingLevel, work.Token ), work.Token );
-        if ( !current() )
+        var heading = await _runtime.ReferenceDialogs.BibliographyHeadingAsync( this, preview.Bibliography, preview.Introduction, preview.CitationCount );
+        if ( heading is null )
             return null;
-        return await _runtime.ReferenceDialogs.BibliographyHeadingAsync( this, preview, intro( choice.Option.Title ), scope.Occurrences.Length ) is { } heading
-            ? preview.WithHeading( heading )
-            : null;
+        if ( current() )
+            return preview.Bibliography.WithHeading( heading );
+
+        GlobalStatus.Text = ReferenceUiText.BibliographyContextChanged;
+        return null;
     }
 
     /// <summary>

@@ -151,6 +151,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await CitationEditingChecks();
         await Test( "A cancelled library search cannot replace the latest offline results", CancelledLibraryRead );
         await CitationStyleChecks();
+        await BibliographyChecks();
         await ReferenceUsageChecks();
         await Test( "Reference rows translate known locator labels and preserve unfamiliar terms", ReferenceLabels );
         await RepeatedCitationLocations();

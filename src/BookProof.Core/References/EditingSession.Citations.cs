@@ -158,13 +158,47 @@ public sealed partial class EditingSession
         if ( revision is null )
             return Task.FromResult<string?>( null );
 
-        var drafts = Buffers
-            .Where( buffer => buffer is { Side: BookSide.Revision, Modified: true, Error: null } && buffer.Path != caretDocument )
-            .Where( buffer => revision.Documents.Any( document => document.Path == buffer.Path ) )
+        var drafts = SpineDrafts( revision )
+            .Where( buffer => buffer.Path != caretDocument )
             .Select( buffer => new TextResourceEdit( buffer.Path, buffer.Draft ) )
             .ToArray();
         return Task.Run( () => drafts.FirstOrDefault( draft => BibliographyGeneration.ContainsGeneratedSection( draft.Source, ct ) )?.Path, ct );
     }
+
+    /// <summary>
+    /// Reads citations for a draft-only edit at the caret. Valid spine drafts supply the text, while an invalid chapter
+    /// keeps its committed text. Unlike whole-book placement this neither commits drafts nor stages package metadata.
+    /// </summary>
+    public Task<CitationScope> CollectDraftCitationsAsync( CancellationToken ct = default )
+    {
+        ct.ThrowIfCancellationRequested();
+        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var library = Project.Citations;
+        var drafts = SpineDrafts( revision ).ToArray();
+        foreach ( var draft in drafts )
+        {
+            if ( draft.Baseline != revision.GetDocumentSource( draft.Path ) )
+            {
+                throw new BookOperationRefusedException( DraftPolicy.Conflict( draft.Path ) );
+            }
+        }
+        var edits = drafts.Select( draft => new TextResourceEdit( draft.Path, draft.Draft ) ).ToArray();
+        var snapshot = edits.Length == 0 ? null : BookSnapshot.Capture( revision, ct );
+        return Task.Run( async () =>
+        {
+            if ( snapshot is null )
+                return CitationScope.Collect( library, revision, ct );
+
+            var copy = await snapshot.RestoreAsync( ct ).ConfigureAwait( false );
+            var staged = await copy.ApplyTextSourcesAsync( edits, ct ).ConfigureAwait( false );
+            return CitationScope.Collect( library, staged, ct );
+        },
+            ct );
+    }
+
+    private IEnumerable<SourceBuffer> SpineDrafts( Book revision ) => Buffers
+        .Where( buffer => buffer is { Side: BookSide.Revision, Modified: true, Error: null } )
+        .Where( buffer => revision.Documents.Any( document => document.Path == buffer.Path ) );
 
     /// <summary>Checks citations and any existing bibliography on the same effective revision that placement would use.</summary>
     public Task<( CitationScope Scope, string? Existing )> InspectBibliographyPlacementAsync( CancellationToken ct = default )

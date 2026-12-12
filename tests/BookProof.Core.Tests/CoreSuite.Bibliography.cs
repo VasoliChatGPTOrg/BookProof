@@ -55,6 +55,31 @@ internal sealed partial class CoreSuite
 
     private async Task BibliographyChecks()
     {
+        // #393: a draft-only bibliography reads a snapshot of valid chapter edits, even if a different
+        // chapter is invalid or the reader changes the source again before citation resolution finishes.
+        await Test( "Caret citation scope reads the captured valid drafts without applying or discarding later edits",
+            async () =>
+            {
+                var ( session, library ) = await StyledCitationSession();
+                var revision = session.Project.After!;
+                var first = session.Open( BookSide.Revision, "a.xhtml" );
+                var second = session.Open( BookSide.Revision, "b.xhtml" );
+                var saved = first.Draft;
+                session.UpdateDraft( first, saved.Replace( "(Nikolić 2020)", "", StringComparison.Ordinal ) );
+                session.UpdateDraft( second, "<broken" );
+                var reading = session.CollectDraftCitationsAsync();
+                session.UpdateDraft( first, saved );
+                var version = session.ChangeVersion;
+
+                var scope = await reading;
+                Check( scope is { Occurrences.Length: 2, Unresolved: 1, Items.Length: 1 } &&
+                       scope.Occurrences.All( occurrence => occurrence.Items.Single().Key == ZicRecord ),
+                    "The scope lost the committed citation in the invalid chapter or kept the removed citation" );
+                Check( second is { Error: not null, Draft: "<broken" } && first.Draft == saved && session.ChangeVersion == version &&
+                       ReferenceEquals( session.Project.Citations, library ) && revision.GetDocumentSource( first.Path ) == saved,
+                    "Reading citation scope changed the book, library or drafts" );
+            } );
+
         // Issue #393 (optional uncited explicitly included records, portable settings, stable IDs): a selected record belongs
         // in Insert and Refresh, including for a book without linked citations. Choosing a cited record again adds no duplicate.
         await Test( "Bibliography includes only cited and explicitly selected records and keeps the choice after reopening",
