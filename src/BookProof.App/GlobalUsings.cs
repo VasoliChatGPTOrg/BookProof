@@ -45,6 +45,7 @@ global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.Review;
 #if BOOKPROOF_ZOTERO
 global using Vipl.BookProof.App.References;
+global using Vipl.BookProof.Zotero;
 #endif
 global using Vipl.BookProof.App.Review.Classification;
 global using Vipl.BookProof.Core.Markup;

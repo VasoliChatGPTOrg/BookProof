@@ -46,6 +46,7 @@ global using Vipl.BookProof.App.Shell;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.Review;
 global using Vipl.BookProof.App.References;
+global using Vipl.BookProof.Zotero;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.App.Files;
 global using Vipl.BookProof.App.Lexicon;

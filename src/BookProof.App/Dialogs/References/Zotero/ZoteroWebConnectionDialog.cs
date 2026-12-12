@@ -1,5 +1,3 @@
-using Vipl.BookProof.Zotero;
-
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>

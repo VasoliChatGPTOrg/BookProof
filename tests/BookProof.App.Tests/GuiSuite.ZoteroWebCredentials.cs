@@ -26,7 +26,7 @@ internal sealed partial class GuiSuite
         /// <summary>Composes the connection as the application does at startup, which asks neither the store nor the API.</summary>
         internal ZoteroWebConnection Start()
         {
-            var connection = new ZoteroWebConnection( Store, Path.Combine( Directory, ZoteroWebConnection.SettingsFileName ), () => new( new ScriptedZoteroWeb() ) );
+            var connection = ZoteroModule.Web( Store, Path.Combine( Directory, ZoteroModule.WebSettingsFile ), () => new( new ScriptedZoteroWeb() ) );
             _connections.Add( connection );
             return connection;
         }
@@ -160,7 +160,7 @@ internal sealed partial class GuiSuite
 
         // The platform store of a head without one keeps nothing and refuses to write.
         var none = new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore );
-        var platformless = new ZoteroWebConnection( none, Path.Combine( device.Directory, "platformless.json" ), () => new( new ScriptedZoteroWeb() ) );
+        var platformless = ZoteroModule.Web( none, Path.Combine( device.Directory, "platformless.json" ), () => new( new ScriptedZoteroWeb() ) );
         using ( platformless )
         {
             Check( Completed( platformless.ConnectAsync( ScriptedZoteroWeb.ValidKey, true, CancellationToken.None ) ) == ReferenceProviderStatus.Connected

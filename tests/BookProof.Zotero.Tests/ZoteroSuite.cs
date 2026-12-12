@@ -9,6 +9,7 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
     {
         await ReferenceProviderChecks();
         await ZoteroWebProviderChecks();
+        await ConnectionChecks();
         return Complete();
     }
 }
