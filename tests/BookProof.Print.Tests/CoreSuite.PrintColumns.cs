@@ -61,7 +61,7 @@ internal sealed partial class CoreSuite
         // source in order. The PDF holds the letters of each laid-out page, the same settings give the same bytes,
         // and the book does not change.
         var paragraphs = $"<h1>Naslov</h1>{string.Concat( Enumerable.Range( 1, 6 ).Select( index => $"<p>{index}. {PrintLatinParagraph} {PrintLatinParagraph} {PrintLatinParagraph}</p>" ) )}";
-        var book = await PrintBodyBook( PrintBreakBase + " p, h1 { text-indent: 0 }", "", paragraphs );
+        var book = await MeasuredBook( " p, h1 { text-indent: 0 }", paragraphs );
 
         await Test( "Stated columns lay the book out side by side with their gap, and long paragraphs continue across columns and pages without losing a letter in the layout or the PDF",
             async () =>
@@ -110,7 +110,7 @@ internal sealed partial class CoreSuite
             {
                 const int tallLineCount = 76;
                 var lines = Enumerable.Range( 1, tallLineCount ).Select( index => $"Line{index}" ).ToArray();
-                var tall = await PrintBodyBook( PrintBreakBase, "", $"<p>{string.Join( "<br/>", lines )}</p><p>End.</p>" );
+                var tall = await MeasuredBook( "", $"<p>{string.Join( "<br/>", lines )}</p><p>End.</p>" );
                 var tallSingle = ( await Print( tall ) ).Layout;
                 var tallKept = ( await Print( tall, ( "columns", 3 ), ( "columnGap", 2 ), ( "keepTogether", true ) ) ).Layout;
                 Check( PrintLetters( tallKept ) == string.Concat( lines ) + "End", "The oversized paragraph or its successor lost or reordered text" );
@@ -126,7 +126,7 @@ internal sealed partial class CoreSuite
         await Test( "The book's own body columns apply until the profile states its columns, and the generated contents page stays in one column",
             async () =>
             {
-                var styled = await PrintBodyBook( PrintBreakBase + " p, h1 { text-indent: 0 } body { columns: 2; column-gap: 2mm }", "", paragraphs );
+                var styled = await MeasuredBook( " p, h1 { text-indent: 0 } body { columns: 2; column-gap: 2mm }", paragraphs );
                 ( string Key, object Value )[] contents = [ ( "tocPlacement", "beginning" ), ( "tocMode", "generate-from-headings" ) ];
                 var own = ( await Print( styled, contents ) ).Layout;
                 var stated = ( await Print( styled, [ .. contents, ( "columns", 3 ) ] ) ).Layout;
@@ -142,7 +142,7 @@ internal sealed partial class CoreSuite
         await Test( "Explicit print columns replace author columns on the XHTML root",
             async () =>
             {
-                var rootColumns = await PrintBodyBook( PrintBreakBase + " p, h1 { text-indent: 0 } :root { columns: 2 !important; column-gap: 5mm !important }", "", paragraphs );
+                var rootColumns = await MeasuredBook( " p, h1 { text-indent: 0 } :root { columns: 2 !important; column-gap: 5mm !important }", paragraphs );
                 var one = await Print( rootColumns, ( "columns", 1 ) );
                 var three = await Print( rootColumns, ( "columns", 3 ) );
                 var oneColumnCounts = one.Layout.Pages.Select( page => ColumnLefts( page ).Length ).ToArray();
@@ -167,10 +167,10 @@ internal sealed partial class CoreSuite
             {
                 const string heading = "SpanningHeading";
                 const string anchor = "spanning-heading";
-                const string css = PrintBreakBase + " h2 { text-align: right; break-before: auto; text-indent: 0 }";
+                const string css = " h2 { text-align: right; break-before: auto; text-indent: 0 }";
                 const string body = $"<h2 id='{anchor}'>{heading}</h2><p>First paragraph.</p><p>Second paragraph.</p>";
-                var unspanned = await PrintBodyBook( css, "", body );
-                var bookWithSpan = await PrintBodyBook( css + " h2 { column-span: all }", "", body );
+                var unspanned = await MeasuredBook( css, body );
+                var bookWithSpan = await MeasuredBook( css + " h2 { column-span: all }", body );
                 var before = ResourceBytes( bookWithSpan );
                 var columns = await Print( unspanned, ( "columns", 2 ) );
                 var spanning = await Print( bookWithSpan, ( "columns", 2 ) );
@@ -192,8 +192,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var rows = string.Concat( Enumerable.Range( 1, 80 ).Select( index => $"<tr><td>red{index}</td><td>vrednost{index}</td></tr>" ) );
-                var tables = await PrintBodyBook( PrintBreakBase,
-                    "",
+                var tables = await MeasuredBook( "",
                     $"<table role='presentation'><tr><td>levo</td><td>desno</td></tr></table><table><tr><th>red</th><th>vrednost</th></tr>{rows}</table><p>Posle.</p>" );
                 var before = ResourceBytes( tables );
                 var columns = ( await Print( tables, ( "columns", 2 ), ( "columnGap", 4 ), ( "linearizeTables", true ) ) ).Layout;

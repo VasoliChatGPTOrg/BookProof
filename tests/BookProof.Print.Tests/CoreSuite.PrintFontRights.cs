@@ -11,7 +11,7 @@ namespace Vipl.BookProof.Tests;
 // embedded in this test assembly, so no check depends on what a system has installed.
 internal sealed partial class CoreSuite
 {
-    private const string PrintTestFontPath = "OEBPS/fonts/probni.ttf";
+    private const string PrintTestFontFile = "fonts/probni.ttf", PrintTestFontPath = "OEBPS/" + PrintTestFontFile;
 
     /// <summary>A mixed Latin and Cyrillic paragraph with emphasis, the text whose layer and fonts the checks read.</summary>
     private const string PrintMixedScripts = "<p>Štampa <em>kurzivom</em> i Друго поглавље.</p>";
@@ -277,22 +277,6 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>A one-chapter Serbian book whose stylesheet and body are given, carrying a font file at <see cref="PrintTestFontPath"/>.</summary>
-    private static async Task<Book> PrintFontBook( string stylesheet, string body, byte[] font )
-    {
-        const string package = "<package xmlns='http://www.idpf.org/2007/opf' version='3.0' unique-identifier='id'><metadata xmlns:dc='http://purl.org/dc/elements/1.1/'>"
-                               + "<dc:identifier id='id'>fontovi</dc:identifier><dc:title>Fontovi</dc:title><dc:language>sr-Latn</dc:language></metadata><manifest>"
-                               + "<item id='glava' href='glava.xhtml' media-type='application/xhtml+xml'/><item id='css' href='knjiga.css' media-type='text/css'/>"
-                               + "<item id='font' href='fonts/probni.ttf' media-type='font/ttf'/></manifest><spine><itemref idref='glava'/></spine></package>";
-        var chapter = "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml'><head><title>Fontovi</title>"
-                      + $"<link rel='stylesheet' href='knjiga.css'/></head><body>{body}</body></html>";
-        return await Book.LoadBytesAsync( "fontovi.epub",
-            await EpubBytes( "OEBPS/content.opf",
-                new Dictionary<string, byte[]>
-                {
-                    [ "OEBPS/content.opf" ] = Encoding.UTF8.GetBytes( package ),
-                    [ PrintStyleSheet ] = Encoding.UTF8.GetBytes( stylesheet ),
-                    [ PrintStyleChapter ] = Encoding.UTF8.GetBytes( chapter ),
-                    [ PrintTestFontPath ] = font
-                } ) );
-    }
+    private static Task<Book> PrintFontBook( string stylesheet, string body, byte[] font ) =>
+        PrintBodyBook( stylesheet, "", body, font: ( PrintTestFontFile, "font/ttf", font ) );
 }

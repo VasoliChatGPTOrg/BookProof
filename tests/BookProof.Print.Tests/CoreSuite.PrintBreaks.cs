@@ -8,8 +8,17 @@ namespace Vipl.BookProof.Tests;
 // headings and paragraphs, and linearizing layout tables, as CSS for the engine and as seen on the laid-out pages.
 internal sealed partial class CoreSuite
 {
-    /// <summary>Every line of the measured books is one 12pt line: the text, the headings and the cells share one size and have no margins.</summary>
-    private const string PrintBreakBase = "p, h2, td { font-size: 10pt; margin: 0; padding: 0; font-weight: normal } table { border-collapse: collapse; width: 100% }";
+    // #449 and #588 compare line and column geometry. Use the same Latin and Cyrillic advances
+    // on every host, including systems whose default serif clips the narrow A6 test paragraphs.
+    private static Task<Book> MeasuredBook( string extraCss, string body, string? language = "sr-Latn",
+        string rootAttributes = "", string bodyAttributes = "" )
+    {
+        const string file = "fonts/LiberationSerif-Regular.woff";
+        const string css = $"@font-face {{ font-family: 'Measured Serif'; src: url({file}) }} body {{ font-family: 'Measured Serif' }} "
+            + "p, h2, td { font-size: 10pt; margin: 0; padding: 0; font-weight: normal } table { border-collapse: collapse; width: 100% }";
+        return PrintBodyBook( css + extraCss, "", body, language, rootAttributes, bodyAttributes,
+            ( file, "font/woff", PrintTestFont( "LiberationSerif-Regular.woff" ) ) );
+    }
 
     private async Task PrintBreakChecks()
     {
@@ -54,7 +63,7 @@ internal sealed partial class CoreSuite
         const string cyrillic = "Непрестаним разговорима о међународним односима, најразличитијим непредвидљивостима, предузетништву, самоуправљању и одговорностима.";
         const string english = "Internationalization characteristically demonstrates misunderstandings, responsibilities, interchangeability and counterproductive disproportionality.";
         const string words = $"<p>{latin} {latin}</p><p lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic}</p><p lang='en' xml:lang='en'>{english} {english}</p>";
-        var multilingual = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", words );
+        var multilingual = await MeasuredBook( " p { padding: 0 45pt }", words );
         var expectedLetters = string.Concat( ( latin + latin + cyrillic + cyrillic + english + english ).Where( char.IsLetterOrDigit ) );
 
         await Test( "Hyphenation breaks Serbian Latin, Serbian Cyrillic and English words by their language, keeps every letter of the source and reports a book without a language",
@@ -62,6 +71,8 @@ internal sealed partial class CoreSuite
             {
                 var before = ResourceBytes( multilingual );
                 var plain = ( await Print( multilingual ) ).Layout;
+                Check( plain.Fonts.Any( font => font.Face.Contains( "Liberation Serif", StringComparison.Ordinal ) ),
+                    "The multilingual layout failed to use the measurement font: " + string.Join( ", ", plain.Fonts ) );
                 Check( LineEndHyphens( plain ) == 0 && PrintLetters( plain ) == expectedLetters && plain.Findings.IsEmpty,
                     $"A print without hyphenation broke a word or lost text: {LineEndHyphens( plain )} / {PrintLetters( plain ) == expectedLetters} / {string.Join( " | ", plain.Findings.Select( reported => reported.Kind + ": " + reported.Message ) )}" );
 
@@ -76,24 +87,24 @@ internal sealed partial class CoreSuite
                              ( "sr", $"<p>{cyrillic} {latin}</p>" )
                          } )
                 {
-                    var one = ( await Print( await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", body, language ), ( "hyphenation", true ) ) ).Layout;
+                    var one = ( await Print( await MeasuredBook( " p { padding: 0 45pt }", body, language ), ( "hyphenation", true ) ) ).Layout;
                     Check( LineEndHyphens( one ) > 0 && one.Findings.IsEmpty, $"No word was hyphenated in a book whose language is {language}" );
                 }
 
-                var nameless = await PrintBodyBook( PrintBreakBase + " p { padding: 0 45pt }", "", $"<p>{latin} {latin}</p>", null );
+                var nameless = await MeasuredBook( " p { padding: 0 45pt }", $"<p>{latin} {latin}</p>", null );
                 var unknown = ( await Print( nameless, ( "hyphenation", true ) ) ).Layout;
                 Check( unknown.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown } finding ] && finding.Message == ErrorText.PrintHyphenationNeedsTheBookLanguage && LineEndHyphens( unknown ) == 0
                        && ( await Print( nameless ) ).Layout.Findings.IsEmpty,
                     "A book without a language was hyphenated or the missing language was not reported once" );
 
                 // Issue #588 (language-sensitive diagnostics): a chapter declaration is sufficient without OPF language metadata.
-                const string narrow = PrintBreakBase + " p { padding: 0 45pt }";
-                var chapterLanguage = await PrintBodyBook( narrow, "", $"<p>{english} {english}</p>", null, bodyAttributes: " xml:lang='en'" );
+                const string narrow = " p { padding: 0 45pt }";
+                var chapterLanguage = await MeasuredBook( narrow, $"<p>{english} {english}</p>", null, bodyAttributes: " xml:lang='en'" );
                 var chapterPrint = ( await Print( chapterLanguage, ( "hyphenation", true ) ) ).Layout;
                 Check( chapterPrint.Findings.IsEmpty && LineEndHyphens( chapterPrint ) > 0,
                     "The print did not use the declared chapter language" );
 
-                var partlyTagged = await PrintBodyBook( narrow, "", $"<p lang='en'>{english} {english}</p><p>{latin}</p>", null );
+                var partlyTagged = await MeasuredBook( narrow, $"<p lang='en'>{english} {english}</p><p>{latin}</p>", null );
                 var mixedPrint = ( await Print( partlyTagged, ( "hyphenation", true ) ) ).Layout;
                 Check( mixedPrint.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown, DocumentPath: PrintStyleChapter } ] &&
                     LineEndHyphens( mixedPrint ) > 0, "Untagged text hid the language of the tagged paragraph or was not reported at its chapter" );
@@ -101,7 +112,7 @@ internal sealed partial class CoreSuite
                 // Issue #588: BCP 47 permits an undetermined language even when the chapter inherits a known one.
                 foreach ( var tag in new[] { "und", "UND-Latn" } )
                 {
-                    var undetermined = await PrintBodyBook( narrow, "", $"<p lang='{tag}'>{english}</p>", "en" );
+                    var undetermined = await MeasuredBook( narrow, $"<p lang='{tag}'>{english}</p>", "en" );
                     var layout = ( await Print( undetermined, ( "hyphenation", true ) ) ).Layout;
                     Check( layout.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown, DocumentPath: PrintStyleChapter } ]
                         && LineEndHyphens( layout ) == 0,
@@ -109,9 +120,9 @@ internal sealed partial class CoreSuite
                 }
 
                 // Issue #588: empty XHTML declarations reset the inherited language at chapter or paragraph scope.
-                var resetChapter = await PrintBodyBook( narrow, "", $"<p>{english}</p>", "en",
+                var resetChapter = await MeasuredBook( narrow, $"<p>{english}</p>", "en",
                     rootAttributes: " lang='en'", bodyAttributes: " xml:lang=''" );
-                var resetParagraph = await PrintBodyBook( narrow, "", $"<p lang=''>{english}</p>", "en" );
+                var resetParagraph = await MeasuredBook( narrow, $"<p lang=''>{english}</p>", "en" );
                 foreach ( var source in new[] { resetChapter, resetParagraph } )
                 {
                     var committed = ResourceBytes( source );
@@ -130,7 +141,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var word = string.Concat( Enumerable.Repeat( "nepredvidljivostima", 12 ) );
-                var book = await PrintBodyBook( PrintBreakBase, "", $"<p>Pre {word} posle.</p>" );
+                var book = await MeasuredBook( "", $"<p>Pre {word} posle.</p>" );
                 var whole = ( await Print( book ) ).Layout;
                 var broken = ( await Print( book, ( "longWords", true ) ) ).Layout;
                 Check( RightEdge( whole ) > whole.Pages[ 0 ].WidthPoints && RightEdge( broken ) <= broken.Pages[ 0 ].WidthPoints,
@@ -140,7 +151,7 @@ internal sealed partial class CoreSuite
                 static double RightEdge( PrintLayout layout ) => layout.Pages.SelectMany( page => page.TextRuns ).Max( run => run.Bounds.Left + run.Bounds.Width );
             } );
 
-        var perPage = LinesPerPage( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{Lines( "r", 90 )}</p>" ) ) ).Layout )[ 0 ];
+        var perPage = LinesPerPage( ( await Print( await MeasuredBook( "", $"<p>{Lines( "r", 90 )}</p>" ) ) ).Layout )[ 0 ];
 
         await Test( "Widows, orphans, headings kept with what follows and paragraphs kept together decide the lines at a page break, and a paragraph taller than a page still ends",
             async () =>
@@ -157,8 +168,8 @@ internal sealed partial class CoreSuite
                 var heading = $"<p>{Lines( "a", perPage - 1 )}</p><h2>Naslov</h2><p>{Lines( "b", 4 )}</p>";
                 Check( ( await Pages( heading ) ).SequenceEqual( [ perPage - 1, 5 ] ) && ( await Pages( heading, ( "keepNext", false ) ) ).SequenceEqual( [ perPage, 4 ] ),
                     $"A heading at the foot of a page did not follow the keep-with-next setting: {string.Join( ",", await Pages( heading ) )} / {string.Join( ",", await Pages( heading, ( "keepNext", false ) ) )}" );
-                var free = await PrintBodyBook( PrintBreakBase + " h2 { break-after: auto }", "", heading );
-                var bound = await PrintBodyBook( PrintBreakBase + " h2 { break-after: avoid }", "", heading );
+                var free = await MeasuredBook( " h2 { break-after: auto }", heading );
+                var bound = await MeasuredBook( " h2 { break-after: avoid }", heading );
                 var ownBreak = LinesPerPage( ( await Print( free ) ).Layout );
                 var overridden = LinesPerPage( ( await Print( free, ( "keepNext", true ) ) ).Layout );
                 var ownKeep = LinesPerPage( ( await Print( bound, ( "keepNext", false ) ) ).Layout );
@@ -169,7 +180,7 @@ internal sealed partial class CoreSuite
                 Check( ( await Pages( together ) ).SequenceEqual( [ perPage, 4 ] ) && ( await Pages( together, ( "keepTogether", true ) ) ).SequenceEqual( [ perPage - 4, 8 ] ),
                     $"A paragraph kept together did not move whole to the next page: {string.Join( ",", await Pages( together ) )} / {string.Join( ",", await Pages( together, ( "keepTogether", true ) ) )}" );
 
-                var tall = await PrintBodyBook( PrintBreakBase, "", $"<p>{Lines( "a", 3 )}</p><p>{Lines( "b", perPage * 2 + 5 )}</p><p>{Lines( "c", 3 )}</p>" );
+                var tall = await MeasuredBook( "", $"<p>{Lines( "a", 3 )}</p><p>{Lines( "b", perPage * 2 + 5 )}</p><p>{Lines( "c", 3 )}</p>" );
                 var kept = await Print( tall, ( "keepTogether", true ) );
                 var pages = LinesPerPage( kept.Layout );
                 Check( pages.Sum() == perPage * 2 + 11 && pages.Length is >= 3 and <= 5 && pages.All( count => count <= perPage ),
@@ -177,7 +188,7 @@ internal sealed partial class CoreSuite
                 Check( kept.Pdf.SequenceEqual( ( await Print( tall, ( "keepTogether", true ) ) ).Pdf ), "The same book and breaking settings did not give the same PDF" );
                 return;
 
-                async Task<int[]> Pages( string body, params ( string Key, object Value )[] values ) => LinesPerPage( ( await Print( await PrintBodyBook( PrintBreakBase, "", body ), values ) ).Layout );
+                async Task<int[]> Pages( string body, params ( string Key, object Value )[] values ) => LinesPerPage( ( await Print( await MeasuredBook( "", body ), values ) ).Layout );
             } );
 
         // Issue #449 ("preserve semantic tables unless explicit output-only layout-table linearization"; "tables"): with
@@ -186,7 +197,7 @@ internal sealed partial class CoreSuite
         await Test( "Linearizing sets the cells of a layout table one under the other, leaves a data table in rows and changes neither the text nor the book",
             async () =>
             {
-                var book = await PrintBodyBook( PrintBreakBase, "", "<table role='presentation'><tr><td>levo</td><td>desno</td></tr><tr><td>dole</td><td><table><tr><td>unutra1</td><td>unutra2</td></tr></table></td></tr></table>"
+                var book = await MeasuredBook( "", "<table role='presentation'><tr><td>levo</td><td>desno</td></tr><tr><td>dole</td><td><table><tr><td>unutra1</td><td>unutra2</td></tr></table></td></tr></table>"
                                                                     + "<table><tr><th>zaglavlje1</th><th>zaglavlje2</th></tr><tr><td>podatak1</td><td>podatak2</td></tr></table>" );
                 var before = ResourceBytes( book );
 
@@ -213,8 +224,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var repeated = string.Join( " ", Enumerable.Repeat( latin, 5 ) );
-                var anchored = await PrintBodyBook( PrintBreakBase,
-                    "",
+                var anchored = await MeasuredBook( "",
                     $"<p id='dugi'>{latin} <em>kurzivni {latin}</em> tekst <a href='#cir'>povezani {latin}</a>, {repeated}</p><p id='cir' lang='sr-Cyrl' xml:lang='sr-Cyrl'>{cyrillic} {cyrillic} {cyrillic}</p>" );
                 var before = ResourceBytes( anchored );
                 var dom = anchored.Documents.Single( document => document.Path == PrintStyleChapter ).Dom;
@@ -286,12 +296,12 @@ internal sealed partial class CoreSuite
                 const string hungarian = "Az önkormányzatok egészségügyi intézményei magyarországi kormányzati támogatással működnek.";
                 Check( Hyphenator.FindBreakPoints( "önkormányzatok", "hu" ).Count == 0 && Hyphenator.FindBreakPoints( "nepredvidljivostima", "sr-Latn" ).Count > 0,
                     "The engine now hyphenates Hungarian or no longer Serbian, so this fixture no longer shows a language without patterns" );
-                var book = await PrintBodyBook( PrintBreakBase, "", $"<p>{hungarian}</p><p>{hungarian}</p>", "hu" );
-                var mixed = await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='hu' xml:lang='hu'>{hungarian}</p><p xml:lang='hu'>{hungarian}</p><p lang='de'>Igen.</p>" );
+                var book = await MeasuredBook( "", $"<p>{hungarian}</p><p>{hungarian}</p>", "hu" );
+                var mixed = await MeasuredBook( "", $"<p>{latin}</p><p lang='hu' xml:lang='hu'>{hungarian}</p><p xml:lang='hu'>{hungarian}</p><p lang='de'>Igen.</p>" );
                 var before = ResourceBytes( mixed );
                 var expected = ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "hu" );
                 // Issue #588: the print flow must retain the nearer of the chapter's language declarations.
-                var bodyLanguage = await PrintBodyBook( PrintBreakBase, "", $"<p>{hungarian}</p>",
+                var bodyLanguage = await MeasuredBook( "", $"<p>{hungarian}</p>",
                     rootAttributes: " lang='en'", bodyAttributes: " xml:lang='hu'" );
                 foreach ( var ( source, what ) in new[]
                 {
@@ -305,7 +315,7 @@ internal sealed partial class CoreSuite
                     Check( ( await Print( source ) ).Layout.Findings.IsEmpty, $"A print of {what} without hyphenation reported a finding" );
                 }
 
-                Check( ( await Print( await PrintBodyBook( PrintBreakBase, "", $"<p>{latin}</p><p lang='en' xml:lang='en'>{english}</p>" ), ( "hyphenation", true ) ) ).Layout.Findings.IsEmpty,
+                Check( ( await Print( await MeasuredBook( "", $"<p>{latin}</p><p lang='en' xml:lang='en'>{english}</p>" ), ( "hyphenation", true ) ) ).Layout.Findings.IsEmpty,
                     "A language the engine hyphenates was reported as having no patterns" );
 
                 // Issue #588: the diagnostic points to the first chapter with a sample, even if the language appears earlier.
@@ -319,7 +329,7 @@ internal sealed partial class CoreSuite
                 const string breakable = "internationalization";
                 Check( Hyphenator.FindBreakPoints( repeated, "en" ).Count == 0 && Hyphenator.FindBreakPoints( breakable, "en" ).Count > 0,
                     "The hyphenator no longer distinguishes the repeated word from the breakable word in this fixture" );
-                var noBreaks = await PrintBodyBook( PrintBreakBase, "", $"<p>{repeated}.</p>", "en" );
+                var noBreaks = await MeasuredBook( "", $"<p>{repeated}.</p>", "en" );
                 var noBreaksPrint = await Print( noBreaks, ( "hyphenation", true ) );
                 Check( noBreaksPrint.Layout.Findings is [ { Kind: PrintFindingKind.HyphenationPatternsMissing, DocumentPath: PrintStyleChapter } sample ]
                     && sample.Message == ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "en" ),
@@ -327,7 +337,7 @@ internal sealed partial class CoreSuite
                 var variants = Enumerable.Range( 0, 80 ).Select( mask => string.Concat( repeated.Select( ( letter, index ) =>
                     ( mask & ( 1 << index ) ) == 0 ? letter : char.ToUpperInvariant( letter ) ) ) );
                 var repetitions = string.Join( ' ', Enumerable.Repeat( repeated, 80 ).Concat( variants ) );
-                var repeatedBook = await PrintBodyBook( PrintBreakBase, "", $"<p>{repetitions} {breakable}.</p>", "en" );
+                var repeatedBook = await MeasuredBook( "", $"<p>{repetitions} {breakable}.</p>", "en" );
                 var repeatedPrint = await Print( repeatedBook, ( "hyphenation", true ) );
                 Check( !repeatedPrint.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.HyphenationPatternsMissing ),
                     "Repetitions or case variants of an unbreakable word hid the language's patterns" );
