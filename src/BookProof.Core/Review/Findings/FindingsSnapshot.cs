@@ -112,7 +112,7 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
     /// <summary>A resolution leaves the finding at its original ordinal with the same evidence and anchor.</summary>
     internal bool RecordsResolutionsOf( FindingsSnapshot current )
     {
-        if ( !ReferenceEquals( Run, current.Run ) || Failure is not null || Findings.Length != current.Findings.Length )
+        if ( !ReferenceEquals( Run, current.Run ) || Failure is not null || Findings.IsDefault || Findings.Length != current.Findings.Length )
             return false;
 
         for ( var index = 0; index < Findings.Length; index ++ )
@@ -121,7 +121,7 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
             var after = Findings[ index ];
             if ( before == after )
                 continue;
-            if ( before.Resolution != FindingResolution.Open || after.Resolution is not ( FindingResolution.Accepted or FindingResolution.Ignored ) )
+            if ( before.Resolution != FindingResolution.Open || after is not { Resolution: FindingResolution.Accepted or FindingResolution.Ignored } )
                 return false;
 
             var resolved = before with

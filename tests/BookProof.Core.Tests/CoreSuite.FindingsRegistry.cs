@@ -220,6 +220,17 @@ internal sealed partial class CoreSuite
                 Check( !registry.Revise( accepted, replaced ) && !registry.Revise( accepted, reordered ) && !registry.Revise( accepted, resolved ) &&
                     ReferenceEquals( registry.Current( first, FindingSource.Proofing ), accepted ) && registry.IsCurrent( first, accepted.Findings[ 2 ] ),
                     "A resolution changed a finding's anchor or order, reopened a resolved row, or disturbed the published result" );
+                var uninitialized = accepted with
+                {
+                    Findings = default
+                };
+                var missingRow = accepted with
+                {
+                    Findings = accepted.Findings.SetItem( 2, null! )
+                };
+                Check( !registry.Revise( accepted, uninitialized ) && !registry.Revise( accepted, missingRow ) &&
+                    ReferenceEquals( registry.Current( first, FindingSource.Proofing ), accepted ),
+                    "A resolution without all of the published rows was accepted or replaced the snapshot" );
 
                 registry.Withdraw( first, FindingSource.Proofing );
                 Check( registry.Current( first, FindingSource.Proofing ) is null && registry.Counts( first ) == new FindingCounts( 1, 0, 0 ) );
