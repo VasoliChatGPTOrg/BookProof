@@ -47,7 +47,17 @@ internal sealed partial class GuiSuite
             var findings = ReadProofingCandidates( studio, "proof-spelling" );
             Check( findings.Length == 2 && findings[ 0 ].Replacements.SequenceEqual( [ "Tea", "Ten", "The" ] ) && findings[ 1 ].Replacements.SequenceEqual( [ "tea", "ten", "the" ] ),
                 "The misspellings did not offer their suggestions: " + string.Join( "; ", findings.Select( finding => finding.MatchText + ": " + string.Join( ", ", finding.Replacements ) ) ) );
-            Execute( studio, "panel-issues", "proof-issue-next" );
+            // Issue #464 (searchable findings): a secondary suggestion can find its row and navigate to the original word.
+            Execute( studio, "panel-issues" );
+            var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
+            search.Text = "not offered";
+            var listed = Find<ListBox>( studio, "StudioProofingIssues" );
+            Check( listed.ItemCount == 0, "An unmatched search did not hide the spelling findings" );
+            search.Text = " tEn ";
+            Check( listed.ItemCount == 2, "Searching a secondary suggestion did not find both spellings with their casing" );
+            Execute( studio, "proof-issue-next" );
+            Check( listed.SelectedIndex == 0 && !studio.Session.HasDrafts, "Filtered navigation did not select the first finding without editing" );
+            search.Text = "";
             var suggestions = Find<ListBox>( studio, "StudioProofingSuggestions" );
             Check( suggestions is { IsVisible: true, ItemCount: 3, SelectedIndex: 0 }, "The panel did not list the selected finding's suggestions" );
             suggestions.SelectedIndex = 1;
