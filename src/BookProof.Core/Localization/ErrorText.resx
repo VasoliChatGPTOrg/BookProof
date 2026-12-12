@@ -1619,6 +1619,9 @@ AFTER
   <data name="PageListEntryCannotBeApplied" xml:space="preserve">
     <value>Page {0} cannot be applied: {1}</value>
   </data>
+  <data name="PageListCreationUnavailable" xml:space="preserve">
+    <value>Adding a page list requires a navigation document and a book without existing pagination.</value>
+  </data>
   <data name="ThePageListHasNoList" xml:space="preserve">
     <value>The page-list navigation has no ordered list to edit.</value>
   </data>

@@ -45,7 +45,7 @@ public sealed record ReferenceCorrespondence( Guid Id, ReferenceLocator From, Re
 /// <summary>
 /// Confirms and removes correspondences (#609). Each returns a new library for <see cref="EditingSession.ChangeReferences"/>, which
 /// commits it as one Undo step; nothing is inferred, and a confirmation that contradicts the texts is kept and reported by
-/// <see cref="ReferenceComparisons"/> rather than refused.
+/// the optional edition comparison workflow rather than refused.
 /// </summary>
 public static class ReferenceCorrespondences
 {

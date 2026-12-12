@@ -1,15 +1,16 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
 /// <summary>
 /// Issue #609 (parent #605): compare editions by canonical references and explicit correspondences. The Aristotle fixture is a Greek
 /// original and a partial English translation that both carry Bekker coordinates; the Kant fixture is an A-edition revision and a
 /// B-edition original with confirmed A/B correspondences, marginal B numbers in the A text and a scan whose evidence holds some labels.
 /// </summary>
-internal sealed partial class CoreSuite
+internal sealed partial class ReferenceSuite
 {
     private const string EthicsGreek = "ethics-gr.xhtml";
     private const string EthicsEnglish = "ethics-en.xhtml";

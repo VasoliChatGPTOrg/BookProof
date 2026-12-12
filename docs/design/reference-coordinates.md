@@ -3,8 +3,9 @@
 Issue [#606](https://github.com/VasoliChatGPTOrg/BookProof/issues/606) under the scholarly reference epic
 [#605](https://github.com/VasoliChatGPTOrg/BookProof/issues/605) and the vision
 [#428](https://github.com/VasoliChatGPTOrg/BookProof/issues/428). This is the shared model that capture and verification
-(#607), navigation and export (#608) and edition comparison (#609) build on. It is a Core model with persistence and
-history; it adds no command or UI.
+(#607), navigation and export (#608) and edition comparison (#609) build on. Core owns persistence and history. The optional
+`BookProof.References` package owns scan capture, lookup, quotation, marker export and comparison (#659).
+Disabling the package keeps the stored coordinates, provenance and confirmed correspondences intact.
 
 `ReviewProject.References` holds a `ReferenceSystemLibrary` (`Core/References/Coordinates`): works, sources, reference
 schemes and the coordinates that place the schemes' labels in the revision. It reuses the stable anchors of the citation
@@ -189,7 +190,7 @@ read.
 ## Navigation and export (#608)
 
 Issue [#608](https://github.com/VasoliChatGPTOrg/BookProof/issues/608) finds locators in the revision, cites selections by them and
-writes them into an exported EPUB (`Core/References/Navigation`). Nothing here changes the revision or the library.
+writes them into an exported EPUB (`BookProof.References/Coordinates/Navigation`). Nothing here changes the revision or the library.
 
 - **Three numberings, kept apart.** *Source pages* are the page-break markers and page list a book already carries (#435,
   `SourcePages`): the pagination of the printed book an EPUB reproduces. *Canonical references* are the coordinates of this library.
@@ -258,7 +259,7 @@ or without the page list through the same checks as Export EPUB. The browser bui
 ## Edition comparison (#609)
 
 Issue [#609](https://github.com/VasoliChatGPTOrg/BookProof/issues/609) compares editions and translations by canonical references
-and by correspondences a person confirmed (`Core/References/Comparison`). It coordinates with the unified Compare workspace (#413):
+and by correspondences a person confirmed (`BookProof.References/Coordinates/ReferenceComparison.cs`). It coordinates with the unified Compare workspace (#413):
 its sources are the panes that workspace shows, each keeps its own role and state, and no arbitrary-N diff is involved.
 
 - **Sources (witnesses).** A comparison reads one to three `ReferenceWitness`es: the committed revision, the read-only original and
@@ -310,7 +311,7 @@ listed per source with its status, place or scan page and, for a correspondence,
 exact, ambiguous, incomplete, unplaced, missing and conflicting matches and of one-to-many schemes. The reader confirms a correspondence
 for the selected row's locator with a locator of another scheme and its basis, or removes the selected correspondence (each one Undo
 step), and shows the selected match in its own pane or each source's target in its pane. A coordinate is placed on the original through
-the Core model (`ReferenceCapture.Assign` with a side, or a library edit); the dialog does not capture coordinates yet.
+`ReferenceCapture.Assign` in References or a direct library edit in Core. The dialog does not capture coordinates yet.
 
 ## Follow-ups
 
@@ -326,7 +327,11 @@ the Core model (`ReferenceCapture.Assign` with a side, or a library edit); the d
 
 ## Verification
 
-`CoreSuite.ReferenceComparison` (#609) covers Bekker matching across a Greek original and a partial translation with missing, repeated,
+The References package tests use the same books and archived library fixtures as the Core tests.
+The export test also covers a navigation document in the spine. Its page list must point to a marker
+in that same document after reopening the copy. The original source must remain unchanged.
+
+`ReferenceSuite.Comparison` (#609) covers Bekker matching across a Greek original and a partial translation with missing, repeated,
 uncertain, unplaced and incomplete cases and exact spans; Kant A/B matching through correspondences in both directions with one-to-many,
 partial, conflicting (text and scan), unchained and no-match cases and evidence from another scan; identical per-source answers for two
 and three sources and refused source sets; confirmation and removal as Undo steps with provenance that keep drafts and the original's
@@ -335,7 +340,7 @@ and 2 with refused later members. `GuiSuite.EditionComparison` drives the native
 with Undo, and the command showing a match in one pane and each source's match in its pane; `edition-comparison-<theme>` captures render
 the dialog.
 
-`CoreSuite.ReferenceNavigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit
+`ReferenceSuite.Navigation` (#608) covers lookups of A51/B75, abbreviated and full ranges, milestones across documents, explicit
 ends, missing, unplaced, duplicate, uncertain and incomplete locators in several schemes; exact quotations across paragraphs and through
 markup and entities with ambiguous, gap and before-first cases and refused selections; independence from views, zoom, fonts, reading
 position and print profile, apart from the book's page markers and print page labels; and the export with page list, readable-only,
@@ -343,7 +348,7 @@ canonical, existing-pagination and navigation-less outcomes, reopened offline, w
 revision. `GuiSuite.ReferenceLocators` drives the native dialog, the command, the status bar and the export;
 `reference-locators-<theme>` captures render the dialog.
 
-`CoreSuite.ReferenceCapture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
+`ReferenceSuite.Capture` (#607) covers inline and printed-page reading with misreads, ambiguous and conflicting readings,
 inferred and nonconsecutive pages, placement and its refusals, import with parallel A/B, repeats, agreement, conflicts and a
 replacement scan, navigation targets, verification, correction and manual assignment as Undo steps that keep the scan bytes and
 drafts, version 2 persistence, version 1 migration and refused provenance. `GuiSuite.SourceCoordinates` reads a real PDF text layer

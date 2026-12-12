@@ -1,9 +1,22 @@
+using System.Xml.Linq;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Markup;
 
 namespace Vipl.BookProof.TestFixtures;
 
 public abstract partial class BookFixtureSuite
 {
+    /// <summary>
+    /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
+    /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.
+    /// </summary>
+    protected static void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
+
+    // Shared by the font class and structural source command tests: one owner for the ordinal offset of a text in a
+    // source, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    protected static int OffsetOf( string source, string text ) => source.IndexOf( text, StringComparison.Ordinal );
+
     protected const string CitationChapter = "chapter.xhtml";
     protected const string CitationLead = "Увод 📖 ";
     protected const string CitationParagraph = "<p id='ref'>" + CitationLead + "(<em>Жић</em>, 2024)</p>";

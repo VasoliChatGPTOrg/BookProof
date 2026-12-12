@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>Which project source a witness is: the editable revision, the read-only original, or the loaded scan.</summary>
 public enum ReferenceWitnessKind

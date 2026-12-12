@@ -136,6 +136,9 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await CitationStyleChecks();
         await ReferenceUsageChecks();
         await RepeatedCitationLocations();
+        await ReferenceCaptureChecks();
+        await ReferenceNavigationChecks();
+        await ReferenceComparisonChecks();
         return Complete();
     }
 

@@ -14,7 +14,26 @@ public sealed record CitationAnchorResolution( CitationAnchorStatus Status, stri
 /// Where an anchor is in its document's source: its text when <paramref name="Exact"/>, otherwise its whole element, whose content
 /// starts at <paramref name="ContentStart"/>.
 /// </summary>
-internal sealed record AnchorSourcePlace( string Path, int Offset, int Length, bool Exact, int ContentStart );
+public sealed record AnchorSourcePlace( string Path, int Offset, int Length, bool Exact, int ContentStart );
+
+/// <summary>Maps a batch of resolved anchors to source positions, parsing each document once per operation.</summary>
+public sealed class CitationSourceMap( Book book, CancellationToken ct = default )
+{
+    private readonly Dictionary<string, SourceElement[]> _elements = new( StringComparer.Ordinal );
+
+    public AnchorSourcePlace? Place( CitationAnchorResolution resolution, CitationAnchor anchor ) =>
+        CitationAnchors.SourcePlace( book, resolution, anchor, Elements );
+
+    private SourceElement[] Elements( string path )
+    {
+        if ( _elements.TryGetValue( path, out var read ) )
+            return read;
+
+        read = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ) ];
+        _elements.Add( path, read );
+        return read;
+    }
+}
 
 public static class CitationAnchors
 {
@@ -90,7 +109,7 @@ public static class CitationAnchors
     }
 
     /// <summary>Whether the anchor resolves exactly where it is saved: its path, element and offset.</summary>
-    internal static bool ResolvesAsSaved( Book revision, CitationAnchor anchor ) =>
+    public static bool ResolvesAsSaved( Book revision, CitationAnchor anchor ) =>
         Resolve( revision, anchor ) is { Status: CitationAnchorStatus.Resolved } resolved && resolved.Path == anchor.Path && resolved.Start == anchor.Start;
 
     internal static CitationLibrary? Relocate( CitationLibrary library, Book revision, string from, string to )

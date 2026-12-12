@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// A place in the committed revision source: the spine document by its reading-order index and path, and an offset in its XHTML
@@ -67,19 +67,19 @@ public sealed class ReferenceMap
         var documents = book.Documents
             .Select( ( document, index ) => ( document.Path, index ) )
             .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );
-        Dictionary<string, SourceElement[]> elements = new( StringComparer.Ordinal );
+        var sources = new CitationSourceMap( book, ct );
         List<( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker )> placed = [];
         List<ReferenceCoordinateState> unresolved = [];
         foreach ( var state in library.Resolve( book, side ).Where( state => state.Coordinate.Scheme == definition.Id ) )
         {
             ct.ThrowIfCancellationRequested();
-            if ( state.Status != ReferenceCoordinateStatus.Resolved || Place( state.Start!, state.Coordinate.Anchor! ) is not { } start )
+            if ( state.Status != ReferenceCoordinateStatus.Resolved || sources.Place( state.Start!, state.Coordinate.Anchor! ) is not { } start )
             {
                 unresolved.Add( state );
                 continue;
             }
 
-            var end = state is { End: { } last, Coordinate.End: { } anchor } && Place( last, anchor ) is { } finish
+            var end = state is { End: { } last, Coordinate.End: { } anchor } && sources.Place( last, anchor ) is { } finish
                 ? new ReferencePlace( documents[ finish.Path ], finish.Path, finish.Offset + finish.Length )
                 : null;
             placed.Add( ( state, new( documents[ start.Path ], start.Path, start.Offset ), end, start.Exact, start.Exact ? start.Offset : start.ContentStart ) );
@@ -102,18 +102,6 @@ public sealed class ReferenceMap
             MarkerOffset = entry.Marker
         } );
         return new( definition, side, [ .. extents ], [ .. unresolved ] );
-
-        AnchorSourcePlace? Place( CitationAnchorResolution resolution, CitationAnchor anchor ) => CitationAnchors.SourcePlace( book,
-            resolution,
-            anchor,
-            path =>
-        {
-            if ( elements.TryGetValue( path, out var read ) )
-                return read;
-            read = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ) ];
-            elements[ path ] = read;
-            return read;
-        } );
     }
 
     /// <summary>The place of a source offset in a spine document of the revision, or null for a resource outside the spine.</summary>

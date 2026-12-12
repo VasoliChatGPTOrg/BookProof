@@ -1,6 +1,8 @@
+using System.Text;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
 /// <summary>
 /// Issue #608 (parent #605): navigate and export canonical locators independently of print pagination. The fixture is two Kant
@@ -8,7 +10,7 @@ namespace Vipl.BookProof.Tests;
 /// A label, an unplaced B label and a printed page of a modern edition, plus a Stephanus range in a Greek chapter, all over the
 /// #606 model fixtures (KantA, KantB, MeinerPages, Stephanus).
 /// </summary>
-internal sealed partial class CoreSuite
+internal sealed partial class ReferenceSuite
 {
     private const string LocatorChapterOne = "kant-1.xhtml";
     private const string LocatorChapterTwo = "kant-2.xhtml";
@@ -87,6 +89,38 @@ internal sealed partial class CoreSuite
             ReferenceLocatorIndependence );
         await Test( "A reference export writes readable markers and one source pagination as the EPUB page list, reopens offline and leaks no private data",
             ReferenceExportRoundTrip );
+        await Test( "A navigation document in the spine retains both its new marker and the page list that targets it",
+            ExportInNavigationDocument );
+    }
+
+    // #608/#659: generating a page list from the original navigation source used to overwrite markers in that document.
+    private static async Task ExportInNavigationDocument()
+    {
+        const string text = "Erster Absatz über Raum.";
+        var source = LocatorChapter( $"<nav epub:type='toc'><ol><li><a href='#a'>Kant</a></li></ol></nav><p id='a'>{text}</p>" );
+        var book = await EpubBook( "navigation.epub", "package.opf", new Dictionary<string, string>
+        {
+            [ "package.opf" ] = $"""
+                <package xmlns="http://www.idpf.org/2007/opf" version="3.0">
+                  <metadata/>
+                  <manifest><item id="toc" href="{LocatorNavigation}" media-type="application/xhtml+xml" properties="nav"/></manifest>
+                  <spine><itemref idref="toc"/></spine>
+                </package>
+                """,
+            [ LocatorNavigation ] = source
+        } );
+        var library = LocatorSystems() with
+        {
+            Coordinates = [ Coordinate( KantA, Label( "19" ), LocatorNavigation, "a", text ) ]
+        };
+
+        var exported = await ReferenceExport.ExportAsync( book, library, KantA.Id, pageList: true );
+        var reopened = await Book.LoadBytesAsync( "navigation.epub", exported.Bytes );
+        var marker = ReferenceExport.Read( reopened ).Single();
+        var entry = PageList.Read( reopened ).Entries.Single();
+        Check( marker is { Label: "A19", PageBreak: true } && entry.Label == marker.Label );
+        Check( entry.Href.EndsWith( "#" + marker.Id, StringComparison.Ordinal ) && !string.IsNullOrEmpty( marker.Id ) );
+        Check( book.GetDocumentSource( LocatorNavigation ) == source && ReferenceExport.Read( book ).IsEmpty );
     }
 
     // Issue #608: "Find exact/range locators (including A51/B75)" and "Tests: multiple schemes, missing/ambiguous reference". Protects

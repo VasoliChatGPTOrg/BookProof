@@ -21,6 +21,16 @@ public sealed class CitationAnchorSelection
         }
     }
 
+    /// <summary>Reads visible text in a source range, refusing offsets outside the source or inside markup.</summary>
+    public static string? VisibleText( string source, int start, int end, CancellationToken ct = default )
+    {
+        if ( start < 0 || end < start || end > source.Length ||
+             SourceXml.Read( source, ct ).Any( element => CitationLinks.InsideTag( element, start ) || CitationLinks.InsideTag( element, end ) ) )
+            return null;
+
+        return CitationLinks.Visible( source, start, end );
+    }
+
     public bool Overlaps( string elementId ) => _elements.ContainsKey( elementId );
 
     /// <summary>Whether the earlier end of the selection is inside the resolved text, counting visible UTF-16 units.</summary>

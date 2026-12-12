@@ -196,7 +196,7 @@ public sealed record ReferenceSystemLibrary
     private static bool MissingLabel( ReferenceLabel? label ) => label is null;
 
     /// <summary>Whether two locators of one scheme share a label: one starts within the other.</summary>
-    internal static bool Overlap( ReferenceScheme scheme, ReferenceLocator left, ReferenceLocator right ) =>
+    public static bool Overlap( ReferenceScheme scheme, ReferenceLocator left, ReferenceLocator right ) =>
         Within( scheme, left, right.Start ) || Within( scheme, right, left.Start );
 
     private static bool Within( ReferenceScheme scheme, ReferenceLocator locator, ReferenceLabel label )

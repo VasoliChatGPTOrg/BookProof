@@ -1,6 +1,7 @@
 using System.Xml.Linq;
+using Vipl.BookProof.Core.Markup;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>What became of the page list a reference export was asked to write.</summary>
 public enum ReferencePageListOutcome
@@ -68,15 +69,30 @@ public static class ReferenceExport
     /// </summary>
     public static async Task<ReferenceExportResult> ExportAsync( Book revision, ReferenceSystemLibrary library, string scheme, bool pageList, CancellationToken ct = default )
     {
-        ArgumentNullException.ThrowIfNull( revision );
-        if ( !revision.IsEpub )
+        var copy = new EpubMarkerCopy( revision, ct );
+        var map = ReferenceMap.Build( revision, library, scheme, ct );
+        var definition = map.Scheme;
+        var outcome = !pageList ? ReferencePageListOutcome.NotRequested
+            : definition.Source is null ? ReferencePageListOutcome.NotAPagination
+            : !copy.HasNavigation ? ReferencePageListOutcome.NoNavigation
+            : copy.HasPagination ? ReferencePageListOutcome.ExistingPagination
+            : ReferencePageListOutcome.Written;
+        foreach ( var extent in map.Extents )
         {
-            throw new BookOperationRefusedException( ErrorText.ExportEPUBRequiresARevisionEPUB );
+            ct.ThrowIfCancellationRequested();
+            var label = definition.Format( extent.Coordinate.Label );
+            var pageBreak = outcome == ReferencePageListOutcome.Written && !extent.Ambiguous;
+            copy.Insert( extent.Start.Path, extent.MarkerOffset, MarkerIdStem, Marker( definition, extent, label, pageBreak ), pageBreak ? label : null );
         }
 
-        var snapshot = BookSnapshot.Capture( revision, ct );
-        var ( sources, report ) = Prepare( revision, library, scheme, pageList, snapshot.NavigationPath, ct );
-        return new( await snapshot.WithDocuments( sources ).ExportAsync( ct ).ConfigureAwait( false ), report );
+        var report = new ReferenceExportReport( definition.Id,
+            map.Extents.Length,
+            copy.PageListEntries,
+            map.Unresolved.Length,
+            map.Extents.Count( extent => extent.Ambiguous ),
+            map.Extents.Count( extent => !extent.Exact ),
+            outcome );
+        return new( await copy.ExportAsync( ct ).ConfigureAwait( false ), report );
     }
 
     /// <summary>The markers an exported book carries, in reading order.</summary>
@@ -92,74 +108,20 @@ public static class ReferenceExport
                 PageSemantics.IsMarker( element.GetAttribute( MarkupAttributes.EpubType ), element.GetAttribute( MarkupAttributes.Role ) ) ) ) ) ];
     }
 
-    private static ( Dictionary<string, string> Sources, ReferenceExportReport Report ) Prepare( Book revision, ReferenceSystemLibrary library, string scheme, bool pageList,
-        string? navigationPath, CancellationToken ct )
-    {
-        var map = ReferenceMap.Build( revision, library, scheme, ct );
-        var definition = map.Scheme;
-        var navigation = navigationPath is null ? null : revision.GetDocumentSource( navigationPath );
-        var outcome = !pageList ? ReferencePageListOutcome.NotRequested
-            : definition.Source is null ? ReferencePageListOutcome.NotAPagination
-            : navigation is null ? ReferencePageListOutcome.NoNavigation
-            : PageList.Exists( navigation ) || SourcePages.Read( revision ).Pages.Length > 0 ? ReferencePageListOutcome.ExistingPagination
-            : ReferencePageListOutcome.Written;
-        var ids = CitationLinks.ElementIds( revision, [] );
-        Dictionary<string, List<( int Start, int Length, string Text )>> edits = new( StringComparer.Ordinal );
-        List<PageListEntry> entries = [];
-        foreach ( var extent in map.Extents )
-        {
-            var id = ids( MarkerIdStem );
-            var label = definition.Format( extent.Coordinate.Label );
-            var pageBreak = outcome == ReferencePageListOutcome.Written && !extent.Ambiguous;
-            var path = extent.Start.Path;
-            if ( !edits.TryGetValue( path, out var document ) )
-            {
-                document = [];
-                edits[ path ] = document;
-            }
-
-            document.Add( ( extent.MarkerOffset, 0, Marker( definition, extent, id, label, pageBreak ) ) );
-            if ( pageBreak )
-            {
-                entries.Add( new( label, SourceNavigation.Relative( navigationPath!, path ) + "#" + id ) );
-            }
-        }
-
-        var sources = edits.ToDictionary( entry => entry.Key,
-            entry => SourceText.ApplyEdits( revision.GetDocumentSource( entry.Key ), entry.Value.OrderBy( edit => edit.Start ), ct ),
-            StringComparer.Ordinal );
-        if ( entries.Count > 0 && PageList.WithEntries( navigation!, entries ) is { } listed )
-        {
-            sources[ navigationPath! ] = listed;
-        }
-
-        return ( sources, new( definition.Id,
-            map.Extents.Length,
-            entries.Count,
-            map.Unresolved.Length,
-            map.Extents.Count( extent => extent.Ambiguous ),
-            map.Extents.Count( extent => !extent.Exact ),
-            outcome ) );
-    }
-
     /// <summary>
     /// A visible marker. A page break also gets the EPUB and DPUB-ARIA page-break semantics and its label as accessible name; any other
     /// marker is titled with its scheme's name. An uncertain label shows every reading, so no reading is chosen for the reader.
     /// </summary>
-    private static string Marker( ReferenceScheme scheme, ReferenceExtent extent, string id, string label, bool pageBreak )
+    private static XElement Marker( ReferenceScheme scheme, ReferenceExtent extent, string label, bool pageBreak )
     {
         var visible = extent.State.Uncertain ? string.Join( ReadingSeparator, extent.Coordinate.Readings().Select( scheme.Format ) ) : label;
-        var span = new XElement( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ), new XAttribute( MarkupAttributes.Id, id ) );
-        if ( pageBreak )
-        {
-            span.Add( SourcePageMarkers.PageBreakSemantics(), new XAttribute( MarkupAttributes.AriaLabel, label ) );
-        }
-        else
+        var span = new XElement( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ) );
+        if ( !pageBreak )
         {
             span.Add( new XAttribute( MarkupAttributes.Title, scheme.Name ) );
         }
 
         span.Add( new XAttribute( SchemeAttribute, scheme.Id ), new XAttribute( LabelAttribute, label ), new XText( OpeningBracket + visible + ClosingBracket ) );
-        return span.ToString( SaveOptions.DisableFormatting );
+        return span;
     }
 }

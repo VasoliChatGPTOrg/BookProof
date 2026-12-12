@@ -1,14 +1,15 @@
 using System.Security.Cryptography;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
 /// <summary>
 /// Issue #607 (parent #605, on the #606 model): capture and verification of source coordinates against a scanned edition. The scan is
 /// a text layer as PDFium reads it (one string per physical page) with Kant A/B margin markers, OCR misreads, a running head, printed
 /// page numbers that skip a plate and a page whose header and footer disagree; the revision is the #606 reference book.
 /// </summary>
-internal sealed partial class CoreSuite
+internal sealed partial class ReferenceSuite
 {
     private static readonly byte[] CaptureScanBytes = [ 37, 80, 68, 70, 1 ];
     private static readonly byte[] ReplacementScanBytes = [ 37, 80, 68, 70, 2 ];

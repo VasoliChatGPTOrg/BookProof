@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// A selected quotation, exactly as it reads, with its locator in each chosen scheme. <paramref name="Uncovered"/> names the schemes in
@@ -59,12 +59,8 @@ public static partial class ReferenceNavigation
         }
 
         var ( start, end ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
-        if ( start < 0 || end > source.Length || SourceXml.Read( source, ct ).Any( element => CitationLinks.InsideTag( element, start ) || CitationLinks.InsideTag( element, end ) ) )
-        {
-            throw new InvalidDataException( ErrorText.SelectQuotationText );
-        }
-
-        var text = Whitespace().Replace( CitationLinks.Visible( source, start, end ), " " ).Trim();
+        var selection = CitationAnchorSelection.VisibleText( source, start, end, ct );
+        var text = Whitespace().Replace( selection ?? "", " " ).Trim();
         if ( text.Length == 0 )
         {
             throw new InvalidDataException( ErrorText.SelectQuotationText );

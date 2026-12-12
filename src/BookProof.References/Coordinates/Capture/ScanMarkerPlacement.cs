@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>Whether a scan marker's context was found in the revision.</summary>
 public enum ScanMarkerPlacementStatus

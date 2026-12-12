@@ -27,6 +27,9 @@ internal sealed partial class SingleViewSuite
             Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( item.Key, "page", "17" ) ] ) ]
         };
         studio.Session.ChangeCitations( project.Citations, library );
+        // #659/#606–#609: omitting capture, navigation and edition comparison must keep their persisted data.
+        var coordinates = SavedCoordinates( anchor );
+        studio.Session.ChangeReferences( project.References, coordinates );
         var history = studio.Session.HistoryCount;
         foreach ( var command in new[]
         {
@@ -42,13 +45,32 @@ internal sealed partial class SingleViewSuite
             execution.GetAwaiter().GetResult();
         }
         Check( studio.Session.HistoryCount == history && project.Citations == library, "A disabled command changed the project" );
+        Check( project.References == coordinates, "A disabled command modified the reference coordinates" );
         var roundTrip = ReopenProjectAsync( project );
         Wait( () => roundTrip );
         var reopened = roundTrip.GetAwaiter().GetResult();
         Check( reopened.Citations == library, "The project lost its citation data" );
+        Check( reopened.References == coordinates, "The project lost coordinates, evidence or edition correspondences" );
         Check( CitationAnchors.Resolve( reopened.After!, reopened.Citations.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved,
             "The saved citation no longer identifies its reference in the revision" );
     } );
+
+    private static ReferenceSystemLibrary SavedCoordinates( CitationAnchor anchor )
+    {
+        ReferenceLabel page = new( [ "17" ] );
+        ReferenceProvenance evidence = new( ReferenceCertainty.Verified ) { Evidence = "A17" };
+        return new()
+        {
+            Works = [ new( "work", "Saved book" ) ],
+            Schemes =
+            [
+                new( "first", 1, "First", "work", [ new( "page", ReferenceLevelKind.Number, "A" ) ] ),
+                new( "second", 1, "Second", "work", [ new( "page", ReferenceLevelKind.Number, "B" ) ] )
+            ],
+            Coordinates = [ new( Guid.NewGuid(), "first", page, anchor ) { Provenance = evidence } ],
+            Correspondences = [ new( Guid.NewGuid(), new( "first", page ), new( "second", new( [ "24" ] ) ), evidence ) ]
+        };
+    }
 #else
     // MOD-16 (#659): omitting the external provider keeps saved Zotero snapshots and offline imports usable.
     internal int RunWithoutZotero() => TestReferenceEdition( "An edition without Zotero keeps offline citations and explains unavailable provider commands",

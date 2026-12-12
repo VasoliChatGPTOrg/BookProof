@@ -1620,6 +1620,9 @@
   <data name="PageListEntryCannotBeApplied" xml:space="preserve">
     <value>Страна {0} не може да се примени: {1}</value>
   </data>
+  <data name="PageListCreationUnavailable" xml:space="preserve">
+    <value>За додавање листе страна потребни су навигациони документ и књига без постојеће пагинације.</value>
+  </data>
   <data name="ThePageListHasNoList" xml:space="preserve">
     <value>Навигација листе страна нема уређену листу за уређивање.</value>
   </data>

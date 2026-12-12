@@ -41,9 +41,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await Persistence();
         await CitationChecks();
         await ReferenceCoordinateChecks();
-        await ReferenceCaptureChecks();
-        await ReferenceNavigationChecks();
-        await ReferenceComparisonChecks();
         await CitationLinkChecks();
         await CitationInsertionChecks();
         await AccessibilityAuditChecks();
@@ -159,20 +156,9 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         return Complete();
     }
 
-    /// <summary>
-    /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
-    /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.
-    /// </summary>
-    private static void CheckXhtmlDocument( string source ) => Check( XDocument.Parse( source ).Root?.Name.LocalName == HtmlTags.Html, "The source is not an XHTML document" );
-
     private static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
 
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
-
-    // Shared by the font class and structural source command tests: one owner for the ordinal offset of a text in a
-    // source, required by the duplicate-code gate (scripts/check_clones.py);
-    // owner request 2026-12-06 to refactor instead of extending the test clone list.
-    private static int OffsetOf( string source, string text ) => source.IndexOf( text, StringComparison.Ordinal );
 
     // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
     // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
