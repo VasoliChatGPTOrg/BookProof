@@ -31,11 +31,12 @@ public static partial class ReferenceNavigation
         if ( written.Length == 0 )
             return [];
 
+        ReferenceMap.Builder maps = new( revision, BookSide.Revision, library, ct );
         return [ .. library.Schemes
             .Where( candidate => scheme is null || candidate.Id == scheme )
             .Select( candidate => ( Scheme: candidate, Locator: candidate.ParseLocator( written ) ) )
             .Where( entry => entry.Locator is not null )
-            .Select( entry => ReferenceMap.Build( revision, library, entry.Scheme.Id, ct ).Locate( library, entry.Locator! ) ) ];
+            .Select( entry => maps.ForScheme( entry.Scheme.Id ).Locate( library, entry.Locator! ) ) ];
     }
 
     /// <summary>
@@ -67,11 +68,12 @@ public static partial class ReferenceNavigation
         }
 
         var ( from, to ) = ( ReferenceMap.PlaceOf( revision, path, start )!, ReferenceMap.PlaceOf( revision, path, end )! );
+        ReferenceMap.Builder maps = new( revision, BookSide.Revision, library, ct );
         List<ReferenceCitation> citations = [];
         List<ReferenceScheme> uncovered = [];
         foreach ( var scheme in schemes.Distinct( StringComparer.Ordinal ) )
         {
-            var map = ReferenceMap.Build( revision, library, scheme, ct );
+            var map = maps.ForScheme( scheme );
             if ( map.Cite( from, to ) is { } citation )
             {
                 citations.Add( citation );

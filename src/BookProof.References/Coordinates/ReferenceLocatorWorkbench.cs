@@ -102,7 +102,8 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
             revision.GetDocumentSource( selection.Path ) != selection.Source )
             return ReferenceUiText.ReferenceLocatorAtNothing;
 
-        var labels = LabelsAt( library.Schemes.Select( scheme => ReferenceMap.Build( revision, library, scheme.Id ) ), place );
+        ReferenceMap.Builder maps = new( revision, BookSide.Revision, library, CancellationToken.None );
+        var labels = LabelsAt( maps.All(), place );
         return labels.Length == 0 ? ReferenceUiText.ReferenceLocatorAtNothing : ReferenceUiText.Format( ReferenceUiText.ReferenceLocatorAtSelection, string.Join( " · ", labels ) );
     }
 

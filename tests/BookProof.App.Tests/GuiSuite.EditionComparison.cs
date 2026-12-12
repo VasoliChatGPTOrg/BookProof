@@ -96,8 +96,12 @@ internal sealed partial class GuiSuite
         () =>
     {
         var studio = OpenEditionComparison();
+        // The revision caret moves the original in locked mode. Finish that navigation before selecting the original independently.
+        var revisionCode = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+        revisionCode.Select( FirstEditionSource.IndexOf( "paralogisms", StringComparison.Ordinal ), 11 );
+        SettleSynchronization( studio );
         var ( original, revision ) = SelectOriginalPassage( studio );
-        revision.Select( FirstEditionSource.IndexOf( "paralogisms", StringComparison.Ordinal ), 11 );
+        CheckSelections( "before comparison" );
 
         OfferedComparison( studio,
             offered =>
@@ -112,8 +116,15 @@ internal sealed partial class GuiSuite
         } );
 
         Check( studio.GlobalStatus.Text == ReferenceUiText.EditionComparisonContextChanged, "Studio accepted a superseded edition mapping" );
-        Check( original.SelectedText == "Refutation" && revision.SelectedText == "paralogisms", "A stale comparison moved a selection" );
+        CheckSelections( "after dialog return" );
         studio.CloseTestSession();
+        return;
+
+        void CheckSelections( string phase )
+        {
+            Check( original.SelectedText == "Refutation" && revision.SelectedText == "paralogisms",
+                $"Edition selections {phase} were '{original.SelectedText}' and '{revision.SelectedText}'" );
+        }
     } );
 
     // Issue #609 ("match textual ranges across editions/translations with equivalent canonical coordinates, preserve source identities

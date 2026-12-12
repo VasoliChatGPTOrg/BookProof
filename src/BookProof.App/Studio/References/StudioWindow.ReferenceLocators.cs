@@ -7,8 +7,7 @@ public sealed partial class StudioWindow
     /// <summary>The reader's choice to show the canonical references at the caret in the status bar (#608); off until chosen.</summary>
     internal bool ReferenceStatusVisible { get; private set; }
 
-    /// <summary>The reference maps of the committed revision the status bar used last, rebuilt when the book or its references change.</summary>
-    private ( ReferenceSystemLibrary Library, Book Book, long Version, ImmutableArray<ReferenceMap> Maps )? _referenceStatusMaps;
+    private readonly ReferencePositionStatus _referenceStatus = new();
 
     private void RegisterReferenceLocatorsCommand() => _commandRouter.Register( ReferenceLocatorsCommand, ShowReferenceLocatorsAsync,
         () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? ReferenceUiText.ReferenceLocatorsNoSchemes : null ) );
@@ -122,22 +121,11 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task<ImmutableArray<string>> CanonicalReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct )
     {
-        if ( !ReferenceStatusVisible || side != BookSide.Revision || Session.Project.After is not { } book || Session.Project.References is not { Schemes.IsEmpty: false } library )
+        if ( !ReferenceStatusVisible || side != BookSide.Revision )
             return [];
 
         var buffer = Session.FindBuffer( side, path );
-        if ( buffer is { Modified: true } or { Error: not null } || ( buffer is null ? location.SourceOffset : ResolveSourceOffset( buffer, location, 0 ) ) is not { } offset ||
-            ReferenceMap.PlaceOf( book, path, offset ) is not { } place )
-            return [];
-
-        var version = Session.ChangeVersion;
-        if ( _referenceStatusMaps is not { } cached || !ReferenceEquals( cached.Library, library ) || !ReferenceEquals( cached.Book, book ) || cached.Version != version )
-        {
-            var maps = await Task.Run( () => library.Schemes.Select( scheme => ReferenceMap.Build( book, library, scheme.Id, ct ) ).ToImmutableArray(), ct );
-            cached = ( library, book, version, maps );
-            _referenceStatusMaps = cached;
-        }
-
-        return ReferenceLocatorWorkbench.LabelsAt( cached.Maps, place );
+        var offset = buffer is null ? location.SourceOffset : ResolveSourceOffset( buffer, location, 0 );
+        return offset is { } start ? await _referenceStatus.LabelsAsync( Session, path, start, ct ) : [];
     }
 }

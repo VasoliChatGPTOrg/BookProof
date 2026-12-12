@@ -63,31 +63,52 @@ public sealed class ReferenceMap
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( library );
-        ct.ThrowIfCancellationRequested();
-        var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
-        var documents = book.Documents
-            .Select( ( document, index ) => ( document.Path, index ) )
-            .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );
-        var sources = new CitationSourceMap( book, ct );
-        List<Placement> placed = [];
-        List<ReferenceCoordinateState> unresolved = [];
-        foreach ( var state in library.Resolve( book, side ).Where( state => state.Coordinate.Scheme == definition.Id ) )
+        return new Builder( book, side, library, ct ).ForScheme( scheme );
+    }
+
+    /// <summary>One operation on one committed book side. Resolve its anchors once and parse each source document at most once.</summary>
+    internal sealed class Builder( Book book, BookSide side, ReferenceSystemLibrary library, CancellationToken ct )
+    {
+        private readonly CitationSourceMap _sources = new( book, ct );
+        private readonly Dictionary<string, ReferenceMap> _maps = new( StringComparer.Ordinal );
+        private Dictionary<string, int>? _documents;
+        private ILookup<string, ReferenceCoordinateState>? _states;
+
+        internal ImmutableArray<ReferenceMap> All() => [ .. library.Schemes.Select( scheme => ForScheme( scheme.Id ) ) ];
+
+        internal ReferenceMap ForScheme( string scheme )
         {
             ct.ThrowIfCancellationRequested();
-            if ( state.Status != ReferenceCoordinateStatus.Resolved || sources.Place( state.Start!, state.Coordinate.Anchor! ) is not { } start )
+            if ( _maps.TryGetValue( scheme, out var cached ) )
+                return cached;
+
+            var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
+            _documents ??= book.Documents
+                .Select( ( document, index ) => ( document.Path, index ) )
+                .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );
+            _states ??= library.Resolve( book, side ).ToLookup( state => state.Coordinate.Scheme, StringComparer.Ordinal );
+            List<Placement> placed = [];
+            List<ReferenceCoordinateState> unresolved = [];
+            foreach ( var state in _states[ definition.Id ] )
             {
-                unresolved.Add( state );
-                continue;
+                ct.ThrowIfCancellationRequested();
+                if ( state.Status != ReferenceCoordinateStatus.Resolved || _sources.Place( state.Start!, state.Coordinate.Anchor! ) is not { } start )
+                {
+                    unresolved.Add( state );
+                    continue;
+                }
+
+                var end = state is { End: { } last, Coordinate.End: { } anchor } && _sources.Place( last, anchor ) is { } finish
+                    ? new ReferencePlace( _documents[ finish.Path ], finish.Path, finish.Offset + finish.Length )
+                    : null;
+                placed.Add( new( state, new( _documents[ start.Path ], start.Path, start.Offset ), end, start.Exact, start.Exact ? start.Offset : start.ContentStart ) );
             }
 
-            var end = state is { End: { } last, Coordinate.End: { } anchor } && sources.Place( last, anchor ) is { } finish
-                ? new ReferencePlace( documents[ finish.Path ], finish.Path, finish.Offset + finish.Length )
-                : null;
-            placed.Add( new( state, new( documents[ start.Path ], start.Path, start.Offset ), end, start.Exact, start.Exact ? start.Offset : start.ContentStart ) );
+            var extents = CompleteMilestones( placed, book, ct );
+            var map = new ReferenceMap( definition, side, extents, [ .. unresolved ] );
+            _maps.Add( definition.Id, map );
+            return map;
         }
-
-        var extents = CompleteMilestones( placed, book, ct );
-        return new( definition, side, extents, [ .. unresolved ] );
     }
 
     private readonly record struct Placement( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker );

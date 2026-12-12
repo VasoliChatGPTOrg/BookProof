@@ -82,6 +82,8 @@ internal sealed partial class ReferenceSuite
 
     private async Task ReferenceNavigationChecks()
     {
+        await Test( "Position labels respect edited references, Undo, drafts and cancellation on a warm map", ReferencePositionLabels );
+        await Test( "A multi-scheme quotation shares anchor resolution without mixing order or coverage", QuotationSchemeOrder );
         await Test( "Coincident milestones keep their library order and run to the next distinct place across chapters",
             CoincidentMilestones );
         await Test( "A cancelled reference map stops even when the requested side has no matching labels",
@@ -99,6 +101,48 @@ internal sealed partial class ReferenceSuite
         await Test( "Reference export summaries explain omissions and page list outcomes in the selected language", ReferenceExportSummary );
         await Test( "A navigation document in the spine retains both its new marker and the page list that targets it",
             ExportInNavigationDocument );
+    }
+
+    // #659, #608: caret labels are for the committed revision only. Cached labels must not survive a change of reference data.
+    private static async Task ReferencePositionLabels()
+    {
+        var session = await ComparedSession();
+        var buffer = session.Open( BookSide.Revision, KantFirst );
+        var offset = OffsetOf( buffer.Draft, "Die transzendentale" );
+        var status = new ReferencePositionStatus();
+        var library = session.Project.References;
+        string[] both = [ "A19", "B33" ];
+        Check( ( await status.LabelsAsync( session, KantFirst, offset ) ).SequenceEqual( both ) );
+        Check( status.LabelsAsync( session, KantFirst, offset, new CancellationToken( true ) ).IsCanceled );
+        Check( ( await status.LabelsAsync( session, KantSecond, offset ) ).IsEmpty );
+
+        session.ChangeReferences( library, library with
+        {
+            Coordinates = [ .. library.Coordinates.Where( coordinate => coordinate.Scheme != KantB.Id ) ]
+        } );
+        Check( ( await status.LabelsAsync( session, KantFirst, offset ) ).SequenceEqual( [ "A19" ] ) );
+        await session.UndoAsync();
+        Check( ( await status.LabelsAsync( session, KantFirst, offset ) ).SequenceEqual( both ) );
+
+        session.UpdateDraft( buffer, buffer.Draft + "<" );
+        Check( ( await status.LabelsAsync( session, KantFirst, offset ) ).IsEmpty );
+        session.UpdateDraft( buffer, buffer.Baseline );
+        Check( ( await status.LabelsAsync( session, KantFirst, offset ) ).SequenceEqual( both ) );
+    }
+
+    // #659, #608: a requested scheme appears once, in request order. A scheme for another chapter still has no coverage.
+    private static async Task QuotationSchemeOrder()
+    {
+        var book = await LocatorBook();
+        var library = LocatorSystems();
+        var source = book.GetDocumentSource( LocatorChapterOne );
+        const string text = "Erster Absatz";
+        var start = OffsetOf( source, text );
+        string[] requested = [ KantB.Id, Stephanus.Id, MeinerPages.Id, KantB.Id, KantA.Id ];
+        var quote = ReferenceNavigation.Quote( book, library, requested, LocatorChapterOne, source, start, start + text.Length );
+        Check( quote.Text == text );
+        Check( quote.Citations.Select( citation => citation.Text ).SequenceEqual( [ "B33", "93", "A19" ] ) );
+        Check( quote.Uncovered.SequenceEqual( [ Stephanus ] ) );
     }
 
     private static Task ReferenceExportSummary()

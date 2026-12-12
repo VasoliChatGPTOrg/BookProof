@@ -163,7 +163,7 @@ public static class ReferenceComparisons
             throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
         }
 
-        Dictionary<( ReferenceWitnessKind, string ), ReferenceMap> maps = [];
+        Dictionary<BookSide, ReferenceMap.Builder> maps = [];
         var own = new ReferenceEquivalent( query, null, false, [ .. witnesses.Select( witness => Match( witness, query ) ) ] );
         List<ReferenceEquivalent> equivalents = [ own ];
         foreach ( var correspondence in library.Correspondences )
@@ -184,13 +184,13 @@ public static class ReferenceComparisons
             if ( witness is not { Side: { } side, Book: { } book } )
                 return ScanMatch( library, witness, locator );
 
-            if ( !maps.TryGetValue( ( witness.Kind, locator.Scheme ), out var map ) )
+            if ( !maps.TryGetValue( side, out var builder ) )
             {
-                map = ReferenceMap.Build( book, side, library, locator.Scheme, ct );
-                maps[ ( witness.Kind, locator.Scheme ) ] = map;
+                builder = new( book, side, library, ct );
+                maps.Add( side, builder );
             }
 
-            var lookup = map.Locate( library, locator );
+            var lookup = builder.ForScheme( locator.Scheme ).Locate( library, locator );
             return new( witness,
                 lookup.Status switch
                 {
