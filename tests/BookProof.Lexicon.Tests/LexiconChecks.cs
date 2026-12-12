@@ -293,6 +293,18 @@ internal static class LexiconChecks
                         "The lookup included text hidden inside markup" );
                 }
 
+                // #440 and #653: comments and processing instructions contribute no characters to a visible word.
+                const string interrupted = "<p>co<!-- editor note -->op<?review metadata?>erat&#101;</p><p><!--another note-->next</p>";
+                var wordStart = interrupted.IndexOf( "co", StringComparison.Ordinal );
+                var middle = interrupted.IndexOf( "erat", StringComparison.Ordinal );
+                var instruction = interrupted.IndexOf( "metadata", StringComparison.Ordinal );
+                var following = interrupted.IndexOf( "next", StringComparison.Ordinal );
+                Check( LexicalLookup.LocateInMarkup( interrupted, middle, middle ) == ( "cooperate", wordStart ) &&
+                    LexicalLookup.LocateInMarkup( interrupted, middle, middle + 3 ) == ( "cooperate", wordStart ) &&
+                    LexicalLookup.LocateInMarkup( interrupted, instruction, instruction ) is null &&
+                    LexicalLookup.LocateInMarkup( interrupted, following, following ) == ( "next", following ),
+                    "Invisible nodes split a visible word, exposed markup or changed a source offset" );
+
                 // #440 and #653: the internal subset of a document type is markup even after an internal closing bracket.
                 const string declaration = "<!DOCTYPE html [<!ELEMENT html ANY><!-- ] > comment --><!ENTITY note 'not yet closed'";
                 const string declared = "<!DOCTYPE html [<!ELEMENT html ANY><!-- ] > comment --><?author ] > instruction?><!ENTITY note 'hidden ] > content'>]><p>visible.</p>";

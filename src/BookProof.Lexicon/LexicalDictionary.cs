@@ -117,8 +117,8 @@ public static partial class LexicalLookup
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
-        var text = Text( source, start, out var caretInMarkup, out var literalRuns );
-        var ( decoded, first, last, references ) = DecodeEntities( text, start, end, literalRuns );
+        var text = Text( source, start, out var caretInMarkup, out var literalRuns, out var invisibleRuns );
+        var ( decoded, first, last, references ) = DecodeText( text, start, end, literalRuns, invisibleRuns );
 
         if ( start == end )
             return caretInMarkup ? null : ResultAt( first );
@@ -135,12 +135,13 @@ public static partial class LexicalLookup
             : null;
     }
 
-    /// <summary>Blanks markup without shifting source offsets and records the literal text inside CDATA sections.</summary>
-    private static string Text( string source, int caret, out bool caretInMarkup, out List<Range> literalRuns )
+    /// <summary>Blanks markup while recording literal CDATA and invisible XML nodes within words.</summary>
+    private static string Text( string source, int caret, out bool caretInMarkup, out List<Range> literalRuns, out List<Range> invisibleRuns )
     {
         var text = source.ToCharArray();
         caretInMarkup = false;
         literalRuns = [];
+        invisibleRuns = [];
         var start = source.IndexOf( '<' );
         while ( start >= 0 )
         {
@@ -157,7 +158,12 @@ public static partial class LexicalLookup
                 continue;
             }
 
-            var end = MarkupEnd( source, start );
+            var invisibleEnd = CommentOrInstructionEnd( source, start );
+            var end = invisibleEnd ?? MarkupEnd( source, start );
+            if ( invisibleEnd is not null )
+            {
+                invisibleRuns.Add( start .. end );
+            }
             caretInMarkup |= caret > start && caret < end;
             text.AsSpan( start, end - start ).Fill( ' ' );
             start = source.IndexOf( '<', end );
@@ -168,9 +174,6 @@ public static partial class LexicalLookup
 
     private static int MarkupEnd( string source, int start )
     {
-        if ( CommentOrInstructionEnd( source, start ) is { } end )
-            return end;
-
         var documentType = source.AsSpan( start ).StartsWith( "<!DOCTYPE", StringComparison.OrdinalIgnoreCase );
         var internalSubset = false;
         var quote = '\0';
@@ -218,11 +221,13 @@ public static partial class LexicalLookup
 
     private readonly record struct DecodedReference( int SourceOffset, int TextOffset, int SourceLength, int TextLength );
 
-    /// <summary>Maps caret and selection offsets to visible text where a character reference occupies several source characters.</summary>
-    private static ( string Text, int Start, int End, List<DecodedReference> References ) DecodeEntities( string text, int start, int end,
-        List<Range> literalRuns )
+    private readonly record struct TextChange( int Start, int Length, string Text );
+
+    /// <summary>Maps caret and selection offsets through character references and invisible XML nodes.</summary>
+    private static ( string Text, int Start, int End, List<DecodedReference> References ) DecodeText( string text, int start, int end,
+        List<Range> literalRuns, List<Range> invisibleRuns )
     {
-        if ( !text.Contains( '&' ) )
+        if ( invisibleRuns.Count == 0 && !text.Contains( '&' ) )
             return ( text, start, end, [] );
 
         var result = new StringBuilder( text.Length );
@@ -230,6 +235,44 @@ public static partial class LexicalLookup
         var copied = 0;
         var first = start;
         var last = end;
+        var changes = EntityChanges( text, literalRuns );
+        if ( invisibleRuns.Count > 0 )
+        {
+            changes = changes.Concat( invisibleRuns.Select( range => new TextChange( range.Start.Value, range.End.Value - range.Start.Value, "" ) ) )
+                .OrderBy( change => change.Start );
+        }
+
+        foreach ( var change in changes )
+        {
+            result.Append( text, copied, change.Start - copied );
+            references.Add( new( change.Start, result.Length, change.Length, change.Text.Length ) );
+            copied = change.Start + change.Length;
+            var removed = change.Length - change.Text.Length;
+            if ( start >= copied )
+            {
+                first -= removed;
+            }
+            else if ( start > change.Start )
+            {
+                first = result.Length;
+            }
+            if ( end >= copied )
+            {
+                last -= removed;
+            }
+            else if ( end > change.Start )
+            {
+                last = result.Length + change.Text.Length;
+            }
+            result.Append( change.Text );
+        }
+
+        result.Append( text, copied, text.Length - copied );
+        return ( result.ToString(), first, last, references );
+    }
+
+    private static IEnumerable<TextChange> EntityChanges( string text, List<Range> literalRuns )
+    {
         var literal = 0;
         foreach ( Match entity in CharacterReferences().Matches( text ) )
         {
@@ -241,34 +284,11 @@ public static partial class LexicalLookup
                 continue;
 
             var decoded = WebUtility.HtmlDecode( entity.Value );
-            if ( decoded == entity.Value )
-                continue;
-
-            result.Append( text, copied, entity.Index - copied );
-            references.Add( new( entity.Index, result.Length, entity.Length, decoded.Length ) );
-            copied = entity.Index + entity.Length;
-            var removed = entity.Length - decoded.Length;
-            if ( start >= copied )
+            if ( decoded != entity.Value )
             {
-                first -= removed;
+                yield return new( entity.Index, entity.Length, decoded );
             }
-            else if ( start > entity.Index )
-            {
-                first = result.Length;
-            }
-            if ( end >= copied )
-            {
-                last -= removed;
-            }
-            else if ( end > entity.Index )
-            {
-                last = result.Length + decoded.Length;
-            }
-            result.Append( decoded );
         }
-
-        result.Append( text, copied, text.Length - copied );
-        return ( result.ToString(), first, last, references );
     }
 
     private static int ToSourceOffset( int offset, List<DecodedReference> references )
