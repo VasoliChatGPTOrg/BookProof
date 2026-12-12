@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
@@ -32,7 +31,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = refusal;
             return;
         }
-        if ( await new CitationRefreshDialog( plan ).ShowDialog<bool?>( this ) != true )
+        if ( await _runtime.ReferenceDialogs.RefreshCitationsAsync( this, plan ) != true )
             return;
         if ( ( work.IsCurrent ? Session.CitationRefreshRefusal( plan ) : ErrorText.CitationRefreshOutOfDate ) is { } stale )
         {

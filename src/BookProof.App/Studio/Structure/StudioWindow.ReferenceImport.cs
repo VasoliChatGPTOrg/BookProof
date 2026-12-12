@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -23,21 +21,24 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
 
-        var dialog = new ReferenceImportDialog( Path.GetFileName( path ), localPreview, projectPreview );
-        var selected = await dialog.ShowDialog<ReferenceImportScope?>( this );
+        var selected = await _runtime.ReferenceDialogs.ImportReferencesAsync( this, Path.GetFileName( path ), localPreview, projectPreview );
         if ( selected is null || !Current() )
             return;
 
-        var count = localPreview.Added.Length;
-        if ( selected == ReferenceImportScope.Project && project is not null && projectPreview is not null )
+        int count;
+        switch ( selected )
         {
-            session.ChangeCitations( project, projectPreview.Apply( project ) );
-            count = projectPreview.Added.Length;
-            UpdateContentCommands();
-        }
-        else
-        {
-            await _runtime.LocalReferences.ReplaceAsync( local, localPreview.Apply( local ), work.Token );
+            case ReferenceImportScope.Project when project is not null && projectPreview is not null:
+                session.ChangeCitations( project, projectPreview.Apply( project ) );
+                count = projectPreview.Added.Length;
+                UpdateContentCommands();
+                break;
+            case ReferenceImportScope.Local:
+                await _runtime.LocalReferences.ReplaceAsync( local, localPreview.Apply( local ), work.Token );
+                count = localPreview.Added.Length;
+                break;
+            default:
+                return;
         }
         if ( Current() )
         {

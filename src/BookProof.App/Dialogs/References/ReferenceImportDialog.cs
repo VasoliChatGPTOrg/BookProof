@@ -1,10 +1,5 @@
 namespace Vipl.BookProof.App.Dialogs.References;
 
-internal enum ReferenceImportScope
-{
-    Project, Local
-}
-
 internal sealed class ReferenceImportDialog : StudioDialog
 {
     internal ReferenceImportDialog( string filename, ReferenceImportPreview local, ReferenceImportPreview? project )

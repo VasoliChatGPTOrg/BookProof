@@ -31,6 +31,31 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // #659: a project answer without a project preview must never write the device library.
+        Test( "Bibliographic import never substitutes local storage for an unavailable project destination",
+            () =>
+        {
+            var studio = OpenStudio( "edit" );
+            var path = Path.Combine( TempDirectory, "library.bib" );
+            var local = Path.Combine( TempDirectory, "references.json" );
+            File.WriteAllText( path, "@book{one, title={Jedan}}" );
+            var version = studio.Session.ChangeVersion;
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( path );
+            var asked = false;
+            studio.DialogAnswers.ReferenceDestination = project =>
+            {
+                Check( project is null, "An empty window offered a project library" );
+                asked = true;
+                return Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Project );
+            };
+            Execute( studio, "import-references" );
+            Check( asked && studio.Session.ChangeVersion == version && !File.Exists( local ), "An unavailable project destination wrote a library" );
+
+            studio.DialogAnswers.ReferenceDestination = _ => Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local );
+            Execute( studio, "import-references" );
+            Check( File.Exists( local ) && studio.Session.ChangeVersion == version, "Explicit local import did not store the library independently" );
+        } );
+
         Test( "Bibliographic import previews project and local changes and preserves a pending XHTML draft",
             () =>
         {

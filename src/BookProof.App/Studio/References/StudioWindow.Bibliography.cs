@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
@@ -124,8 +123,7 @@ public sealed partial class StudioWindow
         var preview = await Task.Run( () => BibliographyGeneration.Prepare( scope, choice, settings.Heading, settings.HeadingLevel, work.Token ), work.Token );
         if ( !current() )
             return null;
-        var dialog = new BibliographyDialog( preview, intro( choice.Option.Title ), scope.Occurrences.Length );
-        return await dialog.ShowDialog<string?>( this ) is { } heading
+        return await _runtime.ReferenceDialogs.BibliographyHeadingAsync( this, preview, intro( choice.Option.Title ), scope.Occurrences.Length ) is { } heading
             ? preview.WithHeading( heading )
             : null;
     }
@@ -142,8 +140,7 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
 
-        var dialog = new BibliographySettingsDialog( saved, style.Option, style.Problem, library.Items );
-        if ( await dialog.ShowDialog<BibliographySettings?>( this ) is not { } chosen || !Current() )
+        if ( await _runtime.ReferenceDialogs.BibliographySettingsAsync( this, saved, style, library.Items ) is not { } chosen || !Current() )
             return;
 
         session.ChangeCitations( library, library with

@@ -8,7 +8,7 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IReferenceDialogs, IDictionaryLookupDialogs
 {
     private readonly StudioDialogs _native = new( storage );
-    private readonly ReferenceDialogs _references = new();
+    private readonly ReferenceDialogs _references = new( storage );
     private readonly DictionaryLookupDialogs _dictionaryLookup = new();
 
     /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
@@ -162,6 +162,23 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
         => AccessibilityFindings?.Invoke( findings ) ?? _native.AccessibilityFindingsAsync( owner, findings );
+
+    internal Func<ReferenceImportPreview?, Task<ReferenceImportScope?>>? ReferenceDestination { get; set; }
+
+    public Task<ReferenceImportScope?> ImportReferencesAsync( Window owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
+        => ReferenceDestination?.Invoke( project ) ?? _references.ImportReferencesAsync( owner, filename, local, project );
+
+    public Task<CitationStyleChoice?> CitationStyleAsync( Window owner, CitationStyleOptions options )
+        => _references.CitationStyleAsync( owner, options );
+
+    public Task<bool?> RefreshCitationsAsync( Window owner, CitationRefreshPlan plan )
+        => _references.RefreshCitationsAsync( owner, plan );
+
+    public Task<string?> BibliographyHeadingAsync( Window owner, GeneratedBibliography preview, string intro, int citations )
+        => _references.BibliographyHeadingAsync( owner, preview, intro, citations );
+
+    public Task<BibliographySettings?> BibliographySettingsAsync( Window owner, BibliographySettings saved, CitationStyleResolution style, ImmutableArray<BibliographicItem> records )
+        => _references.BibliographySettingsAsync( owner, saved, style, records );
 
     public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
         => CitationInsert?.Invoke( context ) ?? _references.CitationInsertAsync( owner, context );

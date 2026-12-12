@@ -18,9 +18,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     private readonly List<CitationStyleOption> _styles;
     private readonly CitationStyleResolution _saved;
     private readonly string? _savedLocale;
-    private readonly int _citations;
-    private readonly int _unresolved;
-    private readonly Func<CitationStyleChoice, CancellationToken, CslRendering> _render;
+    private readonly CitationStylePreview _preview;
     private readonly Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> _readStyleFile;
     private readonly LatestOperation _previews = new();
     private readonly LatestOperation _imports = new();
@@ -42,22 +40,14 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     /// <summary>The style file import that is running or last ran.</summary>
     internal Task Importing { get; private set; } = Task.CompletedTask;
 
-    internal CitationStyleDialog( IReadOnlyList<CitationStyleOption> bundled,
-        CitationStyleResolution saved,
-        string? savedLocale,
-        int citations,
-        int unresolved,
-        Func<CitationStyleChoice, CancellationToken, CslRendering> render,
-        Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> readStyleFile )
+    internal CitationStyleDialog( CitationStyleOptions options, Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> readStyleFile )
     {
-        _saved = saved;
-        _savedLocale = savedLocale;
-        _citations = citations;
-        _unresolved = unresolved;
-        _render = render;
+        _saved = options.Saved;
+        _savedLocale = options.Locale;
+        _preview = options.Preview;
         _readStyleFile = readStyleFile;
-        _styles = [ .. bundled ];
-        if ( saved.Option is { Origin: CitationStyleOrigin.Imported } imported )
+        _styles = [ .. options.Bundled ];
+        if ( _saved.Option is { Origin: CitationStyleOrigin.Imported } imported )
         {
             _styles.Add( imported );
         }
@@ -74,7 +64,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
             },
             ReferenceUiText.CitationStyleList );
         var import = ActionButton( "CitationStyleImport", ReferenceUiText.CitationStyleImport, () => Importing = ImportAsync() );
-        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions( savedLocale ), savedLocale, ReferenceUiText.CitationStyleLocale );
+        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions( _savedLocale ), _savedLocale, ReferenceUiText.CitationStyleLocale );
         Register( "CitationStyleDetails", _details );
         Register( "CitationStyleProblem", _problem );
         Register( "CitationStylePreviewCitations", _citationText );
@@ -110,7 +100,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         _search.TextChanged += ( _, _ ) => ShowStyles();
         _list.SelectionChanged += ( _, _ ) => Changed();
         _locale.SelectionChanged += ( _, _ ) => Changed();
-        _problem.Text = saved.Problem ?? "";
+        _problem.Text = _saved.Problem ?? "";
         ShowStyles();
     }
 
@@ -209,7 +199,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         CslRendering rendering;
         try
         {
-            rendering = await Task.Run( () => _render( choice, ticket.Token ), ticket.Token );
+            rendering = await Task.Run( () => _preview.Render( choice, ticket.Token ), ticket.Token );
         }
         catch ( InvalidDataException error )
         {
@@ -227,9 +217,9 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private void ShowPreview( CslRendering rendering, bool hasBibliography )
     {
-        var heading = _citations > 0 ? UiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _citations )
+        var heading = _preview.CitationCount > 0 ? UiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _preview.CitationCount )
             : rendering.Bibliography.IsEmpty ? ReferenceUiText.CitationStylePreviewEmpty : ReferenceUiText.CitationStylePreviewLibrary;
-        _citationsHeading.Text = _unresolved > 0 ? heading + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, _unresolved ) : heading;
+        _citationsHeading.Text = _preview.Unresolved > 0 ? heading + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, _preview.Unresolved ) : heading;
         _citationText.Text = string.Join( Environment.NewLine, rendering.Citations.Select( citation => citation.Text ) );
         // An entry the style leaves empty, such as a kind of record its bibliography omits, is named among the findings instead.
         _bibliographyText.Text = hasBibliography

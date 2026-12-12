@@ -1,11 +1,7 @@
-using Vipl.BookProof.App.Dialogs.References;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string CitationStylePattern = "*.csl";
-
     /// <summary>
     /// Chooses the project's citation style and locale with a preview of the book's citations in reading order. The choice changes only
     /// the project setting, as one Undo step; citation text in the book stays as it is until a refresh command applies a style.
@@ -16,14 +12,8 @@ public sealed partial class StudioWindow
         var session = Session;
         var library = session.Project.Citations;
         var revision = session.Project.After!;
-        var ( bundled, saved, preview ) = await Task.Run( () => ( CitationStyleCatalog.Bundled, CitationStyleCatalog.Resolve( library, work.Token ),
-            new CitationStylePreview( library, revision, work.Token ) ), work.Token );
-        if ( !Current() )
-            return;
-
-        var dialog = new CitationStyleDialog( bundled, saved, library.StyleLocale, preview.CitationCount, preview.Unresolved,
-            preview.Render, ReadCitationStyleFileAsync );
-        if ( await dialog.ShowDialog<CitationStyleChoice?>( this ) is not { } chosen || !Current() )
+        var options = await Task.Run( () => CitationStyleOptions.Read( library, revision, work.Token ), work.Token );
+        if ( !Current() || await _runtime.ReferenceDialogs.CitationStyleAsync( this, options ) is not { } chosen || !Current() )
             return;
 
         session.ChangeCitations( library, CitationStyleCatalog.Choose( library, chosen ) );
@@ -32,13 +22,4 @@ public sealed partial class StudioWindow
 
         bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session );
     } );
-
-    /// <summary>The bytes of a CSL file picked from the dialog, within the resource size limit; null when the reader cancels.</summary>
-    private async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Window owner, CancellationToken ct )
-    {
-        if ( TopLevel.GetTopLevel( owner ) is not { } top
-            || await Storage.PickAsync( top.StorageProvider, ReferenceUiText.CitationStyleImport, [ CitationStylePattern ] ) is not { } path )
-            return null;
-        return await Storage.ReadResourceAsync( path, ct );
-    }
 }

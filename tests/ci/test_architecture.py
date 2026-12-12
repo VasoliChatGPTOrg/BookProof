@@ -155,6 +155,19 @@ class ArchitectureTests(unittest.TestCase):
         self.assertIn('studio-file-error', members['styled'].values())
 
 
+    def test_reference_commands_leave_dialog_creation_to_the_module(self):
+        # MOD-16 (#659) keeps native dialogs and the CSL file picker in the optional References contribution.
+        app = ROOT / 'src/BookProof.App'
+        commands = [*sorted((app / 'Studio/References').glob('*.cs')),
+                    *sorted((app / 'Studio/Structure').glob('StudioWindow.Citation*.cs')),
+                    app / 'Studio/Structure/StudioWindow.ReferenceImport.cs']
+        for path in commands:
+            with self.subTest(source=path.name):
+                source = path.read_text(encoding='utf-8')
+                self.assertNotIn('using Vipl.BookProof.App.Dialogs.References;', source)
+                self.assertNotRegex(source, r'\bnew\s+\w+Dialog\s*\(')
+                self.assertNotIn('.ShowDialog<', source)
+
     def test_source_command_workflows_have_one_owner_and_completion_its_own_slot(self):
         # TD-80 (proposed in #527, docs/design/ARCHITECTURE-AUDIT-527.md): typing completion took its ticket from the slot
         # of the source-changing command workflows, so a keystroke cancelled a command's worker phase. The commands share
