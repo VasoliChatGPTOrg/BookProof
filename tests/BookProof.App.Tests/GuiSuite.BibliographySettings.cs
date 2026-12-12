@@ -80,7 +80,9 @@ internal sealed partial class GuiSuite
                         "The bibliography contents entry did not point to its revision chapter" );
                     Check( !ReferenceEquals( list.SelectedItem, entry ), "The contents already marked the bibliography while the source chapter was active" );
                     list.SelectedItem = entry;
-                    WaitForUi( () => studio.State.ActivePath == path );
+                    // The active path changes before the contents list rebuilds. Require the refreshed bibliography row as well.
+                    WaitForUi( () => studio.State.ActivePath == path && list.SelectedItem is ListBoxItem { Tag: ContentsTarget marked } refreshed &&
+                                      !ReferenceEquals( refreshed, entry ) && marked.Location.Path == path );
                     Check( studio.State.ActiveWorkspace == workspace && studio.State.ActiveSide == BookSide.Revision && ReferenceEquals( revision, studio.Session.Project.After ),
                         "Opening the bibliography from contents did not stay in the selected workspace and revision" );
                 }

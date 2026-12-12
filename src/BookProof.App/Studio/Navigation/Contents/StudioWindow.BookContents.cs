@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using UiDispatcher = Avalonia.Threading.Dispatcher;
 
 namespace Vipl.BookProof.App;
 
@@ -110,7 +111,12 @@ public sealed partial class StudioWindow
 
         _contentsList.SelectionChanged += ( _, _ ) => Events.Start( async () =>
         {
-            if ( _fillingContents.Suppressed || _rendering.Suppressed || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } )
+            if ( _fillingContents.Suppressed || _rendering.Suppressed || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } row )
+                return;
+
+            // Navigation can rebuild the list synchronously. Let Avalonia finish notifying the original selection first.
+            await UiDispatcher.Yield();
+            if ( _closed || !ReferenceEquals( _contentsList.SelectedItem, row ) )
                 return;
             try
             {
