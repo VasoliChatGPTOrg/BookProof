@@ -641,6 +641,39 @@ build 776 remains useful as a historical reference for the older workflow.
 [Build 990](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48893917447) ·
 [Build 776](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/47552849938)
 
+### Modular checkpoint (12 December 2026)
+
+Build 1058 at `e4b44cd6` spent **5m06s** before the first job started and
+**24m53s** from the first start to the last finish. The recorded jobs totalled
+**24m52s** of unweighted runner time. The module job took **24m16s**, including
+**22m57s** in its combined cleanup, inspection, build, test and package step.
+
+The restored partial cache missed the required receipts for this composition.
+Generators and Composition built and passed package tests. Lexicon stopped
+at two InspectCode findings. Core reached the Release package, then stopped
+when the package tests referred to internal Core types. Print and the platform
+tests did not run. The following intervals come from the module job log and
+measure the stages on the Core source path. They include each tool's startup
+and report validation where the log identifies those boundaries.
+
+| Core source stage | Time | Evidence |
+| --- | ---: | --- |
+| Debug bootstrap and deterministic cleanup | 2m56s | Cleanup pass start to the formatter result |
+| Additional Debug build before InspectCode | 9.79s | MSBuild's reported elapsed time |
+| InspectCode and SARIF gate | 2m09s | InspectCode startup to SARIF result |
+| Qodana and SARIF gate | 5m47s | Scanner invocation to SARIF result. The run reported a Qodana Cloud baseline. |
+| CodeQL and SARIF gate | 2m10s | Database initialization to SARIF result, including compilation for extraction |
+| Release build and package | about 1s | Restore start to the package creation record. The CodeQL compilation already populated Release outputs. |
+
+Commit `2cc32f4c` reuses the Debug output from unchanged cleanup for
+InspectCode. The 9.79s row is the cost of the extra invocation in this run.
+A comparable run is still needed to measure the actual time saved. Compare
+the full pipeline with build 776 once a modular run completes the contract,
+platform and packaging stages.
+
+[Build 1058](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48912240412) ·
+[Module job log](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/48912240412/job/150432252837)
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command
