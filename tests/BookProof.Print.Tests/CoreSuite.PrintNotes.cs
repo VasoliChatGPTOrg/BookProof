@@ -149,6 +149,7 @@ internal sealed partial class CoreSuite
 
         // Issue #588 (footnotes in columns): verify that the two calls really land in different columns of the same
         // page, then read the emitted PDF. Layout text runs omit footnote bodies, so they cannot establish this behavior.
+        // Build 1162: the following sentence can wrap within that page. Its words and punctuation must still be present in order.
         await Test( "Footnotes called in both columns appear once on the page of their calls in the PDF",
             async () =>
             {
@@ -168,11 +169,14 @@ internal sealed partial class CoreSuite
                 Check( right.Bounds.Left > left.Bounds.Left + left.Bounds.Width, "The two calls did not occupy separate columns of the same page" );
 
                 var pages = PdfPageTexts( output ).ToArray();
-                Check( PrintedOnceOnCallPage( "Leftnotetext" ) && PrintedOnceOnCallPage( "Rightnotetext" )
-                       && pages[ callPage.Index ].Contains( "After both notes.", StringComparison.Ordinal )
-                       && output.Layout.Findings.All( finding => finding.Kind is not ( PrintFindingKind.FootnoteNotPrinted or PrintFindingKind.FootnoteOnDifferentPage ) )
-                       && PrintLeftBook( columns, before ),
-                    "A column footnote moved or disappeared, the surrounding text was lost, or printing changed the book" );
+                var pageEvidence = string.Join( " | ", pages );
+                Check( PrintedOnceOnCallPage( "Leftnotetext" ), "The left footnote was not printed once on its call page: " + pageEvidence );
+                Check( PrintedOnceOnCallPage( "Rightnotetext" ), "The right footnote was not printed once on its call page: " + pageEvidence );
+                var callPageText = pages[ callPage.Index ].ReplaceLineEndings( " " );
+                Check( callPageText.Contains( "After both notes.", StringComparison.Ordinal ), "The text after the two calls is missing from their page: " + pageEvidence );
+                Check( output.Layout.Findings.All( finding => finding.Kind is not ( PrintFindingKind.FootnoteNotPrinted or PrintFindingKind.FootnoteOnDifferentPage ) ),
+                    "Unexpected footnote placement findings: " + string.Join( " | ", output.Layout.Findings ) );
+                Check( PrintLeftBook( columns, before ), "Printing column footnotes changed the book" );
                 return;
 
                 bool PrintedOnceOnCallPage( string note ) => pages[ callPage.Index ].IndexOf( note, StringComparison.Ordinal ) is >= 0 and var offset
