@@ -6,8 +6,11 @@ Owner decision of 2026-12-07 (#543): once the count reaches zero, zero is hardco
 reached zero suggestions and hints on 2026-12-07, so the workflow now runs the gate without a baseline and any
 InspectCode finding fails the build; the committed baseline file is gone.
 """
+import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -49,6 +52,21 @@ class SarifGateTests(unittest.TestCase):
 
 
 class ModularInspectionTests(unittest.TestCase):
+    # #670, build 1161: Rider reads namespace settings beside the project. The SDK
+    # also included them as project files, so Qodana treated its own settings as application XML.
+    @unittest.skipUnless(shutil.which('dotnet'), 'MSBuild requires the repository SDK')
+    def test_rider_settings_stay_outside_the_evaluated_project_items(self):
+        for settings in sorted((ROOT / 'src').glob('*/*.csproj.DotSettings')):
+            project = settings.with_suffix('')
+            with self.subTest(project=project.name):
+                result = subprocess.check_output(
+                    ['dotnet', 'msbuild', str(project), '-nologo', '-getItem:None,Compile,Content,EmbeddedResource'],
+                    cwd=ROOT, text=True)
+                items = json.loads(result)['Items']
+                self.assertTrue(items['Compile'])
+                paths = {Path(item['FullPath']) for group in items.values() for item in group}
+                self.assertNotIn(settings, paths)
+
     # #670, build 938: a package's source-only solution cannot see downstream
     # callers. Keep local hints strict and check global usage on the whole graph.
     def test_solution_wide_usage_analysis_has_a_full_source_job(self):
