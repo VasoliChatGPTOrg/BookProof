@@ -153,10 +153,10 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var filler = string.Join( "<br/>", Enumerable.Range( 1, 28 ).Select( line => $"Line {line}." ) );
-                var chapter = $$"""
+                var chapter = $"""
                     <p>Leftcall<a id="left-call" href="#left-note" epub:type="noteref">1</a>.</p>
                     <aside id="left-note" epub:type="footnote"><p>Leftnotetext.</p></aside>
-                    <p>{{filler}}</p><p>Rightcall<a id="right-call" href="#right-note" epub:type="noteref">2</a>.</p>
+                    <p>{filler}</p><p>Rightcall<a id="right-call" href="#right-note" epub:type="noteref">2</a>.</p>
                     <aside id="right-note" epub:type="footnote"><p>Rightnotetext.</p></aside><p>After both notes.</p>
                     """;
                 var columns = await PrintMatterBook( PrintMatterMetadata, chapter, "<p>Next chapter.</p>" );
@@ -245,15 +245,14 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var before = ResourceBytes( book );
-                var output = await Print( book, ( "footnotePlacement", "end-of-book" ), ( "footnoteNumbering", "per-chapter" ), ( "footnoteTitle", "Napomene uz tekst" ) );
-                var layout = output.Layout;
+                var ( layout, pdfBytes ) = await Print( book, ( "footnotePlacement", "end-of-book" ), ( "footnoteNumbering", "per-chapter" ), ( "footnoteTitle", "Napomene uz tekst" ) );
                 Check( PrintPageTexts( layout ) is [ "Prva glava Tekst [1] i [2] .", "Druga glava Opet [1] i [1] i [4] i * i [9] . Dvojnik.", "Napomene Krajnja napomena.",
                         "Napomene uz tekst Prva glava 1 Prva napomena. 2. Druga napomena. Druga glava 1 Treća napomena. * Zvezdica." ],
                     "The notes are not numbered per chapter behind the book: " + string.Join( " | ", PrintPageTexts( layout ) ) );
                 Check( layout.Pages[ 3 ].TextRuns.First( run => run.Text.Contains( "Treća", StringComparison.Ordinal ) ).Source is { Path: "OEBPS/druga.xhtml", ElementId: "treca" },
                     "A collected note lost the source anchor of its text" );
 
-                var pdf = PdfPageSource.Open( [ .. output.Pdf ] );
+                var pdf = PdfPageSource.Open( [ .. pdfBytes ] );
                 Check( LinkedPages( pdf, 0 ) == "3 3" && LinkedPages( pdf, 1 ) == "3 3 3 2", "The calls do not link to their own notes: " + LinkedPages( pdf, 0 ) + " | " + LinkedPages( pdf, 1 ) );
                 Check( LinkedPages( pdf, 3 ) == "0 0 1 1", "The backlinks of the collected notes do not return to the pages of their calls: " + LinkedPages( pdf, 3 ) );
                 Check( pdf.GetText( 3 ).Text.Contains( "Druga glava", StringComparison.Ordinal ) && pdf.GetText( 1 ).Text.Contains( "Opet[1]", StringComparison.Ordinal ),

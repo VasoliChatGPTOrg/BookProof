@@ -20,7 +20,7 @@ internal sealed partial class CoreSuite
             () =>
             {
                 var map = PrintPageMap.Parse( "# naslovne strane\n1-2 = none; 3-5 = iii\n6- = 1\n\nodd header = {section}; even header = {title}\nfirst header =\nsection 2 footer = Прилог {page}\nblank footer = {page}\nalign = outside" );
-                Check( map.Problems.IsEmpty && map.Alignment == PrintRunningAlignment.Outside && map.Variants.Length == 5
+                Check( map is { Problems.IsEmpty: true, Alignment: PrintRunningAlignment.Outside, Variants.Length: 5 }
                        && map.Numbering.SequenceEqual( [ new( 1, 2, "", PrintLabelStyle.None, 0 ),
                            new( 3, 5, "", PrintLabelStyle.LowerRoman, 3 ),
                            new( 6, null, "", PrintLabelStyle.Decimal, 1 ) ] ),

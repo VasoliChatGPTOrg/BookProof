@@ -35,7 +35,7 @@ internal static class PrintMatterOutput
     {
         try
         {
-            using var stream = new MemoryStream( asset.Bytes.ToArray(), writable: false );
+            using var stream = new MemoryStream( [ .. asset.Bytes ], writable: false );
             if ( Image.Identify( stream ) is { Width: > 0, Height: > 0 } )
                 return new( asset.Name, asset.MediaType, asset.Bytes );
         }

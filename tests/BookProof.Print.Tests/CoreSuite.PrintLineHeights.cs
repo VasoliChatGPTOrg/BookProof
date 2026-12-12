@@ -85,7 +85,7 @@ internal sealed partial class CoreSuite
         await Test( "The style filters match escaped property names as the engine reads them and count the shorthands that keep a filtered colour",
             () =>
             {
-                const string css = "p { m\\61rgin: 4pt; \\63olor: red; background: red url(x.png); border: 1px solid red; padding: 2pt }";
+                const string css = @"p { m\61rgin: 4pt; \63olor: red; background: red url(x.png); border: 1px solid red; padding: 2pt }";
                 var filtered = PrintStylePolicy.Read( Stating( ( "filterMargins", true ), ( "filterColors", true ) ) ).Stylesheet( css );
                 Check( filtered is { Text: "p {   background: red url(x.png); border: 1px solid red; padding: 2pt }", Removed: 2, NotFiltered: 2 },
                     $"Escaped names were not filtered or colour shorthands not counted: {filtered.Text} ({filtered.NotFiltered})" );

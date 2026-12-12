@@ -155,7 +155,7 @@ internal sealed partial class CoreSuite
 
                 var archival = await Print( withCover, ( "pdfFormat", "pdf-a-2b" ) );
                 var archivalXmp = PrintXmp( archival.Pdf )!;
-                Check( !archivalXmp.Descendants().Any( element => element.Name.Namespace == PrintXmpCalibre ) && Value( archivalXmp, PrintXmpBasic + "Rating" ) == "4.5"
+                Check( archivalXmp.Descendants().All( element => element.Name.Namespace != PrintXmpCalibre ) && Value( archivalXmp, PrintXmpBasic + "Rating" ) == "4.5"
                        && Items( archivalXmp, PrintXmpDublinCore + "rights" ).Length == 1
                        && Messages( archival, PrintFindingKind.OutputMetadataNotWritten ).SequenceEqual(
                            [ ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, "metaSeries, metaSeriesIndex, metaTitleSort, metaAuthorSort" ) ] ),

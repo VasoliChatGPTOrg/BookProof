@@ -24,11 +24,11 @@ internal static class PrintHyphenationLanguages
         foreach ( var element in document.All )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if ( Language( element ) == "" )
-            {
-                element.SetAttribute( MarkupAttributes.Lang, UndeterminedLanguage );
-                element.SetAttribute( MarkupAttributes.XmlLang, UndeterminedLanguage );
-            }
+            if ( Language( element ) != "" )
+                continue;
+
+            element.SetAttribute( MarkupAttributes.Lang, UndeterminedLanguage );
+            element.SetAttribute( MarkupAttributes.XmlLang, UndeterminedLanguage );
         }
     }
 
@@ -52,23 +52,20 @@ internal static class PrintHyphenationLanguages
         while ( pending.TryPop( out var item ) )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if ( item.Node is IText text )
+            switch ( item.Node )
             {
-                if ( item.Language is { Length: > 0 } tag &&
+                case IText text when item.Language is { Length: > 0 } tag &&
                     !tag.Equals( UndeterminedLanguage, StringComparison.OrdinalIgnoreCase ) &&
-                    !tag.StartsWith( UndeterminedLanguage + "-", StringComparison.OrdinalIgnoreCase ) )
-                {
+                    !tag.StartsWith( UndeterminedLanguage + "-", StringComparison.OrdinalIgnoreCase ):
                     Probe( text, tag, probes, order, cancellationToken );
-                }
-                else if ( untaggedDocument is null && !string.IsNullOrWhiteSpace( text.Data ) )
-                {
+                    continue;
+                case IText text when untaggedDocument is null && !string.IsNullOrWhiteSpace( text.Data ):
                     untaggedDocument = SourcePath( text );
-                }
-                continue;
+                    continue;
+                case IText:
+                case IElement { LocalName: HtmlTags.Style or HtmlTags.Script or HtmlTags.Template }:
+                    continue;
             }
-
-            if ( item.Node is IElement { LocalName: HtmlTags.Style or HtmlTags.Script or HtmlTags.Template } )
-                continue;
 
             var language = item.Node is IElement element ? Language( element ) ?? item.Language : item.Language;
             for ( var child = item.Node.LastChild; child is not null; child = child.PreviousSibling )

@@ -131,7 +131,7 @@ internal sealed partial class CoreSuite
                         continue;
 
                     var book = PrintFinishing.Simulate( plan, PrintA5Width, PrintA5Height );
-                    Check( book.Order.SequenceEqual( Enumerable.Range( 0, pages ) ) && book.Upright && book.FedInOrder && book.MisregistrationMicrometers == 0,
+                    Check( book.Order.SequenceEqual( Enumerable.Range( 0, pages ) ) && book is { Upright: true, FedInOrder: true, MisregistrationMicrometers: 0 },
                         $"{name} with {pages} pages does not finish as a book read in order and upright: "
                         + string.Join( ",", book.Pages.Select( page => page.Page is { } index ? index + 1 + ( page.Upright ? "" : "↓" ) : "-" ) ) );
                 }

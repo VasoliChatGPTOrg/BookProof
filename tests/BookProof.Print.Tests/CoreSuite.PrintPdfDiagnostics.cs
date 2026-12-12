@@ -80,7 +80,7 @@ internal sealed partial class CoreSuite
                 var tagged = await PrintOnA6( book, PrintProfileStating( ( "pdfTagged", true ) ) );
                 var structure = PrintPdfInspection.Read( tagged.Pdf.AsSpan() ).Structure;
                 Check( structure is { HasStructureTree: true, Marked: true, TablesWithoutHeaders: 0 } && structure.Elements.GetValueOrDefault( "H1" ) == 2 && structure.Elements.ContainsKey( "P" )
-                       && structure.Elements.ContainsKey( "Link" ) && structure.Elements.ContainsKey( "TH" ) && PrintPdfInspection.Read( plain.Pdf.AsSpan() ).Structure.HasStructureTree is false
+                       && structure.Elements.ContainsKey( "Link" ) && structure.Elements.ContainsKey( "TH" ) && !PrintPdfInspection.Read( plain.Pdf.AsSpan() ).Structure.HasStructureTree
                        && PdfPageSource.Open( [ .. tagged.Pdf ] ).GetText( 0 ).Text.Contains( PrintSecretText, StringComparison.Ordinal ) && tagged.Layout.Findings.IsEmpty,
                     "The tagged print does not hold the book's structure: " + string.Join( ", ", structure.Elements ) );
 

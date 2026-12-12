@@ -209,9 +209,8 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var before = ResourceBytes( book );
-                var roman = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ), ( "skipNumber", 1m ), ( "frontRoman", true ) ) );
-                var layout = roman.Layout;
-                var pdf = PdfPageSource.Open( [ .. roman.Pdf ] );
+                var ( layout, pdfBytes ) = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ), ( "skipNumber", 1m ), ( "frontRoman", true ) ) );
+                var pdf = PdfPageSource.Open( [ .. pdfBytes ] );
                 Check( PrintPageTexts( layout )[ 0 ] == "Sadržaj Uvod 1 Prvi deo 1 Tačka 1 Uvod 2 Трећа глава 3" && Labelled( layout ) == "1 1 | 1 1 | 1 1 | 2 2 | 3 3"
                        && pdf.GetPageLabels().SequenceEqual( [ "i", "1", "2", "3" ] ),
                     "The printed contents do not name the final page labels: " + PrintPageTexts( layout )[ 0 ] + " / " + Labelled( layout ) );

@@ -145,7 +145,7 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     {
         var letters = new StringBuilder( text.Length );
         Span<char> utf16 = stackalloc char[ 2 ];
-        foreach ( var rune in text.Normalize( NormalizationForm.FormKC ).EnumerateRunes() )
+        foreach ( var rune in text.Normalize( NormalizationForm.FormKC ).AsSpan().EnumerateRunes() )
         {
             if ( !Rune.IsLetterOrDigit( rune ) )
                 continue;
@@ -207,17 +207,22 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     /// </summary>
     internal static IEnumerable<PrintFinding> Problems( IDocument flow, string documentPathAttribute, PrintRepeatedIds repeated )
     {
-        foreach ( var reference in flow.Body!.QuerySelectorAll( HtmlTags.Anchor ).Where( IsReference ) )
+        return flow.Body!.QuerySelectorAll( HtmlTags.Anchor )
+            .Where( IsReference )
+            .Select( InspectReference )
+            .OfType<PrintFinding>();
+
+        PrintFinding? InspectReference( IElement reference )
         {
             var href = reference.GetAttribute( MarkupAttributes.Href ) ?? "";
             var target = href.StartsWith( FragmentStart ) ? Uri.UnescapeDataString( href[ 1 .. ] ) : null;
             var carriers = target is not null && flow.GetElementById( target ) is not null ? repeated.Carriers( target ) : 0;
             if ( carriers == 1 )
-                continue;
+                return null;
 
             var label = Normalized( reference.TextContent );
             var path = reference.Closest( "[" + documentPathAttribute + "]" )?.GetAttribute( documentPathAttribute ) ?? "";
-            yield return carriers == 0
+            return carriers == 0
                 ? new( PrintFindingKind.NoteReferenceUnresolved, ErrorText.Format( ErrorText.PrintNoteReferenceUnresolved, label, path ), path )
                 : new( PrintFindingKind.NoteTargetDuplicated, ErrorText.Format( ErrorText.PrintNoteTargetDuplicated, label, path, carriers ), path );
         }

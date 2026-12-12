@@ -24,7 +24,7 @@ internal sealed partial class CoreSuite
                 var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
                 Check( prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter
                     && chapter.Contains( "<p>\"Noć je bila tamna...\"</p>", StringComparison.Ordinal ) && chapter.Contains( "<p>⁂</p>", StringComparison.Ordinal )
-                    && chapter.Contains( "<p>~</p>", StringComparison.Ordinal ) && prepared.LeftForReview > 0 && prepared.Applied >= 3 && prepared.Refusals.IsEmpty,
+                    && chapter.Contains( "<p>~</p>", StringComparison.Ordinal ) && prepared is { LeftForReview: > 0, Applied: >= 3, Refusals.IsEmpty: true },
                     "The output copy was not normalized, or a weak heuristic proposal was applied unattended: " + Book.Decode( bytes ) );
                 Check( await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() ) is { Applied: 0, LeftForReview: 0 } untouched
                     && untouched.Book.TryGetResource( "OEBPS/glava.xhtml", out var kept ) && kept.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),

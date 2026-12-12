@@ -83,7 +83,7 @@ internal sealed partial class CoreSuite
                 Check( Matter( ( "coverMode", "omit" ) ) is { CoverMode: PrintCoverMode.Omit, TitlePage.IsEmpty: true } omit && omit.Arrange( true, false ) == new PrintCoverArrangement( false, false, null ),
                     "Omitting the cover generated a page" );
                 Check( Matter( ( "coverMode", "generated-title-page" ) ) is { CoverMode: PrintCoverMode.GeneratedTitlePage } generated && generated.TitlePage.SequenceEqual( title )
-                       && generated.Arrange( true, false ).PrintsSourceCover is false,
+                       && !generated.Arrange( true, false ).PrintsSourceCover,
                     "A generated title page is not the title and the author in place of the cover" );
                 Check( Matter( ( "metaPage", true ) ) is { CoverMode: PrintCoverMode.Source } page && page.TitlePage.SequenceEqual( [ .. title, .. details ] ), "A metadata page does not add the details the output metadata holds" );
                 Check( Matter( ( "coverMode", "omit" ), ( "metaPage", true ), ( "coverFile", @"C:\\slike\\korice.png" ) ) is { CoverMode: PrintCoverMode.Omit, CoverFile: @"C:\\slike\\korice.png" } both

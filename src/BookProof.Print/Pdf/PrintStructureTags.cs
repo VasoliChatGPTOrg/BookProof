@@ -3,7 +3,7 @@ using PeachDrawing.Core;
 using PeachDrawing.PDF;
 using StructureNode = PeachBrackets.Tagging.StructureNode;
 
-namespace Vipl.BookProof.Print;
+namespace Vipl.BookProof.Print.Pdf;
 
 /// <summary>
 /// Hands the logical structure the engine reports while it paints the book (#596) to the PDF writer's tag recorder, which

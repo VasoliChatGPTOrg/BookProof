@@ -168,7 +168,7 @@ internal sealed partial class CoreSuite
                 const string heading = "SpanningHeading";
                 const string anchor = "spanning-heading";
                 const string css = PrintBreakBase + " h2 { text-align: right; break-before: auto; text-indent: 0 }";
-                var body = $"<h2 id='{anchor}'>{heading}</h2><p>First paragraph.</p><p>Second paragraph.</p>";
+                const string body = $"<h2 id='{anchor}'>{heading}</h2><p>First paragraph.</p><p>Second paragraph.</p>";
                 var unspanned = await PrintBodyBook( css, "", body );
                 var bookWithSpan = await PrintBodyBook( css + " h2 { column-span: all }", "", body );
                 var before = ResourceBytes( bookWithSpan );
