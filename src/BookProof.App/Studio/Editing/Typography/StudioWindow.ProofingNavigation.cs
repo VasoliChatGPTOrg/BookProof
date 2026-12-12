@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App;
@@ -31,8 +32,10 @@ public sealed partial class StudioWindow
             Findings.Where( finding => finding.Diagnostic == diagnostic ).OrderBy( finding => finding.Resolution ).FirstOrDefault();
     }
 
-    private ( WorkspaceState Workspace, ProofingFilter Filter )? _proofingFilter;
-    private ( WorkspaceState Workspace, string Text )? _proofingSearch;
+    private readonly record struct ProofingFilters( ProofingFilter Category, string? Search );
+
+    private readonly ConditionalWeakTable<WorkspaceState, Dictionary<( WorkspaceKind Kind, string? CustomId ), ProofingFilters>> _proofingFilters = new();
+    private ( WorkspaceState State, WorkspaceKind Kind, string? CustomId )? _proofingFilterContext;
     private ProofingQueue? _proofingQueue;
     private ProofingDiagnostic? _activeProofingIssue;
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
@@ -58,17 +61,15 @@ public sealed partial class StudioWindow
     private string? ProofingNavigationUnavailable() => ProofingOptionsUnavailable() ??
         ( CurrentProofingQueue is null ? UiText.ProofingQueueRequiresCheck : null );
 
-    private ProofingFilter CurrentProofingFilter => _proofingFilter is { } chosen && ReferenceEquals( chosen.Workspace, State )
-        ? chosen.Filter : ProofingFilter.All;
+    private ( WorkspaceKind Kind, string? CustomId ) ProofingWorkspace => ( State.ActiveWorkspace, _customWorkspace?.Id );
 
-    /// <summary>The text the visible findings contain, kept for the workspace it was typed in.</summary>
-    private string CurrentProofingSearch => _proofingSearch is { } chosen && ReferenceEquals( chosen.Workspace, State ) ? chosen.Text : "";
+    private ProofingFilters CurrentProofingFilters => _proofingFilters.TryGetValue( State, out var filters )
+        ? filters.GetValueOrDefault( ProofingWorkspace ) : default;
 
-    private void SetProofingSearch( string text )
+    private void SetProofingSearch( string text ) => SetProofingFilters( CurrentProofingFilters with
     {
-        _proofingSearch = ( State, text );
-        RefreshFilteredProofingIssues();
-    }
+        Search = text
+    } );
 
     /// <summary>The finding's context in the text it was found in, while its queue is current.</summary>
     private ProofingFindingContext? ProofingIssueContext( ProofingDiagnostic finding ) =>
@@ -86,8 +87,27 @@ public sealed partial class StudioWindow
             "proof-filter-unresolved" => ProofingFilter.Unresolved,
             _ => ProofingFilter.All
         };
-        _proofingFilter = ( State, filter );
+        SetProofingFilters( CurrentProofingFilters with
+        {
+            Category = filter
+        } );
+    }
+
+    private void SetProofingFilters( ProofingFilters filters )
+    {
+        _proofingFilters.GetValue( State, static _ => [] )[ ProofingWorkspace ] = filters;
         RefreshFilteredProofingIssues();
+    }
+
+    /// <summary>The shared result remains available, while selection belongs to the current workspace.</summary>
+    private void UpdateProofingFilterContext()
+    {
+        var ( kind, customId ) = ProofingWorkspace;
+        var context = ( State, kind, customId );
+        if ( _proofingFilterContext == context )
+            return;
+        _proofingFilterContext = context;
+        _activeProofingIssue = null;
     }
 
     /// <summary>Selection follows the listed rows, including resolved findings that can still be revealed.</summary>
@@ -112,8 +132,9 @@ public sealed partial class StudioWindow
     {
         if ( CurrentProofingQueue is not { } queue )
             return [];
-        var filter = CurrentProofingFilter;
-        var search = CurrentProofingSearch.Trim();
+        var settings = CurrentProofingFilters;
+        var filter = settings.Category;
+        var search = settings.Search?.Trim() ?? "";
         var sourceOrder = queue.Request.Sources
             .Select( ( source, index ) => ( source.Path, index ) )
             .ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
@@ -154,7 +175,7 @@ public sealed partial class StudioWindow
         Describe( _proofingCounter, _proofingCounter.Text );
         UpdateLiveProofingStatus( visible.Length );
         var chosen = _activeProofingIssue is { } finding ? ChosenProofingReplacement( finding ) : null;
-        _proofingIssuesPanel?.Show( listed, _activeProofingIssue, chosen, _proofingCounter.Text, CurrentProofingSearch, CurrentProofingQueue?.Request.Label );
+        _proofingIssuesPanel?.Show( listed, _activeProofingIssue, chosen, _proofingCounter.Text, CurrentProofingFilters.Search ?? "", CurrentProofingQueue?.Request.Label );
         _status.ShowIssues( visible.Length );
     }
 

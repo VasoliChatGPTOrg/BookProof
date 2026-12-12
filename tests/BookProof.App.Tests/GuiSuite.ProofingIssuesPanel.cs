@@ -100,6 +100,27 @@ internal sealed partial class GuiSuite
         Check( list.ItemCount == 0, "A search that matches nothing still listed findings" );
         search.Text = "";
         Check( list.ItemCount == 2 && editor.Document.Text == source && !studio.Session.HasDrafts, "Clearing the search did not restore every finding" );
+
+        // Issue #602: Review and Structure share one result, with independent category and text filters.
+        var snapshot = studio.Findings.Current( studio.Session, FindingSource.Proofing );
+        Execute( studio, "workspace-review" );
+        search.Text = "ﬀ";
+        Execute( studio, "proof-filter-spelling" );
+        Check( list.ItemCount == 0, "The spelling filter included typography findings" );
+
+        Execute( studio, "workspace-structure" );
+        Check( string.IsNullOrEmpty( search.Text ) && list.ItemCount == 2, "Structure inherited the Review filters" );
+        search.Text = "ﬃ";
+        list.SelectedIndex = 0;
+        Execute( studio, "workspace-review" );
+        Check( search.Text == "ﬀ" && list.ItemCount == 0 && list.SelectedIndex == - 1,
+            "Review did not restore both filters or kept Structure's selection" );
+        Execute( studio, "proof-filter-all" );
+        Check( list.ItemCount == 1, "Clearing the category did not keep the Review search" );
+        Execute( studio, "workspace-structure" );
+        Check( search.Text == "ﬃ" && list.ItemCount == 1 && list.SelectedIndex == - 1 &&
+            ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Proofing ), snapshot ),
+            "Structure did not restore its search of the shared proofing result" );
         studio.CloseTestSession();
     }
 

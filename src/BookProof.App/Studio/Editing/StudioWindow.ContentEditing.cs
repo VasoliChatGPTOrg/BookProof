@@ -38,6 +38,7 @@ public sealed partial class StudioWindow
 
     private void UpdateContentCommands()
     {
+        UpdateProofingFilterContext();
         if ( !_actionsAttached )
             return;
         if ( PanelVisible( PublicationPane ) )
