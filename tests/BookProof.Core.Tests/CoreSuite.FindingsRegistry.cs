@@ -202,6 +202,25 @@ internal sealed partial class CoreSuite
                 var accepted = resolved.Resolve( [ resolved.Findings[ 0 ].Id ], FindingResolution.Accepted );
                 Check( registry.Revise( resolved, accepted ) && accepted.Counts == new FindingCounts( 0, 0, 1 ) &&
                     registry.Counts( first ) == new FindingCounts( 1, 0, 1 ) && accepted.Findings.Length == 3 );
+
+                // Issue #602 (stable finding identity and anchor): revising a run may record decisions without changing evidence.
+                var relocated = accepted.Findings[ 2 ] with
+                {
+                    Anchor = new( BookSide.Revision, "other.xhtml", 0, 1 ),
+                    Resolution = FindingResolution.Accepted
+                };
+                var replaced = accepted with
+                {
+                    Findings = accepted.Findings.SetItem( 2, relocated )
+                };
+                var reordered = accepted with
+                {
+                    Findings = [ .. accepted.Findings.Reverse() ]
+                };
+                Check( !registry.Revise( accepted, replaced ) && !registry.Revise( accepted, reordered ) && !registry.Revise( accepted, resolved ) &&
+                    ReferenceEquals( registry.Current( first, FindingSource.Proofing ), accepted ) && registry.IsCurrent( first, accepted.Findings[ 2 ] ),
+                    "A resolution changed a finding's anchor or order, reopened a resolved row, or disturbed the published result" );
+
                 registry.Withdraw( first, FindingSource.Proofing );
                 Check( registry.Current( first, FindingSource.Proofing ) is null && registry.Counts( first ) == new FindingCounts( 1, 0, 0 ) );
                 return;

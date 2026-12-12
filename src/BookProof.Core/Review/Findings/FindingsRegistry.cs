@@ -80,13 +80,13 @@ public sealed class FindingsRegistry
     }
 
     /// <summary>
-    /// Replaces the current result with a new snapshot of the same run, such as one that records a resolution. Refused when
-    /// <paramref name="current"/> is no longer the published result, so a decision about an outdated result is never recorded.
+    /// Records resolutions in the current published result. This does not change the run's findings or reopen a resolved
+    /// finding; changed evidence or a reopened finding requires a new result.
     /// </summary>
     public bool Revise( FindingsSnapshot current, FindingsSnapshot revised )
     {
         var state = StateOf( current.Input.Context, current.Source );
-        if ( !ReferenceEquals( state.Published, current ) || !ReferenceEquals( revised.Run, current.Run ) || !current.CanAct || revised.Failure is not null )
+        if ( !ReferenceEquals( state.Published, current ) || !current.CanAct || !revised.RecordsResolutionsOf( current ) )
             return false;
         state.Published = revised;
         Changed?.Invoke( current.Input.Context, current.Source );

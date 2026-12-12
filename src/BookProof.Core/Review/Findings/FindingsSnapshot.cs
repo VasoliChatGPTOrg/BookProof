@@ -94,6 +94,32 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
     public static FindingsSnapshot ForAccessibility( FindingsRun run, IEnumerable<AccessibilityFinding> findings ) =>
         new( run, [ .. findings.Select( ( finding, index ) => new AccessibilityAuditFinding( run.Id( index ), finding ) ) ] );
 
+    /// <summary>A resolution leaves the finding at its original ordinal with the same evidence and anchor.</summary>
+    internal bool RecordsResolutionsOf( FindingsSnapshot current )
+    {
+        if ( !ReferenceEquals( Run, current.Run ) || Failure is not null || Findings.Length != current.Findings.Length )
+            return false;
+
+        for ( var index = 0; index < Findings.Length; index ++ )
+        {
+            var before = current.Findings[ index ];
+            var after = Findings[ index ];
+            if ( before == after )
+                continue;
+            if ( before.Resolution != FindingResolution.Open || after.Resolution is not ( FindingResolution.Accepted or FindingResolution.Ignored ) )
+                return false;
+
+            var resolved = before with
+            {
+                Resolution = after.Resolution
+            };
+            if ( resolved != after )
+                return false;
+        }
+
+        return true;
+    }
+
     /// <summary>This result with the given findings resolved; a finding that is not open keeps its resolution.</summary>
     public FindingsSnapshot Resolve( IEnumerable<FindingId> ids, FindingResolution resolution )
     {
