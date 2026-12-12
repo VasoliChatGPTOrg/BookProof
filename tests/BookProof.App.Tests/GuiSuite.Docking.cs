@@ -172,6 +172,64 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // #647, #412 and #429: a smaller edition must round-trip a saved tab between two installed
+        // panes and a floating pane without constructing either. A deliberate selection supersedes the fallback.
+        Test( "Absent dock panels retain saved placement and selection across editions",
+            () =>
+        {
+            var original = new WorkspaceDockingState();
+            original.Panes[ "source" ] = new()
+            {
+                Region = ToolDockRegion.Left,
+                Order = 1,
+                Pinned = true
+            };
+            original.Panes[ "book" ] = new()
+            {
+                Region = ToolDockRegion.Left,
+                Order = 2
+            };
+            original.Panes[ "history" ] = new()
+            {
+                Region = ToolDockRegion.Right,
+                Floating = true,
+                Bounds = new()
+                {
+                    Width = 710,
+                    Height = 490
+                }
+            };
+            original.Selected[ ToolDockRegion.Left ] = "source";
+
+            var owner = Track( new Window() );
+            var root = new Grid();
+            owner.Content = root;
+            var reduced = DockTools( owner, root, ( "changes", UiText.Changes, new TextBox() ), ( "book", UiText.Contents, new TextBox() ) );
+            owner.Show();
+            reduced.RestoreProjectState( original );
+            Check( !reduced.PaneIds.Contains( "source" ) && !reduced.PaneIds.Contains( "history" ) );
+            Check( reduced.Count( DockRegion.Left ) == 2 );
+            var saved = reduced.CaptureProjectState();
+            Check( saved.Selected[ ToolDockRegion.Left ] == "source" );
+            Check( saved.Panes[ "source" ] is { Region: ToolDockRegion.Left, Order: 1, Hidden: false, Pinned: true } );
+            Check( saved.Panes[ "book" ].Order == 2 );
+            Check( saved.Panes[ "history" ] is { Floating: true, Region: ToolDockRegion.Right, Bounds.Width: 710, Bounds.Height: 490 } );
+
+            var choice = reduced.IsSelected( "book" ) ? "changes" : "book";
+            reduced.Show( choice );
+            Check( reduced.CaptureProjectState().Selected[ ToolDockRegion.Left ] == choice );
+            reduced.RestoreProjectState( null );
+            Check( reduced.CaptureProjectState().Panes[ "source" ].Hidden );
+            owner.Close();
+
+            var full = OpenStudio();
+            var restored = full.ToolDock!;
+            restored.RestoreProjectState( saved );
+            Check( restored.IsSelected( "source" ) && restored.IsPinned( "source" ) );
+            Check( restored.IsFloating( "history" ) );
+            full.CloseTestSession();
+        } );
+
         Test( "Project and saved workspace layouts restore dock groups hidden pins and floating bounds with retained control instances",
             () =>
         {

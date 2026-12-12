@@ -1034,6 +1034,14 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Optional dock panels and saved layouts (#647)
+
+When an edition lacks a known panel, the dock keeps its saved slot, pin,
+visibility, floating bounds and region without creating a control for it.
+Opening and saving in that edition preserves the original selection until
+the user selects another tab in the same region. Resetting or loading a
+different layout replaces the saved slots. The project format is unchanged.
+
 ## 9. Architecture decision record
 
 ### ADR-1: A module is a cohesive feature family or workspace contribution, not a command

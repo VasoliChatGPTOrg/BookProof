@@ -8,7 +8,9 @@ namespace Vipl.BookProof.App.Workspace;
 
 public enum DockRegion
 {
-    Left, Right, Bottom
+    Left = ToolDockRegion.Left,
+    Right = ToolDockRegion.Right,
+    Bottom = ToolDockRegion.Bottom
 }
 
 /// <summary>A tabbed native workspace. Content instances survive moving, hiding and floating.</summary>
@@ -128,6 +130,10 @@ public sealed partial class DockWorkspace
             {
                 if ( !ReferenceEquals( args.Source, tabs ) )
                     return;
+                if ( !_restoringProjectLayout.Suppressed )
+                {
+                    _absentSelections.Remove( region );
+                }
                 LastSelectedId = ( tabs.SelectedItem as TabItem )?.Tag as string;
                 NotifyLayoutChanged();
             };
