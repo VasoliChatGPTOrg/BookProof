@@ -94,7 +94,7 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
     public static FindingsSnapshot ForAccessibility( FindingsRun run, IEnumerable<AccessibilityFinding> findings ) =>
         new( run, [ .. findings.Select( ( finding, index ) => new AccessibilityAuditFinding( run.Id( index ), finding ) ) ] );
 
-    /// <summary>The lookup ordinal of each finding must identify that row in this run.</summary>
+    /// <summary>The identity and built-in evidence of each finding must belong to its row in this run.</summary>
     internal bool HasRunIdentities()
     {
         if ( Findings.IsDefault )
@@ -102,12 +102,20 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
 
         for ( var index = 0; index < Findings.Length; index ++ )
         {
-            if ( Findings[ index ] is not { } finding || finding.Id != Run.Id( index ) )
+            if ( Findings[ index ] is not { } finding || finding.Id != Run.Id( index ) || !MatchesSource( finding ) )
                 return false;
         }
 
         return true;
     }
+
+    private static bool MatchesSource( Finding finding ) => finding switch
+    {
+        ValidationFinding => finding.Source == FindingSource.Validation,
+        ProofingFinding => finding.Source == FindingSource.Proofing,
+        AccessibilityAuditFinding => finding.Source == FindingSource.Accessibility,
+        _ => true
+    };
 
     /// <summary>A resolution leaves the finding at its original ordinal with the same evidence and anchor.</summary>
     internal bool RecordsResolutionsOf( FindingsSnapshot current )

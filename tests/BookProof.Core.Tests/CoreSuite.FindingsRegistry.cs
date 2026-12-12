@@ -239,8 +239,8 @@ internal sealed partial class CoreSuite
                 bool Open( int index ) => resolved.Findings[ index ].Resolution == FindingResolution.Open;
             } );
 
-        // Issue #602 (typed identity and context ownership): a finding ID identifies one row of one registry run.
-        await Test( "Foreign and duplicate finding identities cannot be published or corrected",
+        // Issue #602 (typed identity and context ownership): a finding ID and its evidence belong to one source and run.
+        await Test( "Foreign, duplicated or wrongly typed findings cannot replace a registry result",
             async () =>
             {
                 var session = await RegistrySession();
@@ -257,6 +257,7 @@ internal sealed partial class CoreSuite
 
                 var nextRun = active.Begin( FindingSource.Proofing, input );
                 var next = FindingsSnapshot.ForProofing( nextRun, [ issue, new( "book.xhtml", new( 2, 1 ), "z" ) ], [] );
+                var validationRow = new InspectionRow( InspectionRow.IssueCategory, "Rule", "wrong source", "book", InspectionRow.ErrorSeverity );
                 var changes = 0;
                 active.Changed += ( _, _ ) => changes ++;
 
@@ -271,6 +272,10 @@ internal sealed partial class CoreSuite
                     && !active.Publish( next with
                     {
                         Findings = default
+                    } )
+                    && !active.Publish( next with
+                    {
+                        Findings = next.Findings.SetItem( 1, new ValidationFinding( nextRun.Id( 1 ), validationRow ) )
                     } )
                     && ReferenceEquals( active.Current( session, FindingSource.Proofing ), current )
                     && active.RunState( session, FindingSource.Proofing ) == FindingsRunState.Running
