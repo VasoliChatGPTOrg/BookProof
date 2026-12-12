@@ -8,6 +8,50 @@ internal sealed partial class GuiSuite
 {
     private void FindingsRegistryChecks()
     {
+        // #602: identical evidence can keep the current row only within the same editing session and book.
+        Test( "Problems drops a matching validation selection when the session or book changes",
+            () =>
+        {
+            var names = new NameScope();
+            var listed = 0;
+            var opened = false;
+            var problems = new ProblemsPanel( names, ( _, _ ) => new Border(), _ => opened = true, () => listed ++ );
+            var list = ( ListBox ) names.Find( "StudioProblems" )!;
+            var open = ( Button ) names.Find( "StudioProblemOpenSource" )!;
+            var registry = new FindingsRegistry();
+            var first = new EditingSession();
+            var second = new EditingSession();
+            var book = Sample( "revision.epub" );
+            first.SetBook( BookSide.Revision, book );
+            second.SetBook( BookSide.Revision, book );
+
+            Show( first );
+            list.SelectedIndex = 0;
+            Check( open.IsEnabled );
+            Show( first );
+            Check( ReferenceEquals( list.SelectedItem, list.Items[ 0 ] ) && open.IsEnabled );
+            Show( second );
+            Check( list.SelectedItem is null && !open.IsEnabled, "A matching validation row carried a selection into a different session" );
+            list.SelectedIndex = 0;
+            second.SetBook( BookSide.Revision, Sample( "revision.epub" ) );
+            Show( second );
+            Check( list.SelectedItem is null && !open.IsEnabled, "A replacement book inherited a selection from the previous book" );
+            Check( listed == 4 && !opened );
+            return;
+
+            void Show( EditingSession session )
+            {
+                var run = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
+                var row = new InspectionRow( InspectionRow.IssueCategory, "Rule", "detail", "book.xhtml", InspectionRow.ErrorSeverity )
+                {
+                    Source = new( BookSide.Revision, "book.xhtml", "<p>checked</p>" )
+                };
+                var check = new ValidationCheck( version: session.ChangeVersion, findings: [ row ] );
+                var snapshot = FindingsSnapshot.ForValidation( run, check );
+                Check( registry.Publish( snapshot ) );
+                problems.Show( snapshot, check, true );
+            }
+        } );
         // Issues #464 and #602 (native searchable findings table; same published identities): search composes with severity,
         // uses the labels and locations the table displays, and never leaves an invisible finding actionable.
         Test( "Problems search matches validation and audit details and clears a filtered-out selection",

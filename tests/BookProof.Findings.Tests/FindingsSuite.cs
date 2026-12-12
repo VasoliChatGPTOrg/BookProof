@@ -45,8 +45,7 @@ internal sealed class FindingsSuite : BookFixtureSuite
                     && proofing.Findings[ 0 ].Category.Equals( ProofingDiagnosticKind.Typography ) && proofing.Open.Length == 1,
                     "A proofing result did not keep its open and resolved findings" );
 
-                var audit = new AccessibilityFinding( AccessibilityRule.ImageWithoutAlternative, AccessibilitySeverity.Error, "book.xhtml", 12, 20, "<img src='a.png'>" );
-                var accessibility = FindingsSnapshot.ForAccessibility( registry.Begin( FindingSource.Accessibility, input ), [ audit ] );
+                var ( audit, accessibility ) = ImageAudit( registry, input );
                 Check( accessibility.Findings is [ AccessibilityAuditFinding { Severity: FindingLevel.Error, Correctable: false, Scope: FindingScope.Range } found ] && ReferenceEquals( found.Audit, audit ) );
 
                 FindingId[] ids = [ .. validation.Findings.Concat( proofing.Findings ).Concat( accessibility.Findings ).Select( finding => finding.Id ) ];
@@ -369,6 +368,8 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "An analysis that loses publication cannot complete the refresh", SupersededValidation );
         // #602: an ordinary refresh keeps the selection, a forced check replaces it and a cancelled check preserves it.
         await Test( "Validation refresh keeps the same rows only for the same completed check", RefreshValidation );
+        // #602: the Problems table filters both providers but never borrows rows or selection from another session.
+        await Test( "Listed problems keep provider order filters and selection inside one context", ListedProblems );
         return Complete();
     }
 
@@ -424,6 +425,39 @@ internal sealed class FindingsSuite : BookFixtureSuite
             Check( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Cancelled );
         }
         Check( cancelled.IsCanceled && changes == 2 && ReferenceEquals( updated, registry.Current( session, FindingSource.Validation ) ) );
+    }
+
+    private static ( AccessibilityFinding Audit, FindingsSnapshot Snapshot ) ImageAudit( FindingsRegistry registry, FindingsInput input )
+    {
+        var audit = new AccessibilityFinding( AccessibilityRule.ImageWithoutAlternative, AccessibilitySeverity.Error, "book.xhtml", 12, 20, "<img src='a.png'>" );
+        return ( audit, FindingsSnapshot.ForAccessibility( registry.Begin( FindingSource.Accessibility, input ), [ audit ] ) );
+    }
+
+    private static async Task ListedProblems()
+    {
+        var registry = new FindingsRegistry();
+        var session = await RegistrySession();
+        var validation = Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" );
+        var ( audit, accessibility ) = ImageAudit( registry, FindingsInput.Of( session ) );
+        Check( registry.Publish( validation ) && registry.Publish( accessibility ) );
+
+        var problems = new ProblemFindings( validation, accessibility );
+        var first = ( ValidationFinding ) validation.Findings.Single();
+        var second = accessibility.Findings.Single();
+        Check( problems.Listed( null, null, false, null ).SequenceEqual( [ first, second ] ) );
+        Check( ReferenceEquals( problems.Listed( FindingLevel.Error, first.Row.Family, false, null ).Single(), first ) );
+        Check( ReferenceEquals( problems.Listed( null, null, true, finding => finding.Message == audit.Evidence ).Single(), second ) );
+        Check( !problems.Listed( FindingLevel.Warning, null, false, null ).Any() );
+
+        var next = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" ), accessibility );
+        Check( next.CanKeepSelectionFrom( problems ) );
+        var other = await RegistrySession();
+        var foreign = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( other ) ), "matching rule" ), accessibility );
+        Check( !foreign.CanKeepSelectionFrom( problems ) && foreign.Accessibility is null );
+        Check( foreign.Listed( null, null, false, null ).Single() is ValidationFinding );
+        session.SetBook( BookSide.Revision, other.Project.After! );
+        var replaced = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" ), null );
+        Check( !replaced.CanKeepSelectionFrom( problems ) );
     }
 
     private static async Task StaleResolution()

@@ -21,8 +21,7 @@ internal sealed class ProblemsPanel : ToolPanel
     };
     private readonly Action _listed;
     private object[] _rows = [];
-    private ImmutableArray<ValidationFinding> _findings = [];
-    private FindingsSnapshot? _accessibility;
+    private ProblemFindings _results = new( null, null );
     private bool _accessibilityStale;
     private FindingCounts _findingCounts;
     private ValidationCheck _check = new();
@@ -284,7 +283,7 @@ internal sealed class ProblemsPanel : ToolPanel
 
     private bool CanStepTo( object row ) => StepsThroughAccessibility ? row is AccessibilityAuditFinding : row is InspectionRow;
 
-    internal bool HasAccessibilityFindings => _accessibility?.Findings.IsEmpty == false;
+    internal bool HasAccessibilityFindings => _results.Accessibility?.Findings.IsEmpty == false;
 
     /// <summary>
     /// Selects the listed problem after the selected one, or before it when <paramref name="direction"/> is negative,
@@ -317,8 +316,13 @@ internal sealed class ProblemsPanel : ToolPanel
     /// </summary>
     internal void Show( FindingsSnapshot? results, ValidationCheck check, bool hasRevision )
     {
-        _findings = results is { Failure: null } ? [ .. results.Findings.OfType<ValidationFinding>() ] : [];
-        _findingCounts = results?.Counts ?? default;
+        var previous = _results;
+        _results = new( results, previous.Accessibility );
+        if ( _list.SelectedItem is InspectionRow && !_results.CanKeepSelectionFrom( previous ) )
+        {
+            _list.SelectedItem = null;
+        }
+        _findingCounts = _results.Validation?.Counts ?? default;
         _check = check;
         _hasRevision = hasRevision;
         Render();
@@ -326,9 +330,9 @@ internal sealed class ProblemsPanel : ToolPanel
 
     internal void ShowAccessibility( FindingsSnapshot? results, bool stale )
     {
-        if ( ReferenceEquals( results, _accessibility ) && stale == _accessibilityStale )
+        if ( ReferenceEquals( results, _results.Accessibility ) && stale == _accessibilityStale )
             return;
-        _accessibility = results;
+        _results = new( _results.Validation, results );
         _accessibilityStale = stale;
         Render();
     }
@@ -336,20 +340,11 @@ internal sealed class ProblemsPanel : ToolPanel
     private void Render()
     {
         var selected = _list.SelectedItem;
-        var level = Filter;
         var category = SelectedCategory;
-        var family = category?.Family;
         var search = _search.Text?.Trim() ?? "";
-        IEnumerable<Finding> validationFindings = category?.AccessibilityOnly == true ? [] : _findings.Where( finding => family is null || finding.Row.Family == family );
-        _rows =
-        [
-            .. validationFindings
-                .Concat( family is null ? _accessibility?.Findings ?? [] : [] )
-                .Where( finding => level is null || finding.Severity == level )
-                .Where( finding => search.Length == 0 || MatchesSearch( finding, search ) )
-                .OrderBy( finding => finding.Severity )
-                .Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding )
-        ];
+        var rows = _results.Listed( Filter, category?.Family, category?.AccessibilityOnly == true,
+            search.Length == 0 ? null : finding => MatchesSearch( finding, search ) );
+        _rows = [ .. rows.Select( finding => finding is ValidationFinding validation ? ( object ) validation.Row : finding ) ];
         using ( _setting.Enter() )
         {
             _list.SelectedItem = null;
@@ -358,8 +353,8 @@ internal sealed class ProblemsPanel : ToolPanel
             UpdateOpenButton();
             _counts.Text = ValidationStatusText.ProblemCounts( _check, _findingCounts, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );
-            _auditCounts.IsVisible = _accessibility is not null;
-            if ( _accessibility is { Counts: var counts } )
+            _auditCounts.IsVisible = _results.Accessibility is not null;
+            if ( _results.Accessibility is { Counts: var counts } )
             {
                 _auditCounts.Text = UiText.Format( UiText.AccessibilityAuditSummary, counts.Errors, counts.Warnings );
                 AutomationProperties.SetName( _auditCounts, _auditCounts.Text );
