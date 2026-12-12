@@ -117,7 +117,7 @@ public static partial class LexicalLookup
     {
         var start = Math.Clamp( Math.Min( anchor, active ), 0, source.Length );
         var end = Math.Clamp( Math.Max( anchor, active ), 0, source.Length );
-        var text = Text( source, start, out var caretInMarkup, out var literalRuns, out var invisibleRuns );
+        var text = ProjectMarkup( source, start, out var caretInMarkup, out var literalRuns, out var invisibleRuns );
         var ( decoded, first, last, references ) = DecodeText( text, start, end, literalRuns, invisibleRuns );
 
         if ( start == end )
@@ -136,7 +136,7 @@ public static partial class LexicalLookup
     }
 
     /// <summary>Blanks markup while recording literal CDATA and invisible XML nodes within words.</summary>
-    private static string Text( string source, int caret, out bool caretInMarkup, out List<Range> literalRuns, out List<Range> invisibleRuns )
+    private static string ProjectMarkup( string source, int caret, out bool caretInMarkup, out List<Range> literalRuns, out List<Range> invisibleRuns )
     {
         var text = source.ToCharArray();
         caretInMarkup = false;

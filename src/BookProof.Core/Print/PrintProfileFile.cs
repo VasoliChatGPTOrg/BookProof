@@ -307,7 +307,7 @@ public static class PrintProfileFile
                 continue;
             }
 
-            PrintSettingValue? value = ( definition.ValueKind, setting.Value.ValueKind ) switch
+            var value = ( definition.ValueKind, setting.Value.ValueKind ) switch
             {
                 ( PrintValueKind.Toggle, JsonValueKind.True or JsonValueKind.False ) => PrintSettingValue.Of( setting.Value.GetBoolean() ),
                 ( PrintValueKind.Number, JsonValueKind.Number ) when setting.Value.TryGetDecimal( out var number ) => PrintSettingValue.Of( number ),
