@@ -234,6 +234,35 @@ internal static class LexiconChecks
         await Test( "StarDict rejects a missing complete index record when either declared total disagrees",
             () => InLexiconFolder( CheckDeclaredIndexTotals ) );
 
+        // Issues #440 and #653: StarDictFileFormat sections {1} and {2} allow a gzip index and define idxfilesize
+        // as its uncompressed byte count. Lookup and validation must work without a companion plain index.
+        await Test( "StarDict opens a gzip index and checks its uncompressed size",
+            () => InLexiconFolder( async folder =>
+            {
+                var path = WriteStarDict( folder, "gzip-index", [ ( "bank", Text( "a riverbank" ) ) ] );
+                var plain = Path.ChangeExtension( path, ".idx" );
+                var compressed = plain + ".gz";
+                var index = File.ReadAllBytes( plain );
+                using ( var file = File.Create( compressed ) )
+                {
+                    using ( var gzip = new GZipStream( file, CompressionLevel.Optimal ) )
+                    {
+                        gzip.Write( index );
+                    }
+                }
+                File.Delete( plain );
+                var dictionary = await ReadDictionaryAsync( path, "en" );
+                Check( dictionary.Find( "bank" ) is [ { Entry.Headword: "bank", Entry.Parts: [ { Text: "a riverbank" } ] } ],
+                    "The compressed index did not resolve the original article" );
+
+                var header = File.ReadAllText( path );
+                var compressedLength = new FileInfo( compressed ).Length;
+                File.WriteAllText( path, header.Replace( FormattableString.Invariant( $"idxfilesize={index.Length}\n" ),
+                    FormattableString.Invariant( $"idxfilesize={compressedLength}\n" ), StringComparison.Ordinal ) );
+                Check( await Refuses<InvalidDataException>( () => ReadDictionaryAsync( path, "en" ), "The StarDict file gzip-index.idx.gz is damaged." ),
+                    "The compressed byte count was accepted as the declared uncompressed index size" );
+            } ) );
+
         // #440 and #653: the packaged library manages saved dictionaries through a source store. A refused write
         // or cancelled import must leave the saved list and open dictionaries intact. Warm reads also honor cancellation,
         // and removal keeps the files.

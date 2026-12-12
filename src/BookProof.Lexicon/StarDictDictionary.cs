@@ -8,15 +8,15 @@ using Vipl.BookProof.Lexicon.Localization;
 namespace Vipl.BookProof.Lexicon;
 
 /// <summary>
-/// Reads a StarDict dictionary (#440): the .ifo information file, the .idx index, the .dict articles (plain, or the
-/// gzip-compatible .dict.dz) and the optional .syn list of other forms that lead to a headword. The index and the
+/// Reads a StarDict dictionary (#440): the .ifo information file, the .idx or .idx.gz index, the .dict articles (plain,
+/// or the gzip-compatible .dict.dz) and the optional .syn list of other forms that lead to a headword. The index and the
 /// forms are held in memory; an article is read when it is asked for. Files are only read, never changed.
 /// </summary>
 public sealed class StarDictDictionary : ILexicalDictionary
 {
     public const string InfoExtension = ".ifo";
     private const string InfoHeader = "StarDict's dict ifo file";
-    private const string IndexExtension = ".idx", ArticlesExtension = ".dict", CompressedArticlesExtension = ".dict.dz", FormsExtension = ".syn";
+    private const string IndexExtension = ".idx", CompressedIndexExtension = ".idx.gz", ArticlesExtension = ".dict", CompressedArticlesExtension = ".dict.dz", FormsExtension = ".syn";
     private const string VersionKey = "version", NameKey = "bookname", OffsetBitsKey = "idxoffsetbits", SequenceKey = "sametypesequence";
     private const string AuthorKey = "author", DescriptionKey = "description";
     private const string IndexSizeKey = "idxfilesize", WordCountKey = "wordcount";
@@ -68,8 +68,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
         var stem = infoPath[ .. ^ InfoExtension.Length ];
         var settings = ReadInfo( infoPath, await File.ReadAllTextAsync( Existing( infoPath ), Encoding.UTF8, cancellationToken ).ConfigureAwait( false ) );
         var wide = settings.GetValueOrDefault( OffsetBitsKey ) == WideOffsets;
-        var indexPath = stem + IndexExtension;
-        var index = await ReadMemoryFileAsync( indexPath, cancellationToken ).ConfigureAwait( false );
+        var ( indexPath, index ) = await ReadIndexFileAsync( stem, cancellationToken ).ConfigureAwait( false );
         ValidateIndexTotal( settings, IndexSizeKey, index.Length, indexPath );
         var plain = File.Exists( stem + ArticlesExtension );
         var articlesPath = plain ? stem + ArticlesExtension : Existing( stem + CompressedArticlesExtension );
@@ -164,6 +163,16 @@ public sealed class StarDictDictionary : ILexicalDictionary
         return await File.ReadAllBytesAsync( path, cancellationToken ).ConfigureAwait( false );
     }
 
+    private static async Task<( string Path, byte[] Bytes )> ReadIndexFileAsync( string stem, CancellationToken cancellationToken )
+    {
+        var plainPath = stem + IndexExtension;
+        var compressedPath = stem + CompressedIndexExtension;
+        if ( File.Exists( plainPath ) || !File.Exists( compressedPath ) )
+            return ( plainPath, await ReadMemoryFileAsync( plainPath, cancellationToken ).ConfigureAwait( false ) );
+
+        return ( compressedPath, await InflateAsync( compressedPath, cancellationToken ).ConfigureAwait( false ) );
+    }
+
     private static InvalidDataException TooLarge( string path ) => new( StarDictText.Message( "StarDictFileTooLarge", Path.GetFileName( path ), MaximumMemoryFileBytes / BytesPerMegabyte ) );
 
     private static InvalidDataException DamagedFile( string path ) => new( StarDictText.Message( "StarDictIndexInvalid", Path.GetFileName( path ) ) );
@@ -176,7 +185,7 @@ public sealed class StarDictDictionary : ILexicalDictionary
         }
     }
 
-    /// <summary>A .dict.dz file is a gzip file with a random-access table that is not needed to read it whole.</summary>
+    /// <summary>Inflates a gzip index or articles. The .dict.dz random-access table is not needed to read the articles whole.</summary>
     private static async Task<byte[]> InflateAsync( string path, CancellationToken cancellationToken )
     {
         await using var file = File.OpenRead( path );
