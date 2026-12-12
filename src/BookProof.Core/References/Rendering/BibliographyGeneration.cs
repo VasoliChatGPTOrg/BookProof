@@ -7,6 +7,12 @@ namespace Vipl.BookProof.Core;
 public sealed record GeneratedBibliography( string Heading, string Language, ImmutableArray<CslBibliographyEntry> Entries, int Unresolved,
     ImmutableArray<CslFinding> Findings, int HeadingLevel = BibliographySettings.DefaultHeadingLevel )
 {
+    /// <summary>Uses the confirmed heading without rendering the previewed entries again.</summary>
+    public GeneratedBibliography WithHeading( string heading ) => this with
+    {
+        Heading = BibliographySettings.ValidHeading( heading )
+    };
+
     public bool Equals( GeneratedBibliography? other ) => other is not null && Heading == other.Heading && HeadingLevel == other.HeadingLevel &&
         Language == other.Language && Unresolved == other.Unresolved && ContentEquality.Same( Entries, other.Entries ) &&
         ContentEquality.Same( Findings, other.Findings );
@@ -35,10 +41,7 @@ public static partial class BibliographyGeneration
     public static GeneratedBibliography Prepare( CitationScope scope, CitationStyleChoice choice, string heading,
         int headingLevel = BibliographySettings.DefaultHeadingLevel, CancellationToken ct = default )
     {
-        if ( BibliographySettings.HeadingProblem( heading ) is { } problem )
-        {
-            throw new BookOperationRefusedException( problem );
-        }
+        var trimmed = BibliographySettings.ValidHeading( heading );
         ArgumentOutOfRangeException.ThrowIfLessThan( headingLevel, BibliographySettings.MinimumHeadingLevel );
         ArgumentOutOfRangeException.ThrowIfGreaterThan( headingLevel, BibliographySettings.MaximumHeadingLevel );
         if ( scope.Occurrences.IsEmpty && scope.UncitedItemIds.IsEmpty )
@@ -54,7 +57,7 @@ public static partial class BibliographyGeneration
         ImmutableArray<CslBibliographyEntry> entries = [ .. rendering.Bibliography.Where( entry => entry.Text.Length > 0 ) ];
         return entries.IsEmpty
             ? throw new BookOperationRefusedException( ErrorText.BibliographyIsEmpty )
-            : new( heading.Trim(), rendering.Language, entries, scope.Unresolved, rendering.Findings, headingLevel );
+            : new( trimmed, rendering.Language, entries, scope.Unresolved, rendering.Findings, headingLevel );
     }
 
     /// <summary>The path of the revision document that holds the generated bibliography, or null when the book has none.</summary>

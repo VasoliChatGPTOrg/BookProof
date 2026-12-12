@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
             return null;
         var dialog = new BibliographyDialog( preview, intro( choice.Option.Title ), scope.Occurrences.Length );
         return await dialog.ShowDialog<string?>( this ) is { } heading
-            ? BibliographyGeneration.Prepare( scope, choice, heading, settings.HeadingLevel, work.Token )
+            ? preview.WithHeading( heading )
             : null;
     }
 

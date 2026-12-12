@@ -56,6 +56,10 @@ public sealed record BibliographySettings( string Heading, int HeadingLevel = Bi
         }
     }
 
+    internal static string ValidHeading( string heading ) => HeadingProblem( heading ) is { } problem
+        ? throw new BookOperationRefusedException( problem )
+        : heading.Trim();
+
     /// <summary>A heading that can be written as XHTML text, a level from h1 to h6 and a known placement.</summary>
     internal bool IsValid => HeadingProblem( Heading ) is null &&
         HeadingLevel >= MinimumHeadingLevel && HeadingLevel <= MaximumHeadingLevel && Enum.IsDefined( Placement ) &&

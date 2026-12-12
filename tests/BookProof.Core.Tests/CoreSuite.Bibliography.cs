@@ -278,6 +278,10 @@ internal sealed partial class CoreSuite
                 var plainHeading = BibliographyGeneration.Prepare( scope, apa, "  Извори < & \U0001F4DA  " );
                 var withHeading = BibliographyGeneration.InsertAtEnd( revision.GetDocumentSource( "a.xhtml" ), plainHeading ).Text;
                 Check( withHeading.Contains( "<h2>Извори &lt; &amp; \U0001F4DA</h2>", StringComparison.Ordinal ) );
+                // Issue #393 (preview, heading choice and CSL order): confirming a new heading keeps the exact rendered result.
+                var renamed = plainHeading.WithHeading( "  Literatura  " );
+                Check( renamed.Heading == "Literatura" && renamed.Entries == plainHeading.Entries && renamed.Findings == plainHeading.Findings );
+                BibliographyRefused( () => plainHeading.WithHeading( "Sources\u0001" ), ErrorText.BibliographyHeadingInvalidCharacters );
                 var citationOnly = CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( CslStyleSource( "<text variable='title'/>" ) ) );
                 BibliographyRefused( () => BibliographyGeneration.Prepare( scope, new( citationOnly, null ), "Literatura" ),
                     ErrorText.Format( ErrorText.BibliographyStyleHasNone, citationOnly.Title ) );
