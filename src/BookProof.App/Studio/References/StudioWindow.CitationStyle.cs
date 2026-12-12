@@ -16,13 +16,13 @@ public sealed partial class StudioWindow
         var session = Session;
         var library = session.Project.Citations;
         var revision = session.Project.After!;
-        var ( bundled, saved, scope ) = await Task.Run( () => ( CitationStyleCatalog.Bundled, CitationStyleCatalog.Resolve( library, work.Token ),
-            CitationScope.Collect( library, revision, work.Token ) ), work.Token );
+        var ( bundled, saved, preview ) = await Task.Run( () => ( CitationStyleCatalog.Bundled, CitationStyleCatalog.Resolve( library, work.Token ),
+            new CitationStylePreview( library, revision, work.Token ) ), work.Token );
         if ( !Current() )
             return;
 
-        var dialog = new CitationStyleDialog( bundled, saved, library.StyleLocale, scope.Occurrences.Length, scope.Unresolved,
-            ( choice, ct ) => CitationScope.Preview( scope, library, choice, ct ), ReadCitationStyleFileAsync );
+        var dialog = new CitationStyleDialog( bundled, saved, library.StyleLocale, preview.CitationCount, preview.Unresolved,
+            preview.Render, ReadCitationStyleFileAsync );
         if ( await dialog.ShowDialog<CitationStyleChoice?>( this ) is not { } chosen || !Current() )
             return;
 

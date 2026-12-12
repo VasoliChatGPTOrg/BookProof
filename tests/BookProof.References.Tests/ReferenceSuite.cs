@@ -132,6 +132,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
         await CitationEditingChecks();
+        await CitationStyleChecks();
         await ReferenceUsageChecks();
         await RepeatedCitationLocations();
         return Complete();

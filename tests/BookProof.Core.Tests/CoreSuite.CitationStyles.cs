@@ -5,70 +5,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private const string ApaStyleId = "http://www.zotero.org/styles/apa";
-    private const string ChicagoNotesStyleId = "http://www.zotero.org/styles/chicago-notes-bibliography";
-    private const string IeeeStyleId = "http://www.zotero.org/styles/ieee";
-
-    private static readonly BibliographicKey ZicRecord = new( "zotero", "personal", "ZIC" );
-    private static readonly BibliographicKey NikolicRecord = new( "zotero", "personal", "NIKOLIC" );
-
-    /// <summary>Two chapters whose citations the library lists out of reading order, with one citation whose anchor is gone.</summary>
-    private static async Task<( EditingSession Session, CitationLibrary Library )> StyledCitationSession( Book? original = null )
-    {
-        var book = await ChapterBook( ( "a.xhtml", "<p id='a1'>Prvo (Žić 2024)</p><p id='a2'>Drugo (Nikolić 2020)</p>" ),
-            ( "b.xhtml", "<p id='b1'>Треће (Жић 2024)</p>" ) );
-        var session = new EditingSession( new ReviewProject
-        {
-            Before = original,
-            After = book
-        } );
-        var library = new CitationLibrary
-        {
-            Items =
-            [
-                new( ZicRecord, new()
-                {
-                    Type = "book",
-                    Title = "О читању",
-                    Date = "2024",
-                    Language = "sr-Cyrl",
-                    Creators = [ new( "author", "Жић", "Ана" ) ]
-                } ),
-                new( NikolicRecord, new()
-                {
-                    Type = "book",
-                    Title = "Tipografija",
-                    Date = "2020",
-                    Creators = [ new( "author", "Nikolić", "Nada" ) ]
-                } )
-            ],
-            Occurrences =
-            [
-                Cited( "b.xhtml", "b1", "(Жић 2024)", 6, new( ZicRecord ) ),
-                Cited( "a.xhtml", "a2", "(Nikolić 2020)", 6, new( NikolicRecord ) ),
-                Cited( "a.xhtml", "a1", "(Žić 2024)", 5, new( ZicRecord, "page", "12" ) )
-            ]
-        };
-        session.ChangeCitations( session.Project.Citations, library );
-        return ( session, session.Project.Citations );
-
-        CitationOccurrence Cited( string path, string id, string text, int start, CitationItem item ) =>
-            new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( path, id, text, start ), [ item ] );
-    }
-
-    /// <summary>The library with one more citation whose anchor element was removed from the book after it was linked.</summary>
-    private static CitationLibrary WithRemovedAnchor( CitationLibrary library ) => library with
-    {
-        Occurrences = library.Occurrences.Add( library.Occurrences[ 1 ] with
-        {
-            Id = Guid.NewGuid(),
-            Anchor = new( "a.xhtml", "gone", "(Nikolić 2020)", 6 )
-        } )
-    };
-
-    private static CitationStyleChoice BundledStyle( string id, string? locale = null ) =>
-        new( CitationStyleCatalog.Bundled.Single( option => option.Id == id ), locale );
-
     private static byte[] CslFixtureBytes( string name )
     {
         using var stream = typeof( CoreSuite ).Assembly.GetManifestResourceStream( "BookProof.Tests.Csl." + name ) ?? throw new InvalidOperationException( name );
@@ -124,42 +60,6 @@ internal sealed partial class CoreSuite
                     [ CslClusterOf( "c1", new CslCite( "nikolic2020a" ) ) ] );
                 SameText( undelimited.Citations.Single().Text, "TipografijaClio" );
                 return Task.CompletedTask;
-            } );
-
-        // Issue #392 (switching style previews affected generated citations; queries/preview/cancel leave dirty/history unchanged;
-        // persist project style ID/version and locale): previewing must not touch the book, and committing a style changes only the
-        // project setting as one undoable step that survives saving and reopening.
-        await Test( "Choosing a citation style previews without changes, then saves its ID, version and locale as one Undo step without touching the book",
-            async () =>
-            {
-                var ( session, library ) = await StyledCitationSession();
-                var revision = session.Project.After!;
-                var bytes = ResourceBytes( revision );
-                var ( history, version ) = ( session.HistoryCount, session.ChangeVersion );
-                var scope = CitationScope.Collect( library, revision );
-                var choice = BundledStyle( ApaStyleId, "sr-Cyrl-RS" );
-                var preview = CitationScope.Preview( scope, library, choice );
-                Check( preview.Citations.Length == 3 && preview.Bibliography.Length == 2 && preview.Language == "sr-Cyrl-RS", "The preview did not render the cited records" );
-                Check( session.HistoryCount == history && session.ChangeVersion == version && ReferenceEquals( session.Project.Citations, library ),
-                    "Previewing a style changed the project" );
-
-                session.ChangeCitations( library, CitationStyleCatalog.Choose( library, choice ) );
-                var chosen = session.Project.Citations;
-                Check( chosen.Style == ApaStyleId && chosen.StyleVersion == choice.Option.Style.Updated && chosen is { StyleLocale: "sr-Cyrl-RS", CustomStyle: null },
-                    "The project did not save the style ID, version and locale" );
-                Check( chosen.Items.SequenceEqual( library.Items ) && chosen.Occurrences.SequenceEqual( library.Occurrences ), "Choosing a style changed references or citations" );
-                Check( session.HistoryCount == history + 1 && session.Dirty && SameResources( revision, bytes ), "Choosing a style was not one step or changed the book" );
-                session.ChangeCitations( chosen, CitationStyleCatalog.Choose( chosen, choice ) );
-                Check( session.HistoryCount == history + 1, "Choosing the current style again created a step" );
-
-                var reopened = await SavedAndReopened( session.Project );
-                var resolved = CitationStyleCatalog.Resolve( reopened.Citations );
-                Check( resolved is { Problem: null, VersionChanged: false, Option.Id: ApaStyleId } && reopened.Citations.StyleLocale == "sr-Cyrl-RS",
-                    "The reopened project did not resolve its saved style and locale" );
-                Check( SameResources( reopened.After!, bytes ), "Saving the style setting changed the saved book" );
-
-                await session.UndoAsync();
-                Check( session.Project.Citations.Style is null && session.Project.Citations.StyleLocale is null && SameResources( revision, bytes ), "Undo did not restore the previous setting" );
             } );
 
         // Issue #392 (import valid local .csl style; validate dependent styles/parent availability; invalid file; offline reopen):
@@ -266,29 +166,7 @@ internal sealed partial class CoreSuite
                 using var canceled = new CancellationTokenSource();
                 await canceled.CancelAsync();
                 Canceled( () => CitationScope.Collect( library, session.Project.After!, canceled.Token ) );
-
-                var uncited = CitationScope.Preview( CitationScope.Collect( library with
-                {
-                    Occurrences = []
-                }, session.Project.After! ), library, BundledStyle( IeeeStyleId ) );
-                Check( uncited.Citations.IsEmpty && uncited.Bibliography.Length == 2, "Without citations the preview did not list the library records" );
             } );
-    }
-
-    /// <summary>The project saved to a temporary file, optionally rewritten there, and loaded again; the file is removed afterwards.</summary>
-    private static async Task<ReviewProject> SavedAndReopened( ReviewProject project, Action<string>? rewrite = null )
-    {
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
-        try
-        {
-            await project.SaveAsync( path );
-            rewrite?.Invoke( path );
-            return await ReviewProject.LoadAsync( path );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
     }
 
     /// <summary>Rewrites a saved project as an older BookProof wrote it: the citation library has a style ID and nothing else of the style.</summary>
