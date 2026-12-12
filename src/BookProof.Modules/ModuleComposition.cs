@@ -24,7 +24,8 @@ public static class ModuleComposition
 
         var enabled = all.Where( entry => disabled?.Contains( entry.Key ) != true ).ToDictionary();
         var completed = new HashSet<ModuleId>();
-        var visiting = new HashSet<ModuleId>();
+        var visiting = new Dictionary<ModuleId, int>();
+        var path = new List<ModuleId>();
         var ordered = ImmutableArray.CreateBuilder<IBookProofModule>();
         foreach ( var id in enabled.Keys.OrderBy( id => id.Value, StringComparer.Ordinal ) )
         {
@@ -37,10 +38,13 @@ public static class ModuleComposition
         {
             if ( completed.Contains( id ) )
                 return;
-            if ( !visiting.Add( id ) )
+            if ( visiting.TryGetValue( id, out var cycleStart ) )
             {
-                throw new InvalidOperationException( $"Module dependency cycle involving '{id.Value}'." );
+                var cycle = path.Skip( cycleStart ).Select( module => module.Value ).Append( id.Value );
+                throw new InvalidOperationException( $"Module dependency cycle: {string.Join( " -> ", cycle )}." );
             }
+            visiting.Add( id, path.Count );
+            path.Add( id );
             var module = enabled[ id ];
             var descriptor = module.Descriptor;
             var required = descriptor.Required.IsDefault ? ImmutableArray<ModuleId>.Empty : descriptor.Required;
@@ -58,13 +62,15 @@ public static class ModuleComposition
             {
                 if ( !enabled.ContainsKey( dependency ) )
                 {
-                    throw new InvalidOperationException( $"Module '{id.Value}' requires missing or disabled module '{dependency.Value}'." );
+                    var status = all.ContainsKey( dependency ) ? "disabled" : "missing";
+                    throw new InvalidOperationException( $"Module '{id.Value}' requires {status} module '{dependency.Value}'." );
                 }
 
                 Visit( dependency );
             }
 
             visiting.Remove( id );
+            path.RemoveAt( path.Count - 1 );
             completed.Add( id );
             ordered.Add( module );
         }

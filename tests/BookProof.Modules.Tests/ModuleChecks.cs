@@ -62,12 +62,19 @@ internal static class ModuleChecks
                 var registrations = 0;
                 var module = new TestModule( new( reader, [ shell ] ), _ => registrations ++ );
                 Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, module ] ) ), "A duplicate ID was accepted" );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module ] ) ), "A missing dependency was accepted" );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module ] ), "Module 'reader' requires missing module 'shell'." ),
+                    "A missing dependency was accepted or attributed to a disabled module" );
                 var dependency = new TestModule( new( shell, Optional: [ reader ] ) );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, dependency ], new HashSet<ModuleId> { shell } ) ),
-                    "A disabled required dependency was accepted" );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), [ module, dependency ] ) ),
-                    "An optional edge closed a cycle without refusing composition" );
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, dependency ], new HashSet<ModuleId> { shell } ),
+                    "Module 'reader' requires disabled module 'shell'." ), "A disabled required dependency was accepted or reported as absent" );
+
+                // #645: report only the cycle, in traversal order, even if a third module leads into it.
+                var upstream = new TestModule( new( new( "application" ), [ reader ] ) );
+                var declared = new[] { module, dependency, upstream };
+                const string cycle = "Module dependency cycle: reader -> shell -> reader.";
+                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), declared ), cycle ) &&
+                    Throws<InvalidOperationException>( () => ModuleComposition.Order( declared.Reverse() ), cycle ),
+                    "The required and optional edges did not report the same complete cycle for both declaration orders" );
                 Check( registrations == 0 );
             } );
 
@@ -182,16 +189,16 @@ internal static class ModuleChecks
         }
     }
 
-    private static bool Throws<TException>( Action action ) where TException : Exception
+    private static bool Throws<TException>( Action action, string? expectedMessage = null ) where TException : Exception
     {
         try
         {
             action();
             return false;
         }
-        catch ( TException )
+        catch ( TException error )
         {
-            return true;
+            return expectedMessage is null || error.Message == expectedMessage;
         }
     }
 }
