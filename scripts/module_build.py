@@ -292,14 +292,14 @@ def package_matches(path, module, source_commit):
     return True
 
 
-def verified_receipt(path, receipt, module):
+def verified_receipt(path, receipt, module, tested_dependencies):
     if not path.is_file() or not receipt.is_file():
         return None
     try:
         value = json.loads(receipt.read_text())
         if (SOURCE_COMMIT.fullmatch(value['source_commit'])
                 and value == {'fingerprint': module['fingerprint'], 'sha256': file_sha(path),
-                              'source_commit': value['source_commit']}
+                              'source_commit': value['source_commit'], 'tested_dependencies': tested_dependencies}
                 and package_matches(path, module, value['source_commit'])):
             return value
     except (ValueError, OSError, KeyError, AttributeError, TypeError, zipfile.BadZipFile, ET.ParseError):
@@ -360,9 +360,22 @@ def package_name(module):
     return module['id'] + '.' + module['version'] + '.nupkg'
 
 
-def cached_receipt(root, module):
+def cached_receipt(root, module, tested_dependencies):
     package = root / CACHE / package_name(module)
-    return verified_receipt(package, package.with_suffix('.nupkg.json'), module)
+    return verified_receipt(package, package.with_suffix('.nupkg.json'), module, tested_dependencies)
+
+
+def cached_modules(root, composition):
+    """Verify cached modules in dependency order against the selected package bytes."""
+    receipts = {}
+    by_id = {module['id']: module for module in composition['modules']}
+    for module in composition['modules']:
+        dependencies = dependency_closure(module, by_id)
+        if dependencies.issubset(receipts):
+            hashes = {name: receipts[name]['sha256'] for name in dependencies}
+            if (receipt := cached_receipt(root, module, hashes)) is not None:
+                receipts[module['id']] = receipt
+    return receipts
 
 
 def build_one(root, module, jb, report_dir, codeql=None, *, source_commit):
@@ -451,6 +464,7 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
     lock.unlink(missing_ok=True)
     write_references(root, composition)
     pending = {m['id']: m for m in composition['modules']}
+    dependencies = {m['id']: dependency_closure(m, pending) for m in pending.values()}
     finished = {}
     failures = {}
     running = {}
@@ -461,12 +475,16 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
         reused = evidence is not None
         if not reused:
             shutil.copy2(destination, package)
-            evidence = {'fingerprint': m['fingerprint'], 'sha256': file_sha(package), 'source_commit': source_commit}
+            evidence = {'fingerprint': m['fingerprint'], 'sha256': file_sha(package), 'source_commit': source_commit,
+                        'tested_dependencies': tested_hashes(m['id'])}
             receipt.write_text(json.dumps(evidence))
         finished[m['id']] = {'id': m['id'], 'version': m['version'],
                              'dependencies': m['resolved_dependencies'], 'package': name,
                              **evidence}
         print(f"{'Reused' if reused else 'Inspected, built and tested'} {m['id']} {m['version']}", flush=True)
+
+    def tested_hashes(module_id):
+        return {name: finished[name]['sha256'] for name in sorted(dependencies[module_id])}
 
     def execute(m):
         report_dir = root / REPORTS / m['id']
@@ -481,7 +499,7 @@ def materialize(root, composition, jb='jb', workers=1, codeql=None, cache_only=F
                 if not set(m['resolved_dependencies']).issubset(finished):
                     continue
                 name = package_name(m)
-                if (evidence := cached_receipt(root, m)) is not None:
+                if (evidence := cached_receipt(root, m, tested_hashes(key))) is not None:
                     destination = feed / name
                     shutil.copy2(cache / name, destination)
                     record(m, destination, evidence)
@@ -529,10 +547,14 @@ def verify(root):
     if [(m['id'], m['version'], m['fingerprint']) for m in modules] != [
             (m['id'], m['version'], m['fingerprint']) for m in expected['modules']]:
         raise ValueError('Composition does not match this checkout')
+    by_id = {m['id']: m for m in modules}
+    planned_by_id = {m['id']: m for m in expected['modules']}
     for m, planned in zip(modules, expected['modules']):
         name = package_name(planned)
         path = work / 'feed' / name
+        dependencies = {dep: by_id[dep]['sha256'] for dep in dependency_closure(planned, planned_by_id)}
         if (m['package'] != name or m['dependencies'] != planned['resolved_dependencies']
+                or m.get('tested_dependencies') != dependencies
                 or not SOURCE_COMMIT.fullmatch(m.get('source_commit', ''))
                 or file_sha(path) != m['sha256'] or not package_matches(path, planned, m['source_commit'])):
             raise ValueError(f'Invalid composition package: {m["id"]}')
@@ -638,7 +660,7 @@ def main():
                     print(f'{name}={value}', file=out)
         return
     if args.mode == 'cache-status':
-        complete = all(cached_receipt(ROOT, m) for m in composition['modules'])
+        complete = len(cached_modules(ROOT, composition)) == len(composition['modules'])
         status = 'true' if complete else 'false'
         print(f'all_verified={status}')
         if os.environ.get('GITHUB_OUTPUT'):
