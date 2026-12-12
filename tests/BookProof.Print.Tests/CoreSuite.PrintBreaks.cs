@@ -97,6 +97,17 @@ internal sealed partial class CoreSuite
                 var mixedPrint = ( await Print( partlyTagged, ( "hyphenation", true ) ) ).Layout;
                 Check( mixedPrint.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown, DocumentPath: PrintStyleChapter } ] &&
                     LineEndHyphens( mixedPrint ) > 0, "Untagged text hid the language of the tagged paragraph or was not reported at its chapter" );
+
+                // Issue #588: BCP 47 permits an undetermined language even when the chapter inherits a known one.
+                foreach ( var tag in new[] { "und", "UND-Latn" } )
+                {
+                    var undetermined = await PrintBodyBook( narrow, "", $"<p lang='{tag}'>{english}</p>", "en" );
+                    var layout = ( await Print( undetermined, ( "hyphenation", true ) ) ).Layout;
+                    Check( layout.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown, DocumentPath: PrintStyleChapter } ]
+                        && LineEndHyphens( layout ) == 0,
+                        $"The undetermined language tag {tag} was treated as a known language or given inherited patterns" );
+                }
+
                 Check( SameResources( multilingual, before ) && multilingual.Documents.All( document => !document.Dirty ), "Hyphenation changed the book" );
             } );
 

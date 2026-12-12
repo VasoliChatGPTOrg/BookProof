@@ -18,11 +18,12 @@ internal static partial class PrintHyphenationLanguages
 
     /// <summary>The most distinct words probed for one language; the first word that breaks ends its probe.</summary>
     private const int MaximumProbedWordsPerLanguage = 64;
+    private const string UndeterminedLanguage = "und";
 
     /// <summary>
     /// The languages of the flow's body text, by the tags it states and in the order they first appear, none of
     /// whose long words the engine hyphenates, with the first source chapter that supplied a sample for each language.
-    /// Also identifies the first chapter with untagged text. A language without a long word is not probed.
+    /// Also identifies the first chapter with untagged text or an undetermined language tag. A language without a long word is not probed.
     /// </summary>
     internal static ( string? UntaggedDocument, ImmutableArray<( string Language, string? DocumentPath )> WithoutPatterns ) Inspect(
         string xhtml, CancellationToken cancellationToken )
@@ -41,7 +42,9 @@ internal static partial class PrintHyphenationLanguages
             cancellationToken.ThrowIfCancellationRequested();
             if ( item.Node is IText text )
             {
-                if ( item.Language is { Length: > 0 } tag )
+                if ( item.Language is { Length: > 0 } tag &&
+                    !tag.Equals( UndeterminedLanguage, StringComparison.OrdinalIgnoreCase ) &&
+                    !tag.StartsWith( UndeterminedLanguage + "-", StringComparison.OrdinalIgnoreCase ) )
                 {
                     Probe( text, tag, probes, order, cancellationToken );
                 }
