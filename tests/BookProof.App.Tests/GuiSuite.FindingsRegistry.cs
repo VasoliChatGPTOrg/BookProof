@@ -55,7 +55,8 @@ internal sealed partial class GuiSuite
             list.SelectedItem = null;
             code.Select( 0, 0 );
             Execute( studio, "problem-previous" );
-            Check( ReferenceEquals( list.SelectedItem, audit ) && code.SelectedText == "<img src='a.png'/>",
+            // Issue #470: navigation refreshes the source pane. Read the selection from its live editor.
+            Check( ReferenceEquals( list.SelectedItem, audit ) && studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == "<img src='a.png'/>",
                 "Previous did not reveal the listed accessibility finding" );
             Execute( studio, "problem-filter-suggestions" );
             Check( list.ItemCount == 0 && studio.CommandUnavailable( "problem-next" ) == UiText.NoAccessibilityProblemsListed );
@@ -355,10 +356,13 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation" );
             Check( ReferenceEquals( studio.Findings.Current( studio.Session, FindingSource.Accessibility ), result ) );
             list.SelectedItem = finding;
+            code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             code.Select( 0, 0 );
             var open = Find<Button>( studio, "StudioProblemOpenSource" );
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( studio.ProblemNavigationTask );
+            // Issue #602: after validation and navigation, the active pane owns the exact-range selection.
+            code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>", "The shared table did not select the exact audited element" );
 
             var book = studio.Session.Project.After!;

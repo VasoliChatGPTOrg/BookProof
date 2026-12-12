@@ -196,7 +196,8 @@ internal sealed partial class GuiSuite
             Check( studio.GlobalStatus.Text == needs && !preview.View.Compare, "Before and after started with nothing to compare with" );
 
             var earlier = studio.PrintSettings.Profile;
-            StatePrint( studio, ( "size", PrintSettingValue.Of( 14m ) ) );
+            // Issue #591: make the repagination visible regardless of the installed font's wrapping and line metrics.
+            StatePrint( studio, ( "exactLine", PrintSettingValue.Of( 30m ) ) );
             SettlePrintComparison( studio );
             Check( studio.CommandUnavailable( "print-compare" ) is null && studio.Commands[ "print-compare" ].All( control => control.IsEnabled ), "A changed profile did not offer Before and after" );
             // Issue #698: enabling comparison restores the regular tooltip on every placed control.
