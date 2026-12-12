@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using PDFtoImage;
 using SkiaSharp;
+using Svg.Skia;
 using Vipl.BookProof.Core.Localization;
 using RenderOptions = PDFtoImage.RenderOptions;
 
@@ -15,6 +16,7 @@ internal static partial class DistributionVerification
 {
     internal const string Flag = "--verify-distribution";
     private const int ProbeDpi = 40;
+    private const int SvgProbeSize = 8;
     private const int LosslessPngQuality = 100;
     private const int MinimumLicenseCharacters = 20;
 
@@ -50,6 +52,8 @@ internal static partial class DistributionVerification
 
         await Console.Error.WriteLineAsync( "HarfBuzzSharp.Font.Shape" );
         var shapedGlyphs = VerifyShaping( fontBytes );
+        await Console.Error.WriteLineAsync( "Svg.Skia.SKSvg.Load" );
+        VerifySvgRaster();
 
         var licenses = BundledAssets.LicenseNames.Select( name => new BundledLicense( name, BundledAssets.License( name ).Length ) ).ToArray();
         if ( licenses.Any( license => license.Characters < MinimumLicenseCharacters ) )
@@ -117,6 +121,31 @@ internal static partial class DistributionVerification
         }
 
         return glyphs.Length;
+    }
+
+    // Issue #516: check pixels from the packaged SVG renderer without a window or platform font.
+    private static void VerifySvgRaster()
+    {
+        using var source = new MemoryStream( """
+            <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8">
+              <rect x="2" y="2" width="4" height="4" fill="#ff0000"/>
+            </svg>
+            """u8.ToArray() );
+        using var svg = new SKSvg();
+        var picture = svg.Load( source );
+        if ( picture is null )
+        {
+            throw new InvalidDataException( UiText.NativeSvgVerificationFailed );
+        }
+
+        using var pixels = new SKBitmap( SvgProbeSize, SvgProbeSize );
+        using var canvas = new SKCanvas( pixels );
+        canvas.Clear( SKColors.Transparent );
+        canvas.DrawPicture( picture );
+        if ( pixels.GetPixel( SvgProbeSize / 2, SvgProbeSize / 2 ) != SKColors.Red || pixels.GetPixel( 0, 0 ).Alpha != 0 )
+        {
+            throw new InvalidDataException( UiText.NativeSvgVerificationFailed );
+        }
     }
 
     private sealed record BundledLicense( string Name, int Characters );
