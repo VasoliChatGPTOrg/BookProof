@@ -28,6 +28,7 @@
       "dependencies": [
         "BookProof.Module.Generators"
       ],
+      "inputs": ["tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj",
@@ -77,7 +78,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.References.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.Generators"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.References.Tests/BookProof.References.Tests.csproj",
@@ -96,7 +97,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.Zotero.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.References", "BookProof.Module.Generators"],
-      "inputs": ["tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
+      "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj",

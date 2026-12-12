@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.TestFixtures;
 
@@ -52,6 +53,9 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
     // against the References package with only the document model and shared book fixtures.
     internal async Task<int> RunAsync()
     {
+        // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
+        await Test( "References translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( ReferenceUiText.Resources ) );
+
         // #659 and #521: a package consumer without Studio or Zotero can read the offline import labels.
         await Test( "References ships the project import destination in both Serbian scripts",
             () =>

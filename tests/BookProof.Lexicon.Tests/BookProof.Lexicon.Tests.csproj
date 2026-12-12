@@ -4,6 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../../src/BookProof.Lexicon/BookProof.Lexicon.csproj" />
   </ItemGroup>
 </Project>

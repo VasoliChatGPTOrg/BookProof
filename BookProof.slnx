@@ -10,6 +10,7 @@
   <Project Path="src/BookProof.App/BookProof.App.csproj" />
   <Project Path="src/BookProof.Generators/BookProof.Generators.csproj" />
   <Project Path="src/BookProof.Print/BookProof.Print.csproj" />
+  <Project Path="tests/BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
   <Project Path="tests/BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />

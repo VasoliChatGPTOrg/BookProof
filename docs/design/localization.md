@@ -10,6 +10,13 @@ The respective packages generate their accessors and ship both Serbian satellite
 An offline edition includes the first catalog and omits the provider catalog. An edition without
 reference tools omits both.
 
+The Lexicon, References and Zotero test hosts each check their own interface catalog
+([#667](https://github.com/VasoliChatGPTOrg/BookProof/issues/667)). They request the Latin and Cyrillic
+resource sets without fallback and verify every English key, nonblank translation, composite format
+and placeholder index. The shared check lives in `tests/BookProof.Catalog.TestFixtures`. Its inputs
+affect those three packages only. Desktop tests still exercise live language changes and the
+interface and error catalogs used by the shell.
+
 [#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)
 centralized the strings, [#212](https://github.com/VasoliChatGPTOrg/BookProof/issues/212) made a language change apply to
 the open workspace at once, and [#521](https://github.com/VasoliChatGPTOrg/BookProof/issues/521) extends the interface to
@@ -41,8 +48,8 @@ The generated Cyrillic catalogs are checked in next to their Latin sources.
     dotnet run --project tools/BookProof.Catalogs -c Release             # rewrite the catalogs that differ
     dotnet run --project tools/BookProof.Catalogs -c Release -- --check  # exit 1 when one differs
 
-The Core suite regenerates them on every run and fails when a checked-in catalog differs, so a Latin entry added, changed or
-removed on main without regenerating fails CI instead of shipping a stale text or an English fallback. A runtime
+The `BookProof.Tests` integration suite regenerates all seven catalogs in memory and compares them
+with the checked-in files. It catches missing updates after a Latin entry changes. A runtime
 transliterating `ResourceManager` was rejected: it would hide the Cyrillic text from review, from the catalog parity checks
 and from the satellite-assembly packaging, and it would run on every lookup in every head, the trimmed browser included.
 Checked-in files are reviewable, need no run-time code and load like any other satellite catalog.

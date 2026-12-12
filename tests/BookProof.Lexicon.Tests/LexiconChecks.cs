@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
+using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.Lexicon.Tests;
@@ -162,6 +163,9 @@ internal static partial class LexiconChecks
     internal static async Task<int> RunAsync()
     {
         var failed = 0;
+
+        // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
+        await Test( "Lexicon translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( DictionaryUiText.Resources ) );
 
         // Issue #440 ("Provider-neutral offline lexical dictionaries distinct from spelling lists; evaluate licensed
         // import format, e.g. StarDict, Unicode words, ... lemma/inflection ..., definitions/POS/translation and

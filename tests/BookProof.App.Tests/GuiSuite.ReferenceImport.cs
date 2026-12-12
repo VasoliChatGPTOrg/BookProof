@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Globalization;
-using System.Text;
 using System.Text.Json;
 using Vipl.BookProof.App.Dialogs.References;
 
@@ -10,28 +7,6 @@ internal sealed partial class GuiSuite
 {
     private void ImportReferencesChecks()
     {
-        // MOD-16 (#659): feature-owned messages keep the original format checks and both Serbian translations.
-        Test( "Reference and Zotero catalogs translate every template in both Serbian scripts",
-            () =>
-        {
-            foreach ( var catalog in new[] { ReferenceUiText.Resources, ZoteroUiText.Resources } )
-            {
-                var neutral = catalog.GetResourceSet( CultureInfo.InvariantCulture, true, false )!;
-                foreach ( var language in new[] { "sr-Cyrl", "sr-Latn" } )
-                {
-                    var translated = catalog.GetResourceSet( CultureInfo.GetCultureInfo( language ), true, false )!;
-                    foreach ( DictionaryEntry entry in neutral )
-                    {
-                        var key = ( string ) entry.Key;
-                        var template = translated.GetString( key );
-                        var expected = CompositeFormat.Parse( ( string ) entry.Value! );
-                        Check( !string.IsNullOrWhiteSpace( template ) && CompositeFormat.Parse( template ).MinimumArgumentCount == expected.MinimumArgumentCount,
-                            $"Missing or incompatible translation of {catalog.BaseName}.{key} in {language}" );
-                    }
-                }
-            }
-        } );
-
         // #659: a project answer without a project preview must never write the device library.
         Test( "Bibliographic import never substitutes local storage for an unavailable project destination",
             () =>

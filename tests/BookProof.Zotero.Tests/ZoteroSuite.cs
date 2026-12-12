@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.References;
 using Vipl.BookProof.TestFixtures;
 
@@ -9,6 +10,9 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
+        await Test( "Zotero translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( ZoteroUiText.Resources ) );
+
         // #385 and #659: the provider package formats its own translated status without a Studio host.
         await Test( "Zotero reports the connected account in the selected Serbian script",
             () =>

@@ -290,6 +290,8 @@ class ModuleBuildTests(unittest.TestCase):
         provider = {'BookProof.Module.Zotero'}
         references = provider | {'BookProof.Module.References'}
         cases = {
+            # #667. Shared satellite coverage belongs to these three test hosts only.
+            'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs': references | {'BookProof.Module.Lexicon'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs': provider,
             'src/BookProof.Zotero/ReferenceProviders.cs': provider,
