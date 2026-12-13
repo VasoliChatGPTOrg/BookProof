@@ -6,7 +6,7 @@
     "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Contracts"],
     "Shell": ["BookProof.Module.Shell"],
     "Book document surfaces": [],
-    "Edit workspace and source editor": [],
+    "Edit workspace and source editor": ["BookProof.Module.SourceEditing"],
     "Reading and annotations": ["BookProof.Module.Reading"],
     "Navigation and search providers": ["BookProof.Module.Navigation"],
     "Lexicon": ["BookProof.Module.Lexicon"],
@@ -359,6 +359,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Shell.Tests/BookProof.Shell.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.SourceEditing",
+      "version": "1.0.0",
+      "project": "src/BookProof.SourceEditing/BookProof.SourceEditing.csproj",
+      "assets": ["lib/net11.0/BookProof.SourceEditing.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.SourceEditing.Tests/BookProof.SourceEditing.Tests.csproj",
           "kind": "run",
           "macos": true
         }

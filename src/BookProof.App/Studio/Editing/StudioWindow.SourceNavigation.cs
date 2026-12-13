@@ -11,42 +11,22 @@ public sealed partial class StudioWindow
 
     internal Task SourceNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private string? SourceNavigationUnavailable( string command )
-    {
-        var book = Session.BookFor( State.ActiveSide );
-        if ( PdfFocused || book is null || State.ActivePath is null || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( State.ActivePath! ) )
-            return UiText.UseCodeOrSplitInATextualBookResource;
-        var resource = book.FindResource( State.ActivePath );
-        if ( resource is null )
-            return UiText.UseCodeOrSplitInATextualBookResource;
-        var grammar = SourceSyntax.GrammarFor( resource );
-        return command switch
-        {
-            "source-match-tag" when grammar is not ( SourceGrammar.Xml or SourceGrammar.Xhtml ) => UiText.MatchingTagsRequiresXMLOrXHTMLSource,
-            "source-match-bracket" when grammar == SourceGrammar.PlainText => UiText.MatchingTagsRequiresXMLOrXHTMLSource,
-            "source-replace" when Session.Open( State.ActiveSide, State.ActivePath ).ReadOnly => UiText.ThisSourceIsReadOnlyUseFindToInspect,
-            _ => null
-        };
-    }
-
     private void CancelSourceWork() => _sourceWork.Cancel();
 
-    private async Task NavigateSourceAsync( string command )
+    private async Task NavigateSourceAsync( SourceAction action )
     {
-        if ( Refused( SourceNavigationUnavailable( command ) ) )
-            return;
         var context = CaptureSourceContext();
         using var operation = _sourceWork.Begin();
         try
         {
-            if ( command == "source-go-line" )
+            if ( action == SourceAction.GoToLine )
             {
-                await GoToSourceLineAsync( context );
+                await GoToSourceLineAsync( context, operation.Token );
                 return;
             }
             var resource = context.Book.GetResource( context.Buffer.Path );
-            var css = SourceSyntax.GrammarFor( resource ) == SourceGrammar.Css;
-            if ( command is "source-match-tag" or "source-match-bracket" )
+            var css = SourceEditingSession.GrammarFor( resource ) == SourceGrammar.Css;
+            if ( action is SourceAction.MatchTag or SourceAction.MatchBracket )
             {
                 GlobalStatus.Text = UiText.FindingThePairedSourceTagOrBracket;
                 await MatchSourcePairAsync( context, css, operation.Token );
@@ -69,12 +49,12 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Moves the caret to a chosen line and column when the source and caret did not change while the dialog was open.</summary>
-    private async Task GoToSourceLineAsync( SourceContext context )
+    private async Task GoToSourceLineAsync( SourceContext context, CancellationToken token )
     {
         var current = new SourceLineChoice( context.Editor.TextArea.Caret.Line, context.Editor.TextArea.Caret.Column );
         var lengths = context.Editor.Document.Lines.Select( line => line.Length ).ToArray();
         var choice = await Dialogs.SourceLineAsync( this, context.Buffer.Path, lengths, current );
-        if ( choice is null )
+        if ( choice is null || token.IsCancellationRequested )
             return;
         if ( !CurrentSourceContext( context ) )
         {
@@ -98,6 +78,7 @@ public sealed partial class StudioWindow
                 return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
             },
             token );
+        token.ThrowIfCancellationRequested();
         if ( !CurrentSourceContext( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedPairedSourceNavigationWasNot;
@@ -112,6 +93,7 @@ public sealed partial class StudioWindow
     {
         var html = !context.Book.IsEpub && resource.IsContent;
         var reference = await Task.Run( () => SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
+        token.ThrowIfCancellationRequested();
         var destination = SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
         if ( !CurrentSourceContext( context ) )
         {
@@ -136,6 +118,7 @@ public sealed partial class StudioWindow
 
             range = await Task.Run( () => SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
         }
+        token.ThrowIfCancellationRequested();
         if ( !CurrentSourceContext( context ) || !target.DraftUnchanged )
         {
             GlobalStatus.Text = UiText.SourceOrTargetChangedReferenceNavigationWasNotApplied;
@@ -146,7 +129,7 @@ public sealed partial class StudioWindow
         {
             SourceOffset = range.Offset
         } );
-        if ( !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
+        if ( token.IsCancellationRequested || !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
             return;
         SelectSourceRange( targetEditor, target.Buffer, range );
         GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, destination.Fragment is null ? "" : " #" + destination.Fragment );
@@ -179,8 +162,6 @@ public sealed partial class StudioWindow
 
     private async Task FindSourceAsync( bool replace )
     {
-        if ( Refused( SourceNavigationUnavailable( replace ? "source-replace" : "source-find" ) ) )
-            return;
         await FocusToolAsync( WorkspaceDockingState.FindPane );
         _findPanel.FocusSource( replace );
     }

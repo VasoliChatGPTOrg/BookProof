@@ -64,25 +64,17 @@ public sealed partial class StudioWindow
         }
     }
 
-    private string? SourceFoldingUnavailable()
+    private SourceFolds? CurrentSourceFolds()
     {
-        if ( SourceNavigationUnavailable( "source-go-line" ) is { } reason )
-            return reason;
         var editor = Views[ State.ActiveSide ].Editors[ State.ActivePath! ];
         var feature = SourceFeatures.GetValueOrDefault( editor );
-        if ( feature?.Manager is null )
-            return UiText.EnableFoldingInCodeAndSplitPreferencesForThis;
-        if ( feature.AnalysisError is not null )
-            return feature.AnalysisError;
-        return !feature.HasCurrentAnalysis ? UiText.SourceFoldingIsRefreshingRetryShortly : !feature.Manager.AllFoldings.Any() ? UiText.ThisSourceHasNoCompleteMultilineFoldableRegions : null;
+        return feature?.Manager is { } manager ? new( feature.HasCurrentAnalysis, manager.AllFoldings.Any(), feature.AnalysisError ) : null;
     }
 
-    private void ChangeSourceFolding( string command )
+    private void ChangeSourceFolding( SourceAction action )
     {
-        if ( Refused( SourceFoldingUnavailable() ) )
-            return;
         var feature = SourceFeatures[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ];
-        feature.Fold( command );
+        feature.Fold( action );
         GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, feature.Truncated ? UiText.Format( UiText.SourceFoldingLimitSuffix, SourceLayout.MaximumRegions ) : "" );
     }
 

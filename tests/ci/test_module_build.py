@@ -362,7 +362,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -411,6 +411,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
         self.check_session_package('Shell', 'ShellSession', 'Shell')
+
+    def test_source_navigation_does_not_rebuild_the_edit_layout(self):
+        # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
+        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

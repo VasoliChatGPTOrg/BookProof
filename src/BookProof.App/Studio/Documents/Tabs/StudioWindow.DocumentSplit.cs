@@ -244,7 +244,7 @@ public sealed partial class StudioWindow
     private NativeCodeEditor SecondCodeView( SourceBuffer buffer, Action<Action> releaseWith )
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
-        var syntax = SourceSyntax.GrammarFor( Session.BookFor( buffer.Side )!.GetResource( buffer.Path ) );
+        var syntax = SourceEditingSession.GrammarFor( Session.BookFor( buffer.Side )!.GetResource( buffer.Path ) );
         var view = new NativeCodeEditor
         {
             Text = buffer.Draft,

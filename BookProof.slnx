@@ -10,6 +10,7 @@
   <Project Path="src/BookProof.Navigation/BookProof.Navigation.csproj" />
   <Project Path="src/BookProof.Proofing/BookProof.Proofing.csproj" />
   <Project Path="src/BookProof.RichContent/BookProof.RichContent.csproj" />
+  <Project Path="src/BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
   <Project Path="src/BookProof.Shell/BookProof.Shell.csproj" />
   <Project Path="src/BookProof.Formatting/BookProof.Formatting.csproj" />
   <Project Path="src/BookProof.Reading/BookProof.Reading.csproj" />
@@ -42,6 +43,7 @@
   <Project Path="tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj" />
   <Project Path="tests/BookProof.Proofing.Tests/BookProof.Proofing.Tests.csproj" />
   <Project Path="tests/BookProof.RichContent.Tests/BookProof.RichContent.Tests.csproj" />
+  <Project Path="tests/BookProof.SourceEditing.Tests/BookProof.SourceEditing.Tests.csproj" />
   <Project Path="tests/BookProof.Shell.Tests/BookProof.Shell.Tests.csproj" />
   <Project Path="tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj" />
   <Project Path="tests/BookProof.Reading.Tests/BookProof.Reading.Tests.csproj" />

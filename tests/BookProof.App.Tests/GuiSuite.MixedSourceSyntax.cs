@@ -57,9 +57,9 @@ internal sealed partial class GuiSuite
                 "application/oebps-package+xml", "application/x-dtbncx+xml", "image/svg+xml", "application/xml", "text/xml"
             } )
             {
-                Check( SourceSyntax.GrammarFor( new( "resource", ResourceGroup.Other, mediaType, 0, null, true, false ) ) == SourceGrammar.Xml, mediaType );
+                Check( SourceEditingSession.GrammarFor( new( "resource", ResourceGroup.Other, mediaType, 0, null, true, false ) ) == SourceGrammar.Xml, mediaType );
             }
-            Check( SourceSyntax.GrammarFor( new( "notes.txt", ResourceGroup.Other, "text/plain", 0, null, true, false ) ) == SourceGrammar.PlainText );
+            Check( SourceEditingSession.GrammarFor( new( "notes.txt", ResourceGroup.Other, "text/plain", 0, null, true, false ) ) == SourceGrammar.PlainText );
         } );
     }
 

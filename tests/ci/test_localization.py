@@ -128,6 +128,14 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def source_command_keys():
+    """#646 and #477. The host resolves source titles and live session refusals in the current locale."""
+    owner = 'BookProof.SourceEditing/SourceCommands.cs'
+    source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
+    titles = re.findall(r'^\s*new\( "[a-z-]+", SourceAction\.\w+, "(\w+)",', source, re.MULTILINE)
+    return set(titles) | module_command_keys(owner) | module_command_keys('BookProof.SourceEditing/SourceEditingSession.cs')
+
+
 def workspace_command_keys():
     """#646, #647 and #477. The workspace picker and router share the same localized refusal."""
     return module_command_keys('BookProof.Shell/ShellSession.cs')
@@ -185,11 +193,23 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys, workspace_command_keys),
+               reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
+               workspace_command_keys, source_command_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_source_navigation_translates_all_titles_and_fold_states(self):
+        # #646 and #477. Keep the nine source actions and each distinct refusal from e66726d5.
+        keys = source_command_keys()
+        self.assertEqual({'ToggleCurrentSourceFolding', 'CollapseSourceFolds', 'ExpandSourceFolds', 'GoToMatchingXMLTagOrCSSBracket',
+                          'GoToSourceLineAndColumn', 'GoToMatchingXMLTag', 'OpenLocalSourceReference', 'FindInCurrentRawSource',
+                          'ReplaceInCurrentRawSource', 'WorkspaceNotIncluded', 'UseCodeOrSplitInATextualBookResource',
+                          'MatchingTagsRequiresXMLOrXHTMLSource', 'ThisSourceIsReadOnlyUseFindToInspect',
+                          'EnableFoldingInCodeAndSplitPreferencesForThis', 'SourceFoldingIsRefreshingRetryShortly',
+                          'ThisSourceHasNoCompleteMultilineFoldableRegions'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_workspace_availability_preserves_both_source_requirements(self):
         # #647 and #412. Compare needs either source. The other built-in workspaces need a revision.
         self.assertEqual({'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'OpenABookSourceBeforeUsingOrSavingA'}, workspace_command_keys())

@@ -14,6 +14,13 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    private ( StudioWindow Studio, TextEditor Editor ) OpenRevisionNavigationCode()
+    {
+        var studio = OpenRevision( NavigationBook() );
+        Execute( studio, "view-code" );
+        return ( studio, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] );
+    }
+
     /// <summary>Confirms the language dialog and returns the setting it closed with.</summary>
     private static LanguageSetting? AppliedLanguage( Window dialog, Task<LanguageSetting?> result )
     {
@@ -462,7 +469,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             Check( !studio.SourceFeatures.ContainsKey( editor ) );
             Pump( features.UpdateNow() );
-            features.Fold( "source-collapse-folds" );
+            features.Fold( SourceAction.CollapseFolds );
             Check( buffer.Draft == "<html><broken>" && other.Draft == pending );
             Execute( studio, "theme-light" );
             studio.CloseTestSession();
@@ -814,12 +821,57 @@ internal sealed partial class GuiSuite
             }
         } );
 
-        Test( "Source navigation keyboard line dialog tag pairing and raw Find retain exact drafts and reject stale carets",
+        // #646. All seven native shortcuts from e66726d5 must remain restricted to the focused source editor.
+        Test( "Source shortcuts preserve their keys and modifiers without claiming the workspace",
+            () =>
+        {
+            var definitions = StudioCommandCatalog.Definitions.ToDictionary( entry => entry.Id );
+            const ShortcutKeys shifted = ShortcutKeys.Command | ShortcutKeys.Shift;
+            Verify( "source-toggle-fold", Key.F, shifted );
+            Verify( "source-match-bracket", Key.B, shifted );
+            Verify( "source-match-tag", Key.M, shifted );
+            Verify( "source-go-line", Key.G, ShortcutKeys.Command );
+            Verify( "source-open-reference", Key.F12, ShortcutKeys.None );
+            Verify( "source-find", Key.F, ShortcutKeys.Command );
+            Verify( "source-replace", Key.H, ShortcutKeys.Command );
+            Check( definitions[ "source-collapse-folds" ].Shortcut is null );
+            Check( definitions[ "source-expand-folds" ].Shortcut is null );
+            return;
+
+            void Verify( string id, Key key, ShortcutKeys keys ) =>
+                Check( definitions[ id ].Shortcut == new CommandShortcut( key, keys, ShortcutScope.Source ), id );
+        } );
+
+        // #646 and #648. Closing a tab cancels source work (b4a9554e), even when the person keeps the draft open.
+        Test( "A cancelled source line request cannot move the selection after the tab stays open",
             () =>
         {
             var studio = OpenRevision( NavigationBook() );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            Execute( studio, "current-html", "view-code" );
+            const string path = "book.xhtml";
+            var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
+            var draft = editor.Text + "<!-- keep -->";
+            editor.Text = draft;
+            editor.Select( 12, 4 );
+            var selection = SourceSelection.Capture( editor );
+            TaskCompletionSource<SourceLineChoice?> pending = new();
+            studio.DialogAnswers.SourceLine = _ => pending.Task;
+            var navigation = studio.ExecuteAsync( "source-go-line" );
+            Check( !navigation.IsCompleted );
+            CloseRevisionTabAnswering( studio, path, ConfirmationChoice.Cancel );
+            Check( studio.GlobalStatus.Text == UiText.CloseDocumentCanceled );
+            pending.SetResult( new( 3, 1 ) );
+            Pump( navigation );
+            Check( SourceSelection.Capture( editor ) == selection );
+            Check( studio.GlobalStatus.Text == UiText.CloseDocumentCanceled );
+            Check( studio.Session.Open( BookSide.Revision, path ).Draft == draft );
+            studio.CloseTestSession();
+        } );
+
+        Test( "Source navigation keyboard line dialog tag pairing and raw Find retain exact drafts and reject stale carets",
+            () =>
+        {
+            var ( studio, editor ) = OpenRevisionNavigationCode();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var source = editor.Text;
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( new( 2, 1 ) );
@@ -906,9 +958,7 @@ internal sealed partial class GuiSuite
         Test( "Source navigation line dialog uses bounded source coordinates and cancellation leaves the editor unchanged",
             () =>
         {
-            var studio = OpenRevision( NavigationBook() );
-            Execute( studio, "view-code" );
-            var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
+            var ( studio, editor ) = OpenRevisionNavigationCode();
             editor.Select( 3, 2 );
             var before = editor.Text;
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );

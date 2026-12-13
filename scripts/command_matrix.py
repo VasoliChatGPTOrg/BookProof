@@ -37,6 +37,10 @@ DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
 LIST_COMMANDS = TABLE_COMMANDS.with_name('ListCommands.cs')
+SOURCE_COMMANDS = ROOT / 'src/BookProof.SourceEditing/SourceCommands.cs'
+SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,\n'
+                     '            UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),')
+SOURCE_IDS = 'SourceCommands.Definitions'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
 FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
 FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
@@ -54,6 +58,7 @@ PROOFING_SETTINGS = PROOFING_COMMANDS.with_name('ProofingSettingsCommands.cs')
 EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
 TABLE_PANEL = EDITING_PANEL.with_name('StudioWindow.TableEditing.cs')
 LIST_PANEL = EDITING_PANEL.with_name('StudioWindow.ListEditing.cs')
+SOURCE_PANEL = EDITING_PANEL.with_name('StudioWindow.SourceEditing.cs')
 TYPOGRAPHY = EDITING_PANEL.parent / 'Typography/StudioWindow.Typography.cs'
 PROOFING_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingNavigation.cs')
 PROOFING_OPTIONS = TYPOGRAPHY.with_name('StudioWindow.ProofingOptions.cs')
@@ -209,6 +214,10 @@ def editing_adapter(sources, owner, panel, *calls):
     """Follow the feature instance passed the shared editing router."""
     if not editing_subscription(sources, *calls or [(EDITING_PANEL, f'Register{owner.stem}();')]):
         return False
+    return shared_router(sources, owner, panel)
+
+
+def shared_router(sources, owner, panel):
     return bool(re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', without_comments(sources[panel])))
 
 
@@ -220,8 +229,19 @@ def bound_table_commands(sources):
     """Only a complete walk over the same action list as the dialog can register all twelve keys."""
     if not editing_adapter(sources, TABLE_COMMANDS, TABLE_PANEL):
         return False
-    return bool(re.search(r'foreach \( var (\w+) in Actions \)\s*\{\s*router\.Register\( \1\.Id,',
-                          without_comments(sources[TABLE_COMMANDS])))
+    return binds_every_id(sources[TABLE_COMMANDS], 'Actions')
+
+
+def binds_every_id(source, table):
+    return bool(re.search(rf'foreach \( var (\w+) in {table} \)\s*\{{\s*router\.Register\( \1\.Id,', without_comments(source)))
+
+
+def bound_source_commands(sources):
+    """The window registers Code navigation directly, outside the editing content subscription."""
+    start = without_comments(sources[EDITING_STARTUP])
+    return bool(re.search(r'^\s*RegisterSourceCommands\(\);', start, re.MULTILINE)
+                and shared_router(sources, SOURCE_COMMANDS, SOURCE_PANEL)
+                and binds_every_id(sources[SOURCE_COMMANDS], 'Definitions'))
 
 
 def bound_proofing_settings(sources):
@@ -324,6 +344,8 @@ def projected_commands():
     constants = dict(CONSTANT.findall(commands))
     table_source = without_comments(TABLE_COMMANDS.read_text(encoding='utf-8'))
     tables = re.findall(r'^\s*new\( "([a-z0-9-]+)", TableOperation\.', table_source, re.MULTILINE)
+    navigation = without_comments(SOURCE_COMMANDS.read_text(encoding='utf-8'))
+    source_ids = re.findall(r'^\s*new\( "([a-z0-9-]+)", SourceAction\.', navigation, re.MULTILINE)
     if 'TableCommands.Actions.Select( command => new TableAction( command ) )' not in without_comments(actions):
         tables = []
     choices = re.findall(r'^\s*\( ("[a-z0-9-]+"|\w+), (?:null|ValidationRuleFamily\.\w+) \)', commands, re.MULTILINE)
@@ -340,6 +362,7 @@ def projected_commands():
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
+        SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
         PROBLEM_PROJECTION: ('ProblemNavigationCommands.Definitions', projection(PROBLEM_PROJECTION, portable_commands(PROBLEM_NAVIGATION))),
         SEVERITY_PROJECTION: (SEVERITY_IDS, projection(SEVERITY_PROJECTION, severities)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
@@ -537,6 +560,8 @@ def rows():
         registrations.setdefault(PROOFING_SETTINGS, set()).update(commands)
     if bound_table_commands(sources):
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
+    if bound_source_commands(sources):
+        registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
     if commands := bound_list_commands(sources):
         registrations.setdefault(LIST_COMMANDS, set()).update(commands)
     if commands := bound_validation_runs(sources):

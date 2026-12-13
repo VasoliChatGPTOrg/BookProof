@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Source navigation, search and folding (#646, #648, #471)
+
+SourceEditing supplies nine commands and their availability to the shared
+router. Seven shortcuts are restricted to the focused source editor. The
+package identifies the grammar for both highlighting and navigation. It
+reuses the active resource description only for the same book, resource
+revision and path. Focus and fold state are read on demand. Checking
+Replace does not open a draft. Original sources still allow Find.
+
+Studio maps the shortcuts to native keys, displays dialogs and works
+with the live editor. A request to close a tab cancels navigation. If the
+person keeps the tab, the old Go to Line answer cannot move the selection
+or replace the newer status. The same cancellation applies after matching
+a pair and resolving a reference.
+
+Only SourceEditing needs a new package. It depends on Composition and
+Core and can run without a workspace layout or Avalonia. Against
+`e66726d5`, the affected desktop code falls from 21,833 syntax tokens
+and 2,369 code lines to 21,381 and 2,335. Including the new package gives
+22,533 tokens and 2,458 code lines. The 95th percentile falls from 26 to
+25 tokens per line. The count of lines above 40 tokens stays at 14.
+
 ### Workspace picker and switching (#646, #647, #648)
 
 Shell owns the ordered set of twelve built-in command IDs and icons.

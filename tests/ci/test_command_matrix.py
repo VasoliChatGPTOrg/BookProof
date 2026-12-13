@@ -49,6 +49,7 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
+                             ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
@@ -94,6 +95,7 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
+                ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
                  'BookProof.Findings/ProblemFilterCommands.cs'),
                 ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
@@ -156,6 +158,20 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_list_commands(edited))
+
+    def test_source_actions_require_the_window_startup_and_all_exact_bindings(self):
+        # #646, #471 and #632. Code shortcuts must use the same router as the source menu.
+        owner, panel, start = command_matrix.SOURCE_COMMANDS, command_matrix.SOURCE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        self.assertTrue(command_matrix.bound_source_commands(sources))
+        for path, old, new in (
+                (start, 'RegisterSourceCommands();', '// RegisterSourceCommands();'),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,'),
+                (owner, 'in Definitions )', 'in Definitions.Take( 1 ) )'),
+                (owner, 'router.Register( command.Id,', 'router.RegisterPrefix( command.Id,')):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertFalse(command_matrix.bound_source_commands(edited))
 
     def test_table_commands_require_the_entire_action_list_and_the_shared_editing_subscription(self):
         # #646, #471 and #632 (3b1c0de4). A subset, prefix or disconnected dialog cannot claim the action table.

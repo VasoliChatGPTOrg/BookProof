@@ -350,7 +350,7 @@ public sealed partial class StudioWindow
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
         var resource = Session.BookFor( buffer.Side )!.GetResource( buffer.Path );
-        var syntax = SourceSyntax.GrammarFor( resource );
+        var syntax = SourceEditingSession.GrammarFor( resource );
         var source = new NativeCodeEditor
         {
             Text = buffer.Draft,

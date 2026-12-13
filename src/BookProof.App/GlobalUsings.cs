@@ -20,6 +20,7 @@ global using Vipl.BookProof.App.Documents.Images;
 global using Vipl.BookProof.App.Documents.Fonts;
 global using Vipl.BookProof.App.Documents.Virtualization;
 global using Vipl.BookProof.App.Editing;
+global using Vipl.BookProof.SourceEditing;
 global using Vipl.BookProof.App.Editing.Clipboard;
 global using Vipl.BookProof.App.Dialogs;
 global using Vipl.BookProof.App.Dialogs.Languages;

@@ -537,8 +537,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Editing / Format source | `format-source` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
 | Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Editing / Discard draft | `discard-draft` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
-| Navigation / Go to line | `source-go-line` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
-| Navigation / Find in source | `source-find` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
+| Navigation / Go to line | `source-go-line` | Focused source editor | `SourceCommands` | Implemented |
+| Navigation / Find in source | `source-find` | Focused source editor | `SourceCommands` | Implemented |
 | Navigation / Validate source | `validate-active-source` | Focused source editor | `StudioWindow.RibbonCommands` | Implemented |
 
 ## Status and document

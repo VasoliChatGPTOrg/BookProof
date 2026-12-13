@@ -197,11 +197,11 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         }
     }
 
-    internal void Fold( string command )
+    internal void Fold( SourceAction action )
     {
         if ( _disposed || !_current() || !HasCurrentAnalysis || Manager is null )
             return;
-        if ( command == "source-toggle-fold" )
+        if ( action == SourceAction.ToggleFold )
         {
             var caret = _editor.CaretOffset;
             var header = _analysis!.Folds.Where( fold => caret >= fold.HeaderOffset && caret <= fold.Offset ).OrderBy( fold => fold.Length ).FirstOrDefault();
@@ -214,7 +214,7 @@ internal sealed class SourceEditorFeatures : IBackgroundRenderer, IDisposable
         {
             foreach ( var fold in Manager.AllFoldings )
             {
-                fold.IsFolded = command == "source-collapse-folds";
+                fold.IsFolded = action == SourceAction.CollapseFolds;
             }
         }
 

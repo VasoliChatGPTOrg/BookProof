@@ -507,14 +507,9 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "source-format-options", ConfigureSourceFormattingAsync, FormatSourceUnavailable );
         _commandRouter.Register( "clean-html", CleanSourceAsync, SourceTransformUnavailable );
         RegisterScopedSourceCommands();
-        _commandRouter.Register( [ "source-toggle-fold", "source-collapse-folds", "source-expand-folds" ], ChangeSourceFolding, _ => SourceFoldingUnavailable() );
-        _commandRouter.Register( [ "source-go-line", "source-match-bracket", "source-match-tag", "source-open-reference" ], async id =>
-        {
-            SourceNavigationTask = NavigateSourceAsync( id );
-            await SourceNavigationTask;
-        }, SourceNavigationUnavailable );
-        _commandRouter.Register( "source-find", () => FindSourceAsync( false ), () => SourceNavigationUnavailable( "source-find" ) );
-        _commandRouter.Register( "source-replace", () => FindSourceAsync( true ), () => SourceNavigationUnavailable( "source-replace" ) );
+        SourceCommands commands = new( () => _sessionScope?.Find<SourceEditingSession>(),
+            ( side, path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path ), CurrentSourceFolds, UiText.Lookup );
+        commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
         _commandRouter.Register( "source-complete", CompleteSourceAsync, CompletionUnavailable );
         _commandRouter.Register( SourceViewCommands.AutomaticCompletionCommand, ToggleAutomaticCompletion );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );

@@ -96,11 +96,6 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
-    "tokens": 63,
-    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var before = editor . Text ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.Docking.cs",
     "tokens": 45,
     "code": ". Text ; var tabs = Find < TabControl > ( studio , L ) ; var order = tabs . Items . OfType < TabItem > ( ) . Select ( tab => tab . Tag as string ) . ToArray ( ) ;"
   },
@@ -601,18 +596,8 @@
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 45,
-    "code": "} ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
     "tokens": 72,
     "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( ) ; var original = NavigationBook ( ) ; var book = NavigationBook ( ) ; var bytes = Snapshot ( original ) ; Pump ( studio . LoadBookAsync ( BookSide . Original , original ) ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; studio ."
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.LanguageAndSource.cs",
-    "tokens": 63,
-    "code": ") ; } ) ; Test ( L , ( ) => { var studio = OpenRevision ( NavigationBook ( ) ) ; Execute ( studio , L ) ; var editor = studio . Views [ BookSide . Revision ] . Editors [ L ] ; editor . Select ( L , L ) ; var before = editor . Text ;"
   },
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.LinkEditing.cs",

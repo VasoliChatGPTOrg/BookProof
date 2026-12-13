@@ -6,21 +6,11 @@ using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Editing;
 
-internal enum SourceGrammar
-{
-    PlainText, Xml, Xhtml, Css
-}
-
 /// <summary>Reuse the editor's bundled grammars with immutable, theme-specific token colors.</summary>
 internal static class SourceSyntax
 {
     private static readonly Dictionary<string, IHighlightingDefinition> Cache = [];
     internal static readonly string[] Roles = [ "Text", "Comment", "Keyword", "Tag", "Attribute", "String", "Entity", "Error", "Punctuation" ];
-
-    internal static SourceGrammar GrammarFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? SourceGrammar.Css :
-        resource.IsContent ? SourceGrammar.Xhtml :
-        resource.MediaType.EndsWith( "/xml", StringComparison.OrdinalIgnoreCase ) ||
-        resource.MediaType.EndsWith( "+xml", StringComparison.OrdinalIgnoreCase ) ? SourceGrammar.Xml : SourceGrammar.PlainText;
 
     internal static IHighlightingDefinition Get( SourceGrammar language, IReadOnlyDictionary<string, Color> palette )
     {

@@ -37,6 +37,18 @@ internal static class StudioCommandCatalog
         bool refreshOnContentChange = false ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: refreshOnContentChange ) );
 
+    private static CommandShortcut? EditorShortcut( SourceShortcut? shortcut )
+    {
+        if ( shortcut is null )
+            return null;
+        var modifiers = shortcut.Command ? ShortcutKeys.Command : ShortcutKeys.None;
+        if ( shortcut.Shift )
+        {
+            modifiers |= ShortcutKeys.Shift;
+        }
+        return new( Enum.Parse<Key>( shortcut.Key.ToString() ), modifiers, ShortcutScope.Source );
+    }
+
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
     private static CommandDefinition[] CreateDefinitions() => [
@@ -81,15 +93,8 @@ internal static class StudioCommandCatalog
         new( "insert-nbsp", UiText.InsertNonbreakingSpace, UiText.Edit, Icon: "typography" ),
         new( "insert-soft-hyphen", UiText.InsertSoftHyphen, UiText.Edit, Icon: "typography" ),
         .. TableEditingCommands.Definitions,
-        new( "source-toggle-fold", UiText.ToggleCurrentSourceFolding, UiText.Source, new( Key.F, ShortcutKeys.Command | ShortcutKeys.Shift, Scope: ShortcutScope.Source ) ),
-        new( "source-collapse-folds", UiText.CollapseSourceFolds, UiText.Source, Icon: "chevron-down" ),
-        new( "source-expand-folds", UiText.ExpandSourceFolds, UiText.Source, Icon: "chevron-right" ),
-        new( "source-match-bracket", UiText.GoToMatchingXMLTagOrCSSBracket, UiText.Source, new( Key.B, ShortcutKeys.Command | ShortcutKeys.Shift, Scope: ShortcutScope.Source ), Icon: "code" ),
-        new( "source-go-line", UiText.GoToSourceLineAndColumn, UiText.Source, new( Key.G, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "code" ),
-        new( "source-match-tag", UiText.GoToMatchingXMLTag, UiText.Source, new( Key.M, ShortcutKeys.Command | ShortcutKeys.Shift, Scope: ShortcutScope.Source ), Icon: "code" ),
-        new( "source-open-reference", UiText.OpenLocalSourceReference, UiText.Source, new( Key.F12, Scope: ShortcutScope.Source ), Icon: "link" ),
-        new( "source-find", UiText.FindInCurrentRawSource, UiText.Source, new( Key.F, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "search" ),
-        new( "source-replace", UiText.ReplaceInCurrentRawSource, UiText.Source, new( Key.H, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "replace" ),
+        .. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),
         new( "element-language", UiText.SetSelectedXHTMLElementLanguage, UiText.Language, Icon: "typography" ),
         new( "detect-language", UiText.RibbonDetectLanguage, UiText.Review, Icon: "globe", RefreshOnContentChange: true ),
         new( "proof-no-language", UiText.RibbonExcludeSelectionFromProofing, UiText.Review, Icon: "languages" ),
