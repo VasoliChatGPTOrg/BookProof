@@ -1,5 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -307,6 +309,36 @@ internal sealed partial class GuiSuite
                 Check( !studio.ToolDock.IsFloating( "find" ) && tabs.Items.OfType<TabItem>().Select( tab => tab.Tag as string ).SequenceEqual( order ) && ReferenceEquals( find, studio.FindControl<TextBox>( "StudioFind" ) ) && editor.Text == draft && editor is { SelectionStart: 12, SelectionLength: 4 } );
             }
         } );
+        // #646, #632 and #604: tool menu and palette dispatch only installed pane/action pairs.
+        // A valid-looking prefix must never claim an absent tool or a misspelled action.
+        Test( "Dock menu entries resolve the same exact commands as search in a reduced edition",
+            () =>
+        {
+            var studio = OpenComposedStudio( services =>
+                services.Remove( services.Single( item => item.ImplementationInstance is PanelDefinition { Id: "source" } ) ) );
+            Check( !studio.HandlesCommand( "tool:show:source" ) );
+            Check( !studio.HandlesCommand( "tool:show:unknown" ) );
+            Check( !studio.HandlesCommand( "tool:unknown:find" ) );
+            Check( !studio.HandlesCommand( "tool:show:find:other" ) );
+
+            Execute( studio, "tool-docking" );
+            var menu = studio.Commands[ "tool-docking" ].Append( studio.GlobalStatus )
+                .Select( control => control.ContextMenu )
+                .Single( candidate => candidate?.IsOpen == true )!;
+            var items = menu.Items.OfType<MenuItem>().SelectMany( parent => parent.Items.OfType<MenuItem>() ).ToArray();
+            var commands = items.Select( item => ( string ) item.Tag! ).ToHashSet( StringComparer.Ordinal );
+            Check( commands.Count == items.Length && commands.All( studio.HandlesCommand ) );
+            Check( commands.All( id => studio.SearchCommandsFor( id ).Any( match => match.Id == id ) ) );
+            Check( !studio.SearchCommandsFor( "tool:show:source" ).Any( match => match.Id == "tool:show:source" ) );
+            var move = items.Single( item => Equals( item.Tag, "tool:right:find" ) );
+            move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Pump( studio.CommandTask );
+            Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
+            Check( studio.GlobalStatus.Text == UiText.Format( UiText.Panel, UiText.FindInEPUB, UiText.DockRight ) );
+            menu.Close();
+            studio.CloseTestSession();
+        } );
+
         Test( "Canceled owner closing keeps floating tool redocking active and search exposes every pane action without pointer dragging",
             () =>
         {

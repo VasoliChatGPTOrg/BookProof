@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     internal IReadOnlyList<CommandMatch> SearchCommandsFor( string query )
     {
         // Listed once, because both the known identifiers and the search read them.
-        List<CommandDefinition> extra = [ .. ToolDockCommandDefinitions(),
+        List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle ),
             .. PanelAliasDefinitions(),
             .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ),
             .. _printCommands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];

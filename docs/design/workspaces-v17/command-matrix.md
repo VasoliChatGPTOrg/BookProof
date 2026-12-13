@@ -153,7 +153,7 @@ None.
 | `move-tab-left` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | workspaces-v17 |
 | `move-tab-right` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | workspaces-v17 |
 | `close-document` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentTabCommands.cs` | ribbon-v8.2 |
-| `tool-docking` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ShellCommandCoverage.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `tool-docking` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.ShellCommandCoverage.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `report` | EPUB | `StudioWindow.FileOperations.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`CoreSuite.PrintPreview.cs` | ribbon-v7.1, workspaces-v17 |
 | `show-blocking-error` | Validation | `StudioWindow.FileOperations.cs` | — | `GuiSuite.FileCommands.cs` | workspaces-v17 |
 | `pdf-night-colors` | PDF | `StudioWindow.Pdf.cs` | — | `GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs` | workspaces-v17 |

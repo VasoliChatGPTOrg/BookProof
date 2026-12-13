@@ -228,6 +228,9 @@ public sealed partial class StudioWindow
     {
         if ( ToolDock is null || FileWriteInProgress || !ToolDock.PaneIds.Contains( id ) )
             return;
+        if ( DockCommands.Actions.FirstOrDefault( entry => entry.Id == action ) is not { } operation )
+            return;
+        var caption = operation.Caption( ToolDock.IsPinned( id ) );
         if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {
             SetWorkMode( WorkMode.Compare );
@@ -264,48 +267,30 @@ public sealed partial class StudioWindow
             State.InspectorPinned = false;
         }
         UpdateDockRegions();
-        GlobalStatus.Text = UiText.Format( UiText.Panel, id, action );
+        GlobalStatus.Text = UiText.Format( UiText.Panel, ToolTitle( id ), caption );
     }
-
-    private const string ToolActionPrefix = "tool:";
-
-    private static ( string Id, string Label, string Icon )[] ToolActions() => [
-        ( "show", UiText.Show, Icon: "panels" ),
-        ( "left", UiText.DockLeft, Icon: "dock" ),
-        ( "right", UiText.DockRight, Icon: "dock" ),
-        ( "bottom", UiText.DockBottom, Icon: "dock" ),
-        ( "float", UiText.Float, Icon: "float" ),
-        ( "pin", UiText.Pin, Icon: "pin" ),
-        ( "hide", UiText.Hide, Icon: "close" )
-    ];
-
-    private IEnumerable<CommandDefinition> ToolDockCommandDefinitions() =>
-        from id in ToolDock?.PaneIds ?? []
-        from action in ToolActions()
-        select new CommandDefinition( $"{ToolActionPrefix}{action.Id}:{id}",
-            UiText.Format( UiText.ToolPanelAction, action.Label, ToolTitle( id ).ToLower( System.Globalization.CultureInfo.CurrentUICulture ) ),
-            UiText.Panels,
-            Icon: action.Icon );
 
     private void OpenToolDockOptions()
     {
         if ( ToolDock is null )
             return;
         var menu = new ContextMenu();
+        var actions = DockCommands.Actions;
         foreach ( var id in ToolDock.PaneIds )
         {
             var parent = new MenuItem
             {
                 Header = ToolTitle( id )
             };
-            foreach ( var ( action, label, icon ) in ToolActions() )
+            foreach ( var action in actions )
             {
                 var item = new MenuItem
                 {
-                    Header = action == "pin" && ToolDock.IsPinned( id ) ? UiText.Unpin : label,
-                    Icon = Glyph( icon )
+                    Header = action.Caption( ToolDock.IsPinned( id ) ),
+                    Icon = Glyph( action.Icon ),
+                    Tag = action.Command( id )
                 };
-                item.Click += ( _, _ ) => Events.Start( () => ChangeToolDockAsync( action, id ) );
+                item.Click += ( _, _ ) => StartCommand( action.Command( id ) );
                 parent.Items.Add( item );
             }
             menu.Items.Add( parent );
@@ -910,15 +895,7 @@ public sealed partial class StudioWindow
             RefreshBookOutline();
             GlobalStatus.Text = UiText.BookOutlineRefreshedFromCurrentDrafts;
         } );
-        _commandRouter.RegisterPrefix( ToolActionPrefix,
-            async id =>
-        {
-            var parts = id.Split( ':', 3 );
-            if ( parts.Length == 3 && ToolDock?.PaneIds.Contains( parts[ 2 ] ) == true )
-            {
-                await ChangeToolDockAsync( parts[ 1 ], parts[ 2 ] );
-            }
-        },
+        DockCommands.Register( _commandRouter, _runtime.Panels, ChangeToolDockAsync,
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         RegisterPanelFocusCommands();
         RegisterPanelToggleCommands();

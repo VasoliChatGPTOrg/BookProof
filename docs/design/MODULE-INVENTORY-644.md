@@ -1048,6 +1048,16 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Dock command ownership (#646)
+
+The shell's `DockCommands` table describes seven operations for each
+installed pane. It registers the complete `tool:<operation>:<pane>` IDs
+before the controls are attached. The menu and search use the same IDs
+and the same router. The window supplies the operation and its availability
+check. Unknown operations, missing panes and trailing components have no
+binding. The localized pane and action labels appear in the status message.
+Saved layouts still contain the original pane IDs.
+
 ### Optional dock panels and saved layouts (#647)
 
 Each additional dock slot has at most one `PanelDefinition` with a
