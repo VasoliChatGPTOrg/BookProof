@@ -861,6 +861,41 @@ These measurements support targeting repeated analysis of unchanged
 inputs while retaining the quality gates. They do not establish a
 speedup for an integrated application build.
 
+### Measured critical path with all 22 producers rebuilt (13 December 2026)
+
+[Run 1291](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49074417059)
+at `b926eb60` built and verified every package. The 22 jobs consumed
+260m37s of runner time in 103m19s of elapsed time. From the start of
+preparation to the end of verified composition took 103m40s. Integrated
+application checks and distribution were paused.
+
+| Longest dependency chain | Start UTC | End UTC | Job time |
+| --- | --- | --- | ---: |
+| [Generators](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49074417059/job/150955145157) | 06:00:46 | 06:09:09 | 8m23s |
+| [Core](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49074417059/job/150957438851) | 06:09:11 | 07:17:17 | 68m06s |
+| [Print](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49074417059/job/150975772423) | 07:17:20 | 07:44:05 | 26m45s |
+
+To reproduce this comparison, use the registry at the tested revision
+and the start and completion times of the successful module jobs from
+one attempt. For each package, add its job duration to the largest
+cumulative time among its direct dependencies, starting at zero for a
+package with no dependencies. The longest chain above took 103m14s.
+The other five seconds were gaps between those jobs.
+
+The next chain also passed through Core. [References](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49074417059/job/150975772492)
+and [Zotero](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49074417059/job/150979112399)
+finished at 07:29:42 and 07:38:27. With other job times fixed, shortening
+Print alone could therefore save at most 5m38s on this run. Shortening
+Core benefits both chains.
+
+The phase report with `--split-scopes` attributes 25m48s of the Core job
+to Qodana on test sources, 12m27s to InspectCode on test sources and
+23s to executing the 622 package checks. Across all producers Qodana
+consumed 117.56 runner minutes and test execution consumed 1.14.
+Prioritize the scope and reuse of verified analysis inputs when assessing
+Core boundaries. The 51s matrix in run 1287 remains the comparison for a
+host-only change with every verified package available.
+
 ### Tracking the cost of a shared dependency
 
 The preparation summary from `python3 scripts/module_report.py scope`
