@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Reflection;
 using Avalonia.Automation;
 using Avalonia.Threading;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App;
 
@@ -17,6 +18,7 @@ public sealed partial class StudioWindow
     } );
 
     private IDisposable? _fileSessionChanges;
+    private SessionScope<EditingSession>? _sessionScope;
     private readonly InputGate _inputGate = new();
 
     private readonly FileWriteState _fileWrites = new();
@@ -25,19 +27,18 @@ public sealed partial class StudioWindow
     private bool FileWriteInProgress => _fileWrites.InProgress;
 
     /// <summary>
-    /// Makes the current session the observed one and resets every feature's per-session state. TD-81 (#634): this is the one
-    /// list of session resets, together with <see cref="RetireLiveWorkspace"/>, which retires the views a replacement
-    /// rebuilds; each entry is owned by its feature, and tests/ci/test_session_lifecycle.py checks that every
-    /// <c>LatestOperation</c> is either reset from here or states why it is kept.
+    /// Give registered modules a fresh scope for this view of the session (#648). Window-owned operations
+    /// still reset here or in <see cref="RetireLiveWorkspace"/> under the TD-81 lifecycle check (#634).
     /// </summary>
     private void ObserveFileSession()
     {
         StopObservingFileSession();
+        _sessionScope = _runtime.OpenSession( Session );
         _fileSessionChanges = Session.ObserveChanges( DispatchSessionChange, OnFileSessionChanged );
-        _runtime.StyleOptimizer.Reset();
+        ObserveDraftStyles();
         _fileWrites.ClearFailures();
         _analysis.Clear();
-        ResetDraftReviewForSession();
+        ObserveDraftReview();
         StopLiveProofing();
         CancelSourceWork();
         ResetFindForSession();
@@ -49,6 +50,8 @@ public sealed partial class StudioWindow
     {
         _fileSessionChanges?.Dispose();
         _fileSessionChanges = null;
+        _sessionScope?.Dispose();
+        _sessionScope = null;
     }
 
     private static void DispatchSessionChange( Action deliver )
@@ -65,12 +68,9 @@ public sealed partial class StudioWindow
 
     private void OnFileSessionChanged( EditingSession session )
     {
-        if ( _closed || !ReferenceEquals( Session, session ) )
+        if ( _closed || !ReferenceEquals( Session, session ) || _sessionScope is not { } scope )
             return;
-        if ( !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed )
-        {
-            BackgroundStyleTask = QueueDraftStylesAsync();
-        }
+        scope.OnChanged();
         CancelSynchronization();
         UpdateSelectedChangeDetails();
         UpdateComparisonFreshness();
@@ -78,7 +78,6 @@ public sealed partial class StudioWindow
         UpdateFileCommands();
         ScheduleRecovery();
         QueuePositionStatus();
-        QueueDraftReview();
         QueueLiveProofing();
         QueuePrintPreview();
         if ( ToolPaneSelected( "find" ) )

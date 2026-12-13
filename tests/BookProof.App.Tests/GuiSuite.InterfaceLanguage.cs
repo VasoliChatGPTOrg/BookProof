@@ -2,6 +2,8 @@ using System.Collections;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Modules;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -44,8 +46,54 @@ internal sealed partial class GuiSuite
         return studio.Successor;
     }
 
+    private sealed class WindowSessionProbe : ISessionParticipant<EditingSession>
+    {
+        internal EditingSession? Session { get; private set; }
+        internal int Changes { get; private set; }
+        internal int Disposals { get; private set; }
+
+        public void Activate( EditingSession session ) => Session = session;
+
+        public void OnChanged()
+        {
+            Dispatcher.UIThread.VerifyAccess();
+            Changes ++;
+        }
+
+        public void Dispose() => Disposals ++;
+    }
+
     private void InterfaceLanguageChecks()
     {
+        // #648: old, temporary and adopted views can all share the workspace service provider.
+        // Only the adopted scope may handle the next notification, including a save from a worker.
+        Test( "A language handoff retires module participants and dispatches saves only to the adopted view",
+            () => WithInterfaceLanguageRestored( () =>
+            {
+                List<WindowSessionProbe> scopes = [];
+                var studio = OpenComposedStudio( services => services.AddScoped<ISessionParticipant<EditingSession>>( _ =>
+                {
+                    var participant = new WindowSessionProbe();
+                    scopes.Add( participant );
+                    return participant;
+                } ) );
+                var first = scopes.Single();
+                var session = studio.Session;
+                Check( ReferenceEquals( first.Session, session ) && first.Changes > 0 );
+                var successor = HandOver( studio, "interface-language-serbian" );
+                var active = scopes.Single( item => item.Disposals == 0 );
+                Check( first.Disposals == 1 && ReferenceEquals( active.Session, session ) );
+                var before = active.Changes;
+                var retired = first.Changes;
+                Pump( Task.Run( session.MarkSaved ) );
+                Check( active.Changes == before + 1 && first.Changes == retired );
+                successor.CloseTestSession();
+                Check( scopes.All( item => item.Disposals == 1 ) );
+                var closed = active.Changes;
+                session.MarkSaved();
+                Check( active.Changes == closed );
+            } ) );
+
         Test( "Choosing the interface language shows the open workspace in it at once, keeping its session, drafts and state, and saves the choice for the next start",
             () =>
         {

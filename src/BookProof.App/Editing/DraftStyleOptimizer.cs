@@ -1,10 +1,11 @@
 using Avalonia.Threading;
 using Microsoft.Extensions.Options;
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Editing;
 
-/// <summary>One workspace's delayed local style work; newer drafts cancel its worker before any result is adopted.</summary>
-internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : IDisposable
+/// <summary>One document view's delayed local style work; newer drafts cancel its worker before any result is adopted.</summary>
+internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : ISessionParticipant<EditingSession>
 {
     private readonly LatestOperation _work = new();
     private readonly Dictionary<SourceBuffer, int> _revisions = [];
@@ -13,13 +14,16 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
 
     internal int TrackedBufferCount => _revisions.Count;
 
-    internal Task QueueAsync( EditingSession session, Func<DraftStyleOptimization, bool> apply )
+    internal event Action? RefreshRequested;
+
+    void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
+
+    void ISessionParticipant<EditingSession>.OnChanged() => RefreshRequested?.Invoke();
+
+    internal Task QueueAsync( Func<DraftStyleOptimization, bool> apply )
     {
-        if ( !ReferenceEquals( _session, session ) )
-        {
-            Reset();
-            _session = session;
-        }
+        if ( _session is not { } session )
+            return Task.CompletedTask;
         var current = session.Buffers.ToHashSet();
         foreach ( var retired in _revisions.Keys.Where( buffer => !current.Contains( buffer ) ).ToArray() )
         {
@@ -69,11 +73,12 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
         _work.Cancel();
         _pending.Clear();
         _revisions.Clear();
-        _session = null;
     }
 
     public void Dispose()
     {
+        RefreshRequested = null;
+        _session = null;
         Reset();
         _work.Dispose();
     }

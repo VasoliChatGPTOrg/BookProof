@@ -12,6 +12,7 @@ internal sealed class StudioRuntime : IDisposable
     internal const string SettingsFileName = "appsettings.json";
     internal const string EmbeddedSettingsName = "BookProof.Configuration.appsettings.json";
     private readonly WorkspaceLifetime _lifetime;
+    private readonly IServiceScopeFactory _scopeFactory;
 
     internal ToolPanelLayout Panels { get; }
     internal StatusContributions StatusItems { get; }
@@ -51,11 +52,13 @@ internal sealed class StudioRuntime : IDisposable
     internal ContentCommandRegistry<IStudioContentCommand> ContentCommands { get; }
     internal RecoveryLocation Recovery { get; }
     internal CommandFailurePolicy Failures { get; }
-    internal DraftStyleOptimizer StyleOptimizer { get; }
+
+    internal SessionScope<EditingSession> OpenSession( EditingSession session ) => new( _scopeFactory, session );
 
     private StudioRuntime( ServiceProvider provider, WorkspaceLifetime lifetime )
     {
         _lifetime = lifetime;
+        _scopeFactory = provider.GetRequiredService<IServiceScopeFactory>();
         Panels = provider.GetRequiredService<ToolPanelLayout>();
         StatusItems = provider.GetRequiredService<StatusContributions>();
         ApplicationMenu = provider.GetRequiredService<ApplicationMenuLayout>();
@@ -96,7 +99,6 @@ internal sealed class StudioRuntime : IDisposable
         UiLanguage = provider.GetRequiredService<InterfaceLanguageSetting>();
         Recovery = provider.GetRequiredService<RecoveryLocation>();
         Failures = provider.GetRequiredService<CommandFailurePolicy>();
-        StyleOptimizer = provider.GetRequiredService<DraftStyleOptimizer>();
         StartLoadingPreferences();
     }
 
@@ -138,7 +140,7 @@ internal sealed class StudioRuntime : IDisposable
         DocumentStatusFields.Register( services );
         services.AddSingleton<ICrashReports, LocalCrashReports>();
         services.AddSingleton<CommandFailurePolicy>();
-        services.AddSingleton<DraftStyleOptimizer>();
+        services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();

@@ -46,24 +46,33 @@ internal sealed partial class GuiSuite
     private static void OptimizationMode( StudioWindow studio, StyleOptimizationMode mode = StyleOptimizationMode.Conservative )
         => studio.DialogAnswers.StyleOptimizationOptions = ( _, _ ) => Task.FromResult<StyleOptimizationSettings?>( new( StyleOptimizationScope.CurrentHtml, mode ) );
 
+    private EditingSession StyleTrackingSession()
+    {
+        var workspace = OptimizationWorkspace();
+        var book = workspace.Session.Project.After!;
+        workspace.CloseTestSession();
+        return new( new ReviewProject
+        {
+            After = book
+        } );
+    }
+
     private void StyleOptimizationGuiChecks()
     {
+        // #233 (1dbdf996): keep deferred, retired and replacement-buffer coverage with the optimizer
+        // from the document scope that now owns it. Replacement still uses the same EditingSession.
         Test( "Background style tracking releases retired buffers and keeps cleanup working after book replacement",
             () =>
         {
-            var workspace = OptimizationWorkspace();
-            var book = workspace.Session.Project.After!;
-            workspace.CloseTestSession();
+            var session = StyleTrackingSession();
+            var book = session.Project.After!;
             using var runtime = StudioRuntime.Create();
-            var optimizer = runtime.StyleOptimizer;
-            var session = new EditingSession( new ReviewProject
-            {
-                After = book
-            } );
+            using var document = runtime.OpenSession( session );
+            var optimizer = document.Find<DraftStyleOptimizer>()!;
             var retired = session.Open( BookSide.Revision, "book.xhtml" );
             session.UpdateDraft( retired, retired.Draft.Replace( "word", "deferred", StringComparison.Ordinal ) );
             var deferred = 0;
-            Pump( optimizer.QueueAsync( session, _ =>
+            Pump( optimizer.QueueAsync( _ =>
             {
                 deferred ++;
                 return false;
@@ -71,13 +80,47 @@ internal sealed partial class GuiSuite
             Check( deferred == 1 && optimizer.TrackedBufferCount == 1, "The initial draft did not retain its deferred cleanup" );
             retired.Discard();
             session.SetBook( BookSide.Revision, book );
-            Pump( optimizer.QueueAsync( session, _ => throw new InvalidOperationException( "A retired cleanup was adopted" ) ) );
+            Pump( optimizer.QueueAsync( _ => throw new InvalidOperationException( "A retired cleanup was adopted" ) ) );
             Check( session.Buffers.Count == 0 && optimizer.TrackedBufferCount == 0, "Retired draft strings remained in optimizer tracking" );
             var current = session.Open( BookSide.Revision, "book.xhtml" );
             session.UpdateDraft( current, current.Draft.Replace( "word", "current", StringComparison.Ordinal ) );
-            Pump( optimizer.QueueAsync( session, session.ApplyDraftStyleOptimization ) );
+            Pump( optimizer.QueueAsync( session.ApplyDraftStyleOptimization ) );
             Check( optimizer.TrackedBufferCount == 1 && current.Draft.Contains( ">current tail</span>", StringComparison.Ordinal )
                 && !session.CanUndo, "Replacement-book cleanup failed or introduced committed history" );
+        } );
+
+        // #648: closing the previous language view must cancel only its worker, even when the
+        // successor is already tracking the exact same buffer in the shared session.
+        Test( "Retiring a style worker leaves the adopted view's cleanup and draft intact",
+            () =>
+        {
+            var session = StyleTrackingSession();
+            var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+            var draft = buffer.Draft.Replace( "word", "adopted", StringComparison.Ordinal );
+            session.UpdateDraft( buffer, draft );
+            using var runtime = StudioRuntime.Create();
+            using var first = runtime.OpenSession( session );
+            using var next = runtime.OpenSession( session );
+            var retired = first.Find<DraftStyleOptimizer>()!;
+            var active = next.Find<DraftStyleOptimizer>()!;
+            var stale = 0;
+            var pending = retired.QueueAsync( _ =>
+            {
+                stale ++;
+                return false;
+            } );
+            var applied = 0;
+            var current = active.QueueAsync( _ =>
+            {
+                applied ++;
+                return false;
+            } );
+            Check( !pending.IsCompleted && !current.IsCompleted );
+            first.Dispose();
+            Pump( Task.WhenAll( pending, current ) );
+            Check( stale == 0 && retired.TrackedBufferCount == 0 );
+            Check( applied == 1 && active.TrackedBufferCount == 1 );
+            Check( buffer.Draft == draft && !session.CanUndo );
         } );
 
         Test( "Styles optimization exposes a dry run with exact source counts themed geometry and cancel before one reversible apply",

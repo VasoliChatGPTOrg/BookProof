@@ -24,6 +24,9 @@
   <data name="ModuleDependencyDisabled" xml:space="preserve">
     <value>Modul „{0}“ zahteva isključeni modul „{1}“.</value>
   </data>
+  <data name="SessionParticipantScopeRequired" xml:space="preserve">
+    <value>Za svakog učesnika sesije „{0}“ registrujte posebnu instancu po prikazu dokumenta.</value>
+  </data>
   <data name="ModuleDependencyMissing" xml:space="preserve">
     <value>Modul „{0}“ zahteva modul „{1}“, koji nedostaje.</value>
   </data>

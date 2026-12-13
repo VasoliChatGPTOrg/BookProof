@@ -83,6 +83,21 @@ public static class ModuleComposition
         return names.All( name => !string.IsNullOrWhiteSpace( name ) && seen.Add( name ) );
     }
 
+    // ValidateScopes checks dependencies, but cannot tell that a singleton participant
+    // would be rebound to the newest document while still handling changes from the old one.
+    private static void ValidateSessionParticipants( IServiceCollection services )
+    {
+        foreach ( var registration in services )
+        {
+            var contract = registration.ServiceType;
+            if ( registration.Lifetime != ServiceLifetime.Scoped && contract.IsGenericType
+                && contract.GetGenericTypeDefinition() == typeof( ISessionParticipant<> ) )
+            {
+                throw ModuleText.Invalid( ModuleText.SessionParticipantScopeRequired, contract.GetGenericArguments()[ 0 ].Name );
+            }
+        }
+    }
+
     /// <summary>
     /// Builds a workspace from the supplied base registrations and starts its DI-owned module services. The base registrations
     /// can be reused for another workspace or a retry. The caller owns the resulting container.
@@ -101,6 +116,7 @@ public static class ModuleComposition
             module.Register( workspace );
         }
         configure?.Invoke( workspace );
+        ValidateSessionParticipants( workspace );
         var provider = workspace.BuildServiceProvider( new ServiceProviderOptions
         {
             ValidateOnBuild = true,

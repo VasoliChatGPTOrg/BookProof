@@ -244,11 +244,10 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) =>
         {
             _closed = true;
-            _runtime.StyleOptimizer.Reset();
+            StopObservingFileSession();
             CancelSourceWork();
             CancelFind();
             DisposeSynchronization();
-            StopObservingFileSession();
             CleanupLiveViews();
             DisposeLivePdf();
             _printPreviewRefresh.Cancel();
@@ -274,10 +273,7 @@ public sealed partial class StudioWindow
         }
         finally
         {
-            if ( !_closed && !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed )
-            {
-                BackgroundStyleTask = QueueDraftStylesAsync();
-            }
+            QueueDraftStyles();
         }
     }
 

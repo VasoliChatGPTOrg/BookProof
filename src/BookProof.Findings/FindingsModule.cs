@@ -12,6 +12,7 @@ public sealed class FindingsModule : IBookProofModule
     public void Register( IServiceCollection services )
     {
         services.AddSingleton<FindingsRegistry>();
+        services.AddScoped<ISessionParticipant<EditingSession>, DraftReviewMonitor>();
         services.TryAddSingleton( _ => new ReviewAnalysis() );
     }
 }

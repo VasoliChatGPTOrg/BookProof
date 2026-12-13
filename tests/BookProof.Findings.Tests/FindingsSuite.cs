@@ -372,6 +372,10 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "Validation refresh keeps the same rows only for the same completed check", RefreshValidation );
         // #602: the Problems table filters both providers but never borrows rows or selection from another session.
         await Test( "Listed problems keep provider order filters and selection inside one context", ListedProblems );
+        // #648 and #634: only the latest valid draft can update the validation status, with no committed edit.
+        await Test( "Draft review replaces delayed analysis and clears stale results on invalid input", DraftReviewChanges );
+        // #648: the worker can finish after the document scope closes and a new view adopts the same session.
+        await Test( "Closing a draft review during inspection keeps its result out of the new view", RetiredDraftReview );
         // #645 and #602: workers and snapshots belong to one workspace, including when the host supplies the worker.
         await Test( "Findings composition isolates workspaces and respects a supplied analysis worker", WorkspaceServices );
         // #646 and #470: preserve every stable ID and its target family, including the distinct reset command.
@@ -596,6 +600,71 @@ internal sealed class FindingsSuite : BookFixtureSuite
         session.SetBook( BookSide.Revision, other.Project.After! );
         var replaced = new ProblemFindings( Validated( registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) ), "matching rule" ), null );
         Check( !replaced.CanKeepSelectionFrom( problems ) );
+    }
+
+    private static async Task DraftReviewChanges()
+    {
+        await using var workspace = ModuleComposition.Build( new ServiceCollection(), [ new FindingsModule() ] );
+        var session = await RegistrySession();
+        var book = session.Project.After!;
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var committed = buffer.Draft;
+        using var scope = new SessionScope<EditingSession>( workspace.GetRequiredService<IServiceScopeFactory>(), session );
+        var monitor = scope.Find<DraftReviewMonitor>()!;
+        var updates = 0;
+        monitor.Published += () => updates ++;
+        using var observation = session.ObserveChanges( deliver => deliver(), _ => scope.OnChanged() );
+        monitor.Delay = Timeout.InfiniteTimeSpan;
+        session.UpdateDraft( buffer, committed.Replace( "universal", "first", StringComparison.Ordinal ) );
+        var pending = monitor.Pending;
+        Check( !pending.IsCompleted && monitor.Current is null );
+        monitor.Delay = TimeSpan.Zero;
+        session.UpdateDraft( buffer, committed.Replace( "universal", "second", StringComparison.Ordinal ) );
+        await Task.WhenAll( pending, monitor.Pending ).WaitAsync( InspectionTimeout );
+        Check( updates == 1 && monitor.Current?.Version == session.ChangeVersion );
+        Check( monitor.Current?.Validation.Version == session.ChangeVersion );
+        session.UpdateDraft( buffer, "<html" );
+        Check( updates == 1 && monitor.Current is null && buffer.Error is not null );
+        Check( ReferenceEquals( book, session.Project.After ) && book.GetDocumentSource( buffer.Path ) == committed && !session.CanUndo );
+    }
+
+    private static async Task RetiredDraftReview()
+    {
+        var started = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        using var release = new ManualResetEventSlim();
+        var services = new ServiceCollection();
+        services.AddSingleton( _ => new ReviewAnalysis( _ =>
+        {
+            started.TrySetResult();
+            return release.Wait( InspectionTimeout ) ? [] : throw new TimeoutException();
+        } ) );
+        await using var workspace = ModuleComposition.Build( services, [ new FindingsModule() ] );
+        var factory = workspace.GetRequiredService<IServiceScopeFactory>();
+        var session = await RegistrySession();
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        session.UpdateDraft( buffer, buffer.Draft.Replace( "universal", "updated", StringComparison.Ordinal ) );
+        using var first = new SessionScope<EditingSession>( factory, session );
+        var old = first.Find<DraftReviewMonitor>()!;
+        var stale = 0;
+        old.Published += () => stale ++;
+        old.Failed += _ => stale ++;
+        first.OnChanged();
+        try
+        {
+            await started.Task.WaitAsync( InspectionTimeout );
+            first.Dispose();
+        }
+        finally
+        {
+            release.Set();
+        }
+        await old.Pending.WaitAsync( InspectionTimeout );
+        Check( stale == 0 && old.Current is null );
+        using var next = new SessionScope<EditingSession>( factory, session );
+        var adopted = next.Find<DraftReviewMonitor>()!;
+        next.OnChanged();
+        await adopted.Pending.WaitAsync( InspectionTimeout );
+        Check( adopted.Current?.Version == session.ChangeVersion && stale == 0 && old.Current is null );
     }
 
     private static async Task WorkspaceServices()

@@ -8,15 +8,33 @@ public sealed partial class StudioWindow
 
     internal Task BackgroundStyleTask { get; private set; } = Task.CompletedTask;
 
-    private async Task QueueDraftStylesAsync()
+    private DraftStyleOptimizer? StyleOptimizer => _sessionScope?.Find<DraftStyleOptimizer>();
+
+    private void ObserveDraftStyles()
+    {
+        if ( StyleOptimizer is { } optimizer )
+        {
+            optimizer.RefreshRequested += QueueDraftStyles;
+        }
+    }
+
+    private void QueueDraftStyles()
+    {
+        if ( !_closed && !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed && StyleOptimizer is { } optimizer )
+        {
+            BackgroundStyleTask = QueueDraftStylesAsync( optimizer );
+        }
+    }
+
+    private async Task QueueDraftStylesAsync( DraftStyleOptimizer optimizer )
     {
         try
         {
-            await _runtime.StyleOptimizer.QueueAsync( Session, ApplyDraftStyles );
+            await optimizer.QueueAsync( ApplyDraftStyles );
         }
         catch ( Exception error )
         {
-            if ( !_closed )
+            if ( !_closed && ReferenceEquals( StyleOptimizer, optimizer ) )
             {
                 ShowOperationFailure( error, UiText.OptimizeStyles );
             }
@@ -68,7 +86,7 @@ public sealed partial class StudioWindow
         var path = State.ActiveSide == BookSide.Revision && context.Book.FindDocument( State.ActivePath ) is not null ? State.ActivePath : null;
         var content = path is not null && ContentEditingUnavailable() is null ? CaptureContentSelection() : null;
         var selected = content is not null && content.Range.Anchor != content.Range.Active;
-        _runtime.StyleOptimizer.Reset();
+        StyleOptimizer?.Reset();
         using ( _optimizingStyles.Enter() )
         {
             var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected );

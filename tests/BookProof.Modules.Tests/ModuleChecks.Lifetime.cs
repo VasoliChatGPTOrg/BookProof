@@ -32,7 +32,7 @@ internal static partial class ModuleChecks
                 CheckCallbackRequest( owner =>
                 {
                     using var interrupted = owner.Begin();
-                    Check( !interrupted.IsCurrent && interrupted.Token.IsCancellationRequested );
+                    Check( interrupted is { IsCurrent: false, Token.IsCancellationRequested: true } );
                 } );
             } );
 
@@ -122,10 +122,10 @@ internal static partial class ModuleChecks
         LatestOperation.Ticket latest = default;
         using var registration = first.Token.Register( () => latest = owner.Begin() );
         supersede( owner );
-        Check( !first.IsCurrent && first.Token.IsCancellationRequested );
+        Check( first is { IsCurrent: false, Token.IsCancellationRequested: true } );
         Check( latest.IsCurrent && owner.IsRunning );
         owner.Cancel();
-        Check( !latest.IsCurrent && latest.Token.IsCancellationRequested && !owner.IsRunning );
+        Check( latest is { IsCurrent: false, Token.IsCancellationRequested: true } && !owner.IsRunning );
     }
 
     private static ServiceProvider StartWorkspace( List<string> events, bool failDisposal = false )
