@@ -10,7 +10,7 @@ internal static partial class LexiconChecks
     // saved source identity, even when an unreadable dictionary is selected for removal.
     private static async Task LookupPresentation( string folder )
     {
-        var path = WriteStarDict( folder, "srpski", [ ( "ljubav", Encoding.UTF8.GetBytes( "osećanje" ) ) ] );
+        var path = WriteStarDict( folder, "srpski", [ ( "ljubav", [ .. "osećanje"u8 ] ) ] );
         var dictionary = await ReadDictionaryAsync( path, "sr" );
         var missing = new LexicalDictionarySource( Path.Combine( folder, "lost.ifo" ), "en" );
         LexicalDictionaries dictionaries = new( [ dictionary ], [ ( missing, "Missing file" ) ] );
