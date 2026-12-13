@@ -813,6 +813,54 @@ of changed modules. [The References publisher](https://github.com/VasoliChatGPTO
 detected newer inputs on main and skipped the stale cleanup commit. The
 verified patch applied to the updated citation tests in `f3b9e461`.
 
+### Cost of changing a shared command contract (13 December 2026)
+
+The same 22 producers ran on two successive revisions. The header fix
+in [1287](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49070491038)
+changed host code. All module packages were reusable. The only files
+changed in [1288](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49072907657)
+were `CommandRegistry.cs` and its tests. Verifying Composition again
+also required verifying its consumers against the new package.
+
+| Revision | Fresh | Reused | Module span | Module runner time | Prepare through composition |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `7d25bd8f` | 0 | 22 | 51s | 4m06s | 1m11s |
+| `77bf40e2` | 14 | 8 | 18m16s | 114m14s | 18m37s |
+
+The second matrix started at 05:42:05 UTC. Generators finished at
+05:42:18. [Composition](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49072907657/job/150950444482)
+ran from 05:42:20 to 05:51:15. All twelve workspaces and Findings
+started within three seconds of its completion. Reading and Structure
+finished last at 06:00:21. The eight reused jobs took 1m43s of runner
+time in total. The fourteen fresh jobs took 112m31s and passed all
+84 source and test inspection gates.
+
+| Phase across fresh jobs | Active seconds | Runner minutes |
+| --- | ---: | ---: |
+| Cleanup and Debug build | 209.39 | 12.592 |
+| InspectCode | 173.96 | 7.644 |
+| Qodana | 598.68 | 50.731 |
+| CodeQL traced build | 249.41 | 11.365 |
+| CodeQL analysis | 248.75 | 10.588 |
+| Release build | 19.63 | 0.370 |
+| Pack and verify | 11.30 | 0.188 |
+| Execute package tests | 12.03 | 0.255 |
+
+[The timing report](../CI-ARTIFACTS.md) counts overlapping intervals
+once within each phase and counts each runner separately for work.
+Phase rows can overlap. Job times include checkout, setup and transfer.
+The last column includes preparation and the final package composition
+check. Both runs excluded integration and distribution.
+
+The high cost here follows a shared dependency. An implementation change
+local to a workspace should leave other workspace packages reusable.
+Keep feature behavior in the contributing package and reserve changes
+to Composition for rules shared by all consumers. Qodana used 44.4% of
+the second matrix's runner time. Executing the package tests used 0.2%.
+These measurements support targeting repeated analysis of unchanged
+inputs while retaining the quality gates. They do not establish a
+speedup for an integrated application build.
+
 ### Tracking the remaining application code
 
 The preparation job and `python3 scripts/module_report.py scope` count the
