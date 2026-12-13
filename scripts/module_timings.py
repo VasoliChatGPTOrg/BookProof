@@ -91,11 +91,30 @@ def matrix_jobs(pages):
     return matrix
 
 
-def report(pages, folder=None):
+def longest_phase(events):
+    """Attribute a measured interval to its scope, without treating missing logs as zero work."""
+    if not events:
+        return '—', '—'
+    intervals = ((end - start, scope, phase, result) for scope, phase, (start, end), result in events)
+    duration, scope, phase, result = max(intervals, key=lambda interval: interval[0])
+    suffix = ' (failed)' if result == 'failed' else ''
+    return f'{scope} {phase}{suffix}', f'{duration.total_seconds():.2f}'
+
+
+def module_table(rows):
+    yield ''
+    yield '| Module | Outcome | Job seconds | Longest recorded phase | Phase seconds |'
+    yield '| --- | --- | ---: | --- | ---: |'
+    for duration, owner, url, outcome, phase, seconds in sorted(rows, key=lambda row: (-row[0], row[1])):
+        yield f'| [{owner}]({url}) | {outcome} | {duration:.1f} | {phase} | {seconds} |'
+
+
+def report(pages, folder=None, *, split_scopes=False):
     matrix = matrix_jobs(pages)
     first = matrix[0][1]
     counts = Counter()
     durations = []
+    modules = []
     activity = defaultdict(list)
     failures = Counter()
     unmeasured = []
@@ -104,8 +123,8 @@ def report(pages, folder=None):
     for owner, job in matrix:
         outcome = origin(job)
         counts[outcome] += 1
+        url = f"{SOURCE_REPOSITORY}/actions/runs/{job['run_id']}/job/{job['id']}"
         if outcome not in ('built', 'reused', 'unfinished'):
-            url = f"{SOURCE_REPOSITORY}/actions/runs/{job['run_id']}/job/{job['id']}"
             problems.append(f'- [{owner}]({url}) ({outcome})')
         if outcome in ('skipped', 'unfinished'):
             continue
@@ -114,15 +133,17 @@ def report(pages, folder=None):
             continue
         started, completed = timestamp(job['started_at']), timestamp(job['completed_at'])
         durations.append((started, completed))
+        events = [] if outcome == 'reused' else list(phases(folder, job['id'], owner))
+        modules.append(((completed - started).total_seconds(), owner, url, outcome, *longest_phase(events)))
         if outcome == 'reused':
             continue
-        events = list(phases(folder, job['id'], owner))
         if any(start < started - JOB_TIME_RESOLUTION or end > completed + JOB_TIME_RESOLUTION
                for _, _, (start, end), _ in events):
             raise ValueError(f'Phase outside the job interval for {owner}')
         if not events or (outcome == 'built' and not complete_phases(events)):
             unmeasured.append(owner)
-        for _, name, interval, result in events:
+        for scope, phase, interval, result in events:
+            name = f'{scope} {phase}' if split_scopes else phase
             activity[name].append(interval)
             failures[name] += result == 'failed'
 
@@ -140,6 +161,8 @@ def report(pages, folder=None):
         lines.extend(['', 'Missing or partial phase data for ' + ', '.join(sorted(unmeasured)) + '.'])
     if activity:
         lines.extend(phase_table(activity, failures))
+    if modules:
+        lines.extend(module_table(modules))
     return '\n'.join(lines)
 
 
@@ -158,10 +181,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pages', type=Path, nargs='+', help='JSON pages from the GitHub Actions jobs endpoint')
     parser.add_argument('--logs', type=Path, help='Directory of raw GitHub logs named <job ID>.log')
+    parser.add_argument('--split-scopes', action='store_true',
+                        help='Separate source analysis, test analysis and each test project in the phase table')
     args = parser.parse_args()
     try:
         pages = [json.loads(path.read_text(encoding='utf-8-sig')) for path in args.pages]
-        print(report(pages, args.logs))
+        print(report(pages, args.logs, split_scopes=args.split_scopes))
     except (OSError, KeyError, ValueError) as error:
         parser.error(str(error))
 

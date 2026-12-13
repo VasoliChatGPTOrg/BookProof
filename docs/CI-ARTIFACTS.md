@@ -113,6 +113,7 @@ gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
 mkdir -p timings
 gh api "repos/{owner}/{repo}/actions/jobs/$JOB_ID/logs" > "timings/$JOB_ID.log"
 python3 scripts/module_timings.py jobs.json --logs timings
+python3 scripts/module_timings.py jobs.json --logs timings --split-scopes
 ```
 
 The matrix span includes gaps between completed module jobs. Runner minutes count
@@ -121,6 +122,13 @@ not include billing adjustments. A phase's active seconds count overlapping work
 once and exclude gaps. Different phases can overlap, so adding the rows will not
 give the matrix span. The report distinguishes reuse, failures and unfinished jobs.
 Without logs it still reports job durations. Keep raw logs outside version control.
+
+The module table links to completed jobs in descending order of duration.
+Its longest recorded phase identifies the scope and includes failed attempts.
+A dash indicates unavailable phase data or a verified cache hit.
+Partial logs can omit a longer step. Use `--split-scopes` to separate inspections
+of production code from inspections of test code and execution of each test
+project. The default phase table combines those scopes across the matrix.
 
 Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
 registry and graph-aware per-platform/edition impact selection remain follow-up work under

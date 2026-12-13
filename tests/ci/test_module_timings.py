@@ -127,6 +127,52 @@ class MatrixReportTests(unittest.TestCase):
     def render(self, *jobs):
         return timings.report([{'total_count': len(jobs), 'jobs': jobs}], self.logs)
 
+    # #670. In run 1291, inspecting Core tests took much longer than running them.
+    # Rank the actual job spans and keep the scope on the slowest leaf, including failed work.
+    def test_per_module_durations_distinguish_the_longest_recorded_stage_and_reuse(self):
+        (self.logs / '1.log').write_text(
+            '2026-12-13T05:00:05Z BookProof.Module.M1: finished source Qodana in 5.00s\n'
+            '2026-12-13T05:00:18Z BookProof.Module.M1: finished tests Qodana in 12.50s\n'
+            '2026-12-13T05:00:19Z BookProof.Module.M1: finished test project 1 Run tests in 1.00s\n')
+        (self.logs / '2.log').write_text(
+            '2026-12-13T05:00:20Z BookProof.Module.M2: failed source InspectCode after 11.00s\n')
+        (self.logs / '3.log').write_text(
+            '2026-12-13T05:00:04Z BookProof.Module.M3: finished tests Qodana in 4.00s\n')
+        result = self.render(self.job(1), self.job(2, end=30, conclusion='failure'),
+                             self.job(3, end=5, check='skipped'), self.job(4, end=None, conclusion=None))
+        rows = [line for line in result.splitlines() if line.startswith('| [BookProof.Module.')]
+        self.assertEqual(3, len(rows))
+        self.assertIn('/job/2) | failure | 30.0 | source InspectCode (failed) | 11.00 |', rows[0])
+        self.assertIn('/job/1) | built | 20.0 | tests Qodana | 12.50 |', rows[1])
+        self.assertIn('/job/3) | reused | 5.0 | — | — |', rows[2])
+        self.assertIn('| Qodana | 17.50 | 0.292 | 0 |', result)
+
+    # #670. Job timestamps are useful even without logs. A queued job has no duration and
+    # missing phase evidence cannot be represented by a zero or a cache hit.
+    def test_modules_without_logs_have_stable_job_times_but_no_phase_times(self):
+        result = self.render(self.job(2), self.job(1), self.job(3, end=None, conclusion=None))
+        rows = [line for line in result.splitlines() if line.startswith('| [BookProof.Module.')]
+        self.assertEqual(2, len(rows))
+        self.assertIn('/job/1) | built | 20.0 | — | — |', rows[0])
+        self.assertIn('/job/2) | built | 20.0 | — | — |', rows[1])
+        self.assertIn('Missing or partial phase data', result)
+        self.assertNotIn('| Phase |', result)
+
+    # #670. Overlapping scopes share wall time, but should be attributable to separate quality gates.
+    def test_split_scopes_preserves_total_runner_time_and_identifies_the_test_project(self):
+        (self.logs / '1.log').write_text(
+            '2026-12-13T05:00:08Z BookProof.Module.M1: finished source Qodana in 6.00s\n'
+            '2026-12-13T05:00:14Z BookProof.Module.M1: finished test project 2 Run tests in 3.00s\n')
+        (self.logs / '2.log').write_text(
+            '2026-12-13T05:00:12Z BookProof.Module.M2: failed tests Qodana after 6.00s\n')
+        jobs = [self.job(1), self.job(2, conclusion='failure')]
+        result = timings.report([{'total_count': 2, 'jobs': jobs}], self.logs, split_scopes=True)
+        self.assertIn('| source Qodana | 6.00 | 0.100 | 0 |', result)
+        self.assertIn('| tests Qodana | 6.00 | 0.100 | 1 |', result)
+        self.assertIn('| test project 2 Run tests | 3.00 | 0.050 | 0 |', result)
+        self.assertIn('20.0 seconds and used 0.67 runner minutes', result)
+        self.assertIn('| Qodana | 10.00 | 0.200 | 1 |', self.render(*jobs))
+
     # #670: all phase names may still be present when one of two inspections is missing.
     def test_completed_job_needs_source_and_test_evidence_and_each_project_build(self):
         inspections = ('Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis')
