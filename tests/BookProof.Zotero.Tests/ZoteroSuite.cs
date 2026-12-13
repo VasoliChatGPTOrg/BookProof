@@ -37,6 +37,8 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
         await ZoteroWebProviderChecks();
         await ConnectionChecks();
         await PendingCredentialChecks();
+        await Test( "Zotero command availability follows the current platform, sources and language without opening a connection", CommandAvailability );
+        await Test( "The Zotero commands track connected, offline, refused and disconnected states", CommandTransitions );
         await Test( "Device and session choices keep their numeric format and separate file names", StoredChoices );
         await Test( "Zotero keeps loopback requests local and refuses redirects and cookies on both transports", TransportPolicies );
         await Test( "Simultaneous Zotero requests share one lazily opened transport", SharedTransport );
