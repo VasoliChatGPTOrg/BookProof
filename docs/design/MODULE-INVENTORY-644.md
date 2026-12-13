@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Flow, scope, page breaks and editing guides (#646, #471, TD-84)
+
+DocumentSurfaces owns ten palette entries and the three view toggles for
+direct formatting, OCR differences and block boundaries. Continuous and
+Pages, the page-break style and ruler refresh the layout. Block boundaries,
+whitespace and formatting marks repaint existing surfaces in place.
+The window still captures synchronized reading positions before changing
+the book scope. Compare stays on whole books. PDF focus takes precedence
+over editor mode when explaining why presentation choices are disabled.
+
+The page-break handlers now bind three exact IDs. The separate display
+table only supplies the checked state and display style for each ID.
+The original tuple projection from f2f414a9 remains a parser fixture:
+projecting Display instead of Id must still lose all three registrations.
+The command matrix also checks each live binding and the startup call
+independently of the editor preferences on the same router.
+
+Against `90bef42e` the affected host files go from 8,771 syntax tokens
+and 828 code lines to 8,099 and 756. Including DocumentSurfaces gives
+9,262 tokens and 870 lines. Both 95th percentiles move from 27 to 28
+tokens per line. One line is above the density limit before and after.
+
 ### Editor choice and document view settings (#646, #345, #619, TD-84)
 
 DocumentSurfaces owns Code, Split, Design, Word Wrap, the source and

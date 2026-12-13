@@ -81,66 +81,12 @@ public sealed partial class StudioWindow
                 message => GlobalStatus.Text = message,
                 ApplyWrap,
                 SetActiveEditorAsync ) );
-        _commandRouter.Register( "pages",
-            async () =>
-        {
-            State.Flow = DocumentFlow.Pages;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected ? UiText.UseDesignOrSplitInABookSource
-                : State.Editor == EditorView.Code ? UiText.PagesAreAvailableInDesignOrSplitViewCode : null ) );
-        _commandRouter.Register( "continuous", async () =>
-        {
-            State.Flow = DocumentFlow.Continuous;
-            await RefreshAfterStructureChangeAsync();
-        }, () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
-        _commandRouter.Register( [ .. PageBreakCommands.Select( command => command.Id ) ], ShowPageBreaksAsync, _ => BookViewUnavailable() );
-        _commandRouter.Register( "ruler",
-            async () =>
-        {
-            State.ShowRuler = !State.ShowRuler;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => PdfPresentationUnavailable() ?? ( !HtmlSourceSelected || State.Editor == EditorView.Code ? UiText.TheRulerIsAvailableInDesignOrSplit : null ) );
-        _commandRouter.Register( "current-html", () => SetBookScopeAsync( BookViewScope.CurrentHtml ),
-            () => PdfPresentationUnavailable() ?? ( State.Mode == WorkMode.Compare ? UiText.CompareReadsWholeBooks : BookViewUnavailable() ) );
-        _commandRouter.Register( "show-formatting",
-            async () =>
-        {
-            State.ShowDirectFormatting = !State.ShowDirectFormatting;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.DirectFormattingRequiresDesign : null ) );
-        _commandRouter.Register( "show-ocr-diffs",
-            async () =>
-        {
-            // The selected change and the reading positions stay; only the decorations of the compared text change.
-            State.ShowOcrDifferences = !State.ShowOcrDifferences;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => BookViewUnavailable() ?? ( State.Mode != WorkMode.Compare ? UiText.OcrDifferencesRequireCompare
-                : Views[ State.ActiveSide ].DesignFlow is null ? UiText.OcrDifferencesRequireDesign : null ) );
-        _commandRouter.Register( "show-blocks", ToggleBlockBoundaries,
-            () => BookViewUnavailable() ?? ( Views[ State.ActiveSide ].DesignFlow is null ? UiText.BlockBoundariesRequireDesign : null ) );
-        _commandRouter.Register( [ "formatting-marks", "whitespace" ], ToggleEditingGuideAsync, _ => BookViewUnavailable() );
-        _commandRouter.Register( "entire-epub", () => SetBookScopeAsync( BookViewScope.EntireEpub ), () => PdfPresentationUnavailable() ?? BookViewUnavailable() );
+        DocumentFlowCommands flow = new( () => TabSession, () => PdfFocused, () => Views[ State.ActiveSide ].DesignFlow is not null, UiText.Lookup );
+        flow.Register( _commandRouter, new( RefreshAfterStructureChangeAsync, SetBookScopeAsync, ApplyBoundaries, ApplyEditingGuides,
+            message => GlobalStatus.Text = message ) );
         _commandRouter.Register( "split-scroll-link", ToggleSplitScrolling, SplitScrollingUnavailable );
         _commandRouter.Register( "zoom-active", () => SetActiveZoomAsync( ZoomSlider.Value / DocumentViewState.PercentScale ) );
         _commandRouter.Register( "zoom-reset", () => SetActiveZoomAsync( 1 ) );
-    }
-
-    /// <summary>The commands that choose how the book's printed page breaks are drawn.</summary>
-    private static readonly ( string Id, PageBreakDisplay Display )[] PageBreakCommands =
-    [
-        ( "page-breaks-zigzag", PageBreakDisplay.Zigzag ),
-        ( "page-breaks-line", PageBreakDisplay.Line ),
-        ( "page-breaks-hidden", PageBreakDisplay.Hidden )
-    ];
-
-    private async Task ShowPageBreaksAsync( string command )
-    {
-        State.PageBreaks = PageBreakCommands.Single( entry => entry.Id == command ).Display;
-        await RefreshAfterStructureChangeAsync();
     }
 
     private Book? SelectedSourceBook => PdfFocused ? null : Session.BookFor( State.ActiveSide );
@@ -150,13 +96,6 @@ public sealed partial class StudioWindow
     private bool HtmlSourceSelected => SelectedSourceBook?.FindDocument( State.ActivePath ) is not null;
 
     private string? BookViewUnavailable() => BookSourceSelected ? null : UiText.SelectABookSourceFirst;
-
-    /// <summary>
-    /// The one refusal of the EPUB editor and presentation commands while the read-only PDF has focus, which has its own page
-    /// controls (TD-84, proposed in #527). The commands' availability reports it, so the palette, the disabled state and
-    /// execution give the same reason.
-    /// </summary>
-    private string? PdfPresentationUnavailable() => PdfFocused ? UiText.SelectAnEPUBSourceToChangeItsEditorOr : null;
 
     private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
 

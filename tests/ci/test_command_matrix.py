@@ -58,6 +58,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Review/ReviewCommands', '('),
                              ('BookProof.Synchronization/SyncCommands', '('),
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
+                             ('BookProof.DocumentSurfaces/DocumentFlowCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentViewCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
@@ -115,6 +116,7 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
+                ('View', 'pages', 'whitespace', 10, 'BookProof.DocumentSurfaces/DocumentFlowCommands.cs'),
                 ('View', 'view-code', 'view-design', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('Documents', 'previous-document-tab', 'close-document', 5, 'BookProof.DocumentSurfaces/DocumentTabCommands.cs'),
                 ('Workspace', 'pin-document-tab', 'pin-document-tab', 1, 'BookProof.DocumentSurfaces/DocumentTabCommands.cs'),
@@ -307,6 +309,22 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_epub_file_commands(edited))
+
+    def test_layout_commands_require_exact_ids_and_their_own_router(self):
+        # #646 and #632 (f2f414a9). Neither the toggle state table nor registering editor modes supplies a flow handler.
+        owner, panel, start = command_matrix.FLOW_COMMANDS, command_matrix.VIEW_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Pages', 'Continuous', 'Zigzag', 'Line', 'Hidden', 'Ruler', 'Chapter', 'Book', 'Marks', 'Whitespace')
+        expected = {'DocumentFlowCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_document_views(sources, owner))
+        for name in names:
+            call = 'router.Register( ' + name + ','
+            edited = {**sources, owner: sources[owner].replace(call, '// ' + call)}
+            self.assertEqual(expected - {'DocumentFlowCommands.' + name}, command_matrix.bound_document_views(edited, owner))
+        for path, call in ((start, 'RegisterDocumentViewCommands();'), (panel, 'flow.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_document_views(edited, owner))
 
     def test_view_preferences_require_the_editor_startup_and_exact_keys(self):
         # #646 and #647 (94b02abd). The Source toggle still has a ribbon placement if the document subscription goes missing.
@@ -804,13 +822,27 @@ class CommandMatrixTests(unittest.TestCase):
         studio = ROOT / 'src/BookProof.App/Studio'
         for path, key, before, after in (
                 ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
-                ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
                 ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,')):
             with self.subTest(key=key):
                 source = (studio / path).read_text(encoding='utf-8')
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_page_break_spread_requires_the_id_column(self):
+        # #646 and #632. Retain the f2f414a9 projection test after DocumentFlowCommands adopted exact registrations.
+        source = '''
+            private static readonly ( string Id, PageBreakDisplay Display )[] PageBreakCommands =
+            [
+                ( "page-breaks-zigzag", PageBreakDisplay.Zigzag ),
+                ( "page-breaks-line", PageBreakDisplay.Line ),
+                ( "page-breaks-hidden", PageBreakDisplay.Hidden )
+            ];
+            _commandRouter.Register( [ .. PageBreakCommands.Select( command => command.Id ) ], ShowPageBreaksAsync, _ => BookViewUnavailable() );
+        '''
+        expected = {'"page-breaks-zigzag"', '"page-breaks-line"', '"page-breaks-hidden"'}
+        self.assertEqual(expected, command_matrix.registration_keys(source))
+        self.assertEqual(set(), command_matrix.registration_keys(source.replace('command => command.Id', 'command => command.Display')))
 
     def test_comparison_toggle_spread_requires_the_declared_list(self):
         # #646 and #632. Keep the original f2f414a9 spread fixture after the move to exact bindings.

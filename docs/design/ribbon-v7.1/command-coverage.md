@@ -403,17 +403,17 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Document / HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
 | Document / Split | `view-split` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
 | Document / Find in EPUB | `focus-find` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Document / Presentation / Continuous | `continuous` | Window, command-specific source or panel | `StudioWindow.ViewPreferences` | Implemented |
-| Document / Presentation / Paginated | `pages` | Window, command-specific source or panel | `StudioWindow.ViewPreferences` | Implemented |
+| Document / Presentation / Continuous | `continuous` | Window, command-specific source or panel | `DocumentFlowCommands` | Implemented |
+| Document / Presentation / Paginated | `pages` | Window, command-specific source or panel | `DocumentFlowCommands` | Implemented |
 | Document / Presentation / Fit width | `reading-fit-width` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Appearance / Application theme | `theme-{variant}` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Appearance / Reading style | `reading-{scheme}` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Display / Page markers | `toggle-page-markers` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
-| Display / Block boundaries | `show-blocks` | Active Design or Split book pane | `StudioWindow.EditingGuides / DocumentFlowPanel` | Implemented [#326](https://github.com/VasoliChatGPTOrg/BookProof/issues/326) |
-| Display / Formatting marks | `formatting-marks` | Window, command-specific source or panel | `StudioWindow.EditingGuides` | Implemented |
-| Display / Whitespace | `whitespace` | Window, command-specific source or panel | `StudioWindow.Review` | Implemented |
-| Display / Direct formatting | `show-formatting` | Active Design or Split book pane | `StudioWindow.ViewPreferences / DesignTextRenderer` | Implemented [#327](https://github.com/VasoliChatGPTOrg/BookProof/issues/327) |
-| Display / OCR differences | `show-ocr-diffs` | Active Compare Design or Split book pane | `StudioWindow.ViewPreferences / DesignTextRenderer` | Implemented [#328](https://github.com/VasoliChatGPTOrg/BookProof/issues/328) |
+| Display / Block boundaries | `show-blocks` | Active Design or Split book pane | `StudioWindow.EditingGuides / DocumentFlowPanel`, `DocumentFlowCommands` | Implemented [#326](https://github.com/VasoliChatGPTOrg/BookProof/issues/326) |
+| Display / Formatting marks | `formatting-marks` | Window, command-specific source or panel | `StudioWindow.EditingGuides`, `DocumentFlowCommands` | Implemented |
+| Display / Whitespace | `whitespace` | Window, command-specific source or panel | `StudioWindow.Review`, `DocumentFlowCommands` | Implemented |
+| Display / Direct formatting | `show-formatting` | Active Design or Split book pane | `DocumentFlowCommands / DesignTextRenderer` | Implemented [#327](https://github.com/VasoliChatGPTOrg/BookProof/issues/327) |
+| Display / OCR differences | `show-ocr-diffs` | Active Compare Design or Split book pane | `DocumentFlowCommands / DesignTextRenderer` | Implemented [#328](https://github.com/VasoliChatGPTOrg/BookProof/issues/328) |
 | Panels / Contents | `toggle-panel:book` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Panels / Styles | `toggle-panel:styles` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panels / Issues | `toggle-panel:issues` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |

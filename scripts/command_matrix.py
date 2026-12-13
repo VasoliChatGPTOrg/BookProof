@@ -64,6 +64,7 @@ EPUB_COMMANDS = ROOT / 'src/BookProof.EpubStructure/EpubFileCommands.cs'
 EPUB_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Files.cs'
 TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
 TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
+FLOW_COMMANDS = TAB_COMMANDS.with_name('DocumentFlowCommands.cs')
 VIEW_COMMANDS = TAB_COMMANDS.with_name('DocumentViewCommands.cs')
 VIEW_PANEL = TAB_PANEL.with_name('StudioWindow.ViewPreferences.cs')
 TAB_PROJECTION = ('.. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
@@ -351,11 +352,11 @@ def bound_epub_file_commands(sources):
     return exact_module_bindings(EPUB_COMMANDS, sources)
 
 
-def bound_document_views(sources):
+def bound_document_views(sources, owner=VIEW_COMMANDS):
     """Source and document preferences share the same startup registration as the three editor modes."""
     if not re.search(r'^\s*RegisterDocumentViewCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
         return set()
-    return exact_module_bindings(VIEW_COMMANDS, sources) if shared_router(sources, VIEW_COMMANDS, VIEW_PANEL) else set()
+    return exact_module_bindings(owner, sources) if shared_router(sources, owner, VIEW_PANEL) else set()
 
 
 def bound_tab_commands(sources):
@@ -489,6 +490,7 @@ def feature_entries():
                                             (VIEW_COMMANDS, 'Wrap', 'Source', False),
                                             (VIEW_COMMANDS, 'Preferences', 'View', False),
                                             (VIEW_COMMANDS, 'Defaults', 'View', False),
+                                            (FLOW_COMMANDS, 'Layout', 'View', False),
                                             (VIEW_COMMANDS, 'Editors', 'View', False),
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
@@ -769,6 +771,8 @@ def rows():
         registrations.setdefault(SYNC_COMMANDS, set()).update(commands)
     if commands := bound_epub_file_commands(sources):
         registrations.setdefault(EPUB_COMMANDS, set()).update(commands)
+    if commands := bound_document_views(sources, FLOW_COMMANDS):
+        registrations.setdefault(FLOW_COMMANDS, set()).update(commands)
     if commands := bound_document_views(sources):
         registrations.setdefault(VIEW_COMMANDS, set()).update(commands)
     if commands := bound_tab_commands(sources):

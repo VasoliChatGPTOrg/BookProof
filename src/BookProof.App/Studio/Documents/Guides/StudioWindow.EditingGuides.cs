@@ -4,9 +4,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void ToggleBlockBoundaries()
+    private void ApplyBoundaries()
     {
-        State.ShowBlockBoundaries = !State.ShowBlockBoundaries;
         foreach ( var flow in Views.DesignFlows )
         {
             flow.ShowBlockBoundaries = State.ShowBlockBoundaries;
@@ -14,16 +13,8 @@ public sealed partial class StudioWindow
         UpdateEditorContext();
     }
 
-    private Task ToggleEditingGuideAsync( string command )
+    private void ApplyEditingGuides()
     {
-        if ( command == "formatting-marks" )
-        {
-            State.ShowFormattingMarks = !State.ShowFormattingMarks;
-        }
-        else
-        {
-            State.ShowWhitespace = !State.ShowWhitespace;
-        }
         foreach ( var editor in Views.Editors )
         {
             ApplyCodeGuides( editor );
@@ -39,10 +30,6 @@ public sealed partial class StudioWindow
             }
         }
         UpdateEditorContext();
-        GlobalStatus.Text = command == "formatting-marks"
-            ? State.ShowFormattingMarks ? UiText.FormattingMarksShown : UiText.FormattingMarksHidden
-            : State.ShowWhitespace ? UiText.WhitespaceShown : UiText.WhitespaceHidden;
-        return Task.CompletedTask;
     }
 
     private void ApplyCodeGuides( NativeCodeEditor editor )

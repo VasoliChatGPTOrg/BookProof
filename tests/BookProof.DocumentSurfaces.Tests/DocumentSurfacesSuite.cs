@@ -93,6 +93,66 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
             }
         } );
 
+        // #646 and TD-84. Changing layout requires an EPUB host. Toggling visible marks must not rebuild the editor.
+        await WithTabs( "Flow and page markers use the active book while guides repaint without changing scope or flow",
+            async ( view, state ) =>
+        {
+            state.ActivePath = First.Path;
+            state.Editor = EditorView.Code;
+            var pdf = false;
+            var design = false;
+            var refreshes = 0;
+            var repaints = 0;
+            List<string> messages = [];
+            DocumentFlowCommands commands = new( () => view, () => pdf, () => design, key => "sr " + key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            commands.Register( router, new( Refresh, SelectScope, () => repaints ++, () => repaints ++, messages.Add ) );
+            Check( await router.ExecuteAsync( "pages" ) == "sr PagesAreAvailableInDesignOrSplitViewCode" );
+            Check( await router.ExecuteAsync( "ruler" ) == "sr TheRulerIsAvailableInDesignOrSplit" );
+            Check( await router.ExecuteAsync( "show-blocks" ) == "sr BlockBoundariesRequireDesign" );
+            Check( await router.ExecuteAsync( "show-formatting" ) == "sr DirectFormattingRequiresDesign" );
+            Check( await router.ExecuteAsync( "show-ocr-diffs" ) == "sr OcrDifferencesRequireCompare" );
+            Check( repaints == 0 && refreshes == 0 );
+            Check( await router.ExecuteAsync( "continuous" ) is null && state.Flow == DocumentFlow.Continuous );
+            foreach ( var ( id, display ) in DocumentFlowCommands.Breaks )
+            {
+                Check( await router.ExecuteAsync( id ) is null && state.PageBreaks == display );
+            }
+            Check( refreshes == 4 && !router.HasHandler( "page-breaks-other" ) );
+            state.Editor = EditorView.Split;
+            design = true;
+            var ruler = state.ShowRuler;
+            Check( await router.ExecuteAsync( "ruler" ) is null && state.ShowRuler != ruler );
+            Check( await router.ExecuteAsync( "pages" ) is null && state.Flow == DocumentFlow.Pages );
+            Check( await router.ExecuteAsync( "formatting-marks" ) is null && state.ShowFormattingMarks );
+            Check( await router.ExecuteAsync( "whitespace" ) is null && state.ShowWhitespace );
+            Check( await router.ExecuteAsync( "show-blocks" ) is null && state.ShowBlockBoundaries );
+            Check( refreshes == 6 && repaints == 3 && messages is [ "sr FormattingMarksShown", "sr WhitespaceShown" ] );
+            Check( await router.ExecuteAsync( "current-html" ) is null && state.Scope == BookViewScope.CurrentHtml );
+            Check( await router.ExecuteAsync( "entire-epub" ) is null && state.Scope == BookViewScope.EntireEpub );
+            state.Mode = WorkMode.Compare;
+            Check( await router.ExecuteAsync( "current-html" ) == "sr CompareReadsWholeBooks" && state.Scope == BookViewScope.EntireEpub );
+            var differenceMarks = state.ShowOcrDifferences;
+            Check( await router.ExecuteAsync( "show-ocr-diffs" ) is null && state.ShowOcrDifferences != differenceMarks );
+            pdf = true;
+            Check( DocumentFlowCommands.Layout.All( command => router.Unavailable( command.Id ) is not null ) );
+            Check( await router.ExecuteAsync( "current-html" ) == "sr SelectAnEPUBSourceToChangeItsEditorOr" );
+            Check( refreshes == 7 && repaints == 3 );
+            return;
+
+            Task Refresh()
+            {
+                refreshes ++;
+                return Task.CompletedTask;
+            }
+
+            Task SelectScope( BookViewScope requested )
+            {
+                state.Scope = requested;
+                return Task.CompletedTask;
+            }
+        } );
+
         // #619 (8d5b1e7c). Design may keep a stale selected tab. Compare displays book sides instead of document locations.
         await WithTabs( "Adjacent tabs wrap from the active document and fall back to the selected book in Compare",
             ( view, state ) =>

@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
 
@@ -148,7 +149,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );
         ShowCommandToggle( SourceViewCommands.AutomaticCompletionCommand, !State.ManualCompletionOnly, UiText.Format( UiText.CompleteWhileTypingHelp, ShortcutConvention.Current.Describe( Key.Space, ShortcutKeys.Command ) ) );
         ShowCommandToggle( SourceViewCommands.SourceWordWrapCommand, State.ActivePath is { } source && State.ViewFor( State.ActiveSide, source ).SourceWordWrap );
-        foreach ( var ( id, display ) in PageBreakCommands )
+        foreach ( var ( id, display ) in DocumentFlowCommands.Breaks )
         {
             ShowCommandToggle( id, State.PageBreaks == display, UiText.PageBreaksHelp );
         }
@@ -189,7 +190,7 @@ public sealed partial class StudioWindow
         "current-html",
         "entire-epub",
         "continuous",
-        .. PageBreakCommands.Select( command => command.Id )
+        .. DocumentFlowCommands.Breaks.Select( command => command.Id )
     ];
 
     private void ShowCommandToggle( string id, bool? isChecked, string? tip = null )
