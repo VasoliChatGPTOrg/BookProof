@@ -1,3 +1,5 @@
+using Vipl.BookProof.Zotero.Credentials;
+
 namespace Vipl.BookProof.Zotero;
 
 /// <summary>What became of a key the API accepted.</summary>
@@ -30,7 +32,9 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
 
     private readonly ZoteroTransport _transport = new( ZoteroSource.Web, openTransport );
     private ZoteroWebProvider? _provider;
-    private bool _keyRetired;
+    private readonly ZoteroDeviceKey _key = new( credentials, isKeyRemembered, trySaveKeyPreference );
+    private readonly Lock _connection = new();
+    private long _choice;
 
     /// <summary>The libraries the API last listed, offered again while it cannot be asked.</summary>
     private ImmutableArray<ReferenceLibraryInfo> _libraries = [];
@@ -42,13 +46,13 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
     public string? AccountName => _provider?.AccountName;
 
     /// <summary>Whether the reader chose to remember the key on this device and it has not been removed since.</summary>
-    public bool KeyRemembered => !_keyRetired && isKeyRemembered();
+    public bool KeyRemembered => _key.Remembered;
 
     /// <summary>What became of the key the API accepted last.</summary>
     public ZoteroWebKeyKept KeyKept { get; private set; }
 
     /// <summary>Whether this device can remember a key, and if not, why; asking never reads a secret.</summary>
-    public Task<CredentialStoreAvailability> StorageAsync( CancellationToken ct ) => credentials.AvailabilityAsync( ct );
+    public Task<CredentialStoreAvailability> StorageAsync( CancellationToken ct ) => _key.AvailabilityAsync( ct );
 
     /// <summary>Reads the libraries and remembers what it read, so records read earlier stay searchable offline; null while disconnected.</summary>
     public ReferenceLibraryReader? Reader { get; private set; }
@@ -61,16 +65,51 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
     /// then kept in the credential store when <paramref name="remember"/> asks for it, and a key remembered earlier is
     /// removed when it does not. Any other answer leaves the connection, the store and the choice as they were.
     /// </summary>
+    /// <exception cref="OperationCanceledException">The caller cancelled, disconnected or started a newer connection.</exception>
     public async Task<ReferenceProviderStatus> ConnectAsync( string apiKey, bool remember, CancellationToken ct )
     {
-        var provider = new ZoteroWebProvider( _transport.Current, apiKey, backoff );
+        ct.ThrowIfCancellationRequested();
+        ZoteroWebProvider provider;
+        long choice;
+        lock ( _connection )
+        {
+            provider = new( _transport.Current, apiKey, backoff );
+            choice = ++ _choice;
+        }
+
         var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ) ).Status;
+        RequireCurrent();
         if ( status != ReferenceProviderStatus.Connected )
             return status;
-        KeyKept = remember ? await RememberAsync( apiKey, ct ) : await ForgetStoredKeyAsync() ? ZoteroWebKeyKept.ForSession : ZoteroWebKeyKept.StoreRefused;
-        Adopt( provider );
-        Status = status;
+
+        await _key.ReplaceAsync( apiKey, remember, RequireCurrent, TryAdopt, ct );
+        RequireCurrent();
         return status;
+
+        void RequireCurrent()
+        {
+            ct.ThrowIfCancellationRequested();
+            if ( choice != Volatile.Read( ref _choice ) )
+            {
+                throw new OperationCanceledException();
+            }
+        }
+
+        bool TryAdopt( ZoteroWebKeyKept kept )
+        {
+            lock ( _connection )
+            {
+                if ( choice != _choice || ct.IsCancellationRequested )
+                    return false;
+                if ( kept == ZoteroWebKeyKept.OnDevice && !_key.TryRemember() )
+                    return false;
+
+                KeyKept = kept;
+                Adopt( provider );
+                Status = status;
+                return true;
+            }
+        }
     }
 
     /// <summary>
@@ -85,14 +124,14 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
             if ( !KeyRemembered )
                 return null;
             // A native store can finish the read after cancellation, disconnect or a new connection.
-            var stored = await credentials.ReadAsync( KeyIdentity, ct );
+            var stored = await _key.ReadAsync( ct );
             ct.ThrowIfCancellationRequested();
             if ( _provider is not null || !KeyRemembered )
                 return Status;
             if ( stored is null || !ZoteroWebProvider.IsWellFormedKey( stored ) )
             {
                 // The key was removed from the store outside BookProof; the choice no longer has a key to use.
-                trySaveKeyPreference( false );
+                _key.ForgetMissing();
                 return null;
             }
 
@@ -127,14 +166,25 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
     /// </summary>
     public Task<bool> DisconnectAsync()
     {
-        _provider = null;
-        Reader = null;
-        _libraries = [];
-        Status = null;
-        return ForgetStoredKeyAsync();
+        lock ( _connection )
+        {
+            _choice ++;
+            _provider = null;
+            Reader = null;
+            _libraries = [];
+            Status = null;
+            return _key.ForgetAsync();
+        }
     }
 
-    public void Dispose() => _transport.Dispose();
+    public void Dispose()
+    {
+        lock ( _connection )
+        {
+            _choice ++;
+            _transport.Dispose();
+        }
+    }
 
     private void Adopt( ZoteroWebProvider provider )
     {
@@ -170,64 +220,9 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
         Status = status;
         if ( status == ReferenceProviderStatus.Unauthorized )
         {
-            await ForgetStoredKeyAsync();
+            await _key.ForgetAsync();
         }
 
         return true;
-    }
-
-    /// <summary>
-    /// Keeps <paramref name="apiKey"/> in the store and then records the choice, so the choice never names a key the store
-    /// does not hold. A refusal of either leaves no remembered key, and the key lasts for the session.
-    /// </summary>
-    private async Task<ZoteroWebKeyKept> RememberAsync( string apiKey, CancellationToken ct )
-    {
-        try
-        {
-            await credentials.WriteAsync( KeyIdentity, apiKey, ct );
-        }
-        catch ( CredentialStoreException )
-        {
-            await ForgetStoredKeyAsync();
-            return ZoteroWebKeyKept.StoreRefused;
-        }
-
-        if ( trySaveKeyPreference( true ) )
-        {
-            _keyRetired = false;
-            return ZoteroWebKeyKept.OnDevice;
-        }
-
-        await DeleteStoredKeyAsync();
-        return ZoteroWebKeyKept.StoreRefused;
-    }
-
-    /// <summary>
-    /// Removes a remembered key from the store, then the choice that names it. The store is asked only when a key was
-    /// remembered, so a session-only connection never touches it. Returns false when the store refused; the choice is
-    /// cleared anyway, so the key left behind is never used.
-    /// </summary>
-    private Task<bool> ForgetStoredKeyAsync() => KeyRemembered ? DeleteStoredKeyAsync() : Task.FromResult( true );
-
-    private async Task<bool> DeleteStoredKeyAsync()
-    {
-        // Revoke use synchronously, even if the platform is still deleting or refuses the request.
-        _keyRetired = true;
-        var removed = true;
-        try
-        {
-            await credentials.DeleteAsync( KeyIdentity, CancellationToken.None );
-        }
-        catch ( CredentialStoreException )
-        {
-            removed = false;
-        }
-
-        if ( _keyRetired )
-        {
-            trySaveKeyPreference( false );
-        }
-
-        return removed;
     }
 }
