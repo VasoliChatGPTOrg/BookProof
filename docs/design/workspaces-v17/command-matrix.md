@@ -42,7 +42,7 @@ None.
 | `outdent-list` | Paragraph | `StudioWindow.ListEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-link` | Edit | `StudioWindow.LinkEditing.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LinkEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-image` | Edit | `StudioWindow.ImageEditing.cs` | `ContextRibbons.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ImageEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-caption` | Insert | `StudioWindow.TableEditing.cs` | `ReferencesRibbon.cs`<br>`ContextRibbons.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-caption` | Insert | `StudioWindow.TableEditing.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `list-of-figures` | RibbonReferences | `StudioWindow.TableEditing.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
 | `insert-index` | RibbonReferences | `StudioWindow.Footnotes.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
 | `import-references` | RibbonReferences | `StudioWindow.ReferenceCommands.cs` | — | `GuiSuite.ReferenceImport.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.TypingCompletion.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v8.2 |
@@ -66,7 +66,7 @@ None.
 | `accessibility-audit` | Validation | `StudioWindow.FileOperations.cs` | `PublishingRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs`<br>`StudioWindow.ValidationRibbon.cs` | `GuiSuite.AccessibilityAudit.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs` | ribbon-v8.2, workspaces-v17 |
 | `apply-selected-drafts` | EPUB | `StudioWindow.PendingDrafts.cs` | `ContextRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.PendingChanges.cs`<br>`GuiSuite.RightToLeft.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `image-align` | Image | `StudioWindow.ImageEditing.cs` | `ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ImageEditing.cs` | ribbon-v7.1 |
-| `insert-footnote` | Edit | `StudioWindow.Footnotes.cs` | `ReferencesRibbon.cs`<br>`ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-footnote` | Edit | `StudioWindow.Footnotes.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs`<br>`StudioWindow.DesignContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-page` | Edit | `StudioWindow.PageMarkers.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.PageMarkerEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-thematic-break` | Insert | `StudioWindow.PageMarkers.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-section-break` | Insert | `StudioWindow.Files.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -363,7 +363,7 @@ None.
 | `delete-style` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-themes` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `optimize-styles` | Styles | `StudioWindow.Styles.cs` | `PublishingRibbon.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.StyleOptimization.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
-| `stylesheet` | EPUB | `StudioWindow.SourceEditing.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`PublishingRibbon.cs`<br>`ToolPanels.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs`<br>`StudioWorkspaces.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v7.1 |
+| `stylesheet` | EPUB | `StudioWindow.SourceEditing.cs` | `PrintRibbonCommands.cs`<br>`PublishingRibbon.cs`<br>`ReferencesRibbon.cs`<br>`ToolPanels.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs`<br>`StudioWorkspaces.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v7.1 |
 | `focus-changes` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `focus-book` | Panels | `PanelFocusCommands.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-contents` | Panels | `StudioWindow.BookContents.cs` | — | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.BookContents.cs` | workspaces-v17 |

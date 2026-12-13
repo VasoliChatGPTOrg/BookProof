@@ -1,8 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Ribbon;
 
-namespace Vipl.BookProof.App.References;
+namespace Vipl.BookProof.App.Shell.Ribbon;
 
 internal static class ReferencesRibbon
 {
