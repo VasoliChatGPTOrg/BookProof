@@ -18,6 +18,7 @@ public sealed class SessionScope<TSession> : IDisposable where TSession : class
 {
     private readonly IServiceScope _scope;
     private readonly ISessionParticipant<TSession>[] _participants;
+    private long _notification;
     private bool _disposed;
 
     public SessionScope( IServiceScopeFactory factory, TSession session )
@@ -46,10 +47,11 @@ public sealed class SessionScope<TSession> : IDisposable where TSession : class
 
     public void OnChanged()
     {
+        var notification = ++ _notification;
         foreach ( var participant in _participants )
         {
-            // A synchronous reaction can close or replace this view during notification.
-            if ( _disposed )
+            // A nested edit already notified later participants of the latest state.
+            if ( _disposed || notification != _notification )
                 return;
             participant.OnChanged();
         }

@@ -71,10 +71,11 @@ public sealed partial class StudioWindow
         if ( _closed || !ReferenceEquals( Session, session ) || _sessionScope is not { } scope )
             return;
         // A queued edit can arrive after a newer edit or a save at the same version.
-        if ( change.Version != session.ChangeVersion || change.Dirty != session.Dirty )
+        if ( !IsCurrent() )
             return;
         scope.OnChanged();
-        if ( !ReferenceEquals( scope, _sessionScope ) )
+        // A participant may have replaced the view or published a newer change inline.
+        if ( !ReferenceEquals( scope, _sessionScope ) || !IsCurrent() )
             return;
         CancelSynchronization();
         UpdateSelectedChangeDetails();
@@ -89,6 +90,9 @@ public sealed partial class StudioWindow
         {
             QueueFind( true );
         }
+        return;
+
+        bool IsCurrent() => change.Version == session.ChangeVersion && change.Dirty == session.Dirty;
     }
 
     private string? FileCommandUnavailable( string id ) => FileCommandRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );

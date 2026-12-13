@@ -49,6 +49,7 @@ internal sealed partial class GuiSuite
     private sealed class WindowSessionProbe : ISessionParticipant<EditingSession>
     {
         internal EditingSession? Session { get; private set; }
+        internal Action? Changed { get; set; }
         internal int Changes { get; private set; }
         internal int Disposals { get; private set; }
 
@@ -58,20 +59,52 @@ internal sealed partial class GuiSuite
         {
             Dispatcher.UIThread.VerifyAccess();
             Changes ++;
+            Changed?.Invoke();
         }
 
         public void Dispose() => Disposals ++;
     }
 
+    private ( StudioWindow Studio, WindowSessionProbe Probe ) OpenObservedStudio()
+    {
+        var probe = new WindowSessionProbe();
+        var studio = OpenComposedStudio( services => services.AddScoped<ISessionParticipant<EditingSession>>( _ => probe ) );
+        return ( studio, probe );
+    }
+
     private void InterfaceLanguageChecks()
     {
-        // #648: the dispatcher can receive a worker notification after a save of that same version.
+        // #648 (80ec78a1, c30f79b4). A participant can save inline without changing the version.
+        // The interrupted edit must not cancel and restart the position lookup queued by that save.
+        Test( "A save inside a participant keeps the latest position lookup",
+            () =>
+            {
+                var ( studio, probe ) = OpenObservedStudio();
+                var session = studio.Session;
+                var before = probe.Changes;
+                var previous = studio.PositionStatusTask;
+                Task? saved = null;
+                probe.Changed = () =>
+                {
+                    if ( !session.Dirty )
+                        return;
+                    session.MarkSaved();
+                    saved = studio.PositionStatusTask;
+                };
+                session.Touch();
+                Check( !session.Dirty && probe.Changes == before + 2 );
+                Check( saved is not null && !ReferenceEquals( saved, previous ) );
+                Check( ReferenceEquals( saved, studio.PositionStatusTask ) );
+                studio.CloseTestSession();
+                Check( probe.Disposals == 1 );
+            } );
+
+        // #648 (80ec78a1). The dispatcher can receive a worker notification after a save of that same version.
         // Hold off pumping until the save is delivered inline so the ordering is deterministic.
         Test( "A delayed dirty notification does not restart document work after a newer save",
             () =>
             {
-                var probe = new WindowSessionProbe();
-                var studio = OpenComposedStudio( services => services.AddScoped<ISessionParticipant<EditingSession>>( _ => probe ) );
+                var ( studio, probe ) = OpenObservedStudio();
                 var session = studio.Session;
                 var before = probe.Changes;
                 Task.Run( session.Touch ).WaitAsync( UiWaitTimeout ).GetAwaiter().GetResult();

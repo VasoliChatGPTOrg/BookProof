@@ -4,7 +4,7 @@ namespace Vipl.BookProof.Modules.Tests;
 
 internal static partial class ModuleChecks
 {
-    private sealed class SessionProbe( Action? activate = null ) : ISessionParticipant<object>
+    private sealed class SessionProbe( Action? activate = null, Action? changed = null ) : ISessionParticipant<object>
     {
         internal object? Session { get; private set; }
         internal int Changes { get; private set; }
@@ -16,7 +16,11 @@ internal static partial class ModuleChecks
             activate?.Invoke();
         }
 
-        public void OnChanged() => Changes ++;
+        public void OnChanged()
+        {
+            Changes ++;
+            changed?.Invoke();
+        }
 
         public void Dispose() => Disposals ++;
     }
@@ -72,6 +76,34 @@ internal static partial class ModuleChecks
                 next.OnChanged();
                 next.Dispose();
                 Check( current is { Changes: 1, Disposals: 1 } );
+            } );
+
+        // #648 (c30f79b4). When a participant edits the document during delivery, the remaining
+        // participants already saw the new state in the nested call. Never replay that state.
+        test( "A nested edit supersedes the interrupted delivery only",
+            () =>
+            {
+                var version = 1;
+                List<int> observed = [];
+                SessionScope<object>? view = null;
+                var editor = new SessionProbe( changed: () =>
+                {
+                    if ( version != 1 )
+                        return;
+                    version = 2;
+                    view!.OnChanged();
+                } );
+                var services = new ServiceCollection();
+                services.AddScoped<ISessionParticipant<object>>( _ => editor );
+                services.AddScoped<ISessionParticipant<object>>( _ => new SessionProbe( changed: () => observed.Add( version ) ) );
+                using var workspace = ModuleComposition.Build( services, [] );
+                using var scope = new SessionScope<object>( workspace.GetRequiredService<IServiceScopeFactory>(), new object() );
+                view = scope;
+                scope.OnChanged();
+                version = 3;
+                scope.OnChanged();
+                Check( editor.Changes == 3 );
+                Check( observed.SequenceEqual( [ 2, 3 ] ) );
             } );
 
         // #648: a disabled package contributes neither activation work nor a cleanup requirement.
