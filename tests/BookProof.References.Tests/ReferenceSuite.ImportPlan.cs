@@ -9,6 +9,7 @@ internal sealed partial class ReferenceSuite
     private async Task ImportPlanChecks()
     {
         await Test( "An unavailable project, dismissal and duplicate-only imports never write to the device", ImportDestinations );
+        await Test( "A bibliographic project preview cannot write into a different revision of the same session", ReplacedImportRevision );
         await Test( "Each bibliographic preview commits only to its own unchanged library", ImportSnapshots );
         await Test( "Import titles stop at eight and never split a surrogate pair", PreviewTitles );
     }
@@ -38,16 +39,39 @@ internal sealed partial class ReferenceSuite
         Check( !session.CanUndo );
     }
 
-    // #386, #659. An edit between preview and confirmation must survive and never redirect to the other destination.
-    private static async Task ImportSnapshots()
+    // #386 and #659. Share the unmodified project and device setup from 4323b0db across
+    // the independent library and revision replacement checks.
+    private static async Task<( EditingSession Session, LocalStore Store, CitationLibrary Original, ReferenceImportPlan Plan )> PrepareProjectImport()
     {
-        var session = new EditingSession( new()
+        EditingSession session = new( new()
         {
             After = await LocatorBook()
         } );
         LocalStore store = new();
-        var original = session.Project.Citations;
-        var plan = await PrepareImport( session, store );
+        return ( session, store, session.Project.Citations, await PrepareImport( session, store ) );
+    }
+
+    // #386, #648 and #659. Replacing the revision can keep the same empty citation library.
+    // A stale project confirmation must never target the replacement or fall back to the device.
+    private static async Task ReplacedImportRevision()
+    {
+        var ( session, store, original, plan ) = await PrepareProjectImport();
+        Check( plan.Project is { CanImport: true } );
+
+        session.SetBook( BookSide.Revision, await LocatorBook() );
+        var version = session.ChangeVersion;
+        Check( ReferenceEquals( original, session.Project.Citations ) );
+        Check( await plan.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None ) == 0 );
+        Check( session.ChangeVersion == version && session.HistoryCount == 0 );
+        Check( ReferenceEquals( original, session.Project.Citations ) && store.Writes == 0 );
+        Check( await plan.ApplyAsync( ReferenceImportScope.Local, CancellationToken.None ) == 1 );
+        Check( store.Writes == 1 && session.ChangeVersion == version );
+    }
+
+    // #386, #659. An edit between preview and confirmation must survive and never redirect to the other destination.
+    private static async Task ImportSnapshots()
+    {
+        var ( session, store, original, plan ) = await PrepareProjectImport();
         var competing = ParseReferences( "other.ris", RisImportFixture ).Preview( original ).Apply( original );
         store.Saved = competing;
         try
