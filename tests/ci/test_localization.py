@@ -207,6 +207,10 @@ def proofing_command_keys():
     return module_command_keys('BookProof.Proofing/ProofingCommands.cs') | module_command_keys('BookProof.Proofing/ProofingSession.cs')
 
 
+def proofing_scan_keys():
+    return module_command_keys('BookProof.Proofing/ProofingScanCommands.cs') | module_command_keys('BookProof.Proofing/ProofingSession.cs')
+
+
 def proofing_settings_keys():
     """#646 and #289. Share revision availability across navigation and settings."""
     return module_command_keys('BookProof.Proofing/ProofingSettingsCommands.cs') | module_command_keys('BookProof.Proofing/ProofingSession.cs')
@@ -241,7 +245,7 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
+               reading_command_keys, proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
                synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys),
 }
@@ -361,6 +365,14 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'InsertOrEditTable', 'AddTableRowAbove', 'AddTableRowBelow', 'DeleteTableRow', 'AddTableColumnBefore',
                           'AddTableColumnAfter', 'DeleteTableColumn', 'ToggleTableHeaderRow', 'ToggleTableHeaderColumn',
                           'EditTableCaption', 'RibbonMergeCells', 'RibbonSplitCell', 'WorkspaceNotIncluded', 'SelectMatchingDocumentObject'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_proofing_checks_keep_localized_provider_and_scope_messages(self):
+        # #646 and #477. Disabled OCR and invalid drafts must retain different localized explanations.
+        keys = proofing_scan_keys()
+        self.assertEqual({'RibbonCleanUpLigaturesInScope', 'RibbonOcrChecks', 'RibbonSpelling', 'RibbonGrammar',
+                          'RibbonTypographyChecks', 'RibbonCheck', 'OcrProofingProviderUnavailable',
+                          'FixTheInvalidSourceDraftBeforeTransformingIt', 'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_proofing_options_and_dictionaries_keep_localized_titles_and_refusals(self):

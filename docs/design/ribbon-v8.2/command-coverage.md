@@ -173,7 +173,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Text cleanup / Fix OCR errors, Normalize typography | `typography` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented; typography checks tracked in #287 |
 | Text cleanup / Dehyphenate | `dehyphenate` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Text cleanup / Transliterate | `transliterate-to-cyrillic`, `transliterate-to-latin`, `transliterate` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Text cleanup / Cleanup | `cleanup-unicode`, `cleanup-whitespace`, `cleanup-ligatures`, `cleanup-mixed`, `cleanup-repeated`, `cleanup-confusables` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Text cleanup / Cleanup | `cleanup-unicode`, `cleanup-whitespace`, `cleanup-ligatures`, `cleanup-mixed`, `cleanup-repeated`, `cleanup-confusables` | Editable | `StudioWindow.WorkspaceRibbon`, `ProofingScanCommands` (scoped ligatures) | Implemented |
 
 Icon-only commands keep their full label as accessible name and tooltip.
 

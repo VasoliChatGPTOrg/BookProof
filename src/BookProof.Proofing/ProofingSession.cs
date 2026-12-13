@@ -70,6 +70,10 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
             ReferenceEquals( book, session.Project.After ) && version == session.ChangeVersion;
     }
 
+    internal bool InvalidDraft => _session?.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Error: not null } ) == true;
+
+    internal bool OcrDisabled => _session?.Workspace.Proofing.OcrProvider == OcrProofingProvider.Disabled;
+
     internal bool HasRevision => _session?.Project.After is { IsEpub: true };
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;

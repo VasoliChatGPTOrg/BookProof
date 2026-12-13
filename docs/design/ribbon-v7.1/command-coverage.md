@@ -271,15 +271,15 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Proofing / Check | `proof-check` | Revision | `StudioWindow.RunProofingAsync` | Implemented |
+| Proofing / Check | `proof-check` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented |
 | Proofing / Check scope / Entire book | `proof-scope-book` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Check scope / Current section | `proof-scope-section` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Check scope / Selection | `proof-scope-selection` | Revision, selected text or active finding | `StudioWindow.RibbonCommands` | Implemented |
 | Proofing / Live check | `proof-live` | Revision | `StudioWindow.ToggleLiveProofing` | Implemented |
-| Checks / Spelling | `proof-spelling` | Revision | `StudioWindow.ProofingRun` | Implemented [#285](https://github.com/VasoliChatGPTOrg/BookProof/issues/285) |
-| Checks / Grammar | `proof-grammar` | Revision | `StudioWindow.ProofingRun` | Implemented [#286](https://github.com/VasoliChatGPTOrg/BookProof/issues/286) |
-| Checks / Typography | `proof-typography` | Revision | `StudioWindow.Validation` | Implemented [#287](https://github.com/VasoliChatGPTOrg/BookProof/issues/287) |
-| Checks / OCR errors | `proof-ocr` | Revision | `StudioWindow.ShowOcrProofingAsync` | Implemented |
+| Checks / Spelling | `proof-spelling` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented [#285](https://github.com/VasoliChatGPTOrg/BookProof/issues/285) |
+| Checks / Grammar | `proof-grammar` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented [#286](https://github.com/VasoliChatGPTOrg/BookProof/issues/286) |
+| Checks / Typography | `proof-typography` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented [#287](https://github.com/VasoliChatGPTOrg/BookProof/issues/287) |
+| Checks / OCR errors | `proof-ocr` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented |
 | Checks / Proofing options | `proof-options` | Revision | `StudioWindow.EditProofingSettingsAsync` | Implemented |
 | Checks / Proofing rules | `proof-rules` | Revision | `StudioWindow.EditProofingRulesAsync` | Implemented |
 | Language / Selection language | `element-language` | Revision, selected text or active finding | `StudioWindow.ParagraphCommands` | Implemented |
@@ -303,7 +303,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Text cleanup / Normalize typography | `typography` | Revision, selected text or active finding | `StudioWindow.Typography` | Implemented |
 | Text cleanup / Cleanup / Unicode normalization | `cleanup-unicode` | Revision | `StudioWindow.Validation` | Implemented [#307](https://github.com/VasoliChatGPTOrg/BookProof/issues/307) |
 | Text cleanup / Cleanup / Whitespace cleanup | `cleanup-whitespace` | Revision | `StudioWindow.Validation` | Implemented [#308](https://github.com/VasoliChatGPTOrg/BookProof/issues/308) |
-| Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `StudioWindow.PreviewProofingLigaturesAsync` | Implemented |
+| Text cleanup / Cleanup / Ligatures | `cleanup-ligatures` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented |
 | Text cleanup / Cleanup / Mixed alphabets | `cleanup-mixed` | Revision | `StudioWindow.Validation` | Implemented [#309](https://github.com/VasoliChatGPTOrg/BookProof/issues/309) |
 | Text cleanup / Cleanup / Repeated text | `cleanup-repeated` | Revision | `StudioWindow.Validation` | Implemented [#310](https://github.com/VasoliChatGPTOrg/BookProof/issues/310) |
 | Text cleanup / Cleanup / Confusable characters | `cleanup-confusables` | Revision | `StudioWindow.Validation` | Implemented [#311](https://github.com/VasoliChatGPTOrg/BookProof/issues/311) |

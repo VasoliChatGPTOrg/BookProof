@@ -60,6 +60,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
+                             ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
@@ -96,6 +97,9 @@ class CommandMatrixTests(unittest.TestCase):
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
+                ('Review', 'cleanup-ligatures', 'cleanup-ligatures', 1, 'BookProof.Proofing/ProofingScanCommands.cs'),
+                ('Review', 'proof-ocr', 'proof-typography', 4, 'BookProof.Proofing/ProofingScanCommands.cs'),
+                ('Review', 'proof-check', 'proof-check', 1, 'BookProof.Proofing/ProofingScanCommands.cs'),
                 ('Review', 'issue-navigation', 'issue-navigation', 1, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Review', 'proof-options', 'manage-dictionaries', 7, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
                 ('RibbonDictionaries', 'import-dictionary', 'export-dictionary', 2, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
@@ -342,6 +346,25 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertFalse(command_matrix.bound_table_commands(edited))
+
+    def test_scan_commands_require_the_shared_router_and_each_exact_provider_key(self):
+        # #646, #632 and #285–287. A combined run cannot substitute for a provider-specific action.
+        owner, panel = command_matrix.PROOFING_SCAN, command_matrix.SCAN_PANEL
+        start, editing, typography = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL, command_matrix.TYPOGRAPHY
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing, typography)}
+        names = ('Check', 'Ocr', 'Spelling', 'Grammar', 'Typography', 'Ligatures')
+        expected = {'ProofingScanCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_proofing_scans(sources))
+        for name in names:
+            call = 'router.Register( ' + name + ','
+            edited = {**sources, owner: sources[owner].replace(call, '// ' + call)}
+            self.assertEqual(expected - {'ProofingScanCommands.' + name}, command_matrix.bound_proofing_scans(edited))
+        for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                           (editing, 'RegisterTypographyCommands();'), (typography, 'RegisterProofingScans();'),
+                           (panel, 'commands.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_proofing_scans(edited))
 
     def test_proofing_settings_require_their_own_subscription_and_exact_bindings(self):
         # #646/#471 and #297 (42e8bd88). A dictionary prefix cannot register either of the two word scopes.

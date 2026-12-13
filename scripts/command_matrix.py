@@ -79,6 +79,9 @@ ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
+PROOFING_SCAN = PROOFING_COMMANDS.with_name('ProofingScanCommands.cs')
+SCAN_PROJECTION = ('.. ProofingScanCommands.Combined.Select( command => new CommandDefinition( command.Id,\n'
+                   '            UiText.Lookup( command.TitleKey ), UiText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),')
 PROOFING_SETTINGS = PROOFING_COMMANDS.with_name('ProofingSettingsCommands.cs')
 EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
 TABLE_PANEL = EDITING_PANEL.with_name('StudioWindow.TableEditing.cs')
@@ -86,6 +89,7 @@ LIST_PANEL = EDITING_PANEL.with_name('StudioWindow.ListEditing.cs')
 SOURCE_PANEL = EDITING_PANEL.with_name('StudioWindow.SourceEditing.cs')
 TYPOGRAPHY = EDITING_PANEL.parent / 'Typography/StudioWindow.Typography.cs'
 PROOFING_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingNavigation.cs')
+SCAN_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingRun.cs')
 PROOFING_OPTIONS = TYPOGRAPHY.with_name('StudioWindow.ProofingOptions.cs')
 EDITING_STARTUP = ROOT / 'src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs'
 PROBLEM_GROUP = '_commandRouter.RegisterContentGroup( RegisterProblemNavigation );'
@@ -359,6 +363,14 @@ def bound_source_commands(sources):
                 and binds_every_id(sources[SOURCE_COMMANDS], 'Definitions'))
 
 
+def bound_proofing_scans(sources):
+    """The scan adapter belongs to the shared content subscription alongside result navigation."""
+    if not editing_adapter(sources, PROOFING_SCAN, SCAN_PANEL,
+                           (EDITING_PANEL, 'RegisterTypographyCommands();'), (TYPOGRAPHY, 'RegisterProofingScans();')):
+        return set()
+    return exact_module_bindings(PROOFING_SCAN, sources)
+
+
 def bound_proofing_settings(sources):
     """Proofing settings are a separate editing subscription from result navigation."""
     if not editing_adapter(sources, PROOFING_SETTINGS, PROOFING_OPTIONS,
@@ -459,6 +471,8 @@ def feature_entries():
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
+                                            (PROOFING_SCAN, 'Cleanup', 'Review', False),
+                                            (PROOFING_SCAN, 'Providers', 'Review', False),
                                             (PROOFING_SETTINGS, 'Preferences', 'Review', False),
                                             (PROOFING_SETTINGS, 'Files', 'RibbonDictionaries', False),
                                             (PROOFING_SETTINGS, 'Terms', 'Review', False),
@@ -507,6 +521,7 @@ def projected_commands():
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
         QUEUE_PROJECTION: ('ChangeQueueCommands.Navigation', [(key, 'Compare') for key in portable_commands(QUEUE_COMMANDS, 'Navigation')]),
+        SCAN_PROJECTION: ('ProofingScanCommands.Combined', [(key, 'Review') for key in portable_commands(PROOFING_SCAN, 'Combined')]),
         REVIEW_PROJECTION: ('ReviewCommands.Acceptance', [(key, 'Compare') for key in portable_commands(REVIEW_COMMANDS, 'Acceptance')]),
         SYNC_PROJECTION: ('SyncCommands.Alignment', [(key, 'Synchronization') for key in portable_commands(SYNC_COMMANDS, 'Alignment')]),
         TAB_PROJECTION: ('DocumentTabCommands.Navigation', [(key, 'Documents') for key in portable_commands(TAB_COMMANDS, 'Navigation')]),
@@ -703,6 +718,8 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_proofing_commands(sources):
         registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
+    if commands := bound_proofing_scans(sources):
+        registrations.setdefault(PROOFING_SCAN, set()).update(commands)
     if commands := bound_proofing_settings(sources):
         registrations.setdefault(PROOFING_SETTINGS, set()).update(commands)
     if bound_table_commands(sources):

@@ -82,7 +82,7 @@ None.
 | `copy-formatting` | Edit | `StudioWindow.CharacterFormatting.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `apply-formatting` | Edit | `StudioWindow.CharacterFormatting.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `typography` | Edit | `StudioWindow.Typography.cs` | `PrintRibbonCommands.cs`<br>`SourceContextMenu.cs`<br>`StudioWindow.ReadingRibbons.cs`<br>`ProofingRibbon.cs`<br>`CompareRibbon.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Typography.cs`<br>`Program.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `cleanup-ligatures` | Review | `StudioWindow.Typography.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `cleanup-ligatures` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-sub` | Font | `StudioWindow.InlineFormatting.cs` | `EditRibbon.cs` | `GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-super` | Font | `StudioWindow.InlineFormatting.cs` | `EditRibbon.cs` | `GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `change-case` | TypographyGroup | `StudioWindow.Typography.cs` | `ProofingRibbon.cs`<br>`EditRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
@@ -116,10 +116,10 @@ None.
 | `element-language` | Language | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ProofingRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.TextInspector.cs` | ribbon-v7.1 |
 | `detect-language` | Review | `StudioWindow.SourceEditing.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
 | `proof-no-language` | Review | `StudioWindow.Typography.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
-| `proof-ocr` | Review | `StudioWindow.Typography.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
-| `proof-spelling` | Review | `StudioWindow.Typography.cs` | `ProofingRibbon.cs` | `GuiSuite.LanguageProofing.cs` | ribbon-v7.1 |
-| `proof-grammar` | Review | `StudioWindow.Typography.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
-| `proof-typography` | Review | `StudioWindow.Typography.cs` | `ProofingRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.TypographyProofing.cs` | ribbon-v7.1 |
+| `proof-ocr` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1 |
+| `proof-spelling` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.LanguageProofing.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1 |
+| `proof-grammar` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1 |
+| `proof-typography` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.TypographyProofing.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1 |
 | `proof-options` | Review | `ProofingSettingsCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1 |
 | `proof-live` | Review | `ProofingSettingsCommands.cs` | `StudioWindow.RibbonCommands.cs`<br>`ProofingRibbon.cs` | `GuiSuite.LiveProofing.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1 |
 | `proof-rules` | Review | `ProofingSettingsCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1 |
@@ -132,7 +132,7 @@ None.
 | `export-dictionary` | RibbonDictionaries | `ProofingSettingsCommands.cs` | `ToolPanels.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ProofingDictionaryFiles.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `add-project-word` | Review | `ProofingSettingsCommands.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`ProofingRibbon.cs` | `GuiSuite.ProofingDictionaries.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `add-personal-word` | Review | `ProofingSettingsCommands.cs` | `ToolPanels.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`ProofingRibbon.cs` | `GuiSuite.ProofingDictionaries.cs`<br>`GuiSuite.ProofingDictionariesPanel.cs`<br>`GuiSuite.ProofingDictionaryFiles.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `proof-check` | Review | `StudioWindow.Typography.cs` | `ToolPanels.cs`<br>`ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
+| `proof-check` | Review | `ProofingScanCommands.cs` | `ToolPanels.cs`<br>`ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1 |
 | `issue-navigation` | Review | `ProofingCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.LiveProofing.cs`<br>`GuiSuite.ProofingDictionaries.cs`<br>`GuiSuite.ProofingLanguages.cs`<br>`GuiSuite.ProofingReplacements.cs`<br>`GuiSuite.TextTransforms.cs`<br>`ProofingSuite.cs` | ribbon-v7.1 |
 | `ignore-once` | Review | `StudioWindow.Typography.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`ProofingRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.TextTransforms.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `ignore-all` | Review | `StudioWindow.Typography.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.RibbonPanels.cs`<br>`ProofingRibbon.cs` | `GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.TextTransforms.cs` | ribbon-v7.1, ribbon-v8.2 |

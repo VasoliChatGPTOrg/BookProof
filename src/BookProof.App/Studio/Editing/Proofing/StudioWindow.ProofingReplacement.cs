@@ -113,7 +113,7 @@ public sealed partial class StudioWindow
         {
             Book = book,
             Version = Session.ChangeVersion,
-            Sources = [ .. request.Sources.Select( source => Map( source, byPath.GetValueOrDefault( source.Path ) ) ) ]
+            Sources = [ .. request.Sources.Select( source => source.Rebase( byPath.GetValueOrDefault( source.Path ) ) ) ]
         };
         var language = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var remaining = queue.Open.Where( finding => !byPath.ContainsKey( finding.Path ) ).ToArray();
@@ -124,8 +124,7 @@ public sealed partial class StudioWindow
         try
         {
             var recounted = await Task.Run( () => replacedSources
-                .SelectMany( source =>
-                        source.Included( ProofingRun.Inspect( source.Path, source.Text, source.Anchor, source.Active, language, queue.Settings, providers, ct ), finding => finding.Range ) )
+                .SelectMany( source => source.Inspect( language, queue.Settings, providers, ct ) )
                 .Concat( remaining )
                 .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
                 ct );
@@ -158,12 +157,5 @@ public sealed partial class StudioWindow
                 Range = new( start, change.MapOffset( finding.Range.Offset + finding.Range.Length ) - start )
             };
         }
-
-        static ScopedProofingSource Map( ScopedProofingSource source, SourceFileTransformation? change ) => change is null ? source : source with
-        {
-            Text = change.After,
-            Anchor = change.MapOffset( source.Anchor ),
-            Active = change.MapOffset( source.Active )
-        };
     }
 }

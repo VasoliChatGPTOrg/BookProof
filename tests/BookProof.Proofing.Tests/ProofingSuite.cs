@@ -141,6 +141,7 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
             Check( view.Filters( "custom" ) == default && !view.EnterWorkspace( "custom" ) );
         } );
         await SettingsCommands( factory );
+        await ScanCommands( factory );
         return Complete();
 
         Task WithView( string name, Func<EditingSession, ProofingSession, CommandRegistry<ICommandDeclaration>, Task> run ) => Test( name,

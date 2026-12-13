@@ -1588,6 +1588,26 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Proofing checks and chapter scans (#646, #285, #286, #287, #602)
+
+Proofing registers Check, the three individual language and typography
+checks, OCR and scoped ligature cleanup. A single-provider check changes
+only the settings of that run. It preserves the project's checkboxes for
+the next combined run. OCR requires an enabled provider. All six actions
+reject invalid revision drafts and check the selected scope again at use.
+
+Full scans, live checks, OCR previews and recounts after a replacement use
+the same chapter snapshot. An exclusion must match the path, source
+fingerprint and finding range. The package preserves reading order and
+checks cancellation again after the last progress callback. The host
+still supplies dictionaries, captures drafts and selection, presents
+dialogs and admits only current results to the findings registry.
+
+Against `4daf1287` the affected host files go from 11,820 syntax tokens
+and 1,028 code lines to 11,074 and 971. Including Proofing gives 12,892
+tokens and 1,198 lines. The combined 95th percentile stays at 27 tokens
+per line. Lines above the density limit drop from two to one.
+
 ### Built-in layouts and work modes (#646, #647, #357)
 
 Shell owns the three preset commands, Save, Reset, Edit, Compare and the two

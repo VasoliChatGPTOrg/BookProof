@@ -306,12 +306,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "proof-no-language", EditProofingExclusionAsync, EditProofingExclusionsUnavailable );
         _commandRouter.Register( "ignore-once", IgnoreProofingOccurrence, IgnoreProofingUnavailable );
         _commandRouter.Register( "ignore-all", IgnoreMatchingProofingIssuesAsync, IgnoreProofingUnavailable );
-        _commandRouter.Register( "proof-check", RunProofingAsync, ProofingScopeUnavailable );
-        _commandRouter.Register( "proof-spelling", RunSpellingProofingAsync, ProofingScopeUnavailable );
-        _commandRouter.Register( "proof-grammar", RunGrammarProofingAsync, ProofingScopeUnavailable );
-        _commandRouter.Register( "proof-typography", RunTypographyProofingAsync, ProofingScopeUnavailable );
-        _commandRouter.Register( "proof-ocr", ShowOcrProofingAsync, OcrProofingUnavailable );
-        _commandRouter.Register( "cleanup-ligatures", PreviewProofingLigaturesAsync, ProofingScopeUnavailable );
+        RegisterProofingScans();
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
         _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );
