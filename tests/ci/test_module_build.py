@@ -361,7 +361,8 @@ class ModuleBuildTests(unittest.TestCase):
         # #648 adds the scoped plan participant to the exact consumers from 8d6e2187.
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
-                          'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting', *layouts},
+                          'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
+                          'BookProof.Module.Proofing', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -398,6 +399,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_style_worker_is_independent_of_layout_and_editor(self):
         # #648 (c30f79b4) and #667. Draft cleanup belongs to Formatting even without the Styles workspace.
         self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles')
+
+    def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
+        # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
+        self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

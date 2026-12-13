@@ -128,6 +128,11 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def proofing_command_keys():
+    """#646 and #602. Command text follows the current host locale in all workspaces."""
+    return module_command_keys('BookProof.Proofing/ProofingCommands.cs')
+
+
 def reading_command_keys():
     """#646, #437 and #438. Each reading tool supplies its reason to the common view check."""
     keys = module_command_keys('BookProof.Reading/ReadingAvailability.cs')
@@ -156,11 +161,20 @@ def book_search_keys():
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
-               reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys, reading_command_keys),
+               reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
+               reading_command_keys, proofing_command_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_proofing_navigation_titles_and_reasons_resolve_through_the_host(self):
+        # #646, #477 and #464 (fe4c1153). Each unavailable action must have a current localized explanation.
+        keys = proofing_command_keys()
+        self.assertEqual({'RibbonNavigateProofingIssues', 'RibbonPreviousIssue', 'RibbonNextIssue',
+                          'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'ProofingQueueRequiresCheck',
+                          'SelectProofingIssueFirst'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_reading_titles_and_reasons_resolve_through_the_host(self):
         # #646 and #477. Preserve the ten command titles and five distinct reasons from 8ee967aa.
         keys = reading_command_keys()

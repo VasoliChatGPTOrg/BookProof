@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Vipl.BookProof.Automation;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Proofing;
 using Vipl.BookProof.Reading;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
@@ -31,8 +32,9 @@ internal static class StudioCommandCatalog
         CommandCatalog.VerifyPlacements( definitions, placements );
     }
 
-    private static IEnumerable<CommandDefinition> ReadingEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: true ) );
+    private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category,
+        bool refreshOnContentChange = false ) =>
+        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: refreshOnContentChange ) );
 
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
@@ -110,15 +112,14 @@ internal static class StudioCommandCatalog
         new( "add-project-word", UiText.RibbonProjectDictionary, UiText.Review, Icon: "plus" ),
         new( "add-personal-word", UiText.RibbonPersonalDictionary, UiText.Review, Icon: "plus" ),
         new( "proof-check", UiText.RibbonCheck, UiText.Review, Tone: CommandTone.Success, Icon: "spelling" ),
-        new( "issue-navigation", UiText.RibbonNavigateProofingIssues, UiText.Review, Icon: "list" ),
+        .. FeatureEntries( ProofingCommands.Panel, UiText.Review ),
         new( "ignore-once", UiText.RibbonIgnoreOnce, UiText.Review, Icon: "skip" ),
         new( "ignore-all", UiText.RibbonIgnoreAll, UiText.Review, Icon: "skip" ),
         new( "replace-proof-issue", UiText.RibbonReplaceProofingSuggestion, UiText.Review, Icon: "replace" ),
         new( "replace-all-proof", UiText.RibbonReplaceAllMatchingFindings, UiText.Review, Icon: "replace" ),
         new( "replace-listed-proof", UiText.RibbonAcceptListedSuggestions, UiText.Review, Icon: "replace" ),
         new( "manage-ignore", UiText.RibbonManageIgnoreList, UiText.Review, Icon: "skip" ),
-        new( "proof-issue-previous", UiText.RibbonPreviousIssue, UiText.Review, Icon: "previous" ),
-        new( "proof-issue-next", UiText.RibbonNextIssue, UiText.Review, Icon: "next" ),
+        .. FeatureEntries( ProofingCommands.Steps, UiText.Review ),
         new( "document-language", UiText.SetCurrentHTMLDocumentLanguage, UiText.Language, Icon: "typography" ),
         new( "layout-edit", UiText.LoadSavedEditWorkspaceLayout, UiText.Workspace, Icon: "edit" ),
         new( "layout-compare", UiText.LoadSavedCompareWorkspaceLayout, UiText.Workspace, Icon: "compare" ),
@@ -154,13 +155,13 @@ internal static class StudioCommandCatalog
         new( "source-view-preferences", UiText.CodeAndSplitPreferences2, UiText.View, Icon: "settings" ),
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),
         new( "reset-document-view", UiText.ResetDocumentPaperAndZoom, UiText.View ),
-        .. ReadingEntries( BookmarkCommands.Definitions, UiText.View ),
-        .. ReadingEntries( AnnotationCommands.Creation, UiText.RibbonAnnotations ),
+        .. FeatureEntries( BookmarkCommands.Definitions, UiText.View, true ),
+        .. FeatureEntries( AnnotationCommands.Creation, UiText.RibbonAnnotations, true ),
         new( "ink-pen", UiText.InkPenCommandTitle, UiText.RibbonAnnotations, Icon: "edit" ),
         new( "ink-pencil", UiText.InkPencilCommandTitle, UiText.RibbonAnnotations, Icon: "edit" ),
         new( "ink-marker", UiText.InkMarkerCommandTitle, UiText.RibbonAnnotations, Icon: "text-color" ),
         new( "ink-eraser", UiText.InkEraserCommandTitle, UiText.RibbonAnnotations, Icon: "trash" ),
-        .. ReadingEntries( AnnotationCommands.Selection, UiText.RibbonAnnotations ),
+        .. FeatureEntries( AnnotationCommands.Selection, UiText.RibbonAnnotations, true ),
         new( "annotations-show", UiText.RibbonShowAnnotations, UiText.RibbonAnnotations, Icon: "eye" ),
         new( "annotation-margin-none", UiText.AnnotationMarginNone, UiText.RibbonAnnotations ),
         new( "annotation-margin-left", UiText.AnnotationMarginLeft, UiText.RibbonAnnotations ),

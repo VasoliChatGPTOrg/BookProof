@@ -68,6 +68,9 @@ class CommandMatrixTests(unittest.TestCase):
         # #646: count both focus groups even if one is missing from the palette.
         focus = command_matrix.PANEL_FOCUS.read_text(encoding='utf-8')
         definitions.extend(re.findall(r'^\s*new\( "', focus, re.MULTILINE))
+        # #646 and #602. Count the proofing palette tables separately from the six ribbon-only category choices.
+        proofing = command_matrix.PROOFING_COMMANDS.read_text(encoding='utf-8')
+        definitions.extend(re.findall(r'^\s*\( \w+, "\w+", "[a-z0-9-]+" \)', proofing, re.MULTILINE))
         identifiers = [row['id'] for row in self.rows]
         self.assertEqual(len(definitions), len(identifiers))
         self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')
@@ -81,6 +84,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
+                ('Review', 'issue-navigation', 'issue-navigation', 1, 'BookProof.Proofing/ProofingCommands.cs'),
+                ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.App/Studio/Editing/StudioWindow.TableEditing.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
                  'BookProof.Findings/ProblemFilterCommands.cs'),
@@ -126,6 +131,23 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(path=path, change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, dict(command_matrix.bound_reading_commands(edited)))
+
+    def test_proofing_navigation_follows_the_editing_subscription(self):
+        # #646 and #464 (b89563e3). Reveal is an exact panel command independent of the palette.
+        owner, panel = command_matrix.PROOFING_COMMANDS, command_matrix.PROOFING_PANEL
+        start, editing, typography = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL, command_matrix.TYPOGRAPHY
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing, typography)}
+        expected = {'ProofingCommands.' + name for name in ('Show', 'Previous', 'Next', 'Reveal')}
+        self.assertEqual(expected, command_matrix.bound_proofing_commands(sources))
+        for path, old, new, remaining in (
+                (start, 'RegisterContentGroup( RegisterEditingCommands', 'RegisterGroup( RegisterEditingCommands', set()),
+                (editing, 'RegisterTypographyCommands();', 'Other();', set()),
+                (typography, 'RegisterProofingNavigation();', '// RegisterProofingNavigation();', set()),
+                (panel, 'ProofingTools.Register( _commandRouter,', 'ProofingTools.Register( other,', set()),
+                (owner, 'router.Register( Previous,', 'router.RegisterPrefix( Previous,', expected - {'ProofingCommands.Previous'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, command_matrix.bound_proofing_commands(edited))
 
     def test_problem_navigation_needs_the_content_group_and_exact_shared_router_handlers(self):
         # #471, #646 and #470 (ce2f3dd1, ad637116). A placement or a similarly named prefix cannot navigate.

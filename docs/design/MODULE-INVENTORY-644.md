@@ -1588,6 +1588,30 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Proofing navigation and filters (#646, #602, #464)
+
+Proofing owns the three palette declarations, the panel's reveal action
+and six exact filter bindings. Registration still flows through the
+editing content group on the shared router. Each invocation checks the
+current document view. Filters need an EPUB revision, navigation needs
+a current result and reveal also needs a listed row. A resolved row
+can still be revealed at its corrected location.
+
+The participant keeps the search and category per workspace, including
+separate custom layouts based on the same workspace. The registry keeps
+one check result. The view applies category, resolution, rule and language
+constraints. Studio supplies localized row text, checks dictionary terms
+and restores the editor selection. The counter now uses the same filtered
+list as the table, avoiding a second scan during each refresh.
+
+Proofing depends on Core and Composition. Changing its navigation leaves
+the Findings package, ribbon and workspace layouts reusable. Live checks,
+proofing providers and dictionary management remain separate migration
+work. Against `7b77a439`, the four desktop files go from 10,214 syntax
+tokens and 773 code lines to 9,865 and 722. Including the new module
+the total is 10,923 tokens and 854 code lines. The 95th percentile falls
+from 29 to 28 tokens per line.
+
 ### Bookmark and annotation commands (#646, #437, #438)
 
 Reading declares four bookmark and six annotation commands. The two

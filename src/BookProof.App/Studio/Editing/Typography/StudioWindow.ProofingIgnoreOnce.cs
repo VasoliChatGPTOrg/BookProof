@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private string? ProofingActionUnavailable( FindingAction action )
     {
-        if ( ListedProofingIssueUnavailable() is { } unavailable )
+        if ( ProofingTools.SelectionUnavailable() is { } unavailable )
             return unavailable;
         if ( CurrentProofingQueue?.Find( _activeProofingIssue! ) is not { } finding )
             return UiText.SelectProofingIssueFirst;

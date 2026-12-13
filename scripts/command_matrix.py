@@ -47,6 +47,11 @@ BOOKMARK_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Bookma
 ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
+PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
+EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
+TYPOGRAPHY = EDITING_PANEL.parent / 'Typography/StudioWindow.Typography.cs'
+PROOFING_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingNavigation.cs')
+EDITING_STARTUP = ROOT / 'src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs'
 PROBLEM_GROUP = '_commandRouter.RegisterContentGroup( RegisterProblemNavigation );'
 PROBLEM_PROJECTION = ('.. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( '
                       'command.Id,\n            UiText.Lookup( command.TitleKey ), UiText.EPUB, ProblemShortcut( command.Id ), Icon: command.Icon ) ),')
@@ -184,6 +189,19 @@ def bound_reading_commands(sources):
             yield owner, exact_module_bindings(owner, sources)
 
 
+def bound_proofing_commands(sources):
+    """Trace the editing content group to the actual navigation adapter on the shared router."""
+    for path, call in ((EDITING_STARTUP, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                       (EDITING_PANEL, 'RegisterTypographyCommands();'), (TYPOGRAPHY, 'RegisterProofingNavigation();')):
+        if not re.search(r'^\s*' + re.escape(call), without_comments(sources[path]), re.MULTILINE):
+            return set()
+    adapter = without_comments(sources[PROOFING_PANEL])
+    if not re.search(r'\bProofingCommands ProofingTools =>', adapter) or not re.search(
+            r'\bvoid RegisterProofingNavigation\(\) => ProofingTools\.Register\( _commandRouter,', adapter):
+        return set()
+    return exact_module_bindings(PROOFING_COMMANDS, sources)
+
+
 def bound_problem_navigation(sources):
     """Require both the startup subscription and its adapter to the displayed list."""
     startup = without_comments(sources[PROBLEM_STARTUP])
@@ -231,13 +249,16 @@ def portable_commands(path, table=None):
     return [ids[key] for key in entries]
 
 
-def reading_entries():
-    """Keep the ink tools between the two annotation groups in the palette."""
-    for owner, table, category in ((BOOKMARK_COMMANDS, 'Definitions', 'View'),
-                                   (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations'),
-                                   (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations')):
+def feature_entries():
+    """Resolve each group at its palette position, preserving its content refresh policy."""
+    for owner, table, category, refresh in ((BOOKMARK_COMMANDS, 'Definitions', 'View', True),
+                                            (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
+                                            (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
+                                            (PROOFING_COMMANDS, 'Panel', 'Review', False),
+                                            (PROOFING_COMMANDS, 'Steps', 'Review', False)):
         group = f'{owner.stem}.{table}'
-        marker = f'.. ReadingEntries( {group}, UiText.{category} ),'
+        argument = ', true' if refresh else ''
+        marker = f'.. FeatureEntries( {group}, UiText.{category}{argument} ),'
         yield marker, (group, [(identifier, category) for identifier in portable_commands(owner, table)])
 
 
@@ -262,7 +283,7 @@ def projected_commands():
 
     return {
         **{f'.. {name},': (name, entries) for name, entries in focus.items()},
-        **dict(reading_entries()),
+        **dict(feature_entries()),
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
@@ -427,7 +448,7 @@ def command_test_text(code):
     def identifiers(pattern):
         return re.sub(r'\( ("[a-z0-9-]+"), "\w+", "[a-z0-9-]+" \)', r'\1', pattern[0])
 
-    return re.sub(r'\b\w+Commands\.(?:Definitions|Creation|Selection) is \[[^\]]*\]', identifiers, code)
+    return re.sub(r'\b\w+Commands\.(?:Definitions|Creation|Selection|Panel|Steps) is \[[^\]]*\]', identifiers, code)
 
 
 def rows():
@@ -448,6 +469,8 @@ def rows():
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_proofing_commands(sources):
+        registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
     if commands := bound_validation_runs(sources):
         registrations.setdefault(VALIDATION_RUNS, set()).update(commands)
     if groups := bound_filter_commands(sources):

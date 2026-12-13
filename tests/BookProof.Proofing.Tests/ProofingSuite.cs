@@ -1,0 +1,159 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.TestFixtures;
+
+namespace Vipl.BookProof.Proofing.Tests;
+
+internal sealed class ProofingSuite : BookFixtureSuite
+{
+    private const string Chapter = "first.xhtml";
+
+    private static async Task<EditingSession> Open()
+    {
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, await ChapterBook( ( Chapter, "<p lang='en'>First paragraph</p>" ) ) );
+        session.Workspace.Workspace = WorkspaceKind.Review;
+        return session;
+    }
+
+    private static Task Unexpected() => throw new InvalidOperationException();
+
+    internal async Task<int> RunAsync()
+    {
+        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
+        var factory = host.GetRequiredService<IServiceScopeFactory>();
+
+        // #646 and #471. Preserve the three palette entries from 7b77a439 and keep the panel and ribbon actions exact.
+        await Test( "The navigation group contains ten exact handlers and keeps the three catalog entries",
+            () =>
+        {
+            Check( ProofingCommands.Panel is [ ( "issue-navigation", "RibbonNavigateProofingIssues", "list" ) ] );
+            Check( ProofingCommands.Steps is [
+                ( "proof-issue-previous", "RibbonPreviousIssue", "previous" ),
+                ( "proof-issue-next", "RibbonNextIssue", "next" )
+            ] );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ProofingCommands commands = new( () => null, () => null, () => true, () => true, key => key );
+            var ids = commands.Register( router, Unexpected, _ => Unexpected(), Unexpected, () => throw new InvalidOperationException() );
+            Check( ids is [
+                "issue-navigation", "proof-issue-previous", "proof-issue-reveal", "proof-issue-next", "proof-filter-all",
+                "proof-filter-spelling", "proof-filter-grammar", "proof-filter-ocr", "proof-filter-typography", "proof-filter-unresolved"
+            ] );
+            Check( ids.All( id => router.Unavailable( id ) == "WorkspaceNotIncluded" ) );
+            Check( !router.HasHandler( "proof-filter-unknown" ) && !router.HasHandler( "proof-issue-unknown" ) );
+            return Task.CompletedTask;
+        } );
+
+        // #602 (827e427b) and #648. Workspace selection is local to a view even when two views share the same book.
+        await WithView( "Custom layouts retain separate query and category without changing the session or another window",
+            async ( session, view, router ) =>
+        {
+            using var peer = new SessionScope<EditingSession>( factory, session );
+            var second = peer.Find<ProofingSession>()!;
+            var version = session.ChangeVersion;
+            Check( view.EnterWorkspace( null ) && !view.EnterWorkspace( null ) );
+            view.SetSearch( null, "ﬀ" );
+            Check( await router.ExecuteAsync( "proof-filter-spelling" ) is null );
+            Check( view.Filters( null ) == new ProofingFilters( ProofingFilter.Spelling, "ﬀ" ) );
+            Check( second.Filters( null ) == default );
+            session.Workspace.Workspace = WorkspaceKind.Structure;
+            Check( view.EnterWorkspace( null ) && view.Filters( null ) == default );
+            view.SetSearch( null, "ﬃ" );
+            session.Workspace.Workspace = WorkspaceKind.Review;
+            Check( view.EnterWorkspace( null ) && view.Filters( null ).Search == "ﬀ" );
+            Check( await router.ExecuteAsync( "proof-filter-all" ) is null );
+            Check( view.Filters( null ) == new ProofingFilters( ProofingFilter.All, "ﬀ" ) );
+            Check( view.EnterWorkspace( "first" ) && view.Filters( "first" ) == default );
+            view.SetSearch( "first", "term" );
+            Check( view.EnterWorkspace( "second" ) && view.Filters( "second" ) == default );
+            Check( view.EnterWorkspace( "first" ) && view.Filters( "first" ).Search == "term" );
+            Check( session.ChangeVersion == version && !session.CanUndo );
+        } );
+
+        // #464 (fe4c1153) and #602. Resolution and language/rule exclusions must agree with the panel and correction commands.
+        await WithView( "Each category keeps its own findings and respects rule and language exclusions",
+            async ( session, view, router ) =>
+        {
+            var state = session.Workspace;
+            ProofingDiagnostic item = new( Chapter, new( 2, 1 ), "x", Language: "en" );
+            foreach ( var kind in Enum.GetValues<ProofingDiagnosticKind>() )
+            {
+                Check( await router.ExecuteAsync( "proof-filter-" + kind.ToString().ToLowerInvariant() ) is null );
+                var filters = view.Filters( null );
+                foreach ( var candidate in Enum.GetValues<ProofingDiagnosticKind>() )
+                {
+                    var diagnostic = item with
+                    {
+                        Kind = candidate
+                    };
+                    Check( filters.Includes( state, diagnostic, false ) == ( candidate == kind ) );
+                }
+            }
+            var ocr = item with
+            {
+                OcrArtifact = OcrArtifact.LineWrap
+            };
+            Check( await router.ExecuteAsync( "proof-filter-ocr" ) is null );
+            Check( view.Filters( null ).Includes( state, ocr, true ) );
+            state.DisabledProofingRules.Add( new( ProofingRuleKind.OcrLineWrap, "en" ) );
+            Check( !view.Filters( null ).Includes( state, ocr, true ) );
+            Check( await router.ExecuteAsync( "proof-filter-unresolved" ) is null );
+            var unresolved = view.Filters( null );
+            Check( unresolved.Includes( state, item, true ) && !unresolved.Includes( state, item, false ) );
+            state.DisabledProofingLanguages.Add( "EN" );
+            Check( !unresolved.Includes( state, item, true ) );
+        } );
+
+        // #646 and #464 (b89563e3). A live result may retire before the next command, independent of the filter.
+        await Test( "Navigation rechecks book, result and selection while filters only require the revision",
+            async () =>
+        {
+            var session = new EditingSession();
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var view = scope.Find<ProofingSession>()!;
+            var current = false;
+            var selected = false;
+            var refreshes = 0;
+            List<int> steps = [];
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ProofingCommands commands = new( () => view, () => "custom", () => current, () => selected, key => "sr " + key );
+            commands.Register( router, Unexpected, direction =>
+            {
+                steps.Add( direction );
+                return Task.CompletedTask;
+            }, () => Task.CompletedTask, () => refreshes ++ );
+            Check( await router.ExecuteAsync( "proof-filter-grammar" ) == "sr OpenARevisionEPUBFirst" );
+            session.SetBook( BookSide.Revision, ( await Open() ).Project.After! );
+            Check( await router.ExecuteAsync( "proof-filter-grammar" ) is null && refreshes == 1 );
+            Check( view.Filters( "custom" ).Category == ProofingFilter.Grammar && view.Filters( null ) == default );
+            Check( await router.ExecuteAsync( "issue-navigation" ) == "sr ProofingQueueRequiresCheck" );
+            current = true;
+            Check( await router.ExecuteAsync( "proof-issue-reveal" ) == "sr SelectProofingIssueFirst" );
+            selected = true;
+            Check( await router.ExecuteAsync( "proof-issue-reveal" ) is null );
+            Check( await router.ExecuteAsync( "proof-issue-previous" ) is null );
+            Check( await router.ExecuteAsync( "proof-issue-next" ) is null );
+            current = false;
+            Check( await router.ExecuteAsync( "proof-issue-next" ) == "sr ProofingQueueRequiresCheck" );
+            Check( steps.SequenceEqual( [ - 1, 1 ] ) );
+            scope.Dispose();
+            Check( view.Filters( "custom" ) == default && !view.EnterWorkspace( "custom" ) );
+        } );
+        return Complete();
+
+        Task WithView( string name, Func<EditingSession, ProofingSession, CommandRegistry<ICommandDeclaration>, Task> run ) => Test( name,
+            async () =>
+        {
+            var session = await Open();
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var view = scope.Find<ProofingSession>()!;
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ProofingCommands commands = new( () => view, () => null, () => false, () => false, key => key );
+            commands.Register( router, Unexpected, _ => Unexpected(), Unexpected, () =>
+            {
+            } );
+            await run( session, view, router );
+        } );
+    }
+}

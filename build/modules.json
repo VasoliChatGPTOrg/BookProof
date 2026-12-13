@@ -18,7 +18,7 @@
     "Formatting, typography and styles": ["BookProof.Module.Formatting"],
     "Rich content": [],
     "EPUB structure": [],
-    "Spelling and live proofing": [],
+    "Spelling and live proofing": ["BookProof.Module.Proofing"],
     "Findings": ["BookProof.Module.Findings"],
     "Automation and preparation": ["BookProof.Module.Automation"],
     "Publishing": []
@@ -329,6 +329,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Proofing",
+      "version": "1.0.0",
+      "project": "src/BookProof.Proofing/BookProof.Proofing.csproj",
+      "assets": ["lib/net11.0/BookProof.Proofing.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Proofing.Tests/BookProof.Proofing.Tests.csproj",
           "kind": "run",
           "macos": true
         }
