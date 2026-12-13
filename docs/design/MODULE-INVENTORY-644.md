@@ -1588,6 +1588,27 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Panel focus and workspace controls (#646, #471, #632)
+
+Shell supplies seven focus commands in their original two palette groups.
+A malformed target or an additional, initially hidden tool cannot acquire
+a focus handler from a prefix. The 31a8580e checks now read the declarations
+from Shell. They retain both palette slots and all negative binding cases.
+Startup must also reach the panel adapter through the workspace commands.
+
+The seven workspace controls include automatic layout, manual docking,
+Inspector hiding, column balance and keyboard focus, ribbon collapse and
+outline refresh. Automatic layout clears the current workspace pins and
+manual Inspector hiding before reflow. Column commands require a live
+divider. The host adapts the platform modifier for Find and ribbon
+collapse, keeps F5 specific to the explorer and awaits docking changes.
+Shell has no dependency on Avalonia or a particular workspace layout.
+
+Against `eb0e041a` the affected desktop files go from 10,263 syntax tokens
+and 1,079 code lines to 9,951 and 1,035. Including Shell gives 10,816
+tokens and 1,128 lines. Both 95th percentiles move from 24 to 25 tokens
+per line. The same four lines exceed the limit before and after.
+
 ### XHTML, stylesheet formatting and source tag edits (#646, #277, TD-84)
 
 SourceEditing owns seven palette commands and the three scope choices.

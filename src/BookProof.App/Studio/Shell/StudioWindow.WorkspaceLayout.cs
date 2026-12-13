@@ -750,13 +750,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RestoreAutomaticPanels()
-    {
-        State.NavigatorPinned = State.InspectorPinned = State.InspectorHidden = false;
-        ApplyResponsiveWorkspace();
-        GlobalStatus.Text = UiText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands;
-    }
-
     private void RegisterWorkspaceActivation()
     {
         StudioWorkspaces.Register( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable );
@@ -822,32 +815,20 @@ public sealed partial class StudioWindow
     /// <summary>Ribbon collapse, automatic and docked panels, source dividers, the outline and the tool and focus command families.</summary>
     private void RegisterPanelCommands()
     {
-        _commandRouter.Register( "collapse-ribbon", () => SetRibbonCollapsed( !State.RibbonCollapsed ) );
-        _commandRouter.Register( "auto-panels", RestoreAutomaticPanels );
-        _commandRouter.Register( "tool-docking", OpenToolDockOptions );
-        _commandRouter.Register( "hide-inspector", async () =>
-        {
-            if ( ToolDock is not null )
-            {
-                await ChangeToolDockAsync( "hide", "inspector" );
-            }
-            else
-            {
-                HideInspector();
-            }
-        } );
-        _commandRouter.Register( "balance-source-columns", BalanceSourceColumns, SourceColumnsUnavailable );
-        _commandRouter.Register( "focus-source-divider", FocusSourceDivider, SourceColumnsUnavailable );
-        _commandRouter.Register( "refresh-outline", () =>
-        {
-            RefreshBookOutline();
-            GlobalStatus.Text = UiText.BookOutlineRefreshedFromCurrentDrafts;
-        } );
+        PanelLayoutCommands layout = new( () => _closed ? null : WorkspaceSession, () => ActiveSourceColumns is not null, UiText.Lookup );
+        layout.Register( _commandRouter, new( SetRibbonCollapsed, ApplyResponsiveWorkspace, OpenToolDockOptions,
+            HideInspectorAsync, BalanceSourceColumns, FocusSourceDivider, RefreshBookOutline, status => GlobalStatus.Text = status ) );
         DockCommands.Register( _commandRouter, _runtime.Panels, ChangeToolDockAsync,
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         PanelFocusCommands.Register( _commandRouter, FocusToolAsync );
         RegisterPanelToggleCommands();
     }
 
-    private string? SourceColumnsUnavailable() => ActiveSourceColumns is null ? UiText.ShowAtLeastTwoSourceColumnsFirst : null;
+    private Task HideInspectorAsync()
+    {
+        if ( ToolDock is not null )
+            return ChangeToolDockAsync( "hide", InspectorPane );
+        HideInspector();
+        return Task.CompletedTask;
+    }
 }

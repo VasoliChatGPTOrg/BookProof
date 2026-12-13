@@ -138,6 +138,17 @@ def change_queue_keys():
     return module_command_keys('BookProof.Review/ChangeQueueCommands.cs')
 
 
+def panel_command_keys():
+    """#646 and #477. Titles come from both the default focus groups and panel layout actions."""
+    keys = set()
+    for table in ('PanelFocusCommands', 'PanelLayoutCommands'):
+        owner = f'BookProof.Shell/{table}.cs'
+        source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
+        keys.update(re.findall(r'new\( (?:\w+|"focus-[a-z-]+"), "(\w+)"', source))
+        keys.update(module_command_keys(owner))
+    return keys
+
+
 def layout_command_keys():
     """#646 and #477. Workspace presets and modes have translated labels independent of the gallery."""
     return module_command_keys('BookProof.Shell/LayoutCommands.cs')
@@ -265,7 +276,7 @@ DYNAMIC_KEY_RULES = {
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
                document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys),
 }
 
 
@@ -292,6 +303,16 @@ class SerbianCatalogTests(unittest.TestCase):
                           'RibbonSkipChange', 'RibbonMarkUnresolved', 'FirstVisibleChange', 'LastVisibleChange',
                           'ChangeSkipped', 'ChangeMarkedUnresolved', 'NoChangesMatchTheCurrentFilters',
                           'SelectAVisibleChangeFirst', 'ChangeAlreadyUnresolved'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_default_panel_focus_and_layout_actions_translate_their_captions_and_status(self):
+        # #646 and #477. The shell supplies seven focus captions, seven layout captions and four runtime messages.
+        keys = panel_command_keys()
+        self.assertEqual({'ChangesPanel', 'BookExplorerPanel', 'InspectorPanel', 'CorrectionPanel', 'ValidationPanel',
+                          'FindInEPUBPanel', 'PDFAlignmentPanel', 'DockFloatPinOrHideWorkspaceTools', 'HideInspector',
+                          'BalanceSourceColumns', 'ResizeSourceColumnsWithKeyboard', 'RefreshBookOutline', 'AutomaticPanelLayout',
+                          'CollapseOrExpandRibbon', 'WorkspaceNotIncluded', 'BookOutlineRefreshedFromCurrentDrafts',
+                          'ShowAtLeastTwoSourceColumnsFirst', 'AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_shell_layout_titles_and_availability_are_localizable(self):

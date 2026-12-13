@@ -85,6 +85,9 @@ class CommandMatrixTests(unittest.TestCase):
         # #646: count both focus groups even if one is missing from the palette.
         focus = command_matrix.PANEL_FOCUS.read_text(encoding='utf-8')
         definitions.extend(re.findall(r'^\s*new\( "', focus, re.MULTILINE))
+        # #646. Read the individual panel controls even if the host drops one of the six projections.
+        panel_layout = command_matrix.PANEL_LAYOUT.read_text(encoding='utf-8')
+        definitions.extend(re.findall(r'new\( \w+, "\w+"', panel_layout))
         # #646 and #602. Count the proofing palette tables separately from the six ribbon-only category choices.
         proofing = command_matrix.PROOFING_COMMANDS.read_text(encoding='utf-8')
         definitions.extend(re.findall(r'^\s*\( \w+, "\w+", "[a-z0-9-]+" \)', proofing, re.MULTILINE))
@@ -117,6 +120,12 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('Source', 'source-format-options', 'source-format-options', 1, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('Panels', 'tool-docking', 'tool-docking', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
+                ('Panels', 'hide-inspector', 'hide-inspector', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
+                ('Workspace', 'balance-source-columns', 'focus-source-divider', 2, 'BookProof.Shell/PanelLayoutCommands.cs'),
+                ('Panels', 'refresh-outline', 'refresh-outline', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
+                ('Panels', 'auto-panels', 'auto-panels', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
+                ('View', 'collapse-ribbon', 'collapse-ribbon', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
@@ -709,12 +718,27 @@ class CommandMatrixTests(unittest.TestCase):
             if row['id'] == 'stylesheet':
                 self.assertNotIn(command_matrix.relative(picker), row['placements'])
 
+    def test_panel_layout_does_not_inherit_focus_registrations(self):
+        # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.
+        owner, panel, start = command_matrix.PANEL_LAYOUT, command_matrix.WORKSPACE_HOST, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        expected = {'PanelLayoutCommands.' + key for key in ('Dock', 'Hide', 'Balance', 'Divider', 'Collapse', 'Automatic', 'Refresh')}
+        self.assertEqual(expected, command_matrix.bound_panel_layout(sources))
+        for key in expected:
+            call = 'router.Register( ' + key.split('.')[1] + ','
+            edited = {**sources, owner: sources[owner].replace(call, '// ' + call)}
+            self.assertEqual(expected - {key}, command_matrix.bound_panel_layout(edited))
+        for path, call in ((start, 'RegisterWorkspaceCommands();'), (panel, 'RegisterPanelCommands();'),
+                           (panel, 'layout.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                self.assertEqual(set(), command_matrix.bound_panel_layout({**sources, path: sources[path].replace(call, '// ' + call)}))
+
     def test_panel_focus_groups_require_exact_bindings_and_preserve_palette_slots(self):
         # #646/#632: only registered groups count. A prefix, unrelated action or unused table
         # must not restore a missing handler. #471 also preserves the palette order.
         owner = command_matrix.PANEL_FOCUS
         host = command_matrix.WORKSPACE_HOST
-        sources = {path: path.read_text(encoding='utf-8') for path in (owner, host)}
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, host, command_matrix.EDITING_STARTUP)}
         commands = [row['id'] for row in self.rows]
         for previous, group, following in (
                 ('stylesheet', ['focus-changes', 'focus-book'], 'book-contents'),
@@ -723,7 +747,7 @@ class CommandMatrixTests(unittest.TestCase):
             self.assertEqual(group, commands[commands.index(previous) + 1:commands.index(following)])
             for row in self.rows:
                 if row['id'] in group:
-                    self.assertEqual(['src/BookProof.App/Commands/Docking/PanelFocusCommands.cs'], row['handlers'])
+                    self.assertEqual(['src/BookProof.Shell/PanelFocusCommands.cs'], row['handlers'])
                     self.assertEqual('Panels', row['category'])
 
         def replace(path, before, after):
@@ -732,6 +756,8 @@ class CommandMatrixTests(unittest.TestCase):
 
         self.assertEqual({'PanelFocusCommands.Navigation'}, replace(owner, 'Concat( Tools )', 'Concat( Navigation )'))
         for path, before, after in (
+                (command_matrix.EDITING_STARTUP, 'RegisterWorkspaceCommands();', '// RegisterWorkspaceCommands();'),
+                (host, 'RegisterPanelCommands();', '// RegisterPanelCommands();'),
                 (host, 'PanelFocusCommands.Register(', '// PanelFocusCommands.Register('),
                 (owner, 'router.Register( command.Id,', 'router.Register( command.Title,'),
                 (owner, 'router.Register(', 'router.RegisterPrefix('),

@@ -46,6 +46,17 @@ internal static class StudioCommandCatalog
     private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey )> entries, string category ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category ) );
 
+    private static IEnumerable<CommandDefinition> PanelEntries( ImmutableArray<PanelCommand> entries, string category ) =>
+        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, PanelShortcut( entry ), Icon: entry.Icon ) );
+
+    private static CommandShortcut? PanelShortcut( PanelCommand entry )
+    {
+        if ( entry.Key is not { } key )
+            return null;
+        var native = Enum.Parse<Key>( key.ToString() );
+        return entry.ExplorerOnly ? new( native, Scope: ShortcutScope.Explorer ) : new( native, ShortcutKeys.Command );
+    }
+
     private static CommandShortcut? ChangeShortcut( string id ) => id switch
     {
         ChangeQueueCommands.Previous => new( Key.Up, ShortcutKeys.Alt ),
@@ -139,7 +150,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( LayoutCommands.Presets, UiText.Workspace ),
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
-        new( "tool-docking", UiText.DockFloatPinOrHideWorkspaceTools, UiText.Panels, Icon: "dock" ),
+        .. PanelEntries( PanelLayoutCommands.Docking, UiText.Panels ),
         new( "report", UiText.ExportValidationJSONReport, UiText.EPUB, Icon: "report" ),
         new( "show-blocking-error", UiText.GoToBlockingSaveOrExportError, UiText.Validation, Icon: "error" ),
         .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
@@ -184,9 +195,8 @@ internal static class StudioCommandCatalog
         new( "read-previous-chapter", UiText.ReadPreviousChapter, UiText.RibbonReading, Icon: "previous" ),
         new( "read-next-chapter", UiText.ReadNextChapter, UiText.RibbonReading, Icon: "next" ),
         new( "reading-justify", UiText.Justify, UiText.RibbonReading, Icon: "justify" ),
-        new( "hide-inspector", UiText.HideInspector, UiText.Panels, Icon: "close" ),
-        new( "balance-source-columns", UiText.BalanceSourceColumns, UiText.Workspace, Icon: "split" ),
-        new( "focus-source-divider", UiText.ResizeSourceColumnsWithKeyboard, UiText.Workspace, Icon: "split" ),
+        .. PanelEntries( PanelLayoutCommands.Inspector, UiText.Panels ),
+        .. PanelEntries( PanelLayoutCommands.Columns, UiText.Workspace ),
         new( "split-scroll-link", UiText.ToggleCodeAndDesignLinkedScrolling, UiText.Synchronization, Icon: "link" ),
         .. SyncCommands.Alignment.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Synchronization, SyncShortcut( command.Id ), Icon: command.Icon ) ),
@@ -282,7 +292,7 @@ internal static class StudioCommandCatalog
         new( "book-themes", UiText.BookThemes, UiText.Styles, Icon: "stylesheet" ),
         new( "optimize-styles", UiText.OptimizeStyles, UiText.Styles, Icon: "stylesheet" ),
         new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet", RefreshOnContentChange: true ),
-        .. PanelFocusCommands.Navigation,
+        .. PanelEntries( PanelFocusCommands.Navigation, UiText.Panels ),
         new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),
         new( "show-notes", UiText.RibbonShowNotes, UiText.RibbonReferences, Icon: "list" ),
         .. FeatureEntries( DocumentTabCommands.Pinning, UiText.Workspace ),
@@ -291,9 +301,9 @@ internal static class StudioCommandCatalog
         new( "workspace-customize", UiText.CustomizeRibbonCommand, UiText.Workspace, Icon: "panels" ),
         new( "workspace-import", UiText.ImportWorkspaceCommand, UiText.Workspace, Icon: "open" ),
         new( "workspace-export", UiText.ExportWorkspaceCommand, UiText.Workspace, Icon: "save" ),
-        new( "refresh-outline", UiText.RefreshBookOutline, UiText.Panels, new( Key.F5, Scope: ShortcutScope.Explorer ), Icon: "structure" ),
-        .. PanelFocusCommands.Tools,
-        new( "auto-panels", UiText.AutomaticPanelLayout, UiText.Panels, Icon: "panels" ),
+        .. PanelEntries( PanelLayoutCommands.Outline, UiText.Panels ),
+        .. PanelEntries( PanelFocusCommands.Tools, UiText.Panels ),
+        .. PanelEntries( PanelLayoutCommands.Panels, UiText.Panels ),
         new( "theme-light", UiText.LightTheme, UiText.Appearance, Icon: "light" ),
         new( "theme-dark", UiText.DarkTheme, UiText.Appearance, Icon: "dark" ),
         new( "theme-graphite", UiText.Graphite, UiText.Appearance, Icon: "dark" ),
@@ -304,7 +314,7 @@ internal static class StudioCommandCatalog
         new( "interface-language-english", UiText.EnglishInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "interface-language-serbian", UiText.SerbianInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "interface-language-serbian-cyrillic", UiText.SerbianCyrillicInterfaceLanguage, UiText.InterfaceLanguageTitle ),
-        new( "collapse-ribbon", UiText.CollapseOrExpandRibbon, UiText.View, new( Key.F1, ShortcutKeys.Command ), Icon: "chevron-down" ),
+        .. PanelEntries( PanelLayoutCommands.Ribbon, UiText.View ),
         .. FeatureEntries( PdfCommands.Pages, UiText.PDF ),
         .. FeatureEntries( SyncCommands.Scrolling, UiText.Sync ),
         .. FeatureEntries( PdfCommands.Tools, UiText.PDF ),

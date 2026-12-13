@@ -17,7 +17,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Window and keyboard / Maximize / restore window | `window-maximize` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Close window | `window-close` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Open hidden tabs | `header-tabs-overflow` | Window open | `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / Collapse or pin ribbon / Ctrl or Cmd + F1 | `collapse-ribbon` | Window open | `StudioWindow.RibbonHeader` | Implemented |
+| Window and keyboard / Collapse or pin ribbon / Ctrl or Cmd + F1 | `collapse-ribbon` | Window open | `PanelLayoutCommands`, `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Open collapsed page temporarily / Escape / outside click | `ribbon-peek` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / B / Alt+F | `application-menu` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Undo | `undo` | Window open | `StudioWindow.RibbonHeader` | Implemented |
@@ -253,7 +253,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Package / Metadata | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Package / Book language | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Package / Cover | `book-cover` | Revision | `StudioWindow.Contents` | Implemented [#275](https://github.com/VasoliChatGPTOrg/BookProof/issues/275) |
-| Package / Resources | `focus-book` | Revision, active resource or pending drafts | `StudioWindow.Live` | Implemented |
+| Package / Resources | `focus-book` | Revision, active resource or pending drafts | `PanelFocusCommands`, `StudioWindow.Live` | Implemented |
 | Package / Manifest | `edit-manifest` | Revision | `StudioWindow.Contents` | Implemented [#276](https://github.com/VasoliChatGPTOrg/BookProof/issues/276) |
 | Package / Identifiers | `metadata` | Revision, active resource or pending drafts | `StudioWindow.Metadata` | Implemented |
 | Validation / Validate EPUB | `validation` | Revision, active resource or pending drafts | `StudioWindow.Review` | Implemented |
@@ -329,7 +329,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Correction panel / Ignore all | `ignore-all` | Revision | `ProofingCorrectionCommands` | Implemented |
 | Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Correction panel / Add to personal dictionary | `add-personal-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
-| Correction panel / Focus comparison correction editor | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
+| Correction panel / Focus comparison correction editor | `focus-correction` | Selected finding or active comparison | `PanelFocusCommands`, `StudioWindow.Review / CorrectionPanel` | Implemented |
 | Correction panel / Apply manual comparison correction | `apply-next` | Selected finding or active comparison | `ReviewCommands`, `CorrectionPanel` | Implemented |
 
 ## Compare
@@ -370,7 +370,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Changes / Types / Page markers | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
 | Review / Confirm change | `accept` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
 | Review / Restore original | `restore` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
-| Review / Edit manually | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
+| Review / Edit manually | `focus-correction` | Selected finding or active comparison | `PanelFocusCommands`, `StudioWindow.Review / CorrectionPanel` | Implemented |
 | Review / Skip change | `skip-change` | Selected visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented [#321](https://github.com/VasoliChatGPTOrg/BookProof/issues/321) |
 | Review / Mark unresolved | `mark-unresolved` | Selected reviewed or skipped change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented [#322](https://github.com/VasoliChatGPTOrg/BookProof/issues/322) |
 | Batch / Batch review / Selected changes | `batch-selected` | Comparison | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented [#323](https://github.com/VasoliChatGPTOrg/BookProof/issues/323) |
@@ -402,7 +402,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Document / Reading | `view-design` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
 | Document / HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
 | Document / Split | `view-split` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
-| Document / Find in EPUB | `focus-find` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Document / Find in EPUB | `focus-find` | Window, command-specific source or panel | `PanelFocusCommands`, `StudioWindow.WorkspaceRibbon` | Implemented |
 | Document / Presentation / Continuous | `continuous` | Window, command-specific source or panel | `DocumentFlowCommands` | Implemented |
 | Document / Presentation / Paginated | `pages` | Window, command-specific source or panel | `DocumentFlowCommands` | Implemented |
 | Document / Presentation / Fit width | `reading-fit-width` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
@@ -437,7 +437,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Workspace / Layout preset / Full comparison | `layout-compare` | Original or revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace / Layout preset / Validation | `layout-validation` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Workspace / Layout preset / Custom | `layout-custom` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
-| Workspace / Manage layouts | `tool-docking` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
+| Workspace / Manage layouts | `tool-docking` | Registered tool pane | `PanelLayoutCommands`, `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Workspace / Save layout | `layout-save` | Original or revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace / Reset layout | `layout-reset` | Window open | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Application theme / Follow system | `theme-system` | Application preference | `StudioAppearance / StudioThemes` | Implemented |
@@ -465,7 +465,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dock panels / Search | `toggle-panel:find` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / Correction | `toggle-panel:correction` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / PDF alignment | `toggle-panel:pdf-alignment` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
-| Dock panels / Dock, float, pin, focus or close a tool pane | `tool-docking` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
+| Dock panels / Dock, float, pin, focus or close a tool pane | `tool-docking` | Registered tool pane | `PanelLayoutCommands`, `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
 | Dock panels / Show or hide styles panel | `toggle-panel:styles` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panel content / Styles panel integration | `panel-styles` | Always | `StudioWindow.PanelToggles` | Implemented [#329](https://github.com/VasoliChatGPTOrg/BookProof/issues/329) |
 | Dock panels / Show or hide issues panel | `toggle-panel:issues` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |

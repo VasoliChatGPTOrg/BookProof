@@ -126,9 +126,10 @@ WORKSPACE_BINDING = re.compile(
     r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
-PANEL_FOCUS = ROOT / 'src/BookProof.App/Commands/Docking/PanelFocusCommands.cs'
-FOCUS_GROUP = re.compile(
-    r'^\s*internal static ImmutableArray<CommandDefinition> (\w+) => \[([^\[\];]+)\];', re.MULTILINE)
+PANEL_FOCUS = LAYOUT_COMMANDS.with_name('PanelFocusCommands.cs')
+PANEL_LAYOUT = LAYOUT_COMMANDS.with_name('PanelLayoutCommands.cs')
+PANEL_GROUP = re.compile(
+    r'^\s*public static ImmutableArray<PanelCommand> (\w+) \{ get; \} = \[([^\[\];]+)\];', re.MULTILINE)
 FOCUS_BINDING = re.compile(
     r'^\s*foreach \( var command in (\w+)\.Concat\( (\w+) \) \)\s*\{\s*'
     r'if \( DefaultPane\( command\.Id \) is \{ \} pane \)\s*\{\s*'
@@ -188,9 +189,29 @@ def module_catalog(sources, manifest=COMPOSITION):
     return '\n'.join(definitions), handlers, surfaces
 
 
-def focus_groups(source):
-    return {'PanelFocusCommands.' + group: DEFINITION.findall(body)
-            for group, body in FOCUS_GROUP.findall(without_comments(source))}
+def panel_entries():
+    """The two default focus groups use literal IDs. Other panels bind their own constants individually."""
+    for owner in (PANEL_FOCUS, PANEL_LAYOUT):
+        source = without_comments(owner.read_text(encoding='utf-8'))
+        constants = dict(CONSTANT.findall(source))
+        for table, body in PANEL_GROUP.findall(source):
+            group = f'{owner.stem}.{table}'
+            category = {'Columns': 'Workspace', 'Ribbon': 'View'}.get(table, 'Panels')
+            marker = f'.. PanelEntries( {group}, UiText.{category} ),'
+            keys = re.findall(r'new\( ("[a-z-]+"|\w+), "', body)
+            identifiers = [key.strip('"') if key.startswith('"') else constants[key] for key in keys]
+            yield marker, (group, [(identifier, category) for identifier in identifiers])
+
+
+def panel_registration(sources):
+    return all(re.search(rf'^\s*{method}\(\);', without_comments(sources[path]), re.MULTILINE)
+               for path, method in ((EDITING_STARTUP, 'RegisterWorkspaceCommands'), (WORKSPACE_HOST, 'RegisterPanelCommands')))
+
+
+def bound_panel_layout(sources):
+    if not panel_registration(sources) or not shared_router(sources, PANEL_LAYOUT, WORKSPACE_HOST):
+        return set()
+    return exact_module_bindings(PANEL_LAYOUT, sources)
 
 
 def bound_focus_groups(sources):
@@ -199,8 +220,7 @@ def bound_focus_groups(sources):
     binding = FOCUS_BINDING.search(code)
     if not binding or dict(CONSTANT.findall(code)).get('Prefix') != 'focus-':
         return set()
-    if not any(FOCUS_REGISTRATION.search(without_comments(text)) for path, text in sources.items()
-               if path.name.startswith('StudioWindow.') and 'PanelFocusCommands.Register(' in text):
+    if not panel_registration(sources) or not FOCUS_REGISTRATION.search(without_comments(sources[WORKSPACE_HOST])):
         return set()
     return {'PanelFocusCommands.' + group for group in binding.groups()}
 
@@ -524,7 +544,6 @@ def feature_entries():
 
 def projected_commands():
     """Read the ID lists used by the picker and menu adapters, including the named category reset."""
-    focus = focus_groups(PANEL_FOCUS.read_text(encoding='utf-8'))
     layouts = without_comments(WORKSPACES.read_text(encoding='utf-8'))
     adapter = without_comments(WORKSPACE_ADAPTER.read_text(encoding='utf-8'))
     entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
@@ -550,7 +569,7 @@ def projected_commands():
         return [(key, category) for key in ids]
 
     return {
-        **{f'.. {name},': (name, entries) for name, entries in focus.items()},
+        **dict(panel_entries()),
         **dict(feature_entries()),
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(adapter, workspaces)),
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
@@ -797,6 +816,8 @@ def rows():
         registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
+    if commands := bound_panel_layout(sources):
+        registrations.setdefault(PANEL_LAYOUT, set()).update(commands)
     if groups := bound_focus_groups(sources):
         registrations.setdefault(PANEL_FOCUS, set()).update(groups)
     definitions, module_handlers, surfaces = module_catalog(sources)

@@ -232,6 +232,99 @@ internal sealed class ShellSuite : BookFixtureSuite
             Check( await view.ComparisonReadyAsync( () => throw new InvalidOperationException(), () => cancelled ++ ) );
             Check( cancelled == 1 );
         } );
+        // #646 and #632 (31a8580e). A pane name needs an explicit focus command in one of the two original groups.
+        await Test( "Focus dispatch awaits exactly the seven default panes and ignores hidden panels",
+            async () =>
+        {
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            TaskCompletionSource ready = new();
+            List<string> selected = [];
+            PanelFocusCommands.Register( router, pane =>
+            {
+                selected.Add( pane );
+                return ready.Task;
+            } );
+            var navigation = PanelFocusCommands.Navigation;
+            var tools = PanelFocusCommands.Tools;
+            Check( navigation is [ { Id: "focus-changes" }, { Id: "focus-book" } ] );
+            Check( tools.Select( item => item.Id ).SequenceEqual( [ "focus-inspector", "focus-correction", "focus-validation", "focus-find", "focus-pdf-alignment" ] ) );
+            Check( tools.Single( item => item.Key is not null ) is { Id: "focus-find", Key: ConsoleKey.F, ExplorerOnly: false } );
+            foreach ( var ( pane, _ ) in WorkspaceDockingState.AdditionalPanes )
+            {
+                Check( !router.HasHandler( "focus-" + pane ) );
+            }
+            foreach ( var item in navigation.Concat( tools ) )
+            {
+                Check( !router.HasHandler( item.Id + "-extra" ) );
+                var pending = router.ExecuteAsync( item.Id );
+                if ( selected.Count == 1 )
+                {
+                    Check( !pending.IsCompleted );
+                    ready.SetResult();
+                }
+                Check( await pending is null );
+            }
+            Check( selected is [ WorkspaceDockingState.ChangesPane, WorkspaceDockingState.BookPane, WorkspaceDockingState.InspectorPane,
+                WorkspaceDockingState.CorrectionPane, WorkspaceDockingState.ValidationPane, WorkspaceDockingState.FindPane, WorkspaceDockingState.PdfAlignmentPane ] );
+        } );
+
+        // #646 and #648. Automatic layout clears manual pins in the current workspace before reflow.
+        await Test( "Panel layout reads current columns and resets only the active view's preferences",
+            async () =>
+        {
+            var session = new EditingSession();
+            var state = session.Workspace;
+            state.NavigatorPinned = true;
+            state.InspectorPinned = true;
+            state.InspectorHidden = true;
+            state.RibbonCollapsed = true;
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var view = scope.Find<ShellSession>();
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            var columns = false;
+            List<string> operations = [];
+            TaskCompletionSource hiding = new();
+            PanelLayoutCommands layout = new( () => view, () => columns, key => "sr " + key );
+            layout.Register( router,
+                new( collapse => state.RibbonCollapsed = collapse,
+                    Apply,
+                    () => operations.Add( "dock" ),
+                    () => hiding.Task,
+                    () => operations.Add( "balance" ),
+                    () => operations.Add( "divider" ),
+                    () => operations.Add( "refresh" ),
+                    operations.Add ) );
+            Check( PanelLayoutCommands.Outline.Single() is { Key: ConsoleKey.F5, ExplorerOnly: true } );
+            Check( PanelLayoutCommands.Ribbon.Single() is { Key: ConsoleKey.F1, ExplorerOnly: false } );
+            foreach ( var item in PanelLayoutCommands.Columns )
+            {
+                Check( await router.ExecuteAsync( item.Id ) == "sr ShowAtLeastTwoSourceColumnsFirst" );
+            }
+            Check( operations.Count == 0 );
+            columns = true;
+            string[] layoutChanges = [ "balance-source-columns", "focus-source-divider", "tool-docking", "auto-panels" ];
+            foreach ( var id in layoutChanges )
+            {
+                Check( await router.ExecuteAsync( id ) is null, id );
+            }
+            Check( state.RibbonCollapsed && operations is [ "balance", "divider", "dock", "apply", "sr AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" ] );
+            Check( await router.ExecuteAsync( "collapse-ribbon" ) is null && !state.RibbonCollapsed );
+            Check( await router.ExecuteAsync( "refresh-outline" ) is null );
+            Check( operations is [ .., "refresh", "sr BookOutlineRefreshedFromCurrentDrafts" ] );
+            var pending = router.ExecuteAsync( "hide-inspector" );
+            Check( !pending.IsCompleted );
+            hiding.SetResult();
+            Check( await pending is null );
+            scope.Dispose();
+            Check( await router.ExecuteAsync( "collapse-ribbon" ) == "sr WorkspaceNotIncluded" && !state.RibbonCollapsed );
+            return;
+
+            void Apply()
+            {
+                Check( state is { NavigatorPinned: false, InspectorPinned: false, InspectorHidden: false } );
+                operations.Add( "apply" );
+            }
+        } );
         return Complete();
     }
 
