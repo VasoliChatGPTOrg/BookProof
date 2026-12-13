@@ -4,7 +4,7 @@ using Avalonia.Layout;
 
 namespace Vipl.BookProof.App.Review;
 
-internal sealed class ProblemsPanel : ToolPanel
+internal sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
 {
     private readonly ListBox _list;
     private readonly ComboBox _filter;
@@ -234,7 +234,7 @@ internal sealed class ProblemsPanel : ToolPanel
     }
 
     /// <summary>The severity the list shows, or null for every severity; setting it lists that severity at once.</summary>
-    internal FindingLevel? Filter
+    public FindingLevel? Filter
     {
         get => ( _filter.SelectedItem as SeverityFilter )?.Level;
         set => _filter.SelectedItem = _filter.Items.OfType<SeverityFilter>().Single( filter => filter.Level == value );
@@ -245,10 +245,12 @@ internal sealed class ProblemsPanel : ToolPanel
     private ProblemFilters DisplayedFilters => new( Filter, SelectedCategory?.Family, StepsThroughAccessibility, _search.Text );
 
     /// <summary>Selects one validation family, or every category when the ribbon selects All.</summary>
-    internal void SetCategory( ValidationRuleFamily? family, bool accessibilityOnly = false ) => _category.SelectedItem = _category.Items.OfType<CategoryFilter>()
+    public void SetCategory( ValidationRuleFamily? family ) => SetCategory( family, false );
+
+    private void SetCategory( ValidationRuleFamily? family, bool accessibilityOnly ) => _category.SelectedItem = _category.Items.OfType<CategoryFilter>()
         .Single( filter => filter.Family == family && filter.AccessibilityOnly == accessibilityOnly );
 
-    internal bool IsCategorySelected( ValidationRuleFamily? family ) => SelectedCategory is { AccessibilityOnly: false } filter && filter.Family == family;
+    public bool IsCategorySelected( ValidationRuleFamily? family ) => SelectedCategory is { AccessibilityOnly: false } filter && filter.Family == family;
 
     /// <summary>Keeps each workspace's filters on the shared result, using all findings on its first visit.</summary>
     internal void SetContext( WorkspaceState state, string? customId )

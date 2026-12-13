@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Findings.Tests;
 
-internal sealed class FindingsSuite : BookFixtureSuite
+internal sealed partial class FindingsSuite : BookFixtureSuite
 {
     private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ) );
 
@@ -380,6 +380,7 @@ internal sealed class FindingsSuite : BookFixtureSuite
         await Test( "Findings composition isolates workspaces and respects a supplied analysis worker", WorkspaceServices );
         // #646 and #470: preserve every stable ID and its target family, including the distinct reset command.
         await Test( "Validation commands map exactly to the selectable problem families in order", CategoryCommands );
+        await FilterCommandChecks();
         // #602: filtering preserves the exact occurrence, including when another item has identical validation evidence.
         await Test( "Problem selection and stepping distinguish equal evidence and new checks", RepeatedRows );
         // #602 and #470: filters on a shared result belong to the project, base workspace and optional custom workspace.

@@ -329,18 +329,18 @@ None.
 | `validation-profile` | EPUB | `StudioWindow.Review.cs` | `StudioWindow.RibbonCommands.cs`<br>`ValidationRibbons.cs` | `GuiSuite.ValidationProfile.cs` | ribbon-v7.1, workspaces-v17 |
 | `problem-previous` | EPUB | `StudioWindow.Problems.cs` | `ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
 | `problem-next` | EPUB | `StudioWindow.Problems.cs` | `ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | ribbon-v7.1, workspaces-v17 |
-| `problem-filter-all` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `problem-filter-errors` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `problem-filter-warnings` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `problem-filter-suggestions` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `problem-category-all` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-links-ids` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-css` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-notes` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-pages` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-package` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-markup` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
-| `problem-category-original-audit` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-filter-all` | Validation | `ProblemFilterCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.Commands.cs` | workspaces-v17 |
+| `problem-filter-errors` | Validation | `ProblemFilterCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.Commands.cs` | workspaces-v17 |
+| `problem-filter-warnings` | Validation | `ProblemFilterCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.Commands.cs` | workspaces-v17 |
+| `problem-filter-suggestions` | Validation | `ProblemFilterCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.Commands.cs` | workspaces-v17 |
+| `problem-category-all` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-links-ids` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-css` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-notes` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-pages` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-package` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-markup` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.cs` | workspaces-v17 |
+| `problem-category-original-audit` | Validation | `ProblemFilterCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `FindingsSuite.cs` | workspaces-v17 |
 | `validation-epubcheck` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs`<br>`ValidationRibbons.cs`<br>`PublishingRibbon.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`Program.cs` | workspaces-v17 |
 | `validation-cancel` | Validation | `StudioWindow.ValidationRibbon.cs` | `StudioWindow.ValidationRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`Program.cs` | ribbon-v7.1, workspaces-v17 |
 | `replace-resource` | EPUB | `StudioWindow.ResourceInspection.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.ResourceReplacement.cs` | workspaces-v17 |

@@ -52,10 +52,12 @@ class CommandMatrixTests(unittest.TestCase):
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
-                             ('BookProof.Findings/ValidationCategoryCommands', '(')):
+                             ('BookProof.Findings/ProblemFilterCommands', '(')):
             source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
-            entries = source.split(' = [', 1)[1].split('];', 1)[0]
-            definitions.extend(line for line in entries.splitlines() if line.strip().startswith(start))
+            # #646 and #470. The filter owner contributes both severity and category rows.
+            for table in source.split(' = [')[1:]:
+                entries = table.split('];', 1)[0]
+                definitions.extend(line for line in entries.splitlines() if line.strip().startswith(start))
         # #647: count every workspace independently of the projection, including disabled layouts.
         layouts = command_matrix.WORKSPACES.read_text(encoding='utf-8').split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
         definitions.extend(line for line in layouts.splitlines() if line.strip().startswith('('))
@@ -70,11 +72,13 @@ class CommandMatrixTests(unittest.TestCase):
         # #647: workspace handlers remain registered when the picker omits an optional layout.
         # #646/#471: the missing 20 rows include the All constant and the dialog's header-column choice.
         for category, first, last, size, handler in (
-                ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'Shell/Workspaces/StudioWorkspaces.cs'),
-                ('Compare', 'reference-original', 'reference-pdf', 2, 'Review/StudioWindow.ReferenceSources.cs'),
-                ('Table', 'insert-table', 'table-split-cell', 12, 'Editing/StudioWindow.TableEditing.cs'),
+                ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'),
+                ('Compare', 'reference-original', 'reference-pdf', 2, 'BookProof.App/Studio/Review/StudioWindow.ReferenceSources.cs'),
+                ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.App/Studio/Editing/StudioWindow.TableEditing.cs'),
+                ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
+                 'BookProof.Findings/ProblemFilterCommands.cs'),
                 ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
-                 'Ribbon/Validation/StudioWindow.ValidationRibbon.cs')):
+                 'BookProof.Findings/ProblemFilterCommands.cs')):
             with self.subTest(first=first):
                 ids = [row['id'] for row in self.rows]
                 self.assertIn(first, ids)
@@ -83,11 +87,34 @@ class CommandMatrixTests(unittest.TestCase):
                 for row in group:
                     self.assertEqual(category, row['category'])
                     self.assertTrue(row['registered'], row['id'])
-                    self.assertEqual(['src/BookProof.App/Studio/' + handler], row['handlers'])
+                    self.assertEqual(['src/' + handler], row['handlers'])
                     if category == 'Validation':
-                        self.assertIn('src/BookProof.App/Studio/' + handler, row['placements'])
+                        placement = ('src/BookProof.Ribbon/ValidationRibbons.cs' if first == 'problem-filter-all'
+                                     else 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs')
+                        self.assertIn(placement, row['placements'])
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
+
+    def test_problem_filters_require_the_shared_router_and_each_complete_id_column(self):
+        # #646, #470 and #632 (e271000b, 0615b97b). Menu choices and partial lists cannot supply handlers.
+        review = ROOT / 'src/BookProof.App/Studio/Review'
+        problems = review / 'StudioWindow.Problems.cs'
+        startup = review / 'StudioWindow.Review.cs'
+        owner, ribbon = command_matrix.FILTER_COMMANDS, command_matrix.FILTER_RIBBON
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, ribbon, problems, startup)}
+        severity, category = command_matrix.SEVERITY_IDS, command_matrix.CATEGORY_IDS
+        self.assertEqual({severity, category}, command_matrix.bound_filter_commands(sources))
+        for path, old, new, expected in (
+                (startup, 'RegisterContentGroup( RegisterProblemNavigation', 'RegisterContentGroup( Other', set()),
+                (problems, 'RegisterValidationRibbonCommands();', '// RegisterValidationRibbonCommands();', set()),
+                (ribbon, 'Register( _commandRouter,', 'Register( other,', set()),
+                (owner, 'router.Register(', 'router.RegisterPrefix(', set()),
+                (owner, 'in Severities )', 'in Severities.Take( 1 ) )', {category}),
+                (owner, 'command.Id, () => target.Filter', 'command.TitleKey, () => target.Filter', {category}),
+                (owner, 'in ValidationCategoryCommands.Commands )', 'in ValidationCategoryCommands.Ids )', {severity})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(expected, command_matrix.bound_filter_commands(edited))
 
     def test_edit_contributes_buttons_menus_and_split_choices_without_owning_their_handlers(self):
         # #471 and #647 (d61c4aa8, 941f04da, 833969a2). Order and command routing survive the move.
@@ -334,8 +361,6 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
                 ('Editing/StudioWindow.ListEditing.cs', 'ordered-list', '.. ListCommandIds', '.. OtherIds'),
                 ('Review/StudioWindow.CompareOptions.cs', 'ignore-whitespace', '.. ComparisonToggleCommands', '.. OtherIds'),
-                ('Ribbon/Validation/StudioWindow.ValidationRibbon.cs', 'problem-filter-errors',
-                 '.. ProblemFilterCommands.Keys', '.. ProblemFilterCommands.Values'),
                 ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
                 ('Navigation/StudioWindow.Sync.cs', 'sync-locked', 'in SyncModes )', 'in SyncModes.Take( 1 ) )'),
                 ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,'),
@@ -346,6 +371,18 @@ class CommandMatrixTests(unittest.TestCase):
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_dictionary_registration_rejects_values_in_place_of_ids(self):
+        # #646 and #632. Retain the original e271000b dictionary case after Findings moved to typed rows.
+        source = '''
+            private static readonly Dictionary<string, FindingLevel?> ProblemFilterCommands = new( StringComparer.Ordinal )
+            {
+                [ "problem-filter-errors" ] = FindingLevel.Error
+            };
+            _commandRouter.Register( [ .. ProblemFilterCommands.Keys ], Apply );
+        '''
+        self.assertEqual({'"problem-filter-errors"'}, command_matrix.registration_keys(source))
+        self.assertFalse(command_matrix.registration_keys(source.replace('.Keys', '.Values')))
 
     def test_theme_projection_registers_only_the_complete_command_column(self):
         # #646: theme selectors also use these names, but only the host projection supplies all theme handlers.

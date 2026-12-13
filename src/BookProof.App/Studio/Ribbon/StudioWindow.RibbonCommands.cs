@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
             return Session.Project.Options.Granularity == DiffGranularity.Character;
         if ( PrintCommandState( id ) is { } printed )
             return printed;
-        if ( ProblemFilterState( id ) is { } listed )
+        if ( ProblemFilterCommands.IsSelected( id, _problems ) is { } listed )
             return listed;
         return id switch
         {

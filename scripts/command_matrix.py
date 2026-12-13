@@ -35,8 +35,15 @@ GENERATED = {'obj', 'bin'}
 PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
-CATEGORY_COMMANDS = ROOT / 'src/BookProof.Findings/ValidationCategoryCommands.cs'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
+FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
+FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
+SEVERITY_IDS = 'ProblemFilterCommands.Severities'
+SEVERITY_PROJECTION = ('.. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( '
+                       'command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),')
+FILTER_BINDING = re.compile(
+    r'^\s*foreach \( var (\w+) in (Severities|ValidationCategoryCommands\.Commands) \)\s*\{\s*'
+    r'router\.Register\( \1\.Id,', re.MULTILINE)
 AUTOMATION_COMMANDS = ROOT / 'src/BookProof.Automation/AutomationCommands.cs'
 AUTOMATION_PANEL = ROOT / 'src/BookProof.App/Studio/Automation/StudioWindow.AutomationPanel.cs'
 AUTOMATION_PROJECTION = ('.. AutomationCommands.Definitions.Select( command => new CommandDefinition( '
@@ -143,6 +150,22 @@ def bound_automation_commands(sources):
     return {'AutomationCommands.' + key for key in re.findall(r'^\s*router\.Register\( (\w+),', code, re.MULTILINE)}
 
 
+def bound_filter_commands(sources):
+    """Only complete loops on the shared Problems router prove handler coverage."""
+    steps = ('_commandRouter.RegisterContentGroup( RegisterProblemNavigation );',
+             'RegisterValidationRibbonCommands();')
+    for step in steps:
+        if not any(re.search(r'^\s*' + re.escape(step), without_comments(code), re.MULTILINE)
+                   for path, code in sources.items() if path.name.startswith('StudioWindow.') and step in code):
+            return set()
+    ribbon = without_comments(sources[FILTER_RIBBON])
+    if not re.search(r'^\s*ProblemFilterCommands\.Register\( _commandRouter, _problems, RevisionUnavailable \);', ribbon, re.MULTILINE):
+        return set()
+    groups = {'Severities': SEVERITY_IDS, 'ValidationCategoryCommands.Commands': CATEGORY_IDS}
+    code = without_comments(sources[FILTER_COMMANDS])
+    return {groups[table] for _, table in FILTER_BINDING.findall(code)}
+
+
 def portable_commands(path):
     """Resolve a constant ID alongside its title key and optional icon, in palette order."""
     code = without_comments(path.read_text(encoding='utf-8'))
@@ -158,11 +181,12 @@ def projected_commands():
     entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
     workspaces = re.findall(r'^\s*\( WorkspaceKind\.\w+, "([a-z0-9-]+)", "[a-z0-9-]+" \)', entries, re.MULTILINE)
     actions = TABLE_ACTIONS.read_text(encoding='utf-8')
-    categories = CATEGORY_COMMANDS.read_text(encoding='utf-8')
+    commands = without_comments(FILTER_COMMANDS.read_text(encoding='utf-8'))
+    severities = re.findall(r'^\s*\( "([a-z0-9-]+)", (?:null|FindingLevel\.\w+), "\w+", "[a-z0-9-]+" \)', commands, re.MULTILINE)
     menu = CATEGORY_MENU.read_text(encoding='utf-8')
-    constants = dict(CONSTANT.findall(categories))
+    constants = dict(CONSTANT.findall(commands))
     tables = re.findall(r'^\s*new\( "([a-z0-9-]+)", TableOperation\.', actions, re.MULTILINE)
-    choices = re.findall(r'^\s*\( ("[a-z0-9-]+"|\w+), (?:null|ValidationRuleFamily\.\w+) \)', categories, re.MULTILINE)
+    choices = re.findall(r'^\s*\( ("[a-z0-9-]+"|\w+), (?:null|ValidationRuleFamily\.\w+) \)', commands, re.MULTILINE)
     filters = [key.strip('"') if key.startswith('"') else constants[key] for key in choices]
 
     def projection(source, ids):
@@ -175,6 +199,7 @@ def projected_commands():
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
+        SEVERITY_PROJECTION: (SEVERITY_IDS, projection(SEVERITY_PROJECTION, severities)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
     }
 
@@ -349,6 +374,8 @@ def rows():
             constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
     if commands := bound_automation_commands(sources):
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
+    if groups := bound_filter_commands(sources):
+        registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
     if groups := bound_focus_groups(sources):

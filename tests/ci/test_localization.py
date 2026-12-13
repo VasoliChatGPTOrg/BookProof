@@ -123,14 +123,28 @@ def automation_keys():
     return module_command_keys('BookProof.Automation/AutomationCommands.cs')
 
 
+def severity_keys():
+    """#646, #470 and #477. Severity titles are looked up while composing the command palette."""
+    source = (ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs').read_text(encoding='utf-8')
+    return set(re.findall(r'^\s*\( "[a-z0-9-]+", [\w.]+, "(\w+)",', source, re.MULTILINE))
+
+
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys, reference_source_keys, automation_keys),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
+               reference_source_keys, automation_keys, severity_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_problem_severity_commands_use_existing_palette_titles(self):
+        # #646, #470 and #477 (e271000b). Keep the long command titles separate from short menu captions.
+        keys = severity_keys()
+        self.assertEqual({'ListProblemsOfEverySeverity', 'ListOnlyValidationErrors',
+                          'ListOnlyValidationWarnings', 'ListOnlyValidationSuggestions'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_plan_commands_resolve_captions_and_refusals_from_the_host(self):
         # #646, #598 and #477. Include absent views, missing previews and empty selections.
         keys = automation_keys()

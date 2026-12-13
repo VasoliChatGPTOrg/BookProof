@@ -1346,6 +1346,26 @@ Studio supplies the current language, preserves reading positions,
 reconciles focus and refreshes the panes. Toggling a pane preserves the
 attached sources and their alignment.
 
+### Validation filter commands (#646, #470)
+
+Findings registers the four severity choices and eight category choices
+as one group on the shared command router. A duplicate in either list
+rolls back both lists. The router checks the active revision on each
+invocation. A severity change keeps the current category and search text.
+Choosing all categories clears the accessibility-only filter.
+
+The Problems panel supplies the selected values. The palette resolves
+severity titles from the application resources and formats localized
+category names. The ribbon keeps its shorter labels. The command matrix
+checks both calls from the host and both complete ID columns. A partial
+list or an unrelated router cannot provide registration evidence.
+
+Against `08b08fcf`, the four affected host files drop from 10,372 to
+10,202 syntax tokens and 934 to 916 code lines. Including the production
+Findings package, the total grows from 14,863 to 15,005 tokens and from
+1,469 to 1,487 code lines. Both measurements retain a 95th percentile
+of 25 tokens per line. The package plan changes only Findings.
+
 ### Dock command ownership (#646)
 
 The shell's `DockCommands` table describes seven operations for each

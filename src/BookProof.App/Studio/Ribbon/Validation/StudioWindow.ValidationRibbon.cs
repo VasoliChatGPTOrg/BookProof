@@ -8,15 +8,6 @@ public sealed partial class StudioWindow
     private const string CancelValidationCommand = "validation-cancel";
     private const string FamilyCountSeparator = " · ";
 
-    /// <summary>The severity each filter command lists in the Problems panel; null lists every severity.</summary>
-    private static readonly Dictionary<string, FindingLevel?> ProblemFilterCommands = new( StringComparer.Ordinal )
-    {
-        [ "problem-filter-all" ] = null,
-        [ "problem-filter-errors" ] = FindingLevel.Error,
-        [ "problem-filter-warnings" ] = FindingLevel.Warning,
-        [ "problem-filter-suggestions" ] = FindingLevel.Suggestion
-    };
-
     /// <summary>The validation state of the committed revision as the Validation ribbon counts it.</summary>
     private readonly TextBlock _validationCounter = Text( "", StudioClasses.Muted );
 
@@ -45,10 +36,7 @@ public sealed partial class StudioWindow
 
     private void RegisterValidationRibbonCommands()
     {
-        _commandRouter.Register( [ .. ProblemFilterCommands.Keys ], id => _problems.Filter = ProblemFilterCommands[ id ], _ => RevisionUnavailable() );
-        _commandRouter.Register( [ .. ValidationCategoryCommands.Ids ],
-            id => _problems.SetCategory( ValidationCategoryCommands.TryFind( id, out var family ) ? family : null ),
-            _ => RevisionUnavailable() );
+        ProblemFilterCommands.Register( _commandRouter, _problems, RevisionUnavailable );
         // EPUBCheck is a separate validator that this build does not include; the command says so instead of passing a book.
         _commandRouter.Register( EpubCheckCommand, () => GlobalStatus.Text = UiText.EpubCheckUnavailable, () => UiText.EpubCheckUnavailable );
         _commandRouter.Register( CancelValidationCommand, CancelValidation, () => Work.IsRunning( WorkKind.Validating ) ? null : UiText.NoValidationRunning );
@@ -73,16 +61,6 @@ public sealed partial class StudioWindow
         {
             control.IsEnabled = CommandUnavailable( CancelValidationCommand ) is null;
         }
-    }
-
-    /// <summary>
-    /// Whether a severity or category filter command names the choice the Problems panel lists now; null for other commands.
-    /// </summary>
-    private bool? ProblemFilterState( string id )
-    {
-        if ( ProblemFilterCommands.TryGetValue( id, out var level ) )
-            return _problems.Filter == level;
-        return ValidationCategoryCommands.TryFind( id, out var family ) ? _problems.IsCategorySelected( family ) : null;
     }
 
     /// <summary>
