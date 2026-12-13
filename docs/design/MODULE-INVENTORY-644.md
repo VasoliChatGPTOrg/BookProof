@@ -626,6 +626,21 @@ line. Including the production References package, the total grows from
 change in the 95th percentile. Only References and its consumer Zotero
 need new packages.
 
+### Canonical quotation and locator ownership (#659)
+
+The References package keeps a locator dialog tied to the session,
+revision, reference systems and draft state that supplied its selection.
+The same check protects opening, searching, quoting, navigation and
+export. A search that completes after the view changes returns no rows.
+An expired selection cannot start a clipboard write. Once the platform
+has accepted a write, the package can only withhold the old quotation
+from the completion message. Standalone readers still own their
+snapshots.
+
+Against `27875a65`, the two affected production files grow from 1,632 to
+1,742 syntax tokens and 152 to 166 code lines. The 95th percentile stays
+at 34 tokens per line. Only References and Zotero change package version.
+
 ### Find session ownership (#648)
 
 Navigation registers one `FindSession` per view through the same scoped

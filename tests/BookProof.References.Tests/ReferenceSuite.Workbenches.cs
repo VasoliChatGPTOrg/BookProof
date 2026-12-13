@@ -13,6 +13,9 @@ internal sealed partial class ReferenceSuite
         await Test( "A coordinate removed while opening Code can no longer select text", ChangedCoordinateSelection );
         await Test( "A locator export requires the same session and drafts after choosing a file", PendingLocatorExport );
         await Test( "A locator no longer selects text after its marker changes while opening the editor", PendingLocatorSelection );
+        // #608 and #659 (2e6525cc). A dialog left open in an old view cannot copy or publish its original locator.
+        await Test( "Locator searches and quotations cannot outlive the originating book and reference systems", RetiredQuotation );
+        await Test( "A pending clipboard operation cannot report an old quotation after session handover", PendingClipboard );
         await Test( "A backwards selection copies its canonical quotation once and a changed source cannot be quoted", CopySelectedQuotation );
         await Test( "The same Bekker label finds both editions once and names each source in Serbian", CompareSelectedEditions );
     }
@@ -172,12 +175,80 @@ internal sealed partial class ReferenceSuite
         Check( session.CanRedo );
     }
 
-    // #659, #608. A clipboard callback may run only for a selection from the committed revision.
+    private static ReferenceSelection SelectedQuotation( Book book )
+    {
+        var source = book.GetDocumentSource( LocatorChapterOne );
+        return new( LocatorChapterOne, source, OffsetOf( source, "Zweiter" ) + "Zweiter".Length, OffsetOf( source, "über Raum." ) );
+    }
+
+    // #608, #659 and #648. Copying from a retired selection must leave the existing clipboard untouched.
+    private static async Task RetiredQuotation()
+    {
+        var ( session, _, target ) = await CoordinateNavigation();
+        var active = session;
+        var copied = 0;
+        var book = session.Project.After!;
+        var selection = SelectedQuotation( book );
+        ReferenceLocatorRequest request = new( session, () => active );
+        var dialog = request.Open( selection, Copy, false )!;
+        Check( dialog.Quotation( KantA.Id ).Text is not null );
+        active = new( session.Project );
+        var reason = ReferenceUiText.ReferenceLocatorsContextChanged;
+        Check( await dialog.CopyQuotationAsync( KantA.Id ) == reason && copied == 0, "A retired dialog wrote to the clipboard" );
+        Check( request.Open( selection, Copy, false ) is null );
+        Check( dialog.Quotation( null ) == ( null, reason ) && dialog.AtSelection() == reason );
+        var results = await dialog.SearchAsync( "A19", KantA.Id );
+        Check( results.Rows.IsEmpty && results.Summary == reason );
+
+        active = session;
+        var systems = session.Project.References;
+        session.ChangeReferences( systems, systems with
+        {
+            Coordinates = systems.Coordinates.Remove( target )
+        } );
+        Check( await dialog.CopyQuotationAsync( null ) == reason && copied == 0 );
+        await session.UndoAsync();
+        ReferenceLocatorRequest reopened = new( session, () => session );
+        var current = reopened.Open( selection, Copy, false )!;
+        Check( current.Quotation( KantA.Id ).Text is not null );
+        session.SetBook( BookSide.Revision, await LocatorBook() );
+        Check( await current.CopyQuotationAsync( KantA.Id ) == reason && copied == 0 );
+        return;
+
+        Task Copy( string _ )
+        {
+            copied ++;
+            return Task.CompletedTask;
+        }
+    }
+
+    // #659 and #608. The OS can finish writing after a new session takes over the same project.
+    private static async Task PendingClipboard()
+    {
+        var ( session, _, _ ) = await CoordinateNavigation();
+        var active = session;
+        var selection = SelectedQuotation( session.Project.After! );
+        TaskCompletionSource completed = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        ReferenceLocatorRequest request = new( session, () => active );
+        var copied = new List<string>();
+        var dialog = request.Open( selection, text =>
+        {
+            copied.Add( text );
+            return completed.Task;
+        }, false )!;
+        var expected = dialog.Quotation( KantA.Id ).Text;
+        var pending = dialog.CopyQuotationAsync( KantA.Id );
+        Check( !pending.IsCompleted && copied.Single() == expected );
+        active = new( session.Project );
+        completed.SetResult();
+        Check( await pending == ReferenceUiText.ReferenceLocatorsContextChanged && copied.Count == 1 );
+    }
+
+    // #659, #608 (ef8aa00c). A clipboard callback may run only for a selection from the committed revision.
     private static async Task CopySelectedQuotation()
     {
         var book = await LocatorBook();
-        var source = book.GetDocumentSource( LocatorChapterOne );
-        ReferenceSelection selection = new( LocatorChapterOne, source, OffsetOf( source, "Zweiter" ) + "Zweiter".Length, OffsetOf( source, "über Raum." ) );
+        var selection = SelectedQuotation( book );
         var systems = LocatorSystems();
         List<string> copied = [];
         ReferenceLocatorWorkbench locators = new( book, systems, selection, Copy );
@@ -189,7 +260,7 @@ internal sealed partial class ReferenceSuite
 
         ReferenceLocatorWorkbench stale = new( book, systems, selection with
         {
-            Source = source + " "
+            Source = selection.Source + " "
         }, Copy );
         Check( stale.AtSelection() == ReferenceUiText.ReferenceLocatorAtNothing );
         Check( await stale.CopyQuotationAsync( KantA.Id ) == ErrorText.ReferenceQuotationDraftPending );

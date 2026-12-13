@@ -11,8 +11,9 @@ public sealed class ReferenceLocatorRequest( EditingSession session, Func<Editin
     private readonly long _version = session.ChangeVersion;
 
     public ReferenceLocatorWorkbench? Open( ReferenceSelection? selection, Func<string, Task> copy, bool showStatus ) =>
-        _revision is null ? null : new( _revision, _library, selection, copy )
+        _revision is null || !Current() ? null : new( _revision, _library, selection, copy )
         {
+            IsCurrent = Current,
             ShowStatus = showStatus
         };
 

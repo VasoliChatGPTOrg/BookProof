@@ -20,6 +20,9 @@ public sealed record ReferenceLocatorChoice( ReferencePlace? Start = null, Refer
 /// </summary>
 public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLibrary library, ReferenceSelection? selection, Func<string, Task> copy )
 {
+    // Session-bound dialogs recheck on the caller's thread. Standalone readers own their snapshots.
+    internal Func<bool> IsCurrent { get; init; } = static () => true;
+
     public ImmutableArray<ReferenceScheme> Schemes => library.Schemes;
 
     public bool HasSelection => selection is not null;
@@ -29,7 +32,14 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
     /// <summary>Looks the text up in the scheme, or in every scheme that reads it; the rows and the summary to show.</summary>
     public async Task<( ImmutableArray<ReferenceLocatorRow> Rows, string Summary )> SearchAsync( string text, string? scheme, CancellationToken ct = default )
     {
+        ct.ThrowIfCancellationRequested();
+        if ( !IsCurrent() )
+            return ( [], ReferenceUiText.ReferenceLocatorsContextChanged );
+
         var lookups = await Task.Run( () => ReferenceNavigation.Search( revision, library, text, scheme, ct ), ct );
+        ct.ThrowIfCancellationRequested();
+        if ( !IsCurrent() )
+            return ( [], ReferenceUiText.ReferenceLocatorsContextChanged );
         if ( lookups.IsEmpty )
             return ( [], ReferenceUiText.Format( ReferenceUiText.ReferenceLocatorNoScheme, text.Trim() ) );
 
@@ -50,6 +60,8 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
     /// </summary>
     public ( string? Text, string Status ) Quotation( string? scheme )
     {
+        if ( !IsCurrent() )
+            return ( null, ReferenceUiText.ReferenceLocatorsContextChanged );
         if ( selection is null )
             return ( null, ReferenceUiText.ReferenceQuotationNoSelection );
 
@@ -92,12 +104,16 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
             return status;
 
         await copy( text );
-        return string.Join( " ", new[] { ReferenceUiText.Format( ReferenceUiText.ReferenceQuotationCopied, text ), status }.Where( part => part.Length > 0 ) );
+        return IsCurrent()
+            ? string.Join( " ", new[] { ReferenceUiText.Format( ReferenceUiText.ReferenceQuotationCopied, text ), status }.Where( part => part.Length > 0 ) )
+            : ReferenceUiText.ReferenceLocatorsContextChanged;
     }
 
     /// <summary>The canonical references that hold the start of the selection, in every scheme.</summary>
     public string AtSelection()
     {
+        if ( !IsCurrent() )
+            return ReferenceUiText.ReferenceLocatorsContextChanged;
         if ( selection is null || ReferenceMap.PlaceOf( revision, selection.Path, Math.Min( selection.Anchor, selection.Active ) ) is not { } place ||
             revision.GetDocumentSource( selection.Path ) != selection.Source )
             return ReferenceUiText.ReferenceLocatorAtNothing;
