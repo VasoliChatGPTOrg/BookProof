@@ -171,6 +171,7 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
         await Annotations( factory );
+        await Commands( factory );
         return Complete();
 
         Task CheckView( string name, Func<EditingSession, BookmarkSession, SessionScope<EditingSession>, Task> run, BookSide side = Revision )

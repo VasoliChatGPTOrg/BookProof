@@ -177,20 +177,20 @@ None.
 | `source-view-preferences` | View | `StudioWindow.ViewPreferences.cs` | `ApplicationMenu.cs`<br>`ViewRibbon.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs` | ribbon-v7.1 |
 | `document-view-preferences` | View | `StudioWindow.ViewPreferences.cs` | `ApplicationMenu.cs`<br>`ViewRibbon.cs` | `GuiSuite.DesignStructure.cs`<br>`GuiSuite.Editing.cs` | ribbon-v7.1 |
 | `reset-document-view` | View | `StudioWindow.ViewPreferences.cs` | `ViewRibbon.cs` | `GuiSuite.DesignStructure.cs`<br>`GuiSuite.Editing.cs` | workspaces-v17 |
-| `bookmark-add` | View | `StudioWindow.Bookmarks.cs` | `ReadingRibbon.cs` | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs` | ribbon-v7.1, workspaces-v17 |
-| `bookmark-remove` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.TypographyProofing.cs` | ribbon-v7.1, workspaces-v17 |
-| `bookmark-go` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs` | ribbon-v7.1, workspaces-v17 |
-| `bookmark-rename` | View | `StudioWindow.Bookmarks.cs` | — | `GuiSuite.Bookmarks.cs` | workspaces-v17 |
-| `annotate-highlight` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.RightToLeft.cs` | workspaces-v17 |
-| `annotate-underline` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
-| `annotate-note` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `bookmark-add` | View | `BookmarkCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs`<br>`ReadingSuite.Commands.cs` | ribbon-v7.1, workspaces-v17 |
+| `bookmark-remove` | View | `BookmarkCommands.cs` | — | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs`<br>`ReadingSuite.Commands.cs` | ribbon-v7.1, workspaces-v17 |
+| `bookmark-go` | View | `BookmarkCommands.cs` | — | `GuiSuite.Bookmarks.cs`<br>`GuiSuite.TypographyProofing.cs`<br>`ReadingSuite.Commands.cs` | ribbon-v7.1, workspaces-v17 |
+| `bookmark-rename` | View | `BookmarkCommands.cs` | — | `GuiSuite.Bookmarks.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `annotate-highlight` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.RightToLeft.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `annotate-underline` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `annotate-note` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `ink-pen` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
 | `ink-pencil` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
 | `ink-marker` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
 | `ink-eraser` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
-| `annotation-edit` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
-| `annotation-remove` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
-| `annotation-go` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
+| `annotation-edit` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `annotation-remove` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `annotation-go` | RibbonAnnotations | `AnnotationCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotations-show` | RibbonAnnotations | `StudioWindow.Annotations.cs` | `StudioWindow.ReadingRibbons.cs`<br>`ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotation-margin-none` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotation-margin-left` | RibbonAnnotations | `StudioWindow.Annotations.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |

@@ -1588,6 +1588,29 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Bookmark and annotation commands (#646, #437, #438)
+
+Reading declares four bookmark and six annotation commands. The two
+panels bind them to the shared command registry at startup, independently
+of the optional Reading layout. The palette retains the four ink tools
+between the annotation creation and selection groups. Studio translates
+the resource keys, supplies the current selection and opens the editor
+or dialog. The command matrix follows both calls from startup and
+requires an exact binding for each ID.
+
+Both groups check ownership of the selected record before execution.
+If a second view replaces a row, its saved ID and text can still match
+the displayed row. The old selection must then be refused until the
+panel reflects the current record. Creating another mark remains
+available when the source permits it. A missing participant takes
+precedence over panel state and the reason follows the current language.
+
+Against `8ee967aa`, the three affected desktop files change from 9,100
+syntax tokens and 702 code lines to 8,841 and 685. Including the Reading
+implementation the totals change from 10,078 tokens and 802 code lines
+to 10,617 and 856. The 95th percentile changes from 28 to 29 tokens per
+line. Only the Reading package changes version.
+
 ### Find panel commands (#646, #159)
 
 Navigation registers eight exact IDs as one group on the shared router.

@@ -52,6 +52,8 @@ class CommandMatrixTests(unittest.TestCase):
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
+                             ('BookProof.Reading/BookmarkCommands', '('),
+                             ('BookProof.Reading/AnnotationCommands', '('),
                              ('BookProof.Findings/Navigation/ProblemNavigationCommands', '('),
                              ('BookProof.Findings/Navigation/ValidationRunCommands', '('),
                              ('BookProof.Findings/ProblemFilterCommands', '(')):
@@ -76,6 +78,9 @@ class CommandMatrixTests(unittest.TestCase):
         for category, first, last, size, handler in (
                 ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'),
                 ('Compare', 'reference-original', 'reference-pdf', 2, 'BookProof.App/Studio/Review/StudioWindow.ReferenceSources.cs'),
+                ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
+                ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
+                ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.App/Studio/Editing/StudioWindow.TableEditing.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
                  'BookProof.Findings/ProblemFilterCommands.cs'),
@@ -96,6 +101,31 @@ class CommandMatrixTests(unittest.TestCase):
                         self.assertIn(placement, row['placements'])
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
+
+    def test_reading_commands_need_both_startup_and_exact_bindings(self):
+        # #646, #471 and #632. A stale panel, a commented host call or an open prefix cannot prove a handler.
+        bookmarks, annotations = command_matrix.BOOKMARK_COMMANDS, command_matrix.ANNOTATION_COMMANDS
+        panel, notes, startup = command_matrix.BOOKMARK_PANEL, command_matrix.ANNOTATION_PANEL, command_matrix.READING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (bookmarks, annotations, panel, notes, startup)}
+        ids = [row['id'] for row in self.rows]
+        self.assertEqual(['annotate-note', 'ink-pen', 'ink-pencil', 'ink-marker', 'ink-eraser', 'annotation-edit'],
+                         ids[ids.index('annotate-note'):ids.index('annotation-edit') + 1])
+        expected = dict(command_matrix.bound_reading_commands(sources))
+        self.assertEqual({'BookmarkCommands.Add', 'BookmarkCommands.Remove', 'BookmarkCommands.Go', 'BookmarkCommands.Rename'},
+                         expected[bookmarks])
+        self.assertEqual(6, len(expected[annotations]))
+        for path, old, new, remaining in (
+                (startup, 'RegisterBookmarkCommands();', '// RegisterBookmarkCommands();', {}),
+                (panel, 'RegisterAnnotationCommands();', 'Other();', {bookmarks: expected[bookmarks]}),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', {annotations: expected[annotations]}),
+                (notes, 'commands.Register(', '// commands.Register(', {bookmarks: expected[bookmarks]}),
+                (bookmarks, 'router.Register( Go,', 'router.RegisterPrefix( Go,',
+                 {**expected, bookmarks: expected[bookmarks] - {'BookmarkCommands.Go'}}),
+                (annotations, 'router.Register( Go,', 'router.RegisterPrefix( Go,',
+                 {**expected, annotations: expected[annotations] - {'AnnotationCommands.Go'}})):
+            with self.subTest(path=path, change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, dict(command_matrix.bound_reading_commands(edited)))
 
     def test_problem_navigation_needs_the_content_group_and_exact_shared_router_handlers(self):
         # #471, #646 and #470 (ce2f3dd1, ad637116). A placement or a similarly named prefix cannot navigate.

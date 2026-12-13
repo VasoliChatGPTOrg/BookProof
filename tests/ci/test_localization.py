@@ -128,6 +128,17 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def reading_command_keys():
+    """#646, #437 and #438. Each reading tool supplies its reason to the common view check."""
+    keys = module_command_keys('BookProof.Reading/ReadingAvailability.cs')
+    for group in ('Bookmark', 'Annotation'):
+        owner = f'BookProof.Reading/{group}Commands.cs'
+        keys.update(module_command_keys(owner))
+        source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
+        keys.update(re.findall(r'\b_availability\.Require\( [^;]+?, "(\w+)" \)', source))
+    return keys
+
+
 def severity_keys():
     """#646, #470 and #477. Severity titles are looked up while composing the command palette."""
     source = (ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs').read_text(encoding='utf-8')
@@ -145,11 +156,20 @@ def book_search_keys():
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
-               reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys),
+               reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys, reading_command_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_reading_titles_and_reasons_resolve_through_the_host(self):
+        # #646 and #477. Preserve the ten command titles and five distinct reasons from 8ee967aa.
+        keys = reading_command_keys()
+        self.assertEqual({'RibbonAddBookmark', 'RibbonRemoveBookmark', 'RibbonGoToBookmark', 'RenameBookmark',
+                          'RibbonHighlightText', 'RibbonUnderlineText', 'RibbonAnnotationNote', 'RibbonEditAnnotation',
+                          'RibbonRemoveAnnotation', 'RibbonGoToAnnotation', 'WorkspaceNotIncluded',
+                          'OpenATextResourceToAddABookmark', 'SelectABookmark', 'SelectTextToAnnotate', 'SelectAnAnnotation'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_book_search_resolves_targets_and_skipped_sources_in_the_host(self):
         # #647, #223 and #477 (0a615f82). Nested draft refusals and localized book sides must remain discoverable.
         # #646 and #648 (4f142518). An absent feature and a view without a replacement need distinct refusals.

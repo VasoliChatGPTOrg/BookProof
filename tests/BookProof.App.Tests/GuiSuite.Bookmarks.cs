@@ -4,13 +4,38 @@ internal sealed partial class GuiSuite
 {
     private const string BookmarkStateSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Marks</title></head><body><p>Opening words</p><p>Marked sentence</p><p>Closing words</p></body></html>";
 
+    private StudioWindow OpenBookmarkedPassage()
+    {
+        var ( studio, _, _ ) = OpenSourceSelection( BookmarkStateSource, "Marked sentence", "Marked sentence".Length );
+        Execute( studio, "panel-bookmarks", "bookmark-add" );
+        return studio;
+    }
+
+    // #646 and #437 (8ee06a55). Another view can replace the selected record before this panel redraws.
+    private void BookmarkCommandOwnership() => Test( "Bookmark commands refuse a retired panel row before refresh",
+        () =>
+    {
+        var studio = OpenBookmarkedPassage();
+        Find<ListBox>( studio, "StudioBookmarks" ).SelectedIndex = 0;
+        var mark = studio.State.Bookmarks.Single();
+        Check( ReferenceEquals( studio.SelectedBookmark, mark ) );
+        string[] commands = [ "bookmark-go", "bookmark-remove", "bookmark-rename" ];
+        Check( commands.All( id => studio.CommandUnavailable( id ) is null ) );
+        studio.State.Bookmarks[ 0 ] = mark with
+        {
+        };
+        Check( ReferenceEquals( studio.SelectedBookmark, mark ) );
+        Check( commands.All( id => studio.CommandUnavailable( id ) == UiText.SelectABookmark ) );
+        Check( studio.CommandUnavailable( "bookmark-add" ) is null );
+        studio.CloseTestSession();
+    } );
+
     // #648 and #437 (8ee06a55). Reopening the same project preserves the saved ID and text.
     // The rename dialog still belongs to the previous session.
     private void BookmarkRenameAfterReload() => Test( "Bookmark rename cannot cross a reload of the same project",
         () =>
     {
-        var ( studio, _, _ ) = OpenSourceSelection( BookmarkStateSource, "Marked sentence", "Marked sentence".Length );
-        Execute( studio, "panel-bookmarks", "bookmark-add" );
+        var studio = OpenBookmarkedPassage();
         var original = studio.Session;
         var bookmark = studio.State.Bookmarks.Single();
         var path = Path.Combine( TempDirectory, "reload-bookmark.bookproof" );

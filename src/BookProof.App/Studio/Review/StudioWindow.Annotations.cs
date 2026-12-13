@@ -23,12 +23,8 @@ public sealed partial class StudioWindow
 
     private void RegisterAnnotationCommands()
     {
-        _commandRouter.Register( "annotate-highlight", () => AnnotateAsync( AnnotationKind.Highlight ), AnnotationSourceUnavailable );
-        _commandRouter.Register( "annotate-underline", () => AnnotateAsync( AnnotationKind.Underline ), AnnotationSourceUnavailable );
-        _commandRouter.Register( "annotate-note", () => AnnotateAsync( AnnotationKind.Note ), AnnotationSourceUnavailable );
-        _commandRouter.Register( "annotation-edit", EditSelectedAnnotationAsync, SelectedAnnotationUnavailable );
-        _commandRouter.Register( "annotation-remove", RemoveSelectedAnnotationAsync, SelectedAnnotationUnavailable );
-        _commandRouter.Register( "annotation-go", GoToSelectedAnnotationAsync, SelectedAnnotationUnavailable );
+        AnnotationCommands commands = new( () => ActiveAnnotations, () => SelectedAnnotation, () => ActiveBuffer is not null, UiText.Lookup );
+        commands.Register( _commandRouter, AnnotateAsync, EditSelectedAnnotationAsync, RemoveSelectedAnnotationAsync, GoToSelectedAnnotationAsync );
         _commandRouter.Register( "annotations-show", () => ChangeAnnotationDisplayAsync( display => display with
         {
             Shown = !display.Shown
@@ -52,12 +48,6 @@ public sealed partial class StudioWindow
     }
 
     private AnnotationSession? ActiveAnnotations => _sessionScope?.Find<AnnotationSession>();
-
-    private string? AnnotationSourceUnavailable() => ActiveAnnotations is null ? UiText.WorkspaceNotIncluded
-        : ActiveBuffer is null ? UiText.SelectTextToAnnotate : null;
-
-    private string? SelectedAnnotationUnavailable() => ActiveAnnotations is null ? UiText.WorkspaceNotIncluded
-        : SelectedAnnotation is null ? UiText.SelectAnAnnotation : null;
 
     private Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>
         Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, annotation.Note, annotation.Color );
@@ -173,7 +163,7 @@ public sealed partial class StudioWindow
         Describe( _annotationList, UiText.RibbonAnnotations );
         _annotationFilter.TextChanged += ( _, _ ) => ShowAnnotationList( SelectedAnnotation?.Id );
         _annotationList.SelectionChanged += ( _, _ ) => UpdateContentCommands();
-        _annotationList.DoubleTapped += ( _, _ ) => _ = ExecuteCommandAsync( "annotation-go" );
+        _annotationList.DoubleTapped += ( _, _ ) => _ = ExecuteCommandAsync( AnnotationCommands.Go );
         ShowAnnotationList();
         return new StackPanel
         {

@@ -19,16 +19,14 @@ public sealed partial class StudioWindow
         RegisterAnnotationCommands();
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         RegisterCleanReading();
-        _commandRouter.Register( "bookmark-add", AddBookmark, BookmarkSourceUnavailable );
-        _commandRouter.Register( "bookmark-remove", RemoveSelectedBookmark, SelectedBookmarkUnavailable );
-        _commandRouter.Register( "bookmark-go", GoToSelectedBookmarkAsync, SelectedBookmarkUnavailable );
-        _commandRouter.Register( "bookmark-rename", RenameSelectedBookmarkAsync, SelectedBookmarkUnavailable );
+        BookmarkCommands commands = new( () => ActiveBookmarks, () => SelectedBookmark, HasReadingPosition, UiText.Lookup );
+        commands.Register( _commandRouter, AddBookmark, RemoveSelectedBookmark, GoToSelectedBookmarkAsync, RenameSelectedBookmarkAsync );
     }
 
     private Control BookmarksPanelContent()
     {
         _bookmarksPanel = new( _names,
-            () => Events.Start( () => ExecuteCommandAsync( "bookmark-go" ) ),
+            () => Events.Start( () => ExecuteCommandAsync( BookmarkCommands.Go ) ),
             UpdateContentCommands,
             Cmd( "bookmark-go", UiText.RibbonGoToBookmark, "next" ),
             Cmd( "bookmark-add", UiText.RibbonAddBookmark, "plus" ),
@@ -87,24 +85,19 @@ public sealed partial class StudioWindow
     private ( SourceBuffer Buffer, int Offset )? ReadingPlace()
     {
         // A source editor that is still being built has no caret to measure from.
-        if ( ReadingSourceUnavailable() is not null || ContentUsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
+        if ( !HasReadingPosition() || ContentUsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
             return null;
         var input = PeekContentSelection();
         return ( input.Source.Buffer, input.Range.Active );
     }
 
-    private string? BookmarkSourceUnavailable() => ActiveBookmarks is null ? UiText.WorkspaceNotIncluded : ReadingSourceUnavailable();
-
-    private string? ReadingSourceUnavailable()
+    private bool HasReadingPosition()
     {
         if ( ActiveBuffer is not { } buffer )
-            return UiText.OpenATextResourceToAddABookmark;
+            return false;
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        return ContentUsesCode || view.Selection is not null || view.Position is not null ? null : UiText.OpenATextResourceToAddABookmark;
+        return ContentUsesCode || view.Selection is not null || view.Position is not null;
     }
-
-    private string? SelectedBookmarkUnavailable() => ActiveBookmarks is null ? UiText.WorkspaceNotIncluded
-        : SelectedBookmark is null ? UiText.SelectABookmark : null;
 
     /// <summary>Bookmarks the selection, or the caret, of the active resource without changing its source or selection.</summary>
     private void AddBookmark()

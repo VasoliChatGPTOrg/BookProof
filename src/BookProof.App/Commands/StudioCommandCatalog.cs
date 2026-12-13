@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Vipl.BookProof.Automation;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Reading;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
 
@@ -29,6 +30,9 @@ internal static class StudioCommandCatalog
         CommandRouter.VerifyDefinitions( definitions );
         CommandCatalog.VerifyPlacements( definitions, placements );
     }
+
+    private static IEnumerable<CommandDefinition> ReadingEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category ) =>
+        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: true ) );
 
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
@@ -150,20 +154,13 @@ internal static class StudioCommandCatalog
         new( "source-view-preferences", UiText.CodeAndSplitPreferences2, UiText.View, Icon: "settings" ),
         new( "document-view-preferences", UiText.DocumentViewPreferences2, UiText.View, Icon: "settings" ),
         new( "reset-document-view", UiText.ResetDocumentPaperAndZoom, UiText.View ),
-        new( "bookmark-add", UiText.RibbonAddBookmark, UiText.View, Icon: "plus", RefreshOnContentChange: true ),
-        new( "bookmark-remove", UiText.RibbonRemoveBookmark, UiText.View, Icon: "trash", RefreshOnContentChange: true ),
-        new( "bookmark-go", UiText.RibbonGoToBookmark, UiText.View, Icon: "next", RefreshOnContentChange: true ),
-        new( "bookmark-rename", UiText.RenameBookmark, UiText.View, Icon: "edit", RefreshOnContentChange: true ),
-        new( "annotate-highlight", UiText.RibbonHighlightText, UiText.RibbonAnnotations, Icon: "text-color", RefreshOnContentChange: true ),
-        new( "annotate-underline", UiText.RibbonUnderlineText, UiText.RibbonAnnotations, Icon: "underline", RefreshOnContentChange: true ),
-        new( "annotate-note", UiText.RibbonAnnotationNote, UiText.RibbonAnnotations, Icon: "plus", RefreshOnContentChange: true ),
+        .. ReadingEntries( BookmarkCommands.Definitions, UiText.View ),
+        .. ReadingEntries( AnnotationCommands.Creation, UiText.RibbonAnnotations ),
         new( "ink-pen", UiText.InkPenCommandTitle, UiText.RibbonAnnotations, Icon: "edit" ),
         new( "ink-pencil", UiText.InkPencilCommandTitle, UiText.RibbonAnnotations, Icon: "edit" ),
         new( "ink-marker", UiText.InkMarkerCommandTitle, UiText.RibbonAnnotations, Icon: "text-color" ),
         new( "ink-eraser", UiText.InkEraserCommandTitle, UiText.RibbonAnnotations, Icon: "trash" ),
-        new( "annotation-edit", UiText.RibbonEditAnnotation, UiText.RibbonAnnotations, Icon: "edit", RefreshOnContentChange: true ),
-        new( "annotation-remove", UiText.RibbonRemoveAnnotation, UiText.RibbonAnnotations, Icon: "trash", RefreshOnContentChange: true ),
-        new( "annotation-go", UiText.RibbonGoToAnnotation, UiText.RibbonAnnotations, Icon: "next", RefreshOnContentChange: true ),
+        .. ReadingEntries( AnnotationCommands.Selection, UiText.RibbonAnnotations ),
         new( "annotations-show", UiText.RibbonShowAnnotations, UiText.RibbonAnnotations, Icon: "eye" ),
         new( "annotation-margin-none", UiText.AnnotationMarginNone, UiText.RibbonAnnotations ),
         new( "annotation-margin-left", UiText.AnnotationMarginLeft, UiText.RibbonAnnotations ),

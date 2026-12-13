@@ -92,6 +92,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReferenceSourceVisibility();
         BookmarkStatesAndProgress();
         BookmarkRenameAfterReload();
+        BookmarkCommandOwnership();
         RibbonIconGrid();
         RibbonIconsAndTips();
         NotesPanel();

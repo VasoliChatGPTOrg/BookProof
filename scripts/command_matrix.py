@@ -42,6 +42,11 @@ PROBLEM_NAVIGATION = ROOT / 'src/BookProof.Findings/Navigation/ProblemNavigation
 VALIDATION_RUNS = PROBLEM_NAVIGATION.with_name('ValidationRunCommands.cs')
 PROBLEM_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Problems.cs'
 PROBLEM_STARTUP = PROBLEM_PANEL.with_name('StudioWindow.Review.cs')
+READING_STARTUP = ROOT / 'src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs'
+BOOKMARK_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Bookmarks.cs'
+ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
+BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
+ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROBLEM_GROUP = '_commandRouter.RegisterContentGroup( RegisterProblemNavigation );'
 PROBLEM_PROJECTION = ('.. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( '
                       'command.Id,\n            UiText.Lookup( command.TitleKey ), UiText.EPUB, ProblemShortcut( command.Id ), Icon: command.Icon ) ),')
@@ -166,6 +171,19 @@ def exact_module_bindings(owner, sources):
             if key in constants}
 
 
+def bound_reading_commands(sources):
+    """The default reading panel wires both groups regardless of the optional ribbon layout."""
+    if not re.search(r'^\s*RegisterBookmarkCommands\(\);', without_comments(sources[READING_STARTUP]), re.MULTILINE):
+        return
+    for owner, panel in ((BOOKMARK_COMMANDS, BOOKMARK_PANEL), (ANNOTATION_COMMANDS, ANNOTATION_PANEL)):
+        if panel == ANNOTATION_PANEL and not re.search(r'^\s*RegisterAnnotationCommands\(\);',
+                                                       without_comments(sources[BOOKMARK_PANEL]), re.MULTILINE):
+            continue
+        adapter = without_comments(sources[panel])
+        if re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', adapter):
+            yield owner, exact_module_bindings(owner, sources)
+
+
 def bound_problem_navigation(sources):
     """Require both the startup subscription and its adapter to the displayed list."""
     startup = without_comments(sources[PROBLEM_STARTUP])
@@ -203,12 +221,24 @@ def bound_filter_commands(sources):
     return {groups[table] for _, table in FILTER_BINDING.findall(code)}
 
 
-def portable_commands(path):
+def portable_commands(path, table=None):
     """Resolve a constant ID alongside its title key and optional icon, in palette order."""
     code = without_comments(path.read_text(encoding='utf-8'))
     ids = dict(CONSTANT.findall(code))
+    if table:
+        code = code.split(f'> {table} {{ get; }} = [', 1)[1].split('];', 1)[0]
     entries = re.findall(r'^\s*\( (\w+), "\w+"(?:, "[a-z0-9-]+")? \)', code, re.MULTILINE)
     return [ids[key] for key in entries]
+
+
+def reading_entries():
+    """Keep the ink tools between the two annotation groups in the palette."""
+    for owner, table, category in ((BOOKMARK_COMMANDS, 'Definitions', 'View'),
+                                   (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations'),
+                                   (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations')):
+        group = f'{owner.stem}.{table}'
+        marker = f'.. ReadingEntries( {group}, UiText.{category} ),'
+        yield marker, (group, [(identifier, category) for identifier in portable_commands(owner, table)])
 
 
 def projected_commands():
@@ -232,6 +262,7 @@ def projected_commands():
 
     return {
         **{f'.. {name},': (name, entries) for name, entries in focus.items()},
+        **dict(reading_entries()),
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
@@ -396,7 +427,7 @@ def command_test_text(code):
     def identifiers(pattern):
         return re.sub(r'\( ("[a-z0-9-]+"), "\w+", "[a-z0-9-]+" \)', r'\1', pattern[0])
 
-    return re.sub(r'\b\w+Commands\.Definitions is \[[^\]]*\]', identifiers, code)
+    return re.sub(r'\b\w+Commands\.(?:Definitions|Creation|Selection) is \[[^\]]*\]', identifiers, code)
 
 
 def rows():
@@ -415,6 +446,8 @@ def rows():
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
     if commands := bound_problem_navigation(sources):
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
+    for owner, commands in bound_reading_commands(sources):
+        registrations.setdefault(owner, set()).update(commands)
     if commands := bound_validation_runs(sources):
         registrations.setdefault(VALIDATION_RUNS, set()).update(commands)
     if groups := bound_filter_commands(sources):

@@ -119,7 +119,7 @@ public sealed class BookmarkSession : ISessionParticipant<EditingSession>
         bool Current() => Owns( bookmark ) && ReferenceEquals( book, session.BookFor( bookmark.Side ) );
     }
 
-    private bool Owns( BookBookmark bookmark ) => IndexOf( bookmark ) >= 0;
+    internal bool Owns( BookBookmark bookmark ) => IndexOf( bookmark ) >= 0;
 
     private int IndexOf( BookBookmark bookmark ) =>
         _session?.Workspace.Bookmarks.FindIndex( item => ReferenceEquals( item, bookmark ) ) ?? - 1;
