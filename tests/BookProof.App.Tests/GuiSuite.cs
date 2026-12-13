@@ -314,6 +314,7 @@ internal sealed partial class GuiSuite : IDisposable
         AutomationWorkspace();
         AutomationSessionReplacement();
         AutomationFileRetirement();
+        AutomationApplyRetirement();
         AutomationStageRetirement();
         AutomationMoveStage();
         AutomationStageScope();

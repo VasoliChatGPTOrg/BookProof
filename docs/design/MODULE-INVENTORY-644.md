@@ -618,8 +618,8 @@ need new packages.
 
 Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.
 It depends on Core and Composition. Its `AutomationSession` belongs to one
-view of an editing session. An import, an export and a dry run each have their
-own lifetime. A new plan retires all three operations. Reopening the same
+view of an editing session. Import, export, dry run and Apply each have their
+own lifetime. A new plan retires all four operations. Reopening the same
 project or handing the session to a new language view disposes the old
 participant, including any in-flight work. Only the serialized plan moves
 with the document. Another view must run its own preview before Apply.
@@ -643,6 +643,19 @@ tokens and 423 to 403 code lines. Its 95th percentile rises from 28 to 29
 tokens per line. Including the production Automation package, the change
 is from 5,082 to 5,516 tokens and 642 to 705 code lines, with the 95th
 percentile unchanged at 27. Only the Automation package version changes.
+
+Apply uses the exact plan and revision that produced the preview. The
+participant converts the selected rows to unique enabled stage numbers
+in execution order. If a second view replaces the plan while Core reruns
+the chosen subset, the pending edit is cancelled before it can write.
+Core still commits one undo step. Its revision notification retires the
+preview, and Studio can report the result after the editors refresh.
+
+Against `7a53a846`, the panel falls from 3,334 to 3,237 syntax tokens
+and 403 to 396 code lines. Its 95th percentile stays at 29 tokens per
+line. Including the production package, the total rises from 5,516 to
+5,886 tokens and 705 to 760 code lines. The 95th percentile drops from
+27 to 26 tokens per line. Only the Automation package version changes.
 
 The same package contributes the four plan commands on the shared router
 (#646). File operations can run without an open revision. Preview and Apply

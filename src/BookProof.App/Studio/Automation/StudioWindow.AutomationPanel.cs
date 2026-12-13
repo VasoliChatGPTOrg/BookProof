@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
 
     private void RegisterAutomationCommands()
     {
-        AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => ChosenAutomationStages().Length != 0, UiText.Lookup );
+        AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => Automation?.ChosenStages( SelectedResultRows ).Length > 0, UiText.Lookup );
         _automationCommands = commands.Register( _commandRouter, RunAutomationDryRunAsync, ApplyAutomationPlanAsync, ImportAutomationPlanAsync, ExportAutomationPlanAsync );
     }
 
@@ -218,10 +218,7 @@ public sealed partial class StudioWindow
         _automationComparison.Text = ChangedLines.Of( preview.Files[ row.Value ] );
     }
 
-    /// <summary>The one-based numbers of the chosen stages that ran.</summary>
-    private int[] ChosenAutomationStages() => ShownAutomationPreview is not { } preview || _automationResults is null
-        ? []
-        : [ .. _automationResults.Selection.SelectedIndexes.Where( index => index < preview.Stages.Length && preview.Stages[ index ].Ran ).Select( index => index + 1 ).Order() ];
+    private IReadOnlyList<int> SelectedResultRows => _automationResults?.Selection.SelectedIndexes ?? [];
 
     private int SelectedAutomationStage => _automationStages?.SelectedIndex ?? - 1;
 
@@ -409,17 +406,13 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( AutomationCommands.Apply ) || Automation is not { } automation )
             return;
-        var preview = ShownAutomationPreview!;
-        var chosen = ChosenAutomationStages();
-        var every = preview.Stages.Where( stage => stage.Ran ).Select( stage => stage.Number ).SequenceEqual( chosen );
         try
         {
-            var written = await Session.ApplyAutomationAsync( preview, every ? null : chosen, work.Token );
-            if ( !work.IsCurrent || !ReferenceEquals( automation, Automation ) )
+            var result = await automation.ApplyAsync( SelectedResultRows, work.Token );
+            if ( result is not { } applied || !work.IsCurrent || !ReferenceEquals( automation, Automation ) )
                 return;
-            automation.Applied( preview );
             _automationState!.Text = UiText.AutomationDryRunRequired;
-            if ( written.IsEmpty )
+            if ( applied.Files == 0 )
             {
                 GlobalStatus.Text = UiText.TransformRulesNothingWritten;
                 return;
@@ -427,11 +420,10 @@ public sealed partial class StudioWindow
 
             // Rebuilding the editors cancels the completed source workflow. The document view
             // still owns the confirmation unless it or the plan was replaced during refresh.
-            var plan = automation.Plan;
             await RefreshAfterDraftEditAsync();
-            if ( ReferenceEquals( automation, Automation ) && ReferenceEquals( plan, automation.Plan ) )
+            if ( ReferenceEquals( automation, Automation ) && ReferenceEquals( applied.Plan, automation.Plan ) )
             {
-                GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, chosen.Length, written.Length );
+                GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, applied.Stages, applied.Files );
             }
         }
         catch ( BookOperationRefusedException refused )

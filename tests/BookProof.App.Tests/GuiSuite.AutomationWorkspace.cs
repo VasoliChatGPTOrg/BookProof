@@ -6,6 +6,43 @@ internal sealed partial class GuiSuite
 {
     private const string AutomationSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plan</title></head><body>\n<p>Alpha one</p>\n<p>Beta two</p>\n</body></html>";
 
+    // #648 and #598 (3a186129, 02112ee9). A partial Apply reruns the chosen rules on a worker.
+    // Saving a different plan before that worker returns must retire the old transaction.
+    private void AutomationApplyRetirement() => Test( "Automation discards a pending partial Apply when another view replaces the plan",
+        () =>
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        try
+        {
+            var before = Snapshot( studio.Session.Project.After! );
+            TransformRuleSet first = new( [ TextTransformRule.Create( "First", TextMatchKind.Literal, "Alpha", "Gamma" ) ] );
+            TransformRuleSet second = new( [ TextTransformRule.Create( "Second", TextMatchKind.Literal, "Beta", "Delta" ) ] );
+            studio.State.AutomationPlan = AutomationPlanFile.Serialize( new( [ AutomationStage.Of( "First", first ), AutomationStage.Of( "Second", second ) ] ) );
+            studio.Session.Touch();
+            Execute( studio, "workspace-automation", "panel-automation", "automation-dry-run" );
+            Settle( studio );
+            var results = Find<ListBox>( studio, "StudioAutomationResults" );
+            Check( results.SelectedItems?.Count == 2 );
+            results.Selection.Deselect( 1 );
+            var applying = studio.ExecuteAsync( "automation-apply" );
+            Check( !applying.IsCompleted, "Apply did not start the chosen stages" );
+
+            studio.State.AutomationPlan = null;
+            studio.Session.Touch();
+            studio.Session.MarkSaved();
+            var saved = studio.Session.ChangeVersion;
+            Check( studio.AutomationPlan.Stages.IsEmpty && studio.ShownAutomationPreview is null );
+            Pump( applying );
+            Settle( studio );
+            Check( Preserved( studio.Session.Project.After!, before ), "The replaced plan wrote its chosen stages into the book" );
+            Check( studio.Session.ChangeVersion == saved && !studio.Session.Dirty && !studio.Session.CanUndo );
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    } );
+
     // #648 and #598 (2d15ab14, 3a186129). A real write can finish after the view receives a replacement plan.
     private void AutomationFileRetirement() => Test( "Automation export preserves the file and leaves a replacement plan's status alone",
         () =>

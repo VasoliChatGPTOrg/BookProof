@@ -10,9 +10,12 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
     private readonly LatestOperation _run = new();
     private EditingSession? _session;
     private string? _saved;
+    private Book? _previewRevision;
+    private AutomationPreview? _preview;
 
     public AutomationPlan Plan { get; private set; } = new( [] );
-    public AutomationPreview? Preview { get; private set; }
+
+    public AutomationPreview? Preview => HasCurrentPlan && ReferenceEquals( _previewRevision, _session?.Project.After ) ? _preview : null;
 
     public bool Running => _run.IsRunning;
 
@@ -22,7 +25,14 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         ReadPlan();
     }
 
-    void ISessionParticipant<EditingSession>.OnChanged() => ReadPlan();
+    void ISessionParticipant<EditingSession>.OnChanged()
+    {
+        ReadPlan();
+        if ( _preview is null || ReferenceEquals( _previewRevision, _session?.Project.After ) )
+            return;
+        ClearPreview();
+        _apply.Cancel();
+    }
 
     // A peer can save a new plan before the corresponding notification reaches this dispatcher.
     private bool HasCurrentPlan => _session is not null && _saved == _session.Workspace.AutomationPlan;
@@ -53,7 +63,8 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
     {
         Plan = plan;
         _saved = text;
-        Preview = null;
+        ClearPreview();
+        _apply.Cancel();
         _import.Cancel();
         _export.Cancel();
         _run.Cancel();
@@ -65,12 +76,13 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
 
     public async Task<AutomationPreview?> PreviewAsync( Action started, Action<AutomationProgress> report )
     {
-        if ( _session is not { } session )
+        if ( _session is not { } session || !HasCurrentPlan || _apply.IsRunning )
             return null;
+        var revision = session.Project.After;
         using var work = _run.Begin();
         if ( !work.IsCurrent )
             return null;
-        Preview = null;
+        ClearPreview();
         started();
         if ( !work.IsCurrent )
             return null;
@@ -86,9 +98,10 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         try
         {
             var preview = await session.PreviewAutomationAsync( Plan, progress, token );
-            if ( !work.IsCurrent )
+            if ( !work.IsCurrent || !HasCurrentPlan || !ReferenceEquals( revision, session.Project.After ) )
                 return null;
-            Preview = preview;
+            _previewRevision = revision;
+            _preview = preview;
             return preview;
         }
         catch ( OperationCanceledException ) when ( token.IsCancellationRequested )
@@ -101,18 +114,25 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         }
     }
 
+    private void ClearPreview()
+    {
+        _preview = null;
+        _previewRevision = null;
+    }
+
     public void Applied( AutomationPreview preview )
     {
-        if ( ReferenceEquals( Preview, preview ) )
+        if ( ReferenceEquals( _preview, preview ) )
         {
-            Preview = null;
+            ClearPreview();
         }
     }
 
     public void Dispose()
     {
         _session = null;
-        Preview = null;
+        ClearPreview();
+        _apply.Dispose();
         _import.Dispose();
         _export.Dispose();
         _run.Dispose();

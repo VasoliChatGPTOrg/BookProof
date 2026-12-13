@@ -8,6 +8,50 @@ internal sealed partial class AutomationSuite
 {
     private async Task StageChecks( IServiceScopeFactory factory )
     {
+        // #648 and #598 (3a186129). Selected rows can arrive out of order. Only stages that ran can be applied.
+        await WithEditor( "A partial Apply preserves execution order, ignores disabled rows and creates one undo step",
+            async ( session, _, editor ) =>
+        {
+            var original = session.Project.After!.GetDocumentSource( "book.xhtml" );
+            var first = Plan( "scent" ).Stages[ 0 ];
+            var disabled = Plan( "ignored" ).Stages[ 0 ] with
+            {
+                Enabled = false
+            };
+            var last = Plan( "flavour" ).Stages[ 0 ];
+            editor.Keep( new( [ first, disabled, last ] ) );
+            var preview = await PreviewPlan( editor );
+            Check( preview is { Refusal: null, Stages.Length: 3 } );
+            Check( editor.ChosenStages( [ 2, 1, - 1, 0, 2, 3 ] ).SequenceEqual( [ 1, 3 ] ) );
+            Check( await editor.ApplyAsync( [ 1, 3 ] ) is null && ReferenceEquals( editor.Preview, preview ) );
+            var applied = await editor.ApplyAsync( [ 2, 2, 1 ] );
+            Check( applied is { Stages: 1, Files: 1 } && editor.Preview is null );
+            Check( session.HistoryCount == 1 && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "flavour", StringComparison.Ordinal ) );
+            Check( await editor.ApplyAsync( [ 0 ] ) is null );
+            await session.UndoAsync();
+            Check( session.Project.After!.GetDocumentSource( "book.xhtml" ) == original && !session.CanUndo );
+        } );
+
+        // #648 (02112ee9). The project can already contain another plan before the queued change reaches this view.
+        await WithEditor( "Apply cannot use an old plan or a matching document in a replacement book",
+            async ( session, view, editor ) =>
+        {
+            editor.Keep( Plan( "scent" ) );
+            Check( await PreviewPlan( editor ) is { Files.Length: 1 } );
+            using SessionScope<EditingSession> peer = new( factory, session );
+            peer.Find<AutomationSession>()!.Keep( Plan( "flavour" ) );
+            session.MarkSaved();
+            Check( await editor.ApplyAsync( [ 0 ] ) is null );
+            Check( session is { Dirty: false, CanUndo: false } );
+            view.OnChanged();
+            Check( await PreviewPlan( editor ) is { Files.Length: 1 } );
+            var replacement = await RevisionSessionAsync();
+            session.SetBook( BookSide.Revision, replacement.Project.After! );
+            var version = session.ChangeVersion;
+            Check( await editor.ApplyAsync( [ 0 ] ) is null && session.ChangeVersion == version && !session.CanUndo );
+            Check( editor.Preview is null && ReferenceEquals( session.Project.After, replacement.Project.After ) );
+        } );
+
         // #648 and #598 (3a186129). An editor may finish before the other view's notification arrives.
         await WithEditor( "Neither a new stage nor replacement rules overwrite another view's saved plan",
             async ( session, first, editor ) =>
@@ -101,6 +145,11 @@ internal sealed partial class AutomationSuite
             await run( session, view, view.Find<AutomationSession>()! );
         } );
     }
+
+    private static Task<AutomationPreview?> PreviewPlan( AutomationSession editor ) =>
+        editor.PreviewAsync( () => Check( editor.Running ), _ =>
+        {
+        } );
 
     private static async Task<EditingSession> RevisionSessionAsync()
     {
