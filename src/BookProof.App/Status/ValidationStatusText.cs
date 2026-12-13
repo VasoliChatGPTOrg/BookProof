@@ -7,6 +7,13 @@ internal sealed record ValidationPresentation( string Detail, string Summary, st
 
 internal static class ValidationStatusText
 {
+    internal static string AuditSummary( FindingsSnapshot audit )
+    {
+        var counts = audit.Counts;
+        var summary = UiText.Format( UiText.AccessibilityAuditSummary, counts.Errors, counts.Warnings );
+        return audit.ExcludedDrafts == 0 ? summary : $"{summary} {UiText.Format( UiText.LanguageInventoryExcluded, audit.ExcludedDrafts )}";
+    }
+
     internal static ValidationPresentation Describe( ValidationState state, FindingCounts committedCounts, DraftReview? preview = null )
     {
         var summary = state.Phase switch

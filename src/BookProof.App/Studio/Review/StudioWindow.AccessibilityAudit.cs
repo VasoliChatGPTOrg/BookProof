@@ -1,3 +1,5 @@
+using Vipl.BookProof.Findings.Accessibility;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -11,34 +13,18 @@ public sealed partial class StudioWindow
         if ( CommandRefused( "accessibility-audit" ) )
             return;
         var session = Session;
-        var book = session.Project.After!;
-        var version = session.ChangeVersion;
-        var spine = book.Documents.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        var sources = CaptureRevisionTextSources( book ).Where( source => spine.Contains( source.Path ) ).ToArray();
-        var ordered = book.Documents.Select( document => sources.FirstOrDefault( source => source.Path == document.Path ) ).Where( source => source.Path is not null ).ToArray();
-        var language = book.Metadata.FirstOrDefault( entry => entry.Name == "language" )?.Value;
-        // The audit is a registry run; a cancelled or outdated audit publishes nothing and the last result stays.
-        var run = Findings.Begin( FindingSource.Accessibility, new( session, book, version ) );
-        FindingsSnapshot results;
-        try
-        {
-            var findings = await Task.Run( () => AccessibilityAudit.Run( ordered, book.PackagePath, language, work.Token ), work.Token );
-            results = FindingsSnapshot.ForAccessibility( run, findings );
-            if ( !Current() || !Findings.Publish( results ) )
-                return;
-        }
-        finally
-        {
-            Findings.Cancel( run );
-        }
+        var result = await Findings.AuditAccessibilityAsync( session, Current, work.Token );
+        if ( result is null )
+            return;
 
         ShowAccessibilityProblems();
-        GlobalStatus.Text = UiText.Format( UiText.AccessibilityAuditSummary, results.Counts.Errors, results.Counts.Warnings );
-        var audited = results.Findings.OfType<AccessibilityAuditFinding>().ToImmutableArray();
-        if ( await Dialogs.AccessibilityFindingsAsync( this, [ .. audited.Select( finding => finding.Audit ) ] ) is not { } chosen ||
-            audited.FirstOrDefault( finding => finding.Audit == chosen ) is not { } selected )
+        if ( !Current() || !Findings.IsCurrent( session, result ) )
             return;
-        if ( !work.IsCurrent )
+
+        GlobalStatus.Text = ValidationStatusText.AuditSummary( result );
+        if ( await Dialogs.AccessibilityFindingsAsync( this, result ) is not { } selected )
+            return;
+        if ( !Current() || !Findings.IsCurrent( session, result ) || selected.Id.Run != result.Run.Number )
         {
             GlobalStatus.Text = UiText.AccessibilityFindingsStale;
             return;
@@ -47,7 +33,7 @@ public sealed partial class StudioWindow
         await NavigateAccessibilityFindingAsync( selected );
         return;
 
-        bool Current() => work.IsCurrent && ReferenceEquals( Session, session ) && session.ChangeVersion == version && !FileWriteInProgress;
+        bool Current() => work.IsCurrent && ReferenceEquals( Session, session ) && !FileWriteInProgress;
     } );
 
     private void ShowAccessibilityProblems()

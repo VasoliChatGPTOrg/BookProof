@@ -364,6 +364,13 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
                        ReferenceEquals( registry.Current( session, FindingSource.Proofing ), ignored ),
                     "The registry allowed a finding from the previous revision to be changed" );
             } );
+        // #602 and #468 (27144522). The dialog and Review need one spine-ordered audit, including
+        // valid drafts, explicit omissions and the exact range of the draft image.
+        await Test( "Accessibility uses live spine order and reports excluded drafts without reading auxiliary text", AuditSpine );
+        // #602 (e50021ee). Losing the host or cancelling at the publication boundary must keep the last audit.
+        await Test( "A retired or cancelled accessibility audit preserves the previous result", RetiredAudit );
+        // #602 (e50021ee). A publication callback can replace the result before it reaches a dialog.
+        await Test( "An audit replaced during publication cannot supply the dialog", ReplacedAudit );
         // #602: a selection containing only IDs from another run must not signal a resolution or displace the live snapshot.
         await Test( "A superseded finding ID cannot publish a no-op correction", StaleResolution );
         // #602: pause the real inspector until a newer run has published, then deliver the old answer last.

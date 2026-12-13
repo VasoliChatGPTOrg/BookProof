@@ -348,15 +348,15 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
 
             var audit = OpenRevisionSource( AuditedSource );
-            IReadOnlyList<AccessibilityFinding>? offered = null;
+            IReadOnlyList<AccessibilityAuditFinding>? offered = null;
             audit.DialogAnswers.AccessibilityFindings = listed =>
             {
                 offered = listed;
-                return Task.FromResult<AccessibilityFinding?>( null );
+                return Task.FromResult<AccessibilityAuditFinding?>( null );
             };
             Execute( audit, "accessibility-audit" );
             var published = audit.Findings.Current( audit.Session, FindingSource.Accessibility );
-            Check( published is not null && offered is not null && offered.SequenceEqual( published.Findings.OfType<AccessibilityAuditFinding>().Select( finding => finding.Audit ) )
+            Check( published is not null && offered is not null && offered.SequenceEqual( published.Findings.OfType<AccessibilityAuditFinding>() )
                 && audit.GlobalStatus.Text == UiText.Format( UiText.AccessibilityAuditSummary, published.Counts.Errors, published.Counts.Warnings ),
                 "The audit did not offer and count the findings it published" );
             audit.CloseTestSession();
@@ -402,7 +402,7 @@ internal sealed partial class GuiSuite
                 using var gate = new ValidationGate();
                 var studio = OpenFindingsNavigationStudio( gate.Analysis, AuditedSource );
                 var original = studio.Session.Project.Before!;
-                studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityFinding?>( null );
+                studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityAuditFinding?>( null );
                 Execute( studio, "workspace-review", "validation", "accessibility-audit", "focus-validation" );
                 SelectAccessibilityProblemCategory( studio );
                 var list = Find<ListBox>( studio, "StudioProblems" );
@@ -529,7 +529,7 @@ internal sealed partial class GuiSuite
     {
         var source = AuditedSource.Replace( "<h1>Title</h1><p>", "<h1 id='duplicate'>Title</h1><p id='duplicate'>", StringComparison.Ordinal );
         var studio = OpenRevisionSource( source );
-        studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityFinding?>( null );
+        studio.DialogAnswers.AccessibilityFindings = _ => Task.FromResult<AccessibilityAuditFinding?>( null );
         Execute( studio, "workspace-review", "validation", "accessibility-audit", "focus-validation" );
         return studio;
     }

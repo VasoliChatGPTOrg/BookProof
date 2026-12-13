@@ -61,6 +61,9 @@ public sealed record FindingsSnapshot( FindingsRun Run, ImmutableArray<Finding> 
     /// <summary>The exact check behind the validation rows, including a check that found no issues.</summary>
     internal ValidationCheck? Check { get; private init; }
 
+    /// <summary>Invalid spine drafts omitted from this audit. An empty partial audit cannot certify a clean book.</summary>
+    public int ExcludedDrafts { get; internal init; }
+
     public FindingSource Source => Run.Source;
 
     public FindingsInput Input => Run.Input;

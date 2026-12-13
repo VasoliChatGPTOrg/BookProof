@@ -142,7 +142,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Func<SourceIndexTarget, Task<string?>>? IndexEntry { get; set; }
     public Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>>? CitationLink { get; set; }
     public Func<CitationInsertionContext, Task<CitationInsertChoice?>>? CitationInsert { get; set; }
-    public Func<IReadOnlyList<AccessibilityFinding>, Task<AccessibilityFinding?>>? AccessibilityFindings { get; set; }
+    public Func<IReadOnlyList<AccessibilityAuditFinding>, Task<AccessibilityAuditFinding?>>? AccessibilityFindings { get; set; }
     public Func<string, string?, string, Task<AnnotationNoteChoice?>>? AnnotationNote { get; set; }
 
     public Func<IReadOnlyList<ViewChoice<string>>, Task<string?>>? BookPalette { get; set; }
@@ -160,8 +160,8 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
         => AnnotationNote?.Invoke( excerpt, note, color ) ?? _native.AnnotationNoteAsync( owner, excerpt, note, color );
 
-    public Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings )
-        => AccessibilityFindings?.Invoke( findings ) ?? _native.AccessibilityFindingsAsync( owner, findings );
+    public Task<AccessibilityAuditFinding?> AccessibilityFindingsAsync( Window owner, FindingsSnapshot audit )
+        => AccessibilityFindings?.Invoke( [ .. audit.Findings.Cast<AccessibilityAuditFinding>() ] ) ?? _native.AccessibilityFindingsAsync( owner, audit );
 
     internal Func<ReferenceImportPreview?, Task<ReferenceImportScope?>>? ReferenceDestination { get; set; }
 

@@ -90,7 +90,7 @@ internal interface IStudioDialogs
 
     Task<AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color );
 
-    Task<AccessibilityFinding?> AccessibilityFindingsAsync( Window owner, IReadOnlyList<AccessibilityFinding> findings );
+    Task<AccessibilityAuditFinding?> AccessibilityFindingsAsync( Window owner, FindingsSnapshot audit );
 
     /// <summary>The chosen cross-reference link, or null when cancelled.</summary>
     Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets );

@@ -338,9 +338,9 @@ internal sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
             _counts.Text = ValidationStatusText.ProblemCounts( _check, _findingCounts, _hasRevision );
             AutomationProperties.SetName( _counts, _counts.Text );
             _auditCounts.IsVisible = _results.Accessibility is not null;
-            if ( _results.Accessibility is { Counts: var counts } )
+            if ( _results.Accessibility is { } audit )
             {
-                _auditCounts.Text = UiText.Format( UiText.AccessibilityAuditSummary, counts.Errors, counts.Warnings );
+                _auditCounts.Text = ValidationStatusText.AuditSummary( audit );
                 AutomationProperties.SetName( _auditCounts, _auditCounts.Text );
             }
         }

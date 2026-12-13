@@ -1157,7 +1157,7 @@ publication, resolution, counts over published findings, navigation and
 action eligibility. Desktop and SingleView reference it directly. Core
 retains the validators used by save and export, the book revision check
 and the severity counter shared with validation. The host still owns the
-Problems table and coordinates the individual providers.
+Problems table and coordinates the remaining desktop providers.
 
 A registry-only edit changes just the Findings package and its tests.
 The matrix waits for Core and Composition before Findings. The package
@@ -1173,6 +1173,26 @@ Relative to `3ce6c49e`, Core dropped from 51,974 to 51,580 nonblank
 production C# lines and from 22,392 to 22,046 test lines. This extraction
 moves ownership between packages. A separate count for the application
 host remains necessary to track the UI migration.
+
+### Revision accessibility audit (#602)
+
+Findings captures the live revision in one spine traversal. It looks up
+open drafts by path, skips invalid drafts and records the number skipped
+on the published snapshot. Auxiliary documents stay outside this audit.
+The existing Core check receives immutable text and package metadata.
+Publication checks the session again after notifying subscribers, since
+a listener can withdraw or replace a result during notification.
+
+The dialog returns the selected registry row with its run and ordinal.
+Review, the dialog and the status bar share counts and the localized
+omission warning. An empty partial audit no longer claims that the book
+has no findings. The window still owns focus and source selection.
+
+Against `906011c3`, affected desktop production files drop from 7,421 to
+7,251 syntax tokens and from 705 to 700 code lines. Including Findings,
+the change takes 8,395 tokens to 8,658 and 811 code lines to 860. The
+95th percentile falls from 30 to 29 tokens per line. Only the Findings
+package changes version.
 
 ### Tracking the split in each build
 
