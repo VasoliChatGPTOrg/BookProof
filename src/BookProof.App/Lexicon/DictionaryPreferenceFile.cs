@@ -13,5 +13,7 @@ internal sealed class DictionaryPreferenceFile( StudioAppearance appearance ) : 
 
     public IReadOnlyList<LexicalDictionarySource> Current => _store.Current;
 
-    public bool TryWrite( LexicalDictionarySource[] sources ) => _store.TryWrite( sources );
+    public bool TryWrite( LexicalDictionarySource[] sources ) => TryUpdate( _ => sources );
+
+    public bool TryUpdate( Func<IReadOnlyList<LexicalDictionarySource>, LexicalDictionarySource[]?> change ) => _store.TryUpdate( change );
 }

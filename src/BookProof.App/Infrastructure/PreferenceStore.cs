@@ -126,20 +126,55 @@ internal sealed class PreferenceStore<T> where T : notnull
         return WriteFile( updated );
     }
 
+    /// <summary>
+    /// Merge with the latest readable value under the edit lock. A missing file starts with the fallback.
+    /// An unreadable file or a change that returns null leaves the file untouched.
+    /// </summary>
+    internal bool TryUpdate( Func<T, T?> change ) => Exclusive( () =>
+    {
+        try
+        {
+            using var edit = PreferenceFile.LockForUpdate( FilePath );
+            if ( change( Hold( ReadForEdit() ) ) is not { } updated )
+                return false;
+            WriteFile( updated );
+            return true;
+        }
+        catch ( Exception error ) when ( PreferenceStore.IsUnavailable( error ) )
+        {
+            return false;
+        }
+    } );
+
     private T ReadFile() => Hold( ReadStored() );
 
     private T ReadStored()
     {
         try
         {
-            return File.Exists( FilePath ) && JsonSerializer.Deserialize( File.ReadAllText( FilePath ), _readOptions.GetTypeInfo<T>() ) is { } stored && _accepts( stored )
-                ? _normalize( stored ) : _fallback;
+            return File.Exists( FilePath ) ? ReadExisting() : _fallback;
         }
         catch ( Exception error ) when ( PreferenceStore.IsUnavailable( error ) )
         {
             return _fallback;
         }
     }
+
+    private T ReadForEdit()
+    {
+        try
+        {
+            return ReadExisting();
+        }
+        catch ( FileNotFoundException )
+        {
+            return _fallback;
+        }
+    }
+
+    private T ReadExisting() =>
+        JsonSerializer.Deserialize( File.ReadAllText( FilePath ), _readOptions.GetTypeInfo<T>() ) is { } stored && _accepts( stored )
+            ? _normalize( stored ) : throw new JsonException();
 
     private T WriteFile( T value )
     {

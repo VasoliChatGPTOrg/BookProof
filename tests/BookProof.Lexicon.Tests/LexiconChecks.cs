@@ -593,6 +593,9 @@ internal static partial class LexiconChecks
         await Test( "An import for a superseded source leaves no dictionary or status behind",
             () => InLexiconFolder( SupersededImport ) );
 
+        await Test( "Shared dictionary edits keep concurrent additions and refuse a different language",
+            () => InLexiconFolder( SharedLibrary ) );
+
         // #653 and #440: package upgrades must keep existing dictionaries in order, including unavailable paths.
         await Test( "Saved dictionary paths keep their first language across upgrades", () => InLexiconFolder( SavedSources ) );
 

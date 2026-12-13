@@ -11,6 +11,13 @@ public interface ILexicalDictionarySourceStore
     IReadOnlyList<LexicalDictionarySource> Current { get; }
 
     bool TryWrite( LexicalDictionarySource[] sources );
+
+    /// <summary>
+    /// Apply an edit to the latest list. A null result refuses the edit without a write. Shared
+    /// stores must reload and apply it under the same lock. The default serves a single owner.
+    /// </summary>
+    bool TryUpdate( Func<IReadOnlyList<LexicalDictionarySource>, LexicalDictionarySource[]?> change ) =>
+        change( Current ) is { } updated && TryWrite( updated );
 }
 
 /// <summary>The dictionaries that could be read and, for each one that could not, why.</summary>
@@ -53,7 +60,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
             return null;
         var path = PathKey( infoPath );
         var source = new LexicalDictionarySource( path, dictionary.Info.Language );
-        if ( !store.TryWrite( [ .. store.Current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ), source ] ) )
+        if ( !store.TryUpdate( current => [ .. current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ), source ] ) )
             return null;
         Forget( path );
         _loaded[ source ] = dictionary;
@@ -69,14 +76,23 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         if ( infoPath is null )
             return DictionaryRemoval.SourceChanged;
         var path = PathKey( infoPath );
-        var current = store.Current;
-        var selected = current.FirstOrDefault( source => PathComparer.Equals( PathKey( source.Path ), path ) );
-        if ( selected is null || displayed is not null && !displayed.Sources.Contains( selected ) )
+        var sources = displayed?.Sources ?? Sources;
+        var selected = sources.FirstOrDefault( source => PathComparer.Equals( PathKey( source.Path ), path ) );
+        if ( selected is null )
             return DictionaryRemoval.SourceChanged;
-        if ( !store.TryWrite( [ .. current.Where( source => source != selected ) ] ) )
-            return DictionaryRemoval.NotSaved;
+        var refusal = DictionaryRemoval.NotSaved;
+        if ( !store.TryUpdate( RemoveSelected ) )
+            return refusal;
         Forget( path );
         return DictionaryRemoval.Removed;
+
+        LexicalDictionarySource[]? RemoveSelected( IReadOnlyList<LexicalDictionarySource> latest )
+        {
+            if ( latest.Contains( selected ) )
+                return [ .. latest.Where( source => source != selected ) ];
+            refusal = DictionaryRemoval.SourceChanged;
+            return null;
+        }
     }
 
     /// <summary>Every remembered dictionary, read now if it was not yet; one that cannot be read is listed with its reason.</summary>
