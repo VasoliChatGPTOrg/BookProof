@@ -1154,6 +1154,21 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Compare command ownership (#646, #433)
+
+The Compare package declares `reference-original` and `reference-pdf` and
+supplies their availability, checked state and visibility changes. The
+catalog expands both definitions between Swap text panes and Three-way
+comparison. The selector uses the same IDs. The existing command router
+binds the package handlers once per window.
+
+The package reads the current workspace and source attachments at
+invocation. Removing the only visible reference brings back the other
+one if attached. Otherwise the command reports why it is unavailable.
+Studio supplies the current language, preserves reading positions,
+reconciles focus and refreshes the panes. Toggling a pane preserves the
+attached sources and their alignment.
+
 ### Dock command ownership (#646)
 
 The shell's `DockCommands` table describes seven operations for each

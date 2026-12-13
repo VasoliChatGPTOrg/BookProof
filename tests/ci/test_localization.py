@@ -92,14 +92,27 @@ def workspace_ribbon_keys():
     return keys
 
 
+def reference_source_keys():
+    """#646 and #433. The portable Compare commands resolve titles, refusals and status via the active host."""
+    source = (ROOT / 'src/BookProof.Workspaces.Compare/ReferenceSourceCommands.cs').read_text(encoding='utf-8')
+    titles = re.findall(r'^\s*\( \w+, "(\w+)" \)', source, re.MULTILINE)
+    return set(titles) | set(re.findall(r'\btext\( "(\w+)" \)', source))
+
+
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys, reference_source_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_compare_command_messages_resolve_in_the_application_catalog(self):
+        # #646, #433 and #477. Check all three uses of the lookup, including the protected last reference.
+        keys = reference_source_keys()
+        self.assertTrue({'ShowPdfReference', 'KeepOneReferenceVisible', 'OriginalReferenceHiddenStatus'} <= keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_workspace_ribbon_captions_exist_in_the_application_catalog(self):
         # #647 and #600. A missing key must fail even when the package builds without a desktop host.
         keys = workspace_ribbon_keys()

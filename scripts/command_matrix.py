@@ -37,6 +37,9 @@ DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 CATEGORY_COMMANDS = ROOT / 'src/BookProof.Findings/ValidationCategoryCommands.cs'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
+REFERENCE_SOURCES = ROOT / 'src/BookProof.Workspaces.Compare/ReferenceSourceCommands.cs'
+REFERENCE_PROJECTION = ('.. ReferenceSourceCommands.Definitions.Select( command => new CommandDefinition( '
+                        'command.Id, UiText.Lookup( command.TitleKey ), UiText.Compare, Icon: "layers" ) ),')
 WORKSPACES = ROOT / 'src/BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'
 WORKSPACE_IDS = 'StudioWorkspaces.WorkspaceCommands'
 WORKSPACE_BINDING = re.compile(
@@ -127,6 +130,9 @@ def projected_commands():
     """Read the ID lists used by the picker and menu adapters, including the named category reset."""
     focus = focus_groups(PANEL_FOCUS.read_text(encoding='utf-8'))
     layouts = WORKSPACES.read_text(encoding='utf-8')
+    references = REFERENCE_SOURCES.read_text(encoding='utf-8')
+    reference_ids = dict(CONSTANT.findall(references))
+    sources = re.findall(r'^\s*\( (\w+), "\w+" \)', references, re.MULTILINE)
     entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
     workspaces = re.findall(r'^\s*\( WorkspaceKind\.\w+, "([a-z0-9-]+)", "[a-z0-9-]+" \)', entries, re.MULTILINE)
     actions = TABLE_ACTIONS.read_text(encoding='utf-8')
@@ -144,6 +150,7 @@ def projected_commands():
     return {
         **{f'.. {name},': (name, entries) for name, entries in focus.items()},
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
+        REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, [reference_ids[key] for key in sources])),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
     }
@@ -267,11 +274,16 @@ def without_comments(source):
 
 
 def ribbon_targets(source):
-    """A portable button references the command in its first argument. Its label can use a different constant."""
-    if 'RibbonButton' not in source:
+    """A portable button names the command first. Localized menu choices name it after the caption."""
+    if 'RibbonButton' not in source and 'RibbonChoiceMenu' not in source:
         return set()
     code = without_comments(source)
-    return set(re.findall(r'\bnew\s+RibbonButton\(\s*("[a-z0-9-]+"|\w+\.\w+)\s*,', code))
+    keys = set(re.findall(r'\bnew\s+RibbonButton\(\s*("[a-z0-9-]+"|\w+\.\w+)\s*,', code))
+    choice = r'\(\s*text\(\s*"\w+"\s*\)\s*,\s*("[a-z0-9-]+"|\w+\.\w+)\s*\)'
+    menu = r'\bnew\s+RibbonChoiceMenu\(\s*text\(\s*"\w+"\s*\)\s*,\s*"[\w-]+"\s*,\s*'
+    for match in re.finditer(menu + '(' + choice + r'(?:\s*,\s*' + choice + r')*)\s*\)', code):
+        keys.update(re.findall(choice, match[1]))
+    return keys
 
 
 def placement_targets(source):
@@ -310,7 +322,9 @@ def rows():
         registrations.setdefault(PANEL_FOCUS, set()).update(groups)
     definitions, module_handlers, surfaces = module_catalog(sources)
     typed_placements = {path: keys for path, text in sources.items() if (keys := ribbon_targets(text) | placement_targets(text))}
-    placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}
+    # A project such as BookProof.Workspaces.Compare also holds command logic. Only its UI files place commands.
+    placement_sources = {path: text for path, text in sources.items()
+                         if any(part in '/'.join(path.relative_to(ROOT / 'src').parts[1:]) for part in PLACEMENT_PARTS)}
     placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}
     projections = projected_commands()
     owners = {identifier: owner for owner, group in projections.values() for identifier, _ in group}

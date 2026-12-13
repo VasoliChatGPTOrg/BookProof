@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Workspaces.Compare;
 
 namespace Vipl.BookProof.App.Commands;
 
@@ -218,8 +219,7 @@ internal static class StudioCommandCatalog
         .. StudioWorkspaces.Definitions,
         new( "two-way", UiText.TwoWayComparison, UiText.Compare, Icon: "compare" ),
         new( "swap-text-panes", UiText.SwapTextPanes, UiText.Compare, Icon: "sync", RefreshOnContentChange: true ),
-        new( "reference-original", UiText.ShowOriginalReference, UiText.Compare, Icon: "layers" ),
-        new( "reference-pdf", UiText.ShowPdfReference, UiText.Compare, Icon: "layers" ),
+        .. ReferenceSourceCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.Compare, Icon: "layers" ) ),
         new( "three-way", UiText.ThreeWayPDFComparison, UiText.Compare, Icon: "three-way" ),
         new( "uniform-typography", UiText.UniformTypography, UiText.Compare, Icon: "compare" ),
         new( "uniform-typography-settings", UiText.UniformTypographySettings, UiText.Compare, Icon: "settings" ),

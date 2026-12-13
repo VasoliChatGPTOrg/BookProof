@@ -47,7 +47,9 @@ class CommandMatrixTests(unittest.TestCase):
                 definitions.extend(re.findall(r'\bnew\(', commands))
         # #646/#471: table rows do not contain a literal CommandDefinition. Count them even when
         # the host drops the spread or when a projected ID stops matching the matrix parser.
+        # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.App/Commands/TableEditingCommands', 'new('),
+                             ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
                              ('BookProof.Findings/ValidationCategoryCommands', '(')):
             source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
             entries = source.split(' = [', 1)[1].split('];', 1)[0]
@@ -67,6 +69,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646/#471: the missing 20 rows include the All constant and the dialog's header-column choice.
         for category, first, last, size, handler in (
                 ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'Shell/Workspaces/StudioWorkspaces.cs'),
+                ('Compare', 'reference-original', 'reference-pdf', 2, 'Review/StudioWindow.ReferenceSources.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'Editing/StudioWindow.TableEditing.cs'),
                 ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
                  'Ribbon/Validation/StudioWindow.ValidationRibbon.cs')):
@@ -83,6 +86,18 @@ class CommandMatrixTests(unittest.TestCase):
                         self.assertIn('src/BookProof.App/Studio/' + handler, row['placements'])
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
+
+    def test_reference_choices_use_their_command_constants_at_the_original_palette_position(self):
+        # #646, #433, #471. A localized menu choice is a placement, not a registration.
+        ids = [row['id'] for row in self.rows]
+        start = ids.index('swap-text-panes')
+        self.assertEqual(['swap-text-panes', 'reference-original', 'reference-pdf', 'three-way'], ids[start:start + 4])
+        for row in self.rows[start + 1:start + 3]:
+            self.assertEqual(['src/BookProof.Workspaces.Compare/CompareRibbon.cs'], row['placements'])
+        menu = 'new RibbonChoiceMenu( text( "Sources" ), "layers", ( text( "PDF" ), Source.Scan ) )'
+        outside = '( text( "Other" ), Source.Unrelated )'
+        self.assertEqual({'Source.Scan'}, command_matrix.ribbon_targets(menu + ';\n' + outside))
+        self.assertEqual(set(), command_matrix.ribbon_targets('// ' + menu + '\n' + outside))
 
     def test_ribbon_buttons_with_constant_ids_are_placements_only(self):
         # #647/#471: the Source toggles use qualified constants. A title, comment or handler elsewhere

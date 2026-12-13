@@ -1,67 +1,35 @@
+using Vipl.BookProof.Workspaces.Compare;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string OriginalReferenceCommand = "reference-original";
-    private const string PdfReferenceCommand = "reference-pdf";
+    private static bool IndependentChoice( string id ) => id is ReferenceSourceCommands.Original or ReferenceSourceCommands.Pdf;
 
-    /// <summary>Choices of a ribbon menu that are set independently of each other, so they show check boxes.</summary>
-    private static bool IndependentChoice( string id ) => id is OriginalReferenceCommand or PdfReferenceCommand;
+    private ReferenceSourceState CurrentReferences() => new( State, Session.Project.Before is not null, !Session.Project.PdfContent.IsDefault );
 
-    private bool PdfAttached => !Session.Project.PdfContent.IsDefault;
-
-    /// <summary>
-    /// Why a reference's visibility cannot change. The revision is always in view and a comparison keeps at least one
-    /// reference beside it, so the only visible reference cannot be put out of view.
-    /// </summary>
-    private string? ReferenceSourceUnavailable( string id )
+    private void RegisterReferenceSources()
     {
-        if ( State.Mode != WorkMode.Compare )
-            return UiText.ReferenceSourcesNeedComparison;
-        var original = Session.Project.Before is not null;
-        if ( id == OriginalReferenceCommand )
-            return !original ? UiText.AttachOriginalToShowIt : State.OriginalPaneShown && !PdfAttached ? UiText.KeepOneReferenceVisible : null;
-        return !PdfAttached ? UiText.AttachPdfToShowIt : State.ThreeWay && !original ? UiText.KeepOneReferenceVisible : null;
+        ReferenceSourceCommands commands = new( CurrentReferences, ApplyReferenceVisibilityAsync, UiText.Lookup );
+        _commandRouter.Register( [ ReferenceSourceCommands.Original, ReferenceSourceCommands.Pdf ], commands.ExecuteAsync, commands.Unavailable );
     }
 
-    /// <summary>
-    /// Puts one reference in or out of view. Nothing is detached: the original stays compared and the scan keeps its
-    /// alignment, and drafts, review decisions, reading positions and the synchronization settings are untouched.
-    /// </summary>
-    private async Task ToggleReferenceSourceAsync( string id )
+    /// <summary>Rebuild only the visible panes. The attached books, scan alignment and synchronization settings survive.</summary>
+    private async Task ApplyReferenceVisibilityAsync( ReferenceVisibility change )
     {
-        if ( Refused( ReferenceSourceUnavailable( id ) ) )
-            return;
         CaptureWorkspaceReading();
         CancelSynchronization();
-        string status;
-        if ( id == OriginalReferenceCommand )
+        State.OriginalReferenceHidden = change.HideOriginal;
+        State.ThreeWay = change.ShowPdf;
+        if ( !change.ShowPdf )
         {
-            var hide = State.OriginalPaneShown;
-            State.OriginalReferenceHidden = hide;
-            // The scan takes the original's place as the visible reference.
-            State.ThreeWay |= hide;
-            if ( hide && State.ActiveSide == BookSide.Original )
-            {
-                SelectSideForRebuild( BookSide.Revision );
-            }
-            status = hide ? UiText.OriginalReferenceHiddenStatus : UiText.OriginalReferenceShownStatus;
+            PdfFocused = false;
         }
-        else
+        if ( change.HideOriginal && State.ActiveSide == BookSide.Original )
         {
-            State.ThreeWay = !State.ThreeWay;
-            if ( !State.ThreeWay )
-            {
-                PdfFocused = false;
-                State.OriginalReferenceHidden = false;
-            }
-            status = State.ThreeWay ? UiText.PdfReferenceShownStatus : UiText.PdfReferenceHiddenStatus;
+            SelectSideForRebuild( BookSide.Revision );
         }
-
         await RefreshAfterDraftEditAsync();
-        GlobalStatus.Text = status;
+        GlobalStatus.Text = change.Status;
     }
-
-    private void RegisterReferenceSources() =>
-        _commandRouter.Register( [ OriginalReferenceCommand, PdfReferenceCommand ], ToggleReferenceSourceAsync, ReferenceSourceUnavailable );
 }

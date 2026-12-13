@@ -3,6 +3,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
+using Vipl.BookProof.Workspaces.Compare.Tests;
 using Vipl.BookProof.Workspaces.TestFixtures;
 
 // #647, #430 and #470 preserve the comparison layout and its optional validation and editing tabs.
@@ -19,7 +20,7 @@ if ( result != 0 )
     return result;
 
 // #647 and #239 (8891740c). Preserve header placement, group order and the distinct narrow-screen priorities.
-using var services = ModuleComposition.Build( new ServiceCollection(), [ module ] );
+await using var services = ModuleComposition.Build( new ServiceCollection(), [ module ] );
 
 var language = "en-";
 
@@ -63,7 +64,7 @@ if ( !items.OfType<RibbonField>().Select( field => field.Kind ).SequenceEqual( [
 
 Console.WriteLine( "PASS Compare retains its live options and position, both command toggles and the large confirm action" );
 
-return 0;
+return await ReferenceSourceChecks.RunAsync();
 
 static IEnumerable<RibbonItem> Leaves( RibbonItem item ) => item switch
 {

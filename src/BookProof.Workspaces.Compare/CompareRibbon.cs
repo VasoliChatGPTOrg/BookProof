@@ -24,7 +24,7 @@ internal static class CompareRibbon
             new RibbonColumn( Source( text( "RibbonScannedPdf" ), "open-pdf", "remove-pdf-source" ),
                 new RibbonRow( Icon( "project-properties", text( "RibbonSourceProperties" ), "info" ),
                     new RibbonChoiceMenu( text( "VisibleReferenceSources" ), "layers",
-                        ( text( "RibbonOriginalOcr" ), "reference-original" ), ( text( "RibbonScannedPdf" ), "reference-pdf" ) )
+                        ( text( "RibbonOriginalOcr" ), ReferenceSourceCommands.Original ), ( text( "RibbonScannedPdf" ), ReferenceSourceCommands.Pdf ) )
                     {
                         ControlName = "StudioReferenceSources",
                         ShowLabel = false
