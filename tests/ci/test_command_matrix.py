@@ -49,6 +49,8 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.App/Commands/TableEditingCommands', 'new('),
+                             # #646 and #598. The four actions must survive removal of the optional layout.
+                             ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
                              ('BookProof.Findings/ValidationCategoryCommands', '(')):
             source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
@@ -113,6 +115,31 @@ class CommandMatrixTests(unittest.TestCase):
                 self.assertIn(argument, command_matrix.registration_keys(handler))
                 if not argument.startswith('"'):
                     self.assertEqual(command, dict(command_matrix.CONSTANT.findall(handler))[argument])
+
+    def test_automation_commands_use_the_session_module_and_only_actual_router_bindings(self):
+        # #646 and #471 (9a429d0c). The original palette slot and the two separate ribbon groups
+        # remain stable when ownership moves out of Print. Registration requires the host call.
+        ids = [row['id'] for row in self.rows]
+        start = ids.index('publication-readiness')
+        self.assertEqual(['publication-readiness', 'automation-dry-run', 'automation-apply', 'automation-import',
+                          'automation-export', 'mode-edit'], ids[start:start + 6])
+        for row in self.rows[start + 1:start + 5]:
+            self.assertEqual('WorkspaceAutomationTitle', row['category'])
+            self.assertEqual(['src/BookProof.Automation/AutomationCommands.cs'], row['handlers'])
+            self.assertEqual(['src/BookProof.Workspaces.Automation/AutomationRibbon.cs'], row['placements'])
+        named = [row['id'] for row in self.rows if 'tests/BookProof.Automation.Tests/AutomationSuite.Commands.cs' in row['tests']]
+        self.assertEqual(ids[start + 1:start + 5], named)
+
+        owner, panel = command_matrix.AUTOMATION_COMMANDS, command_matrix.AUTOMATION_PANEL
+        ribbon = command_matrix.ROOT / 'src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs'
+        code = {path: path.read_text(encoding='utf-8') for path in (owner, panel)}
+        self.assertFalse(command_matrix.bound_automation_commands(code))
+        code[ribbon] = ribbon.read_text(encoding='utf-8')
+        without_host = {**code, panel: code[panel].replace('commands.Register( _commandRouter,', 'commands.Register( other,')}
+        self.assertFalse(command_matrix.bound_automation_commands(without_host))
+        prefix = {**code, owner: code[owner].replace('router.Register( Apply,', 'router.RegisterPrefix( Apply,')}
+        self.assertEqual({'AutomationCommands.DryRun', 'AutomationCommands.Import', 'AutomationCommands.Export'},
+                         command_matrix.bound_automation_commands(prefix))
 
     def test_reference_choices_use_their_command_constants_at_the_original_palette_position(self):
         # #646, #433, #471. A localized menu choice is a placement, not a registration.

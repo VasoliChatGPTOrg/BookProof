@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Automation.Tests;
 
-internal sealed class AutomationSuite : BookFixtureSuite
+internal sealed partial class AutomationSuite : BookFixtureSuite
 {
     private static AutomationPlan Plan( string replacement )
     {
@@ -18,6 +18,7 @@ internal sealed class AutomationSuite : BookFixtureSuite
         var module = new AutomationModule();
         await using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
         var factory = provider.GetRequiredService<IServiceScopeFactory>();
+        await CommandChecks( factory );
 
         // #648 and #598. An edition without this participant can still open and save the portable plan.
         await Test( "Omitting the participant leaves the stored plan and dirty state alone",

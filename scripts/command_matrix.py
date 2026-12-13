@@ -37,6 +37,10 @@ DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 CATEGORY_COMMANDS = ROOT / 'src/BookProof.Findings/ValidationCategoryCommands.cs'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
+AUTOMATION_COMMANDS = ROOT / 'src/BookProof.Automation/AutomationCommands.cs'
+AUTOMATION_PANEL = ROOT / 'src/BookProof.App/Studio/Automation/StudioWindow.AutomationPanel.cs'
+AUTOMATION_PROJECTION = ('.. AutomationCommands.Definitions.Select( command => new CommandDefinition( '
+                         'command.Id, UiText.Lookup( command.TitleKey ), UiText.WorkspaceAutomationTitle, Icon: command.Icon ) ),')
 REFERENCE_SOURCES = ROOT / 'src/BookProof.Workspaces.Compare/ReferenceSourceCommands.cs'
 REFERENCE_PROJECTION = ('.. ReferenceSourceCommands.Definitions.Select( command => new CommandDefinition( '
                         'command.Id, UiText.Lookup( command.TitleKey ), UiText.Compare, Icon: "layers" ) ),')
@@ -126,13 +130,31 @@ def bound_focus_groups(sources):
     return {'PanelFocusCommands.' + group for group in binding.groups()}
 
 
+def bound_automation_commands(sources):
+    """Count exact module bindings only when the plan adapter passes the shared router to that group."""
+    if not any(re.search(r'^\s*RegisterAutomationCommands\(\);', without_comments(text), re.MULTILINE)
+               for path, text in sources.items() if path.name.startswith('StudioWindow.') and 'RegisterAutomationCommands' in text):
+        return set()
+    panel = without_comments(sources[AUTOMATION_PANEL])
+    binding = re.search(r'\bAutomationCommands (\w+) = new\( [^;]+;\s*_automationCommands = \1\.Register\( _commandRouter,', panel)
+    if not binding:
+        return set()
+    code = without_comments(sources[AUTOMATION_COMMANDS])
+    return {'AutomationCommands.' + key for key in re.findall(r'^\s*router\.Register\( (\w+),', code, re.MULTILINE)}
+
+
+def portable_commands(path):
+    """Resolve a constant ID alongside its title key and optional icon, in palette order."""
+    code = without_comments(path.read_text(encoding='utf-8'))
+    ids = dict(CONSTANT.findall(code))
+    entries = re.findall(r'^\s*\( (\w+), "\w+"(?:, "[a-z0-9-]+")? \)', code, re.MULTILINE)
+    return [ids[key] for key in entries]
+
+
 def projected_commands():
     """Read the ID lists used by the picker and menu adapters, including the named category reset."""
     focus = focus_groups(PANEL_FOCUS.read_text(encoding='utf-8'))
     layouts = WORKSPACES.read_text(encoding='utf-8')
-    references = REFERENCE_SOURCES.read_text(encoding='utf-8')
-    reference_ids = dict(CONSTANT.findall(references))
-    sources = re.findall(r'^\s*\( (\w+), "\w+" \)', references, re.MULTILINE)
     entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
     workspaces = re.findall(r'^\s*\( WorkspaceKind\.\w+, "([a-z0-9-]+)", "[a-z0-9-]+" \)', entries, re.MULTILINE)
     actions = TABLE_ACTIONS.read_text(encoding='utf-8')
@@ -150,7 +172,8 @@ def projected_commands():
     return {
         **{f'.. {name},': (name, entries) for name, entries in focus.items()},
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
-        REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, [reference_ids[key] for key in sources])),
+        AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
+        REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
     }
@@ -304,9 +327,17 @@ def relative(path):
     return path.relative_to(ROOT).as_posix()
 
 
+def command_test_text(code):
+    """A portable command's title and icon can name unrelated commands. Keep just the IDs in definition patterns."""
+    def identifiers(pattern):
+        return re.sub(r'\( ("[a-z0-9-]+"), "\w+", "[a-z0-9-]+" \)', r'\1', pattern[0])
+
+    return re.sub(r'\b\w+Commands\.Definitions is \[[^\]]*\]', identifiers, code)
+
+
 def rows():
     sources = {path: path.read_text(encoding='utf-8') for path in files(SOURCES) if path != CATALOG and path not in CATALOG_PARTS.values()}
-    tests = {path: path.read_text(encoding='utf-8') for path in files(TESTS)}
+    tests = {path: command_test_text(path.read_text(encoding='utf-8')) for path in files(TESTS)}
     coverage = {path: path.read_text(encoding='utf-8') for path in COVERAGE}
     constants = {}
     registrations = {}
@@ -316,6 +347,8 @@ def rows():
             registrations[path] = keys
         for name, value in CONSTANT.findall(text):
             constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
+    if commands := bound_automation_commands(sources):
+        registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
     if groups := bound_focus_groups(sources):

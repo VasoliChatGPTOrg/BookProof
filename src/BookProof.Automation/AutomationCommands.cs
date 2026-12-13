@@ -1,0 +1,46 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.Modules;
+
+namespace Vipl.BookProof.Automation;
+
+/// <summary>Plan files travel independently of a book. Running or applying a plan requires the current revision.</summary>
+public sealed class AutomationCommands( Func<AutomationSession?> current, Func<string?> revisionUnavailable, Func<bool> stageChosen, Func<string, string> text )
+{
+    public const string DryRun = "automation-dry-run";
+    public const string Apply = "automation-apply";
+    public const string Import = "automation-import";
+    public const string Export = "automation-export";
+
+    public static ImmutableArray<( string Id, string TitleKey, string Icon )> Definitions { get; } = [
+        ( DryRun, "AutomationDryRun", "skip" ),
+        ( Apply, "AutomationApply", "apply-next" ),
+        ( Import, "AutomationImport", "download" ),
+        ( Export, "AutomationExport", "upload" )
+    ];
+
+    /// <summary>Register one atomic group on the shared router. Each invocation checks the active view.</summary>
+    public ImmutableArray<string> Register<T>( CommandRegistry<T> router, Func<Task> dryRun, Func<Task> apply, Func<Task> import, Func<Task> export )
+        where T : ICommandDeclaration => router.RegisterGroup( () =>
+    {
+        router.Register( DryRun, dryRun, () => Unavailable( DryRun ) );
+        router.Register( Apply, apply, () => Unavailable( Apply ) );
+        router.Register( Import, import, () => Unavailable( Import ) );
+        router.Register( Export, export, () => Unavailable( Export ) );
+    } );
+
+    private string? Unavailable( string id )
+    {
+        if ( current() is not { } session )
+            return text( "WorkspaceNotIncluded" );
+
+        return id switch
+        {
+            DryRun or Apply when revisionUnavailable() is { } reason => reason,
+            DryRun or Export when session.Plan.Stages.IsEmpty => text( "AutomationPlanEmpty" ),
+            DryRun or Apply when session.Running => text( "AutomationDryRunRunning" ),
+            Apply when session.Preview is { } preview => preview.Refusal ?? ( stageChosen() ? null : text( "AutomationNoStageChosen" ) ),
+            Apply => text( "AutomationDryRunFirst" ),
+            _ => null
+        };
+    }
+}

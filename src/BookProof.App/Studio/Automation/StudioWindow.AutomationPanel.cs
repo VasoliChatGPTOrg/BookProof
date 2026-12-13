@@ -43,22 +43,13 @@ public sealed partial class StudioWindow
         ShowAutomationPanel();
     }
 
+    private ImmutableArray<string> _automationCommands = [];
+
     private void RegisterAutomationCommands()
     {
-        _commandRouter.Register( AutomationCommands.DryRun, RunAutomationDryRunAsync, AutomationDryRunUnavailable );
-        _commandRouter.Register( AutomationCommands.Apply, ApplyAutomationPlanAsync, AutomationApplyUnavailable );
-        _commandRouter.Register( AutomationCommands.Import, ImportAutomationPlanAsync );
-        _commandRouter.Register( AutomationCommands.Export, ExportAutomationPlanAsync, () => AutomationPlan.Stages.IsEmpty ? UiText.AutomationPlanEmpty : null );
+        AutomationCommands commands = new( () => Automation, RevisionUnavailable, () => ChosenAutomationStages().Length != 0, UiText.Lookup );
+        _automationCommands = commands.Register( _commandRouter, RunAutomationDryRunAsync, ApplyAutomationPlanAsync, ImportAutomationPlanAsync, ExportAutomationPlanAsync );
     }
-
-    private string? AutomationDryRunUnavailable() => RevisionUnavailable()
-        ?? ( AutomationPlan.Stages.IsEmpty ? UiText.AutomationPlanEmpty : null )
-        ?? ( Automation?.Running == true ? UiText.AutomationDryRunRunning : null );
-
-    private string? AutomationApplyUnavailable() => RevisionUnavailable()
-        ?? ( Automation?.Running == true ? UiText.AutomationDryRunRunning : null )
-        ?? ( ShownAutomationPreview is not { } preview ? UiText.AutomationDryRunFirst
-            : preview.Refusal ?? ( ChosenAutomationStages().Length == 0 ? UiText.AutomationNoStageChosen : null ) );
 
     private StackPanel AutomationPanelContent()
     {
@@ -184,19 +175,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Enables each automation command wherever it is placed while it is available.</summary>
-    private void UpdateAutomationCommands()
-    {
-        foreach ( var id in new[]
-        {
-            AutomationCommands.DryRun, AutomationCommands.Apply, AutomationCommands.Import, AutomationCommands.Export
-        } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = CommandUnavailable( id ) is null;
-            }
-        }
-    }
+    private void UpdateAutomationCommands() => UpdateCommandAvailability( _automationCommands );
 
     private static ViewChoice<int> AutomationStageRow( AutomationStage stage, int index ) => new( index,
         UiText.Format( stage.Enabled ? UiText.AutomationStageRow : UiText.AutomationStageRowOff,

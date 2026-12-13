@@ -411,7 +411,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "print-profile-duplicate", () => StartPrintProfile( true ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-export", ExportPrintProfileAsync, RevisionUnavailable );
         RegisterTransformRuleCommands();
-        RegisterAutomationCommands();
         RegisterPreparationReviewCommands();
     }
 

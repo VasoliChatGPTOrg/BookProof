@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
+using Vipl.BookProof.Automation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
@@ -204,10 +205,7 @@ internal static class StudioCommandCatalog
         new( "save", UiText.SaveProject, UiText.File, new( Key.S, ShortcutKeys.Command ), Icon: "save" ),
         new( "export", UiText.ExportEPUB, UiText.File, Icon: "export-epub" ),
         new( "publication-readiness", UiText.PublicationReadinessCommandTitle, UiText.File, Icon: "validation" ),
-        new( "automation-dry-run", UiText.AutomationDryRun, UiText.WorkspaceAutomationTitle, Icon: "skip" ),
-        new( "automation-apply", UiText.AutomationApply, UiText.WorkspaceAutomationTitle, Icon: "apply-next" ),
-        new( "automation-import", UiText.AutomationImport, UiText.WorkspaceAutomationTitle, Icon: "download" ),
-        new( "automation-export", UiText.AutomationExport, UiText.WorkspaceAutomationTitle, Icon: "upload" ),
+        .. AutomationCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.WorkspaceAutomationTitle, Icon: command.Icon ) ),
         new( "mode-edit", UiText.EditMode, UiText.Workspace, Icon: "edit" ),
         new( "maximize-editor", UiText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
         new( "split-document-right", UiText.SplitRight, UiText.Workspace, Icon: "split" ),

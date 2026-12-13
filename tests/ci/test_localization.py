@@ -106,21 +106,39 @@ def workspace_ribbon_keys():
     return keys
 
 
-def reference_source_keys():
-    """#646 and #433. The portable Compare commands resolve titles, refusals and status via the active host."""
-    source = (ROOT / 'src/BookProof.Workspaces.Compare/ReferenceSourceCommands.cs').read_text(encoding='utf-8')
-    titles = re.findall(r'^\s*\( \w+, "(\w+)" \)', source, re.MULTILINE)
+def module_command_keys(owner):
+    """#646 and #477. Module tables supply titles, with optional icons, and resolve messages through the active host."""
+    source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
+    titles = re.findall(r'^\s*\( \w+, "(\w+)"(?:, "[a-z0-9-]+")? \)', source, re.MULTILINE)
     return set(titles) | set(re.findall(r'\btext\( "(\w+)" \)', source))
+
+
+def reference_source_keys():
+    """#646 and #433. Compare contributes titles, refusals and status."""
+    return module_command_keys('BookProof.Workspaces.Compare/ReferenceSourceCommands.cs')
+
+
+def automation_keys():
+    """#646 and #598. Plan commands remain available independently of their ribbon."""
+    return module_command_keys('BookProof.Automation/AutomationCommands.cs')
 
 
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys, reference_source_keys),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys, reference_source_keys, automation_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_plan_commands_resolve_captions_and_refusals_from_the_host(self):
+        # #646, #598 and #477. Include absent views, missing previews and empty selections.
+        keys = automation_keys()
+        self.assertEqual({'AutomationImport', 'AutomationExport', 'AutomationDryRun', 'AutomationApply',
+                          'AutomationPlanEmpty', 'AutomationDryRunRunning', 'AutomationNoStageChosen',
+                          'AutomationDryRunFirst', 'WorkspaceNotIncluded'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_compare_command_messages_resolve_in_the_application_catalog(self):
         # #646, #433 and #477. Check all three uses of the lookup, including the protected last reference.
         keys = reference_source_keys()
