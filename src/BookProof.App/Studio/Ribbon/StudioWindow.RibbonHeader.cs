@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Controls.Chrome;
+using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Vipl.BookProof.Ribbon;
 
@@ -94,6 +95,7 @@ public sealed partial class StudioWindow
                 menu.Items.Add( item );
             }
         };
+        _tabOverflow.SizeChanged += RibbonChromeSizeChanged;
         _tabOverflow.Flyout = menu;
         return _tabOverflow;
     }
@@ -131,6 +133,32 @@ public sealed partial class StudioWindow
         return Math.Max( fallback, measured );
     }
 
+    // #647. The active tab cannot move into More tabs. On compact desktops its caption must
+    // leave room for the actual window buttons, including after an interface language change.
+    private double ActiveTabLimit( double width, bool overflow )
+    {
+        if ( !App.DrawsWindowChrome || _ribbon.DocumentTitle.IsVisible || _ribbonIdentity is null || _ribbonActions is null )
+            return double.PositiveInfinity;
+        var reserved = _ribbonIdentity.DesiredSize.Width + _ribbonActions.DesiredSize.Width;
+        if ( overflow )
+        {
+            reserved += Math.Max( _tabOverflow.DesiredSize.Width, StudioLayout.Number( "Ribbon.CaptionWidth" ) );
+        }
+
+        return Math.Max( 0, width - reserved );
+    }
+
+    private static readonly FuncDataTemplate<string> CompactTabHeader = new( ( title, _ ) =>
+    {
+        var label = new TextBlock
+        {
+            Text = title,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        ToolTip.SetTip( label, title );
+        return label;
+    } );
+
     private void FitRibbonHeader()
     {
         if ( _fittingHeader.Suppressed || Ribbon.Items.Count == 0 )
@@ -157,10 +185,21 @@ public sealed partial class StudioWindow
             {
                 budget -= StudioLayout.Number( "Ribbon.CaptionWidth" );
             }
+            var limit = ActiveTabLimit( available, overflow );
             var used = Ribbon.SelectedItem is TabItem selected ? _tabWidths.GetValueOrDefault( selected ) : 0;
             foreach ( var tab in tabs )
             {
                 var active = ReferenceEquals( Ribbon.SelectedItem, tab );
+                if ( active && double.IsFinite( limit ) )
+                {
+                    tab.MaxWidth = limit;
+                    tab.HeaderTemplate = CompactTabHeader;
+                }
+                else if ( ReferenceEquals( tab.HeaderTemplate, CompactTabHeader ) )
+                {
+                    tab.ClearValue( MaxWidthProperty );
+                    tab.ClearValue( TabItem.HeaderTemplateProperty );
+                }
                 tab.IsVisible = active || RibbonTabPlaced( tab ) && used + _tabWidths[ tab ] <= budget;
                 if ( tab.IsVisible && !active )
                 {

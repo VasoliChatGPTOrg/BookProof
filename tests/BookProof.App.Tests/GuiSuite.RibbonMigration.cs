@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
@@ -11,6 +12,37 @@ internal sealed partial class GuiSuite
     {
         RibbonRegistrations();
         CaptureRibbonSurfaces();
+        // #617 and #647, narrow Automation capture after 0d04886b. The Serbian caption pushed the desktop
+        // close button beyond 480 DIP. The selected tab must retain its full name and regain its width on resize.
+        Test( "A localized Automation tab keeps the desktop close button on screen",
+            () => WithInterfaceLanguageRestored( () =>
+        {
+            foreach ( var language in new[]
+            {
+                InterfaceLanguageSetting.SerbianLatinTag, InterfaceLanguageSetting.SerbianCyrillicTag
+            } )
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                var studio = OpenRevisionSource( AutomationSource );
+                Execute( studio, "workspace-automation" );
+                var active = ( TabItem ) studio.Ribbon.SelectedItem!;
+                ResizeStudio( studio, 480 );
+                Check( Equals( active.Header, UiText.RibbonAutomation ) && active.IsEffectivelyVisible );
+                if ( App.DrawsWindowChrome )
+                {
+                    var close = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => AutomationProperties.GetName( button ) == UiText.WindowClose );
+                    var right = close.TranslatePoint( default, studio )!.Value.X + close.Bounds.Width;
+                    Check( close.IsEffectivelyVisible && close.Bounds.Width > 0 && right <= studio.Bounds.Width, $"Close extends to {right} at {studio.Bounds.Width} DIP in {language}" );
+                    var caption = active.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Text == UiText.RibbonAutomation );
+                    Check( ToolTip.GetTip( caption ) as string == UiText.RibbonAutomation );
+                }
+                SaveCapture( studio, $"automation-{language}.png" );
+                ResizeStudio( studio, 1440 );
+                Check( ReferenceEquals( active, studio.Ribbon.SelectedItem ) && double.IsPositiveInfinity( active.MaxWidth ) && Equals( active.Header, UiText.RibbonAutomation ) );
+                studio.CloseTestSession();
+            }
+        } ) );
+
         // #647 and #617. At the desktop minimum the Automation header drew the save state under the picker
         // and the work row covered status segments from 03b27e89. Exercise the responsive layout from #573
         // (3022b5cc) in both directions without losing the active page or the save state.
