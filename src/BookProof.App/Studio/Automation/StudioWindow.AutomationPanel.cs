@@ -457,8 +457,11 @@ public sealed partial class StudioWindow
                 return;
             }
 
+            // Rebuilding the editors cancels the completed source workflow. The document view
+            // still owns the confirmation unless it or the plan was replaced during refresh.
+            var plan = automation.Plan;
             await RefreshAfterDraftEditAsync();
-            if ( work.IsCurrent && ReferenceEquals( automation, Automation ) )
+            if ( ReferenceEquals( automation, Automation ) && ReferenceEquals( plan, automation.Plan ) )
             {
                 GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, chosen.Length, written.Length );
             }
