@@ -5,7 +5,8 @@ namespace Vipl.BookProof.Modules.Tests;
 
 internal static partial class ModuleChecks
 {
-    private sealed record Declaration( string Id, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null ) : ICommandDeclaration;
+    private sealed record Declaration( string Id, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null,
+        bool RefreshOnContentChange = false ) : ICommandDeclaration;
 
     private sealed record Provider( string Id, ContentCommandScope Scope ) : IContentCommandHandler;
 
@@ -33,6 +34,33 @@ internal static partial class ModuleChecks
                 Check( group.Length == 3 && group.Contains( "style" ) && group.Contains( "edit" ) && group.Contains( "rename" ) );
                 Check( commands.HasHandler( "style:body" ) && !commands.HasHandler( "optional" ) );
                 Check( Throws<InvalidOperationException>( () => commands.RegisterGroup( () => commands.Register( "style", () => Task.CompletedTask ) ) ) );
+            } );
+
+        // #646: declarations and handler groups share one subscription across placements. Keep an
+        // optional feature's reason live, but never subscribe other bindings or arbitrary prefix matches.
+        test( "Content refresh combines declared and registered commands in each workspace",
+            () =>
+            {
+                Declaration[] catalog =
+                [
+                    new( "lookup", RefreshOnContentChange: true ),
+                    new( "optional", "Unavailable", RefreshOnContentChange: true ),
+                    new( "help" )
+                ];
+                CommandRegistry<Declaration> commands = new( () => null, () => catalog );
+                var declared = commands.ContentChangeCommands;
+                commands.Register( "help", () => Task.CompletedTask );
+                commands.RegisterContentGroup( () =>
+                {
+                    commands.Register( [ "lookup", "edit" ], _ => Task.CompletedTask );
+                    commands.RegisterPrefix( "edit:", _ => Task.CompletedTask );
+                } );
+                commands.RegisterContentGroup( () => commands.Register( "reading", () => Task.CompletedTask ) );
+                Check( declared.SequenceEqual( [ "lookup", "optional" ] ) );
+                Check( commands.ContentChangeCommands.SequenceEqual( [ "lookup", "optional", "edit", "reading" ] ) );
+                Check( commands.HasHandler( "edit:body" ) && commands.Unavailable( "optional" ) == "Unavailable" );
+                CommandRegistry<Declaration> other = new( () => null, () => catalog );
+                Check( other.ContentChangeCommands.SequenceEqual( declared ) );
             } );
 
         // #646: an anonymous command cannot be located by a stable ID. Reject a bad group before installing its first handler.

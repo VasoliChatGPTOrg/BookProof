@@ -61,16 +61,6 @@ internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyLi
 {
     private static IReadOnlyList<CommandDefinition> Catalog() => StudioCommandCatalog.Definitions;
 
-    // Declarations also cover optional commands absent from an edition. A binding group may
-    // contribute additional actions that are not listed in the search catalog.
-    private HashSet<string> ContentSubscriptions => field ??= Definitions.Where( definition => definition.RefreshOnContentChange )
-        .Select( definition => definition.Id )
-        .ToHashSet( StringComparer.Ordinal );
-
-    internal IReadOnlySet<string> ContentChangeCommands => ContentSubscriptions;
-
-    internal void RegisterContentGroup( Action register ) => ContentSubscriptions.UnionWith( RegisterGroup( register ) );
-
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {
         VerifyDefinitions( Definitions );

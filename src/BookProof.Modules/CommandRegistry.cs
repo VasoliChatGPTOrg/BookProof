@@ -11,6 +11,9 @@ public interface ICommandDeclaration
     string? MissingHandlerReason { get; }
 
     ContentCommandScope? RequiredContentScope { get; }
+
+    /// <summary>Recheck availability after the active book, draft or selection changes.</summary>
+    bool RefreshOnContentChange => false;
 }
 
 /// <summary>Routes a workspace's commands on the host thread. IDs are fixed at startup and localized reasons are read live.</summary>
@@ -27,6 +30,9 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
 
     protected IReadOnlyList<TDefinition> Definitions => _definitions();
 
+    /// <summary>IDs to refresh in declaration and registration order, including absent optional commands.</summary>
+    public ImmutableArray<string> ContentChangeCommands { get; private set; }
+
     public bool IsExecuting { get; private set; }
     public string? CurrentId { get; private set; }
     public Task LastExecution { get; private set; } = Task.CompletedTask;
@@ -35,6 +41,7 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
     {
         _unavailable = unavailable;
         _definitions = definitions;
+        var content = ImmutableArray.CreateBuilder<string>();
         foreach ( var definition in Definitions )
         {
             if ( !_catalogIds.Add( CommandCatalog.RequireId( definition.Id ) ) )
@@ -45,7 +52,19 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
             {
                 _optional.Add( definition.Id );
             }
+            if ( definition.RefreshOnContentChange )
+            {
+                content.Add( definition.Id );
+            }
         }
+        ContentChangeCommands = content.ToImmutable();
+    }
+
+    /// <summary>Subscribe a feature's exact bindings to content changes, including actions outside the catalog.</summary>
+    public void RegisterContentGroup( Action register )
+    {
+        var added = RegisterGroup( register );
+        ContentChangeCommands = [ .. ContentChangeCommands.Union( added, StringComparer.Ordinal ) ];
     }
 
     /// <summary>
