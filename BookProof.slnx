@@ -8,6 +8,7 @@
   <Project Path="src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
   <Project Path="src/BookProof.Automation/BookProof.Automation.csproj" />
   <Project Path="src/BookProof.Navigation/BookProof.Navigation.csproj" />
+  <Project Path="src/BookProof.Reading/BookProof.Reading.csproj" />
   <Project Path="src/BookProof.Findings/BookProof.Findings.csproj" />
   <Project Path="src/BookProof.Workspaces.Edit/BookProof.Workspaces.Edit.csproj" />
   <Project Path="src/BookProof.Workspaces.Compare/BookProof.Workspaces.Compare.csproj" />
@@ -35,6 +36,7 @@
   <Project Path="tests/BookProof.Ribbon.Contracts.Tests/BookProof.Ribbon.Contracts.Tests.csproj" />
   <Project Path="tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj" />
   <Project Path="tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj" />
+  <Project Path="tests/BookProof.Reading.Tests/BookProof.Reading.Tests.csproj" />
   <Project Path="tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj" />
   <Project Path="tests/BookProof.Workspaces.TestFixtures/BookProof.Workspaces.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Workspaces.Edit.Tests/BookProof.Workspaces.Edit.Tests.csproj" />

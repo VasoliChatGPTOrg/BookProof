@@ -7,7 +7,7 @@
     "Shell": [],
     "Book document surfaces": [],
     "Edit workspace and source editor": [],
-    "Reading and annotations": [],
+    "Reading and annotations": ["BookProof.Module.Reading"],
     "Navigation and search providers": ["BookProof.Module.Navigation"],
     "Lexicon": ["BookProof.Module.Lexicon"],
     "PDF evidence": [],
@@ -329,6 +329,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Reading",
+      "version": "1.0.0",
+      "project": "src/BookProof.Reading/BookProof.Reading.csproj",
+      "assets": ["lib/net11.0/BookProof.Reading.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Reading.Tests/BookProof.Reading.Tests.csproj",
           "kind": "run",
           "macos": true
         }

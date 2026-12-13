@@ -359,9 +359,9 @@ class ModuleBuildTests(unittest.TestCase):
         layouts = {owner for owner in registry['workspaces'].values() if owner}
         self.assertTrue({'BookProof.Module.Workspaces.Accessibility', 'BookProof.Module.Workspaces.Review'} <= layouts)
         # #648 adds the scoped plan participant to the exact consumers from 8d6e2187.
-        # #647 contributes search providers through the same composition contract.
+        # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
-                          'BookProof.Module.Navigation', *layouts},
+                          'BookProof.Module.Navigation', 'BookProof.Module.Reading', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -389,20 +389,27 @@ class ModuleBuildTests(unittest.TestCase):
     def test_automation_session_is_independent_of_its_workspace_and_editor(self):
         # #648 and #667. Both hosts use the same participant. Plan lifecycle edits must not
         # rebuild the layout, Print or the document engine, even when the workspace is omitted.
+        self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation')
+
+    def test_bookmark_session_is_independent_of_the_reading_layout(self):
+        # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
+        self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations')
+
+    def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
-        owner = 'BookProof.Module.Automation'
-        self.assertEqual([owner], registry['functional_owners']['Automation and preparation'])
+        owner = f'BookProof.Module.{module}'
+        self.assertEqual([owner], registry['functional_owners'][function])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
-        self.assertEqual([('Vipl.BookProof.Automation.AutomationModule', None)],
+        self.assertEqual([(f'Vipl.BookProof.{module}.{module}Module', None)],
                          [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')
                           if item.get('Include') == owner])
         before = {m['id']: m for m in plan(registry, files)['modules']}
         self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], before[owner]['dependencies'])
-        self.assertEqual(['tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj'],
+        self.assertEqual([f'tests/BookProof.{module}.Tests/BookProof.{module}.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
-        for path in ('src/BookProof.Automation/AutomationSession.cs', 'src/BookProof.Automation/AutomationModule.cs',
-                     'tests/BookProof.Automation.Tests/AutomationSuite.cs'):
+        for path in (f'src/BookProof.{module}/{participant}.cs', f'src/BookProof.{module}/{module}Module.cs',
+                     f'tests/BookProof.{module}.Tests/{module}Suite.cs'):
             with self.subTest(path=path):
                 changed = {**files, path: (files[path][0], 'a' * 40)}
                 after = plan(registry, changed)['modules']

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Reading;
+
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -7,6 +9,8 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private BookmarksPanel? _bookmarksPanel;
+
+    private BookmarkSession? ActiveBookmarks => _sessionScope?.Find<BookmarkSession>();
 
     internal BookBookmark? SelectedBookmark => _bookmarksPanel?.Selected;
 
@@ -38,29 +42,11 @@ public sealed partial class StudioWindow
     {
         if ( _bookmarksPanel is null )
             return;
-        _bookmarksPanel.Show( State.Bookmarks, BookmarkDetail, select );
+        _bookmarksPanel.Show( ActiveBookmarks is null ? [] : State.Bookmarks, BookmarkDetail, select );
         ShowReadingProgress();
     }
 
-    /// <summary>The current text of a bookmark's resource without opening it: a draft when there is one, otherwise the book's own.</summary>
-    private string? BookmarkSource( BookBookmark bookmark ) => CurrentResourceText( bookmark.Side, bookmark.Path );
-
-    /// <summary>The current text of a resource without opening it: a draft when there is one, otherwise the book's own; null when gone.</summary>
-    private string? CurrentResourceText( BookSide side, string path )
-    {
-        if ( Session.FindBuffer( side, path ) is { } buffer )
-            return buffer.Draft;
-        var book = Session.BookFor( side );
-        if ( book?.FindDocument( path ) is { } document )
-            return document.OriginalHtml;
-        return book?.FindResource( path ) is { IsText: true } ? Session.Open( side, path ).Draft : null;
-    }
-
-    /// <summary>Each document of the reading order with its current length: the draft's while one is open.</summary>
-    private ( string Path, int Length )[] ReadingOrder( BookSide side ) =>
-    [
-        .. ( Session.BookFor( side )?.Documents ?? [] ).Select( document => ( document.Path, Session.FindBuffer( side, document.Path )?.Draft.Length ?? document.OriginalHtml.Length ) )
-    ];
+    private string? CurrentResourceText( BookSide side, string path ) => BookmarkSession.ResourceText( Session, side, path );
 
     /// <summary>
     /// A bookmark's row: its name and resource, then how far through the book it is or why it cannot be placed, and the
@@ -68,12 +54,14 @@ public sealed partial class StudioWindow
     /// </summary>
     private string BookmarkDetail( BookBookmark bookmark )
     {
-        var place = BookBookmarks.Resolve( bookmark, BookmarkSource( bookmark ) );
+        if ( ActiveBookmarks is not { } bookmarks )
+            return bookmark.Label;
+        var place = bookmarks.Describe( bookmark );
         var detail = place.State switch
         {
             BookmarkState.Missing => UiText.BookmarkMissing,
             BookmarkState.Ambiguous => UiText.BookmarkAmbiguous,
-            _ when ReadingProgress.Fraction( ReadingOrder( bookmark.Side ), bookmark.Path, place.Offset ) is { } fraction =>
+            _ when bookmarks.Progress( bookmark.Side, bookmark.Path, place.Offset ) is { } fraction =>
                 UiText.Format( UiText.ProgressPercent, ReadingProgress.Percent( fraction ) ),
             BookmarkState.Moved => UiText.BookmarkMoved,
             _ => null
@@ -89,7 +77,7 @@ public sealed partial class StudioWindow
     {
         if ( _bookmarksPanel is null )
             return;
-        var progress = ReadingPlace() is { } place ? ReadingProgress.Fraction( ReadingOrder( place.Buffer.Side ), place.Buffer.Path, place.Offset ) : null;
+        var progress = ReadingPlace() is { } place ? ActiveBookmarks?.Progress( place.Buffer.Side, place.Buffer.Path, place.Offset ) : null;
         _bookmarksPanel.ShowProgress( progress is { } fraction
             ? UiText.Format( UiText.ReadingProgressStatus, ReadingProgress.Percent( fraction ), ActiveBuffer!.Path )
             : UiText.ReadingProgressUnknown );
@@ -99,13 +87,15 @@ public sealed partial class StudioWindow
     private ( SourceBuffer Buffer, int Offset )? ReadingPlace()
     {
         // A source editor that is still being built has no caret to measure from.
-        if ( BookmarkSourceUnavailable() is not null || ContentUsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
+        if ( ReadingSourceUnavailable() is not null || ContentUsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
             return null;
         var input = PeekContentSelection();
         return ( input.Source.Buffer, input.Range.Active );
     }
 
-    private string? BookmarkSourceUnavailable()
+    private string? BookmarkSourceUnavailable() => ActiveBookmarks is null ? UiText.WorkspaceNotIncluded : ReadingSourceUnavailable();
+
+    private string? ReadingSourceUnavailable()
     {
         if ( ActiveBuffer is not { } buffer )
             return UiText.OpenATextResourceToAddABookmark;
@@ -113,89 +103,64 @@ public sealed partial class StudioWindow
         return ContentUsesCode || view.Selection is not null || view.Position is not null ? null : UiText.OpenATextResourceToAddABookmark;
     }
 
-    private string? SelectedBookmarkUnavailable() => SelectedBookmark is null ? UiText.SelectABookmark : null;
+    private string? SelectedBookmarkUnavailable() => ActiveBookmarks is null ? UiText.WorkspaceNotIncluded
+        : SelectedBookmark is null ? UiText.SelectABookmark : null;
 
     /// <summary>Bookmarks the selection, or the caret, of the active resource without changing its source or selection.</summary>
     private void AddBookmark()
     {
         var input = PeekContentSelection();
-        var buffer = input.Source.Buffer;
-        var bookmark = BookBookmarks.Create( buffer.Side, buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active, book: Session.BookFor( buffer.Side )?.Name );
-        ChangeBookmarks( () => State.Bookmarks.Add( bookmark ), bookmark.Id );
+        if ( ActiveBookmarks?.Add( input.Source.Buffer, input.Source.Text, input.Range.Anchor, input.Range.Active ) is not { } bookmark )
+            return;
+        RefreshBookmarks( bookmark.Id );
         GlobalStatus.Text = UiText.Format( UiText.BookmarkAdded, bookmark.Label );
     }
 
     private void RemoveSelectedBookmark()
     {
-        var bookmark = SelectedBookmark!;
-        ChangeBookmarks( () => State.Bookmarks.RemoveAll( item => item.Id == bookmark.Id ) );
+        if ( SelectedBookmark is not { } bookmark || ActiveBookmarks?.Remove( bookmark ) != true )
+            return;
+        RefreshBookmarks();
         GlobalStatus.Text = UiText.Format( UiText.BookmarkRemoved, bookmark.Label );
     }
 
-    /// <summary>Names the selected bookmark; its place, text and identity stay as they are.</summary>
     private async Task RenameSelectedBookmarkAsync()
     {
-        var bookmark = SelectedBookmark!;
-        if ( await Dialogs.BookmarkNameAsync( this, bookmark ) is not { } name || _closed || !State.Bookmarks.Contains( bookmark ) )
+        if ( ActiveBookmarks is not { } bookmarks || SelectedBookmark is not { } selected )
             return;
-        if ( !BookBookmarks.Relabel( State.Bookmarks, bookmark.Id, name ) )
+        if ( await bookmarks.RenameAsync( selected, bookmark => Dialogs.BookmarkNameAsync( this, bookmark ) ) is not { } renamed )
             return;
-        ChangeBookmarks( () =>
-        {
-        }, bookmark.Id );
-        GlobalStatus.Text = UiText.Format( UiText.BookmarkRenamed, State.Bookmarks.First( item => item.Id == bookmark.Id ).Label );
+        RefreshBookmarks( renamed.Id );
+        GlobalStatus.Text = UiText.Format( UiText.BookmarkRenamed, renamed.Label );
     }
 
-    /// <summary>
-    /// Opens the bookmarked resource and selects the bookmarked range where its text is now. A lost text is reported, and
-    /// among several matching places the nearest is selected without rewriting the bookmark.
-    /// </summary>
     private async Task GoToSelectedBookmarkAsync()
     {
-        var bookmark = SelectedBookmark!;
-        var range = Session.BookFor( bookmark.Side )?.FindResource( bookmark.Path ) is { IsText: true }
-            ? BookBookmarks.Resolve( bookmark, Session.Open( bookmark.Side, bookmark.Path ).Draft )
-            : new( BookmarkState.Missing, 0, 0 );
-        switch ( range.State )
+        if ( SelectedBookmark is not { } bookmark || ActiveBookmarks?.Locate( bookmark ) is not { } target )
+            return;
+        var range = target.Place;
+        if ( range.State == BookmarkState.Missing )
         {
-            case BookmarkState.Missing:
-                GlobalStatus.Text = UiText.Format( UiText.BookmarkTargetMissing, bookmark.Label, bookmark.Path );
-                return;
-            case BookmarkState.Moved:
-                ChangeBookmarks( () => State.Bookmarks[ State.Bookmarks.FindIndex( item => item.Id == bookmark.Id ) ] = bookmark with
-                {
-                    Offset = range.Offset
-                }, bookmark.Id );
-                break;
-            case BookmarkState.Exact:
-            case BookmarkState.Ambiguous:
-            default:
-                break;
+            GlobalStatus.Text = UiText.Format( UiText.BookmarkTargetMissing, bookmark.Label, bookmark.Path );
+            return;
+        }
+        if ( range.State == BookmarkState.Moved )
+        {
+            RefreshBookmarks( bookmark.Id );
         }
 
-        await OpenExplorerLocationAsync( new DocumentLocation( bookmark.Side, bookmark.Path )
+        var location = new DocumentLocation( bookmark.Side, bookmark.Path )
         {
             SourceOffset = range.Offset
-        } );
-        if ( !ContentUsesCode )
-        {
-            await SetActiveEditorAsync( EditorView.Code );
-        }
-
-        if ( Views[ bookmark.Side ].Editors.TryGetValue( bookmark.Path, out var editor ) )
-        {
-            new SourceSelection( range.Offset, range.Offset + range.Length ).Restore( editor, true );
-        }
-        if ( range.State == BookmarkState.Ambiguous )
+        };
+        if ( target.IsCurrent() && await RevealSourceRangeAsync( location, range.Length, target.IsCurrent ) && range.State == BookmarkState.Ambiguous )
         {
             GlobalStatus.Text = UiText.Format( UiText.BookmarkAmbiguousTarget, bookmark.Label, bookmark.Path );
         }
     }
 
-    private void ChangeBookmarks( Action change, string? select = null )
+    private void RefreshBookmarks( string? select = null )
     {
-        change();
-        Session.Touch();
         ShowBookmarks( select );
         UpdateContentCommands();
     }

@@ -641,6 +641,29 @@ Against `27875a65`, the two affected production files grow from 1,632 to
 1,742 syntax tokens and 152 to 166 code lines. The 95th percentile stays
 at 34 tokens per line. Only References and Zotero change package version.
 
+### Bookmark session ownership (#648)
+
+Both hosts register the Reading package independently of the optional
+Reading layout. It depends on Composition and Core. Its view participant
+resolves bookmark ranges, tracks progress against the current drafts and
+invalidates spine lengths on document changes. The project retains the
+records and Core still owns their format and matching rules. The host
+presents localized labels and restores the selection in the active editor.
+
+A saved project can reopen with identical bookmark IDs, text and labels.
+The panel must bind the restored records. A pending dialog belongs to its
+view, book and exact record. Replacing any of them retires the answer.
+An unchanged label leaves the shared record and document version intact.
+Navigation checks the same ownership and the current draft while the
+host opens the editor. Only a unique move changes a stored offset.
+
+Against `de6afff0`, the two desktop files go from 1,872 syntax tokens
+and 223 code lines to 1,617 and 197. Including the participant and
+registration, production totals are 2,669 tokens and 306 code lines.
+The 95th percentile changes from 25 to 24 tokens per line. The generated
+matrix gains Reading alongside the other consumers of Composition and
+Core. Adding this package leaves all 24 existing versions unchanged.
+
 ### Find session ownership (#648)
 
 Navigation registers one `FindSession` per view through the same scoped

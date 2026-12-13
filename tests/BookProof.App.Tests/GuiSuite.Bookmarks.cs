@@ -4,6 +4,41 @@ internal sealed partial class GuiSuite
 {
     private const string BookmarkStateSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Marks</title></head><body><p>Opening words</p><p>Marked sentence</p><p>Closing words</p></body></html>";
 
+    // #648 and #437 (8ee06a55). Reopening the same project preserves the saved ID and text.
+    // The rename dialog still belongs to the previous session.
+    private void BookmarkRenameAfterReload() => Test( "Bookmark rename cannot cross a reload of the same project",
+        () =>
+    {
+        var ( studio, _, _ ) = OpenSourceSelection( BookmarkStateSource, "Marked sentence", "Marked sentence".Length );
+        Execute( studio, "panel-bookmarks", "bookmark-add" );
+        var original = studio.Session;
+        var bookmark = studio.State.Bookmarks.Single();
+        var path = Path.Combine( TempDirectory, "reload-bookmark.bookproof" );
+        Pump( studio.SaveProjectToAsync( path ) );
+        var answer = new TaskCompletionSource<string?>( TaskCreationOptions.RunContinuationsAsynchronously );
+        studio.DialogAnswers.BookmarkName = _ => answer.Task;
+        var pending = studio.ExecuteAsync( "bookmark-rename" );
+        Check( !pending.IsCompleted );
+        Pump( studio.LoadProjectLiveAsync( path ) );
+        var restored = studio.State.Bookmarks.Single();
+        Check( !ReferenceEquals( original, studio.Session ) && restored == bookmark && !ReferenceEquals( restored, bookmark ) );
+        var version = studio.Session.ChangeVersion;
+        answer.SetResult( "Obsolete rename" );
+        Pump( pending );
+        Check( ReferenceEquals( restored, studio.State.Bookmarks.Single() ) );
+        Check( studio.Session.ChangeVersion == version );
+        Find<ListBox>( studio, "StudioBookmarks" ).SelectedIndex = 0;
+        Check( ReferenceEquals( studio.SelectedBookmark, restored ) );
+        studio.DialogAnswers.BookmarkName = _ => Task.FromResult<string?>( "New name" );
+        Execute( studio, "bookmark-rename" );
+        Check( studio.State.Bookmarks.Single() == restored with
+        {
+            Label = "New name"
+        } );
+        studio.CloseTestSession();
+    } );
+
+    // #437 (8ee06a55). Reading and editing share labels, offsets and the persisted project bookmarks.
     private void BookmarkStatesAndProgress() => Test( "Bookmarks are renamed and filtered, show how far through the book they are, and moved, ambiguous or missing text is named without rewriting them",
         () =>
     {

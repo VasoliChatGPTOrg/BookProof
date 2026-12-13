@@ -60,7 +60,9 @@ internal sealed class BookmarksPanel
             .Where( bookmark => BookBookmarks.Matches( bookmark, _filter.Text ) )
             .Select( bookmark => new ViewChoice<BookBookmark>( bookmark, _describe( bookmark ) ) )
             .ToArray();
-        if ( old is not null && old.SequenceEqual( rows ) )
+        // A reload can reproduce every caption and ID. Commands must receive the new project's records.
+        if ( old is not null && old.Length == rows.Length &&
+             old.Zip( rows ).All( pair => ReferenceEquals( pair.First.Value, pair.Second.Value ) && pair.First.Caption == pair.Second.Caption ) )
         {
             if ( select is not null )
             {
