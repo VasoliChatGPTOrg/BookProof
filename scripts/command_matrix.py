@@ -43,6 +43,8 @@ SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new Comma
 SOURCE_IDS = 'SourceCommands.Definitions'
 PDF_COMMANDS = ROOT / 'src/BookProof.PdfEvidence/PdfCommands.cs'
 PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
+EPUB_COMMANDS = ROOT / 'src/BookProof.EpubStructure/EpubFileCommands.cs'
+EPUB_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Files.cs'
 TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
 TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
 TAB_PROJECTION = ('.. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
@@ -250,6 +252,14 @@ def bound_pdf_commands(sources):
     return exact_module_bindings(PDF_COMMANDS, sources)
 
 
+def bound_epub_file_commands(sources):
+    """EPUB file commands are independent of the Structure layout and must reach the shared router."""
+    start = without_comments(sources[EDITING_STARTUP])
+    if not re.search(r'^\s*RegisterFileStructureCommands\(\);', start, re.MULTILINE) or not shared_router(sources, EPUB_COMMANDS, EPUB_PANEL):
+        return set()
+    return exact_module_bindings(EPUB_COMMANDS, sources)
+
+
 def bound_tab_commands(sources):
     """The workspace registers both the tab navigation group and the separate pin entry."""
     for path, method in ((EDITING_STARTUP, 'RegisterWorkspaceCommands'), (WORKSPACE_HOST, 'RegisterDocumentTabCommands')):
@@ -343,6 +353,8 @@ def feature_entries():
                                             (PDF_COMMANDS, 'Pages', 'PDF', False),
                                             (PDF_COMMANDS, 'Tools', 'PDF', False),
                                             (PDF_COMMANDS, 'RemoveAnchors', 'PDF', False),
+                                            (EPUB_COMMANDS, 'Insert', 'Insert', True),
+                                            (EPUB_COMMANDS, 'Files', 'EPUB', False),
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
@@ -596,6 +608,8 @@ def rows():
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
     if commands := bound_pdf_commands(sources):
         registrations.setdefault(PDF_COMMANDS, set()).update(commands)
+    if commands := bound_epub_file_commands(sources):
+        registrations.setdefault(EPUB_COMMANDS, set()).update(commands)
     if commands := bound_tab_commands(sources):
         registrations.setdefault(TAB_COMMANDS, set()).update(commands)
     if commands := bound_list_commands(sources):

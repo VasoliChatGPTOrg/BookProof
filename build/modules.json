@@ -17,7 +17,7 @@
     "Zotero provider": ["BookProof.Module.Zotero"],
     "Formatting, typography and styles": ["BookProof.Module.Formatting"],
     "Rich content": ["BookProof.Module.RichContent"],
-    "EPUB structure": [],
+    "EPUB structure": ["BookProof.Module.EpubStructure"],
     "Spelling and live proofing": ["BookProof.Module.Proofing"],
     "Findings": ["BookProof.Module.Findings"],
     "Automation and preparation": ["BookProof.Module.Automation"],
@@ -404,6 +404,21 @@
       "tests": [
         {
           "project": "tests/BookProof.PdfEvidence.Tests/BookProof.PdfEvidence.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.EpubStructure",
+      "version": "1.0.0",
+      "project": "src/BookProof.EpubStructure/BookProof.EpubStructure.csproj",
+      "assets": ["lib/net11.0/BookProof.EpubStructure.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.EpubStructure.Tests/BookProof.EpubStructure.Tests.csproj",
           "kind": "run",
           "macos": true
         }

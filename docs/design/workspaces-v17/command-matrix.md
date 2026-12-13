@@ -69,7 +69,7 @@ None.
 | `insert-footnote` | Edit | `StudioWindow.Footnotes.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-page` | Edit | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.PageMarkerEditing.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-thematic-break` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-section-break` | Insert | `StudioWindow.Files.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-section-break` | Insert | `EpubFileCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-page-break` | Insert | `StudioWindow.FormatCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-anchor` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `page-auto-increment` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -349,12 +349,12 @@ None.
 | `structure-overview` | EPUB | `StudioWindow.Contents.cs` | — | `GuiSuite.StructureOverview.cs` | workspaces-v17 |
 | `generate-toc` | EPUB | `StudioWindow.Contents.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `element-attributes` | EPUB | `StudioWindow.Attributes.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.Attributes.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `file-add-document` | EPUB | `StudioWindow.Files.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs` | ribbon-v8.2 |
-| `file-rename` | EPUB | `StudioWindow.Files.cs` | — | `GuiSuite.Files.cs` | ribbon-v8.2 |
-| `file-references` | EPUB | `StudioWindow.Files.cs` | — | `GuiSuite.Files.cs` | ribbon-v8.2 |
-| `file-remove` | EPUB | `StudioWindow.Files.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs` | ribbon-v8.2 |
-| `file-move-up` | EPUB | `StudioWindow.Files.cs` | `ValidationRibbons.cs` | `GuiSuite.Files.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `file-move-down` | EPUB | `StudioWindow.Files.cs` | `ValidationRibbons.cs` | `GuiSuite.StructureOverview.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `file-add-document` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
+| `file-rename` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
+| `file-references` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
+| `file-remove` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
+| `file-move-up` | EPUB | `EpubFileCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `file-move-down` | EPUB | `EpubFileCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.StructureOverview.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `modify-style` | Styles | `StudioWindow.Styles.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `update-style-from-selection` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.Galleries.cs`<br>`EditRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.StylePromotion.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `paragraph-properties` | Paragraph | `StudioWindow.ParagraphCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |

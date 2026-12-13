@@ -20,6 +20,31 @@ internal sealed partial class GuiSuite
 
     private void FileStructureChecks()
     {
+        // #39 (fe7d0cf7), #646 and #648. An old add or rename dialog cannot modify another book at the same chapter path.
+        foreach ( var command in new[] { "file-add-document", "file-rename" } )
+        {
+            Test( "A late file name leaves the replacement revision unchanged for " + command,
+                () =>
+            {
+                var ( studio, _, tree ) = OpenNavigationBookTree();
+                SelectRevisionFile( tree, "second.xhtml" );
+                var previous = studio.Session.Project.After;
+                var incoming = NavigationBook();
+                var original = Snapshot( incoming );
+                studio.DialogAnswers.FileName = async _ =>
+                {
+                    await studio.LoadBookAsync( BookSide.Revision, incoming );
+                    return new( "appendix.xhtml", "Appendix" );
+                };
+                Execute( studio, command );
+                var active = studio.Session.Project.After!;
+                Check( !ReferenceEquals( previous, active ) );
+                Check( Preserved( active, original ) );
+                Check( active.Resources.ContainsKey( "second.xhtml" ) && !active.Resources.ContainsKey( "appendix.xhtml" ) );
+                Check( !studio.Session.CanUndo && !studio.Session.HasDrafts );
+            } );
+        }
+
         // Issue #39 (EPUB-03): adding, renaming, removing and reordering files are explicit undoable operations that update the
         // manifest, spine and internal references atomically. Issue #501 (TD-54): the answer for the added document does not
         // inspect the request, so it is a discard.

@@ -133,6 +133,11 @@ def pdf_command_keys():
     return module_command_keys('BookProof.PdfEvidence/PdfCommands.cs') | module_command_keys('BookProof.PdfEvidence/PdfEvidenceSession.cs')
 
 
+def epub_file_command_keys():
+    """#646 and #477. Keep the section break and six file actions in all three catalogs."""
+    return module_command_keys('BookProof.EpubStructure/EpubFileCommands.cs')
+
+
 def document_tab_keys():
     """#646, #477 and #577. Include pinning and navigation in the same three catalogs."""
     return module_command_keys('BookProof.DocumentSurfaces/DocumentTabCommands.cs')
@@ -204,7 +209,7 @@ DYNAMIC_KEY_RULES = {
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
-               workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys),
+               workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys),
 }
 
 
@@ -222,6 +227,14 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue(titles <= keys)
         self.assertTrue({'WaitForTheFileWriteBeforeReplacingTheSource', 'PdfRegionNeedsSinglePage',
                          'OpenAnOriginalPDFFirst', 'NoExplicitAnchorsToReset'} <= keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_epub_file_commands_include_revision_and_selection_guards(self):
+        # #646, #477 and #39. Preserve titles across the Insert and EPUB groups and both refusal reasons.
+        keys = epub_file_command_keys()
+        self.assertEqual({'RibbonSectionBreak', 'AddADocumentAfterTheSelection', 'RenameTheSelectedFile',
+                          'FindReferencesToTheSelectedFile', 'RemoveTheSelectedFile', 'MoveTheSelectedDocumentEarlier',
+                          'MoveTheSelectedDocumentLater', 'OpenAnEPUBRevisionToChangeItsFiles', 'SelectARevisionFileInBook'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_document_tab_titles_and_pin_boundary_explain_unavailable_actions(self):

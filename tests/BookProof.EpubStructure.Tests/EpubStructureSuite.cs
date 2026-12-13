@@ -1,0 +1,167 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.TestFixtures;
+
+namespace Vipl.BookProof.EpubStructure.Tests;
+
+internal sealed class EpubStructureSuite : BookFixtureSuite
+{
+    private const string First = "first.xhtml";
+    private const string Last = "last.xhtml";
+    private const string Extra = "appendix.xhtml";
+
+    internal async Task<int> RunAsync()
+    {
+        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
+        var factory = host.GetRequiredService<IServiceScopeFactory>();
+
+        // #39 (fe7d0cf7) and #646. Editing the spine is one Core transaction per action, independent of the tree control.
+        await WithRevision( "Add follows the selected spine item and moving, renaming and removing each undo separately",
+            async ( view, session ) =>
+        {
+            var path = First;
+            var reply = Extra;
+            Check( await Change( EpubFileAction.Add ) == new EpubFileChange( Extra ) );
+            Check( Spine() is [ First, Extra, Last ] );
+            path = Extra;
+            await Change( EpubFileAction.MoveUp );
+            Check( Spine() is [ Extra, First, Last ] );
+            await Change( EpubFileAction.MoveDown );
+            Check( Spine() is [ First, Extra, Last ] );
+            reply = "middle.xhtml";
+            Check( await Change( EpubFileAction.Rename ) == new EpubFileChange( reply, Extra ) );
+            path = reply;
+            await Change( EpubFileAction.Remove );
+            Check( Spine() is [ First, Last ] && !session.Project.After!.Resources.ContainsKey( reply ) );
+            await session.UndoAsync();
+            Check( Spine() is [ First, "middle.xhtml", Last ] );
+            await session.UndoAsync();
+            Check( Spine() is [ First, Extra, Last ] );
+            return;
+
+            string[] Spine() => [ .. session.Project.After!.Documents.Select( document => document.Path ) ];
+
+            Task<EpubFileChange?> Change( EpubFileAction action ) => view.ChangeAsync( action,
+                () => path,
+                name =>
+            {
+                Check( name == ( action == EpubFileAction.Add ? null : path ) );
+                return Task.FromResult<( string, string? )?>( ( reply, "Appendix" ) );
+            } );
+        } );
+
+        // #39 and #648. A same-path replacement, moving the selection or changing a draft invalidates a naming request.
+        await WithRevision( "A delayed name cannot edit a different revision, selection or draft",
+            async ( view, session ) =>
+        {
+            var path = First;
+            var revision = await TwoChapters();
+            await CheckLateReplyAsync( EpubFileAction.Add, () => session.SetBook( BookSide.Revision, revision ) );
+            await CheckLateReplyAsync( EpubFileAction.Rename, () => path = Last );
+            var draft = session.Open( BookSide.Revision, Last );
+            await CheckLateReplyAsync( EpubFileAction.Rename, () => session.UpdateDraft( draft, "<invalid" ) );
+            Check( draft is { Modified: true, Draft: "<invalid" } );
+            Check( ReferenceEquals( session.Project.After, revision ) && !revision.Resources.ContainsKey( Extra ) );
+            Check( revision.Resources.ContainsKey( First ) && revision.Resources.ContainsKey( Last ) );
+            return;
+
+            async Task CheckLateReplyAsync( EpubFileAction action, Action invalidate )
+            {
+                TaskCompletionSource<( string Name, string? Title )?> answer = new();
+                var pending = view.ChangeAsync( action, () => path, _ => answer.Task );
+                Check( !pending.IsCompleted );
+                invalidate();
+                var version = session.ChangeVersion;
+                answer.SetResult( ( Extra, null ) );
+                try
+                {
+                    await pending;
+                    Check( false );
+                }
+                catch ( BookOperationRefusedException error )
+                {
+                    Check( error.Message == ErrorText.TheFilesChangedBeforeTheOperationWasApplied );
+                }
+                Check( session.ChangeVersion == version );
+            }
+        } );
+
+        // #646 and #648. A cancelled name, the current name and a reply to a retired view are all no-ops.
+        await WithRevision( "Cancellation and view disposal leave history and resources alone",
+            async ( view, session ) =>
+        {
+            var version = session.ChangeVersion;
+            Check( await view.ChangeAsync( EpubFileAction.Add, () => null, _ => Task.FromResult<( string, string? )?>( null ) ) is null );
+            Check( await view.ChangeAsync( EpubFileAction.Rename, () => First, name => Task.FromResult<( string, string? )?>( ( name!, null ) ) ) is null );
+            var result = await view.ChangeAsync( EpubFileAction.Add, () => null, _ =>
+            {
+                view.Dispose();
+                return Task.FromResult<( string, string? )?>( ( Extra, "Appendix" ) );
+            } );
+            Check( result is null && !session.CanUndo && session.ChangeVersion == version );
+            Check( !session.Project.After!.Resources.ContainsKey( Extra ) );
+        } );
+
+        // #646, #471 and #632. The insertion command also checks text editing, while find references needs a tree item.
+        await WithRevision( "File and insert actions use exact bindings and localized current refusals",
+            async ( view, _ ) =>
+        {
+            string? selected = null;
+            var blocked = "read-only";
+            string? found = null;
+            var splits = 0;
+            List<EpubFileAction> actions = [];
+            EpubFileCommands commands = new( () => view, () => selected, key => "sr " + key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            commands.Register( router,
+                action =>
+            {
+                actions.Add( action );
+                return Task.CompletedTask;
+            },
+                path =>
+            {
+                found = path;
+                return Task.CompletedTask;
+            },
+                () =>
+            {
+                splits ++;
+                return Task.CompletedTask;
+            },
+                () => blocked );
+            foreach ( var entry in EpubFileCommands.Files.Concat( EpubFileCommands.Insert ) )
+            {
+                Check( router.HasHandler( entry.Id ) && !router.HasHandler( entry.Id + "-other" ) );
+            }
+            Check( await router.ExecuteAsync( "insert-section-break" ) == blocked && splits == 0 );
+            Check( await router.ExecuteAsync( "file-references" ) == "sr SelectARevisionFileInBook" && found is null );
+            Check( await router.ExecuteAsync( "file-add-document" ) is null );
+            selected = Last;
+            blocked = null;
+            Check( await router.ExecuteAsync( "file-references" ) is null && found == Last );
+            Check( await router.ExecuteAsync( "insert-section-break" ) is null && splits == 1 );
+            foreach ( var id in new[] { "file-rename", "file-remove", "file-move-up", "file-move-down" } )
+            {
+                Check( await router.ExecuteAsync( id ) is null );
+            }
+            Check( actions is [ EpubFileAction.Add, EpubFileAction.Rename, EpubFileAction.Remove, EpubFileAction.MoveUp, EpubFileAction.MoveDown ] );
+            view.Dispose();
+            Check( await router.ExecuteAsync( "file-add-document" ) == "sr OpenAnEPUBRevisionToChangeItsFiles" );
+        } );
+        return Complete();
+
+        Task WithRevision( string name, Func<EpubStructureSession, EditingSession, Task> verify ) => Test( name,
+            async () =>
+        {
+            EditingSession session = new();
+            session.SetBook( BookSide.Revision, await TwoChapters() );
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            await verify( scope.Find<EpubStructureSession>()!, session );
+        } );
+
+        static Task<Book> TwoChapters() => ChapterBook( ( First, "<p>A</p>" ), ( Last, "<p>B</p>" ) );
+    }
+}

@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Automation;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.EpubStructure;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PdfEvidence;
@@ -81,7 +82,7 @@ internal static class StudioCommandCatalog
         new( "insert-footnote", UiText.InsertOrEditFootnote, UiText.Edit, Icon: "footnote", RefreshOnContentChange: true ),
         new( "insert-page", UiText.InsertOrEditPageMarker, UiText.Edit, Icon: "page-anchor", RefreshOnContentChange: true ),
         new( "insert-thematic-break", UiText.RibbonThematicBreak, UiText.Insert, Icon: "thematic-break", RefreshOnContentChange: true ),
-        new( "insert-section-break", UiText.RibbonSectionBreak, UiText.Insert, Icon: "section-break", RefreshOnContentChange: true ),
+        .. FeatureEntries( EpubFileCommands.Insert, UiText.Insert, true ),
         new( "insert-page-break", UiText.RibbonPageBreak, UiText.Insert, Icon: "page-break" ),
         new( "insert-anchor", UiText.RibbonAnchor, UiText.Insert, Icon: "anchor", RefreshOnContentChange: true ),
         new( "page-auto-increment", UiText.RibbonAutoIncrementPrintedPage, UiText.Insert, Icon: "bookmark", RefreshOnContentChange: true ),
@@ -298,12 +299,7 @@ internal static class StudioCommandCatalog
         new( "structure-overview", UiText.StructureOverviewCommandTitle, UiText.EPUB, Icon: "layers" ),
         new( "generate-toc", UiText.RibbonGenerateToc, UiText.EPUB, Icon: "refresh", RefreshOnContentChange: true ),
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
-        new( "file-add-document", UiText.AddADocumentAfterTheSelection, UiText.EPUB, Icon: "plus" ),
-        new( "file-rename", UiText.RenameTheSelectedFile, UiText.EPUB, Icon: "edit" ),
-        new( "file-references", UiText.FindReferencesToTheSelectedFile, UiText.EPUB, Icon: "search" ),
-        new( "file-remove", UiText.RemoveTheSelectedFile, UiText.EPUB, Icon: "reject" ),
-        new( "file-move-up", UiText.MoveTheSelectedDocumentEarlier, UiText.EPUB, Icon: "previous" ),
-        new( "file-move-down", UiText.MoveTheSelectedDocumentLater, UiText.EPUB, Icon: "next" ),
+        .. FeatureEntries( EpubFileCommands.Files, UiText.EPUB ),
         new( "modify-style", UiText.ModifyNamedStyle, UiText.Styles, Icon: "stylesheet-rule" ),
         new( "update-style-from-selection", UiText.UpdateStyleFromSelection, UiText.Styles, Icon: "stylesheet" ),
         new( "paragraph-properties", UiText.DirectParagraphFormatting, UiText.Paragraph, Icon: "settings" ),

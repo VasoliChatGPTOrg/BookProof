@@ -51,6 +51,7 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
+                             ('BookProof.EpubStructure/EpubFileCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -178,6 +179,22 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_pdf_commands(edited))
+
+    def test_epub_file_actions_require_exact_bindings_even_without_the_structure_layout(self):
+        # #646, #471 and #632. Removing one registration must never pass through a namespace fallback.
+        owner, panel, start = command_matrix.EPUB_COMMANDS, command_matrix.EPUB_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        expected = {'EpubFileCommands.' + name for name in (
+            'SectionBreak', 'Add', 'Rename', 'References', 'Remove', 'MoveUp', 'MoveDown')}
+        self.assertEqual(expected, command_matrix.bound_epub_file_commands(sources))
+        for path, old, new, remaining in (
+                (start, 'RegisterFileStructureCommands();', '// RegisterFileStructureCommands();', set()),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', set()),
+                (owner, 'router.Register( References,', 'router.Register( other,', expected - {'EpubFileCommands.References'}),
+                (owner, 'router.Register( Rename,', 'router.RegisterPrefix( Rename,', expected - {'EpubFileCommands.Rename'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, command_matrix.bound_epub_file_commands(edited))
 
     def test_document_tabs_require_the_workspace_registration_and_exact_ids(self):
         # #646, #471 and #632. Dropping Pin loses exactly one handler while removing the shared route loses all six.
@@ -594,13 +611,24 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
                 ('Navigation/StudioWindow.Sync.cs', 'sync-locked', 'in SyncModes )', 'in SyncModes.Take( 1 ) )'),
                 ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,'),
-                ('Review/Decisions/StudioWindow.ReviewBatches.cs', 'batch-selected', 'Register( id,', 'Register( other,'),
-                ('Structure/StudioWindow.Files.cs', 'file-references', 'Register( FileReferencesCommand,', 'Register( other,')):
+                ('Review/Decisions/StudioWindow.ReviewBatches.cs', 'batch-selected', 'Register( id,', 'Register( other,')):
             with self.subTest(key=key):
                 source = (studio / path).read_text(encoding='utf-8')
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_second_file_constant_requires_its_own_exact_registration(self):
+        # #646 and #632. Preserve the multiple-constant parser case from f2f414a9. The actual file-references
+        # registration moved to EpubFileCommands and its wrong-key mutation is checked against that live source.
+        source = '''
+            private const string SectionBreakCommand = "insert-section-break", FileReferencesCommand = "file-references";
+            _commandRouter.Register( FileReferencesCommand, FindSelectedFileReferencesAsync, () => FileStructureUnavailable( true ) );
+        '''
+        literal = '"file-references"'
+        self.assertIn(literal, command_matrix.registration_keys(source))
+        changed = source.replace('Register( FileReferencesCommand,', 'Register( other,')
+        self.assertNotIn(literal, command_matrix.registration_keys(changed))
 
     def test_dictionary_registration_rejects_values_in_place_of_ids(self):
         # #646 and #632. Retain the original e271000b dictionary case after Findings moved to typed rows.

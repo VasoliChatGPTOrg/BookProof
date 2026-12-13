@@ -1588,6 +1588,24 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### EPUB files and spine order (#646, #648, #39)
+
+EpubStructure registers seven commands on the shared router. It checks the
+revision and selected file, chooses the insertion point and uses Core's
+editing session for add, rename, remove and spine moves. Each operation has
+one undo step. A name supplied after a change to the session, revision,
+edit version or selected file cannot be applied to the new context.
+
+The host supplies the file picker, tree selection, references panel and
+selection-aware section split. The package depends on Composition and Core.
+Neither the Edit and Structure layouts nor any of the other 30 packages
+need rebuilding when the file action policy changes.
+
+Against `ca6de49c` the changed desktop files go from 6,727 syntax tokens
+and 472 code lines to 6,318 and 435. Including the new package gives 7,332
+tokens and 542 lines. The 95th percentile stays at 28 tokens per line and
+the number of lines above the density limit falls from two to zero.
+
 ### PDF evidence commands (#646, #648, #318)
 
 PdfEvidence registers 16 actions on the shared router. It chooses when

@@ -1,28 +1,27 @@
+using Vipl.BookProof.EpubStructure;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
     private const string NewDocumentName = "new-document.xhtml";
 
+    private EpubStructureSession? StructureSession => _sessionScope?.Find<EpubStructureSession>();
+
     private void RegisterFileStructureCommands()
     {
-        _commandRouter.Register( "file-add-document", AddRevisionDocumentAsync, () => FileStructureUnavailable( false ) );
-        _commandRouter.Register( "file-rename", RenameSelectedFileAsync, () => FileStructureUnavailable( true ) );
-        _commandRouter.Register( "file-remove", () => ChangeSelectedFileAsync( ( session, path ) => session.RemoveResourceAsync( path ), UiText.FileRemoved ), () => FileStructureUnavailable( true ) );
-        _commandRouter.Register( FileReferencesCommand, FindSelectedFileReferencesAsync, () => FileStructureUnavailable( true ) );
-        _commandRouter.Register( "file-move-up", () => ChangeSelectedFileAsync( ( session, path ) => session.MoveInSpineAsync( path, - 1 ), UiText.DocumentMoved ), () => FileStructureUnavailable( true ) );
-        _commandRouter.Register( SectionBreakCommand, InsertSectionBreakAsync, () => ContentEditingUnavailable() ?? FileStructureUnavailable( false ) );
-        _commandRouter.Register( "file-move-down", () => ChangeSelectedFileAsync( ( session, path ) => session.MoveInSpineAsync( path, 1 ), UiText.DocumentMoved ), () => FileStructureUnavailable( true ) );
+        EpubFileCommands commands = new( () => StructureSession, SelectedRevisionFile, UiText.Lookup );
+        commands.Register( _commandRouter, ChangeRevisionFileAsync, FindSelectedFileReferencesAsync, InsertSectionBreakAsync,
+            () => ContentEditingUnavailable() );
     }
 
-    private const string SectionBreakCommand = "insert-section-break", FileReferencesCommand = "file-references";
     private const int MaximumSectionNameNumber = 1000;
 
     /// <summary>
     /// Splits the active document at the caret into a new spine document after it, named by the user, and opens the new
     /// document. The caret and source are rechecked after the name is chosen; the split and link updates are one Undo step.
     /// </summary>
-    private Task InsertSectionBreakAsync() => RunContentDialogAsync( SectionBreakCommand,
+    private Task InsertSectionBreakAsync() => RunContentDialogAsync( EpubFileCommands.SectionBreak,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -43,7 +42,7 @@ public sealed partial class StudioWindow
         }
 
         var caret = Math.Max( input.Range.Anchor, input.Range.Active );
-        if ( await RunFileStructureAsync( session => session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
+        if ( await RunFileStructureAsync( () => Session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
             return;
         SelectDocumentForRebuild( BookSide.Revision, created );
         await RefreshAfterStructureChangeAsync();
@@ -63,11 +62,9 @@ public sealed partial class StudioWindow
     /// Lists where the Revision's sources name the selected file: Find searches the raw source of the whole Revision for
     /// the file name, which is how links, images and stylesheets refer to it. Nothing in the book changes.
     /// </summary>
-    private async Task FindSelectedFileReferencesAsync()
+    private async Task FindSelectedFileReferencesAsync( string path )
     {
-        if ( Refused( FileStructureUnavailable( true ) ) )
-            return;
-        var name = Path.GetFileName( SelectedRevisionFile()! );
+        var name = Path.GetFileName( path );
         await FocusToolAsync( WorkspaceDockingState.FindPane );
         _findPanel.FocusRevisionSource( name );
         QueueFind( true );
@@ -85,78 +82,44 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.FileReferencesListed, name, _findPanel.Results.ItemCount );
     }
 
-    private string? FileStructureUnavailable( bool needsSelection )
+    private async Task<( string Name, string? Title )?> ChooseRevisionFileNameAsync( string? original )
     {
-        if ( Session.Project.After is not { IsEpub: true } )
-            return UiText.OpenAnEPUBRevisionToChangeItsFiles;
-        return needsSelection && SelectedRevisionFile() is null ? UiText.SelectARevisionFileInBook : null;
+        FileNameRequest request = original is null ? new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) : new( UiText.RenameFile, original );
+        var choice = await Dialogs.FileNameAsync( this, request );
+        return choice is null || _closed ? null : ( choice.Name, choice.DocumentTitle );
     }
 
-    /// <summary>Adds a document after the selected spine document, or at the end, and opens it.</summary>
-    private async Task AddRevisionDocumentAsync()
+    private async Task ChangeRevisionFileAsync( EpubFileAction action )
     {
-        if ( FileStructureUnavailable( false ) is { } reason )
+        if ( StructureSession is not { } view )
+            return;
+        var changed = await RunFileStructureAsync( () => view.ChangeAsync( action, SelectedRevisionFile, ChooseRevisionFileNameAsync ) );
+        if ( changed is null || !ReferenceEquals( view, StructureSession ) )
+            return;
+        var path = changed.Path;
+        if ( action == EpubFileAction.Add )
         {
-            GlobalStatus.Text = reason;
-            return;
+            SelectDocumentForRebuild( BookSide.Revision, path );
         }
-
-        var revision = Session.Project.After!;
-        var after = SelectedRevisionFile() is { } selected && revision.Documents.Any( document => document.Path == selected ) ? selected : revision.Documents is [ .., var last ] ? last.Path : null;
-        var choice = await Dialogs.FileNameAsync( this, new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) );
-        if ( choice is null )
-            return;
-        if ( await RunFileStructureAsync( session => session.AddDocumentAsync( choice.Name, choice.DocumentTitle ?? "", after ) ) is not { } path )
-            return;
-        SelectDocumentForRebuild( BookSide.Revision, path );
         await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.DocumentAdded, path );
-    }
-
-    private async Task RenameSelectedFileAsync()
-    {
-        if ( FileStructureUnavailable( true ) is { } reason )
+        if ( !ReferenceEquals( view, StructureSession ) )
+            return;
+        GlobalStatus.Text = action switch
         {
-            GlobalStatus.Text = reason;
-            return;
-        }
-
-        var path = SelectedRevisionFile()!;
-        var choice = await Dialogs.FileNameAsync( this, new( UiText.RenameFile, Path.GetFileName( path ) ) );
-        if ( choice is null || choice.Name == Path.GetFileName( path ) )
-            return;
-        if ( await RunFileStructureAsync( session => session.RenameResourceAsync( path, choice.Name ) ) is { } renamed )
-        {
-            await RefreshAfterStructureChangeAsync();
-            GlobalStatus.Text = UiText.Format( UiText.FileRenamed, path, renamed );
-        }
-    }
-
-    private async Task ChangeSelectedFileAsync( Func<EditingSession, string, Task> change, string status )
-    {
-        if ( FileStructureUnavailable( true ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
-            return;
-        }
-
-        var path = SelectedRevisionFile()!;
-        if ( await RunFileStructureAsync( async session =>
-            {
-                await change( session, path );
-                return path;
-            } ) is null )
-            return;
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( status, path );
+            EpubFileAction.Add => UiText.Format( UiText.DocumentAdded, path ),
+            EpubFileAction.Rename => UiText.Format( UiText.FileRenamed, changed.Previous!, path ),
+            EpubFileAction.Remove => UiText.Format( UiText.FileRemoved, path ),
+            EpubFileAction.MoveUp or EpubFileAction.MoveDown => UiText.Format( UiText.DocumentMoved, path ),
+            _ => throw new ArgumentOutOfRangeException( nameof( action ) )
+        };
     }
 
     /// <summary>Runs a file operation on the current session; a refusal is shown and leaves the book unchanged.</summary>
-    private async Task<string?> RunFileStructureAsync( Func<EditingSession, Task<string>> operation )
+    private async Task<T?> RunFileStructureAsync<T>( Func<Task<T>> operation ) where T : class?
     {
         try
         {
-            return await operation( Session );
+            return await operation();
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {

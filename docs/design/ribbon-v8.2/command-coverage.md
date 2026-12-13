@@ -79,8 +79,8 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Resource menu / Add, Rename, Remove, Move earlier, Move later | `file-add-document`, `file-rename`, `file-remove`, `file-move-up`, `file-move-down` | EPUB Revision; a selected file except for Add | `StudioWindow.Files` | Implemented |
-| Resource menu / Find references | `file-references` | A Revision file selected in Book | `StudioWindow.Files` | Implemented, #367 |
+| Resource menu / Add, Rename, Remove, Move earlier, Move later | `file-add-document`, `file-rename`, `file-remove`, `file-move-up`, `file-move-down` | EPUB Revision; a selected file except for Add | `EpubFileCommands`, `StudioWindow.Files` | Implemented |
+| Resource menu / Find references | `file-references` | A Revision file selected in Book | `EpubFileCommands`, `StudioWindow.Files` | Implemented, #367 |
 | Finding menu / Go to, Replace, Ignore once, Ignore all, Project dictionary, Personal dictionary | `proof-issue-reveal`, `replace-proof-issue`, `ignore-once`, `ignore-all`, `add-project-word`, `add-personal-word` | The command's own state for the selected finding | `StudioWindow.RibbonPanels` | Implemented, #367 |
 
 Find references searches the raw source of the whole Revision for the file's name and lists the matches in Find; it
@@ -147,7 +147,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Content / Table (split: insert, from clipboard) | `insert-table`, `table-from-clipboard` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Content / Symbol | `insert-symbol` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Structure / Page marker (split: insert, auto-increment, from PDF page) | `insert-page`, `page-auto-increment`, `page-from-pdf` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
-| Structure / Section break, Page break, Thematic break | `insert-section-break`, `insert-page-break`, `insert-thematic-break` | Editable | `StudioWindow.FormatCommands` | Implemented |
+| Structure / Section break, Page break, Thematic break | `insert-section-break`, `insert-page-break`, `insert-thematic-break` | Editable | `EpubFileCommands`, `StudioWindow.FormatCommands` | Implemented |
 | Links / Hyperlink, Anchor | `insert-link`, `insert-anchor` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 
 ## EPUB (migrated groups)
@@ -157,7 +157,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Drafts / Apply drafts (split: selected, all) | `apply-drafts`, `apply-selected-drafts` | Drafts exist | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Drafts / Drafts, Discard draft | `drafts`, `discard-draft` | Drafts exist | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Structure / Edit TOC, Generate TOC, Page list | `toc`, `generate-toc`, `page-list` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Structure / Spine order | `file-move-up`, `file-move-down` | Document selected | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Structure / Spine order | `file-move-up`, `file-move-down` | Document selected | `EpubFileCommands`, `StudioWindow.WorkspaceRibbon` | Implemented |
 | Package / Metadata, Book language, Identifiers | `metadata` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Package / Cover, Manifest, Resources | `book-cover`, `edit-manifest`, `focus-book` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Validation / Accessibility audit | `accessibility-audit` | Revision | `StudioWindow.AccessibilityAudit` | Implemented, #468 |
