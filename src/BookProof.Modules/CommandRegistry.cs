@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Vipl.BookProof.Modules.Localization;
 
 namespace Vipl.BookProof.Modules;
@@ -45,6 +46,18 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
                 _optional.Add( definition.Id );
             }
         }
+    }
+
+    /// <summary>
+    /// Returns the exact IDs bound by one feature at startup, including actions outside the search catalog.
+    /// The host can refresh those controls together without copying the feature's list of commands.
+    /// Dynamic namespaces have no fixed controls and do not contribute an ID.
+    /// </summary>
+    public ImmutableArray<string> RegisterGroup( Action register )
+    {
+        var existing = _handlers.Keys.ToHashSet( StringComparer.Ordinal );
+        register();
+        return [ .. _handlers.Keys.Where( id => !existing.Contains( id ) ) ];
     }
 
     public void Register( string id, Action action, Func<string?>? availability = null ) =>

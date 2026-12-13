@@ -13,6 +13,25 @@ internal static partial class ModuleChecks
 
     private static void CommandChecks( Action<string, Action> test )
     {
+        // #646 and #632: one feature refreshes just its own exact placements, never a dynamic
+        // namespace, an optional declaration without a handler or a command bound by a different feature.
+        test( "A command group reports only the exact handlers installed by that registration",
+            () =>
+            {
+                CommandRegistry<Declaration> commands = new( () => null, () => [ new( "style" ), new( "optional", "Missing" ) ] );
+                commands.Register( "other", () => Task.CompletedTask );
+                var group = commands.RegisterGroup( () =>
+                {
+                    commands.Register( "style", () => Task.CompletedTask );
+                    commands.RegisterPrefix( "style:", _ => Task.CompletedTask );
+                    commands.Register( [ "edit", "rename" ], _ => Task.CompletedTask );
+                } );
+                commands.Register( "later", () => Task.CompletedTask );
+                Check( group.Length == 3 && group.Contains( "style" ) && group.Contains( "edit" ) && group.Contains( "rename" ) );
+                Check( commands.HasHandler( "style:body" ) && !commands.HasHandler( "optional" ) );
+                Check( Throws<InvalidOperationException>( () => commands.RegisterGroup( () => commands.Register( "style", () => Task.CompletedTask ) ) ) );
+            } );
+
         // #646: an anonymous command cannot be located by a stable ID. Reject a bad group before installing its first handler.
         test( "Blank command identifiers never enter the catalog or leave partial bindings",
             () =>
