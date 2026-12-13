@@ -1,6 +1,7 @@
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 

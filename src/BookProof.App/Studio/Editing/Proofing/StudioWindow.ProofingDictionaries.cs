@@ -1,5 +1,6 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.Proofing;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 

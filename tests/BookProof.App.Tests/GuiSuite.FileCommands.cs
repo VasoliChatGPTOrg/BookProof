@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -9,23 +10,32 @@ internal sealed partial class GuiSuite
         Test( "File command rules block writes during another write, without inputs, with invalid drafts and for reports without validation",
             () =>
         {
+            FileCommandRules rules = new( UiText.Lookup, UiText.Format );
             var validation = new ValidationCheck();
             var empty = new EditingSession();
-            Check( FileCommandRules.Unavailable( FileCommandRules.Save, null, empty, validation ) == UiText.OpenABookOrSourcePDFBeforeSavingA );
-            Check( FileCommandRules.Unavailable( FileCommandRules.Export, null, empty, validation ) == UiText.OpenARevisionEPUBFirst );
-            Check( FileCommandRules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == UiText.WaitForTheProjectSaveToFinish );
+            Check( rules.Unavailable( FileCommandRules.Save, null, empty, validation ) == UiText.OpenABookOrSourcePDFBeforeSavingA );
+            Check( rules.Unavailable( FileCommandRules.Export, null, empty, validation ) == UiText.OpenARevisionEPUBFirst );
+            Check( rules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == UiText.WaitForTheProjectSaveToFinish );
             var session = new EditingSession( new ReviewProject
             {
                 After = NavigationBook()
             } );
-            Check( FileCommandRules.Unavailable( FileCommandRules.Save, null, session, validation ) is null && FileCommandRules.BlockingIssue( null, session, validation ) is null );
+            Check( rules.Unavailable( FileCommandRules.Save, null, session, validation ) is null && rules.BlockingIssue( null, session, validation ) is null );
             var buffer = session.Open( BookSide.Revision, "second.xhtml" );
+            // #646 and fdbeb901. A dictionary export used to leave Apply, Save and Export enabled for a valid draft.
+            session.UpdateDraft( buffer, buffer.Draft + "\n" );
+            string[] commands = [ FileCommandRules.Apply, FileCommandRules.Save, FileCommandRules.Export ];
+            foreach ( var command in commands )
+            {
+                Check( rules.Unavailable( command, FileWrite.ProofingDictionary, session, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
+                Check( rules.Unavailable( command, null, session, validation ) is null );
+            }
             session.UpdateDraft( buffer, "<html" );
-            var blocked = FileCommandRules.Unavailable( FileCommandRules.Export, null, session, validation );
+            var blocked = rules.Unavailable( FileCommandRules.Export, null, session, validation );
             Check( blocked is not null && blocked.Contains( "second.xhtml" ) );
-            Check( FileCommandRules.BlockingIssue( null, session, validation ) == FileCommandRules.Unavailable( FileCommandRules.Save, null, session, validation ) );
-            Check( FileCommandRules.ReportUnavailable( FileWrite.Report, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
-            Check( FileCommandRules.ReportUnavailable( null, validation ) == UiText.OpenARevisionAndRunValidationBeforeExportingIts );
+            Check( rules.BlockingIssue( null, session, validation ) == rules.Unavailable( FileCommandRules.Save, null, session, validation ) );
+            Check( rules.ReportUnavailable( FileWrite.Report, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
+            Check( rules.ReportUnavailable( null, validation ) == UiText.OpenARevisionAndRunValidationBeforeExportingIts );
         } );
         // Introduced by 527928c7 "Implement SAVE-04 atomic save acknowledgement and retained late drafts": a save
         // writes its snapshot, never marks a later draft as saved and restores editor input. Issue #503 (TD-56): the
@@ -353,6 +363,9 @@ internal sealed partial class GuiSuite
             {
                 AllowedElements = null!
             } );
+            // #646 and b9ec5fc8. A malformed profile must block list creation without preventing validation from reporting the export error.
+            Check( studio.CommandUnavailable( "list" ) == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ul>, <li>" ) );
+            Check( studio.CommandUnavailable( "ordered-list" ) == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ol>, <li>" ) );
             Execute( studio, "validation", "export" );
             Check( studio.GlobalStatus.Text!.Contains( "Validation failed" ) && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && !studio.Session.HasDrafts );
             studio.Session.ChangeValidationProfile( new ValidationProfile

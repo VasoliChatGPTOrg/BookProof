@@ -325,6 +325,101 @@ internal sealed class ShellSuite : BookFixtureSuite
                 operations.Add( "apply" );
             }
         } );
+        // #646, fdbeb901 and the Apply/Save/Export contract. All writers share the busy gate, including dictionary export.
+        await Test( "File commands cannot overlap dictionary writes and return to the same valid draft",
+            async () =>
+        {
+            var session = new EditingSession();
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            var draft = session.Open( BookSide.Revision, "first.xhtml" );
+            var pending = draft.Draft + "\n";
+            session.UpdateDraft( draft, pending );
+            Check( draft is { Modified: true, Error: null } );
+            FileCommandRules rules = new( key => "sr " + key, ( template, _ ) => template );
+            var validation = new ValidationCheck();
+            var writes = new FileWriteState();
+            string[] commits = [ FileCommandRules.Apply, FileCommandRules.Save, FileCommandRules.Export ];
+            foreach ( var kind in Enum.GetValues<FileWrite>() )
+            {
+                TaskCompletionSource finish = new();
+                var write = writes.Begin( kind, () => finish.Task );
+                Check( writes.InProgress && writes.Active == kind && !write.IsCompleted );
+                foreach ( var id in commits )
+                {
+                    var refusal = rules.Unavailable( id, writes.Active, session, validation );
+                    Check( refusal is not null );
+                    if ( kind == FileWrite.ProofingDictionary )
+                    {
+                        Check( refusal == "sr WaitForTheCurrentFileWriteToFinish" );
+                    }
+                }
+                finish.SetResult();
+                await write;
+                writes.End();
+                foreach ( var id in commits )
+                {
+                    Check( rules.Unavailable( id, writes.Active, session, validation ) is null, id );
+                }
+            }
+            Check( draft.Draft == pending && draft.Modified && writes is { InProgress: false, Pending: null } );
+        } );
+
+        // #646, #648 and #471. Resolve the side at dispatch, keep the pending picker and surface the first blocking draft.
+        await Test( "Opening and removing book sources uses exact sides and export follows live validation",
+            async () =>
+        {
+            var session = new EditingSession();
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var writes = new FileWriteState();
+            var validation = new ValidationCheck();
+            FileCommandRules rules = new( key => key, ( template, args ) => template + " " + string.Join( " ", args ) );
+            ProjectFileCommands files = new( scope.Find<ShellSession>, writes, () => validation, rules );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            TaskCompletionSource picker = new();
+            List<string> calls = [];
+            files.Register( router,
+                new( side => Track( "open " + side ),
+                    side => Track( "remove " + side ),
+                    () => Track( "pdf" ),
+                    () => Track( "project" ),
+                    () => Track( "save" ),
+                    () => Track( "export" ),
+                    () => Track( "ready" ),
+                    Track,
+                    Track,
+                    calls.Add ) );
+            Check( ProjectFileCommands.Shortcut( "open-revision" ) == ConsoleKey.O && ProjectFileCommands.Shortcut( "save" ) == ConsoleKey.S );
+            Check( !router.HasHandler( "open-pdf-more" ) && ProjectFileCommands.Shortcut( "save-as" ) is null );
+            Check( await router.ExecuteAsync( "remove-original-source" ) == "NoBookSelected" );
+            Check( await router.ExecuteAsync( "save" ) == "OpenABookOrSourcePDFBeforeSavingA" );
+            Check( router.Unavailable( "report-html" ) == "OpenARevisionAndRunValidationBeforeExportingIts" );
+            var opening = router.ExecuteAsync( "open-original" );
+            Check( !opening.IsCompleted && calls is [ "open Original" ] );
+            picker.SetResult();
+            Check( await opening is null );
+            session.SetBook( BookSide.Original, await BookAsync() );
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            string[] available = [ "open-revision", "open-pdf", "open-project", "save", "export", "publication-readiness",
+                "remove-revision-source", "remove-original-source" ];
+            foreach ( var id in available )
+            {
+                Check( await router.ExecuteAsync( id ) is null, id );
+            }
+            Check( calls is [ "open Original", "open Revision", "pdf", "project", "save", "export", "ready", "remove Revision", "remove Original" ] );
+            var draft = session.Open( BookSide.Revision, "first.xhtml" );
+            session.UpdateDraft( draft, "<html" );
+            var block = await router.ExecuteAsync( "export" );
+            Check( block == "FixOrDiscardTheInvalidDraftInBefore first.xhtml BeforeExportingFragment" );
+            Check( await router.ExecuteAsync( "show-blocking-error" ) is null );
+            Check( calls[ ^ 1 ] == "FixOrDiscardTheInvalidDraftInBefore first.xhtml BeforeSavingFragment" && draft.Draft == "<html" );
+            return;
+
+            Task Track( string call )
+            {
+                calls.Add( call );
+                return picker.Task;
+            }
+        } );
         return Complete();
     }
 

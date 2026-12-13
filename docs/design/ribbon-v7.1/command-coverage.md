@@ -22,7 +22,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Window and keyboard / B / Alt+F | `application-menu` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Undo | `undo` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Redo | `redo` | Window open | `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / Save project | `save` | Window open | `StudioWindow.RibbonHeader` | Implemented |
+| Window and keyboard / Save project | `save` | Window open | `ProjectFileCommands`, `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Command search / Ctrl or Cmd + K | `command-search` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Search everywhere / double Shift | `search-everywhere` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Tabs / Home | `tab:home` | Window open | `StudioWindow.Ribbon` | Implemented |
@@ -44,15 +44,15 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Project and sources / New project | `new-project` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Open project | `open-project` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Open project | `open-project` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Close project | `close-project` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Open EPUB / replace current EPUB | `open-revision` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Attach or replace original OCR | `open-original` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Attach or replace scanned PDF | `open-pdf` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Save project | `save` | Window open | `StudioWindow.RibbonHeader` | Implemented |
+| Project and sources / Open EPUB / replace current EPUB | `open-revision` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Attach or replace original OCR | `open-original` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Attach or replace scanned PDF | `open-pdf` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Save project | `save` | Window open | `ProjectFileCommands`, `StudioWindow.RibbonHeader` | Implemented |
 | Project and sources / Save project as | `save-project-as` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Revert from saved project | `revert-project` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Project and sources / Export EPUB | `export` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Project and sources / Export EPUB | `export` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Project properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Settings submenu | `settings` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Project and sources / Recent project by path | `recent:{kind}:{path}` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
@@ -264,7 +264,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Validation / Previous problem | `problem-previous` | Listed validation problems | `StudioWindow.Problems` | Implemented [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470) |
 | Validation / Next problem | `problem-next` | Listed validation problems | `StudioWindow.Problems` | Implemented [#470](https://github.com/VasoliChatGPTOrg/BookProof/issues/470) |
 | Validation / Export report / HTML | `report-html` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#281](https://github.com/VasoliChatGPTOrg/BookProof/issues/281) |
-| Validation / Export report / JSON | `report` | Revision, active resource or pending drafts | `StudioWindow.FileOperations` | Implemented |
+| Validation / Export report / JSON | `report` | Revision, active resource or pending drafts | `ProjectFileCommands`, `StudioWindow.FileOperations` | Implemented |
 | Validation / Export report / Text | `report-text` | Revision | `StudioWindow.ExportValidationReportAsync` | Implemented [#282](https://github.com/VasoliChatGPTOrg/BookProof/issues/282) |
 
 ## Review
@@ -336,13 +336,13 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Sources / Original OCR / Choose file… | `open-original` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Sources / Original OCR / Choose file… | `open-original` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Sources / Original OCR / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Sources / Original OCR / Remove source | `remove-original-source` | Comparison | `StudioWindow.Review` | Implemented [#316](https://github.com/VasoliChatGPTOrg/BookProof/issues/316) |
-| Sources / Current EPUB / Choose file… | `open-revision` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Sources / Original OCR / Remove source | `remove-original-source` | Comparison | `ProjectFileCommands`, `StudioWindow.Review` | Implemented [#316](https://github.com/VasoliChatGPTOrg/BookProof/issues/316) |
+| Sources / Current EPUB / Choose file… | `open-revision` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Sources / Current EPUB / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Sources / Current EPUB / Remove source | `remove-revision-source` | Comparison | `StudioWindow.Review` | Implemented [#317](https://github.com/VasoliChatGPTOrg/BookProof/issues/317) |
-| Sources / Scanned PDF / Choose file… | `open-pdf` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
+| Sources / Current EPUB / Remove source | `remove-revision-source` | Comparison | `ProjectFileCommands`, `StudioWindow.Review` | Implemented [#317](https://github.com/VasoliChatGPTOrg/BookProof/issues/317) |
+| Sources / Scanned PDF / Choose file… | `open-pdf` | File command availability and unsaved-changes guard | `ProjectFileCommands`, `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Sources / Scanned PDF / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Sources / Scanned PDF / Remove source | `remove-pdf-source` | Comparison | `StudioWindow.Review` | Implemented [#318](https://github.com/VasoliChatGPTOrg/BookProof/issues/318) |
 | Sources / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |

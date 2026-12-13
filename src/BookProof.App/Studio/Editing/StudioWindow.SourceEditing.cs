@@ -4,6 +4,7 @@ using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
 using NativeEditor = AvaloniaEdit.TextEditor;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -52,9 +53,9 @@ public sealed partial class StudioWindow
     private string? ProfileElementsUnavailable( string[] tags )
     {
         var allowed = Session.Project.Profile.AllowedElements;
-        if ( Array.TrueForAll( tags, allowed.Contains ) )
+        if ( allowed is not null && Array.TrueForAll( tags, allowed.Contains ) )
             return null;
-        var refused = tags.Where( tag => !allowed.Contains( tag ) ).Select( tag => "<" + tag + ">" );
+        var refused = tags.Where( tag => allowed?.Contains( tag ) != true ).Select( tag => "<" + tag + ">" );
         return UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, string.Join( ", ", refused ) );
     }
 

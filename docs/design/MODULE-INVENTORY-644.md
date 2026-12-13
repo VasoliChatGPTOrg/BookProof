@@ -1588,6 +1588,34 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Project and source files, write availability and reports (#646, #471, #632)
+
+Shell owns eleven palette commands and the two additional report formats.
+The active window supplies the file picker, storage adapter, committed
+validation and navigation to an error. The source side is explicit. The
+project picker still asks before replacing an open project. FileWriteState
+remains per window so a project switch does not lose an outstanding save.
+
+Before this change the availability rules skipped dictionary export
+(fdbeb901). With a valid pending draft, all of Apply, Save and Export were
+available while that write was in progress. A nonempty write kind now
+always returns a localized busy message, retaining the specific messages
+for project, revision, report and style library writes. Both the package
+and GUI tests cover the busy interval and release without committing the
+draft. The original GUI cases use the same policy with the host localizer.
+The 2019c944 matrix case still rejects unrelated callbacks. Its exact Save
+handler now lives in Shell. Apply retains its separate session registration.
+
+The failed-validation export case exposed a regression in b9ec5fc8.
+When the profile has no allowed element set, refreshing the two list
+commands now refuses their required tags. Validation can report the
+invalid profile and keep export blocked without claiming a write.
+
+Against `168de620` the affected desktop files go from 24,365 syntax
+tokens and 2,812 code lines to 23,559 and 2,720. Including Shell gives
+25,273 tokens and 2,905 lines. Both 95th percentiles stay at 25 tokens
+per line with eight lines above the limit before and after.
+
 ### Panel focus and workspace controls (#646, #471, #632)
 
 Shell supplies seven focus commands in their original two palette groups.

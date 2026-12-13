@@ -1,5 +1,6 @@
 using System.Text;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 

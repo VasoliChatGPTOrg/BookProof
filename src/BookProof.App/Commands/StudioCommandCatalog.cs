@@ -46,6 +46,15 @@ internal static class StudioCommandCatalog
     private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey )> entries, string category ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category ) );
 
+    private static IEnumerable<CommandDefinition> FileEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
+        string category, CommandTone tone = CommandTone.Neutral ) =>
+        entries.Select( entry => new CommandDefinition( entry.Id,
+            UiText.Lookup( entry.TitleKey ),
+            category,
+            ProjectFileCommands.Shortcut( entry.Id ) is { } key ? new( Enum.Parse<Key>( key.ToString() ), ShortcutKeys.Command ) : null,
+            tone,
+            entry.Icon ) );
+
     private static IEnumerable<CommandDefinition> PanelEntries( ImmutableArray<PanelCommand> entries, string category ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, PanelShortcut( entry ), Icon: entry.Icon ) );
 
@@ -151,8 +160,8 @@ internal static class StudioCommandCatalog
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
         .. PanelEntries( PanelLayoutCommands.Docking, UiText.Panels ),
-        new( "report", UiText.ExportValidationJSONReport, UiText.EPUB, Icon: "report" ),
-        new( "show-blocking-error", UiText.GoToBlockingSaveOrExportError, UiText.Validation, Icon: "error" ),
+        .. FileEntries( ProjectFileCommands.Reports, UiText.EPUB ),
+        .. FileEntries( ProjectFileCommands.Errors, UiText.Validation ),
         .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),
         .. FeatureEntries( SourceTransformCommands.Formatting, UiText.EPUB ),
@@ -200,19 +209,16 @@ internal static class StudioCommandCatalog
         new( "split-scroll-link", UiText.ToggleCodeAndDesignLinkedScrolling, UiText.Synchronization, Icon: "link" ),
         .. SyncCommands.Alignment.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Synchronization, SyncShortcut( command.Id ), Icon: command.Icon ) ),
-        new( "open-original", UiText.OpenOriginalBook, UiText.Compare, Icon: "open" ),
-        new( "open-revision", UiText.OpenEpub, UiText.File, new( Key.O, ShortcutKeys.Command ), Tone: CommandTone.Accent, Icon: "open" ),
-        new( "open-pdf", UiText.OpenOriginalPDF, UiText.Compare, Tone: CommandTone.Danger, Icon: "pdf-source" ),
+        .. FileEntries( ProjectFileCommands.Before, UiText.Compare ),
+        .. FileEntries( ProjectFileCommands.After, UiText.File, CommandTone.Accent ),
+        .. FileEntries( ProjectFileCommands.Reference, UiText.Compare, CommandTone.Danger ),
         new( "application-menu", UiText.ApplicationMenu, UiText.File, new( Key.F, ShortcutKeys.Alt ), Icon: "folder" ),
         new( "new-project", UiText.NewProject, UiText.File, Icon: "plus" ),
         new( "close-project", UiText.CloseProject, UiText.File, Icon: "close" ),
         new( "save-project-as", UiText.SaveProjectAs, UiText.File, Icon: "save" ),
         new( "revert-project", UiText.RevertProject, UiText.File, Icon: "restore" ),
         new( "project-properties", UiText.ProjectProperties, UiText.File, Icon: "metadata" ),
-        new( "open-project", UiText.OpenProject, UiText.File, Icon: "folder" ),
-        new( "save", UiText.SaveProject, UiText.File, new( Key.S, ShortcutKeys.Command ), Icon: "save" ),
-        new( "export", UiText.ExportEPUB, UiText.File, Icon: "export-epub" ),
-        new( "publication-readiness", UiText.PublicationReadinessCommandTitle, UiText.File, Icon: "validation" ),
+        .. FileEntries( ProjectFileCommands.Project, UiText.File ),
         .. AutomationCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.WorkspaceAutomationTitle, Icon: command.Icon ) ),
         .. FeatureEntries( LayoutCommands.Editing, UiText.Workspace ),
         new( "maximize-editor", UiText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
@@ -236,8 +242,7 @@ internal static class StudioCommandCatalog
             UiText.Lookup( command.TitleKey ), UiText.Compare, ChangeShortcut( command.Id ), Tone: CommandTone.Accent, Icon: command.Icon ) ),
         .. FeatureEntries( ChangeQueueCommands.Skipping, UiText.Compare ),
         .. FeatureEntries( PdfCommands.Sources, UiText.Compare ),
-        new( "remove-original-source", UiText.RibbonRemoveOriginalOcrSource, UiText.Compare, Icon: "trash" ),
-        new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, Icon: "trash" ),
+        .. FileEntries( ProjectFileCommands.Remove, UiText.Compare ),
         .. FeatureEntries( ComparisonCommands.Differences, UiText.Compare ),
         .. FeatureEntries( ReviewCommands.Selection, UiText.Compare ),
         .. FeatureEntries( ComparisonTools.Reports, UiText.Compare ),

@@ -1,4 +1,5 @@
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Dialogs.Publication;
 

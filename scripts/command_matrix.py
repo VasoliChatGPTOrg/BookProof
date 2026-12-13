@@ -126,6 +126,8 @@ WORKSPACE_BINDING = re.compile(
     r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
+PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
+FILE_PANEL = ROOT / 'src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs'
 PANEL_FOCUS = LAYOUT_COMMANDS.with_name('PanelFocusCommands.cs')
 PANEL_LAYOUT = LAYOUT_COMMANDS.with_name('PanelLayoutCommands.cs')
 PANEL_GROUP = re.compile(
@@ -187,6 +189,23 @@ def module_catalog(sources, manifest=COMPOSITION):
             surfaces.setdefault(identifier, set()).add(surface)
         definitions.append(text)
     return '\n'.join(definitions), handlers, surfaces
+
+
+def file_entries():
+    """Project sources occupy different palette slots and keep their original tone."""
+    for table, category, tone in (('Reports', 'EPUB', ''), ('Errors', 'Validation', ''), ('Before', 'Compare', ''),
+                                  ('After', 'File', ', CommandTone.Accent'), ('Reference', 'Compare', ', CommandTone.Danger'),
+                                  ('Project', 'File', ''), ('Remove', 'Compare', '')):
+        group = f'ProjectFileCommands.{table}'
+        marker = f'.. FileEntries( {group}, UiText.{category}{tone} ),'
+        yield marker, (group, [(identifier, category) for identifier in portable_commands(PROJECT_FILES, table)])
+
+
+def bound_project_files(sources):
+    """The file adapter must run at window startup, independent of the session switch group."""
+    if not re.search(r'^\s*RegisterFileCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return exact_module_bindings(PROJECT_FILES, sources) if shared_router(sources, PROJECT_FILES, FILE_PANEL) else set()
 
 
 def panel_entries():
@@ -569,6 +588,7 @@ def projected_commands():
         return [(key, category) for key in ids]
 
     return {
+        **dict(file_entries()),
         **dict(panel_entries()),
         **dict(feature_entries()),
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(adapter, workspaces)),
@@ -816,6 +836,8 @@ def rows():
         registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
+    if commands := bound_project_files(sources):
+        registrations.setdefault(PROJECT_FILES, set()).update(commands)
     if commands := bound_panel_layout(sources):
         registrations.setdefault(PANEL_LAYOUT, set()).update(commands)
     if groups := bound_focus_groups(sources):

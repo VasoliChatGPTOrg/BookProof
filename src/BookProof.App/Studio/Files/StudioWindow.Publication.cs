@@ -2,7 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string PublicationReadinessCommand = "publication-readiness";
 
     /// <summary>The command a dashboard or overview was closed with, running after that dialog's own command; tests wait for it.</summary>
     internal Task FollowUpCommandTask { get; private set; } = Task.CompletedTask;

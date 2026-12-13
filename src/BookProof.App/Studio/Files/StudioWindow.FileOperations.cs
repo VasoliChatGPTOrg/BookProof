@@ -3,6 +3,7 @@ using System.Reflection;
 using Avalonia.Automation;
 using Avalonia.Threading;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -21,6 +22,7 @@ public sealed partial class StudioWindow
     private SessionScope<EditingSession>? _sessionScope;
     private readonly InputGate _inputGate = new();
 
+    private static readonly FileCommandRules FileRules = new( UiText.Lookup, UiText.Format );
     private readonly FileWriteState _fileWrites = new();
     private bool _closed, _closeAfterWrite;
 
@@ -96,7 +98,7 @@ public sealed partial class StudioWindow
         bool IsCurrent() => change.Version == session.ChangeVersion && change.Dirty == session.Dirty;
     }
 
-    private string? FileCommandUnavailable( string id ) => FileCommandRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );
+    private string? FileCommandUnavailable( string id ) => FileRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );
 
     private ImmutableArray<string> _sessionCommands = [];
 
@@ -555,7 +557,7 @@ public sealed partial class StudioWindow
 
     internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private string? BlockingFileIssue() => FileCommandRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
+    private string? BlockingFileIssue() => FileRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
 
     private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask = ShowFileBlockCoreAsync( reason );
 
@@ -613,7 +615,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private string? ReportUnavailable() => FileCommandRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
+    private string? ReportUnavailable() => FileRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
 
     internal ValidationReportDocument CreateValidationReport()
     {
@@ -716,37 +718,14 @@ public sealed partial class StudioWindow
 
     private void RegisterFileCommands()
     {
-        _commandRouter.Register( "show-blocking-error",
-            async () =>
-        {
-            if ( BlockingFileIssue() is { } block )
-            {
-                await ShowFileBlockAsync( block );
-            }
-            else
-            {
-                GlobalStatus.Text = UiText.NoBlockingSourceOrValidationErrorIsAvailable;
-            }
-        },
-            () => BlockingFileIssue() is null ? UiText.NoBlockingSourceOrValidationErrorIsAvailable : null );
-        _commandRouter.Register( [ "remove-original-source", "remove-revision-source" ],
-            id => RemoveBookAsync( RemovedSide( id ) ), id => BookRemovalUnavailable( RemovedSide( id ) ) );
-        _commandRouter.Register( [ "open-original", "open-revision" ],
-            id => ChooseBookSourceAsync( id == "open-original" ? BookSide.Original : BookSide.Revision ) );
-        _commandRouter.Register( "open-pdf", () => OperatingSystem.IsBrowser()
-            ? OpenBrowserPdfAsync()
-            : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync ) );
-        _commandRouter.Register( "save", SaveLiveAsync, () => FileCommandUnavailable( "save" ) );
-        _commandRouter.Register( "export", ExportLiveAsync, () => FileCommandUnavailable( "export" ) );
-        _commandRouter.Register( PublicationReadinessCommand, ShowPublicationReadinessAsync );
-        _commandRouter.Register( "open-project", () => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ],
-            path => LoadProjectLiveAsync( path, confirmReplacement: true ) ) );
-        _commandRouter.Register( [ "report", "report-html", "report-text" ], ExportValidationReportAsync, _ => ReportUnavailable() );
+        ProjectFileCommands files = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules );
+        files.Register( _commandRouter, new( ChooseBookSourceAsync, RemoveBookAsync, ChoosePdfAsync, ChooseProjectAsync,
+            SaveLiveAsync, ExportLiveAsync, ShowPublicationReadinessAsync, ExportValidationReportAsync, ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
     }
 
-    private string? BookRemovalUnavailable( BookSide side ) => Session.BookFor( side ) is null ? UiText.NoBookSelected
-        : FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish
-        : side == BookSide.Original && Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.ApplyOrDiscardTheBookDraftsBeforeRemovingIt : null;
+    private Task ChoosePdfAsync() => OperatingSystem.IsBrowser()
+        ? OpenBrowserPdfAsync()
+        : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync );
 
-    private static BookSide RemovedSide( string id ) => id == "remove-original-source" ? BookSide.Original : BookSide.Revision;
+    private Task ChooseProjectAsync() => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ], path => LoadProjectLiveAsync( path, confirmReplacement: true ) );
 }

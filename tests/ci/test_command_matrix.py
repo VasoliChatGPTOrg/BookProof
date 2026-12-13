@@ -49,6 +49,7 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
+                             ('BookProof.Shell/ProjectFileCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
@@ -120,6 +121,12 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('Source', 'source-format-options', 'source-format-options', 1, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('EPUB', 'report', 'report', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('Compare', 'open-original', 'open-original', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('File', 'open-revision', 'open-revision', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('Compare', 'open-pdf', 'open-pdf', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('File', 'open-project', 'publication-readiness', 4, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('Compare', 'remove-original-source', 'remove-revision-source', 2, 'BookProof.Shell/ProjectFileCommands.cs'),
                 ('Panels', 'tool-docking', 'tool-docking', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('Panels', 'hide-inspector', 'hide-inspector', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('Workspace', 'balance-source-columns', 'focus-source-divider', 2, 'BookProof.Shell/PanelLayoutCommands.cs'),
@@ -718,6 +725,29 @@ class CommandMatrixTests(unittest.TestCase):
             if row['id'] == 'stylesheet':
                 self.assertNotIn(command_matrix.relative(picker), row['placements'])
 
+    def test_project_file_commands_require_exact_bindings_and_the_live_file_adapter(self):
+        # #646, #471 and #632 (2019c944). A save callback or report format cannot stand in for an exact command key.
+        blocking = next(row for row in self.rows if row['id'] == 'show-blocking-error')
+        self.assertEqual(['src/BookProof.Shell/ProjectFileCommands.cs'], blocking['handlers'])
+        self.assertTrue(blocking['registered'])
+        self.assertEqual('Validation', blocking['category'])
+        self.assertEqual([], blocking['placements'])
+        owner, panel, start = command_matrix.PROJECT_FILES, command_matrix.FILE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Save', 'Export', 'Readiness', 'OpenProject', 'Original', 'Revision', 'Pdf',
+                 'RemoveOriginal', 'RemoveRevision', 'Report', 'ShowBlock')
+        expected = {'ProjectFileCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_project_files(sources))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'ProjectFileCommands.' + name},
+                                 command_matrix.bound_project_files({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterFileCommands();'), (panel, 'files.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_project_files({**sources, path: sources[path].replace(call, '// ' + call)}))
+
     def test_panel_layout_does_not_inherit_focus_registrations(self):
         # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.
         owner, panel, start = command_matrix.PANEL_LAYOUT, command_matrix.WORKSPACE_HOST, command_matrix.EDITING_STARTUP
@@ -809,7 +839,7 @@ class CommandMatrixTests(unittest.TestCase):
 
     def test_only_the_command_router_can_register_a_catalog_id(self):
         # #646/#632: unrelated Register callbacks and action arguments falsely attributed these commands to dialogs.
-        for identifier, path in (('save', 'BookProof.App/Studio/Files/StudioWindow.FileOperations.cs'),
+        for identifier, path in (('save', 'BookProof.Shell/ProjectFileCommands.cs'),
                                  ('layout-save', 'BookProof.Shell/LayoutCommands.cs'),
                                  ('apply-drafts', 'BookProof.App/Studio/Editing/StudioWindow.SourceEditing.cs')):
             with self.subTest(identifier=identifier):

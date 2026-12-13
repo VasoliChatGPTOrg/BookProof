@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.VisualTree;
 using AvaloniaEdit.Rendering;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
