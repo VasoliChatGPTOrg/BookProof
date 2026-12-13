@@ -35,6 +35,41 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
     private ( WorkspaceState State, WorkspaceKind Kind, string? CustomId )? _context;
     private EditingSession? _session;
 
+    public static string? Unavailable( ProofingSession? view, Func<string, string> text ) => view switch
+    {
+        null => text( "WorkspaceNotIncluded" ),
+        { HasRevision: false } => text( "OpenARevisionEPUBFirst" ),
+        _ => null
+    };
+
+    internal void ToggleLive( Action clearLiveResults )
+    {
+        if ( _session is not { Project.After.IsEpub: true } session )
+            return;
+        var state = session.Workspace;
+        state.Proofing = state.Proofing with
+        {
+            Live = !state.Proofing.Live
+        };
+        if ( !state.Proofing.Live )
+        {
+            clearLiveResults();
+        }
+        session.Touch();
+    }
+
+    public ProofingProject? CaptureProject()
+    {
+        if ( _session is not { } session || session.Project.After is not { IsEpub: true } book )
+            return null;
+        var version = session.ChangeVersion;
+        var state = session.Workspace;
+        return new( session, book, Current );
+
+        bool Current() => ReferenceEquals( session, _session ) && ReferenceEquals( state, session.Workspace ) &&
+            ReferenceEquals( book, session.Project.After ) && version == session.ChangeVersion;
+    }
+
     internal bool HasRevision => _session?.Project.After is { IsEpub: true };
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
@@ -87,3 +122,6 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
         }
     }
 }
+
+/// <summary>An editor result belongs only to the opening view, document and revision.</summary>
+public sealed record ProofingProject( EditingSession Session, Book Book, Func<bool> IsCurrent );

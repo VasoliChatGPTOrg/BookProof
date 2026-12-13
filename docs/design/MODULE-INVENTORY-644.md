@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Proofing preferences and dictionary commands (#646, #648, #297)
+
+Proofing registers twelve more commands. The four catalog groups keep
+their original order around the optional module entries, proofing
+navigation and replacement commands. Navigation and settings use the
+same revision check. Only export requires an idle file writer. Adding
+a term also checks the editor selection and preserves the distinction
+between the personal and project dictionaries.
+
+The view owns the live toggle from `b491721d`. Disabling it asks Studio
+to clear live results before notifying the session. The settings editor
+from `99c234f5`, rule editor and dictionary dialogs share a capture of
+the current view, workspace state, revision book and change version.
+The host retains cancellation, modal windows, file access and the live
+background scan. Closing one view invalidates its pending answers even
+if another window still edits the same book.
+
+Only Proofing changes package version. Against `b9ec5fc8` the desktop
+files go from 11,470 tokens and 945 code lines to 11,168 and 930. The
+combined figures go from 12,454 and 1,068 to 13,032 and 1,148, with the
+95th percentile unchanged at 28 tokens per line.
+
 ### List editing and selection (#646, #471)
 
 RichContent owns the four paragraph list commands from `c6cc7615`.

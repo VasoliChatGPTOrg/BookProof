@@ -298,16 +298,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "cleanup-repeated", () => InspectTextAsync( "cleanup-repeated", RepeatedText.Inspect, ( findings, scope ) => new RepeatedTextDialog( findings, scope ) ), ContentEditingUnavailable );
         _commandRouter.Register( "book-languages", ShowLanguageInventoryAsync, RevisionUnavailable );
         _commandRouter.Register( "cleanup-whitespace", PreviewWhitespaceAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "proof-options", EditProofingSettingsAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "proof-live", ToggleLiveProofing, ProofingOptionsUnavailable );
-        _commandRouter.Register( "proof-rules", EditProofingRulesAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "autocorrect-list", EditAutocorrectListAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "autocorrect-options", EditAutocorrectOptionsAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "manage-languages", EditProofingLanguagesAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "manage-dictionaries", ManageProofingDictionariesAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "import-dictionary", ImportProofingDictionaryAsync, ProofingOptionsUnavailable );
-        _commandRouter.Register( "export-dictionary", ExportProofingDictionaryAsync, ProofingDictionaryExportUnavailable );
-        _commandRouter.Register( [ "add-project-word", "add-personal-word" ], AddProofingTermAsync, _ => AddProofingTermUnavailable() );
+        RegisterProofingSettings();
         RegisterProofingNavigation();
         _commandRouter.Register( "replace-proof-issue", ReplaceProofingIssueAsync, ProofingReplacementUnavailable );
         _commandRouter.Register( "replace-all-proof", ReplaceMatchingProofingIssuesAsync, ProofingReplacementUnavailable );
@@ -315,7 +306,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "proof-no-language", EditProofingExclusionAsync, EditProofingExclusionsUnavailable );
         _commandRouter.Register( "ignore-once", IgnoreProofingOccurrence, IgnoreProofingUnavailable );
         _commandRouter.Register( "ignore-all", IgnoreMatchingProofingIssuesAsync, IgnoreProofingUnavailable );
-        _commandRouter.Register( "manage-ignore", ManageProofingIgnoresAsync, ProofingOptionsUnavailable );
         _commandRouter.Register( "proof-check", RunProofingAsync, ProofingScopeUnavailable );
         _commandRouter.Register( "proof-spelling", RunSpellingProofingAsync, ProofingScopeUnavailable );
         _commandRouter.Register( "proof-grammar", RunGrammarProofingAsync, ProofingScopeUnavailable );

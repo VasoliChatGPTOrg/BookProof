@@ -50,6 +50,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.RichContent/ListCommands', '('),
+                             ('BookProof.Proofing/ProofingSettingsCommands', '('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
@@ -86,6 +87,10 @@ class CommandMatrixTests(unittest.TestCase):
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'issue-navigation', 'issue-navigation', 1, 'BookProof.Proofing/ProofingCommands.cs'),
+                ('Review', 'proof-options', 'manage-dictionaries', 7, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
+                ('RibbonDictionaries', 'import-dictionary', 'export-dictionary', 2, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
+                ('Review', 'add-project-word', 'add-personal-word', 2, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
+                ('Review', 'manage-ignore', 'manage-ignore', 1, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
@@ -167,6 +172,25 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertFalse(command_matrix.bound_table_commands(edited))
+
+    def test_proofing_settings_require_their_own_subscription_and_exact_bindings(self):
+        # #646/#471 and #297 (42e8bd88). A dictionary prefix cannot register either of the two word scopes.
+        owner, panel = command_matrix.PROOFING_SETTINGS, command_matrix.PROOFING_OPTIONS
+        start, editing, typography = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL, command_matrix.TYPOGRAPHY
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing, typography)}
+        expected = {'ProofingSettingsCommands.' + name for name in (
+            'Options', 'Live', 'Rules', 'Replacements', 'Autocorrect', 'Languages', 'Dictionaries', 'Import', 'Export',
+            'ProjectWord', 'PersonalWord', 'Ignores')}
+        self.assertEqual(expected, command_matrix.bound_proofing_settings(sources))
+        for path, old, new, remaining in (
+                (start, 'RegisterContentGroup( RegisterEditingCommands', 'RegisterContentGroup( Other', set()),
+                (editing, 'RegisterTypographyCommands();', '// RegisterTypographyCommands();', set()),
+                (typography, 'RegisterProofingSettings();', 'RegisterProofingNavigation();', set()),
+                (panel, 'commands.Register( _commandRouter,', 'tools.Register( _commandRouter,', set()),
+                (owner, 'router.Register( PersonalWord,', 'router.RegisterPrefix( PersonalWord,',
+                 expected - {'ProofingSettingsCommands.PersonalWord'})):
+            with self.subTest(change=new):
+                self.assertEqual(remaining, command_matrix.bound_proofing_settings({**sources, path: sources[path].replace(old, new)}))
 
     def test_proofing_navigation_follows_the_editing_subscription(self):
         # #646 and #464 (b89563e3). Reveal is an exact panel command independent of the palette.

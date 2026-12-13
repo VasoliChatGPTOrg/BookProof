@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -26,8 +27,6 @@ public sealed partial class StudioWindow
     private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms ) =>
         ChangeProofingSettings( () => State.ProjectDictionary = [ .. terms ] );
 
-    private string? AddProofingTermUnavailable() => ProofingOptionsUnavailable() ?? InlineFormattingUnavailable();
-
     private Task AddProofingTermAsync( string command ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
@@ -36,7 +35,7 @@ public sealed partial class StudioWindow
         var selected = await Task.Run( () => ProofingTerm.CaptureSelection( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback, work.Token ), work.Token );
         if ( !Current() )
             return;
-        var personal = command == "add-personal-word";
+        var personal = command == ProofingSettingsCommands.PersonalWord;
         var dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
         if ( !Current() )
             return;
@@ -100,8 +99,6 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
         GlobalStatus.Text = UiText.Format( UiText.ProofingDictionaryImported, changes.Length - before.Count );
     } );
-
-    private string? ProofingDictionaryExportUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : ProofingOptionsUnavailable();
 
     private Task ExportProofingDictionaryAsync() => RunDictionaryDialogAsync( "export-dictionary",
         async ( project, personal, isCurrent, token ) =>

@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Proofing.Tests;
 
-internal sealed class ProofingSuite : BookFixtureSuite
+internal sealed partial class ProofingSuite : BookFixtureSuite
 {
     private const string Chapter = "first.xhtml";
 
@@ -140,6 +140,7 @@ internal sealed class ProofingSuite : BookFixtureSuite
             scope.Dispose();
             Check( view.Filters( "custom" ) == default && !view.EnterWorkspace( "custom" ) );
         } );
+        await SettingsCommands( factory );
         return Complete();
 
         Task WithView( string name, Func<EditingSession, ProofingSession, CommandRegistry<ICommandDeclaration>, Task> run ) => Test( name,

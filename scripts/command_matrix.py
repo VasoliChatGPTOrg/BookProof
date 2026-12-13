@@ -50,11 +50,13 @@ ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
+PROOFING_SETTINGS = PROOFING_COMMANDS.with_name('ProofingSettingsCommands.cs')
 EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
 TABLE_PANEL = EDITING_PANEL.with_name('StudioWindow.TableEditing.cs')
 LIST_PANEL = EDITING_PANEL.with_name('StudioWindow.ListEditing.cs')
 TYPOGRAPHY = EDITING_PANEL.parent / 'Typography/StudioWindow.Typography.cs'
 PROOFING_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingNavigation.cs')
+PROOFING_OPTIONS = TYPOGRAPHY.with_name('StudioWindow.ProofingOptions.cs')
 EDITING_STARTUP = ROOT / 'src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs'
 PROBLEM_GROUP = '_commandRouter.RegisterContentGroup( RegisterProblemNavigation );'
 PROBLEM_PROJECTION = ('.. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( '
@@ -200,9 +202,9 @@ def editing_subscription(sources, *calls):
                for path, call in (start, *calls))
 
 
-def editing_adapter(sources, owner, panel):
+def editing_adapter(sources, owner, panel, *calls):
     """Follow the feature instance passed the shared editing router."""
-    if not editing_subscription(sources, (EDITING_PANEL, f'Register{owner.stem}();')):
+    if not editing_subscription(sources, *calls or [(EDITING_PANEL, f'Register{owner.stem}();')]):
         return False
     return bool(re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', without_comments(sources[panel])))
 
@@ -217,6 +219,14 @@ def bound_table_commands(sources):
         return False
     return bool(re.search(r'foreach \( var (\w+) in Actions \)\s*\{\s*router\.Register\( \1\.Id,',
                           without_comments(sources[TABLE_COMMANDS])))
+
+
+def bound_proofing_settings(sources):
+    """Proofing settings are a separate editing subscription from result navigation."""
+    if not editing_adapter(sources, PROOFING_SETTINGS, PROOFING_OPTIONS,
+                           (EDITING_PANEL, 'RegisterTypographyCommands();'), (TYPOGRAPHY, 'RegisterProofingSettings();')):
+        return set()
+    return exact_module_bindings(PROOFING_SETTINGS, sources)
 
 
 def bound_proofing_commands(sources):
@@ -283,6 +293,10 @@ def feature_entries():
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
+                                            (PROOFING_SETTINGS, 'Preferences', 'Review', False),
+                                            (PROOFING_SETTINGS, 'Files', 'RibbonDictionaries', False),
+                                            (PROOFING_SETTINGS, 'Terms', 'Review', False),
+                                            (PROOFING_SETTINGS, 'Exceptions', 'Review', False),
                                             (PROOFING_COMMANDS, 'Panel', 'Review', False),
                                             (PROOFING_COMMANDS, 'Steps', 'Review', False)):
         group = f'{owner.stem}.{table}'
@@ -480,7 +494,7 @@ def command_test_text(code):
     def identifiers(pattern):
         return re.sub(r'\( ("[a-z0-9-]+"), "\w+", "[a-z0-9-]+" \)', r'\1', pattern[0])
 
-    return re.sub(r'\b\w+Commands\.(?:Definitions|Creation|Selection|Panel|Steps) is \[[^\]]*\]', identifiers, code)
+    return re.sub(r'\b\w+Commands\.(?:Definitions|Creation|Selection|Panel|Steps|Preferences|Files|Terms|Exceptions) is \[[^\]]*\]', identifiers, code)
 
 
 def rows():
@@ -503,6 +517,8 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_proofing_commands(sources):
         registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
+    if commands := bound_proofing_settings(sources):
+        registrations.setdefault(PROOFING_SETTINGS, set()).update(commands)
     if bound_table_commands(sources):
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
     if commands := bound_list_commands(sources):

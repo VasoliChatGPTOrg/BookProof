@@ -143,7 +143,12 @@ def table_command_keys():
 
 def proofing_command_keys():
     """#646 and #602. Command text follows the current host locale in all workspaces."""
-    return module_command_keys('BookProof.Proofing/ProofingCommands.cs')
+    return module_command_keys('BookProof.Proofing/ProofingCommands.cs') | module_command_keys('BookProof.Proofing/ProofingSession.cs')
+
+
+def proofing_settings_keys():
+    """#646 and #289. Share revision availability across navigation and settings."""
+    return module_command_keys('BookProof.Proofing/ProofingSettingsCommands.cs') | module_command_keys('BookProof.Proofing/ProofingSession.cs')
 
 
 def reading_command_keys():
@@ -175,7 +180,7 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_command_keys, table_command_keys, list_command_keys),
+               reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys),
 }
 
 
@@ -191,6 +196,15 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'InsertOrEditTable', 'AddTableRowAbove', 'AddTableRowBelow', 'DeleteTableRow', 'AddTableColumnBefore',
                           'AddTableColumnAfter', 'DeleteTableColumn', 'ToggleTableHeaderRow', 'ToggleTableHeaderColumn',
                           'EditTableCaption', 'RibbonMergeCells', 'RibbonSplitCell', 'WorkspaceNotIncluded', 'SelectMatchingDocumentObject'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_proofing_options_and_dictionaries_keep_localized_titles_and_refusals(self):
+        # #646, #477 and #297. Keep the export refusal independent of the project and personal term titles.
+        keys = proofing_settings_keys()
+        self.assertEqual({'RibbonProofingOptions', 'RibbonLiveCheck', 'RibbonProofingRules', 'RibbonAutocorrectReplacementLists',
+                          'RibbonAutocorrectOptions', 'RibbonManageLanguages', 'RibbonManageDictionaries', 'RibbonImport',
+                          'RibbonExport', 'RibbonProjectDictionary', 'RibbonPersonalDictionary', 'RibbonManageIgnoreList',
+                          'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'WaitForTheCurrentFileWriteToFinish'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_proofing_navigation_titles_and_reasons_resolve_through_the_host(self):

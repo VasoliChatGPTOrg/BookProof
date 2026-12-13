@@ -7,19 +7,12 @@ public sealed partial class StudioWindow
 
     internal Task LiveProofingTask { get; private set; } = Task.CompletedTask;
 
-    private void ToggleLiveProofing()
+    private void ClearLiveResults()
     {
-        if ( CommandRefused( "proof-live" ) )
-            return;
-        State.Proofing = State.Proofing with
-        {
-            Live = !State.Proofing.Live
-        };
-        if ( !State.Proofing.Live && _proofingQueue?.Live == true )
+        if ( _proofingQueue?.Live == true )
         {
             ClearProofingQueue();
         }
-        Session.Touch();
     }
 
     private void QueueLiveProofing()

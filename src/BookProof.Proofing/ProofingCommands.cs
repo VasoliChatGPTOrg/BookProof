@@ -47,12 +47,7 @@ public sealed class ProofingCommands( Func<ProofingSession?> current, Func<strin
         }
     } );
 
-    private string? FilterUnavailable() => current() switch
-    {
-        null => text( "WorkspaceNotIncluded" ),
-        { HasRevision: false } => text( "OpenARevisionEPUBFirst" ),
-        _ => null
-    };
+    private string? FilterUnavailable() => ProofingSession.Unavailable( current(), text );
 
     public string? NavigationUnavailable() => FilterUnavailable() ?? ( hasResults() ? null : text( "ProofingQueueRequiresCheck" ) );
 

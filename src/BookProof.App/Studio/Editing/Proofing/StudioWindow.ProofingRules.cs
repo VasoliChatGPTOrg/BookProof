@@ -32,15 +32,9 @@ public sealed partial class StudioWindow
     private Task RunProofingProjectDialogAsync( string command, Func<EditingSession, Book, Func<bool>, CancellationToken, Task> show ) =>
         _sourceEdits.RunAsync( work =>
         {
-            if ( CommandRefused( command ) )
+            if ( CommandRefused( command ) || ActiveProofing?.CaptureProject() is not { } project )
                 return Task.CompletedTask;
-            var session = Session;
-            var book = session.Project.After!;
-            var version = session.ChangeVersion;
-            return show( session, book, Current, work.Token );
-
-            bool Current() => work.IsCurrent && !_closed && ReferenceEquals( session, Session ) && ReferenceEquals( book, Session.Project.After ) &&
-                version == session.ChangeVersion;
+            return show( project.Session, project.Book, () => work.IsCurrent && !_closed && project.IsCurrent(), work.Token );
         } );
 
     private void ChangeProofingSettings( Action change )

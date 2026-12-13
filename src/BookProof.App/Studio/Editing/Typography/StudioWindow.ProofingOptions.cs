@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -17,26 +18,42 @@ public sealed partial class StudioWindow
         _ => null
     };
 
-    private string? ProofingOptionsUnavailable() => Session.Project.After is { IsEpub: true } ? null : UiText.OpenARevisionEPUBFirst;
+    private void RegisterProofingSettings()
+    {
+        ProofingSettingsCommands commands = new( () => ActiveProofing, () => FileWriteInProgress, InlineFormattingUnavailable, UiText.Lookup );
+        commands.Register( _commandRouter,
+            new(
+                Options: EditProofingSettingsAsync,
+                Rules: EditProofingRulesAsync,
+                Replacements: EditAutocorrectListAsync,
+                Autocorrect: EditAutocorrectOptionsAsync,
+                Languages: EditProofingLanguagesAsync,
+                Dictionaries: ManageProofingDictionariesAsync,
+                Import: ImportProofingDictionaryAsync,
+                Export: ExportProofingDictionaryAsync,
+                AddTerm: AddProofingTermAsync,
+                Ignores: ManageProofingIgnoresAsync ),
+            ClearLiveResults );
+    }
+
+    private string? ProofingOptionsUnavailable() => ProofingSession.Unavailable( ActiveProofing, UiText.Lookup );
 
     private async Task EditProofingSettingsAsync()
     {
-        if ( CommandRefused( "proof-options" ) )
+        if ( ActiveProofing?.CaptureProject() is not { } project )
             return;
-        var session = Session;
-        var version = session.ChangeVersion;
         var current = State.Proofing;
         var answer = await new ProofingSettingsDialog( current ).ShowDialog<ProofingSettings?>( this );
         if ( answer is null || answer == current )
             return;
-        if ( _closed || !ReferenceEquals( session, Session ) || version != session.ChangeVersion || State.Proofing != current )
+        if ( _closed || !project.IsCurrent() || State.Proofing != current )
         {
             GlobalStatus.Text = UiText.TypographyContextChanged;
             return;
         }
         State.Proofing = answer;
         _proofingScopeOverride = null;
-        session.Touch();
+        project.Session.Touch();
         UpdateContentCommands();
     }
 }
