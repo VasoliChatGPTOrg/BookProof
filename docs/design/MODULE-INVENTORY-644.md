@@ -861,6 +861,23 @@ These measurements support targeting repeated analysis of unchanged
 inputs while retaining the quality gates. They do not establish a
 speedup for an integrated application build.
 
+### Tracking the cost of a shared dependency
+
+The preparation summary from `python3 scripts/module_report.py scope`
+counts packages without downstream consumers. For each shared package
+it reports how many versions change when an input belongs exclusively
+to that package. The total includes the producer and counts each direct
+or transitive consumer once, even when several paths reach it.
+
+At `300ce0c4` 17 of 22 packages had no downstream consumers. The
+two-file Core change in #648 changed 19 package fingerprints relative
+to `4ed10f2c`. Only Generators, Composition and Lexicon retained their
+versions. A registry simulation can reproduce each row by changing only
+the producer project file in the planner input and comparing versions.
+Changes to shared inputs can affect more producers, and package reuse
+depends on verified cache entries. The completed composition reports
+actual package provenance separately.
+
 ### Tracking the remaining application code
 
 The preparation job and `python3 scripts/module_report.py scope` count the

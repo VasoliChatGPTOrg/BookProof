@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Describe the registered C# owners and the exact packages selected by the module workflow."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
 from auto_cleanup import git, integration_format_paths, owned_paths
-from module_build import REGISTRY, ROOT, SOURCE_REPOSITORY, WORK
+from module_build import REGISTRY, ROOT, SOURCE_REPOSITORY, WORK, dependency_closure
 
 
 def scope_report(root, paths, registry):
@@ -39,7 +40,31 @@ def scope_report(root, paths, registry):
                  f'in {len(formatted):,} files, including {len(formatted - integration):,} files retained for formatting only.',
                  'Counts include comments and exclude generated build output.'])
     rows.extend(host_breakdown(application & integration, sizes, sum(sizes[p] for p in application)))
+    rows.extend(dependency_impact(registry['modules']))
     return '\n'.join(rows)
+
+
+def dependency_impact(modules):
+    """Measure propagation of a change confined to one package, before cache lookup."""
+    if not modules:
+        return
+    graph = {m['id'].lower(): {'resolved_dependencies': [d.lower() for d in m.get('dependencies', [])]}
+             for m in modules}
+    consumers = Counter(name for module in graph.values() for name in dependency_closure(module, graph))
+    yield ''
+    yield '#### Package version impact'
+    yield ''
+    yield f'**{len(graph) - len(consumers)} of {len(graph)}** packages have no downstream package consumers.'
+    if not consumers:
+        return
+    yield 'A change confined to one shared package also changes each dependent version once.'
+    yield 'Shared inputs and cache availability can affect the actual CI workload.'
+    yield ''
+    yield '| Changed package | Versions affected, including itself |'
+    yield '| --- | ---: |'
+    names = [m['id'] for m in modules if m['id'].lower() in consumers]
+    for name in sorted(names, key=lambda item: (-consumers[item.lower()], item)):
+        yield f'| {name} | {consumers[name.lower()] + 1} |'
 
 
 def functional_coverage(plan, producers):

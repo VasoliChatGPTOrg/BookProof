@@ -5,11 +5,33 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_module_build import FIRST_COMMIT, SECOND_COMMIT, ROOT, module
+from test_module_build import FIRST_COMMIT, SECOND_COMMIT, ROOT, inputs, module
+from module_build import plan
 from module_report import package_report, scope_report
 
 
 class ModuleReportTests(unittest.TestCase):
+    def test_version_impact_matches_planning_with_shared_transitive_dependencies(self):
+        # #644 and #666. Changing A reaches D through B and C. Count D once,
+        # preserve case-insensitive package resolution and exclude unrelated E.
+        modules = [module('E'), module('D', ['B', 'C']), module('B', ['a']), module('C', ['A']), module('A')]
+        registry = {'schema': 1, 'modules': modules}
+        files = inputs(modules)
+
+        def versions(source):
+            return {m['id']: m['version'] for m in plan(registry, source)['modules']}
+
+        report = scope_report(ROOT, [], registry)
+        before = versions(files)
+        self.assertIn('**2 of 5** packages have no downstream package consumers.', report)
+        for entry in modules:
+            after = versions(files | {entry['project']: ('100644', 'changed')})
+            affected = sum(before[name] != after[name] for name in before)
+            row = f"| {entry['id']} | {affected} |"
+            self.assertEqual(1 if affected > 1 else 0, report.splitlines().count(row), entry['id'])
+        self.assertLess(report.index('| BookProof.Module.A | 4 |'), report.index('| BookProof.Module.B | 2 |'))
+        self.assertLess(report.index('| BookProof.Module.B | 2 |'), report.index('| BookProof.Module.C | 2 |'))
+
     def test_registered_packages_match_the_functional_inventory(self):
         # #644 section 5: an owner can have several packages. Platform heads and
         # the build-time generator must never inflate functional coverage.
