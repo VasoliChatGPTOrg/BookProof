@@ -49,6 +49,7 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
+                             ('BookProof.RichContent/ListCommands', '('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
@@ -86,6 +87,7 @@ class CommandMatrixTests(unittest.TestCase):
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'issue-navigation', 'issue-navigation', 1, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
+                ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
                  'BookProof.Findings/ProblemFilterCommands.cs'),
@@ -131,6 +133,24 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(path=path, change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, dict(command_matrix.bound_reading_commands(edited)))
+
+    def test_list_commands_require_the_exact_handler_and_the_shared_editing_subscription(self):
+        # #646 and #632. Preserve the ordered-list mutation from the local list test after c6cc7615 moved.
+        owner, panel = command_matrix.LIST_COMMANDS, command_matrix.LIST_PANEL
+        start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
+        expected = {'ListCommands.' + name for name in ('Bulleted', 'Numbered', 'Indent', 'Outdent')}
+        self.assertEqual(expected, command_matrix.bound_list_commands(sources))
+        self.assertEqual(['list', 'ordered-list', 'indent-list', 'outdent-list'], command_matrix.portable_commands(owner, 'Definitions'))
+        for path, old, new, remaining in (
+                (start, 'RegisterContentGroup( RegisterEditingCommands', 'RegisterContentGroup( RegisterOther', set()),
+                (editing, 'RegisterListCommands();', '// RegisterListCommands();', set()),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', set()),
+                (owner, 'router.Register( Numbered,', 'router.Register( Other,', expected - {'ListCommands.Numbered'}),
+                (owner, 'router.Register( Indent,', 'router.RegisterPrefix( Indent,', expected - {'ListCommands.Indent'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, command_matrix.bound_list_commands(edited))
 
     def test_table_commands_require_the_entire_action_list_and_the_shared_editing_subscription(self):
         # #646, #471 and #632 (3b1c0de4). A subset, prefix or disconnected dialog cannot claim the action table.
@@ -475,7 +495,6 @@ class CommandMatrixTests(unittest.TestCase):
         studio = ROOT / 'src/BookProof.App/Studio'
         for path, key, before, after in (
                 ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
-                ('Editing/StudioWindow.ListEditing.cs', 'ordered-list', '.. ListCommandIds', '.. OtherIds'),
                 ('Review/StudioWindow.CompareOptions.cs', 'ignore-whitespace', '.. ComparisonToggleCommands', '.. OtherIds'),
                 ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
                 ('Navigation/StudioWindow.Sync.cs', 'sync-locked', 'in SyncModes )', 'in SyncModes.Take( 1 ) )'),

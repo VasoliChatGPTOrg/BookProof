@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -36,6 +37,11 @@ internal sealed partial class GuiSuite
             code.CaretOffset = code.Text.IndexOf( "Alpha", StringComparison.Ordinal );
             code.TextArea.Focus();
             var before = buffer.Draft;
+            // #646 and c6cc7615. On 6eec3d85 the palette still offered nesting in plain paragraphs.
+            Settle( studio );
+            Check( studio.CommandUnavailable( "list" ) is null && studio.CommandUnavailable( "ordered-list" ) is null );
+            Check( studio.CommandUnavailable( "indent-list" ) == ErrorText.SelectListItemsToChangeNesting );
+            Check( studio.CommandUnavailable( "outdent-list" ) == ErrorText.SelectListItemsToChangeNesting );
             Execute( studio, "indent-list" );
             Check( buffer.Draft == before && !buffer.Modified );
         } );

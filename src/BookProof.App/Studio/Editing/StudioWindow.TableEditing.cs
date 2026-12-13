@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
     private void RegisterTableCommands()
     {
         _commandRouter.Register( "list-of-figures", GenerateFigureListAsync, ContentEditingUnavailable );
-        TableCommands commands = new( () => _sessionScope?.Find<TableSession>(), ContentEditingUnavailable,
+        TableCommands commands = new( () => _sessionScope?.Find<RichContentSession>(), ContentEditingUnavailable,
             () => RibbonElementIsInside( HtmlTags.Table ), UiText.Lookup );
         commands.Register( _commandRouter, EditTableDialogAsync, EditTableCommandAsync );
         _commandRouter.Register( "insert-caption", EditCaptionAsync, () => ContentEditingUnavailable() ??

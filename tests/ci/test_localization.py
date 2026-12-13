@@ -128,6 +128,11 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def list_command_keys():
+    """#646. Palette and editing buttons use the same four paragraph titles from c6cc7615."""
+    return module_command_keys('BookProof.RichContent/ListCommands.cs')
+
+
 def table_command_keys():
     """#646 and #471. The dialog and palette use the title key on the same operation."""
     owner = 'BookProof.RichContent/TableCommands.cs'
@@ -170,11 +175,16 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_command_keys, table_command_keys),
+               reading_command_keys, proofing_command_keys, table_command_keys, list_command_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_list_commands_name_the_original_paragraph_titles(self):
+        # #646 and #477. Include the missing view explanation in both Serbian catalogs.
+        self.assertEqual({'BulletedList', 'NumberedList', 'IndentListItems', 'OutdentListItems', 'WorkspaceNotIncluded'},
+                         list_command_keys())
+
     def test_table_dialog_and_palette_get_the_same_translated_operations(self):
         # #646 and #477. Keep the 12 captions from 3b1c0de4 in both Serbian catalogs.
         keys = table_command_keys()

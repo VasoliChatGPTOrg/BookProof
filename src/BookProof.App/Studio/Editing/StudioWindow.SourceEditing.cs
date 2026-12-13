@@ -43,11 +43,19 @@ public sealed partial class StudioWindow
     /// <summary>Refuses a command that would add elements the active profile does not permit, before the draft changes.</summary>
     private bool ProfileRefusesElements( params string[] tags )
     {
-        var refused = tags.Where( tag => !Session.Project.Profile.AllowedElements.Contains( tag ) ).ToArray();
-        if ( refused.Length == 0 )
+        if ( ProfileElementsUnavailable( tags ) is not { } reason )
             return false;
-        GlobalStatus.Text = UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, string.Join( ", ", refused.Select( tag => "<" + tag + ">" ) ) );
+        GlobalStatus.Text = reason;
         return true;
+    }
+
+    private string? ProfileElementsUnavailable( string[] tags )
+    {
+        var allowed = Session.Project.Profile.AllowedElements;
+        if ( Array.TrueForAll( tags, allowed.Contains ) )
+            return null;
+        var refused = tags.Where( tag => !allowed.Contains( tag ) ).Select( tag => "<" + tag + ">" );
+        return UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, string.Join( ", ", refused ) );
     }
 
     private static string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );

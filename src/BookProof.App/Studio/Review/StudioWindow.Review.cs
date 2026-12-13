@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 
@@ -168,7 +169,7 @@ public sealed partial class StudioWindow
         UniformTypographySettingsCommand,
         "formatting-marks",
         "whitespace",
-        .. ListCommandIds,
+        .. ListCommands.Definitions.Select( command => command.Id ),
         "insert-link",
         "insert-image",
         "insert-footnote",

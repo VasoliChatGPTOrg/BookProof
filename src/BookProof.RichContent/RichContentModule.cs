@@ -9,5 +9,5 @@ public sealed class RichContentModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "rich-content" ) );
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, TableSession>();
+    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, RichContentSession>();
 }

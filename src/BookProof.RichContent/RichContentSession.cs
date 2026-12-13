@@ -10,7 +10,7 @@ public sealed record TableTransform( TableCommand Command, ValidationProfile Pro
         SourceTables.Apply( source, anchor, active, new( Command.Operation ), Profile, cancellation );
 }
 
-public sealed class TableSession : ISessionParticipant<EditingSession>
+public sealed class RichContentSession : ISessionParticipant<EditingSession>
 {
     private EditingSession? _session;
 
@@ -23,11 +23,14 @@ public sealed class TableSession : ISessionParticipant<EditingSession>
 
     public void Dispose() => _session = null;
 
-    internal TableTransform? Prepare( TableCommand command )
+    internal TableTransform? Prepare( TableCommand command ) =>
+        _session is { } session ? new( command, session.Project.Profile, Capture( session ) ) : null;
+
+    internal ListTransform? Prepare( ListEdit edit ) => _session is { } session ? new( edit, Capture( session ) ) : null;
+
+    private Func<bool> Capture( EditingSession session )
     {
-        if ( _session is not { } session )
-            return null;
         var version = session.ChangeVersion;
-        return new( command, session.Project.Profile, () => ReferenceEquals( session, _session ) && session.ChangeVersion == version );
+        return () => ReferenceEquals( session, _session ) && session.ChangeVersion == version;
     }
 }

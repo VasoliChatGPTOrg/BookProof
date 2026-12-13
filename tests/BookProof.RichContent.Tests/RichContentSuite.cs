@@ -6,7 +6,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.RichContent.Tests;
 
-internal sealed class RichContentSuite : BookFixtureSuite
+internal sealed partial class RichContentSuite : BookFixtureSuite
 {
     private const string Chapter = "chapter.xhtml";
     private const string Cells = "<table id='data'><tbody><tr><td id='cell'>Alpha</td><td>Beta</td></tr></tbody></table>";
@@ -38,7 +38,7 @@ internal sealed class RichContentSuite : BookFixtureSuite
         {
             var session = new EditingSession();
             using var scope = new SessionScope<EditingSession>( factory, session );
-            TableSession? view = null;
+            RichContentSession? view = null;
             var inTable = false;
             string? refusal = null;
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
@@ -58,7 +58,7 @@ internal sealed class RichContentSuite : BookFixtureSuite
             } );
             Check( ids.SequenceEqual( TableCommands.Actions.Select( action => action.Id ) ) );
             Check( !router.HasHandler( "table-unknown" ) && ids.All( id => router.Unavailable( id ) == "sr WorkspaceNotIncluded" ) );
-            view = scope.Find<TableSession>();
+            view = scope.Find<RichContentSession>();
             Check( await router.ExecuteAsync( "insert-table" ) is null && dialogs is [ TableOperation.Insert ] );
             foreach ( var id in ids.Skip( 1 ) )
             {
@@ -100,13 +100,14 @@ internal sealed class RichContentSuite : BookFixtureSuite
             session.UpdateDraft( buffer, source.Replace( "Beta", "Later", StringComparison.Ordinal ) );
             Check( !current.IsCurrent() && !session.CanUndo );
         } );
+        await ListEditing( factory );
         return Complete();
     }
 
     private static async Task<TableTransform> Capture( SessionScope<EditingSession> scope )
     {
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-        TableCommands commands = new( scope.Find<TableSession>, () => null, () => true, key => key );
+        TableCommands commands = new( scope.Find<RichContentSession>, () => null, () => true, key => key );
         TableTransform? captured = null;
         commands.Register( router, _ => throw new InvalidOperationException(), edit =>
         {

@@ -1588,6 +1588,26 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### List editing and selection (#646, #471)
+
+RichContent owns the four paragraph list commands from `c6cc7615`.
+The palette and editor buttons use the same ordered definitions. Studio
+supplies the current editor and the localized profile restriction. The
+router checks both before creating a list and checks the selected items
+again before changing nesting. A plain paragraph can start a new list.
+It cannot be indented or outdented as a list item.
+
+The module reads the nearest list type for each selected block. The
+range excludes a final paragraph at offset zero in either direction.
+Mixed types give indeterminate toggles. List and table workers share
+one revision check per view. Core still owns the XHTML transform and
+Studio restores the native selection and shared Undo history.
+
+Against `6eec3d85`, affected desktop files go from 14,231 syntax tokens
+and 1,375 code lines to 13,977 and 1,347. Including RichContent the
+figures go from 14,961 and 1,454 to 15,550 and 1,503. The 95th percentile
+falls from 28 to 27 tokens per line. Only RichContent needs rebuilding.
+
 ### Table command ownership (#646, #471)
 
 RichContent declares twelve table commands and registers them on the

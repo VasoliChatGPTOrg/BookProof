@@ -36,6 +36,7 @@ PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
+LIST_COMMANDS = TABLE_COMMANDS.with_name('ListCommands.cs')
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
 FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
 FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
@@ -51,6 +52,7 @@ ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
 EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
 TABLE_PANEL = EDITING_PANEL.with_name('StudioWindow.TableEditing.cs')
+LIST_PANEL = EDITING_PANEL.with_name('StudioWindow.ListEditing.cs')
 TYPOGRAPHY = EDITING_PANEL.parent / 'Typography/StudioWindow.Typography.cs'
 PROOFING_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingNavigation.cs')
 EDITING_STARTUP = ROOT / 'src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs'
@@ -198,12 +200,20 @@ def editing_subscription(sources, *calls):
                for path, call in (start, *calls))
 
 
+def editing_adapter(sources, owner, panel):
+    """Follow the feature instance passed the shared editing router."""
+    if not editing_subscription(sources, (EDITING_PANEL, f'Register{owner.stem}();')):
+        return False
+    return bool(re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', without_comments(sources[panel])))
+
+
+def bound_list_commands(sources):
+    return exact_module_bindings(LIST_COMMANDS, sources) if editing_adapter(sources, LIST_COMMANDS, LIST_PANEL) else set()
+
+
 def bound_table_commands(sources):
     """Only a complete walk over the same action list as the dialog can register all twelve keys."""
-    if not editing_subscription(sources, (EDITING_PANEL, 'RegisterTableCommands();')):
-        return False
-    adapter = without_comments(sources[TABLE_PANEL])
-    if not re.search(r'\bTableCommands (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', adapter):
+    if not editing_adapter(sources, TABLE_COMMANDS, TABLE_PANEL):
         return False
     return bool(re.search(r'foreach \( var (\w+) in Actions \)\s*\{\s*router\.Register\( \1\.Id,',
                           without_comments(sources[TABLE_COMMANDS])))
@@ -269,7 +279,8 @@ def portable_commands(path, table=None):
 
 def feature_entries():
     """Resolve each group at its palette position, preserving its content refresh policy."""
-    for owner, table, category, refresh in ((BOOKMARK_COMMANDS, 'Definitions', 'View', True),
+    for owner, table, category, refresh in ((LIST_COMMANDS, 'Definitions', 'Paragraph', False),
+                                            (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
                                             (PROOFING_COMMANDS, 'Panel', 'Review', False),
@@ -494,6 +505,8 @@ def rows():
         registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
     if bound_table_commands(sources):
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
+    if commands := bound_list_commands(sources):
+        registrations.setdefault(LIST_COMMANDS, set()).update(commands)
     if commands := bound_validation_runs(sources):
         registrations.setdefault(VALIDATION_RUNS, set()).update(commands)
     if groups := bound_filter_commands(sources):

@@ -13,7 +13,7 @@ public sealed record TableCommand( string Id, TableOperation Operation, string T
         : Operation == TableOperation.Insert;
 }
 
-public sealed class TableCommands( Func<TableSession?> current, Func<string?> editingUnavailable, Func<bool> inTable, Func<string, string> text )
+public sealed class TableCommands( Func<RichContentSession?> current, Func<string?> editingUnavailable, Func<bool> inTable, Func<string, string> text )
 {
     public static ImmutableArray<TableCommand> Actions { get; } = [
         new( "insert-table", TableOperation.Insert, "InsertOrEditTable" ),

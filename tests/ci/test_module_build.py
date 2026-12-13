@@ -406,7 +406,7 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
-        self.check_session_package('RichContent', 'TableSession', 'Rich content')
+        self.check_session_package('RichContent', 'RichContentSession', 'Rich content')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

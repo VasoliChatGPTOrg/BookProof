@@ -6,6 +6,7 @@ using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Proofing;
 using Vipl.BookProof.Reading;
+using Vipl.BookProof.RichContent;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
 
@@ -43,10 +44,7 @@ internal static class StudioCommandCatalog
         new( "italic", UiText.Italic, UiText.Font, new( Key.I, ShortcutKeys.Command ), Icon: "italic" ),
         new( "underline", UiText.Underline, UiText.Font, new( Key.U, ShortcutKeys.Command ), Icon: "underline" ),
         new( "strikethrough", UiText.Strikethrough, UiText.Font, Icon: "strikethrough" ),
-        new( "list", UiText.BulletedList, UiText.Paragraph, Icon: "list" ),
-        new( "ordered-list", UiText.NumberedList, UiText.Paragraph, Icon: "ordered-list" ),
-        new( "indent-list", UiText.IndentListItems, UiText.Paragraph, Icon: "indent" ),
-        new( "outdent-list", UiText.OutdentListItems, UiText.Paragraph, Icon: "outdent" ),
+        .. FeatureEntries( ListCommands.Definitions, UiText.Paragraph ),
         new( "insert-link", UiText.InsertOrEditLink, UiText.Edit, Icon: "link" ),
         new( "insert-image", UiText.InsertOrEditImage, UiText.Edit, Icon: "image" ),
         new( "insert-caption", UiText.RibbonInsertCaption, UiText.Insert, Icon: "comment" ),
