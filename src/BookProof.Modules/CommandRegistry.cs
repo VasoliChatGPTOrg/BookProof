@@ -25,7 +25,7 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
     private readonly Func<IReadOnlyList<TDefinition>> _definitions;
     private readonly HashSet<string> _catalogIds = new( StringComparer.Ordinal );
     private readonly HashSet<string> _optional = new( StringComparer.Ordinal );
-    private readonly Dictionary<string, Binding> _handlers = new( StringComparer.Ordinal );
+    private readonly OrderedDictionary<string, Binding> _handlers = new( StringComparer.Ordinal );
     private readonly List<( string Prefix, Binding Binding )> _prefixes = [];
 
     protected IReadOnlyList<TDefinition> Definitions => _definitions();
@@ -71,12 +71,28 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
     /// Returns the exact IDs bound by one feature at startup, including actions outside the search catalog.
     /// The host can refresh those controls together without copying the feature's list of commands.
     /// Dynamic namespaces have no fixed controls and do not contribute an ID.
+    /// Failed registration undoes the whole group's bindings, including nested content subscriptions.
     /// </summary>
     public ImmutableArray<string> RegisterGroup( Action register )
     {
-        var existing = _handlers.Keys.ToHashSet( StringComparer.Ordinal );
-        register();
-        return [ .. _handlers.Keys.Where( id => !existing.Contains( id ) ) ];
+        var handlerCount = _handlers.Count;
+        var prefixCount = _prefixes.Count;
+        var subscriptions = ContentChangeCommands;
+        try
+        {
+            register();
+            return [ .. _handlers.Keys.Skip( handlerCount ) ];
+        }
+        catch
+        {
+            while ( _handlers.Count > handlerCount )
+            {
+                _handlers.RemoveAt( _handlers.Count - 1 );
+            }
+            _prefixes.RemoveRange( prefixCount, _prefixes.Count - prefixCount );
+            ContentChangeCommands = subscriptions;
+            throw;
+        }
     }
 
     public void Register( string id, Action action, Func<string?>? availability = null ) =>

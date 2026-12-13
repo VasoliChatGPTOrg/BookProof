@@ -36,6 +36,37 @@ internal static partial class ModuleChecks
                 Check( Throws<InvalidOperationException>( () => commands.RegisterGroup( () => commands.Register( "style", () => Task.CompletedTask ) ) ) );
             } );
 
+        // #646 and #632 extend 7603fbbb and c55f9b95. A duplicate at the end of a feature
+        // registration must leave no runnable prefix, exact handler or content subscription from
+        // the failed group. Keep previous bindings and allow a corrected retry in its original order.
+        test( "Failed command groups roll back nested subscriptions and prefixes before a retry",
+            () =>
+            {
+                CommandRegistry<Declaration> commands = new( () => null, () => [ new( "fixture-save" ) ] );
+                commands.RegisterContentGroup( () => commands.Register( "fixture-save", () => Task.CompletedTask ) );
+                commands.RegisterPrefix( "recent:", _ => Task.CompletedTask );
+                Check( Throws<InvalidOperationException>( () => commands.RegisterGroup( () =>
+                {
+                    AddFeature();
+                    commands.Register( "fixture-save", () => Task.CompletedTask );
+                } ) ) );
+                Check( commands.HasHandler( "fixture-save" ) && commands.HasHandler( "recent:book" ) );
+                Check( !commands.IsKnown( "insert" ) && !commands.IsKnown( "style:body" ) && !commands.IsKnown( "rename" ) );
+                Check( commands.ContentChangeCommands.SequenceEqual( [ "fixture-save" ] ) );
+
+                var registered = commands.RegisterGroup( AddFeature );
+                Check( registered.SequenceEqual( [ "insert", "rename" ] ) && commands.HasHandler( "style:body" ) );
+                Check( commands.ContentChangeCommands.SequenceEqual( [ "fixture-save", "rename" ] ) );
+                return;
+
+                void AddFeature()
+                {
+                    commands.Register( "insert", () => Task.CompletedTask );
+                    commands.RegisterPrefix( "style:", _ => Task.CompletedTask );
+                    commands.RegisterContentGroup( () => commands.Register( "rename", () => Task.CompletedTask ) );
+                }
+            } );
+
         // #646: declarations and handler groups share one subscription across placements. Keep an
         // optional feature's reason live, but never subscribe other bindings or arbitrary prefix matches.
         test( "Content refresh combines declared and registered commands in each workspace",
