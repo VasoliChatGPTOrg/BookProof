@@ -298,10 +298,9 @@ public sealed partial class StudioWindow
     {
         RegisterChangeNavigation();
         RegisterComparisonOptionCommands();
-        RegisterUniformComparisonCommands();
+        RegisterComparisonTools();
         DescribeMergeDirections();
         RegisterDecisionCommands();
-        RegisterReviewReportCommand();
         _commandRouter.Register( "validation",
             async () =>
         {

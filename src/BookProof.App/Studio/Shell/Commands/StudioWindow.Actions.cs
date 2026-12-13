@@ -335,8 +335,6 @@ public sealed partial class StudioWindow
         RegisterResourceCommands();
         RegisterContentsCommands();
         RegisterFileStructureCommands();
-        RegisterSourceComparisonCommands();
-        RegisterChangeTypeCommands();
         RegisterFootnoteCommands();
         RegisterPageMarkerCommands();
         RegisterPasteCommands();

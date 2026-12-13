@@ -348,12 +348,12 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Sources / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Comparison / 2-way | `two-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |
 | Comparison / 3-way | `three-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |
-| Line-by-line reading / Uniform typography | `uniform-typography` | Original and revision in Compare | `StudioWindow.UniformComparison` | Implemented |
-| Line-by-line reading / Uniform typography settings | `uniform-typography-settings` | Original and revision in Compare | `StudioWindow.UniformComparison` | Implemented |
+| Line-by-line reading / Uniform typography | `uniform-typography` | Original and revision in Compare | `ComparisonTools`, `StudioWindow.UniformComparison` | Implemented |
+| Line-by-line reading / Uniform typography settings | `uniform-typography-settings` | Original and revision in Compare | `ComparisonTools`, `StudioWindow.UniformComparison` | Implemented |
 | Comparison / Diff options / Text granularity | `diff-granularity` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented [#319](https://github.com/VasoliChatGPTOrg/BookProof/issues/319) |
 | Comparison / Diff options / Ignore whitespace | `ignore-whitespace` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
-| Comparison / Diff options / Style comparison | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
-| Comparison / Diff options / HTML structure | `source-diff` | Required sources and current difference for review | `StudioWindow.SourceComparison` | Implemented |
+| Comparison / Diff options / Style comparison | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
+| Comparison / Diff options / HTML structure | `source-diff` | Original and revision | `ComparisonTools`, `StudioWindow.SourceComparison` | Implemented |
 | Changes / First change | `first-change` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
 | Changes / Previous change | `previous` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
 | Changes / Next change | `next` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
@@ -363,11 +363,11 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Changes / Change status / Confirmed | `review-filter-reviewed` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
 | Changes / Change status / Restored | `review-filter-restored` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented [#320](https://github.com/VasoliChatGPTOrg/BookProof/issues/320) |
 | Changes / Change status / Skipped | `review-filter-skipped` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented [#320](https://github.com/VasoliChatGPTOrg/BookProof/issues/320) |
-| Changes / Types / Text | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
-| Changes / Types / Formatting | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
-| Changes / Types / HTML structure | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
-| Changes / Types / Whitespace | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
-| Changes / Types / Page markers | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
+| Changes / Types / Text | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
+| Changes / Types / Formatting | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
+| Changes / Types / HTML structure | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
+| Changes / Types / Whitespace | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
+| Changes / Types / Page markers | `change-types` | Current comparison | `ComparisonTools`, `StudioWindow.ChangeTypes` | Implemented |
 | Review / Confirm change | `accept` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
 | Review / Restore original | `restore` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
 | Review / Edit manually | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
@@ -377,7 +377,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Batch / Batch review / Visible changes | `accept-visible` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
-| Batch / Review report | `review-report` | Comparison | `StudioWindow.Review` | Implemented [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
+| Batch / Review report | `review-report` | Current comparison and no active file write | `ComparisonTools`, `StudioWindow.Review` | Implemented [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
 | Workspace and source lock / Return to editor | `mode-edit` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Manual navigation | `sync-manual` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Lock navigation | `sync-locked` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |

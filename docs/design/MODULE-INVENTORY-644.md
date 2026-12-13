@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Comparison tools and export (#646, #648)
+
+Source comparison reads committed XHTML and CSS on a worker thread.
+Review checks that the active session and its version still match
+before asking the window to show a result. Change classification also
+requires a current comparison. The host owns the evidence dialog,
+cancellation and navigation after the user picks a source.
+
+Review snapshots the report and its decisions before the user chooses
+a destination. The host checks the snapshot again before writing.
+A changed session, comparison or project version invalidates it.
+File protection and storage stay in the host.
+
+Uniform typography requires two books in Compare. A delayed dialog result
+can apply only to the same books, session and original settings. The
+host still captures reading positions before refreshing the display.
+
+Against `c405267d` the affected host files go from 11,478 syntax tokens
+and 1,283 code lines to 11,102 and 1,250. Including Review gives 12,048
+tokens and 1,361 lines. The 95th percentile stays at 23 tokens per line
+with one above the density limit before and after.
+
 ### Visible change navigation (#646, #321, #322, #367)
 
 Review registers six palette commands and the existing First and Last

@@ -52,6 +52,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
                              ('BookProof.Review/ChangeQueueCommands', '('),
+                             ('BookProof.Review/ComparisonTools', '('),
                              ('BookProof.Review/ComparisonCommands', '('),
                              ('BookProof.Review/ReviewCommands', '('),
                              ('BookProof.Synchronization/SyncCommands', '('),
@@ -201,6 +202,24 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(old=old):
                 edited = sources[path].replace(old, '// ' + old)
                 self.assertFalse(command_matrix.bound_queue_commands({**sources, path: edited}))
+
+    def test_comparison_tools_bind_only_the_current_startup_and_exact_actions(self):
+        # #646, #471 and #632. Analysis, appearance and report commands are independently removable.
+        owner, panel = command_matrix.COMPARISON_TOOLS, command_matrix.TOOL_PANEL
+        start, comparison = command_matrix.EDITING_STARTUP, command_matrix.PROBLEM_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, comparison)}
+        ids = ('Sources', 'Types', 'Uniform', 'Settings', 'Report')
+        expected = {'ComparisonTools.' + key for key in ids}
+        self.assertEqual(expected, command_matrix.bound_comparison_tools(sources))
+        for key in ids:
+            with self.subTest(key=key):
+                other = sources[owner].replace('router.Register( ' + key + ',', 'router.RegisterPrefix( ' + key + ',')
+                self.assertEqual(expected - {'ComparisonTools.' + key},
+                                 command_matrix.bound_comparison_tools({**sources, owner: other}))
+        for path, call in ((start, 'RegisterComparisonCommands();'), (comparison, 'RegisterComparisonTools();'),
+                           (panel, 'commands.Register( _commandRouter,')):
+            edited = sources[path].replace(call, '// ' + call)
+            self.assertEqual(set(), command_matrix.bound_comparison_tools({**sources, path: edited}), call)
 
     def test_comparison_settings_keep_exact_scope_and_normalization_actions(self):
         # #646, #471 and #632. The f2f414a9 command list now has individual registrations.

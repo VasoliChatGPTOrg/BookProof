@@ -46,6 +46,8 @@ PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
 QUEUE_COMMANDS = ROOT / 'src/BookProof.Review/ChangeQueueCommands.cs'
 QUEUE_PROJECTION = ('.. ChangeQueueCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
                     '            UiText.Lookup( command.TitleKey ), UiText.Compare, ChangeShortcut( command.Id ), Tone: CommandTone.Accent, Icon: command.Icon ) ),')
+COMPARISON_TOOLS = ROOT / 'src/BookProof.Review/ComparisonTools.cs'
+TOOL_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.SourceComparison.cs'
 COMPARISON_COMMANDS = ROOT / 'src/BookProof.Review/ComparisonCommands.cs'
 COMPARISON_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.CompareOptions.cs'
 REVIEW_COMMANDS = ROOT / 'src/BookProof.Review/ReviewCommands.cs'
@@ -272,11 +274,19 @@ def comparison_registration(sources, command):
     return True
 
 
-def bound_comparison_commands(sources):
-    """Only options registered through the comparison startup on the shared router have exact handlers."""
-    if not comparison_registration(sources, 'RegisterComparisonOptionCommands') or not shared_router(sources, COMPARISON_COMMANDS, COMPARISON_PANEL):
+def comparison_group(sources, owner, panel, registration):
+    """Only bindings reached through the comparison startup on the shared router count."""
+    if not comparison_registration(sources, registration) or not shared_router(sources, owner, panel):
         return set()
-    return exact_module_bindings(COMPARISON_COMMANDS, sources)
+    return exact_module_bindings(owner, sources)
+
+
+def bound_comparison_commands(sources):
+    return comparison_group(sources, COMPARISON_COMMANDS, COMPARISON_PANEL, 'RegisterComparisonOptionCommands')
+
+
+def bound_comparison_tools(sources):
+    return comparison_group(sources, COMPARISON_TOOLS, TOOL_PANEL, 'RegisterComparisonTools')
 
 
 def review_group(sources, owner, panel, registration, field):
@@ -417,6 +427,9 @@ def feature_entries():
                                             (QUEUE_COMMANDS, 'Grouping', 'Compare', False),
                                             (QUEUE_COMMANDS, 'Skipping', 'Compare', False),
                                             (QUEUE_COMMANDS, 'Reset', 'Compare', False),
+                                            (COMPARISON_TOOLS, 'Analysis', 'Compare', False),
+                                            (COMPARISON_TOOLS, 'Appearance', 'Compare', False),
+                                            (COMPARISON_TOOLS, 'Reports', 'Compare', False),
                                             (COMPARISON_COMMANDS, 'Normalization', 'Compare', False),
                                             (COMPARISON_COMMANDS, 'Content', 'Compare', False),
                                             (COMPARISON_COMMANDS, 'Differences', 'Compare', False),
@@ -683,6 +696,8 @@ def rows():
         registrations.setdefault(PDF_COMMANDS, set()).update(commands)
     if commands := bound_queue_commands(sources):
         registrations.setdefault(QUEUE_COMMANDS, set()).update(commands)
+    if commands := bound_comparison_tools(sources):
+        registrations.setdefault(COMPARISON_TOOLS, set()).update(commands)
     if commands := bound_comparison_commands(sources):
         registrations.setdefault(COMPARISON_COMMANDS, set()).update(commands)
     if commands := bound_review_commands(sources):

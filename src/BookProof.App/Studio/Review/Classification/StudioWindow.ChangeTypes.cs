@@ -5,22 +5,12 @@ public sealed partial class StudioWindow
     // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _changeTypesWork = new();
 
-    private string? ChangeTypesUnavailable() => LiveComparison is null ? UiText.ChangeTypesUnavailable :
-        !_analysis.IsComparisonCurrent( Session.Project ) ? UiText.ChangeTypesStale : null;
-
-    private void RegisterChangeTypeCommands() => _commandRouter.Register( "change-types", ShowChangeTypesAsync, ChangeTypesUnavailable );
-
     private Task ShowChangeTypesAsync() => _changeTypesWork.RunAsync( async work =>
     {
-        if ( ChangeTypesUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
+        if ( LiveComparison is not { } comparison )
             return;
-        }
-
         var session = Session;
         var version = session.ChangeVersion;
-        var comparison = LiveComparison!;
         GlobalStatus.Text = UiText.AnalyzingChangeTypes;
         var report = await ComparisonClassifier.DescribeAsync( comparison, work.Token );
         if ( !Current() )

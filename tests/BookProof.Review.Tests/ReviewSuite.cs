@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
@@ -305,10 +306,113 @@ internal sealed class ReviewSuite : BookFixtureSuite
             Check( await router.ExecuteAsync( "skip-change" ) == "SelectAVisibleChangeFirst" && changes.Count == 4 );
         } );
 
+        // #646 and #648. Do not replace newer settings when a native typography dialog finally closes.
+        await WithQueue( "Typography requires Compare and a delayed edit cannot overwrite newer settings",
+            async ( decisions, session, view ) =>
+        {
+            session.Workspace.Mode = WorkMode.Compare;
+            var initial = session.Workspace.UniformComparison;
+            TaskCompletionSource<UniformComparison?> dialog = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            var router = Tools( decisions, () => view, edit: _ => dialog.Task, apply: settings =>
+            {
+                session.Workspace.UniformComparison = settings;
+                return Task.CompletedTask;
+            } );
+
+            Check( await router.ExecuteAsync( "uniform-typography" ) is null );
+            var next = session.Workspace.UniformComparison;
+            Check( next.Enabled != initial.Enabled );
+            var pending = router.ExecuteAsync( "uniform-typography-settings" );
+            Check( !pending.IsCompleted && await router.ExecuteAsync( "uniform-typography" ) is null );
+            Check( session.Workspace.UniformComparison == next );
+            // The command router serializes actions. The zoom slider still writes presentation settings directly.
+            var zoomed = next with
+            {
+                Zoom = 1.25
+            };
+            session.Workspace.UniformComparison = zoomed;
+            dialog.SetResult( next with
+            {
+                PointSize = 22
+            } );
+            Check( await pending is null && session.Workspace.UniformComparison == zoomed );
+            session.Workspace.Mode = WorkMode.Edit;
+            Check( await router.ExecuteAsync( "uniform-typography" ) == "UniformTypographyRequiresCompare" );
+            decisions.Dispose();
+            Check( await router.ExecuteAsync( "uniform-typography-settings" ) == "OpenAnOriginalAndRevisionToCompareContent" );
+        } );
+
+        // #646 and #471. Source comparisons need committed books, classification and export need current evidence.
+        await WithQueue( "Comparison tools distinguish stale evidence, active writes and source-only comparisons",
+            async ( decisions, session, view ) =>
+        {
+            var writing = true;
+            var shown = 0;
+            var valid = () => false;
+            var router = Tools( decisions,
+                () => view,
+                busy: () => writing,
+                show: files =>
+            {
+                shown = files.Length;
+                return Task.CompletedTask;
+            },
+                export: ( report, current ) =>
+            {
+                Check( report.Rows.Length == view.VisibleCount && current() );
+                valid = current;
+                return Task.CompletedTask;
+            } );
+
+            Check( await router.ExecuteAsync( "review-report" ) == "WaitForTheCurrentFileWriteToFinish" );
+            writing = false;
+            Check( await router.ExecuteAsync( "review-report" ) is null && valid() );
+            view = view with
+            {
+                IsCurrent = false
+            };
+            Check( !valid() && await router.ExecuteAsync( "review-report" ) == "CompareBothBooksBeforeExportingTheReviewReport" );
+            Check( await router.ExecuteAsync( "change-types" ) == "ChangeTypesStale" );
+            Check( await router.ExecuteAsync( "source-diff" ) is null && shown == 2 );
+            view = view with
+            {
+                IsCurrent = true
+            };
+            session.MarkReviewed( view.Focus!, true );
+            Check( !valid() );
+            view = view with
+            {
+                Comparison = null
+            };
+            Check( await router.ExecuteAsync( "change-types" ) == "ChangeTypesUnavailable" );
+            decisions.Dispose();
+            Check( await router.ExecuteAsync( "source-diff" ) == "OpenAnOriginalAndARevisionToCompareTheirSources" );
+        } );
+
         return Complete();
 
         static Task<Book> QueueBook( string first, string last ) =>
             ChapterBook( ( "a.xhtml", $"<p>Alpha {first} end.</p>" ), ( "b.xhtml", $"<p>Beta {last} end.</p>" ) );
+
+        static CommandRegistry<ICommandDeclaration> Tools( ReviewSession decisions,
+            Func<ReviewQueue> current,
+            Func<UniformComparison, Task<UniformComparison?>>? edit = null,
+            Func<UniformComparison, Task>? apply = null,
+            Func<bool>? busy = null,
+            Func<ImmutableArray<SourceFileComparison>, Task>? show = null,
+            Func<ComparisonReviewReport, Func<bool>, Task>? export = null )
+        {
+            ComparisonTools commands = new( () => decisions, current, key => key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            commands.Register( router,
+                show ?? ( _ => throw new InvalidOperationException() ),
+                () => throw new InvalidOperationException(),
+                busy ?? ( () => false ),
+                export ?? ( ( _, _ ) => throw new InvalidOperationException() ),
+                edit ?? ( _ => throw new InvalidOperationException() ),
+                apply ?? ( _ => throw new InvalidOperationException() ) );
+            return router;
+        }
 
         Task WithQueue( string name, Func<ReviewSession, EditingSession, ReviewQueue, Task> verify ) => Test( name,
             async () =>

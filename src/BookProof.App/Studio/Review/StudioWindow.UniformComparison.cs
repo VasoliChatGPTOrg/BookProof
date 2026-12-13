@@ -1,11 +1,12 @@
 using Avalonia.Threading;
+using Vipl.BookProof.Review;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string UniformTypographyCommand = "uniform-typography";
-    private const string UniformTypographySettingsCommand = "uniform-typography-settings";
+    private const string UniformTypographyCommand = ComparisonTools.Uniform;
+    private const string UniformTypographySettingsCommand = ComparisonTools.Settings;
     private const int UniformPaperInset = 16;
     private static readonly BookSide[] TextComparisonSides = [ BookSide.Original, BookSide.Revision ];
     private bool _uniformWidthQueued;
@@ -100,29 +101,11 @@ public sealed partial class StudioWindow
         _uniformPairs = null;
     }
 
-    private void RegisterUniformComparisonCommands()
+    private async Task<UniformComparison?> EditUniformComparisonAsync( UniformComparison original )
     {
-        _commandRouter.Register( UniformTypographyCommand,
-            () => ChangeUniformComparisonAsync( State.UniformComparison with
-            {
-                Enabled = !State.UniformComparison.Enabled
-            } ),
-            UniformComparisonUnavailable );
-        _commandRouter.Register( UniformTypographySettingsCommand, EditUniformComparisonAsync, UniformComparisonUnavailable );
-    }
-
-    private string? UniformComparisonUnavailable() =>
-        ComparisonContentUnavailable() ?? ( State.Mode == WorkMode.Compare ? null : UiText.UniformTypographyRequiresCompare );
-
-    private async Task EditUniformComparisonAsync()
-    {
-        var state = State;
-        var dialog = new UniformComparisonDialog( state.UniformComparison );
+        UniformComparisonDialog dialog = new( original );
         var settings = await dialog.ShowDialog<UniformComparison?>( this );
-        if ( settings is not null && !_closed && ReferenceEquals( state, State ) )
-        {
-            await ChangeUniformComparisonAsync( settings );
-        }
+        return _closed ? null : settings;
     }
 
     private async Task ChangeUniformComparisonAsync( UniformComparison settings )
