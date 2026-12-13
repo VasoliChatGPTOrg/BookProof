@@ -66,11 +66,16 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void OnFileSessionChanged( EditingSession session )
+    private void OnFileSessionChanged( EditingSession session, SessionChangedEventArgs change )
     {
         if ( _closed || !ReferenceEquals( Session, session ) || _sessionScope is not { } scope )
             return;
+        // A queued edit can arrive after a newer edit or a save at the same version.
+        if ( change.Version != session.ChangeVersion || change.Dirty != session.Dirty )
+            return;
         scope.OnChanged();
+        if ( !ReferenceEquals( scope, _sessionScope ) )
+            return;
         CancelSynchronization();
         UpdateSelectedChangeDetails();
         UpdateComparisonFreshness();

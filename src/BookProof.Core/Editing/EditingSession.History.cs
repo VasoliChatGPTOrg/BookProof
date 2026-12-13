@@ -34,7 +34,7 @@ public sealed partial class EditingSession
             ct.ThrowIfCancellationRequested();
             _history.Move( CaptureCitations( after, ct ), redo );
             Project.ReplaceCitations( previous.Citations! );
-            Touch();
+            Touch( SessionChangeKind.HistoryChanged );
             return;
         }
 
@@ -47,7 +47,7 @@ public sealed partial class EditingSession
                 ReferencesOnly = true
             }, redo );
             Project.ReplaceReferences( previous.References! );
-            Touch();
+            Touch( SessionChangeKind.HistoryChanged );
             return;
         }
 
@@ -56,7 +56,7 @@ public sealed partial class EditingSession
             ct.ThrowIfCancellationRequested();
             _history.Move( CaptureAnnotations( after, ct ), redo );
             Workspace.Annotations = annotations;
-            Touch();
+            Touch( SessionChangeKind.HistoryChanged );
             return;
         }
 
@@ -65,7 +65,7 @@ public sealed partial class EditingSession
             ct.ThrowIfCancellationRequested();
             _history.Move( CaptureInk( after, ct ), redo );
             Workspace.Ink = ink;
-            Touch();
+            Touch( SessionChangeKind.HistoryChanged );
             return;
         }
 
@@ -102,7 +102,7 @@ public sealed partial class EditingSession
             Project.ReplaceReferences( references );
         }
 
-        Touch();
+        Touch( SessionChangeKind.HistoryChanged );
         RefreshCleanBuffers();
     }
 
@@ -159,11 +159,11 @@ public sealed partial class EditingSession
         if ( !retained.SetEquals( Project.Reviewed ) )
         {
             Project.ReplaceReviewed( retained );
-            Touch();
+            Touch( SessionChangeKind.HistoryChanged );
         }
         else
         {
-            Changed?.Invoke( this, EventArgs.Empty );
+            NotifyChange( SessionChangeKind.HistoryChanged );
         }
     }
 

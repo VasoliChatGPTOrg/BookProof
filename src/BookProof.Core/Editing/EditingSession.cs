@@ -66,7 +66,7 @@ public sealed partial class EditingSession
         Workspace.Mode = side == BookSide.Original || Project.Before is null ? WorkMode.Edit : WorkMode.Compare;
         Workspace.ActiveSide = remaining;
         Workspace.ActivePath = BookFor( remaining )?.Documents is [ var first, .. ] ? first.Path : null;
-        Touch();
+        Touch( SessionChangeKind.BookReplaced, side );
     }
 
     /// <summary>Installs or removes one side's book after forgetting its views; an Original resets the page calibration, a revision its history.</summary>
@@ -137,7 +137,7 @@ public sealed partial class EditingSession
         Workspace.Mode = side == BookSide.Original ? WorkMode.Compare : Project.Before is null ? WorkMode.Edit : Workspace.Mode;
         Workspace.ActiveSide = side;
         Workspace.ActivePath = book.Documents is [ var first, .. ] ? first.Path : null;
-        Touch();
+        Touch( SessionChangeKind.BookReplaced, side );
     }
 
     public SourceBuffer Open( BookSide side, string path )
@@ -168,17 +168,17 @@ public sealed partial class EditingSession
     {
         if ( sender is SourceBuffer buffer && ( !_acceptingBuffers.Suppressed || buffer.Modified ) )
         {
-            Touch();
+            Touch( SessionChangeKind.DraftChanged, buffer.Side, buffer.Path );
         }
     }
 
-    public bool ChangeComparisonOptions( CompareOptions options ) => TouchIf( Project.ChangeOptions( options ) );
+    public bool ChangeComparisonOptions( CompareOptions options ) => TouchIf( Project.ChangeOptions( options ), SessionChangeKind.SettingsChanged );
 
     public void ChangeValidationProfile( ValidationProfile profile )
     {
         ArgumentNullException.ThrowIfNull( profile );
         Project.ReplaceProfile( profile );
-        Touch();
+        Touch( SessionChangeKind.SettingsChanged );
     }
 
     public void MarkReviewed( TextChange change, bool reviewed )
@@ -187,18 +187,20 @@ public sealed partial class EditingSession
         Touch();
     }
 
-    public void Touch()
+    public void Touch() => Touch( SessionChangeKind.ProjectChanged );
+
+    private void Touch( SessionChangeKind kind, BookSide? side = null, string? path = null )
     {
         ChangeVersion ++;
         Dirty = true;
-        Changed?.Invoke( this, EventArgs.Empty );
+        NotifyChange( kind, side, path );
     }
 
-    private bool TouchIf( bool changed )
+    private bool TouchIf( bool changed, SessionChangeKind kind = SessionChangeKind.ProjectChanged )
     {
         if ( changed )
         {
-            Touch();
+            Touch( kind );
         }
 
         return changed;
@@ -207,7 +209,7 @@ public sealed partial class EditingSession
     public void MarkSaved()
     {
         Dirty = false;
-        Changed?.Invoke( this, EventArgs.Empty );
+        NotifyChange( SessionChangeKind.Saved );
     }
 
     public bool MarkSaved( long expectedVersion )

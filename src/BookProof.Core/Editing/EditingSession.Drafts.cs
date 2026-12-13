@@ -130,7 +130,7 @@ public sealed partial class EditingSession
         _history.Push( snapshot );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
-        Touch();
+        Touch( SessionChangeKind.RevisionCommitted, BookSide.Revision );
         if ( acceptCommittedBuffers is not null )
         {
             AcceptBuffers( acceptCommittedBuffers );

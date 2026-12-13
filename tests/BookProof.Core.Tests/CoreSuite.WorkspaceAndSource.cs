@@ -11,6 +11,67 @@ internal sealed partial class CoreSuite
 {
     private async Task WorkspaceAndSource()
     {
+        // #648: the current session may already describe a later edit when its dispatcher runs.
+        // Save changes Dirty without advancing the version. Preserve both facts and legacy event counts.
+        await Test( "Queued session changes retain the published cause, path, version and save state",
+            async () =>
+            {
+                EditingSession session = new();
+                Queue<Action> pending = new();
+                List<SessionChangedEventArgs> delivered = [];
+                var legacy = 0;
+                session.Changed += ( _, _ ) => legacy ++;
+                using var observer = session.ObserveChanges( pending.Enqueue, ( current, change ) =>
+                {
+                    Check( ReferenceEquals( current, session ) );
+                    delivered.Add( change );
+                } );
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+                ReplaceRevisionDraftText( session, "book.xhtml", "universal", "revised" );
+                var draftVersion = session.ChangeVersion;
+                Check( !session.MarkSaved( draftVersion ) );
+                await session.ApplyDraftsAsync();
+                var committed = session.ChangeVersion;
+                Check( session.MarkSaved( committed ) && !session.Dirty );
+                Check( pending.Count == 4 && legacy == 4 && delivered.Count == 0 );
+                while ( pending.TryDequeue( out var deliver ) )
+                {
+                    deliver();
+                }
+                Check( delivered is
+                [
+                { Kind: SessionChangeKind.BookReplaced, Side: BookSide.Revision },
+                { Kind: SessionChangeKind.DraftChanged, Side: BookSide.Revision, Path: "book.xhtml", Dirty: true },
+                { Kind: SessionChangeKind.RevisionCommitted, Side: BookSide.Revision, Dirty: true },
+                { Kind: SessionChangeKind.Saved, Dirty: false }
+                ] );
+                Check( delivered[ 1 ].Version == draftVersion && delivered[ 2 ].Version == committed && delivered[ 3 ].Version == committed );
+                Check( draftVersion < committed && session.HistoryCount == 1 );
+            } );
+
+        // #648 and #639: settings and history notifications must preserve the single document undo stack.
+        await Test( "Settings and Undo publish their own session change without an extra transaction",
+            async () =>
+            {
+                EditingSession session = new();
+                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+                var buffer = ReplaceRevisionDraftText( session, "book.xhtml", "universal", "updated" );
+                var source = buffer.Baseline;
+                await session.ApplyDraftsAsync();
+                List<SessionChangeKind> changes = [];
+                using var observer = session.ObserveChanges( deliver => deliver(), ( _, change ) => changes.Add( change.Kind ) );
+                Check( !session.ChangeComparisonOptions( session.Project.Options ) && changes.Count == 0 );
+                session.ChangeValidationProfile( session.Project.Profile with
+                {
+                    AllowInlineStyles = true
+                } );
+                Check( changes is [ SessionChangeKind.SettingsChanged ] && session.HistoryCount == 1 );
+                await session.UndoAsync();
+                Check( changes is [ SessionChangeKind.SettingsChanged, SessionChangeKind.HistoryChanged ] );
+                Check( session.Project.After!.GetDocumentSource( buffer.Path ) == source );
+                Check( session is { CanRedo: true, CanUndo: false } );
+            } );
+
         // #648: removing a listener does not remove work already posted by a background change.
         // The replacement window may even adopt the same editing session during a language change.
         await Test( "Detaching a session observer drops queued updates without interrupting another window",

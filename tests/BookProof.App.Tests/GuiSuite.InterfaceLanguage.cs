@@ -65,6 +65,26 @@ internal sealed partial class GuiSuite
 
     private void InterfaceLanguageChecks()
     {
+        // #648: the dispatcher can receive a worker notification after a save of that same version.
+        // Hold off pumping until the save is delivered inline so the ordering is deterministic.
+        Test( "A delayed dirty notification does not restart document work after a newer save",
+            () =>
+            {
+                var probe = new WindowSessionProbe();
+                var studio = OpenComposedStudio( services => services.AddScoped<ISessionParticipant<EditingSession>>( _ => probe ) );
+                var session = studio.Session;
+                var before = probe.Changes;
+                Task.Run( session.Touch ).WaitAsync( UiWaitTimeout ).GetAwaiter().GetResult();
+                Check( session.Dirty && probe.Changes == before );
+                var version = session.ChangeVersion;
+                session.MarkSaved();
+                Check( !session.Dirty && probe.Changes == before + 1 );
+                Dispatcher.UIThread.RunJobs();
+                Check( session.ChangeVersion == version && !session.Dirty && probe.Changes == before + 1 );
+                studio.CloseTestSession();
+                Check( probe.Disposals == 1 );
+            } );
+
         // #648: old, temporary and adopted views can all share the workspace service provider.
         // Only the adopted scope may handle the next notification, including a save from a worker.
         Test( "A language handoff retires module participants and dispatches saves only to the adopted view",

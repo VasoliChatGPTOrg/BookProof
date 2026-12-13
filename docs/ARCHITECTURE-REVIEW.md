@@ -14,6 +14,39 @@ StudioWindow still coordinates multiple lifecycles across partials.
 | State | ReviewProject replaces books, scan, profile, options, mapping, rectangles, verifications, review state and workspace only at construction or through EditingSession, and every edit advances the session version. The validation profile is immutable. Book DOMs stay readable live trees; all edits go through `ContentDocument.Edit` or session transactions, and any native mutation is observed through the document mutation version before Dirty or serialization is read. WorkspaceState is the deliberately mutable runtime UI state; saving captures a normalized copy synchronously, so later edits cannot change a save in progress. |
 | Organization | Core folders group files by responsibility inside one `BookProof.Core` domain namespace; only Markup and Localization have their own. This is deliberate: namespaces do not change accessibility, `Book` declares its editing members in the Editing folder, and the desktop would import every folder namespace again. Long Core routines are split into completion, layout, comparison, reference, replacement, location and restore phases. |
 
+## Document lifetime and changes (#648)
+
+A workspace owns the service provider. Each view of a document owns a
+[session scope](../src/BookProof.Modules/SessionScope.cs). Changing the UI
+language creates a new scope around the same `EditingSession`, preserving
+drafts and Undo. Replacing a book on one side can keep the same session and
+scope, so workers must still check whether individual buffers are current.
+
+1. Register a document worker with `AddScoped<ISessionParticipant<EditingSession>, TWorker>()`
+   in its module. Composition validates the lifetime before startup. Keep
+   command binding and availability in the command registry.
+2. Bind to the session in `Activate`. Treat `OnChanged` as a request to read
+   the current state on the dispatcher. Each participant works independently.
+   A worker needing the original change details can use
+   [`ObserveChanges`](../src/BookProof.Core/Editing/State/EditingSession.Observation.cs)
+   and dispose its subscription on that dispatcher.
+3. Capture worker inputs before leaving the dispatcher. Check the request
+   ticket and input version before publishing. In `Dispose`, cancel outstanding
+   work and release view callbacks. The host retires the scope when it replaces
+   the session, transfers the workspace to a new window or closes the view.
+
+A notification records the kind, version and dirty state at publication.
+Draft changes also identify the book side and file. Saving can clear the dirty
+flag without increasing the version. Studio discards queued notifications
+for a retired view or a superseded state. The existing `Changed` event and
+typed subscriptions share one publication. A revision notification reports
+the commit while the editor may still be refreshing buffers.
+
+[Draft review](../src/BookProof.Findings/DraftReviewMonitor.cs) and
+[style cleanup](../src/BookProof.App/Editing/DraftStyleOptimizer.cs) use this
+lifetime. The remaining window operations still follow the
+[session replacement check](../tests/ci/test_session_lifecycle.py).
+
 ## Measurements
 
 | Application metric | Original `9c505b3` | Baseline `5c2a070` | Verified `cc2f257` |
