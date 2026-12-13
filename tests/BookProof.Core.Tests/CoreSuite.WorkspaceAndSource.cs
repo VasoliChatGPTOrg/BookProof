@@ -11,6 +11,38 @@ internal sealed partial class CoreSuite
 {
     private async Task WorkspaceAndSource()
     {
+        // #648: removing a listener does not remove work already posted by a background change.
+        // The replacement window may even adopt the same editing session during a language change.
+        await Test( "Detaching a session observer drops queued updates without interrupting another window",
+            async () =>
+            {
+                EditingSession session = new();
+                Queue<Action> pending = new();
+                var oldCalls = 0;
+                var otherCalls = 0;
+                using var old = session.ObserveChanges( pending.Enqueue, _ => oldCalls ++ );
+                using var other = session.ObserveChanges( pending.Enqueue, _ => otherCalls ++ );
+                await Task.Run( session.Touch );
+                Check( pending.Count == 2 && oldCalls == 0 && otherCalls == 0 );
+                old.Dispose();
+                var adoptedCalls = 0;
+                using var adopted = session.ObserveChanges( deliver => deliver(), current =>
+                {
+                    Check( ReferenceEquals( session, current ) && !current.Dirty );
+                    adoptedCalls ++;
+                } );
+                while ( pending.TryDequeue( out var deliver ) )
+                {
+                    deliver();
+                }
+                Check( oldCalls == 0 && adoptedCalls == 0 && otherCalls == 1 );
+                session.MarkSaved();
+                Check( adoptedCalls == 1 && pending.Count == 1 );
+                other.Dispose();
+                pending.Dequeue()();
+                Check( otherCalls == 1 && oldCalls == 0 );
+            } );
+
         await Test( "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format",
             async () =>
             {

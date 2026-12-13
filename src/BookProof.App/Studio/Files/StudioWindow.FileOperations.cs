@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         await replace( request );
     } );
 
-    private EditingSession? _observedSession;
+    private IDisposable? _fileSessionChanges;
     private readonly InputGate _inputGate = new();
 
     private readonly FileWriteState _fileWrites = new();
@@ -32,13 +32,8 @@ public sealed partial class StudioWindow
     /// </summary>
     private void ObserveFileSession()
     {
-        if ( _observedSession is not null )
-        {
-            _observedSession.Changed -= OnFileSessionChanged;
-        }
-
-        _observedSession = Session;
-        Session.Changed += OnFileSessionChanged;
+        StopObservingFileSession();
+        _fileSessionChanges = Session.ObserveChanges( DispatchSessionChange, OnFileSessionChanged );
         _runtime.StyleOptimizer.Reset();
         _fileWrites.ClearFailures();
         _analysis.Clear();
@@ -50,47 +45,45 @@ public sealed partial class StudioWindow
         ClearResourceInspection();
     }
 
-    private void OnFileSessionChanged( object? sender, EventArgs args )
+    private void StopObservingFileSession()
     {
-        if ( _closed )
-            return;
+        _fileSessionChanges?.Dispose();
+        _fileSessionChanges = null;
+    }
+
+    private static void DispatchSessionChange( Action deliver )
+    {
         if ( Dispatcher.UIThread.CheckAccess() )
         {
-            Update();
+            deliver();
         }
         else
         {
-            Dispatcher.UIThread.Post( () =>
-            {
-                if ( !_closed )
-                {
-                    Update();
-                }
-            } );
+            Dispatcher.UIThread.Post( deliver );
         }
+    }
 
-        return;
-
-        void Update()
+    private void OnFileSessionChanged( EditingSession session )
+    {
+        if ( _closed || !ReferenceEquals( Session, session ) )
+            return;
+        if ( !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed )
         {
-            if ( !_optimizingStyles.Suppressed && !_applyingDraftStyles.Suppressed )
-            {
-                BackgroundStyleTask = QueueDraftStylesAsync();
-            }
-            CancelSynchronization();
-            UpdateSelectedChangeDetails();
-            UpdateComparisonFreshness();
-            UpdateValidationStatus();
-            UpdateFileCommands();
-            ScheduleRecovery();
-            QueuePositionStatus();
-            QueueDraftReview();
-            QueueLiveProofing();
-            QueuePrintPreview();
-            if ( ToolPaneSelected( "find" ) )
-            {
-                QueueFind( true );
-            }
+            BackgroundStyleTask = QueueDraftStylesAsync();
+        }
+        CancelSynchronization();
+        UpdateSelectedChangeDetails();
+        UpdateComparisonFreshness();
+        UpdateValidationStatus();
+        UpdateFileCommands();
+        ScheduleRecovery();
+        QueuePositionStatus();
+        QueueDraftReview();
+        QueueLiveProofing();
+        QueuePrintPreview();
+        if ( ToolPaneSelected( "find" ) )
+        {
+            QueueFind( true );
         }
     }
 

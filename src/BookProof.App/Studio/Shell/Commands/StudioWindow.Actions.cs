@@ -248,10 +248,7 @@ public sealed partial class StudioWindow
             CancelSourceWork();
             CancelFind();
             DisposeSynchronization();
-            if ( _observedSession is not null )
-            {
-                _observedSession.Changed -= OnFileSessionChanged;
-            }
+            StopObservingFileSession();
             CleanupLiveViews();
             DisposeLivePdf();
             _printPreviewRefresh.Cancel();

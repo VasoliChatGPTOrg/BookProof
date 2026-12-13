@@ -13,6 +13,7 @@ public sealed partial class StudioWindow : IDisposable
         if ( _disposed )
             return;
         _disposed = true;
+        StopObservingFileSession();
         _changeTypesWork.Dispose();
         _changeWork.Dispose();
         _draftReviewRefresh.Dispose();
