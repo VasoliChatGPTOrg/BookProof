@@ -156,6 +156,73 @@ internal sealed class ReviewSuite : BookFixtureSuite
             Check( actions is [ ChangeReviewAction.RestoreOriginal, ChangeReviewAction.ApplyCorrection, ChangeReviewAction.AcceptRevision ] );
             Check( scopes is [ ReviewBatchScope.SelectedChanges, ReviewBatchScope.VisibleQueue, ReviewBatchScope.SelectedFile, ReviewBatchScope.WholeBook ] );
         } );
+        // #646 and #471. Changing one setting retains the rest of the comparison and never edits the draft.
+        await WithQueue( "Comparison scope, granularity and normalization share the live settings and preserve the draft",
+            async ( decisions, session, _ ) =>
+        {
+            var buffer = session.Open( BookSide.Revision, "a.xhtml" );
+            session.UpdateDraft( buffer, "<pending" );
+            var original = session.Project.Options;
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            List<string> applied = [];
+            ComparisonCommands settings = new( () => decisions, key => "sr " + key );
+            settings.Register( router, () => Task.CompletedTask, ( id, options ) =>
+            {
+                Check( session.Project.Options == options );
+                applied.Add( id );
+            } );
+            var unnormalized = original with
+            {
+                IgnoreWhitespace = false,
+                IgnoreSoftHyphens = false,
+                IncludeHidden = true
+            };
+            foreach ( var id in new[] { "ignore-whitespace", "ignore-soft-hyphens", "include-hidden" } )
+            {
+                Check( await router.ExecuteAsync( id ) is null && ComparisonCommands.IsChecked( session.Project.Options, id ) != ComparisonCommands.IsChecked( original, id ) );
+            }
+            Check( session.Project.Options == unnormalized );
+            Check( await router.ExecuteAsync( "diff-granularity" ) is null );
+            foreach ( var ( id, scope ) in new[]
+            {
+                ( "compare-notes", TextScope.Footnotes ), ( "compare-all", TextScope.All ), ( "compare-main", TextScope.MainText )
+            } )
+            {
+                Check( await router.ExecuteAsync( id ) is null );
+                Check( session.Project.Options == unnormalized with
+                {
+                    Scope = scope,
+                    Granularity = DiffGranularity.Character
+                } );
+                Check( ComparisonCommands.IsChecked( session.Project.Options, id ) );
+            }
+
+            Check( applied.Distinct().Count() == 7 );
+            Check( !router.HasHandler( "compare-all-other" ) && buffer is { Draft: "<pending", Modified: true } );
+            decisions.Dispose();
+            foreach ( var id in applied )
+            {
+                Check( await router.ExecuteAsync( id ) == "sr OpenAnOriginalAndRevisionToCompareContent" );
+            }
+        } );
+
+        // #646 and #648. A delayed view refresh may finish in a different document or after another settings change.
+        await WithQueue( "A retired comparison cannot publish an old options message after refresh",
+            async ( decisions, session, _ ) =>
+        {
+            TaskCompletionSource refresh = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            var current = decisions;
+            var notified = false;
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ComparisonCommands settings = new( () => current, key => key );
+            settings.Register( router, () => refresh.Task, ( _, _ ) => notified = true );
+            var pending = router.ExecuteAsync( "compare-notes" );
+            Check( !pending.IsCompleted && session.Project.Options.Scope == TextScope.Footnotes );
+            current = null;
+            refresh.SetResult();
+            Check( await pending is null && !notified );
+        } );
+
         return Complete();
 
         static Task<Book> QueueBook( string first, string last ) =>

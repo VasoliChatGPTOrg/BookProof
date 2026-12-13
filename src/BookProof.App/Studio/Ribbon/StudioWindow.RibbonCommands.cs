@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.Review;
 using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
@@ -44,8 +45,8 @@ public sealed partial class StudioWindow
             return scope == CurrentProofingScopeKind;
         if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
             return ReviewFilterFor( id ) == selected.Value;
-        if ( id == DiffGranularityCommand )
-            return Session.Project.Options.Granularity == DiffGranularity.Character;
+        if ( id == ComparisonCommands.Granularity )
+            return ComparisonCommands.IsChecked( Session.Project.Options, id );
         if ( PrintCommandState( id ) is { } printed )
             return printed;
         if ( ProblemFilterCommands.IsSelected( id, _problems ) is { } listed )

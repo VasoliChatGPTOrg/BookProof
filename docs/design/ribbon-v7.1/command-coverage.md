@@ -350,8 +350,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Comparison / 3-way | `three-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |
 | Line-by-line reading / Uniform typography | `uniform-typography` | Original and revision in Compare | `StudioWindow.UniformComparison` | Implemented |
 | Line-by-line reading / Uniform typography settings | `uniform-typography-settings` | Original and revision in Compare | `StudioWindow.UniformComparison` | Implemented |
-| Comparison / Diff options / Text granularity | `diff-granularity` | Comparison | `StudioWindow.Review` | Implemented [#319](https://github.com/VasoliChatGPTOrg/BookProof/issues/319) |
-| Comparison / Diff options / Ignore whitespace | `ignore-whitespace` | Required sources and current difference for review | `StudioWindow.CompareOptions` | Implemented |
+| Comparison / Diff options / Text granularity | `diff-granularity` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented [#319](https://github.com/VasoliChatGPTOrg/BookProof/issues/319) |
+| Comparison / Diff options / Ignore whitespace | `ignore-whitespace` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
 | Comparison / Diff options / Style comparison | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
 | Comparison / Diff options / HTML structure | `source-diff` | Required sources and current difference for review | `StudioWindow.SourceComparison` | Implemented |
 | Changes / First change | `first-change` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
@@ -387,11 +387,11 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Workspace and source lock / Link all three | `sync-all` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Synchronize now | `sync-now` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Smooth synchronization | `sync-smooth` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
-| Workspace and source lock / Main text scope | `compare-main` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
-| Workspace and source lock / Footnotes scope | `compare-notes` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
-| Workspace and source lock / All text scope | `compare-all` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
-| Workspace and source lock / Ignore soft hyphens | `ignore-soft-hyphens` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
-| Workspace and source lock / Include hidden source text | `include-hidden` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
+| Workspace and source lock / Main text scope | `compare-main` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
+| Workspace and source lock / Footnotes scope | `compare-notes` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
+| Workspace and source lock / All text scope | `compare-all` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
+| Workspace and source lock / Ignore soft hyphens | `ignore-soft-hyphens` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
+| Workspace and source lock / Include hidden source text | `include-hidden` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
 | Workspace and source lock / Toggle reviewed | `reviewed` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Mark verified against scan | `verify-pdf` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 

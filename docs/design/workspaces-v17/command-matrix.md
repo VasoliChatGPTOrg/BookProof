@@ -279,12 +279,12 @@ None.
 | `ruler` | View | `StudioWindow.ViewPreferences.cs` | `PrintRibbonCommands.cs`<br>`ViewRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReviewAndPresentation.cs` | workspaces-v17 |
 | `formatting-marks` | View | `StudioWindow.ViewPreferences.cs` | `ViewRibbon.cs` | `GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1 |
 | `whitespace` | View | `StudioWindow.ViewPreferences.cs` | `ViewRibbon.cs` | `GuiSuite.EditingGuides.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1 |
-| `ignore-whitespace` | Compare | `StudioWindow.CompareOptions.cs` | `CompareRibbon.cs` | `GuiSuite.IdentityAndLayouts.cs` | ribbon-v7.1 |
-| `ignore-soft-hyphens` | Compare | `StudioWindow.CompareOptions.cs` | — | `GuiSuite.IdentityAndLayouts.cs` | ribbon-v7.1 |
-| `include-hidden` | Compare | `StudioWindow.CompareOptions.cs` | — | `GuiSuite.IdentityAndLayouts.cs` | ribbon-v7.1 |
-| `compare-main` | Compare | `StudioWindow.CompareOptions.cs` | — | `GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1 |
-| `compare-notes` | Compare | `StudioWindow.CompareOptions.cs` | — | `GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.Synchronization.cs` | ribbon-v7.1 |
-| `compare-all` | Compare | `StudioWindow.CompareOptions.cs` | — | `GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs` | ribbon-v7.1 |
+| `ignore-whitespace` | Compare | `ComparisonCommands.cs` | `CompareRibbon.cs` | `GuiSuite.IdentityAndLayouts.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
+| `ignore-soft-hyphens` | Compare | `ComparisonCommands.cs` | — | `GuiSuite.IdentityAndLayouts.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
+| `include-hidden` | Compare | `ComparisonCommands.cs` | — | `GuiSuite.IdentityAndLayouts.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
+| `compare-main` | Compare | `ComparisonCommands.cs` | — | `GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
+| `compare-notes` | Compare | `ComparisonCommands.cs` | — | `GuiSuite.FileCommands.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.Synchronization.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
+| `compare-all` | Compare | `ComparisonCommands.cs` | — | `GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
 | `previous` | Compare | `StudioWindow.Review.cs` | `PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`ViewRibbon.cs`<br>`ReferencesRibbon.cs`<br>`ValidationRibbons.cs`<br>`CompareRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.ReferenceSources.cs`<br>`GuiSuite.SearchEverywhere.cs`<br>`GuiSuite.Synchronization.cs` | ribbon-v7.1 |
 | `next` | Compare | `StudioWindow.Review.cs` | `PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`ViewRibbon.cs`<br>`ReferencesRibbon.cs`<br>`ValidationRibbons.cs`<br>`CompareRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.InterfaceLanguage.cs`<br>`GuiSuite.ReferenceSources.cs`<br>`GuiSuite.SkippedChanges.cs`<br>`GuiSuite.Synchronization.cs`<br>`GuiSuite.UniformComparison.cs`<br>`CoreSuite.WorkspaceAndSource.cs`<br>`LexiconChecks.cs`<br>`ZoteroSuite.Web.cs` | ribbon-v7.1 |
 | `reviewed` | Compare | `StudioWindow.Review.cs` | `ValidationRibbons.cs`<br>`PublishingRibbon.cs` | `GuiSuite.ChangeOverview.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.KantWorkflows.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ReviewReport.cs`<br>`GuiSuite.SkippedChanges.cs`<br>`GuiSuite.SourceRemoval.cs`<br>`GuiSuite.Synchronization.cs`<br>`CoreSuite.WorkspaceAndSource.cs` | ribbon-v7.1 |
@@ -292,7 +292,7 @@ None.
 | `remove-pdf-source` | Compare | `PdfCommands.cs` | `CompareRibbon.cs` | `GuiSuite.ReferenceSources.cs`<br>`GuiSuite.SourceRemoval.cs`<br>`PdfEvidenceSuite.cs` | ribbon-v7.1, workspaces-v17 |
 | `remove-original-source` | Compare | `StudioWindow.FileOperations.cs` | `CompareRibbon.cs` | `GuiSuite.SourceRemoval.cs` | ribbon-v7.1, workspaces-v17 |
 | `remove-revision-source` | Compare | `StudioWindow.FileOperations.cs` | `CompareRibbon.cs` | `GuiSuite.SourceRemoval.cs` | ribbon-v7.1 |
-| `diff-granularity` | Compare | `StudioWindow.CompareOptions.cs` | `CompareRibbon.cs` | `GuiSuite.DiffGranularity.cs` | ribbon-v7.1 |
+| `diff-granularity` | Compare | `ComparisonCommands.cs` | `CompareRibbon.cs` | `GuiSuite.DiffGranularity.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
 | `batch-selected` | Compare | `ReviewCommands.cs` | `StudioWindow.ChangeMenu.cs`<br>`CompareRibbon.cs` | `GuiSuite.SelectedBatch.cs`<br>`GuiSuite.SkippedChanges.cs`<br>`ReviewSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `review-report` | Compare | `StudioWindow.ReviewReport.cs` | `CompareRibbon.cs` | `GuiSuite.ReviewReport.cs` | ribbon-v7.1 |
 | `footnote-remove` | Footnote | `StudioWindow.Footnotes.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteRemoval.cs` | ribbon-v7.1 |

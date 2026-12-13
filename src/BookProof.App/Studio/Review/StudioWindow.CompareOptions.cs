@@ -1,20 +1,11 @@
 using Avalonia.Layout;
+using Vipl.BookProof.Review;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string IgnoreWhitespaceCommand = "ignore-whitespace";
-    private const string IgnoreSoftHyphensCommand = "ignore-soft-hyphens";
-    private const string IncludeHiddenCommand = "include-hidden";
-    private const string DiffGranularityCommand = "diff-granularity";
     private const string MenuIndicator = " ▾";
-    private static readonly ImmutableArray<( string Command, TextScope Scope )> ComparisonScopeCommands = [
-        ( "compare-main", TextScope.MainText ),
-        ( "compare-notes", TextScope.Footnotes ),
-        ( "compare-all", TextScope.All )
-    ];
-    private static readonly ImmutableArray<string> ComparisonToggleCommands = [ IgnoreWhitespaceCommand, IgnoreSoftHyphensCommand, IncludeHiddenCommand ];
 
     private Menu CompareOptionsMenu()
     {
@@ -23,14 +14,14 @@ public sealed partial class StudioWindow
         {
             Header = UiText.TextContent
         };
-        foreach ( var ( id, value ) in ComparisonScopeCommands )
+        foreach ( var ( id, _, _ ) in ComparisonCommands.Content )
         {
             var item = new MenuItem
             {
-                Header = ScopeChoiceLabel( value ),
+                Header = ScopeChoiceLabel( ComparisonCommands.ScopeFor( id ) ),
                 Tag = id,
                 ToggleType = MenuItemToggleType.Radio,
-                IsChecked = value == TextScope.MainText
+                IsChecked = ComparisonCommands.IsChecked( Session.Project.Options, id )
             };
             scope.Items.Add( item );
             Track( id, item );
@@ -57,7 +48,7 @@ public sealed partial class StudioWindow
             Track( id, item );
         }
         root.Items.Add( new Separator() );
-        foreach ( var id in ComparisonToggleCommands )
+        foreach ( var ( id, _ ) in ComparisonCommands.Normalization )
         {
             var ( label, help ) = ComparisonToggleText( id );
             var item = new MenuItem
@@ -90,17 +81,9 @@ public sealed partial class StudioWindow
 
     private static ( string Label, string Help ) ComparisonToggleText( string command ) => command switch
     {
-        IgnoreWhitespaceCommand => ( UiText.IgnoreWhitespace, UiText.IgnoreWhitespaceHelp ),
-        IgnoreSoftHyphensCommand => ( UiText.IgnoreSoftHyphens, UiText.IgnoreSoftHyphensHelp ),
-        IncludeHiddenCommand => ( UiText.IncludeHiddenText, UiText.IncludeHiddenTextHelp ),
-        _ => throw new ArgumentOutOfRangeException( nameof( command ) )
-    };
-
-    private static bool ComparisonToggleValue( CompareOptions options, string command ) => command switch
-    {
-        IgnoreWhitespaceCommand => options.IgnoreWhitespace,
-        IgnoreSoftHyphensCommand => options.IgnoreSoftHyphens,
-        IncludeHiddenCommand => options.IncludeHidden,
+        ComparisonCommands.Whitespace => ( UiText.IgnoreWhitespace, UiText.IgnoreWhitespaceHelp ),
+        ComparisonCommands.Hyphens => ( UiText.IgnoreSoftHyphens, UiText.IgnoreSoftHyphensHelp ),
+        ComparisonCommands.Hidden => ( UiText.IncludeHiddenText, UiText.IncludeHiddenTextHelp ),
         _ => throw new ArgumentOutOfRangeException( nameof( command ) )
     };
 
@@ -110,22 +93,22 @@ public sealed partial class StudioWindow
     {
         var options = Session.Project.Options;
         var scope = options.Scope;
-        foreach ( var ( id, value ) in ComparisonScopeCommands )
+        foreach ( var ( id, _, _ ) in ComparisonCommands.Content )
         {
             foreach ( var item in CommandMenuItems( id ) )
             {
-                item.IsChecked = scope == value;
+                item.IsChecked = ComparisonCommands.IsChecked( options, id );
                 item.IsEnabled = CommandUnavailable( id ) is null;
             }
         }
 
-        foreach ( var id in ComparisonToggleCommands )
+        foreach ( var ( id, _ ) in ComparisonCommands.Normalization )
         {
             foreach ( var item in CommandMenuItems( id ) )
             {
                 item.ToggleType = MenuItemToggleType.CheckBox;
                 Explain( item, ComparisonToggleText( id ).Help );
-                item.IsChecked = ComparisonToggleValue( options, id );
+                item.IsChecked = ComparisonCommands.IsChecked( options, id );
                 item.IsEnabled = CommandUnavailable( id ) is null;
             }
         }
@@ -146,67 +129,18 @@ public sealed partial class StudioWindow
         Describe( parent, UiText.ComparisonOptions, summary );
     }
 
-    private async Task SetComparisonContentAsync( TextScope scope )
-    {
-        if ( CommandRefused( ComparisonScopeCommands[ 0 ].Command ) )
-            return;
-        Session.ChangeComparisonOptions( Session.Project.Options with
-        {
-            Scope = scope
-        } );
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.ComparisonContentCommittedSources, ContentScopeLabel( scope ) );
-    }
-
     private void RegisterComparisonOptionCommands()
     {
-        _commandRouter.Register( [ .. ComparisonToggleCommands ], ToggleComparisonOptionAsync, _ => ComparisonContentUnavailable() );
-        foreach ( var ( id, scope ) in ComparisonScopeCommands )
-        {
-            _commandRouter.Register( id, () => SetComparisonContentAsync( scope ), ComparisonContentUnavailable );
-        }
-
-        _commandRouter.Register( DiffGranularityCommand, ToggleDiffGranularityAsync, ComparisonContentUnavailable );
+        ComparisonCommands commands = new( () => Decisions, UiText.Lookup );
+        commands.Register( _commandRouter, RefreshAfterStructureChangeAsync, ShowComparisonOption );
     }
 
-    /// <summary>Switches between word and grapheme differences; decisions on changes that read the same at both granularities stay reviewed.</summary>
-    private async Task ToggleDiffGranularityAsync()
+    private void ShowComparisonOption( string id, CompareOptions options ) => GlobalStatus.Text = id switch
     {
-        if ( CommandRefused( DiffGranularityCommand ) )
-            return;
-        var options = Session.Project.Options;
-        var granularity = options.Granularity == DiffGranularity.Word ? DiffGranularity.Character : DiffGranularity.Word;
-        Session.ChangeComparisonOptions( options with
-        {
-            Granularity = granularity
-        } );
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.DiffGranularityChanged, granularity == DiffGranularity.Word ? UiText.DiffGranularityWords : UiText.DiffGranularityCharacters );
-    }
-
-    private async Task ToggleComparisonOptionAsync( string command )
-    {
-        if ( CommandRefused( command ) )
-            return;
-        var options = Session.Project.Options;
-        var updated = command switch
-        {
-            IgnoreWhitespaceCommand => options with
-            {
-                IgnoreWhitespace = !options.IgnoreWhitespace
-            },
-            IgnoreSoftHyphensCommand => options with
-            {
-                IgnoreSoftHyphens = !options.IgnoreSoftHyphens
-            },
-            IncludeHiddenCommand => options with
-            {
-                IncludeHidden = !options.IncludeHidden
-            },
-            _ => throw new ArgumentOutOfRangeException( nameof( command ) )
-        };
-        Session.ChangeComparisonOptions( updated );
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained;
-    }
+        ComparisonCommands.Granularity => UiText.Format( UiText.DiffGranularityChanged,
+            options.Granularity == DiffGranularity.Word ? UiText.DiffGranularityWords : UiText.DiffGranularityCharacters ),
+        ComparisonCommands.Whitespace or ComparisonCommands.Hyphens or ComparisonCommands.Hidden =>
+            UiText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained,
+        _ => UiText.Format( UiText.ComparisonContentCommittedSources, ContentScopeLabel( options.Scope ) )
+    };
 }

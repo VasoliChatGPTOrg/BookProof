@@ -1588,6 +1588,25 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Comparison settings (#646, #319, #471)
+
+Review registers seven actions for text scope, normalization and
+granularity. They require both books, even when the view shows only one.
+The module changes one setting at a time and asks the host to refresh
+the comparison. It keeps drafts separate from the committed inputs.
+If the user switches books or changes settings while refresh is pending,
+the earlier action cannot publish a stale status message.
+
+The menu and ribbon use the same checked states as the commands.
+The host owns the translated descriptions, indicators and status display.
+The command matrix checks each individual binding and its registration
+path from startup through the shared router.
+
+Against `24f65c0d` the affected host files go from 8,200 syntax tokens
+and 734 code lines to 7,852 and 670. Including Review gives 8,934 to
+9,308 tokens and 819 to 853 lines. The 95th percentile remains at 26
+tokens per line in the host and 25 overall with no lines above the limit.
+
 ### Change decisions and batch approval (#646, #323, #324)
 
 Review registers six catalog actions and preserves the existing

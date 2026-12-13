@@ -133,6 +133,11 @@ def pdf_command_keys():
     return module_command_keys('BookProof.PdfEvidence/PdfCommands.cs') | module_command_keys('BookProof.PdfEvidence/PdfEvidenceSession.cs')
 
 
+def comparison_setting_keys():
+    """#646 and #477. Compare settings require an original and a revision regardless of workspace."""
+    return module_command_keys('BookProof.Review/ComparisonCommands.cs')
+
+
 def review_decision_keys():
     """#646 and #477. Both command titles and pending approval refusals follow the current culture."""
     return module_command_keys('BookProof.Review/ReviewCommands.cs') | module_command_keys('BookProof.Review/ReviewSession.cs')
@@ -223,7 +228,7 @@ DYNAMIC_KEY_RULES = {
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys),
 }
 
 
@@ -241,6 +246,14 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue(titles <= keys)
         self.assertTrue({'WaitForTheFileWriteBeforeReplacingTheSource', 'PdfRegionNeedsSinglePage',
                          'OpenAnOriginalPDFFirst', 'NoExplicitAnchorsToReset'} <= keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_comparison_setting_labels_include_both_sources_guard(self):
+        # #646 and #477. Normalization, granularity and scope stay available to translators.
+        keys = comparison_setting_keys()
+        self.assertEqual({'ToggleIgnoringWhitespaceInComparison', 'ToggleIgnoringSoftHyphensInComparison',
+                          'ToggleIncludingHiddenTextInComparison', 'CompareMainText', 'CompareFootnotesAndEndnotes',
+                          'CompareMainTextAndFootnotes', 'RibbonTextGranularity', 'OpenAnOriginalAndRevisionToCompareContent'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_review_decisions_include_batch_and_correction_reasons(self):

@@ -51,6 +51,7 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
+                             ('BookProof.Review/ComparisonCommands', '('),
                              ('BookProof.Review/ReviewCommands', '('),
                              ('BookProof.Synchronization/SyncCommands', '('),
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
@@ -181,6 +182,25 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_pdf_commands(edited))
+
+    def test_comparison_settings_keep_exact_scope_and_normalization_actions(self):
+        # #646, #471 and #632. The f2f414a9 command list now has individual registrations.
+        owner, panel = command_matrix.COMPARISON_COMMANDS, command_matrix.COMPARISON_PANEL
+        start, comparison = command_matrix.EDITING_STARTUP, command_matrix.PROBLEM_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, comparison)}
+        names = ('Whitespace', 'Hyphens', 'Hidden', 'Main', 'Notes', 'All', 'Granularity')
+        expected = {'ComparisonCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_comparison_commands(sources))
+        for key in names:
+            with self.subTest(key=key):
+                source = sources[owner].replace('router.Register( ' + key + ',', 'router.RegisterPrefix( ' + key + ',')
+                self.assertEqual(expected - {'ComparisonCommands.' + key},
+                                 command_matrix.bound_comparison_commands({**sources, owner: source}))
+        for path, marker in ((start, 'RegisterComparisonCommands();'), (comparison, 'RegisterComparisonOptionCommands();'),
+                             (panel, 'commands.Register( _commandRouter,')):
+            with self.subTest(path=path):
+                edited = {**sources, path: sources[path].replace(marker, '// ' + marker)}
+                self.assertEqual(set(), command_matrix.bound_comparison_commands(edited))
 
     def test_review_actions_and_batches_require_current_comparison_registration(self):
         # #646 and #632. Replace each action key from 2019c944 and the batch key from f2f414a9 on real bindings.
@@ -663,7 +683,6 @@ class CommandMatrixTests(unittest.TestCase):
         studio = ROOT / 'src/BookProof.App/Studio'
         for path, key, before, after in (
                 ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
-                ('Review/StudioWindow.CompareOptions.cs', 'ignore-whitespace', '.. ComparisonToggleCommands', '.. OtherIds'),
                 ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
                 ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,')):
             with self.subTest(key=key):
@@ -671,6 +690,19 @@ class CommandMatrixTests(unittest.TestCase):
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_comparison_toggle_spread_requires_the_declared_list(self):
+        # #646 and #632. Keep the original f2f414a9 spread fixture after the move to exact bindings.
+        source = '''
+            private const string IgnoreWhitespaceCommand = "ignore-whitespace";
+            private const string IgnoreSoftHyphensCommand = "ignore-soft-hyphens";
+            private const string IncludeHiddenCommand = "include-hidden";
+            private static readonly ImmutableArray<string> ComparisonToggleCommands = [ IgnoreWhitespaceCommand, IgnoreSoftHyphensCommand, IncludeHiddenCommand ];
+            _commandRouter.Register( [ .. ComparisonToggleCommands ], ToggleComparisonOptionAsync, _ => ComparisonContentUnavailable() );
+        '''
+        self.assertIn('"ignore-whitespace"', command_matrix.registration_keys(source))
+        changed = source.replace('.. ComparisonToggleCommands', '.. OtherIds')
+        self.assertNotIn('"ignore-whitespace"', command_matrix.registration_keys(changed))
 
     def test_review_batch_tuple_registration_uses_the_command_id(self):
         # #646 and #632. Retain f2f414a9's multi-entry row parser mutation alongside live module mutations.

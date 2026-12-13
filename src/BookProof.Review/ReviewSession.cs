@@ -78,6 +78,9 @@ public sealed class ReviewSession : ISessionParticipant<EditingSession>
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
 
+    internal EditingSession? ComparisonSession =>
+        _session is { Project: { Before: not null, After: not null } } ? _session : null;
+
     internal bool Active => _session is not null;
 
     internal string? CorrectionBlocked => _session is { } session ? DraftPolicy.RevisionChangeBlocked( session.Buffers ) : null;
