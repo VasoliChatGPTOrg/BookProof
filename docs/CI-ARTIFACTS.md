@@ -87,6 +87,19 @@ MSBuild references and filtered solution are passed to all platform jobs as one 
 No platform job rebuilds a registered module from source. The integrated InspectCode gate
 uses the filtered integration solution and the locked binary modules. Qodana and CodeQL use the same scoped source composition and gate platform builds.
 Periodic full-source review remains a separate regression check under #670.
+
+### Module timings
+
+Open a module job's summary to distinguish a verified cache hit from a fresh run.
+Fresh runs report cleanup and the Debug build, InspectCode, Qodana, the CodeQL traced build,
+CodeQL analysis, Release builds, package verification and test execution. Test project
+numbers follow the order in `build/modules.json`. A failed phase keeps its elapsed time.
+Parent timers remain in the log for diagnosis and are excluded from the table to avoid double counting.
+
+A phase occupies one runner. Sum its runner minutes across jobs to estimate work,
+and use the jobs' start and finish times to measure elapsed time across parallel branches.
+The phase totals exclude checkout, tool setup, caches and artifact transfer.
+
 Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
 registry and graph-aware per-platform/edition impact selection remain follow-up work under
 #663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.

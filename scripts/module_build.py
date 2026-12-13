@@ -336,15 +336,26 @@ def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
     env_args = ['BookProofBuildingModule=' + module['id']]
     if kind == 'tests':
         env_args.append('BookProofModulePackageTest=true')
-    invoke(root, 'env', *env_args, 'python3', 'scripts/auto_cleanup.py', '--jb', jb,
-           '--patch', str(patch), '--solution', str(solution.relative_to(root)),
-           '--owner', module['id'], '--part', kind)
-    if patch.stat().st_size:
-        # Only successfully verified corrections may be committed by a separate
-        # trusted publisher; an analysis of the old SHA cannot pass.
-        patch.with_suffix('.ready').write_text('verified\n')
-        raise RuntimeError(f'Apply verified module cleanup patch: {patch}')
-    patch.unlink()
+    with module_stage(module['id'], 'Cleanup and Debug build', kind):
+        invoke(root, 'env', *env_args, 'python3', 'scripts/auto_cleanup.py', '--jb', jb,
+               '--patch', str(patch), '--solution', str(solution.relative_to(root)),
+               '--owner', module['id'], '--part', kind)
+        if patch.stat().st_size:
+            # Only successfully verified corrections may be committed by a separate
+            # trusted publisher; an analysis of the old SHA cannot pass.
+            patch.with_suffix('.ready').write_text('verified\n')
+            raise RuntimeError(f'Apply verified module cleanup patch: {patch}')
+        patch.unlink()
+    with module_stage(module['id'], 'InspectCode', kind):
+        inspect_code(root, jb, solution, kind, env_args, report_dir)
+    if codeql:
+        invoke(root, 'env', *env_args, 'python3', 'scripts/scoped_quality.py', 'module',
+               '--solution', str(solution.relative_to(root)), '--owner', module['id'],
+               '--part', kind, '--output', str(report_dir / kind), '--codeql', codeql)
+
+
+def inspect_code(root, jb, solution, kind, env_args, report_dir):
+    work = root / WORK
     # An empty cleanup patch means the preceding Debug build still describes this checkout.
     # Reuse its generator outputs and resolved references in InspectCode.
     report = report_dir / (kind + '.sarif')
@@ -357,10 +368,6 @@ def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
            '--caches-home=' + str(work / ('inspect-cache-' + kind)),
            '--format=Sarif', '--output=' + str(report))
     invoke(root, 'python3', 'scripts/check_sarif.py', str(report))
-    if codeql:
-        invoke(root, 'env', *env_args, 'python3', 'scripts/scoped_quality.py', 'module',
-               '--solution', str(solution.relative_to(root)), '--owner', module['id'],
-               '--part', kind, '--output', str(report_dir / kind), '--codeql', codeql)
 
 
 def package_name(module):
@@ -396,50 +403,75 @@ def cached_modules(root, composition):
     return receipts
 
 
+def module_summary(module_id, text):
+    """Only the matrix job for this module owns the current Actions step summary."""
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if not path or os.environ.get('MODULE_ID') != module_id:
+        return
+    try:
+        with open(path, 'a', encoding='utf-8') as stream:
+            print(text, file=stream)
+    except OSError as error:
+        # A reporting error must not mask the original analyzer failure.
+        print(f'{module_id}: could not append module timing summary: {error}', flush=True)
+
+
 @contextmanager
-def module_stage(module_id, stage):
-    """Keep timing and outcome attributable when module worker logs interleave."""
-    print(f'{module_id}: start {stage}', flush=True)
+def module_stage(module_id, stage, part=None):
+    """Keep aggregate log markers and report only non-overlapping phases on the job's runner."""
+    label = f'{part} {stage}' if part else stage
+    print(f'{module_id}: start {label}', flush=True)
     start = time.monotonic()
+    status = 'failed'
     try:
         yield
-    except BaseException:
-        print(f'{module_id}: failed {stage} after {time.monotonic() - start:.2f}s', flush=True)
-        raise
-    else:
-        print(f'{module_id}: finished {stage} in {time.monotonic() - start:.2f}s', flush=True)
+        status = 'finished'
+    finally:
+        seconds = time.monotonic() - start
+        preposition = 'in' if status == 'finished' else 'after'
+        print(f'{module_id}: {status} {label} {preposition} {seconds:.2f}s', flush=True)
+        if part:
+            module_summary(module_id, f'| {part} | {stage} | {seconds:.2f} | {seconds / 60:.3f} | {status} |')
 
 
 def build_one(root, module, jb, report_dir, codeql=None, *, source_commit):
     """One shared sequential pipeline; a failed inspection cannot publish."""
+    module_summary(module['id'], f"### {module['id']} timings\n\n"
+                   "Each phase runs on one runner. Setup and cache operations are excluded.\n\n"
+                   "| Scope | Phase | Seconds | Runner minutes | Outcome |\n"
+                   "| --- | --- | ---: | ---: | --- |")
     feed = root / WORK / 'feed'
     with module_stage(module['id'], 'source quality'):
         inspect_projects(root, module, [module['project']], 'source', jb, report_dir, codeql)
     with_build = ('-c', 'Release', '-m:1', '-p:BookProofBuildingModule=' + module['id'])
     destination = feed / package_name(module)
     with module_stage(module['id'], 'candidate build and packaging'):
-        invoke(root, 'dotnet', 'build', module['project'], *with_build)
-        invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
-               '-p:RepositoryUrl=' + SOURCE_REPOSITORY, '-p:RepositoryType=git', '-p:RepositoryCommit=' + source_commit,
-               '-o', str(feed), *with_build)
-        if not destination.is_file() or not package_matches(destination, module, source_commit):
-            raise RuntimeError(f'Expected exact package {destination.name}')
+        with module_stage(module['id'], 'Release build', 'source'):
+            invoke(root, 'dotnet', 'build', module['project'], *with_build)
+        with module_stage(module['id'], 'Pack and verify', 'source'):
+            invoke(root, 'dotnet', 'pack', module['project'], '--no-build', '-p:BuildProjectReferences=false',
+                   '-p:RepositoryUrl=' + SOURCE_REPOSITORY, '-p:RepositoryType=git', '-p:RepositoryCommit=' + source_commit,
+                   '-o', str(feed), *with_build)
+            if not destination.is_file() or not package_matches(destination, module, source_commit):
+                raise RuntimeError(f'Expected exact package {destination.name}')
     with module_stage(module['id'], 'test source quality'):
         inspect_projects(root, module, [t['project'] for t in module['tests']], 'tests', jb, report_dir, codeql)
     # Own tests consume the isolated candidate package. Only after they pass
     # may materialize() promote its exact bytes as a reusable module build.
     # No second, untested compilation is used for promotion.
-    for test in module['tests']:
+    for index, test in enumerate(module['tests'], start=1):
         project = test['project']
         with module_stage(module['id'], 'package tests ' + project):
-            invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
-                   '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
-            if test['kind'] == 'run':
-                invoke(root, 'env', 'BookProofBuildingModule=' + module['id'], 'BookProofModulePackageTest=true',
-                       'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
-            else:
-                invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
+            with module_stage(module['id'], 'Release build', f'test project {index}'):
+                invoke(root, 'dotnet', 'build', project, '-c', 'Release', '-m:1',
                        '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
+            with module_stage(module['id'], 'Run tests', f'test project {index}'):
+                if test['kind'] == 'run':
+                    invoke(root, 'env', 'BookProofBuildingModule=' + module['id'], 'BookProofModulePackageTest=true',
+                           'dotnet', 'run', '--project', project, '-c', 'Release', '--no-build')
+                else:
+                    invoke(root, 'dotnet', 'test', project, '-c', 'Release', '--no-build',
+                           '-p:BookProofBuildingModule=' + module['id'], '-p:BookProofModulePackageTest=true')
     return destination
 
 

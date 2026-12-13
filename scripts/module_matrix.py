@@ -111,7 +111,11 @@ def main():
         output('key', modules.digest({'fingerprint': module['fingerprint'], 'upstream': hashes}))
         return
     if args.command == 'status':
-        output('verified', 'true' if modules.cached_receipt(root, module, hashes) else 'false')
+        verified = modules.cached_receipt(root, module, hashes)
+        if verified:
+            modules.module_summary(module['id'], f"### {module['id']} timings\n\n"
+                                   "Reused a verified package. No fresh inspections, builds or tests ran.")
+        output('verified', 'true' if verified else 'false')
         return
     if not args.jb or not args.codeql:
         parser.error('Building a module requires both analysis tools')

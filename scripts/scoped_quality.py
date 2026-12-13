@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 import shlex
 import subprocess
 import tempfile
-from module_build import ROOT, REGISTRY, tracked
+from module_build import ROOT, REGISTRY, module_stage, tracked
 from auto_cleanup import owned_paths
 
 
@@ -113,16 +113,19 @@ def main():
     local = ROOT / '.bookproof/modules'
     config_path = local / 'qodana-scope.yaml'
     config_path.write_text(value)
-    run_qodana(config_path, out)
+    with module_stage(args.owner, 'Qodana', args.part):
+        run_qodana(config_path, out)
     # Trace only this solution's compile; prior dependencies are NuGet binaries.
     command = shlex.join(['dotnet', 'build', args.solution, '-c', 'Release', '-m:1', '-t:Rebuild'])
     with tempfile.TemporaryDirectory(prefix='bookproof-codeql-') as directory:
         database = str(Path(directory) / 'db')
-        run(args.codeql, 'database', 'create', database, '--language=csharp', '--source-root=' + str(ROOT),
-            '--command=' + command)
-        run(args.codeql, 'database', 'analyze', database, 'codeql/csharp-queries',
-            '--format=sarif-latest', '--output=' + str(out / 'codeql.sarif'), '--threads=2')
-    run('python3', 'scripts/check_sarif.py', str(out / 'codeql.sarif'))
+        with module_stage(args.owner, 'CodeQL traced build', args.part):
+            run(args.codeql, 'database', 'create', database, '--language=csharp', '--source-root=' + str(ROOT),
+                '--command=' + command)
+        with module_stage(args.owner, 'CodeQL analysis', args.part):
+            run(args.codeql, 'database', 'analyze', database, 'codeql/csharp-queries',
+                '--format=sarif-latest', '--output=' + str(out / 'codeql.sarif'), '--threads=2')
+            run('python3', 'scripts/check_sarif.py', str(out / 'codeql.sarif'))
 
 
 if __name__ == '__main__':
