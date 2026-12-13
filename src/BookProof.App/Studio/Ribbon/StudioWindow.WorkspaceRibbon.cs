@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
 
@@ -143,38 +144,10 @@ public sealed partial class StudioWindow
 
     private readonly TextBlock _layoutName = ChromeText( "" );
 
-    /// <summary>One workspace layout of the picker with the schematic of the panels and editors it shows.</summary>
-    private sealed record LayoutChoice( string Id, string Title, bool Navigator, int Editors, bool Inspector, bool Bottom );
-
-    private const string EditingLayout = "layout-edit";
-
-    // The editing workspace has several arrangements, kept with the project; comparisons are identified by their sources.
-    private static readonly ( EditingArrangement Arrangement, string Command )[] EditingArrangements =
-    [
-        ( EditingArrangement.Editing, EditingLayout ), ( EditingArrangement.Reading, "layout-reading" ), ( EditingArrangement.SourceEditing, "layout-source" ),
-        ( EditingArrangement.Proofreading, "layout-proofreading" ), ( EditingArrangement.Validation, "layout-validation" )
-    ];
-
     private void RememberEditingArrangement( string command ) =>
-        State.EditingArrangement = EditingArrangements.FirstOrDefault( entry => entry.Command == command ).Arrangement;
+        State.EditingArrangement = WorkspaceLayoutChoice.ArrangementFor( command );
 
-    private static LayoutChoice[] LayoutChoices() =>
-    [
-        new( EditingLayout, UiText.RibbonEditing, true, 1, true, false ),
-        new( "layout-reading", UiText.RibbonReading, false, 1, false, false ),
-        new( "layout-source", UiText.RibbonSourceEditing, true, 2, false, false ),
-        new( "layout-proofreading", UiText.RibbonProofreading, false, 1, true, false ),
-        new( "layout-compare", UiText.RibbonFullComparison, false, 2, false, true ),
-        new( "layout-pdf", UiText.RibbonThreeWayComparison, false, 3, false, true ),
-        new( "layout-validation", UiText.Validation, false, 1, false, true )
-    ];
-
-    private string ActiveLayout() => WorkspaceLayouts.Current( State ) switch
-    {
-        WorkspaceLayoutKind.Compare => "layout-compare",
-        WorkspaceLayoutKind.PdfCompare => "layout-pdf",
-        _ => EditingArrangements.FirstOrDefault( entry => entry.Arrangement == State.EditingArrangement ).Command ?? EditingLayout
-    };
+    private WorkspaceLayoutChoice ActiveLayout() => WorkspaceLayoutChoice.Active( WorkspaceLayouts.Current( State ), State.EditingArrangement );
 
     /// <summary>
     /// The header's workspace layout picker: the active layout's name beside its icon. Its panel lists every layout with
@@ -204,13 +177,13 @@ public sealed partial class StudioWindow
     private StackPanel LayoutPickerPanel( Flyout flyout )
     {
         var active = ActiveLayout();
-        var choices = LayoutChoices();
         var layouts = new StackPanel();
-        foreach ( var choice in choices )
+        foreach ( var choice in WorkspaceLayoutChoice.All )
         {
-            var current = choice.Id == active;
+            var current = choice == active;
+            var title = UiText.Lookup( choice.TitleKey );
             var row = GalleryListAction( choice.Id,
-                choice.Title,
+                title,
                 flyout,
                 new Grid
                 {
@@ -218,7 +191,7 @@ public sealed partial class StudioWindow
                     Children =
                     {
                         LayoutSchematic( choice ),
-                        At( Text( choice.Title ), 0, 1 ),
+                        At( Text( title ), 0, 1 ),
                         At( new Border
                     {
                         Child = Glyph( "accept" ),
@@ -278,7 +251,7 @@ public sealed partial class StudioWindow
                     Children =
                     {
                         Text( UiText.WorkspaceLayouts, StudioClasses.Strong ),
-                        Text( string.Format( CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, choices.First( choice => choice.Id == active ).Title ), StudioClasses.Muted )
+                        Text( string.Format( CultureInfo.CurrentCulture, UiText.CurrentLayoutFormat, UiText.Lookup( active.TitleKey ) ), StudioClasses.Muted )
                     }
                 },
                 layouts,
@@ -292,7 +265,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>A small drawing of a layout: the header strip, then the navigator, editors and inspector over the tools.</summary>
-    private static Border LayoutSchematic( LayoutChoice choice )
+    private static Border LayoutSchematic( WorkspaceLayoutChoice choice )
     {
         var columns = new List<string>();
         var middle = new Grid();
@@ -340,8 +313,7 @@ public sealed partial class StudioWindow
 
     private void ShowActiveLayoutName()
     {
-        var active = ActiveLayout();
-        var layout = LayoutChoices().First( choice => choice.Id == active ).Title;
+        var layout = UiText.Lookup( ActiveLayout().TitleKey );
         var workspace = ActiveWorkspace.Kind;
         // Edit and Compare are told apart by their layouts; every other workspace is named itself.
         _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : StudioWorkspaces.Title( workspace ) );

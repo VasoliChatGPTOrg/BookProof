@@ -118,6 +118,19 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertFalse(command_matrix.ribbon_targets('// ' + button))
         self.assertFalse(command_matrix.ribbon_targets('/* ' + button + ' */'))
 
+    def test_layout_choices_place_commands_without_taking_over_their_handlers(self):
+        # #471, #647. The #357 picker (1a50e28a) offers saved slots in the shared
+        # package. Reset stays a host action even though its fallback is portable.
+        slots = 'src/BookProof.Ribbon/Workspaces/WorkspaceLayoutChoice.cs'
+        handler = 'src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs'
+        for name in ('layout-edit', 'layout-compare', 'layout-pdf', 'layout-reset'):
+            row = next(row for row in self.rows if row['id'] == name)
+            self.assertEqual([handler], row['handlers'])
+            if name == 'layout-reset':
+                self.assertEqual(['src/BookProof.App/Studio/Ribbon/StudioWindow.WorkspaceRibbon.cs'], row['placements'])
+            else:
+                self.assertIn(slots, row['placements'])
+
     def test_panel_and_menu_registrations_place_only_the_routed_target(self):
         # #647/#646/#471: packages outside the shell can contribute actions without owning the command.
         panel = 'new PanelPlacement( "source", Source.Wrap, 10, () => UiText.Wrap )'

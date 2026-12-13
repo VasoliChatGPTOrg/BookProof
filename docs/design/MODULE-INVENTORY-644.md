@@ -1139,6 +1139,19 @@ Tabs with no groups stay hidden. Removing a selected context restores the
 workspace's first tab. The References tab retains the localized disabled
 actions that explain an omitted provider, including Zotero.
 
+### Header layout picker (#647)
+
+The Ribbon package owns the ordered seven built-in layout choices, their
+preview geometry, title keys and command IDs. The header resolves one
+title in the active UI language. Opening the picker resolves all seven.
+The same choices reserve the built-in names when a layout is saved.
+
+Edit restores the project's editing arrangement. Comparison follows the
+source layout independently of that arrangement. Reset falls back to
+Compare if Edit lost the revision or three-way comparison lost a required
+source. Studio supplies source availability and keeps command execution,
+the layout slots, focus and view changes in the current session.
+
 ### Application menu and Settings (#647)
 
 A feature can register an `ApplicationMenuSection` or add a `MenuPlacement`

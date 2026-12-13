@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon.Workspaces;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -7,18 +9,14 @@ public sealed partial class StudioWindow
     private const string ManageLayoutsCommand = "layout-manage";
 
     /// <summary>Names a saved layout may not take: the built-in layouts of the picker.</summary>
-    private static string[] BuiltInLayoutNames() => [ .. LayoutChoices().Select( choice => choice.Title ) ];
+    private static string[] BuiltInLayoutNames() => [ .. WorkspaceLayoutChoice.All.Select( choice => UiText.Lookup( choice.TitleKey ) ) ];
 
     private ImmutableArray<NamedWorkspaceLayout> SavedLayouts() => _runtime.NamedLayouts.Read( BuiltInLayoutNames() );
 
     internal IEnumerable<string> SavedLayoutNames() => SavedLayouts().Select( layout => layout.Name );
 
-    private static string LayoutCommand( WorkspaceLayoutKind kind ) => kind switch
-    {
-        WorkspaceLayoutKind.Edit => EditingLayout,
-        WorkspaceLayoutKind.PdfCompare => "layout-pdf",
-        _ => "layout-compare"
-    };
+    private static string LayoutCommand( WorkspaceLayoutKind kind ) =>
+        WorkspaceLayoutChoice.Active( Enum.IsDefined( kind ) ? kind : WorkspaceLayoutKind.Compare ).Id;
 
     /// <summary>
     /// Saves the current arrangement under a name the person gives. The layout is a preference: it holds panels, sizes and
@@ -51,7 +49,7 @@ public sealed partial class StudioWindow
             return;
         if ( layout.Kind == WorkspaceLayoutKind.Edit )
         {
-            RememberEditingArrangement( EditingLayout );
+            RememberEditingArrangement( WorkspaceLayoutChoice.Edit );
         }
 
         CaptureWorkspaceReading();

@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
 
@@ -112,6 +113,6 @@ public sealed partial class StudioWindow
     /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>
     private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor ) =>
         descriptor.Mode == WorkMode.Compare
-            ? ChangeWorkspaceLayoutAsync( State.ThreeWay && WorkspaceLayoutUnavailable( "layout-pdf" ) is null ? "layout-pdf" : "layout-compare" )
-            : OpenEditingArrangementAsync( EditingArrangements.First( entry => entry.Arrangement == descriptor.Arrangement ).Command );
+            ? ChangeWorkspaceLayoutAsync( State.ThreeWay && CanUsePdfLayout ? "layout-pdf" : "layout-compare" )
+            : OpenEditingArrangementAsync( WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, descriptor.Arrangement ).Id );
 }

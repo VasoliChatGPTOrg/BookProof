@@ -1,6 +1,7 @@
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
 
@@ -500,10 +501,12 @@ public sealed partial class StudioWindow
         ShowBottomDivider( editor, true );
     }
 
+    private bool CanUsePdfLayout => Session.Project.Before is not null && Session.Project.After is not null && !Session.Project.PdfContent.IsDefault;
+
     private string? WorkspaceLayoutUnavailable( string command ) => command switch
     {
         "layout-edit" => Session.Project.After is null ? UiText.OpenARevisionEPUBForTheEditLayout : null,
-        "layout-pdf" => Session.Project.Before is null || Session.Project.After is null || Session.Project.PdfContent.IsDefault ? UiText.OpenOriginalRevisionAndPDFSourcesForThePDF : null,
+        "layout-pdf" => CanUsePdfLayout ? null : UiText.OpenOriginalRevisionAndPDFSourcesForThePDF,
         "layout-compare" or "layout-save" => Session.Project.Before is null && Session.Project.After is null ? UiText.OpenABookSourceBeforeUsingOrSavingA : null,
         _ => null
     };
@@ -542,9 +545,9 @@ public sealed partial class StudioWindow
     {
         if ( Refused( WorkspaceLayoutUnavailable( command ) ) )
             return;
-        if ( command == EditingLayout )
+        if ( command == WorkspaceLayoutChoice.Edit )
         {
-            RememberEditingArrangement( EditingLayout );
+            RememberEditingArrangement( command );
         }
 
         CaptureWorkspaceReading();
@@ -558,11 +561,14 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.LayoutStoredInThisProjectSaveProjectToPersist, LayoutTitle( current ) );
             return;
         }
-        var kind = LayoutTarget( command, current );
-        var custom = command != "layout-reset" && State.LayoutPresets.TryGetValue( kind, out _ );
-        var preset = custom ? WorkspaceLayouts.Normalize( State.LayoutPresets[ kind ], kind ) : WorkspaceLayouts.Default( kind );
+        var reset = command == "layout-reset";
+        var kind = reset
+            ? WorkspaceLayoutChoice.ResetTarget( current, Session.Project.After is not null, CanUsePdfLayout )
+            : WorkspaceLayoutChoice.Target( command, current );
+        var custom = State.LayoutPresets.TryGetValue( kind, out var saved ) && !reset;
+        var preset = custom ? WorkspaceLayouts.Normalize( saved, kind ) : WorkspaceLayouts.Default( kind );
         await ApplyLayoutPresetAsync( kind, preset );
-        GlobalStatus.Text = command == "layout-reset" ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
+        GlobalStatus.Text = reset ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
     /// <summary>Arranges the workspace as a preset describes: panels, source views, tool sizes, docking and the ribbon.</summary>
@@ -580,21 +586,6 @@ public sealed partial class StudioWindow
             SelectRibbonTab( preset.RibbonTab );
             SetRibbonCollapsed( preset.RibbonCollapsed );
         }
-    }
-
-    /// <summary>The layout a command opens; resetting a layout whose books or scan are missing falls back to Compare.</summary>
-    private WorkspaceLayoutKind LayoutTarget( string command, WorkspaceLayoutKind current )
-    {
-        var kind = command switch
-        {
-            "layout-edit" => WorkspaceLayoutKind.Edit,
-            "layout-pdf" => WorkspaceLayoutKind.PdfCompare,
-            "layout-compare" => WorkspaceLayoutKind.Compare,
-            _ => current
-        };
-        if ( command != "layout-reset" )
-            return kind;
-        return kind == WorkspaceLayoutKind.Edit && Session.Project.After is null || kind == WorkspaceLayoutKind.PdfCompare && WorkspaceLayoutUnavailable( "layout-pdf" ) is not null ? WorkspaceLayoutKind.Compare : kind;
     }
 
     /// <summary>Applies the preset's work mode, pins, Inspector visibility, pane weights and docking.</summary>

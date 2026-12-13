@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
 
@@ -214,16 +215,11 @@ public sealed partial class StudioWindow
     {
         if ( id == "layout-custom" )
         {
-            await ChangeWorkspaceLayoutAsync( WorkspaceLayouts.Current( State ) switch
-            {
-                WorkspaceLayoutKind.PdfCompare => "layout-pdf",
-                WorkspaceLayoutKind.Compare => "layout-compare",
-                _ => "layout-edit"
-            } );
+            await ChangeWorkspaceLayoutAsync( LayoutCommand( WorkspaceLayouts.Current( State ) ) );
             return;
         }
 
-        await ChangeWorkspaceLayoutAsync( EditingLayout );
+        await ChangeWorkspaceLayoutAsync( WorkspaceLayoutChoice.Edit );
         RememberEditingArrangement( id );
         await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
         if ( id is "layout-proofreading" or "layout-validation" )

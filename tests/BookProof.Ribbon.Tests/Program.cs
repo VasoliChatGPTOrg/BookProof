@@ -1,6 +1,7 @@
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Workspaces;
 
 var passed = 0;
 
@@ -78,6 +79,53 @@ Check( Matches( context, StudioRibbonTab.Source ), "A source caret with no eleme
 context.Update( null, false );
 
 Check( Matches( context ), "Leaving the document clears every contextual tab" );
+
+// #647 and #357 (1a50e28a, f579a83e). The same ordered choices drive picker previews,
+// saved name reservations and the active caption after reopening a project.
+var choices = WorkspaceLayoutChoice.All;
+
+Check( choices.Select( item => ( item.Id, item.TitleKey ) ).SequenceEqual(
+    [ ( "layout-edit", "RibbonEditing" ),
+        ( "layout-reading", "RibbonReading" ),
+        ( "layout-source", "RibbonSourceEditing" ),
+        ( "layout-proofreading", "RibbonProofreading" ),
+        ( "layout-compare", "RibbonFullComparison" ),
+        ( "layout-pdf", "RibbonThreeWayComparison" ),
+        ( "layout-validation", "Validation" ) ] ),
+    "The picker retains the seven commands and localized title keys in display order" );
+
+Check( choices.Select( item => ( item.Navigator, item.Editors, item.Inspector, item.Bottom ) ).SequenceEqual(
+    [ ( true, 1, true, false ),
+        ( false, 1, false, false ),
+        ( true, 2, false, false ),
+        ( false, 1, true, false ),
+        ( false, 2, false, true ),
+        ( false, 3, false, true ),
+        ( false, 1, false, true ) ] ),
+    "Layout previews retain each editor, navigator, inspector and bottom panel" );
+
+foreach ( var arrangement in Enum.GetValues<EditingArrangement>() )
+{
+    var selected = WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, arrangement );
+    Check( WorkspaceLayoutChoice.ArrangementFor( selected.Id ) == arrangement &&
+        WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Compare, arrangement ).Id == "layout-compare" &&
+        WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.PdfCompare, arrangement ).Id == "layout-pdf",
+        $"Only Edit restores the {arrangement} arrangement" );
+}
+
+Check( WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, ( EditingArrangement ) int.MaxValue ).Id == "layout-edit" &&
+    WorkspaceLayoutChoice.ArrangementFor( "unknown" ) == EditingArrangement.Editing, "Unknown arrangements return to the editing layout" );
+
+// #647. Preserve the reset behavior extracted in 800324dd, including a removed scan.
+Check( WorkspaceLayoutChoice.ResetTarget( WorkspaceLayoutKind.Edit, false, false ) == WorkspaceLayoutKind.Compare &&
+    WorkspaceLayoutChoice.ResetTarget( WorkspaceLayoutKind.PdfCompare, true, false ) == WorkspaceLayoutKind.Compare &&
+    WorkspaceLayoutChoice.ResetTarget( WorkspaceLayoutKind.PdfCompare, true, true ) == WorkspaceLayoutKind.PdfCompare &&
+    WorkspaceLayoutChoice.ResetTarget( WorkspaceLayoutKind.Edit, true, false ) == WorkspaceLayoutKind.Edit,
+    "Reset falls back to Compare only when the current layout lost a required source" );
+
+Check( choices.All( choice => WorkspaceLayoutChoice.Target( choice.Id, WorkspaceLayoutKind.Compare ) == choice.Kind ) &&
+    WorkspaceLayoutChoice.Target( "layout-custom", WorkspaceLayoutKind.PdfCompare ) == WorkspaceLayoutKind.PdfCompare,
+    "The layout command and the selected preview use one target" );
 
 // #647: registration must work in a feature referencing only the ribbon package. Composition may
 // run before the language is chosen and must not eagerly render buttons or materialize their captions.
