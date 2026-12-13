@@ -4,8 +4,16 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Review;
 
 /// <summary>Live input from a view. Only a preview, never a lazy view enumeration, survives the confirmation dialog.</summary>
-public sealed record ReviewQueue( Comparison? Comparison, bool IsCurrent, TextChange? Focus, string? Correction,
-    int Filter, string Query, int VisibleCount, IEnumerable<TextChange> Visible, IEnumerable<TextChange> Selected )
+public sealed record ReviewQueue( Comparison? Comparison,
+    bool IsCurrent,
+    TextChange? Focus,
+    string? Correction,
+    int Filter,
+    string Query,
+    int VisibleCount,
+    IEnumerable<TextChange> Visible,
+    IEnumerable<TextChange> Selected,
+    int SelectedIndex = - 1 )
 {
     internal ComparedFile? CurrentFile => Focus is null ? null : Comparison?.FileOf( Focus );
 
@@ -77,6 +85,8 @@ public sealed class ReviewSession : ISessionParticipant<EditingSession>
     private EditingSession? _session;
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
+
+    internal WorkspaceState? Workspace => _session?.Workspace;
 
     internal EditingSession? ComparisonSession =>
         _session is { Project: { Before: not null, After: not null } } ? _session : null;

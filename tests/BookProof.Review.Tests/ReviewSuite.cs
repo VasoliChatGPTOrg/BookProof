@@ -223,6 +223,88 @@ internal sealed class ReviewSuite : BookFixtureSuite
             Check( await pending is null && !notified );
         } );
 
+        // #646 and #471. Absolute endpoints and relative steps differ when Ctrl-click cleared the selection.
+        await WithQueue( "Visible navigation respects both endpoints and refuses an empty queue",
+            async ( decisions, _, view ) =>
+        {
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ChangeQueueCommands commands = new( () => decisions, () => view, key => key );
+            var status = "";
+            var group = commands.Register( router, Select, ( message, _ ) => status = message, () =>
+            {
+            }, _ => Task.CompletedTask );
+            Check( group.Length == 8 && !router.HasHandler( "next-extra" ) );
+            var last = view.VisibleCount - 1;
+            Check( last > 0 );
+            foreach ( var ( id, index ) in new[]
+            {
+                ( "first-change", 0 ), ( "previous", last ), ( "next", 0 ), ( "last-change", last )
+            } )
+            {
+                view = view with
+                {
+                    SelectedIndex = - 1
+                };
+                Check( await router.ExecuteAsync( id ) is null && view.SelectedIndex == index );
+            }
+
+            Check( await router.ExecuteAsync( "next" ) is null && status == "LastVisibleChange" );
+            Check( await router.ExecuteAsync( "first-change" ) is null );
+            Check( await router.ExecuteAsync( "previous" ) is null && status == "FirstVisibleChange" );
+            view = view with
+            {
+                VisibleCount = 0,
+                Focus = null,
+                SelectedIndex = - 1,
+                Visible = []
+            };
+            Check( await router.ExecuteAsync( "previous" ) == "NoChangesMatchTheCurrentFilters" );
+            Check( await router.ExecuteAsync( "reviewed" ) == "SelectAVisibleChangeFirst" );
+            return;
+
+            Task Select( int index )
+            {
+                view = view with
+                {
+                    SelectedIndex = index
+                };
+                return Task.CompletedTask;
+            }
+        } );
+
+        // #646 and #648. A pending skip is a project edit. Publish the whole decision before notifying subscribers.
+        await WithQueue( "Skipping and reopening a difference publish one consistent decision at a time",
+            async ( decisions, session, view ) =>
+        {
+            var key = view.Focus!.Fingerprint;
+            List<( bool Reviewed, bool Skipped )> changes = [];
+            session.Changed += ( _, _ ) => changes.Add( ( session.Project.Reviewed.Contains( key ), session.Workspace.SkippedChanges.Contains( key ) ) );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ChangeQueueCommands commands = new( () => decisions, () => view, name => name );
+            ReviewQueueCursor? saved = null;
+            commands.Register( router, _ => Task.CompletedTask, ( _, _ ) =>
+            {
+            }, () =>
+            {
+            }, cursor =>
+            {
+                saved = cursor;
+                return Task.CompletedTask;
+            } );
+            Check( await router.ExecuteAsync( "mark-unresolved" ) == "ChangeAlreadyUnresolved" );
+            Check( await router.ExecuteAsync( "skip-change" ) is null );
+            var remaining = view.Visible.Skip( 1 ).ToArray();
+            Check( saved?.After( remaining, null ) == remaining.First() );
+            Check( await router.ExecuteAsync( "reviewed" ) is null );
+            Check( await router.ExecuteAsync( "skip-change" ) is null );
+            Check( await router.ExecuteAsync( "mark-unresolved" ) is null );
+            Check( changes.SequenceEqual( [ ( false, true ), ( true, false ), ( false, true ), ( false, false ) ] ) );
+            var grouped = session.Workspace.GroupChangesByFile;
+            Check( await router.ExecuteAsync( "group-changes-file" ) is null && session.Workspace.GroupChangesByFile != grouped );
+            decisions.Dispose();
+            Check( await router.ExecuteAsync( "skip-change" ) == "SelectAVisibleChangeFirst" && changes.Count == 4 );
+        } );
+
         return Complete();
 
         static Task<Book> QueueBook( string first, string last ) =>

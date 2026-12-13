@@ -26,6 +26,15 @@ internal sealed partial class GuiSuite
     /// <summary>Two navigation books whose revision changes one word in each chapter, open in Compare.</summary>
     private StudioWindow OpenTwoChangeComparison() => OpenNavigationComparison( ( "book.xhtml", "OCR error", "OCR mistake" ), ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ) );
 
+    // #323 and #646. Keep the cross-file order from d848807a for both selection and skip navigation.
+    private ( StudioWindow Studio, ListBox List ) OpenThreeChangeComparison()
+    {
+        var studio = OpenNavigationComparison( ( "book.xhtml", "OCR error", "OCR mistake" ), ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ),
+            ( "second.xhtml", "Paragraph 30:", "Paragraph thirty:" ) );
+        var list = Find<ListBox>( studio, "StudioChanges" );
+        return ( studio, list );
+    }
+
     /// <summary>The two-change comparison with its first change selected through Next.</summary>
     private ( StudioWindow Studio, ListBox List, TextChange First ) OpenFirstOfTwoChanges()
     {
@@ -65,6 +74,38 @@ internal sealed partial class GuiSuite
 
     private void SkippedChangeChecks()
     {
+        // #646 and #471. Absolute navigation has a destination even after Ctrl-click clears the selection.
+        Test( "First and last go to their own endpoints when no difference is selected",
+            () =>
+        {
+            var studio = OpenTwoChangeComparison();
+            var list = Find<ListBox>( studio, "StudioChanges" );
+            Check( list.ItemCount == 2 );
+            foreach ( var ( id, target ) in new[]
+            {
+                ( "first-change", 0 ), ( "last-change", 1 ), ( "previous", 1 ), ( "next", 0 )
+            } )
+            {
+                list.SelectedIndex = - 1;
+                Execute( studio, id );
+                Check( list.SelectedIndex == target, id );
+            }
+        } );
+
+        // #646 and #324. Filtering out a skipped item must not advance twice past its successor.
+        Test( "Skipping in the pending queue selects the following visible difference",
+            () =>
+        {
+            var ( studio, list ) = OpenThreeChangeComparison();
+            Execute( studio, "review-filter-pending" );
+            var changes = list.Items.OfType<TextChange>().ToArray();
+            Check( changes.Length == 3 );
+            list.SelectedIndex = 0;
+            Execute( studio, "skip-change" );
+            Check( list.ItemCount == 2 && list.SelectedItem is TextChange next && next.Fingerprint == changes[ 1 ].Fingerprint );
+            Check( studio.State.SkippedChanges.SequenceEqual( [ changes[ 0 ].Fingerprint ] ) );
+        } );
+
         Test( "A right-clicked difference offers the ribbon's review commands with their state and runs them on that difference",
             () =>
         {

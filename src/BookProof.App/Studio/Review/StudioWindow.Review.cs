@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
@@ -268,66 +269,39 @@ public sealed partial class StudioWindow
         }
     }
 
-    private async Task MoveLiveChangeAsync( int delta )
-    {
-        var list = _navigation.Changes.Results;
-        if ( list.ItemCount == 0 )
-        {
-            GlobalStatus.Text = UiText.NoChangesMatchTheCurrentFilters;
-            return;
-        }
-        var next = list.SelectedIndex < 0 ? delta < 0 ? list.ItemCount - 1 : 0 : Math.Clamp( list.SelectedIndex + delta, 0, list.ItemCount - 1 );
-        if ( next == list.SelectedIndex )
-        {
-            GlobalStatus.Text = delta < 0 ? UiText.FirstVisibleChange : UiText.LastVisibleChange;
-            return;
-        }
-        list.SelectedIndex = next;
-        if ( list.SelectedItem is not null )
-        {
-            list.ScrollIntoView( list.SelectedItem );
-        }
-
-        await SelectedChangeTask;
-    }
-
     private ImmutableArray<string> _changeNavigationCommands = [];
 
     private void RegisterChangeNavigation()
     {
-        _commandRouter.Register( "first-change", () => MoveLiveChangeAsync( - _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
-        _commandRouter.Register( "last-change", () => MoveLiveChangeAsync( _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
-        _commandRouter.Register( SkipChangeCommand, SkipLiveChangeAsync, VisibleChangeUnavailable );
-        _commandRouter.Register( MarkUnresolvedCommand, MarkLiveChangeUnresolved, MarkUnresolvedUnavailable );
+        ChangeQueueCommands commands = new( () => Decisions, CurrentReviewQueue, UiText.Lookup );
+        _changeNavigationCommands = commands.Register( _commandRouter, SelectAsync, Status, () => FilterLiveChanges(), RefreshAsync );
+        return;
+
+        Task SelectAsync( int index )
+        {
+            _navigation.Changes.Results.SelectedIndex = index;
+            return RevealQueueSelectionAsync();
+        }
+
+        void Status( string message, int? number ) =>
+            GlobalStatus.Text = number is { } value ? UiText.Format( message, value ) : message;
+
+        Task RefreshAsync( ReviewQueueCursor? cursor )
+        {
+            FilterLiveChanges( cursor is null );
+            UpdateFileCommands();
+            return cursor is null ? Task.CompletedTask : FollowQueueAsync( cursor );
+        }
     }
 
     private void RegisterComparisonCommands()
     {
-        _commandRouter.Register( "group-changes-file", () =>
-        {
-            State.GroupChangesByFile = !State.GroupChangesByFile;
-            FilterLiveChanges();
-        } );
+        RegisterChangeNavigation();
         RegisterComparisonOptionCommands();
         RegisterUniformComparisonCommands();
         DescribeMergeDirections();
-        _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
-        _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
-        _changeNavigationCommands = _commandRouter.RegisterGroup( RegisterChangeNavigation );
         RegisterDecisionCommands();
         RegisterReviewReportCommand();
-        _commandRouter.Register( "reviewed",
-            () =>
-        {
-            if ( _liveChange is null )
-                return;
-            Session.MarkReviewed( _liveChange, !Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) );
-            State.SkippedChanges.Remove( _liveChange.Fingerprint );
-            FilterLiveChanges();
-            UpdateLiveCorrection();
-            UpdateFileCommands();
-        },
-            VisibleChangeUnavailable );
         _commandRouter.Register( "validation",
             async () =>
         {
@@ -382,56 +356,7 @@ public sealed partial class StudioWindow
     private string? ComparisonContentUnavailable() =>
         Session.Project.After is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null;
 
-    private string? ChangeQueueUnavailable() => _navigation.Changes.Results.ItemCount == 0 ? UiText.NoChangesMatchTheCurrentFilters : null;
-
     private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
 
     private static string ReviewStateLabel( bool reviewed ) => reviewed ? UiText.Reviewed : UiText.Pending;
-
-    private const string SkipChangeCommand = "skip-change";
-    private const string MarkUnresolvedCommand = "mark-unresolved";
-
-    private string? MarkUnresolvedUnavailable() => VisibleChangeUnavailable() ?? ( _liveChange is { } change
-        && ( Session.Project.Reviewed.Contains( change.Fingerprint ) || State.SkippedChanges.Contains( change.Fingerprint ) ) ? null : UiText.ChangeAlreadyUnresolved );
-
-    /// <summary>
-    /// Clears the reviewed or skipped decision of the selected difference so it counts as unresolved again. Accepted text
-    /// and every other edit stay in the books; only the decision is removed.
-    /// </summary>
-    private void MarkLiveChangeUnresolved()
-    {
-        if ( _liveChange is not { } change )
-            return;
-        Session.MarkReviewed( change, false );
-        State.SkippedChanges.Remove( change.Fingerprint );
-        FilterLiveChanges();
-        UpdateLiveCorrection();
-        UpdateFileCommands();
-        GlobalStatus.Text = UiText.Format( UiText.ChangeMarkedUnresolved, change.Number );
-    }
-
-    /// <summary>
-    /// Marks the selected difference as skipped, which is neither reviewed nor pending, and moves to the next visible
-    /// difference. Skipping never changes either book, and the state is saved with the project's workspace.
-    /// </summary>
-    private async Task SkipLiveChangeAsync()
-    {
-        if ( _liveChange is not { } change )
-            return;
-        if ( Session.Project.Reviewed.Contains( change.Fingerprint ) )
-        {
-            Session.MarkReviewed( change, false );
-        }
-
-        if ( !State.SkippedChanges.Contains( change.Fingerprint ) )
-        {
-            State.SkippedChanges.Add( change.Fingerprint );
-        }
-
-        FilterLiveChanges();
-        UpdateLiveCorrection();
-        UpdateFileCommands();
-        await MoveLiveChangeAsync( 1 );
-        GlobalStatus.Text = UiText.Format( UiText.ChangeSkipped, change.Number );
-    }
 }

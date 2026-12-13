@@ -10,9 +10,7 @@ internal sealed partial class GuiSuite
         Test( "Review selected changes previews exactly the selected visible identities across files, cancels when the selection changes and undoes as one decision",
             () =>
         {
-            var studio = OpenNavigationComparison( ( "book.xhtml", "OCR error", "OCR mistake" ), ( "second.xhtml", "Paragraph 20:", "Paragraph twenty:" ),
-                ( "second.xhtml", "Paragraph 30:", "Paragraph thirty:" ) );
-            var list = Find<ListBox>( studio, "StudioChanges" );
+            var ( studio, list ) = OpenThreeChangeComparison();
             var all = list.Items.OfType<TextChange>().ToArray();
             Check( all.Length == 3, "The fixture did not produce three changes" );
             var ( books, revision ) = SnapshotBooks( studio );

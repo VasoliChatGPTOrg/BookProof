@@ -1,3 +1,5 @@
+using Vipl.BookProof.Review;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -53,23 +55,32 @@ public sealed partial class StudioWindow
 
         GlobalStatus.Text = action == ChangeReviewAction.RestoreOriginal ? UiText.OriginalTextRestored :
             result.ContentChanged ? UiText.CorrectionApplied : UiText.CorrectionUnchanged;
-        if ( !advance )
-            return;
-        var queue = _navigation.Changes.Results;
-        var visible = queue.Items.OfType<TextChange>().ToArray();
-        queue.SelectedItem = cursor.After( visible, _liveChange );
-        if ( queue.SelectedItem is not null )
+        if ( advance )
         {
-            queue.ScrollIntoView( queue.SelectedItem );
+            await FollowQueueAsync( cursor );
         }
-
-        await SelectedChangeTask;
     } );
+
+    private Task FollowQueueAsync( ReviewQueueCursor cursor )
+    {
+        var queue = _navigation.Changes.Results;
+        queue.SelectedItem = cursor.After( queue.Items.OfType<TextChange>().ToArray(), _liveChange );
+        return RevealQueueSelectionAsync();
+    }
+
+    private Task RevealQueueSelectionAsync()
+    {
+        var list = _navigation.Changes.Results;
+        if ( list.SelectedItem is not null )
+        {
+            list.ScrollIntoView( list.SelectedItem );
+        }
+        return SelectedChangeTask;
+    }
 
     private void UpdateReviewCommandAvailability()
     {
         UpdateCommandAvailability( _changeNavigationCommands );
         UpdateCommandAvailability( _decisionCommands );
-        UpdateCommandAvailability( [ "reviewed" ] );
     }
 }

@@ -30,7 +30,8 @@ public sealed partial class StudioWindow
             changes.Query.Text ?? "",
             changes.Results.ItemCount,
             changes.Results.Items.OfType<TextChange>(),
-            changes.Results.SelectedItems?.OfType<TextChange>() ?? [] );
+            changes.Results.SelectedItems?.OfType<TextChange>() ?? [],
+            changes.Results.SelectedIndex );
     }
 
     private Task AcceptReviewBatchAsync( ReviewBatchScope scope ) => _reviewBatches.RunAsync( async work =>

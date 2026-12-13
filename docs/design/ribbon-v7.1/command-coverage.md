@@ -354,10 +354,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Comparison / Diff options / Ignore whitespace | `ignore-whitespace` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
 | Comparison / Diff options / Style comparison | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
 | Comparison / Diff options / HTML structure | `source-diff` | Required sources and current difference for review | `StudioWindow.SourceComparison` | Implemented |
-| Changes / First change | `first-change` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
-| Changes / Previous change | `previous` | Required sources and current difference for review | `StudioWindow.Review` | Implemented |
-| Changes / Next change | `next` | Required sources and current difference for review | `StudioWindow.Review` | Implemented |
-| Changes / Last change | `last-change` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
+| Changes / First change | `first-change` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
+| Changes / Previous change | `previous` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
+| Changes / Next change | `next` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
+| Changes / Last change | `last-change` | At least one visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
 | Changes / Change status / All changes | `review-filter-all` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
 | Changes / Change status / Unresolved | `review-filter-pending` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
 | Changes / Change status / Confirmed | `review-filter-reviewed` | Required sources and current difference for review | `StudioWindow.RibbonCommands` | Implemented |
@@ -371,8 +371,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Review / Confirm change | `accept` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
 | Review / Restore original | `restore` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
 | Review / Edit manually | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
-| Review / Skip change | `skip-change` | Comparison | `StudioWindow.Review` | Implemented [#321](https://github.com/VasoliChatGPTOrg/BookProof/issues/321) |
-| Review / Mark unresolved | `mark-unresolved` | Comparison | `StudioWindow.Review` | Implemented [#322](https://github.com/VasoliChatGPTOrg/BookProof/issues/322) |
+| Review / Skip change | `skip-change` | Selected visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented [#321](https://github.com/VasoliChatGPTOrg/BookProof/issues/321) |
+| Review / Mark unresolved | `mark-unresolved` | Selected reviewed or skipped change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented [#322](https://github.com/VasoliChatGPTOrg/BookProof/issues/322) |
 | Batch / Batch review / Selected changes | `batch-selected` | Comparison | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented [#323](https://github.com/VasoliChatGPTOrg/BookProof/issues/323) |
 | Batch / Batch review / Visible changes | `accept-visible` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
@@ -392,7 +392,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Workspace and source lock / All text scope | `compare-all` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
 | Workspace and source lock / Ignore soft hyphens | `ignore-soft-hyphens` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
 | Workspace and source lock / Include hidden source text | `include-hidden` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented |
-| Workspace and source lock / Toggle reviewed | `reviewed` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
+| Workspace and source lock / Toggle reviewed | `reviewed` | Selected visible change | `ChangeQueueCommands`, `StudioWindow.Review` | Implemented |
 | Workspace and source lock / Mark verified against scan | `verify-pdf` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 
 ## View

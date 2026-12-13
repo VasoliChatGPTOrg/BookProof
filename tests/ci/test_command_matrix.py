@@ -51,6 +51,7 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
+                             ('BookProof.Review/ChangeQueueCommands', '('),
                              ('BookProof.Review/ComparisonCommands', '('),
                              ('BookProof.Review/ReviewCommands', '('),
                              ('BookProof.Synchronization/SyncCommands', '('),
@@ -182,6 +183,24 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_pdf_commands(edited))
+
+    def test_queue_actions_require_the_exact_bindings_and_availability_group(self):
+        # #646, #471 and #632. Include both ribbon-only endpoints and all six palette actions.
+        owner, panel, start = command_matrix.QUEUE_COMMANDS, command_matrix.PROBLEM_STARTUP, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Group', 'First', 'Last', 'Previous', 'Next', 'Skip', 'Unresolved', 'Reviewed')
+        expected = {'ChangeQueueCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_queue_commands(sources))
+        for name in names:
+            with self.subTest(name=name):
+                edited = sources[owner].replace('router.Register( ' + name + ',', 'router.Register( Other,')
+                bound = command_matrix.bound_queue_commands({**sources, owner: edited})
+                self.assertEqual(expected - {'ChangeQueueCommands.' + name}, bound)
+        for path, old in ((start, 'RegisterComparisonCommands();'), (panel, 'RegisterChangeNavigation();'),
+                          (panel, '_changeNavigationCommands ='), (panel, 'commands.Register( _commandRouter,')):
+            with self.subTest(old=old):
+                edited = sources[path].replace(old, '// ' + old)
+                self.assertFalse(command_matrix.bound_queue_commands({**sources, path: edited}))
 
     def test_comparison_settings_keep_exact_scope_and_normalization_actions(self):
         # #646, #471 and #632. The f2f414a9 command list now has individual registrations.

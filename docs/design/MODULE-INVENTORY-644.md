@@ -1588,6 +1588,29 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Visible change navigation (#646, #321, #322, #367)
+
+Review registers six palette commands and the existing First and Last
+ribbon commands. Grouping changes the workspace order. Previous and
+Next retain Alt+Up and Alt+Down. With no selection, Previous starts
+at the end and Next at the beginning. First and Last always select
+their own endpoints.
+
+Skipping uses the same queue cursor as a correction. It captures the
+visible order before the decision and selects the next surviving change
+after filtering. This prevents advancing twice when the skipped change
+leaves the pending queue. A skip sets the workspace state before the
+session notifies subscribers. Toggling Reviewed or marking a change
+unresolved clears its skipped state before that same notification.
+
+The host scrolls the selection into view and awaits the selected change.
+It translates status and refreshes every command in the registered group.
+
+Against `88909014` the affected host files go from 9,320 syntax tokens
+and 870 code lines to 8,648 and 803. Including Review gives 10,081 to
+10,594 tokens and 957 to 1,025 lines. The 95th percentile holds at 26
+tokens per line with one above the density limit before and after.
+
 ### Comparison settings (#646, #319, #471)
 
 Review registers seven actions for text scope, normalization and

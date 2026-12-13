@@ -1,9 +1,12 @@
-namespace Vipl.BookProof.App.Review;
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
 
-/// <summary>Retains the visible queue order across a correction, including grouping and active filters.</summary>
-internal sealed record ReviewQueueCursor( ImmutableArray<string> Following, ImmutableArray<string> Preceding )
+namespace Vipl.BookProof.Review;
+
+/// <summary>Retains the visible queue order across a correction or a skipped change, including grouping and active filters.</summary>
+public sealed record ReviewQueueCursor( ImmutableArray<string> Following, ImmutableArray<string> Preceding )
 {
-    internal static ReviewQueueCursor Capture( IEnumerable<TextChange> visible, TextChange selected )
+    public static ReviewQueueCursor Capture( IEnumerable<TextChange> visible, TextChange selected )
     {
         var queue = visible.ToArray();
         var index = Array.FindIndex( queue, change => change.Fingerprint == selected.Fingerprint );
@@ -13,7 +16,7 @@ internal sealed record ReviewQueueCursor( ImmutableArray<string> Following, Immu
             [ .. queue.Take( Math.Max( 0, index ) ).Reverse().Select( change => change.Fingerprint ) ] );
     }
 
-    internal TextChange? After( IReadOnlyList<TextChange> visible, TextChange? retained )
+    public TextChange? After( IReadOnlyList<TextChange> visible, TextChange? retained )
     {
         var current = visible.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
         return Following.Select( current.GetValueOrDefault ).OfType<TextChange>().FirstOrDefault()

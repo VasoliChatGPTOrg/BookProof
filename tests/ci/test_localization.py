@@ -133,6 +133,11 @@ def pdf_command_keys():
     return module_command_keys('BookProof.PdfEvidence/PdfCommands.cs') | module_command_keys('BookProof.PdfEvidence/PdfEvidenceSession.cs')
 
 
+def change_queue_keys():
+    """#646 and #477. Resolve navigation labels, boundaries and decisions in the active UI language."""
+    return module_command_keys('BookProof.Review/ChangeQueueCommands.cs')
+
+
 def comparison_setting_keys():
     """#646 and #477. Compare settings require an original and a revision regardless of workspace."""
     return module_command_keys('BookProof.Review/ComparisonCommands.cs')
@@ -228,7 +233,7 @@ DYNAMIC_KEY_RULES = {
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys),
 }
 
 
@@ -246,6 +251,15 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue(titles <= keys)
         self.assertTrue({'WaitForTheFileWriteBeforeReplacingTheSource', 'PdfRegionNeedsSinglePage',
                          'OpenAnOriginalPDFFirst', 'NoExplicitAnchorsToReset'} <= keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_queue_labels_include_navigation_limits_and_decision_feedback(self):
+        # #646 and #477. Keep both directional limits and all translated messages available after the move.
+        keys = change_queue_keys()
+        self.assertEqual({'ToggleChangesGroupingByFile', 'PreviousChange', 'NextChange', 'ToggleReviewedStatus',
+                          'RibbonSkipChange', 'RibbonMarkUnresolved', 'FirstVisibleChange', 'LastVisibleChange',
+                          'ChangeSkipped', 'ChangeMarkedUnresolved', 'NoChangesMatchTheCurrentFilters',
+                          'SelectAVisibleChangeFirst', 'ChangeAlreadyUnresolved'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_comparison_setting_labels_include_both_sources_guard(self):

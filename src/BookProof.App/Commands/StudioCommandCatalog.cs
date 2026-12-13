@@ -45,6 +45,13 @@ internal static class StudioCommandCatalog
     private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey )> entries, string category ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category ) );
 
+    private static CommandShortcut? ChangeShortcut( string id ) => id switch
+    {
+        ChangeQueueCommands.Previous => new( Key.Up, ShortcutKeys.Alt ),
+        ChangeQueueCommands.Next => new( Key.Down, ShortcutKeys.Alt ),
+        _ => null
+    };
+
     private static CommandShortcut? SyncShortcut( string id ) =>
         id == SyncCommands.Now ? new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ) : null;
 
@@ -156,7 +163,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( PdfCommands.Verification, UiText.Compare ),
         .. FeatureEntries( PdfCommands.Reference, UiText.PDF ),
         .. FeatureEntries( PdfCommands.Clear, UiText.PDF ),
-        new( "group-changes-file", UiText.ToggleChangesGroupingByFile, UiText.Compare, Icon: "filter" ),
+        .. FeatureEntries( ChangeQueueCommands.Grouping, UiText.Compare ),
         new( "source-diff", UiText.CompareXhtmlAndCssSources, UiText.Compare, Icon: "code" ),
         new( "change-types", UiText.ChangeTypes, UiText.Compare, Icon: "validation" ),
         new( "source-format-options", UiText.SourceFormattingOptions, UiText.Source, Icon: "settings" ),
@@ -242,10 +249,9 @@ internal static class StudioCommandCatalog
         new( "whitespace", UiText.Whitespace, UiText.View, Icon: "typography" ),
         .. FeatureEntries( ComparisonCommands.Normalization, UiText.Compare ),
         .. FeatureEntries( ComparisonCommands.Content, UiText.Compare ),
-        new( "previous", UiText.PreviousChange, UiText.Compare, new( Key.Up, ShortcutKeys.Alt ), Tone: CommandTone.Accent, Icon: "previous" ),
-        new( "next", UiText.NextChange, UiText.Compare, new( Key.Down, ShortcutKeys.Alt ), Tone: CommandTone.Accent, Icon: "next" ),
-        new( "reviewed", UiText.ToggleReviewedStatus, UiText.Compare, Tone: CommandTone.Accent, Icon: "reviewed" ),
-        new( "skip-change", UiText.RibbonSkipChange, UiText.Compare, Icon: "next" ),
+        .. ChangeQueueCommands.Navigation.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.Compare, ChangeShortcut( command.Id ), Tone: CommandTone.Accent, Icon: command.Icon ) ),
+        .. FeatureEntries( ChangeQueueCommands.Skipping, UiText.Compare ),
         .. FeatureEntries( PdfCommands.Sources, UiText.Compare ),
         new( "remove-original-source", UiText.RibbonRemoveOriginalOcrSource, UiText.Compare, Icon: "trash" ),
         new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, Icon: "trash" ),
@@ -270,7 +276,7 @@ internal static class StudioCommandCatalog
         new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, Icon: "restore" ),
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, Icon: "edit" ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, Icon: "restore" ),
-        new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
+        .. FeatureEntries( ChangeQueueCommands.Reset, UiText.Compare ),
         .. ReviewCommands.Acceptance.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Compare, Tone: CommandTone.Success, Icon: command.Icon ) ),
         .. FeatureEntries( ReviewCommands.Corrections, UiText.Compare ),

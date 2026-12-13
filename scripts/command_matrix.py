@@ -43,6 +43,9 @@ SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new Comma
 SOURCE_IDS = 'SourceCommands.Definitions'
 PDF_COMMANDS = ROOT / 'src/BookProof.PdfEvidence/PdfCommands.cs'
 PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
+QUEUE_COMMANDS = ROOT / 'src/BookProof.Review/ChangeQueueCommands.cs'
+QUEUE_PROJECTION = ('.. ChangeQueueCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
+                    '            UiText.Lookup( command.TitleKey ), UiText.Compare, ChangeShortcut( command.Id ), Tone: CommandTone.Accent, Icon: command.Icon ) ),')
 COMPARISON_COMMANDS = ROOT / 'src/BookProof.Review/ComparisonCommands.cs'
 COMPARISON_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.CompareOptions.cs'
 REVIEW_COMMANDS = ROOT / 'src/BookProof.Review/ReviewCommands.cs'
@@ -276,14 +279,22 @@ def bound_comparison_commands(sources):
     return exact_module_bindings(COMPARISON_COMMANDS, sources)
 
 
+def review_group(sources, owner, panel, registration, field):
+    """The comparison startup keeps each registered group of commands for availability updates."""
+    if not comparison_registration(sources, registration):
+        return set()
+    pattern = rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*{field} = \1\.Register\( _commandRouter,'
+    if not re.search(pattern, without_comments(sources[panel])):
+        return set()
+    return exact_module_bindings(owner, sources)
+
+
 def bound_review_commands(sources):
-    """The comparison startup binds decisions to the window router and keeps the registered IDs for refresh."""
-    if not comparison_registration(sources, 'RegisterDecisionCommands'):
-        return set()
-    panel = without_comments(sources[REVIEW_PANEL])
-    if not re.search(r'\bReviewCommands (\w+) = new\( [^;]+;\s*_decisionCommands = \1\.Register\( _commandRouter,', panel):
-        return set()
-    return exact_module_bindings(REVIEW_COMMANDS, sources)
+    return review_group(sources, REVIEW_COMMANDS, REVIEW_PANEL, 'RegisterDecisionCommands', '_decisionCommands')
+
+
+def bound_queue_commands(sources):
+    return review_group(sources, QUEUE_COMMANDS, PROBLEM_STARTUP, 'RegisterChangeNavigation', '_changeNavigationCommands')
 
 
 def bound_sync_commands(sources):
@@ -403,6 +414,9 @@ def feature_entries():
                                             (PDF_COMMANDS, 'Pages', 'PDF', False),
                                             (PDF_COMMANDS, 'Tools', 'PDF', False),
                                             (PDF_COMMANDS, 'RemoveAnchors', 'PDF', False),
+                                            (QUEUE_COMMANDS, 'Grouping', 'Compare', False),
+                                            (QUEUE_COMMANDS, 'Skipping', 'Compare', False),
+                                            (QUEUE_COMMANDS, 'Reset', 'Compare', False),
                                             (COMPARISON_COMMANDS, 'Normalization', 'Compare', False),
                                             (COMPARISON_COMMANDS, 'Content', 'Compare', False),
                                             (COMPARISON_COMMANDS, 'Differences', 'Compare', False),
@@ -462,6 +476,7 @@ def projected_commands():
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
+        QUEUE_PROJECTION: ('ChangeQueueCommands.Navigation', [(key, 'Compare') for key in portable_commands(QUEUE_COMMANDS, 'Navigation')]),
         REVIEW_PROJECTION: ('ReviewCommands.Acceptance', [(key, 'Compare') for key in portable_commands(REVIEW_COMMANDS, 'Acceptance')]),
         SYNC_PROJECTION: ('SyncCommands.Alignment', [(key, 'Synchronization') for key in portable_commands(SYNC_COMMANDS, 'Alignment')]),
         TAB_PROJECTION: ('DocumentTabCommands.Navigation', [(key, 'Documents') for key in portable_commands(TAB_COMMANDS, 'Navigation')]),
@@ -666,6 +681,8 @@ def rows():
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
     if commands := bound_pdf_commands(sources):
         registrations.setdefault(PDF_COMMANDS, set()).update(commands)
+    if commands := bound_queue_commands(sources):
+        registrations.setdefault(QUEUE_COMMANDS, set()).update(commands)
     if commands := bound_comparison_commands(sources):
         registrations.setdefault(COMPARISON_COMMANDS, set()).update(commands)
     if commands := bound_review_commands(sources):
