@@ -6,8 +6,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? PdfRegionUnavailable() => State.PdfView.Continuous ? UiText.PdfRegionNeedsSinglePage : !State.ThreeWay || State.Mode != WorkMode.Compare || Session.Project.PdfContent.IsDefault ? UiText.ShowTheOriginalPDFInThreeWayCompareFirst :
-        _scan.Rendering || _scan.RenderError is not null || _scan.Raster is null || _scan.RenderedPage != Session.Project.PdfPage || _scan.Identity is null ? UiText.WaitForTheSelectedPDFPageToRenderSuccessfully : null;
+    private bool PdfPageReady() => _scan is { Rendering: false, RenderError: null, Raster: not null, Identity: not null }
+        && _scan.RenderedPage == Session.Project.PdfPage;
 
     private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
         region.Page == Session.Project.PdfPage && region.IsValid( _scan.PageCount ) && string.Equals( region.SourceHash, _scan.Identity, StringComparison.OrdinalIgnoreCase ) );
@@ -25,9 +25,9 @@ public sealed partial class StudioWindow
 
     private async Task EditPdfRegionAsync( bool clear )
     {
-        if ( Refused( PdfRegionUnavailable() ) )
-            return;
         ActivatePdfSource();
+        var session = ScanSession;
+        var bytes = Session.Project.PdfContent;
         var hash = _scan.Identity!;
         var page = Session.Project.PdfPage;
         if ( clear )
@@ -40,7 +40,9 @@ public sealed partial class StudioWindow
         var candidate = await Dialogs.PdfRegionAsync( this, current, _scan.PageCount );
         if ( candidate is null || _closed )
             return;
-        if ( _scan.Identity != hash || Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _scan.PageCount ) )
+        if ( !ReferenceEquals( session, ScanSession ) || bytes != Session.Project.PdfContent || _scan.Identity != hash ||
+            Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( _scan.PageCount )
+            || CommandUnavailable( "pdf-reference-region" ) is not null )
         {
             GlobalStatus.Text = UiText.ThePDFChangedOrTheRectangleIsInvalidSelect;
             return;
@@ -93,19 +95,6 @@ public sealed partial class StudioWindow
         return Session.Project.PdfVerifications.Any( v => v.Fingerprint == _liveChange.Fingerprint || v.Scope == LiveComparison.Options.Scope && v.BeforeStart == _liveChange.BeforeStart && v.BeforeLength == _liveChange.BeforeLength && v.BeforePath == path );
     }
 
-    private string? PdfVerificationUnavailable()
-    {
-        if ( _liveChange is null )
-            return UiText.SelectACommittedChangeFirst;
-        if ( CurrentPdfVerification() is not null )
-            return null;
-        if ( PdfRegionUnavailable() is { } unavailable )
-            return unavailable;
-        if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
-            return UiText.ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification;
-        return VerificationContext( Session.Project.PdfPage ) is null ? UiText.ShowTheSelectedChangeSResolvedPhysicalPDFPage : null;
-    }
-
     private void UpdatePdfVerificationControls()
     {
         var proof = CurrentPdfVerification();
@@ -124,10 +113,14 @@ public sealed partial class StudioWindow
         }
     }
 
+    private void VerifySelectedChange()
+    {
+        TogglePdfVerification();
+        UpdateSelectedChangeDetails();
+    }
+
     private void TogglePdfVerification()
     {
-        if ( Refused( PdfVerificationUnavailable() ) )
-            return;
         if ( CurrentPdfVerification() is { } existing )
         {
             Session.ClearPdfVerification( existing.Fingerprint );

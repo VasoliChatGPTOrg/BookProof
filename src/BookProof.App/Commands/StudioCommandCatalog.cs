@@ -5,6 +5,7 @@ using Vipl.BookProof.Automation;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.Proofing;
 using Vipl.BookProof.Reading;
 using Vipl.BookProof.RichContent;
@@ -37,6 +38,9 @@ internal static class StudioCommandCatalog
     private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category,
         bool refreshOnContentChange = false ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: refreshOnContentChange ) );
+
+    private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey )> entries, string category ) =>
+        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category ) );
 
     private static CommandShortcut TabShortcut( string id )
     {
@@ -134,7 +138,7 @@ internal static class StudioCommandCatalog
         new( "tool-docking", UiText.DockFloatPinOrHideWorkspaceTools, UiText.Panels, Icon: "dock" ),
         new( "report", UiText.ExportValidationJSONReport, UiText.EPUB, Icon: "report" ),
         new( "show-blocking-error", UiText.GoToBlockingSaveOrExportError, UiText.Validation, Icon: "error" ),
-        new( "pdf-night-colors", UiText.TogglePDFNightColorsDisplayOnly, UiText.PDF, Icon: "pdf-source" ),
+        .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),
         new( "format-source", UiText.FormatXHTMLAttributesWithoutChangingText, UiText.EPUB, Icon: "format-source" ),
         new( "source-scope", UiText.RibbonSourceOperationScope, UiText.EPUB, Icon: "document" ),
@@ -143,9 +147,9 @@ internal static class StudioCommandCatalog
         new( "source-wrap", UiText.WrapSourceSelectionInAnInlineTag, UiText.EPUB, Icon: "code" ),
         new( "source-unwrap", UiText.UnwrapContainingSourceInlineElement, UiText.EPUB, Icon: "code" ),
         new( "source-rename", UiText.RenameContainingSourceTag, UiText.EPUB, Icon: "edit" ),
-        new( "verify-pdf", UiText.ToggleManualVerificationOfSelectedChangeAgainstPDF, UiText.Compare, Icon: "reviewed" ),
-        new( "pdf-reference-region", UiText.SetPDFReferenceRectangle, UiText.PDF, Icon: "page-anchor" ),
-        new( "pdf-clear-region", UiText.ClearPDFReferenceRectangle, UiText.PDF ),
+        .. FeatureEntries( PdfCommands.Verification, UiText.Compare ),
+        .. FeatureEntries( PdfCommands.Reference, UiText.PDF ),
+        .. FeatureEntries( PdfCommands.Clear, UiText.PDF ),
         new( "group-changes-file", UiText.ToggleChangesGroupingByFile, UiText.Compare, Icon: "filter" ),
         new( "source-diff", UiText.CompareXhtmlAndCssSources, UiText.Compare, Icon: "code" ),
         new( "change-types", UiText.ChangeTypes, UiText.Compare, Icon: "validation" ),
@@ -245,7 +249,7 @@ internal static class StudioCommandCatalog
         new( "next", UiText.NextChange, UiText.Compare, new( Key.Down, ShortcutKeys.Alt ), Tone: CommandTone.Accent, Icon: "next" ),
         new( "reviewed", UiText.ToggleReviewedStatus, UiText.Compare, Tone: CommandTone.Accent, Icon: "reviewed" ),
         new( "skip-change", UiText.RibbonSkipChange, UiText.Compare, Icon: "next" ),
-        new( "remove-pdf-source", UiText.RibbonRemoveScannedPdf, UiText.Compare, Icon: "trash" ),
+        .. FeatureEntries( PdfCommands.Sources, UiText.Compare ),
         new( "remove-original-source", UiText.RibbonRemoveOriginalOcrSource, UiText.Compare, Icon: "trash" ),
         new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, Icon: "trash" ),
         new( "diff-granularity", UiText.RibbonTextGranularity, UiText.Compare ),
@@ -332,18 +336,10 @@ internal static class StudioCommandCatalog
         new( "interface-language-serbian", UiText.SerbianInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "interface-language-serbian-cyrillic", UiText.SerbianCyrillicInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "collapse-ribbon", UiText.CollapseOrExpandRibbon, UiText.View, new( Key.F1, ShortcutKeys.Command ), Icon: "chevron-down" ),
-        new( "pdf-previous", UiText.PreviousPDFPage, UiText.PDF, Icon: "previous" ),
-        new( "pdf-next", UiText.NextPDFPage, UiText.PDF, Icon: "next" ),
-        new( "pdf-fit", UiText.FitPDFWidth, UiText.PDF, Icon: "fit-width" ),
-        new( "pdf-fit-page", UiText.FitPDFPage, UiText.PDF, Icon: "pages" ),
-        new( "pdf-continuous", UiText.ContinuousPdfView, UiText.PDF, Icon: "continuous" ),
+        .. FeatureEntries( PdfCommands.Pages, UiText.PDF ),
         new( "sync-smooth", UiText.SmoothSynchronizedScrolling, UiText.Sync, Icon: "sync" ),
-        new( "pdf-zoom-in", UiText.ZoomInPDF, UiText.PDF, Icon: "zoom-in" ),
-        new( "pdf-zoom-out", UiText.ZoomOutPDF, UiText.PDF, Icon: "zoom-out" ),
-        new( "pdf-retry", UiText.RenderThisPDFPageAgain, UiText.PDF, Icon: "redo" ),
-        new( "set-anchor", UiText.CalibratePDFPageAnchor, UiText.PDF, Icon: "page-anchor" ),
-        new( "remove-anchor", UiText.RemovePDFPageAnchor, UiText.PDF ),
-        new( "reset-anchors", UiText.ResetPDFPageAnchors, UiText.PDF )
+        .. FeatureEntries( PdfCommands.Tools, UiText.PDF ),
+        .. FeatureEntries( PdfCommands.RemoveAnchors, UiText.PDF ),
     ];
 
     /// <summary>The emphasis of every control placed for a command; commands outside the catalog are neutral.</summary>

@@ -1588,6 +1588,31 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### PDF evidence commands (#646, #648, #318)
+
+PdfEvidence registers 16 actions on the shared router. It chooses when
+navigation, fit, zoom, rendering, calibration, region editing, verification
+and removal are available. It owns calibration changes and the transition
+back to a two-book view on removal. A confirmation belongs to the view,
+name and immutable scan buffer that opened it. Loading the same file again
+invalidates the pending choice, even if the page and content hash match.
+The region editor checks the current scan and render state after the dialog.
+
+The package depends on Composition and Core. The desktop and SingleView
+hosts still supply the comparison context, marker selection, native page
+renderer, view controls and dialogs. PDFium and the page cache remain in
+the platform integration scope of #657. A change to these commands alone
+has no effect on the Compare layout or the other 31 package versions.
+
+Calibration and source column controls share the shell's command availability
+helper. It evaluates a refusal once per ID and supplies the corresponding
+tooltip to every placement. Other callers retain their existing tooltips.
+
+Against `dba350ed` the changed desktop files go from 13,117 syntax tokens
+and 1,361 code lines to 12,380 and 1,257. Including the new package gives
+14,459 tokens and 1,477 lines. The 95th percentile rises from 25 to 26
+tokens per line. Lines over the density threshold fall from eight to seven.
+
 ### Document tab commands (#646, #619, #577)
 
 DocumentSurfaces owns the six document tab commands, including the

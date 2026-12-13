@@ -547,20 +547,20 @@ Each row names the handler and the GUI test that runs the command by its identif
 | Documents | `move-tab-left` | `DocumentTabCommands.cs` | `GuiSuite.DocumentTabCommands.cs`: “Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch” |
 | Documents | `move-tab-right` | `DocumentTabCommands.cs` | `GuiSuite.DocumentTabCommands.cs`: “Document tab commands select adjacent tabs with wrap-around, reorder and close the active tab and explain why one tab cannot switch” |
 | Validation | `show-blocking-error` | `StudioWindow.FileOperations.cs` | `GuiSuite.FileCommands.cs`: “Blocked Save and Export navigate inactive invalid drafts without applying any source or writing files” |
-| PDF | `pdf-night-colors` | `StudioWindow.Pdf.cs` | `GuiSuite.ThemeAndPdf.cs`: “Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact” |
-| PDF | `pdf-reference-region` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
-| PDF | `pdf-clear-region` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
-| PDF | `pdf-previous` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
-| PDF | `pdf-next` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
-| PDF | `pdf-fit` | `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
-| PDF | `pdf-fit-page` | `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “PDF page controls navigate and fit the source without changing its bytes” |
-| PDF | `pdf-continuous` | `StudioWindow.Pdf.cs` | `GuiSuite.KantCorpus.cs`: “Kant corpus: the final EPUB opens a sheet at each printed page marker and its break changes against the intermediate HTML are their own kinds” |
-| PDF | `pdf-zoom-in` | `StudioWindow.Pdf.cs` | `GuiSuite.CitationInsertion.cs`: “Add citation refuses the Original, the PDF and an invalid draft and discards a dialog whose caret moved, keeping the Original bytes”; also stepped in and out with pdf-zoom-out in “Three-way workspace renders a full PDF pane with independent controls” |
-| PDF | `pdf-zoom-out` | `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “Three-way workspace renders a full PDF pane with independent controls” |
-| PDF | `pdf-retry` | `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry” |
-| PDF | `set-anchor` | `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “Position status distinguishes printed labels editor sheets physical PDF and paragraph context” |
-| PDF | `remove-anchor` | `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views” |
-| PDF | `reset-anchors` | `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “PDF alignment follows page markers, offsets and calibrated anchors” |
+| PDF | `pdf-night-colors` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.ThemeAndPdf.cs`: “Inspector PDF preview shares the current raster retains collapsed state and leaves Edit source drafts intact” |
+| PDF | `pdf-reference-region` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-clear-region` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-previous` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-next` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-fit` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.Editing.cs`: “PDF reference rectangles require explicit coordinates follow zoom and never imply verification” |
+| PDF | `pdf-fit-page` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “PDF page controls navigate and fit the source without changing its bytes” |
+| PDF | `pdf-continuous` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.KantCorpus.cs`: “Kant corpus: the final EPUB opens a sheet at each printed page marker and its break changes against the intermediate HTML are their own kinds” |
+| PDF | `pdf-zoom-in` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.CitationInsertion.cs`: “Add citation refuses the Original, the PDF and an invalid draft and discards a dialog whose caret moved, keeping the Original bytes”; also stepped in and out with pdf-zoom-out in “Three-way workspace renders a full PDF pane with independent controls” |
+| PDF | `pdf-zoom-out` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “Three-way workspace renders a full PDF pane with independent controls” |
+| PDF | `pdf-retry` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “Slow PDF rendering keeps Code editable rejects stale pages and offers a page-specific retry” |
+| PDF | `set-anchor` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “Position status distinguishes printed labels editor sheets physical PDF and paragraph context” |
+| PDF | `remove-anchor` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.PdfNavigation.cs`: “PDF anchor manager selects adjusts removes and reopens piecewise calibration without moving source views” |
+| PDF | `reset-anchors` | `PdfCommands.cs`, `StudioWindow.Pdf.cs` | `GuiSuite.ReviewAndPresentation.cs`: “PDF alignment follows page markers, offsets and calibrated anchors” |
 | Help | `licenses` | `StudioWindow.Actions.cs` | `GuiSuite.ShellCommandCoverage.cs`: “Licenses, tool docking, refresh outline and the Workspace Designer run from the command registry without changing the book” |
 | EPUB | `source-wrap` | `StudioWindow.SourceEditing.cs` | `GuiSuite.Editing.cs`: “Source structural commands retain reverse selections native Undo and unrelated drafts” |
 | EPUB | `source-unwrap` | `StudioWindow.SourceEditing.cs` | `GuiSuite.Editing.cs`: “Source structural commands retain reverse selections native Undo and unrelated drafts” |

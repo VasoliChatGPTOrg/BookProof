@@ -93,40 +93,14 @@ public sealed partial class StudioWindow
             anchors.ItemsSource = rows;
             anchors.SelectedItem = rows.FirstOrDefault( r => r.Anchor == _pdfSelectedAnchor );
             AutomationProperties.SetHelpText( anchors, rows.Length == 0 ? UiText.NoExplicitAnchorsNumericLabelsUseTheFallbackOffset : UiText.Format( UiText.ExplicitAnchorsSelectARowToAdjustOrRemove, rows.Length ) );
-            foreach ( var id in new[] { "set-anchor", "remove-anchor", "reset-anchors" } )
-            {
-                foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
+            UpdateCommandAvailability( [ "set-anchor", "remove-anchor", "reset-anchors" ],
+                id => id switch
                 {
-                    var reason = PdfAnchorUnavailable( id );
-                    control.IsEnabled = reason is null;
-                    ToolTip.SetTip( control, reason ?? id switch
-                    {
-                        "set-anchor" => UiText.PdfAnchorSetHelp,
-                        "remove-anchor" => UiText.PdfAnchorRemoveHelp,
-                        _ => UiText.PdfAnchorResetHelp
-                    } );
-                }
-            }
+                    "set-anchor" => UiText.PdfAnchorSetHelp,
+                    "remove-anchor" => UiText.PdfAnchorRemoveHelp,
+                    _ => UiText.PdfAnchorResetHelp
+                } );
         }
-    }
-
-    private string? PdfAnchorUnavailable( string id )
-    {
-        if ( FileWriteInProgress )
-            return UiText.WaitForTheCurrentFileWriteToFinish;
-        if ( Session.Project.PdfContent.IsDefault )
-            return UiText.OpenAnOriginalPDFFirst;
-        switch ( id )
-        {
-            case "reset-anchors":
-                return Session.Project.PageMapping.Anchors.Count == 0 ? UiText.NoExplicitAnchorsToReset : null;
-            case "remove-anchor" when _pdfSelectedAnchor is not null:
-                return null;
-        }
-        var marker = SelectedLiveSourceMarker();
-        if ( marker is null )
-            return UiText.SelectAnUnambiguousOriginalPageMarkerFirst;
-        return id == "remove-anchor" && Session.Project.PageMapping.Anchors.All( a => a.MarkerKey != marker.Key ) ? UiText.ThisMarkerHasNoExplicitAnchor : null;
     }
 
     private string MappingDescription( PageMarker marker, PageMappingResolution mapping )

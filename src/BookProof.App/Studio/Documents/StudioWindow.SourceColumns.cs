@@ -47,18 +47,8 @@ public sealed partial class StudioWindow
 
     private Grid? ActiveSourceColumns => EditorHost.Content is Grid grid && grid.Classes.Contains( StudioClasses.Markers.SourceColumns ) && grid.ColumnDefinitions.Count > 1 ? grid : null;
 
-    private void UpdateSourceColumnCommands()
-    {
-        foreach ( var id in new[] { "balance-source-columns", "focus-source-divider" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                var reason = CommandUnavailable( id );
-                control.IsEnabled = reason is null;
-                ToolTip.SetTip( control, reason ?? UiText.ResizeVisibleSourcesHelp );
-            }
-        }
-    }
+    private void UpdateSourceColumnCommands() =>
+        UpdateCommandAvailability( [ "balance-source-columns", "focus-source-divider" ], _ => UiText.ResizeVisibleSourcesHelp );
 
     private void BalanceSourceColumns()
     {

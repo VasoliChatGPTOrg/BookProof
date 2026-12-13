@@ -41,6 +41,8 @@ SOURCE_COMMANDS = ROOT / 'src/BookProof.SourceEditing/SourceCommands.cs'
 SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,\n'
                      '            UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),')
 SOURCE_IDS = 'SourceCommands.Definitions'
+PDF_COMMANDS = ROOT / 'src/BookProof.PdfEvidence/PdfCommands.cs'
+PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
 TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
 TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
 TAB_PROJECTION = ('.. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
@@ -240,6 +242,14 @@ def binds_every_id(source, table):
     return bool(re.search(rf'foreach \( var (\w+) in {table} \)\s*\{{\s*router\.Register\( \1\.Id,', without_comments(source)))
 
 
+def bound_pdf_commands(sources):
+    """Scan commands are independent of the Compare layout and must reach the shared router."""
+    start = without_comments(sources[EDITING_STARTUP])
+    if not re.search(r'^\s*RegisterPdfCommands\(\);', start, re.MULTILINE) or not shared_router(sources, PDF_COMMANDS, PDF_PANEL):
+        return set()
+    return exact_module_bindings(PDF_COMMANDS, sources)
+
+
 def bound_tab_commands(sources):
     """The workspace registers both the tab navigation group and the separate pin entry."""
     for path, method in ((EDITING_STARTUP, 'RegisterWorkspaceCommands'), (WORKSPACE_HOST, 'RegisterDocumentTabCommands')):
@@ -325,6 +335,14 @@ def portable_commands(path, table=None):
 def feature_entries():
     """Resolve each group at its palette position, preserving its content refresh policy."""
     for owner, table, category, refresh in ((LIST_COMMANDS, 'Definitions', 'Paragraph', False),
+                                            (PDF_COMMANDS, 'Appearance', 'PDF', False),
+                                            (PDF_COMMANDS, 'Verification', 'Compare', False),
+                                            (PDF_COMMANDS, 'Reference', 'PDF', False),
+                                            (PDF_COMMANDS, 'Clear', 'PDF', False),
+                                            (PDF_COMMANDS, 'Sources', 'Compare', False),
+                                            (PDF_COMMANDS, 'Pages', 'PDF', False),
+                                            (PDF_COMMANDS, 'Tools', 'PDF', False),
+                                            (PDF_COMMANDS, 'RemoveAnchors', 'PDF', False),
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
@@ -576,6 +594,8 @@ def rows():
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
     if bound_source_commands(sources):
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
+    if commands := bound_pdf_commands(sources):
+        registrations.setdefault(PDF_COMMANDS, set()).update(commands)
     if commands := bound_tab_commands(sources):
         registrations.setdefault(TAB_COMMANDS, set()).update(commands)
     if commands := bound_list_commands(sources):

@@ -50,6 +50,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
+                             ('BookProof.PdfEvidence/PdfCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -161,6 +162,22 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_list_commands(edited))
+
+    def test_scan_actions_have_exact_handlers_without_the_compare_layout(self):
+        # #646, #471 and #632. Removing one registration must never pass through a namespace fallback.
+        owner, panel, start = command_matrix.PDF_COMMANDS, command_matrix.PDF_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        expected = {'PdfCommands.' + name for name in (
+            'Night', 'Verify', 'Region', 'ClearRegion', 'Detach', 'Previous', 'Next', 'FitWidth', 'FitPage',
+            'Continuous', 'ZoomIn', 'ZoomOut', 'Retry', 'SetAnchor', 'RemoveAnchor', 'ResetAnchors')}
+        self.assertEqual(expected, command_matrix.bound_pdf_commands(sources))
+        for path, old, new, remaining in (
+                (start, 'RegisterPdfCommands();', '// RegisterPdfCommands();', set()),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', set()),
+                (owner, 'router.Register( Detach,', 'router.RegisterPrefix( Detach,', expected - {'PdfCommands.Detach'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, command_matrix.bound_pdf_commands(edited))
 
     def test_document_tabs_require_the_workspace_registration_and_exact_ids(self):
         # #646, #471 and #632. Dropping Pin loses exactly one handler while removing the shared route loses all six.

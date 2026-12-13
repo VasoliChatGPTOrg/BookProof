@@ -3,6 +3,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.PdfEvidence;
 
 namespace Vipl.BookProof.App;
 
@@ -513,31 +514,11 @@ public sealed partial class StudioWindow
         }
     }
 
-    private const string RemovePdfCommand = "remove-pdf-source";
+    private async Task<bool> ConfirmPdfRemovalAsync( string? name ) =>
+        await Choices.RemoveSourceAsync( this, name ?? UiText.PDF, UiText.RemovePdfConsequence ) == ConfirmationChoice.Discard && !_closed;
 
-    /// <summary>
-    /// Detaches the scan after confirmation: pending renders stop, the calibration and verifications go with it and the
-    /// comparison returns to two books. Both books and the PDF file on disk stay as they are.
-    /// </summary>
-    private async Task RemoveLivePdfAsync()
+    private async Task RefreshRemovedPdfAsync()
     {
-        if ( Session.Project.PdfContent.IsDefault )
-            return;
-        var session = Session;
-        if ( await Choices.RemoveSourceAsync( this, Session.Project.PdfName ?? UiText.PDF, UiText.RemovePdfConsequence ) != ConfirmationChoice.Discard
-            || !ReferenceEquals( session, Session ) || Session.Project.PdfContent.IsDefault )
-            return;
-        if ( FileWriteInProgress )
-        {
-            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
-        }
-
-        ClearLivePdfData();
-        PdfFocused = false;
-        State.ThreeWay = false;
-        State.OriginalReferenceHidden = false;
-        State.PdfView = new();
-        Session.RemovePdf();
         await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.PdfSourceRemoved;
     }
@@ -572,70 +553,18 @@ public sealed partial class StudioWindow
         }
     }
 
+    private PdfEvidenceSession? ScanSession => _sessionScope?.Find<PdfEvidenceSession>();
+
     private void RegisterPdfCommands()
     {
-        _commandRouter.Register( "pdf-previous", () => MoveLivePdfAsync( - 1 ), PdfUnavailable );
-        _commandRouter.Register( RemovePdfCommand, RemoveLivePdfAsync, () => Session.Project.PdfContent.IsDefault ? UiText.NoPDFLoaded2 : FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
-        _commandRouter.Register( "pdf-next", () => MoveLivePdfAsync( 1 ), PdfUnavailable );
-        _commandRouter.Register( "verify-pdf", () =>
-        {
-            TogglePdfVerification();
-            UpdateSelectedChangeDetails();
-        }, PdfVerificationUnavailable );
-        _commandRouter.Register( "pdf-reference-region", () => EditPdfRegionAsync( false ), PdfRegionUnavailable );
-        _commandRouter.Register( "pdf-clear-region", () => EditPdfRegionAsync( true ), PdfRegionUnavailable );
-        _commandRouter.Register( "pdf-retry", RenderLivePdfAsync, PdfUnavailable );
-        _commandRouter.Register( "pdf-night-colors", TogglePdfNightColorsAsync, PdfUnavailable );
-        _commandRouter.Register( "pdf-continuous", TogglePdfContinuousAsync, PdfUnavailable );
-        _commandRouter.Register( [ "pdf-fit", "pdf-fit-page" ], FitLivePdf, _ => PdfUnavailable() );
-        _commandRouter.Register( [ "pdf-zoom-in", "pdf-zoom-out" ],
-            id => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, id == "pdf-zoom-in" ) ), _ => PdfUnavailable() );
-        _commandRouter.Register( [ "set-anchor", "remove-anchor" ], ChangePdfAnchorAsync, PdfAnchorUnavailable );
-        _commandRouter.Register( "reset-anchors", ResetPdfAnchorsAsync, () => PdfAnchorUnavailable( "reset-anchors" ) );
-    }
-
-    private void FitLivePdf( string id )
-    {
-        var view = State.PdfView;
-        view.FitPage = id == "pdf-fit-page";
-        view.FitWidth = !view.FitPage;
-        ApplyLivePdfZoom();
-    }
-
-    /// <summary>Removes the selected anchor, or calibrates or clears the selected marker's anchors on the shown page.</summary>
-    private async Task ChangePdfAnchorAsync( string id )
-    {
-        CancelSynchronization();
-        var marker = SelectedLiveSourceMarker();
-        if ( id == "remove-anchor" && _pdfSelectedAnchor is { } selectedAnchor )
-        {
-            Session.RemovePdfAnchor( selectedAnchor );
-            _pdfSelectedAnchor = null;
-            await ShowChangedMappingAsync();
-            return;
-        }
-        if ( marker is null || Session.Project.PdfContent.IsDefault )
-        {
-            GlobalStatus.Text = UiText.SelectAnOriginalPageMarkerOrAChangeWith;
-            return;
-        }
-        if ( id == "set-anchor" )
-        {
-            Session.CalibratePdfPage( marker, Session.Project.PdfPage );
-        }
-        else
-        {
-            Session.RemovePdfAnchors( marker.Key );
-        }
-
-        await ShowChangedMappingAsync();
-    }
-
-    private async Task ResetPdfAnchorsAsync()
-    {
-        CancelSynchronization();
-        Session.ResetPdfAnchors();
-        await ShowChangedMappingAsync();
+        PdfCommands commands = new( () => ScanSession, () => FileWriteInProgress, UiText.Lookup );
+        commands.Register( _commandRouter,
+            new( MoveLivePdfAsync, ApplyLivePdfZoom, zoomIn => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, zoomIn ) ),
+                RenderLivePdfAsync, TogglePdfNightColorsAsync, TogglePdfContinuousAsync ),
+            new( SelectedLiveSourceMarker, () => _pdfSelectedAnchor, () => _pdfSelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
+            new( ConfirmPdfRemovalAsync, ClearLivePdfData, RefreshRemovedPdfAsync ),
+            new( PdfPageReady, () => _liveChange is not null, () => CurrentPdfVerification() is not null,
+                () => VerificationContext( Session.Project.PdfPage ) is not null, EditPdfRegionAsync, VerifySelectedChange ) );
     }
 
     /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>
@@ -645,5 +574,5 @@ public sealed partial class StudioWindow
         return FollowLivePdfAsync();
     }
 
-    private string? PdfUnavailable() => Session.Project.PdfContent.IsDefault ? UiText.OpenAnOriginalPDFFirst : null;
+    private string? PdfUnavailable() => PdfCommands.Unavailable( ScanSession, UiText.Lookup );
 }

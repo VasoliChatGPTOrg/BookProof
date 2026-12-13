@@ -8,17 +8,22 @@ public sealed partial class StudioWindow
     internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
 
     /// <summary>Evaluate each action once for all of its current placements, including controls outside the ribbon.</summary>
-    private void UpdateCommandAvailability( IEnumerable<string> ids )
+    private void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string>? help = null )
     {
         foreach ( var id in ids )
         {
             if ( !Commands.TryGetValue( id, out var controls ) )
                 continue;
 
-            var enabled = CommandUnavailable( id ) is null;
+            var reason = CommandUnavailable( id );
+            var tip = help is null ? null : reason ?? help( id );
             foreach ( var control in controls )
             {
-                control.IsEnabled = enabled;
+                control.IsEnabled = reason is null;
+                if ( tip is not null )
+                {
+                    ToolTip.SetTip( control, tip );
+                }
             }
         }
     }

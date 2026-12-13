@@ -31,6 +31,49 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.PdfContent.IsDefault && studio.Session.Project.Before is not null && studio.Session.Project.After is not null, "The reopened project brought the scan back or lost a book" );
         } );
 
+        // #318 (58d0b0f2), #646 and #648. The same path and session may now hold another scan.
+        Test( "A late PDF response cannot remove a same-name replacement in the same project",
+            () =>
+        {
+            var studio = OpenRomanBooks();
+            AnchorRomanPdfPage( studio );
+            var project = studio.Session.Project;
+            var first = project.PdfContent;
+            var replacement = first;
+            studio.Answers.RemoveSource = async name =>
+            {
+                await studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), name );
+                replacement = project.PdfContent;
+                return ConfirmationChoice.Discard;
+            };
+            Execute( studio, "remove-pdf-source" );
+            Check( replacement != first && !replacement.IsDefault );
+            Check( project.PdfContent == replacement && project.PdfName == "source.pdf" );
+            Check( studio.State.ThreeWay && studio.LivePdfCount > 0 );
+            Check( RemovalUnavailable( studio, "remove-pdf-source" ) is null );
+        } );
+
+        // #646 and #648. A new load of the same file starts a new annotation context even at the same page.
+        Test( "A late PDF response cannot annotate a reloaded scan with the same hash and page",
+            () =>
+        {
+            var studio = OpenRomanBooks();
+            Pump( studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" ) );
+            Execute( studio, "three-way" );
+            var project = studio.Session.Project;
+            var first = project.PdfContent;
+            var page = project.PdfPage;
+            studio.DialogAnswers.PdfRegion = async region =>
+            {
+                await studio.LoadLivePdfAsync( SampleBytes( "source.pdf" ), "source.pdf" );
+                return region;
+            };
+            Execute( studio, "pdf-reference-region" );
+            Check( first != project.PdfContent && page == project.PdfPage );
+            Check( project.PdfRegions.Count == 0 && project.PdfVerifications.Count == 0 );
+            Check( studio.GlobalStatus.Text == UiText.ThePDFChangedOrTheRectangleIsInvalidSelect );
+        } );
+
         Test( "Remove original source detaches the original and its decisions, switches to editing the revision and keeps the revision and files",
             () =>
         {
