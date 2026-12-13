@@ -362,7 +362,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -403,6 +403,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
         self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing')
+
+    def test_table_commands_are_independent_of_the_edit_layout(self):
+        # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
+        self.check_session_package('RichContent', 'TableSession', 'Rich content')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

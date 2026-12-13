@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App.Dialogs.Tables;
 
@@ -22,11 +23,8 @@ internal sealed class SourceTableDialog : StudioDialog
         Classes.Add( StudioClasses.SourceTableDialog );
         Title = UiText.InsertOrEditTable;
         SizeToContent = SizeToContent.Height;
-        var choices = TableEditingCommands.Actions.Where( action => target.Existing ? action.Operation is not ( TableOperation.Insert or TableOperation.MergeCells ) : action.Operation == TableOperation.Insert ).ToArray();
-        if ( target.Existing && initial == TableOperation.Insert )
-        {
-            initial = TableOperation.RowBelow;
-        }
+        var choices = TableEditingCommands.Actions.Where( action => action.Command.OfferedInDialog( target.Existing ) ).ToArray();
+        initial = TableCommands.InitialOperation( target.Existing, initial );
         _operation = Register( "TableOperation", new ComboBox
         {
             ItemsSource = choices,

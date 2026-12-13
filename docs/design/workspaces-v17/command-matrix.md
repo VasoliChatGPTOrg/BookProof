@@ -92,18 +92,18 @@ None.
 | `quote-pairs` | TypographyGroup | `StudioWindow.Typography.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `insert-nbsp` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | workspaces-v17 |
 | `insert-soft-hyphen` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | workspaces-v17 |
-| `insert-table` | Table | `StudioWindow.TableEditing.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.TableEditing.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `table-row-above` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-row-below` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-delete-row` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-column-before` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-column-after` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-delete-column` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-header-row` | Table | `StudioWindow.TableEditing.cs` | `ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-header-column` | Table | `StudioWindow.TableEditing.cs` | — | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-caption` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
-| `table-merge-cells` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
-| `table-split-cell` | Table | `StudioWindow.TableEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
+| `insert-table` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `table-row-above` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-row-below` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 |
+| `table-delete-row` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-column-before` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-column-after` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-delete-column` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-header-row` | Table | `TableCommands.cs` | `ContextRibbons.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-header-column` | Table | `TableCommands.cs` | — | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-caption` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
+| `table-merge-cells` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
+| `table-split-cell` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1 |
 | `source-toggle-fold` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
 | `source-collapse-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |
 | `source-expand-folds` | Source | `StudioWindow.SourceEditing.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs` | workspaces-v17 |

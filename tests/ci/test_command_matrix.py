@@ -48,7 +48,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646/#471: table rows do not contain a literal CommandDefinition. Count them even when
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
-        for owner, start in (('BookProof.App/Commands/TableEditingCommands', 'new('),
+        for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
@@ -86,7 +86,7 @@ class CommandMatrixTests(unittest.TestCase):
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'issue-navigation', 'issue-navigation', 1, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
-                ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.App/Studio/Editing/StudioWindow.TableEditing.cs'),
+                ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
                  'BookProof.Findings/ProblemFilterCommands.cs'),
                 ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
@@ -131,6 +131,22 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(path=path, change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, dict(command_matrix.bound_reading_commands(edited)))
+
+    def test_table_commands_require_the_entire_action_list_and_the_shared_editing_subscription(self):
+        # #646, #471 and #632 (3b1c0de4). A subset, prefix or disconnected dialog cannot claim the action table.
+        owner, panel = command_matrix.TABLE_COMMANDS, command_matrix.TABLE_PANEL
+        start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
+        self.assertTrue(command_matrix.bound_table_commands(sources))
+        for path, old, new in (
+                (start, 'RegisterContentGroup( RegisterEditingCommands', 'RegisterGroup( RegisterEditingCommands'),
+                (editing, 'RegisterTableCommands();', '// RegisterTableCommands();'),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,'),
+                (owner, 'in Actions )', 'in Actions.Take( 1 ) )'),
+                (owner, 'router.Register( action.Id,', 'router.RegisterPrefix( action.Id,')):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertFalse(command_matrix.bound_table_commands(edited))
 
     def test_proofing_navigation_follows_the_editing_subscription(self):
         # #646 and #464 (b89563e3). Reveal is an exact panel command independent of the palette.

@@ -35,6 +35,7 @@ GENERATED = {'obj', 'bin'}
 PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
+TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
 FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
 FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
@@ -49,6 +50,7 @@ BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
 EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
+TABLE_PANEL = EDITING_PANEL.with_name('StudioWindow.TableEditing.cs')
 TYPOGRAPHY = EDITING_PANEL.parent / 'Typography/StudioWindow.Typography.cs'
 PROOFING_PANEL = TYPOGRAPHY.with_name('StudioWindow.ProofingNavigation.cs')
 EDITING_STARTUP = ROOT / 'src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs'
@@ -189,12 +191,28 @@ def bound_reading_commands(sources):
             yield owner, exact_module_bindings(owner, sources)
 
 
+def editing_subscription(sources, *calls):
+    """Editing adapters receive content notifications only through the registered startup group."""
+    start = (EDITING_STARTUP, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );')
+    return all(re.search(r'^\s*' + re.escape(call), without_comments(sources[path]), re.MULTILINE)
+               for path, call in (start, *calls))
+
+
+def bound_table_commands(sources):
+    """Only a complete walk over the same action list as the dialog can register all twelve keys."""
+    if not editing_subscription(sources, (EDITING_PANEL, 'RegisterTableCommands();')):
+        return False
+    adapter = without_comments(sources[TABLE_PANEL])
+    if not re.search(r'\bTableCommands (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', adapter):
+        return False
+    return bool(re.search(r'foreach \( var (\w+) in Actions \)\s*\{\s*router\.Register\( \1\.Id,',
+                          without_comments(sources[TABLE_COMMANDS])))
+
+
 def bound_proofing_commands(sources):
     """Trace the editing content group to the actual navigation adapter on the shared router."""
-    for path, call in ((EDITING_STARTUP, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
-                       (EDITING_PANEL, 'RegisterTypographyCommands();'), (TYPOGRAPHY, 'RegisterProofingNavigation();')):
-        if not re.search(r'^\s*' + re.escape(call), without_comments(sources[path]), re.MULTILINE):
-            return set()
+    if not editing_subscription(sources, (EDITING_PANEL, 'RegisterTypographyCommands();'), (TYPOGRAPHY, 'RegisterProofingNavigation();')):
+        return set()
     adapter = without_comments(sources[PROOFING_PANEL])
     if not re.search(r'\bProofingCommands ProofingTools =>', adapter) or not re.search(
             r'\bvoid RegisterProofingNavigation\(\) => ProofingTools\.Register\( _commandRouter,', adapter):
@@ -273,7 +291,10 @@ def projected_commands():
     severities = re.findall(r'^\s*\( "([a-z0-9-]+)", (?:null|FindingLevel\.\w+), "\w+", "[a-z0-9-]+" \)', commands, re.MULTILINE)
     menu = CATEGORY_MENU.read_text(encoding='utf-8')
     constants = dict(CONSTANT.findall(commands))
-    tables = re.findall(r'^\s*new\( "([a-z0-9-]+)", TableOperation\.', actions, re.MULTILINE)
+    table_source = without_comments(TABLE_COMMANDS.read_text(encoding='utf-8'))
+    tables = re.findall(r'^\s*new\( "([a-z0-9-]+)", TableOperation\.', table_source, re.MULTILINE)
+    if 'TableCommands.Actions.Select( command => new TableAction( command ) )' not in without_comments(actions):
+        tables = []
     choices = re.findall(r'^\s*\( ("[a-z0-9-]+"|\w+), (?:null|ValidationRuleFamily\.\w+) \)', commands, re.MULTILINE)
     filters = [key.strip('"') if key.startswith('"') else constants[key] for key in choices]
 
@@ -392,7 +413,7 @@ def registration_keys(source, shared=None):
                 keys.add(key)
             elif key.startswith('.. '):
                 spreads.add(key[3:])
-    keys.update(spreads.intersection((TABLE_IDS, CATEGORY_IDS)))
+    keys.update(spreads.intersection((CATEGORY_IDS,)))
     keys.update(table_keys(source, spreads, shared or {}))
     if MARGIN_LOOP.search(source):
         choices = ANNOTATIONS.read_text(encoding='utf-8').split('public enum AnnotationMargin', 1)[1].split('{', 1)[1].split('}', 1)[0]
@@ -471,6 +492,8 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_proofing_commands(sources):
         registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
+    if bound_table_commands(sources):
+        registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
     if commands := bound_validation_runs(sources):
         registrations.setdefault(VALIDATION_RUNS, set()).update(commands)
     if groups := bound_filter_commands(sources):

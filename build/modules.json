@@ -16,7 +16,7 @@
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
     "Formatting, typography and styles": ["BookProof.Module.Formatting"],
-    "Rich content": [],
+    "Rich content": ["BookProof.Module.RichContent"],
     "EPUB structure": [],
     "Spelling and live proofing": ["BookProof.Module.Proofing"],
     "Findings": ["BookProof.Module.Findings"],
@@ -344,6 +344,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Proofing.Tests/BookProof.Proofing.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.RichContent",
+      "version": "1.0.0",
+      "project": "src/BookProof.RichContent/BookProof.RichContent.csproj",
+      "assets": ["lib/net11.0/BookProof.RichContent.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.RichContent.Tests/BookProof.RichContent.Tests.csproj",
           "kind": "run",
           "macos": true
         }

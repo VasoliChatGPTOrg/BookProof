@@ -1588,6 +1588,26 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Table command ownership (#646, #471)
+
+RichContent declares twelve table commands and registers them on the
+shared editing router. Insert and Caption open a dialog. The other ten
+prepare a Core transform for the current view. The same declarations
+drive the palette titles and the operation choices in the table dialog.
+Studio translates the keys, captures the selection and applies the
+result to the draft. Delete Table retains its own confirmation.
+
+The active participant and editing permissions are checked before the
+selection. Only Insert can start outside a table. A worker captures the
+validation profile and revision of its view. Closing the view or editing
+the shared document invalidates its result even if a new view has the
+same selection. Studio also checks the original selection on adoption.
+
+Only RichContent needs a new package. Against `b943f0c7`, the desktop
+files go from 1,973 syntax tokens and 224 code lines to 1,712 and 199.
+Including the module gives 2,442 tokens and 278 code lines. The 95th
+percentile remains 27 tokens per line across the changed code.
+
 ### Proofing navigation and filters (#646, #602, #464)
 
 Proofing owns the three palette declarations, the panel's reveal action

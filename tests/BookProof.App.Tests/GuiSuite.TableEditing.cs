@@ -111,11 +111,19 @@ internal sealed partial class GuiSuite
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Plain text", 2 );
         Settle( studio );
         Check( !actions.IsVisible, "Table actions are offered outside a table" );
+        // #646 and #471 (3b1c0de4). The palette must agree with the Inspector even after a stale search result is invoked.
+        Check( studio.CommandUnavailable( "insert-table" ) is null );
+        var existing = TableEditingCommands.Actions.Where( action => action.Operation != TableOperation.Insert ).ToArray();
+        Check( existing.Length == 11 && existing.All( action => studio.CommandUnavailable( action.Id ) == UiText.SelectMatchingDocumentObject ) );
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Cell text", 2 );
         Settle( studio );
         Check( actions.IsVisible && actions.Children.OfType<Button>().All( action => action.IsEnabled ), "Table actions are missing inside a table: " + studio.GlobalStatus.Text );
+        Check( existing.All( action => studio.CommandUnavailable( action.Id ) is null ) );
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Plain text", 2 );
         Settle( studio );
+        var version = studio.Session.ChangeVersion;
+        Pump( studio.ExecuteAsync( "table-row-below" ) );
+        Check( studio.GlobalStatus.Text == UiText.SelectMatchingDocumentObject && studio.Session.ChangeVersion == version );
         Check( !actions.IsVisible && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source, "Leaving the table kept its actions or changed the document" );
         studio.CloseTestSession();
     } );

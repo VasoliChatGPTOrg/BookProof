@@ -128,6 +128,14 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def table_command_keys():
+    """#646 and #471. The dialog and palette use the title key on the same operation."""
+    owner = 'BookProof.RichContent/TableCommands.cs'
+    source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
+    titles = re.findall(r'^\s*new\( "[a-z-]+", TableOperation\.\w+, "(\w+)" \)', source, re.MULTILINE)
+    return set(titles) | module_command_keys(owner)
+
+
 def proofing_command_keys():
     """#646 and #602. Command text follows the current host locale in all workspaces."""
     return module_command_keys('BookProof.Proofing/ProofingCommands.cs')
@@ -162,11 +170,19 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_command_keys),
+               reading_command_keys, proofing_command_keys, table_command_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_table_dialog_and_palette_get_the_same_translated_operations(self):
+        # #646 and #477. Keep the 12 captions from 3b1c0de4 in both Serbian catalogs.
+        keys = table_command_keys()
+        self.assertEqual({'InsertOrEditTable', 'AddTableRowAbove', 'AddTableRowBelow', 'DeleteTableRow', 'AddTableColumnBefore',
+                          'AddTableColumnAfter', 'DeleteTableColumn', 'ToggleTableHeaderRow', 'ToggleTableHeaderColumn',
+                          'EditTableCaption', 'RibbonMergeCells', 'RibbonSplitCell', 'WorkspaceNotIncluded', 'SelectMatchingDocumentObject'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_proofing_navigation_titles_and_reasons_resolve_through_the_host(self):
         # #646, #477 and #464 (fe4c1153). Each unavailable action must have a current localized explanation.
         keys = proofing_command_keys()

@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 
@@ -18,37 +19,21 @@ public sealed partial class StudioWindow
 
     private void ShowInspectorTableActions() => _inspectorTableActions?.IsVisible = ContextUnavailable( StudioRibbonTab.Table ) is null;
 
-    private async Task EditTableCommandAsync( string id )
-    {
-        if ( id is "insert-table" or "table-caption" )
-        {
-            await EditTableDialogAsync( id );
-            return;
-        }
-        if ( CommandRefused( id ) )
-            return;
-        var operation = TableEditingCommands.Actions.Single( action => action.Id == id ).Operation;
-        var profile = Session.Project.Profile;
-        var version = Session.ChangeVersion;
-        await TransformContentAsync( CaptureContentSelection(),
-            ( source, anchor, active, ct ) => SourceTables.Apply( source, anchor, active, new( operation ), profile, ct ),
-            UiText.TableUpdatedDraft,
-            () => version == Session.ChangeVersion );
-    }
+    private Task EditTableCommandAsync( TableTransform transform ) => TransformContentAsync( CaptureContentSelection(),
+        transform.Apply, UiText.TableUpdatedDraft, transform.IsCurrent );
 
-    private Task EditTableDialogAsync( string id ) => RunContentDialogAsync( id,
+    private Task EditTableDialogAsync( TableCommand command ) => RunContentDialogAsync( command.Id,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var target = await DescribeContentAsync( input, work, SourceTables.Describe );
         if ( !Current() )
             return;
-        if ( id == "table-caption" && !target.Existing )
+        if ( command.Operation == TableOperation.Caption && !target.Existing )
         {
             throw new InvalidDataException( ErrorText.SelectTableCellFirst );
         }
-        var initial = TableEditingCommands.Actions.Single( action => action.Id == id ).Operation;
-        var choice = await Dialogs.TableAsync( this, target, initial );
+        var choice = await Dialogs.TableAsync( this, target, command.Operation );
         if ( choice is null )
             return;
         if ( !Current() )
@@ -117,7 +102,9 @@ public sealed partial class StudioWindow
     private void RegisterTableCommands()
     {
         _commandRouter.Register( "list-of-figures", GenerateFigureListAsync, ContentEditingUnavailable );
-        _commandRouter.Register( [ .. TableEditingCommands.Ids ], EditTableCommandAsync, _ => ContentEditingUnavailable() );
+        TableCommands commands = new( () => _sessionScope?.Find<TableSession>(), ContentEditingUnavailable,
+            () => RibbonElementIsInside( HtmlTags.Table ), UiText.Lookup );
+        commands.Register( _commandRouter, EditTableDialogAsync, EditTableCommandAsync );
         _commandRouter.Register( "insert-caption", EditCaptionAsync, () => ContentEditingUnavailable() ??
             ( RibbonElementIsInside( HtmlTags.Table ) || RibbonElementIsInside( HtmlTags.Figure ) ? null : UiText.SelectMatchingDocumentObject ) );
         _commandRouter.Register( "table-delete",
