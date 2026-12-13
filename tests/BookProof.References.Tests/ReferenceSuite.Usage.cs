@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.References.Tests;
@@ -103,4 +104,61 @@ internal sealed partial class ReferenceSuite
         Check( Throws<OperationCanceledException>( () => ReferenceUsage.Read( uncited, book, cancelled ) ),
             "An uncited library ignored cancellation" );
     } );
+
+    // #659 and #467 (8c60a4f4, e480dd6f). Later edits in the same file leave the cited range
+    // intact. Earlier edits can move the text even before the reader chooses a place.
+    private static async Task UsageDraftSelection()
+    {
+        var ( session, buffer ) = await RefreshSession();
+        ReferenceUsageNavigation navigation = new( () => session );
+        var history = session.HistoryCount;
+        const string citation = "(Žić, 2024)";
+        var original = buffer.Draft;
+        var selected = 0;
+        session.UpdateDraft( buffer, original.Replace( "</p>", " More.</p>", StringComparison.Ordinal ) );
+        var shown = await Navigate();
+        Check( shown == string.Format( CultureInfo.CurrentCulture, ReferenceUiText.ReferenceUsageOpened, buffer.Path ) );
+        Check( selected == 1 && buffer.Modified );
+
+        var shifted = original.Replace( "See ", "See also ", StringComparison.Ordinal );
+        session.UpdateDraft( buffer, shifted );
+        Check( await Navigate() == ReferenceUiText.ReferenceUsageContextChanged );
+        Check( selected == 1 && buffer.Draft == shifted );
+        session.UpdateDraft( buffer, original.Replace( citation, "(Žić, 2025)", StringComparison.Ordinal ) );
+        Check( await Navigate() == ReferenceUiText.ReferenceUsageContextChanged );
+        Check( selected == 1 && session.HistoryCount == history );
+        return;
+
+        Task<string?> Navigate() => navigation.ShowAsync( ChooseCitedLocation,
+            ( range, current ) =>
+        {
+            Check( current() && range.Path == buffer.Path );
+            Check( buffer.Draft.Substring( range.Offset, range.Length ) == citation );
+            selected ++;
+            return Task.FromResult( true );
+        },
+            ( _, _ ) => throw new InvalidOperationException() );
+    }
+
+    // #648 and #659 (e480dd6f). The async Code editor must still belong to the original
+    // view when it selects text, even when a replacement session shares the same project.
+    private static async Task RetiredUsageSelection()
+    {
+        var ( session, buffer ) = await RefreshSession();
+        var active = session;
+        ReferenceUsageNavigation navigation = new( () => active );
+        var message = await navigation.ShowAsync( ChooseCitedLocation,
+            ( range, current ) =>
+        {
+            Check( current() && range.Path == buffer.Path );
+            active = new( session.Project );
+            Check( !current() );
+            return Task.FromResult( true );
+        },
+            ( _, _ ) => throw new InvalidOperationException() );
+        Check( active != session && message is null && !buffer.Modified );
+    }
+
+    private static Task<ReferenceLocation?> ChooseCitedLocation( ReferenceUsage usage ) =>
+        Task.FromResult<ReferenceLocation?>( usage.References.SelectMany( reference => reference.Locations ).Single() );
 }

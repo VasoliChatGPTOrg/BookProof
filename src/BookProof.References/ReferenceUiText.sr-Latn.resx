@@ -481,7 +481,7 @@
     <value>Otvoren je citat u {0}.</value>
   </data>
   <data name="ReferenceUsageContextChanged" xml:space="preserve">
-    <value>Knjiga ili njena biblioteka su se promenile dok su izvori bili otvoreni; ništa nije otvoreno.</value>
+    <value>Mesto citata nije pouzdano utvrđeno u trenutnom tekstu. Proverite izvor i neprimenjene izmene.</value>
   </data>
   <data name="ReferenceUsageNoPlaces" xml:space="preserve">
     <value>Ovaj izvor nije citiran u reviziji.</value>

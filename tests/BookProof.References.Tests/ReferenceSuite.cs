@@ -157,6 +157,8 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await BibliographyChecks();
         await ReferenceUsageChecks();
         await Test( "Reference rows translate known locator labels and preserve unfamiliar terms", ReferenceLabels );
+        await Test( "Used sources selects only an unchanged citation range within a pending draft", UsageDraftSelection );
+        await Test( "Used sources does not publish a selection to a replacement session", RetiredUsageSelection );
         await RepeatedCitationLocations();
         await ReferenceCaptureChecks();
         await ReferenceNavigationChecks();

@@ -481,7 +481,7 @@
     <value>Opened the citation in {0}.</value>
   </data>
   <data name="ReferenceUsageContextChanged" xml:space="preserve">
-    <value>The book or its library changed while the sources were open; nothing was opened.</value>
+    <value>The citation could not be located in the current text. Check the source and any pending edits.</value>
   </data>
   <data name="ReferenceUsageNoPlaces" xml:space="preserve">
     <value>This source is not cited in the revision.</value>

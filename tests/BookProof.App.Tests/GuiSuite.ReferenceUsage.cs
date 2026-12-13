@@ -1,12 +1,12 @@
 using Vipl.BookProof.App.Dialogs.References;
+using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
-    // #467/#659: a place resolved against an older draft must never replace the reader's new Code selection.
-    private void StaleReferenceUsageChecks() => Test( "Used sources discards a location after the draft changes in the dialog",
-        () =>
+    // #467 and #659 (e480dd6f). Both timings use the same linked citation and initial Code selection.
+    private ( StudioWindow Studio, TextEditor Code, string Original ) OpenUsedSource()
     {
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Notes</title></head><body><p id='p1'>See (Kant, 1790).</p></body></html>";
         var ( studio, code, original ) = OpenSourceSelection( source, "See", 3 );
@@ -18,6 +18,14 @@ internal sealed partial class GuiSuite
                 Items = [ item ],
                 Occurrences = [ new( Guid.NewGuid(), CitationOwnership.LinkedExisting, anchor, [ new( item.Key ) ] ) ]
             } );
+        return ( studio, code, original );
+    }
+
+    // #467/#659: a place resolved against an older draft must never replace the reader's new Code selection.
+    private void StaleReferenceUsageChecks() => Test( "Used sources discards a location after the draft changes in the dialog",
+        () =>
+    {
+        var ( studio, code, original ) = OpenUsedSource();
         const string replacement = "New selection";
         var draft = original.Replace( "See", replacement, StringComparison.Ordinal );
         studio.DialogAnswers.ReferenceUsage = usage =>
@@ -30,6 +38,32 @@ internal sealed partial class GuiSuite
         Execute( studio, "reference-usage" );
         Check( studio.GlobalStatus.Text == ReferenceUiText.ReferenceUsageContextChanged, "Used sources accepted a stale citation" );
         Check( code.Text == draft && code.SelectedText == replacement, "A stale citation replaced the new draft or its selection" );
+        studio.CloseTestSession();
+    } );
+
+    // #659, #467 (e480dd6f). An offset in committed XHTML may already be wrong before
+    // Used sources opens. Preserve the draft and its selection even when the dialog made no edits.
+    private void PendingReferenceUsageChecks() => Test( "Used sources preserves a draft that already moved the cited text before opening",
+        () =>
+    {
+        var ( studio, code, original ) = OpenUsedSource();
+        var session = studio.Session;
+        const string introduction = "As noted in the later edition by";
+        var expected = original.Replace( "See", introduction, StringComparison.Ordinal );
+        code.Text = expected;
+        code.Select( code.Text.IndexOf( introduction, StringComparison.Ordinal ), introduction.Length );
+        Dispatcher.UIThread.RunJobs();
+        var history = session.HistoryCount;
+        var chosen = false;
+        studio.DialogAnswers.ReferenceUsage = usage =>
+        {
+            chosen = true;
+            return Task.FromResult<ReferenceLocation?>( usage.References.Single().Locations.Single() );
+        };
+        Execute( studio, "reference-usage" );
+        Check( chosen && studio.GlobalStatus.Text == ReferenceUiText.ReferenceUsageContextChanged );
+        Check( code.SelectedText == introduction && code.Text == expected );
+        Check( session.HistoryCount == history );
         studio.CloseTestSession();
     } );
 

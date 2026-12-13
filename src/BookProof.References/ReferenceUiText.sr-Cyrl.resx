@@ -482,7 +482,7 @@
     <value>Отворен је цитат у {0}.</value>
   </data>
   <data name="ReferenceUsageContextChanged" xml:space="preserve">
-    <value>Књига или њена библиотека су се промениле док су извори били отворени; ништа није отворено.</value>
+    <value>Место цитата није поуздано утврђено у тренутном тексту. Проверите извор и непримењене измене.</value>
   </data>
   <data name="ReferenceUsageNoPlaces" xml:space="preserve">
     <value>Овај извор није цитиран у ревизији.</value>

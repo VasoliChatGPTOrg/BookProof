@@ -277,6 +277,7 @@ internal sealed partial class GuiSuite : IDisposable
         CitationLinkChecks();
         ReferenceUsageChecks();
         StaleReferenceUsageChecks();
+        PendingReferenceUsageChecks();
         SourceCoordinatesChecks();
         RetiredCoordinateChecks();
         ReferenceLocatorChecks();

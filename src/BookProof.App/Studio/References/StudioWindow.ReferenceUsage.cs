@@ -15,42 +15,13 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ShowReferenceUsageAsync()
     {
-        var session = Session;
-        var version = session.ChangeVersion;
-        var ( book, library ) = ( session.Project.After!, session.Project.Citations );
-        var usage = await Task.Run( () => ReferenceUsage.Read( library, book ) );
-        if ( !Current() || await _runtime.ReferenceDialogs.ReferenceUsageAsync( this, usage ) is not { } location || _closed )
-            return;
-        if ( !location.Found || !Current() )
+        ReferenceUsageNavigation navigation = new( () => _closed ? null : Session );
+        var message = await navigation.ShowAsync( usage => _runtime.ReferenceDialogs.ReferenceUsageAsync( this, usage ),
+            RevealReferenceRangeAsync,
+            ( anchor, current ) => OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ), current ) );
+        if ( message is not null )
         {
-            GlobalStatus.Text = ReferenceUiText.ReferenceUsageContextChanged;
-            return;
+            GlobalStatus.Text = message;
         }
-
-        var anchor = location.Occurrence.Anchor;
-        var range = await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) );
-        if ( !Current() )
-            return;
-        if ( range is { } cited )
-        {
-            if ( !await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, cited.Path )
-            {
-                SourceOffset = cited.Offset
-            }, cited.Length, Current ) )
-                return;
-        }
-        else
-        {
-            await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, anchor.Path, anchor.ElementId ), Current );
-        }
-
-        if ( Current() )
-        {
-            GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceUsageOpened, anchor.Path );
-        }
-        return;
-
-        bool Current() => !_closed && ReferenceEquals( session, Session ) && version == session.ChangeVersion &&
-            ReferenceEquals( book, session.Project.After ) && ReferenceEquals( library, session.Project.Citations );
     }
 }
