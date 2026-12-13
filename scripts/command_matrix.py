@@ -76,8 +76,11 @@ AUTOMATION_PROJECTION = ('.. AutomationCommands.Definitions.Select( command => n
 REFERENCE_SOURCES = ROOT / 'src/BookProof.Workspaces.Compare/ReferenceSourceCommands.cs'
 REFERENCE_PROJECTION = ('.. ReferenceSourceCommands.Definitions.Select( command => new CommandDefinition( '
                         'command.Id, UiText.Lookup( command.TitleKey ), UiText.Compare, Icon: "layers" ) ),')
-WORKSPACES = ROOT / 'src/BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'
-WORKSPACE_IDS = 'StudioWorkspaces.WorkspaceCommands'
+WORKSPACE_ADAPTER = ROOT / 'src/BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'
+WORKSPACE_PICKER = WORKSPACE_ADAPTER.with_name('StudioWindow.Workspaces.cs')
+WORKSPACE_HOST = WORKSPACE_ADAPTER.parent.parent / 'StudioWindow.WorkspaceLayout.cs'
+WORKSPACES = ROOT / 'src/BookProof.Shell/WorkspaceRegistry.cs'
+WORKSPACE_IDS = 'WorkspaceRegistry.WorkspaceCommands'
 WORKSPACE_BINDING = re.compile(
     r'^\s*foreach\s*\( var \( kind, command, _ \) in WorkspaceCommands \)\s*\{\s*'
     r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
@@ -308,8 +311,11 @@ def feature_entries():
 def projected_commands():
     """Read the ID lists used by the picker and menu adapters, including the named category reset."""
     focus = focus_groups(PANEL_FOCUS.read_text(encoding='utf-8'))
-    layouts = WORKSPACES.read_text(encoding='utf-8')
+    layouts = without_comments(WORKSPACES.read_text(encoding='utf-8'))
+    adapter = without_comments(WORKSPACE_ADAPTER.read_text(encoding='utf-8'))
     entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
+    if 'WorkspaceRegistry.Definitions.Select( entry =>' not in adapter or 'Array.AsReadOnly( WorkspaceCommands )' not in layouts:
+        entries = ''
     workspaces = re.findall(r'^\s*\( WorkspaceKind\.\w+, "([a-z0-9-]+)", "[a-z0-9-]+" \)', entries, re.MULTILINE)
     actions = TABLE_ACTIONS.read_text(encoding='utf-8')
     commands = without_comments(FILTER_COMMANDS.read_text(encoding='utf-8'))
@@ -330,7 +336,7 @@ def projected_commands():
     return {
         **{f'.. {name},': (name, entries) for name, entries in focus.items()},
         **dict(feature_entries()),
-        '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
+        '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(adapter, workspaces)),
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
@@ -480,9 +486,19 @@ def placement_targets(source):
 
 
 def workspace_registered(sources):
-    """The complete command loop and the host call are both required, even in editions with fewer layouts."""
-    return WORKSPACE_BINDING.search(sources[WORKSPACES]) is not None and any(
-        WORKSPACE_REGISTRATION.search(text) for path, text in sources.items() if path.name.startswith('StudioWindow.'))
+    """The complete module loop must reach the host through the same adapter as the palette."""
+    return (WORKSPACE_BINDING.search(without_comments(sources[WORKSPACES])) is not None
+            and 'WorkspaceRegistry.Register( router, open, unavailable );' in without_comments(sources[WORKSPACE_ADAPTER])
+            and WORKSPACE_REGISTRATION.search(without_comments(sources[WORKSPACE_HOST])) is not None)
+
+
+def workspace_picker_bound(sources):
+    """Follow the installed descriptor choices to the actual picker, ignoring icons in the command list."""
+    return ('Choices => WorkspaceCommands.Where( choice => Contains( choice.Kind ) )' in without_comments(sources[WORKSPACES])
+            and 'Choices => _registry.Choices;' in without_comments(sources[WORKSPACE_ADAPTER])
+            and re.search(r'foreach \( var \( kind, command, icon \) in Workspaces\.Choices \)\s*\{\s*'
+                          r'var row = WorkspaceChoice\( command, StudioWorkspaces\.Title\( kind \), icon, flyout \);',
+                          without_comments(sources[WORKSPACE_PICKER])) is not None)
 
 
 def relative(path):
@@ -533,6 +549,8 @@ def rows():
         registrations.setdefault(PANEL_FOCUS, set()).update(groups)
     definitions, module_handlers, surfaces = module_catalog(sources)
     typed_placements = {path: keys for path, text in sources.items() if (keys := ribbon_targets(text) | placement_targets(text))}
+    if workspace_picker_bound(sources):
+        typed_placements.setdefault(WORKSPACE_PICKER, set()).add(WORKSPACE_IDS)
     # A project such as BookProof.Workspaces.Compare also holds command logic. Only its UI files place commands.
     placement_sources = {path: text for path, text in sources.items()
                          if any(part in '/'.join(path.relative_to(ROOT / 'src').parts[1:]) for part in PLACEMENT_PARTS)}

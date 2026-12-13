@@ -128,6 +128,11 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def workspace_command_keys():
+    """#646, #647 and #477. The workspace picker and router share the same localized refusal."""
+    return module_command_keys('BookProof.Shell/ShellSession.cs')
+
+
 def list_command_keys():
     """#646. Palette and editing buttons use the same four paragraph titles from c6cc7615."""
     return module_command_keys('BookProof.RichContent/ListCommands.cs')
@@ -180,11 +185,15 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys),
+               reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys, workspace_command_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_workspace_availability_preserves_both_source_requirements(self):
+        # #647 and #412. Compare needs either source. The other built-in workspaces need a revision.
+        self.assertEqual({'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'OpenABookSourceBeforeUsingOrSavingA'}, workspace_command_keys())
+
     def test_list_commands_name_the_original_paragraph_titles(self):
         # #646 and #477. Include the missing view explanation in both Serbian catalogs.
         self.assertEqual({'BulletedList', 'NumberedList', 'IndentListItems', 'OutdentListItems', 'WorkspaceNotIncluded'},

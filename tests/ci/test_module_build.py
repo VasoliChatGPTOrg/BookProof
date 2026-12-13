@@ -362,7 +362,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -407,6 +407,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
         self.check_session_package('RichContent', 'RichContentSession', 'Rich content')
+
+    def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
+        # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
+        self.check_session_package('Shell', 'ShellSession', 'Shell')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

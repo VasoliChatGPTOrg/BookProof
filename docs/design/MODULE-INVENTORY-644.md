@@ -1588,6 +1588,33 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Workspace picker and switching (#646, #647, #648)
+
+Shell owns the ordered set of twelve built-in command IDs and icons.
+It validates descriptors independently of their registration order.
+Edit and Compare are required for older projects. Additional layouts
+are optional. Unknown tabs or arrangements, repeated tabs and duplicate
+descriptors fail composition. An omitted workspace keeps its command
+and saved state, but has no picker row. Studio supplies localized
+titles and binds the registry to the existing command router.
+
+The participant checks source requirements and owns the switch between
+two surfaces. A missing Original may be opened on the way to Compare.
+This changes the mode and the derived active workspace before the
+picker returns. The participant therefore checks the stored workspace,
+revision book and initiating view. A newer request supersedes any open
+picker in that view. A replacement revision, a switch to another workspace
+or disposal invalidates the pending request even if the previous workspace
+is restored later. Entering a workspace saves its predecessor
+once and leaves draft history untouched. The window still captures the
+native controls, restores the layout and updates the ribbon.
+
+Only Shell requires a new package. Its dependencies are Composition and
+Core. No workspace package depends on it. Against `fdbeb901` the desktop
+files go from 1,422 tokens and 166 code lines to 1,102 and 129. Including
+Shell gives 2,203 tokens and 266 code lines. The 95th percentile stays
+at 24 tokens per line.
+
 ### Proofing preferences and dictionary commands (#646, #648, #297)
 
 Proofing registers twelve more commands. The four catalog groups keep

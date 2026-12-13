@@ -81,7 +81,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #647: workspace handlers remain registered when the picker omits an optional layout.
         # #646/#471: the missing 20 rows include the All constant and the dialog's header-column choice.
         for category, first, last, size, handler in (
-                ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs'),
+                ('Workspace', 'workspace-edit', 'workspace-designer', 12, 'BookProof.Shell/WorkspaceRegistry.cs'),
                 ('Compare', 'reference-original', 'reference-pdf', 2, 'BookProof.App/Studio/Review/StudioWindow.ReferenceSources.cs'),
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
@@ -386,11 +386,13 @@ class CommandMatrixTests(unittest.TestCase):
     def test_workspace_table_requires_both_the_router_binding_and_the_host_call(self):
         # #647, #646 and #471: a visible picker label alone cannot prove correct command dispatch.
         owner = command_matrix.WORKSPACES
-        host = owner.parent.parent / 'StudioWindow.WorkspaceLayout.cs'
-        sources = {path: path.read_text(encoding='utf-8') for path in (owner, host)}
+        host, adapter = command_matrix.WORKSPACE_HOST, command_matrix.WORKSPACE_ADAPTER
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, host, adapter)}
         self.assertTrue(command_matrix.workspace_registered(sources))
         for path, before, after in (
                 (host, 'StudioWorkspaces.Register(', '// StudioWorkspaces.Register('),
+                (adapter, 'WorkspaceRegistry.Register( router,', 'WorkspaceRegistry.Register( other,'),
+                (adapter, 'WorkspaceRegistry.Register(', '// WorkspaceRegistry.Register('),
                 (owner, 'in WorkspaceCommands )', 'in Choices )'),
                 (owner, 'router.Register( command,', 'router.Register( other,'),
                 (owner, 'open( kind )', 'open( WorkspaceKind.Edit )'),
@@ -398,11 +400,28 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(replacement=after):
                 self.assertFalse(command_matrix.workspace_registered({**sources, path: sources[path].replace(before, after)}))
 
+    def test_workspace_placement_reaches_the_picker_without_counting_icons_as_commands(self):
+        # #646/#647 and #471. The stylesheet icon in the Styles row of fdbeb901 was not a stylesheet action.
+        owner, adapter, picker = command_matrix.WORKSPACES, command_matrix.WORKSPACE_ADAPTER, command_matrix.WORKSPACE_PICKER
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, adapter, picker)}
+        self.assertTrue(command_matrix.workspace_picker_bound(sources))
+        for path, before, after in (
+                (owner, 'Choices => WorkspaceCommands.Where', 'Choices => Other.Where'),
+                (adapter, 'Choices => _registry.Choices;', 'Choices => [];'),
+                (picker, 'WorkspaceChoice( command,', 'WorkspaceChoice( icon,')):
+            with self.subTest(change=after):
+                self.assertFalse(command_matrix.workspace_picker_bound({**sources, path: sources[path].replace(before, after)}))
+        for row in self.rows:
+            if row['id'].startswith('workspace-') and row['handlers'] == [command_matrix.relative(owner)]:
+                self.assertIn(command_matrix.relative(picker), row['placements'])
+            if row['id'] == 'stylesheet':
+                self.assertNotIn(command_matrix.relative(picker), row['placements'])
+
     def test_panel_focus_groups_require_exact_bindings_and_preserve_palette_slots(self):
         # #646/#632: only registered groups count. A prefix, unrelated action or unused table
         # must not restore a missing handler. #471 also preserves the palette order.
         owner = command_matrix.PANEL_FOCUS
-        host = command_matrix.WORKSPACES.parent.parent / 'StudioWindow.WorkspaceLayout.cs'
+        host = command_matrix.WORKSPACE_HOST
         sources = {path: path.read_text(encoding='utf-8') for path in (owner, host)}
         commands = [row['id'] for row in self.rows]
         for previous, group, following in (

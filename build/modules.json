@@ -4,7 +4,7 @@
     "Core document services": ["BookProof.Module.Core"],
     "Module contracts": ["BookProof.Module.Composition"],
     "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Contracts"],
-    "Shell": [],
+    "Shell": ["BookProof.Module.Shell"],
     "Book document surfaces": [],
     "Edit workspace and source editor": [],
     "Reading and annotations": ["BookProof.Module.Reading"],
@@ -344,6 +344,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Proofing.Tests/BookProof.Proofing.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Shell",
+      "version": "1.0.0",
+      "project": "src/BookProof.Shell/BookProof.Shell.csproj",
+      "assets": ["lib/net11.0/BookProof.Shell.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Shell.Tests/BookProof.Shell.Tests.csproj",
           "kind": "run",
           "macos": true
         }

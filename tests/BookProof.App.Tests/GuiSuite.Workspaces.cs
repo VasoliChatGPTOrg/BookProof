@@ -186,6 +186,15 @@ internal sealed partial class GuiSuite
             {
                 Optional = [ StudioRibbonTab.Home ]
             } ), WorkspaceKind.Edit );
+            // #646 and #647. On fdbeb901 an unknown tab passed composition if it did not duplicate a known one.
+            Refuses( all.Replace( edit, edit with
+            {
+                Optional = [ ( StudioRibbonTab ) 999 ]
+            } ), WorkspaceKind.Edit );
+            Refuses( all.Replace( edit, edit with
+            {
+                Tabs = edit.Tabs.Add( ( StudioRibbonTab ) 999 )
+            } ), WorkspaceKind.Edit );
             return;
 
             void Refuses( ImmutableArray<WorkspaceDescriptor> descriptors, WorkspaceKind kind )

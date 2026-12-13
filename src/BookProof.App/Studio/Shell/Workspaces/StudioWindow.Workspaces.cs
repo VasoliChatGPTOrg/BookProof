@@ -1,5 +1,6 @@
 using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Ribbon.Workspaces;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -11,11 +12,10 @@ public sealed partial class StudioWindow
 
     private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? Workspaces.Current( State );
 
-    /// <summary>Why a workspace cannot open: comparison needs a book source, every other workspace works on the revision.</summary>
-    private string? WorkspaceUnavailable( WorkspaceKind kind ) => !Workspaces.Contains( kind ) ? UiText.WorkspaceNotIncluded
-        : Workspaces.For( kind ).Mode == WorkMode.Compare
-        ? WorkspaceLayoutUnavailable( "layout-compare" )
-        : RevisionUnavailable();
+    private ShellSession? WorkspaceSession => _sessionScope?.Find<ShellSession>();
+
+    private string? WorkspaceUnavailable( WorkspaceKind kind ) => Workspaces.Contains( kind ) && WorkspaceSession is { } view
+        ? view.Unavailable( kind, UiText.Lookup ) : UiText.WorkspaceNotIncluded;
 
     /// <summary>The picker's workspace section: every built-in workspace, the open one marked.</summary>
     private UniformGrid WorkspaceChoices( Flyout flyout )
@@ -75,23 +75,23 @@ public sealed partial class StudioWindow
         if ( Refused( WorkspaceUnavailable( kind ) ) )
             return;
         var descriptor = Workspaces.For( kind );
-        if ( descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync() )
+        var change = WorkspaceSession?.Prepare( descriptor );
+        if ( change is null || descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync() || !change.IsCurrent )
             return;
 
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
         ShowCustomWorkspace( null );
-        State.Surfaces[ current ] = new()
+        WorkspaceSurfaceState outgoing = new()
         {
             RibbonTab = SelectedRibbonTab,
             Layout = WorkspaceLayouts.Current( State ),
             Arrangement = State.EditingArrangement,
             Preset = CaptureLayoutPreset()
         };
-        State.Workspace = kind;
-        State.Mode = descriptor.Mode;
-        var saved = State.Surfaces.GetValueOrDefault( kind );
+        if ( !change.TryEnter( current, outgoing, out var saved ) )
+            return;
         if ( WorkspaceCatalog.Restorable( descriptor, saved ) && WorkspaceLayoutUnavailable( LayoutCommand( saved!.Layout ) ) is null )
         {
             State.EditingArrangement = saved.Arrangement;
@@ -102,6 +102,8 @@ public sealed partial class StudioWindow
             await OpenDefaultSurfaceAsync( descriptor );
         }
 
+        if ( !change.IsCurrent )
+            return;
         _problems.SetContext( State, null );
         SelectRibbonTab( WorkspaceCatalog.Ribbon( descriptor, saved?.RibbonTab ) );
         FitRibbonHeader();
