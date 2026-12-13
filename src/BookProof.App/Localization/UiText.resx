@@ -2523,6 +2523,9 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
     <value>Select an open book document to close.</value>
   </data>
+  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
+    <value>Move a tab only between unpinned positions.</value>
+  </data>
   <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
     <value>Select an open book document to reorder.</value>
   </data>

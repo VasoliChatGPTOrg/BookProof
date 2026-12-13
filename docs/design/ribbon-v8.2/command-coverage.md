@@ -58,11 +58,11 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Tab menu / Close, Move left, Move right | `close-document`, tab move | Tab open | `StudioWindow.DocumentTabs` | Implemented |
+| Tab menu / Close, Move left, Move right | `close-document`, tab move | Open tab for Close, adjacent unpinned positions for Move | `DocumentTabCommands`, `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Close others | tab action | More than one tab | `StudioWindow.DocumentTabs` | Implemented |
 | Tab menu / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
 | Tab menu / Reveal in Resources | `focus-book` for that tab | Tab open | `StudioWindow.DocumentTabs` | Implemented |
-| Tab menu / Pin tab | `pin-document-tab` | Book | `StudioWindow.DocumentTabs` | Implemented, #422 |
+| Tab menu / Pin tab | `pin-document-tab` | Book | `DocumentTabCommands`, `StudioWindow.DocumentTabs` | Implemented, #422 |
 | Tab menu / Split right, Split down | `split-document-right`, `split-document-down` | An open book document in Edit | `StudioWindow.DocumentSplit`, `WorkspaceState.DocumentSplit` | Implemented, [#578](https://github.com/VasoliChatGPTOrg/BookProof/issues/578) (#423): a second Code view of the same draft and history, its own caret and scroll, saved with the workspace; `DocumentSplitViews` (GuiSuite.DocumentSplit.cs). The second view is Code only; one document is split at a time, in the current-HTML scope |
 | Second view header / Close second view | `close-document-split` | A document is split | `StudioWindow.DocumentSplit` | Implemented, #578; closing the document also ends its split |
 | Tab menu / Float | `float-document` | An open book document in Edit | `StudioWindow.FloatingDocument`, `WorkspaceState.FloatingDocument` | Implemented, [#579](https://github.com/VasoliChatGPTOrg/BookProof/issues/579) (#424): the document moves into its own window owned by the workspace, which edits the same draft and history; the pane says where it is; bounds saved and kept within the monitors' work areas; an in-app panel on single-view platforms; `FloatingDocumentWindow` (GuiSuite.DocumentSplit.cs). The window's view is Code; redocking by dragging is not implemented |

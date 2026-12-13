@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App;
 
@@ -42,22 +43,24 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
     }
 
-    /// <summary>
-    /// Opens the document of the tab before or after the active document's, wrapping around. It counts from the active
-    /// document, not from the selected tab, which can still name an earlier document after Design opens another one (#619).
-    /// </summary>
+    private DocumentSurfacesSession? TabSession => _sessionScope?.Find<DocumentSurfacesSession>();
+
+    private bool HasActiveBookTab => !PdfFocused && TabSession?.Active is not null;
+
+    private void RegisterDocumentTabCommands()
+    {
+        DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused, UiText.Lookup );
+        commands.Register( _commandRouter, SelectAdjacentDocumentTabAsync, MoveDocumentTabAsync, CloseDocumentTabAsync, ToggleDocumentTabPinAsync );
+    }
+
     private async Task SelectAdjacentDocumentTabAsync( int direction )
     {
         var tabs = DocumentTabs.Items.OfType<TabItem>().ToArray();
-        if ( tabs.Length < 2 )
+        var locations = tabs.Select( tab => tab.Tag as DocumentLocation ).ToArray();
+        var selected = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
+        if ( TabSession?.Adjacent( locations, selected, direction ) is not { } index )
             return;
-        var index = Array.FindIndex( tabs, tab => tab.Tag is DocumentLocation tabLocation && tabLocation.Side == State.ActiveSide && tabLocation.Path == State.ActivePath );
-        if ( index < 0 )
-        {
-            index = Array.IndexOf( tabs, DocumentTabs.SelectedItem as TabItem );
-        }
-
-        var target = tabs[ ( index + direction + tabs.Length ) % tabs.Length ];
+        var target = tabs[ index ];
         if ( target.Tag is not DocumentLocation location )
         {
             DocumentTabs.SelectedItem = target;
@@ -73,19 +76,11 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
         {
-            var command = ShortcutConvention.Current.IsCommand( e.KeyModifiers );
-            if ( command && !e.KeyModifiers.HasFlag( KeyModifiers.Alt ) && e.Key is Key.PageUp or Key.PageDown )
-            {
-                e.Handled = true;
-                var shift = e.KeyModifiers.HasFlag( KeyModifiers.Shift );
-                DocumentTabActionTask = ExecuteAsync( e.Key == Key.PageUp ? shift ? "move-tab-left" : "previous-document-tab" : shift ? "move-tab-right" : "next-document-tab" );
-                await DocumentTabActionTask;
-                return;
-            }
-            if ( e.Key != Key.W || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || e.KeyModifiers.HasFlag( KeyModifiers.Shift ) || !command )
+            if ( e.Key is not ( Key.PageUp or Key.PageDown or Key.W ) || CommandRouter.Shortcut( e ) is not { } id ||
+                !DocumentTabCommands.Navigation.Any( entry => entry.Id == id ) )
                 return;
             e.Handled = true;
-            DocumentTabActionTask = ExecuteAsync( "close-document" );
+            DocumentTabActionTask = ExecuteAsync( id );
             await DocumentTabActionTask;
         } ),
             RoutingStrategies.Tunnel,
@@ -210,21 +205,18 @@ public sealed partial class StudioWindow
 
     internal Task ReorderDocumentTabAsync( DocumentLocation location, int position, bool relative = false )
     {
-        if ( FileWriteInProgress || _closingDocument.Suppressed || Session.BookFor( location.Side ) is not { } book )
+        if ( FileWriteInProgress || _closingDocument.Suppressed ||
+            TabSession?.Reorder( location, position, relative, BeforeTabMove ) is not { } index )
             return Task.CompletedTask;
-        var paths = State.OpenDocumentPathsFor( location.Side, book ).ToList();
-        var old = paths.IndexOf( location.Path );
-        var index = relative ? old + position : position;
-        if ( old < 0 || index < 0 || index >= paths.Count || old == index )
-            return Task.CompletedTask;
-        CaptureWorkspaceReading();
-        CancelSynchronization();
-        paths.RemoveAt( old );
-        paths.Insert( index, location.Path );
-        State.OpenDocuments[ location.Side ] = paths;
         UpdateActiveDocumentTabs();
         GlobalStatus.Text = UiText.Format( UiText.MovedToTabDraftsRetained, location.Path, index + 1 );
         return Task.CompletedTask;
+    }
+
+    private void BeforeTabMove()
+    {
+        CaptureWorkspaceReading();
+        CancelSynchronization();
     }
 
     internal async Task OpenDocumentTabAsync( DocumentLocation location )
@@ -258,10 +250,9 @@ public sealed partial class StudioWindow
         tab.ContextMenu.Items.Add( right );
         tab.ContextMenu.Opening += ( _, _ ) =>
         {
-            var paths = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ) : [];
-            var index = paths.ToList().IndexOf( location.Path );
-            left.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed && index > 0;
-            right.IsEnabled = !FileWriteInProgress && !_closingDocument.Suppressed && index >= 0 && index < paths.Count - 1;
+            var view = FileWriteInProgress || _closingDocument.Suppressed ? null : TabSession;
+            left.IsEnabled = view?.CanMove( location, - 1 ) == true;
+            right.IsEnabled = view?.CanMove( location, 1 ) == true;
         };
 
         AttachDocumentTabActions( tab, location );
@@ -359,10 +350,6 @@ public sealed partial class StudioWindow
     }
 
     private const string PinMenuItem = "pin";
-
-    private void RegisterDocumentTabPin() => _commandRouter.Register( "pin-document-tab",
-        () => ToggleDocumentTabPinAsync( new( State.ActiveSide, State.ActivePath! ) ),
-        () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToReorder );
 
     /// <summary>A click opens the tab; a drag past the threshold that ends inside the tab strip reorders it.</summary>
     private void AttachDocumentTabDrag( TabItem tab, DocumentLocation location, Control handle )

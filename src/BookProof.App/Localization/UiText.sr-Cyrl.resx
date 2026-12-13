@@ -2524,6 +2524,9 @@ ID: {1}
   <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
     <value>Изаберите отворени документ књиге који желите да затворите.</value>
   </data>
+  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
+    <value>Картицу можете преместити само између незакачених картица.</value>
+  </data>
   <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
     <value>Изаберите отворени документ књиге чији редослед мењате.</value>
   </data>

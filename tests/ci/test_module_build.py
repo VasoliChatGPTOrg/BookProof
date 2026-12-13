@@ -362,7 +362,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -415,6 +415,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
         self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor')
+
+    def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
+        # #646 and #667. A tab change needs neither the Edit layout nor the source editor.
+        self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

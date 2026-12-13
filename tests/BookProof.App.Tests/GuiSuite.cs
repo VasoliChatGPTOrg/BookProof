@@ -299,6 +299,7 @@ internal sealed partial class GuiSuite : IDisposable
         ReadingAnnotationChecks();
         AnnotationCommandChecks();
         DocumentTabCommands();
+        PinnedTabMovement();
         ShellCommandCoverage();
         PinnedTabAcceptance();
         DocumentSplitViews();

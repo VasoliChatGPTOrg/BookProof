@@ -148,11 +148,11 @@ None.
 | `layout-pdf` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.Workspaces.cs`<br>`WorkspaceLayoutChoice.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`Program.cs` | ribbon-v8.2 |
 | `layout-save` | Workspace | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `layout-reset` | Workspace | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `previous-document-tab` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | workspaces-v17 |
-| `next-document-tab` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | workspaces-v17 |
-| `move-tab-left` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | workspaces-v17 |
-| `move-tab-right` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentTabCommands.cs` | workspaces-v17 |
-| `close-document` | Documents | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentTabCommands.cs` | ribbon-v8.2 |
+| `previous-document-tab` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | workspaces-v17 |
+| `next-document-tab` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | workspaces-v17 |
+| `move-tab-left` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | workspaces-v17 |
+| `move-tab-right` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | workspaces-v17 |
+| `close-document` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | ribbon-v8.2 |
 | `tool-docking` | Panels | `StudioWindow.WorkspaceLayout.cs` | `ViewRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.ShellCommandCoverage.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `report` | EPUB | `StudioWindow.FileOperations.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`CoreSuite.PrintPreview.cs` | ribbon-v7.1, workspaces-v17 |
 | `show-blocking-error` | Validation | `StudioWindow.FileOperations.cs` | — | `GuiSuite.FileCommands.cs` | workspaces-v17 |
@@ -368,7 +368,7 @@ None.
 | `focus-book` | Panels | `PanelFocusCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-contents` | Panels | `StudioWindow.BookContents.cs` | — | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.BookContents.cs` | workspaces-v17 |
 | `show-notes` | RibbonReferences | `StudioWindow.NotesPanel.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v8.2 |
-| `pin-document-tab` | Workspace | `StudioWindow.DocumentTabs.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.PinnedTabAcceptance.cs` | ribbon-v8.2 |
+| `pin-document-tab` | Workspace | `DocumentTabCommands.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`DocumentSurfacesSuite.cs` | ribbon-v8.2 |
 | `layout-save-as` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `layout-manage` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `workspace-customize` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |

@@ -128,6 +128,11 @@ def validation_run_keys():
     return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
 
 
+def document_tab_keys():
+    """#646, #477 and #577. Include pinning and navigation in the same three catalogs."""
+    return module_command_keys('BookProof.DocumentSurfaces/DocumentTabCommands.cs')
+
+
 def source_command_keys():
     """#646 and #477. The host resolves source titles and live session refusals in the current locale."""
     owner = 'BookProof.SourceEditing/SourceCommands.cs'
@@ -194,11 +199,19 @@ DYNAMIC_KEY_RULES = {
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
-               workspace_command_keys, source_command_keys),
+               workspace_command_keys, source_command_keys, document_tab_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_document_tab_titles_and_pin_boundary_explain_unavailable_actions(self):
+        # #646, #477 and #604. Keep the six commands and explain why a tab cannot move.
+        keys = document_tab_keys()
+        self.assertEqual({'PreviousDocumentTab', 'NextDocumentTab', 'MoveCurrentDocumentTabLeft', 'MoveCurrentDocumentTabRight',
+                          'CloseCurrentDocumentTab', 'PinTab', 'WorkspaceNotIncluded', 'OpenAnotherDocumentToSwitchTabs',
+                          'SelectAnOpenBookDocumentToReorder', 'SelectAnOpenBookDocumentToClose', 'MoveOnlyBetweenUnpinnedTabs'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_source_navigation_translates_all_titles_and_fold_states(self):
         # #646 and #477. Keep the nine source actions and each distinct refusal from e66726d5.
         keys = source_command_keys()

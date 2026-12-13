@@ -841,31 +841,6 @@ public sealed partial class StudioWindow
         await RefreshAfterStructureChangeAsync();
     }
 
-    private void RegisterDocumentTabCommands()
-    {
-        _commandRouter.Register( [ "previous-document-tab", "next-document-tab" ],
-            id => SelectAdjacentDocumentTabAsync( id == "previous-document-tab" ? - 1 : 1 ),
-            _ => DocumentTabs.ItemCount > 1 ? null : UiText.OpenAnotherDocumentToSwitchTabs );
-        _commandRouter.Register( [ "move-tab-left", "move-tab-right" ],
-            async id =>
-        {
-            if ( !PdfFocused && State.ActivePath is { } moving )
-            {
-                await MoveDocumentTabAsync( new( State.ActiveSide, moving ), id == "move-tab-left" ? - 1 : 1 );
-            }
-        },
-            _ => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToReorder );
-        _commandRouter.Register( "close-document",
-            async () =>
-        {
-            if ( !PdfFocused && State.ActivePath is { } closing )
-            {
-                await CloseDocumentTabAsync( new( State.ActiveSide, closing ) );
-            }
-        },
-            () => HasActiveBookTab ? null : UiText.SelectAnOpenBookDocumentToClose );
-    }
-
     /// <summary>Ribbon collapse, automatic and docked panels, source dividers, the outline and the tool and focus command families.</summary>
     private void RegisterPanelCommands()
     {
@@ -895,8 +870,6 @@ public sealed partial class StudioWindow
         PanelFocusCommands.Register( _commandRouter, FocusToolAsync );
         RegisterPanelToggleCommands();
     }
-
-    private bool HasActiveBookTab => State.Mode == WorkMode.Edit && !PdfFocused && State.ActivePath is not null;
 
     private string? SourceColumnsUnavailable() => ActiveSourceColumns is null ? UiText.ShowAtLeastTwoSourceColumnsFirst : null;
 }

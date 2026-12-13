@@ -50,6 +50,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
+                             ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
@@ -96,6 +97,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
+                ('Documents', 'previous-document-tab', 'close-document', 5, 'BookProof.DocumentSurfaces/DocumentTabCommands.cs'),
+                ('Workspace', 'pin-document-tab', 'pin-document-tab', 1, 'BookProof.DocumentSurfaces/DocumentTabCommands.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
                  'BookProof.Findings/ProblemFilterCommands.cs'),
                 ('Validation', 'problem-category-all', 'problem-category-original-audit', 8,
@@ -158,6 +161,22 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_list_commands(edited))
+
+    def test_document_tabs_require_the_workspace_registration_and_exact_ids(self):
+        # #646, #471 and #632. Dropping Pin loses exactly one handler while removing the shared route loses all six.
+        owner, panel = command_matrix.TAB_COMMANDS, command_matrix.TAB_PANEL
+        start, layout = command_matrix.EDITING_STARTUP, command_matrix.WORKSPACE_HOST
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, layout)}
+        expected = {'DocumentTabCommands.' + name for name in ('Previous', 'Next', 'Left', 'Right', 'Close', 'Pin')}
+        self.assertEqual(expected, command_matrix.bound_tab_commands(sources))
+        for path, old, new, remaining in (
+                (start, 'RegisterWorkspaceCommands();', '// RegisterWorkspaceCommands();', set()),
+                (layout, 'RegisterDocumentTabCommands();', '// RegisterDocumentTabCommands();', set()),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', set()),
+                (owner, 'router.Register( Pin,', 'router.RegisterPrefix( Pin,', expected - {'DocumentTabCommands.Pin'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, command_matrix.bound_tab_commands(edited))
 
     def test_source_actions_require_the_window_startup_and_all_exact_bindings(self):
         # #646, #471 and #632. Code shortcuts must use the same router as the source menu.

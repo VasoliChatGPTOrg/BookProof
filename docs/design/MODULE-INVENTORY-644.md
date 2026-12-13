@@ -1588,6 +1588,26 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Document tab commands (#646, #619, #577)
+
+DocumentSurfaces owns the six document tab commands, including the
+separate Pin entry. Previous and Next follow the active document even
+when Design has not yet updated the selected tab. In Compare the strip
+shows book sides. A tab move is available only between two unpinned
+positions. A rejected move leaves the status, reading position and
+selection alone. Keyboard, context menu and drag share the same check.
+An explicit reorder can initialize the other book's strip before the
+first visit. Looking up command availability never initializes a strip.
+The host handles native selection, drag coordinates and close dialogs.
+Core retains the saved order, pin identities, drafts and history.
+
+The package depends on Composition and Core. A tab change rebuilds
+neither the Edit layout nor SourceEditing. Against `faff6b2a` the
+changed desktop C# files go from 16,513 syntax tokens and 1,926 code
+lines to 16,101 and 1,893. Including the new package gives 17,457
+tokens and 2,026 code lines. The 95th percentile stays at 22 tokens
+per line in the host and rises to 23 across the changed production code.
+
 ### Source navigation, search and folding (#646, #648, #471)
 
 SourceEditing supplies nine commands and their availability to the shared

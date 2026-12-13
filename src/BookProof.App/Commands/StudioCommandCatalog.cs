@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Automation;
+using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Proofing;
@@ -36,6 +37,13 @@ internal static class StudioCommandCatalog
     private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category,
         bool refreshOnContentChange = false ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, Icon: entry.Icon, RefreshOnContentChange: refreshOnContentChange ) );
+
+    private static CommandShortcut TabShortcut( string id )
+    {
+        var ( key, shift ) = DocumentTabCommands.Shortcut( id );
+        var modifiers = shift ? ShortcutKeys.Command | ShortcutKeys.Shift : ShortcutKeys.Command;
+        return new( Enum.Parse<Key>( key.ToString() ), modifiers );
+    }
 
     private static CommandShortcut? EditorShortcut( SourceShortcut? shortcut )
     {
@@ -121,11 +129,8 @@ internal static class StudioCommandCatalog
         new( "layout-pdf", UiText.LoadSavedPDF3WayWorkspaceLayout, UiText.Workspace, Icon: "three-way" ),
         new( "layout-save", UiText.SaveCurrentWorkspaceLayoutInThisProject, UiText.Workspace, Icon: "save" ),
         new( "layout-reset", UiText.ResetCurrentWorkspaceLayoutToDefaults, UiText.Workspace, Icon: "reset-layout" ),
-        new( "previous-document-tab", UiText.PreviousDocumentTab, UiText.Documents, new( Key.PageUp, ShortcutKeys.Command ), Icon: "previous" ),
-        new( "next-document-tab", UiText.NextDocumentTab, UiText.Documents, new( Key.PageDown, ShortcutKeys.Command ), Icon: "next" ),
-        new( "move-tab-left", UiText.MoveCurrentDocumentTabLeft, UiText.Documents, new( Key.PageUp, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "previous" ),
-        new( "move-tab-right", UiText.MoveCurrentDocumentTabRight, UiText.Documents, new( Key.PageDown, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "next" ),
-        new( "close-document", UiText.CloseCurrentDocumentTab, UiText.Documents, new( Key.W, ShortcutKeys.Command ), Icon: "close" ),
+        .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
         new( "tool-docking", UiText.DockFloatPinOrHideWorkspaceTools, UiText.Panels, Icon: "dock" ),
         new( "report", UiText.ExportValidationJSONReport, UiText.EPUB, Icon: "report" ),
         new( "show-blocking-error", UiText.GoToBlockingSaveOrExportError, UiText.Validation, Icon: "error" ),
@@ -307,7 +312,7 @@ internal static class StudioCommandCatalog
         .. PanelFocusCommands.Navigation,
         new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),
         new( "show-notes", UiText.RibbonShowNotes, UiText.RibbonReferences, Icon: "list" ),
-        new( "pin-document-tab", UiText.PinTab, UiText.Workspace, Icon: "pin" ),
+        .. FeatureEntries( DocumentTabCommands.Pinning, UiText.Workspace ),
         new( "layout-save-as", UiText.SaveCurrentLayoutCommand, UiText.Workspace, Icon: "save" ),
         new( "layout-manage", UiText.ManageLayoutsCommand, UiText.Workspace, Icon: "settings" ),
         new( "workspace-customize", UiText.CustomizeRibbonCommand, UiText.Workspace, Icon: "panels" ),

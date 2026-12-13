@@ -2523,6 +2523,9 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
     <value>Izaberite otvoreni dokument knjige koji želite da zatvorite.</value>
   </data>
+  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
+    <value>Karticu možete premestiti samo između nezakačenih kartica.</value>
+  </data>
   <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
     <value>Izaberite otvoreni dokument knjige čiji redosled menjate.</value>
   </data>

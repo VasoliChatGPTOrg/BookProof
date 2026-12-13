@@ -2,6 +2,30 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #577, #584 and #646. Pinned tabs lead in pin order. A refused move must never report a new position.
+    private void PinnedTabMovement() => Test( "Pinned tabs keep their order and never report a move across the pin boundary",
+        () =>
+    {
+        var studio = OpenTwoDocumentTabs();
+        const BookSide side = BookSide.Revision;
+        var revision = Snapshot( studio.Session.Project.After! );
+        Execute( studio, "pin-document-tab" );
+        var status = studio.GlobalStatus.Text;
+        Check( studio.State.IsPinned( side, "second.xhtml" ) );
+        Pump( studio.MoveDocumentTabAsync( new( side, "second.xhtml" ), 1 ) );
+        Check( studio.State.OpenDocuments[ side ] is [ "second.xhtml", "book.xhtml" ] );
+        Check( studio.GlobalStatus.Text == status );
+        Check( studio.CommandUnavailable( "move-tab-right" ) is not null );
+        Execute( studio, "next-document-tab" );
+        Settle( studio );
+        Check( studio.State.ActivePath == "book.xhtml" );
+        Check( studio.CommandUnavailable( "move-tab-left" ) is not null );
+        Pump( studio.ReorderDocumentTabAsync( new( side, "book.xhtml" ), 0 ) );
+        Check( studio.State.OpenDocuments[ side ] is [ "second.xhtml", "book.xhtml" ] );
+        Check( BookUntouched( studio, revision ) );
+        studio.CloseTestSession();
+    } );
+
     // Issue #604 (behavioral coverage for commands that no test named): the document tab commands of the shared registry, which
     // other tests reached only through their shortcuts. Previous and next select the adjacent tab and wrap around, move left and
     // right reorder the active tab, close closes it, and with one tab left switching says why; the book and drafts never change.

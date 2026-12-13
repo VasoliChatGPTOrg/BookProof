@@ -41,6 +41,10 @@ SOURCE_COMMANDS = ROOT / 'src/BookProof.SourceEditing/SourceCommands.cs'
 SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,\n'
                      '            UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),')
 SOURCE_IDS = 'SourceCommands.Definitions'
+TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
+TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
+TAB_PROJECTION = ('.. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
+                  '            UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),')
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
 FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
 FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
@@ -236,6 +240,14 @@ def binds_every_id(source, table):
     return bool(re.search(rf'foreach \( var (\w+) in {table} \)\s*\{{\s*router\.Register\( \1\.Id,', without_comments(source)))
 
 
+def bound_tab_commands(sources):
+    """The workspace registers both the tab navigation group and the separate pin entry."""
+    for path, method in ((EDITING_STARTUP, 'RegisterWorkspaceCommands'), (WORKSPACE_HOST, 'RegisterDocumentTabCommands')):
+        if not re.search(rf'^\s*{method}\(\);', without_comments(sources[path]), re.MULTILINE):
+            return set()
+    return exact_module_bindings(TAB_COMMANDS, sources) if shared_router(sources, TAB_COMMANDS, TAB_PANEL) else set()
+
+
 def bound_source_commands(sources):
     """The window registers Code navigation directly, outside the editing content subscription."""
     start = without_comments(sources[EDITING_STARTUP])
@@ -313,6 +325,7 @@ def portable_commands(path, table=None):
 def feature_entries():
     """Resolve each group at its palette position, preserving its content refresh policy."""
     for owner, table, category, refresh in ((LIST_COMMANDS, 'Definitions', 'Paragraph', False),
+                                            (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
@@ -363,6 +376,7 @@ def projected_commands():
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
+        TAB_PROJECTION: ('DocumentTabCommands.Navigation', [(key, 'Documents') for key in portable_commands(TAB_COMMANDS, 'Navigation')]),
         PROBLEM_PROJECTION: ('ProblemNavigationCommands.Definitions', projection(PROBLEM_PROJECTION, portable_commands(PROBLEM_NAVIGATION))),
         SEVERITY_PROJECTION: (SEVERITY_IDS, projection(SEVERITY_PROJECTION, severities)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
@@ -562,6 +576,8 @@ def rows():
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
     if bound_source_commands(sources):
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
+    if commands := bound_tab_commands(sources):
+        registrations.setdefault(TAB_COMMANDS, set()).update(commands)
     if commands := bound_list_commands(sources):
         registrations.setdefault(LIST_COMMANDS, set()).update(commands)
     if commands := bound_validation_runs(sources):
