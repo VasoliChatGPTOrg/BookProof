@@ -25,9 +25,7 @@ public sealed partial class StudioWindow
             ( 70, ProofingRibbonTab ),
             ( 90, ValidationRibbonTab ),
             ( 100, CompareRibbonTab ),
-            ( 110, ViewRibbonTab ),
-            ( 120, ReadingRibbonTab ),
-            ( 130, AnnotationsRibbonTab ) ];
+            ( 110, ViewRibbonTab ) ];
         foreach ( var print in PrintRibbons.Layouts )
         {
             pages.Add( ( 80, () => PrintRibbonPage( print ) ) );

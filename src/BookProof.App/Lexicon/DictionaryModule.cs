@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Lexicon.Localization;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Lexicon;
 

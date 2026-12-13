@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Commands;
 

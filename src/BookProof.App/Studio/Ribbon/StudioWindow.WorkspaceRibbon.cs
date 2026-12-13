@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.VisualTree;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 

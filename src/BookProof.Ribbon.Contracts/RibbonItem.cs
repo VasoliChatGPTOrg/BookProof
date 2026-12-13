@@ -11,7 +11,11 @@ public sealed record ContextRibbonTab( StudioRibbonTab Tab, int Order, Func<stri
 public sealed record RibbonSection( StudioRibbonTab Tab, string Id, int Order, Func<RibbonGroupContent> Create );
 
 /// <summary>Priority controls fitting on narrow screens. It is independent of the section's placement order.</summary>
-public sealed record RibbonGroupContent( string Caption, int Priority, params ImmutableArray<RibbonItem> Items );
+public sealed record RibbonGroupContent( string Caption, int Priority, params ImmutableArray<RibbonItem> Items )
+{
+    /// <summary>Append installed feature commands. A group with no controls stays hidden.</summary>
+    public StudioCommandSurface? CommandSurface { get; init; }
+}
 
 /// <summary>Features supply presentation and command identities. The editor owns the controls and handlers.</summary>
 public abstract record RibbonItem
@@ -26,3 +30,14 @@ public sealed record RibbonButton( string Id, string Label, string Icon, RibbonC
 public sealed record RibbonColumn( params ImmutableArray<RibbonItem> Items ) : RibbonItem;
 
 public sealed record RibbonRow( params ImmutableArray<RibbonItem> Items ) : RibbonItem;
+
+public sealed record RibbonCheckBox( string Id, string Label ) : RibbonItem;
+
+/// <summary>The host binds each field to the current window's state and preferences.</summary>
+public sealed record RibbonField( RibbonFieldKind Kind ) : RibbonItem;
+
+public enum RibbonFieldKind
+{
+    ReadingGallery, ReadingFont, ReadingScale, ReadingLeading, ReadingWidth, ReadingColumns,
+    AnnotationColors, AnnotationMarginSide, AnnotationMarginWidth
+}

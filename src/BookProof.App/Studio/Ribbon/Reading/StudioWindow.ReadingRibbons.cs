@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -12,105 +14,61 @@ public sealed partial class StudioWindow
     /// <summary>Set while the reading fields show the values in use, so that what they are given is not taken as an edit.</summary>
     private readonly SuppressionScope _showingReadingFields = new();
 
-    private TabItem ReadingRibbonTab() => RibbonTab( StudioRibbonTab.Reading,
-        UiText.RibbonReading,
-        Group( UiText.RibbonNavigation,
-            0,
-            RibbonLarge( CleanReadingCommand, UiText.RibbonCleanScreen, "fit-width" ),
-            Column( Row( IconCommand( "toggle-panel:book", UiText.Contents, "tree" ),
-                IconCommand( "focus-find", UiText.FindInEPUB, "search" ),
-                IconCommand( "read-first", UiText.ReadFirst, "first" ),
-                IconCommand( "read-last", UiText.ReadLast, "last" ) ),
-                Row( IconCommand( "read-previous-screen", UiText.ReadPreviousScreen, "chevron-up" ),
-                    IconCommand( "read-next-screen", UiText.ReadNextScreen, "chevron-down" ),
-                    IconCommand( "read-previous-chapter", UiText.ReadPreviousChapter, "previous" ),
-                    IconCommand( "read-next-chapter", UiText.ReadNextChapter, "next" ) ) ) ),
-        Group( UiText.RibbonChapters,
-            2,
-            Column( Row( IconCommand( "contents-back", UiText.ContentsBack, "undo" ), IconCommand( "contents-forward", UiText.ContentsForward, "redo" ) ),
-                Row( IconCommand( "bookmark-add", UiText.RibbonAddBookmark, "bookmark" ), IconCommand( "toggle-panel:bookmarks", UiText.RibbonBookmarks, "list" ) ) ) ),
-        Group( UiText.Typography,
+    private Control CreateRibbonField( RibbonFieldKind kind ) => kind switch
+    {
+        RibbonFieldKind.ReadingGallery => ReadingGallery(),
+        RibbonFieldKind.ReadingFont => ReadingFontField(),
+        RibbonFieldKind.ReadingScale => ReadingNumberField( "ReadingScaleField",
+            UiText.Zoom,
+            "zoom-in",
+            80,
+            200,
+            10,
+            () => _runtime.Reading.Current.Scale * 100,
+            value => _runtime.Reading.Current with
+            {
+                Scale = value / 100
+            } ),
+        RibbonFieldKind.ReadingLeading => ReadingNumberField( "ReadingLeadingField",
+            UiText.LineSpacing,
+            "line-spacing",
             1,
-            Column( ReadingGallery(), ReadingFontField() ),
-            Column( ReadingNumberField( "ReadingScaleField",
-                UiText.Zoom,
-                "zoom-in",
-                80,
-                200,
-                10,
-                () => _runtime.Reading.Current.Scale * 100,
-                value => _runtime.Reading.Current with
-                {
-                    Scale = value / 100
-                } ),
-                ReadingNumberField( "ReadingLeadingField",
-                    UiText.LineSpacing,
-                    "line-spacing",
-                    1,
-                    3,
-                    .1m,
-                    () => _runtime.Reading.Current.Leading ?? ReadingPreferences.BookLeading,
-                    value => _runtime.Reading.Current with
-                    {
-                        Leading = value
-                    } ) ),
-            Column( IconCommand( "reading-justify", UiText.Justify, "justify", checkable: true ), IconCommand( "reading-settings", UiText.ReadingSettings, "settings" ) ) ),
-        Group( UiText.RibbonFlow,
-            2,
-            Column( ReadingNumberField( "ReadingWidthField",
-                UiText.PaperWidth,
-                "fit-width",
-                DocumentPresentation.MinimumDimension,
-                DocumentPresentation.MaximumWidth,
-                10,
-                () => _runtime.Reading.Current.Width ?? State.PresentationFor( State.ActiveSide ).Width,
-                value => _runtime.Reading.Current with
-                {
-                    Width = value
-                } ),
-                Row( ReadingColumnsField(), IconCommand( "reading-fit-width", UiText.FitWidth, "fit-width" ) ) ) ),
-        Group( UiText.RibbonSourcePages,
             3,
-            Column( RibbonCheck( "toggle-page-markers", UiText.RibbonPageMarkers ),
-                Row( IconCommand( "source-page-previous", UiText.PreviousSourcePage, "previous" ),
-                    IconCommand( "source-page-go", UiText.GoToSourcePage, "page-anchor" ),
-                    IconCommand( "source-page-next", UiText.NextSourcePage, "next" ) ) ) ),
-        ModuleRibbonGroup( StudioCommandSurface.ReadingDictionaries, UiText.RibbonDictionaries, 3 ) );
-
-    private TabItem AnnotationsRibbonTab() => RibbonTab( StudioRibbonTab.Annotations,
-        UiText.RibbonAnnotations,
-        Group( UiText.RibbonTextMarks,
-            0,
-            RibbonLarge( "annotate-note", UiText.RibbonAnnotationNote, "comment" ),
-            Column( Row( IconCommand( "annotate-highlight", UiText.RibbonHighlightText, "highlight" ), IconCommand( "annotate-underline", UiText.RibbonUnderlineText, "underline" ) ),
-                Row( IconCommand( "panel-annotations", UiText.RibbonAnnotations, "list" ), IconCommand( "annotation-edit", UiText.RibbonEditAnnotation, "edit" ),
-                    IconCommand( "annotation-remove", UiText.RibbonRemoveAnnotation, "trash" ) ) ) ),
-        Group( UiText.RibbonDraw,
-            1,
-            Column( Row( IconCommand( "ink-pen", UiText.InkPenCommandTitle, "edit", checkable: true ), IconCommand( "ink-pencil", UiText.InkPencilCommandTitle, "draft", checkable: true ) ),
-                Row( IconCommand( "ink-marker", UiText.InkMarkerCommandTitle, "text-color", checkable: true ), IconCommand( "ink-eraser", UiText.InkEraserCommandTitle, "clear-formatting", checkable: true ) ) ) ),
-        Group( UiText.AnnotationColor,
-            2,
-            Column( Row( [ .. ReadingAnnotations.Colors.Take( 2 ).Select( AnnotationSwatch ) ] ), Row( [ .. ReadingAnnotations.Colors.Skip( 2 ).Select( AnnotationSwatch ) ] ) ) ),
-        Group( UiText.RibbonMargins,
-            1,
-            Column( AnnotationMarginSideField(),
-                ReadingNumberField( "AnnotationMarginWidthField",
-                    UiText.AnnotationMarginWidth,
-                    "print-margins",
-                    AnnotationDisplay.MinimumMarginWidth,
-                    AnnotationDisplay.MaximumMarginWidth,
-                    10,
-                    () => State.AnnotationDisplay.MarginWidth,
-                    null,
-                    value => _ = ChangeAnnotationDisplayAsync( display => display with
-                    {
-                        MarginWidth = value
-                    } ) ) ) ),
-        Group( UiText.RibbonReviewMarks,
-            2,
-            Column( Row( IconCommand( "annotations-show", UiText.RibbonShowAnnotations, "eye", checkable: true ), IconCommand( "undo", UiText.Undo, "undo" ) ),
-                Row( IconCommand( "bookmark-add", UiText.RibbonAddBookmark, "bookmark" ), IconCommand( "toggle-panel:bookmarks", UiText.RibbonBookmarks, "list" ) ) ) ) );
+            .1m,
+            () => _runtime.Reading.Current.Leading ?? ReadingPreferences.BookLeading,
+            value => _runtime.Reading.Current with
+            {
+                Leading = value
+            } ),
+        RibbonFieldKind.ReadingWidth => ReadingNumberField( "ReadingWidthField",
+            UiText.PaperWidth,
+            "fit-width",
+            DocumentPresentation.MinimumDimension,
+            DocumentPresentation.MaximumWidth,
+            10,
+            () => _runtime.Reading.Current.Width ?? State.PresentationFor( State.ActiveSide ).Width,
+            value => _runtime.Reading.Current with
+            {
+                Width = value
+            } ),
+        RibbonFieldKind.ReadingColumns => ReadingColumnsField(),
+        RibbonFieldKind.AnnotationColors => Column( Row( [ .. ReadingAnnotations.Colors.Take( 2 ).Select( AnnotationSwatch ) ] ),
+            Row( [ .. ReadingAnnotations.Colors.Skip( 2 ).Select( AnnotationSwatch ) ] ) ),
+        RibbonFieldKind.AnnotationMarginSide => AnnotationMarginSideField(),
+        RibbonFieldKind.AnnotationMarginWidth => ReadingNumberField( "AnnotationMarginWidthField",
+            UiText.AnnotationMarginWidth,
+            "print-margins",
+            AnnotationDisplay.MinimumMarginWidth,
+            AnnotationDisplay.MaximumMarginWidth,
+            10,
+            () => State.AnnotationDisplay.MarginWidth,
+            null,
+            value => _ = ChangeAnnotationDisplayAsync( display => display with
+            {
+                MarginWidth = value
+            } ) ),
+        _ => throw new ArgumentOutOfRangeException( nameof( kind ) )
+    };
 
     /// <summary>
     /// A compact number field of a reading ribbon: the glyph and the value in use. An edit chooses new reading preferences, or calls

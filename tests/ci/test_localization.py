@@ -98,6 +98,8 @@ class SerbianCatalogTests(unittest.TestCase):
         keys = workspace_ribbon_keys()
         self.assertIn('RibbonPublishing', keys)
         self.assertIn('RibbonAutomation', keys)
+        self.assertIn('RibbonReading', keys)
+        self.assertIn('RibbonAnnotations', keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):

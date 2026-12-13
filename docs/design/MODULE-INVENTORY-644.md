@@ -974,10 +974,19 @@ A workspace can register a `WorkspaceRibbonFactory` alongside its
 descriptor. Studio binds the shared caption lookup when composing the
 registered pages. The page and its groups resolve captions when rendered.
 Publishing owns its Publication, Preflight and Export groups. Automation
-owns Plan and Run. Omitting either workspace removes its entire page.
-The shared commands
+owns Plan and Run. Reading contributes two pages through the same factory
+contract. Omitting a workspace removes all its pages. The shared commands
 remain available on other surfaces and the missing workspace command
 explains the omission.
+
+Reading owns navigation, chapters, typography, flow, source pages and
+the dictionary placement. Annotations owns text marks, drawing tools,
+colors, margins and review. A `RibbonField` identifies a live editor
+control such as the reading scale or annotation margin width. Studio
+binds it to the current window. A `RibbonCheckBox` uses the existing
+command's checked state. A group can also request commands installed on
+a `StudioCommandSurface`. The renderer omits the empty dictionary group
+when Lexicon is absent. Reading has no dependency on Lexicon.
 
 An independent feature can register a `RibbonSection` from Ribbon.Contracts
 directly. Its factory supplies an immutable group of `RibbonButton`,
@@ -993,8 +1002,8 @@ registered groups during migration. The numeric priority for reducing
 groups on a narrow screen remains independent of placement.
 
 A `RibbonPage` registers the title and header placement of a complete
-tab. References (50), Publishing (140) and Automation (150) use this
-contract. Host-specific pages keep their original order at intervals
+tab. References (50), Reading (120), Annotations (130), Publishing (140)
+and Automation (150) use this contract. Host-specific pages keep their original order at intervals
 of ten, with the Print pages together at 80. At equal placements the
 host-specific pages come first, followed by registrations in stable ID
 order. A tab can have only one title registration. Contextual and retired
@@ -1027,8 +1036,9 @@ installed but unavailable in the current editor keeps its normal reason.
 A module can contribute a panel, status field or search provider by
 referencing `BookProof.Module.Ribbon`. The package provides the typed
 descriptors, ordering and conflict checks without referencing Avalonia,
-the application assembly or a workspace implementation. It has one
-package dependency, Core. The desktop host supplies translated messages,
+the application assembly or a workspace implementation. It depends on
+Core and Ribbon.Contracts. Workspace pages only need Ribbon.Contracts
+for their presentation. The desktop host supplies translated messages,
 controls, session services and the action router.
 
 `PlaceSearchProviders.FindAsync` streams completed groups in order. The

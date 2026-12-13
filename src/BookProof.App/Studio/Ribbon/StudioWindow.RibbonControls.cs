@@ -5,10 +5,15 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private RibbonGroup CreateGroup( RibbonSection section )
+    private RibbonGroup? CreateGroup( RibbonSection section )
     {
         var content = section.Create();
-        return Group( content.Caption, content.Priority, [ .. content.Items.Select( CreateRibbonControl ) ] );
+        List<Control> controls = [ .. content.Items.Select( CreateRibbonControl ) ];
+        if ( content.CommandSurface is { } surface )
+        {
+            controls.AddRange( StudioCommandCatalog.On( surface ).Select( command => RibbonSmall( command.Id, command.Title, command.Icon! ) ) );
+        }
+        return controls.Count == 0 ? null : Group( content.Caption, content.Priority, [ .. controls ] );
     }
 
     private Control CreateRibbonControl( RibbonItem item ) => item switch
@@ -16,6 +21,8 @@ public sealed partial class StudioWindow
         RibbonColumn column => Column( [ .. column.Items.Select( CreateRibbonControl ) ] ),
         RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
         RibbonButton button => CreateRibbonButton( button ),
+        RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
+        RibbonField field => CreateRibbonField( field.Kind ),
         _ => throw new ArgumentOutOfRangeException( nameof( item ) )
     };
 
@@ -34,17 +41,11 @@ public sealed partial class StudioWindow
         return control;
     }
 
-    private RibbonGroup? ModuleRibbonGroup( StudioCommandSurface surface, string title, int priority )
-    {
-        var controls = StudioCommandCatalog.On( surface ).Select( command => RibbonSmall( command.Id, command.Title, command.Icon! ) ).ToArray();
-        return controls.Length == 0 ? null : Group( title, priority, controls );
-    }
-
     private TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup?[] groups )
     {
         var strip = new RibbonStrip();
         strip.Children.AddRange( groups.OfType<RibbonGroup>() );
-        strip.Children.AddRange( _runtime.Ribbons.Sections( id ).Select( CreateGroup ) );
+        strip.Children.AddRange( _runtime.Ribbons.Sections( id ).Select( CreateGroup ).OfType<RibbonGroup>() );
         return new TabItem
         {
             Header = title,

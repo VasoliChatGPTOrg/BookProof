@@ -1,5 +1,6 @@
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Modules.Localization;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 

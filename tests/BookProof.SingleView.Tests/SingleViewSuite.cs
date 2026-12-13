@@ -1,9 +1,11 @@
+using Avalonia.Automation;
 using Avalonia.Threading;
 using Vipl.BookProof.App;
 using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.App.Pdf;
+using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Core;
@@ -53,6 +55,11 @@ internal sealed partial class SingleViewSuite( string? output )
                     "The workspace covers " + onScreen + " of a " + width + "x" + height + " view" );
                 Check( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
                 Check( studio.Session.Project.After is not null, "The demo book did not open" );
+                // #647 and #441 extend the reduced edition checks to both pages in a single package.
+                CheckWorkspacePage( studio, StudioRibbonTab.Reading, "reading" );
+                Check( studio.Ribbon.Items.OfType<TabItem>().Count( item => Equals( item.Tag, StudioRibbonTab.Annotations ) ) ==
+                    ( FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace.reading" ) ? 1 : 0 ),
+                    "The Annotations page did not follow the Reading workspace" );
                 CheckWorkspacePage( studio, StudioRibbonTab.Publishing, "publishing" );
                 CheckWorkspacePage( studio, StudioRibbonTab.Automation, "automation" );
                 CheckTouchLayout( view, host, studio, width, height, touch );
@@ -198,6 +205,14 @@ internal sealed partial class SingleViewSuite( string? output )
                         studio.SearchCommandsFor( lookup ).All( result => result.Id != lookup ),
                         "Dictionary Lookup was exposed in " + workspace );
                 }
+
+                // #647 and #653. The Reading page must retain its other five groups in order
+                // without an empty dictionary group taking space when no provider is installed.
+                var reading = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Reading ) );
+                var strip = ( RibbonStrip ) reading.Content!;
+                var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
+                Check( captions.SequenceEqual( [ UiText.RibbonNavigation, UiText.RibbonChapters, UiText.Typography, UiText.RibbonFlow, UiText.RibbonSourcePages ] ),
+                    "The edition without Lexicon did not retain exactly the five Reading groups" );
             }
             finally
             {

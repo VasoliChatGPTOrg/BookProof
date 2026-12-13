@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
