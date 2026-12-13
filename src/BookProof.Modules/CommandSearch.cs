@@ -20,12 +20,14 @@ public static class CommandSearch
 
     public static IEnumerable<T> Find<T>( string query, IEnumerable<T> commands ) where T : ISearchableCommand
     {
-        var terms = query.Split( ' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries )
+        var words = query.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries );
+        var prefix = string.Join( ' ', words );
+        var terms = words
             .Select( text => new Term( text, new( text.Where( char.IsLetterOrDigit ).ToArray() ) ) )
             .ToArray();
         return commands
             .Where( command => Matches( command, terms ) )
-            .OrderByDescending( command => command.Title.StartsWith( query, StringComparison.OrdinalIgnoreCase ) )
+            .OrderByDescending( command => command.Title.StartsWith( prefix, StringComparison.OrdinalIgnoreCase ) )
             .ThenBy( command => command.Category, StringComparer.Ordinal )
             .ThenBy( command => command.Title, StringComparer.Ordinal )
             .Take( MaximumResults );

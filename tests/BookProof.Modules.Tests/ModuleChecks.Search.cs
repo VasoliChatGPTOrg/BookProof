@@ -50,6 +50,24 @@ internal static partial class ModuleChecks
                 Check( CommandSearch.Find( "", many.Append( byId ) ).SequenceEqual( many.Take( 59 ).Prepend( byId ) ) );
             } );
 
+        // #646 and #471: the prefix ranking from 17f62897 must survive pasted whitespace at the display limit.
+        test( "Whitespace between palette terms cannot push a matching title out of the first 60 results",
+            () =>
+            {
+                Listing exact = new( "open", "Open book", "Z" );
+                var commands = Enumerable.Range( 0, 60 )
+                    .Select( index => new Listing( $"fixture-{index:D2}", $"Reopen book {index}", "A" ) )
+                    .Append( exact )
+                    .ToArray();
+                var expected = CommandSearch.Find( "Open book", commands ).ToArray();
+                Check( expected.Length == 60 && expected[ 0 ] == exact );
+                foreach ( var query in new[] { "  Open book  ", "Open    book", "Open\u00a0book", "Open\tbook" } )
+                {
+                    Check( CommandSearch.Find( query, commands ).SequenceEqual( expected ) );
+                }
+                Check( CommandSearch.Find( "Z\tOpen book", commands ).Single() == exact );
+            } );
+
         // #646: dynamic named styles and panels can have arbitrarily long titles, including punctuation.
         test( "A long dynamic command remains reachable through compact search",
             () =>
