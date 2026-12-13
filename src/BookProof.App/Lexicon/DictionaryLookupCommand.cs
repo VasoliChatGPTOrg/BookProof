@@ -9,7 +9,6 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
     IExternalLinks externalLinks ) : IStudioContentCommand
 {
     internal const string CommandId = "dictionary-lookup";
-    private const string StarDictPattern = "*" + StarDictDictionary.InfoExtension;
 
     public string Id => CommandId;
 
@@ -23,7 +22,7 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
         DictionaryLookupHost host = new(
             () => work.IsCurrent && invocation.SourceIsCurrent(),
             request => dialogs.DictionaryLookupAsync( invocation.Owner, request ),
-            () => storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ StarDictPattern ] ),
+            () => storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ .. Library.FilePatterns ] ),
             address => externalLinks.OpenAsync( invocation.Owner, address ),
             invocation.PublishStatus );
         return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, SourceTypography.LanguageAt, work.Token );

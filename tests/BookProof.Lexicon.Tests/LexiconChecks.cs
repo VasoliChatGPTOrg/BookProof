@@ -599,6 +599,10 @@ internal static partial class LexiconChecks
         await Test( "Import respects the dictionary assignment displayed before opening the file picker",
             () => InLexiconFolder( ConcurrentImport ) );
 
+        // #653 and #440. A cold read can finish after the reader re-imports or removes the same file.
+        await Test( "A delayed dictionary load respects the latest import even with the same file and language",
+            () => InLexiconFolder( LateDictionaryRead ) );
+
         // #653 and #440: package upgrades must keep existing dictionaries in order, including unavailable paths.
         await Test( "Saved dictionary paths keep their first language across upgrades", () => InLexiconFolder( SavedSources ) );
 

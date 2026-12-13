@@ -580,6 +580,20 @@ cycles is removed by a contract, not by a move:
 | **Localization and resources** | One `UiText` catalog with 4,038 keys; 3,362 used by one unit; Serbian Cyrillic generated from Latin (#521) | A catalog per module with the same generator and the Cyrillic derivation. The shared vocabulary stays in Shared UI. Stable keys. | MOD-06 #649 | #521 |
 | **Platform capabilities** | Compile-time file removal (2 places) and 13 run-time `IsBrowser()` checks | Platform adapters in heads (storage, clipboard, credentials, windowing). Module support is declared per edition and RID in the manifest, and unsupported modules are left out. | MOD-08 #651, MOD-27 #671, MOD-28 #672 | #518, #572, #575, #576 |
 
+### Offline dictionary providers (#653)
+
+The Lexicon package pairs the file picker patterns with the reader in
+`ILexicalDictionaryProvider`. The default reader accepts StarDict information
+files. Both the initial load and re-import use that reader. Studio supplies
+the file picker, language normalization and the user's preference store.
+The package keeps only paths and assigned languages in that store.
+
+An import may reload a dictionary with a new index or new articles at the
+same path in the same language. Each successful import or removal advances
+the library revision. A pending read from an earlier revision must discard
+its result or failure and consult the current list again. The source list
+comparison under the preference lock still protects edits by other views.
+
 ### Automation session ownership (#648)
 
 Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.

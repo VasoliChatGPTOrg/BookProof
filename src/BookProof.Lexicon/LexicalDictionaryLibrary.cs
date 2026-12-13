@@ -5,6 +5,14 @@ namespace Vipl.BookProof.Lexicon;
 /// <summary>An imported dictionary: the information file it is read from and the language assigned to its headwords.</summary>
 public sealed record LexicalDictionarySource( string Path, string? Language );
 
+/// <summary>The file choices and reader for an offline dictionary format.</summary>
+public interface ILexicalDictionaryProvider
+{
+    ImmutableArray<string> FilePatterns { get; }
+
+    Task<ILexicalDictionary> LoadAsync( string path, string? language, CancellationToken cancellationToken );
+}
+
 /// <summary>The workspace's saved dictionary sources. A refused write leaves the current snapshot intact.</summary>
 public interface ILexicalDictionarySourceStore
 {
@@ -37,10 +45,18 @@ internal enum DictionaryEdit
 /// dictionary files stay where the user keeps them and are only read. A dictionary is read once and kept while the
 /// application runs. The workspace serializes calls to its library.
 /// </summary>
-public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore store, Func<string, string> normalizeLanguage )
+public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore store, ILexicalDictionaryProvider provider )
 {
     private static readonly StringComparer PathComparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
     private readonly Dictionary<LexicalDictionarySource, ILexicalDictionary> _loaded = [];
+    private long _sourceRevision;
+
+    public LexicalDictionaryLibrary( ILexicalDictionarySourceStore store, Func<string, string> normalizeLanguage )
+        : this( store, new StarDictProvider( normalizeLanguage ) )
+    {
+    }
+
+    public ImmutableArray<string> FilePatterns => provider.FilePatterns;
 
     public ImmutableArray<LexicalDictionarySource> Sources => [ .. store.Current ];
 
@@ -58,7 +74,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     internal async Task<( DictionaryEdit Result, LexicalDictionaryInfo Info )> AddAsync( string infoPath, string? language,
         ImmutableArray<LexicalDictionarySource> displayed, Func<bool> isCurrent, CancellationToken cancellationToken )
     {
-        var dictionary = await StarDictDictionary.LoadAsync( infoPath, language, normalizeLanguage, cancellationToken );
+        var dictionary = await provider.LoadAsync( infoPath, language, cancellationToken );
         cancellationToken.ThrowIfCancellationRequested();
         // The source can change while the index is being read, even with the same window open.
         if ( !isCurrent() )
@@ -89,6 +105,8 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         var refusal = DictionaryEdit.NotSaved;
         if ( !store.TryUpdate( Apply ) )
             return refusal;
+        // Re-importing a changed file can keep exactly the same path and language.
+        _sourceRevision ++;
         Forget( path );
         return DictionaryEdit.Saved;
 
@@ -109,23 +127,38 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     /// <summary>Every remembered dictionary, read now if it was not yet; one that cannot be read is listed with its reason.</summary>
     public async Task<LexicalDictionaries> LoadAsync( CancellationToken cancellationToken )
     {
-        cancellationToken.ThrowIfCancellationRequested();
+        while ( true )
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var snapshot = await ReadSnapshotAsync( Sources, _sourceRevision, cancellationToken );
+            if ( snapshot is not null )
+                return snapshot;
+        }
+    }
+
+    private async Task<LexicalDictionaries?> ReadSnapshotAsync( ImmutableArray<LexicalDictionarySource> sources, long revision, CancellationToken cancellationToken )
+    {
         var available = ImmutableArray.CreateBuilder<ILexicalDictionary>();
         var unavailable = ImmutableArray.CreateBuilder<( LexicalDictionarySource, string )>();
-        var sources = Sources;
         foreach ( var source in sources )
         {
             try
             {
                 if ( !_loaded.TryGetValue( source, out var dictionary ) )
                 {
-                    _loaded[ source ] = dictionary = await StarDictDictionary.LoadAsync( source.Path, source.Language, normalizeLanguage, cancellationToken );
+                    dictionary = await provider.LoadAsync( source.Path, source.Language, cancellationToken );
+                    cancellationToken.ThrowIfCancellationRequested();
+                    if ( revision != _sourceRevision )
+                        return null;
+                    _loaded[ source ] = dictionary;
                 }
 
                 available.Add( dictionary );
             }
             catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
             {
+                if ( revision != _sourceRevision )
+                    return null;
                 unavailable.Add( ( source, error.Message ) );
             }
         }

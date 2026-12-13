@@ -7,6 +7,14 @@ using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.Lexicon;
 
+internal sealed class StarDictProvider( Func<string, string> normalizeLanguage ) : ILexicalDictionaryProvider
+{
+    public ImmutableArray<string> FilePatterns { get; } = [ "*" + StarDictDictionary.InfoExtension ];
+
+    public async Task<ILexicalDictionary> LoadAsync( string path, string? language, CancellationToken cancellationToken ) =>
+        await StarDictDictionary.LoadAsync( path, language, normalizeLanguage, cancellationToken ).ConfigureAwait( false );
+}
+
 /// <summary>
 /// Reads a StarDict dictionary (#440): the .ifo information file, the .idx or .idx.gz index, the .dict articles (plain,
 /// or the gzip-compatible .dict.dz) and the optional .syn list of other forms that lead to a headword. The index and the

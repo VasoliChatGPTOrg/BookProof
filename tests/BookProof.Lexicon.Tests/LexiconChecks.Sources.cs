@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Text.Json;
 using Vipl.BookProof.Lexicon.Localization;
 
@@ -101,6 +102,47 @@ internal static partial class LexiconChecks
                 return Task.FromResult<string?>( Path.Combine( folder, ".", "import.ifo" ) );
             }
         }
+    }
+
+    private sealed class DelayedProvider : ILexicalDictionaryProvider
+    {
+        internal TaskCompletionSource<ILexicalDictionary> First { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        internal int Reads { get; private set; }
+
+        public ImmutableArray<string> FilePatterns => [ "*.ifo", "*.test" ];
+
+        public async Task<ILexicalDictionary> LoadAsync( string path, string? language, CancellationToken cancellationToken ) =>
+            ++ Reads == 1 ? await First.Task : await ReadDictionaryAsync( path, language, cancellationToken );
+    }
+
+    // #653, #440 and 54cf084b. Hold an old compressed article in memory so a later read of
+    // the same file can only show the new definition if the old cache entry lost ownership.
+    private static async Task LateDictionaryRead( string folder )
+    {
+        var path = WriteStarDict( folder, "reload", [ ( "bank", [ .. "old"u8 ] ) ], compressed: true );
+        var original = await ReadDictionaryAsync( path, "en" );
+        var store = new SharedSources( new LexicalDictionarySource( path, "en" ) );
+        var provider = new DelayedProvider();
+        var library = new LexicalDictionaryLibrary( store, provider );
+        Check( library.FilePatterns is [ "*.ifo", "*.test" ] );
+        var pending = library.LoadAsync( CancellationToken.None );
+        Check( !pending.IsCompleted && provider.Reads == 1 );
+        WriteStarDict( folder, "reload", [ ( "bank", [ .. "new"u8 ] ) ], compressed: true );
+        Check( await library.AddAsync( path, "en", CancellationToken.None ) is not null );
+        provider.First.SetResult( original );
+        var opened = await pending;
+        var warm = await library.LoadAsync( CancellationToken.None );
+        Check( warm.Available.Single().Find( "bank" ) is [ { Entry.Parts: [ { Text: "new" } ] } ],
+            "The delayed read replaced the newly imported dictionary in the cache" );
+        Check( provider.Reads == 2 && ReferenceEquals( opened.Available.Single(), warm.Available.Single() ) );
+
+        provider = new();
+        library = new( store, provider );
+        pending = library.LoadAsync( CancellationToken.None );
+        Check( library.Remove( path ) );
+        provider.First.SetException( new IOException( "retired dictionary" ) );
+        Check( await pending is { Available.IsEmpty: true, Unavailable.IsEmpty: true } );
+        Check( store.Writes == 2 && library.Sources.IsEmpty && File.Exists( path ) );
     }
 
     private sealed class SharedSources( params LexicalDictionarySource[] initial ) : ILexicalDictionarySourceStore
