@@ -25,9 +25,8 @@ public sealed partial class StudioWindow
         };
         foreach ( var ( kind, command, icon ) in Workspaces.Choices )
         {
-            var row = GalleryListAction( command, StudioWorkspaces.Title( kind ), icon, flyout );
+            var row = WorkspaceChoice( command, StudioWorkspaces.Title( kind ), icon, flyout );
             row.Name = "StudioWorkspace" + kind;
-            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
             row.Classes.Set( StudioClasses.Selected, kind == ActiveWorkspace.Kind );
             grid.Children.Add( row );
         }
@@ -35,14 +34,29 @@ public sealed partial class StudioWindow
         // Workspaces the person keeps follow the built-in ones; each opens over the built-in workspace it was defined on.
         foreach ( var kept in KeptWorkspaces() )
         {
-            var row = GalleryListAction( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
-            row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice, StudioClasses.Markers.CustomWorkspace ] );
+            var row = WorkspaceChoice( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
+            row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
             row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
             row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
             ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
             grid.Children.Add( row );
         }
         return grid;
+    }
+
+    private Button WorkspaceChoice( string command, string title, string icon, Flyout flyout )
+    {
+        var label = Text( title );
+        label.TextWrapping = TextWrapping.Wrap;
+        var content = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*" ),
+            ColumnSpacing = StudioLayout.Number( "Panel.InlineGap", this ),
+            Children = { Glyph( icon ), At( label, 0, 1 ) }
+        };
+        var row = GalleryListAction( command, title, flyout, content );
+        row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
+        return row;
     }
 
     /// <summary>

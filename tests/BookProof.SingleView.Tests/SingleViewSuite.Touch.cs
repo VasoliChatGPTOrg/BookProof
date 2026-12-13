@@ -5,6 +5,7 @@ using Avalonia.Input.GestureRecognizers;
 using Avalonia.Input.TextInput;
 using Avalonia.Threading;
 using Vipl.BookProof.App;
+using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.App.Shell;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.App.Tests;
@@ -90,6 +91,30 @@ internal sealed partial class SingleViewSuite
             held.OpenAt( overflow );
             Settle( view );
             Check( held.CommandsOpen, "A group held by More groups did not open its commands" );
+        } );
+
+        // #647 and #573: the phone picker must fit its view and list only installed
+        // workspaces, in catalog order, even when the edition omits layout modules.
+        TouchTest( "The phone workspace picker fits the view and follows the installed layouts",
+            390,
+            844,
+            true,
+            ( view, _, studio ) =>
+        {
+            using var picker = new WorkspacePickerProbe( studio );
+            Settle( view );
+            var content = picker.Content;
+            Check( content.Bounds.Width > 0 && content.Bounds.Width + content.Margin.Left + content.Margin.Right <= view.ClientSize.Width,
+                "The workspace picker runs past the phone viewport" );
+            // #647: compact header styles previously hid every label in this flyout.
+            var choices = picker.Choices.ToArray();
+            Check( choices.All( row => row.GetVisualDescendants().OfType<TextBlock>().Any( text => text.IsEffectivelyVisible && text.Bounds.Width > 0 ) ),
+                "The compact header hid a workspace title in the phone picker" );
+            var commands = choices.Select( row => row.Tag as string );
+            var installed = StudioWorkspaces.Definitions
+                .Where( command => studio.CommandUnavailable( command.Id ) != UiText.WorkspaceNotIncluded )
+                .Select( command => command.Id );
+            Check( commands.SequenceEqual( installed ), "The phone picker and the installed workspace commands disagree" );
         } );
 
         // Issue #573, criterion 2: a phone shows one tool panel at a time; the panel chosen last keeps the place and the

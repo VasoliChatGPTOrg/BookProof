@@ -1,4 +1,7 @@
+using System.Globalization;
+using Avalonia.Automation;
 using Avalonia.LogicalTree;
+using Vipl.BookProof.App.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -10,8 +13,66 @@ internal sealed partial class GuiSuite
         return [ .. runtime.Workspaces.Choices.Select( choice => runtime.Workspaces.For( choice.Kind ) ) ];
     }
 
+    // #647, #412 and #429: buttons can fit the picker while their horizontal labels
+    // run past the button edge. Measure the actual localized text in each column.
+    private void WorkspacePickerLabels()
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        var studio = OpenStudio( "edit" );
+        try
+        {
+            CheckChoices( 1440 );
+            // Match SingleViewHost.UpdateFormFactor before the window reads its touch dimensions.
+            WorkspaceFormFactors.Apply( studio.Resources, WorkspaceFormFactor.Phone );
+            studio.Classes.Add( StudioClasses.Touch );
+            studio.ApplyFormFactor( WorkspaceFormFactor.Phone );
+            Pump( studio.FormFactorRefreshTask );
+            CheckChoices( 480 );
+            CheckChoices( 320 );
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+            studio.CloseTestSession();
+        }
+        return;
+
+        void CheckChoices( int width )
+        {
+            ResizeStudio( studio, width );
+            Check( studio.Bounds.Width == width );
+            // #647: compact header captions disappear, but the flyout titles must remain visible.
+            var compact = width < StudioLayout.Number( "Title.CompactBelow" );
+            var header = studio.GetVisualDescendants().OfType<Button>()
+                .Where( button => button.Classes.Contains( StudioClasses.LayoutPicker ) || button.Classes.Contains( StudioClasses.CommandSearch ) )
+                .ToArray();
+            Check( header.Length == 2 && header.All( button => button.GetVisualDescendants().OfType<TextBlock>().Single().IsVisible != compact ) );
+            foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                using var picker = new WorkspacePickerProbe( studio );
+                Check( picker.Content.Bounds.Width > 0 && picker.Content.Bounds.Width <= width );
+                var choices = picker.Choices.ToArray();
+                Check( choices.Length == Enum.GetValues<WorkspaceKind>().Length );
+                Check( choices.Any( choice => AutomationProperties.GetName( choice ) == UiText.WorkspacePrintTitle ) );
+                foreach ( var choice in choices )
+                {
+                    var label = choice.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Text == AutomationProperties.GetName( choice ) );
+                    var origin = Origin( label, choice );
+                    var layout = label.TextLayout;
+                    Check( label.IsEffectivelyVisible && layout.Width > 0 && origin.X >= 0 && origin.X + layout.Width <= choice.Bounds.Width &&
+                        origin.Y >= 0 && origin.Y + layout.Height <= choice.Bounds.Height,
+                        $"Workspace label {label.Text} is hidden or exceeds its button at {width} DIP in {language}" );
+                }
+            }
+        }
+    }
+
     private void WorkspaceSwitching()
     {
+        // #647 and #429: every registered workspace title must fit its button in the header picker.
+        Test( "Workspace picker labels fit both columns in all interface languages", WorkspacePickerLabels );
+
         // #430 and #647: verify the assembled presets after transferring ownership from Core to twelve layouts.
         Test( "Every built-in workspace opens with a ribbon it shows and offers no ribbon twice",
             () =>

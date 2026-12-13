@@ -303,8 +303,11 @@ public sealed partial class StudioWindow
                 GalleryListAction( "maximize-editor", UiText.MaximizeEditor, "document", flyout )
             }
         };
+        // Reserve the gallery inset inside and outside the flyout on narrow screens.
+        var inset = StudioLayout.Metric<Thickness>( "StyleGallery.Expanded.Padding", this );
         return new StackPanel
         {
+            MaxWidth = Math.Max( 0, Bounds.Width - 2 * ( inset.Left + inset.Right ) ),
             Classes = { StudioClasses.LayoutPanel },
             Children =
             {
