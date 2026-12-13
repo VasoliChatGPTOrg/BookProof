@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Automation;
+using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
@@ -28,6 +29,8 @@ internal static class StudioCommandCatalog
         CommandRouter.VerifyDefinitions( definitions );
         CommandCatalog.VerifyPlacements( definitions, placements );
     }
+
+    private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
     private static CommandDefinition[] CreateDefinitions() => [
         new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ), Icon: "bold" ),
@@ -282,8 +285,8 @@ internal static class StudioCommandCatalog
         new( "discard-draft", UiText.DiscardActiveDraft, UiText.EPUB, Icon: "restore", RefreshOnContentChange: true ),
         new( "validation", UiText.ValidateCommittedRevision, UiText.EPUB, Tone: CommandTone.Success, Icon: "validation" ),
         new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
-        new( "problem-previous", UiText.PreviousValidationProblem, UiText.EPUB, new( Key.F8, ShortcutKeys.Shift ), Icon: "previous" ),
-        new( "problem-next", UiText.NextValidationProblem, UiText.EPUB, new( Key.F8 ), Icon: "next" ),
+        .. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.EPUB, ProblemShortcut( command.Id ), Icon: command.Icon ) ),
         .. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),
         .. ValidationCategoryMenu.Definitions(),
         new( "validation-epubcheck", UiText.RunEpubCheck, UiText.Validation, Icon: "reviewed" ),

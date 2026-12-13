@@ -271,7 +271,9 @@ internal sealed class ProblemsPanel : ToolPanel, IProblemFilterTarget
     /// <summary>Whether the filtered list has a problem for the selected check.</summary>
     internal bool HasListedProblems => _rows.HasNavigableRows;
 
-    internal bool StepsThroughAccessibility => SelectedCategory?.AccessibilityOnly == true;
+    internal ProblemList DisplayedRows => _rows;
+
+    private bool StepsThroughAccessibility => SelectedCategory?.AccessibilityOnly == true;
 
     internal bool HasAccessibilityFindings => _results.Accessibility?.Findings.IsEmpty == false;
 

@@ -38,6 +38,12 @@ TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
 FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
 FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
+PROBLEM_NAVIGATION = ROOT / 'src/BookProof.Findings/Navigation/ProblemNavigationCommands.cs'
+PROBLEM_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Problems.cs'
+PROBLEM_STARTUP = PROBLEM_PANEL.with_name('StudioWindow.Review.cs')
+PROBLEM_GROUP = '_commandRouter.RegisterContentGroup( RegisterProblemNavigation );'
+PROBLEM_PROJECTION = ('.. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( '
+                      'command.Id,\n            UiText.Lookup( command.TitleKey ), UiText.EPUB, ProblemShortcut( command.Id ), Icon: command.Icon ) ),')
 SEVERITY_IDS = 'ProblemFilterCommands.Severities'
 SEVERITY_PROJECTION = ('.. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( '
                        'command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),')
@@ -146,14 +152,32 @@ def bound_automation_commands(sources):
     binding = re.search(r'\bAutomationCommands (\w+) = new\( [^;]+;\s*_automationCommands = \1\.Register\( _commandRouter,', panel)
     if not binding:
         return set()
-    code = without_comments(sources[AUTOMATION_COMMANDS])
-    return {'AutomationCommands.' + key for key in re.findall(r'^\s*router\.Register\( (\w+),', code, re.MULTILINE)}
+    return exact_module_bindings(AUTOMATION_COMMANDS, sources)
+
+
+def exact_module_bindings(owner, sources):
+    """Only direct registrations of constants from this module can count for its commands."""
+    code = without_comments(sources[owner])
+    constants = dict(CONSTANT.findall(code))
+    return {owner.stem + '.' + key for key in re.findall(r'^\s*router\.Register\( (\w+),', code, re.MULTILINE)
+            if key in constants}
+
+
+def bound_problem_navigation(sources):
+    """Require both the startup subscription and its adapter to the displayed list."""
+    startup = without_comments(sources[PROBLEM_STARTUP])
+    if not re.search(r'^\s*' + re.escape(PROBLEM_GROUP), startup, re.MULTILINE):
+        return set()
+    panel = without_comments(sources[PROBLEM_PANEL])
+    if not re.search(r'\bProblemNavigationCommands (\w+) = new\( [^;]+;\s*'
+                     r'\1\.Register\( _commandRouter, StepProblemAsync \);', panel):
+        return set()
+    return exact_module_bindings(PROBLEM_NAVIGATION, sources)
 
 
 def bound_filter_commands(sources):
     """Only complete loops on the shared Problems router prove handler coverage."""
-    steps = ('_commandRouter.RegisterContentGroup( RegisterProblemNavigation );',
-             'RegisterValidationRibbonCommands();')
+    steps = (PROBLEM_GROUP, 'RegisterValidationRibbonCommands();')
     for step in steps:
         if not any(re.search(r'^\s*' + re.escape(step), without_comments(code), re.MULTILINE)
                    for path, code in sources.items() if path.name.startswith('StudioWindow.') and step in code):
@@ -190,7 +214,7 @@ def projected_commands():
     filters = [key.strip('"') if key.startswith('"') else constants[key] for key in choices]
 
     def projection(source, ids):
-        category = re.search(r'UiText\.(\w+),\s*Icon:', source)[1]
+        category = re.search(r'UiText\.(\w+),\s*(?:ProblemShortcut\( command\.Id \), )?Icon:', source)[1]
         return [(key, category) for key in ids]
 
     return {
@@ -199,6 +223,7 @@ def projected_commands():
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
+        PROBLEM_PROJECTION: ('ProblemNavigationCommands.Definitions', projection(PROBLEM_PROJECTION, portable_commands(PROBLEM_NAVIGATION))),
         SEVERITY_PROJECTION: (SEVERITY_IDS, projection(SEVERITY_PROJECTION, severities)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
     }
@@ -374,6 +399,8 @@ def rows():
             constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
     if commands := bound_automation_commands(sources):
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
+    if commands := bound_problem_navigation(sources):
+        registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
     if groups := bound_filter_commands(sources):
         registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):

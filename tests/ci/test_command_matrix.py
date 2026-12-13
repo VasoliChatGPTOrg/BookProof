@@ -52,6 +52,7 @@ class CommandMatrixTests(unittest.TestCase):
                              # #646 and #598. The four actions must survive removal of the optional layout.
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
+                             ('BookProof.Findings/Navigation/ProblemNavigationCommands', '('),
                              ('BookProof.Findings/ProblemFilterCommands', '(')):
             source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
             # #646 and #470. The filter owner contributes both severity and category rows.
@@ -94,6 +95,28 @@ class CommandMatrixTests(unittest.TestCase):
                         self.assertIn(placement, row['placements'])
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
+
+    def test_problem_navigation_needs_the_content_group_and_exact_shared_router_handlers(self):
+        # #471, #646 and #470 (ce2f3dd1, ad637116). A placement or a similarly named prefix cannot navigate.
+        ids = [row['id'] for row in self.rows]
+        start = ids.index('problem-previous')
+        self.assertEqual(['problem-previous', 'problem-next', 'problem-filter-all'], ids[start:start + 3])
+        owner, panel = command_matrix.PROBLEM_NAVIGATION, command_matrix.PROBLEM_PANEL
+        startup = command_matrix.PROBLEM_STARTUP
+        for row in self.rows[start:start + 2]:
+            self.assertEqual('EPUB', row['category'])
+            self.assertEqual(['src/BookProof.Findings/Navigation/ProblemNavigationCommands.cs'], row['handlers'])
+            self.assertIn('src/BookProof.Ribbon/ValidationRibbons.cs', row['placements'])
+            self.assertIn('tests/BookProof.Findings.Tests/FindingsSuite.Commands.cs', row['tests'])
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, startup)}
+        for path, old, new, expected in (
+                (startup, 'RegisterContentGroup( RegisterProblemNavigation', 'RegisterContentGroup( Other', set()),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', set()),
+                (panel, 'commands.Register(', '// commands.Register(', set()),
+                (owner, 'router.Register( Next,', 'router.RegisterPrefix( Next,', {'ProblemNavigationCommands.Previous'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(expected, command_matrix.bound_problem_navigation(edited))
 
     def test_problem_filters_require_the_shared_router_and_each_complete_id_column(self):
         # #646, #470 and #632 (e271000b, 0615b97b). Menu choices and partial lists cannot supply handlers.

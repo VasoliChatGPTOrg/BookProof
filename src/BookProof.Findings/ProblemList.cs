@@ -9,6 +9,10 @@ public sealed class ProblemList( ProblemFindings results, FindingLevel? severity
 
     public bool HasNavigableRows => Items.Any( CanStepTo );
 
+    internal bool AccessibilityOnly => accessibilityOnly;
+
+    internal FindingsSnapshot? NavigationSnapshot => accessibilityOnly ? _results.Accessibility : _results.Validation;
+
     public int? Step( int selected, int direction ) =>
         FindingNavigation.Step( Items.Length, selected, direction, index => CanStepTo( Items[ index ] ) );
 

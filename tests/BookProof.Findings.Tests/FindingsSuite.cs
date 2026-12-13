@@ -381,6 +381,10 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
         // #646 and #470: preserve every stable ID and its target family, including the distinct reset command.
         await Test( "Validation commands map exactly to the selectable problem families in order", CategoryCommands );
         await FilterCommandChecks();
+        // #646 and #470 (ad637116, 2de9b417). A newer publication cannot authorize the previous run's rows.
+        await Test( "Previous and Next follow the displayed check and refuse replaced runs before selection changes", NavigationCommands );
+        // #646 and #632 (3b1c0de4). Neither direction may leak into another registration on collision.
+        await Test( "A duplicate Next handler preserves the original binding and rolls back Previous", NavigationCollision );
         // #602: filtering preserves the exact occurrence, including when another item has identical validation evidence.
         await Test( "Problem selection and stepping distinguish equal evidence and new checks", RepeatedRows );
         // #602 and #470: filters on a shared result belong to the project, base workspace and optional custom workspace.

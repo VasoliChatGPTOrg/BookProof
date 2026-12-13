@@ -1411,6 +1411,23 @@ Findings package, the total grows from 14,863 to 15,005 tokens and from
 1,469 to 1,487 code lines. Both measurements retain a 95th percentile
 of 25 tokens per line. The package plan changes only Findings.
 
+### Problem navigation (#646, #470, #602)
+
+Findings registers Previous and Next together. Studio maps them to
+Shift+F8 and F8 in the workspace shortcut scope and opens the selected
+source. The module checks the snapshot that produced the displayed
+rows against the active session on every invocation. Publishing a new
+run with identical evidence cannot authorize a step through the old
+list. Navigation follows validation in a mixed list and follows the
+audit only when the accessibility category is selected.
+
+Against `ee81b564`, the three affected host files drop from 8,489 to
+8,437 syntax tokens and 704 to 693 code lines. The 95th percentile rises
+from 26 to 28 tokens per line. Including the production Findings package,
+the change is from 13,292 to 13,498 tokens and 1,275 to 1,292 code lines.
+The 95th percentile rises from 25 to 26 tokens per line. No line exceeds
+40 tokens in either measurement. Only the Findings package version changes.
+
 ### Dock command ownership (#646)
 
 The shell's `DockCommands` table describes seven operations for each

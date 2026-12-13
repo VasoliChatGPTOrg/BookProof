@@ -8,6 +8,44 @@ internal sealed partial class GuiSuite
 {
     private void FindingsRegistryChecks()
     {
+        // #646, #470 and #602 (ad637116, 5dc6059b). Publication can precede repainting the table.
+        // Even identical evidence from a later run cannot authorize navigation through earlier rows.
+        Test( "Problem shortcuts refuse a replaced run until the displayed rows catch up",
+            () =>
+        {
+            var definitions = StudioCommandCatalog.Definitions;
+            var previous = definitions.Single( command => command.Id == "problem-previous" );
+            var next = definitions.Single( command => command.Id == "problem-next" );
+            Check( previous.Shortcut == new CommandShortcut( Key.F8, ShortcutKeys.Shift ) && next.Shortcut == new CommandShortcut( Key.F8 ) );
+            Check( previous.Title == UiText.PreviousValidationProblem && next.Title == UiText.NextValidationProblem );
+            var ( studio, _ ) = ShowInspectingStudio();
+            try
+            {
+                LoadSecondChapterProblems( studio, "<p id='repeat'>One</p><p id='repeat'>Two</p>" );
+                Execute( studio, "workspace-structure", "validation" );
+                var list = Find<ListBox>( studio, "StudioProblems" );
+                var current = CheckValidationConsumers( studio, list );
+                Check( studio.CommandUnavailable( next.Id ) is null );
+                var run = studio.Findings.Begin( FindingSource.Validation, FindingsInput.Of( studio.Session ) );
+                var rows = current.Findings.OfType<ValidationFinding>().Select( finding => finding.Row ).ToArray();
+                ValidationCheck check = new( version: studio.Session.ChangeVersion, findings: rows );
+                Check( studio.Findings.Publish( FindingsSnapshot.ForValidation( run, check ) ) );
+                var selection = list.SelectedIndex;
+                var navigation = studio.ProblemNavigationTask;
+                var stale = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
+                Check( studio.CommandUnavailable( next.Id ) == stale && studio.CommandUnavailable( previous.Id ) == stale,
+                    "A replacement run authorized navigation through the old list" );
+                Execute( studio, next.Id );
+                Check( studio.GlobalStatus.Text == stale && list.SelectedIndex == selection && ReferenceEquals( navigation, studio.ProblemNavigationTask ) );
+                Execute( studio, "validation" );
+                Check( studio.CommandUnavailable( next.Id ) is null );
+            }
+            finally
+            {
+                studio.CloseTestSession();
+            }
+        } );
+
         // #602: equal validation rows have distinct IDs. Marking the table stale or filtering it must keep the selected occurrence.
         Test( "Problems keeps the exact duplicate occurrence across status and severity changes",
             () =>
