@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App.Tests;
 

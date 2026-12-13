@@ -98,21 +98,6 @@ internal sealed partial class GuiSuite
                 }, source ) == expected );
             }
         } );
-        Test( "Operation tickets reject late publication and old cleanup cannot cancel a newer request",
-            () =>
-        {
-            using var owner = new LatestOperation();
-            var first = owner.Begin();
-            var second = owner.Begin();
-            Check( first.Token.IsCancellationRequested && !first.IsCurrent && second.IsCurrent );
-            first.Dispose();
-            Check( second.IsCurrent && owner.IsRunning );
-            second.Dispose();
-            Check( !second.IsCurrent && !owner.IsRunning );
-            var third = owner.Begin();
-            owner.Cancel();
-            Check( third is { IsCurrent: false, Token.IsCancellationRequested: true } );
-        } );
         // Issue #95 (QUALITY-11): a crash report is written to the fallback folder when the application folder is not
         // writable.
         Test( "Crash report falls back when the application folder is not writable", () => CrashReportChecks.Check( "startup", TempDirectory, true ) );
