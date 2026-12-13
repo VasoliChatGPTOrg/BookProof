@@ -78,7 +78,7 @@
     <value>Речник {0} је уклоњен са списка; његове датотеке нису диране.</value>
   </data>
   <data name="DictionaryLookupSourceChanged" xml:space="preserve">
-    <value>Изабрани речник се променио. Пре уклањања проверите ажурирани списак.</value>
+    <value>Изабрани речник се променио. Проверите ажурирани списак и покушајте поново.</value>
   </data>
   <data name="DictionaryLookupNotSaved" xml:space="preserve">
     <value>Списак речника није могао да се сачува.</value>

@@ -27,9 +27,9 @@ public sealed record LexicalDictionaries( ImmutableArray<ILexicalDictionary> Ava
     internal ImmutableArray<LexicalDictionarySource> Sources { get; init; } = [];
 }
 
-internal enum DictionaryRemoval
+internal enum DictionaryEdit
 {
-    Removed, SourceChanged, NotSaved
+    Saved, SourceChanged, NotSaved
 }
 
 /// <summary>
@@ -46,52 +46,63 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
 
     /// <summary>
     /// Reads the dictionary to make sure it can be used and then remembers it, replacing an earlier entry for the same
-    /// file. Returns null when the list could not be saved; the dictionary is then not remembered.
+    /// file. Returns null when the assignment changed during import or the list could not be saved.
     /// </summary>
-    public Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, CancellationToken cancellationToken ) =>
-        AddAsync( infoPath, language, () => true, cancellationToken );
+    public async Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, CancellationToken cancellationToken )
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var ( result, info ) = await AddAsync( infoPath, language, Sources, () => true, cancellationToken );
+        return result == DictionaryEdit.Saved ? info : null;
+    }
 
-    internal async Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, Func<bool> isCurrent, CancellationToken cancellationToken )
+    internal async Task<( DictionaryEdit Result, LexicalDictionaryInfo Info )> AddAsync( string infoPath, string? language,
+        ImmutableArray<LexicalDictionarySource> displayed, Func<bool> isCurrent, CancellationToken cancellationToken )
     {
         var dictionary = await StarDictDictionary.LoadAsync( infoPath, language, normalizeLanguage, cancellationToken );
         cancellationToken.ThrowIfCancellationRequested();
         // The source can change while the index is being read, even with the same window open.
         if ( !isCurrent() )
-            return null;
+            return ( DictionaryEdit.NotSaved, dictionary.Info );
         var path = PathKey( infoPath );
         var source = new LexicalDictionarySource( path, dictionary.Info.Language );
-        if ( !store.TryUpdate( current => [ .. current.Where( kept => !PathComparer.Equals( PathKey( kept.Path ), path ) ), source ] ) )
-            return null;
-        Forget( path );
-        _loaded[ source ] = dictionary;
-        return dictionary.Info;
+        var result = Edit( path, displayed, source );
+        if ( result == DictionaryEdit.Saved )
+        {
+            _loaded[ source ] = dictionary;
+        }
+        return ( result, dictionary.Info );
     }
 
     /// <summary>Forgets the dictionary read from <paramref name="infoPath"/>; its files are not touched.</summary>
-    public bool Remove( string infoPath ) => Remove( infoPath, null ) == DictionaryRemoval.Removed;
+    public bool Remove( string infoPath ) => Remove( infoPath, null ) == DictionaryEdit.Saved;
 
     /// <summary>Remove only the source the reader saw. Retain unrelated additions made while the dialog was open.</summary>
-    internal DictionaryRemoval Remove( string? infoPath, LexicalDictionaries? displayed )
+    internal DictionaryEdit Remove( string? infoPath, LexicalDictionaries? displayed ) =>
+        infoPath is null ? DictionaryEdit.SourceChanged : Edit( PathKey( infoPath ), displayed?.Sources ?? Sources, null );
+
+    // Compare the chosen path under the store's edit lock. An absent path is part of the snapshot too.
+    private DictionaryEdit Edit( string path, ImmutableArray<LexicalDictionarySource> displayed, LexicalDictionarySource? replacement )
     {
-        if ( infoPath is null )
-            return DictionaryRemoval.SourceChanged;
-        var path = PathKey( infoPath );
-        var sources = displayed?.Sources ?? Sources;
-        var selected = sources.FirstOrDefault( source => PathComparer.Equals( PathKey( source.Path ), path ) );
-        if ( selected is null )
-            return DictionaryRemoval.SourceChanged;
-        var refusal = DictionaryRemoval.NotSaved;
-        if ( !store.TryUpdate( RemoveSelected ) )
+        var selected = displayed.FirstOrDefault( Matches );
+        if ( selected is null && replacement is null )
+            return DictionaryEdit.SourceChanged;
+        var refusal = DictionaryEdit.NotSaved;
+        if ( !store.TryUpdate( Apply ) )
             return refusal;
         Forget( path );
-        return DictionaryRemoval.Removed;
+        return DictionaryEdit.Saved;
 
-        LexicalDictionarySource[]? RemoveSelected( IReadOnlyList<LexicalDictionarySource> latest )
+        bool Matches( LexicalDictionarySource source ) => PathComparer.Equals( PathKey( source.Path ), path );
+
+        LexicalDictionarySource[]? Apply( IReadOnlyList<LexicalDictionarySource> latest )
         {
-            if ( latest.Contains( selected ) )
-                return [ .. latest.Where( source => source != selected ) ];
-            refusal = DictionaryRemoval.SourceChanged;
-            return null;
+            if ( latest.FirstOrDefault( Matches ) != selected )
+            {
+                refusal = DictionaryEdit.SourceChanged;
+                return null;
+            }
+            var kept = latest.Where( source => !Matches( source ) );
+            return replacement is null ? [ .. kept ] : [ .. kept, replacement ];
         }
     }
 

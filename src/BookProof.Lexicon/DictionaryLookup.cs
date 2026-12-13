@@ -66,7 +66,7 @@ public static class DictionaryLookup
             {
                 DictionaryLookupAction.RemoveDictionary => Remove( library, dictionaries, choice.Path ),
                 DictionaryLookupAction.OpenOnline => await OpenOnlineAsync( host, word, language ),
-                DictionaryLookupAction.AddDictionary => await AddAsync( library, host, language, cancellationToken ),
+                DictionaryLookupAction.AddDictionary => await AddAsync( library, host, dictionaries, language, cancellationToken ),
                 _ => throw new InvalidOperationException()
             };
             if ( status is not null && host.IsCurrent() && !cancellationToken.IsCancellationRequested )
@@ -87,20 +87,25 @@ public static class DictionaryLookup
     private static string Remove( LexicalDictionaryLibrary library, LexicalDictionaries displayed, string? path ) =>
         library.Remove( path, displayed ) switch
         {
-            DictionaryRemoval.Removed => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRemoved, path ),
-            DictionaryRemoval.SourceChanged => DictionaryUiText.DictionaryLookupSourceChanged,
+            DictionaryEdit.Saved => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupRemoved, path ),
+            DictionaryEdit.SourceChanged => DictionaryUiText.DictionaryLookupSourceChanged,
             _ => DictionaryUiText.DictionaryLookupNotSaved
         };
 
-    private static async Task<string?> AddAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host, string? language, CancellationToken cancellationToken )
+    private static async Task<string?> AddAsync( LexicalDictionaryLibrary library, DictionaryLookupHost host,
+        LexicalDictionaries displayed, string? language, CancellationToken cancellationToken )
     {
         if ( await host.PickDictionaryAsync() is not { } path || !host.IsCurrent() )
             return null;
         try
         {
-            return await library.AddAsync( path, language, host.IsCurrent, cancellationToken ) is { } info
-                ? string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount )
-                : DictionaryUiText.DictionaryLookupNotSaved;
+            var ( result, info ) = await library.AddAsync( path, language, displayed.Sources, host.IsCurrent, cancellationToken );
+            return result switch
+            {
+                DictionaryEdit.Saved => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount ),
+                DictionaryEdit.SourceChanged => DictionaryUiText.DictionaryLookupSourceChanged,
+                _ => DictionaryUiText.DictionaryLookupNotSaved
+            };
         }
         catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
         {
