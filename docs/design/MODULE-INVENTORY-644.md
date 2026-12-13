@@ -1121,6 +1121,18 @@ first tracked nonblank C# source under a registered production project
 counts that owner once. Platform heads, the generator and tests contribute
 no additional owners. The mapping is outside the package build inputs.
 
+When a producer or dependency changes, regenerate the Actions jobs with
+`python3 scripts/module_matrix.py workflow --write` and stage the workflow
+alongside the registry. Before pushing, run both preparation checks and
+the matrix tests together. A valid plan alone can still leave a producer
+out of the workflow, as happened with Navigation in run 1328.
+
+```sh
+python3 scripts/module_matrix.py workflow &&
+python3 scripts/module_build.py plan &&
+python3 -m unittest discover -s tests/ci -p test_module_matrix.py
+```
+
 The preparation summary lists the areas and layouts that still lack
 packaged application code, in inventory order. The two counts are
 independent. For example, at `94827677` all 12 workspace layouts have
