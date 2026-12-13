@@ -897,7 +897,7 @@ public sealed partial class StudioWindow
         } );
         DockCommands.Register( _commandRouter, _runtime.Panels, ChangeToolDockAsync,
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
-        RegisterPanelFocusCommands();
+        PanelFocusCommands.Register( _commandRouter, FocusToolAsync );
         RegisterPanelToggleCommands();
     }
 

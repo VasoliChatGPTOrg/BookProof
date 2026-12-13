@@ -44,6 +44,15 @@ WORKSPACE_BINDING = re.compile(
     r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
+PANEL_FOCUS = ROOT / 'src/BookProof.App/Commands/Docking/PanelFocusCommands.cs'
+FOCUS_GROUP = re.compile(
+    r'^\s*internal static ImmutableArray<CommandDefinition> (\w+) => \[([^\[\];]+)\];', re.MULTILINE)
+FOCUS_BINDING = re.compile(
+    r'^\s*foreach \( var command in (\w+)\.Concat\( (\w+) \) \)\s*\{\s*'
+    r'if \( DefaultPane\( command\.Id \) is \{ \} pane \)\s*\{\s*'
+    r'router\.Register\( command\.Id, \(\) => focus\( pane \) \);', re.MULTILINE)
+FOCUS_REGISTRATION = re.compile(
+    r'^\s*PanelFocusCommands\.Register\( _commandRouter, FocusToolAsync \);', re.MULTILINE)
 TABLE_IDS = 'TableEditingCommands.Ids'
 CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
 CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
@@ -97,8 +106,26 @@ def module_catalog(sources, manifest=COMPOSITION):
     return '\n'.join(definitions), handlers, surfaces
 
 
+def focus_groups(source):
+    return {'PanelFocusCommands.' + group: DEFINITION.findall(body)
+            for group, body in FOCUS_GROUP.findall(without_comments(source))}
+
+
+def bound_focus_groups(sources):
+    """Only the groups reaching the exact-key loop and the actual host call have handlers."""
+    code = without_comments(sources[PANEL_FOCUS])
+    binding = FOCUS_BINDING.search(code)
+    if not binding or dict(CONSTANT.findall(code)).get('Prefix') != 'focus-':
+        return set()
+    if not any(FOCUS_REGISTRATION.search(without_comments(text)) for path, text in sources.items()
+               if path.name.startswith('StudioWindow.') and 'PanelFocusCommands.Register(' in text):
+        return set()
+    return {'PanelFocusCommands.' + group for group in binding.groups()}
+
+
 def projected_commands():
     """Read the ID lists used by the picker and menu adapters, including the named category reset."""
+    focus = focus_groups(PANEL_FOCUS.read_text(encoding='utf-8'))
     layouts = WORKSPACES.read_text(encoding='utf-8')
     entries = layouts.split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
     workspaces = re.findall(r'^\s*\( WorkspaceKind\.\w+, "([a-z0-9-]+)", "[a-z0-9-]+" \)', entries, re.MULTILINE)
@@ -115,6 +142,7 @@ def projected_commands():
         return [(key, category) for key in ids]
 
     return {
+        **{f'.. {name},': (name, entries) for name, entries in focus.items()},
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(layouts, workspaces)),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
@@ -278,6 +306,8 @@ def rows():
             constants.setdefault(value, set()).update((name, f'{path.stem}.{name}'))
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
+    if groups := bound_focus_groups(sources):
+        registrations.setdefault(PANEL_FOCUS, set()).update(groups)
     definitions, module_handlers, surfaces = module_catalog(sources)
     typed_placements = {path: keys for path, text in sources.items() if (keys := ribbon_targets(text) | placement_targets(text))}
     placement_sources = {path: text for path, text in sources.items() if any(part in path.as_posix() for part in PLACEMENT_PARTS)}

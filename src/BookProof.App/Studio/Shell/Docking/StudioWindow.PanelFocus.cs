@@ -4,17 +4,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string FocusPanelPrefix = "focus-";
-
-    /// <summary>
-    /// Registers each catalog focus command by its own identifier, so the router, its startup verification and the command
-    /// matrix see one handler per command and an identifier that names no catalog focus command has no handler (TD-79,
-    /// proposed in #527). Each identifier is the prefix and the stable panel identity that saved workspaces store.
-    /// </summary>
-    private void RegisterPanelFocusCommands() => _commandRouter.Register(
-        [ "focus-changes", "focus-book", "focus-inspector", "focus-correction", "focus-validation", "focus-find", "focus-pdf-alignment" ],
-        id => FocusToolAsync( id[ FocusPanelPrefix.Length .. ] ) );
-
     /// <summary>Selects and shows a panel. A panel the docking registry does not know is a programming error, not a no-op.</summary>
     private async Task FocusToolAsync( string pane )
     {

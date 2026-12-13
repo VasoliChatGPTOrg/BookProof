@@ -55,6 +55,9 @@ class CommandMatrixTests(unittest.TestCase):
         # #647: count every workspace independently of the projection, including disabled layouts.
         layouts = command_matrix.WORKSPACES.read_text(encoding='utf-8').split('[] WorkspaceCommands =', 1)[1].split('];', 1)[0]
         definitions.extend(line for line in layouts.splitlines() if line.strip().startswith('('))
+        # #646: count both focus groups even if one is missing from the palette.
+        focus = command_matrix.PANEL_FOCUS.read_text(encoding='utf-8')
+        definitions.extend(re.findall(r'^\s*new\( "', focus, re.MULTILINE))
         identifiers = [row['id'] for row in self.rows]
         self.assertEqual(len(definitions), len(identifiers))
         self.assertEqual(len(identifiers), len(set(identifiers)), 'A command identifier is defined twice')
@@ -121,6 +124,38 @@ class CommandMatrixTests(unittest.TestCase):
                 (owner, 'unavailable( kind )', 'unavailable( WorkspaceKind.Compare )')):
             with self.subTest(replacement=after):
                 self.assertFalse(command_matrix.workspace_registered({**sources, path: sources[path].replace(before, after)}))
+
+    def test_panel_focus_groups_require_exact_bindings_and_preserve_palette_slots(self):
+        # #646/#632: only registered groups count. A prefix, unrelated action or unused table
+        # must not restore a missing handler. #471 also preserves the palette order.
+        owner = command_matrix.PANEL_FOCUS
+        host = command_matrix.WORKSPACES.parent.parent / 'StudioWindow.WorkspaceLayout.cs'
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, host)}
+        commands = [row['id'] for row in self.rows]
+        for previous, group, following in (
+                ('stylesheet', ['focus-changes', 'focus-book'], 'book-contents'),
+                ('refresh-outline', ['focus-inspector', 'focus-correction', 'focus-validation',
+                                     'focus-find', 'focus-pdf-alignment'], 'auto-panels')):
+            self.assertEqual(group, commands[commands.index(previous) + 1:commands.index(following)])
+            for row in self.rows:
+                if row['id'] in group:
+                    self.assertEqual(['src/BookProof.App/Commands/Docking/PanelFocusCommands.cs'], row['handlers'])
+                    self.assertEqual('Panels', row['category'])
+
+        def replace(path, before, after):
+            self.assertIn(before, sources[path])
+            return command_matrix.bound_focus_groups({**sources, path: sources[path].replace(before, after)})
+
+        self.assertEqual({'PanelFocusCommands.Navigation'}, replace(owner, 'Concat( Tools )', 'Concat( Navigation )'))
+        for path, before, after in (
+                (host, 'PanelFocusCommands.Register(', '// PanelFocusCommands.Register('),
+                (owner, 'router.Register( command.Id,', 'router.Register( command.Title,'),
+                (owner, 'router.Register(', 'router.RegisterPrefix('),
+                (owner, 'DefaultPane( command.Id )', 'DefaultPane( other )'),
+                (owner, 'focus( pane )', 'focus( command.Id )'),
+                (owner, 'Prefix = "focus-"', 'Prefix = "other-"')):
+            with self.subTest(replacement=after):
+                self.assertFalse(replace(path, before, after))
 
     def test_category_choices_have_to_reach_the_menu(self):
         # #646: building the choices in isolation or commenting out a menu is not evidence of placement.

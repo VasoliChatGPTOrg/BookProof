@@ -1058,6 +1058,12 @@ check. Unknown operations, missing panes and trailing components have no
 binding. The localized pane and action labels appear in the status message.
 Saved layouts still contain the original pane IDs.
 
+The seven default panel focus commands keep their two positions in the
+palette. `PanelFocusCommands` owns both groups, their localized declarations
+and exact bindings. The window supplies the operation that selects the
+panel. The matrix checks both the binding loop and the host registration.
+The Source editor keeps its own Find shortcut scope.
+
 ### Optional dock panels and saved layouts (#647)
 
 Each additional dock slot has at most one `PanelDefinition` with a

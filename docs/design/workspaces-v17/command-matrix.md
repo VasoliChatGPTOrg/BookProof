@@ -364,8 +364,8 @@ None.
 | `book-themes` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `optimize-styles` | Styles | `StudioWindow.Styles.cs` | `PublishingRibbon.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.StyleOptimization.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `stylesheet` | EPUB | `StudioWindow.SourceEditing.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`PublishingRibbon.cs`<br>`ToolPanels.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs`<br>`StudioWorkspaces.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v7.1 |
-| `focus-changes` | Panels | `StudioWindow.PanelFocus.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
-| `focus-book` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `focus-changes` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
+| `focus-book` | Panels | `PanelFocusCommands.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-contents` | Panels | `StudioWindow.BookContents.cs` | — | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.BookContents.cs` | workspaces-v17 |
 | `show-notes` | RibbonReferences | `StudioWindow.NotesPanel.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v8.2 |
 | `pin-document-tab` | Workspace | `StudioWindow.DocumentTabs.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.PinnedTabAcceptance.cs` | ribbon-v8.2 |
@@ -375,11 +375,11 @@ None.
 | `workspace-import` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `workspace-export` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `refresh-outline` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |
-| `focus-inspector` | Panels | `StudioWindow.PanelFocus.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
-| `focus-correction` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `focus-validation` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
-| `focus-find` | Panels | `StudioWindow.PanelFocus.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1, workspaces-v17 |
-| `focus-pdf-alignment` | Panels | `StudioWindow.PanelFocus.cs` | — | `GuiSuite.DropDownChoices.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
+| `focus-inspector` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
+| `focus-correction` | Panels | `PanelFocusCommands.cs` | `StudioWindow.ChangeMenu.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `focus-validation` | Panels | `PanelFocusCommands.cs` | `StudioWindow.ValidationRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ValidationAndFind.cs` | workspaces-v17 |
+| `focus-find` | Panels | `PanelFocusCommands.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ShellAndSources.cs` | ribbon-v7.1, workspaces-v17 |
+| `focus-pdf-alignment` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.DropDownChoices.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
 | `auto-panels` | Panels | `StudioWindow.WorkspaceLayout.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.ReviewAndPresentation.cs` | ribbon-v8.2 |
 | `theme-light` | Appearance | `StudioWindow.WorkspaceLayout.cs` | `ApplicationMenu.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonCaptures.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `theme-dark` | Appearance | `StudioWindow.WorkspaceLayout.cs` | `ApplicationMenu.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.Contrast.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.Editing.cs`<br>`GuiSuite.FindAndHistory.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`GuiSuite.ThemeAndPdf.cs` | ribbon-v7.1, ribbon-v8.2 |
