@@ -20,8 +20,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Window and keyboard / Collapse or pin ribbon / Ctrl or Cmd + F1 | `collapse-ribbon` | Window open | `PanelLayoutCommands`, `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Open collapsed page temporarily / Escape / outside click | `ribbon-peek` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / B / Alt+F | `application-menu` | Window open | `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / Undo | `undo` | Window open | `StudioWindow.RibbonHeader` | Implemented |
-| Window and keyboard / Redo | `redo` | Window open | `StudioWindow.RibbonHeader` | Implemented |
+| Window and keyboard / Undo | `undo` | Available draft or project undo step | `DraftCommands` | Implemented |
+| Window and keyboard / Redo | `redo` | Available draft or project redo step | `DraftCommands` | Implemented |
 | Window and keyboard / Save project | `save` | Window open | `ProjectFileCommands`, `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Command search / Ctrl or Cmd + K | `command-search` | Window open | `StudioWindow.RibbonHeader` | Implemented |
 | Window and keyboard / Search everywhere / double Shift | `search-everywhere` | Window open | `StudioWindow.RibbonHeader` | Implemented |
@@ -240,11 +240,11 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Source / Source scope / Whole book | `scope-source-book` | Editable | `StudioWindow.SetSourceScope` | Implemented |
 | Source / Command search / Source scope | `source-scope` | Editable | `SourceTransformCommands`, `StudioWindow.SelectSourceScopeAsync` | Implemented |
 | Source / Source scope / Selection | `scope-source-selection` | Editable | `StudioWindow.SetSourceScope` | Implemented |
-| Drafts / Apply drafts | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
-| Drafts / Apply drafts options / Apply all | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Drafts / Drafts (3) | `drafts` | Revision, active resource or pending drafts | `StudioWindow.PendingDrafts` | Implemented |
-| Drafts / Discard draft | `discard-draft` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
+| Drafts / Apply drafts | `apply-drafts` | Valid pending drafts and no active write | `DraftCommands` | Implemented |
+| Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable revision, pending drafts and no active write | `DraftCommands` | Implemented |
+| Drafts / Apply drafts options / Apply all | `apply-drafts` | Valid pending drafts and no active write | `DraftCommands` | Implemented |
+| Drafts / Drafts (3) | `drafts` | Revision and no active write | `DraftCommands` | Implemented |
+| Drafts / Discard draft | `discard-draft` | Active writable book draft and no active write | `DraftCommands` | Implemented |
 | Structure / Edit TOC | `toc` | Revision, active resource or pending drafts | `StudioWindow.Contents` | Implemented |
 | Structure / Generate TOC | `generate-toc` | Revision | `StudioWindow.Contents` | Implemented [#273](https://github.com/VasoliChatGPTOrg/BookProof/issues/273) |
 | Structure / Spine order | `file-move-up` | Revision, active resource or pending drafts | `StudioWindow.Files` | Implemented |
@@ -535,8 +535,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Editing / Format source | `format-source` | Focused source editor | `SourceTransformCommands`, `StudioWindow.SourceEditing` | Implemented |
-| Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
-| Editing / Discard draft | `discard-draft` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
+| Editing / Apply draft | `apply-selected-drafts` | Editable revision, pending drafts and no active write | `DraftCommands` | Implemented |
+| Editing / Discard draft | `discard-draft` | Active writable book draft and no active write | `DraftCommands` | Implemented |
 | Navigation / Go to line | `source-go-line` | Focused source editor | `SourceCommands` | Implemented |
 | Navigation / Find in source | `source-find` | Focused source editor | `SourceCommands` | Implemented |
 | Navigation / Validate source | `validate-active-source` | Focused source editor | `StudioWindow.RibbonCommands` | Implemented |

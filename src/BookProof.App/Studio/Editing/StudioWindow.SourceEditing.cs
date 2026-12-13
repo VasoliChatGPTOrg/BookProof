@@ -4,7 +4,6 @@ using AvaloniaEdit.CodeCompletion;
 using AvaloniaEdit.Document;
 using AvaloniaEdit.Editing;
 using NativeEditor = AvaloniaEdit.TextEditor;
-using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -457,12 +456,6 @@ public sealed partial class StudioWindow
         UpdateStyleInspector();
     }
 
-    private void RegisterDraftActions()
-    {
-        _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
-        _commandRouter.Register( "drafts", ShowPendingDraftsAsync, PendingDraftsUnavailable );
-    }
-
     private void RegisterSourceCommands()
     {
         SourceLanguageCommands languages = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
@@ -476,16 +469,6 @@ public sealed partial class StudioWindow
         commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
         SourceCompletionCommands completion = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
         completion.Register( _commandRouter, CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
-        _commandRouter.Register( "discard-draft",
-            async () =>
-        {
-            var current = ActiveBuffer;
-            current?.Discard();
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => ActiveBuffer?.Modified == true ? null : UiText.TheActiveResourceHasNoDraftToDiscard );
-        _commandRouter.Register( "undo", () => UndoOrRedoAsync( false ), () => HistoryUnavailable( false ) );
-        _commandRouter.Register( "redo", () => UndoOrRedoAsync( true ), () => HistoryUnavailable( true ) );
     }
 
     private Task OpenStylesheetEditorAsync( string css )

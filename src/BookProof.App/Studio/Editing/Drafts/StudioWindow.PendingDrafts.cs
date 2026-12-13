@@ -4,25 +4,22 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterPendingDraftCommands()
+    private void RegisterDraftActions()
     {
-        _commandRouter.Register( "apply-selected-drafts", ApplySelectedSourceDraftsAsync, SelectedDraftsUnavailable );
+        DraftCommands drafts = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules,
+            () => PdfFocused, ContentEditingUnavailable, UiText.Lookup );
+        drafts.Register( _commandRouter, new( ShowPendingDraftsAsync, ApplySelectedSourceDraftsAsync, ApplySourceDraftsAsync,
+            RefreshAfterStructureChangeAsync, UndoOrRedoAsync ) );
     }
 
-    private string? PendingDraftsUnavailable() => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish
-        : Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null;
-
-    private string? SelectedDraftsUnavailable() => PendingDraftsUnavailable() ?? ContentEditingUnavailable() ??
-        ( Session.HasDrafts ? null : UiText.NoPendingDrafts );
-
-    private Task ApplySelectedSourceDraftsAsync() => RunContentDialogAsync( "apply-selected-drafts",
+    private Task ApplySelectedSourceDraftsAsync() => RunContentDialogAsync( DraftCommands.Selected,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var dialog = new PendingDraftsDialog( Session.CaptureChanges(), input.Source.Buffer.Path, selectSubset: true );
         if ( await dialog.ShowDialog<PendingDraftChoice?>( this ) is not { SelectedPaths: { Count: > 0 } selected } )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) || SelectedDraftsUnavailable() is not null )
+        if ( !work.IsCurrent || !CurrentContentDialog( context ) || CommandUnavailable( DraftCommands.Selected ) is not null )
         {
             GlobalStatus.Text = UiText.PendingDraftListChanged;
             return;
@@ -33,7 +30,7 @@ public sealed partial class StudioWindow
 
     private async Task ShowPendingDraftsAsync()
     {
-        if ( CommandRefused( "drafts" ) )
+        if ( CommandRefused( DraftCommands.Pending ) )
             return;
         var session = Session;
         var version = session.ChangeVersion;

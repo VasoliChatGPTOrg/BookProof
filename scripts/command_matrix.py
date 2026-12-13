@@ -130,6 +130,8 @@ WORKSPACE_BINDING = re.compile(
     r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
+DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
+DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
 FILE_PANEL = ROOT / 'src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs'
 PANEL_FOCUS = LAYOUT_COMMANDS.with_name('PanelFocusCommands.cs')
@@ -193,6 +195,26 @@ def module_catalog(sources, manifest=COMPOSITION):
             surfaces.setdefault(identifier, set()).add(surface)
         definitions.append(text)
     return '\n'.join(definitions), handlers, surfaces
+
+
+def bound_draft_commands(sources):
+    """Drafts belong to the session refresh group. The file picker has a separate startup hook."""
+    startup = without_comments(sources[EDITING_STARTUP])
+    panel = without_comments(sources[FILE_PANEL])
+    if not re.search(r'^\s*_sessionCommands = _commandRouter\.RegisterGroup\( RegisterSessionCommands \);', startup, re.MULTILINE):
+        return set()
+    group = panel.partition('private void RegisterSessionCommands()')[2].partition('\n    }')[0]
+    if not re.search(r'^\s*RegisterDraftActions\(\);', group, re.MULTILINE):
+        return set()
+    return exact_module_bindings(DRAFT_COMMANDS, sources) if shared_router(sources, DRAFT_COMMANDS, DRAFT_PANEL) else set()
+
+
+def draft_entries():
+    """Undo, Redo and Apply All keep their global shortcuts."""
+    for table, category in (('History', 'Edit'), ('Commit', 'EPUB')):
+        group = f'DraftCommands.{table}'
+        marker = f'.. DraftEntries( {group}, UiText.{category} ),'
+        yield marker, (group, [(identifier, category) for identifier in portable_commands(DRAFT_COMMANDS, table)])
 
 
 def file_entries():
@@ -546,6 +568,9 @@ def feature_entries():
                                             (SOURCE_LANGUAGE, 'Root', 'Language', False),
                                             (SOURCE_COMPLETION, 'Typing', 'Source', False),
                                             (SOURCE_COMPLETION, 'Styles', 'EPUB', True),
+                                            (DRAFT_COMMANDS, 'Selection', 'EPUB', True),
+                                            (DRAFT_COMMANDS, 'List', 'Source', False),
+                                            (DRAFT_COMMANDS, 'Reset', 'EPUB', True),
                                             (SOURCE_TRANSFORMS, 'Formatting', 'EPUB', False),
                                             (SOURCE_TRANSFORMS, 'Tags', 'EPUB', False),
                                             (SOURCE_TRANSFORMS, 'Options', 'Source', False),
@@ -601,6 +626,7 @@ def projected_commands():
         return [(key, category) for key in ids]
 
     return {
+        **dict(draft_entries()),
         **dict(file_entries()),
         **dict(panel_entries()),
         **dict(feature_entries()),
@@ -853,6 +879,8 @@ def rows():
         registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
+    if commands := bound_draft_commands(sources):
+        registrations.setdefault(DRAFT_COMMANDS, set()).update(commands)
     if commands := bound_project_files(sources):
         registrations.setdefault(PROJECT_FILES, set()).update(commands)
     if commands := bound_panel_layout(sources):

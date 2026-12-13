@@ -1,11 +1,12 @@
 
 using Avalonia.Interactivity;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SourceBuffer? ActiveDraftBuffer => !PdfFocused && ActiveBuffer is { ReadOnly: false } buffer ? buffer : null;
+    private SourceBuffer? ActiveDraftBuffer => DraftCommands.ActiveDraft( Session, PdfFocused );
 
     private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
     {
@@ -167,16 +168,5 @@ public sealed partial class StudioWindow
                 Explain( control, help );
             }
         }
-    }
-
-    private string? HistoryUnavailable( bool redo )
-    {
-        var step = Session.DescribeHistory( ActiveDraftBuffer, redo );
-        if ( step.CanStep )
-            return null;
-        if ( step.Scope == HistoryScope.PendingDrafts )
-            return DraftPolicy.HistoryBlocked( Session.Buffers );
-
-        return redo ? UiText.NoActiveDraftEditToRedoApplyDiscardDrafts : UiText.NoActiveDraftEditToUndoApplyDiscardDrafts;
     }
 }

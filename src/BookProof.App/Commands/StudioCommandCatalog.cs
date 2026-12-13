@@ -76,9 +76,15 @@ internal static class StudioCommandCatalog
     private static CommandShortcut? SyncShortcut( string id ) =>
         id == SyncCommands.Now ? new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ) : null;
 
-    private static CommandShortcut TabShortcut( string id )
+    private static IEnumerable<CommandDefinition> DraftEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
+        string category ) => entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category,
+            CommandKey( DraftCommands.Shortcut( entry.Id ) ), Icon: entry.Icon ) );
+
+    private static CommandShortcut TabShortcut( string id ) => CommandKey( DocumentTabCommands.Shortcut( id ) );
+
+    private static CommandShortcut CommandKey( ( ConsoleKey Key, bool Shift ) shortcut )
     {
-        var ( key, shift ) = DocumentTabCommands.Shortcut( id );
+        var ( key, shift ) = shortcut;
         var modifiers = shift ? ShortcutKeys.Command | ShortcutKeys.Shift : ShortcutKeys.Command;
         return new( Enum.Parse<Key>( key.ToString() ), modifiers );
     }
@@ -111,7 +117,7 @@ internal static class StudioCommandCatalog
         new( "insert-index", UiText.RibbonInsertIndex, UiText.RibbonReferences, Icon: "book", RefreshOnContentChange: true ),
         .. ReferenceCommands.Definitions,
         new( "accessibility-audit", UiText.RibbonAccessibilityAudit, UiText.Validation, Icon: "eye" ),
-        new( "apply-selected-drafts", UiText.RibbonApplySelectedDrafts, UiText.EPUB, Icon: "accept", RefreshOnContentChange: true ),
+        .. FeatureEntries( DraftCommands.Selection, UiText.EPUB, true ),
         new( "image-align", UiText.RibbonImageAlignment, UiText.Image, Icon: "align-center" ),
         new( "insert-footnote", UiText.InsertOrEditFootnote, UiText.Edit, Icon: "footnote", RefreshOnContentChange: true ),
         new( "insert-page", UiText.InsertOrEditPageMarker, UiText.Edit, Icon: "page-anchor", RefreshOnContentChange: true ),
@@ -270,12 +276,11 @@ internal static class StudioCommandCatalog
         .. ReviewCommands.Acceptance.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Compare, Tone: CommandTone.Success, Icon: command.Icon ) ),
         .. FeatureEntries( ReviewCommands.Corrections, UiText.Compare ),
-        new( "undo", UiText.UndoActiveDraftOrCommittedTransaction, UiText.Edit, new( Key.Z, ShortcutKeys.Command ), Icon: "undo" ),
-        new( "redo", UiText.RedoActiveDraftOrCommittedTransaction, UiText.Edit, new( Key.Z, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "redo" ),
+        .. DraftEntries( DraftCommands.History, UiText.Edit ),
         new( "history", UiText.History, UiText.Edit, Icon: "history" ),
-        new( "drafts", UiText.PendingDrafts, UiText.Source, Icon: "document" ),
-        new( "apply-drafts", UiText.ApplyAllSourceDrafts, UiText.EPUB, new( Key.Enter, ShortcutKeys.Command ), Icon: "merge" ),
-        new( "discard-draft", UiText.DiscardActiveDraft, UiText.EPUB, Icon: "restore", RefreshOnContentChange: true ),
+        .. FeatureEntries( DraftCommands.List, UiText.Source ),
+        .. DraftEntries( DraftCommands.Commit, UiText.EPUB ),
+        .. FeatureEntries( DraftCommands.Reset, UiText.EPUB, true ),
         new( "validation", UiText.ValidateCommittedRevision, UiText.EPUB, Tone: CommandTone.Success, Icon: "validation" ),
         new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
         .. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( command.Id,

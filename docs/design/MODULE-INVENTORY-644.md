@@ -1588,6 +1588,27 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Pending drafts and active history (#646, #471, #632, TD-84)
+
+Shell owns the six commands for pending changes, apply, discard, undo
+and redo in the session refresh group. The host supplies selection and
+native dialogs. Core still owns the draft and committed histories. The
+exact Apply owner check from 2019c944 now requires Shell and rejects an
+unconnected session group, even if the file picker is registered.
+
+The PDF keeps the last book path for return navigation. Discard used
+that path even with PDF focus. Discard and draft history now use the
+same active writable book rule. Discard also respects ongoing writes.
+The GUI exercises PDF focus with a real draft and reactivates the book
+before discarding. The module checks refresh completion, invalid drafts
+and the original shortcuts.
+
+Against `2d81ba33` the affected desktop files go from 12,152 syntax
+tokens and 1,404 code lines to 11,954 and 1,381. Including Shell
+gives 12,744 to 13,410 tokens and 1,470 to 1,535 lines. Both 95th
+percentiles stay at 23 tokens per line with five lines above the
+limit before and after.
+
 ### Source suggestions, stylesheet navigation and language (#646, #407, #176, TD-80)
 
 SourceEditing registers manual completion, completion while typing and

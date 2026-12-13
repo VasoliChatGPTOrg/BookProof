@@ -379,6 +379,29 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    // #646 and TD-84. A click on the PDF leaves the last EPUB path in workspace state. Its unsaved draft is no longer the active target.
+    private void DiscardWithPdfFocus() => Test( "Discard cannot erase the last EPUB draft after focus moves to the PDF",
+        () =>
+    {
+        var ( studio, buffer, _ ) = StartupThreeWayRevision( "view-code" );
+        var baseline = buffer.Draft;
+        var pending = ReplaceDemoError( studio, buffer, "Uncommitted correction" );
+        const string discard = "discard-draft";
+        Check( buffer.Modified && studio.CommandUnavailable( discard ) is null );
+        studio.UpdateLayout();
+        var zoom = CommandControls<Button>( studio, "pdf-zoom-in" ).Single();
+        ClickAt( studio, zoom.TranslatePoint( new Point( zoom.Bounds.Width / 2, zoom.Bounds.Height / 2 ), studio )!.Value );
+        Check( studio.State.PdfFocused && studio.State.ActivePath == buffer.Path );
+        Execute( studio, discard );
+        Check( buffer.Modified && buffer.Draft == pending && studio.State.PdfFocused );
+        Check( studio.CommandUnavailable( discard ) == UiText.TheActiveResourceHasNoDraftToDiscard );
+        studio.ActivateBookSource( BookSide.Revision, buffer.Path );
+        Check( studio.CommandUnavailable( discard ) is null );
+        Execute( studio, discard );
+        Check( !buffer.Modified && buffer.Draft == baseline );
+        studio.CloseTestSession();
+    } );
+
     // TD-84 (proposed in #527), "with the PDF pane focused, each of the eight commands reports the same reason through
     // CommandUnavailable and through execution": the dispatcher refused these commands with its own message while their
     // availability gave another, so the palette and the disabled state disagreed with execution. One availability owner now

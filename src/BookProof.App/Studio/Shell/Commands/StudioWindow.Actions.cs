@@ -339,7 +339,6 @@ public sealed partial class StudioWindow
         RegisterPageMarkerCommands();
         RegisterPasteCommands();
         RegisterHistoryCommands();
-        RegisterPendingDraftCommands();
         RegisterWorkspaceCommands();
         RegisterPdfCommands();
         RegisterDocumentViewCommands();

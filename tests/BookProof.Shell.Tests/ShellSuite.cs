@@ -420,8 +420,80 @@ internal sealed class ShellSuite : BookFixtureSuite
                 return picker.Task;
             }
         } );
+        // #646 and TD-84. A previous book path can survive PDF focus. Refuse discard without losing its valid or broken draft.
+        await Test( "Discard only targets a writable active book and waits for the refresh after a successful reset",
+            async () =>
+        {
+            var session = new EditingSession();
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var buffer = session.Open( BookSide.Revision, "first.xhtml" );
+            var original = buffer.Draft;
+            session.UpdateDraft( buffer, "<html" );
+            var writes = new FileWriteState();
+            var pdf = true;
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            TaskCompletionSource refresh = new();
+            var drafts = Commands( scope, writes, () => pdf );
+            drafts.Register( router, new( Done, Done, Done, () => refresh.Task, _ => Done() ) );
+            const string discard = "discard-draft";
+            Check( await router.ExecuteAsync( discard ) == "sr TheActiveResourceHasNoDraftToDiscard" );
+            pdf = false;
+            await writes.Begin( FileWrite.ProofingDictionary, Done );
+            Check( await router.ExecuteAsync( discard ) == "sr WaitForTheCurrentFileWriteToFinish" );
+            Check( buffer is { Draft: "<html", Modified: true } );
+            writes.End();
+            var pending = router.ExecuteAsync( discard );
+            Check( !pending.IsCompleted && !buffer.Modified && buffer.Draft == original );
+            refresh.SetResult();
+            Check( await pending is null && router.Unavailable( discard ) is not null );
+            scope.Dispose();
+            Check( await router.ExecuteAsync( "undo" ) == "sr WorkspaceNotIncluded" );
+        } );
+
+        // #646, #471 and #632. The session group uses exact keys and keeps Apply All independent of the current selection.
+        await Test( "Draft history and pending changes follow live state with distinct shortcuts and selection scope",
+            async () =>
+        {
+            var session = new EditingSession();
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var drafts = Commands( scope, new(), () => false );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            List<string> calls = [];
+            drafts.Register( router,
+                new( () => Call( "open" ), () => Call( "selected" ), () => Call( "all" ), Done,
+                    redo => Call( redo ? "redo" : "undo" ) ) );
+            Check( DraftCommands.Shortcut( "undo" ) == ( ConsoleKey.Z, false ) && DraftCommands.Shortcut( "redo" ) == ( ConsoleKey.Z, true ) );
+            Check( DraftCommands.Shortcut( "apply-drafts" ) == ( ConsoleKey.Enter, false ) && !router.HasHandler( "apply-drafts-more" ) );
+            Check( await router.ExecuteAsync( "drafts" ) == "sr OpenARevisionEPUBFirst" );
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            Check( await router.ExecuteAsync( "drafts" ) is null );
+            Check( await router.ExecuteAsync( "apply-selected-drafts" ) == "sr NoPendingDrafts" );
+            var draft = session.Open( BookSide.Revision, "first.xhtml" );
+            session.UpdateDraft( draft, draft.Draft + "\n" );
+            Check( await router.ExecuteAsync( "apply-selected-drafts" ) is null );
+            Check( await router.ExecuteAsync( "apply-drafts" ) is null );
+            Check( await router.ExecuteAsync( "undo" ) is null );
+            await session.StepHistoryAsync( draft, false );
+            Check( await router.ExecuteAsync( "redo" ) is null );
+            Check( calls is [ "open", "selected", "all", "undo", "redo" ] );
+            return;
+
+            Task Call( string action )
+            {
+                calls.Add( action );
+                return Done();
+            }
+        } );
         return Complete();
     }
+
+    private static DraftCommands Commands( SessionScope<EditingSession> scope, FileWriteState writes, Func<bool> pdfFocused ) =>
+        new( scope.Find<ShellSession>, writes, () => new(), new( Translate, ( template, _ ) => template ), pdfFocused, () => null, Translate );
+
+    private static string Translate( string key ) => "sr " + key;
+
+    private static Task Done() => Task.CompletedTask;
 
     private static Task<Book> BookAsync() => ChapterBook( ( "first.xhtml", "<p>Text</p>" ) );
 }

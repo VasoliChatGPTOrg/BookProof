@@ -49,6 +49,7 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
+                             ('BookProof.Shell/DraftCommands', '('),
                              ('BookProof.Shell/ProjectFileCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
                              ('BookProof.SourceEditing/SourceLanguageCommands', '('),
@@ -123,6 +124,10 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('Source', 'source-format-options', 'source-format-options', 1, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('Edit', 'undo', 'redo', 2, 'BookProof.Shell/DraftCommands.cs'),
+                ('EPUB', 'apply-drafts', 'discard-draft', 2, 'BookProof.Shell/DraftCommands.cs'),
+                ('EPUB', 'apply-selected-drafts', 'apply-selected-drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
+                ('Source', 'drafts', 'drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
                 ('EPUB', 'report', 'report', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
                 ('Compare', 'open-original', 'open-original', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
                 ('File', 'open-revision', 'open-revision', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
@@ -752,6 +757,26 @@ class CommandMatrixTests(unittest.TestCase):
             if row['id'] == 'stylesheet':
                 self.assertNotIn(command_matrix.relative(picker), row['placements'])
 
+    def test_drafts_require_exact_handlers_in_the_session_refresh_group(self):
+        # #646, #471 and #632. The Apply check introduced in 2019c944 follows the session owner.
+        owner, panel = command_matrix.DRAFT_COMMANDS, command_matrix.DRAFT_PANEL
+        start, files = command_matrix.EDITING_STARTUP, command_matrix.FILE_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, files)}
+        names = ('Pending', 'Apply', 'Selected', 'Discard', 'Undo', 'Redo')
+        expected = {'DraftCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_draft_commands(sources))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'router.Register( ' + name + ','
+                changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'DraftCommands.' + name},
+                                 command_matrix.bound_draft_commands({**sources, owner: changed}))
+        for path, call in ((start, '_sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );'),
+                           (files, 'RegisterDraftActions();'), (panel, 'drafts.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_draft_commands(edited))
+
     def test_project_file_commands_require_exact_bindings_and_the_live_file_adapter(self):
         # #646, #471 and #632 (2019c944). A save callback or report format cannot stand in for an exact command key.
         blocking = next(row for row in self.rows if row['id'] == 'show-blocking-error')
@@ -868,7 +893,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646/#632: unrelated Register callbacks and action arguments falsely attributed these commands to dialogs.
         for identifier, path in (('save', 'BookProof.Shell/ProjectFileCommands.cs'),
                                  ('layout-save', 'BookProof.Shell/LayoutCommands.cs'),
-                                 ('apply-drafts', 'BookProof.App/Studio/Editing/StudioWindow.SourceEditing.cs')):
+                                 ('apply-drafts', 'BookProof.Shell/DraftCommands.cs')):
             with self.subTest(identifier=identifier):
                 row = next(item for item in self.rows if item['id'] == identifier)
                 self.assertTrue(row['registered'])

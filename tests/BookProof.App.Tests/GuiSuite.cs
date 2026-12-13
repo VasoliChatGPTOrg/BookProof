@@ -264,6 +264,7 @@ internal sealed partial class GuiSuite : IDisposable
         CommandMatrixChecks();
         FocusCommandRoutingChecks();
         PdfPresentationRefusalChecks();
+        DiscardWithPdfFocus();
         BreakChecks();
         SkippedChangeChecks();
         SourceRemovalChecks();

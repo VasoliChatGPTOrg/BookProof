@@ -10,7 +10,7 @@ namespace Vipl.BookProof.Shell;
 /// </summary>
 public sealed class FileCommandRules( Func<string, string> text, Func<string, object?[], string> format )
 {
-    public const string Apply = "apply-drafts";
+    public const string Apply = DraftCommands.Apply;
     public const string Save = ProjectFileCommands.Save;
     public const string Export = ProjectFileCommands.Export;
 
