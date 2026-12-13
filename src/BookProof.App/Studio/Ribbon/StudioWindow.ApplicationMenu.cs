@@ -157,11 +157,16 @@ public sealed partial class StudioWindow
 
     private static string RecentCommand( RecentWorkspaceFile entry ) => $"recent:{entry.Kind}:{entry.Path}";
 
+    private void RegisterProjectCommands()
+    {
+        _commandRouter.Register( "close-project", ResetProjectAsync, () => HasProject ? null : UiText.NoBookSelected );
+        _commandRouter.Register( "project-properties", ShowProjectPropertiesAsync, () => HasProject ? null : UiText.NoBookSelected );
+    }
+
     private void RegisterApplicationMenu()
     {
         _commandRouter.Register( "application-menu", () => _applicationMenu.ShowAt( _names.Find<Button>( "StudioApplicationMenu" )! ) );
         _commandRouter.Register( "new-project", ResetProjectAsync );
-        _commandRouter.Register( "close-project", ResetProjectAsync, () => HasProject ? null : UiText.NoBookSelected );
         _commandRouter.Register( "save-project-as",
             async () =>
         {
@@ -183,7 +188,6 @@ public sealed partial class StudioWindow
             }
         },
             () => _liveProjectPath is null ? UiText.NoSavedProject : null );
-        _commandRouter.Register( "project-properties", ShowProjectPropertiesAsync, () => HasProject ? null : UiText.NoBookSelected );
         _commandRouter.RegisterPrefix( "recent:",
             async id =>
         {

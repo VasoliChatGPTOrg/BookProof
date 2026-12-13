@@ -5,6 +5,40 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #646 and #471: the empty workspace used to offer unavailable actions on several pages.
+    // Walk every installed tab, including those reachable from the overflow menu.
+    private void EmptyProjectCommandAvailability() => Test( "An empty project never offers a refused command on any installed ribbon page",
+        () =>
+    {
+        var studio = OpenStudio( "edit" );
+        var checkedIds = new HashSet<string>( StringComparer.Ordinal );
+        foreach ( var kind in studio.Ribbon.Items.OfType<TabItem>().Select( tab => tab.Tag ).OfType<StudioRibbonTab>().ToArray() )
+        {
+            SelectRibbonPage( studio, kind );
+            Dispatcher.UIThread.RunJobs();
+            studio.UpdateLayout();
+            var shown = studio.GetVisualDescendants().OfType<Control>()
+                .Where( control => control.IsEffectivelyVisible && control.IsEffectivelyEnabled && control.Bounds is { Width: > 0, Height: > 0 } )
+                .ToHashSet();
+            foreach ( var ( id, controls ) in studio.Commands )
+            {
+                if ( !controls.Any( shown.Contains ) )
+                    continue;
+                checkedIds.Add( id );
+                Check( studio.CommandUnavailable( id ) is null, $"The {kind} page offers the unavailable command {id}" );
+            }
+        }
+        Check( checkedIds.Count > 0 );
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        string[] available = [ "metadata", "project-properties", "workspace-print", "read-first", "source-page-next", "accessibility-audit" ];
+        foreach ( var id in available )
+        {
+            Check( studio.CommandUnavailable( id ) is null && studio.Commands[ id ].All( control => control.IsEnabled ),
+                $"Opening a revision did not enable {id}" );
+        }
+        studio.CloseTestSession();
+    } );
+
     // #646: the initially empty Studio showed enabled style, design and history buttons despite router refusals.
     // Include both searchable and ribbon-only actions. A built-in design must stay protected after opening a book.
     private void StyleCommandAvailability() => Test( "Style and design placements follow the book and protect built-in designs",

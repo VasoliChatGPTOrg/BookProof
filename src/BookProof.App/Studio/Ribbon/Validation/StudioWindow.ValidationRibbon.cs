@@ -15,9 +15,6 @@ public sealed partial class StudioWindow
         [ "problem-filter-suggestions" ] = FindingLevel.Suggestion
     };
 
-    /// <summary>The commands of this ribbon whose availability follows the open revision.</summary>
-    private static string[] ValidationRibbonCommands => [ .. ProblemFilterCommands.Keys, .. ValidationCategoryCommands.Ids, EpubCheckCommand, CancelValidationCommand ];
-
     /// <summary>The validation state of the committed revision as the Validation ribbon counts it.</summary>
     private readonly TextBlock _validationCounter = Text( "", StudioClasses.Muted );
 

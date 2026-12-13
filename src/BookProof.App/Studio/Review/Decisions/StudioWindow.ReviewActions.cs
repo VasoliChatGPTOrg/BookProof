@@ -82,14 +82,8 @@ public sealed partial class StudioWindow
 
     private void UpdateReviewCommandAvailability()
     {
-        foreach ( var id in new[] { "accept", "reviewed", "restore", "apply-next" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = CommandUnavailable( id ) is null;
-            }
-        }
-
+        UpdateCommandAvailability( _changeNavigationCommands );
+        UpdateCommandAvailability( [ "accept", "reviewed", "restore", "apply-next" ] );
         UpdateReviewBatchAvailability();
     }
 }

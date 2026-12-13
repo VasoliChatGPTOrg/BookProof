@@ -40,8 +40,6 @@ public sealed partial class StudioWindow
     private ProofingDiagnostic? _activeProofingIssue;
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
-    private static string[] ProofingNavigationCommands => [ "issue-navigation", "proof-issue-previous", "proof-issue-next", "proof-issue-reveal" ];
-
     private ProofingQueue? CurrentProofingQueue => _proofingQueue is { } queue && CurrentProofingQueueRequest( queue.Request ) &&
         Findings.IsCurrent( Session, queue.Results ) ? queue : null;
 

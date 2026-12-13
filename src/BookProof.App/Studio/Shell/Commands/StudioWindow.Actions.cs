@@ -327,6 +327,7 @@ public sealed partial class StudioWindow
     private void RegisterCommands()
     {
         RegisterFileCommands();
+        _sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );
         RegisterApplicationMenu();
         RegisterBookContents();
         RegisterContentsHistory();
@@ -337,27 +338,13 @@ public sealed partial class StudioWindow
         RegisterNotesPanel();
         RegisterRibbonCommands();
         RegisterSourceCommands();
-        RegisterInlineFormattingCommands();
-        RegisterCharacterFormattingCommands();
-        RegisterFontCommands();
-        RegisterParagraphCommands();
-        RegisterFormatCommands();
+        _commandRouter.RegisterContentGroup( RegisterEditingCommands );
         RegisterCommandMenus();
-        RegisterClipboardCommands();
-        RegisterTypographyCommands();
-        RegisterContentCommands();
-        RegisterInkCommands();
-        RegisterListCommands();
-        RegisterLinkCommands();
-        RegisterImageCommands();
         RegisterResourceCommands();
-        RegisterMetadataCommands();
         RegisterContentsCommands();
-        RegisterAttributeCommands();
         RegisterFileStructureCommands();
         RegisterSourceComparisonCommands();
         RegisterChangeTypeCommands();
-        RegisterTableCommands();
         RegisterFootnoteCommands();
         RegisterPageMarkerCommands();
         RegisterPasteCommands();
@@ -372,7 +359,6 @@ public sealed partial class StudioWindow
         RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", ShowLicensesAsync );
         RegisterReferenceCommands();
-        _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
         _commandRouter.VerifyCatalog( Commands.Keys );

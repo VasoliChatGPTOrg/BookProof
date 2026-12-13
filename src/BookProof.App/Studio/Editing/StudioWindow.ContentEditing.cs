@@ -40,6 +40,24 @@ public sealed partial class StudioWindow
         return view.Selection is not null || view.Position is not null ? null : UiText.SelectARevisionParagraphInDesignOrCodeFirst;
     }
 
+    private void RegisterEditingCommands()
+    {
+        RegisterInlineFormattingCommands();
+        RegisterCharacterFormattingCommands();
+        RegisterFontCommands();
+        RegisterParagraphCommands();
+        RegisterFormatCommands();
+        RegisterClipboardCommands();
+        RegisterTypographyCommands();
+        RegisterContentCommands();
+        RegisterInkCommands();
+        RegisterListCommands();
+        RegisterLinkCommands();
+        RegisterImageCommands();
+        RegisterAttributeCommands();
+        RegisterTableCommands();
+    }
+
     private void UpdateContentCommands()
     {
         UpdateProofingFilterContext();
@@ -59,17 +77,7 @@ public sealed partial class StudioWindow
             UpdateAutomationCommands();
         }
 
-        UpdateCommandAvailability( InlineCommandIds
-            .Concat( CharacterFormattingCommandIds )
-            .Concat( TypographyCommandIds )
-            .Concat( ProofingNavigationCommands )
-            .Concat( ProblemNavigationCommands )
-            .Concat( ValidationRibbonCommands )
-            .Concat( ListCommandIds )
-            .Concat( _commandRouter.ContentChangeCommands )
-            .Concat( [ "image-remove", "table-delete" ] )
-            .Concat( TableEditingCommands.Ids )
-            .Concat( _runtime.ContentCommands.Ids ) );
+        UpdateCommandAvailability( _commandRouter.ContentChangeCommands );
         UpdateScriptFormattingState();
         UpdateListToggleState();
         ShowZoteroWebState();

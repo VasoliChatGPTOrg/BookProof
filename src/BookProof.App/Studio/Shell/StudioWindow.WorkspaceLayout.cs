@@ -767,11 +767,15 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands;
     }
 
+    private void RegisterWorkspaceActivation()
+    {
+        StudioWorkspaces.Register( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable );
+    }
+
     private void RegisterWorkspaceCommands()
     {
         RegisterLayoutAndAppearanceCommands();
         RegisterWorkModeCommands();
-        StudioWorkspaces.Register( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable );
         RegisterCustomWorkspaces();
         RegisterReferenceSources();
         RegisterDocumentTabCommands();

@@ -65,28 +65,8 @@ public sealed partial class StudioWindow
         };
     }
 
-    private void RegisterRibbonCommands()
+    private void RegisterActiveDocumentActions()
     {
-        foreach ( var gap in _ribbonGaps.Values )
-        {
-            _commandRouter.Register( gap.Id, () => ShowRibbonGapAsync( gap ), () => RibbonGapUnavailable( gap ) );
-        }
-        _commandRouter.Register( "first-change", () => MoveLiveChangeAsync( - _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
-        _commandRouter.Register( "last-change", () => MoveLiveChangeAsync( _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
-        _commandRouter.Register( "reading-fit-width",
-            async () =>
-        {
-            State.PresentationFor( State.ActiveSide ).FitToPane = true;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
-        _commandRouter.Register( "toggle-page-markers", async () =>
-        {
-            State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
-            await RefreshAfterStructureChangeAsync();
-        } );
-        _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
-        _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
         _commandRouter.Register( "validate-active-source",
             async () =>
         {
@@ -101,6 +81,29 @@ public sealed partial class StudioWindow
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
+        _commandRouter.Register( "reading-fit-width",
+            async () =>
+        {
+            State.PresentationFor( State.ActiveSide ).FitToPane = true;
+            await RefreshAfterStructureChangeAsync();
+        },
+            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
+    }
+
+    private void RegisterRibbonCommands()
+    {
+        foreach ( var gap in _ribbonGaps.Values )
+        {
+            _commandRouter.Register( gap.Id, () => ShowRibbonGapAsync( gap ), () => RibbonGapUnavailable( gap ) );
+        }
+        _commandRouter.Register( "toggle-page-markers", async () =>
+        {
+            State.PageBreaks = State.PageBreaks == PageBreakDisplay.Hidden ? PageBreakDisplay.Zigzag : PageBreakDisplay.Hidden;
+            await RefreshAfterStructureChangeAsync();
+        } );
+        _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
+        _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
+        _commandRouter.RegisterContentGroup( RegisterActiveDocumentActions );
         RegisterNoteNavigation();
         _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
         _commandRouter.Register( "swap-text-panes",

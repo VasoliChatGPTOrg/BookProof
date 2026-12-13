@@ -4,7 +4,6 @@ public sealed partial class StudioWindow
 {
     private void RegisterPendingDraftCommands()
     {
-        _commandRouter.Register( "drafts", ShowPendingDraftsAsync, PendingDraftsUnavailable );
         _commandRouter.Register( "apply-selected-drafts", ApplySelectedSourceDraftsAsync, SelectedDraftsUnavailable );
     }
 

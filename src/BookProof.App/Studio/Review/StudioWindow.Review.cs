@@ -290,6 +290,16 @@ public sealed partial class StudioWindow
         await SelectedChangeTask;
     }
 
+    private ImmutableArray<string> _changeNavigationCommands = [];
+
+    private void RegisterChangeNavigation()
+    {
+        _commandRouter.Register( "first-change", () => MoveLiveChangeAsync( - _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
+        _commandRouter.Register( "last-change", () => MoveLiveChangeAsync( _navigation.Changes.Results.ItemCount ), ChangeQueueUnavailable );
+        _commandRouter.Register( SkipChangeCommand, SkipLiveChangeAsync, VisibleChangeUnavailable );
+        _commandRouter.Register( MarkUnresolvedCommand, MarkLiveChangeUnresolved, MarkUnresolvedUnavailable );
+    }
+
     private void RegisterComparisonCommands()
     {
         _commandRouter.Register( "group-changes-file", () =>
@@ -302,11 +312,10 @@ public sealed partial class StudioWindow
         DescribeMergeDirections();
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
+        _changeNavigationCommands = _commandRouter.RegisterGroup( RegisterChangeNavigation );
         RegisterReviewActionCommands();
         RegisterReviewBatchCommands();
         RegisterReviewReportCommand();
-        _commandRouter.Register( SkipChangeCommand, SkipLiveChangeAsync, VisibleChangeUnavailable );
-        _commandRouter.Register( MarkUnresolvedCommand, MarkLiveChangeUnresolved, MarkUnresolvedUnavailable );
         _commandRouter.Register( "reviewed",
             () =>
         {
@@ -339,7 +348,7 @@ public sealed partial class StudioWindow
             } ),
             _ => RevisionUnavailable() );
         _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? UiText.OpenARevisionToValidateIt : null );
-        RegisterProblemNavigation();
+        _commandRouter.RegisterContentGroup( RegisterProblemNavigation );
     }
 
     /// <summary>

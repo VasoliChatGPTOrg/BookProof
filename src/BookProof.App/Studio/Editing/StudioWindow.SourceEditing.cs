@@ -474,6 +474,12 @@ public sealed partial class StudioWindow
         UpdateStyleInspector();
     }
 
+    private void RegisterDraftActions()
+    {
+        _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
+        _commandRouter.Register( "drafts", ShowPendingDraftsAsync, PendingDraftsUnavailable );
+    }
+
     private void RegisterSourceCommands()
     {
         _commandRouter.Register( "detect-language", DetectLanguageAsync, LanguageDetectionUnavailable );
@@ -504,7 +510,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "source-complete", CompleteSourceAsync, CompletionUnavailable );
         _commandRouter.Register( SourceViewCommands.AutomaticCompletionCommand, ToggleAutomaticCompletion );
         _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
-        _commandRouter.Register( FileCommandRules.Apply, ApplySourceDraftsAsync, () => FileCommandUnavailable( FileCommandRules.Apply ) );
         _commandRouter.Register( "discard-draft",
             async () =>
         {

@@ -96,6 +96,17 @@ public sealed partial class StudioWindow
 
     private string? FileCommandUnavailable( string id ) => FileCommandRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );
 
+    private ImmutableArray<string> _sessionCommands = [];
+
+    private void RegisterSessionCommands()
+    {
+        RegisterProjectCommands();
+        RegisterDraftActions();
+        RegisterWorkspaceActivation();
+        RegisterMetadataCommands();
+        _commandRouter.Register( "accessibility-audit", AuditAccessibilityAsync, RevisionUnavailable );
+    }
+
     private void UpdateFileCommands()
     {
         if ( ToolDock is not null )
@@ -115,10 +126,7 @@ public sealed partial class StudioWindow
         UpdateHistoryCommands();
         UpdateCommandAvailability( _styleManagementCommands );
         UpdateContentCommands();
-        foreach ( var control in Commands.GetValueOrDefault( "drafts" ) ?? [] )
-        {
-            control.IsEnabled = PendingDraftsUnavailable() is null;
-        }
+        UpdateCommandAvailability( _sessionCommands );
         UpdateReportCommand();
         var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
         var dirty = Session.Dirty || Session.HasDrafts;

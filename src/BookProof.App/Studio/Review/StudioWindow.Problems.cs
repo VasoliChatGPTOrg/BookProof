@@ -6,8 +6,6 @@ public sealed partial class StudioWindow
 
     internal Task ProblemNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private static string[] ProblemNavigationCommands => [ "problem-previous", "problem-next" ];
-
     private void RegisterProblemNavigation()
     {
         _commandRouter.Register( "problem-previous", () => StepProblemAsync( - 1 ), ProblemNavigationUnavailable );

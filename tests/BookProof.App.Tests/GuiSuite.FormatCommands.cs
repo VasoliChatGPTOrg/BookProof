@@ -48,6 +48,9 @@ internal sealed partial class GuiSuite
             var editor = FocusRevisionCode( studio );
             var second = editor.Text.IndexOf( "Second", StringComparison.Ordinal );
             editor.Select( second, "Second".Length );
+            // #646: a real source selection must re-enable both commands after the empty workspace refused them.
+            Dispatcher.UIThread.RunJobs();
+            Check( studio.Commands[ "copy" ].All( control => control.IsEnabled ) && studio.Commands[ "cut" ].All( control => control.IsEnabled ) );
             Execute( studio, "copy" );
             Check( studio.GlobalStatus.Text == UiText.SelectionCopied && editor.Text.Contains( "Second paragraph", StringComparison.Ordinal ), "Copy changed the source or gave no confirmation" );
             Execute( studio, "cut" );
