@@ -362,7 +362,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.EpubStructure', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -427,6 +427,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_epub_files_do_not_rebuild_the_structure_workspace(self):
         # #646 and #667. Changing the spine command policy leaves both Edit and Structure layouts unchanged.
         self.check_session_package('EpubStructure', 'EpubStructureSession', 'EPUB structure')
+
+    def test_synchronization_does_not_rebuild_the_compare_workspace(self):
+        # #646 and #667. Cross-source alignment is independent of the Compare layout and PDF rendering.
+        self.check_session_package('Synchronization', 'SynchronizationSession', 'Compare / OCR proofing')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

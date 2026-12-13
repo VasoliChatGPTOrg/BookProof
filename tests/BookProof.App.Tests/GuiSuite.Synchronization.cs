@@ -1,7 +1,9 @@
+using System.Globalization;
 using Avalonia.Media.Imaging;
 using AvaloniaEdit;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
+using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -9,6 +11,34 @@ internal sealed partial class GuiSuite
 {
     private void Synchronization()
     {
+        // #646 and #477. Recreating synchronization menus in a different language must refresh modes and pane groups.
+        Test( "Fresh synchronization menus use the current language for every mode and group",
+            () =>
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                foreach ( var language in new[] { "en-US", "sr-Latn-RS", "sr-Cyrl-RS" } )
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                    var studio = OpenStudio();
+                    CheckCaption( "sync-locked", UiText.SyncLockedMenu );
+                    CheckCaption( "sync-manual", UiText.SyncManualMenu );
+                    CheckCaption( "sync-books", UiText.SyncBooksLabel );
+                    CheckCaption( "sync-pdf-original", UiText.SyncPdfOriginalLabel );
+                    CheckCaption( "sync-pdf-revision", UiText.SyncPdfRevisionLabel );
+                    CheckCaption( "sync-all", UiText.SyncAllLabel );
+
+                    void CheckCaption( string id, string caption ) =>
+                        Check( CommandMenuItems( studio, id ).All( item => Equals( item.Header, caption ) ), id + " " + language );
+                }
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
+        } );
+
         Test( "Sync planning skips the leader and excluded panes and moves the PDF only to a resolved scan page",
             () =>
         {

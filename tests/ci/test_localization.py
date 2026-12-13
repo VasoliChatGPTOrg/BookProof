@@ -133,6 +133,14 @@ def pdf_command_keys():
     return module_command_keys('BookProof.PdfEvidence/PdfCommands.cs') | module_command_keys('BookProof.PdfEvidence/PdfEvidenceSession.cs')
 
 
+def synchronization_keys():
+    """#646 and #477. Include short menu captions and pane availability diagnostics in every language."""
+    folder = 'BookProof.Synchronization/'
+    options = (ROOT / 'src' / folder / 'SyncCommands.cs').read_text(encoding='utf-8')
+    labels = set(re.findall(r'^\s*new\( \w+, "(\w+)", Sync', options, re.MULTILINE))
+    return labels | module_command_keys(folder + 'SyncCommands.cs') | module_command_keys(folder + 'SynchronizationSession.cs')
+
+
 def epub_file_command_keys():
     """#646 and #477. Keep the section break and six file actions in all three catalogs."""
     return module_command_keys('BookProof.EpubStructure/EpubFileCommands.cs')
@@ -209,7 +217,8 @@ DYNAMIC_KEY_RULES = {
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
-               workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys),
+               workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
+               synchronization_keys),
 }
 
 
@@ -227,6 +236,15 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue(titles <= keys)
         self.assertTrue({'WaitForTheFileWriteBeforeReplacingTheSource', 'PdfRegionNeedsSinglePage',
                          'OpenAnOriginalPDFFirst', 'NoExplicitAnchorsToReset'} <= keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_sync_menu_options_and_refusals_are_localized(self):
+        # #646 and #477. Short captions differ from command titles and must not be lost when moving the catalog.
+        keys = synchronization_keys()
+        self.assertEqual(17, len(keys))
+        self.assertTrue({'SyncLockedMenu', 'SyncManualMenu', 'SyncAllLabel', 'SyncBooksLabel',
+                         'SyncPdfOriginalLabel', 'SyncPdfRevisionLabel', 'TheActivePaneIsOutsideTheVisibleSynchronizationGroup',
+                         'ShowAndLoadAtLeastTwoSelectedSourcesTo', 'OpenADocumentInEachSelectedBookSourceBefore'} <= keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_epub_file_commands_include_revision_and_selection_guards(self):

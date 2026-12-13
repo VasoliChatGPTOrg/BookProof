@@ -51,6 +51,7 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
+                             ('BookProof.Synchronization/SyncCommands', '('),
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
@@ -179,6 +180,26 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_pdf_commands(edited))
+
+    def test_sync_choices_require_complete_mode_and_group_bindings(self):
+        # #646, #471 and #632. Retain the f2f414a9 truncated list test against the live owner and cover both loops.
+        owner, panel, start = command_matrix.SYNC_COMMANDS, command_matrix.SYNC_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        modes = {'SyncCommands.Locked', 'SyncCommands.Manual'}
+        groups = {'SyncCommands.Books', 'SyncCommands.PdfOriginal', 'SyncCommands.PdfRevision', 'SyncCommands.All'}
+        expected = modes | groups | {'SyncCommands.Now', 'SyncCommands.Smooth'}
+        self.assertEqual(expected, command_matrix.bound_sync_commands(sources))
+        for path, old, new, remaining in (
+                (start, 'RegisterSynchronizationCommands();', '// RegisterSynchronizationCommands();', set()),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', set()),
+                (owner, 'in Modes )', 'in Modes.Take( 1 ) )', expected - modes),
+                (owner, 'in Groups )', 'in Groups.Take( 2 ) )', expected - groups),
+                (owner, 'Register( group.Id,', 'Register( group.LabelKey,', expected - groups),
+                (owner, 'new( PdfOriginal,', 'new( Books,', expected - {'SyncCommands.PdfOriginal'}),
+                (owner, 'router.Register( Now,', 'router.RegisterPrefix( Now,', expected - {'SyncCommands.Now'})):
+            with self.subTest(change=new):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(remaining, command_matrix.bound_sync_commands(edited))
 
     def test_epub_file_actions_require_exact_bindings_even_without_the_structure_layout(self):
         # #646, #471 and #632. Removing one registration must never pass through a namespace fallback.
@@ -609,7 +630,6 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
                 ('Review/StudioWindow.CompareOptions.cs', 'ignore-whitespace', '.. ComparisonToggleCommands', '.. OtherIds'),
                 ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
-                ('Navigation/StudioWindow.Sync.cs', 'sync-locked', 'in SyncModes )', 'in SyncModes.Take( 1 ) )'),
                 ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,'),
                 ('Review/Decisions/StudioWindow.ReviewBatches.cs', 'batch-selected', 'Register( id,', 'Register( other,')):
             with self.subTest(key=key):
@@ -617,6 +637,21 @@ class CommandMatrixTests(unittest.TestCase):
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_local_tuple_registration_still_requires_complete_iteration(self):
+        # #646 and #632. Preserve f2f414a9's original local parser case alongside the new module tests.
+        source = '''
+            private static readonly ( string Id, string Label, SynchronizationMode Value )[] SyncModes = [
+                ( "sync-locked", UiText.SyncLockedMenu, SynchronizationMode.Locked ),
+                ( "sync-manual", UiText.SyncManualMenu, SynchronizationMode.Manual ) ];
+            foreach ( var ( id, _, mode ) in SyncModes )
+            {
+                _commandRouter.Register( id, () => SetSyncMode( mode ) );
+            }
+        '''
+        self.assertIn('"sync-locked"', command_matrix.registration_keys(source))
+        truncated = source.replace('in SyncModes )', 'in SyncModes.Take( 1 ) )')
+        self.assertNotIn('"sync-locked"', command_matrix.registration_keys(truncated))
 
     def test_second_file_constant_requires_its_own_exact_registration(self):
         # #646 and #632. Preserve the multiple-constant parser case from f2f414a9. The actual file-references

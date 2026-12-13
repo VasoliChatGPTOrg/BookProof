@@ -43,6 +43,10 @@ SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new Comma
 SOURCE_IDS = 'SourceCommands.Definitions'
 PDF_COMMANDS = ROOT / 'src/BookProof.PdfEvidence/PdfCommands.cs'
 PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
+SYNC_COMMANDS = ROOT / 'src/BookProof.Synchronization/SyncCommands.cs'
+SYNC_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Sync.cs'
+SYNC_PROJECTION = ('.. SyncCommands.Alignment.Select( command => new CommandDefinition( command.Id,\n'
+                   '            UiText.Lookup( command.TitleKey ), UiText.Synchronization, SyncShortcut( command.Id ), Icon: command.Icon ) ),')
 EPUB_COMMANDS = ROOT / 'src/BookProof.EpubStructure/EpubFileCommands.cs'
 EPUB_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Files.cs'
 TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
@@ -252,6 +256,22 @@ def bound_pdf_commands(sources):
     return exact_module_bindings(PDF_COMMANDS, sources)
 
 
+def bound_sync_commands(sources):
+    """Mode and pane choices must register every option. Sync now and smoothing require exact bindings."""
+    start = without_comments(sources[EDITING_STARTUP])
+    if not re.search(r'^\s*RegisterSynchronizationCommands\(\);', start, re.MULTILINE) or not shared_router(sources, SYNC_COMMANDS, SYNC_PANEL):
+        return set()
+    code = without_comments(sources[SYNC_COMMANDS])
+    result = exact_module_bindings(SYNC_COMMANDS, sources)
+    for table in ('Modes', 'Groups'):
+        if not binds_every_id(code, table):
+            continue
+        entries = re.search(rf'> {table} {{ get; }} = \[(.*?)\];', code, re.DOTALL)
+        if entries:
+            result.update(SYNC_COMMANDS.stem + '.' + key for key in re.findall(r'^\s*new\( (\w+),', entries[1], re.MULTILINE))
+    return result
+
+
 def bound_epub_file_commands(sources):
     """EPUB file commands are independent of the Structure layout and must reach the shared router."""
     start = without_comments(sources[EDITING_STARTUP])
@@ -353,6 +373,7 @@ def feature_entries():
                                             (PDF_COMMANDS, 'Pages', 'PDF', False),
                                             (PDF_COMMANDS, 'Tools', 'PDF', False),
                                             (PDF_COMMANDS, 'RemoveAnchors', 'PDF', False),
+                                            (SYNC_COMMANDS, 'Scrolling', 'Sync', False),
                                             (EPUB_COMMANDS, 'Insert', 'Insert', True),
                                             (EPUB_COMMANDS, 'Files', 'EPUB', False),
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
@@ -406,6 +427,7 @@ def projected_commands():
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
+        SYNC_PROJECTION: ('SyncCommands.Alignment', [(key, 'Synchronization') for key in portable_commands(SYNC_COMMANDS, 'Alignment')]),
         TAB_PROJECTION: ('DocumentTabCommands.Navigation', [(key, 'Documents') for key in portable_commands(TAB_COMMANDS, 'Navigation')]),
         PROBLEM_PROJECTION: ('ProblemNavigationCommands.Definitions', projection(PROBLEM_PROJECTION, portable_commands(PROBLEM_NAVIGATION))),
         SEVERITY_PROJECTION: (SEVERITY_IDS, projection(SEVERITY_PROJECTION, severities)),
@@ -608,6 +630,8 @@ def rows():
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
     if commands := bound_pdf_commands(sources):
         registrations.setdefault(PDF_COMMANDS, set()).update(commands)
+    if commands := bound_sync_commands(sources):
+        registrations.setdefault(SYNC_COMMANDS, set()).update(commands)
     if commands := bound_epub_file_commands(sources):
         registrations.setdefault(EPUB_COMMANDS, set()).update(commands)
     if commands := bound_tab_commands(sources):

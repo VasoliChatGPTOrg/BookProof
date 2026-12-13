@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Automation;
+using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.EpubStructure;
 using Vipl.BookProof.Findings.Navigation;
@@ -42,6 +43,9 @@ internal static class StudioCommandCatalog
 
     private static IEnumerable<CommandDefinition> FeatureEntries( ImmutableArray<( string Id, string TitleKey )> entries, string category ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category ) );
+
+    private static CommandShortcut? SyncShortcut( string id ) =>
+        id == SyncCommands.Now ? new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ) : null;
 
     private static CommandShortcut TabShortcut( string id )
     {
@@ -191,13 +195,8 @@ internal static class StudioCommandCatalog
         new( "balance-source-columns", UiText.BalanceSourceColumns, UiText.Workspace, Icon: "split" ),
         new( "focus-source-divider", UiText.ResizeSourceColumnsWithKeyboard, UiText.Workspace, Icon: "split" ),
         new( "split-scroll-link", UiText.ToggleCodeAndDesignLinkedScrolling, UiText.Synchronization, Icon: "link" ),
-        new( "sync-locked", UiText.LockedSynchronizationFollowNavigation, UiText.Synchronization, Icon: "lock" ),
-        new( "sync-manual", UiText.ManualSynchronizationKeepIndependentPositions, UiText.Synchronization, Icon: "unlink" ),
-        new( "sync-now", UiText.SyncNowFromTheActiveSource, UiText.Synchronization, new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "sync" ),
-        new( "sync-books", UiText.SyncGroupOriginalRevision, UiText.Synchronization, Icon: "sync" ),
-        new( "sync-pdf-original", UiText.SyncGroupPDFOriginal, UiText.Synchronization, Icon: "sync" ),
-        new( "sync-pdf-revision", UiText.SyncGroupPDFRevision, UiText.Synchronization, Icon: "sync" ),
-        new( "sync-all", UiText.SyncGroupPDFOriginalRevision, UiText.Synchronization, Icon: "sync" ),
+        .. SyncCommands.Alignment.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.Synchronization, SyncShortcut( command.Id ), Icon: command.Icon ) ),
         new( "open-original", UiText.OpenOriginalBook, UiText.Compare, Icon: "open" ),
         new( "open-revision", UiText.OpenEpub, UiText.File, new( Key.O, ShortcutKeys.Command ), Tone: CommandTone.Accent, Icon: "open" ),
         new( "open-pdf", UiText.OpenOriginalPDF, UiText.Compare, Tone: CommandTone.Danger, Icon: "pdf-source" ),
@@ -333,7 +332,7 @@ internal static class StudioCommandCatalog
         new( "interface-language-serbian-cyrillic", UiText.SerbianCyrillicInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         new( "collapse-ribbon", UiText.CollapseOrExpandRibbon, UiText.View, new( Key.F1, ShortcutKeys.Command ), Icon: "chevron-down" ),
         .. FeatureEntries( PdfCommands.Pages, UiText.PDF ),
-        new( "sync-smooth", UiText.SmoothSynchronizedScrolling, UiText.Sync, Icon: "sync" ),
+        .. FeatureEntries( SyncCommands.Scrolling, UiText.Sync ),
         .. FeatureEntries( PdfCommands.Tools, UiText.PDF ),
         .. FeatureEntries( PdfCommands.RemoveAnchors, UiText.PDF ),
     ];

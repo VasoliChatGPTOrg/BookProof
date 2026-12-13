@@ -1,22 +1,29 @@
-namespace Vipl.BookProof.App.Workspace;
+using Vipl.BookProof.Core;
+
+namespace Vipl.BookProof.Synchronization;
+
+public enum SyncNotice
+{
+    NoOriginalAnchor, NoRevisionAnchor, PdfTextUnmatched, NoPdfMarker, NeedsPdfCalibration
+}
 
 /// <summary>The positions a synchronization moves other sources to, the PDF page it shows and why any member stays put.</summary>
-internal sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<string> Messages );
+public sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<SyncNotice> Messages );
 
 /// <summary>
 /// Maps the leader's position to every other member of the sync group. Books follow semantic anchors. The PDF follows a
 /// printed page marker that the page mapping resolves to a physical page of the scan, or else the page whose text layer
 /// matches the passage; a book without markers and a scan without calibration still synchronize by text.
 /// </summary>
-internal static class SyncPlanner
+public static class SyncPlanner
 {
-    internal static SyncPanes PaneFor( BookSide side ) => side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
+    public static SyncPanes PaneFor( BookSide side ) => side == BookSide.Original ? SyncPanes.Original : SyncPanes.Revision;
 
     /// <summary>Plans a synchronization from a book <paramref name="location"/>, or from the shown PDF page when the PDF leads.</summary>
-    internal static SyncPlan Plan( NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location, int shownPdfPage, PageMapping mapping, int pdfPageCount )
+    public static SyncPlan Plan( NavigationMap map, SyncPanes leader, SyncPanes group, DocumentLocation? location, int shownPdfPage, PageMapping mapping, int pdfPageCount )
     {
         var targets = new List<NavigationTarget>();
-        var messages = new List<string>();
+        var messages = new List<SyncNotice>();
         var pdfMarker = leader == SyncPanes.Pdf && map.PrintedPagesOn( shownPdfPage, mapping ) is [ var markerOnScan ] ? markerOnScan : null;
         foreach ( var side in Enum.GetValues<BookSide>() )
         {
@@ -28,7 +35,7 @@ internal static class SyncPlanner
                 : map.Map( location!, side );
             if ( target is null )
             {
-                messages.Add( UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( side ) ) );
+                messages.Add( side == BookSide.Original ? SyncNotice.NoOriginalAnchor : SyncNotice.NoRevisionAnchor );
             }
             else
             {
@@ -40,7 +47,7 @@ internal static class SyncPlanner
         return new( targets, pdfPage, messages );
     }
 
-    private static int? PdfPageFor( NavigationMap map, DocumentLocation location, PageMapping mapping, int pdfPageCount, List<string> messages )
+    private static int? PdfPageFor( NavigationMap map, DocumentLocation location, PageMapping mapping, int pdfPageCount, List<SyncNotice> messages )
     {
         var marker = map.PageFor( location );
         var resolved = marker is null ? null : mapping.Resolve( marker, map.OriginalPages );
@@ -49,7 +56,7 @@ internal static class SyncPlanner
         var matched = map.PdfPageAt( location );
         if ( matched is >= 1 && matched <= pdfPageCount )
             return matched;
-        messages.Add( map.HasPdfText( location.Side ) ? UiText.SyncPdfTextUnmatched : marker is null ? UiText.SyncNoPdfMarker : UiText.SyncNeedsPdfCalibration );
+        messages.Add( map.HasPdfText( location.Side ) ? SyncNotice.PdfTextUnmatched : marker is null ? SyncNotice.NoPdfMarker : SyncNotice.NeedsPdfCalibration );
         return null;
     }
 }

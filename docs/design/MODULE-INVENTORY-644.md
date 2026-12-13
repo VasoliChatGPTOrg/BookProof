@@ -1588,6 +1588,31 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Cross-source synchronization (#646, #648, #523)
+
+Synchronization contributes eight actions through the shared router. Its
+mode and group tables determine the available choices and which panes
+participate. Choosing a mode or group also updates the legacy scrolling
+and PDF preferences. The view resolves menu captions in the current
+language each time it builds a menu.
+
+The planner maps a semantic reading position between books. It uses
+printed markers and calibration, then text matches, to resolve a PDF page.
+Unresolved targets produce typed notices for the host to translate. The
+host still reads the viewport, builds the navigation map, cancels obsolete
+motions and applies targets. Scrolling between Code and Design inside one
+source remains independent of this group.
+
+The package depends on Composition and Core. The Compare workspace layout
+and PdfEvidence stay independent. Only the synchronization package changes
+version when its policy, planner or tests change.
+
+Against `6166bd0d` the affected desktop files go from 10,075 syntax tokens
+and 945 code lines to 9,436 and 884. Including the new package gives 10,751
+tokens and 1,045 lines. The 95th percentile drops from 26 to 25 tokens
+per line and the number of lines above the density limit falls from four
+to two.
+
 ### EPUB files and spine order (#646, #648, #39)
 
 EpubStructure registers seven commands on the shared router. It checks the

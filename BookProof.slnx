@@ -10,6 +10,7 @@
   <Project Path="src/BookProof.Navigation/BookProof.Navigation.csproj" />
   <Project Path="src/BookProof.Proofing/BookProof.Proofing.csproj" />
   <Project Path="src/BookProof.RichContent/BookProof.RichContent.csproj" />
+  <Project Path="src/BookProof.Synchronization/BookProof.Synchronization.csproj" />
   <Project Path="src/BookProof.EpubStructure/BookProof.EpubStructure.csproj" />
   <Project Path="src/BookProof.PdfEvidence/BookProof.PdfEvidence.csproj" />
   <Project Path="src/BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
@@ -46,6 +47,7 @@
   <Project Path="tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj" />
   <Project Path="tests/BookProof.Proofing.Tests/BookProof.Proofing.Tests.csproj" />
   <Project Path="tests/BookProof.RichContent.Tests/BookProof.RichContent.Tests.csproj" />
+  <Project Path="tests/BookProof.Synchronization.Tests/BookProof.Synchronization.Tests.csproj" />
   <Project Path="tests/BookProof.EpubStructure.Tests/BookProof.EpubStructure.Tests.csproj" />
   <Project Path="tests/BookProof.PdfEvidence.Tests/BookProof.PdfEvidence.Tests.csproj" />
   <Project Path="tests/BookProof.DocumentSurfaces.Tests/BookProof.DocumentSurfaces.Tests.csproj" />
