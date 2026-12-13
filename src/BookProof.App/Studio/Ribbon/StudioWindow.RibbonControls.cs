@@ -21,11 +21,20 @@ public sealed partial class StudioWindow
         RibbonColumn column => Column( [ .. column.Items.Select( CreateRibbonControl ) ] ),
         RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
         RibbonButton button => CreateRibbonButton( button ),
+        RibbonChoiceMenu menu => CreateRibbonMenu( menu ),
         RibbonControl<PrintRibbonPlacement> print => PrintPlaced( print.Placement ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
-        RibbonField field => CreateRibbonField( field.Kind ),
+        RibbonField { Kind: RibbonFieldKind.ComparisonOptions } => CompareOptionsMenu(),
+        RibbonField { Kind: RibbonFieldKind.ChangePosition } => _changePosition,
+        RibbonField field => CreateReadingField( field.Kind ),
         _ => throw new ArgumentOutOfRangeException( nameof( item ) )
     };
+
+    private Button CreateRibbonMenu( RibbonChoiceMenu menu )
+    {
+        var button = RibbonMenuButton( menu.Label, menu.Icon, menu.ShowLabel, [ .. menu.Choices ] );
+        return menu.ControlName is { } name ? Named( name, button ) : button;
+    }
 
     private Button CreateRibbonButton( RibbonButton button )
     {

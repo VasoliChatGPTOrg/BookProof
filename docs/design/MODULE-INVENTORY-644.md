@@ -1040,8 +1040,9 @@ descriptor. Studio binds the shared caption lookup when composing the
 registered pages. The page and its groups resolve captions when rendered.
 Publishing owns its Publication, Preflight and Export groups. Automation
 owns Plan and Run. Reading contributes two pages and Print contributes
-five through the same factory contract. Omitting a workspace removes all its pages. The shared commands
-remain available on other surfaces and the missing workspace command
+five through the same factory contract. Compare contributes six groups
+on one page. Omitting a workspace removes all its pages. The shared
+commands remain available on other surfaces and the missing workspace command
 explains the omission.
 
 Reading owns navigation, chapters, typography, flow, source pages and
@@ -1061,6 +1062,13 @@ field or command, including the disabled reason, tooltip and accessible
 name. The workspace package requires neither Avalonia nor the print engine.
 Omitting it removes the five pages and leaves the command router intact.
 
+Compare supplies Sources, Comparison, Typography, Changes, Review and
+Batch. Its eight menus use `RibbonChoiceMenu` to describe command IDs,
+labels and icons. Studio reads the command state on every opening,
+including both independent checkboxes in the compact Sources selector.
+It binds the comparison options and change position to the current window.
+An extension at order 15 appears between Sources and Comparison.
+
 An independent feature can register a `RibbonSection` from Ribbon.Contracts
 directly. Its factory supplies an immutable group of `RibbonButton`,
 `RibbonColumn` and `RibbonRow` items in the current language. It never
@@ -1075,7 +1083,7 @@ registered groups during migration. The numeric priority for reducing
 groups on a narrow screen remains independent of placement.
 
 A `RibbonPage` registers the title and header placement of a complete
-tab. References (50), the five Print pages (80), Reading (120),
+tab. References (50), the five Print pages (80), Compare (100), Reading (120),
 Annotations (130), Publishing (140) and Automation (150) use this contract.
 Host-specific pages keep their original order at intervals of ten. At equal placements the
 host-specific pages come first, followed by registrations in stable ID

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Compare;
 
@@ -9,5 +10,9 @@ public sealed class CompareWorkspaceModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.compare" ) );
 
-    public void Register( IServiceCollection services ) => services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ) );
+    public void Register( IServiceCollection services )
+    {
+        services.AddSingleton<WorkspaceRibbonFactory>( CompareRibbon.Create );
+        services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ) );
+    }
 }

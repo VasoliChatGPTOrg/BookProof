@@ -103,6 +103,8 @@ class SerbianCatalogTests(unittest.TestCase):
     def test_workspace_ribbon_captions_exist_in_the_application_catalog(self):
         # #647 and #600. A missing key must fail even when the package builds without a desktop host.
         keys = workspace_ribbon_keys()
+        self.assertIn('VisibleReferenceSources', keys)
+        self.assertIn('RibbonDiffOptions', keys)
         self.assertIn('RibbonPublishing', keys)
         self.assertIn('RibbonAutomation', keys)
         self.assertIn('RibbonReading', keys)

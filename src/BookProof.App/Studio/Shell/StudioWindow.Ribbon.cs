@@ -24,7 +24,6 @@ public sealed partial class StudioWindow
             ( 60, EpubRibbonTab ),
             ( 70, ProofingRibbonTab ),
             ( 90, ValidationRibbonTab ),
-            ( 100, CompareRibbonTab ),
             ( 110, ViewRibbonTab ) ];
         foreach ( var page in _runtime.Ribbons.Pages )
         {

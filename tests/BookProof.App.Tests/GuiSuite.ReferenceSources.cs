@@ -5,6 +5,8 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #433 (8ee06a55) and #647. The packaged selector must read each source's current visibility and
+    // availability on every opening, without detaching a source or changing the comparison and synchronization.
     private void ReferenceSourceVisibility() => Test( "Compare puts each reference in or out of view on its own, always keeps one, and a hidden reference stays attached with the comparison, sync and books unchanged",
         () =>
     {
@@ -22,7 +24,9 @@ internal sealed partial class GuiSuite
         Check( AutomationProperties.GetName( selector ) == UiText.VisibleReferenceSources && !selector.GetLogicalDescendants().OfType<TextBlock>().Any(),
             "The reference selector is not an icon with an accessible name" );
 
+        CheckChoices( originalShown: true, pdfShown: true, enabled: true );
         Execute( studio, "reference-original" );
+        CheckChoices( originalShown: false, pdfShown: true, enabled: true );
         Check( Columns() == 2 && studio.Views[ BookSide.Original ].Host is null && studio.State is { OriginalPaneShown: false, ThreeWay: true, ActiveSide: BookSide.Revision }
             && studio.GlobalStatus.Text == UiText.OriginalReferenceHiddenStatus,
             "The original did not leave the view alone: " + studio.GlobalStatus.Text );
@@ -51,6 +55,7 @@ internal sealed partial class GuiSuite
         // Without a scan the original is the only reference and stays in view.
         studio.Answers.RemoveSource = _ => Task.FromResult( ConfirmationChoice.Discard );
         Execute( studio, "remove-pdf-source" );
+        CheckChoices( originalShown: true, pdfShown: false, enabled: false );
         Check( Reason( "reference-original" ) == UiText.KeepOneReferenceVisible && Reason( "reference-pdf" ) == UiText.AttachPdfToShowIt, "The only reference can be hidden or a missing scan shown" );
         Execute( studio, "reference-original" );
         Check( studio.State.OriginalPaneShown && studio.Views[ BookSide.Original ].Host is not null && studio.GlobalStatus.Text == UiText.KeepOneReferenceVisible );
@@ -58,6 +63,19 @@ internal sealed partial class GuiSuite
         Check( Reason( "reference-original" ) == UiText.ReferenceSourcesNeedComparison, "A reference toggle is offered outside a comparison" );
         studio.CloseTestSession();
         return;
+
+        void CheckChoices( bool originalShown, bool pdfShown, bool enabled )
+        {
+            var menu = ( MenuFlyout ) selector.Flyout!;
+            menu.ShowAt( selector );
+            Dispatcher.UIThread.RunJobs();
+            var choices = menu.Items.OfType<MenuItem>().ToArray();
+            Check( choices is [ { Tag: "reference-original" }, { Tag: "reference-pdf" } ] );
+            Check( choices.All( item => item.ToggleType == MenuItemToggleType.CheckBox && item.IsEnabled == enabled ) );
+            Check( choices[ 0 ].IsChecked == originalShown && choices[ 1 ].IsChecked == pdfShown );
+            menu.Hide();
+            Dispatcher.UIThread.RunJobs();
+        }
 
         int Columns() => studio.EditorHost.GetVisualDescendants().OfType<Border>().Count( border => border.Classes.Contains( "studio-source" ) );
 

@@ -259,6 +259,22 @@ internal sealed partial class GuiSuite
             Check( studio.PrintSettings.ShownCategory == PrintSettingCategory.Fonts );
         } );
 
+        // #647 and #239. Before the migration, all six Compare groups from 8891740c were
+        // inserted before every extension, even one ordered between Sources and Comparison.
+        Test( "Compare accepts a feature group between its source selector and comparison options",
+            () =>
+        {
+            var studio = OpenComposedStudio( services => services.AddRibbonGroup( StudioRibbonTab.Compare, "search", 15, () =>
+                new( UiText.FindInEPUB, 1, new RibbonButton( "focus-find", UiText.FindInEPUB, "search", RibbonCommandSize.Small ) ) ) );
+            Execute( studio, "mode-compare" );
+            var page = SelectRibbonPage( studio, StudioRibbonTab.Compare );
+            var strip = ( RibbonStrip ) page.Content!;
+            var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
+            Check( captions.SequenceEqual( [ UiText.Sources, UiText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, UiText.Changes, UiText.Review, UiText.RibbonBatch ] ) );
+            var search = OpenRibbonGroup( page, UiText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
+            Check( studio.Commands[ "focus-find" ].Contains( search ) );
+        } );
+
         // #647/#412: restoring a built-in layout without its preferred tab must leave a usable
         // View tab. A missing presentation does not remove the feature's independent commands.
         Test( "Ribbon registrations fall back to View without the preferred page",

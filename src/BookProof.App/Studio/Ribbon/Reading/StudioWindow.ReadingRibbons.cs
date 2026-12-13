@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     /// <summary>Set while the reading fields show the values in use, so that what they are given is not taken as an edit.</summary>
     private readonly SuppressionScope _showingReadingFields = new();
 
-    private Control CreateRibbonField( RibbonFieldKind kind ) => kind switch
+    private Control CreateReadingField( RibbonFieldKind kind ) => kind switch
     {
         RibbonFieldKind.ReadingGallery => ReadingGallery(),
         RibbonFieldKind.ReadingFont => ReadingFontField(),

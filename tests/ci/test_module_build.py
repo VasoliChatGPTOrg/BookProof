@@ -59,8 +59,8 @@ def write_package(archive, package_id, version, repository, *, name=None, depend
                      f'{repository}{notices}{dependencies}</metadata></package>')
 
 
-# #647 extends the renderer/consumer impact test to Reading (#441) and all five Print pages (#442).
-RIBBON_WORKSPACES = {'Reading', 'Print', 'Publishing', 'Automation'}
+# #647 covers Compare (8891740c), Reading (#441) and all five Print pages (#442) in the contract impact test.
+RIBBON_WORKSPACES = {'Compare', 'Reading', 'Print', 'Publishing', 'Automation'}
 
 
 class ModuleBuildTests(unittest.TestCase):

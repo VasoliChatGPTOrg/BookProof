@@ -36,6 +36,14 @@ public sealed record RibbonRow( params ImmutableArray<RibbonItem> Items ) : Ribb
 
 public sealed record RibbonCheckBox( string Id, string Label ) : RibbonItem;
 
+/// <summary>The host resolves choice availability and selection through its command router when the menu opens.</summary>
+public sealed record RibbonChoiceMenu( string Label, string Icon, params ImmutableArray<( string Label, string Id )> Choices ) : RibbonItem
+{
+    public bool ShowLabel { get; init; } = true;
+
+    public string? ControlName { get; init; }
+}
+
 /// <summary>Retain a domain placement when the host binds live fields, command state and accessible descriptions.</summary>
 public sealed record RibbonControl<TPlacement>( TPlacement Placement ) : RibbonItem;
 
@@ -45,5 +53,6 @@ public sealed record RibbonField( RibbonFieldKind Kind ) : RibbonItem;
 public enum RibbonFieldKind
 {
     ReadingGallery, ReadingFont, ReadingScale, ReadingLeading, ReadingWidth, ReadingColumns,
-    AnnotationColors, AnnotationMarginSide, AnnotationMarginWidth
+    AnnotationColors, AnnotationMarginSide, AnnotationMarginWidth,
+    ComparisonOptions, ChangePosition
 }
