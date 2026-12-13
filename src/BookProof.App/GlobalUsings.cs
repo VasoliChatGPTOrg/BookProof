@@ -11,6 +11,7 @@ global using Vipl.BookProof.App.Startup;
 global using Vipl.BookProof.App.Commands;
 global using Vipl.BookProof.App.Infrastructure;
 global using LatestOperation = Vipl.BookProof.Modules.LatestOperation;
+global using SourceViewCommands = Vipl.BookProof.Ribbon.SourceViewCommands;
 global using Vipl.BookProof.App.Diagnostics;
 global using Vipl.BookProof.App.Search;
 global using Vipl.BookProof.App.Workspace;

@@ -1,3 +1,7 @@
+#if BOOKPROOF_WITHOUT_REFERENCES
+using Avalonia.Automation;
+using Vipl.BookProof.App.Shell.Ribbon;
+#endif
 using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.Core;
@@ -15,6 +19,14 @@ internal sealed partial class SingleViewSuite
     {
         Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.References.dll" ) ), "The edition ships the References module" );
         Check( !HasCatalog( "ReferenceUiText", "BookProof.References" ), "The edition ships the omitted reference dialogs' resources" );
+        // #647, #659 (020c6c0d, b5d99d11). Keep the shared tools visible even with both providers omitted.
+        var page = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.References ) );
+        var strip = ( RibbonStrip ) page.Content!;
+        var groups = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
+        Check( groups.SequenceEqual( [ UiText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, UiText.RibbonNavigation,
+            UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ] ), "Removing reference tools changed the shared ribbon" );
+        Check( studio.Commands.ContainsKey( "insert-footnote" ) && studio.Commands.ContainsKey( "add-citation" ) &&
+            studio.Commands.ContainsKey( "zotero-web-connect" ), "The reduced edition lost shared command placements" );
         var project = studio.Session.Project;
         var item = new BibliographicItem( new( "zotero", "user:123", "BOOK0001" ), new() { Title = "Saved book" }, "7" );
         var anchor = new CitationAnchor( "book.xhtml", "ref1", "[1]" );

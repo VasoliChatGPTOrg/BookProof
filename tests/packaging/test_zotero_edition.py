@@ -42,9 +42,14 @@ class ZoteroEditionTests(unittest.TestCase):
         modules, files = self.desktop_items('-p:BookProofIncludeReferences=false', '-p:BookProofIncludeZotero=true')
         self.assertIn('BookProof.Module.Core', modules)
         self.assertTrue(modules.isdisjoint({'BookProof.Module.Zotero', 'BookProof.Module.References'}))
-        # #647 and #659 (bf8cd0d6, 9a429d0c). The shared tab still offers notes, navigation and
-        # captions. Its disabled placements explain why citations and Zotero cannot run.
-        self.assertIn('Shell/Ribbon/ReferencesRibbon.cs', files)
+        # #647 and #659 (bf8cd0d6, 9a429d0c, 020c6c0d). The required Ribbon package owns the
+        # shared page. A reduced host still installs it without compiling a second copy.
+        self.assertIn('BookProof.Module.Ribbon', modules)
+        self.assertIn('Shell/Ribbon/RibbonModule.cs', files)
+        self.assertNotIn('Shell/Ribbon/ReferencesRibbon.cs', files)
+        ribbon = ROOT / 'src/BookProof.Ribbon'
+        items = subprocess.check_output(['dotnet', 'msbuild', str(ribbon), '-nologo', '-getItem:Compile'], cwd=ROOT)
+        self.assertIn('ReferencesRibbon.cs', {item['Identity'] for item in json.loads(items)['Items']['Compile']})
         self.assertEqual({'References/ReferenceCommands.cs'}, {path for path in files if path.startswith('References/')})
         self.assertFalse(any(path.startswith(('Dialogs/References/', 'Dialogs/Coordinates/', 'Studio/References/'))
                              for path in files))

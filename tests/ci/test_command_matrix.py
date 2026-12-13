@@ -100,12 +100,16 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertEqual(set(), command_matrix.ribbon_targets('// ' + menu + '\n' + outside))
 
     def test_ribbon_buttons_with_constant_ids_are_placements_only(self):
-        # #647/#471: the Source toggles use qualified constants. A title, comment or handler elsewhere
-        # is not the placement. Rendering the button must never count as registering its command.
+        # #647/#471 (94b02abd): the portable Source toggles keep their qualified targets.
+        # Rendering a button in the package must never count as registering its command.
+        placement = 'src/BookProof.Ribbon/ContextRibbons.cs'
+        targets = command_matrix.ribbon_targets((command_matrix.ROOT / placement).read_text(encoding='utf-8'))
+        self.assertIn('SourceViewCommands.SourceWordWrapCommand', targets)
+        self.assertIn('SourceViewCommands.AutomaticCompletionCommand', targets)
         for name in ('source-word-wrap', 'source-auto-complete'):
             row = next(row for row in self.rows if row['id'] == name)
-            placement = 'src/BookProof.App/Shell/Ribbon/ContextRibbons.cs'
             self.assertIn(placement, row['placements'])
+            self.assertNotIn('src/BookProof.App/Shell/Ribbon/ContextRibbons.cs', row['placements'])
             self.assertNotIn(placement, row['handlers'])
 
         button = 'new RibbonButton( Source.Wrap, UiText.Wrap, "code", RibbonCommandSize.Small )'

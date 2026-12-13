@@ -1111,10 +1111,16 @@ holds a reference to a window. Custom placements use the same button
 renderer after checking for unresolved IDs. The matrix recognizes
 a button target by its literal ID or a qualified command constant.
 
-The shared Ribbon registration is present in both hosts. A group ID must
-be nonblank and unique within its tab. Lower placement numbers come first,
-then IDs in ordinal order. A tab's remaining built-in controls precede the
-registered groups during migration. The numeric priority for reducing
+The shared Ribbon package contributes the References page and the Table,
+Image, Footnote, Link and Source context tabs in both hosts. Their sixteen
+groups live outside the desktop and the optional citation and Zotero tools.
+The two Source toggles share stable IDs with the host command router.
+The package resolves captions at render time and never retains an editor.
+Turning off References still leaves notes, navigation and captions available.
+
+A group ID must be nonblank and unique within its tab. Lower placement
+numbers come first, then IDs in ordinal order. The remaining built-in
+controls precede the registered groups during migration. The numeric priority for reducing
 groups on a narrow screen remains independent of placement.
 
 A `RibbonPage` registers the title and header placement of a complete

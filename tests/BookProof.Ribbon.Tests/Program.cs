@@ -125,6 +125,48 @@ Check( layout.Sections( source.Tab ).Last().Create() is
 
 Check( !layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
 
+// #647 (#239, #354, #355). The shared groups from bf8cd0d6 and 020c6c0d also serve
+// workspaces without a provider. The language may change after module registration.
+var locale = "en";
+
+var sharedPage = ReferencesRibbon.Create( Translate );
+
+RibbonSection additional = new( StudioRibbonTab.References, "extra", 15, () => new( Translate( "Extra" ), 1 ) );
+
+var shared = new RibbonContributions( ContextRibbons.Tabs( Translate ).Reverse(),
+    [ additional, .. ContextRibbons.Sections( Translate ).Reverse(), .. sharedPage.Sections.Reverse() ],
+    InvalidRegistration,
+    [ sharedPage.Page ] );
+
+locale = "sr";
+
+Check( shared.Pages.Single() is { Tab: StudioRibbonTab.References, Order: 50 } && sharedPage.Page.Title() == "sr/RibbonReferences",
+    "The shared References page uses the current language" );
+
+Check( shared.Sections( StudioRibbonTab.References ).Select( group => ( group.Id, group.Create().Priority ) ).SequenceEqual(
+    [ ( "notes", 0 ),
+        ( "extra", 1 ),
+        ( "citations", 1 ),
+        ( "bibliography", 2 ),
+        ( "navigation", 1 ),
+        ( "captions-and-index", 3 ),
+        ( "zotero", 4 ) ] ),
+    "An extension fits between Notes and Citations without changing overflow priorities" );
+
+Check( shared.ContextTabs.Select( tab => ( tab.Title(), shared.Sections( tab.Tab ).Count() ) ).SequenceEqual(
+    [ ( "sr/Table", 3 ), ( "sr/Image", 2 ), ( "sr/Footnote", 1 ), ( "sr/Link", 1 ), ( "sr/Source", 3 ) ] ),
+    "All five contextual tabs retain their order and tools independent of registration order" );
+
+Check( shared.Sections( StudioRibbonTab.Source ).Last().Create() is
+{
+    Caption: "sr/View", Items: [ RibbonColumn
+    {
+        Items: [ RibbonButton { Id: "source-word-wrap", Checkable: true, Label: "sr/SourceWordWrapCommand" },
+            RibbonButton { Id: "source-auto-complete", Checkable: true }, RibbonButton { Id: "source-format-options" } ]
+    } ]
+},
+    "Source retains both live toggles and its formatting command" );
+
 // #667 moves the #647 registry cases from bf8cd0d6 and 94b02abd here. Only populated
 // contexts appear. The same group ID is valid on two tabs and no factory runs during registration.
 ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => "Image" );
@@ -383,6 +425,8 @@ static bool RejectsRegistration( StudioRibbonTab invalid, ContextRibbonTab[] tab
         return error.Message == InvalidRegistration( invalid );
     }
 }
+
+string Translate( string key ) => $"{locale}/{key}";
 
 static string InvalidRegistration( StudioRibbonTab tab ) => $"Invalid registration for {tab}";
 

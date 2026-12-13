@@ -13,14 +13,21 @@ internal sealed class RibbonModule : IBookProofModule
     {
         ApplicationMenu.Register( services );
         ToolPanels.Register( services );
-        ContextRibbons.Register( services );
-        ReferencesRibbon.Register( services );
+        foreach ( var tab in ContextRibbons.Tabs( UiText.Lookup ) )
+        {
+            services.AddSingleton( tab );
+        }
+        foreach ( var group in ContextRibbons.Sections( UiText.Lookup ) )
+        {
+            services.AddSingleton( group );
+        }
+        services.AddSingleton<WorkspaceRibbonFactory>( ReferencesRibbon.Create );
         services.AddSingleton( provider =>
         {
-            var workspaces = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( UiText.Lookup ) ).ToArray();
+            var ribbons = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( UiText.Lookup ) ).ToArray();
             return Compose( provider.GetServices<ContextRibbonTab>(),
-                provider.GetServices<RibbonSection>().Concat( workspaces.SelectMany( workspace => workspace.Sections ) ),
-                provider.GetServices<RibbonPage>().Concat( workspaces.Select( workspace => workspace.Page ) ) );
+                provider.GetServices<RibbonSection>().Concat( ribbons.SelectMany( ribbon => ribbon.Sections ) ),
+                provider.GetServices<RibbonPage>().Concat( ribbons.Select( ribbon => ribbon.Page ) ) );
         } );
     }
 
