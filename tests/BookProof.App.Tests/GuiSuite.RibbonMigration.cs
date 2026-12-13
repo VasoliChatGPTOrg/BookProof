@@ -333,18 +333,7 @@ internal sealed partial class GuiSuite
         Test( "Ribbon registrations fall back to View without the preferred page",
             () =>
         {
-            var studio = OpenComposedStudio( services =>
-            {
-                // #647, 9a429d0c. Omit just the header. The workspace still supplies both groups.
-                var ( registration, ribbon ) = services
-                    .Select( entry => ( Entry: entry, Ribbon: ( entry.ImplementationInstance as WorkspaceRibbonFactory )?.Invoke( UiText.Lookup ) ) )
-                    .Single( item => item.Ribbon?.Page.Tab == StudioRibbonTab.Automation );
-                services.Remove( registration );
-                foreach ( var section in ribbon!.Sections )
-                {
-                    services.AddSingleton( section );
-                }
-            } );
+            var studio = WithoutPage( StudioRibbonTab.Automation );
             Execute( studio, "workspace-automation" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Automation );
             Check( studio.Ribbon.Items.OfType<TabItem>().All( item => !Equals( item.Tag, StudioRibbonTab.Automation ) ) );
@@ -352,6 +341,50 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "automation-dry-run" ) == UiText.AutomationPlanEmpty );
             Execute( studio, "workspace-edit" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Edit );
+        } );
+
+        // #647 and #432 (7aa8e154). The saved layout has no View fallback. An edition without
+        // EPUB used to leave its old hidden Home tab selected even with two installed alternatives.
+        Test( "A custom workspace without its first page opens the next installed page in saved order",
+            () =>
+        {
+            var studio = WithoutPage( StudioRibbonTab.Epub );
+            var file = Path.Combine( TempDirectory, "missing-page.bpworkspace" );
+            CustomWorkspace desk = new( "missing-page",
+                "Proof desk",
+                WorkspaceKind.Edit,
+                [ StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.Insert ],
+                [],
+                nameof( StudioRibbonTab.Epub ),
+                [],
+                EditingArrangement.Editing,
+                WorkspaceLayoutKind.Edit,
+                null );
+            File.WriteAllText( file, CustomWorkspaceFile.Serialize( desk ) );
+            studio.Files.Pick = ( _, patterns ) =>
+            {
+                Check( patterns.Contains( FilePatterns.WorkspacePattern ) );
+                return Task.FromResult<string?>( file );
+            };
+            Execute( studio, "workspace-import", "workspace-custom:missing-page" );
+            Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Proofing, IsVisible: true } );
+            var exported = Path.Combine( TempDirectory, "missing-page-export.bpworkspace" );
+            ExportTo( studio, "workspace-export", exported );
+            var saved = CustomWorkspaceFile.Parse( File.ReadAllText( exported ), _ => true ).Workspace;
+            Check( saved.InitialTab == desk.InitialTab && saved.Tabs.SequenceEqual( desk.Tabs ) );
+        } );
+
+        // #647, 9a429d0c. Omit just the header and retain every group and command.
+        StudioWindow WithoutPage( StudioRibbonTab page ) => OpenComposedStudio( services =>
+        {
+            var ( registration, ribbon ) = services
+                .Select( entry => ( Entry: entry, Ribbon: ( entry.ImplementationInstance as WorkspaceRibbonFactory )?.Invoke( UiText.Lookup ) ) )
+                .Single( item => item.Ribbon?.Page.Tab == page );
+            services.Remove( registration );
+            foreach ( var section in ribbon!.Sections )
+            {
+                services.AddSingleton( section );
+            }
         } );
 
         // #647 and the V8.2 application menu (2ff77b26): localized captions are not identities.

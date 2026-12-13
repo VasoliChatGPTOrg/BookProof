@@ -310,6 +310,64 @@ Check( icons[ 4 ].Label == "sr/RibbonSearchPanel" && panelChoices[ 4 ].Label == 
     && icons[ 5 ].Label == "sr/RibbonSourceEditor" && panelChoices[ 5 ].Label == "sr/Source",
     "Short menu captions preserve the longer accessible names of the Search and Source buttons" );
 
+// #647 and #432 (31bdaa88). A portable workspace may be opened by an edition missing
+// the initial page. The saved order takes precedence over the order of installed pages.
+var basis = WorkspaceCatalog.LegacyLayout( WorkMode.Edit );
+
+CustomWorkspace desk = new( "desk",
+    "Desk",
+    WorkspaceKind.Edit,
+    [ StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.Insert ],
+    [ StudioRibbonTab.Validation ],
+    nameof( StudioRibbonTab.Epub ),
+    [],
+    EditingArrangement.Editing,
+    WorkspaceLayoutKind.Edit,
+    null );
+
+RibbonPage insert = new( StudioRibbonTab.Insert, 40, () => "Insert" );
+
+var reduced = WorkspaceRibbonLayout.Restore( basis, desk, [ insert, proofing.Page, view.Page ] );
+
+Check( reduced.Descriptor.First == StudioRibbonTab.Proofing && !reduced.Descriptor.Offers( StudioRibbonTab.View ),
+    "A missing first page selects the first installed page in the custom layout" );
+
+Check( WorkspaceRibbonLayout.Restore( basis, desk, [ insert, epub.Page, proofing.Page ] ).Descriptor.First == StudioRibbonTab.Epub,
+    "The original opening page remains available on return to the full edition" );
+
+// #647 and #412 (9a429d0c). Keep View as the fallback when it is offered, including in More tabs.
+var withView = desk with
+{
+    Optional = [ StudioRibbonTab.View ]
+};
+
+Check( WorkspaceRibbonLayout.Restore( basis, withView, [ proofing.Page, view.Page ] ).Descriptor.First == StudioRibbonTab.View,
+    "A layout offering View retains its standard fallback" );
+
+Check( WorkspaceRibbonLayout.Restore( basis, withView, [ insert ] ).Descriptor.First == StudioRibbonTab.Insert,
+    "The fallback must itself be installed" );
+
+Check( WorkspaceRibbonLayout.Restore( basis, desk, [ validation.Page, view.Page ] ).Descriptor.First == StudioRibbonTab.Validation,
+    "An available optional page can replace an entirely missing tab strip" );
+
+Check( WorkspaceRibbonLayout.Restore( basis, desk, [ view.Page ] ).Descriptor == basis,
+    "A layout without any usable pages falls back to its built-in workspace" );
+
+// #647 and #432. User-defined pages remain usable when no installed page can open the layout.
+var withTools = desk with
+{
+    Ribbons = [ new( "tools", "Tools", [ new( "clipboard", "Clipboard", [ new( "paste", RibbonCommandSize.Icon ) ] ) ] ) ]
+};
+
+Check( WorkspaceRibbonLayout.Restore( basis, withTools, [ view.Page ] ).CustomTabId == "tools",
+    "A user page can open without its missing built-in neighbor" );
+
+Check( WorkspaceRibbonLayout.Restore( basis, withTools with
+{
+    InitialTab = "tools"
+}, [ epub.Page ] ).CustomTabId == "tools",
+    "An explicit custom opening page keeps precedence over installed pages" );
+
 // #667 moves the #647 registry cases from bf8cd0d6 and 94b02abd here. Only populated
 // contexts appear. The same group ID is valid on two tabs and no factory runs during registration.
 ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => "Image" );

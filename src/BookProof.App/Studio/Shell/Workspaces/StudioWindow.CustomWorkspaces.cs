@@ -2,6 +2,7 @@ using System.Text;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
 
@@ -170,13 +171,8 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var descriptor = Workspaces.For( workspace.Base );
-        _customDescriptor = descriptor with
-        {
-            Tabs = workspace.Tabs,
-            Optional = workspace.Optional,
-            First = Enum.TryParse<StudioRibbonTab>( workspace.InitialTab, out var first ) ? first : workspace.Tabs.FirstOrDefault( descriptor.First )
-        };
+        var layout = WorkspaceRibbonLayout.Restore( Workspaces.For( workspace.Base ), workspace, _runtime.Ribbons.Pages );
+        _customDescriptor = layout.Descriptor;
         var tabs = workspace.Ribbons.Select( ribbon => new TabItem
         {
             Header = ribbon.Name,
@@ -189,7 +185,7 @@ public sealed partial class StudioWindow
             Ribbon.Items.Add( tab );
         }
 
-        if ( _customTabs.FirstOrDefault( tab => ( string ) tab.Tag! == workspace.InitialTab ) is { } initial )
+        if ( _customTabs.FirstOrDefault( tab => ( string ) tab.Tag! == layout.CustomTabId ) is { } initial )
         {
             Ribbon.SelectedItem = initial;
         }

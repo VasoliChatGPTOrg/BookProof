@@ -74,7 +74,7 @@ None.
 | `insert-anchor` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `page-auto-increment` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `page-from-pdf` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `paste` | Edit | `StudioWindow.Paste.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`CoreSuite.CustomWorkspaces.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `paste` | Edit | `StudioWindow.Paste.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`CoreSuite.CustomWorkspaces.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `clear-formatting` | Edit | `StudioWindow.CharacterFormatting.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.Galleries.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `font-size-increase` | Font | `StudioWindow.Fonts.cs` | `PrintRibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `font-size-decrease` | Font | `StudioWindow.Fonts.cs` | `PrintRibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
@@ -372,8 +372,8 @@ None.
 | `layout-save-as` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `layout-manage` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `workspace-customize` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
-| `workspace-import` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
-| `workspace-export` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
+| `workspace-import` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.RibbonMigration.cs` | workspaces-v17 |
+| `workspace-export` | Workspace | `StudioWindow.CustomWorkspaces.cs` | `StudioWindow.CustomWorkspaces.cs` | `GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.RibbonMigration.cs` | workspaces-v17 |
 | `refresh-outline` | Panels | `StudioWindow.WorkspaceLayout.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |
 | `focus-inspector` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.PdfNavigation.cs` | workspaces-v17 |
 | `focus-correction` | Panels | `PanelFocusCommands.cs` | `StudioWindow.ChangeMenu.cs`<br>`CompareRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
