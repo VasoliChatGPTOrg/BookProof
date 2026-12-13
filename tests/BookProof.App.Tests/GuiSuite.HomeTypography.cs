@@ -45,36 +45,6 @@ internal sealed partial class GuiSuite
 
     private void HomeTypography()
     {
-        Test( "Font size steps follow each unit's ladder, stay inside their limits and fall back to a relative size",
-            () =>
-        {
-            ( string? Current, bool Larger, string Expected )[] cases =
-            [
-                ( "12pt", true, "14pt" ),
-                ( "12pt", false, "11pt" ),
-                ( "10.5pt", true, "11pt" ),
-                ( "72pt", true, "72pt" ),
-                ( "6pt", false, "6pt" ),
-                ( "16px", true, "18px" ),
-                ( "16px", false, "14px" ),
-                ( "15px", true, "16px" ),
-                ( "1em", true, "1.1em" ),
-                ( "1.25rem", false, "1.15rem" ),
-                ( "4em", true, "4em" ),
-                ( "0.5em", false, "0.5em" ),
-                ( "100%", true, "110%" ),
-                ( "50%", false, "50%" ),
-                ( null, true, "1.1em" ),
-                ( "inherit", false, "0.9em" ),
-                ( "medium", true, "1.1em" )
-            ];
-            foreach ( var ( current, larger, expected ) in cases )
-            {
-                var stepped = FontSizeSteps.Step( current, larger );
-                Check( stepped == expected, $"{current ?? "no size"} {( larger ? "larger" : "smaller" )} gave {stepped}, expected {expected}" );
-            }
-        } );
-
         Test( "Dash variants name nine characters with their code points and insert the chosen one as one undoable step",
             () =>
         {

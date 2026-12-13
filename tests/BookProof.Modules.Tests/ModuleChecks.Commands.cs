@@ -1,3 +1,6 @@
+using System.Globalization;
+using Vipl.BookProof.Modules.Localization;
+
 namespace Vipl.BookProof.Modules.Tests;
 
 internal static partial class ModuleChecks
@@ -180,6 +183,56 @@ internal static partial class ModuleChecks
                 Check( calls == 1 );
             } );
 
+        // #667, moved from GuiSuite.CommandMatrix. #646/#652 (eade5619, c485287b, a5916656)
+        // require exact diagnostics for overlapping scopes, invalid metadata and missing catalog IDs.
+        test( "Module commands reject ambiguous handlers and malformed or uncatalogued providers",
+            () =>
+            {
+                const string id = "test-content";
+                const string limitedId = "test-limited-content";
+                const string unknownId = "test-content-uncatalogued";
+                Provider readable = new( id, ContentCommandScope.ReadOnly );
+                Declaration[] definitions = [ new( id ), new( limitedId ) ];
+                Refuses( new( id, ContentCommandScope.All ), Diagnostic( ModuleText.DuplicateCommand, id ) );
+                Refuses( new( " ", ContentCommandScope.Writable ), ModuleText.ContentCommandIdRequired );
+                Refuses( new( limitedId, 0 ), Diagnostic( ModuleText.ContentCommandScopeInvalid, limitedId ) );
+                Refuses( new( limitedId, ContentCommandScope.Writable | ( ContentCommandScope ) 4 ), Diagnostic( ModuleText.ContentCommandScopeInvalid, limitedId ) );
+                Refuses( new( unknownId, ContentCommandScope.ReadOnly ), Diagnostic( ModuleText.ContentCommandDefinitionRequired, unknownId ) );
+                return;
+
+                void Refuses( Provider invalid, string reason ) =>
+                    Check( Throws<InvalidOperationException>( () => _ = new ContentCommandRegistry<Provider>( [ readable, invalid ], definitions ), reason ),
+                        "An invalid content command declaration was accepted or refused for the wrong reason" );
+            } );
+
+        // #667, moved from GuiSuite.CommandMatrix. #646/#652 (8ca03988) allow an optional
+        // command to be absent but require complete coverage as soon as any provider is installed.
+        test( "Module command startup diagnoses missing and partial providers and invalid required scopes",
+            () =>
+            {
+                const string id = "test-required-content";
+                Declaration required = new( id, RequiredContentScope: ContentCommandScope.All );
+                var optional = required with
+                {
+                    MissingHandlerReason = "Unavailable"
+                };
+                Provider readable = new( id, ContentCommandScope.ReadOnly );
+                Provider writable = new( id, ContentCommandScope.Writable );
+                var missing = Diagnostic( ModuleText.ContentCommandRequiredHandlerMissing, id );
+                Rejects( required, [], missing );
+                Rejects( required, [ writable ], missing );
+                Rejects( optional, [ readable ], missing );
+                Rejects( required with
+                {
+                    RequiredContentScope = 0
+                }, [ readable, writable ], Diagnostic( ModuleText.ContentCommandScopeInvalid, id ) );
+                return;
+
+                void Rejects( Declaration definition, Provider[] handlers, string expected ) =>
+                    Check( Throws<InvalidOperationException>( () => _ = new ContentCommandRegistry<Provider>( handlers, [ definition ] ), expected ),
+                        "An incomplete or invalid provider was accepted or failed with an unexpected diagnostic" );
+            } );
+
         // #646 and #652: supported capabilities must be unambiguous and cover the declared contract.
         test( "A shared command requires disjoint providers for all requested capabilities",
             () =>
@@ -195,4 +248,6 @@ internal static partial class ModuleChecks
                 Check( Throws<InvalidOperationException>( () => _ = new ContentCommandRegistry<Provider>( [ read, new( id, ContentCommandScope.All ) ], [ required ] ) ) );
             } );
     }
+
+    private static string Diagnostic( string template, string id ) => string.Format( CultureInfo.CurrentCulture, template, id );
 }

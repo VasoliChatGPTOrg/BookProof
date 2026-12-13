@@ -68,56 +68,32 @@ internal static partial class ModuleChecks
                     .Select( module => module.Descriptor.Id ).SequenceEqual( [ shell, workspace ] ) );
             } );
 
-        // #645: invalid compositions fail before registering anything, including an optional edge that closes a cycle.
+        // #645 (3aa35204), #667: the English diagnostics must be exact even on a Serbian test runner.
         Test( "Module composition refuses duplicate IDs disabled dependencies and cycles before registration",
-            () =>
-            {
-                ModuleId reader = new( "reader" ), shell = new( "shell" );
-                var registrations = 0;
-                var module = new TestModule( new( reader, [ shell ] ), _ => registrations ++ );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, module ] ) ), "A duplicate ID was accepted" );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module ] ), "Module 'reader' requires missing module 'shell'." ),
-                    "A missing dependency was accepted or attributed to a disabled module" );
-                var dependency = new TestModule( new( shell, Optional: [ reader ] ) );
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, dependency ], new HashSet<ModuleId> { shell } ),
-                    "Module 'reader' requires disabled module 'shell'." ), "A disabled required dependency was accepted or reported as absent" );
+            () => InLanguage( "en", () => CheckDependencyFailures( "Module 'reader' requires missing module 'shell'.",
+                "Module 'reader' requires disabled module 'shell'.", "Module dependency cycle: reader -> shell -> reader." ) ) );
 
-                // #645: report only the cycle, in traversal order, even if a third module leads into it.
-                var upstream = new TestModule( new( new( "application" ), [ reader ] ) );
-                var declared = new[] { module, dependency, upstream };
-                const string cycle = "Module dependency cycle: reader -> shell -> reader.";
-                Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), declared ), cycle ) &&
-                    Throws<InvalidOperationException>( () => ModuleComposition.Order( declared.Reverse() ), cycle ),
-                    "The required and optional edges did not report the same complete cycle for both declaration orders" );
-                Check( registrations == 0 );
-            } );
-
-        // #645: independently packaged composition reports actionable startup errors in the selected interface language.
+        // #645 (5384bbf8) and #646: verify both package satellites, including command conflicts after changing languages.
         Test( "Module startup diagnostics use the Serbian Latin and Cyrillic satellite catalogs",
             () =>
             {
-                var original = CultureInfo.CurrentUICulture;
-                var reader = new TestModule( new( new( "reader" ), [ new( "shell" ) ] ) );
-                try
+                CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                commands.RegisterPrefix( "x:", _ => Task.CompletedTask );
+                ( string Culture, string Conflict, string Missing, string Disabled, string Cycle )[] cases =
+                [
+                    ( "sr-Latn", "Prefiksi komandi „x:y:“ i „x:“ se preklapaju.", "Modul „reader“ zahteva modul „shell“, koji nedostaje.",
+                        "Modul „reader“ zahteva isključeni modul „shell“.", "Ciklus zavisnosti modula: reader -> shell -> reader." ),
+                    ( "sr-Cyrl", "Префикси команди „x:y:“ и „x:“ се преклапају.", "Модул „reader“ захтева модул „shell“, који недостаје.",
+                        "Модул „reader“ захтева искључени модул „shell“.", "Циклус зависности модула: reader -> shell -> reader." )
+                ];
+                foreach ( var ( culture, conflict, missing, disabled, cycle ) in cases )
                 {
-                    // #646: command registration failures must also come from the package's current satellite.
-                    CommandRegistry<Declaration> commands = new( () => null, () => [] );
-                    commands.RegisterPrefix( "x:", _ => Task.CompletedTask );
-                    ( string Culture, string Conflict, string Missing )[] cases =
-                    [
-                        ( "sr-Latn", "Prefiksi komandi „x:y:“ i „x:“ se preklapaju.", "Modul „reader“ zahteva modul „shell“, koji nedostaje." ),
-                        ( "sr-Cyrl", "Префикси команди „x:y:“ и „x:“ се преклапају.", "Модул „reader“ захтева модул „shell“, који недостаје." )
-                    ];
-                    foreach ( var ( culture, conflict, missing ) in cases )
+                    InLanguage( culture,
+                        () =>
                     {
-                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
                         Check( Throws<InvalidOperationException>( () => commands.RegisterPrefix( "x:y:", _ => Task.CompletedTask ), conflict ) );
-                        Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ reader ] ), missing ) );
-                    }
-                }
-                finally
-                {
-                    CultureInfo.CurrentUICulture = original;
+                        CheckDependencyFailures( missing, disabled, cycle );
+                    } );
                 }
             } );
 
@@ -225,6 +201,41 @@ internal static partial class ModuleChecks
                 failed ++;
             }
         }
+    }
+
+    private static void InLanguage( string culture, Action verify )
+    {
+        var original = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
+            verify();
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = original;
+        }
+    }
+
+    private static void CheckDependencyFailures( string missing, string disabled, string cycle )
+    {
+        ModuleId reader = new( "reader" ), shell = new( "shell" );
+        var registrations = 0;
+        var module = new TestModule( new( reader, [ shell ] ), _ => registrations ++ );
+        Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, module ] ) ), "A duplicate ID was accepted" );
+        Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module ] ), missing ),
+            "A missing dependency was accepted or attributed to a disabled module" );
+        var dependency = new TestModule( new( shell, Optional: [ reader ] ) );
+        Check( Throws<InvalidOperationException>( () => ModuleComposition.Order( [ module, dependency ], new HashSet<ModuleId> { shell } ), disabled ),
+            "A disabled required dependency was accepted or reported as absent" );
+
+        // #645: report only the cycle, in traversal order, even if a third module leads into it.
+        var upstream = new TestModule( new( new( "application" ), [ reader ] ) );
+        var declared = new[] { module, dependency, upstream };
+        Check( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), declared ), cycle ) &&
+            Throws<InvalidOperationException>( () => ModuleComposition.Order( declared.Reverse() ), cycle ),
+            "The required and optional edges did not report the same complete cycle for both declaration orders" );
+        Check( registrations == 0 );
     }
 
     private static void Check( bool condition, string message = "Assertion failed" )

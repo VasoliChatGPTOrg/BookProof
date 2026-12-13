@@ -273,9 +273,9 @@ internal sealed partial class GuiSuite
                 "The exact handler did not enable and receive the optional command" );
         } );
 
-        // Issues #646 and #652: one command ID can have several disjoint handlers. Missing capabilities have no fallback,
-        // and a handler for both capabilities must not shadow one already registered.
-        Test( "Module commands share an ID across source capabilities and reject ambiguous handlers",
+        // #646 and #652: use the desktop adapters to verify exact selection and no fallback.
+        // The refusal cases from this check run in ModuleChecks.Commands (#667).
+        Test( "Module commands share an ID across source capabilities and select the matching Studio handler",
             () =>
         {
             const string id = "test-content";
@@ -290,34 +290,10 @@ internal sealed partial class GuiSuite
                    ReferenceEquals( registry.Resolve( id, ContentCommandScope.Writable ), writable ) &&
                    registry.Resolve( limitedId, ContentCommandScope.ReadOnly ) is null,
                 "Content dispatch did not select the exact scope for the shared command" );
-
-            Refuses( new( id, ContentCommandScope.All ), UiText.Format( ModuleText.DuplicateCommand, id ) );
-            // Issue #646: malformed module declarations must fail instead of being silently omitted or partially registered.
-            Refuses( new( " ", ContentCommandScope.Writable ), ModuleText.ContentCommandIdRequired );
-            Refuses( new( limitedId, 0 ), UiText.Format( ModuleText.ContentCommandScopeInvalid, limitedId ) );
-            Refuses( new( limitedId, ContentCommandScope.Writable | ( ContentCommandScope ) 4 ), UiText.Format( ModuleText.ContentCommandScopeInvalid, limitedId ) );
-            // Issues #646 and #471: an executable module command needs its exact catalog identity for search and coverage.
-            const string unknownId = "test-content-uncatalogued";
-            Refuses( new( unknownId, ContentCommandScope.ReadOnly ), UiText.Format( ModuleText.ContentCommandDefinitionRequired, unknownId ) );
-            return;
-
-            void Refuses( ScopedContentCommand invalid, string reason )
-            {
-                try
-                {
-                    _ = new ContentCommandRegistry<IStudioContentCommand>( [ readable, invalid ], definitions );
-                }
-                catch ( InvalidOperationException error )
-                {
-                    Check( error.Message == reason, "The declaration was refused for the wrong reason" );
-                    return;
-                }
-                throw new CheckFailedException( "An invalid content command declaration was accepted" );
-            }
         } );
 
         // Issues #646 and #652: installed commands cover all declared source capabilities before Studio creates a window.
-        Test( "Module command startup distinguishes complete providers from missing and partial providers",
+        Test( "Module command startup accepts complete Studio providers and absent optional providers",
             () =>
         {
             const string id = "test-required-content";
@@ -332,30 +308,6 @@ internal sealed partial class GuiSuite
             ContentCommandRegistry<IStudioContentCommand> absent = new( [], [ optional ] );
             Check( complete.Ids.SequenceEqual( [ id ] ) && absent.Ids.IsEmpty,
                 "A complete provider must be registered and an absent optional provider must remain unbound" );
-
-            var missing = UiText.Format( ModuleText.ContentCommandRequiredHandlerMissing, id );
-            Rejects( required, [], missing );
-            Rejects( required, [ writable ], missing );
-            Rejects( optional, [ readable ], missing );
-            Rejects( required with
-            {
-                RequiredContentScope = 0
-            }, [ readable, writable ], UiText.Format( ModuleText.ContentCommandScopeInvalid, id ) );
-            return;
-
-            void Rejects( CommandDefinition definition, ScopedContentCommand[] handlers, string expected )
-            {
-                try
-                {
-                    _ = new ContentCommandRegistry<IStudioContentCommand>( handlers, [ definition ] );
-                }
-                catch ( InvalidOperationException error )
-                {
-                    Check( error.Message == expected, "The provider failed with an unexpected diagnostic" );
-                    return;
-                }
-                throw new CheckFailedException( "An incomplete or invalid provider passed startup validation" );
-            }
         } );
 
         // Issues #646 and #652: identities, shortcuts and placements are checked before any command surface is rendered.
