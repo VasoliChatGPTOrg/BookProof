@@ -110,7 +110,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [BookProof.Module.Automation, BookProof.Module.Findings, BookProof.Module.Reading, BookProof.Module.Workspaces.Accessibility, BookProof.Module.Workspaces.Designer, BookProof.Module.Workspaces.References, BookProof.Module.Workspaces.Review, BookProof.Module.Workspaces.Structure, BookProof.Module.Workspaces.Styles]
+        module: [BookProof.Module.Automation, BookProof.Module.Findings, BookProof.Module.Formatting, BookProof.Module.Reading, BookProof.Module.Workspaces.Accessibility, BookProof.Module.Workspaces.Designer, BookProof.Module.Workspaces.References, BookProof.Module.Workspaces.Review, BookProof.Module.Workspaces.Structure, BookProof.Module.Workspaces.Styles]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}

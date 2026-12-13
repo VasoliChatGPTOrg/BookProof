@@ -3,6 +3,7 @@
     <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.App.Shell.Ribbon.RibbonModule" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Automation" StudioModule="Vipl.BookProof.Automation.AutomationModule" ProjectPath="../BookProof.Automation/BookProof.Automation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Navigation" StudioModule="Vipl.BookProof.Navigation.NavigationModule" ProjectPath="../BookProof.Navigation/BookProof.Navigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Formatting" StudioModule="Vipl.BookProof.Formatting.FormattingModule" ProjectPath="../BookProof.Formatting/BookProof.Formatting.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Reading" StudioModule="Vipl.BookProof.Reading.ReadingModule" ProjectPath="../BookProof.Reading/BookProof.Reading.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Findings" StudioModule="Vipl.BookProof.Findings.FindingsModule" ProjectPath="../BookProof.Findings/BookProof.Findings.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Edit" StudioModule="Vipl.BookProof.Workspaces.Edit.EditWorkspaceModule" ProjectPath="../BookProof.Workspaces.Edit/BookProof.Workspaces.Edit.csproj" />

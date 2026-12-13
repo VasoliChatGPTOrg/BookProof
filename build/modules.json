@@ -15,7 +15,7 @@
     "Print": ["BookProof.Module.Print"],
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
-    "Formatting, typography and styles": [],
+    "Formatting, typography and styles": ["BookProof.Module.Formatting"],
     "Rich content": [],
     "EPUB structure": [],
     "Spelling and live proofing": [],
@@ -329,6 +329,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Formatting",
+      "version": "1.0.0",
+      "project": "src/BookProof.Formatting/BookProof.Formatting.csproj",
+      "assets": ["lib/net11.0/BookProof.Formatting.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj",
           "kind": "run",
           "macos": true
         }

@@ -641,6 +641,27 @@ Against `27875a65`, the two affected production files grow from 1,632 to
 1,742 syntax tokens and 152 to 166 code lines. The 95th percentile stays
 at 34 tokens per line. Only References and Zotero change package version.
 
+### Draft style session ownership (#648)
+
+The Formatting package owns the per-view queue for #233 (`1dbdf996`).
+It registers the session participant introduced in `c30f79b4` in both
+hosts, regardless of the optional Styles workspace. Studio supplies the
+configured delay and the editor dispatcher. Core owns the draft and the
+transaction. Formatting has no dependency on Avalonia or an editor.
+
+Each keystroke gets its own quiet period. A new revision invalidates
+the old timer even before the next session notification. A queued
+callback checks the operation, session version, buffer identity and
+revision again before entering the editor. A busy editor can decline
+and retry. Removing a book releases its buffers even without a view
+subscriber. Closing one window leaves another window's work intact.
+
+Against `6b701f7c`, the affected host files go from 2,881 syntax tokens
+and 323 code lines to 2,474 and 260. Including the new module, the total
+is 3,199 tokens and 366 code lines. The 95th percentile stays at 26
+tokens per line. The new package depends on Composition and Core.
+All 25 existing package versions stay unchanged.
+
 ### Annotation session ownership (#648)
 
 A note dialog captures its view, its book and the exact annotation list.

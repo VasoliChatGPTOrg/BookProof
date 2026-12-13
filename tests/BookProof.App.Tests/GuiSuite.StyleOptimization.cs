@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Vipl.BookProof.Formatting;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;

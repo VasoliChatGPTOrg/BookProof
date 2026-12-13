@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 
@@ -140,7 +141,7 @@ internal sealed class StudioRuntime : IDisposable
         DocumentStatusFields.Register( services );
         services.AddSingleton<ICrashReports, LocalCrashReports>();
         services.AddSingleton<CommandFailurePolicy>();
-        services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
+        services.AddSingleton<IDraftStyleScheduler, StudioDraftStyleScheduler>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton( provider => new WorkspaceFiles( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
         services.AddSingleton<IWorkspaceStorage, WorkspaceStorage>();

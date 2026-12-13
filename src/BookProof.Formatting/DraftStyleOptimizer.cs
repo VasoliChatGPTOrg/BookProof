@@ -1,35 +1,49 @@
-using Avalonia.Threading;
-using Microsoft.Extensions.Options;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 
-namespace Vipl.BookProof.App.Editing;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>One document view's delayed local style work; newer drafts cancel its worker before any result is adopted.</summary>
-internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : ISessionParticipant<EditingSession>
+public sealed class DraftStyleOptimizer( IDraftStyleScheduler scheduler ) : ISessionParticipant<EditingSession>
 {
     private readonly LatestOperation _work = new();
     private readonly Dictionary<SourceBuffer, int> _revisions = [];
     private readonly HashSet<SourceBuffer> _pending = [];
     private EditingSession? _session;
 
-    internal int TrackedBufferCount => _revisions.Count;
+    public int TrackedBufferCount => _revisions.Count;
 
-    internal event Action? RefreshRequested;
+    public event Action? RefreshRequested;
 
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
 
-    void ISessionParticipant<EditingSession>.OnChanged() => RefreshRequested?.Invoke();
-
-    internal Task QueueAsync( Func<DraftStyleOptimization, bool> apply )
+    void ISessionParticipant<EditingSession>.OnChanged()
     {
         if ( _session is not { } session )
-            return Task.CompletedTask;
+            return;
+        Prune( session );
+        RefreshRequested?.Invoke();
+    }
+
+    private void Prune( EditingSession session )
+    {
         var current = session.Buffers.ToHashSet();
         foreach ( var retired in _revisions.Keys.Where( buffer => !current.Contains( buffer ) ).ToArray() )
         {
             _revisions.Remove( retired );
         }
         _pending.RemoveWhere( buffer => !current.Contains( buffer ) || !buffer.Modified || buffer.Error is not null );
+        if ( _work.IsRunning && ( _pending.Count == 0 || _pending.Any( buffer => buffer.Revision != _revisions[ buffer ] ) ) )
+        {
+            _work.Cancel();
+        }
+    }
+
+    public Task QueueAsync( Func<DraftStyleOptimization, bool> apply )
+    {
+        if ( _session is not { } session )
+            return Task.CompletedTask;
+        Prune( session );
         foreach ( var buffer in session.Buffers )
         {
             if ( _revisions.TryGetValue( buffer, out var previous ) && previous == buffer.Revision )
@@ -47,16 +61,22 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
 
         async Task OptimizePendingAsync( LatestOperation.Ticket ticket )
         {
-            await Task.Delay( options.Value.Timing.StyleOptimizationMilliseconds, ticket.Token );
+            await scheduler.WaitAsync( ticket.Token );
             foreach ( var buffer in _pending.ToArray() )
             {
+                if ( !ticket.IsCurrent )
+                    return;
+                if ( !_revisions.TryGetValue( buffer, out var revision ) || revision != buffer.Revision )
+                    continue;
+                var version = session.ChangeVersion;
                 var result = await session.PreviewDraftStyleOptimizationAsync( buffer, ticket.Token );
                 if ( !ticket.IsCurrent )
                     return;
                 if ( result is not null )
                 {
-                    var applied = await Dispatcher.UIThread.InvokeAsync( () => ticket.IsCurrent && apply( result ),
-                        DispatcherPriority.Background );
+                    // A queued editor callback may run before the session notification for a later edit.
+                    var applied = await scheduler.DispatchAsync( () => ticket.IsCurrent && session.ChangeVersion == version &&
+                        buffer.Revision == revision && ReferenceEquals( buffer, session.FindBuffer( buffer.Side, buffer.Path ) ) && apply( result ) );
                     if ( !ticket.IsCurrent )
                         return;
                     if ( !applied )
@@ -68,7 +88,7 @@ internal sealed class DraftStyleOptimizer( IOptions<StudioOptions> options ) : I
         }
     }
 
-    internal void Reset()
+    public void Reset()
     {
         _work.Cancel();
         _pending.Clear();

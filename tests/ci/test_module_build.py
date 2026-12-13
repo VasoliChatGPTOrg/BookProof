@@ -361,7 +361,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #648 adds the scoped plan participant to the exact consumers from 8d6e2187.
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
-                          'BookProof.Module.Navigation', 'BookProof.Module.Reading', *layouts},
+                          'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -394,6 +394,10 @@ class ModuleBuildTests(unittest.TestCase):
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
         self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations')
+
+    def test_style_worker_is_independent_of_layout_and_editor(self):
+        # #648 (c30f79b4) and #667. Draft cleanup belongs to Formatting even without the Styles workspace.
+        self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles')
 
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
