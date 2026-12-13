@@ -24,6 +24,9 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
 
     void ISessionParticipant<EditingSession>.OnChanged() => ReadPlan();
 
+    // A peer can save a new plan before the corresponding notification reaches this dispatcher.
+    private bool HasCurrentPlan => _session is not null && _saved == _session.Workspace.AutomationPlan;
+
     private void ReadPlan()
     {
         if ( _session is null || _session.Workspace.AutomationPlan == _saved )
@@ -52,6 +55,7 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         _saved = text;
         Preview = null;
         _import.Cancel();
+        _export.Cancel();
         _run.Cancel();
     }
 
@@ -110,6 +114,7 @@ public sealed partial class AutomationSession : ISessionParticipant<EditingSessi
         _session = null;
         Preview = null;
         _import.Dispose();
+        _export.Dispose();
         _run.Dispose();
     }
 }

@@ -55,7 +55,14 @@ internal sealed class ScriptedStorage : IWorkspaceStorage
 
     public Task WriteWorkspaceAsync( CustomWorkspace workspace, string path, IEnumerable<string?> protectedPaths ) => _native.WriteWorkspaceAsync( workspace, path, protectedPaths );
 
-    public Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths ) => _native.WriteAutomationPlanAsync( plan, path, protectedPaths );
+    // #648 (2d15ab14). The writer may return after a second view has replaced the project plan.
+    internal Action? AutomationPlanWritten { get; set; }
+
+    public async Task WriteAutomationPlanAsync( AutomationPlan plan, string path, IEnumerable<string?> protectedPaths )
+    {
+        await _native.WriteAutomationPlanAsync( plan, path, protectedPaths );
+        AutomationPlanWritten?.Invoke();
+    }
 
     public Task WriteTransformRulesAsync( string serialized, string path, IEnumerable<string?> protectedPaths ) => _native.WriteTransformRulesAsync( serialized, path, protectedPaths );
 

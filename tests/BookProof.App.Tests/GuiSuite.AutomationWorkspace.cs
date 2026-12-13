@@ -6,6 +6,38 @@ internal sealed partial class GuiSuite
 {
     private const string AutomationSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plan</title></head><body>\n<p>Alpha one</p>\n<p>Beta two</p>\n</body></html>";
 
+    // #648 and #598 (2d15ab14, 3a186129). A real write can finish after the view receives a replacement plan.
+    private void AutomationFileRetirement() => Test( "Automation export preserves the file and leaves a replacement plan's status alone",
+        () =>
+    {
+        var path = Path.Combine( TempDirectory, "earlier.bpautomation" );
+        var studio = OpenRevisionSource( AutomationSource );
+        try
+        {
+            Execute( studio, "workspace-automation", "panel-automation" );
+            Settle( studio );
+            AddAutomationTextStage( studio, "Beta", "Delta" );
+            var saved = studio.State.AutomationPlan;
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
+            studio.Files.AutomationPlanWritten = () =>
+            {
+                studio.State.AutomationPlan = null;
+                studio.Session.Touch();
+                studio.Session.MarkSaved();
+                studio.GlobalStatus.Text = UiText.AutomationDryRunRequired;
+            };
+
+            Execute( studio, "automation-export" );
+            Check( File.ReadAllText( path ) == saved, "The file lost the original stages" );
+            Check( studio.AutomationPlan.Stages.IsEmpty && !studio.Session.Dirty );
+            Check( studio.GlobalStatus.Text == UiText.AutomationDryRunRequired, "The old export replaced the new plan's status" );
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    } );
+
     // #648 and #598 (3a186129). Even reopening an identical plan starts a fresh session.
     // A read that ignores cancellation cannot replace that plan or restore the old dry run.
     private void AutomationSessionReplacement() => Test( "Automation retires pending imports and previews when reopening the same project",

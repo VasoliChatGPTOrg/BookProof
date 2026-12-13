@@ -313,6 +313,7 @@ internal sealed partial class GuiSuite : IDisposable
         PublicationRoundTrip();
         AutomationWorkspace();
         AutomationSessionReplacement();
+        AutomationFileRetirement();
         AutomationStageRetirement();
         AutomationMoveStage();
         AutomationStageScope();

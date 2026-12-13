@@ -79,8 +79,7 @@ public sealed partial class AutomationSession
 
     private AutomationStageChange? CommitStage( AutomationPlan plan, int selected, AutomationStage stage )
     {
-        // Another view can write before its notification reaches this dispatcher.
-        if ( _session is null || _saved != _session.Workspace.AutomationPlan )
+        if ( !HasCurrentPlan )
             return null;
         Keep( plan );
         return ReferenceEquals( plan, Plan ) ? new( plan, selected, stage ) : null;

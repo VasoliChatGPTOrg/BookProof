@@ -1,4 +1,3 @@
-using System.Text;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Vipl.BookProof.Automation;
@@ -451,52 +450,32 @@ public sealed partial class StudioWindow
         }
     } );
 
-    /// <summary>Reads a plan file in place of the window's plan; a file that is not a usable plan changes nothing and is explained.</summary>
-    private Task ImportAutomationPlanAsync() => Automation?.ImportAsync( async work =>
+    private async Task ImportAutomationPlanAsync()
     {
-        if ( await PickLiveAsync( UiText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] ) is not { } path || !work.IsCurrent )
+        if ( Automation is not { } automation )
             return;
-        try
+        var result = await automation.ImportPlanAsync( () => PickLiveAsync( UiText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] ), Storage.ReadResourceAsync );
+        if ( result is null )
+            return;
+        if ( result.Refusal is { } refusal )
         {
-            var bytes = await Storage.ReadResourceAsync( path, work.Token );
-            if ( !work.IsCurrent )
-                return;
-            var plan = AutomationPlanFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
-            Automation?.Keep( plan );
-            ShowAutomationChange( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, Path.GetFileName( path ) ) );
+            GlobalStatus.Text = UiText.Format( UiText.AutomationNotImported, result.FileName, refusal );
+            return;
         }
-        catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
-        {
-            if ( work.IsCurrent )
-            {
-                GlobalStatus.Text = UiText.Format( UiText.AutomationNotImported, Path.GetFileName( path ), refused.Message );
-            }
-        }
-    } ) ?? Task.CompletedTask;
 
-    /// <summary>Writes the window's plan as a portable versioned plan file. Neither the project nor a book changes.</summary>
+        var plan = result.Plan;
+        ShowAutomationChange( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, result.FileName ) );
+    }
+
     private async Task ExportAutomationPlanAsync()
     {
         if ( CommandRefused( AutomationCommands.Export ) || Automation is not { } automation )
             return;
-        var plan = AutomationPlan;
-        if ( await SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern ) is not { } path
-            || !ReferenceEquals( automation, Automation ) || !ReferenceEquals( plan, AutomationPlan ) )
-            return;
-        try
+        var result = await automation.ExportPlanAsync( () => SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern ),
+            ( plan, path ) => Storage.WriteAutomationPlanAsync( plan, path, ProtectedFileInputs() ) );
+        if ( result is not null )
         {
-            await Storage.WriteAutomationPlanAsync( plan, path, ProtectedFileInputs() );
-            if ( ReferenceEquals( automation, Automation ) )
-            {
-                GlobalStatus.Text = UiText.Format( UiText.AutomationExported, plan.Stages.Length, Path.GetFileName( path ) );
-            }
-        }
-        catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException or IOException or UnauthorizedAccessException )
-        {
-            if ( ReferenceEquals( automation, Automation ) )
-            {
-                GlobalStatus.Text = refused.Message;
-            }
+            GlobalStatus.Text = result.Refusal ?? UiText.Format( UiText.AutomationExported, result.Plan.Stages.Length, result.FileName );
         }
     }
 }

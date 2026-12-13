@@ -20,6 +20,7 @@ internal sealed partial class AutomationSuite : BookFixtureSuite
         var factory = provider.GetRequiredService<IServiceScopeFactory>();
         await CommandChecks( factory );
         await StageChecks( factory );
+        await FileChecks( factory );
 
         // #648 and #598. An edition without this participant can still open and save the portable plan.
         await Test( "Omitting the participant leaves the stored plan and dirty state alone",

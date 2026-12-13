@@ -598,8 +598,8 @@ comparison under the preference lock still protects edits by other views.
 
 Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.
 It depends on Core and Composition. Its `AutomationSession` belongs to one
-view of an editing session. A plan file read and a dry run each have their own
-cancellation token. A new plan retires both operations. Reopening the same
+view of an editing session. An import, an export and a dry run each have their
+own lifetime. A new plan retires all three operations. Reopening the same
 project or handing the session to a new language view disposes the old
 participant, including any in-flight work. Only the serialized plan moves
 with the document. Another view must run its own preview before Apply.
@@ -611,6 +611,18 @@ identities and compares its last serialized value with the shared project.
 The last check covers the interval before a queued notification arrives.
 The result identifies the changed stage and which row to select, including
 the empty selection after removing the last stage.
+
+File pickers, reads and writes can outlive the plan that opened them. The
+participant checks the shared project before accepting a file or reporting
+an outcome. A write already in progress can finish atomically. Its success
+or refusal cannot replace a later plan's status. The importer accepts a
+UTF-8 signature and refuses malformed bytes before any rules are applied.
+
+Against `914ca121`, the Automation panel drops from 3,455 to 3,334 syntax
+tokens and 423 to 403 code lines. Its 95th percentile rises from 28 to 29
+tokens per line. Including the production Automation package, the change
+is from 5,082 to 5,516 tokens and 642 to 705 code lines, with the 95th
+percentile unchanged at 27. Only the Automation package version changes.
 
 The same package contributes the four plan commands on the shared router
 (#646). File operations can run without an open revision. Preview and Apply
