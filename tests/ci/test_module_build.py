@@ -59,8 +59,8 @@ def write_package(archive, package_id, version, repository, *, name=None, depend
                      f'{repository}{notices}{dependencies}</metadata></package>')
 
 
-# #647 extends the existing renderer/consumer impact test to the two pages owned by Reading (#441).
-RIBBON_WORKSPACES = {'Reading', 'Publishing', 'Automation'}
+# #647 extends the renderer/consumer impact test to Reading (#441) and all five Print pages (#442).
+RIBBON_WORKSPACES = {'Reading', 'Print', 'Publishing', 'Automation'}
 
 
 class ModuleBuildTests(unittest.TestCase):

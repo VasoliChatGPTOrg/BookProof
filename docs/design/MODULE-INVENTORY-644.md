@@ -1039,8 +1039,8 @@ A workspace can register a `WorkspaceRibbonFactory` alongside its
 descriptor. Studio binds the shared caption lookup when composing the
 registered pages. The page and its groups resolve captions when rendered.
 Publishing owns its Publication, Preflight and Export groups. Automation
-owns Plan and Run. Reading contributes two pages through the same factory
-contract. Omitting a workspace removes all its pages. The shared commands
+owns Plan and Run. Reading contributes two pages and Print contributes
+five through the same factory contract. Omitting a workspace removes all its pages. The shared commands
 remain available on other surfaces and the missing workspace command
 explains the omission.
 
@@ -1052,6 +1052,14 @@ binds it to the current window. A `RibbonCheckBox` uses the existing
 command's checked state. A group can also request commands installed on
 a `StudioCommandSurface`. The renderer omits the empty dictionary group
 when Lexicon is absent. Reading has no dependency on Lexicon.
+
+Print supplies one `RibbonPage<PrintRibbonLayout>` for each setting group.
+The page carries the layout the inspector follows. Each visual group
+preserves the large actions and compact rows of the Core registry.
+Studio binds each `RibbonControl<PrintRibbonPlacement>` to its existing
+field or command, including the disabled reason, tooltip and accessible
+name. The workspace package requires neither Avalonia nor the print engine.
+Omitting it removes the five pages and leaves the command router intact.
 
 An independent feature can register a `RibbonSection` from Ribbon.Contracts
 directly. Its factory supplies an immutable group of `RibbonButton`,
@@ -1067,9 +1075,9 @@ registered groups during migration. The numeric priority for reducing
 groups on a narrow screen remains independent of placement.
 
 A `RibbonPage` registers the title and header placement of a complete
-tab. References (50), Reading (120), Annotations (130), Publishing (140)
-and Automation (150) use this contract. Host-specific pages keep their original order at intervals
-of ten, with the Print pages together at 80. At equal placements the
+tab. References (50), the five Print pages (80), Reading (120),
+Annotations (130), Publishing (140) and Automation (150) use this contract.
+Host-specific pages keep their original order at intervals of ten. At equal placements the
 host-specific pages come first, followed by registrations in stable ID
 order. A tab can have only one title registration. Contextual and retired
 IDs cannot replace ordinary pages. An absent or empty page is omitted.

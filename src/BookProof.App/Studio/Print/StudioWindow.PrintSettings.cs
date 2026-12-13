@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -35,9 +37,10 @@ public sealed partial class StudioWindow
     /// <summary>Lets the settings inspector follow the print ribbon that was opened to the categories of its setting group.</summary>
     private void FollowPrintRibbon()
     {
-        if ( PrintGroupOf( SelectedRibbonTab ) is { } group )
+        var selected = SelectedRibbonTab;
+        if ( _runtime.Ribbons.Pages.FirstOrDefault( page => page.Tab == selected ) is RibbonPage<PrintRibbonLayout> print )
         {
-            PrintSettings.Follow( [ .. PrintRibbons.Of( group ).Categories ] );
+            PrintSettings.Follow( [ .. print.Model.Categories ] );
         }
     }
 

@@ -60,6 +60,8 @@ internal sealed partial class SingleViewSuite( string? output )
                 Check( studio.Ribbon.Items.OfType<TabItem>().Count( item => Equals( item.Tag, StudioRibbonTab.Annotations ) ) ==
                     ( FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace.reading" ) ? 1 : 0 ),
                     "The Annotations page did not follow the Reading workspace" );
+                // #647 and #442. Removing the Print layout must remove its controls at every form factor.
+                CheckPrintPages( studio );
                 CheckWorkspacePage( studio, StudioRibbonTab.Publishing, "publishing" );
                 CheckWorkspacePage( studio, StudioRibbonTab.Automation, "automation" );
                 CheckTouchLayout( view, host, studio, width, height, touch );
@@ -169,6 +171,19 @@ internal sealed partial class SingleViewSuite( string? output )
         Check( pages == ( included ? 1 : 0 ), $"The {tab} page does not match the edition" );
         Check( studio.CommandUnavailable( "workspace-" + name ) == ( included ? null : UiText.WorkspaceNotIncluded ),
             $"The {tab} command does not match the edition" );
+    }
+
+    // #647 extends #399. Print has five page identities, all different from the package name.
+    private static void CheckPrintPages( StudioWindow studio )
+    {
+        var included = FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace.print" );
+        var binary = Path.Combine( AppContext.BaseDirectory, "BookProof.Workspaces.Print.dll" );
+        Check( File.Exists( binary ) == included, "The Print workspace binary does not match the edition" );
+        StudioRibbonTab[] tabs = [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput ];
+        var registered = studio.Ribbon.Items.OfType<TabItem>().Select( page => page.Tag ).OfType<StudioRibbonTab>().Where( tabs.Contains );
+        Check( registered.SequenceEqual( included ? tabs : [] ), "The Print tabs do not match the edition" );
+        Check( studio.CommandUnavailable( "workspace-print" ) == ( included ? null : UiText.WorkspaceNotIncluded ),
+            "The Print workspace command does not match the edition" );
     }
 
     // #653: an edition compiled with Dictionary Lookup omitted still opens the book in Reading and Edit. Its module

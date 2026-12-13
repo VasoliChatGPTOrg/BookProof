@@ -81,8 +81,15 @@ def print_setting_keys():
 
 def workspace_ribbon_keys():
     """#647 and #477. Workspace factories use the host catalog, resolved when the current view is built."""
-    return {key for path in (ROOT / 'src').glob('BookProof.Workspaces.*/*Ribbon.cs')
+    keys = {key for path in (ROOT / 'src').glob('BookProof.Workspaces.*/*Ribbon.cs')
             for key in re.findall(r'\btext\( "([A-Za-z][A-Za-z0-9_]*)" \)', path.read_text(encoding='utf-8'))}
+    # #442 and #647. Print builds group and tab names from the actual placements in
+    # 5d4d26fc and the workspace's mapping, including Typography to Typesetting.
+    layouts = (ROOT / 'src/BookProof.Core/Print/PrintRibbons.cs').read_text(encoding='utf-8')
+    ribbon = (ROOT / 'src/BookProof.Workspaces.Print/PrintRibbon.cs').read_text(encoding='utf-8')
+    keys.update('PrintGroup' + group for group in re.findall(r'\bSection\( PrintRibbonSection\.(\w+)', layouts))
+    keys.update('PrintTab' + tab for tab in re.findall(r'=> StudioRibbonTab\.(\w+)', ribbon))
+    return keys
 
 
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
@@ -100,6 +107,9 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertIn('RibbonAutomation', keys)
         self.assertIn('RibbonReading', keys)
         self.assertIn('RibbonAnnotations', keys)
+        self.assertIn('PrintTabTypesetting', keys)
+        self.assertIn('PrintGroupPageSetup', keys)
+        self.assertIn('PrintGroupPreflight', keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):

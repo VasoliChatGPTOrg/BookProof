@@ -21,6 +21,7 @@ public sealed partial class StudioWindow
         RibbonColumn column => Column( [ .. column.Items.Select( CreateRibbonControl ) ] ),
         RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
         RibbonButton button => CreateRibbonButton( button ),
+        RibbonControl<PrintRibbonPlacement> print => PrintPlaced( print.Placement ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
         RibbonField field => CreateRibbonField( field.Kind ),
         _ => throw new ArgumentOutOfRangeException( nameof( item ) )

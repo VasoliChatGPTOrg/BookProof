@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Shell.Ribbon;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -25,32 +23,6 @@ public sealed partial class StudioWindow
     }
 
     private Button PrintIcon( string id ) => Titled( IconCommand( id, _printCommands[ id ].Title, _printCommands[ id ].Icon, checkable: _printCommands[ id ].Checkable ) );
-
-    /// <summary>The ribbon each setting group's commands are on; the Typography ribbon keeps its earlier identity.</summary>
-    private static StudioRibbonTab PrintRibbonTab( PrintSettingGroup group ) => group switch
-    {
-        PrintSettingGroup.PageLayout => StudioRibbonTab.PageLayout,
-        PrintSettingGroup.Typography => StudioRibbonTab.Typesetting,
-        PrintSettingGroup.Preparation => StudioRibbonTab.Preparation,
-        PrintSettingGroup.BookMatter => StudioRibbonTab.BookMatter,
-        _ => StudioRibbonTab.PrintOutput
-    };
-
-    /// <summary>The setting group a print ribbon works on, or null for any other ribbon.</summary>
-    private static PrintSettingGroup? PrintGroupOf( StudioRibbonTab tab ) =>
-        Enum.GetValues<PrintSettingGroup>().Where( group => PrintRibbonTab( group ) == tab ).Select( group => ( PrintSettingGroup? ) group ).FirstOrDefault();
-
-    /// <summary>The V17 print ribbons in header order, drawn from the Core layout of each setting group; only the Print workspace offers them.</summary>
-    private TabItem PrintRibbonPage( PrintRibbonLayout ribbon ) =>
-        RibbonTab( PrintRibbonTab( ribbon.Group ), PrintSettingText.Group( ribbon.Group ), [ .. ribbon.Sections.Select( PrintRibbonGroup ) ] );
-
-    /// <summary>A visual group: its large commands, then its fixed grid of rows.</summary>
-    private RibbonGroup PrintRibbonGroup( PrintRibbonGroupLayout section )
-    {
-        Control[] large = [ .. section.Large.Select( PrintPlaced ) ];
-        Control[] rows = [ .. section.Rows.Select( row => Row( [ .. row.Select( PrintPlaced ) ] ) ) ];
-        return Group( PrintSettingText.Section( section.Section ), section.Priority, [ .. large, Column( rows ) ] );
-    }
 
     private Control PrintPlaced( PrintRibbonPlacement placement ) => placement.Size switch
     {

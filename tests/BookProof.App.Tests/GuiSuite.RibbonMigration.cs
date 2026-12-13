@@ -243,6 +243,22 @@ internal sealed partial class GuiSuite
             Check( !studio.EditorMaximized );
         } );
 
+        // #647 and #442. Print groups from 5d4d26fc used to precede all registered
+        // extensions. An inserted group must respect placement and keep the inspector on Typography.
+        Test( "Ribbon registrations can extend the middle of the Print grid without stealing its inspector",
+            () =>
+        {
+            const StudioRibbonTab tab = StudioRibbonTab.Typesetting;
+            var studio = OpenComposedStudio( services => services.AddRibbonGroup( tab, "styles", 15, () =>
+                new( UiText.Workspace, 1, new RibbonButton( "panel-styles", UiText.View, "panels", RibbonCommandSize.Small ) ) ) );
+            Execute( studio, "workspace-print" );
+            var strip = ( RibbonStrip ) SelectRibbonPage( studio, tab ).Content!;
+            Settle( studio );
+            var groups = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
+            Check( groups.Take( 3 ).SequenceEqual( [ UiText.PrintGroupFonts, UiText.Workspace, UiText.PrintGroupAlignment ] ) );
+            Check( studio.PrintSettings.ShownCategory == PrintSettingCategory.Fonts );
+        } );
+
         // #647/#412: restoring a built-in layout without its preferred tab must leave a usable
         // View tab. A missing presentation does not remove the feature's independent commands.
         Test( "Ribbon registrations fall back to View without the preferred page",

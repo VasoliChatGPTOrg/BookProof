@@ -26,10 +26,6 @@ public sealed partial class StudioWindow
             ( 90, ValidationRibbonTab ),
             ( 100, CompareRibbonTab ),
             ( 110, ViewRibbonTab ) ];
-        foreach ( var print in PrintRibbons.Layouts )
-        {
-            pages.Add( ( 80, () => PrintRibbonPage( print ) ) );
-        }
         foreach ( var page in _runtime.Ribbons.Pages )
         {
             pages.Add( ( page.Order, () => RibbonTab( page.Tab, page.Title() ) ) );

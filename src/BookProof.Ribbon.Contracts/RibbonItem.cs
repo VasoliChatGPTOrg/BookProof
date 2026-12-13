@@ -4,7 +4,10 @@ using Vipl.BookProof.Core;
 namespace Vipl.BookProof.Ribbon;
 
 /// <summary>Resolve titles and group content in the current language when the host creates a ribbon.</summary>
-public sealed record RibbonPage( StudioRibbonTab Tab, int Order, Func<string> Title );
+public record RibbonPage( StudioRibbonTab Tab, int Order, Func<string> Title );
+
+/// <summary>Supplies the inspector with the model of the selected page without a second tab-to-model map.</summary>
+public sealed record RibbonPage<TModel>( StudioRibbonTab Tab, int Order, Func<string> Title, TModel Model ) : RibbonPage( Tab, Order, Title );
 
 public sealed record ContextRibbonTab( StudioRibbonTab Tab, int Order, Func<string> Title );
 
@@ -32,6 +35,9 @@ public sealed record RibbonColumn( params ImmutableArray<RibbonItem> Items ) : R
 public sealed record RibbonRow( params ImmutableArray<RibbonItem> Items ) : RibbonItem;
 
 public sealed record RibbonCheckBox( string Id, string Label ) : RibbonItem;
+
+/// <summary>Retain a domain placement when the host binds live fields, command state and accessible descriptions.</summary>
+public sealed record RibbonControl<TPlacement>( TPlacement Placement ) : RibbonItem;
 
 /// <summary>The host binds each field to the current window's state and preferences.</summary>
 public sealed record RibbonField( RibbonFieldKind Kind ) : RibbonItem;
