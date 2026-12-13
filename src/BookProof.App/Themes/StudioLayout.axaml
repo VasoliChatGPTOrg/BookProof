@@ -403,7 +403,7 @@
       <x:Double x:Key="Studio.Layout.Status.SingleRowWidth">1100</x:Double>
       <!-- Below this width the status messages, the document context and the work row each take a row of their own;
            the touch layouts raise it (#573). -->
-      <x:Double x:Key="Studio.Layout.Status.StackedBelow">0</x:Double>
+      <x:Double x:Key="Studio.Layout.Status.StackedBelow">900</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationHeight">24</x:Double>
       <x:Double x:Key="Studio.Layout.Status.ValidationMaxWidth">220</x:Double>
       <Thickness x:Key="Studio.Layout.Status.ValidationPadding">4,0</Thickness>
@@ -425,9 +425,9 @@
       <x:Double x:Key="Studio.Layout.Title.CompactBelow">1180</x:Double>
       <!-- The tool and document tabs of a touch window: a full target plus the document tab's border (#573). -->
       <x:Double x:Key="Studio.Layout.Touch.TabHeight">44</x:Double>
-      <!-- Below this width the title row keeps only Undo of the quick access commands and leaves the book title to the
-           document tab, source header and status bar; the phone layout raises it (#573). -->
-      <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">0</x:Double>
+      <!-- #647. Keep Undo in the compact header. The document tab, source header and status bar
+           still identify the document and save state. Phones use their own threshold (#573). -->
+      <x:Double x:Key="Studio.Layout.Title.SecondaryQuickAccessBelow">700</x:Double>
       <Thickness x:Key="Studio.Layout.Dialog.ContentInset">24</Thickness>
       <x:Double x:Key="Studio.Layout.Dialog.FormGap">12</x:Double>
       <Thickness x:Key="Studio.Layout.Dialog.DetailGap">0,8,0,0</Thickness>

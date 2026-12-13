@@ -11,6 +11,43 @@ internal sealed partial class GuiSuite
     {
         RibbonRegistrations();
         CaptureRibbonSurfaces();
+        // #647 and #617. At the desktop minimum the Automation header drew the save state under the picker
+        // and the work row covered status segments from 03b27e89. Exercise the responsive layout from #573
+        // (3022b5cc) in both directions without losing the active page or the save state.
+        Test( "Automation keeps status messages separate from work and zoom in a narrow desktop window",
+            () =>
+        {
+            var studio = OpenRevisionSource( AutomationSource );
+            Execute( studio, "workspace-automation" );
+            var processing = Find<TextBlock>( studio, "StudioLocalProcessing" );
+            var save = Find<TextBlock>( studio, "StudioStatusSaveState" );
+            var search = studio.Commands[ "search-everywhere" ].OfType<Button>().Single();
+            foreach ( var width in new[]
+            {
+                1440, 1024, 800, 700, 600, 480, 1440
+            } )
+            {
+                ResizeStudio( studio, width );
+                Check( studio.Ribbon.SelectedItem is TabItem { Tag: StudioRibbonTab.Automation, IsVisible: true } );
+                Check( save.IsEffectivelyVisible && save.Text == studio.SaveLabel.Text && search.IsEffectivelyVisible );
+                Check( processing.IsEffectivelyVisible && studio.ZoomSlider.IsEffectivelyVisible && studio.ValidationStatus.IsEffectivelyVisible );
+                var validation = Bounds( studio.ValidationStatus );
+                var work = Bounds( processing );
+                Check( validation.Right <= work.Left || validation.Bottom <= work.Top, $"Status messages overlap processing at {width} DIP" );
+                Check( Bounds( studio.ZoomLabel ).Right <= studio.Bounds.Width, $"Zoom runs outside {width} DIP" );
+                if ( width == 480 )
+                {
+                    Check( !studio.SaveLabel.IsEffectivelyVisible && work.Bottom <= Bounds( studio.ZoomSlider ).Top );
+                    SaveCapture( studio, "automation-compact.png" );
+                }
+            }
+
+            Check( studio.SaveLabel.IsEffectivelyVisible && Math.Abs( Bounds( save ).Center.Y - Bounds( processing ).Center.Y ) < 1 );
+            return;
+
+            Rect Bounds( Control control ) => new( control.TranslatePoint( default, studio )!.Value, control.Bounds.Size );
+        } );
+
         Test( "Ribbon groups stay inside the fixed band from 480 to 1440 DIP",
             () =>
         {
