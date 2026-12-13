@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var path = context.Selection.Source.Buffer.Path;
-        if ( await AskBibliographyAsync( work, Current, path ) is not { } bibliography )
+        if ( await RunBibliographyAsync( work, new( path, Current ) ) is not { } bibliography )
             return;
 
         await TransformContentAsync( context.Selection,
@@ -54,50 +54,29 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( InsertBibliographyCommand ) )
             return;
-        var session = Session;
-        var library = session.Project.Citations;
-        var version = session.ChangeVersion;
-        var placement = ProjectBibliographySettings.Placement;
-        if ( await AskBibliographyAsync( work, Current ) is not { } bibliography )
-            return;
-
-        var path = await session.PlaceBibliographyAsync( bibliography, placement, work.Token );
-        await RefreshAfterDraftEditAsync();
-        UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.BibliographyPlaced, bibliography.Entries.Length, path );
-        return;
-
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.Citations, library ) &&
-            session.ChangeVersion == version;
+        await RunBibliographyAsync( work, null );
     } );
 
-    /// <summary>Keep both the preview and the confirmed heading tied to the original editor context.</summary>
-    private async Task<GeneratedBibliography?> AskBibliographyAsync( LatestOperation.Ticket work, Func<bool> current, string? caretDocument = null )
+    private async Task<GeneratedBibliography?> RunBibliographyAsync( LatestOperation.Ticket work, BibliographyCaret? caret )
     {
-        BibliographyPreview preview;
-        try
+        var workflow = new BibliographyWorkflow( () => work.IsCurrent && !_closed ? Session : null,
+            preview => _runtime.ReferenceDialogs.BibliographyHeadingAsync( this, preview.Bibliography, preview.Introduction, preview.CitationCount ) );
+        var result = await workflow.RunAsync( caret, work.Token );
+        if ( result.Placed )
         {
-            preview = await BibliographyPreview.PrepareAsync( Session, caretDocument, work.Token );
+            // Refresh retires the source edit itself (#639). Its committed revision still owns the status.
+            var session = Session;
+            var revision = session.Project.After;
+            await RefreshAfterDraftEditAsync();
+            if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( session.Project.After, revision ) )
+                return null;
+            UpdateContentCommands();
         }
-        catch ( BookOperationRefusedException refused )
+        if ( result.Message is { } message )
         {
-            if ( current() )
-            {
-                GlobalStatus.Text = refused.Message;
-            }
-            return null;
+            GlobalStatus.Text = message;
         }
-        if ( !current() )
-            return null;
-
-        var heading = await _runtime.ReferenceDialogs.BibliographyHeadingAsync( this, preview.Bibliography, preview.Introduction, preview.CitationCount );
-        if ( heading is null )
-            return null;
-        if ( current() )
-            return preview.Bibliography.WithHeading( heading );
-
-        GlobalStatus.Text = ReferenceUiText.BibliographyContextChanged;
-        return null;
+        return result.AtCaret;
     }
 
     /// <summary>
