@@ -6,10 +6,9 @@ namespace Vipl.BookProof.Shell;
 /// <summary>One document view owns the pending switch even if two windows share a project.</summary>
 public sealed class ShellSession : ISessionParticipant<EditingSession>
 {
-    private EditingSession? _session;
     private WorkspaceSwitch? _pending;
 
-    void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
+    void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => Editing = session;
 
     void ISessionParticipant<EditingSession>.OnChanged()
     {
@@ -23,12 +22,32 @@ public sealed class ShellSession : ISessionParticipant<EditingSession>
     public void Dispose()
     {
         _pending = null;
-        _session = null;
+        Editing = null;
+    }
+
+    internal EditingSession? Editing { get; private set; }
+
+    /// <summary>The Original may arrive through the picker. A project or revision change retires that request.</summary>
+    public async Task<bool> ComparisonReadyAsync( Func<Task> chooseOriginal, Action missing )
+    {
+        if ( Editing is not { } session )
+            return false;
+        var project = session.Project;
+        var revision = project.After;
+        if ( revision is null || project.Before is not null || !project.PdfContent.IsDefault )
+            return true;
+        await chooseOriginal();
+        if ( !ReferenceEquals( Editing, session ) || !ReferenceEquals( revision, project.After ) )
+            return false;
+        if ( project.Before is not null )
+            return true;
+        missing();
+        return false;
     }
 
     public string? Unavailable( WorkspaceKind kind, Func<string, string> text )
     {
-        if ( _session is not { } session )
+        if ( Editing is not { } session )
             return text( "WorkspaceNotIncluded" );
         if ( session.Project.After is not null )
             return null;
@@ -39,7 +58,7 @@ public sealed class ShellSession : ISessionParticipant<EditingSession>
 
     public WorkspaceSwitch? Prepare( WorkspaceDescriptor target )
     {
-        if ( _session is not { } session )
+        if ( Editing is not { } session )
             return null;
         var state = session.Workspace;
         var revision = session.Project.After;

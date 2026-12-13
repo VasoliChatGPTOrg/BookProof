@@ -138,6 +138,11 @@ def change_queue_keys():
     return module_command_keys('BookProof.Review/ChangeQueueCommands.cs')
 
 
+def layout_command_keys():
+    """#646 and #477. Workspace presets and modes have translated labels independent of the gallery."""
+    return module_command_keys('BookProof.Shell/LayoutCommands.cs')
+
+
 def comparison_tool_keys():
     """#646 and #477. Comparison reports and settings share translated command titles and guards."""
     return module_command_keys('BookProof.Review/ComparisonTools.cs')
@@ -238,7 +243,7 @@ DYNAMIC_KEY_RULES = {
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys),
 }
 
 
@@ -265,6 +270,17 @@ class SerbianCatalogTests(unittest.TestCase):
                           'RibbonSkipChange', 'RibbonMarkUnresolved', 'FirstVisibleChange', 'LastVisibleChange',
                           'ChangeSkipped', 'ChangeMarkedUnresolved', 'NoChangesMatchTheCurrentFilters',
                           'SelectAVisibleChangeFirst', 'ChangeAlreadyUnresolved'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_shell_layout_titles_and_availability_are_localizable(self):
+        # #646 and #477. Loading Edit and entering Edit have intentionally different refusals.
+        keys = layout_command_keys()
+        self.assertEqual({'LoadSavedEditWorkspaceLayout', 'LoadSavedCompareWorkspaceLayout',
+                          'LoadSavedPDF3WayWorkspaceLayout', 'SaveCurrentWorkspaceLayoutInThisProject',
+                          'ResetCurrentWorkspaceLayoutToDefaults', 'EditMode', 'CompareMode', 'TwoWayComparison',
+                          'ThreeWayPDFComparison', 'WorkspaceNotIncluded', 'OpenARevisionEPUBForTheEditLayout',
+                          'OpenARevisionEPUBFirst', 'OpenOriginalRevisionAndPDFSourcesForThePDF',
+                          'OpenABookSourceBeforeUsingOrSavingA'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_comparison_tool_titles_and_guards_are_localizable(self):

@@ -1588,6 +1588,27 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Built-in layouts and work modes (#646, #647, #357)
+
+Shell owns the three preset commands, Save, Reset, Edit, Compare and the two
+source arrangements. The ribbon keeps the gallery rows and the fallback
+layout choice. The same availability rules apply to preset commands and
+the host's named and custom layouts. Save records the current slot and
+marks the project changed. Reset displays the default without replacing a
+saved preset. Both source arrangements restore the original reference.
+
+The mode command and the workspace picker use the same request for a
+missing original. Replacing the revision or retiring the view while that
+request is open cannot trigger a comparison or publish a cancellation in
+the new session. The window still captures reading positions and presents
+the file chooser. Its deferred layout restoration checks the session
+again before restoring panels, docking or the ribbon.
+
+Against `f341fae6` the affected host files go from 10,644 syntax tokens
+and 1,084 code lines to 10,394 and 1,067. Including Shell gives 11,860
+tokens and 1,248 lines. The combined 95th percentile drops from 24 to 23
+tokens per line with four above the density limit before and after.
+
 ### Comparison tools and export (#646, #648)
 
 Source comparison reads committed XHTML and CSS on a worker thread.

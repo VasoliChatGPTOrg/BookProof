@@ -52,6 +52,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
                              ('BookProof.Review/ChangeQueueCommands', '('),
+                             ('BookProof.Shell/LayoutCommands', '('),
                              ('BookProof.Review/ComparisonTools', '('),
                              ('BookProof.Review/ComparisonCommands', '('),
                              ('BookProof.Review/ReviewCommands', '('),
@@ -528,11 +529,28 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertFalse(command_matrix.ribbon_targets('// ' + button))
         self.assertFalse(command_matrix.ribbon_targets('/* ' + button + ' */'))
 
+    def test_layout_actions_require_exact_shell_registration(self):
+        # #646, #647 and #632. The layout gallery and mode shortcuts must reach the same shared router.
+        owner, panel, start = command_matrix.LAYOUT_COMMANDS, command_matrix.LAYOUT_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Edit', 'Compare', 'Pdf', 'Save', 'Reset', 'EditMode', 'CompareMode', 'TwoWay', 'ThreeWay')
+        expected = {'LayoutCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_layout_commands(sources))
+        for name in names:
+            alternate = sources[owner].replace('router.Register( ' + name + ',', 'router.RegisterPrefix( ' + name + ',')
+            self.assertEqual(expected - {'LayoutCommands.' + name},
+                             command_matrix.bound_layout_commands({**sources, owner: alternate}), name)
+        for path, call in ((start, 'RegisterWorkspaceCommands();'), (panel, 'RegisterLayoutCommands();'),
+                           (panel, 'commands.Register( _commandRouter,')):
+            edited = sources[path].replace(call, '// ' + call)
+            self.assertEqual(set(), command_matrix.bound_layout_commands({**sources, path: edited}), call)
+
     def test_layout_choices_place_commands_without_taking_over_their_handlers(self):
         # #471, #647. The #357 picker (1a50e28a) offers saved slots in the shared
-        # package. Reset stays a host action even though its fallback is portable.
+        # package. #646 moves the exact handler assertion from the window to Shell.
+        # Reset still belongs to the same group as the three preset commands.
         slots = 'src/BookProof.Ribbon/Workspaces/WorkspaceLayoutChoice.cs'
-        handler = 'src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs'
+        handler = 'src/BookProof.Shell/LayoutCommands.cs'
         for name in ('layout-edit', 'layout-compare', 'layout-pdf', 'layout-reset'):
             row = next(row for row in self.rows if row['id'] == name)
             self.assertEqual([handler], row['handlers'])
@@ -660,13 +678,13 @@ class CommandMatrixTests(unittest.TestCase):
 
     def test_only_the_command_router_can_register_a_catalog_id(self):
         # #646/#632: unrelated Register callbacks and action arguments falsely attributed these commands to dialogs.
-        for identifier, path in (('save', 'Files/StudioWindow.FileOperations.cs'),
-                                 ('layout-save', 'Shell/StudioWindow.WorkspaceLayout.cs'),
-                                 ('apply-drafts', 'Editing/StudioWindow.SourceEditing.cs')):
+        for identifier, path in (('save', 'BookProof.App/Studio/Files/StudioWindow.FileOperations.cs'),
+                                 ('layout-save', 'BookProof.Shell/LayoutCommands.cs'),
+                                 ('apply-drafts', 'BookProof.App/Studio/Editing/StudioWindow.SourceEditing.cs')):
             with self.subTest(identifier=identifier):
                 row = next(item for item in self.rows if item['id'] == identifier)
                 self.assertTrue(row['registered'])
-                self.assertEqual(['src/BookProof.App/Studio/' + path], row['handlers'])
+                self.assertEqual(['src/' + path], row['handlers'])
 
     def test_registration_uses_only_exact_router_keys(self):
         # #646/#632: a prefix, callback or spread expression cannot prove an exact command registration.

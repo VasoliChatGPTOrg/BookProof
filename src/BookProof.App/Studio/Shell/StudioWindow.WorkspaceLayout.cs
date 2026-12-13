@@ -2,6 +2,7 @@ using static Vipl.BookProof.Core.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Vipl.BookProof.Ribbon.Workspaces;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -501,15 +502,9 @@ public sealed partial class StudioWindow
         ShowBottomDivider( editor, true );
     }
 
-    private bool CanUsePdfLayout => Session.Project.Before is not null && Session.Project.After is not null && !Session.Project.PdfContent.IsDefault;
+    private bool CanUsePdfLayout => LayoutCommands.HasPdfLayout( Session.Project );
 
-    private string? WorkspaceLayoutUnavailable( string command ) => command switch
-    {
-        "layout-edit" => Session.Project.After is null ? UiText.OpenARevisionEPUBForTheEditLayout : null,
-        "layout-pdf" => CanUsePdfLayout ? null : UiText.OpenOriginalRevisionAndPDFSourcesForThePDF,
-        "layout-compare" or "layout-save" => Session.Project.Before is null && Session.Project.After is null ? UiText.OpenABookSourceBeforeUsingOrSavingA : null,
-        _ => null
-    };
+    private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
 
     private WorkspaceLayoutPreset CaptureLayoutPreset()
     {
@@ -554,32 +549,36 @@ public sealed partial class StudioWindow
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
         var current = WorkspaceLayouts.Current( State );
-        if ( command == "layout-save" )
+        if ( command == LayoutCommands.Save )
         {
-            State.LayoutPresets[ current ] = CaptureLayoutPreset();
-            Session.Touch();
+            LayoutCommands.Store( Session, current, CaptureLayoutPreset() );
             GlobalStatus.Text = UiText.Format( UiText.LayoutStoredInThisProjectSaveProjectToPersist, LayoutTitle( current ) );
             return;
         }
-        var reset = command == "layout-reset";
+        var reset = command == LayoutCommands.Reset;
         var kind = reset
             ? WorkspaceLayoutChoice.ResetTarget( current, Session.Project.After is not null, CanUsePdfLayout )
             : WorkspaceLayoutChoice.Target( command, current );
-        var custom = State.LayoutPresets.TryGetValue( kind, out var saved ) && !reset;
-        var preset = custom ? WorkspaceLayouts.Normalize( saved, kind ) : WorkspaceLayouts.Default( kind );
+        var ( preset, custom ) = LayoutCommands.Select( State, kind, reset );
+        var session = Session;
         await ApplyLayoutPresetAsync( kind, preset );
+        if ( _closed || !ReferenceEquals( Session, session ) )
+            return;
         GlobalStatus.Text = reset ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
     /// <summary>Arranges the workspace as a preset describes: panels, source views, tool sizes, docking and the ribbon.</summary>
     private async Task ApplyLayoutPresetAsync( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
     {
+        var session = Session;
         using ( _restoringToolLayout.Enter() )
         {
             ApplyLayoutPanels( kind, preset );
             ApplyLayoutSources( preset );
             _focusRestoredDocument = true;
             await RefreshAfterDraftEditAsync();
+            if ( _closed || !ReferenceEquals( Session, session ) )
+                return;
             ApplyToolLayout( preset.Tools );
             ToolDock?.RestoreProjectSelections( preset.Docking );
             RestoreDockReading();
@@ -765,17 +764,16 @@ public sealed partial class StudioWindow
 
     private void RegisterWorkspaceCommands()
     {
-        RegisterLayoutAndAppearanceCommands();
-        RegisterWorkModeCommands();
+        RegisterAppearanceCommands();
+        RegisterLayoutCommands();
         RegisterCustomWorkspaces();
         RegisterReferenceSources();
         RegisterDocumentTabCommands();
         RegisterPanelCommands();
     }
 
-    private void RegisterLayoutAndAppearanceCommands()
+    private void RegisterAppearanceCommands()
     {
-        _commandRouter.Register( [ "layout-edit", "layout-compare", "layout-pdf", "layout-save", "layout-reset" ], ChangeWorkspaceLayoutAsync, WorkspaceLayoutUnavailable );
         _commandRouter.Register( [ .. StudioThemes.Choices.Select( choice => choice.Command ) ],
             id =>
         {
@@ -793,52 +791,32 @@ public sealed partial class StudioWindow
         } );
     }
 
-    /// <summary>Edit, two-way and three-way Compare; choosing a comparison layout always enters Compare.</summary>
-    private void RegisterWorkModeCommands()
+    private void RegisterLayoutCommands()
     {
-        _commandRouter.Register( "three-way", () => SwitchWorkModeAsync( WorkMode.Compare, threeWay: true ) );
-        _commandRouter.Register( "two-way", () => SwitchWorkModeAsync( WorkMode.Compare, threeWay: false ) );
-        _commandRouter.Register( "mode-edit", () => SwitchWorkModeAsync( WorkMode.Edit ), RevisionUnavailable );
-        _commandRouter.Register( "mode-compare", StartComparisonAsync );
+        LayoutCommands commands = new( () => _closed ? null : WorkspaceSession, UiText.Lookup );
+        commands.Register( _commandRouter, ChangeWorkspaceLayoutAsync, ComparisonSourcesReadyAsync, SwitchWorkModeAsync );
     }
 
-    /// <summary>
-    /// Starts the comparison workspace. A revision with nothing to compare it with first asks for the original; a
-    /// cancelled choice leaves the editing workspace, its drafts and its history as they were.
-    /// </summary>
-    private async Task StartComparisonAsync()
-    {
-        if ( await ComparisonSourcesReadyAsync() )
-        {
-            await SwitchWorkModeAsync( WorkMode.Compare );
-        }
-    }
-
-    /// <summary>Whether there is something to compare the revision with, after asking for the original when there is not.</summary>
     private async Task<bool> ComparisonSourcesReadyAsync()
     {
-        if ( Session.Project.After is null || Session.Project.Before is not null || !Session.Project.PdfContent.IsDefault )
-            return true;
-        await ChooseBookSourceAsync( BookSide.Original );
-        if ( _closed )
+        if ( WorkspaceSession is not { } view )
             return false;
-        if ( Session.Project.Before is not null )
-            return true;
-        GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
-        return false;
+        var ready = await view.ComparisonReadyAsync( () => ChooseBookSourceAsync( BookSide.Original ), Missing );
+        return ready && !_closed;
+
+        void Missing()
+        {
+            if ( !_closed )
+            {
+                GlobalStatus.Text = UiText.ComparisonNeedsAnOriginal;
+            }
+        }
     }
 
-    private async Task SwitchWorkModeAsync( WorkMode mode, bool? threeWay = null )
+    private Task SwitchWorkModeAsync( WorkMode mode )
     {
-        if ( threeWay is { } columns )
-        {
-            // Two-way and three-way name whole comparisons: both show the original again.
-            State.ThreeWay = columns;
-            State.OriginalReferenceHidden = false;
-        }
-
         SetWorkMode( mode );
-        await RefreshAfterStructureChangeAsync();
+        return RefreshAfterStructureChangeAsync();
     }
 
     /// <summary>Ribbon collapse, automatic and docked panels, source dividers, the outline and the tool and focus command families.</summary>

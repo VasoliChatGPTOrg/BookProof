@@ -20,9 +20,9 @@ changes nothing; it is declared in `Commands/RibbonGaps.cs` and leaves that list
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Workspace layout picker / Editing, Reading, Source editing, Proofreading, Full comparison, PDF 3-way, Validation | `layout-edit`, `layout-reading`, `layout-source`, `layout-proofreading`, `layout-compare`, `layout-pdf`, `layout-validation` | Window open; comparison layouts need their sources | `StudioWindow.WorkspaceRibbon` | Implemented; named reusable presets tracked in #363 |
+| Workspace layout picker / Editing, Reading, Source editing, Proofreading, Full comparison, PDF 3-way, Validation | `layout-edit`, `layout-reading`, `layout-source`, `layout-proofreading`, `layout-compare`, `layout-pdf`, `layout-validation` | Window open; comparison layouts need their sources | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented; named reusable presets tracked in #363 |
 | Workspace layout picker / Maximize editor | `maximize-editor` | Window open | `StudioWindow.WorkspaceLayout` | Implemented |
-| Workspace layout picker / Save layout, Reset layout, Manage layouts | `layout-save`, `layout-reset`, `tool-docking` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
+| Workspace layout picker / Save layout, Reset layout, Manage layouts | `layout-save`, `layout-reset`, `tool-docking` | Window open | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
 | Workspace layout picker / Automatic panel layout, Resize and Balance source columns | `auto-panels`, `focus-source-divider`, `balance-source-columns` | Window open | `StudioWindow.WorkspaceRibbon` | Implemented |
 
 The picker shows the active layout's name and reduces to its icon in a narrow header. The Workspace group left the View tab.
@@ -32,9 +32,9 @@ The other header controls are unchanged from the V7.1 matrix.
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| View / Document / Start comparison | `mode-compare` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Header / Workspace layout picker / Full comparison, PDF 3-way | `layout-compare`, `layout-pdf` | Sources attached | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Compare / Batch / Return to editor | `mode-edit` | Comparison | `StudioWindow.WorkspaceRibbon` | Implemented |
+| View / Document / Start comparison | `mode-compare` | Window open, prompts for a missing original | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
+| Header / Workspace layout picker / Full comparison, PDF 3-way | `layout-compare`, `layout-pdf` | Sources attached | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
+| Compare / Batch / Return to editor | `mode-edit` | Revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout`, `StudioWindow.WorkspaceRibbon` | Implemented |
 
 | Compare / Comparison / Swap text panes | `swap-text-panes` | Comparison | `StudioWindow.RibbonCommands` | Implemented |
 

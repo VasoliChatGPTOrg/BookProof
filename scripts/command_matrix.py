@@ -46,6 +46,8 @@ PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
 QUEUE_COMMANDS = ROOT / 'src/BookProof.Review/ChangeQueueCommands.cs'
 QUEUE_PROJECTION = ('.. ChangeQueueCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
                     '            UiText.Lookup( command.TitleKey ), UiText.Compare, ChangeShortcut( command.Id ), Tone: CommandTone.Accent, Icon: command.Icon ) ),')
+LAYOUT_COMMANDS = ROOT / 'src/BookProof.Shell/LayoutCommands.cs'
+LAYOUT_PANEL = ROOT / 'src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs'
 COMPARISON_TOOLS = ROOT / 'src/BookProof.Review/ComparisonTools.cs'
 TOOL_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.SourceComparison.cs'
 COMPARISON_COMMANDS = ROOT / 'src/BookProof.Review/ComparisonCommands.cs'
@@ -267,6 +269,16 @@ def bound_pdf_commands(sources):
     return exact_module_bindings(PDF_COMMANDS, sources)
 
 
+def bound_layout_commands(sources):
+    """#646. The workspace layout picker places rows but Shell owns both presets and work modes."""
+    for path, method in ((EDITING_STARTUP, 'RegisterWorkspaceCommands'), (LAYOUT_PANEL, 'RegisterLayoutCommands')):
+        if not re.search(rf'^\s*{method}\(\);', without_comments(sources[path]), re.MULTILINE):
+            return set()
+    if not shared_router(sources, LAYOUT_COMMANDS, LAYOUT_PANEL):
+        return set()
+    return exact_module_bindings(LAYOUT_COMMANDS, sources)
+
+
 def comparison_registration(sources, command):
     for path, method in ((EDITING_STARTUP, 'RegisterComparisonCommands'), (PROBLEM_STARTUP, command)):
         if not re.search(rf'^\s*{method}\(\);', without_comments(sources[path]), re.MULTILINE):
@@ -427,6 +439,11 @@ def feature_entries():
                                             (QUEUE_COMMANDS, 'Grouping', 'Compare', False),
                                             (QUEUE_COMMANDS, 'Skipping', 'Compare', False),
                                             (QUEUE_COMMANDS, 'Reset', 'Compare', False),
+                                            (LAYOUT_COMMANDS, 'Presets', 'Workspace', False),
+                                            (LAYOUT_COMMANDS, 'Editing', 'Workspace', False),
+                                            (LAYOUT_COMMANDS, 'Comparison', 'Workspace', False),
+                                            (LAYOUT_COMMANDS, 'TwoSources', 'Compare', False),
+                                            (LAYOUT_COMMANDS, 'ThreeSources', 'Compare', False),
                                             (COMPARISON_TOOLS, 'Analysis', 'Compare', False),
                                             (COMPARISON_TOOLS, 'Appearance', 'Compare', False),
                                             (COMPARISON_TOOLS, 'Reports', 'Compare', False),
@@ -696,6 +713,8 @@ def rows():
         registrations.setdefault(PDF_COMMANDS, set()).update(commands)
     if commands := bound_queue_commands(sources):
         registrations.setdefault(QUEUE_COMMANDS, set()).update(commands)
+    if commands := bound_layout_commands(sources):
+        registrations.setdefault(LAYOUT_COMMANDS, set()).update(commands)
     if commands := bound_comparison_tools(sources):
         registrations.setdefault(COMPARISON_TOOLS, set()).update(commands)
     if commands := bound_comparison_commands(sources):

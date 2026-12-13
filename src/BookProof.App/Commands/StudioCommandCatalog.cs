@@ -13,6 +13,7 @@ using Vipl.BookProof.Reading;
 using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell;
 using Vipl.BookProof.Workspaces.Compare;
 
 namespace Vipl.BookProof.App.Commands;
@@ -141,11 +142,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ProofingSettingsCommands.Exceptions, UiText.Review ),
         .. FeatureEntries( ProofingCommands.Steps, UiText.Review ),
         new( "document-language", UiText.SetCurrentHTMLDocumentLanguage, UiText.Language, Icon: "typography" ),
-        new( "layout-edit", UiText.LoadSavedEditWorkspaceLayout, UiText.Workspace, Icon: "edit" ),
-        new( "layout-compare", UiText.LoadSavedCompareWorkspaceLayout, UiText.Workspace, Icon: "compare" ),
-        new( "layout-pdf", UiText.LoadSavedPDF3WayWorkspaceLayout, UiText.Workspace, Icon: "three-way" ),
-        new( "layout-save", UiText.SaveCurrentWorkspaceLayoutInThisProject, UiText.Workspace, Icon: "save" ),
-        new( "layout-reset", UiText.ResetCurrentWorkspaceLayoutToDefaults, UiText.Workspace, Icon: "reset-layout" ),
+        .. FeatureEntries( LayoutCommands.Presets, UiText.Workspace ),
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
         new( "tool-docking", UiText.DockFloatPinOrHideWorkspaceTools, UiText.Panels, Icon: "dock" ),
@@ -218,19 +215,19 @@ internal static class StudioCommandCatalog
         new( "export", UiText.ExportEPUB, UiText.File, Icon: "export-epub" ),
         new( "publication-readiness", UiText.PublicationReadinessCommandTitle, UiText.File, Icon: "validation" ),
         .. AutomationCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.WorkspaceAutomationTitle, Icon: command.Icon ) ),
-        new( "mode-edit", UiText.EditMode, UiText.Workspace, Icon: "edit" ),
+        .. FeatureEntries( LayoutCommands.Editing, UiText.Workspace ),
         new( "maximize-editor", UiText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
         new( "split-document-right", UiText.SplitRight, UiText.Workspace, Icon: "split" ),
         new( "split-document-down", UiText.SplitDown, UiText.Workspace, Icon: "split" ),
         new( "close-document-split", UiText.CloseSecondView, UiText.Workspace, Icon: "close" ),
         new( "float-document", UiText.FloatDocument, UiText.Workspace, Icon: "document" ),
         new( "redock-document", UiText.RedockDocument, UiText.Workspace, Icon: "dock" ),
-        new( "mode-compare", UiText.CompareMode, UiText.Workspace, Icon: "compare" ),
+        .. FeatureEntries( LayoutCommands.Comparison, UiText.Workspace ),
         .. StudioWorkspaces.Definitions,
-        new( "two-way", UiText.TwoWayComparison, UiText.Compare, Icon: "compare" ),
+        .. FeatureEntries( LayoutCommands.TwoSources, UiText.Compare ),
         new( "swap-text-panes", UiText.SwapTextPanes, UiText.Compare, Icon: "sync", RefreshOnContentChange: true ),
         .. ReferenceSourceCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.Compare, Icon: "layers" ) ),
-        new( "three-way", UiText.ThreeWayPDFComparison, UiText.Compare, Icon: "three-way" ),
+        .. FeatureEntries( LayoutCommands.ThreeSources, UiText.Compare ),
         .. FeatureEntries( ComparisonTools.Appearance, UiText.Compare ),
         new( "view-code", UiText.CodeViewHTMLXMLCSS, UiText.View, Icon: "code" ),
         new( "view-split", UiText.SplitViewCodeAndDesign, UiText.View, Icon: "split" ),

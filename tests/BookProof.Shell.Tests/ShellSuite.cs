@@ -139,6 +139,99 @@ internal sealed class ShellSuite : BookFixtureSuite
             second.Dispose();
             Check( !change.IsCurrent && view.Prepare( EditLayout ) is null );
         } );
+        // #646 and #357. Saving and resetting are separate operations, even in a revision-only session.
+        await Test( "A saved preset survives reset and mode shortcuts restore the complete source arrangement",
+            async () =>
+        {
+            EditingSession session = new();
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            LayoutCommands commands = new( scope.Find<ShellSession>, key => key );
+            List<string> applied = [];
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            commands.Register( router, Arrange, () => Task.FromResult( true ), Enter );
+            Check( await router.ExecuteAsync( "mode-edit" ) == "OpenARevisionEPUBFirst" );
+            Check( await router.ExecuteAsync( "layout-edit" ) == "OpenARevisionEPUBForTheEditLayout" );
+            Check( await router.ExecuteAsync( "layout-compare" ) == "OpenABookSourceBeforeUsingOrSavingA" );
+            Check( await router.ExecuteAsync( "layout-save" ) == "OpenABookSourceBeforeUsingOrSavingA" );
+            Check( applied.Count == 0 && !router.HasHandler( "layout-edit-other" ) );
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            Check( await router.ExecuteAsync( "layout-pdf" ) == "OpenOriginalRevisionAndPDFSourcesForThePDF" );
+            foreach ( var id in new[] { "layout-edit", "layout-compare", "layout-save", "layout-reset" } )
+            {
+                Check( await router.ExecuteAsync( id ) is null && applied.Last() == id );
+            }
+            var state = session.Workspace;
+            var version = session.ChangeVersion;
+            var preset = WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit );
+            preset.NavigatorPinned = !preset.NavigatorPinned;
+            LayoutCommands.Store( session, WorkspaceLayoutKind.Edit, preset );
+            var reset = LayoutCommands.Select( state, WorkspaceLayoutKind.Edit, true );
+            var saved = LayoutCommands.Select( state, WorkspaceLayoutKind.Edit, false );
+            Check( !reset.Saved && saved.Saved && saved.Preset.NavigatorPinned != reset.Preset.NavigatorPinned );
+            Check( session.ChangeVersion == version + 1 && ReferenceEquals( state.LayoutPresets[ WorkspaceLayoutKind.Edit ], preset ) );
+            state.OriginalReferenceHidden = true;
+            Check( await router.ExecuteAsync( "three-way" ) is null && state is { ThreeWay: true, OriginalReferenceHidden: false } );
+            state.OriginalReferenceHidden = true;
+            Check( await router.ExecuteAsync( "two-way" ) is null && state is { ThreeWay: false, OriginalReferenceHidden: false } );
+            Check( state.Mode == WorkMode.Compare && await router.ExecuteAsync( "mode-edit" ) is null && state.Mode == WorkMode.Edit );
+            return;
+
+            Task Arrange( string id )
+            {
+                applied.Add( id );
+                return Task.CompletedTask;
+            }
+
+            Task Enter( WorkMode mode )
+            {
+                session.Workspace.Mode = mode;
+                return Task.CompletedTask;
+            }
+        } );
+
+        // #646 and #648. A picker for a retired project must not change the next project's mode or publish a cancellation.
+        await Test( "Starting comparison ignores a replacement revision or view but accepts the requested original",
+            async () =>
+        {
+            EditingSession session = new();
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            using var first = new SessionScope<EditingSession>( factory, session );
+            using var second = new SessionScope<EditingSession>( factory, session );
+            var view = first.Find<ShellSession>()!;
+            LayoutCommands commands = new( () => view, key => key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            List<WorkMode> entered = [];
+            var cancelled = 0;
+            TaskCompletionSource choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            commands.Register( router,
+                _ => throw new InvalidOperationException(),
+                () => view.ComparisonReadyAsync( () => choice.Task, () => cancelled ++ ),
+                mode =>
+            {
+                entered.Add( mode );
+                return Task.CompletedTask;
+            } );
+
+            var pending = router.ExecuteAsync( "mode-compare" );
+            Check( !pending.IsCompleted );
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            choice.SetResult();
+            Check( await pending is null && entered.Count == 0 && cancelled == 0 );
+            Check( await router.ExecuteAsync( "mode-compare" ) is null && cancelled == 1 );
+            choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            pending = router.ExecuteAsync( "mode-compare" );
+            view = second.Find<ShellSession>()!;
+            first.Dispose();
+            choice.SetResult();
+            Check( await pending is null && entered.Count == 0 && cancelled == 1 );
+            choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            pending = router.ExecuteAsync( "mode-compare" );
+            session.SetBook( BookSide.Original, await BookAsync() );
+            choice.SetResult();
+            Check( await pending is null && entered.SequenceEqual( [ WorkMode.Compare ] ) );
+            Check( await view.ComparisonReadyAsync( () => throw new InvalidOperationException(), () => cancelled ++ ) );
+            Check( cancelled == 1 );
+        } );
         return Complete();
     }
 

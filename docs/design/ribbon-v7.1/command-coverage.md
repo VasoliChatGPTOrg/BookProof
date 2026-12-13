@@ -346,8 +346,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Sources / Scanned PDF / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
 | Sources / Scanned PDF / Remove source | `remove-pdf-source` | Comparison | `StudioWindow.Review` | Implemented [#318](https://github.com/VasoliChatGPTOrg/BookProof/issues/318) |
 | Sources / Source properties | `project-properties` | File command availability and unsaved-changes guard | `StudioWindow.ApplicationMenu / file command pipeline` | Implemented |
-| Comparison / 2-way | `two-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |
-| Comparison / 3-way | `three-way` | Required sources and current difference for review | `StudioWindow.WorkspaceLayout` | Implemented |
+| Comparison / 2-way | `two-way` | Window open | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
+| Comparison / 3-way | `three-way` | Window open | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Line-by-line reading / Uniform typography | `uniform-typography` | Original and revision in Compare | `ComparisonTools`, `StudioWindow.UniformComparison` | Implemented |
 | Line-by-line reading / Uniform typography settings | `uniform-typography-settings` | Original and revision in Compare | `ComparisonTools`, `StudioWindow.UniformComparison` | Implemented |
 | Comparison / Diff options / Text granularity | `diff-granularity` | Original and revision | `ComparisonCommands`, `StudioWindow.CompareOptions` | Implemented [#319](https://github.com/VasoliChatGPTOrg/BookProof/issues/319) |
@@ -378,7 +378,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
 | Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
 | Batch / Review report | `review-report` | Current comparison and no active file write | `ComparisonTools`, `StudioWindow.Review` | Implemented [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
-| Workspace and source lock / Return to editor | `mode-edit` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
+| Workspace and source lock / Return to editor | `mode-edit` | Revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace and source lock / Manual navigation | `sync-manual` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Lock navigation | `sync-locked` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Link original and revision | `sync-books` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
@@ -430,16 +430,16 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Panels / More panels / Source | `toggle-panel:source` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panels / More panels / Dictionaries | `toggle-panel:dictionaries` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
 | Panels / More panels / History | `toggle-panel:history` | Window open | `DockWorkspace / StudioWindow.RibbonPanels` | Implemented |
-| Workspace / Layout preset / Editing | `layout-edit` | Window, command-specific source or panel | `StudioWindow.WorkspaceLayout` | Implemented |
+| Workspace / Layout preset / Editing | `layout-edit` | Revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace / Layout preset / Reading | `layout-reading` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Workspace / Layout preset / Source editing | `layout-source` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Workspace / Layout preset / Proofreading | `layout-proofreading` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
-| Workspace / Layout preset / Full comparison | `layout-compare` | Window, command-specific source or panel | `StudioWindow.WorkspaceLayout` | Implemented |
+| Workspace / Layout preset / Full comparison | `layout-compare` | Original or revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Workspace / Layout preset / Validation | `layout-validation` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Workspace / Layout preset / Custom | `layout-custom` | Window, command-specific source or panel | `StudioWindow.RibbonCommands` | Implemented |
 | Workspace / Manage layouts | `tool-docking` | Registered tool pane | `StudioWindow.PanelToggles / DockWorkspace` | Implemented |
-| Workspace / Save layout | `layout-save` | Window, command-specific source or panel | `StudioWindow.WorkspaceLayout` | Implemented |
-| Workspace / Reset layout | `layout-reset` | Window, command-specific source or panel | `StudioWindow.WorkspaceLayout` | Implemented |
+| Workspace / Save layout | `layout-save` | Original or revision | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
+| Workspace / Reset layout | `layout-reset` | Window open | `LayoutCommands`, `StudioWindow.WorkspaceLayout` | Implemented |
 | Application theme / Follow system | `theme-system` | Application preference | `StudioAppearance / StudioThemes` | Implemented |
 | Application theme / Dark | `theme-dark` | Application preference | `StudioAppearance / StudioThemes` | Implemented |
 | Application theme / Light | `theme-light` | Application preference | `StudioAppearance / StudioThemes` | Implemented |
