@@ -822,7 +822,7 @@ internal sealed partial class GuiSuite
             }
         } );
 
-        // #646. All seven native shortcuts from e66726d5 must remain restricted to the focused source editor.
+        // #646. The seven native shortcuts from e66726d5 and manual completion must remain restricted to the focused source editor.
         Test( "Source shortcuts preserve their keys and modifiers without claiming the workspace",
             () =>
         {
@@ -835,6 +835,7 @@ internal sealed partial class GuiSuite
             Verify( "source-open-reference", Key.F12, ShortcutKeys.None );
             Verify( "source-find", Key.F, ShortcutKeys.Command );
             Verify( "source-replace", Key.H, ShortcutKeys.Command );
+            Verify( "source-complete", Key.Space, ShortcutKeys.Command );
             Check( definitions[ "source-collapse-folds" ].Shortcut is null );
             Check( definitions[ "source-expand-folds" ].Shortcut is null );
             return;

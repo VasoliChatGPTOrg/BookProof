@@ -197,6 +197,92 @@ internal sealed class SourceEditingSuite : BookFixtureSuite
             buffer.Discard();
             Check( view.Router.Unavailable( "source-wrap" ) is null );
         } );
+        // #407, #646 and TD-80. Retire only the outstanding keystroke, even if a manual request replaced it.
+        await WithEditor( "Disabling automatic completion cancels typing while a newer manual request stays current",
+            async ( view, session ) =>
+        {
+            using LatestOperation pending = new();
+            using var first = pending.Begin();
+            view.Source.TrackTyping( first );
+            await view.Execute( "source-auto-complete" );
+            Check( first.Token.IsCancellationRequested && session.Workspace.ManualCompletionOnly );
+            Check( view.Completion is [ "sr CompletionOnRequestOnly" ] );
+            await view.Execute( "source-auto-complete" );
+            Check( !session.Workspace.ManualCompletionOnly && view.Completion.Last() == "sr CompletionOfferedWhileTyping" );
+            using var older = pending.Begin();
+            view.Source.TrackTyping( older );
+            using var manual = pending.Begin();
+            await view.Execute( "source-auto-complete" );
+            Check( manual is { IsCurrent: true, Token.IsCancellationRequested: false } );
+            var draft = session.Open( BookSide.Revision, Path );
+            draft.Update( "<html" );
+            await view.Execute( "source-complete" );
+            Check( view.Completion.Last() == "suggest" && draft.Draft == "<html" );
+        } );
+
+        // #646. Opening CSS resolves the live revision. Completion never borrows a read-only or hidden editor.
+        await WithEditor( "Suggestions use a writable editor and opening CSS resolves the current stylesheet without opening drafts",
+            async ( view, session ) =>
+        {
+            const string unavailable = "sr SelectWritableRevisionXHTMLInCodeOrSplitFirst";
+            Check( await view.Router.ExecuteAsync( "stylesheet" ) == "sr ThisRevisionHasNoStylesheetResource" );
+            var resources = session.Project.After!.Resources;
+            resources.Add( "page.css", [ .. "p { color: red; }"u8 ] );
+            await view.Execute( "stylesheet" );
+            Check( view.Completion is [ "page.css" ] );
+            Check( resources.Remove( "page.css" ) && view.Router.Unavailable( "stylesheet" ) is not null );
+            view.Pdf = true;
+            Check( await view.Router.ExecuteAsync( "source-complete" ) == unavailable );
+            view.Pdf = false;
+            session.Workspace.ActiveSide = BookSide.Original;
+            Check( await view.Router.ExecuteAsync( "source-complete" ) == unavailable );
+            Check( view.Completion.Count == 1 && session.Buffers.Count == 0 );
+        } );
+        // #176 and #646. Menu availability must never create a buffer just to inspect an unopened chapter.
+        await WithEditor( "Language commands distinguish a live paragraph from the chapter root without opening a draft",
+            async ( view, session ) =>
+        {
+            var router = view.Router;
+            const string element = "element-language";
+            const string document = "document-language";
+            const string select = "sr SelectARevisionParagraphInDesignOrPlaceThe";
+            Check( router.Unavailable( element ) is null && router.Unavailable( document ) is null );
+            view.UsesCode = false;
+            session.Workspace.Editor = EditorView.Design;
+            Check( await router.ExecuteAsync( element ) == select );
+            await view.Execute( "language", document );
+            Check( view.Languages is [ "menu", "document" ] && session.Buffers.Count == 0 );
+            var buffer = session.Open( BookSide.Revision, Path );
+            view.Paragraph = new( BookSide.Revision, Path, 0, buffer.Revision );
+            await view.Execute( element );
+            Check( view.Languages.Last() == "element" );
+            buffer.Update( buffer.Draft + "\n" );
+            Check( await router.ExecuteAsync( element ) == select && router.Unavailable( document ) is null );
+            buffer.Update( "<html" );
+            Check( await router.ExecuteAsync( document ) == "sr FixTheActiveXHTMLDraftBeforeChangingItsLanguage" );
+            Check( view.Languages.Count == 3 && buffer.Draft == "<html" );
+        } );
+
+        // #176 and #646. Keep the inline selection guard and await the active language dialog.
+        await WithEditor( "Language detection follows the current selection and the editor waits for its own dialog",
+            async ( view, session ) =>
+        {
+            view.SelectionError = "select";
+            Check( await view.Router.ExecuteAsync( "detect-language" ) == "select" && view.Languages.Count == 0 );
+            view.SelectionError = null;
+            await view.Execute( "detect-language" );
+            TaskCompletionSource close = new();
+            view.LanguageDialog = close.Task;
+            var editing = view.Router.ExecuteAsync( "element-language" );
+            Check( !editing.IsCompleted && view.Languages is [ "detect", "element" ] );
+            close.SetResult();
+            Check( await editing is null );
+            view.Pdf = true;
+            Check( view.Router.Unavailable( "language" ) == "sr SelectAWritableRevisionXHTMLResourceFirst" );
+            view.Pdf = false;
+            session.Workspace.ActiveSide = BookSide.Original;
+            Check( view.Router.Unavailable( "document-language" ) == "sr SelectAWritableRevisionXHTMLResourceFirst" );
+        } );
         return Complete();
 
         Task WithEditor( string name, Func<Editor, EditingSession, Task> verify ) => Test( name,
@@ -231,9 +317,23 @@ internal sealed class SourceEditingSuite : BookFixtureSuite
         internal List<string> Transforms { get; } = [];
         internal List<SourceTagEdit> Tags { get; } = [];
 
+        internal SourceEditingSession Source { get; }
+        internal List<string> Completion { get; } = [];
+
+        internal bool UsesCode { get; set; } = true;
+        internal List<string> Languages { get; } = [];
+        internal ParagraphSelection? Paragraph { get; set; }
+        internal Task LanguageDialog { get; set; } = Task.CompletedTask;
+
         internal Editor( SessionScope<EditingSession> scope )
         {
-            var view = scope.Find<SourceEditingSession>();
+            var view = scope.Find<SourceEditingSession>()!;
+            Source = view;
+            SourceLanguageCommands languages = new( () => view, () => Pdf, () => UsesCode,
+                () => Paragraph, () => SelectionError, key => "sr " + key );
+            languages.Register( Router, () => Languages.Add( "menu" ), document => Language( document ? "document" : "element" ), () => Language( "detect" ) );
+            SourceCompletionCommands completion = new( () => view, ( _, path ) => Visible && !Pdf && path == Path, key => "sr " + key );
+            completion.Register( Router, () => Suggest( "suggest" ), Completion.Add, Suggest );
             SourceCommands commands = new( () => view, ( _, path ) => Visible && path == Path, () => Folds, key => "sr " + key );
             commands.Register( Router, Actions.Add, Navigate, Search );
             SourceTransformCommands transforms = new( () => view, () => Pdf, ( _, path ) => Visible && path == Path, () => SelectionError, key => "sr " + key );
@@ -256,6 +356,18 @@ internal sealed class SourceEditingSuite : BookFixtureSuite
             {
                 Check( await Router.ExecuteAsync( id ) is null, id );
             }
+        }
+
+        private Task Language( string action )
+        {
+            Languages.Add( action );
+            return LanguageDialog;
+        }
+
+        private Task Suggest( string action )
+        {
+            Completion.Add( action );
+            return Task.CompletedTask;
         }
 
         private Task Record( string action )

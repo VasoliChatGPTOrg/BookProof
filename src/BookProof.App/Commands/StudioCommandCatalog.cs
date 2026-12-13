@@ -92,7 +92,8 @@ internal static class StudioCommandCatalog
         {
             modifiers |= ShortcutKeys.Shift;
         }
-        return new( Enum.Parse<Key>( shortcut.Key.ToString() ), modifiers, ShortcutScope.Source );
+        var key = shortcut.Key == ConsoleKey.Spacebar ? Key.Space : Enum.Parse<Key>( shortcut.Key.ToString() );
+        return new( key, modifiers, ShortcutScope.Source );
     }
 
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
@@ -141,8 +142,8 @@ internal static class StudioCommandCatalog
         .. TableEditingCommands.Definitions,
         .. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),
-        new( "element-language", UiText.SetSelectedXHTMLElementLanguage, UiText.Language, Icon: "typography" ),
-        new( "detect-language", UiText.RibbonDetectLanguage, UiText.Review, Icon: "globe", RefreshOnContentChange: true ),
+        .. FeatureEntries( SourceLanguageCommands.Selection, UiText.Language ),
+        .. FeatureEntries( SourceLanguageCommands.Detection, UiText.Review, true ),
         .. FeatureEntries( ProofingCorrectionCommands.Exclusions, UiText.Review ),
         .. FeatureEntries( ProofingScanCommands.Providers, UiText.Review ),
         .. FeatureEntries( ProofingSettingsCommands.Preferences, UiText.Review ),
@@ -155,7 +156,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ProofingCorrectionCommands.Actions, UiText.Review ),
         .. FeatureEntries( ProofingSettingsCommands.Exceptions, UiText.Review ),
         .. FeatureEntries( ProofingCommands.Steps, UiText.Review ),
-        new( "document-language", UiText.SetCurrentHTMLDocumentLanguage, UiText.Language, Icon: "typography" ),
+        .. FeatureEntries( SourceLanguageCommands.Root, UiText.Language ),
         .. FeatureEntries( LayoutCommands.Presets, UiText.Workspace ),
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
@@ -165,7 +166,8 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),
         .. FeatureEntries( SourceTransformCommands.Formatting, UiText.EPUB ),
-        new( "source-complete", UiText.CompleteXHTMLNamesClassesIDsLinksAndResources, UiText.EPUB, new( Key.Space, ShortcutKeys.Command, Scope: ShortcutScope.Source ), Icon: "code" ),
+        .. SourceCompletionCommands.Manual.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.EPUB, EditorShortcut( SourceCompletionCommands.Shortcut ), Icon: command.Icon ) ),
         .. FeatureEntries( SourceTransformCommands.Tags, UiText.EPUB ),
         .. FeatureEntries( PdfCommands.Verification, UiText.Compare ),
         .. FeatureEntries( PdfCommands.Reference, UiText.PDF ),
@@ -174,7 +176,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ComparisonTools.Analysis, UiText.Compare ),
         .. FeatureEntries( SourceTransformCommands.Options, UiText.Source ),
         .. FeatureEntries( DocumentViewCommands.Wrap, UiText.Source ),
-        new( "source-auto-complete", UiText.CompleteWhileTypingCommand, UiText.Source, Icon: "code" ),
+        .. FeatureEntries( SourceCompletionCommands.Typing, UiText.Source ),
         .. FeatureEntries( DocumentViewCommands.Preferences, UiText.View ),
         .. FeatureEntries( DocumentViewCommands.Defaults, UiText.View ),
         .. FeatureEntries( BookmarkCommands.Definitions, UiText.View, true ),
@@ -296,7 +298,7 @@ internal static class StudioCommandCatalog
         new( "delete-style", UiText.DeleteStyle, UiText.Styles, Icon: "close" ),
         new( "book-themes", UiText.BookThemes, UiText.Styles, Icon: "stylesheet" ),
         new( "optimize-styles", UiText.OptimizeStyles, UiText.Styles, Icon: "stylesheet" ),
-        new( "stylesheet", UiText.OpenStylesheetSource, UiText.EPUB, Icon: "stylesheet", RefreshOnContentChange: true ),
+        .. FeatureEntries( SourceCompletionCommands.Styles, UiText.EPUB, true ),
         .. PanelEntries( PanelFocusCommands.Navigation, UiText.Panels ),
         new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),
         new( "show-notes", UiText.RibbonShowNotes, UiText.RibbonReferences, Icon: "list" ),

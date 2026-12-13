@@ -230,9 +230,9 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
 | Source / Edit HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
-| Source / Edit CSS | `stylesheet` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
+| Source / Edit CSS | `stylesheet` | Revision with a stylesheet | `SourceCompletionCommands`, `StudioWindow.SourceEditing` | Implemented |
 | Source / Word Wrap | `source-word-wrap` | Code or Split | `DocumentViewCommands` | Implemented [#345](https://github.com/VasoliChatGPTOrg/BookProof/issues/345) |
-| Source / Complete While Typing | `source-auto-complete` | Always (kept preference) | `StudioWindow.SourceEditing` | Implemented [#407](https://github.com/VasoliChatGPTOrg/BookProof/issues/407): typing `<`, `</`, a space or an opening quote inside a tag offers completion after a short pause; prose, comments, CDATA, declarations and read-only sources stay silent; `source-complete` always works |
+| Source / Complete While Typing | `source-auto-complete` | Source editing session (kept preference) | `SourceCompletionCommands`, `StudioWindow.SourceEditing` | Implemented [#407](https://github.com/VasoliChatGPTOrg/BookProof/issues/407): typing `<`, `</`, a space or an opening quote inside a tag offers completion after a short pause; prose, comments, CDATA, declarations and read-only sources stay silent; `source-complete` always works |
 | Source / Format Source Options | `source-format-options` | Writable XHTML or CSS | `SourceTransformCommands`, `StudioWindow.SourceLineFormatting` | Implemented [#346](https://github.com/VasoliChatGPTOrg/BookProof/issues/346) |
 | Source / Format source | `format-source` | Revision, active resource or pending drafts | `SourceTransformCommands`, `StudioWindow.SourceEditing` | Implemented |
 | Source / Clean HTML | `clean-html` | Revision, active resource or pending drafts | `SourceTransformCommands`, `StudioWindow.SourceEditing` | Implemented |
@@ -282,10 +282,10 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Checks / OCR errors | `proof-ocr` | Revision | `ProofingScanCommands`, `ProofingScan` | Implemented |
 | Checks / Proofing options | `proof-options` | Revision | `StudioWindow.EditProofingSettingsAsync` | Implemented |
 | Checks / Proofing rules | `proof-rules` | Revision | `StudioWindow.EditProofingRulesAsync` | Implemented |
-| Language / Selection language | `element-language` | Revision, selected text or active finding | `StudioWindow.ParagraphCommands` | Implemented |
-| Language / Selection language | `document-language` | Revision, selected text or active finding | `StudioWindow.Review` | Implemented |
+| Language / Selection language | `element-language` | Current XHTML element in Code or Design | `SourceLanguageCommands`, `StudioWindow.SourceEditing` | Implemented |
+| Language / Selection language | `document-language` | Writable revision XHTML | `SourceLanguageCommands`, `StudioWindow.SourceEditing` | Implemented |
 | Language / Selection language | `proof-no-language` | Revision | `ProofingCorrectionCommands` | Implemented |
-| Language / Detect language | `detect-language` | Revision | `StudioWindow.DetectLanguageAsync` | Implemented |
+| Language / Detect language | `detect-language` | Editable text selection in a revision EPUB | `SourceLanguageCommands`, `StudioWindow.LanguageDetection` | Implemented |
 | Language / Book languages | `book-languages` | Revision | `StudioWindow.Validation` | Implemented [#292](https://github.com/VasoliChatGPTOrg/BookProof/issues/292) |
 | Language / Manage languages | `manage-languages` | Revision | `StudioWindow.EditProofingLanguagesAsync` | Implemented |
 | Dictionaries / Add word / Project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |

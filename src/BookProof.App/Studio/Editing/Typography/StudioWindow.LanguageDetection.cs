@@ -2,10 +2,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? LanguageDetectionUnavailable() => Session.Project.After is not { IsEpub: true }
-        ? UiText.OpenARevisionEPUBFirst : InlineFormattingUnavailable();
-
-    private Task DetectLanguageAsync() => RunContentDialogAsync( "detect-language",
+    private Task DetectLanguageAsync() => RunContentDialogAsync( SourceLanguageCommands.Detect,
         async ( context, work ) =>
     {
         var input = context.Selection;

@@ -51,6 +51,8 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.Shell/ProjectFileCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
+                             ('BookProof.SourceEditing/SourceLanguageCommands', '('),
+                             ('BookProof.SourceEditing/SourceCompletionCommands', '('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
                              ('BookProof.Review/ChangeQueueCommands', '('),
@@ -133,6 +135,12 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Panels', 'refresh-outline', 'refresh-outline', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('Panels', 'auto-panels', 'auto-panels', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('View', 'collapse-ribbon', 'collapse-ribbon', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
+                ('Language', 'element-language', 'element-language', 1, 'BookProof.SourceEditing/SourceLanguageCommands.cs'),
+                ('Language', 'document-language', 'document-language', 1, 'BookProof.SourceEditing/SourceLanguageCommands.cs'),
+                ('Review', 'detect-language', 'detect-language', 1, 'BookProof.SourceEditing/SourceLanguageCommands.cs'),
+                ('EPUB', 'source-complete', 'source-complete', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
+                ('Source', 'source-auto-complete', 'source-auto-complete', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
+                ('EPUB', 'stylesheet', 'stylesheet', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
@@ -377,6 +385,25 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_tab_commands(edited))
+
+    def test_source_completion_and_language_need_exact_bindings_and_the_active_source_router(self):
+        # #646 and #632. A ribbon placement alone cannot activate a menu, a toggle or an editor shortcut.
+        panel, start = command_matrix.SOURCE_PANEL, command_matrix.EDITING_STARTUP
+        for owner, instance, names in ((command_matrix.SOURCE_COMPLETION, 'completion', ('Complete', 'Automatic', 'Stylesheet')),
+                                       (command_matrix.SOURCE_LANGUAGE, 'languages', ('Menu', 'Document', 'Element', 'Detect'))):
+            sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+            expected = {owner.stem + '.' + key for key in names}
+            self.assertEqual(expected, command_matrix.bound_source_bindings(sources, owner))
+            for name in names:
+                with self.subTest(handler=name):
+                    call = 'router.Register( ' + name + ','
+                    broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                    self.assertEqual(expected - {owner.stem + '.' + name},
+                                     command_matrix.bound_source_bindings({**sources, owner: broken}, owner))
+            for path, call in ((start, 'RegisterSourceCommands();'), (panel, instance + '.Register( _commandRouter,')):
+                with self.subTest(call=call):
+                    edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                    self.assertEqual(set(), command_matrix.bound_source_bindings(edited, owner))
 
     def test_source_transforms_need_their_own_handler_and_an_active_source_router(self):
         # #646 and #632. Navigation is on the same startup path but cannot supply the transform handlers.

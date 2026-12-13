@@ -1588,6 +1588,33 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Source suggestions, stylesheet navigation and language (#646, #407, #176, TD-80)
+
+SourceEditing registers manual completion, completion while typing and
+opening the first stylesheet. It owns their vocabulary and editor checks,
+preference changes, localized feedback and the source-only command key.
+The desktop translates Spacebar to the native Space key and owns the
+popup, document switch and focus. The ribbon keeps its existing target.
+
+A keystroke could still open a popup after switching to manual completion.
+The session cancels the specific typing ticket on that switch or disposal.
+A newer manual request and an ongoing import keep their own tickets.
+The GUI checks the old typing delay, draft, caret and shortcut. The package
+checks live CSS removal and editor access without creating buffers.
+
+The same package owns document and element language, the menu entry
+and language detection. Checking availability used to open the chapter.
+It now inspects the current draft if one exists. A Design selection must
+match the active path and revision. Native selection, dialogs and draft
+updates remain in the host. Code and Split share the existing active
+subview check with the content commands.
+
+Against `c67d7890` the affected desktop files go from 8,778 syntax
+tokens and 814 code lines to 8,468 and 779. Including SourceEditing
+gives 10,283 to 11,059 tokens and 964 to 1,044 lines. Both 95th
+percentiles stay at 27 tokens per line with four lines above the
+limit before and after.
+
 ### Project and source files, write availability and reports (#646, #471, #632)
 
 Shell owns eleven palette commands and the two additional report formats.

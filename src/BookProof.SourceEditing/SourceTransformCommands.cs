@@ -75,7 +75,7 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
     {
         if ( current()?.Editing is not { } session )
             return text( "WorkspaceNotIncluded" );
-        if ( pdfFocused() || !RevisionXhtml( session ) && !( allowCss && WritableStylesheet( session ) ) )
+        if ( pdfFocused() || !SourceEditingSession.RevisionXhtml( session ) && !( allowCss && WritableStylesheet( session ) ) )
             return text( "SelectAWritableRevisionXHTMLResourceFirst" );
         return ActiveBuffer( session )?.Error is null ? null : text( "FixTheInvalidSourceDraftBeforeTransformingIt" );
     }
@@ -84,20 +84,14 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
     {
         if ( current()?.Editing is not { } session )
             return text( "WorkspaceNotIncluded" );
-        if ( pdfFocused() || !HasMarkupEditor( session, hasEditor ) )
+        if ( pdfFocused() || !SourceEditingSession.HasMarkupEditor( session, hasEditor ) )
             return text( "SelectWritableRevisionXHTMLInCodeOrSplitFirst" );
         return ActiveBuffer( session )?.Error is null ? null : text( "FixTheInvalidSourceDraftBeforeChangingStructure" );
     }
 
-    public static bool HasMarkupEditor( EditingSession session, Func<BookSide, string, bool> hasEditor ) =>
-        session.Workspace is { Editor: not EditorView.Design, ActivePath: { } path } && RevisionXhtml( session ) && hasEditor( BookSide.Revision, path );
-
     public static bool WritableStylesheet( EditingSession session ) =>
         ActiveBuffer( session ) is { Side: BookSide.Revision, ReadOnly: false } buffer &&
         session.Project.After?.FindResource( buffer.Path )?.Group == ResourceGroup.Styles;
-
-    private static bool RevisionXhtml( EditingSession session ) => session.Workspace.ActiveSide == BookSide.Revision &&
-        session.Project.After?.FindDocument( session.Workspace.ActivePath ) is not null;
 
     private static SourceBuffer? ActiveBuffer( EditingSession session ) =>
         session.FindBuffer( session.Workspace.ActiveSide, session.Workspace.ActivePath );

@@ -39,6 +39,10 @@ TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
 LIST_COMMANDS = TABLE_COMMANDS.with_name('ListCommands.cs')
 SOURCE_COMMANDS = ROOT / 'src/BookProof.SourceEditing/SourceCommands.cs'
 SOURCE_TRANSFORMS = SOURCE_COMMANDS.with_name('SourceTransformCommands.cs')
+SOURCE_LANGUAGE = SOURCE_COMMANDS.with_name('SourceLanguageCommands.cs')
+SOURCE_COMPLETION = SOURCE_COMMANDS.with_name('SourceCompletionCommands.cs')
+COMPLETION_PROJECTION = ('.. SourceCompletionCommands.Manual.Select( command => new CommandDefinition( command.Id,\n'
+                         '            UiText.Lookup( command.TitleKey ), UiText.EPUB, EditorShortcut( SourceCompletionCommands.Shortcut ), Icon: command.Icon ) ),')
 SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,\n'
                      '            UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),')
 SOURCE_IDS = 'SourceCommands.Definitions'
@@ -417,6 +421,10 @@ def bound_source_commands(sources):
     return source_registration(sources, SOURCE_COMMANDS) and binds_every_id(sources[SOURCE_COMMANDS], 'Definitions')
 
 
+def bound_source_bindings(sources, owner):
+    return exact_module_bindings(owner, sources) if source_registration(sources, owner) else set()
+
+
 def bound_source_transforms(sources):
     return exact_module_bindings(SOURCE_TRANSFORMS, sources) if source_registration(sources, SOURCE_TRANSFORMS) else set()
 
@@ -533,6 +541,11 @@ def feature_entries():
                                             (SYNC_COMMANDS, 'Scrolling', 'Sync', False),
                                             (EPUB_COMMANDS, 'Insert', 'Insert', True),
                                             (EPUB_COMMANDS, 'Files', 'EPUB', False),
+                                            (SOURCE_LANGUAGE, 'Selection', 'Language', False),
+                                            (SOURCE_LANGUAGE, 'Detection', 'Review', True),
+                                            (SOURCE_LANGUAGE, 'Root', 'Language', False),
+                                            (SOURCE_COMPLETION, 'Typing', 'Source', False),
+                                            (SOURCE_COMPLETION, 'Styles', 'EPUB', True),
                                             (SOURCE_TRANSFORMS, 'Formatting', 'EPUB', False),
                                             (SOURCE_TRANSFORMS, 'Tags', 'EPUB', False),
                                             (SOURCE_TRANSFORMS, 'Options', 'Source', False),
@@ -595,6 +608,7 @@ def projected_commands():
         AUTOMATION_PROJECTION: ('AutomationCommands.Definitions', projection(AUTOMATION_PROJECTION, portable_commands(AUTOMATION_COMMANDS))),
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
+        COMPLETION_PROJECTION: ('SourceCompletionCommands.Manual', [(key, 'EPUB') for key in portable_commands(SOURCE_COMPLETION, 'Manual')]),
         SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
         QUEUE_PROJECTION: ('ChangeQueueCommands.Navigation', [(key, 'Compare') for key in portable_commands(QUEUE_COMMANDS, 'Navigation')]),
         SCAN_PROJECTION: ('ProofingScanCommands.Combined', [(key, 'Review') for key in portable_commands(PROOFING_SCAN, 'Combined')]),
@@ -802,6 +816,9 @@ def rows():
         registrations.setdefault(PROOFING_SETTINGS, set()).update(commands)
     if bound_table_commands(sources):
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
+    for owner in (SOURCE_COMPLETION, SOURCE_LANGUAGE):
+        if commands := bound_source_bindings(sources, owner):
+            registrations.setdefault(owner, set()).update(commands)
     if commands := bound_source_transforms(sources):
         registrations.setdefault(SOURCE_TRANSFORMS, set()).update(commands)
     if bound_source_commands(sources):

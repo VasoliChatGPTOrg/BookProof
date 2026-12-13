@@ -200,6 +200,14 @@ def document_tab_keys():
     return module_command_keys('BookProof.DocumentSurfaces/DocumentTabCommands.cs')
 
 
+def source_language_keys():
+    return module_command_keys('BookProof.SourceEditing/SourceLanguageCommands.cs')
+
+
+def source_completion_keys():
+    return module_command_keys('BookProof.SourceEditing/SourceCompletionCommands.cs')
+
+
 def source_transform_keys():
     return module_command_keys('BookProof.SourceEditing/SourceTransformCommands.cs')
 
@@ -279,7 +287,7 @@ DYNAMIC_KEY_RULES = {
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_correction_keys, proofing_scan_keys,
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
-               workspace_command_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
+               workspace_command_keys, source_completion_keys, source_language_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
                document_tab_keys, pdf_command_keys, epub_file_command_keys,
                synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, project_file_keys),
 }
@@ -417,6 +425,22 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'PreviousDocumentTab', 'NextDocumentTab', 'MoveCurrentDocumentTabLeft', 'MoveCurrentDocumentTabRight',
                           'CloseCurrentDocumentTab', 'PinTab', 'WorkspaceNotIncluded', 'OpenAnotherDocumentToSwitchTabs',
                           'SelectAnOpenBookDocumentToReorder', 'SelectAnOpenBookDocumentToClose', 'MoveOnlyBetweenUnpinnedTabs'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_source_language_localizes_titles_targets_and_draft_errors(self):
+        # #646 and #176. Require a specific reason for each unavailable language target.
+        keys = source_language_keys()
+        self.assertEqual({'SetSelectedXHTMLElementLanguage', 'SetCurrentHTMLDocumentLanguage', 'RibbonDetectLanguage',
+                          'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'SelectAWritableRevisionXHTMLResourceFirst',
+                          'FixTheActiveXHTMLDraftBeforeChangingItsLanguage', 'SelectARevisionParagraphInDesignOrPlaceThe'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_source_completion_localizes_titles_preferences_and_refusals(self):
+        # #646 and #407. Both preference announcements are shown without opening a dialog.
+        keys = source_completion_keys()
+        self.assertEqual({'CompleteXHTMLNamesClassesIDsLinksAndResources', 'CompleteWhileTypingCommand', 'OpenStylesheetSource',
+                          'WorkspaceNotIncluded', 'ThisRevisionHasNoStylesheetResource', 'SelectWritableRevisionXHTMLInCodeOrSplitFirst',
+                          'CompletionOnRequestOnly', 'CompletionOfferedWhileTyping'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_source_editing_localizes_each_transform_and_draft_refusal(self):

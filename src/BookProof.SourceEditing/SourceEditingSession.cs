@@ -12,6 +12,8 @@ public readonly record struct SourceFolds( bool Current, bool HasRegions, string
 
 public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
 {
+    private LatestOperation.Ticket _typing;
+
     internal EditingSession? Editing { get; private set; }
 
     private ( Book Book, long Revision, BookResource Resource )? _active;
@@ -22,9 +24,26 @@ public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
 
     public void Dispose()
     {
+        CancelTyping();
         _active = null;
         Editing = null;
     }
+
+    /// <summary>Only the current typing request can be retired by the preference. A later manual completion has a different ticket.</summary>
+    public void TrackTyping( LatestOperation.Ticket request ) => _typing = request;
+
+    internal void CancelTyping()
+    {
+        var previous = _typing;
+        _typing = default;
+        previous.Dispose();
+    }
+
+    internal static bool HasMarkupEditor( EditingSession session, Func<BookSide, string, bool> hasEditor ) =>
+        session.Workspace is { Editor: not EditorView.Design, ActivePath: { } path } && RevisionXhtml( session ) && hasEditor( BookSide.Revision, path );
+
+    internal static bool RevisionXhtml( EditingSession session ) => session.Workspace.ActiveSide == BookSide.Revision &&
+        session.Project.After?.FindDocument( session.Workspace.ActivePath ) is not null;
 
     // A palette refresh checks nine commands. Resolve the spine position and media type once for the active resource.
     private BookResource? ActiveResource( Book? book, string path )

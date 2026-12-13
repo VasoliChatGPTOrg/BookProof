@@ -99,6 +99,31 @@ internal sealed partial class GuiSuite
         }
     } );
 
+    // #407 and #646. A keystroke queued before manual-only mode must not open suggestions after the switch.
+    private void PendingTypingCompletion() => Test( "Manual completion cancels an already queued typing popup without cancelling the shortcut",
+        () =>
+    {
+        var ( studio, book, editor ) = OpenNavigationCode();
+        var before = editor.Text;
+        var end = before.LastIndexOf( "</body>", StringComparison.Ordinal );
+        editor.CaretOffset = end;
+        editor.TextArea.Focus();
+        Dispatcher.UIThread.RunJobs();
+        studio.KeyTextInput( "<" );
+        var pending = studio.TypingCompletionTask;
+        Check( !pending.IsCompleted );
+        Execute( studio, "source-auto-complete" );
+        WaitForUi( () => pending.IsCompleted );
+        Dispatcher.UIThread.RunJobs();
+        Check( studio.State.ManualCompletionOnly && studio.ActiveSourceCompletion is null );
+        Check( editor.Text == before.Insert( end, "<" ) && editor.CaretOffset == end + 1 );
+        KeyStroke( studio, Key.Space, CommandKey, PhysicalKey.Space, " " );
+        WaitForUi( () => studio.ActiveSourceCompletion is not null );
+        Check( studio.ActiveSourceCompletion is not null && book.GetDocumentSource( "book.xhtml" ) == before );
+        studio.ActiveSourceCompletion?.Close();
+        studio.CloseTestSession();
+    } );
+
     // TD-80 (proposed in #527, docs/design/ARCHITECTURE-AUDIT-527.md): typing completion took its ticket from the one
     // cancellation slot of the source-changing command workflows, so a keystroke in Code during a workflow's worker phase
     // cancelled that workflow without any status. Completion now has its own slot, and the command keeps running to its end.

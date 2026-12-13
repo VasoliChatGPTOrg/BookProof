@@ -139,6 +139,7 @@ internal sealed partial class GuiSuite : IDisposable
         PrintCoverInspector();
         PrintProfileFindingsAndParagraphCss();
         TypingCompletion();
+        PendingTypingCompletion();
         TypingCompletionDuringCommandWorkflow();
         StylesheetCompletion();
         PackageCompletion();
