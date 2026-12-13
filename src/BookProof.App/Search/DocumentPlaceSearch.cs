@@ -12,32 +12,8 @@ internal static class DocumentPlaceSearch
     internal static void Register( IServiceCollection services )
     {
         services.AddSingleton( provider => Compose( provider.GetServices<PlaceSearchProvider>() ) );
-        services.AddSingleton( provider => Text( provider.GetRequiredService<DocumentSearch>() ) );
+        services.AddSingleton( provider => DocumentPlaceProviders.Text( provider.GetRequiredService<DocumentSearch>().FindAsync, FindResults.Location ) );
         services.AddSingleton<SearchText>( ( key, values ) => UiText.Format( UiText.Lookup( key ), values ) );
-        services.AddSingleton( provider => Changes( provider.GetRequiredService<ReviewAnalysis>() ) );
+        services.AddSingleton( provider => DocumentPlaceProviders.Changes( provider.GetRequiredService<ReviewAnalysis>(), FindResults.ChangeLabel ) );
     }
-
-    private static PlaceSearchProvider Text( DocumentSearch search ) =>
-        new( SearchCategory.Text,
-            async ( session, request, limit, ct ) =>
-        {
-            var snapshot = await search.FindAsync( session, request, ct );
-            return [ .. snapshot.Result.Matches
-                .Take( limit )
-                .Select( match => new PlaceMatch( SearchCategory.Text, match.Excerpt, FindResults.Location( match ), match )
-                {
-                    SearchedBooks = snapshot.Books
-                } ) ];
-        } );
-
-    private static PlaceSearchProvider Changes( ReviewAnalysis review ) =>
-        new( SearchCategory.Changes,
-            ( session, request, limit, ct ) =>
-        {
-            ct.ThrowIfCancellationRequested();
-            IReadOnlyList<PlaceMatch> results = review.Comparison is { } comparison
-                ? SearchEverywhere.Changes( comparison.Changes, ChangeTypeText.Scope( session.Project.Options.Scope ), request.Query, limit )
-                : [];
-            return Task.FromResult( results );
-        } );
 }

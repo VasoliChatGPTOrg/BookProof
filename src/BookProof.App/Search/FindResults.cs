@@ -7,8 +7,15 @@ internal static class FindResults
 {
     internal static FindPanelResult[] SourceRows( SourceSearchResult result ) => [ .. result.Matches.Select( match => new FindPanelResult( match.Excerpt, Location( match ), match ) ) ];
 
-    internal static FindPanelResult[] ChangeRows( IEnumerable<TextChange> changes, string scope )
-        => [ .. changes.Select( change => new FindPanelResult( change.BeforeText + " → " + change.AfterText, UiText.Format( UiText.FindChangeLocation, change.Number, change.Category, scope ), change ) ) ];
+    internal static ( string Title, string Detail ) ChangeLabel( TextChange change, TextScope scope ) =>
+        ( change.BeforeText + " → " + change.AfterText, UiText.Format( UiText.FindChangeLocation, change.Number, change.Category, ChangeTypeText.Scope( scope ) ) );
+
+    internal static FindPanelResult[] ChangeRows( IEnumerable<TextChange> changes, TextScope scope ) =>
+        [ .. changes.Select( change =>
+        {
+            var ( title, detail ) = ChangeLabel( change, scope );
+            return new FindPanelResult( title, detail, change );
+        } ) ];
 
     /// <summary>The source, line and column of a match, with its Design block and offset when the match maps to one.</summary>
     internal static string Location( SourceSearchMatch match )

@@ -88,6 +88,17 @@ internal sealed partial class GuiSuite
         } );
     }
 
+    private static ( Task Search, CommandPaletteWindow Palette ) FindPlacesInPalette( StudioWindow studio, SearchCategory category, string query )
+    {
+        var search = studio.ExecuteAsync( "search-everywhere" );
+        Dispatcher.UIThread.RunJobs();
+        var palette = studio.ActiveCommandPalette!;
+        palette.Categories!.SelectedIndex = ( int ) category;
+        palette.Query.Text = query;
+        Pump( () => palette.SearchTask );
+        return ( search, palette );
+    }
+
     private void SearchContributions()
     {
         // #647 and #223 (0a615f82, 84bf36b9). A place can remain visible after a peer changes the draft.
@@ -101,12 +112,7 @@ internal sealed partial class GuiSuite
                 var book = studio.Session.Project.After!;
                 var before = Snapshot( book );
                 var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-                var search = studio.ExecuteAsync( "search-everywhere" );
-                Dispatcher.UIThread.RunJobs();
-                var palette = studio.ActiveCommandPalette!;
-                palette.Categories!.SelectedIndex = ( int ) SearchCategory.Structure;
-                palette.Query.Text = "editorial";
-                Pump( () => palette.SearchTask );
+                var ( search, palette ) = FindPlacesInPalette( studio, SearchCategory.Structure, "editorial" );
                 var place = palette.Results.Items.OfType<PlaceMatch>().First( item => item.Target is DocumentLocation { Path: "book.xhtml" } );
                 const string draft = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>New</title></head><body><p>New text</p></body></html>";
                 studio.Session.UpdateDraft( buffer, draft );
@@ -121,6 +127,30 @@ internal sealed partial class GuiSuite
             {
                 studio.CloseTestSession();
             }
+        } );
+
+        // #647 and #223 (84bf36b9, 1d6ced3b). A matching fingerprint cannot authorize navigation after the comparison changed.
+        Test( "Search Everywhere refuses a comparison result when its options change before opening",
+            () =>
+        {
+            var studio = OpenBooks( Sample( "original.html" ), Sample( "revision.epub" ) );
+            Execute( studio, "mode-compare" );
+            var changes = Find<ListBox>( studio, "StudioChanges" );
+            changes.SelectedItem = null;
+            var original = Snapshot( studio.Session.Project.Before! );
+            var ( search, palette ) = FindPlacesInPalette( studio, SearchCategory.Changes, "1792" );
+            var match = palette.Results.Items.OfType<PlaceMatch>().First( item => item.Target is TextChange );
+            var options = studio.Session.Project.Options;
+            Check( studio.Session.ChangeComparisonOptions( options with
+            {
+                IgnoreWhitespace = !options.IgnoreWhitespace
+            } ) );
+            var selection = changes.SelectedItem;
+            palette.Close( match );
+            Pump( search );
+            Check( studio.GlobalStatus.Text == UiText.SearchEverywherePlaceUnavailable, "An obsolete comparison opened a search result" );
+            Check( ReferenceEquals( selection, changes.SelectedItem ) && !studio.Session.HasDrafts );
+            Check( Preserved( studio.Session.Project.Before!, original ) );
         } );
 
         // #647/#223: edition order cannot change All. A provider completing after cancellation cannot

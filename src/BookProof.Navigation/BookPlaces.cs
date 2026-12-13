@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Navigation;
 /// <summary>Read-only targets in the current pair of books. Only the host dispatcher reads live drafts.</summary>
 internal sealed class BookPlaces( SearchText text )
 {
-    private static bool Matches( string? value, string query ) => value?.Contains( query, StringComparison.CurrentCultureIgnoreCase ) == true;
+    internal static bool Matches( string? value, string query ) => value?.Contains( query, StringComparison.CurrentCultureIgnoreCase ) == true;
 
     internal Task<IReadOnlyList<PlaceMatch>> StructureAsync( EditingSession session, SearchRequest request, int limit, CancellationToken ct )
     {
@@ -82,6 +82,6 @@ internal sealed class BookPlaces( SearchText text )
         }
     }
 
-    private static bool HasResource( EditingSession session, Book book, BookSide side, string path ) =>
+    internal static bool HasResource( EditingSession session, Book book, BookSide side, string path ) =>
         ReferenceEquals( session.BookFor( side ), book ) && book.Resources.ContainsKey( path );
 }

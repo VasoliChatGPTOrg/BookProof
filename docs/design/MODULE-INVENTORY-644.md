@@ -1393,11 +1393,17 @@ orders installed providers by category, skips absent categories and can
 run with Actions alone. It refuses duplicate and reserved categories.
 
 Each provider receives the editing session, request, group limit and
-cancellation token. The shell checks cancellation between providers and
-keeps the existing navigation targets. The rendered text provider returns
-the books searched along with each match so stale locations can still be
-detected before navigation (#223). The text and comparison adapters
-remain in the app's Search namespace.
+cancellation token. The shell checks cancellation between providers.
+Navigation offers Text and Changes independently to hosts that have a
+search worker or a comparison. Studio supplies those services and the
+same localized labels it uses in Find. A host that needs only Structure
+and Files can still omit both services.
+
+Text rejects results from a replaced book before publication. Each hit
+retains its searched books and checks the target resource again before
+the shell opens a buffer (#223). Changes checks the books, comparison
+options and exact comparison instance. An old result cannot clear the
+filter or select a row in a later comparison with the same fingerprint.
 
 `BookProof.Module.Navigation` supplies Structure and Files to both Studio
 hosts. It references Composition, Core and Ribbon.Contracts. It can run
@@ -1423,6 +1429,13 @@ including the new providers, the totals rise from 3,607 to 4,138 tokens
 and 427 to 497 code lines. The 95th percentile drops from 27 to 26.
 The contract change affects nine packages. A subsequent edit confined
 to the Navigation provider or its tests changes only Navigation.
+
+Moving Text and Changes from the host at `4b9587ed` reduces the affected
+host files from 3,361 to 3,110 syntax tokens and from 430 to 409 code
+lines. The 95th percentile drops from 26 to 25 tokens per line. Across
+all affected production files, the totals rise from 4,022 to 4,294
+tokens and 505 to 541 code lines with the new validity checks. The 95th
+percentile stays at 25. Only Navigation changes package version.
 
 ### Status fields (#647)
 

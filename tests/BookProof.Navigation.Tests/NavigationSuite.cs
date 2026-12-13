@@ -94,13 +94,15 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
             Check( session is { HasDrafts: false, CanUndo: false } );
         } );
 
-        // #647. A cancelled query cannot start another scan or return the preceding query's results.
-        await Test( "Both book providers respect zero limits and cancellation before opening documents",
+        // #647 (1d6ced3b). A cancelled query cannot start another scan or return the preceding query's results.
+        await Test( "All four place providers respect zero limits and cancellation before opening documents",
             async () =>
         {
             using CancellationTokenSource cancelled = new();
             await cancelled.CancelAsync();
-            foreach ( var find in providers.Values.Select( provider => provider.FindAsync ) )
+            using ReviewAnalysis review = new();
+            var text = DocumentPlaceProviders.Text( ( _, _, _ ) => throw new InvalidOperationException( "Unexpected scan" ), _ => Chapter );
+            foreach ( var find in providers.Values.Append( text ).Append( Comparisons( review ) ).Select( provider => provider.FindAsync ) )
             {
                 Check( ( await find( session, Query( "book" ), 0, CancellationToken.None ) ).Count == 0 );
                 try
@@ -116,6 +118,7 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
         } );
         await FindSessions( available.GetRequiredService<IServiceScopeFactory>() );
         await CommandBindings( available.GetRequiredService<IServiceScopeFactory>() );
+        await ProviderChecks();
         return Complete();
     }
 }

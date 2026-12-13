@@ -147,7 +147,7 @@ public sealed partial class StudioWindow
     {
         if ( request.Scope == FindScope.Changes )
         {
-            var changes = FindResults.ChangeRows( _navigation.Changes.Results.Items.OfType<TextChange>(), ContentScopeLabel( Session.Project.Options.Scope ) );
+            var changes = FindResults.ChangeRows( _navigation.Changes.Results.Items.OfType<TextChange>(), Session.Project.Options.Scope );
             var filter = _navigation.Changes.Filter.SelectedItem;
             _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
             return;
