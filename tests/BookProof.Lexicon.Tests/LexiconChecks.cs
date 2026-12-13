@@ -600,6 +600,7 @@ internal static partial class LexiconChecks
         await Test( "Saved dictionary paths keep their first language across upgrades", () => InLexiconFolder( SavedSources ) );
 
         await Test( "StarDict articles retain words and literal text without leaking markup attributes", () => InLexiconFolder( ArticleText ) );
+        await Test( "Lookup skips script and style contents in selections and dictionary articles", HiddenContents );
         await Test( "Offline and explicit online lookup reject invalid words without opening a dictionary page", InvalidWordLookup );
         await Test( "Lookup rows and partial failures use the current dictionary language", LocalizedRows );
 

@@ -51,6 +51,39 @@ internal static partial class LexiconChecks
         Check( !row.Contains( "hidden", StringComparison.Ordinal ) );
     }
 
+    // #653 and #440 extend 15f9df66. Neither a reader's query nor an attributed
+    // article should include executable text or style rules, even across inline runs.
+    private static Task HiddenContents()
+    {
+        const string markup = """
+            <x:style media="a > b">.hidden { color: red }<!-- </x:style> --> private</x:style>
+            <script><![CDATA[let test = "</script>";]]> secret</script>
+            <p>co<script>if (a < b) log(a)</script>op<STYLE>body {}</STYLE>erate</p>
+            """;
+        var start = markup.IndexOf( "co<script>", StringComparison.Ordinal );
+        Check( LexicalLookup.LocateInMarkup( markup, markup.Length, 0 ) == ( "cooperate", start ) );
+        foreach ( var hidden in new[]
+        {
+            "hidden", "private", "let", "secret", "log", "body"
+        } )
+        {
+            var offset = markup.IndexOf( hidden, StringComparison.Ordinal );
+            Check( offset >= 0 && LexicalLookup.LocateInMarkup( markup, offset, offset ) is null );
+            Check( LexicalLookup.LocateInMarkup( markup, offset, offset + hidden.Length ) is null );
+        }
+
+        const string after = "<script src='file.js'/><style/><p>&#114;eč</p>";
+        Check( LexicalLookup.LocateInMarkup( after, 0, after.Length ) == ( "reč", after.IndexOf( '&' ) ) );
+        const string draft = "<script>private</scripted>still hidden";
+        Check( LexicalLookup.LocateInMarkup( draft, 0, draft.Length ) is null );
+
+        LexicalDictionaryInfo info = new( "Test", "en", 1, "", "", "example.ifo" );
+        LexicalEntry entry = new( "word", [ new( LexicalTextKind.Html, markup ) ] );
+        var row = DictionaryLookupText.Row( new LexicalMatch( info, entry, LexicalMatchKind.Exact ) );
+        Check( row.ReplaceLineEndings( "\n" ).EndsWith( "\ncooperate", StringComparison.Ordinal ) );
+        return Task.CompletedTask;
+    }
+
     // #653 and #521: a language switch must refresh captions and diagnostics, leaving imported text unchanged.
     private static Task LocalizedRows()
     {
