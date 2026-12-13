@@ -263,6 +263,29 @@ def write_references(root, composition):
         shutil.copy2(settings, work / 'BookProof.Integrated.slnx.DotSettings')
 
 
+def package_document_error(archive, metadata):
+    """Check the actual distribution files even when the package matches its receipt."""
+    readmes = metadata.findall('{*}readme')
+    if len(readmes) != 1 or readmes[0].text != PurePosixPath(PACKAGE_DOCUMENTS[0]).name:
+        return 'expected one manifest readme pointing to the packaged README'
+
+    licenses = metadata.findall('{*}license')
+    expression = ET.parse(ROOT / 'Directory.Build.props').findtext('PropertyGroup/PackageLicenseExpression')
+    if (not expression or len(licenses) != 1 or licenses[0].get('type') != 'expression'
+            or licenses[0].text != expression):
+        return 'expected the repository license expression in the manifest'
+
+    for source in PACKAGE_DOCUMENTS:
+        name = PurePosixPath(source).name
+        entries = [item for item in archive.infolist() if item.filename.casefold() == name.casefold()]
+        if len(entries) != 1 or entries[0].filename != name:
+            return f'expected one root package document {name}'
+        expected = (ROOT / source).read_bytes()
+        if not expected or entries[0].file_size != len(expected) or archive.read(entries[0]) != expected:
+            return f'package document {name} differs from {source}'
+    return None
+
+
 def package_matches(path, module, source_commit):
     with zipfile.ZipFile(path) as archive:
         members = archive.infolist()
@@ -274,12 +297,14 @@ def package_matches(path, module, source_commit):
             if len(entries) != 1 or entries[0].file_size == 0:
                 print(f'{path.name}: expected one nonempty package asset {asset}', flush=True)
                 return False
-        root = ET.fromstring(archive.read(names[0]))
-    metadata = root.find('{*}metadata')
-    if (metadata is None
-            or metadata.findtext('{*}id', '').lower() != module['id'].lower()
-            or metadata.findtext('{*}version', '').lower() != module['version'].lower()):
-        return False
+        metadata = ET.fromstring(archive.read(names[0])).find('{*}metadata')
+        if (metadata is None
+                or metadata.findtext('{*}id', '').lower() != module['id'].lower()
+                or metadata.findtext('{*}version', '').lower() != module['version'].lower()):
+            return False
+        if error := package_document_error(archive, metadata):
+            print(f'{path.name}: {error}', flush=True)
+            return False
     repository = metadata.find('{*}repository')
     if (repository is None or repository.get('type') != 'git'
             or repository.get('url') != SOURCE_REPOSITORY or repository.get('commit') != source_commit):

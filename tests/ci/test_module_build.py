@@ -39,6 +39,26 @@ def package_repository(commit, url=SOURCE_REPOSITORY):
     return f'<repository type="git" url="{url}" commit="{commit}"/>'
 
 
+# #663, eb410589. Give the existing analyzer, origin, dependency and matrix fixtures
+# the same package documents as dotnet pack. Keep each test's own manifest evidence.
+NOTICE_METADATA = '<readme>README.md</readme><license type="expression">AGPL-3.0-only</license>'
+
+
+def package_documents():
+    return {Path(source).name: (ROOT / source).read_bytes() for source in PACKAGE_DOCUMENTS}
+
+
+def write_package(archive, package_id, version, repository, *, name=None, dependencies='',
+                  documents=None, notices=NOTICE_METADATA):
+    contents = package_documents() if documents is None else documents
+    for filename, data in contents.items():
+        archive.writestr(filename, data)
+    namespace = ' xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"' if dependencies else ''
+    archive.writestr((name or package_id) + '.nuspec',
+                     f'<package{namespace}><metadata><id>{package_id}</id><version>{version}</version>'
+                     f'{repository}{notices}{dependencies}</metadata></package>')
+
+
 RIBBON_WORKSPACES = {'Publishing', 'Automation'}
 
 
@@ -535,6 +555,36 @@ class ModuleBuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(verified_receipt(Path(tmp) / 'missing.nupkg', Path(tmp) / 'missing.json', m, {}))
 
+    def test_receipt_requires_the_exact_package_documents_and_license(self):
+        # #663 extends eb410589. A valid digest cannot compensate for missing or changed
+        # notices, colliding archive entries, or a nuspec that points to a different license.
+        entry = module('Example')
+        planned = plan({'schema': 1, 'modules': [entry]}, inputs([entry]))['modules'][0]
+        documents = package_documents()
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / package_name(planned)
+            receipt = package.with_suffix('.nupkg.json')
+
+            def accepts(files, metadata=NOTICE_METADATA):
+                with zipfile.ZipFile(package, 'w') as archive:
+                    write_package(archive, planned['id'], planned['version'], package_repository(FIRST_COMMIT),
+                                  documents=files, notices=metadata)
+                receipt.write_text(json.dumps({'fingerprint': planned['fingerprint'], 'sha256': file_sha(package),
+                                               'source_commit': FIRST_COMMIT, 'tested_dependencies': {}}))
+                return verified_receipt(package, receipt, planned, {}) is not None
+
+            self.assertTrue(accepts(documents))
+            for name in documents:
+                with self.subTest(document=name):
+                    self.assertFalse(accepts({key: data for key, data in documents.items() if key != name}))
+                    self.assertFalse(accepts({**documents, name: b'out of date'}))
+                    self.assertFalse(accepts({**documents, name.lower(): b'conflicting copy'}))
+            for invalid in ('', NOTICE_METADATA.replace('README.md', 'other.md'),
+                            NOTICE_METADATA.replace('AGPL-3.0-only', 'MIT'),
+                            NOTICE_METADATA.replace('expression', 'file'), NOTICE_METADATA * 2):
+                with self.subTest(metadata=invalid):
+                    self.assertFalse(accepts(documents, invalid))
+
     def test_receipt_requires_the_declared_analyzer_asset(self):
         # #663: a matching package ID and receipt cannot substitute for the installable analyzer.
         candidate = module('Generators')
@@ -550,9 +600,8 @@ class ModuleBuildTests(unittest.TestCase):
                     (expected, b'assembly', True)):
                 with self.subTest(path=path, size=len(data)):
                     with zipfile.ZipFile(package, 'w') as archive:
-                        archive.writestr('Generators.nuspec',
-                                         f'<package><metadata><id>{planned["id"]}</id><version>{planned["version"]}</version>'
-                                         f'{package_repository(FIRST_COMMIT)}</metadata></package>')
+                        write_package(archive, planned['id'], planned['version'], package_repository(FIRST_COMMIT),
+                                      name='Generators')
                         if path:
                             archive.writestr(path, data)
                     receipt.write_text(json.dumps({'fingerprint': planned['fingerprint'], 'sha256': file_sha(package),
@@ -570,8 +619,7 @@ class ModuleBuildTests(unittest.TestCase):
                                          (package_repository(FIRST_COMMIT), True)):
                 with self.subTest(repository=repository):
                     with zipfile.ZipFile(package, 'w') as archive:
-                        archive.writestr('A.nuspec', f'<package><metadata><id>{planned["id"]}</id>'
-                                         f'<version>{planned["version"]}</version>{repository}</metadata></package>')
+                        write_package(archive, planned['id'], planned['version'], repository, name='A')
                     evidence = {'fingerprint': planned['fingerprint'], 'sha256': file_sha(package),
                                 'source_commit': FIRST_COMMIT, 'tested_dependencies': {}}
                     receipt.write_text(json.dumps(evidence))
@@ -596,12 +644,11 @@ class ModuleBuildTests(unittest.TestCase):
                     ('External.Package', '[1.0.0,2.0.0)', True)):
                 with self.subTest(dependency=name, requirement=requirement):
                     with zipfile.ZipFile(package, 'w') as archive:
-                        archive.writestr('B.nuspec', '<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">'
-                                         f'<metadata><id>{consumer["id"]}</id><version>{consumer["version"]}</version>'
-                                         f'{package_repository(FIRST_COMMIT)}'
-                                         '<dependencies><group targetFramework="net11.0">'
-                                         f'<dependency id="{name}" version="{requirement}"/>'
-                                         '</group></dependencies></metadata></package>')
+                        dependencies = ('<dependencies><group targetFramework="net11.0">'
+                                        f'<dependency id="{name}" version="{requirement}"/>'
+                                        '</group></dependencies>')
+                        write_package(archive, consumer['id'], consumer['version'], package_repository(FIRST_COMMIT),
+                                      name='B', dependencies=dependencies)
                     evidence = {'fingerprint': consumer['fingerprint'], 'sha256': file_sha(package),
                                 'tested_dependencies': tested_dependencies}
                     receipt.write_text(json.dumps(evidence))
@@ -638,9 +685,7 @@ class ModuleBuildTests(unittest.TestCase):
                                if group.findtext('PackageId') == package_id)
                 path = root / WORK / 'feed' / (package_id + '.' + version + '.nupkg')
                 with zipfile.ZipFile(path, 'w') as archive:
-                    archive.writestr(package_id + '.nuspec',
-                                     '<package><metadata><id>' + package_id + '</id><version>' +
-                                     version + '</version>' + package_repository(source_commit) + '</metadata></package>')
+                    write_package(archive, package_id, version, package_repository(source_commit))
                 builds.append(package_id)
 
             with patch('module_build.invoke', side_effect=fake_invoke), patch('module_build.inspect_projects'):
@@ -722,8 +767,7 @@ class ModuleBuildTests(unittest.TestCase):
                     self.assertTrue(any((root / CACHE).glob('BookProof.Module.A.*.nupkg.json')))
                 package = root / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
                 with zipfile.ZipFile(package, 'w') as archive:
-                    archive.writestr(m['id'] + '.nuspec', '<package><metadata><id>' + m['id'] +
-                                     '</id><version>' + m['version'] + '</version>' + package_repository(source_commit) + '</metadata></package>')
+                    write_package(archive, m['id'], m['version'], package_repository(source_commit))
                 if m['id'].endswith('.A'):
                     a_finished.set()
                 return package
@@ -808,8 +852,7 @@ class ModuleBuildTests(unittest.TestCase):
                     raise RuntimeError('inspection failed')
                 package = root / WORK / 'feed' / (m['id'] + '.' + m['version'] + '.nupkg')
                 with zipfile.ZipFile(package, 'w') as archive:
-                    archive.writestr(m['id'] + '.nuspec', '<package><metadata><id>' + m['id'] +
-                                     '</id><version>' + m['version'] + '</version>' + package_repository(source_commit) + '</metadata></package>')
+                    write_package(archive, m['id'], m['version'], package_repository(source_commit))
                 return package
 
             output = io.StringIO()

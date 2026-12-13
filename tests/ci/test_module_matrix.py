@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from test_module_build import FIRST_COMMIT, ROOT, inputs, module, package_repository
+from test_module_build import FIRST_COMMIT, ROOT, inputs, module, package_repository, write_package
 import auto_cleanup
 import module_build as build
 import module_matrix as matrix
@@ -53,9 +53,7 @@ class ModuleMatrixTests(unittest.TestCase):
             for entry in (a, b):
                 package = upstream / build.package_name(entry)
                 with zipfile.ZipFile(package, 'w') as archive:
-                    archive.writestr(entry['id'] + '.nuspec', '<package><metadata><id>' + entry['id'] +
-                                     '</id><version>' + entry['version'] + '</version>' +
-                                     package_repository(FIRST_COMMIT) + '</metadata></package>')
+                    write_package(archive, entry['id'], entry['version'], package_repository(FIRST_COMMIT))
                 receipt = {'fingerprint': entry['fingerprint'], 'source_commit': FIRST_COMMIT,
                            'sha256': build.file_sha(package), 'tested_dependencies': hashes.copy()}
                 package.with_suffix('.nupkg.json').write_text(json.dumps(receipt))

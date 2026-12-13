@@ -81,7 +81,11 @@ failed quality checks cannot produce or publish a Release package. Changed depen
 to downstream module fingerprints. On a full verified cache hit, each module job skips the SDK and inspection tools, and a final job verifies the complete composition. Receipts and the composition lock record the
 source commit, input fingerprint and SHA-256 of the tested package. Cache reuse retains the package's
 original source commit. The package must contain each declared runtime or analyzer asset at its
-expected NuGet path. Missing or invalid receipts require the normal inspection, build and test path.
+expected NuGet path. Each package must also carry exactly one root copy of the module README,
+license and third-party notices. Package promotion, cache reuse and platform restore compare
+their bytes with the checkout and check the NuGet readme and license expression. The three
+source files use LF on every platform. Missing or invalid receipts require the normal inspection,
+build and test path.
 The current build's composition lock, exact packages, generated
 MSBuild references and filtered solution are passed to all platform jobs as one verified artifact.
 No platform job rebuilds a registered module from source. The integrated InspectCode gate
