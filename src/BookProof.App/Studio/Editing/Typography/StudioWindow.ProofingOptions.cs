@@ -36,8 +36,6 @@ public sealed partial class StudioWindow
             ClearLiveResults );
     }
 
-    private string? ProofingOptionsUnavailable() => ProofingSession.Unavailable( ActiveProofing, UiText.Lookup );
-
     private async Task EditProofingSettingsAsync()
     {
         if ( ActiveProofing?.CaptureProject() is not { } project )

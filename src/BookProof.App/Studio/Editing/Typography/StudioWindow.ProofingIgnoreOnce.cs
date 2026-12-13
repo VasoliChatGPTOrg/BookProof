@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -9,17 +11,13 @@ public sealed partial class StudioWindow
     private HashSet<SuppressedProofingOccurrence> _ignoredOccurrences = [];
     private EditingSession? _ignoredOccurrenceSession;
 
-    private string? IgnoreProofingUnavailable() => ProofingActionUnavailable( FindingAction.Ignore );
-
     /// <summary>
     /// Why the active finding cannot be corrected or ignored, as the registry's capability says: from the read-only original
     /// or the PDF, for an outdated result, for a finding already resolved, or, for a correction, one without a suggestion.
     /// </summary>
     private string? ProofingActionUnavailable( FindingAction action )
     {
-        if ( ProofingTools.SelectionUnavailable() is { } unavailable )
-            return unavailable;
-        if ( CurrentProofingQueue?.Find( _activeProofingIssue! ) is not { } finding )
+        if ( _activeProofingIssue is not { } active || CurrentProofingQueue?.Find( active ) is not { } finding )
             return UiText.SelectProofingIssueFirst;
         return Findings.Refusal( Session, finding, CorrectionTarget, action ) is { } refusal ? ProofingRefusalText( refusal ) : null;
     }
@@ -33,7 +31,7 @@ public sealed partial class StudioWindow
 
     private void IgnoreProofingOccurrence()
     {
-        if ( CommandRefused( "ignore-once" ) || CurrentProofingQueue is not { } queue || _activeProofingIssue is not { } finding )
+        if ( CommandRefused( ProofingCorrectionCommands.IgnoreOnce ) || CurrentProofingQueue is not { } queue || _activeProofingIssue is not { } finding )
             return;
         var source = queue.Request.Sources.Single( item => item.Path == finding.Path ).Text;
         if ( !ResolveProofingFindings( queue, [ finding ], FindingResolution.Ignored ) )

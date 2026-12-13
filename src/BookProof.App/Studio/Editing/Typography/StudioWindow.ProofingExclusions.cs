@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -5,9 +7,7 @@ public sealed partial class StudioWindow
     private const string ExcludeProofing = "exclude";
     private const string RestoreProofing = "restore";
 
-    private string? EditProofingExclusionsUnavailable() => ProofingOptionsUnavailable() ?? InlineFormattingUnavailable();
-
-    private Task EditProofingExclusionAsync() => RunContentDialogAsync( "proof-no-language",
+    private Task EditProofingExclusionAsync() => RunContentDialogAsync( ProofingCorrectionCommands.Exclude,
         async ( context, work ) =>
     {
         var input = context.Selection;

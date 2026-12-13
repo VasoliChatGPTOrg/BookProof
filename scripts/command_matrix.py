@@ -79,6 +79,8 @@ ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
+CORRECTION_COMMANDS = PROOFING_COMMANDS.with_name('ProofingCorrectionCommands.cs')
+CORRECTION_PANEL = ROOT / 'src/BookProof.App/Studio/Editing' / 'Proofing/StudioWindow.ProofingReplacement.cs'
 PROOFING_SCAN = PROOFING_COMMANDS.with_name('ProofingScanCommands.cs')
 SCAN_PROJECTION = ('.. ProofingScanCommands.Combined.Select( command => new CommandDefinition( command.Id,\n'
                    '            UiText.Lookup( command.TitleKey ), UiText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),')
@@ -363,6 +365,14 @@ def bound_source_commands(sources):
                 and binds_every_id(sources[SOURCE_COMMANDS], 'Definitions'))
 
 
+def bound_proofing_corrections(sources):
+    """Edits use the same router as the list, with separate exact command declarations."""
+    if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
+                           (EDITING_PANEL, 'RegisterTypographyCommands();'), (TYPOGRAPHY, 'RegisterProofingCorrections();')):
+        return set()
+    return exact_module_bindings(CORRECTION_COMMANDS, sources)
+
+
 def bound_proofing_scans(sources):
     """The scan adapter belongs to the shared content subscription alongside result navigation."""
     if not editing_adapter(sources, PROOFING_SCAN, SCAN_PANEL,
@@ -471,6 +481,8 @@ def feature_entries():
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
+                                            (CORRECTION_COMMANDS, 'Exclusions', 'Review', False),
+                                            (CORRECTION_COMMANDS, 'Actions', 'Review', False),
                                             (PROOFING_SCAN, 'Cleanup', 'Review', False),
                                             (PROOFING_SCAN, 'Providers', 'Review', False),
                                             (PROOFING_SETTINGS, 'Preferences', 'Review', False),
@@ -718,6 +730,8 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_proofing_commands(sources):
         registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
+    if commands := bound_proofing_corrections(sources):
+        registrations.setdefault(CORRECTION_COMMANDS, set()).update(commands)
     if commands := bound_proofing_scans(sources):
         registrations.setdefault(PROOFING_SCAN, set()).update(commands)
     if commands := bound_proofing_settings(sources):

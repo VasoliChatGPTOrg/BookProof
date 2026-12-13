@@ -35,6 +35,19 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
     private ( WorkspaceState State, WorkspaceKind Kind, string? CustomId )? _context;
     private EditingSession? _session;
 
+    private ( ProofingDiagnostic Finding, string Replacement )? _chosen;
+
+    public string? Replacement( ProofingDiagnostic finding ) => _chosen is { } choice && ReferenceEquals( choice.Finding, finding )
+        ? choice.Replacement : finding.Suggestion?.After;
+
+    public bool Choose( ProofingDiagnostic finding, string replacement )
+    {
+        if ( !HasRevision || !finding.Replacements.Contains( replacement, StringComparer.Ordinal ) )
+            return false;
+        _chosen = ( finding, replacement );
+        return true;
+    }
+
     public static string? Unavailable( ProofingSession? view, Func<string, string> text ) => view switch
     {
         null => text( "WorkspaceNotIncluded" ),
@@ -89,6 +102,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
     public void Dispose()
     {
         _session = null;
+        _chosen = null;
         _context = null;
         _filters.Clear();
     }

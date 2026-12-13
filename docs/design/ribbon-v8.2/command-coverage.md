@@ -81,7 +81,7 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 | --- | --- | --- | --- | --- |
 | Resource menu / Add, Rename, Remove, Move earlier, Move later | `file-add-document`, `file-rename`, `file-remove`, `file-move-up`, `file-move-down` | EPUB Revision; a selected file except for Add | `EpubFileCommands`, `StudioWindow.Files` | Implemented |
 | Resource menu / Find references | `file-references` | A Revision file selected in Book | `EpubFileCommands`, `StudioWindow.Files` | Implemented, #367 |
-| Finding menu / Go to, Replace, Ignore once, Ignore all, Project dictionary, Personal dictionary | `proof-issue-reveal`, `replace-proof-issue`, `ignore-once`, `ignore-all`, `add-project-word`, `add-personal-word` | The command's own state for the selected finding | `StudioWindow.RibbonPanels` | Implemented, #367 |
+| Finding menu / Go to, Replace, Ignore once, Ignore all, Project dictionary, Personal dictionary | `proof-issue-reveal`, `replace-proof-issue`, `ignore-once`, `ignore-all`, `add-project-word`, `add-personal-word` | The command's own state for the selected finding | `StudioWindow.RibbonPanels`, `ProofingCorrectionCommands` (Replace and Ignore) | Implemented, #367 |
 
 Find references searches the raw source of the whole Revision for the file's name and lists the matches in Find; it
 does not resolve relative paths, so a file with the same name in another folder is listed too.

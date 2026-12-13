@@ -40,6 +40,24 @@ internal sealed partial class GuiSuite
         }
     }
 
+    private void CheckChangedProofingList()
+    {
+        const string first = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>One</title></head><body><p>First ﬀ.</p></body></html>";
+        var second = first.Replace( "First", "Second", StringComparison.Ordinal );
+        var studio = OpenTwoChapterRevision( first, second );
+        Check( ReadProofingCandidates( studio ).Length == 2 );
+        Execute( studio, "panel-issues" );
+        var history = studio.Session.HistoryCount;
+        var ( pending, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
+        Check( Find<ListBox>( pending, "ProofingReplacementChoices" ).ItemCount == 2 );
+        Find<TextBox>( studio, "StudioProofingIssueSearch" ).Text = "second.xhtml";
+        Check( Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 1 );
+        InvokeTextDialogButton( pending, UiText.Apply, applying );
+        Check( studio.Session.HistoryCount == history && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
+        CheckTwoChapterSources( studio, first, second );
+        studio.CloseTestSession();
+    }
+
     // Issue #464: accepting all suggestions has an explicit scope (the checked scope narrowed by the panel's filters, each
     // occurrence listed and selectable) and stays undoable as one change.
     private void CheckListedProofingReplacement()

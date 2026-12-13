@@ -1,10 +1,12 @@
+using Vipl.BookProof.Proofing;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
     private async Task IgnoreMatchingProofingIssuesAsync()
     {
-        if ( CommandRefused( "ignore-all" ) || CurrentProofingQueue is not { } queue ||
+        if ( CommandRefused( ProofingCorrectionCommands.IgnoreAll ) || CurrentProofingQueue is not { } queue ||
             _activeProofingIssue is not { MatchText: { } text } issue )
             return;
         var request = queue.Request;

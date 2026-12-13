@@ -284,7 +284,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Checks / Proofing rules | `proof-rules` | Revision | `StudioWindow.EditProofingRulesAsync` | Implemented |
 | Language / Selection language | `element-language` | Revision, selected text or active finding | `StudioWindow.ParagraphCommands` | Implemented |
 | Language / Selection language | `document-language` | Revision, selected text or active finding | `StudioWindow.Review` | Implemented |
-| Language / Selection language | `proof-no-language` | Revision | `StudioWindow.EditProofingExclusionAsync` | Implemented |
+| Language / Selection language | `proof-no-language` | Revision | `ProofingCorrectionCommands` | Implemented |
 | Language / Detect language | `detect-language` | Revision | `StudioWindow.DetectLanguageAsync` | Implemented |
 | Language / Book languages | `book-languages` | Revision | `StudioWindow.Validation` | Implemented [#292](https://github.com/VasoliChatGPTOrg/BookProof/issues/292) |
 | Language / Manage languages | `manage-languages` | Revision | `StudioWindow.EditProofingLanguagesAsync` | Implemented |
@@ -293,8 +293,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Dictionaries / Dictionaries / Manage dictionaries… | `manage-dictionaries` | Revision | `StudioWindow.ManageProofingDictionariesAsync` | Implemented |
 | Dictionaries / Dictionaries / Import… | `import-dictionary` | Revision | `StudioWindow.ImportProofingDictionaryAsync` | Implemented |
 | Dictionaries / Dictionaries / Export… | `export-dictionary` | Revision | `StudioWindow.ExportProofingDictionaryAsync` | Implemented |
-| Dictionaries / Ignore / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
-| Dictionaries / Ignore / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
+| Dictionaries / Ignore / Ignore once | `ignore-once` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Dictionaries / Ignore / Ignore all | `ignore-all` | Revision | `ProofingCorrectionCommands` | Implemented |
 | Dictionaries / Ignore / Manage ignore list… | `manage-ignore` | Revision | `StudioWindow.ManageProofingIgnoresAsync` | Implemented |
 | Dictionaries / AutoCorrect / Replacement lists… | `autocorrect-list` | Revision | `StudioWindow.EditAutocorrectListAsync` | Implemented |
 | Dictionaries / AutoCorrect / AutoCorrect options… | `autocorrect-options` | Revision | `StudioWindow.EditAutocorrectOptionsAsync` | Implemented |
@@ -319,14 +319,14 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Issues / Issue filter / OCR | `proof-filter-ocr` | Revision | `StudioWindow.RegisterProofingNavigation` | Implemented |
 | Issues / Issue filter / Typography | `proof-filter-typography` | Revision | `StudioWindow.RegisterProofingNavigation` | Implemented |
 | Issues / Issue filter / Unresolved | `proof-filter-unresolved` | Revision | `StudioWindow.RegisterProofingNavigation` | Implemented |
-| Issues / Correction / Replace proofing suggestion | `replace-proof-issue` | Revision | `StudioWindow.ReplaceProofingIssueAsync` | Implemented |
-| Issues / Correction / Replace all matching findings | `replace-all-proof` | Revision | `StudioWindow.ReplaceMatchingProofingIssuesAsync` | Implemented |
-| Issues / Correction / Accept all listed suggestions | `replace-listed-proof` | Revision | `StudioWindow.ReplaceListedProofingIssuesAsync` | Implemented |
-| Correction panel / Replace current proofing suggestion | `replace-proof-issue` | Revision | `StudioWindow.ReplaceProofingIssueAsync` | Implemented |
-| Correction panel / Replace all matching findings | `replace-all-proof` | Revision | `StudioWindow.ReplaceMatchingProofingIssuesAsync` | Implemented |
-| Correction panel / Accept all listed suggestions | `replace-listed-proof` | Revision | `StudioWindow.ReplaceListedProofingIssuesAsync` | Implemented |
-| Correction panel / Ignore once | `ignore-once` | Revision | `StudioWindow.IgnoreProofingOccurrence` | Implemented |
-| Correction panel / Ignore all | `ignore-all` | Revision | `StudioWindow.IgnoreMatchingProofingIssuesAsync` | Implemented |
+| Issues / Correction / Replace proofing suggestion | `replace-proof-issue` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Issues / Correction / Replace all matching findings | `replace-all-proof` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Issues / Correction / Accept all listed suggestions | `replace-listed-proof` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Correction panel / Replace current proofing suggestion | `replace-proof-issue` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Correction panel / Replace all matching findings | `replace-all-proof` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Correction panel / Accept all listed suggestions | `replace-listed-proof` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Correction panel / Ignore once | `ignore-once` | Revision | `ProofingCorrectionCommands` | Implemented |
+| Correction panel / Ignore all | `ignore-all` | Revision | `ProofingCorrectionCommands` | Implemented |
 | Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Correction panel / Add to personal dictionary | `add-personal-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Correction panel / Focus comparison correction editor | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |

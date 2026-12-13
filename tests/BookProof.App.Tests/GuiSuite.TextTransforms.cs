@@ -52,6 +52,8 @@ internal sealed partial class GuiSuite
             CheckSharedFindingsTable );
         Test( "Live proofing debounces draft changes without moving the caret and cancels for invalid, disabled or closed sources", CheckLiveProofing );
         Test( "Batch proofing rejects a changed draft, then commits the selected cross-chapter matches together", CheckBatchProofingReplacement );
+        // #464 and #646. Confirming the old list cannot authorize a different filter or edit hidden suggestions.
+        Test( "A pending proofing list loses permission to replace when the visible findings change", CheckChangedProofingList );
         Test( "Accepting the listed suggestions applies only the findings the filters list, in one undoable change", CheckListedProofingReplacement );
         Test( "Replacing one confirmed proofing suggestion retains markup and the remaining queue", CheckProofingReplacement );
         Test( "Disabling a proofing rule leaves other current candidates available and persists across reopen", CheckProofingRules );

@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Proofing corrections and confirmation scope (#646, #464)
+
+Proofing registers the three replacement actions, both ignore actions
+and text exclusions. Exclusion needs a revision selection. Corrections
+and ignores need a selected finding and the corresponding permission
+from Findings. Accept Listed can run without a selected row if the pane
+is editable and the filtered list has suggestions.
+
+An alternative belongs to the exact finding in one view. Replace All
+matches the category, OCR artifact, language, word and offered replacement,
+and keeps each occurrence's casing. Both batch dialogs capture the listed
+suggestions before opening. After confirmation the host checks that the
+queue and pane still permit the edit and that the visible suggestions
+still match that snapshot. A changed list cannot authorize an edit to
+hidden text. The existing transaction still applies the checked subset
+as a single undoable change.
+
+Against `36073575` the affected host files go from 10,697 syntax tokens
+and 914 code lines to 10,418 and 906. Including Proofing gives 12,439
+tokens and 1,143 lines. The combined 95th percentile drops from 27 to 26
+tokens per line with two above the density limit before and after.
+
 ### Proofing checks and chapter scans (#646, #285, #286, #287, #602)
 
 Proofing registers Check, the three individual language and typography

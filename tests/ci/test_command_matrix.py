@@ -60,6 +60,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
+                             ('BookProof.Proofing/ProofingCorrectionCommands', '('),
                              ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
                              # #646 and #598. The four actions must survive removal of the optional layout.
@@ -97,6 +98,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
+                ('Review', 'proof-no-language', 'proof-no-language', 1, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
+                ('Review', 'ignore-once', 'replace-listed-proof', 5, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
                 ('Review', 'cleanup-ligatures', 'cleanup-ligatures', 1, 'BookProof.Proofing/ProofingScanCommands.cs'),
                 ('Review', 'proof-ocr', 'proof-typography', 4, 'BookProof.Proofing/ProofingScanCommands.cs'),
                 ('Review', 'proof-check', 'proof-check', 1, 'BookProof.Proofing/ProofingScanCommands.cs'),
@@ -346,6 +349,25 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertFalse(command_matrix.bound_table_commands(edited))
+
+    def test_correction_actions_require_the_shared_router_and_individual_registration(self):
+        # #646, #632 and #464. Corrections must not inherit a registration from a menu callback or the findings table.
+        owner, panel = command_matrix.CORRECTION_COMMANDS, command_matrix.CORRECTION_PANEL
+        start, editing, typography = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL, command_matrix.TYPOGRAPHY
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing, typography)}
+        names = ('IgnoreOnce', 'IgnoreAll', 'Replace', 'ReplaceAll', 'ReplaceListed', 'Exclude')
+        expected = {'ProofingCorrectionCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_proofing_corrections(sources))
+        for name in names:
+            call = 'router.Register( ' + name + ','
+            edited = {**sources, owner: sources[owner].replace(call, 'other.Register( ' + name + ',')}
+            self.assertEqual(expected - {'ProofingCorrectionCommands.' + name}, command_matrix.bound_proofing_corrections(edited))
+        for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                           (editing, 'RegisterTypographyCommands();'), (typography, 'RegisterProofingCorrections();'),
+                           (panel, 'commands.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_proofing_corrections(edited))
 
     def test_scan_commands_require_the_shared_router_and_each_exact_provider_key(self):
         # #646, #632 and #285–287. A combined run cannot substitute for a provider-specific action.

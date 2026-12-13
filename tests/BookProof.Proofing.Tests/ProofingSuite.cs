@@ -142,6 +142,7 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
         } );
         await SettingsCommands( factory );
         await ScanCommands( factory );
+        await CorrectionCommands( factory );
         return Complete();
 
         Task WithView( string name, Func<EditingSession, ProofingSession, CommandRegistry<ICommandDeclaration>, Task> run ) => Test( name,

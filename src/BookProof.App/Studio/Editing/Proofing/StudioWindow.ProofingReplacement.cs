@@ -1,28 +1,41 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ( ProofingDiagnostic Finding, string Replacement )? _chosenProofingReplacement;
+    private void RegisterProofingCorrections()
+    {
+        ProofingCorrectionCommands commands = new( ProofingTools, UiText.Lookup );
+        commands.Register( _commandRouter,
+            new(
+                ReplaceProofingIssueAsync,
+                ReplaceMatchingProofingIssuesAsync,
+                ReplaceListedProofingIssuesAsync,
+                IgnoreProofingOccurrence,
+                IgnoreMatchingProofingIssuesAsync,
+                EditProofingExclusionAsync,
+                () => ProofingActionUnavailable( FindingAction.Correct ),
+                () => ProofingActionUnavailable( FindingAction.Ignore ),
+                ProofingCorrectionPaneUnavailable,
+                InlineFormattingUnavailable,
+                () => VisibleProofingIssues().Any( finding => finding.Suggestion is not null ) ) );
+    }
 
-    /// <summary>The replacement Replace applies to a finding: the one chosen for it in the panel, otherwise its suggestion.</summary>
-    private string? ChosenProofingReplacement( ProofingDiagnostic finding ) =>
-        _chosenProofingReplacement is { } chosen && chosen.Finding == finding ? chosen.Replacement : finding.Suggestion?.After;
+    private string? ChosenProofingReplacement( ProofingDiagnostic finding ) => ActiveProofing?.Replacement( finding );
 
     private void ChooseProofingReplacement( string replacement )
     {
-        if ( _activeProofingIssue is not { } finding || !finding.Replacements.Contains( replacement, StringComparer.Ordinal ) )
-            return;
-        _chosenProofingReplacement = ( finding, replacement );
-        UpdateContentCommands();
+        if ( _activeProofingIssue is { } finding && ActiveProofing?.Choose( finding, replacement ) == true )
+        {
+            UpdateContentCommands();
+        }
     }
-
-    private string? ProofingReplacementUnavailable() => ProofingActionUnavailable( FindingAction.Correct );
 
     private Task ReplaceProofingIssueAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CaptureProofingReplacement( "replace-proof-issue" ) is not { } replacement )
+        if ( CaptureProofingReplacement( ProofingCorrectionCommands.Replace ) is not { } replacement )
             return;
         var ( queue, finding, chosen ) = replacement;
         var suggestion = chosen.Suggestion!;
@@ -36,55 +49,37 @@ public sealed partial class StudioWindow
 
     private Task ReplaceMatchingProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CaptureProofingReplacement( "replace-all-proof" ) is not { } replacement )
+        if ( CaptureProofingReplacement( ProofingCorrectionCommands.ReplaceAll ) is not { } replacement )
             return;
         var ( queue, active, chosen ) = replacement;
-        var after = chosen.Suggestion!.After;
-        var choices = VisibleProofingIssues()
-            .Where( Matches )
-            .Select( finding => finding.WithReplacement( OfferedAs( finding )! ) )
-            .ToArray();
-        await ApplyChosenProofingReplacementsAsync( work, queue, choices, active );
-        return;
-
-        // A matching finding offers the replacement chosen for the active one, in its own casing, and then applies it.
-        bool Matches( ProofingDiagnostic finding ) => finding.Category == active.Category && finding.OcrArtifact == active.OcrArtifact &&
-            string.Equals( finding.Language, active.Language, StringComparison.OrdinalIgnoreCase ) &&
-            string.Equals( finding.MatchText, active.MatchText, StringComparison.OrdinalIgnoreCase ) && OfferedAs( finding ) is not null;
-
-        string? OfferedAs( ProofingDiagnostic finding ) => finding == active ? after
-            : finding.Replacements.FirstOrDefault( offered => string.Equals( offered, after, StringComparison.OrdinalIgnoreCase ) );
+        ProofingBatch batch = new( VisibleProofingIssues(), active, chosen.Suggestion!.After );
+        await ApplyChosenProofingReplacementsAsync( work, queue, batch, active );
     } );
-
-    /// <summary>Every listed finding with a suggestion; the list is the queue's scope narrowed by the kind and text filters.</summary>
-    private ProofingDiagnostic[] ListedProofingReplacements() => [ .. VisibleProofingIssues().Where( finding => finding.Suggestion is not null ) ];
-
-    private string? ListedProofingReplacementUnavailable() => ProofingTools.NavigationUnavailable() ?? ProofingCorrectionPaneUnavailable() ??
-        ( ListedProofingReplacements().Length == 0 ? UiText.NoProofingReplacement : null );
 
     private Task ReplaceListedProofingIssuesAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( "replace-listed-proof" ) || CurrentProofingQueue is not { } queue )
+        if ( CommandRefused( ProofingCorrectionCommands.ReplaceListed ) || CurrentProofingQueue is not { } queue )
             return;
-        await ApplyChosenProofingReplacementsAsync( work, queue, ListedProofingReplacements(), null, UiText.RibbonAcceptListedSuggestions );
+        await ApplyChosenProofingReplacementsAsync( work, queue, new( VisibleProofingIssues() ), null, UiText.RibbonAcceptListedSuggestions );
     } );
 
     // The dialog names the checked scope and lists every suggestion it would apply, all chosen at first, so accepting
     // them all is explicit; the chosen replacements commit as one undoable transaction.
-    private async Task ApplyChosenProofingReplacementsAsync( LatestOperation.Ticket work, ProofingQueue queue, ProofingDiagnostic[] choices,
+    private async Task ApplyChosenProofingReplacementsAsync( LatestOperation.Ticket work, ProofingQueue queue, ProofingBatch batch,
         ProofingDiagnostic? startedFrom, string? title = null )
     {
-        var dialog = new ProofingReplacementSelectionDialog( queue.Request.Label, choices, title );
+        var dialog = new ProofingReplacementSelectionDialog( queue.Request.Label, batch.Choices, title );
         if ( await dialog.ShowDialog<ProofingDiagnostic[]?>( this ) is not { Length: > 0 } selected )
             return;
-        await ApplyConfirmedProofingReplacementsAsync( work, queue, selected, startedFrom );
+        await ApplyConfirmedProofingReplacementsAsync( work, queue, selected, startedFrom, batch );
     }
 
     /// <summary>Applies confirmed replacements unless the queue, or the finding the command started from, changed while a dialog was open.</summary>
     private async Task ApplyConfirmedProofingReplacementsAsync( LatestOperation.Ticket work, ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings,
-        ProofingDiagnostic? startedFrom )
+        ProofingDiagnostic? startedFrom, ProofingBatch? batch = null )
     {
-        if ( !work.IsCurrent || !ReferenceEquals( queue, CurrentProofingQueue ) || ( startedFrom is not null && _activeProofingIssue != startedFrom ) )
+        if ( !work.IsCurrent || !ReferenceEquals( queue, CurrentProofingQueue ) || ProofingCorrectionPaneUnavailable() is not null ||
+            ( startedFrom is not null && _activeProofingIssue != startedFrom ) || batch?.StillListed( VisibleProofingIssues() ) == false )
         {
             GlobalStatus.Text = UiText.ProofingQueueRequiresCheck;
             return;

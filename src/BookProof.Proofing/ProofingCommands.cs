@@ -43,13 +43,13 @@ public sealed class ProofingCommands( Func<ProofingSession?> current, Func<strin
             {
                 current()?.SetCategory( customId(), filter );
                 refresh();
-            }, FilterUnavailable );
+            }, RevisionUnavailable );
         }
     } );
 
-    private string? FilterUnavailable() => ProofingSession.Unavailable( current(), text );
+    internal string? RevisionUnavailable() => ProofingSession.Unavailable( current(), text );
 
-    public string? NavigationUnavailable() => FilterUnavailable() ?? ( hasResults() ? null : text( "ProofingQueueRequiresCheck" ) );
+    public string? NavigationUnavailable() => RevisionUnavailable() ?? ( hasResults() ? null : text( "ProofingQueueRequiresCheck" ) );
 
     public string? SelectionUnavailable() => NavigationUnavailable() ?? ( hasSelection() ? null : text( "SelectProofingIssueFirst" ) );
 }
