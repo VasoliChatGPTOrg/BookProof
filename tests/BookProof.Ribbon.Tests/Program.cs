@@ -125,6 +125,47 @@ Check( layout.Sections( source.Tab ).Last().Create() is
 
 Check( !layout.Sections( table.Tab ).Any(), "Missing contributions return no controls" );
 
+// #667 moves the #647 registry cases from bf8cd0d6 and 94b02abd here. Only populated
+// contexts appear. The same group ID is valid on two tabs and no factory runs during registration.
+ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => "Image" );
+
+RibbonSection tableEditing = new( table.Tab, "editing", 10, () => throw new InvalidOperationException() );
+
+var homeEditing = tableEditing with
+{
+    Tab = StudioRibbonTab.Home
+};
+
+var perTab = new RibbonContributions( [ image, table ], [ tableEditing, homeEditing ], InvalidRegistration );
+
+Check( perTab.ContextTabs.SequenceEqual( [ table ] ), "The empty Image context is omitted and Table remains" );
+
+Check( perTab.Sections( table.Tab ).SequenceEqual( [ tableEditing ] ) && perTab.Sections( homeEditing.Tab ).SequenceEqual( [ homeEditing ] ),
+    "The same group identity belongs independently to Table and Home" );
+
+// #647 and #667. Identify the offending tab even when the section targets a different tab.
+Check( RejectsRegistration( table.Tab, [ table, table ], [ tableEditing ] ), "Duplicate contextual tabs are rejected" );
+
+Check( RejectsRegistration( table.Tab, [ table ], [ tableEditing, tableEditing with
+{
+    Order = 20
+} ] ), "A different order cannot disambiguate two groups with the same identity" );
+
+Check( RejectsRegistration( table.Tab, [ table ], [ tableEditing with
+{
+    Id = " "
+} ] ), "A group must have a nonblank identity" );
+
+Check( RejectsRegistration( StudioRibbonTab.File, [ table ], [ tableEditing with
+{
+    Tab = StudioRibbonTab.File
+} ] ), "A section cannot target the retired File tab" );
+
+Check( RejectsRegistration( StudioRibbonTab.Home, [ table with
+{
+    Tab = StudioRibbonTab.Home
+} ], [] ), "An ordinary page cannot register as a context" );
+
 // #647 and #412: a layout can request a tab supplied by an independent feature. Order is stable
 // across installation order. Missing contributions must not leave an empty tab behind.
 RibbonPage automation = new( StudioRibbonTab.Automation, 20, () => "Automation" );
@@ -327,20 +368,23 @@ bool RejectsDuplicateMenuItem( MenuPlacement item )
     }
 }
 
-static bool Rejected( RibbonPage[] pages )
+// #647 (9a429d0c) and #667. Ordinary headers and contextual sections must report the exact invalid identity.
+static bool Rejected( RibbonPage[] pages ) => RejectsRegistration( pages[ 0 ].Tab, [], [], pages );
+
+static bool RejectsRegistration( StudioRibbonTab invalid, ContextRibbonTab[] tabs, RibbonSection[] sections, RibbonPage[]? pages = null )
 {
     try
     {
-        _ = new RibbonContributions( [], [], InvalidRegistration, pages );
+        _ = new RibbonContributions( tabs, sections, InvalidRegistration, pages );
         return false;
     }
     catch ( InvalidOperationException error )
     {
-        return error.Message == InvalidRegistration( pages[ 0 ].Tab );
+        return error.Message == InvalidRegistration( invalid );
     }
 }
 
-static string InvalidRegistration( StudioRibbonTab tab ) => tab.ToString();
+static string InvalidRegistration( StudioRibbonTab tab ) => $"Invalid registration for {tab}";
 
 static double UnexpectedOverflow() => throw new InvalidOperationException( "The strip measured overflow without needing it" );
 

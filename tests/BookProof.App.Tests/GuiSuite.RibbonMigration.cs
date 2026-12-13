@@ -325,36 +325,25 @@ internal sealed partial class GuiSuite
             Check( studio.EditorMaximized );
         } );
 
-        // #647: an absent feature leaves no empty contextual tab, duplicate identities and obsolete
-        // aliases are rejected, and the same group ID on two different tabs remains valid.
-        Test( "Ribbon registrations reject conflicting placements and omit empty contextual tabs",
-            () =>
+        // #667 and #647 (bf8cd0d6, 94b02abd). Ribbon tests own registration and empty-tab rules.
+        // Studio must format the original five failures with the offending tab in the active UI language (#477).
+        Test( "Ribbon registrations identify the conflicting tab in each interface language",
+            () => WithInterfaceLanguageRestored( () =>
         {
             ContextRibbonTab table = new( StudioRibbonTab.Table, 10, () => UiText.Table );
-            ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => UiText.Image );
             RibbonSection section = new( table.Tab, "editing", 10, () => throw new InvalidOperationException() );
-            var registry = RibbonModule.Compose( [ image, table ], [ section, section with
+            foreach ( var language in new[]
             {
-                Tab = StudioRibbonTab.Home
-            } ] );
-            Check( registry.ContextTabs.SequenceEqual( [ table ] ) );
-            Refused( [ table, table ], [ section ], table.Tab );
-            Refused( [ table ], [ section, section with
+                InterfaceLanguageSetting.EnglishTag, InterfaceLanguageSetting.SerbianLatinTag, InterfaceLanguageSetting.SerbianCyrillicTag
+            } )
             {
-                Order = 20
-            } ], table.Tab );
-            Refused( [ table ], [ section with
-            {
-                Id = " "
-            } ], table.Tab );
-            Refused( [ table ], [ section with
-            {
-                Tab = StudioRibbonTab.File
-            } ], StudioRibbonTab.File );
-            Refused( [ table with
-            {
-                Tab = StudioRibbonTab.Home
-            } ], [], StudioRibbonTab.Home );
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+                Refused( [ table, table ], [ section ], table.Tab );
+                Refused( [ table ], [ section, new( table.Tab, section.Id, 20, section.Create ) ], table.Tab );
+                Refused( [ table ], [ new( table.Tab, " ", section.Order, section.Create ) ], table.Tab );
+                Refused( [ table ], [ new( StudioRibbonTab.File, section.Id, section.Order, section.Create ) ], StudioRibbonTab.File );
+                Refused( [ new( StudioRibbonTab.Home, table.Order, table.Title ) ], [], StudioRibbonTab.Home );
+            }
             return;
 
             void Refused( ContextRibbonTab[] tabs, RibbonSection[] sections, StudioRibbonTab invalid )
@@ -370,6 +359,6 @@ internal sealed partial class GuiSuite
                 }
                 Check( false );
             }
-        } );
+        } ) );
     }
 }
