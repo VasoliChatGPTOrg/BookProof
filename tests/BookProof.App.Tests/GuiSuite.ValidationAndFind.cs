@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using AvaloniaEdit.Editing;
+using Vipl.BookProof.Navigation;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -8,6 +9,7 @@ internal sealed partial class GuiSuite
 {
     private void ValidationAndFind()
     {
+        // cdcfcca8 and #648. A view-scoped snapshot must retain the target, completeness and settings in the status.
         Test( "Find summaries report target count truncation mode unmapped and unreadable sources before the active settings",
             () =>
         {

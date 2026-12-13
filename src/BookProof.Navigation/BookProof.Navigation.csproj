@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>Read-only book navigation, outline and resource search providers.</Description>
+    <Description>Book navigation, search providers and per-view Find and replacement state.</Description>
   </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />

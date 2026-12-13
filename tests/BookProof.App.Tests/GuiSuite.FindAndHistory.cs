@@ -9,6 +9,15 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #159 and #648. Each replacement must stop at its real preview before the test answers.
+    private static ( Task Command, Window Dialog ) OpenReplacementPreview( StudioWindow studio, string id, string failure )
+    {
+        var command = studio.ExecuteAsync( id );
+        WaitForUi( () => command.IsCompleted || studio.OwnedWindows.Any( window => window.Name == "StudioReplacementPreview" ) );
+        Check( !command.IsCompleted, studio.GlobalStatus.Text ?? failure );
+        return ( command, studio.OwnedWindows.Single( window => window.Name == "StudioReplacementPreview" ) );
+    }
+
     private void FindAndHistory()
     {
         // Introduced by 73e20753 "Add local context-aware XHTML source completion" (no issue cited): keyboard completion
@@ -298,6 +307,35 @@ internal sealed partial class GuiSuite
             Check( Preserved( original, before ) && Preserved( revision, after ) );
         } );
 
+        // #648, #634 and #159 (44c49c41, dc266caf). Only the view that applied a replacement owns its batch Undo.
+        Test( "Find discards Undo replacement when a new project opens at the same resource path",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            var path = Path.Combine( TempDirectory, "next-revision.bookproof" );
+            Pump( new ReviewProject
+            {
+                After = studio.Session.Project.After
+            }.SaveAsync( path ) );
+            var previous = studio.Session;
+            var undo = studio.Commands[ "undo-replacement" ];
+            Check( undo.Count > 0 && undo.All( control => !control.IsEnabled ) );
+            RunFind( studio, "judgement", 1 );
+            Find<TextBox>( studio, "StudioReplace" ).Text = "verdict";
+            var ( command, preview ) = OpenReplacementPreview( studio, "replace-all", "Replacement did not open a preview" );
+            Find<Button>( preview, "StudioConfirmReplacement" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            Pump( command );
+            Check( previous.HasDrafts && undo.All( control => control.IsEnabled ) );
+
+            Pump( studio.LoadProjectLiveAsync( path ) );
+            Pump( studio.FindTask );
+            Check( !ReferenceEquals( previous, studio.Session ) );
+            Check( undo.All( control => !control.IsEnabled ), "The replacement from the previous project still offers Undo" );
+            Execute( studio, "undo-replacement" );
+            Check( !studio.Session.HasDrafts && !studio.Session.CanUndo && previous.HasDrafts );
+        } );
+
+        // #159 and 44c49c41. Preserve unrelated and invalid drafts and the original while undoing a confirmed batch.
         Test( "Replacement preview cancellation application and batch undo retain other drafts and original data",
             () =>
         {
@@ -313,18 +351,12 @@ internal sealed partial class GuiSuite
             var other = b.Draft;
             Find<TextBox>( studio, "StudioReplace" ).Text = "NEW";
             RunFind( studio, "Shared title", 1 );
-            var replace = studio.ExecuteAsync( "replace-all" );
-            WaitForUi( () => replace.IsCompleted || studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
-            Check( !replace.IsCompleted, studio.GlobalStatus.Text ?? "Preview closed early" );
-            var dialog = studio.OwnedWindows.Single( w => w.Name == "StudioReplacementPreview" );
+            var ( replace, dialog ) = OpenReplacementPreview( studio, "replace-all", "Preview closed early" );
             Check( a.Draft == before && b.Draft == other );
             Find<Button>( dialog, "StudioCancelReplacement" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( replace );
             Check( a.Draft == before && b.Draft == other );
-            replace = studio.ExecuteAsync( "replace-all" );
-            WaitForUi( () => replace.IsCompleted || studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
-            Check( !replace.IsCompleted, studio.GlobalStatus.Text ?? "Preview closed early" );
-            dialog = studio.OwnedWindows.Single( w => w.Name == "StudioReplacementPreview" );
+            ( replace, dialog ) = OpenReplacementPreview( studio, "replace-all", "Preview closed early" );
             Check( ShellActions( dialog ).Buttons.Select( button => button.Name ).SequenceEqual( [ "StudioCancelReplacement", "StudioConfirmReplacement" ] ),
                 "The replacement preview does not keep Cancel and Apply in the shell's action row" );
             Find<Button>( dialog, "StudioConfirmReplacement" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -362,10 +394,7 @@ internal sealed partial class GuiSuite
                 RunFind( studio, "Target inline & text", 0 );
                 Execute( studio, "find-next" );
                 Find<TextBox>( studio, "StudioReplace" ).Text = "New <&>";
-                var command = studio.ExecuteAsync( "replace" );
-                WaitForUi( () => command.IsCompleted || studio.OwnedWindows.Any( w => w.Name == "StudioReplacementPreview" ) );
-                Check( !command.IsCompleted, studio.GlobalStatus.Text ?? editor );
-                var dialog = studio.OwnedWindows.Single( w => w.Name == "StudioReplacementPreview" );
+                var ( command, dialog ) = OpenReplacementPreview( studio, "replace", editor );
                 Find<Button>( dialog, "StudioConfirmReplacement" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
                 Pump( command );
                 Check( buffer.Draft.Contains( "<p id='keep'>New &lt;&amp;&gt;<span hidden='hidden'>Hidden</span><em id='inline'></em></p>" ) && unrelated.Draft == "<html", editor + " lost markup" );

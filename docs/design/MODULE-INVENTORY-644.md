@@ -614,6 +614,28 @@ line. Including the production References package, the total grows from
 change in the 95th percentile. Only References and its consumer Zotero
 need new packages.
 
+### Find session ownership (#648)
+
+Navigation registers one `FindSession` per view through the same scoped
+participant contract as Automation. It owns the pending query, current
+snapshot and inverse of the last confirmed batch. Closing a view cancels
+its search, removes the Undo subscription and releases all three. Another
+view of the same document starts with its own empty state.
+
+A worker that returns after cancellation cannot update the controls. The
+participant checks the actual books when publishing and reading results,
+including the time before a replacement notification reaches the UI.
+Replacing a revision retires batch Undo. A subsequent edit to a target
+draft still goes through the existing all-or-nothing refusal in
+`EditingSession.ApplyReplacement`. The host supplies the panel, timing,
+progress and dialogs and continues to serialize rendered queries.
+
+Against `84c2805d`, the affected host files fall from 5,760 to 5,632 syntax
+tokens and 886 to 862 code lines. The 95th percentile rises from 19 to
+20 tokens per line. Across the affected production files, the change is
+from 5,882 to 6,446 tokens and 900 to 974 code lines. The 95th percentile
+rises from 19 to 21. Only the Navigation package version changes.
+
 ### Automation session ownership (#648)
 
 Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.

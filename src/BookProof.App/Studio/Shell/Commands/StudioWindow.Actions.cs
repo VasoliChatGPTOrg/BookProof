@@ -246,7 +246,6 @@ public sealed partial class StudioWindow
             _closed = true;
             StopObservingFileSession();
             CancelSourceWork();
-            CancelFind();
             DisposeSynchronization();
             CleanupLiveViews();
             DisposeLivePdf();

@@ -397,16 +397,6 @@
   {
     "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
     "tokens": 50,
-    "code": "replace = studio . ExecuteAsync ( L ) ; WaitForUi ( ( ) => replace . IsCompleted || studio . OwnedWindows . Any ( w => w . Name == L ) ) ; Check ( ! replace . IsCompleted , studio . GlobalStatus . Text ?? L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 50,
-    "code": "replace = studio . ExecuteAsync ( L ) ; WaitForUi ( ( ) => replace . IsCompleted || studio . OwnedWindows . Any ( w => w . Name == L ) ) ; Check ( ! replace . IsCompleted , studio . GlobalStatus . Text ?? L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.FindAndHistory.cs",
-    "tokens": 50,
     "code": ") ) ; studio . CloseTestSession ( ) ; } ) ; Test ( L , ( ) => { var studio = OpenStudio ( L ) ; var book = NavigationBook ( ) ; Pump ( studio . LoadBookAsync ( BookSide . Revision , book ) ) ; var"
   },
   {

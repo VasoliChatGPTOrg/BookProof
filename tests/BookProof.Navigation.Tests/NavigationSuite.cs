@@ -6,7 +6,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Navigation.Tests;
 
-internal sealed class NavigationSuite : BookFixtureSuite
+internal sealed partial class NavigationSuite : BookFixtureSuite
 {
     private const string Chapter = "book.xhtml";
     private const BookSide Revision = BookSide.Revision;
@@ -114,6 +114,7 @@ internal sealed class NavigationSuite : BookFixtureSuite
                 }
             }
         } );
+        await FindSessions( available.GetRequiredService<IServiceScopeFactory>() );
         return Complete();
     }
 }

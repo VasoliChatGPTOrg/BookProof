@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 
@@ -12,6 +13,7 @@ public sealed class NavigationModule : IBookProofModule
     public void Register( IServiceCollection services )
     {
         services.AddSingleton<BookPlaces>();
+        services.AddScoped<ISessionParticipant<EditingSession>, FindSession>();
         services.AddSingleton( provider => new PlaceSearchProvider( SearchCategory.Structure, provider.GetRequiredService<BookPlaces>().StructureAsync ) );
         services.AddSingleton( provider => new PlaceSearchProvider( SearchCategory.Files, provider.GetRequiredService<BookPlaces>().FilesAsync ) );
     }

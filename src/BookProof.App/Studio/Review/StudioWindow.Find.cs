@@ -1,13 +1,12 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.Navigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    // Session: reset by CancelFind.
-    private readonly LatestOperation _findWork = new();
     private readonly DocumentSearch _search;
     private readonly FindPanel _findPanel;
     private readonly SuppressionScope _navigatingFind = new();
@@ -18,9 +17,9 @@ public sealed partial class StudioWindow
     private SearchContext? _findContext;
     private string? _findAppliedChangeQuery;
 
-    private EditingSession? FindSession => _search.Current?.Session;
+    private FindSession? ActiveFind => _sessionScope?.Find<FindSession>();
 
-    internal Task FindTask { get; private set; } = Task.CompletedTask;
+    internal Task FindTask => ActiveFind?.Pending ?? Task.CompletedTask;
 
     private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
 
@@ -64,79 +63,72 @@ public sealed partial class StudioWindow
 
     private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, _findPanel.Scope, _findPanel.Rendered, _findPanel.Settings );
 
-    /// <summary>Cancels the replaced session's search and forgets its context and results (TD-81).</summary>
     private void ResetFindForSession()
     {
-        CancelFind();
         _findContext = null;
-        _search.Current = null;
+        _findAppliedChangeQuery = null;
         _findPanel.ShowResults( [], UiText.SelectASearchTargetAndEnterText );
-        FindTask = Task.CompletedTask;
+        if ( ActiveFind is { } find )
+        {
+            find.UndoChanged += UpdateReplacementUndo;
+        }
+        UpdateReplacementUndo();
     }
-
-    private void CancelFind()
-    => _findWork.Cancel();
 
     private void QueueFind( bool force = false )
     {
-        if ( _closed || _navigatingFind.Suppressed )
+        if ( _closed || _navigatingFind.Suppressed || ActiveFind is not { } find )
             return;
         if ( !force && ( _findContext == FindContext || !ToolPaneSelected( "find" ) ) )
             return;
         _findPanel.UpdateOptions();
         _findContext = FindContext;
-        CancelFind();
-        FindTask = RunFindAsync( _findWork.Begin() );
+        var request = new SearchRequest( State.ActiveSide, State.ActivePath, State.PdfFocused, _findPanel.Scope, _findPanel.Rendered, _findPanel.Settings, _findPanel.Query );
+        find.Queue( ct => RunFindAsync( find, request, ct ), snapshot => ShowFindResults( snapshot, request ) );
     }
 
-    private async Task RunFindAsync( LatestOperation.Ticket operation )
+    private async Task<SearchSnapshot?> RunFindAsync( FindSession find, SearchRequest request, CancellationToken ct )
     {
-        using var lifetime = operation;
-        using var report = Work.Begin( WorkKind.Searching, UiText.WorkSearching, CancelFind );
-        var ct = operation.Token;
+        using var report = Work.Begin( WorkKind.Searching, UiText.WorkSearching, find.Cancel );
         try
         {
-            _search.Current = null;
             _findPanel.ShowResults( [], UiText.SearchingLocalProcessing );
-            var query = _findPanel.Query;
-            if ( query.Length == 0 )
+            if ( request.Query.Length == 0 )
             {
-                if ( _findPanel.Scope == FindScope.Changes )
+                if ( request.Scope == FindScope.Changes )
                 {
                     ApplyFindChangeQuery( "" );
                 }
 
                 _findPanel.ShowResults( [], EmptyFindStatus() );
-                return;
+                return null;
             }
 
             await Task.Delay( Options.Timing.FindMilliseconds, ct );
             ct.ThrowIfCancellationRequested();
-            var scope = _findPanel.Scope;
-            var rendered = _findPanel.Rendered;
-            var settings = _findPanel.Settings;
-            if ( scope == FindScope.Changes )
+            if ( request.Scope != FindScope.Changes )
+                return await _search.FindAsync( Session, request, ct );
+            if ( LiveComparison is null )
             {
-                ShowChangeFindResults( query, ct );
-                return;
+                _findPanel.ShowResults( [], UiText.FindChangesNeedComparison );
+                return null;
             }
 
-            var snapshot = await _search.FindAsync( Session, new( State.ActiveSide, State.ActivePath, State.PdfFocused, scope, rendered, settings, query ), ct );
-            if ( !operation.IsCurrent || _closed )
-                return;
-            _search.Current = snapshot;
-            ShowSourceFindResults( snapshot, rendered, settings );
+            ApplyFindChangeQuery( request.Query );
+            return new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );
         }
         catch ( OperationCanceledException )
         {
+            return null;
         }
         catch ( Exception ex )
         {
             var failure = OperationFailure( ex, UiText.Find, UiText.SearchFailed );
-            if ( operation.IsCurrent && !_closed && failure is not null )
+            if ( !ct.IsCancellationRequested && !_closed && failure is not null )
             {
                 _findPanel.ShowResults( [], failure );
             }
+            return null;
         }
     }
 
@@ -151,27 +143,18 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Lists the comparison changes that the Changes panel filter keeps for the query.</summary>
-    private void ShowChangeFindResults( string query, CancellationToken ct )
+    private void ShowFindResults( SearchSnapshot snapshot, SearchRequest request )
     {
-        if ( LiveComparison is null )
+        if ( request.Scope == FindScope.Changes )
         {
-            _findPanel.ShowResults( [], UiText.FindChangesNeedComparison );
+            var changes = FindResults.ChangeRows( _navigation.Changes.Results.Items.OfType<TextChange>(), ContentScopeLabel( Session.Project.Options.Scope ) );
+            var filter = _navigation.Changes.Filter.SelectedItem;
+            _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
             return;
         }
 
-        ApplyFindChangeQuery( query );
-        var changes = FindResults.ChangeRows( _navigation.Changes.Results.Items.OfType<TextChange>(), ContentScopeLabel( Session.Project.Options.Scope ) );
-        var filter = _navigation.Changes.Filter.SelectedItem;
-        ct.ThrowIfCancellationRequested();
-        _search.Current = new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );
-        _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
-    }
-
-    private void ShowSourceFindResults( SearchSnapshot snapshot, bool rendered, SourceSearchOptions settings )
-    {
         var rows = FindResults.SourceRows( snapshot.Result );
-        var ( status, details ) = FindResults.Summary( snapshot, rows.Length, rendered, settings );
+        var ( status, details ) = FindResults.Summary( snapshot, rows.Length, request.Rendered, request.Settings );
         _findPanel.ShowResults( rows, status, details );
     }
 
@@ -190,7 +173,7 @@ public sealed partial class StudioWindow
 
     private async Task NavigateFindResultAsync()
     {
-        if ( FileWriteInProgress || !ReferenceEquals( FindSession, Session ) )
+        if ( FileWriteInProgress || ActiveFind?.Current is not { } snapshot )
             return;
         var result = _findPanel.Selected;
         if ( result is null )
@@ -201,7 +184,7 @@ public sealed partial class StudioWindow
             switch ( result.Target )
             {
                 case SourceSearchMatch hit:
-                    await NavigateSourceMatchAsync( hit, _search.Current?.Books );
+                    await NavigateSourceMatchAsync( hit, snapshot.Books );
                     return;
                 case TextChange change:
                     var current = _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
@@ -314,19 +297,15 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.RenderedTextMatchSource, side, path, view.Editor, hit.Line, hit.Column );
     }
 
-    private bool FindReplacementComplete => _search.Current?.Complete == true;
-
-    private DraftReplacementPlan? _replacementUndo;
-
     private async Task PreviewFindReplacementAsync( bool all )
     {
         await FindTask;
-        if ( !ReferenceEquals( FindSession, Session ) )
+        if ( ActiveFind is not { Current: { } snapshot } find )
         {
             throw new BookOperationRefusedException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
         }
 
-        if ( all && !FindReplacementComplete )
+        if ( all && !snapshot.Complete )
         {
             throw new BookOperationRefusedException( UiText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
         }
@@ -336,8 +315,8 @@ public sealed partial class StudioWindow
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
         if ( !await new ReplacementPreviewDialog( plan ).ShowDialog<bool>( this ) )
             return;
-        _replacementUndo = Session.ApplyReplacement( plan );
-        UpdateReplacementUndo();
+        if ( !find.ApplyReplacement( plan ) )
+            return;
         await RefreshAfterStructureChangeAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.Format( UiText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
@@ -345,11 +324,8 @@ public sealed partial class StudioWindow
 
     private async Task UndoFindReplacementAsync()
     {
-        if ( _replacementUndo is null )
+        if ( ActiveFind?.UndoReplacement() != true )
             return;
-        Session.ApplyReplacement( _replacementUndo );
-        _replacementUndo = null;
-        UpdateReplacementUndo();
         await RefreshAfterStructureChangeAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.ReplacementBatchUndoneOtherDraftsRetained;
@@ -359,7 +335,7 @@ public sealed partial class StudioWindow
     {
         foreach ( var control in Commands.GetValueOrDefault( "undo-replacement" ) ?? [] )
         {
-            control.IsEnabled = _replacementUndo is not null;
+            control.IsEnabled = ActiveFind?.CanUndo == true;
         }
     }
 

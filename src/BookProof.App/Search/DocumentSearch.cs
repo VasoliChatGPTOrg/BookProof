@@ -3,18 +3,10 @@ using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Search;
 
-internal sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary<BookSide, Book> Books,
-    SourceSearchResult Result, string Target, IReadOnlyList<string> Skipped )
-{
-    internal bool Complete => Result is { Truncated: false, Unmapped: 0 } && Skipped.Count == 0;
-}
-
 internal sealed class DocumentSearch( SearchText text ) : IDisposable
 {
     /// <summary>Rendered searches lay out whole books, so one runs at a time.</summary>
     private readonly WorkerSlots _rendered = new( 1 );
-
-    internal SearchSnapshot? Current { get; set; }
 
     internal async Task<SearchSnapshot> FindAsync( EditingSession session, SearchRequest request, CancellationToken ct )
     {
