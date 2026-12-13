@@ -591,6 +591,11 @@ internal sealed partial class GuiSuite
             SelectRibbonPage( studio, StudioRibbonTab.Compare );
             Frame( studio, "compare-two-way" );
             Execute( studio, "three-way" );
+            // #239 and #647. The capture from 4bbc4b5e must show the position for this layout.
+            // A dispatcher pass alone can still show the previous two-way status while the map loads.
+            PumpPosition( studio );
+            var pdf = UiText.Format( UiText.PhysicalPdfIndex, studio.Session.Project.PdfPage, studio.LivePdfCount );
+            Check( studio.PositionStatus.Text?.Contains( pdf, StringComparison.Ordinal ) == true );
             Frame( studio, "compare-three-way" );
             Check( Preserved( studio.Session.Project.After!, initial ) );
             return;
