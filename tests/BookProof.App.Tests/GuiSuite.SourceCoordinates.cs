@@ -81,6 +81,39 @@ internal sealed partial class GuiSuite
         return offered ?? throw new InvalidOperationException( "The source coordinates command offered no workbench" );
     }
 
+    // #659 and #607 (5d2cdbfe, ef8aa00c). Switching to the PDF page can trigger a
+    // synchronous project edit. A removed coordinate must never select its old anchor.
+    private void RetiredCoordinateChecks() => Test( "Source coordinates stop before selecting a marker removed during PDF navigation",
+        () =>
+    {
+        var studio = OpenCoordinateScan( TextLayerPdf( CoordinateScanPages ) );
+        var workbench = OfferedWorkbench( studio );
+        workbench.Define( "Kant A", "A" );
+        Pump( workbench.ImportAsync( workbench.Schemes.Single().Id ) );
+        var session = studio.Session;
+        var library = session.Project.References;
+        var target = library.Coordinates.Single( coordinate => coordinate.Provenance?.PdfPage == 2 );
+        const string selected = "transcendental";
+        var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", selected, 0 );
+        editor.Select( editor.CaretOffset, selected.Length );
+        Check( session.Project.PdfPage == 1 && editor.SelectedText == selected && selected != target.Anchor!.Text );
+        using var subscription = session.ObserveChanges( deliver => deliver(),
+            current =>
+        {
+            if ( current.Project.PdfPage != 2 || !ReferenceEquals( current.Project.References, library ) )
+                return;
+            current.ChangeReferences( library, library with
+            {
+                Coordinates = library.Coordinates.Remove( target )
+            } );
+        } );
+        OfferedWorkbench( studio, target.Id );
+        Check( session.Project.PdfPage == 2 && !session.Project.References.Coordinates.Contains( target ) );
+        Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].SelectedText == selected );
+        Check( studio.GlobalStatus.Text == ReferenceUiText.SourceCoordinatesContextChanged );
+        studio.CloseTestSession();
+    } );
+
     // Issue #607 ("Import or manually assign source markers, retain provenance (edition/source, PDF page vs printed label, exact anchor
     // and evidence), offer explicit verification and correction workflow, distinguish observed from inferred/verified data and preserve
     // missing/ambiguous values. Keep source scan read-only; canonical edit transactions atomic/undoable. Test OCR misread markers ...

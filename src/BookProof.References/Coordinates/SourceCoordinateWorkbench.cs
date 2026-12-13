@@ -13,6 +13,47 @@ public sealed record SourceCoordinateRow( ReferenceCoordinateState State, string
 /// </summary>
 public sealed class SourceCoordinateWorkbench( EditingSession session, string scan, string scanName, PdfTextLayer? text, int pdfPage )
 {
+    private readonly Book? _revision = session.Project.After;
+    private readonly ImmutableArray<byte> _pdf = session.Project.PdfContent;
+
+    /// <summary>
+    /// A page change can notify other editors and replace the chosen marker before text is revealed.
+    /// Each asynchronous step must still belong to the same view, revision, scan and reference library.
+    /// </summary>
+    public async Task<string?> ShowAsync( Guid id,
+        Func<EditingSession?> currentSession,
+        Func<int, Task> showPage,
+        Func<( string Path, int Offset, int Length ), Func<bool>, Task<bool>> showText )
+    {
+        var library = Library;
+        var page = session.Project.PdfPage;
+        if ( !Current() || _revision is null || library.Coordinates.FirstOrDefault( entry => entry.Id == id ) is not { } coordinate )
+            return Stale();
+
+        if ( coordinate.Provenance is { PdfPage: { } target } provenance && provenance.ScanOf( scan ) == ReferenceEvidenceScan.Current )
+        {
+            page = target;
+            await showPage( target );
+            if ( !Current() )
+                return Stale();
+        }
+
+        if ( coordinate.Anchor is not { } anchor )
+            return Shown();
+
+        var place = await Task.Run( () => CitationAnchors.SourceRange( _revision, anchor ) );
+        if ( !Current() || place is { } range && !await showText( range, Current ) )
+            return Stale();
+        return Current() ? Shown() : Stale();
+
+        string Shown() => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesShown, Format( coordinate.Scheme, coordinate.Label ), page );
+
+        bool Current() => ReferenceEquals( currentSession(), session ) && ReferenceEquals( session.Project.After, _revision ) &&
+            session.Project.PdfContent == _pdf && ReferenceEquals( Library, library ) && session.Project.PdfPage == page;
+
+        string? Stale() => ReferenceEquals( currentSession(), session ) ? ReferenceUiText.SourceCoordinatesContextChanged : null;
+    }
+
     public int PdfPage => pdfPage;
 
     public string ScanName => scanName;

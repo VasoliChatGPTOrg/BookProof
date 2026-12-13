@@ -18,34 +18,22 @@ public sealed partial class StudioWindow
         if ( _closed || !ReferenceEquals( session, Session ) || _scan.Identity is not { } scan || session.Project.After is null )
             return;
 
-        var pdf = session.Project.PdfContent;
         SourceCoordinateWorkbench workbench = new( session, scan, session.Project.PdfName ?? UiText.PDFSource, _pdfText, session.Project.PdfPage );
         var chosen = await _runtime.ReferenceDialogs.SourceCoordinatesAsync( this, workbench );
         UpdateContentCommands();
         if ( chosen is not { } id || _closed )
             return;
 
-        if ( !ReferenceEquals( session, Session ) || session.Project.After is not { } book || session.Project.PdfContent != pdf ||
-            session.Project.References.Coordinates.FirstOrDefault( candidate => candidate.Id == id ) is not { } coordinate )
-        {
-            GlobalStatus.Text = ReferenceUiText.SourceCoordinatesContextChanged;
-            return;
-        }
-
-        var label = workbench.Format( coordinate.Scheme, coordinate.Label );
-        if ( coordinate.Provenance is { PdfPage: { } page } provenance && provenance.ScanOf( scan ) == ReferenceEvidenceScan.Current )
-        {
-            await SetLivePdfPageAsync( page, false );
-        }
-
-        if ( coordinate.Anchor is { } anchor && await Task.Run( () => CitationAnchors.SourceRange( book, anchor ) ) is { } place && !_closed && ReferenceEquals( book, session.Project.After ) )
-        {
-            await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, place.Path )
+        var message = await workbench.ShowAsync( id,
+            () => _closed ? null : Session,
+            page => SetLivePdfPageAsync( page, false ),
+            ( place, current ) => RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, place.Path )
             {
                 SourceOffset = place.Offset
-            }, place.Length );
+            }, place.Length, current ) );
+        if ( message is not null )
+        {
+            GlobalStatus.Text = message;
         }
-
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.SourceCoordinatesShown, label, session.Project.PdfPage );
     }
 }
