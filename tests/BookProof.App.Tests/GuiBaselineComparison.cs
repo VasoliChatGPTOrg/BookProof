@@ -92,6 +92,11 @@ internal static class GuiBaselineComparison
             return new( name, "size", 0, 1, $"Expected {expected.Width}x{expected.Height}, rendered {actual.Width}x{actual.Height}." );
         }
 
+        // #670. Identical pixels in the same layout cannot contribute to either tolerance.
+        if ( expected.Info.Equals( actual.Info ) && expected.RowBytes == actual.RowBytes &&
+            expected.GetPixelSpan() is { IsEmpty: false } pixels && pixels.SequenceEqual( actual.GetPixelSpan() ) )
+            return new( name, "match", 0, 0, null );
+
         var marked = new SKBitmap( expected.Width, expected.Height );
         var differing = 0;
         var cellColumns = ( expected.Width + RegionStride - 1 ) / RegionStride;

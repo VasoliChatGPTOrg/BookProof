@@ -71,6 +71,30 @@ internal sealed partial class GuiSuite
             bool Flag( JsonNode control, string flag ) => control[ flag ]!.GetValue<bool>();
         } );
 
+        // #670 and #399 (be802d7a). Equal storage is conclusive only with the same pixel layout.
+        // Exchanging the red and blue channels must still produce the original marked difference.
+        Test( "Baseline comparison distinguishes different colors stored as identical bytes",
+            () =>
+        {
+            using var red = new SKBitmap( 2, 1, SKColorType.Rgba8888, SKAlphaType.Opaque );
+            using var copy = new SKBitmap( 2, 1, SKColorType.Rgba8888, SKAlphaType.Opaque );
+            using var blue = new SKBitmap( 2, 1, SKColorType.Bgra8888, SKAlphaType.Opaque );
+            red.Erase( SKColors.Red );
+            copy.Erase( SKColors.Red );
+            blue.Erase( SKColors.Blue );
+            Check( red.GetPixelSpan().SequenceEqual( blue.GetPixelSpan() ), "The two channel layouts must have the same bytes" );
+
+            var identical = GuiBaselineComparison.Compare( "copy", red, copy, out var none );
+            Check( identical is { Status: "match", DifferingPixels: 0, DifferingShare: 0, Detail: null } && none is null );
+
+            var changed = GuiBaselineComparison.Compare( "channels", red, blue, out var difference );
+            using ( difference )
+            {
+                Check( changed is { Status: "pixels", DifferingPixels: 2, DifferingShare: 1 } );
+                Check( difference?.GetPixel( 0, 0 ) == new SKColor( 255, 0, 255 ) );
+            }
+        } );
+
         // Issue #399 (be802d7a): tolerate minor rendering noise and report frame changes without rewriting a baseline.
         Test( "Baseline comparison accepts rendering noise, reports a changed region with a marked difference image and rejects a resized frame",
             () =>
