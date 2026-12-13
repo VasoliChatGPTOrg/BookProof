@@ -202,9 +202,9 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
 | Zotero / Connect | `zotero-connect` | Desktop | `StudioWindow.ZoteroConnection` | Implemented |
-| Zotero / Web API | `zotero-web-connect` | Desktop application; no key connected | `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385; the key lasts for the session only |
-| Zotero / Refresh web API (icon) | `zotero-web-refresh` | A web key in use that the API has not refused | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
-| Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | A web key in use | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
+| Zotero / Web API | `zotero-web-connect` | Desktop application with no active connection | `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385 and #603. Session by default, optional protected device storage. |
+| Zotero / Refresh web API (icon) | `zotero-web-refresh` | An active or remembered key that the API has not refused | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
+| Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | An active or remembered key, including a refused connection | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `StudioWindow.CitationUnlinking`, `BookProof.References/Citations/CitationUnlinking` | Implemented, #395. Covered by `ReferenceSuite.CitationEditing`. |
 
 ### Availability by edition
@@ -216,6 +216,17 @@ workspaces retain the command IDs and show a localized explanation for disabled
 commands. Saving a book in either edition preserves its library, citation anchors
 and style settings. The two editions are exercised by
 `tests/packaging/test_zotero_edition.py` (#659).
+
+### Zotero Web connection (#385, #603, #659)
+
+Opening a book or switching workspaces never reads the saved key. After a
+restart, **Refresh** explicitly retrieves the key from the platform store.
+Cancelling that read keeps the choice available for a later retry.
+**Disconnect** immediately prevents further use of the key, even while the
+platform is still removing it. A delayed read cannot restore a disconnected
+key or replace a newer connection. A late validation response cannot start
+a new library listing for a disconnected account. These operations leave the
+project's references and Undo history intact.
 
 ### Offline bibliographic import
 

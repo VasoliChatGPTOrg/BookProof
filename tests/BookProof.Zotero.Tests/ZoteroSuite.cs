@@ -36,6 +36,7 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
         await Test( "Zotero paging counts all provider rows and preserves chosen works across searches", LibraryPages );
         await ZoteroWebProviderChecks();
         await ConnectionChecks();
+        await PendingCredentialChecks();
         await Test( "Device and session choices keep their numeric format and separate file names", StoredChoices );
         await Test( "Zotero keeps loopback requests local and refuses redirects and cookies on both transports", TransportPolicies );
         await Test( "Simultaneous Zotero requests share one lazily opened transport", SharedTransport );

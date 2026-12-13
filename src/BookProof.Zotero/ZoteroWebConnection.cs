@@ -30,6 +30,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
 
     private readonly ZoteroTransport _transport = new( ZoteroSource.Web, openTransport );
     private ZoteroWebProvider? _provider;
+    private bool _keyRetired;
 
     /// <summary>The libraries the API last listed, offered again while it cannot be asked.</summary>
     private ImmutableArray<ReferenceLibraryInfo> _libraries = [];
@@ -41,7 +42,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
     public string? AccountName => _provider?.AccountName;
 
     /// <summary>Whether the reader chose to remember the key on this device and it has not been removed since.</summary>
-    public bool KeyRemembered => isKeyRemembered();
+    public bool KeyRemembered => !_keyRetired && isKeyRemembered();
 
     /// <summary>What became of the key the API accepted last.</summary>
     public ZoteroWebKeyKept KeyKept { get; private set; }
@@ -83,7 +84,12 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
         {
             if ( !KeyRemembered )
                 return null;
-            if ( await credentials.ReadAsync( KeyIdentity, ct ) is not { } stored || !ZoteroWebProvider.IsWellFormedKey( stored ) )
+            // A native store can finish the read after cancellation, disconnect or a new connection.
+            var stored = await credentials.ReadAsync( KeyIdentity, ct );
+            ct.ThrowIfCancellationRequested();
+            if ( _provider is not null || !KeyRemembered )
+                return Status;
+            if ( stored is null || !ZoteroWebProvider.IsWellFormedKey( stored ) )
             {
                 // The key was removed from the store outside BookProof; the choice no longer has a key to use.
                 trySaveKeyPreference( false );
@@ -96,8 +102,7 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
 
         var provider = _provider!;
         var status = ( await Task.Run( () => provider.CheckAsync( ct ), ct ) ).Status;
-        await RecordAsync( provider, status );
-        if ( status == ReferenceProviderStatus.Connected )
+        if ( await RecordAsync( provider, status ) && status == ReferenceProviderStatus.Connected )
         {
             await ListAsync( provider, ct );
         }
@@ -188,7 +193,11 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
         }
 
         if ( trySaveKeyPreference( true ) )
+        {
+            _keyRetired = false;
             return ZoteroWebKeyKept.OnDevice;
+        }
+
         await DeleteStoredKeyAsync();
         return ZoteroWebKeyKept.StoreRefused;
     }
@@ -202,6 +211,8 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
 
     private async Task<bool> DeleteStoredKeyAsync()
     {
+        // Revoke use synchronously, even if the platform is still deleting or refuses the request.
+        _keyRetired = true;
         var removed = true;
         try
         {
@@ -212,7 +223,11 @@ public sealed class ZoteroWebConnection( ICredentialStore credentials, Func<bool
             removed = false;
         }
 
-        trySaveKeyPreference( false );
+        if ( _keyRetired )
+        {
+            trySaveKeyPreference( false );
+        }
+
         return removed;
     }
 }
