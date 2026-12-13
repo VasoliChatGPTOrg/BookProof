@@ -560,6 +560,14 @@ internal sealed class FindingsSuite : BookFixtureSuite
         Check( !audit.HasNavigableRows && audit.Step( 0, 1 ) is null );
         var renewed = new ProblemList( Publish( [ Error(), Error(), Warning() ] ), null, null, false, null );
         Check( renewed.SelectionFrom( rows, 1 ) == - 1 && renewed.SelectionFrom( rows, 2 ) == 2 );
+
+        // #602 extends c6013f20. A provider can reuse one row object for two occurrences.
+        // Only a finding ID within the same run can distinguish them. A different, unique
+        // instance with equal evidence still identifies its own occurrence after refresh.
+        var shared = new ProblemList( Publish( [ first, first, second ] ), null, null, false, null );
+        Check( shared.IndexOf( first ) == - 1 && shared.IndexOf( second ) == 2 );
+        Check( shared.SelectionFrom( rows, 0 ) == - 1 && shared.SelectionFrom( rows, 1 ) == 2 );
+        Check( shared.SelectionFrom( shared, 1 ) == 1 && shared.Step( 0, 1 ) == 1 );
         return;
 
         static InspectionRow Error() => new( InspectionRow.IssueCategory, "Check", "duplicate", "source", InspectionRow.ErrorSeverity );

@@ -39,9 +39,10 @@ public sealed class ProblemList( ProblemFindings results, FindingLevel? severity
     private FindingsRun? RunOf( Finding item ) =>
         item is ValidationFinding ? _results.Validation?.Run : _results.Accessibility?.Run;
 
-    /// <summary>Prefer the published row itself. When the check produced fresh rows, refuse to guess between equal copies.</summary>
+    /// <summary>Prefer a unique reference match. Fall back to equal evidence only when it identifies one visible row.</summary>
     public int IndexOf( InspectionRow row )
     {
+        var exact = - 1;
         var match = - 1;
         var ambiguous = false;
         for ( var index = 0; index < Items.Length; index ++ )
@@ -49,10 +50,14 @@ public sealed class ProblemList( ProblemFindings results, FindingLevel? severity
             if ( Items[ index ] is not ValidationFinding finding || finding.Row != row )
                 continue;
             if ( ReferenceEquals( finding.Row, row ) )
-                return index;
+            {
+                if ( exact >= 0 )
+                    return - 1;
+                exact = index;
+            }
             ambiguous |= match >= 0;
             match = index;
         }
-        return ambiguous ? - 1 : match;
+        return ambiguous ? exact : match;
     }
 }
