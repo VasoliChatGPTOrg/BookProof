@@ -44,6 +44,9 @@ public sealed record RibbonChoiceMenu( string Label, string Icon, params Immutab
     public string? ControlName { get; init; }
 }
 
+/// <summary>The main action and the menu choices can route to different commands.</summary>
+public sealed record RibbonSplitButton( string Id, string Label, string Icon, params ImmutableArray<( string Label, string Id )> Choices ) : RibbonItem;
+
 /// <summary>Retain a domain placement when the host binds live fields, command state and accessible descriptions.</summary>
 public sealed record RibbonControl<TPlacement>( TPlacement Placement ) : RibbonItem;
 

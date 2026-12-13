@@ -81,8 +81,21 @@ def print_setting_keys():
 
 def workspace_ribbon_keys():
     """#647 and #477. Workspace factories use the host catalog, resolved when the current view is built."""
-    keys = {key for path in (ROOT / 'src').glob('BookProof.Workspaces.*/*Ribbon.cs')
-            for key in re.findall(r'\btext\( "([A-Za-z][A-Za-z0-9_]*)" \)', path.read_text(encoding='utf-8'))}
+    # #647 (a7a19cfd). The layout picker and the active header resolve the same ordered table.
+    layout = (ROOT / 'src/BookProof.Ribbon/Workspaces/WorkspaceLayoutChoice.cs').read_text(encoding='utf-8')
+    keys = set(re.findall(r'new\( (?:Edit|"layout-[a-z-]+"), "(\w+)"', layout))
+    # #647 and #477. RibbonTools reads the group key first and the button caption
+    # second. Pairs are two (command, caption key, glyph) tuples.
+    sources = ROOT / 'src'
+    for path in (*sources.glob('BookProof.Workspaces.*/*Ribbon.cs'), *sources.glob('BookProof.Ribbon/*Ribbon*.cs')):
+        text = path.read_text(encoding='utf-8')
+        keys.update(re.findall(r'\btext\( "([A-Za-z][A-Za-z0-9_]*)" \)', text))
+        if 'new RibbonTools(' not in text:
+            continue
+        keys.update(re.findall(r'\btools\.Group\( "(\w+)"', text))
+        keys.update(re.findall(r'\btools\.(?:Small|Large|Icon)\( [^,]+, "(\w+)"', text))
+        for pair in re.findall(r'\btools\.Pair\( (\( [^()]+ \),\s*\( [^()]+ \)) \)', text):
+            keys.update(re.findall(r'\( [^,]+, "(\w+)",', pair))
     # #442 and #647. Print builds group and tab names from the actual placements in
     # 5d4d26fc and the workspace's mapping, including Typography to Typesetting.
     layouts = (ROOT / 'src/BookProof.Core/Print/PrintRibbons.cs').read_text(encoding='utf-8')
@@ -116,6 +129,11 @@ class SerbianCatalogTests(unittest.TestCase):
     def test_workspace_ribbon_captions_exist_in_the_application_catalog(self):
         # #647 and #600. A missing key must fail even when the package builds without a desktop host.
         keys = workspace_ribbon_keys()
+        # #647 (8f88023e, a7a19cfd). Count shared contextual headers and layouts as well as tabs.
+        self.assertTrue({'Link', 'RibbonEditing', 'RibbonReading', 'RibbonProofreading', 'RibbonSourceEditing',
+                         'RibbonFullComparison', 'RibbonThreeWayComparison', 'Validation'} <= keys)
+        self.assertTrue({'RibbonActiveStyle', 'RibbonIncreaseFontSize', 'RibbonMergeSimilar', 'RibbonReplace',
+                         'RibbonAutoIncrement', 'RibbonUseDesignColors', 'RibbonTableProperties'} <= keys)
         self.assertIn('VisibleReferenceSources', keys)
         self.assertIn('RibbonDiffOptions', keys)
         self.assertIn('RibbonPublishing', keys)

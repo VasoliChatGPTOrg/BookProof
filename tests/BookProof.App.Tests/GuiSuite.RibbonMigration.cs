@@ -259,6 +259,26 @@ internal sealed partial class GuiSuite
             Check( studio.PrintSettings.ShownCategory == PrintSettingCategory.Fonts );
         } );
 
+        // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
+        // used to be appended after every Home group, regardless of its order.
+        Test( "Edit accepts a contributed Home group between Font and Paragraph",
+            () =>
+        {
+            var studio = OpenComposedStudio( services =>
+            {
+                services.AddRibbonGroup( StudioRibbonTab.Home, "proof", 25,
+                    () => new( UiText.Preview, 2, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
+            } );
+            var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
+            var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
+            Check( groups.Select( AutomationProperties.GetName ).SequenceEqual(
+                [ UiText.Clipboard, UiText.Font, UiText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, UiText.TypographyGroup ] ) );
+            var preview = OpenRibbonGroup( home, UiText.Preview );
+            var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
+            Check( studio.Commands[ "maximize-editor" ].Contains( button ) );
+            studio.CloseTestSession();
+        } );
+
         // #647 and #239. Before the migration, all six Compare groups from 8891740c were
         // inserted before every extension, even one ordered between Sources and Comparison.
         Test( "Compare accepts a feature group between its source selector and comparison options",

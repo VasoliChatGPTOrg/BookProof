@@ -1,5 +1,6 @@
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Workspaces.Edit;
 
 namespace Vipl.BookProof.App;
 
@@ -22,6 +23,8 @@ public sealed partial class StudioWindow
         RibbonRow row => Row( [ .. row.Items.Select( CreateRibbonControl ) ] ),
         RibbonButton button => CreateRibbonButton( button ),
         RibbonChoiceMenu menu => CreateRibbonMenu( menu ),
+        RibbonSplitButton split => RibbonSplit( split.Id, split.Label, split.Icon, [ .. split.Choices ] ),
+        RibbonControl<EditRibbonField> edit => CreateEditField( edit.Placement ),
         RibbonControl<PrintRibbonPlacement> print => PrintPlaced( print.Placement ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
         RibbonField { Kind: RibbonFieldKind.ComparisonOptions } => CompareOptionsMenu(),

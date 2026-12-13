@@ -87,6 +87,33 @@ class CommandMatrixTests(unittest.TestCase):
         header = next(row for row in self.rows if row['id'] == 'table-header-column')
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
 
+    def test_edit_contributes_buttons_menus_and_split_choices_without_owning_their_handlers(self):
+        # #471 and #647 (d61c4aa8, 941f04da, 833969a2). Order and command routing survive the move.
+        rows = {row['id']: row for row in self.rows}
+        for command in ('paste', 'small-caps', 'insert-table', 'table-from-clipboard', 'page-from-pdf'):
+            with self.subTest(command=command):
+                row = rows[command]
+                self.assertTrue(row['registered'])
+                self.assertIn('src/BookProof.Workspaces.Edit/EditRibbon.cs', row['placements'])
+                self.assertNotIn('src/BookProof.App/Studio/Ribbon/StudioWindow.AuthoringRibbon.cs', row['placements'])
+                self.assertNotIn('src/BookProof.Workspaces.Edit/EditRibbon.cs', row['handlers'])
+
+        # #647, #355 and #466. These actions are registered directly by the editor
+        # outside the palette catalog. Verify their placements and their exact bindings.
+        ribbon = (ROOT / 'src/BookProof.Workspaces.Edit/EditRibbon.cs').read_text(encoding='utf-8')
+        studio = ROOT / 'src/BookProof.App/Studio'
+        for command, owner, argument in (
+                ('paste-plain', 'Editing/Clipboard/StudioWindow.Paste.cs', '"paste-plain"'),
+                ('style-inventory', 'Documents/StudioWindow.Styles.cs', 'StyleInventoryCommand'),
+                ('merge-styles', 'Documents/StudioWindow.Styles.cs', '"merge-styles"'),
+                ('apply-book-design', 'Ribbon/StudioWindow.DesignGallery.cs', '"apply-book-design"')):
+            with self.subTest(command=command):
+                handler = (studio / owner).read_text(encoding='utf-8')
+                self.assertIn(f'"{command}"', ribbon)
+                self.assertIn(argument, command_matrix.registration_keys(handler))
+                if not argument.startswith('"'):
+                    self.assertEqual(command, dict(command_matrix.CONSTANT.findall(handler))[argument])
+
     def test_reference_choices_use_their_command_constants_at_the_original_palette_position(self):
         # #646, #433, #471. A localized menu choice is a placement, not a registration.
         ids = [row['id'] for row in self.rows]

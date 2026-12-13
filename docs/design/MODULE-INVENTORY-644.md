@@ -1111,6 +1111,15 @@ holds a reference to a window. Custom placements use the same button
 renderer after checking for unresolved IDs. The matrix recognizes
 a button target by its literal ID or a qualified command constant.
 
+The default Edit package contributes Home, Styles, Design and Insert
+through nineteen ordered sections (#647, #355). The separate Styles
+workspace can be omitted without removing those pages from Edit or custom
+layouts. The shell binds ten live fields and galleries to the current
+editor. Ribbon.Contracts supplies the shared caption helpers and a split
+button with a primary command and ordered secondary actions. The command
+router still resolves each ID. Inserting a Home group at order 25 puts
+it between Font and Paragraph.
+
 The shared Ribbon package contributes the References page and the Table,
 Image, Footnote, Link and Source context tabs in both hosts. Their sixteen
 groups live outside the desktop and the optional citation and Zotero tools.
@@ -1124,7 +1133,8 @@ controls precede the registered groups during migration. The numeric priority fo
 groups on a narrow screen remains independent of placement.
 
 A `RibbonPage` registers the title and header placement of a complete
-tab. References (50), the five Print pages (80), Compare (100), Reading (120),
+tab. Home (10), Styles (20), Design (30), Insert (40), References (50),
+the five Print pages (80), Compare (100), Reading (120),
 Annotations (130), Publishing (140) and Automation (150) use this contract.
 Host-specific pages keep their original order at intervals of ten. At equal placements the
 host-specific pages come first, followed by registrations in stable ID
