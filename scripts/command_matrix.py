@@ -130,6 +130,8 @@ WORKSPACE_BINDING = re.compile(
     r'router\.Register\( command, \(\) => open\( kind \), \(\) => unavailable\( kind \) \);', re.MULTILINE)
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
+REFERENCE_BINDINGS = ROOT / 'src/BookProof.References/ReferenceCommandBindings.cs'
+REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -195,6 +197,28 @@ def module_catalog(sources, manifest=COMPOSITION):
             surfaces.setdefault(identifier, set()).add(surface)
         definitions.append(text)
     return '\n'.join(definitions), handlers, surfaces
+
+
+def bound_reference_commands(sources, manifest=COMPOSITION):
+    """An optional assembly gets the exact router method, never a prefix or a UI callback."""
+    startup = without_comments(sources[EDITING_STARTUP])
+    if 'Vipl.BookProof.App.References.ReferencesModule' not in studio_modules(manifest):
+        return set()
+    if not re.search(r'^\s*RegisterReferenceCommands\(\);', startup, re.MULTILINE):
+        return set()
+    panel = without_comments(sources[REFERENCE_PANEL])
+    if not re.search(r'^\s*ReferenceCommandBindings references = new\(', panel, re.MULTILINE):
+        return set()
+    code = without_comments(sources[REFERENCE_BINDINGS])
+    constants = dict(CONSTANT.findall(code))
+    result = set()
+    for group in ('RegisterLibrary', 'RegisterTools'):
+        if not re.search(rf'^\s*references\.{group}\( _commandRouter\.Register,', panel, re.MULTILINE):
+            continue
+        body = code.partition(f'public void {group}( RegisterReferenceCommand register,')[2].partition('\n    }')[0]
+        result.update(REFERENCE_BINDINGS.stem + '.' + key for key in re.findall(r'^\s*register\( (\w+),', body, re.MULTILINE)
+                      if key in constants)
+    return result
 
 
 def bound_draft_commands(sources):
@@ -879,6 +903,8 @@ def rows():
         registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
+    if commands := bound_reference_commands(sources):
+        registrations.setdefault(REFERENCE_BINDINGS, set()).update(commands)
     if commands := bound_draft_commands(sources):
         registrations.setdefault(DRAFT_COMMANDS, set()).update(commands)
     if commands := bound_project_files(sources):

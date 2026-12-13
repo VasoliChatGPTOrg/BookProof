@@ -2,22 +2,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string InsertBibliographyCommand = "insert-bibliography";
-    private const string BibliographySettingsCommand = "bibliography-settings";
-
     /// <summary>The project's saved bibliography settings, or the defaults: the localized heading as h2 at the caret, as #393 inserted it.</summary>
     private BibliographySettings ProjectBibliographySettings => BibliographyPreview.Settings( Session.Project.Citations );
-
-    /// <summary>
-    /// Why Insert bibliography is unavailable. At the caret it needs an editable spine document; placed at the end of the book or in
-    /// its own document it needs only a revision. Both need linked citations or explicitly included records.
-    /// </summary>
-    private string? InsertBibliographyUnavailable() =>
-        ( ProjectBibliographySettings.Placement == BibliographyPlacement.Caret ? BibliographyCaretUnavailable() : RevisionUnavailable() ) ??
-        ( Session.Project.Citations.Occurrences.IsEmpty && ProjectBibliographySettings.AdditionalItems.IsEmpty ? ReferenceUiText.BibliographyNeedsRecords : null );
-
-    private string? BibliographyCaretUnavailable() => ContentEditingUnavailable() ??
-        ( Session.Project.After!.Documents.Any( document => document.Path == State.ActivePath ) ? null : ReferenceUiText.BibliographyNeedsReadingOrder );
 
     /// <summary>
     /// Inserts the cited and explicitly included records in the project style, using the saved heading and placement (#392, #393).
@@ -30,7 +16,7 @@ public sealed partial class StudioWindow
     /// Inserts the bibliography at the caret of the editable revision document as one undoable draft edit (#393). A document or caret
     /// that changed while the dialog was open leaves the draft as it is.
     /// </summary>
-    private Task InsertBibliographyAtCaretAsync() => RunContentDialogAsync( InsertBibliographyCommand,
+    private Task InsertBibliographyAtCaretAsync() => RunContentDialogAsync( ReferenceCommandBindings.Bibliography,
         async ( context, work ) =>
     {
         var path = context.Selection.Source.Buffer.Path;
@@ -52,7 +38,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task PlaceBibliographyAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( InsertBibliographyCommand ) )
+        if ( CommandRefused( ReferenceCommandBindings.Bibliography ) )
             return;
         await RunBibliographyAsync( work, null );
     } );

@@ -53,6 +53,7 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
     // against the References package with only the document model and shared book fixtures.
     internal async Task<int> RunAsync()
     {
+        await ReferenceCommandChecks();
         // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
         await Test( "References translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( ReferenceUiText.Resources ) );
 

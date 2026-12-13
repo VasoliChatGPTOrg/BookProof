@@ -2,10 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string SourceCoordinatesCommand = "source-coordinates";
-
-    private void RegisterSourceCoordinatesCommand() => _commandRouter.Register( SourceCoordinatesCommand, ShowSourceCoordinatesAsync, () => RevisionUnavailable() ?? PdfUnavailable() );
-
     /// <summary>
     /// Captures and verifies the revision's source coordinates against the loaded scan (#607). The dialog works on the session through its
     /// workbench, one Undo step per action, once the scan's text layer has been read; the scan is only read. The coordinate chosen to show

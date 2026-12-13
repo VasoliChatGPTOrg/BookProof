@@ -2,11 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string EditionComparisonCommand = "compare-editions";
-
-    private void RegisterEditionComparisonCommand() => _commandRouter.Register( EditionComparisonCommand, ShowEditionComparisonAsync,
-        () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? ReferenceUiText.ReferenceLocatorsNoSchemes : null ) );
-
     /// <summary>
     /// Compares editions by canonical references and confirmed correspondences (#609). The dialog compares the committed revision, the
     /// read-only original and the loaded scan, and records or removes correspondences as single Undo steps; the matches it closes with are

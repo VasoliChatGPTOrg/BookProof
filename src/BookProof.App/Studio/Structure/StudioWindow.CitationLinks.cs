@@ -9,16 +9,12 @@ public sealed partial class StudioWindow
         return DescribeContentAsync( input, work, ( source, anchor, active, ct ) => describe( revision, path, source, anchor, active, ct ) );
     }
 
-    /// <summary>Why the citation commands that choose library records are unavailable: no editable selection, or an empty library.</summary>
-    private string? CitationRecordsUnavailable() => ContentEditingUnavailable() ??
-        ( Session.Project.Citations.Items.IsEmpty ? ReferenceUiText.ImportABibliographicLibraryFirst : null );
-
     /// <summary>
     /// Adds a citation rendered from records the reader chooses at the actual caret of the Code or Design editor, keeping selected text
     /// unless the reader explicitly replaces it, as one Undo step. The dialog previews the rendering at that position; cancelling, or a
     /// caret, draft or library that changed while it was open, changes nothing.
     /// </summary>
-    private Task AddCitationAsync() => RunContentDialogAsync( "add-citation",
+    private Task AddCitationAsync() => RunContentDialogAsync( ReferenceCommandBindings.Add,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -45,7 +41,7 @@ public sealed partial class StudioWindow
     /// Links the selected printed or OCR citation text to records the reader chooses explicitly. The visible text stays as it is; a block
     /// without an ID receives one in the same Undo step. Cancelling changes nothing.
     /// </summary>
-    private Task LinkExistingCitationAsync() => RunContentDialogAsync( "link-citation",
+    private Task LinkExistingCitationAsync() => RunContentDialogAsync( ReferenceCommandBindings.Link,
         async ( context, work ) =>
     {
         var input = context.Selection;

@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Offline reference and citation handlers (#646, #659, #394)
+
+References registers thirteen commands through the exact registration
+method of the shared router. The package takes a delegate so the offline
+library continues to depend only on Core at runtime. The host supplies
+native editor and PDF readiness, the existing dialogs and the localized
+reasons it shares with other modules. The optional Zotero provider keeps
+its own registrations between the two offline groups. The declaration
+table stays available to editions that omit these assemblies so they
+can explain unavailable tools in existing workspaces.
+
+Refresh previously relied on an already opened buffer to identify the
+read-only Original. The active source now determines editability even
+before its first buffer is created. Bibliography insertion still checks
+the caret and reading order only for in-document placement. A project
+with only a generated bibliography can refresh without linked citations.
+
+Against `ea2339f9` the affected desktop files go from 3,517 syntax tokens
+and 404 code lines to 3,094 and 373. Including References gives 3,959
+tokens and 451 lines. Both 95th percentiles stay at 28 tokens per line
+with one line above the limit before and after.
+
 ### Pending drafts and active history (#646, #471, #632, TD-84)
 
 Shell owns the six commands for pending changes, apply, discard, undo

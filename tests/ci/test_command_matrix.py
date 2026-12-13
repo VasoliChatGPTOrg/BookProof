@@ -757,6 +757,34 @@ class CommandMatrixTests(unittest.TestCase):
             if row['id'] == 'stylesheet':
                 self.assertNotIn(command_matrix.relative(picker), row['placements'])
 
+    def test_offline_reference_bindings_require_the_optional_module_and_exact_router(self):
+        # #659, #646 and #632. A disabled feature retains declaration metadata but supplies no executable bindings.
+        owner, panel, start = command_matrix.REFERENCE_BINDINGS, command_matrix.REFERENCE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        library = {'Import', 'Add', 'Link'}
+        tools = {'Usage', 'Coordinates', 'Locators', 'Compare', 'Unlink', 'Edit', 'Style', 'Bibliography', 'Settings', 'Refresh'}
+        expected = {owner.stem + '.' + key for key in library | tools}
+        self.assertEqual(expected, command_matrix.bound_reference_commands(sources))
+        omitted = ROOT / 'src/BookProof.App/Lexicon/LexiconFeature.targets'
+        self.assertEqual(set(), command_matrix.bound_reference_commands(sources, omitted))
+        self.assertEqual(set(), command_matrix.bound_reference_commands({**sources, start: ''}))
+        for name in library | tools:
+            with self.subTest(handler=name):
+                call = 'register( ' + name + ','
+                changed = sources[owner].replace(call, 'registerPrefix( ' + name + ',')
+                self.assertEqual(expected - {owner.stem + '.' + name},
+                                 command_matrix.bound_reference_commands({**sources, owner: changed}))
+        for group, retained in (('RegisterLibrary', tools), ('RegisterTools', library)):
+            with self.subTest(group=group):
+                call = 'references.' + group + '( _commandRouter.Register,'
+                changed = sources[panel].replace(call, call.replace('_commandRouter', 'another'))
+                self.assertEqual({owner.stem + '.' + key for key in retained},
+                                 command_matrix.bound_reference_commands({**sources, panel: changed}))
+        bound = [row['id'] for row in self.rows if row['handlers'] == [command_matrix.relative(owner)]]
+        self.assertEqual(['import-references', 'add-citation', 'link-citation', 'unlink-citations', 'edit-citation',
+                          'citation-style', 'insert-bibliography', 'bibliography-settings', 'refresh-citations',
+                          'reference-usage', 'source-coordinates', 'reference-locators', 'compare-editions'], bound)
+
     def test_drafts_require_exact_handlers_in_the_session_refresh_group(self):
         # #646, #471 and #632. The Apply check introduced in 2019c944 follows the session owner.
         owner, panel = command_matrix.DRAFT_COMMANDS, command_matrix.DRAFT_PANEL

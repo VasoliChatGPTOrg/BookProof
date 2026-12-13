@@ -2,13 +2,11 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? EditCitationUnavailable() => ContentEditingUnavailable() ?? ( Session.Project.Citations.Occurrences.IsEmpty ? ReferenceUiText.NoLinkedCitations : null );
-
     /// <summary>
     /// Edits the records, order and locators of the linked citation at the selection. The citation keeps its identity and anchor and the
     /// book's text does not change; unlinked text points to Link existing instead of a guessed citation.
     /// </summary>
-    private Task EditCitationAsync() => RunContentDialogAsync( "edit-citation",
+    private Task EditCitationAsync() => RunContentDialogAsync( ReferenceCommandBindings.Edit,
         async ( context, work ) =>
     {
         var library = Session.Project.Citations;

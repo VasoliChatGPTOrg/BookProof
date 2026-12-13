@@ -2,26 +2,17 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    /// <summary>
-    /// Registers the References, citation, bibliography and Zotero commands with their availability (TD-85, #638): the family
-    /// registers from its own partial, as every other family does, instead of inline in the shell's command list.
-    /// </summary>
+    // TD-85 and #659. Keep provider registration optional and preserve the original order of the offline commands.
     partial void RegisterReferenceCommands()
     {
-        _commandRouter.Register( "import-references", ImportReferencesAsync, () => OperatingSystem.IsBrowser() ? ReferenceUiText.ReferenceImportDesktopOnly : null );
-        _commandRouter.Register( "add-citation", AddCitationAsync, CitationRecordsUnavailable );
-        _commandRouter.Register( "link-citation", LinkExistingCitationAsync, CitationRecordsUnavailable );
+        ReferenceCommandBindings references = new( () => _closed ? null : Session, ContentEditingUnavailable,
+            PdfUnavailable, () => PdfFocused, OperatingSystem.IsBrowser(), UiText.Lookup );
+        references.RegisterLibrary( _commandRouter.Register, ImportReferencesAsync, AddCitationAsync, LinkExistingCitationAsync );
         RegisterZoteroCommands();
-        RegisterReferenceUsageCommand();
-        RegisterSourceCoordinatesCommand();
-        RegisterReferenceLocatorsCommand();
-        RegisterEditionComparisonCommand();
-        _commandRouter.Register( "unlink-citations", UnlinkCitationsAsync, UnlinkCitationsUnavailable );
-        _commandRouter.Register( "edit-citation", EditCitationAsync, EditCitationUnavailable );
-        _commandRouter.Register( "citation-style", ChooseCitationStyleAsync, RevisionUnavailable );
-        _commandRouter.Register( InsertBibliographyCommand, InsertBibliographyAsync, InsertBibliographyUnavailable );
-        _commandRouter.Register( BibliographySettingsCommand, EditBibliographySettingsAsync, RevisionUnavailable );
-        _commandRouter.Register( RefreshCitationsCommand, RefreshCitationsAsync, RefreshCitationsUnavailable );
+        references.RegisterTools( _commandRouter.Register,
+            new( ShowReferenceUsageAsync, ShowSourceCoordinatesAsync, ShowReferenceLocatorsAsync, ShowEditionComparisonAsync ),
+            new( UnlinkCitationsAsync, EditCitationAsync, ChooseCitationStyleAsync, InsertBibliographyAsync, EditBibliographySettingsAsync,
+                () => RefreshCitationsAsync( references.RefreshUnavailable ) ) );
     }
 
     partial void RegisterZoteroCommands();

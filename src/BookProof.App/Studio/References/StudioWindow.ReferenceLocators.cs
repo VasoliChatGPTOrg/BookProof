@@ -2,15 +2,10 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string ReferenceLocatorsCommand = "reference-locators";
-
     /// <summary>The reader's choice to show the canonical references at the caret in the status bar (#608); off until chosen.</summary>
     internal bool ReferenceStatusVisible { get; private set; }
 
     private readonly ReferencePositionStatus _referenceStatus = new();
-
-    private void RegisterReferenceLocatorsCommand() => _commandRouter.Register( ReferenceLocatorsCommand, ShowReferenceLocatorsAsync,
-        () => RevisionUnavailable() ?? ( Session.Project.References.Schemes.IsEmpty ? ReferenceUiText.ReferenceLocatorsNoSchemes : null ) );
 
     /// <summary>
     /// Finds canonical locators, copies the selected quotation with its locator and exports an EPUB copy with one scheme's markers (#608).

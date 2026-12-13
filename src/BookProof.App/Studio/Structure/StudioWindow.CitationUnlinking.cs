@@ -2,15 +2,13 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? UnlinkCitationsUnavailable() => RevisionUnavailable() ?? ( Session.Project.Citations.Occurrences.IsEmpty ? ReferenceUiText.NoLinkedCitations : null );
-
     /// <summary>
     /// Removes citation associations in the scope the reader previews and confirms, keeping the book's text, IDs and library records.
     /// Without an editable selection only the whole book is offered; a pending or invalid draft stays as it is.
     /// </summary>
     private Task UnlinkCitationsAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( "unlink-citations" ) )
+        if ( CommandRefused( ReferenceCommandBindings.Unlink ) )
             return;
         var session = Session;
         var library = session.Project.Citations;
