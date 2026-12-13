@@ -40,28 +40,36 @@ internal sealed partial class GuiSuite
         return ( command, dialog );
     }
 
-    // #387, #648 and #659. The picker can close before Avalonia delivers its text change.
-    // The old handler called Begin on an already disposed LatestOperation.
-    private void ClosedZoteroSearch() => Test( "A queued Zotero search cannot restart work after the picker closes",
-        () =>
+    // #387 and #659. Share the real picker setup and cleanup from e23e1fc6 across both lifetime checks.
+    private void ZoteroPickerTest( string name, Action<StudioWindow, Task, ZoteroLibraryDialog> scenario ) =>
+        Test( name,
+            () =>
         {
             var studio = OpenRevision( Sample( "revision.epub" ) );
             try
             {
                 SetZoteroConnected( studio, true );
                 var ( command, dialog ) = OpenZoteroLibrary( studio );
-                var loading = dialog.Loading;
-                Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = "Kritik";
-                dialog.Close();
-                Pump( command );
-                Dispatcher.UIThread.RunJobs();
-                Check( ReferenceEquals( loading, dialog.Loading ) && studio.Session.Project.Citations.Items.IsEmpty );
+                scenario( studio, command, dialog );
             }
             finally
             {
                 CloseZoteroLibraryWorkspace( studio );
             }
         } );
+
+    // #387, #648 and #659. The picker can close before Avalonia delivers its text change.
+    // The old handler called Begin on an already disposed LatestOperation.
+    private void ClosedZoteroSearch() => ZoteroPickerTest( "A queued Zotero search cannot restart work after the picker closes",
+        ( studio, command, dialog ) =>
+    {
+        var loading = dialog.Loading;
+        Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = "Kritik";
+        dialog.Close();
+        Pump( command );
+        Dispatcher.UIThread.RunJobs();
+        Check( ReferenceEquals( loading, dialog.Loading ) && studio.Session.Project.Citations.Items.IsEmpty );
+    } );
 
     // Issue #387: the citation picker searches and browses the connected Zotero library; this protects paging, telling
     // editions apart, kept choices across searches, offline reuse of what was read and a single Undo step.
@@ -151,6 +159,29 @@ internal sealed partial class GuiSuite
         {
             CloseZoteroLibraryWorkspace( studio );
         }
+    } );
+
+    // #387, #648 and #659. Replacing a revision can retain both the session and the citation
+    // library. Confirming the old picker must not import into that replacement or add to its Undo.
+    private void ReplacedZoteroRevision() => ZoteroPickerTest( "Zotero library confirmation belongs to the revision that opened the picker",
+        ( studio, command, dialog ) =>
+    {
+        Find<ListBox>( dialog, "ZoteroLibraryRecords" ).SelectedIndex = 0;
+        var confirm = Find<Button>( dialog, "ZoteroLibraryAdd" );
+        Check( confirm.IsEnabled );
+
+        var session = studio.Session;
+        var project = session.Project;
+        var library = project.Citations;
+        var replacement = NavigationBook();
+        session.SetBook( BookSide.Revision, replacement );
+        var version = session.ChangeVersion;
+        Check( ReferenceEquals( library, project.Citations ) && session.HistoryCount == 0 );
+
+        confirm.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( command );
+        Check( ReferenceEquals( replacement, project.After ) && ReferenceEquals( library, project.Citations ) );
+        Check( session.ChangeVersion == version && session.HistoryCount == 0 );
     } );
 
     private static void CloseZoteroLibraryWorkspace( StudioWindow studio )

@@ -115,25 +115,12 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task BrowseZoteroLibraryAsync() => _sourceEdits.RunAsync( async work =>
     {
-        var session = Session;
-        var libraries = await _runtime.ReferenceProviders.LibrariesAsync( work.Token );
-        if ( !Current() )
-            return;
-        if ( libraries.IsEmpty )
+        var workflow = new ZoteroLibraryWorkflow( _runtime.ReferenceProviders, () => work.IsCurrent && !_closed ? Session : null,
+            ( libraries, project ) => _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) );
+        if ( await workflow.RunAsync( work.Token ) is { } message )
         {
-            GlobalStatus.Text = ZoteroUiText.ZoteroLibraryUnreachable;
-            return;
+            UpdateContentCommands();
+            GlobalStatus.Text = message;
         }
-
-        var project = session.Project.Citations;
-        if ( await _runtime.ZoteroDialogs.BrowseAsync( this, libraries, project ) is not { Length: > 0 } chosen || !Current() )
-            return;
-        var preview = new ReferenceImport( [ .. chosen ], 0 ).Preview( project, work.Token );
-        session.ChangeCitations( project, preview.Apply( project ) );
-        UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( ZoteroUiText.ZoteroRecordsAdded, preview.Added.Length, preview.Duplicates, preview.Conflicts );
-        return;
-
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && session.Project.After is not null;
     } );
 }
