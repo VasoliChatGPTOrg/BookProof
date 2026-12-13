@@ -9,5 +9,9 @@ public sealed class ReadingModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "reading" ) );
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, BookmarkSession>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddScoped<ISessionParticipant<EditingSession>, BookmarkSession>();
+        services.AddScoped<ISessionParticipant<EditingSession>, AnnotationSession>();
+    }
 }

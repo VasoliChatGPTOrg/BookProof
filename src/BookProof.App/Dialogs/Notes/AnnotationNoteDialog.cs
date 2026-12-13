@@ -1,7 +1,6 @@
-namespace Vipl.BookProof.App.Dialogs.Notes;
+using Vipl.BookProof.Reading;
 
-/// <summary>The note text and color a reader gives an annotation.</summary>
-internal sealed record AnnotationNoteChoice( string? Note, string Color );
+namespace Vipl.BookProof.App.Dialogs.Notes;
 
 /// <summary>Writes or edits an annotation's note and chooses its color; the annotated text is shown read-only.</summary>
 internal sealed class AnnotationNoteDialog : StudioDialog

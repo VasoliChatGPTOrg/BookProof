@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Reading.Tests;
 
-internal sealed class ReadingSuite : BookFixtureSuite
+internal sealed partial class ReadingSuite : BookFixtureSuite
 {
     private const string Start = "first.xhtml";
     private const string End = "second.xhtml";
@@ -170,6 +170,7 @@ internal sealed class ReadingSuite : BookFixtureSuite
             Check( view.Progress( Revision, End, last ) == 1 && session.Buffers.Count == 1 );
             return Task.CompletedTask;
         } );
+        await Annotations( factory );
         return Complete();
 
         Task CheckView( string name, Func<EditingSession, BookmarkSession, SessionScope<EditingSession>, Task> run, BookSide side = Revision )

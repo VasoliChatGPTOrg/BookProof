@@ -1,4 +1,5 @@
 using TextEditor = AvaloniaEdit.TextEditor;
+using Vipl.BookProof.Reading;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -26,8 +27,59 @@ internal sealed partial class GuiSuite
         }
     }
 
+    private static ( TaskCompletionSource<AnnotationNoteChoice?> Answer, Task Pending ) BeginNote( StudioWindow studio )
+    {
+        var answer = new TaskCompletionSource<AnnotationNoteChoice?>( TaskCreationOptions.RunContinuationsAsynchronously );
+        studio.DialogAnswers.AnnotationNote = ( _, _, _ ) => answer.Task;
+        var pending = studio.ExecuteAsync( "annotate-note" );
+        Check( !pending.IsCompleted );
+        return ( answer, pending );
+    }
+
     private void ReadingAnnotationChecks()
     {
+        // #648 and #438 (bff53c85). The list of notes stays empty when the source changes.
+        // Its identity alone cannot authorize a mark against the old offsets.
+        Test( "An annotation note cannot commit after its selected source changes",
+            () =>
+        {
+            const string word = "beautiful";
+            var ( studio, code, original ) = OpenSourceSelection( AnnotatedSource, word, word.Length );
+            var source = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+            var ( answer, pending ) = BeginNote( studio );
+            code.Document.Text = original.Replace( word, "revised", StringComparison.Ordinal );
+            Dispatcher.UIThread.RunJobs();
+            var draft = source.Draft;
+            Check( draft != original && draft == code.Text && studio.State.Annotations.IsEmpty );
+            var history = studio.Session.HistoryCount;
+            answer.SetResult( new( "Old excerpt", "blue" ) );
+            Pump( pending );
+            Check( studio.State.Annotations.IsEmpty && studio.Session.HistoryCount == history );
+            Check( source.Draft == draft && code.Text == draft );
+            studio.CloseTestSession();
+        } );
+
+        // #648 and #438. Reloading a project can recreate its empty annotation list in a different session.
+        Test( "A pending annotation note cannot cross a project reload or edit the new history",
+            () =>
+        {
+            var ( studio, _, _ ) = OpenSourceSelection( AnnotatedSource, "sublime", "sublime".Length );
+            var path = Path.Combine( TempDirectory, "reload-note.bookproof" );
+            Pump( studio.SaveProjectToAsync( path ) );
+            var original = studio.Session;
+            Check( studio.State.Annotations.IsEmpty );
+            var ( answer, pending ) = BeginNote( studio );
+            Pump( studio.LoadProjectLiveAsync( path ) );
+            Check( !ReferenceEquals( original, studio.Session ) && studio.State.Annotations.IsEmpty );
+            var version = studio.Session.ChangeVersion;
+            var history = studio.Session.HistoryCount;
+            answer.SetResult( new( "Obsolete note", "green" ) );
+            Pump( pending );
+            Check( studio.State.Annotations.IsEmpty );
+            Check( studio.Session.HistoryCount == history && studio.Session.ChangeVersion == version );
+            studio.CloseTestSession();
+        } );
+
         // Issues #438 and #464: the shared range navigator cannot select or announce an obsolete annotation range.
         Test( "Opening an annotation does not report success after its draft changes during refresh",
             () =>

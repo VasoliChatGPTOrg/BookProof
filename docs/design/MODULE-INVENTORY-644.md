@@ -641,6 +641,27 @@ Against `27875a65`, the two affected production files grow from 1,632 to
 1,742 syntax tokens and 152 to 166 code lines. The 95th percentile stays
 at 34 tokens per line. Only References and Zotero change package version.
 
+### Annotation session ownership (#648)
+
+A note dialog captures its view, its book and the exact annotation list.
+A new note also captures its draft revision. The Reading participant
+retires the prompt on disposal, supersession or an intervening change to
+these inputs. It checks them again on return in case a dispatcher
+notification has not arrived. An unrelated edit can proceed while a note
+is open. Undo in another window cannot revive an invalidated prompt.
+
+Core still owns the annotation list and the project history. Adding,
+editing or removing a mark uses the same transaction as before. The
+window owns the dialog, the localized status and drawing. It checks
+ownership when opening an annotation and after refreshing the editors.
+
+Against `e1189030`, the four desktop files go from 5,998 syntax tokens
+and 475 code lines to 5,948 and 472. Across all affected production
+files, including the Reading participant and registration, totals change
+from 6,072 tokens and 484 code lines to 6,841 and 570. The 95th
+percentile falls from 31 to 30 tokens per line. Only the Reading
+package changes version.
+
 ### Bookmark session ownership (#648)
 
 Both hosts register the Reading package independently of the optional

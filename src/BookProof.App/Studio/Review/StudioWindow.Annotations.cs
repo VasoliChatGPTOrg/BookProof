@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Vipl.BookProof.Reading;
 
 namespace Vipl.BookProof.App;
 
@@ -50,67 +51,53 @@ public sealed partial class StudioWindow
         } ) );
     }
 
-    private string? AnnotationSourceUnavailable() => ActiveBuffer is null ? UiText.SelectTextToAnnotate : null;
+    private AnnotationSession? ActiveAnnotations => _sessionScope?.Find<AnnotationSession>();
 
-    private string? SelectedAnnotationUnavailable() => SelectedAnnotation is null ? UiText.SelectAnAnnotation : null;
+    private string? AnnotationSourceUnavailable() => ActiveAnnotations is null ? UiText.WorkspaceNotIncluded
+        : ActiveBuffer is null ? UiText.SelectTextToAnnotate : null;
 
-    /// <summary>Marks the selected text of the active resource; a note first asks for its text and color, and cancelling adds nothing.</summary>
+    private string? SelectedAnnotationUnavailable() => ActiveAnnotations is null ? UiText.WorkspaceNotIncluded
+        : SelectedAnnotation is null ? UiText.SelectAnAnnotation : null;
+
+    private Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>
+        Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, annotation.Note, annotation.Color );
+
     private async Task AnnotateAsync( AnnotationKind kind )
     {
-        var input = PeekContentSelection();
-        var buffer = input.Source.Buffer;
-        var expected = State.Annotations;
-        var annotation = ReadingAnnotations.Create( kind,
-            State.AnnotationDisplay.Color ?? ( kind == AnnotationKind.Underline ? "blue" : "yellow" ),
-            buffer.Side,
-            buffer.Path,
-            input.Source.Text,
-            input.Range.Anchor,
-            input.Range.Active,
-            null,
-            Session.BookFor( buffer.Side )?.Name );
-        if ( kind == AnnotationKind.Note )
+        if ( ActiveAnnotations is not { } view )
+            return;
+        var ( source, range, _, _ ) = PeekContentSelection();
+        var added = await view.AddAsync( kind, source.Buffer, source.Text, range.Anchor, range.Active, PromptForNoteAsync );
+        if ( added is not null && view.Owns( added ) )
         {
-            if ( await Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, null, annotation.Color ) is not { } choice || expected != State.Annotations )
-                return;
-            annotation = annotation with
-            {
-                Note = string.IsNullOrWhiteSpace( choice.Note ) ? null : choice.Note.Trim(),
-                Color = choice.Color
-            };
+            await ReportAnnotationChangeAsync( added.Id, UiText.Format( UiText.AnnotationAdded, added.Excerpt ) );
         }
-
-        await ChangeAnnotationsAsync( expected, expected.Add( annotation ), annotation.Id, UiText.Format( UiText.AnnotationAdded, annotation.Excerpt ) );
     }
 
     private async Task EditSelectedAnnotationAsync()
     {
-        var annotation = SelectedAnnotation!;
-        var expected = State.Annotations;
-        if ( await Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, annotation.Note, annotation.Color ) is not { } choice || expected != State.Annotations )
+        if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } selected )
             return;
-        var edited = ReadingAnnotations.Edit( expected,
-            annotation.Id,
-            item => item with
-            {
-                Note = choice.Note,
-                Color = choice.Color,
-                Kind = string.IsNullOrWhiteSpace( choice.Note ) || item.Kind != AnnotationKind.Highlight ? item.Kind : AnnotationKind.Note
-            } );
-        await ChangeAnnotationsAsync( expected, edited, annotation.Id, UiText.Format( UiText.AnnotationEdited, annotation.Excerpt ) );
+        var edited = await view.EditAsync( selected, PromptForNoteAsync );
+        if ( edited is not null && view.Owns( edited ) )
+        {
+            await ReportAnnotationChangeAsync( edited.Id, UiText.Format( UiText.AnnotationEdited, edited.Excerpt ) );
+        }
     }
 
-    private Task RemoveSelectedAnnotationAsync()
+    private async Task RemoveSelectedAnnotationAsync()
     {
-        var annotation = SelectedAnnotation!;
-        var expected = State.Annotations;
-        return ChangeAnnotationsAsync( expected, [ .. expected.Where( item => item.Id != annotation.Id ) ], null, UiText.Format( UiText.AnnotationRemoved, annotation.Excerpt ) );
+        if ( SelectedAnnotation is { } selected && ActiveAnnotations?.Remove( selected ) == true )
+        {
+            await ReportAnnotationChangeAsync( null, UiText.Format( UiText.AnnotationRemoved, selected.Excerpt ) );
+        }
     }
 
     /// <summary>Opens the annotation's resource and selects its text where it is now; text that is gone is reported, not guessed.</summary>
     private async Task GoToSelectedAnnotationAsync()
     {
-        var annotation = SelectedAnnotation!;
+        if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } annotation || !view.Owns( annotation ) )
+            return;
         var place = ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) );
         if ( place.State == BookmarkState.Missing )
         {
@@ -121,32 +108,39 @@ public sealed partial class StudioWindow
         if ( await RevealSourceRangeAsync( new DocumentLocation( annotation.Side, annotation.Path )
         {
             SourceOffset = place.Offset
-        }, place.Length ) )
+        }, place.Length, () => view.Owns( annotation ) ) )
         {
             GlobalStatus.Text = place.State == BookmarkState.Ambiguous ? UiText.AnnotationAmbiguous : UiText.Format( UiText.AnnotationOpened, annotation.Excerpt );
         }
     }
 
-    private async Task ChangeAnnotationsAsync( ImmutableArray<ReadingAnnotation> expected, ImmutableArray<ReadingAnnotation> updated, string? select, string status )
+    private async Task ReportAnnotationChangeAsync( string? select, string status )
     {
-        Session.ChangeAnnotations( expected, updated );
-        await ShowAnnotationsAsync( select );
-        GlobalStatus.Text = status;
+        if ( await ShowAnnotationsAsync( select ) )
+        {
+            GlobalStatus.Text = status;
+        }
     }
 
     private async Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change )
     {
         State.AnnotationDisplay = change( State.AnnotationDisplay );
         Session.Touch();
-        await ShowAnnotationsAsync( SelectedAnnotation?.Id );
-        UpdateAnnotationToggles();
+        if ( await ShowAnnotationsAsync( SelectedAnnotation?.Id ) )
+        {
+            UpdateAnnotationToggles();
+        }
     }
 
     /// <summary>Redraws the annotations in the open views and refreshes the annotations tool.</summary>
-    private async Task ShowAnnotationsAsync( string? select = null )
+    private async Task<bool> ShowAnnotationsAsync( string? select )
     {
+        var scope = _sessionScope;
+        var expected = State.Annotations;
         _annotationSpans.Clear();
         await RefreshAfterDraftEditAsync();
+        if ( _closed || !ReferenceEquals( scope, _sessionScope ) || expected != State.Annotations )
+            return false;
         foreach ( var editor in SourceAnnotations.Keys )
         {
             editor.TextArea.TextView.InvalidateLayer( SourceAnnotationMarkers.DrawLayer );
@@ -154,6 +148,7 @@ public sealed partial class StudioWindow
 
         ShowAnnotationList( select );
         UpdateContentCommands();
+        return true;
     }
 
     private void UpdateAnnotationToggles()
