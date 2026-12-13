@@ -11,11 +11,11 @@ public sealed partial class StudioWindow
         return themes.FirstOrDefault( item => item.Id == _candidateDesign ) ?? themes[ 0 ];
     }
 
+    private ImmutableArray<string> _bookDesignCommands = [];
+
     private void RegisterBookDesignCommands()
     {
         RegisterBookColorCommands();
-        AttachSourcePanel();
-        RegisterBookmarkCommands();
         _commandRouter.RegisterPrefix( "apply-design:", id => ChangeDesignAsync( id[ "apply-design:".Length .. ], BookThemeOperation.Apply ), RevisionUnavailable );
         _commandRouter.Register( "apply-book-design", () => ChangeDesignAsync( CurrentBookDesign().Id, BookThemeOperation.Apply ), RevisionUnavailable );
         _commandRouter.Register( "delete-book-design",

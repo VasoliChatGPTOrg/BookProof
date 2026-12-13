@@ -254,6 +254,7 @@ internal sealed partial class GuiSuite : IDisposable
         StaleDictionaryLookupChecks();
         ReferenceCommandAvailability();
         NavigationCommandAvailability();
+        StyleCommandAvailability();
         CommandMatrixChecks();
         FocusCommandRoutingChecks();
         PdfPresentationRefusalChecks();

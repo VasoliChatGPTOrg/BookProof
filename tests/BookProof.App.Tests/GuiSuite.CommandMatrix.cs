@@ -5,6 +5,44 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #646: the initially empty Studio showed enabled style, design and history buttons despite router refusals.
+    // Include both searchable and ribbon-only actions. A built-in design must stay protected after opening a book.
+    private void StyleCommandAvailability() => Test( "Style and design placements follow the book and protect built-in designs",
+        () =>
+    {
+        var studio = OpenStudio( "edit" );
+        VerifyActions( false );
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        VerifyActions( true );
+        studio.CloseTestSession();
+        return;
+
+        void VerifyActions( bool loaded )
+        {
+            SelectRibbonPage( studio, StudioRibbonTab.Styles );
+            Verify( "modify-style", loaded );
+            Verify( "style-usage", loaded );
+            Verify( "export-styles", loaded );
+            Verify( "remove-unused-styles", loaded );
+            SelectRibbonPage( studio, StudioRibbonTab.Design );
+            Verify( "new-book-design", loaded );
+            Verify( "preview-book-design", loaded );
+            Verify( "edit-book-palette", loaded );
+            Verify( "delete-book-design", false );
+            Verify( "rename-book-design", false );
+            Verify( "contents-back", false );
+            Verify( "contents-forward", false );
+        }
+
+        void Verify( string id, bool enabled )
+        {
+            Check( ( studio.CommandUnavailable( id ) is null ) == enabled );
+            var controls = studio.Commands[ id ];
+            Check( controls.Count > 0 && controls.All( control => control.IsEnabled == enabled ),
+                $"Placements for {id} did not follow the command router" );
+        }
+    } );
+
     // #646: all three navigation actions must see both manifest replacements and draft-only changes.
     private void NavigationCommandAvailability() => Test( "Navigation commands follow manifest and draft changes independently",
         () =>

@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
             UpdateAutomationCommands();
         }
 
-        foreach ( var id in InlineCommandIds
+        UpdateCommandAvailability( InlineCommandIds
             .Concat( CharacterFormattingCommandIds )
             .Concat( TypographyCommandIds )
             .Concat( ProofingNavigationCommands )
@@ -69,17 +69,7 @@ public sealed partial class StudioWindow
             .Concat( _commandRouter.ContentChangeCommands )
             .Concat( [ "image-remove", "table-delete" ] )
             .Concat( TableEditingCommands.Ids )
-            .Concat( _runtime.ContentCommands.Ids ) )
-        {
-            if ( !Commands.TryGetValue( id, out var controls ) )
-                continue;
-
-            var enabled = CommandUnavailable( id ) is null;
-            foreach ( var control in controls )
-            {
-                control.IsEnabled = enabled;
-            }
-        }
+            .Concat( _runtime.ContentCommands.Ids ) );
         UpdateScriptFormattingState();
         UpdateListToggleState();
         ShowZoteroWebState();

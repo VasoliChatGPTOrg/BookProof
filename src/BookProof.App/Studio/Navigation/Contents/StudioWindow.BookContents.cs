@@ -232,16 +232,7 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( _contentsBreadcrumb, _contentsBreadcrumb.Text );
     }
 
-    private void UpdateContentsHistoryCommands()
-    {
-        foreach ( var id in new[] { ContentsBackCommand, ContentsForwardCommand } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = CommandUnavailable( id ) is null;
-            }
-        }
-    }
+    private void UpdateContentsHistoryCommands() => UpdateCommandAvailability( [ ContentsBackCommand, ContentsForwardCommand ] );
 
     /// <summary>Goes to the previous or next place of the contents history; the history itself keeps its places.</summary>
     private async Task GoContentsHistoryAsync( bool back )
@@ -258,6 +249,7 @@ public sealed partial class StudioWindow
     {
         _commandRouter.Register( ContentsBackCommand, () => GoContentsHistoryAsync( true ), () => _contentsHistory.CanGoBack ? null : UiText.NoEarlierContentsPlace );
         _commandRouter.Register( ContentsForwardCommand, () => GoContentsHistoryAsync( false ), () => _contentsHistory.CanGoForward ? null : UiText.NoLaterContentsPlace );
+        UpdateContentsHistoryCommands();
     }
 
     private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,

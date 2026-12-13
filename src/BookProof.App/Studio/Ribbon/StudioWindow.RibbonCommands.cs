@@ -114,7 +114,9 @@ public sealed partial class StudioWindow
         RegisterRibbonChoices();
         RegisterPrintCommands();
         RegisterRibbonAppearance();
-        RegisterBookDesignCommands();
+        _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
+        AttachSourcePanel();
+        RegisterBookmarkCommands();
         RegisterRibbonLayouts();
         RegisterColorCommands();
     }

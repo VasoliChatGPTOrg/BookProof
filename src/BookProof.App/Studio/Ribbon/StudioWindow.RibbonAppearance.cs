@@ -176,7 +176,6 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonAppearance()
     {
-        _commandRouter.Register( [ "edit-book-palette", "custom-book-colors" ], _ => SaveCustomBookColorsAsync(), _ => RevisionUnavailable() );
         foreach ( var ( id, scheme ) in ReadingSchemes )
         {
             _commandRouter.Register( id, () => ChooseReadingAsync( _runtime.Reading.Current with

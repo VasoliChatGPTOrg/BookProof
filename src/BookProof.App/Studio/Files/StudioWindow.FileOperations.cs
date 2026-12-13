@@ -113,6 +113,7 @@ public sealed partial class StudioWindow
         UpdateDocumentTabStates();
         UpdateZoomStatus();
         UpdateHistoryCommands();
+        UpdateCommandAvailability( _styleManagementCommands );
         UpdateContentCommands();
         foreach ( var control in Commands.GetValueOrDefault( "drafts" ) ?? [] )
         {

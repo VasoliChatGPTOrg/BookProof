@@ -288,6 +288,7 @@ public sealed partial class StudioWindow
             _designBook = current;
         }
 
+        UpdateCommandAvailability( _bookDesignCommands );
         var cards = Row( [ .. themes.Select( Control ( theme ) => DesignCard( theme ) ) ] );
         cards.Classes.Add( StudioClasses.DesignGallery );
         _designGallery.Content = RibbonGallery.Create( cards,
@@ -343,6 +344,7 @@ public sealed partial class StudioWindow
             {
                 ClearGalleryPreview();
                 _candidateDesign = theme.Id;
+                UpdateCommandAvailability( _bookDesignCommands );
                 flyout?.Hide();
                 await ExecuteAsync( id );
             } );

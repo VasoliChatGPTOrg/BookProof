@@ -134,15 +134,7 @@ public sealed partial class StudioWindow
     private void UpdateEditorContext()
     {
         ShowCommandToggle( "paper-theme", State.DarkPaper, UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr );
-        foreach ( var id in EditorContextCommands )
-        {
-            var enabled = CommandUnavailable( id ) is null;
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = enabled;
-            }
-        }
-
+        UpdateCommandAvailability( EditorContextCommands );
         ShowCommandToggle( "show-blocks", State.ShowBlockBoundaries );
         ShowCommandToggle( "toggle-page-markers", State.PageBreaks != PageBreakDisplay.Hidden );
         ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );

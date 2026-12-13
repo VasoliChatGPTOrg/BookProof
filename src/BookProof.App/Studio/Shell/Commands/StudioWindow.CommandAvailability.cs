@@ -7,6 +7,22 @@ public sealed partial class StudioWindow
 
     internal bool HandlesCommand( string id ) => _commandRouter.HasHandler( id );
 
+    /// <summary>Evaluate each action once for all of its current placements, including controls outside the ribbon.</summary>
+    private void UpdateCommandAvailability( IEnumerable<string> ids )
+    {
+        foreach ( var id in ids )
+        {
+            if ( !Commands.TryGetValue( id, out var controls ) )
+                continue;
+
+            var enabled = CommandUnavailable( id ) is null;
+            foreach ( var control in controls )
+            {
+                control.IsEnabled = enabled;
+            }
+        }
+    }
+
     /// <summary>Shows why an action cannot run now and reports whether it was refused.</summary>
     private bool Refused( string? reason )
     {

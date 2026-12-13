@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
 
     private void RegisterBookColorCommands()
     {
+        _commandRouter.Register( [ "edit-book-palette", "custom-book-colors" ], _ => SaveCustomBookColorsAsync(), _ => RevisionUnavailable() );
         _commandRouter.RegisterPrefix( BookColorsPrefix, id => ApplyBookColorsAsync( id[ BookColorsPrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( BookColorsCommand, ChooseBookColorsAsync, RevisionUnavailable );
         _commandRouter.Register( "use-design-colors", UseDesignColorsAsync,

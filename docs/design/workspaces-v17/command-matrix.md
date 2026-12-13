@@ -201,8 +201,8 @@ None.
 | `source-page-previous` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `source-page-next` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `source-page-go` | View | `StudioWindow.SourcePages.cs` | `StudioWindow.ReadingRibbons.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
-| `contents-back` | View | `StudioWindow.BookContents.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.BookContents.cs` | workspaces-v17 |
-| `contents-forward` | View | `StudioWindow.BookContents.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.BookContents.cs` | workspaces-v17 |
+| `contents-back` | View | `StudioWindow.BookContents.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
+| `contents-forward` | View | `StudioWindow.BookContents.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `reading-clean` | RibbonReading | `StudioWindow.CleanReading.cs` | `StudioWindow.CleanReading.cs` | `GuiSuite.ReadingColumns.cs` | workspaces-v17 |
 | `read-first` | RibbonReading | `StudioWindow.ReadingRibbons.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingRibbons.cs` | workspaces-v17 |
 | `read-last` | RibbonReading | `StudioWindow.ReadingRibbons.cs` | `StudioWindow.ReadingRibbons.cs` | `GuiSuite.ReadingRibbons.cs` | workspaces-v17 |
@@ -300,7 +300,7 @@ None.
 | `page-list` | EPUB | `StudioWindow.Contents.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PageList.cs`<br>`CoreSuite.Contents.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-cover` | EPUB | `StudioWindow.Metadata.cs` | `PublishingRibbon.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.PageList.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.PublishingRibbon.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `edit-manifest` | EPUB | `StudioWindow.Metadata.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.PageList.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
-| `rename-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.DesignGallery.cs`<br>`StudioWindow.Galleries.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `rename-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.DesignGallery.cs`<br>`StudioWindow.Galleries.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `export-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.DesignGallery.cs`<br>`StudioWindow.Galleries.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `import-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.DesignGallery.cs`<br>`StudioWindow.Galleries.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `table-from-clipboard` | Insert | `StudioWindow.Paste.cs` | `StudioWindow.AuthoringRibbon.cs` | `GuiSuite.TableSpans.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -311,7 +311,7 @@ None.
 | `insert-index-entry` | Insert | `StudioWindow.Footnotes.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs`<br>`GuiSuite.RibbonCaptures.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `use-design-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.BookColors.cs`<br>`StudioWindow.Galleries.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `custom-book-colors` | Design | `StudioWindow.RibbonAppearance.cs` | `StudioWindow.RibbonAppearance.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1 |
+| `custom-book-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1 |
 | `restore-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.DesignGallery.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `mark-unresolved` | Compare | `StudioWindow.Review.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ChangeMenu.cs`<br>`StudioWindow.RibbonCommands.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `accept` | Compare | `StudioWindow.ReviewActions.cs` | `PrintRibbonCommands.cs`<br>`ContextRibbons.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.ChangeMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.Galleries.cs`<br>`StudioWindow.RibbonAppearance.cs`<br>`StudioWindow.RibbonControls.cs`<br>`StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.MergeDirections.cs`<br>`GuiSuite.ReviewActions.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.SkippedChanges.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -355,7 +355,7 @@ None.
 | `file-remove` | EPUB | `StudioWindow.Files.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs` | ribbon-v8.2 |
 | `file-move-up` | EPUB | `StudioWindow.Files.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.Files.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `file-move-down` | EPUB | `StudioWindow.Files.cs` | `StudioWindow.WorkspaceRibbon.cs` | `GuiSuite.StructureOverview.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `modify-style` | Styles | `StudioWindow.Styles.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `modify-style` | Styles | `StudioWindow.Styles.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `update-style-from-selection` | Styles | `StudioWindow.Styles.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs`<br>`StudioWindow.Galleries.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.StylePromotion.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `paragraph-properties` | Paragraph | `StudioWindow.ParagraphCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `new-style` | Styles | `StudioWindow.Styles.cs` | `ToolPanels.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.AuthoringRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.ReviewAndPresentation.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`CoreSuite.CustomWorkspaces.cs` | ribbon-v7.1, ribbon-v8.2 |

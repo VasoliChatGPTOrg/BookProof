@@ -251,6 +251,7 @@ public sealed partial class StudioWindow
         using ( _updatingStyleControls.Enter() )
         {
             var canApply = CanApplyNamedStyle();
+            UpdateCommandAvailability( _styleSelectionCommands );
             foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( AlignmentControls ) )
             {
                 control.IsEnabled = canApply;
@@ -370,7 +371,16 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.ParagraphStyleAppliedReusableCSSUndoAvailable;
     }
 
+    private ImmutableArray<string> _styleManagementCommands = [];
+    private ImmutableArray<string> _styleSelectionCommands = [];
+
     private void RegisterStyleCommands()
+    {
+        _styleManagementCommands = _commandRouter.RegisterGroup( RegisterStyleManagementCommands );
+        _styleSelectionCommands = _commandRouter.RegisterGroup( RegisterStyleSelectionCommands );
+    }
+
+    private void RegisterStyleManagementCommands()
     {
         _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand, DuplicateStyleCommand ],
             id => EditNamedStyleAsync( id, _selectedStyleId ), _ => RevisionUnavailable() );
@@ -390,6 +400,10 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.RegisterPrefix( DuplicateStylePrefix, id => EditNamedStyleAsync( DuplicateStyleCommand, id[ DuplicateStylePrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.RegisterPrefix( DeleteStylePrefix, id => DeleteNamedStyleAsync( id[ DeleteStylePrefix.Length .. ] ), RevisionUnavailable );
+    }
+
+    private void RegisterStyleSelectionCommands()
+    {
         _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.Register( StyleFromSelectionCommand, CreateStyleFromSelectionAsync, () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
         _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
