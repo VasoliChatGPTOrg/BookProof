@@ -97,6 +97,7 @@ class SerbianCatalogTests(unittest.TestCase):
         # #647 and #600. A missing key must fail even when the package builds without a desktop host.
         keys = workspace_ribbon_keys()
         self.assertIn('RibbonPublishing', keys)
+        self.assertIn('RibbonAutomation', keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):

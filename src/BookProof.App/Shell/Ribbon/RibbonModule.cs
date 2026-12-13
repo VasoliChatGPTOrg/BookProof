@@ -15,7 +15,6 @@ internal sealed class RibbonModule : IBookProofModule
         ToolPanels.Register( services );
         ContextRibbons.Register( services );
         ReferencesRibbon.Register( services );
-        AutomationRibbon.Register( services );
         services.AddSingleton( provider =>
         {
             var workspaces = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( UiText.Lookup ) ).ToArray();

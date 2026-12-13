@@ -140,7 +140,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [BookProof.Module.Findings, BookProof.Module.Workspaces.Accessibility, BookProof.Module.Workspaces.Automation, BookProof.Module.Workspaces.Compare, BookProof.Module.Workspaces.Designer, BookProof.Module.Workspaces.Edit, BookProof.Module.Workspaces.Print, BookProof.Module.Workspaces.Reading, BookProof.Module.Workspaces.References, BookProof.Module.Workspaces.Review, BookProof.Module.Workspaces.Structure, BookProof.Module.Workspaces.Styles]
+        module: [BookProof.Module.Findings, BookProof.Module.Workspaces.Accessibility, BookProof.Module.Workspaces.Compare, BookProof.Module.Workspaces.Designer, BookProof.Module.Workspaces.Edit, BookProof.Module.Workspaces.Print, BookProof.Module.Workspaces.Reading, BookProof.Module.Workspaces.References, BookProof.Module.Workspaces.Review, BookProof.Module.Workspaces.Structure, BookProof.Module.Workspaces.Styles]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
@@ -239,13 +239,13 @@ jobs:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
 
-  build-bookproof-module-workspaces-publishing:
+  build-bookproof-module-workspaces-automation:
     name: ${{ matrix.module }}
     needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-ribbon-contracts]
     strategy:
       fail-fast: false
       matrix:
-        module: [BookProof.Module.Workspaces.Publishing]
+        module: [BookProof.Module.Workspaces.Automation, BookProof.Module.Workspaces.Publishing]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
@@ -271,7 +271,7 @@ jobs:
 
   module-builds:
     name: Verified module composition
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-findings, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-print, build-bookproof-module-references, build-bookproof-module-ribbon, build-bookproof-module-ribbon-contracts, build-bookproof-module-workspaces-publishing, build-bookproof-module-zotero]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-findings, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-print, build-bookproof-module-references, build-bookproof-module-ribbon, build-bookproof-module-ribbon-contracts, build-bookproof-module-workspaces-automation, build-bookproof-module-zotero]
   # End generated module jobs.
     if: needs.prepare.outputs.has_modules == 'true'
     runs-on: ubuntu-latest

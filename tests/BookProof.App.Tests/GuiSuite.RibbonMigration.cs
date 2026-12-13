@@ -181,7 +181,15 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenComposedStudio( services =>
             {
-                services.Remove( services.Single( entry => entry.ImplementationInstance is RibbonPage { Tab: StudioRibbonTab.Automation } ) );
+                // #647, 9a429d0c. Omit just the header. The workspace still supplies both groups.
+                var ( registration, ribbon ) = services
+                    .Select( entry => ( Entry: entry, Ribbon: ( entry.ImplementationInstance as WorkspaceRibbonFactory )?.Invoke( UiText.Lookup ) ) )
+                    .Single( item => item.Ribbon?.Page.Tab == StudioRibbonTab.Automation );
+                services.Remove( registration );
+                foreach ( var section in ribbon!.Sections )
+                {
+                    services.AddSingleton( section );
+                }
             } );
             Execute( studio, "workspace-automation" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Automation );

@@ -39,7 +39,7 @@ def package_repository(commit, url=SOURCE_REPOSITORY):
     return f'<repository type="git" url="{url}" commit="{commit}"/>'
 
 
-RIBBON_WORKSPACES = {'Publishing'}
+RIBBON_WORKSPACES = {'Publishing', 'Automation'}
 
 
 class ModuleBuildTests(unittest.TestCase):

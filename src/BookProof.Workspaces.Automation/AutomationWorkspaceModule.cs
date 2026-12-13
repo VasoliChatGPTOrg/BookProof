@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Workspaces.Automation;
 
@@ -9,9 +10,13 @@ public sealed class AutomationWorkspaceModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "workspace.automation" ) );
 
-    public void Register( IServiceCollection services ) => services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Automation,
-        WorkMode.Edit,
-        StudioRibbonTab.Automation,
-        [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
-        [ StudioRibbonTab.Epub ] ) );
+    public void Register( IServiceCollection services )
+    {
+        services.AddSingleton<WorkspaceRibbonFactory>( AutomationRibbon.Create );
+        services.AddSingleton( new WorkspaceDescriptor( WorkspaceKind.Automation,
+            WorkMode.Edit,
+            StudioRibbonTab.Automation,
+            [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ],
+            [ StudioRibbonTab.Epub ] ) );
+    }
 }

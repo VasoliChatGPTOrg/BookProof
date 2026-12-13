@@ -441,8 +441,9 @@ assembly forwards its eight public description types for existing consumers.
 overflow priority and selection-based contextual tabs. Both Studio hosts
 pass the current selection and actual measured widths. Changes to fitting
 or context detection rebuild only the renderer. Changes to the portable
-types also rebuild the workspaces that use them. A change to the Publishing
-page alone rebuilds only `BookProof.Module.Workspaces.Publishing`.
+types also rebuild the workspaces that use them. Changes to one workspace page
+rebuild only its package, such as `BookProof.Module.Workspaces.Publishing`
+or `BookProof.Module.Workspaces.Automation`.
 
 ### Modules, edges and platform capabilities
 
@@ -972,8 +973,9 @@ availability and selection. Stored workspace layouts keep the same tab IDs.
 A workspace can register a `WorkspaceRibbonFactory` alongside its
 descriptor. Studio binds the shared caption lookup when composing the
 registered pages. The page and its groups resolve captions when rendered.
-Publishing owns its Publication, Preflight and Export groups. Omitting
-the Publishing workspace removes its entire page. The shared commands
+Publishing owns its Publication, Preflight and Export groups. Automation
+owns Plan and Run. Omitting either workspace removes its entire page.
+The shared commands
 remain available on other surfaces and the missing workspace command
 explains the omission.
 

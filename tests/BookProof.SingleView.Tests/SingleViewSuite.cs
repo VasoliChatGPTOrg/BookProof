@@ -54,6 +54,7 @@ internal sealed partial class SingleViewSuite( string? output )
                 Check( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
                 Check( studio.Session.Project.After is not null, "The demo book did not open" );
                 CheckWorkspacePage( studio, StudioRibbonTab.Publishing, "publishing" );
+                CheckWorkspacePage( studio, StudioRibbonTab.Automation, "automation" );
                 CheckTouchLayout( view, host, studio, width, height, touch );
                 report?.Add( view, "single-view-" + name, "single-view", "light" );
                 view.Close();
