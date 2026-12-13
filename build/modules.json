@@ -3,7 +3,7 @@
   "functional_owners": {
     "Core document services": ["BookProof.Module.Core"],
     "Module contracts": ["BookProof.Module.Composition"],
-    "Shared UI": ["BookProof.Module.Ribbon"],
+    "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Contracts"],
     "Shell": [],
     "Book document surfaces": [],
     "Edit workspace and source editor": [],
@@ -278,11 +278,24 @@
       ]
     },
     {
+      "id": "BookProof.Module.Ribbon.Contracts",
+      "version": "1.0.0",
+      "project": "src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj",
+      "assets": ["lib/net11.0/BookProof.Ribbon.Contracts.dll"],
+      "dependencies": ["BookProof.Module.Core"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Ribbon.Contracts.Tests/BookProof.Ribbon.Contracts.Tests.csproj",
+          "kind": "run"
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.Ribbon",
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon/BookProof.Ribbon.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.dll"],
-      "dependencies": ["BookProof.Module.Core"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj",

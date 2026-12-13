@@ -329,7 +329,8 @@ class ModuleBuildTests(unittest.TestCase):
         files = tracked(ROOT)
         before = {m['id']: m for m in plan(registry, files)['modules']}
         owner = 'BookProof.Module.Ribbon'
-        self.assertEqual(['BookProof.Module.Core'], before[owner]['dependencies'])
+        # #647 extends e00c5fb0 with the portable descriptions. The layout still has no workspace consumers.
+        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts'], before[owner]['dependencies'])
         for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
                      'tests/BookProof.Ribbon.Tests/Program.cs'):
             with self.subTest(path=path):

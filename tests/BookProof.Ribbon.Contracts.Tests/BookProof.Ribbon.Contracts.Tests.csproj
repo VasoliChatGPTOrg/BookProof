@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../../src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
+  </ItemGroup>
+</Project>
