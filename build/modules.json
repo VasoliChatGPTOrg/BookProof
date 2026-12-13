@@ -8,7 +8,7 @@
     "Book document surfaces": [],
     "Edit workspace and source editor": [],
     "Reading and annotations": [],
-    "Navigation and search providers": [],
+    "Navigation and search providers": ["BookProof.Module.Navigation"],
     "Lexicon": ["BookProof.Module.Lexicon"],
     "PDF evidence": [],
     "Compare / OCR proofing": [],
@@ -314,6 +314,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Navigation",
+      "version": "1.0.0",
+      "project": "src/BookProof.Navigation/BookProof.Navigation.csproj",
+      "assets": ["lib/net11.0/BookProof.Navigation.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
+      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj",
           "kind": "run",
           "macos": true
         }

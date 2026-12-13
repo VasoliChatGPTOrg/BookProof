@@ -129,15 +129,31 @@ def severity_keys():
     return set(re.findall(r'^\s*\( "[a-z0-9-]+", [\w.]+, "(\w+)",', source, re.MULTILINE))
 
 
+def book_search_keys():
+    """#647 and #477. Read both simple labels and formatted messages supplied through SearchText."""
+    source = ROOT / 'src/BookProof.Navigation'
+    return {key for path in source.glob('*.cs')
+            for key in re.findall(r'\btext\( "(\w+)"(?:,| \))', path.read_text(encoding='utf-8'))}
+
+
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
-               reference_source_keys, automation_keys, severity_keys),
+               reference_source_keys, automation_keys, severity_keys, book_search_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_book_search_resolves_targets_and_skipped_sources_in_the_host(self):
+        # #647, #223 and #477 (0a615f82). Nested draft refusals and localized book sides must remain discoverable.
+        keys = book_search_keys()
+        self.assertEqual({'CurrentDocumentSelectAnOriginalRevisionBookSourceFirst', 'FindCurrentDocumentTarget',
+                          'SearchLoadedBooks', 'RevisionEPUBOpenARevisionFirst', 'FindRevisionTarget',
+                          'FindSkippedResource', 'RenderedSearchRequiresContent', 'RenderedSearchInvalidDraft',
+                          'SearchStructureDetail', 'TwoPartDetail'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_problem_severity_commands_use_existing_palette_titles(self):
         # #646, #470 and #477 (e271000b). Keep the long command titles separate from short menu captions.
         keys = severity_keys()

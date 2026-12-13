@@ -20,34 +20,6 @@ internal static class SearchEverywhere
 
     private static bool Matches( string? value, string query ) => value?.Contains( query, StringComparison.CurrentCultureIgnoreCase ) == true;
 
-    /// <summary>Headings, element IDs and printed page markers of the given content sources whose outline label contains the query.</summary>
-    internal static IReadOnlyList<PlaceMatch> Structure( IEnumerable<SourceSearchInput> documents, string query, int limit, CancellationToken ct )
-    {
-        var matches = new List<PlaceMatch>();
-        foreach ( var document in documents )
-        {
-            ct.ThrowIfCancellationRequested();
-            foreach ( var landmark in Book.GetSourceOutline( document.Source ).Where( landmark => Matches( landmark.Label, query ) ) )
-            {
-                var location = new DocumentLocation( document.Side, document.Path, landmark.Id )
-                {
-                    SourceOffset = landmark.Offset
-                };
-                matches.Add( new( SearchCategory.Structure, landmark.Label, UiText.Format( UiText.SearchStructureDetail, document.Side, document.Path, landmark.Line ), location ) );
-                if ( matches.Count >= limit )
-                    return matches;
-            }
-        }
-
-        return matches;
-    }
-
-    /// <summary>Resources of the loaded books whose path contains the query; opening one shows it in its book pane.</summary>
-    internal static IReadOnlyList<PlaceMatch> Files( IEnumerable<( BookSide Side, Book Book )> books, string query, int limit ) => [ .. books
-        .SelectMany( loaded => loaded.Book.GetResourceCatalog().Where( resource => resource.IsText && Matches( resource.Path, query ) ).Select( resource => ( loaded.Side, resource.Path ) ) )
-        .Take( limit )
-        .Select( file => new PlaceMatch( SearchCategory.Files, file.Path, UiText.Format( UiText.TwoPartDetail, file.Side, file.Path ), new DocumentLocation( file.Side, file.Path ) ) ) ];
-
     /// <summary>Comparison changes whose original or revised text contains the query.</summary>
     internal static IReadOnlyList<PlaceMatch> Changes( IEnumerable<TextChange> changes, string scope, string query, int limit ) => [ .. changes
         .Where( change => Matches( change.BeforeText, query ) || Matches( change.AfterText, query ) )

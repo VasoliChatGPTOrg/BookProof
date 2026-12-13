@@ -28,6 +28,25 @@ if ( first.Page.Tab != tab || first.Sections.Single().Tab != tab || group.Captio
 
 Console.WriteLine( "PASS The command identity, hierarchy and emphasis survive localization" );
 
+// #647 and #223 (0a615f82). Providers must compile with only the portable contract and retain their own activation check.
+EditingSession owner = new();
+
+PlaceSearchProvider files = new( SearchCategory.Files,
+    ( session, request, _, _ ) =>
+    Task.FromResult<IReadOnlyList<PlaceMatch>>( [ new( SearchCategory.Files, request.Query, "", new DocumentLocation( request.Side, request.Query ) )
+    {
+        CanOpen = current => ReferenceEquals( session, current )
+    } ] ) );
+
+SearchRequest request = new( BookSide.Original, null, false, FindScope.LoadedBooks, false, new(), "chapter.xhtml" );
+
+var match = ( await files.FindAsync( owner, request, 1, CancellationToken.None ) ).Single();
+
+if ( match.Target is not DocumentLocation { Side: BookSide.Original, Path: "chapter.xhtml" } || match.CanOpen?.Invoke( owner ) != true || match.CanOpen( new() ) )
+    return 1;
+
+Console.WriteLine( "PASS A search provider declares its target and lifetime without the ribbon renderer" );
+
 return 0;
 
 static WorkspaceRibbon Publish( Func<string, string> text ) => new( new( tab, 140, () => text( "title" ) ),

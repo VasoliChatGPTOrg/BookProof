@@ -73,6 +73,8 @@ class ModuleBuildTests(unittest.TestCase):
         changed = {**files, path: (files[path][0], 'a' * 40)}
         after = plan(registry, changed)['modules']
         consumers = {registry['workspaces'][name] for name in RIBBON_WORKSPACES}
+        # #647 (0a615f82, c0bf84be). Book providers use the portable search contract without the renderer.
+        consumers.add('BookProof.Module.Navigation')
         self.assertEqual({'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Ribbon', *consumers},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
@@ -357,8 +359,32 @@ class ModuleBuildTests(unittest.TestCase):
         layouts = {owner for owner in registry['workspaces'].values() if owner}
         self.assertTrue({'BookProof.Module.Workspaces.Accessibility', 'BookProof.Module.Workspaces.Review'} <= layouts)
         # #648 adds the scoped plan participant to the exact consumers from 8d6e2187.
-        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation', *layouts},
+        # #647 contributes search providers through the same composition contract.
+        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
+                          'BookProof.Module.Navigation', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
+
+    def test_navigation_providers_change_independently_of_shell_and_layouts(self):
+        # #647 and #667 (0a615f82). Both Studio hosts use the same provider module. Neither owns the book scans.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        owner = 'BookProof.Module.Navigation'
+        self.assertEqual([owner], registry['functional_owners']['Navigation and search providers'])
+        manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
+        self.assertEqual(['Vipl.BookProof.Navigation.NavigationModule'],
+                         [item.get('StudioModule') for item in manifest.iter('BookProofModuleReference')
+                          if item.get('Include') == owner])
+        before = {m['id']: m for m in plan(registry, files)['modules']}
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts'],
+                         before[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj'],
+                         [test['project'] for test in before[owner]['tests']])
+        for path in ('src/BookProof.Navigation/BookPlaces.cs', 'src/BookProof.Navigation/SearchInputCapture.cs',
+                     'tests/BookProof.Navigation.Tests/NavigationSuite.cs'):
+            with self.subTest(path=path):
+                changed = {**files, path: (files[path][0], 'b' * 40)}
+                after = plan(registry, changed)['modules']
+                self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
 
     def test_automation_session_is_independent_of_its_workspace_and_editor(self):
         # #648 and #667. Both hosts use the same participant. Plan lifecycle edits must not

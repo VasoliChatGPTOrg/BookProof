@@ -133,6 +133,12 @@ public sealed partial class StudioWindow
     {
         try
         {
+            if ( place.CanOpen?.Invoke( Session ) == false )
+            {
+                GlobalStatus.Text = UiText.SearchEverywherePlaceUnavailable;
+                return;
+            }
+
             switch ( place.Target )
             {
                 case SourceSearchMatch hit:

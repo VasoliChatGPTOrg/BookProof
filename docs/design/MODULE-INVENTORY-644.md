@@ -1336,13 +1336,15 @@ installed but unavailable in the current editor keeps its normal reason.
 
 ### Portable presentation contracts (#647)
 
-A module can contribute a panel, status field or search provider by
+A module can contribute a panel or status field by
 referencing `BookProof.Module.Ribbon`. The package provides the typed
 descriptors, ordering and conflict checks without referencing Avalonia,
 the application assembly or a workspace implementation. It depends on
-Core and Ribbon.Contracts. Workspace pages only need Ribbon.Contracts
-for their presentation. The desktop host supplies translated messages,
-controls, session services and the action router.
+Core and Ribbon.Contracts. Workspace pages and book search providers
+use the portable types in Ribbon.Contracts. Ribbon forwards the six
+original search types for callers compiled before the move. The desktop
+host supplies translated messages, controls, session services and the
+action router.
 
 `PlaceSearchProviders.FindAsync` streams completed groups in order. The
 consumer keeps earlier groups if a later provider fails. Cancellation
@@ -1360,8 +1362,33 @@ Each provider receives the editing session, request, group limit and
 cancellation token. The shell checks cancellation between providers and
 keeps the existing navigation targets. The rendered text provider returns
 the books searched along with each match so stale locations can still be
-detected before navigation (#223). The adapters currently live in the
-app's Search namespace. Independent navigation packages belong to #684.
+detected before navigation (#223). The text and comparison adapters
+remain in the app's Search namespace.
+
+`BookProof.Module.Navigation` supplies Structure and Files to both Studio
+hosts. It references Composition, Core and Ribbon.Contracts. It can run
+without an editor or a workspace package. A provider can attach a
+`CanOpen` check to a result. The host calls it on the dispatcher before
+changing focus or selection. A resource must still belong to the same
+book on the same side. A heading, ID or page marker additionally needs
+the exact source that produced its offset. Editing a paragraph leaves
+the file result usable and invalidates the old outline locations.
+
+Find and Structure use the same source capture. It reads drafts on the
+owning thread, keeps invalid drafts available to raw search, and skips
+them for rendered search. Outline matching runs on immutable inputs
+without copying a book's image and font resources. The host still owns
+the rendered search queue, result presentation and editing operations.
+The remaining migration of Find, indexing and cross-workspace history
+is tracked in #684.
+
+Against `90fc174f`, the affected host files fall from 3,087 to 2,021
+syntax tokens and 366 to 247 code lines. Their 95th percentile falls
+from 28 to 27 tokens per line. Across the changed production files,
+including the new providers, the totals rise from 3,607 to 4,138 tokens
+and 427 to 497 code lines. The 95th percentile drops from 27 to 26.
+The contract change affects nine packages. A subsequent edit confined
+to the Navigation provider or its tests changes only Navigation.
 
 ### Status fields (#647)
 

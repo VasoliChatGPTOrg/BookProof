@@ -90,6 +90,39 @@ internal sealed partial class GuiSuite
 
     private void SearchContributions()
     {
+        // #647 and #223 (0a615f82, 84bf36b9). A place can remain visible after a peer changes the draft.
+        // A matching resource path alone cannot authorize the old heading offset.
+        Test( "Search Everywhere refuses a heading removed from the draft while the palette is open",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            try
+            {
+                var book = studio.Session.Project.After!;
+                var before = Snapshot( book );
+                var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
+                var search = studio.ExecuteAsync( "search-everywhere" );
+                Dispatcher.UIThread.RunJobs();
+                var palette = studio.ActiveCommandPalette!;
+                palette.Categories!.SelectedIndex = ( int ) SearchCategory.Structure;
+                palette.Query.Text = "editorial";
+                Pump( () => palette.SearchTask );
+                var place = palette.Results.Items.OfType<PlaceMatch>().First( item => item.Target is DocumentLocation { Path: "book.xhtml" } );
+                const string draft = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>New</title></head><body><p>New text</p></body></html>";
+                studio.Session.UpdateDraft( buffer, draft );
+                var position = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position;
+                palette.Close( place );
+                Pump( search );
+                Check( studio.GlobalStatus.Text == UiText.SearchEverywherePlaceUnavailable, "An obsolete heading was opened by path alone" );
+                Check( studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Position == position );
+                Check( buffer.Draft == draft && Preserved( book, before ) && !studio.Session.CanUndo );
+            }
+            finally
+            {
+                studio.CloseTestSession();
+            }
+        } );
+
         // #647/#223: edition order cannot change All. A provider completing after cancellation cannot
         // publish an old query or start work in the next provider. Omitted categories leave no dead tab.
         Test( "Search Everywhere uses installed providers in category order and drops superseded work",

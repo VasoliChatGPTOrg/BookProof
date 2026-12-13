@@ -1,13 +1,22 @@
+using System.Collections.Immutable;
 using System.Text;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
-namespace Vipl.BookProof.App.Search;
+namespace Vipl.BookProof.Navigation;
 
-internal sealed record CapturedSearch( ImmutableArray<SourceSearchInput> Inputs, ImmutableDictionary<BookSide, Book> Books,
-    ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> Resources, string Target, ImmutableArray<string> Skipped );
+/// <summary>Resolve search labels in the active host language, including localized book sides.</summary>
+public delegate string SearchText( string key, params object?[] values );
+
+public sealed record CapturedSearch( ImmutableArray<SourceSearchInput> Inputs, ImmutableDictionary<BookSide, Book> Books,
+    ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>> Resources, string Target, ImmutableArray<string> Skipped )
+{
+    public static CapturedSearch Capture( EditingSession session, SearchRequest request, SearchText text, CancellationToken ct ) =>
+        new SearchInputCapture( session, request, text, ct ).Capture();
+}
 
 /// <summary>Captures live books and drafts on their owner thread; matching receives only immutable source and resource inputs.</summary>
-internal sealed class SearchInputCapture( EditingSession session, SearchRequest request )
+internal sealed class SearchInputCapture( EditingSession session, SearchRequest request, SearchText text, CancellationToken ct, bool includeResources = true )
 {
     private readonly List<SourceSearchInput> _inputs = [];
     private readonly List<string> _skipped = [];
@@ -16,6 +25,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
 
     internal CapturedSearch Capture()
     {
+        ct.ThrowIfCancellationRequested();
         var target = request.Scope switch
         {
             FindScope.CurrentDocument => CaptureCurrentDocument(),
@@ -30,11 +40,11 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
         var book = session.BookFor( request.Side );
         if ( request.Pdf || book is null || request.Path is null )
         {
-            throw new BookOperationRefusedException( UiText.CurrentDocumentSelectAnOriginalRevisionBookSourceFirst );
+            throw new BookOperationRefusedException( text( "CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" ) );
         }
 
         Add( request.Side, book, request.Path );
-        return UiText.Format( UiText.FindCurrentDocumentTarget, request.Side, request.Path );
+        return text( "FindCurrentDocumentTarget", request.Side, request.Path );
     }
 
     private string CaptureLoadedBooks()
@@ -47,20 +57,21 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
             }
         }
 
-        return UiText.SearchLoadedBooks;
+        return text( "SearchLoadedBooks" );
     }
 
     private string CaptureRevision()
     {
-        var book = session.Project.After ?? throw new BookOperationRefusedException( UiText.RevisionEPUBOpenARevisionFirst );
+        var book = session.Project.After ?? throw new BookOperationRefusedException( text( "RevisionEPUBOpenARevisionFirst" ) );
         AddResources( BookSide.Revision, book );
-        return UiText.Format( UiText.FindRevisionTarget, book.Name );
+        return text( "FindRevisionTarget", book.Name );
     }
 
     private void AddResources( BookSide side, Book book )
     {
         foreach ( var resource in book.GetResourceCatalog().Where( resource => request.Rendered ? resource.IsContent : resource.IsText ) )
         {
+            ct.ThrowIfCancellationRequested();
             Add( side, book, resource.Path );
         }
     }
@@ -75,9 +86,9 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
             switch ( request.Rendered )
             {
                 case true when document is null || buffer?.Error is not null:
-                    _skipped.Add( UiText.Format( UiText.FindSkippedResource, path, document is null ? UiText.RenderedSearchRequiresContent : UiText.RenderedSearchInvalidDraft ) );
+                    _skipped.Add( text( "FindSkippedResource", path, document is null ? text( "RenderedSearchRequiresContent" ) : text( "RenderedSearchInvalidDraft" ) ) );
                     return;
-                case true when !_resources.ContainsKey( side ):
+                case true when includeResources && !_resources.ContainsKey( side ):
                     _resources[ side ] = book.Resources.Snapshot();
                     break;
             }
@@ -89,7 +100,7 @@ internal sealed class SearchInputCapture( EditingSession session, SearchRequest 
         }
         catch ( Exception error ) when ( error is ArgumentException or DecoderFallbackException or InvalidDataException )
         {
-            _skipped.Add( UiText.Format( UiText.FindSkippedResource, path, error.Message ) );
+            _skipped.Add( text( "FindSkippedResource", path, error.Message ) );
         }
     }
 }

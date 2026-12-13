@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Navigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Search;
@@ -12,8 +13,7 @@ internal static class DocumentPlaceSearch
     {
         services.AddSingleton( provider => Compose( provider.GetServices<PlaceSearchProvider>() ) );
         services.AddSingleton( provider => Text( provider.GetRequiredService<DocumentSearch>() ) );
-        services.AddSingleton( new PlaceSearchProvider( SearchCategory.Structure, StructureAsync ) );
-        services.AddSingleton( new PlaceSearchProvider( SearchCategory.Files, FilesAsync ) );
+        services.AddSingleton<SearchText>( ( key, values ) => UiText.Format( UiText.Lookup( key ), values ) );
         services.AddSingleton( provider => Changes( provider.GetRequiredService<ReviewAnalysis>() ) );
     }
 
@@ -29,29 +29,6 @@ internal static class DocumentPlaceSearch
                     SearchedBooks = snapshot.Books
                 } ) ];
         } );
-
-    private static Task<IReadOnlyList<PlaceMatch>> StructureAsync( EditingSession session, SearchRequest request, int limit, CancellationToken ct )
-    {
-        var documents = new SearchInputCapture( session, request ).Capture().Inputs;
-        return Task.Run( () => SearchEverywhere.Structure( documents, request.Query, limit, ct ), ct );
-    }
-
-    private static Task<IReadOnlyList<PlaceMatch>> FilesAsync( EditingSession session, SearchRequest request, int limit, CancellationToken ct )
-    {
-        ct.ThrowIfCancellationRequested();
-        return Task.FromResult( SearchEverywhere.Files( LoadedBooks(), request.Query, limit ) );
-
-        IEnumerable<( BookSide Side, Book Book )> LoadedBooks()
-        {
-            foreach ( var side in new[] { BookSide.Revision, BookSide.Original } )
-            {
-                if ( session.BookFor( side ) is { } book )
-                {
-                    yield return ( side, book );
-                }
-            }
-        }
-    }
 
     private static PlaceSearchProvider Changes( ReviewAnalysis review ) =>
         new( SearchCategory.Changes,

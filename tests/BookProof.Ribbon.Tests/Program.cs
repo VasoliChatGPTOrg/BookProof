@@ -500,6 +500,15 @@ Check( InvalidField( language ) && InvalidField( extra with
     Position = ( StatusPosition ) int.MaxValue
 } ), "Duplicate fields and unknown status positions fail during composition" );
 
+// #647 (0a615f82, c0bf84be). Older compiled contributors still resolve their search types from BookProof.Ribbon.
+Check( Type.GetType( "Vipl.BookProof.Ribbon.SearchCategory, BookProof.Ribbon" ) == typeof( SearchCategory ) &&
+    Type.GetType( "Vipl.BookProof.Ribbon.PlaceMatch, BookProof.Ribbon" ) == typeof( PlaceMatch ) &&
+    Type.GetType( "Vipl.BookProof.Ribbon.FindScope, BookProof.Ribbon" ) == typeof( FindScope ) &&
+    Type.GetType( "Vipl.BookProof.Ribbon.SearchRequest, BookProof.Ribbon" ) == typeof( SearchRequest ) &&
+    Type.GetType( "Vipl.BookProof.Ribbon.FindPlaces, BookProof.Ribbon" ) == typeof( FindPlaces ) &&
+    Type.GetType( "Vipl.BookProof.Ribbon.PlaceSearchProvider, BookProof.Ribbon" ) == typeof( PlaceSearchProvider ),
+    "Search contracts resolve through their original assembly" );
+
 // #647/#223: request only installed providers, limit each All group independently and stop a late provider.
 SearchRequest query = new( BookSide.Revision, null, false, FindScope.LoadedBooks, true, new(), "term" );
 
