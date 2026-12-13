@@ -38,6 +38,7 @@ TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
 LIST_COMMANDS = TABLE_COMMANDS.with_name('ListCommands.cs')
 SOURCE_COMMANDS = ROOT / 'src/BookProof.SourceEditing/SourceCommands.cs'
+SOURCE_TRANSFORMS = SOURCE_COMMANDS.with_name('SourceTransformCommands.cs')
 SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,\n'
                      '            UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),')
 SOURCE_IDS = 'SourceCommands.Definitions'
@@ -367,12 +368,18 @@ def bound_tab_commands(sources):
     return exact_module_bindings(TAB_COMMANDS, sources) if shared_router(sources, TAB_COMMANDS, TAB_PANEL) else set()
 
 
-def bound_source_commands(sources):
-    """The window registers Code navigation directly, outside the editing content subscription."""
+def source_registration(sources, owner):
+    """Code actions register directly on the window, outside the content subscription."""
     start = without_comments(sources[EDITING_STARTUP])
-    return bool(re.search(r'^\s*RegisterSourceCommands\(\);', start, re.MULTILINE)
-                and shared_router(sources, SOURCE_COMMANDS, SOURCE_PANEL)
-                and binds_every_id(sources[SOURCE_COMMANDS], 'Definitions'))
+    return bool(re.search(r'^\s*RegisterSourceCommands\(\);', start, re.MULTILINE) and shared_router(sources, owner, SOURCE_PANEL))
+
+
+def bound_source_commands(sources):
+    return source_registration(sources, SOURCE_COMMANDS) and binds_every_id(sources[SOURCE_COMMANDS], 'Definitions')
+
+
+def bound_source_transforms(sources):
+    return exact_module_bindings(SOURCE_TRANSFORMS, sources) if source_registration(sources, SOURCE_TRANSFORMS) else set()
 
 
 def bound_proofing_corrections(sources):
@@ -487,6 +494,9 @@ def feature_entries():
                                             (SYNC_COMMANDS, 'Scrolling', 'Sync', False),
                                             (EPUB_COMMANDS, 'Insert', 'Insert', True),
                                             (EPUB_COMMANDS, 'Files', 'EPUB', False),
+                                            (SOURCE_TRANSFORMS, 'Formatting', 'EPUB', False),
+                                            (SOURCE_TRANSFORMS, 'Tags', 'EPUB', False),
+                                            (SOURCE_TRANSFORMS, 'Options', 'Source', False),
                                             (VIEW_COMMANDS, 'Wrap', 'Source', False),
                                             (VIEW_COMMANDS, 'Preferences', 'View', False),
                                             (VIEW_COMMANDS, 'Defaults', 'View', False),
@@ -753,6 +763,8 @@ def rows():
         registrations.setdefault(PROOFING_SETTINGS, set()).update(commands)
     if bound_table_commands(sources):
         registrations.setdefault(TABLE_COMMANDS, set()).add(TABLE_IDS)
+    if commands := bound_source_transforms(sources):
+        registrations.setdefault(SOURCE_TRANSFORMS, set()).update(commands)
     if bound_source_commands(sources):
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
     if commands := bound_pdf_commands(sources):

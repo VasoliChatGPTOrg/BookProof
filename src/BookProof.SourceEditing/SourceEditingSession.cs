@@ -12,17 +12,18 @@ public readonly record struct SourceFolds( bool Current, bool HasRegions, string
 
 public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
 {
-    private EditingSession? _session;
+    internal EditingSession? Editing { get; private set; }
+
     private ( Book Book, long Revision, BookResource Resource )? _active;
 
-    void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
+    void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => Editing = session;
 
     void ISessionParticipant<EditingSession>.OnChanged() => _active = null;
 
     public void Dispose()
     {
         _active = null;
-        _session = null;
+        Editing = null;
     }
 
     // A palette refresh checks nine commands. Resolve the spine position and media type once for the active resource.
@@ -46,7 +47,7 @@ public sealed class SourceEditingSession : ISessionParticipant<EditingSession>
 
     internal string? Unavailable( SourceCommand command, Func<BookSide, string, bool> hasEditor, Func<SourceFolds?> folds, Func<string, string> text )
     {
-        if ( _session is not { } session )
+        if ( Editing is not { } session )
             return text( "WorkspaceNotIncluded" );
         var state = session.Workspace;
         var side = state.ActiveSide;

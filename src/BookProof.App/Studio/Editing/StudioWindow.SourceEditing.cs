@@ -104,17 +104,18 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.CleanupEditsPlacedInTheActiveDraft, preview.Changes.Count, UndoShortcut );
     }
 
-    private async Task EditSourceStructureAsync( string command )
+    private async Task EditSourceStructureAsync( SourceTagEdit edit )
     {
+        var command = edit.Id;
         if ( CommandRefused( command ) )
             return;
         var context = CaptureSourceContext();
         var buffer = context.Buffer;
         var editor = context.Editor;
         string? tag = null;
-        if ( command != "source-unwrap" )
+        if ( edit.Prompt != SourceTagPrompt.None )
         {
-            var wrap = command == "source-wrap";
+            var wrap = edit.Prompt == SourceTagPrompt.Wrap;
             tag = await Dialogs.SourceTagAsync( this, wrap );
             if ( tag is null || _closed )
                 return;
@@ -126,12 +127,7 @@ public sealed partial class StudioWindow
         }
         if ( tag is not null && ProfileRefusesElements( tag ) )
             return;
-        var result = command switch
-        {
-            "source-wrap" => SourceStructure.Wrap( buffer.Draft, context.Anchor, context.Caret, tag! ),
-            "source-rename" => SourceStructure.Rename( buffer.Draft, context.Anchor, context.Caret, tag! ),
-            _ => SourceStructure.Unwrap( buffer.Draft, context.Anchor, context.Caret )
-        };
+        var result = edit.Apply( buffer.Draft, context.Anchor, context.Caret, tag );
         if ( result.Text == buffer.Draft )
         {
             GlobalStatus.Text = UiText.SourceStructureIsUnchanged;
@@ -190,7 +186,8 @@ public sealed partial class StudioWindow
                                                                    && Views[ BookSide.Revision ].Editors.ContainsKey( path ) && Session.BookFor( BookSide.Revision ) is { } book && SourceCompletionCatalog.HasOwnVocabulary( book, path );
 
     /// <summary>Completion works in writable XHTML source and in writable stylesheets, package documents, NCX and SVG resources.</summary>
-    private string? CompletionUnavailable() => WritableVocabularyResourceSelected ? null : SourceStructureUnavailable( false );
+    private string? CompletionUnavailable() => WritableVocabularyResourceSelected || SourceTransformCommands.HasMarkupEditor( Session, HasSourceEditor )
+        ? null : UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
 
     private void ToggleAutomaticCompletion()
     {
@@ -503,16 +500,14 @@ public sealed partial class StudioWindow
             LanguageTask = EditLanguageAsync( id == "document-language" );
             await LanguageTask;
         }, id => LanguageUnavailable( id == "document-language" ) );
-        _commandRouter.Register( "format-source", FormatSourceAsync, FormatSourceUnavailable );
-        _commandRouter.Register( "source-format-options", ConfigureSourceFormattingAsync, FormatSourceUnavailable );
-        _commandRouter.Register( "clean-html", CleanSourceAsync, SourceTransformUnavailable );
-        RegisterScopedSourceCommands();
-        SourceCommands commands = new( () => _sessionScope?.Find<SourceEditingSession>(),
-            ( side, path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path ), CurrentSourceFolds, UiText.Lookup );
+        SourceTransformCommands transforms = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
+            HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
+        transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, CleanSourceAsync,
+            SelectSourceScopeAsync, SetSourceScope, EditSourceStructureAsync ) );
+        SourceCommands commands = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
         commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
         _commandRouter.Register( "source-complete", CompleteSourceAsync, CompletionUnavailable );
         _commandRouter.Register( SourceViewCommands.AutomaticCompletionCommand, ToggleAutomaticCompletion );
-        _commandRouter.Register( [ "source-wrap", "source-unwrap", "source-rename" ], EditSourceStructureAsync, _ => SourceStructureUnavailable( true ) );
         _commandRouter.Register( "discard-draft",
             async () =>
         {
@@ -545,14 +540,5 @@ public sealed partial class StudioWindow
 
     private bool WritableHtmlSelected => State.ActiveSide == BookSide.Revision && HtmlSourceSelected;
 
-    private string? SourceTransformUnavailable() => !WritableHtmlSelected ? UiText.SelectAWritableRevisionXHTMLResourceFirst :
-        ActiveBuffer?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeTransformingIt : null;
-
-    private string? SourceStructureUnavailable( bool changesStructure )
-    {
-        if ( !WritableHtmlSelected || State.ActivePath is not { } path || State.Editor == EditorView.Design || !Views[ State.ActiveSide ].Editors.ContainsKey( path ) )
-            return UiText.SelectWritableRevisionXHTMLInCodeOrSplitFirst;
-
-        return changesStructure && ActiveBuffer?.Error is not null ? UiText.FixTheInvalidSourceDraftBeforeChangingStructure : null;
-    }
+    private bool HasSourceEditor( BookSide side, string path ) => !PdfFocused && Views[ side ].Editors.ContainsKey( path );
 }

@@ -4,19 +4,13 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string CurrentSourceScope = "scope-current-xhtml";
-    private const string WholeBookSourceScope = "scope-source-book";
-    private const string SelectionSourceScope = "scope-source-selection";
+    private const string CurrentSourceScope = SourceTransformCommands.Chapter;
+    private const string WholeBookSourceScope = SourceTransformCommands.Book;
+    private const string SelectionSourceScope = SourceTransformCommands.Selection;
     private string? _sourceScope;
 
     private static ViewChoice<string>[] SourceScopes => [ new( CurrentSourceScope, UiText.OptimizationCurrentHtml ),
         new( WholeBookSourceScope, UiText.RibbonWholeBook ), new( SelectionSourceScope, UiText.OptimizationSelection ) ];
-
-    private void RegisterScopedSourceCommands()
-    {
-        _commandRouter.Register( "source-scope", SelectSourceScopeAsync, ContentEditingUnavailable );
-        _commandRouter.Register( [ .. SourceScopes.Select( option => option.Value ) ], SetSourceScope, _ => ContentEditingUnavailable() );
-    }
 
     private async Task SelectSourceScopeAsync()
     {

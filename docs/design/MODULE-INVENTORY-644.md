@@ -1588,6 +1588,29 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### XHTML, stylesheet formatting and source tag edits (#646, #277, TD-84)
+
+SourceEditing owns seven palette commands and the three scope choices.
+Formatting and cleanup can open an XHTML draft on demand. A stylesheet
+accepts formatting only when the writable Revision buffer is already
+open. Looking up command availability never opens a buffer. A tag edit
+requires an active Code or Split editor. Completion shares the editor
+check but remains available while typing incomplete markup.
+
+The module supplies the operation and both ends of the resulting range
+(464488f1). Studio checks the live selection and validation profile after
+the tag dialog and applies a single native edit. The scope checks still
+use the active content selection. The scoped preview (46064a95), draft
+version checks, native Undo and navigation belong to the host. The
+matrix verifies the separate transform and navigation registrations on
+the same startup path, including missing handlers and prefix mutations.
+
+Against `4bb159f7` the affected desktop files go from 10,113 syntax tokens
+and 924 code lines to 9,816 and 899. The 95th percentile stays at 28
+tokens per line. Including SourceEditing gives 10,673 tokens and 988
+lines before, 11,321 and 1,049 after. The combined 95th percentile falls
+from 28 to 27. Both measurements retain four lines above the limit.
+
 ### Flow, scope, page breaks and editing guides (#646, #471, TD-84)
 
 DocumentSurfaces owns ten palette entries and the three view toggles for

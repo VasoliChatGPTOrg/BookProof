@@ -5,12 +5,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private bool ActiveSourceIsCss => !PdfFocused && ActiveBuffer is { Side: BookSide.Revision, ReadOnly: false } buffer &&
-        Session.Project.After?.FindResource( buffer.Path )?.Group == ResourceGroup.Styles;
-
-    private string? FormatSourceUnavailable() => ActiveSourceIsCss
-        ? ActiveBuffer?.Error is null ? null : UiText.FixTheInvalidSourceDraftBeforeTransformingIt
-        : SourceTransformUnavailable();
+    private bool ActiveSourceIsCss => !PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
 
     private async Task ConfigureSourceFormattingAsync()
     {

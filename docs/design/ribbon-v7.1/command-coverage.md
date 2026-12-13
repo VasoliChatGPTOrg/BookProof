@@ -233,12 +233,12 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Source / Edit CSS | `stylesheet` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
 | Source / Word Wrap | `source-word-wrap` | Code or Split | `DocumentViewCommands` | Implemented [#345](https://github.com/VasoliChatGPTOrg/BookProof/issues/345) |
 | Source / Complete While Typing | `source-auto-complete` | Always (kept preference) | `StudioWindow.SourceEditing` | Implemented [#407](https://github.com/VasoliChatGPTOrg/BookProof/issues/407): typing `<`, `</`, a space or an opening quote inside a tag offers completion after a short pause; prose, comments, CDATA, declarations and read-only sources stay silent; `source-complete` always works |
-| Source / Format Source Options | `source-format-options` | Writable XHTML or CSS | `StudioWindow.SourceLineFormatting` | Implemented [#346](https://github.com/VasoliChatGPTOrg/BookProof/issues/346) |
-| Source / Format source | `format-source` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
-| Source / Clean HTML | `clean-html` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
+| Source / Format Source Options | `source-format-options` | Writable XHTML or CSS | `SourceTransformCommands`, `StudioWindow.SourceLineFormatting` | Implemented [#346](https://github.com/VasoliChatGPTOrg/BookProof/issues/346) |
+| Source / Format source | `format-source` | Revision, active resource or pending drafts | `SourceTransformCommands`, `StudioWindow.SourceEditing` | Implemented |
+| Source / Clean HTML | `clean-html` | Revision, active resource or pending drafts | `SourceTransformCommands`, `StudioWindow.SourceEditing` | Implemented |
 | Source / Source scope / Current XHTML | `scope-current-xhtml` | Editable | `StudioWindow.SetSourceScope` | Implemented |
 | Source / Source scope / Whole book | `scope-source-book` | Editable | `StudioWindow.SetSourceScope` | Implemented |
-| Source / Command search / Source scope | `source-scope` | Editable | `StudioWindow.SelectSourceScopeAsync` | Implemented |
+| Source / Command search / Source scope | `source-scope` | Editable | `SourceTransformCommands`, `StudioWindow.SelectSourceScopeAsync` | Implemented |
 | Source / Source scope / Selection | `scope-source-selection` | Editable | `StudioWindow.SetSourceScope` | Implemented |
 | Drafts / Apply drafts | `apply-drafts` | Revision, active resource or pending drafts | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Drafts / Apply drafts options / Apply selected | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
@@ -534,7 +534,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Editing / Format source | `format-source` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
+| Editing / Format source | `format-source` | Focused source editor | `SourceTransformCommands`, `StudioWindow.SourceEditing` | Implemented |
 | Editing / Apply draft | `apply-selected-drafts` | Editable | `StudioWindow.ApplySelectedSourceDraftsAsync` | Implemented |
 | Editing / Discard draft | `discard-draft` | Focused source editor | `StudioWindow.SourceEditing` | Implemented |
 | Navigation / Go to line | `source-go-line` | Focused source editor | `SourceCommands` | Implemented |

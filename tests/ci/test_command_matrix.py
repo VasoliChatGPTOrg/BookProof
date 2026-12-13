@@ -49,6 +49,7 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
+                             ('BookProof.SourceEditing/SourceTransformCommands', '('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
                              ('BookProof.Review/ChangeQueueCommands', '('),
@@ -113,6 +114,9 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
+                ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('Source', 'source-format-options', 'source-format-options', 1, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
@@ -357,6 +361,24 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_tab_commands(edited))
+
+    def test_source_transforms_need_their_own_handler_and_an_active_source_router(self):
+        # #646 and #632. Navigation is on the same startup path but cannot supply the transform handlers.
+        owner, panel, start = command_matrix.SOURCE_TRANSFORMS, command_matrix.SOURCE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Format', 'Configure', 'Clean', 'Wrap', 'Unwrap', 'Rename', 'Scope')
+        expected = {'SourceTransformCommands.' + key for key in names}
+        self.assertEqual(expected, command_matrix.bound_source_transforms(sources))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'SourceTransformCommands.' + name},
+                                 command_matrix.bound_source_transforms({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterSourceCommands();'), (panel, 'transforms.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_source_transforms(edited))
 
     def test_source_actions_require_the_window_startup_and_all_exact_bindings(self):
         # #646, #471 and #632. Code shortcuts must use the same router as the source menu.
