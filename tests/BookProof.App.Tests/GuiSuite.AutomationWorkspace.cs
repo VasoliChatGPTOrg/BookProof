@@ -1,8 +1,74 @@
+using System.Text;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     private const string AutomationSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plan</title></head><body>\n<p>Alpha one</p>\n<p>Beta two</p>\n</body></html>";
+
+    // #648 and #598 (3a186129). Even reopening an identical plan starts a fresh session.
+    // A read that ignores cancellation cannot replace that plan or restore the old dry run.
+    private void AutomationSessionReplacement() => Test( "Automation retires pending imports and previews when reopening the same project",
+        () =>
+    {
+        var directory = Directory.CreateTempSubdirectory( "bookproof-plan-session-" );
+        var studio = OpenRevisionSource( AutomationSource );
+        try
+        {
+            Execute( studio, "workspace-automation", "panel-automation" );
+            Settle( studio );
+            AddAutomationTextStage( studio, "Alpha", "Gamma" );
+            var project = Path.Combine( directory.FullName, "same" + ReviewProject.FileExtension );
+            Pump( studio.SaveProjectToAsync( project ) );
+            Execute( studio, "automation-dry-run" );
+            Check( studio.ShownAutomationPreview is { Files.Length: 1 } && studio.CommandUnavailable( "automation-apply" ) is null );
+            var saved = studio.State.AutomationPlan;
+            var original = studio.Session;
+            var read = new TaskCompletionSource<ImmutableArray<byte>>( TaskCreationOptions.RunContinuationsAsynchronously );
+            CancellationToken token = default;
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( "late.bpautomation" );
+            studio.Files.ReadResource = ( _, cancellation ) =>
+            {
+                token = cancellation;
+                return read.Task;
+            };
+            var import = studio.ExecuteAsync( "automation-import" );
+            Check( !import.IsCompleted );
+            Pump( studio.LoadProjectLiveAsync( project ) );
+            // Settle waits for the pending command itself. Finish the file read after the project has loaded.
+            Check( !ReferenceEquals( studio.Session, original ) && studio.State.AutomationPlan == saved );
+            var status = studio.GlobalStatus.Text;
+            read.SetResult( [ .. Encoding.UTF8.GetBytes( AutomationPlanFile.Serialize( new( [] ) ) ) ] );
+            Pump( import );
+            Settle( studio );
+            Check( studio.State.AutomationPlan == saved && !studio.Session.Dirty && studio.GlobalStatus.Text == status,
+                "A delayed import changed the reopened project or its status" );
+            Check( token.IsCancellationRequested, "The retired view left a plan read running" );
+            Check( studio.ShownAutomationPreview is null && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
+                "The reopened project offered to apply the previous view's dry run" );
+            Check( Find<ListBox>( studio, "StudioAutomationFiles" ).ItemCount == 0 && Find<ListBox>( studio, "StudioAutomationResults" ).ItemCount == 0 );
+            Execute( studio, "automation-dry-run" );
+            Check( studio.ShownAutomationPreview is { Files.Length: 1 } && studio.CommandUnavailable( "automation-apply" ) is null );
+
+            // #648. Changing a stage supersedes an import within the same session, including a late I/O error.
+            read = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            token = default;
+            import = studio.ExecuteAsync( "automation-import" );
+            Check( !import.IsCompleted );
+            Find<ListBox>( studio, "StudioAutomationStages" ).SelectedIndex = 0;
+            ClickNamed( studio, "StudioAutomationToggle" );
+            var edited = studio.GlobalStatus.Text;
+            read.SetException( new IOException( "late read" ) );
+            Pump( import );
+            Check( token.IsCancellationRequested && studio.GlobalStatus.Text == edited && !studio.AutomationPlan.Stages.Single().Enabled,
+                "A retired read hid a more recent plan edit" );
+        }
+        finally
+        {
+            studio.CloseTestSession();
+            directory.Delete( true );
+        }
+    } );
 
     // Issue #598 (native stage list/reorder/enable, per-stage rule editors, before/after exact diff, plan files UI; preserve
     // the stale guard, atomic apply/Undo and source/print separation), the UI of #469: the Automation workspace opens on its

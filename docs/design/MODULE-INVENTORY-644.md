@@ -580,6 +580,23 @@ cycles is removed by a contract, not by a move:
 | **Localization and resources** | One `UiText` catalog with 4,038 keys; 3,362 used by one unit; Serbian Cyrillic generated from Latin (#521) | A catalog per module with the same generator and the Cyrillic derivation. The shared vocabulary stays in Shared UI. Stable keys. | MOD-06 #649 | #521 |
 | **Platform capabilities** | Compile-time file removal (2 places) and 13 run-time `IsBrowser()` checks | Platform adapters in heads (storage, clipboard, credentials, windowing). Module support is declared per edition and RID in the manifest, and unsupported modules are left out. | MOD-08 #651, MOD-27 #671, MOD-28 #672 | #518, #572, #575, #576 |
 
+### Automation session ownership (#648)
+
+Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.
+It depends on Core and Composition. Its `AutomationSession` belongs to one
+view of an editing session. A plan file read and a dry run each have their own
+cancellation token. A new plan retires both operations. Reopening the same
+project or handing the session to a new language view disposes the old
+participant, including any in-flight work. Only the serialized plan moves
+with the document. Another view must run its own preview before Apply.
+
+The separate `BookProof.Workspaces.Automation` package supplies the tab and
+its layout. Omitting that workspace leaves the project data intact. The host
+owns pickers, panel controls and localized status. Core owns the plan file
+format, revision checks and the single undoable Apply transaction. The
+independent `BookProof.Automation.Tests` host exercises the lifetime contract.
+`GuiSuite.AutomationWorkspace` covers the controls and project round trip.
+
 ## 7. Migration order
 
 The order follows #643: "Start #644 and #663 in parallel. Establish #645 and

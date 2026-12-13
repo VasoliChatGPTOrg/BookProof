@@ -356,8 +356,31 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 extends bc41a137's exact consumer set with each independently built workspace.
         layouts = {owner for owner in registry['workspaces'].values() if owner}
         self.assertTrue({'BookProof.Module.Workspaces.Accessibility', 'BookProof.Module.Workspaces.Review'} <= layouts)
-        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', *layouts},
+        # #648 adds the scoped plan participant to the exact consumers from 8d6e2187.
+        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
+
+    def test_automation_session_is_independent_of_its_workspace_and_editor(self):
+        # #648 and #667. Both hosts use the same participant. Plan lifecycle edits must not
+        # rebuild the layout, Print or the document engine, even when the workspace is omitted.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        owner = 'BookProof.Module.Automation'
+        self.assertEqual([owner], registry['functional_owners']['Automation and preparation'])
+        manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
+        self.assertEqual([('Vipl.BookProof.Automation.AutomationModule', None)],
+                         [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')
+                          if item.get('Include') == owner])
+        before = {m['id']: m for m in plan(registry, files)['modules']}
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], before[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj'],
+                         [test['project'] for test in before[owner]['tests']])
+        for path in ('src/BookProof.Automation/AutomationSession.cs', 'src/BookProof.Automation/AutomationModule.cs',
+                     'tests/BookProof.Automation.Tests/AutomationSuite.cs'):
+            with self.subTest(path=path):
+                changed = {**files, path: (files[path][0], 'a' * 40)}
+                after = plan(registry, changed)['modules']
+                self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
 
     def test_ribbon_layout_edits_do_not_rebuild_workspaces_or_feature_packages(self):
         # #647: contextual and compact layout decisions are shared by both hosts. No workspace owns the renderer.

@@ -20,7 +20,7 @@
     "EPUB structure": [],
     "Spelling and live proofing": [],
     "Findings": ["BookProof.Module.Findings"],
-    "Automation and preparation": [],
+    "Automation and preparation": ["BookProof.Module.Automation"],
     "Publishing": []
   },
   "workspaces": {
@@ -299,6 +299,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Automation",
+      "version": "1.0.0",
+      "project": "src/BookProof.Automation/BookProof.Automation.csproj",
+      "assets": ["lib/net11.0/BookProof.Automation.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj",
           "kind": "run",
           "macos": true
         }

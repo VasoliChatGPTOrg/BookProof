@@ -42,6 +42,7 @@ public sealed partial class StudioWindow
         StopLiveProofing();
         CancelSourceWork();
         ResetFindForSession();
+        ResetAutomationPanel();
         DisposeSynchronization();
         ClearResourceInspection();
     }

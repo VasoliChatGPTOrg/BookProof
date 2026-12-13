@@ -1,6 +1,7 @@
 using System.Text;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.Automation;
 
 namespace Vipl.BookProof.App;
 
@@ -28,33 +29,19 @@ public sealed partial class StudioWindow
     private Control[] _automationStageButtons = [];
     private Button? _automationCancel;
 
-    /// <summary>Cancels the dry run in progress; null while none runs. The run owns its token source.</summary>
-    private Action? _cancelAutomationRun;
-    private ( string? Text, AutomationPlan Plan )? _readAutomationPlan;
+    private AutomationSession? Automation => _sessionScope?.Find<AutomationSession>();
 
-    /// <summary>The project's automation plan; it is saved with the project and travels as a plan file.</summary>
-    internal AutomationPlan AutomationPlan
+    internal AutomationPlan AutomationPlan => Automation?.Plan ?? new( [] );
+
+    internal AutomationPreview? ShownAutomationPreview => Automation?.Preview;
+
+    private void ResetAutomationPanel()
     {
-        get
-        {
-            // The same plan is returned while its file text is unchanged, so a dry run can tell whether its plan is still the plan.
-            var text = State.AutomationPlan;
-            if ( _readAutomationPlan is not { } read || read.Text != text )
-            {
-                _readAutomationPlan = read = ( text, text is null ? new( [] ) : AutomationPlanFile.Parse( text ) );
-            }
-
-            return read.Plan;
-        }
-        private set
-        {
-            State.AutomationPlan = KeepRulesFile( State.AutomationPlan, value.Stages.IsEmpty ? null : AutomationPlanFile.Serialize( value ) );
-            _readAutomationPlan = ( State.AutomationPlan, value );
-        }
+        if ( !_actionsAttached )
+            return;
+        _automationState?.Text = "";
+        ShowAutomationPanel();
     }
-
-    /// <summary>The dry run of the current plan, or null before one and once the plan changed.</summary>
-    internal AutomationPreview? ShownAutomationPreview { get; private set; }
 
     private void RegisterAutomationCommands()
     {
@@ -66,10 +53,10 @@ public sealed partial class StudioWindow
 
     private string? AutomationDryRunUnavailable() => RevisionUnavailable()
         ?? ( AutomationPlan.Stages.IsEmpty ? UiText.AutomationPlanEmpty : null )
-        ?? ( _cancelAutomationRun is not null ? UiText.AutomationDryRunRunning : null );
+        ?? ( Automation?.Running == true ? UiText.AutomationDryRunRunning : null );
 
     private string? AutomationApplyUnavailable() => RevisionUnavailable()
-        ?? ( _cancelAutomationRun is not null ? UiText.AutomationDryRunRunning : null )
+        ?? ( Automation?.Running == true ? UiText.AutomationDryRunRunning : null )
         ?? ( ShownAutomationPreview is not { } preview ? UiText.AutomationDryRunFirst
             : preview.Refusal ?? ( ChosenAutomationStages().Length == 0 ? UiText.AutomationNoStageChosen : null ) );
 
@@ -102,7 +89,7 @@ public sealed partial class StudioWindow
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
-        _automationCancel = PanelButton( "StudioAutomationCancel", UiText.Cancel, () => _cancelAutomationRun?.Invoke() );
+        _automationCancel = PanelButton( "StudioAutomationCancel", UiText.Cancel, CancelAutomationRun );
         _automationResults = RegisterControl( _names, "StudioAutomationResults", RowList() );
         _automationResults.SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle;
         Describe( _automationResults, UiText.AutomationStageResults );
@@ -168,7 +155,7 @@ public sealed partial class StudioWindow
         }
 
         var selected = _automationStages.SelectedIndex;
-        var running = _cancelAutomationRun is not null;
+        var running = Automation?.Running == true;
         var room = stages.Length < AutomationPlan.MaximumStages;
         bool[] enabled = [ room, room, room, room, selected >= 0, selected > 0, selected >= 0 && selected < stages.Length - 1, selected >= 0, selected >= 0 ];
         foreach ( var ( button, on ) in _automationStageButtons.Zip( enabled ) )
@@ -261,8 +248,11 @@ public sealed partial class StudioWindow
     /// <summary>Replaces the plan; its dry run no longer describes it.</summary>
     private void ChangeAutomationPlan( AutomationPlan plan, int selected, string status )
     {
-        AutomationPlan = plan;
-        ShownAutomationPreview = null;
+        if ( Automation is not { } automation )
+            return;
+        automation.Keep( plan );
+        if ( !ReferenceEquals( Automation, automation ) )
+            return;
         _automationState?.Text = UiText.AutomationDryRunRequired;
         ShowAutomationPanel();
         _automationStages?.SelectedIndex = selected;
@@ -398,50 +388,47 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task RunAutomationDryRunAsync()
     {
-        if ( CommandRefused( AutomationCommands.DryRun ) )
+        if ( CommandRefused( AutomationCommands.DryRun ) || Automation is not { } automation )
             return;
-        using var run = new CancellationTokenSource();
-        Action cancel = run.Cancel;
-        _cancelAutomationRun = cancel;
-        var session = Session;
-        var plan = AutomationPlan;
-        ShownAutomationPreview = null;
-        _automationState!.Text = UiText.AutomationDryRunStarting;
-        ShowAutomationPanel();
-        var progress = new Progress<AutomationProgress>( step =>
-        {
-            if ( ReferenceEquals( _cancelAutomationRun, cancel ) )
-            {
-                _automationState.Text = UiText.Format( UiText.AutomationDryRunStage, step.Stage, step.StageCount, step.Name );
-            }
-        } );
         string outcome;
         try
         {
-            var preview = await session.PreviewAutomationAsync( plan, progress, run.Token );
-            if ( ReferenceEquals( session, Session ) && ReferenceEquals( plan, AutomationPlan ) )
-            {
-                ShownAutomationPreview = preview;
-            }
-
-            outcome = !ReferenceEquals( plan, AutomationPlan ) ? UiText.AutomationDryRunRequired
-                : preview.Refusal is { } refusal ? UiText.Format( UiText.AutomationDryRunRefused, refusal )
+            var preview = await automation.PreviewAsync( Started, step =>
+                _automationState!.Text = UiText.Format( UiText.AutomationDryRunStage, step.Stage, step.StageCount, step.Name ) );
+            if ( preview is null || !ReferenceEquals( preview, ShownAutomationPreview ) )
+                return;
+            outcome = preview.Refusal is { } refusal ? UiText.Format( UiText.AutomationDryRunRefused, refusal )
                 : UiText.Format( UiText.AutomationDryRunSummary, preview.Stages.Count( stage => stage.Ran ), preview.Stages.Sum( stage => stage.Changes ), preview.Files.Length );
-        }
-        catch ( OperationCanceledException ) when ( run.IsCancellationRequested )
-        {
-            outcome = UiText.AutomationDryRunCanceled;
         }
         catch ( BookOperationRefusedException refused )
         {
             outcome = refused.Message;
         }
-        finally
-        {
-            _cancelAutomationRun = null;
-        }
 
-        _automationState.Text = outcome;
+        if ( ReferenceEquals( automation, Automation ) )
+        {
+            ShowAutomationOutcome( outcome );
+        }
+        return;
+
+        void Started()
+        {
+            _automationState!.Text = UiText.AutomationDryRunStarting;
+            ShowAutomationPanel();
+        }
+    }
+
+    private void CancelAutomationRun()
+    {
+        if ( Automation is not { Running: true } automation )
+            return;
+        automation.Cancel();
+        ShowAutomationOutcome( UiText.AutomationDryRunCanceled );
+    }
+
+    private void ShowAutomationOutcome( string outcome )
+    {
+        _automationState!.Text = outcome;
         GlobalStatus.Text = outcome;
         ShowAutomationPanel();
     }
@@ -452,7 +439,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task ApplyAutomationPlanAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( AutomationCommands.Apply ) )
+        if ( CommandRefused( AutomationCommands.Apply ) || Automation is not { } automation )
             return;
         var preview = ShownAutomationPreview!;
         var chosen = ChosenAutomationStages();
@@ -460,7 +447,9 @@ public sealed partial class StudioWindow
         try
         {
             var written = await Session.ApplyAutomationAsync( preview, every ? null : chosen, work.Token );
-            ShownAutomationPreview = null;
+            if ( !work.IsCurrent || !ReferenceEquals( automation, Automation ) )
+                return;
+            automation.Applied( preview );
             _automationState!.Text = UiText.AutomationDryRunRequired;
             if ( written.IsEmpty )
             {
@@ -469,53 +458,72 @@ public sealed partial class StudioWindow
             }
 
             await RefreshAfterDraftEditAsync();
-            GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, chosen.Length, written.Length );
+            if ( work.IsCurrent && ReferenceEquals( automation, Automation ) )
+            {
+                GlobalStatus.Text = UiText.Format( UiText.AutomationApplied, chosen.Length, written.Length );
+            }
         }
         catch ( BookOperationRefusedException refused )
         {
-            GlobalStatus.Text = refused.Message;
+            if ( work.IsCurrent && ReferenceEquals( automation, Automation ) )
+            {
+                GlobalStatus.Text = refused.Message;
+            }
         }
         finally
         {
-            ShowAutomationPanel();
+            if ( ReferenceEquals( automation, Automation ) )
+            {
+                ShowAutomationPanel();
+            }
         }
     } );
 
     /// <summary>Reads a plan file in place of the window's plan; a file that is not a usable plan changes nothing and is explained.</summary>
-    private async Task ImportAutomationPlanAsync()
+    private Task ImportAutomationPlanAsync() => Automation?.ImportAsync( async work =>
     {
-        if ( await PickLiveAsync( UiText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] ) is not { } path || _closed )
+        if ( await PickLiveAsync( UiText.AutomationImport, [ FilePatterns.AutomationPlanPattern ] ) is not { } path || !work.IsCurrent )
             return;
         try
         {
-            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-            if ( _closed )
+            var bytes = await Storage.ReadResourceAsync( path, work.Token );
+            if ( !work.IsCurrent )
                 return;
             var plan = AutomationPlanFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
             ChangeAutomationPlan( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, Path.GetFileName( path ) ) );
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
         {
-            GlobalStatus.Text = UiText.Format( UiText.AutomationNotImported, Path.GetFileName( path ), refused.Message );
+            if ( work.IsCurrent )
+            {
+                GlobalStatus.Text = UiText.Format( UiText.AutomationNotImported, Path.GetFileName( path ), refused.Message );
+            }
         }
-    }
+    } ) ?? Task.CompletedTask;
 
     /// <summary>Writes the window's plan as a portable versioned plan file. Neither the project nor a book changes.</summary>
     private async Task ExportAutomationPlanAsync()
     {
-        if ( CommandRefused( AutomationCommands.Export ) )
+        if ( CommandRefused( AutomationCommands.Export ) || Automation is not { } automation )
             return;
         var plan = AutomationPlan;
-        if ( await SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern ) is not { } path || _closed )
+        if ( await SaveLivePathAsync( FilePatterns.AutomationPlanFileName, FilePatterns.AutomationPlanPattern ) is not { } path
+            || !ReferenceEquals( automation, Automation ) || !ReferenceEquals( plan, AutomationPlan ) )
             return;
         try
         {
             await Storage.WriteAutomationPlanAsync( plan, path, ProtectedFileInputs() );
-            GlobalStatus.Text = UiText.Format( UiText.AutomationExported, plan.Stages.Length, Path.GetFileName( path ) );
+            if ( ReferenceEquals( automation, Automation ) )
+            {
+                GlobalStatus.Text = UiText.Format( UiText.AutomationExported, plan.Stages.Length, Path.GetFileName( path ) );
+            }
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or BookOperationRefusedException or IOException or UnauthorizedAccessException )
         {
-            GlobalStatus.Text = refused.Message;
+            if ( ReferenceEquals( automation, Automation ) )
+            {
+                GlobalStatus.Text = refused.Message;
+            }
         }
     }
 }
