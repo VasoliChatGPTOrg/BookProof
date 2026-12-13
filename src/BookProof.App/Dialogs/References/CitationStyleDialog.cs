@@ -24,6 +24,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     private readonly TextBlock _findings = WrappedText( "" );
     private readonly Button _use;
     private bool _showing;
+    private bool _disposed;
 
     /// <summary>The preview that is rendering or last rendered.</summary>
     internal Task Previewing { get; private set; } = Task.CompletedTask;
@@ -91,6 +92,9 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     /// <summary>Closing cancels the preview and the import in progress.</summary>
     public void Dispose()
     {
+        if ( _disposed )
+            return;
+        _disposed = true;
         _previews.Dispose();
         _imports.Dispose();
     }
@@ -108,6 +112,8 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     /// <summary>Lists the styles whose title or ID contains the search text, keeping the selection while it is listed.</summary>
     private void ShowStyles( CitationStyleOption? select = null )
     {
+        if ( _disposed )
+            return;
         var selected = select ?? Selected ?? _options.Saved.Option;
         var rows = _options.Search( _search.Text ).Select( style => new ViewChoice<CitationStyleOption>( style, _options.Caption( style ) ) ).ToArray();
         _showing = true;
@@ -119,7 +125,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private void Changed()
     {
-        if ( _showing )
+        if ( _disposed || _showing )
             return;
         var choice = Choice();
         _use.IsEnabled = _options.CanChoose( choice );

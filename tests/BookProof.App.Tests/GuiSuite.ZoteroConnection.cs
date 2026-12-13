@@ -40,6 +40,29 @@ internal sealed partial class GuiSuite
         return ( command, dialog );
     }
 
+    // #387, #648 and #659. The picker can close before Avalonia delivers its text change.
+    // The old handler called Begin on an already disposed LatestOperation.
+    private void ClosedZoteroSearch() => Test( "A queued Zotero search cannot restart work after the picker closes",
+        () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            try
+            {
+                SetZoteroConnected( studio, true );
+                var ( command, dialog ) = OpenZoteroLibrary( studio );
+                var loading = dialog.Loading;
+                Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = "Kritik";
+                dialog.Close();
+                Pump( command );
+                Dispatcher.UIThread.RunJobs();
+                Check( ReferenceEquals( loading, dialog.Loading ) && studio.Session.Project.Citations.Items.IsEmpty );
+            }
+            finally
+            {
+                CloseZoteroLibraryWorkspace( studio );
+            }
+        } );
+
     // Issue #387: the citation picker searches and browses the connected Zotero library; this protects paging, telling
     // editions apart, kept choices across searches, offline reuse of what was read and a single Undo step.
     private void ZoteroLibraryWorkflow() => Test( "Zotero library searches and pages real records, tells editions apart, keeps chosen records across searches, works offline from what it read and adds them in one Undo step",
@@ -126,17 +149,22 @@ internal sealed partial class GuiSuite
         }
         finally
         {
-            foreach ( var open in studio.OwnedWindows.ToArray() )
-            {
-                open.Close();
-            }
-
-            Dispatcher.UIThread.RunJobs();
-            SetZoteroConnected( studio, false );
-            ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
-            studio.CloseTestSession();
+            CloseZoteroLibraryWorkspace( studio );
         }
     } );
+
+    private static void CloseZoteroLibraryWorkspace( StudioWindow studio )
+    {
+        foreach ( var open in studio.OwnedWindows.ToArray() )
+        {
+            open.Close();
+        }
+
+        Dispatcher.UIThread.RunJobs();
+        SetZoteroConnected( studio, false );
+        ScriptedZotero.State = ReferenceProviderStatus.NotRunning;
+        studio.CloseTestSession();
+    }
 
     private void ZoteroConnectionWorkflow() => Test( "Connect Zotero shows the client's true state with setup instructions, connects only a readable client and disconnects without touching the project",
         () =>

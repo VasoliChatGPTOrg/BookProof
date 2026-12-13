@@ -23,6 +23,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     private readonly LatestOperation _requests = new();
     private bool _showing;
     private bool _pending;
+    private bool _disposed;
 
     /// <summary>The read that is running or last ran; the list shows its records when it ends unless a newer one replaced it.</summary>
     internal Task Loading { get; private set; } = Task.CompletedTask;
@@ -61,8 +62,14 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
         Update();
     }
 
-    /// <summary>Closing cancels the request in progress.</summary>
-    public void Dispose() => _requests.Dispose();
+    /// <summary>Avalonia can deliver queued text or selection events after the dialog closes.</summary>
+    public void Dispose()
+    {
+        if ( _disposed )
+            return;
+        _disposed = true;
+        _requests.Dispose();
+    }
 
     private static string SourceName( ZoteroSource source ) => source == ZoteroSource.Desktop ? ZoteroUiText.ZoteroDesktopSource : ZoteroUiText.ZoteroWebSource;
 
@@ -71,6 +78,8 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     /// <summary>Reads the collections of the chosen library, then its records; a library that cannot be read keeps only All items.</summary>
     private async Task ChangeLibraryAsync()
     {
+        if ( _disposed )
+            return;
         var token = Replace();
         var source = Source;
         ImmutableArray<ReferenceCollection> collections = [];
@@ -96,7 +105,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
 
     private void Load( bool typed, bool append )
     {
-        if ( _showing || append && ( _pending || _results.NextStart is null ) )
+        if ( _disposed || _showing || append && ( _pending || _results.NextStart is null ) )
             return;
         Loading = LoadAsync( typed, append ? _results.NextStart.GetValueOrDefault() : 0, Replace() );
     }
@@ -157,7 +166,7 @@ internal sealed class ZoteroLibraryDialog : StudioDialog, IDisposable
     /// <summary>Keeps the chosen records in the order they were chosen, across searches that no longer show them.</summary>
     private void Choose()
     {
-        if ( _showing )
+        if ( _disposed || _showing )
             return;
         _results.Choose( _records.SelectedItems?.OfType<ViewChoice<BibliographicItem>>().Select( row => row.Value ).ToArray() ?? [] );
         Update();

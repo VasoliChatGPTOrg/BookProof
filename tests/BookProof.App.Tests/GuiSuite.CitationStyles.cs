@@ -68,6 +68,26 @@ internal sealed partial class GuiSuite
 
     private void CitationStyleChecks()
     {
+        // #392, #648 and #659. Closing while search text is queued must retire both the list
+        // update and any preview it would have started on the disposed dialog.
+        Test( "A queued citation style search cannot refresh a closed picker",
+            () =>
+            {
+                var ( studio, _ ) = OpenCitationStyleBook();
+                var ( dialog, command ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+                var list = Find<ListBox>( dialog, "CitationStyleList" );
+                var count = list.ItemCount;
+                var preview = dialog.Previewing;
+                Check( count > 1 );
+                Find<TextBox>( dialog, "CitationStyleSearch" ).Text = "ieee";
+                dialog.Close();
+                Pump( command );
+                Dispatcher.UIThread.RunJobs();
+                Check( list.ItemCount == count && ReferenceEquals( preview, dialog.Previewing ) );
+                Check( !studio.Session.Dirty );
+                studio.CloseTestSession();
+            } );
+
         // Issue #392 (choose installed CSL styles with searchable labels and preview, locale; persist project style ID/version and
         // locale; queries/preview/cancel leave dirty/history unchanged; native StudioWindow event tests): the References command must
         // preview the book's citations in the selected style and locale and commit only the project setting as one Undo step.
