@@ -147,7 +147,7 @@ public sealed partial class StudioWindow
 
         var selected = _automationStages.SelectedIndex;
         var running = Automation?.Running == true;
-        var room = stages.Length < AutomationPlan.MaximumStages;
+        var room = Automation?.CanAddStage == true;
         bool[] enabled = [ room, room, room, room, selected >= 0, selected > 0, selected >= 0 && selected < stages.Length - 1, selected >= 0, selected >= 0 ];
         foreach ( var ( button, on ) in _automationStageButtons.Zip( enabled ) )
         {
@@ -224,13 +224,11 @@ public sealed partial class StudioWindow
         ? []
         : [ .. _automationResults.Selection.SelectedIndexes.Where( index => index < preview.Stages.Length && preview.Stages[ index ].Ran ).Select( index => index + 1 ).Order() ];
 
-    /// <summary>Replaces the plan; its dry run no longer describes it.</summary>
-    private void ChangeAutomationPlan( AutomationPlan plan, int selected, string status )
+    private int SelectedAutomationStage => _automationStages?.SelectedIndex ?? - 1;
+
+    private void ShowAutomationChange( AutomationPlan plan, int selected, string status )
     {
-        if ( Automation is not { } automation )
-            return;
-        automation.Keep( plan );
-        if ( !ReferenceEquals( Automation, automation ) )
+        if ( _closed || !ReferenceEquals( Automation?.Plan, plan ) )
             return;
         _automationState?.Text = UiText.AutomationDryRunRequired;
         ShowAutomationPanel();
@@ -238,7 +236,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = status;
     }
 
-    private Task EditChosenAutomationStageAsync() => _automationStages?.SelectedIndex is >= 0 and var index
+    private Task EditChosenAutomationStageAsync() => SelectedAutomationStage is >= 0 and var index && index < AutomationPlan.Stages.Length
         ? EditAutomationStageAsync( index, AutomationPlan.Stages[ index ].Kind )
         : Task.CompletedTask;
 
@@ -254,11 +252,21 @@ public sealed partial class StudioWindow
             return;
         }
 
+        if ( Automation is not { } automation )
+            return;
+        var change = await automation.EditStageAsync( index, stage => ChooseStageRulesAsync( kind, stage ) );
+        if ( change is not null )
+        {
+            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( UiText.AutomationStageKept, change.Stage.Name ) );
+        }
+    }
+
+    private async Task<AutomationStage?> ChooseStageRulesAsync( AutomationStageKind kind, AutomationStage? stage )
+    {
         var session = Session;
         ImmutableArray<string> documents = [ .. session.Project.After!.AllDocuments.Select( document => document.Path ) ];
-        var stage = index is { } at ? AutomationPlan.Stages[ at ] : null;
         var name = stage?.Name ?? UiText.Format( UiText.NumberedName, AutomationKindTitle( kind ), AutomationPlan.Stages.Length + 1 );
-        var edited = kind switch
+        return kind switch
         {
             AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles,
                 !session.Project.Profile.AllowInlineStyles ) ) is { } css
@@ -277,23 +285,14 @@ public sealed partial class StudioWindow
                 ? AutomationStage.Of( name, text.Rules )
                 : null
         };
-        if ( edited is null || _closed || !ReferenceEquals( session, Session ) || stage is not null && !ReferenceEquals( AutomationPlan.Stages.ElementAtOrDefault( index!.Value ), stage ) )
-            return;
-        edited = edited with
-        {
-            Enabled = stage?.Enabled ?? true,
-            Scope = stage?.Scope ?? []
-        };
-        var stages = index is { } position ? AutomationPlan.Stages.SetItem( position, edited ) : AutomationPlan.Stages.Add( edited );
-        ChangeAutomationPlan( new( stages ), index ?? stages.Length - 1, UiText.Format( UiText.AutomationStageKept, edited.Name ) );
     }
 
     private void MoveChosenAutomationStage( int step )
     {
-        var index = _automationStages?.SelectedIndex ?? - 1;
-        if ( index < 0 || index + step < 0 || index + step >= AutomationPlan.Stages.Length )
-            return;
-        ChangeAutomationPlan( AutomationPlan.Moved( index, index + step ), index + step, UiText.Format( UiText.AutomationStageMoved, AutomationPlan.Stages[ index ].Name, index + step + 1 ) );
+        if ( Automation?.MoveStage( SelectedAutomationStage, step ) is { } change )
+        {
+            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( UiText.AutomationStageMoved, change.Stage.Name, change.Selected + 1 ) );
+        }
     }
 
     /// <summary>
@@ -324,41 +323,32 @@ public sealed partial class StudioWindow
     /// <summary>Limits the chosen stage to the documents chosen in its scope list, or to every content document when none is chosen.</summary>
     private void ScopeChosenAutomationStage()
     {
-        var index = _automationStages?.SelectedIndex ?? - 1;
-        if ( _showingAutomationScope.Suppressed || index < 0 )
+        if ( _showingAutomationScope.Suppressed || _automationScope?.SelectedItems is not { } selected )
             return;
-        ImmutableArray<string> scope = [ .. _automationScope!.SelectedItems!.OfType<string>().Order( StringComparer.Ordinal ) ];
-        var stage = AutomationPlan.Stages[ index ];
-        if ( stage.Scope.SequenceEqual( scope ) )
+        if ( Automation?.ScopeStage( SelectedAutomationStage, selected.OfType<string>() ) is not { } change )
             return;
-        ChangeAutomationPlan( AutomationPlan.With( index, current => current with
-        {
-            Scope = scope
-        } ),
-            index,
-            scope.IsEmpty ? UiText.Format( UiText.AutomationStageEveryDocument, stage.Name ) : UiText.Format( UiText.AutomationStageScoped, stage.Name, scope.Length ) );
+        var stage = change.Stage;
+        ShowAutomationChange( change.Plan,
+            change.Selected,
+            stage.Scope.IsEmpty ? UiText.Format( UiText.AutomationStageEveryDocument, stage.Name )
+            : UiText.Format( UiText.AutomationStageScoped, stage.Name, stage.Scope.Length ) );
     }
 
     private void ToggleChosenAutomationStage()
     {
-        var index = _automationStages?.SelectedIndex ?? - 1;
-        if ( index < 0 )
-            return;
-        var plan = AutomationPlan.With( index, stage => stage with
+        if ( Automation?.ToggleStage( SelectedAutomationStage ) is { } change )
         {
-            Enabled = !stage.Enabled
-        } );
-        var stage = plan.Stages[ index ];
-        ChangeAutomationPlan( plan, index, UiText.Format( stage.Enabled ? UiText.AutomationStageOn : UiText.AutomationStageOff, stage.Name ) );
+            var stage = change.Stage;
+            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( stage.Enabled ? UiText.AutomationStageOn : UiText.AutomationStageOff, stage.Name ) );
+        }
     }
 
     private void RemoveChosenAutomationStage()
     {
-        var index = _automationStages?.SelectedIndex ?? - 1;
-        if ( index < 0 )
-            return;
-        var name = AutomationPlan.Stages[ index ].Name;
-        ChangeAutomationPlan( new( AutomationPlan.Stages.RemoveAt( index ) ), Math.Min( index, AutomationPlan.Stages.Length - 2 ), UiText.Format( UiText.AutomationStageRemoved, name ) );
+        if ( Automation?.RemoveStage( SelectedAutomationStage ) is { } change )
+        {
+            ShowAutomationChange( change.Plan, change.Selected, UiText.Format( UiText.AutomationStageRemoved, change.Stage.Name ) );
+        }
     }
 
     /// <summary>
@@ -472,7 +462,8 @@ public sealed partial class StudioWindow
             if ( !work.IsCurrent )
                 return;
             var plan = AutomationPlanFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
-            ChangeAutomationPlan( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, Path.GetFileName( path ) ) );
+            Automation?.Keep( plan );
+            ShowAutomationChange( plan, plan.Stages.IsEmpty ? - 1 : 0, UiText.Format( UiText.AutomationImported, plan.Stages.Length, Path.GetFileName( path ) ) );
         }
         catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
         {

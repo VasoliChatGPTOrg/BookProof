@@ -199,10 +199,50 @@ internal sealed partial class GuiSuite
         return studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( expected, StringComparison.Ordinal ) && studio.Session.HistoryCount == 1;
     }
 
-    /// <summary>Adds a text stage of one literal rule through the panel's stage editor, keeping its rules after a dry run.</summary>
+    // #648 and #598 (3a186129). Another view can replace the plan while a new stage is being edited.
+    // Returning from the editor must leave the other view's saved rules and clean state intact.
+    private void AutomationStageRetirement() => Test( "Automation discards an unfinished stage when another view replaces the plan",
+        () =>
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        try
+        {
+            Execute( studio, "workspace-automation", "panel-automation" );
+            Settle( studio );
+            var keep = PrepareAutomationTextStage( studio, "Alpha", "Gamma" );
+            TransformRuleSet rules = new( [ TextTransformRule.Create( "Other rule", TextMatchKind.Literal, "Beta", "Delta" ) ] );
+            var saved = AutomationPlanFile.Serialize( new( [ AutomationStage.Of( "Other stage", rules ) ] ) );
+            studio.State.AutomationPlan = saved;
+            studio.Session.Touch();
+            studio.Session.MarkSaved();
+            var version = studio.Session.ChangeVersion;
+            Check( studio.AutomationPlan.Stages is [ { Name: "Other stage" } ] );
+
+            keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            WaitForUi( () => !studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
+            Settle( studio );
+            Check( studio.State.AutomationPlan == saved && studio.Session.ChangeVersion == version && !studio.Session.Dirty,
+                "A delayed stage editor wrote into the replacement plan" );
+            Check( studio.AutomationPlan.Stages is [ { Name: "Other stage" } ] && !studio.Session.CanUndo );
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    } );
+
+    // #598 (3a186129). Drive the original rule editor and require a successful dry run before keeping a stage.
     private static void AddAutomationTextStage( StudioWindow studio, string pattern, string replacement )
     {
         var count = studio.AutomationPlan.Stages.Length;
+        var keep = PrepareAutomationTextStage( studio, pattern, replacement );
+        keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        WaitForUi( () => studio.AutomationPlan.Stages.Length == count + 1 );
+        Settle( studio );
+    }
+
+    private static Button PrepareAutomationTextStage( StudioWindow studio, string pattern, string replacement )
+    {
         ClickNamed( studio, "StudioAutomationAddText" );
         WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
         var dialog = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
@@ -210,9 +250,7 @@ internal sealed partial class GuiSuite
         RunTransformDryRun( dialog );
         var keep = Find<Button>( dialog, "TransformApply" );
         Check( Equals( keep.Content, UiText.AutomationStageKeepRules ) && keep.IsEnabled, "The stage editor does not offer to keep its rules after a dry run" );
-        keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        WaitForUi( () => studio.AutomationPlan.Stages.Length == count + 1 );
-        Settle( studio );
+        return keep;
     }
 
     // Issue #598 (scoped batch; per-stage scope in the native stage list): the chosen stage's scope list limits it to the chosen

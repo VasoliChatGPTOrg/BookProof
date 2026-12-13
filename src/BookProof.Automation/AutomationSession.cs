@@ -4,7 +4,7 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Automation;
 
 /// <summary>One view's automation plan, pending file choice and dry run. Only the plan travels with the project.</summary>
-public sealed class AutomationSession : ISessionParticipant<EditingSession>
+public sealed partial class AutomationSession : ISessionParticipant<EditingSession>
 {
     private readonly LatestOperation _import = new();
     private readonly LatestOperation _run = new();

@@ -590,6 +590,20 @@ project or handing the session to a new language view disposes the old
 participant, including any in-flight work. Only the serialized plan moves
 with the document. Another view must run its own preview before Apply.
 
+The participant owns stage order, enablement, document scope and rule
+changes. A rule dialog can finish after a different view has saved a plan.
+Before accepting the answer, the participant checks the revision and plan
+identities and compares its last serialized value with the shared project.
+The last check covers the interval before a queued notification arrives.
+The result identifies the changed stage and which row to select, including
+the empty selection after removing the last stage.
+
+The same package contributes the four plan commands on the shared router
+(#646). File operations can run without an open revision. Preview and Apply
+require the current revision and Apply also checks the selected results.
+The command catalog preserves their palette positions independently of the
+order of the Plan and Run groups.
+
 The separate `BookProof.Workspaces.Automation` package supplies the tab and
 its layout. Omitting that workspace leaves the project data intact. The host
 owns pickers, panel controls and localized status. Core owns the plan file
