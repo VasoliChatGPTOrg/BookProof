@@ -49,6 +49,7 @@ class CommandMatrixTests(unittest.TestCase):
         # the host drops the spread or when a projected ID stops matching the matrix parser.
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
+                             ('BookProof.Formatting/TypographyCommands', '('),
                              ('BookProof.Shell/DraftCommands', '('),
                              ('BookProof.Shell/ProjectFileCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
@@ -124,6 +125,9 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('Source', 'source-format-options', 'source-format-options', 1, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('Edit', 'typography', 'typography', 1, 'BookProof.Formatting/TypographyCommands.cs'),
+                ('TypographyGroup', 'change-case', 'quote-pairs', 5, 'BookProof.Formatting/TypographyCommands.cs'),
+                ('Edit', 'insert-nbsp', 'insert-soft-hyphen', 2, 'BookProof.Formatting/TypographyCommands.cs'),
                 ('Edit', 'undo', 'redo', 2, 'BookProof.Shell/DraftCommands.cs'),
                 ('EPUB', 'apply-drafts', 'discard-draft', 2, 'BookProof.Shell/DraftCommands.cs'),
                 ('EPUB', 'apply-selected-drafts', 'apply-selected-drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
@@ -784,6 +788,26 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertEqual(['import-references', 'add-citation', 'link-citation', 'unlink-citations', 'edit-citation',
                           'citation-style', 'insert-bibliography', 'bibliography-settings', 'refresh-citations',
                           'reference-usage', 'source-coordinates', 'reference-locators', 'compare-editions'], bound)
+
+    def test_typography_requires_exact_bindings_and_the_content_subscription(self):
+        # #646, #471 and #632. An individual case menu item cannot substitute for the palette command.
+        owner, panel = command_matrix.TYPOGRAPHY_COMMANDS, command_matrix.TYPOGRAPHY
+        start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
+        names = ('ChangeCase', 'Symbol', 'Dash', 'Variants', 'Quotes', 'Review', 'Space', 'Hyphen')
+        expected = {'TypographyCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_typography_commands(sources))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'router.Register( ' + name + ','
+                changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'TypographyCommands.' + name},
+                                 command_matrix.bound_typography_commands({**sources, owner: changed}))
+        for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                           (editing, 'RegisterTypographyCommands();'), (panel, 'typography.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                changed = sources[path].replace(call, '// ' + call)
+                self.assertEqual(set(), command_matrix.bound_typography_commands({**sources, path: changed}))
 
     def test_drafts_require_exact_handlers_in_the_session_refresh_group(self):
         # #646, #471 and #632. The Apply check introduced in 2019c944 follows the session owner.

@@ -132,6 +132,7 @@ WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
 REFERENCE_BINDINGS = ROOT / 'src/BookProof.References/ReferenceCommandBindings.cs'
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
+TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -475,6 +476,12 @@ def bound_source_transforms(sources):
     return exact_module_bindings(SOURCE_TRANSFORMS, sources) if source_registration(sources, SOURCE_TRANSFORMS) else set()
 
 
+def bound_typography_commands(sources):
+    if not editing_adapter(sources, TYPOGRAPHY_COMMANDS, TYPOGRAPHY, (EDITING_PANEL, 'RegisterTypographyCommands();')):
+        return set()
+    return exact_module_bindings(TYPOGRAPHY_COMMANDS, sources)
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -592,6 +599,9 @@ def feature_entries():
                                             (SOURCE_LANGUAGE, 'Root', 'Language', False),
                                             (SOURCE_COMPLETION, 'Typing', 'Source', False),
                                             (SOURCE_COMPLETION, 'Styles', 'EPUB', True),
+                                            (TYPOGRAPHY_COMMANDS, 'Corrections', 'Edit', False),
+                                            (TYPOGRAPHY_COMMANDS, 'Tools', 'TypographyGroup', False),
+                                            (TYPOGRAPHY_COMMANDS, 'Characters', 'Edit', False),
                                             (DRAFT_COMMANDS, 'Selection', 'EPUB', True),
                                             (DRAFT_COMMANDS, 'List', 'Source', False),
                                             (DRAFT_COMMANDS, 'Reset', 'EPUB', True),
@@ -856,6 +866,8 @@ def rows():
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_typography_commands(sources):
+        registrations.setdefault(TYPOGRAPHY_COMMANDS, set()).update(commands)
     if commands := bound_proofing_commands(sources):
         registrations.setdefault(PROOFING_COMMANDS, set()).update(commands)
     if commands := bound_proofing_corrections(sources):

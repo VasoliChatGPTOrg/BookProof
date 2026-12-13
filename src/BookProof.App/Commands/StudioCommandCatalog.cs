@@ -6,6 +6,7 @@ using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.EpubStructure;
 using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.Proofing;
@@ -134,17 +135,12 @@ internal static class StudioCommandCatalog
         new( "small-caps", UiText.RibbonSmallCaps, UiText.Font, Icon: "change-case" ),
         new( "copy-formatting", UiText.CopyInlineFormatting, UiText.Edit, Icon: "copy" ),
         new( "apply-formatting", UiText.ApplyCopiedInlineFormatting, UiText.Edit, Icon: "typography" ),
-        new( "typography", UiText.TypographyCorrections, UiText.Edit, Icon: "quote" ),
+        .. FeatureEntries( TypographyCommands.Corrections, UiText.Edit ),
         .. FeatureEntries( ProofingScanCommands.Cleanup, UiText.Review ),
         new( "script-sub", UiText.RibbonSubscript, UiText.Font, Icon: "subscript" ),
         new( "script-super", UiText.RibbonSuperscript, UiText.Font, Icon: "superscript" ),
-        new( "change-case", UiText.RibbonChangeCase, UiText.TypographyGroup, Icon: "change-case" ),
-        new( "insert-symbol", UiText.RibbonSpecialCharacter, UiText.TypographyGroup, Icon: "symbol" ),
-        new( "insert-dash", UiText.RibbonDash, UiText.TypographyGroup, Icon: "dash" ),
-        new( "dash-variants", UiText.RibbonDashVariants, UiText.TypographyGroup, Icon: "dash" ),
-        new( "quote-pairs", UiText.RibbonQuotePairs, UiText.TypographyGroup, Icon: "quote" ),
-        new( "insert-nbsp", UiText.InsertNonbreakingSpace, UiText.Edit, Icon: "typography" ),
-        new( "insert-soft-hyphen", UiText.InsertSoftHyphen, UiText.Edit, Icon: "typography" ),
+        .. FeatureEntries( TypographyCommands.Tools, UiText.TypographyGroup ),
+        .. FeatureEntries( TypographyCommands.Characters, UiText.Edit ),
         .. TableEditingCommands.Definitions,
         .. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),

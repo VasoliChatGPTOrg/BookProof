@@ -81,17 +81,17 @@ None.
 | `small-caps` | Font | `StudioWindow.Fonts.cs` | `StudioWindow.RibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.HomeTypography.cs`<br>`CoreSuite.Bibliography.cs`<br>`Program.cs` | ribbon-v8.2 |
 | `copy-formatting` | Edit | `StudioWindow.CharacterFormatting.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `apply-formatting` | Edit | `StudioWindow.CharacterFormatting.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.CharacterFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `typography` | Edit | `StudioWindow.Typography.cs` | `PrintRibbonCommands.cs`<br>`SourceContextMenu.cs`<br>`StudioWindow.ReadingRibbons.cs`<br>`ProofingRibbon.cs`<br>`CompareRibbon.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Typography.cs`<br>`Program.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `typography` | Edit | `TypographyCommands.cs` | `PrintRibbonCommands.cs`<br>`SourceContextMenu.cs`<br>`StudioWindow.ReadingRibbons.cs`<br>`ProofingRibbon.cs`<br>`CompareRibbon.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs`<br>`Program.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `cleanup-ligatures` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-sub` | Font | `StudioWindow.InlineFormatting.cs` | `EditRibbon.cs` | `GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-super` | Font | `StudioWindow.InlineFormatting.cs` | `EditRibbon.cs` | `GuiSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `change-case` | TypographyGroup | `StudioWindow.Typography.cs` | `ProofingRibbon.cs`<br>`EditRibbon.cs` | `GuiSuite.TextTransforms.cs` | ribbon-v7.1 |
-| `insert-symbol` | TypographyGroup | `StudioWindow.Typography.cs` | `EditRibbon.cs` | `GuiSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-dash` | TypographyGroup | `StudioWindow.Typography.cs` | `EditRibbon.cs` | `GuiSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `dash-variants` | TypographyGroup | `StudioWindow.Typography.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
-| `quote-pairs` | TypographyGroup | `StudioWindow.Typography.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
-| `insert-nbsp` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | workspaces-v17 |
-| `insert-soft-hyphen` | Edit | `StudioWindow.Typography.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs` | workspaces-v17 |
+| `change-case` | TypographyGroup | `TypographyCommands.cs` | `ProofingRibbon.cs`<br>`EditRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v7.1 |
+| `insert-symbol` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-dash` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `dash-variants` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v8.2 |
+| `quote-pairs` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v8.2 |
+| `insert-nbsp` | Edit | `TypographyCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | workspaces-v17 |
+| `insert-soft-hyphen` | Edit | `TypographyCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | workspaces-v17 |
 | `insert-table` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `table-row-above` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
 | `table-row-below` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 |

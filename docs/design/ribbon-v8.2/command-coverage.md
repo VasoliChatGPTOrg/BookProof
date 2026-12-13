@@ -104,12 +104,12 @@ does not resolve relative paths, so a file with the same name in another folder 
 | Structure / Block properties | `element-attributes` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Active style / Style selector | `select-style:*` | Editable | `StudioWindow.Galleries` | Implemented; quick gallery tracked in #374 |
 | Active style / Style actions (Update from selection, Create style) | `update-style-from-selection`, `style-from-selection` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
-| Typography / Change case | `case-sentence`, `case-lower`, `case-upper` | Selection | `StudioWindow.AuthoringRibbon` | Implemented |
-| Typography / Quotes: corrections | `typography` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
-| Typography / Quotes: quotation mark pairs | `quote-pairs` | Editable | `StudioWindow.Typography`, `SourceQuotes` | Implemented |
-| Typography / Dash: insert | `insert-dash` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
-| Typography / Dash: variants | `dash-variants` | Editable | `StudioWindow.Typography`, `SourceDashes` | Implemented |
-| Typography / Symbol, Ligatures | `insert-symbol`, `expand-ligatures` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Change case | `case-sentence`, `case-lower`, `case-upper` | Selection | `TypographyCommands`, `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Quotes: corrections | `typography` | Editable | `TypographyCommands`, `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Quotes: quotation mark pairs | `quote-pairs` | Editable | `TypographyCommands`, `StudioWindow.Typography`, `SourceQuotes` | Implemented |
+| Typography / Dash: insert | `insert-dash` | Editable | `TypographyCommands`, `StudioWindow.AuthoringRibbon` | Implemented |
+| Typography / Dash: variants | `dash-variants` | Editable | `TypographyCommands`, `StudioWindow.Typography`, `SourceDashes` | Implemented |
+| Typography / Symbol, Ligatures | `insert-symbol`, `expand-ligatures` | Editable | `TypographyCommands`, `StudioWindow.AuthoringRibbon` | Implemented |
 
 The heading menu left the Home ribbon; headings remain in the block selector and the Inspector.
 
@@ -145,7 +145,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | --- | --- | --- | --- | --- |
 | Content / Image | `insert-image` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Content / Table (split: insert, from clipboard) | `insert-table`, `table-from-clipboard` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
-| Content / Symbol | `insert-symbol` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
+| Content / Symbol | `insert-symbol` | Editable | `TypographyCommands`, `StudioWindow.AuthoringRibbon` | Implemented |
 | Structure / Page marker (split: insert, auto-increment, from PDF page) | `insert-page`, `page-auto-increment`, `page-from-pdf` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
 | Structure / Section break, Page break, Thematic break | `insert-section-break`, `insert-page-break`, `insert-thematic-break` | Editable | `EpubFileCommands`, `StudioWindow.FormatCommands` | Implemented |
 | Links / Hyperlink, Anchor | `insert-link`, `insert-anchor` | Editable | `StudioWindow.AuthoringRibbon` | Implemented |
@@ -170,7 +170,7 @@ and the theme list from Design (Theme properties); the former Manage styles menu
 | Dictionaries / Ignore | `ignore-once`, `ignore-all`, `manage-ignore` | Finding selected | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Dictionaries / Dictionaries | `manage-dictionaries`, `import-dictionary`, `export-dictionary` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Dictionaries / Autocorrect | `autocorrect-list`, `autocorrect-options` | Book | `StudioWindow.WorkspaceRibbon` | Implemented |
-| Text cleanup / Fix OCR errors, Normalize typography | `typography` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented; typography checks tracked in #287 |
+| Text cleanup / Fix OCR errors, Normalize typography | `typography` | Editable | `TypographyCommands`, `StudioWindow.WorkspaceRibbon` | Implemented; typography checks tracked in #287 |
 | Text cleanup / Dehyphenate | `dehyphenate` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Text cleanup / Transliterate | `transliterate-to-cyrillic`, `transliterate-to-latin`, `transliterate` | Editable | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Text cleanup / Cleanup | `cleanup-unicode`, `cleanup-whitespace`, `cleanup-ligatures`, `cleanup-mixed`, `cleanup-repeated`, `cleanup-confusables` | Editable | `StudioWindow.WorkspaceRibbon`, `ProofingScanCommands` (scoped ligatures) | Implemented |

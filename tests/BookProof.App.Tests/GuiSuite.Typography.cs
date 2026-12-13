@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
+using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -175,7 +176,16 @@ internal sealed partial class GuiSuite
         var source = buffer.Draft;
         foreach ( var ( command, character ) in new[] { ( "insert-nbsp", '\u00A0' ), ( "insert-soft-hyphen", '\u00AD' ) } )
         {
-            SelectCharacterText( studio, view, "type", "Reč", view == "view-code" ? 1 : 2, view == "view-code" ? 1 : 2 );
+            // #646 extends 91c24a2b. SourceStructure.PhrasingParent requires a single caret. Keep the range available to change case instead.
+            var start = view == "view-code" ? 0 : 1;
+            SelectCharacterText( studio, view, "type", "Reč", start, start + 3 );
+            Check( studio.CommandUnavailable( command ) == ErrorText.PlaceCaretForAuthorCharacter );
+            Check( studio.CommandUnavailable( "case-upper" ) is null );
+            Execute( studio, command );
+            Check( buffer.Draft == source && !buffer.Modified );
+            SelectCharacterText( studio, view, "type", "Reč", start + 1, start + 1 );
+            Check( studio.CommandUnavailable( command ) is null );
+            Check( studio.CommandUnavailable( "change-case" ) == UiText.SelectTextForInlineFormatting );
             Execute( studio, command );
             Check( GuiListElement( XDocument.Parse( buffer.Draft ), "type" ).Value.StartsWith( "\"R" + character + "eč\"", StringComparison.Ordinal ),
                 "An explicit author character was inserted away from the active caret: " + studio.GlobalStatus.Text );

@@ -9,15 +9,15 @@ public sealed partial class StudioWindow
 
     private Control InlineFormattingControls() => ContentCommandControls( InlineCommandIds.Concat( CharacterFormattingCommandIds ) );
 
-    private string? InlineFormattingUnavailable()
+    private string? InlineFormattingUnavailable() => ContentEditingUnavailable() ?? ( HasInlineSelection() ? null : UiText.SelectTextForInlineFormatting );
+
+    private bool HasInlineSelection()
     {
-        if ( ContentEditingUnavailable() is { } reason )
-            return reason;
         var buffer = ActiveBuffer!;
         if ( ContentUsesCode )
-            return Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0 ? null : UiText.SelectTextForInlineFormatting;
+            return Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0;
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
-        return selection is not null && selection.Anchor != selection.Active ? null : UiText.SelectTextForInlineFormatting;
+        return selection is not null && selection.Anchor != selection.Active;
     }
 
     private async Task ToggleInlineFormattingAsync( string command )

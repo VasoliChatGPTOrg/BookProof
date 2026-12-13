@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
+using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App;
 
@@ -163,7 +164,9 @@ public sealed partial class StudioWindow
     [
         .. InlineCommandIds,
         .. CharacterFormattingCommandIds,
-        .. TypographyCommandIds,
+        .. TypographyCommands.Corrections.Select( entry => entry.Id ),
+        .. TypographyCommands.Tools.Select( entry => entry.Id ),
+        .. TypographyCommands.Characters.Select( entry => entry.Id ),
         "show-blocks",
         "show-formatting",
         "show-ocr-diffs",

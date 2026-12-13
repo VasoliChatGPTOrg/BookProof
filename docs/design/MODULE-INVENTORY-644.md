@@ -1588,6 +1588,22 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Typography and explicit characters (#646, #471, #632)
+
+Formatting registers the eight searchable commands and three exact
+case menu choices. The case options resolve their labels on invocation.
+Only the editor knows how to inspect a native selection, resume focus
+and present previews. The module uses that selection to distinguish
+case conversion from explicit insertion. A selected range previously
+enabled a nonbreaking space or soft hyphen before Core refused it.
+Both surfaces now expose Core's localized single-caret reason up front.
+Inserting a symbol or dash still supports replacing selected text.
+
+Against `a6c84290` the affected desktop files go from 10,373 syntax
+tokens and 1,002 code lines to 10,172 and 990. Including Formatting
+gives 10,839 tokens and 1,048 lines. Both 95th percentiles stay at 27
+tokens per line with two lines above the limit before and after.
+
 ### Offline reference and citation handlers (#646, #659, #394)
 
 References registers thirteen commands through the exact registration

@@ -532,8 +532,8 @@ Each row names the handler and the GUI test that runs the command by its identif
 
 | Category | Stable ID | Handler | Test |
 | --- | --- | --- | --- |
-| Edit | `insert-nbsp` | `StudioWindow.Typography.cs` | `GuiSuite.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
-| Edit | `insert-soft-hyphen` | `StudioWindow.Typography.cs` | `GuiSuite.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
+| Edit | `insert-nbsp` | `TypographyCommands.cs`, `StudioWindow.Typography.cs` | `GuiSuite.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
+| Edit | `insert-soft-hyphen` | `TypographyCommands.cs`, `StudioWindow.Typography.cs` | `GuiSuite.Typography.cs`: “Typography protects Original invalid drafts and newer source while keeping cancellation free of history” |
 | Edit | `history` | `StudioWindow.History.cs` | `GuiSuite.SkinMetrics.cs`: “Source, insertion and preview dialogs share the dialog shell with right-aligned actions around scrolling fields or a preview”; checks the History dialog's shell; its undo and redo steps are TransactionalHistory's |
 | Source | `source-toggle-fold` | `SourceCommands.cs` | `GuiSuite.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |
 | Source | `source-collapse-folds` | `SourceCommands.cs` | `GuiSuite.LanguageAndSource.cs`: “Source layout folding wrapping indentation and matching stay view-local and reveal targets without applying drafts” |

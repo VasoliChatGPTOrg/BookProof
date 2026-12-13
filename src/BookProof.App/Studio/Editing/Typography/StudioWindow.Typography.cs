@@ -1,12 +1,11 @@
 using System.Globalization;
+using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> TypographyCommandIds = [ "typography", "insert-nbsp", "insert-soft-hyphen", "insert-dash", "insert-symbol" ];
-
-    private Task EditTypographyAsync() => RunContentDialogAsync( "typography",
+    private Task EditTypographyAsync() => RunContentDialogAsync( TypographyCommands.Review,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -41,11 +40,10 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private async Task InsertAuthorCharacterAsync( string command )
+    private async Task InsertAuthorCharacterAsync( string command, AuthorCharacter character, string message )
     {
         if ( CommandRefused( command ) )
             return;
-        var character = command == "insert-nbsp" ? AuthorCharacter.NonbreakingSpace : AuthorCharacter.SoftHyphen;
         var input = CaptureContentSelection();
         var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var applied = await TransformContentAsync( input,
@@ -54,20 +52,20 @@ public sealed partial class StudioWindow
                 var range = ContentTextRange( input );
                 return SourceCharacters.Insert( source, range.Anchor, range.Active, character, ct );
             },
-            command == "insert-nbsp" ? UiText.NonbreakingSpaceInserted : UiText.SoftHyphenInserted );
+            message );
         if ( applied && resumeEditing && OwnsSource( input.Source ) )
         {
             ResumeContentParagraph( input.Source.Buffer );
         }
     }
 
-    private Task InsertDashAsync() => InsertCharacterAsync( "insert-dash", () => new TextChoiceDialog( UiText.RibbonDash,
+    private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash, () => new TextChoiceDialog( UiText.RibbonDash,
         [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ], UiText.Insert ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
         new( character, UiText.Format( UiText.CharacterChoice, character == SourceDashes.SoftHyphen ? UiText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
 
-    private Task InsertDashVariantAsync() => InsertCharacterAsync( "dash-variants",
+    private Task InsertDashVariantAsync() => InsertCharacterAsync( TypographyCommands.Variants,
         () => new TextChoiceDialog( UiText.RibbonDash,
             [
                 DashChoice( SourceDashes.HyphenMinus, UiText.DashHyphenMinus ),
@@ -91,7 +89,7 @@ public sealed partial class StudioWindow
             UiText.Format( UiText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
     }
 
-    private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( "quote-pairs",
+    private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( TypographyCommands.Quotes,
         async ( context, work ) =>
     {
         if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), UiText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
@@ -132,17 +130,11 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private static ( string Id, TextTransform Mode, string Label )[] CaseCommands =>
-        [ ( "case-sentence", TextTransform.SentenceCase, UiText.RibbonSentenceCase ),
-            ( "case-lower", TextTransform.Lowercase, UiText.RibbonLowercase ),
-            ( "case-upper", TextTransform.Uppercase, UiText.RibbonUppercase ) ];
-
-    private Task PreviewCaseAsync( string command ) => PreviewTextTransformAsync( command,
+    private Task PreviewCaseAsync( string command, ImmutableArray<CaseChoice> choices ) => PreviewTextTransformAsync( command,
         UiText.RibbonChangeCase,
         ( input, ct ) =>
         [
-            .. CaseCommands
-                .Where( option => command == "change-case" || option.Id == command )
+            .. choices
                 .Select( option => new ViewChoice<SourceCleanupPreview>(
                     SourceTextTransform.Preview( input.Source.Text,
                         input.Range.Anchor,
@@ -304,12 +296,8 @@ public sealed partial class StudioWindow
         RegisterProofingScans();
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
-        _commandRouter.Register( [ "change-case", .. CaseCommands.Select( option => option.Id ) ], PreviewCaseAsync, _ => InlineFormattingUnavailable() );
-        _commandRouter.Register( "insert-symbol", () => InsertCharacterAsync( "insert-symbol", () => new UnicodeInsertionDialog() ), ContentEditingUnavailable );
-        _commandRouter.Register( "insert-dash", InsertDashAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "dash-variants", InsertDashVariantAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "quote-pairs", WrapInQuotationMarksAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "typography", EditTypographyAsync, ContentEditingUnavailable );
-        _commandRouter.Register( [ "insert-nbsp", "insert-soft-hyphen" ], InsertAuthorCharacterAsync, _ => ContentEditingUnavailable() );
+        TypographyCommands typography = new( ContentEditingUnavailable, HasInlineSelection, UiText.Lookup );
+        typography.Register( _commandRouter, new( PreviewCaseAsync, () => InsertCharacterAsync( TypographyCommands.Symbol, () => new UnicodeInsertionDialog() ),
+            InsertDashAsync, InsertDashVariantAsync, WrapInQuotationMarksAsync, EditTypographyAsync, InsertAuthorCharacterAsync ) );
     }
 }

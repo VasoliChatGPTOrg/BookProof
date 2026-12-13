@@ -7,7 +7,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed class FormattingSuite : BookFixtureSuite
+internal sealed partial class FormattingSuite : BookFixtureSuite
 {
     private const string Chapter = "text.xhtml";
     private const BookSide Revision = BookSide.Revision;
@@ -56,6 +56,7 @@ internal sealed class FormattingSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await TypographyAsync();
         var schedule = new Schedule();
         var services = new ServiceCollection();
         services.AddSingleton<IDraftStyleScheduler>( schedule );
