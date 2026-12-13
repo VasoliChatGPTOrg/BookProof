@@ -22,6 +22,8 @@ internal sealed class RibbonModule : IBookProofModule
             services.AddSingleton( group );
         }
         services.AddSingleton<WorkspaceRibbonFactory>( ReferencesRibbon.Create );
+        services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Epub );
+        services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Validation );
         services.AddSingleton( provider =>
         {
             var ribbons = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( UiText.Lookup ) ).ToArray();

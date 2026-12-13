@@ -8,37 +8,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private TabItem EpubRibbonTab() => RibbonTab( StudioRibbonTab.Epub,
-        UiText.EPUB,
-        Group( UiText.Source,
-            1,
-            RibbonLarge( "view-code", UiText.RibbonEditHtml, "code" ),
-            Column( RibbonSmall( "stylesheet", UiText.RibbonEditCss, "stylesheet" ), RibbonSmall( "format-source", UiText.FormatSource, "align-left" ) ),
-            Column( RibbonSmall( "clean-html", UiText.CleanHTML, "sparkle" ),
-                RibbonMenu( UiText.RibbonSourceScope, "document", ( UiText.OptimizationCurrentHtml, CurrentSourceScope ),
-                    ( UiText.RibbonWholeBook, WholeBookSourceScope ), ( UiText.OptimizationSelection, SelectionSourceScope ) ) ),
-            LanguageMenu() ),
-        Group( UiText.RibbonDrafts,
-            0,
-            RibbonSplit( "apply-drafts", UiText.ApplyDrafts, "accept", ( UiText.RibbonApplySelected, "apply-selected-drafts" ), ( UiText.RibbonApplyAll, "apply-drafts" ) ),
-            Column( IconCommand( "drafts", UiText.RibbonDrafts, "draft" ), IconCommand( "discard-draft", UiText.DiscardDraft, "undo" ) ) ),
-        Group( UiText.Structure,
-            1,
-            Column( Row( IconCommand( "toc", UiText.RibbonEditToc, "outline" ),
-                RibbonIconMenu( UiText.RibbonSpineOrder, "layers", ( UiText.MoveTheSelectedDocumentEarlier, "file-move-up" ), ( UiText.MoveTheSelectedDocumentLater, "file-move-down" ) ) ),
-                Row( IconCommand( "generate-toc", UiText.RibbonGenerateToc, "refresh" ), IconCommand( "page-list", UiText.RibbonPageList, "bookmark" ) ) ) ),
-        Group( UiText.RibbonPackage,
-            1,
-            Column( Row( IconCommand( "metadata", UiText.AllowedMetadata, "info" ), IconCommand( "book-cover", UiText.RibbonCover, "image" ), IconCommand( "edit-manifest", UiText.RibbonManifest, "list" ) ),
-                Row( IconCommand( "metadata", UiText.RibbonBookLanguage, "globe" ), IconCommand( "focus-book", UiText.RibbonResources, "folder" ), IconCommand( "metadata", UiText.RibbonIdentifiers, "document" ) ) ) ),
-        Group( UiText.Validation,
-            0,
-            RibbonLarge( "validation", UiText.ValidateCommittedRevision, "validation" ),
-            ValidationProfileAndReport(),
-            // Cancel is the Validation ribbon's own command, placed again beside the run it stops.
-            Column( Row( IconCommand( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ), IconCommand( CancelValidationCommand, UiText.CancelRunningValidation, "close" ) ),
-                Row( IconCommand( "problem-previous", UiText.RibbonPreviousProblem, "previous" ), IconCommand( "problem-next", UiText.RibbonNextProblem, "next" ) ) ) ) );
-
     private TabItem ProofingRibbonTab() => RibbonTab( StudioRibbonTab.Proofing,
         UiText.Review,
         Group( UiText.Proofing,

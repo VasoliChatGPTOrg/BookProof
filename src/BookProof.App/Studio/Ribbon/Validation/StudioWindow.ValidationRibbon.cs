@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -24,42 +26,15 @@ public sealed partial class StudioWindow
     /// </summary>
     private readonly TextBlock _validationFamilyCounter = FamilyCounter();
 
-    /// <summary>
-    /// The shared Validation ribbon of the checking workspaces. Each kind of check keeps its own command and result: the
-    /// internal validation of the committed revision, the syntax of the active source, the accessibility audit, EPUBCheck
-    /// (not included, and said so) and the print preflight. The findings and report commands act on the one validation
-    /// result the Problems panel lists, so every workspace that shows this ribbon reaches the same state.
-    /// </summary>
-    private TabItem ValidationRibbonTab() => RibbonTab( StudioRibbonTab.Validation,
-        UiText.Validation,
-        Group( UiText.RibbonChecks,
-            0,
-            RibbonLarge( "validation", UiText.ValidateCommittedRevision, "validation" ),
-            Column( RibbonSmall( CancelValidationCommand, UiText.Cancel, "close" ), RibbonSmall( "validate-active-source", UiText.RibbonValidateSource, "code" ) ),
-            Column( RibbonSmall( "accessibility-audit", UiText.RibbonAccessibilityAudit, "eye" ), RibbonSmall( EpubCheckCommand, UiText.RibbonEpubCheck, "reviewed" ) ),
-            Column( PrintSmall( "print-preflight" ) ) ),
-        Group( UiText.RibbonFindings,
-            0,
-            RibbonLarge( "focus-validation", UiText.RibbonProblems, "warning" ),
-            Column( Row( IconCommand( "problem-previous", UiText.RibbonPreviousProblem, "previous" ),
-                IconCommand( "problem-next", UiText.RibbonNextProblem, "next" ),
-                RibbonIconMenu( UiText.RibbonProblemSeverity,
-                    "filter",
-                    ( UiText.AllSeverities, "problem-filter-all" ),
-                    ( UiText.ErrorsFilter, "problem-filter-errors" ),
-                    ( UiText.WarningsFilter, "problem-filter-warnings" ),
-                    ( UiText.SuggestionsFilter, "problem-filter-suggestions" ) ),
-                RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryMenu.Choices() ) ),
-                Named( "StudioValidationCounter", _validationCounter ) ),
-            Named( "StudioValidationCategoryCounter", _validationFamilyCounter ) ),
-        Group( UiText.RibbonValidationProfiles,
-            1,
-            ValidationProfileAndReport() ) );
-
-    /// <summary>The validation profile and report menus, shared by the EPUB ribbon's Validation group and this ribbon.</summary>
-    private StackPanel ValidationProfileAndReport() => Column(
-        RibbonMenu( UiText.ValidationProfileCommand, "settings", ( UiText.RibbonEpub3, "validation-epub3" ), ( UiText.RibbonEpub2, "validation-epub2" ), ( UiText.RibbonCustom, "validation-profile" ) ),
-        RibbonMenu( UiText.RibbonExportReport, "export-epub", ( UiText.Html, "report-html" ), ( UiText.RibbonJson, "report" ), ( UiText.ChangeAspectText, "report-text" ) ) );
+    private Control CreateValidationField( ValidationRibbonField field ) => field switch
+    {
+        ValidationRibbonField.Language => LanguageMenu(),
+        ValidationRibbonField.SeverityCount => Named( "StudioValidationCounter", _validationCounter ),
+        ValidationRibbonField.CategoryCount => Named( "StudioValidationCategoryCounter", _validationFamilyCounter ),
+        ValidationRibbonField.CategoryMenu =>
+            RibbonIconMenu( UiText.RibbonProblemCategory, "layers", ValidationCategoryMenu.Choices() ),
+        _ => throw new ArgumentOutOfRangeException( nameof( field ) )
+    };
 
     private static TextBlock FamilyCounter()
     {

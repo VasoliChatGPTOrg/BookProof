@@ -215,6 +215,53 @@ Check( shared.Sections( StudioRibbonTab.Source ).Last().Create() is
 },
     "Source retains both live toggles and its formatting command" );
 
+// #647 and #470 (e271000b, 9ee6e251). Both pages work without a specific workspace
+// package. Preserve the draft choices and the two presentations of the same Cancel action.
+locale = "en";
+
+var epub = ValidationRibbons.Epub( Translate );
+
+var validation = ValidationRibbons.Validation( Translate );
+
+var checks = new RibbonContributions( [],
+    [ .. validation.Sections.Reverse(), .. epub.Sections.Reverse() ],
+    InvalidRegistration,
+    [ validation.Page, epub.Page ] );
+
+locale = "sr";
+
+Check( checks.Pages.Select( page => ( page.Order, page.Title() ) ).SequenceEqual( [ ( 60, "sr/EPUB" ), ( 90, "sr/Validation" ) ] ),
+    "Shared checking pages resolve their headings in the current language" );
+
+var sourceGroups = checks.Sections( StudioRibbonTab.Epub ).Select( section => section.Create() ).ToArray();
+
+var checkingGroups = checks.Sections( StudioRibbonTab.Validation ).Select( section => section.Create() ).ToArray();
+
+Check( sourceGroups.Select( group => group.Priority ).SequenceEqual( [ 1, 0, 1, 1, 0 ] )
+    && checkingGroups.Select( group => group.Priority ).SequenceEqual( [ 0, 0, 1 ] ),
+    "The EPUB and Validation pages retain their independent overflow priorities" );
+
+Check( sourceGroups[ 1 ].Items[ 0 ] is RibbonSplitButton
+{
+    Id: "apply-drafts", Label: "sr/ApplyDrafts", Choices: [ ( _, "apply-selected-drafts" ), ( _, "apply-drafts" ) ]
+},
+    "Applying drafts keeps the primary action and both ordered scope choices" );
+
+Check( sourceGroups[ 4 ].Items[ 2 ] is RibbonColumn
+{
+    Items: [ RibbonRow { Items: [ _, RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Icon, Label: "sr/CancelRunningValidation" } ] }, _ ]
+} && checkingGroups[ 0 ].Items[ 1 ] is RibbonColumn
+{
+    Items: [ RibbonButton { Id: "validation-cancel", Size: RibbonCommandSize.Small, Label: "sr/Cancel" }, _ ]
+},
+    "Both Cancel controls address one validation job with distinct accessible names" );
+
+Check( checkingGroups[ 0 ].Items.Last() is RibbonColumn
+{
+    Items: [ RibbonControl<PrintRibbonPlacement> { Placement: { Command: "print-preflight", Size: PrintRibbonSize.Small } } ]
+},
+    "Print preflight retains its live availability and full title through the print placement" );
+
 // #667 moves the #647 registry cases from bf8cd0d6 and 94b02abd here. Only populated
 // contexts appear. The same group ID is valid on two tabs and no factory runs during registration.
 ContextRibbonTab image = new( StudioRibbonTab.Image, 20, () => "Image" );

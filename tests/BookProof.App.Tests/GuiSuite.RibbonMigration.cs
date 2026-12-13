@@ -259,6 +259,32 @@ internal sealed partial class GuiSuite
             Check( studio.PrintSettings.ShownCategory == PrintSettingCategory.Fonts );
         } );
 
+        // #647 and #470 (e271000b, 9ee6e251). Structure offers both pages. The same extension
+        // must fit between their built-in groups without replacing either validation command.
+        Test( "Structure accepts one ordered contribution on EPUB and Validation",
+            () =>
+        {
+            StudioRibbonTab[] pages = [ StudioRibbonTab.Epub, StudioRibbonTab.Validation ];
+            var studio = OpenComposedStudio( services =>
+            {
+                foreach ( var page in pages )
+                {
+                    services.AddRibbonGroup( page, "notes", 15,
+                        () => new( UiText.RibbonNotes, 1, new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
+                }
+            } );
+            Execute( studio, "workspace-structure" );
+            foreach ( var page in pages )
+            {
+                var strip = ( RibbonStrip ) SelectRibbonPage( studio, page ).Content!;
+                var names = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
+                string[] expected = page == StudioRibbonTab.Epub
+                    ? [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, UiText.Validation ]
+                    : [ UiText.RibbonChecks, UiText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ];
+                Check( names.SequenceEqual( expected ) );
+            }
+        } );
+
         // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
         // used to be appended after every Home group, regardless of its order.
         Test( "Edit accepts a contributed Home group between Font and Paragraph",

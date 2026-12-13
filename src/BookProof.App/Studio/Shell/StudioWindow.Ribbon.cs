@@ -17,9 +17,7 @@ public sealed partial class StudioWindow
     private IEnumerable<TabItem> BuildRibbonPages()
     {
         List<( int Order, Func<TabItem> Build )> pages = [
-            ( 60, EpubRibbonTab ),
             ( 70, ProofingRibbonTab ),
-            ( 90, ValidationRibbonTab ),
             ( 110, ViewRibbonTab ) ];
         foreach ( var page in _runtime.Ribbons.Pages )
         {

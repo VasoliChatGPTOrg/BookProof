@@ -25,6 +25,7 @@ public sealed partial class StudioWindow
         RibbonChoiceMenu menu => CreateRibbonMenu( menu ),
         RibbonSplitButton split => RibbonSplit( split.Id, split.Label, split.Icon, [ .. split.Choices ] ),
         RibbonControl<EditRibbonField> edit => CreateEditField( edit.Placement ),
+        RibbonControl<ValidationRibbonField> validation => CreateValidationField( validation.Placement ),
         RibbonControl<PrintRibbonPlacement> print => PrintPlaced( print.Placement ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
         RibbonField { Kind: RibbonFieldKind.ComparisonOptions } => CompareOptionsMenu(),

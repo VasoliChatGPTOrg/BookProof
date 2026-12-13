@@ -134,6 +134,9 @@ class SerbianCatalogTests(unittest.TestCase):
                          'RibbonFullComparison', 'RibbonThreeWayComparison', 'Validation'} <= keys)
         self.assertTrue({'RibbonActiveStyle', 'RibbonIncreaseFontSize', 'RibbonMergeSimilar', 'RibbonReplace',
                          'RibbonAutoIncrement', 'RibbonUseDesignColors', 'RibbonTableProperties'} <= keys)
+        # #647 and #470 (e271000b, 9ee6e251). Include both forms of Cancel and the profile/report menus.
+        self.assertTrue({'EPUB', 'RibbonBookLanguage', 'RibbonIdentifiers', 'RibbonApplySelected', 'RibbonSourceScope',
+                         'CancelRunningValidation', 'Cancel', 'RibbonValidationProfiles', 'RibbonExportReport'} <= keys)
         self.assertIn('VisibleReferenceSources', keys)
         self.assertIn('RibbonDiffOptions', keys)
         self.assertIn('RibbonPublishing', keys)
