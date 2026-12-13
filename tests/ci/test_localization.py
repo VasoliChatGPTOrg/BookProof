@@ -79,14 +79,26 @@ def print_setting_keys():
     return keys
 
 
+def workspace_ribbon_keys():
+    """#647 and #477. Workspace factories use the host catalog, resolved when the current view is built."""
+    return {key for path in (ROOT / 'src').glob('BookProof.Workspaces.*/*Ribbon.cs')
+            for key in re.findall(r'\btext\( "([A-Za-z][A-Za-z0-9_]*)" \)', path.read_text(encoding='utf-8'))}
+
+
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_workspace_ribbon_captions_exist_in_the_application_catalog(self):
+        # #647 and #600. A missing key must fail even when the package builds without a desktop host.
+        keys = workspace_ribbon_keys()
+        self.assertIn('RibbonPublishing', keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
     def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):
         for catalog in CATALOGS:
             english = entries(catalog.with_suffix('.resx'))

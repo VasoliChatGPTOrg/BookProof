@@ -127,7 +127,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Workspaces.Publishing/BookProof.Workspaces.Publishing.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Publishing.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
       "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
       "tests": [
         {

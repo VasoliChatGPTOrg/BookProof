@@ -15,9 +15,14 @@ internal sealed class RibbonModule : IBookProofModule
         ToolPanels.Register( services );
         ContextRibbons.Register( services );
         ReferencesRibbon.Register( services );
-        PublishingRibbon.Register( services );
         AutomationRibbon.Register( services );
-        services.AddSingleton( provider => Compose( provider.GetServices<ContextRibbonTab>(), provider.GetServices<RibbonSection>(), provider.GetServices<RibbonPage>() ) );
+        services.AddSingleton( provider =>
+        {
+            var workspaces = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( UiText.Lookup ) ).ToArray();
+            return Compose( provider.GetServices<ContextRibbonTab>(),
+                provider.GetServices<RibbonSection>().Concat( workspaces.SelectMany( workspace => workspace.Sections ) ),
+                provider.GetServices<RibbonPage>().Concat( workspaces.Select( workspace => workspace.Page ) ) );
+        } );
     }
 
     internal static RibbonContributions Compose( IEnumerable<ContextRibbonTab> tabs, IEnumerable<RibbonSection> sections, IEnumerable<RibbonPage>? pages = null ) =>

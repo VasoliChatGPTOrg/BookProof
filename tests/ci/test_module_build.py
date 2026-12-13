@@ -39,7 +39,22 @@ def package_repository(commit, url=SOURCE_REPOSITORY):
     return f'<repository type="git" url="{url}" commit="{commit}"/>'
 
 
+RIBBON_WORKSPACES = {'Publishing'}
+
+
 class ModuleBuildTests(unittest.TestCase):
+    def test_ribbon_contract_changes_reach_only_the_renderer_and_contributors(self):
+        # #647: a layout change stays in the renderer. A description change reaches its actual consumers.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        before = {m['id']: m['version'] for m in plan(registry, files)['modules']}
+        path = 'src/BookProof.Ribbon.Contracts/RibbonItem.cs'
+        changed = {**files, path: (files[path][0], 'a' * 40)}
+        after = plan(registry, changed)['modules']
+        consumers = {registry['workspaces'][name] for name in RIBBON_WORKSPACES}
+        self.assertEqual({'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Ribbon', *consumers},
+                         {m['id'] for m in after if m['version'] != before[m['id']]})
+
     def test_zero_modules_is_supported(self):
         self.assertEqual([], plan({'schema': 1, 'modules': []}, {})['modules'])
 
@@ -347,9 +362,15 @@ class ModuleBuildTests(unittest.TestCase):
         for name, owner in registry['workspaces'].items():
             if not owner:
                 continue
-            self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], before[owner]['dependencies'])
-            for path in (f'src/BookProof.Workspaces.{name}/{name}WorkspaceModule.cs',
-                         f'tests/BookProof.Workspaces.{name}.Tests/Program.cs'):
+            # #647 extends fe54f9f4's exact dependency check to a workspace with a portable page.
+            dependencies = ['BookProof.Module.Composition', 'BookProof.Module.Core']
+            paths = [f'src/BookProof.Workspaces.{name}/{name}WorkspaceModule.cs',
+                     f'tests/BookProof.Workspaces.{name}.Tests/Program.cs']
+            if name in RIBBON_WORKSPACES:
+                dependencies.append('BookProof.Module.Ribbon.Contracts')
+                paths.append(f'src/BookProof.Workspaces.{name}/{name}Ribbon.cs')
+            self.assertEqual(dependencies, before[owner]['dependencies'])
+            for path in paths:
                 with self.subTest(path=path):
                     changed = {**files, path: (files[path][0], 'c' * 40)}
                     after = plan(registry, changed)['modules']

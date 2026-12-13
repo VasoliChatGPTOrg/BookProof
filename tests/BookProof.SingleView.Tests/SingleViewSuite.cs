@@ -2,6 +2,7 @@ using Avalonia.Threading;
 using Vipl.BookProof.App;
 using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
+using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.App.Pdf;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
@@ -52,6 +53,7 @@ internal sealed partial class SingleViewSuite( string? output )
                     "The workspace covers " + onScreen + " of a " + width + "x" + height + " view" );
                 Check( studio.Bounds.Width >= studio.MinWidth, "The workspace is laid out below its minimum width" );
                 Check( studio.Session.Project.After is not null, "The demo book did not open" );
+                CheckWorkspacePage( studio, StudioRibbonTab.Publishing, "publishing" );
                 CheckTouchLayout( view, host, studio, width, height, touch );
                 report?.Add( view, "single-view-" + name, "single-view", "light" );
                 view.Close();
@@ -146,6 +148,19 @@ internal sealed partial class SingleViewSuite( string? output )
         report?.Save();
         Console.WriteLine( _passed + " single-view checks passed; " + _failed + " failed." );
         return _failed == 0 ? 0 : 1;
+    }
+
+    // #647 and #600. Extend the real single-view startup exercised by #399 and 20b46c77.
+    // An omitted workspace has neither a hidden page nor a binary, and its command still explains the absence.
+    private static void CheckWorkspacePage( StudioWindow studio, StudioRibbonTab tab, string name )
+    {
+        var included = FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace." + name );
+        var binary = Path.Combine( AppContext.BaseDirectory, $"BookProof.Workspaces.{tab}.dll" );
+        Check( File.Exists( binary ) == included, $"The {tab} package does not match the edition" );
+        var pages = studio.Ribbon.Items.OfType<TabItem>().Count( item => Equals( item.Tag, tab ) );
+        Check( pages == ( included ? 1 : 0 ), $"The {tab} page does not match the edition" );
+        Check( studio.CommandUnavailable( "workspace-" + name ) == ( included ? null : UiText.WorkspaceNotIncluded ),
+            $"The {tab} command does not match the edition" );
     }
 
     // #653: an edition compiled with Dictionary Lookup omitted still opens the book in Reading and Edit. Its module
