@@ -16,7 +16,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     private CompareOptions? _options;
     private string? _profile;
     private long _generation;
-    private long _previewGeneration;
+    private long _previewReset;
     private readonly SemaphoreSlim _worker = new( 1, 1 );
 
     public Comparison? Comparison { get; private set; }
@@ -52,7 +52,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     public void Clear()
     {
         _generation ++;
-        _previewGeneration ++;
+        _previewReset ++;
         Comparison = null;
         Validation = new();
         OriginalPages = [];
@@ -65,7 +65,9 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
     public async Task<DraftReview?> PreviewDraftsAsync( EditingSession session, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        var generation = ++ _previewGeneration;
+        // Each view cancels its own superseded requests. Only a workspace reset
+        // invalidates every preview sharing this worker, including queued requests.
+        var reset = _previewReset;
         var buffers = session.Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).ToArray();
         var after = session.Project.After;
         if ( buffers.Length == 0 || buffers.Any( buffer => buffer.Error is not null ) || after is null )
@@ -93,7 +95,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
         AnalysisOutput output;
         try
         {
-            if ( generation != _previewGeneration )
+            if ( reset != _previewReset || session.ChangeVersion != version )
                 return null;
             output = await Task.Run( () => AnalyzeAsync( input, ct ), ct );
         }
@@ -102,7 +104,7 @@ public sealed class ReviewAnalysis( Func<ReviewProject, IEnumerable<InspectionRo
             _worker.Release();
         }
         ct.ThrowIfCancellationRequested();
-        if ( generation != _previewGeneration || session.ChangeVersion != version ||
+        if ( reset != _previewReset || session.ChangeVersion != version ||
             !original.MatchesCurrent( project.Before ) || !revision.MatchesCurrent( project.After ) ||
             project.Options != input.Options || project.Profile.ToJson() != input.Profile )
             return null;

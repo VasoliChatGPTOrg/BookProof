@@ -31,6 +31,11 @@ internal sealed partial class CoreSuite
                 Check( buffer is { Draft: "<html", Error: not null } );
             } );
 
+        // #648 extends the private snapshot contract from #10 (0bd20d72). A second
+        // view must not cancel its peer. Reset and newer drafts still retire both
+        // an active snapshot and any stale request waiting to use the same worker.
+        await Test( "Independent draft previews share a worker and discard only superseded inputs", ConcurrentDraftPreviews );
+
         await Test( "Validation owns one immutable finding enumeration and cached typed counts without changing raw severity codes",
             () =>
             {
@@ -193,5 +198,49 @@ internal sealed partial class CoreSuite
                 session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
                 Check( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
             } );
+    }
+
+    private static async Task ConcurrentDraftPreviews()
+    {
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var original = buffer.Draft;
+        session.UpdateDraft( buffer, original.Replace( "universal", "updated", StringComparison.Ordinal ) );
+        await Overlap();
+        await Overlap( _ => session.UpdateDraft( buffer, original.Replace( "universal", "latest", StringComparison.Ordinal ) ) );
+        await Overlap( worker => worker.Clear() );
+        return;
+
+        async Task Overlap( Action<ReviewAnalysis>? invalidate = null )
+        {
+            var timeout = TimeSpan.FromSeconds( 30 );
+            var started = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+            using var release = new ManualResetEventSlim();
+            var inspections = 0;
+            using var analysis = new ReviewAnalysis( _ =>
+            {
+                inspections ++;
+                started.TrySetResult();
+                return release.Wait( timeout ) ? [] : throw new TimeoutException();
+            } );
+            var first = analysis.PreviewDraftsAsync( session );
+            Task<DraftReview?> second;
+            try
+            {
+                await started.Task.WaitAsync( timeout );
+                second = analysis.PreviewDraftsAsync( session );
+                invalidate?.Invoke( analysis );
+            }
+            finally
+            {
+                release.Set();
+            }
+
+            var results = await Task.WhenAll( first, second ).WaitAsync( timeout );
+            var current = invalidate is null;
+            Check( inspections == ( current ? 2 : 1 ) );
+            Check( results.All( result => current ? result?.Validation.Version == session.ChangeVersion : result is null ) );
+        }
     }
 }
