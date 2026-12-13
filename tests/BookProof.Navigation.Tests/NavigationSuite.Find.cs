@@ -113,6 +113,45 @@ internal sealed partial class NavigationSuite
             Check( !displayed && find.Current is null );
         } );
 
+        // #648 and #647 (4f142518, 194196f7). A review decision keeps the same comparison, but new inputs retire its hits.
+        await Test( "Find accepts review decisions but refuses a changed or replaced comparison across views",
+            async () =>
+        {
+            var session = await OpenRevisionAsync();
+            session.SetBook( BookSide.Original, await Load( "original.html" ) );
+            using var first = OpenView( factory, session, out var find );
+            using var second = OpenView( factory, session, out var peer );
+            using ReviewAnalysis analysis = new();
+            var project = session.Project;
+            Check( SearchSnapshot.ForChanges( session, analysis, "Changes" ) is null );
+            Check( await analysis.PrepareAsync( project, session.ChangeVersion ) );
+            var snapshot = SearchSnapshot.ForChanges( session, analysis, "Changes" );
+            var displayed = 0;
+            find.Queue( _ => Task.FromResult( snapshot ), _ => displayed ++ );
+            await find.Pending;
+            var change = analysis.Comparison!.Changes.First();
+            session.MarkReviewed( change, true );
+            first.OnChanged();
+            Check( displayed == 1 && ReferenceEquals( find.Current, snapshot ) && peer.Current is null );
+
+            var settings = project.Options;
+            Check( session.ChangeComparisonOptions( settings with
+            {
+                IncludeHidden = !settings.IncludeHidden
+            } ) );
+            Check( find.Current is null && SearchSnapshot.ForChanges( session, analysis, "Changes" ) is null );
+            Check( session.ChangeComparisonOptions( settings ) );
+            analysis.Clear();
+            Check( await analysis.PrepareAsync( project, session.ChangeVersion ) );
+            Check( analysis.Comparison!.Changes.First().Fingerprint == change.Fingerprint );
+            peer.Queue( _ => Task.FromResult( snapshot ), _ => displayed ++ );
+            await peer.Pending;
+            Check( peer.Current is null && find.Current is null && displayed == 1 );
+            peer.Queue( _ => Task.FromResult( SearchSnapshot.ForChanges( session, analysis, "Changes" ) ), _ => displayed ++ );
+            await peer.Pending;
+            Check( peer.Current is not null && displayed == 2 && !session.HasDrafts );
+        } );
+
         // #159 (44c49c41) and #648. A revision replacement invalidates the inverse permanently. Unrelated edits do not.
         await Test( "Undo belongs to one view and one revision and retains subsequent typing",
             async () =>

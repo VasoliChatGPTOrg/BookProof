@@ -337,6 +337,36 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // #648, #646 and #647 (4f142518, 4b9587ed). An old Find row must not navigate after comparison settings change.
+        Test( "Find F3 refuses a Changes row from obsolete comparison settings",
+            () =>
+        {
+            var studio = StartupDemo();
+            RunFind( studio, "error", 2 );
+            var hits = Find<ListBox>( studio, "StudioFindResults" );
+            Check( hits.Items.OfType<FindPanelResult>().Any( hit => hit.Target is TextChange ) );
+            var changes = Find<ListBox>( studio, "StudioChanges" );
+            changes.SelectedItem = null;
+            var settings = studio.Session.Project.Options;
+            Check( studio.Session.ChangeComparisonOptions( settings with
+            {
+                IgnoreSoftHyphens = !settings.IgnoreSoftHyphens
+            } ) );
+            var selected = changes.SelectedItem;
+            KeyStroke( studio, Key.F3, RawInputModifiers.None, PhysicalKey.F3, null );
+            Pump( studio.CommandTask );
+            Pump( studio.FindTask );
+            Check( ReferenceEquals( selected, changes.SelectedItem ), "Find selected a change from obsolete comparison settings" );
+            Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == UiText.SearchResultsChangedRunFindAgain );
+            Check( Find<TextBox>( studio, "StudioChangeSearch" ).Text == "error" && !studio.Session.HasDrafts );
+            Check( studio.Session.ChangeComparisonOptions( settings ) );
+            Execute( studio, "find-run" );
+            Check( hits.ItemCount > 0 );
+            Execute( studio, "find-next" );
+            Check( changes.SelectedItem is TextChange );
+            studio.CloseTestSession();
+        } );
+
         // #648, #634 and #159 (44c49c41, dc266caf). Only the view that applied a replacement owns its batch Undo.
         // #646 and #471 (4f142518). The command router and every button must agree before and after a project switch.
         Test( "Find discards Undo replacement when a new project opens at the same resource path",

@@ -41,27 +41,23 @@ public static class DocumentPlaceProviders
         Func<TextChange, TextScope, ( string Title, string Detail )> label, string query, int limit, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
-        if ( limit <= 0 || review.Comparison is not { } comparison || !review.IsComparisonCurrent( session.Project ) )
+        if ( limit <= 0 || ComparisonSearch.Capture( session, review ) is not { } search )
             return [];
 
         var matches = new List<PlaceMatch>();
-        foreach ( var change in comparison.Changes )
+        foreach ( var change in search.Comparison.Changes )
         {
             ct.ThrowIfCancellationRequested();
             if ( !BookPlaces.Matches( change.BeforeText, query ) && !BookPlaces.Matches( change.AfterText, query ) )
                 continue;
-            var ( title, detail ) = label( change, comparison.Options.Scope );
+            var ( title, detail ) = label( change, search.Comparison.Options.Scope );
             matches.Add( new( SearchCategory.Changes, title, detail, change )
             {
-                CanOpen = CanOpen
+                CanOpen = search.IsCurrent
             } );
             if ( matches.Count >= limit )
                 break;
         }
         return matches;
-
-        // A replacement comparison can contain the same fingerprint, even after its options changed.
-        bool CanOpen( EditingSession current ) => ReferenceEquals( current, session ) &&
-            ReferenceEquals( review.Comparison, comparison ) && review.IsComparisonCurrent( current.Project );
     }
 }

@@ -1,15 +1,38 @@
+using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Navigation;
 
+/// <summary>Find and the palette both require the committed comparison that supplied the row.</summary>
+internal sealed record ComparisonSearch( EditingSession Session, ReviewAnalysis Review, Comparison Comparison )
+{
+    internal static ComparisonSearch? Capture( EditingSession session, ReviewAnalysis review ) =>
+        review.Comparison is { } comparison && review.IsComparisonCurrent( session.Project ) ? new( session, review, comparison ) : null;
+
+    internal bool IsCurrent( EditingSession session ) => ReferenceEquals( Session, session ) &&
+        ReferenceEquals( Review.Comparison, Comparison ) && Review.IsComparisonCurrent( session.Project );
+}
+
 public sealed record SearchSnapshot( EditingSession Session, IReadOnlyDictionary<BookSide, Book> Books,
     SourceSearchResult Result, string Target, IReadOnlyList<string> Skipped )
 {
+    private ComparisonSearch? Changes { get; init; }
+
+    public static SearchSnapshot? ForChanges( EditingSession session, ReviewAnalysis review, string target )
+    {
+        if ( ComparisonSearch.Capture( session, review ) is not { } search )
+            return null;
+        return new( session, ImmutableDictionary<BookSide, Book>.Empty, new( [], false ), target, [] )
+        {
+            Changes = search
+        };
+    }
+
     public bool Complete => Result is { Truncated: false, Unmapped: 0 } && Skipped.Count == 0;
 
     internal bool BelongsTo( EditingSession session ) => ReferenceEquals( Session, session ) &&
-        Books.All( pair => ReferenceEquals( pair.Value, session.BookFor( pair.Key ) ) );
+        Books.All( pair => ReferenceEquals( pair.Value, session.BookFor( pair.Key ) ) ) && Changes?.IsCurrent( session ) != false;
 }
 
 /// <summary>Owns Find results and the inverse replacement for one view of the document.</summary>
@@ -24,7 +47,7 @@ public sealed class FindSession : ISessionParticipant<EditingSession>
 
     public SearchSnapshot? Current
     {
-        get => _session is { } session && SameBooks( session ) ? field : null;
+        get => _session is { } session && SameBooks( session ) && field?.BelongsTo( session ) == true ? field : null;
         private set;
     }
 

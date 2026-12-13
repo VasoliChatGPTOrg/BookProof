@@ -636,6 +636,20 @@ tokens and 886 to 862 code lines. The 95th percentile rises from 19 to
 from 5,882 to 6,446 tokens and 900 to 974 code lines. The 95th percentile
 rises from 19 to 21. Only the Navigation package version changes.
 
+Find in Changes and Search Everywhere now share the same comparison
+check. A review decision leaves the comparison valid. Replacing it or
+changing its inputs makes the previous snapshot unavailable, even
+before the next view notification. The panel refreshes stale results
+before F3 moves the selection. Direct row navigation checks again after
+the Changes pane receives focus.
+
+Relative to `194196f7`, the affected host file grows from 2,396 to
+2,415 syntax tokens and 336 to 341 code lines. The 95th percentile
+drops from 23 to 22 tokens per line. Across the three production files,
+the totals rise from 3,590 to 3,774 tokens and 489 to 510 code lines.
+The 95th percentile rises from 23 to 25. Navigation alone changes
+package version.
+
 ### Automation session ownership (#648)
 
 Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.

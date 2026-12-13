@@ -108,14 +108,13 @@ public sealed partial class StudioWindow
             ct.ThrowIfCancellationRequested();
             if ( request.Scope != FindScope.Changes )
                 return await _search.FindAsync( Session, request, ct );
-            if ( LiveComparison is null )
+            if ( SearchSnapshot.ForChanges( Session, _analysis, UiText.Changes ) is not { } snapshot )
             {
-                _findPanel.ShowResults( [], UiText.FindChangesNeedComparison );
+                _findPanel.ShowResults( [], LiveComparison is null ? UiText.FindChangesNeedComparison : UiText.SearchResultsChangedRunFindAgain );
                 return null;
             }
-
             ApplyFindChangeQuery( request.Query );
-            return new( Session, new Dictionary<BookSide, Book>(), new SourceSearchResult( [], false ), UiText.Changes, [] );
+            return snapshot;
         }
         catch ( OperationCanceledException )
         {
@@ -161,7 +160,7 @@ public sealed partial class StudioWindow
     private async Task MoveFindAsync( int direction )
     {
         await FindTask;
-        if ( !_findPanel.MoveSelection( direction ) )
+        if ( ActiveFind?.Current is null || !_findPanel.MoveSelection( direction ) )
         {
             QueueFind( true );
             await FindTask;
@@ -173,11 +172,13 @@ public sealed partial class StudioWindow
 
     private async Task NavigateFindResultAsync()
     {
-        if ( FileWriteInProgress || ActiveFind?.Current is not { } snapshot )
+        if ( FileWriteInProgress || _findPanel.Selected is not { } result )
             return;
-        var result = _findPanel.Selected;
-        if ( result is null )
+        if ( ActiveFind?.Current is not { } snapshot )
+        {
+            QueueFind( true );
             return;
+        }
         var navigating = _navigatingFind.Enter();
         try
         {
@@ -195,7 +196,10 @@ public sealed partial class StudioWindow
                         return;
                     }
                     await FocusToolAsync( WorkspaceDockingState.ChangesPane );
-                    _navigation.Changes.Results.SelectedItem = current;
+                    if ( ReferenceEquals( ActiveFind?.Current, snapshot ) )
+                    {
+                        _navigation.Changes.Results.SelectedItem = current;
+                    }
                     break;
             }
         }
